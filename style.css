@@ -1,11 +1,11 @@
-:root{--bg:#f7f4ee;--card:#fff;--ink:#1d2b2a;--ink2:#5b6b69;--line:rgba(0,0,0,.12);--teal:#0f766e;--tealbg:#e3f1ee;--gold:#c9a227;--z:1}
+:root{--bg:#f7f4ee;--card:#fff;--ink:#1d2b2a;--ink2:#5b6b69;--line:rgba(0,0,0,.12);--teal:#0f766e;--tealbg:#e3f1ee;--gold:#c9a227;--z:1;--font-head:'Aref Ruqaa','Amiri','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif;--font-pt:'Cairo','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#111716;--card:#1a2321;--ink:#e8efed;--ink2:#a0b0ad;--line:rgba(255,255,255,.14);--teal:#4fb3a6;--tealbg:#17302c}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,system-ui,sans-serif;font-size:calc(17px*var(--z));line-height:1.9}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","NotoHeb","NotoGrk","Segoe UI",Tahoma,system-ui,sans-serif;font-size:calc(17px*var(--z));line-height:1.9}
 #app{max-width:860px;margin:0 auto;padding:0 14px 90px}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
-header.top h1{margin:0;font-size:calc(19px*var(--z));flex:1;font-weight:700}
+header.top h1{margin:0;font-family:var(--font-head);font-size:calc(20px*var(--z));line-height:1.65;flex:1;font-weight:700;letter-spacing:0;padding-block:2px}
 button,input{font:inherit;color:inherit}
 .btn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;cursor:pointer;min-height:40px}
 .btn:focus-visible,.card:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
@@ -13,18 +13,21 @@ button,input{font:inherit;color:inherit}
 .btn.ghost{background:none;border-color:transparent;color:var(--teal)}
 .zb{display:flex;gap:4px}
 .zb .btn{min-width:42px;padding:4px 8px}
-h2{font-size:calc(22px*var(--z));margin:22px 0 8px}
-h3{font-size:calc(18px*var(--z));margin:16px 0 6px}
+h2{font-family:var(--font-head);font-weight:700;font-size:calc(24px*var(--z));line-height:1.75;margin:24px 0 12px;letter-spacing:0}
+h2 .cap{display:block;font-family:var(--font-pt);font-weight:600;font-size:calc(13px*var(--z));line-height:1.7;color:var(--ink2);margin-top:2px;letter-spacing:0}
+h3{font-family:var(--font-head);font-weight:700;font-size:calc(18.5px*var(--z));line-height:1.85;margin:20px 0 6px;color:var(--teal)}
 .cap{color:var(--ink2);font-size:calc(14px*var(--z));line-height:1.7}
 input[type=search]{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:46px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 .card{display:flex;flex-direction:column;gap:3px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .card:hover{box-shadow:0 3px 10px rgba(0,0,0,.14)}
-.card .nm{font-weight:700;font-size:calc(15px*var(--z));line-height:1.5}
+.card .nm{font-weight:700;font-size:calc(15px*var(--z));line-height:1.55}
+.card,.pt{text-decoration:none}
 .card .dt{font-size:calc(12.5px*var(--z));color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .num{align-self:flex-start;min-width:30px;height:30px;border-radius:999px;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:calc(14px*var(--z));padding:0 8px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.tabs .btn{padding:6px 12px}
 .v{margin:0 0 8px}.v b{color:var(--teal);margin-inline-end:6px;font-size:.85em}
 .hi{animation:hi 2.2s ease}
 @keyframes hi{0%,60%{background:rgba(201,162,39,.45)}100%{background:transparent}}
@@ -45,4 +48,25 @@ a{color:var(--teal)}
 
 .hero{display:flex;flex-direction:column;align-items:center;margin:16px 0 6px;text-align:center}
 .hero img{width:min(62vw,260px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--gold);box-shadow:0 6px 22px rgba(0,0,0,.25)}
-.herocap{margin-top:10px;font-size:calc(26px*var(--z));font-weight:700;color:var(--teal);direction:rtl;unicode-bidi:isolate}
+.herocap{margin-top:12px;font-family:var(--font-head);font-size:calc(30px*var(--z));font-weight:700;line-height:1.7;color:var(--teal);direction:rtl;unicode-bidi:isolate;letter-spacing:0}
+.herocap .x{font-family:var(--font-pt);font-weight:600;font-size:.55em;color:var(--gold);margin:0 .18em;vertical-align:.12em}
+
+/* points: bold Cairo */
+.pt{font-family:var(--font-pt);font-weight:700;font-size:calc(16px*var(--z));line-height:1.85;padding:11px 13px 12px;letter-spacing:0}
+.pt .ptx{font-weight:700}
+.pt .top{font-weight:600;font-size:calc(12.5px*var(--z))}
+/* application tab: bold Cairo on a warm card */
+.box.app{background:linear-gradient(180deg,var(--tealbg),rgba(15,118,110,.03));border:1px solid rgba(15,118,110,.22);border-inline-start:4px solid var(--teal);border-radius:16px;padding:14px 16px 16px;margin:12px 0}
+.app-lbl{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-weight:700;font-size:calc(15.5px*var(--z));line-height:1.6;color:var(--teal)}
+.app-lbl::before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg);border-radius:1px;flex:none}
+.app-txt{margin:.55em 0 0;font-family:var(--font-pt);font-weight:700;font-size:calc(16.5px*var(--z));line-height:1.95;color:var(--ink);letter-spacing:0}
+
+/* ---------- embedded Arabic fonts (offline, no CDN) ---------- */
+/* Cairo 700 — OFL, Google Fonts (points, application, UI) */
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600 700;font-display:swap;src:url('fonts/cairo-arabic-700.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600 700;font-display:swap;src:url('fonts/cairo-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Aref Ruqaa 700 — OFL, Google Fonts (headings) */
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/arefruqaa-arabic-700.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/arefruqaa-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'NotoHeb';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/noto-hebrew-700.woff2') format('woff2');unicode-range:U+0590-05FF,U+05BE,U+05C0,U+05C3,U+05C6,U+05F3-05F4,U+FB1D-FB4F}
+@font-face{font-family:'NotoGrk';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/noto-greek-700.woff2') format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
