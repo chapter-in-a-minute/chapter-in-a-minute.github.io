@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'b5f3f8efd424';
+const BUILD = 'fa1717d242d9';
 const SHELL = 'ekhah-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'books.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); });
