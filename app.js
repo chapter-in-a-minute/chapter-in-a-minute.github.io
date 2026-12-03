@@ -261,6 +261,25 @@ function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); st
 const applyZoom = () => { zoom = Math.min(220, Math.max(80, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = ar(zoom) + '٪'; };
 applyZoom();
 
+// ---------- theme (auto / light / dark) ----------
+let theme = store.get('ekhah-theme.v1', 'auto');
+const prefersDark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches;
+const THEME_ICON = { auto: '◐', light: '☀', dark: '☾' };
+const THEME_LBL = { auto: 'الوضع: تلقائي (يتبع النظام)', light: 'الوضع: نهاري', dark: 'الوضع: ليلي' };
+function applyPrefs() {
+    const dark = theme === 'dark' || (theme === 'auto' && prefersDark());
+    const r = document.documentElement;
+    r.dataset.theme = dark ? 'dark' : 'light';
+    r.dataset.pref = theme;
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', dark ? '#111716' : '#0f766e');
+    const b = document.getElementById('tb');
+    if (b) { b.textContent = THEME_ICON[theme] || '◐'; b.title = THEME_LBL[theme] || ''; b.setAttribute('aria-label', THEME_LBL[theme] || 'تغيير الوضع'); }
+}
+applyPrefs();
+if (window.matchMedia) { try { matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (theme === 'auto') applyPrefs(); }); } catch (e) { } }
+function cycleTheme() { theme = theme === 'auto' ? 'light' : theme === 'light' ? 'dark' : 'auto'; store.set('ekhah-theme.v1', theme); applyPrefs(); }
+
 // ---------- data ----------
 let BOOKS = [], BUILD = '';
 const cacheMem = {};
@@ -360,8 +379,11 @@ const totalPts = () => BOOKS.reduce((s, b) => s + b.ch.reduce((x, c) => x + c.c,
 const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
 function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div>`; }
 function shell(title, body, back) {
-    $app.innerHTML = `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<h1>${title}</h1>${zbar()}</header><main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
+    $app.innerHTML = `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<h1>${title}</h1><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>${zbar()}</header><main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
     $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
+    const tb = $app.querySelector('[data-theme-toggle]');
+    if (tb) tb.onclick = cycleTheme;
+    applyPrefs();
     if (updateReady) showUpd();
 }
 function route() {
@@ -394,8 +416,8 @@ function viewIndex() {
 
 // ---------- book page: chapters / introduction / summary ----------
 let bookTab = 'ch';
-function cardSection(i, h, bodyHTML, open, s) {
-    return `<section class="cd${open ? ' open' : ''}" data-i="${i}" data-s="${esc(s || '')}"><button class="cd-h"><span class="cd-t">${h}</span><span class="cd-x" aria-hidden="true">▾</span></button><div class="cd-b">${bodyHTML}</div></section>`;
+function cardSection(i, h, bodyHTML, open, s, tone) {
+    return `<section class="cd ${tone || 't-teal'}${open ? ' open' : ''}" data-i="${i}" data-s="${esc(s || '')}"><button class="cd-h"><span class="cd-t">${h}</span><span class="cd-x" aria-hidden="true">▾</span></button><div class="cd-b">${bodyHTML}</div></section>`;
 }
 function metaSections(text) {
     const raw = Array.isArray(text)
@@ -513,7 +535,7 @@ async function viewChapter(b, n, keepTab) {
             if (jb.chr) cards.push(['قراءة آبائية', `<p>${refsHTML(jb.chr)}</p>`, jb.chr]);
             const srch = (jb.src_jewish || '') + ' ' + (jb.src_other || '');
             if (srcLines(jb)) cards.push(['المصادر', srcLines(jb), srch]);
-            body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية"><div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === openIdx, c[2])).join('')}</div></div>`;
+            body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية"><div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === openIdx, c[2], ['t-teal', 't-gold', 't-indigo', 't-grey'][i])).join('')}</div></div>`;
         }
     } else if (curTab === 'pts') {
         const total = ch.pts.length;
@@ -541,7 +563,7 @@ async function viewChapter(b, n, keepTab) {
                 const sn = s2 ? srcSup(addSrcNote(g.who + '، ' + s2)) : '';
                 return `<blockquote class="fqq">«${refsHTML(i.q.q)}»${sn}</blockquote>`;
             }).join('');
-            return cardSection(gi, esc(g.who + cntLbl(g.items.length)), inner, gi === (st.fq == null ? 0 : st.fq), g.who + ' ' + g.items.map(i => String(i.q.src || i.q.s || '') + ' ' + i.q.q).join(' '));
+            return cardSection(gi, esc(g.who + cntLbl(g.items.length)), inner, gi === (st.fq == null ? 0 : st.fq), g.who + ' ' + g.items.map(i => String(i.q.src || i.q.s || '') + ' ' + i.q.q).join(' '), 't-indigo');
         }).join('')}</div>` : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
