@@ -345,14 +345,27 @@ async function downloadAll() {
 function paintDl() {
     const el = document.getElementById('dl'); if (!el) return;
     const p = dl.total ? Math.round(dl.done / dl.total * 100) : 0;
-    let msg;
-    if (!window.caches || !('serviceWorker' in navigator)) msg = 'هذا المتصفح لا يدعم العمل دون إنترنت.';
-    else if (dl.running) msg = `جارٍ تنزيل الكتب للعمل دون إنترنت: ${ar(dl.done)} من ${ar(dl.total)}`;
-    else if (dl.err) msg = 'توقف التنزيل (تحقق من الاتصال). <button class="btn" id="dlretry">إعادة المحاولة</button>';
-    else if (dl.total && dl.done === dl.total) msg = '✓ كل الكتب محفوظة على هذا الجهاز وتعمل دون إنترنت.';
-    else msg = '';
-    el.innerHTML = msg + (dl.running ? `<div class="prog"><i style="width:${p}%"></i></div>` : '');
-    const r = document.getElementById('dlretry'); if (r) r.onclick = downloadAll;
+    const supported = window.caches && ('serviceWorker' in navigator);
+    if (!supported) { el.innerHTML = '<p class="cap">هذا المتصفح لا يدعم العمل دون إنترنت.</p>'; return; }
+    if (dl.err) { el.innerHTML = '<p class="cap">توقف التنزيل (تحقق من الاتصال). <button class="btn" id="dlretry">إعادة المحاولة</button></p>'; const r = document.getElementById('dlretry'); if (r) r.onclick = downloadAll; return; }
+    if (!dl.running && !(dl.total && dl.done === dl.total)) { el.innerHTML = ''; return; }
+    const msg = dl.running ? `جارٍ تنزيل الكتب للعمل دون إنترنت: ${ar(dl.done)} من ${ar(dl.total)}` : '✓ كل الكتب محفوظة على هذا الجهاز وتعمل دون إنترنت.';
+    el.innerHTML = `<button class="pcard dlc" id="dlc" aria-expanded="false" aria-controls="dllist"><span class="pct"><span class="pck">الكتب على هذا الجهاز</span><span class="pcn">${msg}</span></span>${dl.running ? `<span class="pcbar" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}<span class="pcgo">اعرض الكتب ›</span></button><div class="pcl" id="dllist" hidden></div>`;
+    const c = document.getElementById('dlc'), l = document.getElementById('dllist');
+    c.onclick = async () => {
+        const open = c.getAttribute('aria-expanded') === 'true';
+        c.setAttribute('aria-expanded', open ? 'false' : 'true'); l.hidden = open;
+        if (open || l.dataset.done) return;
+        l.innerHTML = '<p class="cap">جارٍ الفحص…</p>';
+        let cache = null; try { cache = await caches.open(DATA_CACHE); } catch (e) { }
+        const rows = [];
+        for (const b of BOOKS) {
+            let has = false;
+            if (cache) { try { has = !!(await cache.match('data/' + b.file)); } catch (e) { } }
+            rows.push(`<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${has ? '✓ محفوظ' : 'لم يُحفظ'}</span></a>`);
+        }
+        l.innerHTML = rows.join(''); l.dataset.done = '1';
+    };
 }
 
 // ---------- prose helpers ----------
@@ -413,7 +426,7 @@ function viewIndex() {
   <button class="pcard" id="pcard" aria-expanded="false" aria-controls="plist"><span class="pct"><span class="pck">تقدّمك في القراءة</span><span class="pcn">قرأتَ ${ar(rt.r)} من ${ar(rt.t)} إصحاحًا</span></span><span class="pcbar" aria-hidden="true"><i style="width:${rt.pct}%"></i></span><span class="pcgo">اعرض تقدمك ›</span></button>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   <p class="cap">${ar(BOOKS.length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
-  <div class="box" id="dl"></div>
+  <div id="dl"></div>
   <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
   ${sec('OT', 'العهد القديم')}${sec('NT', 'العهد الجديد')}
