@@ -151,7 +151,7 @@ function addSrcNote(text) {
     return i + 1;
 }
 function srcSup(num) {
-    return `<sup class="rn"><span class="sref">${ar(num)}</span></sup>`;
+    return `<sup class="rn"><button class="sref" data-note="${num - 1}" aria-label="المرجع ${ar(num)}">${ar(num)}</button></sup>`;
 }
 
 function refBtn(bid, ch, v1, v2, label) {
@@ -185,7 +185,7 @@ function ltrRuns(t) {
 }
 function notesHTML() {
     if (!NOTES || !NOTES.length) return '';
-    const items = NOTES.map((n, i) => `<li><span class="nn">${ar(i + 1)}</span>${n.kind === 'src' ? `<span class="sn">${ltrRuns(n.text)}</span>` : refBtn(n.bid, n.ch, n.v1, n.v2, n.label)}</li>`).join('');
+    const items = NOTES.map((n, i) => `<li><span class="nn">${ar(i + 1)}</span>${n.kind === 'src' ? `<button class="sn" data-note="${i}">${ltrRuns(n.text)}</button>` : refBtn(n.bid, n.ch, n.v1, n.v2, n.label)}</li>`).join('');
     return `<div class="notes"><h3 class="notes-h">المراجع</h3><ol class="notes-l">${items}</ol></div>`;
 }
 
@@ -225,7 +225,19 @@ async function openRef(bid, ch, range) {
         else location.hash = h;
     };
 }
+function openSrc(i) {
+    const n = NOTES && NOTES[i];
+    if (!n) return;
+    const el = sheet();
+    el.querySelector('.sht').textContent = 'المرجع ' + ar(i + 1);
+    el.querySelector('.shc').innerHTML = `<p class="srct">${ltrRuns(n.text)}</p><p class="cap">مصدر مكتوب.</p>`;
+    el.querySelector('.shf').innerHTML = '<button class="btn" id="shclose">إغلاق</button>';
+    el.querySelector('.shf').onclick = closeSheet;
+    el.classList.add('open');
+}
 document.addEventListener('click', e => {
+    const s = e.target.closest('[data-note]');
+    if (s) { e.preventDefault(); openSrc(+s.dataset.note); return; }
     const t = e.target.closest('.ref[data-ref]');
     if (!t) return;
     e.preventDefault();

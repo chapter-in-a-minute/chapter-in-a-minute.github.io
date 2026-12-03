@@ -103,6 +103,8 @@ h2 .x{font-size:.86em;vertical-align:.04em}
 .rn{font-size:.68em;line-height:0;vertical-align:super}
 .rn .ref{font-size:1em;padding:2px 3px;font-weight:700;line-height:1;display:inline-block}
 .rn .sref{font-size:1em;padding:2px 3px;font-weight:700;line-height:1;display:inline-block;color:var(--ink2)}
+.rn button.sref{background:none;border:0;font:inherit;font-weight:700;cursor:pointer;color:var(--ink2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(90,110,120,.35)}
+.rn button.sref:active{color:var(--teal);text-decoration-color:currentColor}
 .notes{margin:24px 0 4px;border-top:1px solid var(--line);padding-top:10px}
 .notes-h{font-family:var(--font-pt);font-weight:700;font-size:calc(14.5px*var(--z));color:var(--teal);margin:0 0 8px;line-height:1.6}
 .notes-l{list-style:none;margin:0;padding:0;display:grid;gap:5px}
@@ -110,6 +112,9 @@ h2 .x{font-size:.86em;vertical-align:.04em}
 .notes-l .nn{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .notes-l .ref{font-size:1em;display:block;width:100%;text-align:start;text-align-last:start;line-height:1.8;white-space:normal;padding:2px 0}
 .notes-l .sn{font-size:1em;display:block;width:100%;text-align:start;line-height:1.8;padding:2px 0;color:var(--ink2)}
+.notes-l button.sn{background:none;border:0;font:inherit;cursor:pointer;color:var(--ink2);text-align:start;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(90,110,120,.3)}
+.notes-l button.sn:active{color:var(--teal);text-decoration-color:currentColor}
+.shc .srct{font-size:calc(16px*var(--z));line-height:1.95;margin:0 0 8px;color:var(--ink)}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .chip{background:var(--tealbg);color:var(--teal);border:1px solid transparent;border-radius:999px;padding:6px 12px;font-family:var(--font-pt);font-weight:600;font-size:calc(13px*var(--z));cursor:pointer;min-height:36px}
 .chip:hover{border-color:var(--teal)}
