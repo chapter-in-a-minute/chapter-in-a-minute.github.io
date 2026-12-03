@@ -15,8 +15,11 @@ const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأ
 const SRC_TAGS = [
     /\[\[(?=[^\[\]]*\d)[^\[\]]{0,16}\]\]/g,
     /\[\(\s*[\d٠-٩]{1,3}\s*\)\]/g,
-    /\[[\d٠-٩][\d٠-٩\s\-–—ـ،,.:؛]{0,18}\]/g,
-    /\[[\d٠-٩]{1,3}\s+[A-Za-z]{1,6}\]/g
+    /\[[\d٠-٩][\d٠-٩\s\-–—ـ،,.:؛]{0,40}\]/g,
+    /\[[\d٠-٩]{1,3}\s+[A-Za-z]{1,6}\]/g,
+    /\[[عص]\s?[\d٠-٩]{1,3}(?:\s*[-–—:،,]+\s*(?:[عص]\s?)?[\d٠-٩]{1,3})*\]/g,
+    /\[[\d٠-٩]{1,3}\s+ب\]/g,
+    /\[[\d٠-٩]{1,3}\s+الخ\]/g
 ];
 function cleanSrc(s) {
     if (typeof s !== 'string') return s;
@@ -321,6 +324,17 @@ function bindInteractions(b, key) {
             el.classList.toggle('hide', !hit);
             if (hit && q && el.classList.contains('cd')) el.classList.add('open');
         });
+        // fathers: mark the quotes that match, and bring the first one into view
+        let first = null;
+        main.querySelectorAll('.fqq').forEach(b => {
+            const hit = !!q && norm(b.textContent).includes(q);
+            b.classList.toggle('hit', hit);
+            if (hit && !first) first = b;
+        });
+        if (first) {
+            const r = first.getBoundingClientRect();
+            if (r.top < 64 || r.bottom > innerHeight - 40) first.scrollIntoView({ block: 'center' });
+        }
     };
 }
 
@@ -364,7 +378,24 @@ async function viewChapter(b, n, keepTab) {
     } else if (curTab === 'tafsir') {
         body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${ch.secs.map((s, j) => cardSection(j, `الآيات ${esc(ar(s.r))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا على كنوز قبطية</a></p>` : '');
     } else if (curTab === 'fathers') {
-        body += `<input class="find" data-find="fq" placeholder="ابحث في أقوال الآباء" aria-label="بحث في الأقوال">` + (ch.fq.length ? `<div class="secs">${ch.fq.map((q, j) => cardSection(j, esc((q.who || q.w || 'قول') + ((q.src || q.s) ? '، ' + (q.src || q.s) : '')), `<blockquote>«${refsHTML(q.q)}»</blockquote>`, j === (st.fq == null ? 0 : st.fq), (q.who || q.w || '') + ' ' + (q.src || q.s || '') + ' ' + q.q)).join('')}</div>` : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
+        // one card per Father, his quotes inside it, in the order they appear
+        const fg = [];
+        ch.fq.forEach((q, j) => {
+            const who = String(q.who || q.w || 'قول').trim();
+            let g = fg.find(x => x.who === who);
+            if (!g) { g = { who: who, items: [] }; fg.push(g); }
+            g.items.push({ q: q, j: j });
+        });
+        const cntLbl = n => n === 1 ? '' : (n === 2 ? ' · قولان' : ' · ' + ar(n) + ' أقوال');
+        body += `<input class="find" data-find="fq" placeholder="ابحث في أقوال الآباء" aria-label="بحث في الأقوال">` + (fg.length ? `<div class="secs">${fg.map((g, gi) => {
+            const srcs = [...new Set(g.items.map(i => String(i.q.src || i.q.s || '').trim()).filter(Boolean))];
+            const shared = srcs.length === 1 ? srcs[0] : '';
+            const inner = g.items.map(i => {
+                const s2 = String(i.q.src || i.q.s || '').trim();
+                return `<blockquote class="fqq">«${refsHTML(i.q.q)}»</blockquote>` + (s2 && !shared ? `<p class="fqs">${esc(s2)}</p>` : '');
+            }).join('');
+            return cardSection(gi, esc(g.who + (shared ? '، ' + shared : '') + cntLbl(g.items.length)), inner, gi === (st.fq == null ? 0 : st.fq), g.who + ' ' + g.items.map(i => String(i.q.src || i.q.s || '') + ' ' + i.q.q).join(' '));
+        }).join('')}</div>` : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }

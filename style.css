@@ -111,6 +111,9 @@ h2 .x{font-size:.86em;vertical-align:.04em}
 .cd.open .cd-b{display:block}
 .cd-b p{margin:.2em 0 .8em;font-size:calc(16px*var(--z));line-height:2.0;color:var(--ink)}
 .cd-b blockquote{margin:.2em 0 .6em}
+.fqq{margin:.2em 0 .6em}
+.fqq.hit{background:rgba(201,162,39,.26);border-radius:8px;padding:2px 6px;margin-inline-start:-6px}
+.cd-b .fqs{margin:-.3em 0 1em;font-size:calc(12.5px*var(--z));line-height:1.7;color:var(--ink2)}
 .ptbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}
 .ptn{font-family:var(--font-pt);font-weight:700;font-size:calc(13.5px*var(--z));color:var(--ink2)}
 .btn.small{min-height:36px;padding:4px 12px;font-size:calc(13px*var(--z))}
