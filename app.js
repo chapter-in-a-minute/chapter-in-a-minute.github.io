@@ -12,6 +12,19 @@ const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأ
 // [3 LXX], [[4]]. They are stripped as the data is read into the app, so the
 // stored JSON stays exactly as delivered and a later data fix cannot bring them back.
 // Bracketed prose such as [أو حرفيا ليكن الآن] is left alone.
+// A footnote text that names a source: Latin citation wording, an Arabic
+// bibliographic word, or a volume/page marker, and short enough to be a citation.
+const SRC_LAT = /\b(?:hom|Hom|Sermons|In [A-Z]|Ephes|vol|PG|PL|Lexicon|Catena|Comm|Orat|Ep|Serm)\b/;
+const SRC_ARB = /(?:المؤلف|المصدر|المرجع|دار |طبعة|مطبعة|مجلة|صحيفة)/;
+const SRC_PAGE = /(?:\bص|\bج|ص\.|ج\.)\s?[\u0660-\u0669\d]{1,4}/;
+function srcIsCite(t) {
+    t = String(t || '').trim();
+    if (t.length < 3 || t.length > 150) return false;
+    if (t.indexOf('\n') >= 0) return false;
+    if (!/[.،]$/.test(t)) return false;
+    if ((t.match(/[\u0600-\u06FF]+/g) || []).length > 14) return false;
+    return SRC_LAT.test(t) || SRC_ARB.test(t) || SRC_PAGE.test(t);
+}
 const SRC_TAGS = [
     /\[\[(?=[^\[\]]*\d)[^\[\]]{0,16}\]\]/g,
     /\[\(\s*[\d٠-٩]{1,3}\s*\)\]/g,
@@ -27,12 +40,56 @@ function cleanSrc(s) {
     for (const re of SRC_TAGS) t = t.replace(re, '');
     return t.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+([.،؛:!؟»)"'])/g, '$1').replace(/[ \t]+$/gm, '');
 }
+function extractCites(text, table) {
+    if (typeof text !== 'string') return text;
+    return text.replace(/\[(\d{1,4})\]([^[]*)/g, (m, n, body) => {
+        if (!srcIsCite(body)) return m;
+        table[n] = body.trim();
+        return '@@S' + n + '@@';
+    });
+}
+const ATTRIB = /^\s*(?:القديس|القديسة|العلامة|الأب|المطران|البابا|الأنبا|القمص|المعلم|الشماس)\s+[^.\n]{2,45}\.\s*$/;
 function sanitizeCh(c) {
-    if (c.secs) c.secs = c.secs.map(s => Object.assign({}, s, { t: cleanSrc(s.t), p: cleanSrc(s.p), r: cleanSrc(s.r) }));
+    const T = {}, A = {};
+    const collect = v => {
+        if (typeof v !== 'string') return;
+        const re = /\[(\d{1,4})\]([^[]*)/g;
+        let m;
+        while ((m = re.exec(v))) if (srcIsCite(m[2])) T[m[1]] = m[2].trim();
+    };
+    const attribs = v => {
+        if (typeof v !== 'string') return;
+        let last = null;
+        for (const par of v.split(/\n\n+/)) {
+            const ms = par.match(/\[(\d{1,4})\]/g);
+            if (ms) last = ms[ms.length - 1].replace(/[^0-9]/g, '');
+            else if (last && ATTRIB.test(par)) A[last] = par.trim().replace(/\.\s*$/, '');
+        }
+    };
+    const walk = f => { (c.secs || []).forEach(s => f(s.p)); (c.pts || []).forEach(p => f(p.t)); if (c.jb) Object.values(c.jb).forEach(f); f(c.p); };
+    walk(collect); walk(attribs);
+    for (const k in A) T[k] = T[k] ? A[k] + '، ' + T[k] : A[k];
+    const conv = v => {
+        if (typeof v !== 'string') return v;
+        let last = null;
+        const out = [];
+        for (const par of v.split(/\n\n+/)) {
+            const ms = par.match(/\[(\d{1,4})\]/g);
+            if (ms) last = ms[ms.length - 1].replace(/[^0-9]/g, '');
+            if (last && A[last] && ATTRIB.test(par) && par.trim() === A[last] + '.') continue;
+            if (!ms && ATTRIB.test(par)) continue;
+            out.push(par.replace(/\[(\d{1,4})\]([^[]*)/g, (m, n, body) => (srcIsCite(body) ? '' : m))
+                .replace(/\[(\d{1,4})\]/g, (m, n) => (T[n] ? '@@S' + n + '@@' : m)));
+        }
+        return out.join('\n\n');
+    };
+    const x = v => cleanSrc(conv(v));
+    if (c.secs) c.secs = c.secs.map(s => Object.assign({}, s, { t: cleanSrc(s.t), p: x(s.p), r: cleanSrc(s.r) }));
     if (c.fq) c.fq = c.fq.map(q => Object.assign({}, q, { q: cleanSrc(q.q), src: cleanSrc(q.src), who: cleanSrc(q.who) }));
-    if (c.pts) c.pts = c.pts.map(p => Object.assign({}, p, { t: cleanSrc(p.t), a: cleanSrc(p.a), b: cleanSrc(p.b) }));
-    if (c.jb) c.jb = Object.fromEntries(Object.entries(c.jb).map(([k, v]) => [k, cleanSrc(v)]));
-    if (c.p) c.p = cleanSrc(c.p);
+    if (c.pts) c.pts = c.pts.map(p => Object.assign({}, p, { t: x(p.t), a: cleanSrc(p.a), b: cleanSrc(p.b) }));
+    if (c.jb) c.jb = Object.fromEntries(Object.entries(c.jb).map(([k, v]) => [k, x(v)]));
+    if (c.p) c.p = x(c.p);
+    c._src = T;
     return c;
 }
 const ICONS = [
@@ -84,7 +141,19 @@ const bookName = id => { const b = BOOKS.find(x => x.id === id); return b ? b.na
 // NOTES is the collector for the page being built. When it is null (index, search)
 // references stay inline as before.
 let NOTES = null;
+// SRCMAP maps a printed footnote number to the note number it became on this page.
+let SRC_TXT = {};
 const REF_PAREN = /\(\s*([^()]{1,80}?)\s*\)/g;
+function addSrcNote(text) {
+    const key = 'src:' + text;
+    let i = NOTES.findIndex(n => n.key === key);
+    if (i < 0) { NOTES.push({ key: key, kind: 'src', text: text }); i = NOTES.length - 1; }
+    return i + 1;
+}
+function srcSup(num) {
+    return `<sup class="rn"><span class="sref">${ar(num)}</span></sup>`;
+}
+
 function refBtn(bid, ch, v1, v2, label) {
     return `<button class="ref" data-ref="${bid}:${ch}:${v1}${v2 ? '-' + v2 : ''}">${label}</button>`;
 }
@@ -120,6 +189,10 @@ function refsHTML(s) {
             return out.length ? out.join('') : m;
         });
     }
+    if (NOTES) {
+        // a citation lifted out of the prose at load time becomes a numbered note
+        t = t.replace(/@@S(\d{1,4})@@/g, (m, num) => SRC_TXT[num] ? srcSup(addSrcNote(SRC_TXT[num])) : '');
+    }
     return t.replace(REF_RE, (m, ord, word, ch, v1, v2) => {
         const bid = resolveRef(ord, word);
         if (!bid) return `<span class="ref">${m}</span>`;
@@ -128,9 +201,12 @@ function refsHTML(s) {
         return refBtn(bid, c, a, b, m);
     });
 }
+function ltrRuns(t) {
+    return esc(t).replace(/([A-Za-z][A-Za-z0-9 .,:'’()\-–&;]*[A-Za-z0-9.)])/g, '<span dir="ltr">$1</span>');
+}
 function notesHTML() {
     if (!NOTES || !NOTES.length) return '';
-    const items = NOTES.map((n, i) => `<li><span class="nn">${ar(i + 1)}</span>${refBtn(n.bid, n.ch, n.v1, n.v2, n.label)}</li>`).join('');
+    const items = NOTES.map((n, i) => `<li><span class="nn">${ar(i + 1)}</span>${n.kind === 'src' ? `<span class="sn">${ltrRuns(n.text)}</span>` : refBtn(n.bid, n.ch, n.v1, n.v2, n.label)}</li>`).join('');
     return `<div class="notes"><h3 class="notes-h">المراجع</h3><ol class="notes-l">${items}</ol></div>`;
 }
 
@@ -222,7 +298,10 @@ async function getMeta(b) {
         try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
     }
     const m = await res.json();
-    return Object.assign({}, m, { intro: cleanSrc(m.intro), summary: cleanSrc(m.summary) });
+    const T = {};
+    const mm = Object.assign({}, m, { intro: cleanSrc(extractCites(m.intro, T)), summary: cleanSrc(extractCites(m.summary, T)) });
+    mm._src = T;
+    return mm;
 }
 const dl = { done: 0, total: 0, running: false, err: false };
 async function downloadAll() {
@@ -322,6 +401,7 @@ function cardSection(i, h, bodyHTML, open, s) {
 function metaBody(b, meta, key, which) {
     NOTES = [];
     const text = which === 'intro' ? meta.intro : meta.summary;
+    SRC_TXT = meta._src || {};
     const secs = sections(text);
     const st = getPos(key);
     const openIdx = (st.open == null) ? 0 : st.open;
@@ -403,6 +483,7 @@ async function viewChapter(b, n, keepTab) {
     const ch = data[i], rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
     const tabs = tabsFor(ch);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
+    SRC_TXT = ch._src || {};
     let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>${APPX} | ${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
 
     if (curTab === 'text') {
@@ -438,13 +519,12 @@ async function viewChapter(b, n, keepTab) {
         });
         const cntLbl = n => n === 1 ? '' : (n === 2 ? ' (قولان)' : ' (' + ar(n) + ' أقوال)');
         body += `<input class="find" data-find="fq" placeholder="ابحث في أقوال الآباء" aria-label="بحث في الأقوال">` + (fg.length ? `<div class="secs">${fg.map((g, gi) => {
-            const srcs = [...new Set(g.items.map(i => String(i.q.src || i.q.s || '').trim()).filter(Boolean))];
-            const shared = srcs.length === 1 ? srcs[0] : '';
             const inner = g.items.map(i => {
                 const s2 = String(i.q.src || i.q.s || '').trim();
-                return `<blockquote class="fqq">«${refsHTML(i.q.q)}»</blockquote>` + (s2 && !shared ? `<p class="fqs">${esc(s2)}</p>` : '');
+                const sn = s2 ? srcSup(addSrcNote(g.who + '، ' + s2)) : '';
+                return `<blockquote class="fqq">«${refsHTML(i.q.q)}»${sn}</blockquote>`;
             }).join('');
-            return cardSection(gi, esc(g.who + (shared ? '، ' + shared : '') + cntLbl(g.items.length)), inner, gi === (st.fq == null ? 0 : st.fq), g.who + ' ' + g.items.map(i => String(i.q.src || i.q.s || '') + ' ' + i.q.q).join(' '));
+            return cardSection(gi, esc(g.who + cntLbl(g.items.length)), inner, gi === (st.fq == null ? 0 : st.fq), g.who + ' ' + g.items.map(i => String(i.q.src || i.q.s || '') + ' ' + i.q.q).join(' '));
         }).join('')}</div>` : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;

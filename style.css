@@ -102,12 +102,14 @@ h2 .x{font-size:.86em;vertical-align:.04em}
 
 .rn{font-size:.68em;line-height:0;vertical-align:super}
 .rn .ref{font-size:1em;padding:2px 3px;font-weight:700;line-height:1;display:inline-block}
+.rn .sref{font-size:1em;padding:2px 3px;font-weight:700;line-height:1;display:inline-block;color:var(--ink2)}
 .notes{margin:24px 0 4px;border-top:1px solid var(--line);padding-top:10px}
 .notes-h{font-family:var(--font-pt);font-weight:700;font-size:calc(14.5px*var(--z));color:var(--teal);margin:0 0 8px;line-height:1.6}
 .notes-l{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .notes-l li{display:grid;grid-template-columns:2.9em minmax(0,1fr);column-gap:.25em;align-items:baseline;font-size:calc(13.5px*var(--z));line-height:1.8;color:var(--ink2);padding:1px 0}
 .notes-l .nn{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .notes-l .ref{font-size:1em;display:block;width:100%;text-align:start;text-align-last:start;line-height:1.8;white-space:normal;padding:2px 0}
+.notes-l .sn{font-size:1em;display:block;width:100%;text-align:start;line-height:1.8;padding:2px 0;color:var(--ink2)}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .chip{background:var(--tealbg);color:var(--teal);border:1px solid transparent;border-radius:999px;padding:6px 12px;font-family:var(--font-pt);font-weight:600;font-size:calc(13px*var(--z));cursor:pointer;min-height:36px}
 .chip:hover{border-color:var(--teal)}
