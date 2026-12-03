@@ -520,7 +520,7 @@ async function viewChapter(b, n, keepTab) {
     const tabs = tabsFor(ch);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
-    let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>${APPX} | ${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+    let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
 
     if (curTab === 'text') {
         body += `<input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><div id="vlist">${ch.v.map(v => `<p class="v" id="v${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
