@@ -106,9 +106,9 @@ const ICONS = [
     [/برص|طهارة|طاهر|نجس|مرض/, '🧼'], [/احص|عد |محاسب|جيش|حرب|قتال|سيف/, '⚔️'], [/غنم|بقر|ثور|كبش|حيوان|بهائم|ضان/, '🐑'],
 ];
 const iconFor = t => { const n = norm(t); for (const [re, ic] of ICONS) if (re.test(n)) return ic; return '📖'; };
-const TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['app', 'التطبيق']];
+const TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['apolo', 'دفاع وعقيدة'], ['app', 'التطبيق']];
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
-const tabsFor = ch => TABS.filter(([v]) => v !== 'bg' || (ch && ch.jb));
+const tabsFor = (ch, hasAp) => TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'apolo' || hasAp));
 
 // ---------- verse references ----------
 const ABBR = {
@@ -322,17 +322,50 @@ async function getMeta(b) {
     mm._src = T;
     return mm;
 }
+async function getApolo(b) {
+    if (!b || !b.ap) return null;
+    const k = b.id + '.ap';
+    if (cacheMem[k]) return cacheMem[k];
+    const url = 'data/' + b.ap;
+    let res = null;
+    try { if (window.caches) res = await caches.match(url); } catch (e) { }
+    if (!res) {
+        try { res = await fetch(url); } catch (e) { return null; }
+        if (!res.ok) return null;
+        try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
+    }
+    cacheMem[k] = await res.json();
+    return cacheMem[k];
+}
+function apoloBoxes(list, kind, openIdx, offset) {
+    return list.map((b, i) => {
+        let inner = '';
+        if (kind === 'o') inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div><span class="apq-l">الرد</span>${b.reply.map(p => `<p>${refsHTML(p)}</p>`).join('')}`;
+        else inner += (b.body || []).map(p => `<p>${refsHTML(p)}</p>`).join('');
+        if ((b.verses || []).length) inner += `<div class="apvs">${b.verses.map(v => `<p class="v"><b>${esc(v.ref)}</b>${esc(v.text)}</p>`).join('')}</div>`;
+        if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote></details>`).join('')}</div>`;
+        const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('');
+        const srch = b.title + ' ' + (b.objection || (b.body || []).join(' ')) + ' ' + (b.tags || []).join(' ');
+        return cardSection(offset + i, `${esc(b.title)} ${tags}`, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
+    }).join('');
+}
+function apoloBody(obj, doc, openIdx) {
+    let out = '';
+    if (obj.length) out += `<h3 class="aph">شبهات وردود</h3><div class="secs">${apoloBoxes(obj, 'o', openIdx, 0)}</div>`;
+    if (doc.length) out += `<h3 class="aph">عقائد</h3><div class="secs">${apoloBoxes(doc, 'd', openIdx, obj.length)}</div>`;
+    return out || '<div class="box">لا يوجد محتوى هنا بعد.</div>';
+}
 const dl = { done: 0, total: 0, running: false, err: false };
 async function downloadAll() {
     if (dl.running || !window.caches) return;
     dl.running = true; dl.err = false;
     try {
         const c = await caches.open(DATA_CACHE);
-        const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta].filter(Boolean).map(f => new URL('data/' + f, location.href).href)));
+        const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta, b.ap].filter(Boolean).map(f => new URL('data/' + f, location.href).href)));
         for (const k of await c.keys()) if (!keep.has(k.url)) await c.delete(k);
         dl.total = BOOKS.length; dl.done = 0;
         for (const b of BOOKS) {
-            for (const f of [b.file, b.meta].filter(Boolean)) {
+            for (const f of [b.file, b.meta, b.ap].filter(Boolean)) {
                 const url = 'data/' + f;
                 if (!(await c.match(url))) { const r = await fetch(url); if (!r.ok) throw new Error('dl'); await c.put(url, r); }
             }
@@ -484,11 +517,16 @@ async function viewBook(b, keep) {
     const rd = read[b.id] || [];
     let meta = null;
     if (b.meta) { try { meta = await getMeta(b); } catch (e) { } }
-    if (!meta && bookTab !== 'ch') bookTab = 'ch';
+    let apd = null;
+    if (b.ap) { try { apd = await getApolo(b); } catch (e) { } }
+    const hasApB = !!(apd && ((apd.book.objections || []).length || (apd.book.doctrines || []).length));
+    if ((!meta && bookTab !== 'ch' && bookTab !== 'apolo') || (bookTab === 'apolo' && !hasApB)) bookTab = 'ch';
+    const bTabs = hasApB ? BOOK_TABS.concat([['apolo', 'دفاع وعقيدة']]) : BOOK_TABS;
     let body = '';
-    if (meta) body += `<div class="tabs booktabs" role="tablist">${BOOK_TABS.map(([v, l]) => `<button class="btn${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+    if (meta || hasApB) body += `<div class="tabs booktabs" role="tablist">${bTabs.map(([v, l]) => `<button class="btn${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${l}</button>`).join('')}</div>`;
     if (bookTab === 'intro' && meta) body += metaBody(b, meta, b.id + '.intro', 'intro');
     else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
+    else if (bookTab === 'apolo' && hasApB) body += apoloBody(apd.book.objections || [], apd.book.doctrines || [], -1);
     else body += `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${rd.includes(c.n) ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</a>`).join('')}</div><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`;
     shell(esc(b.name), body, '#/');
     $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
@@ -554,7 +592,9 @@ async function viewChapter(b, n, keepTab) {
     try { data = await getBook(b); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
     const i = data.findIndex(c => c.n === n); if (i < 0) { location.hash = '#/b/' + b.id; return; }
     const ch = data[i], rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
-    const tabs = tabsFor(ch);
+    let apCh = null;
+    if (b.ap) { try { const apd = await getApolo(b); if (apd) { const c = (apd.chapters || []).find(x => x.n === n); if (c && ((c.objections || []).length || (c.doctrines || []).length)) apCh = c; } } catch (e) { } }
+    const tabs = tabsFor(ch, !!apCh);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(n)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${c.n === n ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${c.n === n ? ' ✓' : ''}</a>`).join('')}</div><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
@@ -605,6 +645,8 @@ async function viewChapter(b, n, keepTab) {
             }).join('');
             return cardSection(gi, esc(g.who + cntLbl(g.items.length)), inner, gi === (st.fq == null ? 0 : st.fq), g.who + ' ' + g.items.map(i => String(i.q.src || i.q.s || '') + ' ' + i.q.q).join(' '), 't-indigo');
         }).join('')}</div>` : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
+    } else if (curTab === 'apolo') {
+        body += (apCh ? `<input class="find" data-find="ap" placeholder="ابحث في الشبهات والعقائد" aria-label="بحث في الدفاع والعقيدة">` : '') + (apCh ? apoloBody(apCh.objections || [], apCh.doctrines || [], st.ap == null ? -1 : st.ap) : '<div class="box">لا يوجد محتوى دفاعي أو عقائدي لهذا الإصحاح بعد.</div>');
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }
@@ -613,12 +655,12 @@ async function viewChapter(b, n, keepTab) {
     $app.querySelector('main').innerHTML = body;
 
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
-    const cardTab = curTab === 'tafsir' || curTab === 'fathers' || curTab === 'bg';
+    const cardTab = curTab === 'tafsir' || curTab === 'fathers' || curTab === 'bg' || curTab === 'apolo';
     bindInteractions(b, cardTab ? key : null);
     if (cardTab) {
         $app.querySelectorAll('.cd').forEach(cd => {
             const h = cd.querySelector('.cd-h');
-            h.onclick = () => { cd.classList.toggle('open'); const slot = curTab === 'tafsir' ? 'open' : (curTab === 'fathers' ? 'fq' : 'bg'); savePos(key, { [slot]: cd.classList.contains('open') ? +cd.dataset.i : -1 }); };
+            h.onclick = () => { cd.classList.toggle('open'); const slot = curTab === 'tafsir' ? 'open' : (curTab === 'fathers' ? 'fq' : (curTab === 'apolo' ? 'ap' : 'bg')); savePos(key, { [slot]: cd.classList.contains('open') ? +cd.dataset.i : -1 }); };
         });
     }
     if (curTab === 'pts') {
