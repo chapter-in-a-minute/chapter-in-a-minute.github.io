@@ -290,7 +290,10 @@ async function getMeta(b) {
     }
     const m = await res.json();
     const T = {};
-    const mm = Object.assign({}, m, { intro: cleanSrc(extractCites(m.intro, T)), summary: cleanSrc(extractCites(m.summary, T)) });
+    const proc = v => Array.isArray(v)
+        ? v.map(s => Object.assign({}, s, { paragraphs: (Array.isArray(s && s.paragraphs) ? s.paragraphs : []).map(x => cleanSrc(extractCites(x, T))) }))
+        : cleanSrc(extractCites(v, T));
+    const mm = Object.assign({}, m, { intro: proc(m.intro), summary: proc(m.summary) });
     mm._src = T;
     return mm;
 }
@@ -330,12 +333,17 @@ function paintDl() {
 // ---------- prose helpers ----------
 const paras = t => String(t || '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean);
 const LEAD_RE = /^([^:：]{2,26}):\s*([\s\S]+)$/;
+const okHead = h => !!h && h.length <= 60 && !/[.؟!]/.test(h) && (h.match(/\(/g) || []).length === (h.match(/\)/g) || []).length && !/[٠-٩0-9]\s*$/.test(h);
 function sections(t) {
     return paras(t).map(p => {
         const lines = p.split('\n').map(x => x.trim()).filter(Boolean);
-        if (lines.length > 1) return { h: lines[0].replace(/[:：]\s*$/, ''), b: lines.slice(1) };
+        if (lines.length > 1) {
+            const h = lines[0].replace(/[:：]\s*$/, '').trim();
+            if (okHead(h)) return { h, b: lines.slice(1) };
+            return { h: '', b: lines };
+        }
         const m = lines[0].match(LEAD_RE);
-        if (m) return { h: m[1], b: [m[2]], lead: true };
+        if (m && okHead(m[1].trim())) return { h: m[1].trim(), b: [m[2]], lead: true };
         return { h: '', b: [lines[0]] };
     });
 }
@@ -389,15 +397,30 @@ let bookTab = 'ch';
 function cardSection(i, h, bodyHTML, open, s) {
     return `<section class="cd${open ? ' open' : ''}" data-i="${i}" data-s="${esc(s || '')}"><button class="cd-h"><span class="cd-t">${h}</span><span class="cd-x" aria-hidden="true">▾</span></button><div class="cd-b">${bodyHTML}</div></section>`;
 }
+function metaSections(text) {
+    const raw = Array.isArray(text)
+        ? text.map(s => ({ h: String((s && s.heading) || '').trim(), b: (Array.isArray(s && s.paragraphs) ? s.paragraphs : []).map(x => String(x == null ? '' : x)).filter(x => x.trim()) })).filter(s => s.h || s.b.length)
+        : sections(text);
+    const prose = [];
+    let placed = false;
+    const out = [];
+    for (const s of raw) {
+        if (s.h) { out.push({ h: s.h, b: s.b.slice() }); continue; }
+        prose.push.apply(prose, s.b);
+        if (!placed) { out.push({ h: '', b: prose }); placed = true; }
+    }
+    return out;
+}
 function metaBody(b, meta, key, which) {
     NOTES = [];
     const text = which === 'intro' ? meta.intro : meta.summary;
     SRC_TXT = meta._src || {};
-    const secs = sections(text);
+    const plain = which === 'intro' ? 'المقدمة' : 'الملخص';
+    const secs = metaSections(text).map(s => ({ h: s.h || plain, b: s.b, own: !!s.h }));
     const st = getPos(key);
     const openIdx = (st.open == null) ? 0 : st.open;
-    const toc = secs.map((s, i) => s.h ? `<button class="chip" data-jump="${i}">${esc(s.h)}</button>` : '').join('');
-    const body = secs.map((s, i) => cardSection(i, esc(s.h || 'مقدمة'), s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), i === openIdx, (s.h || '') + ' ' + s.b.join(' '))).join('');
+    const toc = secs.map((s, i) => s.own ? `<button class="chip" data-jump="${i}">${esc(s.h)}</button>` : '').join('');
+    const body = secs.map((s, i) => cardSection(i, esc(s.h), s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), i === openIdx, s.h + ' ' + s.b.join(' '))).join('');
     return `<div class="opening"><p class="opening-k">${which === 'intro' ? 'مقدمة السفر' : 'ملخص السفر'}</p><h2>${esc((which === 'intro' ? 'مقدمة ' : 'ملخص ') + b.name)}</h2>
     <div class="toc">${toc}</div>
     <input class="find" data-find="meta" placeholder="ابحث في ${which === 'intro' ? 'المقدمة' : 'الملخص'}" aria-label="بحث">
