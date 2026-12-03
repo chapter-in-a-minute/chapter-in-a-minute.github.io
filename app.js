@@ -393,6 +393,7 @@ function srcLines(jb) {
     const L = [];
     if (jb.src_jewish && jb.src_jewish !== 'لا شيء') L.push(`<b>المصادر اليهودية:</b> ${esc(jb.src_jewish)}`);
     if (jb.src_other && jb.src_other !== 'لا شيء') L.push(`<b>مصادر أخرى:</b> ${esc(jb.src_other)}`);
+    if (typeof jb.src === 'string' && jb.src.trim() && jb.src.trim() !== 'لا شيء') L.push(esc(jb.src.trim()));
     return L.length ? `<div class="srcs">${L.join('<br>')}</div>` : '';
 }
 
@@ -567,13 +568,14 @@ async function viewChapter(b, n, keepTab) {
             const openIdx = (st.bg == null ? 0 : st.bg);
             const cards = [];
             if (jb.ctx) cards.push(['الخلفية', `<p>${refsHTML(jb.ctx)}</p>`, jb.ctx]);
+            if (jb.background) cards.push(['الخلفية التاريخية', `<p>${refsHTML(jb.background)}</p>`, jb.background]);
             if (jb.trad) cards.push(['التقليد اليهودي', `<p>${refsHTML(jb.trad)}</p>`, jb.trad]);
             if (jb.chr) cards.push(['قراءة آبائية', `<p>${refsHTML(jb.chr)}</p>`, jb.chr]);
             const srch = (jb.src_jewish || '') + ' ' + (jb.src_other || '');
             if (srcLines(jb)) cards.push(['المصادر', srcLines(jb), srch]);
             const notes = (jb.note == null ? [] : (Array.isArray(jb.note) ? jb.note : [jb.note])).map(x => String(x).trim()).filter(Boolean);
             const noteHTML = notes.length ? `<div class="notecard" data-s="${esc(notes.join(' '))}"><span class="note-lbl">تنبيه</span>${notes.map(x => `<p>${refsHTML(x)}</p>`).join('')}</div>` : '';
-            body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">${noteHTML}<div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === openIdx, c[2], ['t-teal', 't-gold', 't-indigo', 't-grey'][i])).join('')}</div></div>`;
+            body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">${noteHTML}<div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === openIdx, c[2], ['t-teal', 't-gold', 't-indigo', 't-grey', 't-teal'][i % 5])).join('')}</div></div>`;
         }
     } else if (curTab === 'pts') {
         const total = ch.pts.length;
