@@ -4,6 +4,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const APP = 'إصحاح X دقيقة';
 const APPX = 'إصحاح <span class="x">X</span> دقيقة';
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const unar = s => String(s).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي');
 const ICONS = [
     [/محرق|نار|يوقد|لهيب/, '🔥'], [/ذبيح|ذبح|فداء|كفار|تكفير|صليب|افتد/, '✝️'], [/(^|[^ء-ي])(ال|و|ب|ف|ل|ك|وب|ول|فب|فل|بال|وال|لل|فال|كال)?دم(اء|ه|ها|ك|كم|نا|هم)?([^ء-ي]|$)/, '🩸'],
@@ -19,49 +20,102 @@ const ICONS = [
     [/برص|طهارة|طاهر|نجس|مرض/, '🧼'], [/احص|عد |محاسب|جيش|حرب|قتال|سيف/, '⚔️'], [/غنم|بقر|ثور|كبش|حيوان|بهائم|ضان/, '🐑'],
 ];
 const iconFor = t => { const n = norm(t); for (const [re, ic] of ICONS) if (re.test(n)) return ic; return '📖'; };
-// ---------- book introduction, chapter background, book summary ----------
-const REF_RE = /(?:(?:[٠-٩0-9]{1,3})\s+)?([\u0621-\u064A]{2,9})\s*([٠-٩0-9]{1,3})\s*:\s*([٠-٩0-9]{1,3})(?:\s*[–—-]\s*[٠-٩0-9]{1,3})?/g;
-const refs = s => esc(s).replace(REF_RE, m => `<span class="ref">${m}</span>`);
-const paras = t => String(t || '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean);
-const LEAD_RE = /^([^:：]{2,26}):\s*([\s\S]+)$/;
-function proseBlock(t) {
-  return paras(t).map(p => {
-    const lines = p.split('\n').map(x => x.trim()).filter(Boolean);
-    if (lines.length > 1) return `<h3 class="blk">${esc(lines[0].replace(/[:：]\s*$/, ''))}</h3>` + lines.slice(1).map(x => `<p class="li">${refs(x)}</p>`).join('');
-    const m = lines[0].match(LEAD_RE);
-    return `<p>${m ? `<b class="lead">${esc(m[1])}:</b> ` + refs(m[2]) : refs(lines[0])}</p>`;
-  }).join('');
-}
-function metaView(b, kicker, title, text) { return `<div class="opening"><p class="opening-k">${esc(kicker)}</p><h2>${esc(title)}</h2>${proseBlock(text)}</div>`; }
-function srcLines(jb) {
-  const L = [];
-  if (jb.src_jewish && jb.src_jewish !== 'لا شيء') L.push(`<b>المصادر اليهودية:</b> ${esc(jb.src_jewish)}`);
-  if (jb.src_other && jb.src_other !== 'لا شيء') L.push(`<b>مصادر أخرى:</b> ${esc(jb.src_other)}`);
-  return L.length ? `<div class="srcs">${L.join('<br>')}</div>` : '';
-}
-async function getMeta(b) {
-  if (!b.meta) return null;
-  const url = 'data/' + b.meta;
-  let res = null;
-  try { if (window.caches) res = await caches.match(url); } catch (e) { }
-  if (!res) {
-    res = await fetch(url); if (!res.ok) throw new Error('meta');
-    try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
-  }
-  return res.json();
-}
 const TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['app', 'التطبيق']];
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
 const tabsFor = ch => TABS.filter(([v]) => v !== 'bg' || (ch && ch.jb));
 
+// ---------- verse references ----------
+const ABBR = {
+    'تك': 'gen', 'تكوين': 'gen', 'خر': 'exo', 'خروج': 'exo', 'لا': 'lev', 'لاويين': 'lev', 'عد': 'num', 'عدد': 'num',
+    'تث': 'de', 'تثنية': 'de', 'يش': 'jo', 'يشوع': 'jo', 'قض': 'jdg', 'قضاة': 'jdg', 'را': 'rut', 'راعوث': 'rut',
+    'أي': 'job', 'ايوب': 'job', 'مز': 'psa', 'مزامير': 'psa', 'أم': 'pro', 'امثال': 'pro', 'جا': 'ecc', 'جامعة': 'ecc',
+    'نش': 'sng', 'إش': 'isa', 'اشعياء': 'isa', 'إر': 'jer', 'ارميا': 'jer', 'مرا': 'lam', 'مراثي': 'lam',
+    'حز': 'ezk', 'حزقيال': 'ezk', 'دا': 'dan', 'دانيال': 'dan', 'هو': 'hos', 'هوشع': 'hos', 'يؤ': 'jol', 'يوئيل': 'jol',
+    'عا': 'amo', 'عاموس': 'amo', 'عو': 'oba', 'عوبديا': 'oba', 'يون': 'jon', 'يونان': 'jon', 'مي': 'mic', 'ميخا': 'mic',
+    'نا': 'nah', 'ناحوم': 'nah', 'حب': 'hab', 'حبقوق': 'hab', 'صف': 'zep', 'صفنيا': 'zep', 'حج': 'hag', 'حجاي': 'hag',
+    'زك': 'zec', 'زكريا': 'zec', 'ملا': 'mal', 'ملاخي': 'mal',
+    'مت': 'mat', 'متى': 'mat', 'مر': 'mar', 'مرقس': 'mar', 'لو': 'luk', 'لوقا': 'luk', 'يو': 'joh', 'يوحنا': 'joh',
+    'أع': 'act', 'اعمال': 'act', 'رو': 'rom', 'رومية': 'rom', 'غل': 'gal', 'غلا': 'gal', 'غلاطية': 'gal',
+    'أف': 'eph', 'افسس': 'eph', 'في': 'php', 'فيلبي': 'php', 'عب': 'heb', 'عبرانيين': 'heb', 'يع': 'jas', 'يعقوب': 'jas',
+    'رؤ': 'rev', 'رؤيا': 'rev', 'يه': 'jud', 'يهوذا': 'jud', 'طو': 'tob', 'طوبيا': 'tob', 'يهو': 'jdt', 'يهوديت': 'jdt',
+    'حك': 'wisdom', 'حكمة': 'wisdom', 'سي': 'sir', 'سيراخ': 'sir', 'با': 'bar', 'باروخ': 'bar', 'أس': 'est', 'أستير': 'est',
+    'عزرا': 'ezr', 'نحميا': 'neh'
+};
+const NUMBOOKS = { 'صم': ['sa1', 'sa2'], 'مل': ['ki1', 'ki2'], 'أخ': ['chr1', 'chr2'], 'مك': ['mac1', 'mac2'], 'كو': ['co1', 'co2'], 'تس': ['th1', 'th2'], 'تي': ['ti1', 'ti2'], 'بط': ['pe1', 'pe2'], 'يو': ['joh', 'jn1', 'jn2', 'jn3'] };
+const ORD = { '١': 1, '٢': 2, '٣': 3, '1': 1, '2': 2, '3': 3 };
+const REF_RE = /(?:([٠-٩0-9]{1,3})\s+)?([\u0621-\u064A]{2,9})\s*([٠-٩0-9]{1,3})\s*:\s*([٠-٩0-9]{1,3})(?:\s*[–—-]\s*([٠-٩0-9]{1,3}))?/g;
+function resolveRef(ord, word) {
+    const w = String(word).replace(/[إأآ]/g, 'ا');
+    const k = word.replace(/[إأآ]/g, 'ا');
+    if (ord && NUMBOOKS[k]) { const arr = NUMBOOKS[k]; return arr[(ORD[ord] || 1) - 1] || null; }
+    return ABBR[k] || ABBR[word] || ABBR[w] || null;
+}
+const bookName = id => { const b = BOOKS.find(x => x.id === id); return b ? b.name : id; };
+function refsHTML(s) {
+    return esc(s).replace(REF_RE, (m, ord, word, ch, v1, v2) => {
+        const bid = resolveRef(ord, word);
+        if (!bid) return `<span class="ref">${m}</span>`;
+        return `<button class="ref" data-ref="${bid}:${unar(ch)}:${unar(v1)}${v2 ? '-' + unar(v2) : ''}">${m}</button>`;
+    });
+}
+
+// ---------- bottom sheet: a verse on tap ----------
+let shW = null;
+function sheet() {
+    if (shW) return shW;
+    shW = document.createElement('div');
+    shW.className = 'shw';
+    shW.innerHTML = '<div class="shb"></div><div class="sh" role="dialog" aria-modal="true"><div class="shh"><span class="sht"></span><button class="shx" aria-label="إغلاق">✕</button></div><div class="shc"></div><div class="shf"></div></div>';
+    document.body.appendChild(shW);
+    shW.querySelector('.shb').onclick = closeSheet;
+    shW.querySelector('.shx').onclick = closeSheet;
+    return shW;
+}
+function closeSheet() { if (shW) shW.classList.remove('open'); }
+async function openRef(bid, ch, range) {
+    const el = sheet();
+    const b = BOOKS.find(x => x.id === bid);
+    const v1 = range.split('-')[0], v2 = range.split('-')[1] || v1;
+    el.querySelector('.sht').textContent = (b ? b.name : bid) + ' ' + ar(ch) + ': ' + ar(v1) + (v2 !== v1 ? '–' + ar(v2) : '');
+    el.querySelector('.shc').innerHTML = '<p class="cap">جارٍ التحميل…</p>';
+    el.querySelector('.shf').innerHTML = `<button class="btn on" id="shgo">اذهب إلى النص</button>`;
+    el.classList.add('open');
+    let data = null;
+    try { data = await getBook(b); } catch (e) { }
+    if (!data) { el.querySelector('.shc').innerHTML = '<p class="cap">هذا السفر غير محفوظ على الجهاز. افتح التطبيق مرة باتصال بالإنترنت.</p>'; return; }
+    const c = data.find(x => +x.n === +ch);
+    if (!c) { el.querySelector('.shc').innerHTML = '<p class="cap">لم يُعثر على الإصحاح.</p>'; return; }
+    const vs = c.v.filter(v => +v.n >= +v1 && +v.n <= +v2);
+    el.querySelector('.shc').innerHTML = vs.length ? vs.map(v => `<p class="v"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('') : '<p class="cap">لم يُعثر على الآية.</p>';
+    el.querySelector('.shf').onclick = () => {
+        closeSheet();
+        pending = { tab: 'text', v: v1 };
+        const h = '#/b/' + bid + '/' + ch;
+        if (location.hash === h) viewChapter(BOOKS.find(x => x.id === bid), +ch);
+        else location.hash = h;
+    };
+}
+document.addEventListener('click', e => {
+    const t = e.target.closest('.ref[data-ref]');
+    if (!t) return;
+    e.preventDefault();
+    const [bid, ch, range] = t.dataset.ref.split(':');
+    openRef(bid, ch, range);
+});
+
 // ---------- storage ----------
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 };
 let read = store.get('ekhah-read.v2', {});
 let ptread = store.get('ekhah-ptread.v2', {});
 let zoom = store.get('ekhah-zoom.v1', 100);
+let pos = store.get('ekhah-pos.v2', {});
+let ptMode = store.get('ekhah-ptmode.v1', 'one');
+const posKey = (b, n) => b.id + '.' + n;
+const getPos = k => pos[k] || {};
+function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); store.set('ekhah-pos.v2', pos); }
 const applyZoom = () => { zoom = Math.min(220, Math.max(80, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = ar(zoom) + '٪'; };
 applyZoom();
 
@@ -70,49 +124,80 @@ let BOOKS = [], BUILD = '';
 const cacheMem = {};
 const DATA_CACHE = 'ekhah-data';
 async function getBook(b) {
-  if (cacheMem[b.id]) return cacheMem[b.id];
-  const url = 'data/' + b.file;
-  let res = null;
-  try { if (window.caches) res = await caches.match(url); } catch (e) { }
-  if (!res) {
-    res = await fetch(url);
-    if (!res.ok) throw new Error('load');
-    try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
-  }
-  cacheMem[b.id] = await res.json();
-  return cacheMem[b.id];
+    if (!b) throw new Error('book');
+    if (cacheMem[b.id]) return cacheMem[b.id];
+    const url = 'data/' + b.file;
+    let res = null;
+    try { if (window.caches) res = await caches.match(url); } catch (e) { }
+    if (!res) {
+        res = await fetch(url);
+        if (!res.ok) throw new Error('load');
+        try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
+    }
+    cacheMem[b.id] = await res.json();
+    return cacheMem[b.id];
+}
+async function getMeta(b) {
+    if (!b || !b.meta) return null;
+    const url = 'data/' + b.meta;
+    let res = null;
+    try { if (window.caches) res = await caches.match(url); } catch (e) { }
+    if (!res) {
+        res = await fetch(url); if (!res.ok) throw new Error('meta');
+        try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
+    }
+    return res.json();
 }
 const dl = { done: 0, total: 0, running: false, err: false };
 async function downloadAll() {
-  if (dl.running || !window.caches) return;
-  dl.running = true; dl.err = false;
-  try {
-    const c = await caches.open(DATA_CACHE);
-    const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta].filter(Boolean).map(f => new URL('data/' + f, location.href).href)));
-    for (const k of await c.keys()) if (!keep.has(k.url)) await c.delete(k);
-    dl.total = BOOKS.length; dl.done = 0;
-    for (const b of BOOKS) {
-      for (const f of [b.file, b.meta].filter(Boolean)) {
-        const url = 'data/' + f;
-        if (!(await c.match(url))) { const r = await fetch(url); if (!r.ok) throw new Error('dl'); await c.put(url, r); }
-      }
-      dl.done++; paintDl();
-    }
-  } catch (e) { dl.err = true; }
-  dl.running = false; paintDl();
-  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+    if (dl.running || !window.caches) return;
+    dl.running = true; dl.err = false;
+    try {
+        const c = await caches.open(DATA_CACHE);
+        const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta].filter(Boolean).map(f => new URL('data/' + f, location.href).href)));
+        for (const k of await c.keys()) if (!keep.has(k.url)) await c.delete(k);
+        dl.total = BOOKS.length; dl.done = 0;
+        for (const b of BOOKS) {
+            for (const f of [b.file, b.meta].filter(Boolean)) {
+                const url = 'data/' + f;
+                if (!(await c.match(url))) { const r = await fetch(url); if (!r.ok) throw new Error('dl'); await c.put(url, r); }
+            }
+            dl.done++; paintDl();
+        }
+    } catch (e) { dl.err = true; }
+    dl.running = false; paintDl();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
 }
 function paintDl() {
-  const el = document.getElementById('dl'); if (!el) return;
-  const p = dl.total ? Math.round(dl.done / dl.total * 100) : 0;
-  let msg;
-  if (!window.caches || !('serviceWorker' in navigator)) msg = 'هذا المتصفح لا يدعم العمل دون إنترنت.';
-  else if (dl.running) msg = `جارٍ تنزيل الكتب للعمل دون إنترنت: ${ar(dl.done)} من ${ar(dl.total)}`;
-  else if (dl.err) msg = 'توقف التنزيل (تحقق من الاتصال). <button class="btn" id="dlretry">إعادة المحاولة</button>';
-  else if (dl.total && dl.done === dl.total) msg = '✓ كل الكتب محفوظة على هذا الجهاز وتعمل دون إنترنت.';
-  else msg = '';
-  el.innerHTML = msg + (dl.running ? `<div class="prog"><i style="width:${p}%"></i></div>` : '');
-  const r = document.getElementById('dlretry'); if (r) r.onclick = downloadAll;
+    const el = document.getElementById('dl'); if (!el) return;
+    const p = dl.total ? Math.round(dl.done / dl.total * 100) : 0;
+    let msg;
+    if (!window.caches || !('serviceWorker' in navigator)) msg = 'هذا المتصفح لا يدعم العمل دون إنترنت.';
+    else if (dl.running) msg = `جارٍ تنزيل الكتب للعمل دون إنترنت: ${ar(dl.done)} من ${ar(dl.total)}`;
+    else if (dl.err) msg = 'توقف التنزيل (تحقق من الاتصال). <button class="btn" id="dlretry">إعادة المحاولة</button>';
+    else if (dl.total && dl.done === dl.total) msg = '✓ كل الكتب محفوظة على هذا الجهاز وتعمل دون إنترنت.';
+    else msg = '';
+    el.innerHTML = msg + (dl.running ? `<div class="prog"><i style="width:${p}%"></i></div>` : '');
+    const r = document.getElementById('dlretry'); if (r) r.onclick = downloadAll;
+}
+
+// ---------- prose helpers ----------
+const paras = t => String(t || '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean);
+const LEAD_RE = /^([^:：]{2,26}):\s*([\s\S]+)$/;
+function sections(t) {
+    return paras(t).map(p => {
+        const lines = p.split('\n').map(x => x.trim()).filter(Boolean);
+        if (lines.length > 1) return { h: lines[0].replace(/[:：]\s*$/, ''), b: lines.slice(1) };
+        const m = lines[0].match(LEAD_RE);
+        if (m) return { h: m[1], b: [m[2]], lead: true };
+        return { h: '', b: [lines[0]] };
+    });
+}
+function srcLines(jb) {
+    const L = [];
+    if (jb.src_jewish && jb.src_jewish !== 'لا شيء') L.push(`<b>المصادر اليهودية:</b> ${esc(jb.src_jewish)}`);
+    if (jb.src_other && jb.src_other !== 'لا شيء') L.push(`<b>مصادر أخرى:</b> ${esc(jb.src_other)}`);
+    return L.length ? `<div class="srcs">${L.join('<br>')}</div>` : '';
 }
 
 // ---------- views ----------
@@ -121,127 +206,229 @@ const totalPts = () => BOOKS.reduce((s, b) => s + b.ch.reduce((x, c) => x + c.c,
 const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
 function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div>`; }
 function shell(title, body, back) {
-  $app.innerHTML = `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<h1>${title}</h1>${zbar()}</header><main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
-  $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
-  if (updateReady) showUpd();
+    $app.innerHTML = `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<h1>${title}</h1>${zbar()}</header><main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
+    $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
+    if (updateReady) showUpd();
 }
 function route() {
-  const h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  if (!BOOKS.length) return;
-  if (h[0] === 'b' && h[1]) {
-    const b = BOOKS.find(x => x.id === h[1]);
-    if (b) return h[2] ? viewChapter(b, +h[2]) : viewBook(b);
-  }
-  if (h[0] === 's') return viewSearch(decodeURIComponent(h[1] || ''));
-  viewIndex();
+    const h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (!BOOKS.length) return;
+    if (h[0] === 'b' && h[1]) {
+        const b = BOOKS.find(x => x.id === h[1]);
+        if (b) return h[2] ? viewChapter(b, +h[2]) : viewBook(b);
+    }
+    if (h[0] === 's') return viewSearch(decodeURIComponent(h[1] || ''));
+    viewIndex();
 }
 let idxQ = '';
 function viewIndex() {
-  const k = norm(idxQ.trim());
-  const list = b => !k || norm(b.name).includes(k) || b.ch.some(c => norm(c.t).includes(k) || norm(c.g).includes(k));
-  const sec = (t, label) => { const l = BOOKS.filter(b => b.test === t && list(b)); return l.length ? `<h2>${label} <span class="cap">${ar(l.length)} سفرًا</span></h2><div class="grid">${l.map(b => { const r = (read[b.id] || []).length; return `<a class="card" href="#/b/${b.id}"><span class="nm">${esc(b.name)}</span><span class="dt">${ar(b.ch.length)} إصحاحًا${r ? ' · قرأتَ ' + ar(r) : ''}</span></a>`; }).join('')}</div>` : ''; };
-  shell(APPX, `<div class="hero"><img src="icons/hero.jpg" alt="${APP}" width="640" height="640"><div class="herocap">${APPX}</div></div><p class="cap">${ar(BOOKS.length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح. قرأتَ ${ar(readCount())} إصحاحًا.</p>
+    const k = norm(idxQ.trim());
+    const list = b => !k || norm(b.name).includes(k) || b.ch.some(c => norm(c.t).includes(k) || norm(c.g).includes(k));
+    const sec = (t, label) => { const l = BOOKS.filter(b => b.test === t && list(b)); return l.length ? `<h2>${label} <span class="cap">${ar(l.length)} سفرًا</span></h2><div class="grid">${l.map(b => { const r = (read[b.id] || []).length; return `<a class="card" href="#/b/${b.id}"><span class="nm">${esc(b.name)}</span><span class="dt">${ar(b.ch.length)} إصحاحًا${r ? ' · قرأتَ ' + ar(r) : ''}</span></a>`; }).join('')}</div>` : ''; };
+    shell(APPX, `<div class="hero"><img src="icons/hero.jpg" alt="${APP}" width="640" height="640"><div class="herocap">${APPX}</div></div><p class="cap">${ar(BOOKS.length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح. قرأتَ ${ar(readCount())} إصحاحًا.</p>
   <div class="box" id="dl"></div>
   <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
   ${sec('OT', 'العهد القديم')}${sec('NT', 'العهد الجديد')}
   <p class="cap">نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>`);
-  const q = document.getElementById('q');
-  q.oninput = () => { idxQ = q.value; const p = q.selectionStart; viewIndex(); const n = document.getElementById('q'); n.focus(); try { n.setSelectionRange(p, p); } catch (e) { } };
-  document.getElementById('deep').onclick = () => { if (norm(idxQ.trim()).length < 2) { q.focus(); return; } location.hash = '#/s/' + encodeURIComponent(idxQ.trim()); };
-  paintDl();
+    const q = document.getElementById('q');
+    q.oninput = () => { idxQ = q.value; const p = q.selectionStart; viewIndex(); const n = document.getElementById('q'); n.focus(); try { n.setSelectionRange(p, p); } catch (e) { } };
+    document.getElementById('deep').onclick = () => { if (norm(idxQ.trim()).length < 2) { q.focus(); return; } location.hash = '#/s/' + encodeURIComponent(idxQ.trim()); };
+    paintDl();
 }
+
+// ---------- book page: chapters / introduction / summary ----------
 let bookTab = 'ch';
+function cardSection(i, h, bodyHTML, open, s) {
+    return `<section class="cd${open ? ' open' : ''}" data-i="${i}" data-s="${esc(s || '')}"><button class="cd-h"><span class="cd-t">${h}</span><span class="cd-x" aria-hidden="true">▾</span></button><div class="cd-b">${bodyHTML}</div></section>`;
+}
+function metaBody(b, meta, key, which) {
+    const text = which === 'intro' ? meta.intro : meta.summary;
+    const secs = sections(text);
+    const st = getPos(key);
+    const openIdx = (st.open == null) ? 0 : st.open;
+    const toc = secs.map((s, i) => s.h ? `<button class="chip" data-jump="${i}">${esc(s.h)}</button>` : '').join('');
+    const body = secs.map((s, i) => cardSection(i, esc(s.h || 'مقدمة'), s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), i === openIdx, (s.h || '') + ' ' + s.b.join(' '))).join('');
+    return `<div class="opening"><p class="opening-k">${which === 'intro' ? 'مقدمة السفر' : 'ملخص السفر'}</p><h2>${esc((which === 'intro' ? 'مقدمة ' : 'ملخص ') + b.name)}</h2>
+    <div class="toc">${toc}</div>
+    <input class="find" data-find="meta" placeholder="ابحث في ${which === 'intro' ? 'المقدمة' : 'الملخص'}" aria-label="بحث">
+    <div class="secs">${body}</div></div>`;
+}
 async function viewBook(b, keep) {
-  if (!keep) bookTab = 'ch';
-  const rd = read[b.id] || [];
-  let meta = null;
-  if (b.meta) { try { meta = await getMeta(b); } catch (e) { } }
-  if (!meta && bookTab !== 'ch') bookTab = 'ch';
-  let body = '';
-  if (meta) body += `<div class="tabs booktabs" role="tablist">${BOOK_TABS.map(([v, l]) => `<button class="btn${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${l}</button>`).join('')}</div>`;
-  if (bookTab === 'intro' && meta) body += metaView(b, 'مقدمة السفر', 'مقدمة ' + b.name, meta.intro);
-  else if (bookTab === 'summary' && meta) body += metaView(b, 'ملخص السفر', 'ملخص ' + b.name, meta.summary);
-  else body += `<p class="cap">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</p><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`;
-  shell(esc(b.name), body, '#/');
-  $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
-  window.scrollTo(0, 0);
+    if (!keep) bookTab = 'ch';
+    const rd = read[b.id] || [];
+    let meta = null;
+    if (b.meta) { try { meta = await getMeta(b); } catch (e) { } }
+    if (!meta && bookTab !== 'ch') bookTab = 'ch';
+    let body = '';
+    if (meta) body += `<div class="tabs booktabs" role="tablist">${BOOK_TABS.map(([v, l]) => `<button class="btn${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+    if (bookTab === 'intro' && meta) body += metaBody(b, meta, b.id + '.intro', 'intro');
+    else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
+    else body += `<p class="cap">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</p><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`;
+    shell(esc(b.name), body, '#/');
+    $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
+    bindInteractions(b, bookTab === 'intro' || bookTab === 'summary' ? b.id + '.' + bookTab : null);
+    window.scrollTo(0, 0);
 }
-let curTab = 'text';
-async function viewChapter(b, n, keepTab) {
-  if (!keepTab) curTab = 'text';
-  shell(esc(b.name), '<p class="cap">جارٍ التحميل…</p>', '#/b/' + b.id);
-  let data;
-  try { data = await getBook(b); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
-  const i = data.findIndex(c => c.n === n); if (i < 0) { location.hash = '#/b/' + b.id; return; }
-  const ch = data[i], rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
-  if (curTab === 'bg' && !ch.jb) curTab = 'text';
-  let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>${APPX} | ${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabsFor(ch).map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
-  if (curTab === 'text') body += ch.v.map(v => `<p class="v" id="v${v.n}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('');
-  else if (curTab === 'bg') body += ch.jb ? `<div class="jb"><p class="jb-k">الخلفية اليهودية</p>${ch.jb.ctx ? `<p>${refs(ch.jb.ctx)}</p>` : ''}${ch.jb.trad ? `<h4>التقليد اليهودي</h4><p>${refs(ch.jb.trad)}</p>` : ''}${ch.jb.chr ? `<h4>قراءة آبائية</h4><p>${refs(ch.jb.chr)}</p>` : ''}${srcLines(ch.jb)}</div>` : '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
-  else if (curTab === 'pts') body += `<div class="pts">${ch.pts.map((p, j) => { const r = pr.includes(n + '.' + j); return `<button class="pt${r ? ' read' : ''}" data-pt="${j}"><span class="top"><span class="badge">${r ? '✓' : ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : '')}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${esc(p.t)}</span></button>`; }).join('')}</div>`;
-  else if (curTab === 'tafsir') body += `<div class="sec"><p>${esc(ch.s)}</p>${ch.secs.map(s => `<h3>الآيات ${esc(ar(s.r))}${s.t ? ': ' + esc(s.t) : ''}</h3>${String(s.p).split(/\n\n+/).map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}${ch.url ? `<p><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا على كنوز قبطية</a></p>` : ''}</div>`;
-  else if (curTab === 'fathers') body += `<p class="cap">الأقوال منقولة عن تفسير القمص تادرس يعقوب ملطي، مترجمة عن الإنجليزية، مع المصدر الذي ذكره.</p>` + (ch.fq.length ? ch.fq.map(q => `<blockquote>«${esc(q.q)}»<br><span class="src">${esc(q.who || q.w || '')}${(q.src || q.s) ? '، ' + esc(q.src || q.s) : ''}</span></blockquote>`).join('') : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
-  else body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${esc(ch.p)}</p></div>`;
-  body += `<div class="actions"><button class="btn${rd ? ' on' : ''}" id="rd">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${data[i - 1].n}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${data[i + 1].n}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
-  $app.querySelector('main').innerHTML = body;
-  $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; viewChapter(b, n, true); window.scrollTo(0, 0); });
-  $app.querySelectorAll('[data-pt]').forEach(t => t.onclick = () => {
-    const j = +t.dataset.pt, p = ch.pts[j]; const a = ptread[b.id] || []; const k = n + '.' + j;
-    if (!a.includes(k)) { ptread[b.id] = [...a, k]; store.set('ekhah-ptread.v2', ptread); }
-    curTab = 'text'; viewChapter(b, n, true).then(() => {
-      let first = null;
-      for (let v = +p.a; v <= +p.b; v++) { const el = document.getElementById('v' + v); if (el) { el.classList.remove('hi'); void el.offsetWidth; el.classList.add('hi'); first = first || el; } }
-      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+// ---------- shared interactions: collapse, filter, jump ----------
+function bindInteractions(b, key) {
+    const main = $app.querySelector('main');
+    main.querySelectorAll('.cd').forEach(cd => {
+        const h = cd.querySelector('.cd-h');
+        h.onclick = () => { cd.classList.toggle('open'); if (key) savePos(key, { open: cd.classList.contains('open') ? +cd.dataset.i : -1 }); };
     });
-  });
-  const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
-  const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);
-  if (!keepTab) window.scrollTo(0, 0);
+    main.querySelectorAll('[data-jump]').forEach(ch => ch.onclick = () => {
+        const i = +ch.dataset.jump, cd = main.querySelector(`.cd[data-i="${i}"]`);
+        if (!cd) return;
+        cd.classList.add('open');
+        if (key) savePos(key, { open: i });
+        cd.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    const f = main.querySelector('.find');
+    if (f) f.oninput = () => {
+        const q = norm(f.value.trim());
+        const box = main.querySelector('#ptbox'); if (box) box.classList.toggle('filtering', !!q);
+        main.querySelectorAll('[data-s]').forEach(el => {
+            const hit = !q || norm(el.dataset.s).includes(q);
+            el.classList.toggle('hide', !hit);
+            if (hit && q && el.classList.contains('cd')) el.classList.add('open');
+        });
+    };
 }
+
+// ---------- chapter ----------
+let curTab = 'text';
+let ptIndex = 0;
+let pending = null;
+async function viewChapter(b, n, keepTab) {
+    const key = posKey(b, n), st = getPos(key);
+    if (!keepTab) { curTab = st.tab || 'text'; ptIndex = st.pt || 0; }
+    if (pending) { curTab = pending.tab || curTab; }
+    shell(esc(b.name), '<p class="cap">جارٍ التحميل…</p>', '#/b/' + b.id);
+    let data;
+    try { data = await getBook(b); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
+    const i = data.findIndex(c => c.n === n); if (i < 0) { location.hash = '#/b/' + b.id; return; }
+    const ch = data[i], rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
+    const tabs = tabsFor(ch);
+    if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
+    let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>${APPX} | ${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+
+    if (curTab === 'text') {
+        body += `<input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><div id="vlist">${ch.v.map(v => `<p class="v" id="v${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
+    } else if (curTab === 'bg') {
+        const jb = ch.jb;
+        if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
+        else {
+            const parts = [];
+            if (jb.ctx) parts.push(`<div class="jbi" data-s="${esc(jb.ctx)}"><p>${refsHTML(jb.ctx)}</p></div>`);
+            if (jb.trad) parts.push(`<div class="jbi" data-s="${esc(jb.trad)}"><h4>التقليد اليهودي</h4><p>${refsHTML(jb.trad)}</p></div>`);
+            if (jb.chr) parts.push(`<div class="jbi" data-s="${esc(jb.chr)}"><h4>قراءة آبائية</h4><p>${refsHTML(jb.chr)}</p></div>`);
+            body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية"><div class="jb"><p class="jb-k">الخلفية اليهودية</p>${parts.join('')}<div class="jbi" data-s="${esc((jb.src_jewish || '') + ' ' + (jb.src_other || ''))}">${srcLines(jb)}</div></div>`;
+        }
+    } else if (curTab === 'pts') {
+        const total = ch.pts.length;
+        if (ptIndex >= total) ptIndex = total - 1; if (ptIndex < 0) ptIndex = 0;
+        const pct = total ? Math.round((ptIndex + 1) / total * 100) : 0;
+        body += `<div class="ptbar"><span class="ptn" id="ptn">${ar(ptIndex + 1)} من ${ar(total)}</span><button class="btn small" id="ptmode">${ptMode === 'one' ? 'عرض الكل' : 'واحد واحد'}</button></div><div class="prog"><i id="ptprog" style="width:${pct}%"></i></div>
+        <input class="find" data-find="pt" placeholder="ابحث في نقاط الإصحاح" aria-label="بحث في النقاط">
+        <div class="pts${ptMode === 'one' ? ' one' : ''}" id="ptbox">${ch.pts.map((p, j) => { const r = pr.includes(n + '.' + j); return `<div class="pt${r ? ' read' : ''}${j === ptIndex && ptMode === 'one' ? ' cur' : ''}" data-pt="${j}" role="button" tabindex="0" data-s="${esc(p.t)}"><span class="top"><span class="badge">${r ? '✓' : ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : '')}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${refsHTML(p.t)}</span></div>`; }).join('')}</div>
+        <div class="pgnav" id="pgnav"><button class="btn" id="ptprev">السابق</button><button class="btn" id="ptnext">التالي</button></div>`;
+    } else if (curTab === 'tafsir') {
+        body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${ch.secs.map((s, j) => cardSection(j, `الآيات ${esc(ar(s.r))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا على كنوز قبطية</a></p>` : '');
+    } else if (curTab === 'fathers') {
+        body += `<input class="find" data-find="fq" placeholder="ابحث في أقوال الآباء" aria-label="بحث في الأقوال">` + (ch.fq.length ? `<div class="secs">${ch.fq.map((q, j) => cardSection(j, esc((q.who || q.w || 'قول') + ((q.src || q.s) ? '، ' + (q.src || q.s) : '')), `<blockquote>«${refsHTML(q.q)}»</blockquote>`, j === (st.fq == null ? 0 : st.fq), (q.who || q.w || '') + ' ' + (q.src || q.s || '') + ' ' + q.q)).join('')}</div>` : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
+    } else {
+        body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
+    }
+    body += `<div class="actions"><button class="btn${rd ? ' on' : ''}" id="rd">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${data[i - 1].n}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${data[i + 1].n}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
+    $app.querySelector('main').innerHTML = body;
+
+    $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
+    bindInteractions(b, curTab === 'tafsir' ? key : (curTab === 'fathers' ? key : null));
+    if (curTab === 'tafsir' || curTab === 'fathers') {
+        $app.querySelectorAll('.cd').forEach(cd => {
+            const h = cd.querySelector('.cd-h');
+            h.onclick = () => { cd.classList.toggle('open'); savePos(key, curTab === 'tafsir' ? { open: cd.classList.contains('open') ? +cd.dataset.i : -1 } : { fq: cd.classList.contains('open') ? +cd.dataset.i : -1 }); };
+        });
+    }
+    if (curTab === 'pts') {
+        const total = ch.pts.length;
+        const setPt = j => { ptIndex = Math.max(0, Math.min(total - 1, j)); savePos(key, { pt: ptIndex }); viewChapter(b, n, true); };
+        const nx = document.getElementById('ptnext'), pv = document.getElementById('ptprev'), md = document.getElementById('ptmode');
+        if (nx) nx.onclick = () => setPt(ptIndex + 1);
+        if (pv) pv.onclick = () => setPt(ptIndex - 1);
+        if (md) md.onclick = () => { ptMode = ptMode === 'one' ? 'all' : 'one'; store.set('ekhah-ptmode.v1', ptMode); viewChapter(b, n, true); };
+        if (ptMode === 'one') {
+            const cur = document.querySelector('.pt.cur');
+            if (cur && st.pt != null) cur.scrollIntoView({ block: 'nearest' });
+        }
+        $app.querySelectorAll('[data-pt]').forEach(t => t.onclick = e => {
+            if (e.target.closest('.ref')) return;
+            const j = +t.dataset.pt, p = ch.pts[j]; const a = ptread[b.id] || []; const k = n + '.' + j;
+            if (!a.includes(k)) { ptread[b.id] = [...a, k]; store.set('ekhah-ptread.v2', ptread); }
+            ptIndex = j; savePos(key, { pt: j });
+            curTab = 'text'; savePos(key, { tab: 'text' }); viewChapter(b, n, true).then(() => {
+                let first = null;
+                for (let v = +p.a; v <= +p.b; v++) { const el = document.getElementById('v' + v); if (el) { el.classList.remove('hi'); void el.offsetWidth; el.classList.add('hi'); first = first || el; } }
+                if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    }
+    if (pending && pending.v) {
+        const el = document.getElementById('v' + pending.v);
+        if (el) { el.classList.add('hi'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }
+    pending = null;
+    const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
+    const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);
+    if (!keepTab) window.scrollTo(0, 0);
+}
+
+// ---------- search ----------
 let searchTok = 0;
 async function viewSearch(q) {
-  const tok = ++searchTok, k = norm(q);
-  shell(esc('نتائج البحث'), `<p class="cap">البحث عن «${esc(q)}»</p><div class="prog"><i id="sp"></i></div><p class="cap" id="sst">جارٍ البحث…</p><div id="sres" class="pts"></div>`, '#/');
-  const out = []; let i = 0;
-  for (const b of BOOKS) {
-    if (tok !== searchTok) return;
-    i++; document.getElementById('sst').textContent = 'جارٍ البحث في ' + b.name + '…'; document.getElementById('sp').style.width = Math.round(i / BOOKS.length * 100) + '%';
-    let data; try { data = await getBook(b); } catch (e) { continue; }
-    for (const c of data) {
-      const pt = c.pts.find(p => norm(p.t).includes(k));
-      const v = pt ? null : c.v.find(x => norm(x.t).includes(k));
-      if (pt || v) out.push(`<a class="pt" href="#/b/${b.id}/${c.n}"><span class="top"><span class="badge">${esc(b.name)} ${ar(c.n)}</span><span>${pt ? 'نقطة' : 'آية ' + ar(v.n)}</span></span>${esc(pt ? pt.t : v.t)}</a>`);
-      if (out.length >= 80) break;
+    const tok = ++searchTok, k = norm(q);
+    shell(esc('نتائج البحث'), `<p class="cap">البحث عن «${esc(q)}»</p><div class="prog"><i id="sp"></i></div><p class="cap" id="sst">جارٍ البحث…</p><div id="sres" class="pts"></div>`, '#/');
+    const out = []; let i = 0;
+    for (const b of BOOKS) {
+        if (tok !== searchTok) return;
+        i++; document.getElementById('sst').textContent = 'جارٍ البحث في ' + b.name + '…'; document.getElementById('sp').style.width = Math.round(i / BOOKS.length * 100) + '%';
+        let data; try { data = await getBook(b); } catch (e) { continue; }
+        for (const c of data) {
+            const pt = c.pts.find(p => norm(p.t).includes(k));
+            const v = pt ? null : c.v.find(x => norm(x.t).includes(k));
+            if (pt || v) out.push(`<a class="pt" href="#/b/${b.id}/${c.n}"><span class="top"><span class="badge">${esc(b.name)} ${ar(c.n)}</span><span>${pt ? 'نقطة' : 'آية ' + ar(v.n)}</span></span>${esc(pt ? pt.t : v.t)}</a>`);
+            if (out.length >= 80) break;
+        }
+        document.getElementById('sres').innerHTML = out.join('');
+        if (out.length >= 80) break;
     }
-    document.getElementById('sres').innerHTML = out.join('');
-    if (out.length >= 80) break;
-  }
-  document.getElementById('sst').textContent = out.length ? `${ar(out.length)} نتيجة${out.length >= 80 ? ' (أول ٨٠)' : ''}` : 'لا نتائج.';
+    document.getElementById('sst').textContent = out.length ? `${ar(out.length)} نتيجة${out.length >= 80 ? ' (أول ٨٠)' : ''}` : 'لا نتائج.';
 }
 
 // ---------- update + service worker ----------
 let updateReady = null;
 function showUpd() { const u = document.getElementById('upd'); if (!u) return; u.classList.add('show'); document.getElementById('updbtn').onclick = () => { if (updateReady) updateReady.postMessage('skip'); }; }
 function setupSW() {
-  if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('sw.js').then(reg => {
-    const track = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) { updateReady = w; showUpd(); } });
-    if (reg.waiting && navigator.serviceWorker.controller) { updateReady = reg.waiting; showUpd(); }
-    reg.addEventListener('updatefound', () => track(reg.installing));
-    setInterval(() => reg.update().catch(() => { }), 6 * 3600 * 1000);
-  }).catch(() => { });
-  let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register('sw.js').then(reg => {
+        const track = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) { updateReady = w; showUpd(); } });
+        if (reg.waiting && navigator.serviceWorker.controller) { updateReady = reg.waiting; showUpd(); }
+        reg.addEventListener('updatefound', () => track(reg.installing));
+        setInterval(() => reg.update().catch(() => { }), 6 * 3600 * 1000);
+    }).catch(() => { });
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
 }
 window.addEventListener('hashchange', route);
 (async function init() {
-  setupSW();
-  try {
-    let res = await fetch('books.json', { cache: 'no-cache' }).catch(() => null);
-    if (!res || !res.ok) res = await caches.match('books.json');
-    const j = await res.json(); BOOKS = j.books; BUILD = j.build;
-  } catch (e) { $app.innerHTML = '<p style="padding:20px">تعذر تحميل الفهرس. افتح التطبيق مرة واحدة مع اتصال بالإنترنت.</p>'; return; }
-  route();
-  setTimeout(downloadAll, 1500);
+    setupSW();
+    try {
+        let res = await fetch('books.json', { cache: 'no-cache' }).catch(() => null);
+        if (!res || !res.ok) res = await caches.match('books.json');
+        const j = await res.json(); BOOKS = j.books; BUILD = j.build;
+    } catch (e) { $app.innerHTML = '<p style="padding:20px">تعذر تحميل الفهرس. افتح التطبيق مرة واحدة مع اتصال بالإنترنت.</p>'; return; }
+    route();
+    setTimeout(downloadAll, 1500);
 })();
