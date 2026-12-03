@@ -1,0 +1,6 @@
+[
+  {"id": "taamolat", "name": "تأملات", "url": "/katamares/", "icon": "icons/taamolat.png"},
+  {"id": "chapter", "name": "إصحاح X دقيقة", "url": "/chapter/", "icon": "icons/chapter.png"},
+  {"id": "characters", "name": "شخصيات الكتاب", "url": "/bible-characters/", "icon": "icons/characters.png"},
+  {"id": "psychopathy", "name": "سيكوباتي", "url": "/psychopathy/", "icon": "icons/psychopathy.png"}
+]

@@ -3,24 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>إصحاح X دقيقة</title>
+<title>المدخل</title>
 <meta name="theme-color" content="#0f766e">
-<style>/* first paint before style.css: same values as --bg so there is no white flash */html{background:#f7f4ee}html[data-theme=dark]{background:#111716}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#111716}}</style>
-<script>/* set the theme before the first paint */try{var _t=JSON.parse(localStorage.getItem('ekhah-theme.v1')||'"auto"');var _d=_t==='dark'||(_t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);var _r=document.documentElement;_r.dataset.theme=_d?'dark':'light';_r.dataset.pref=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_d?'#111716':'#0f766e');}catch(e){}</script>
-<meta name="description" content="إصحاح X دقيقة: الكتاب المقدس بنص فان دايك مع نقاط وتفسير وأقوال الآباء، يعمل دون إنترنت.">
+<style>html{background:#f7f4ee}@media(prefers-color-scheme:dark){html{background:#111716}}</style>
+<meta name="description" content="المدخل: كل التطبيقات في مكان واحد — تأملات، إصحاح في دقيقة، شخصيات الكتاب، سيكوباتي. يعمل دون إنترنت.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/hub-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/hub-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="preload" href="fonts/arefruqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/cairo-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="entry.css">
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><p class="loading">…</p></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
-<script src="app.js"></script>
+<script src="entry.js"></script>
 </body>
 </html>

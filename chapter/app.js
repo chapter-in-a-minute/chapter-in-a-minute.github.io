@@ -403,7 +403,7 @@ const totalPts = () => BOOKS.reduce((s, b) => s + b.ch.reduce((x, c) => x + c.c,
 const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
 function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div>`; }
 function shell(title, body, back) {
-    $app.innerHTML = `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<h1>${title}</h1><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>${zbar()}</header><main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
+    $app.innerHTML = `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<a class="btn" href="/" aria-label="كل التطبيقات">المدخل</a><h1>${title}</h1><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>${zbar()}</header><main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
     $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
     const tb = $app.querySelector('[data-theme-toggle]');
     if (tb) tb.onclick = cycleTheme;
