@@ -255,6 +255,12 @@ let ptread = store.get('ekhah-ptread.v2', {});
 let zoom = store.get('ekhah-zoom.v1', 100);
 let pos = store.get('ekhah-pos.v2', {});
 let ptMode = store.get('ekhah-ptmode.v1', 'one');
+let last = store.get('ekhah-last.v1', null);
+function lastTarget() {
+    if (last && BOOKS.some(b => b.id === last.b)) { const b = BOOKS.find(x => x.id === last.b); const n = (b.ch.some(c => c.n === last.n)) ? last.n : b.ch[0].n; return { b, n }; }
+    const b0 = BOOKS[0]; return b0 ? { b: b0, n: b0.ch[0].n } : null;
+}
+function readTotals() { const t = totalCh(); return { r: readCount(), t, pct: t ? Math.round(readCount() / t * 100) : 0 }; }
 const posKey = (b, n) => b.id + '.' + n;
 const getPos = k => pos[k] || {};
 function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); store.set('ekhah-pos.v2', pos); }
@@ -402,7 +408,11 @@ function viewIndex() {
     const k = norm(idxQ.trim());
     const list = b => !k || norm(b.name).includes(k) || b.ch.some(c => norm(c.t).includes(k) || norm(c.g).includes(k));
     const sec = (t, label) => { const l = BOOKS.filter(b => b.test === t && list(b)); return l.length ? `<h2>${label} <span class="cap">${ar(l.length)} سفرًا</span></h2><div class="grid">${l.map(b => { const r = (read[b.id] || []).length; return `<a class="card" href="#/b/${b.id}"><span class="nm">${esc(b.name)}</span><span class="dt">${ar(b.ch.length)} إصحاحًا${r ? ' · قرأتَ ' + ar(r) : ''}</span></a>`; }).join('')}</div>` : ''; };
-    shell(APPX, `<div class="hero"><img src="icons/hero.jpg" alt="${APP}" width="640" height="640"><div class="herocap">${APPX}</div></div><p class="cap">${ar(BOOKS.length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح. قرأتَ ${ar(readCount())} إصحاحًا.</p>
+    const lt = lastTarget(), rt = readTotals();
+  shell(APPX, `<a class="hero hcard" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}" aria-label="متابعة القراءة"><img src="icons/hero.jpg" alt="${APP}" width="640" height="640"><span class="herocap"><span class="hck">${lt && last ? 'متابعة القراءة' : 'ابدأ القراءة'}</span><span class="hct">${lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : APPX}</span></span><span class="hcx" aria-hidden="true">←</span></a>
+  <button class="pcard" id="pcard" aria-expanded="false" aria-controls="plist"><span class="pct"><span class="pck">تقدّمك في القراءة</span><span class="pcn">قرأتَ ${ar(rt.r)} من ${ar(rt.t)} إصحاحًا</span></span><span class="pcbar" aria-hidden="true"><i style="width:${rt.pct}%"></i></span><span class="pcgo">اعرض تقدمك ›</span></button>
+  <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
+  <p class="cap">${ar(BOOKS.length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
   <div class="box" id="dl"></div>
   <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
@@ -411,6 +421,8 @@ function viewIndex() {
     const q = document.getElementById('q');
     q.oninput = () => { idxQ = q.value; const p = q.selectionStart; viewIndex(); const n = document.getElementById('q'); n.focus(); try { n.setSelectionRange(p, p); } catch (e) { } };
     document.getElementById('deep').onclick = () => { if (norm(idxQ.trim()).length < 2) { q.focus(); return; } location.hash = '#/s/' + encodeURIComponent(idxQ.trim()); };
+    const pc = document.getElementById('pcard'), pl = document.getElementById('plist');
+    pc.onclick = () => { const open = pc.getAttribute('aria-expanded') === 'true'; pc.setAttribute('aria-expanded', open ? 'false' : 'true'); pl.hidden = open; };
     paintDl();
 }
 
@@ -443,7 +455,7 @@ function metaBody(b, meta, key, which) {
     const openIdx = (st.open == null) ? 0 : st.open;
     const toc = secs.map((s, i) => s.own ? `<button class="chip" data-jump="${i}">${esc(s.h)}</button>` : '').join('');
     const body = secs.map((s, i) => cardSection(i, esc(s.h), s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), i === openIdx, s.h + ' ' + s.b.join(' '))).join('');
-    return `<div class="opening"><p class="opening-k">${which === 'intro' ? 'مقدمة السفر' : 'ملخص السفر'}</p><h2>${esc((which === 'intro' ? 'مقدمة ' : 'ملخص ') + b.name)}</h2>
+    return `<div class="opening"><button class="pcard opc" id="opc"><span class="pct"><span class="pck">${which === 'intro' ? 'مقدمة السفر' : 'ملخص السفر'}</span><span class="pcn">${esc((which === 'intro' ? 'مقدمة ' : 'ملخص ') + b.name)}</span></span><span class="pcgo">انتقل إلى أول قسم ›</span></button>
     <div class="toc">${toc}</div>
     <input class="find" data-find="meta" placeholder="ابحث في ${which === 'intro' ? 'المقدمة' : 'الملخص'}" aria-label="بحث">
     <div class="secs">${body}</div>${notesHTML()}</div>`;
@@ -459,9 +471,11 @@ async function viewBook(b, keep) {
     if (meta) body += `<div class="tabs booktabs" role="tablist">${BOOK_TABS.map(([v, l]) => `<button class="btn${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${l}</button>`).join('')}</div>`;
     if (bookTab === 'intro' && meta) body += metaBody(b, meta, b.id + '.intro', 'intro');
     else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
-    else body += `<p class="cap">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</p><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`;
+    else body += `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${rd.includes(c.n) ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</a>`).join('')}</div><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`;
     shell(esc(b.name), body, '#/');
     $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
+    const cp = document.getElementById('chpick'), cl = document.getElementById('chplist');
+    if (cp) cp.onclick = () => { const open = cp.getAttribute('aria-expanded') === 'true'; cp.setAttribute('aria-expanded', open ? 'false' : 'true'); cl.hidden = open; };
     bindInteractions(b, bookTab === 'intro' || bookTab === 'summary' ? b.id + '.' + bookTab : null);
     window.scrollTo(0, 0);
 }
@@ -480,6 +494,10 @@ function bindInteractions(b, key) {
         if (key) savePos(key, { open: i });
         cd.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+    const cp = document.getElementById('chpick'), cl = document.getElementById('chplist');
+    if (cp && cl) cp.onclick = () => { const open = cp.getAttribute('aria-expanded') === 'true'; cp.setAttribute('aria-expanded', open ? 'false' : 'true'); cl.hidden = open; };
+    const opc = document.getElementById('opc');
+    if (opc) opc.onclick = () => { const cd = main.querySelector('.cd'); if (!cd) return; cd.classList.add('open'); cd.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     const f = main.querySelector('.find');
     if (f) f.oninput = () => {
         const q = norm(f.value.trim());
@@ -509,6 +527,7 @@ let ptIndex = 0;
 let pending = null;
 async function viewChapter(b, n, keepTab) {
     NOTES = [];
+    if (last && (last.b !== b.id || last.n !== n)) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); } else if (!last) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); }
     const key = posKey(b, n), st = getPos(key);
     if (!keepTab) { curTab = st.tab || 'text'; ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
@@ -520,7 +539,7 @@ async function viewChapter(b, n, keepTab) {
     const tabs = tabsFor(ch);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
-    let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(n)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${c.n === n ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${c.n === n ? ' ✓' : ''}</a>`).join('')}</div><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
 
     if (curTab === 'text') {
         body += `<input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><div id="vlist">${ch.v.map(v => `<p class="v" id="v${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
