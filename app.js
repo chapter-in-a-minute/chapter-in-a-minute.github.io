@@ -483,11 +483,14 @@ async function viewChapter(b, n, keepTab) {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
         else {
-            const parts = [];
-            if (jb.ctx) parts.push(`<div class="jbi" data-s="${esc(jb.ctx)}"><p>${refsHTML(jb.ctx)}</p></div>`);
-            if (jb.trad) parts.push(`<div class="jbi" data-s="${esc(jb.trad)}"><h4>التقليد اليهودي</h4><p>${refsHTML(jb.trad)}</p></div>`);
-            if (jb.chr) parts.push(`<div class="jbi" data-s="${esc(jb.chr)}"><h4>قراءة آبائية</h4><p>${refsHTML(jb.chr)}</p></div>`);
-            body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية"><div class="jb"><p class="jb-k">الخلفية اليهودية</p>${parts.join('')}<div class="jbi" data-s="${esc((jb.src_jewish || '') + ' ' + (jb.src_other || ''))}">${srcLines(jb)}</div></div>`;
+            const openIdx = (st.bg == null ? 0 : st.bg);
+            const cards = [];
+            if (jb.ctx) cards.push(['الخلفية', `<p>${refsHTML(jb.ctx)}</p>`, jb.ctx]);
+            if (jb.trad) cards.push(['التقليد اليهودي', `<p>${refsHTML(jb.trad)}</p>`, jb.trad]);
+            if (jb.chr) cards.push(['قراءة آبائية', `<p>${refsHTML(jb.chr)}</p>`, jb.chr]);
+            const srch = (jb.src_jewish || '') + ' ' + (jb.src_other || '');
+            if (srcLines(jb)) cards.push(['المصادر', srcLines(jb), srch]);
+            body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية"><div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === openIdx, c[2])).join('')}</div></div>`;
         }
     } else if (curTab === 'pts') {
         const total = ch.pts.length;
@@ -525,11 +528,12 @@ async function viewChapter(b, n, keepTab) {
     $app.querySelector('main').innerHTML = body;
 
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
-    bindInteractions(b, curTab === 'tafsir' ? key : (curTab === 'fathers' ? key : null));
-    if (curTab === 'tafsir' || curTab === 'fathers') {
+    const cardTab = curTab === 'tafsir' || curTab === 'fathers' || curTab === 'bg';
+    bindInteractions(b, cardTab ? key : null);
+    if (cardTab) {
         $app.querySelectorAll('.cd').forEach(cd => {
             const h = cd.querySelector('.cd-h');
-            h.onclick = () => { cd.classList.toggle('open'); savePos(key, curTab === 'tafsir' ? { open: cd.classList.contains('open') ? +cd.dataset.i : -1 } : { fq: cd.classList.contains('open') ? +cd.dataset.i : -1 }); };
+            h.onclick = () => { cd.classList.toggle('open'); const slot = curTab === 'tafsir' ? 'open' : (curTab === 'fathers' ? 'fq' : 'bg'); savePos(key, { [slot]: cd.classList.contains('open') ? +cd.dataset.i : -1 }); };
         });
     }
     if (curTab === 'pts') {
