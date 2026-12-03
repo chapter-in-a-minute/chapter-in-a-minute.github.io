@@ -17,6 +17,10 @@
 <div class="grid">${apps.map(a => `<a class="card" href="${esc(a.url)}"><img src="${esc(a.icon)}" alt="" width="84" height="84"><span class="nm">${esc(a.name)}</span></a>`).join('')}</div>
 </div>`;
   if ('serviceWorker' in navigator) {
-    try { await navigator.serviceWorker.register('sw.js'); } catch (e) {}
+    try {
+      await navigator.serviceWorker.register('sw.js');
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
+    } catch (e) {}
   }
 })();
