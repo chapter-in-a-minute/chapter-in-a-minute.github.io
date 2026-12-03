@@ -99,6 +99,15 @@ h2 .x{font-size:.86em;vertical-align:.04em}
 .hide{display:none !important}
 .ref{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;color:var(--ref);font-weight:600;font-size:.94em;white-space:nowrap;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(154,107,15,.35)}
 .ref:hover{text-decoration-color:currentColor}
+
+.rn{font-size:.68em;line-height:0;vertical-align:super}
+.rn .ref{font-size:1em;padding:2px 3px;font-weight:700;line-height:1;display:inline-block}
+.notes{margin:24px 0 4px;border-top:1px solid var(--line);padding-top:10px}
+.notes-h{font-family:var(--font-pt);font-weight:700;font-size:calc(14.5px*var(--z));color:var(--teal);margin:0 0 8px;line-height:1.6}
+.notes-l{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.notes-l li{display:flex;gap:8px;align-items:baseline;font-size:calc(13.5px*var(--z));line-height:1.75;color:var(--ink2)}
+.notes-l .nn{flex:none;min-width:20px;text-align:end;font-weight:700}
+.notes-l .ref{font-size:1em}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .chip{background:var(--tealbg);color:var(--teal);border:1px solid transparent;border-radius:999px;padding:6px 12px;font-family:var(--font-pt);font-weight:600;font-size:calc(13px*var(--z));cursor:pointer;min-height:36px}
 .chip:hover{border-color:var(--teal)}

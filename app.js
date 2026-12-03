@@ -80,12 +80,58 @@ function resolveRef(ord, word) {
     return ABBR[k] || ABBR[word] || ABBR[w] || null;
 }
 const bookName = id => { const b = BOOKS.find(x => x.id === id); return b ? b.name : id; };
+// ---------- references: superscripts in the sentence, a numbered list at the end ----------
+// NOTES is the collector for the page being built. When it is null (index, search)
+// references stay inline as before.
+let NOTES = null;
+const REF_PAREN = /\(\s*([^()]{1,80}?)\s*\)/g;
+function refBtn(bid, ch, v1, v2, label) {
+    return `<button class="ref" data-ref="${bid}:${ch}:${v1}${v2 ? '-' + v2 : ''}">${label}</button>`;
+}
+function addNote(bid, ch, v1, v2, label) {
+    const key = bid + ':' + ch + ':' + v1 + ':' + (v2 || v1);
+    let i = NOTES.findIndex(n => n.key === key);
+    if (i < 0) { NOTES.push({ key: key, bid: bid, ch: ch, v1: v1, v2: v2, label: label }); i = NOTES.length - 1; }
+    return i + 1;
+}
+function sup(bid, ch, v1, v2, label) {
+    return `<sup class="rn">${refBtn(bid, ch, v1, v2, ar(addNote(bid, ch, v1, v2, label)))}</sup>`;
+}
 function refsHTML(s) {
-    return esc(s).replace(REF_RE, (m, ord, word, ch, v1, v2) => {
+    let t = esc(s);
+    if (NOTES) {
+        // a parenthetical that is really a citation goes to the notes as a whole
+        t = t.replace(REF_PAREN, (m, inner) => {
+            const scan = new RegExp(REF_RE.source, 'g');
+            if (!scan.test(inner)) return m;
+            const rest = inner.replace(new RegExp(REF_RE.source, 'g'), ' ').replace(/[،؛,\s]+/g, ' ').trim();
+            if (rest.length > 22 || /[.؟!؛]/.test(rest)) return m;
+            const re = new RegExp(REF_RE.source, 'g');
+            const out = [];
+            let mm, first = true;
+            while ((mm = re.exec(inner))) {
+                const bid = resolveRef(mm[1], mm[2]);
+                if (!bid) continue;
+                const lead = first ? inner.slice(0, mm.index).trim() : '';
+                const label = (lead ? lead + ' ' : '') + mm[0].trim();
+                out.push(sup(bid, unar(mm[3]), unar(mm[4]), mm[5] ? unar(mm[5]) : '', label));
+                first = false;
+            }
+            return out.length ? out.join('') : m;
+        });
+    }
+    return t.replace(REF_RE, (m, ord, word, ch, v1, v2) => {
         const bid = resolveRef(ord, word);
         if (!bid) return `<span class="ref">${m}</span>`;
-        return `<button class="ref" data-ref="${bid}:${unar(ch)}:${unar(v1)}${v2 ? '-' + unar(v2) : ''}">${m}</button>`;
+        const c = unar(ch), a = unar(v1), b = v2 ? unar(v2) : '';
+        if (NOTES) return sup(bid, c, a, b, m.trim());
+        return refBtn(bid, c, a, b, m);
     });
+}
+function notesHTML() {
+    if (!NOTES || !NOTES.length) return '';
+    const items = NOTES.map((n, i) => `<li><span class="nn">${ar(i + 1)}</span>${refBtn(n.bid, n.ch, n.v1, n.v2, n.label)}</li>`).join('');
+    return `<div class="notes"><h3 class="notes-h">المراجع</h3><ol class="notes-l">${items}</ol></div>`;
 }
 
 // ---------- bottom sheet: a verse on tap ----------
@@ -252,6 +298,7 @@ function route() {
 }
 let idxQ = '';
 function viewIndex() {
+    NOTES = null;
     const k = norm(idxQ.trim());
     const list = b => !k || norm(b.name).includes(k) || b.ch.some(c => norm(c.t).includes(k) || norm(c.g).includes(k));
     const sec = (t, label) => { const l = BOOKS.filter(b => b.test === t && list(b)); return l.length ? `<h2>${label} <span class="cap">${ar(l.length)} سفرًا</span></h2><div class="grid">${l.map(b => { const r = (read[b.id] || []).length; return `<a class="card" href="#/b/${b.id}"><span class="nm">${esc(b.name)}</span><span class="dt">${ar(b.ch.length)} إصحاحًا${r ? ' · قرأتَ ' + ar(r) : ''}</span></a>`; }).join('')}</div>` : ''; };
@@ -273,6 +320,7 @@ function cardSection(i, h, bodyHTML, open, s) {
     return `<section class="cd${open ? ' open' : ''}" data-i="${i}" data-s="${esc(s || '')}"><button class="cd-h"><span class="cd-t">${h}</span><span class="cd-x" aria-hidden="true">▾</span></button><div class="cd-b">${bodyHTML}</div></section>`;
 }
 function metaBody(b, meta, key, which) {
+    NOTES = [];
     const text = which === 'intro' ? meta.intro : meta.summary;
     const secs = sections(text);
     const st = getPos(key);
@@ -282,9 +330,10 @@ function metaBody(b, meta, key, which) {
     return `<div class="opening"><p class="opening-k">${which === 'intro' ? 'مقدمة السفر' : 'ملخص السفر'}</p><h2>${esc((which === 'intro' ? 'مقدمة ' : 'ملخص ') + b.name)}</h2>
     <div class="toc">${toc}</div>
     <input class="find" data-find="meta" placeholder="ابحث في ${which === 'intro' ? 'المقدمة' : 'الملخص'}" aria-label="بحث">
-    <div class="secs">${body}</div></div>`;
+    <div class="secs">${body}</div>${notesHTML()}</div>`;
 }
 async function viewBook(b, keep) {
+    NOTES = null;
     if (!keep) bookTab = 'ch';
     const rd = read[b.id] || [];
     let meta = null;
@@ -343,6 +392,7 @@ let curTab = 'text';
 let ptIndex = 0;
 let pending = null;
 async function viewChapter(b, n, keepTab) {
+    NOTES = [];
     const key = posKey(b, n), st = getPos(key);
     if (!keepTab) { curTab = st.tab || 'text'; ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
@@ -399,6 +449,7 @@ async function viewChapter(b, n, keepTab) {
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }
+    body += notesHTML();
     body += `<div class="actions"><button class="btn${rd ? ' on' : ''}" id="rd">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${data[i - 1].n}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${data[i + 1].n}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
     $app.querySelector('main').innerHTML = body;
 
@@ -446,6 +497,7 @@ async function viewChapter(b, n, keepTab) {
 // ---------- search ----------
 let searchTok = 0;
 async function viewSearch(q) {
+    NOTES = null;
     const tok = ++searchTok, k = norm(q);
     shell(esc('نتائج البحث'), `<p class="cap">البحث عن «${esc(q)}»</p><div class="prog"><i id="sp"></i></div><p class="cap" id="sst">جارٍ البحث…</p><div id="sres" class="pts"></div>`, '#/');
     const out = []; let i = 0;
