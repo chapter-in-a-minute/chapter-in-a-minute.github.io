@@ -19,7 +19,40 @@ const ICONS = [
     [/برص|طهارة|طاهر|نجس|مرض/, '🧼'], [/احص|عد |محاسب|جيش|حرب|قتال|سيف/, '⚔️'], [/غنم|بقر|ثور|كبش|حيوان|بهائم|ضان/, '🐑'],
 ];
 const iconFor = t => { const n = norm(t); for (const [re, ic] of ICONS) if (re.test(n)) return ic; return '📖'; };
-const TABS = [['text', 'النص'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['app', 'التطبيق']];
+// ---------- book introduction, chapter background, book summary ----------
+const REF_RE = /(?:(?:[٠-٩0-9]{1,3})\s+)?([\u0621-\u064A]{2,9})\s*([٠-٩0-9]{1,3})\s*:\s*([٠-٩0-9]{1,3})(?:\s*[–—-]\s*[٠-٩0-9]{1,3})?/g;
+const refs = s => esc(s).replace(REF_RE, m => `<span class="ref">${m}</span>`);
+const paras = t => String(t || '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean);
+const LEAD_RE = /^([^:：]{2,26}):\s*([\s\S]+)$/;
+function proseBlock(t) {
+  return paras(t).map(p => {
+    const lines = p.split('\n').map(x => x.trim()).filter(Boolean);
+    if (lines.length > 1) return `<h3 class="blk">${esc(lines[0].replace(/[:：]\s*$/, ''))}</h3>` + lines.slice(1).map(x => `<p class="li">${refs(x)}</p>`).join('');
+    const m = lines[0].match(LEAD_RE);
+    return `<p>${m ? `<b class="lead">${esc(m[1])}:</b> ` + refs(m[2]) : refs(lines[0])}</p>`;
+  }).join('');
+}
+function metaView(b, kicker, title, text) { return `<div class="opening"><p class="opening-k">${esc(kicker)}</p><h2>${esc(title)}</h2>${proseBlock(text)}</div>`; }
+function srcLines(jb) {
+  const L = [];
+  if (jb.src_jewish && jb.src_jewish !== 'لا شيء') L.push(`<b>المصادر اليهودية:</b> ${esc(jb.src_jewish)}`);
+  if (jb.src_other && jb.src_other !== 'لا شيء') L.push(`<b>مصادر أخرى:</b> ${esc(jb.src_other)}`);
+  return L.length ? `<div class="srcs">${L.join('<br>')}</div>` : '';
+}
+async function getMeta(b) {
+  if (!b.meta) return null;
+  const url = 'data/' + b.meta;
+  let res = null;
+  try { if (window.caches) res = await caches.match(url); } catch (e) { }
+  if (!res) {
+    res = await fetch(url); if (!res.ok) throw new Error('meta');
+    try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
+  }
+  return res.json();
+}
+const TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['app', 'التطبيق']];
+const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
+const tabsFor = ch => TABS.filter(([v]) => v !== 'bg' || (ch && ch.jb));
 
 // ---------- storage ----------
 const store = {
@@ -55,12 +88,14 @@ async function downloadAll() {
   dl.running = true; dl.err = false;
   try {
     const c = await caches.open(DATA_CACHE);
-    const keep = new Set(BOOKS.map(b => new URL('data/' + b.file, location.href).href));
+    const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta].filter(Boolean).map(f => new URL('data/' + f, location.href).href)));
     for (const k of await c.keys()) if (!keep.has(k.url)) await c.delete(k);
     dl.total = BOOKS.length; dl.done = 0;
     for (const b of BOOKS) {
-      const url = 'data/' + b.file;
-      if (!(await c.match(url))) { const r = await fetch(url); if (!r.ok) throw new Error('dl'); await c.put(url, r); }
+      for (const f of [b.file, b.meta].filter(Boolean)) {
+        const url = 'data/' + f;
+        if (!(await c.match(url))) { const r = await fetch(url); if (!r.ok) throw new Error('dl'); await c.put(url, r); }
+      }
       dl.done++; paintDl();
     }
   } catch (e) { dl.err = true; }
@@ -116,9 +151,20 @@ function viewIndex() {
   document.getElementById('deep').onclick = () => { if (norm(idxQ.trim()).length < 2) { q.focus(); return; } location.hash = '#/s/' + encodeURIComponent(idxQ.trim()); };
   paintDl();
 }
-function viewBook(b) {
+let bookTab = 'ch';
+async function viewBook(b, keep) {
+  if (!keep) bookTab = 'ch';
   const rd = read[b.id] || [];
-  shell(esc(b.name), `<p class="cap">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</p><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`, '#/');
+  let meta = null;
+  if (b.meta) { try { meta = await getMeta(b); } catch (e) { } }
+  if (!meta && bookTab !== 'ch') bookTab = 'ch';
+  let body = '';
+  if (meta) body += `<div class="tabs booktabs" role="tablist">${BOOK_TABS.map(([v, l]) => `<button class="btn${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+  if (bookTab === 'intro' && meta) body += metaView(b, 'مقدمة السفر', 'مقدمة ' + b.name, meta.intro);
+  else if (bookTab === 'summary' && meta) body += metaView(b, 'ملخص السفر', 'ملخص ' + b.name, meta.summary);
+  else body += `<p class="cap">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</p><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`;
+  shell(esc(b.name), body, '#/');
+  $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
   window.scrollTo(0, 0);
 }
 let curTab = 'text';
@@ -129,8 +175,10 @@ async function viewChapter(b, n, keepTab) {
   try { data = await getBook(b); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
   const i = data.findIndex(c => c.n === n); if (i < 0) { location.hash = '#/b/' + b.id; return; }
   const ch = data[i], rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
-  let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>${APPX} | ${esc(ch.t)}</h2><div class="tabs" role="tablist">${TABS.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+  if (curTab === 'bg' && !ch.jb) curTab = 'text';
+  let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>${APPX} | ${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabsFor(ch).map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
   if (curTab === 'text') body += ch.v.map(v => `<p class="v" id="v${v.n}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('');
+  else if (curTab === 'bg') body += ch.jb ? `<div class="jb"><p class="jb-k">الخلفية اليهودية</p>${ch.jb.ctx ? `<p>${refs(ch.jb.ctx)}</p>` : ''}${ch.jb.trad ? `<h4>التقليد اليهودي</h4><p>${refs(ch.jb.trad)}</p>` : ''}${ch.jb.chr ? `<h4>قراءة آبائية</h4><p>${refs(ch.jb.chr)}</p>` : ''}${srcLines(ch.jb)}</div>` : '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
   else if (curTab === 'pts') body += `<div class="pts">${ch.pts.map((p, j) => { const r = pr.includes(n + '.' + j); return `<button class="pt${r ? ' read' : ''}" data-pt="${j}"><span class="top"><span class="badge">${r ? '✓' : ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : '')}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${esc(p.t)}</span></button>`; }).join('')}</div>`;
   else if (curTab === 'tafsir') body += `<div class="sec"><p>${esc(ch.s)}</p>${ch.secs.map(s => `<h3>الآيات ${esc(ar(s.r))}${s.t ? ': ' + esc(s.t) : ''}</h3>${String(s.p).split(/\n\n+/).map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}${ch.url ? `<p><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا على كنوز قبطية</a></p>` : ''}</div>`;
   else if (curTab === 'fathers') body += `<p class="cap">الأقوال منقولة عن تفسير القمص تادرس يعقوب ملطي، مترجمة عن الإنجليزية، مع المصدر الذي ذكره.</p>` + (ch.fq.length ? ch.fq.map(q => `<blockquote>«${esc(q.q)}»<br><span class="src">${esc(q.who || q.w || '')}${(q.src || q.s) ? '، ' + esc(q.src || q.s) : ''}</span></blockquote>`).join('') : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
