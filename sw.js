@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '74f8af2daed5';
+const BUILD = 'e1d8ba6df555';
 const SHELL = 'ekhah-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'books.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-48.png', 'icons/hero.jpg', 'fonts/cairo-arabic-700.woff2', 'fonts/cairo-latin-700.woff2', 'fonts/arefruqaa-arabic-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/noto-greek-700.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })))))); });
