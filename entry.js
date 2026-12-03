@@ -14,7 +14,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   $app.innerHTML = `<div class="wrap">
 <header class="top"><img src="icons/hub-192.png" alt="" width="44" height="44"><div><h1>المدخل</h1><p>كل التطبيقات في مكان واحد</p></div></header>
-<div class="grid">${apps.map(a => `<a class="card" href="${esc(a.url)}"><img src="${esc(a.icon)}" alt="" width="84" height="84"><span class="nm">${esc(a.name)}</span></a>`).join('')}</div>
+<div class="grid">${apps.map(a => `<a class="card" href="${esc(a.url)}"><img src="${esc(a.icon)}" alt="" width="136" height="136"><span class="nm">${esc(a.name)}</span></a>`).join('')}</div>
 </div>`;
   if ('serviceWorker' in navigator) {
     try {
