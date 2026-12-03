@@ -342,6 +342,7 @@ async function downloadAll() {
     dl.running = false; paintDl();
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
 }
+let dlOpen = false, dlRows = null;
 function paintDl() {
     const el = document.getElementById('dl'); if (!el) return;
     const p = dl.total ? Math.round(dl.done / dl.total * 100) : 0;
@@ -350,13 +351,16 @@ function paintDl() {
     if (dl.err) { el.innerHTML = '<p class="cap">توقف التنزيل (تحقق من الاتصال). <button class="btn" id="dlretry">إعادة المحاولة</button></p>'; const r = document.getElementById('dlretry'); if (r) r.onclick = downloadAll; return; }
     if (!dl.running && !(dl.total && dl.done === dl.total)) { el.innerHTML = ''; return; }
     const msg = dl.running ? `جارٍ تنزيل الكتب للعمل دون إنترنت: ${ar(dl.done)} من ${ar(dl.total)}` : '✓ كل الكتب محفوظة على هذا الجهاز وتعمل دون إنترنت.';
-    el.innerHTML = `<button class="pcard dlc" id="dlc" aria-expanded="false" aria-controls="dllist"><span class="pct"><span class="pck">الكتب على هذا الجهاز</span><span class="pcn">${msg}</span></span>${dl.running ? `<span class="pcbar" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}<span class="pcgo">اعرض الكتب ›</span></button><div class="pcl" id="dllist" hidden></div>`;
+    el.innerHTML = `<button class="pcard dlc" id="dlc" aria-expanded="${dlOpen}" aria-controls="dllist"><span class="pct"><span class="pck">الكتب على هذا الجهاز</span><span class="pcn">${msg}</span></span>${dl.running ? `<span class="pcbar" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}<span class="pcgo">${dlOpen ? 'اطوِ القائمة ‹' : 'اعرض الكتب ›'}</span></button><div class="pcl" id="dllist"${dlOpen ? '' : ' hidden'}>${dlOpen && dlRows ? dlRows : ''}</div>`;
     const c = document.getElementById('dlc'), l = document.getElementById('dllist');
     c.onclick = async () => {
-        const open = c.getAttribute('aria-expanded') === 'true';
-        c.setAttribute('aria-expanded', open ? 'false' : 'true'); l.hidden = open;
-        if (open || l.dataset.done) return;
-        l.innerHTML = '<p class="cap">جارٍ الفحص…</p>';
+        dlOpen = !dlOpen;
+        c.setAttribute('aria-expanded', dlOpen ? 'true' : 'false');
+        l.hidden = !dlOpen;
+        c.querySelector('.pcgo').textContent = dlOpen ? 'اطوِ القائمة ‹' : 'اعرض الكتب ›';
+        if (!dlOpen) return;
+        l.innerHTML = dlRows || '<p class="cap">جارٍ الفحص…</p>';
+        if (dlRows) return;
         let cache = null; try { cache = await caches.open(DATA_CACHE); } catch (e) { }
         const rows = [];
         for (const b of BOOKS) {
@@ -364,7 +368,7 @@ function paintDl() {
             if (cache) { try { has = !!(await cache.match('data/' + b.file)); } catch (e) { } }
             rows.push(`<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${has ? '✓ محفوظ' : 'لم يُحفظ'}</span></a>`);
         }
-        l.innerHTML = rows.join(''); l.dataset.done = '1';
+        dlRows = rows.join(''); l.innerHTML = dlRows;
     };
 }
 
