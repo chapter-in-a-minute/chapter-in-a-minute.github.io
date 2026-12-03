@@ -1,6 +1,8 @@
 'use strict';
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const APP = 'إصحاح X دقيقة';
+const APPX = 'إصحاح <span class="x">X</span> دقيقة';
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي');
 const ICONS = [
@@ -84,7 +86,7 @@ const totalPts = () => BOOKS.reduce((s, b) => s + b.ch.reduce((x, c) => x + c.c,
 const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
 function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div>`; }
 function shell(title, body, back) {
-  $app.innerHTML = `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<h1>${esc(title)}</h1>${zbar()}</header><main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
+  $app.innerHTML = `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<h1>${title}</h1>${zbar()}</header><main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
   $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
   if (updateReady) showUpd();
 }
@@ -103,7 +105,7 @@ function viewIndex() {
   const k = norm(idxQ.trim());
   const list = b => !k || norm(b.name).includes(k) || b.ch.some(c => norm(c.t).includes(k) || norm(c.g).includes(k));
   const sec = (t, label) => { const l = BOOKS.filter(b => b.test === t && list(b)); return l.length ? `<h2>${label} <span class="cap">${ar(l.length)} سفرًا</span></h2><div class="grid">${l.map(b => { const r = (read[b.id] || []).length; return `<a class="card" href="#/b/${b.id}"><span class="nm">${esc(b.name)}</span><span class="dt">${ar(b.ch.length)} إصحاحًا${r ? ' · قرأتَ ' + ar(r) : ''}</span></a>`; }).join('')}</div>` : ''; };
-  shell('إصحاح في دقيقة', `<div class="hero"><img src="icons/hero.jpg" alt="إصحاح × دقيقة" width="640" height="640"><div class="herocap">إصحاح <span class="x">×</span> دقيقة</div></div><p class="cap">${ar(BOOKS.length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح. قرأتَ ${ar(readCount())} إصحاحًا.</p>
+  shell(APPX, `<div class="hero"><img src="icons/hero.jpg" alt="${APP}" width="640" height="640"><div class="herocap">${APPX}</div></div><p class="cap">${ar(BOOKS.length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح. قرأتَ ${ar(readCount())} إصحاحًا.</p>
   <div class="box" id="dl"></div>
   <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
@@ -116,18 +118,18 @@ function viewIndex() {
 }
 function viewBook(b) {
   const rd = read[b.id] || [];
-  shell(b.name, `<p class="cap">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</p><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`, '#/');
+  shell(esc(b.name), `<p class="cap">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</p><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`, '#/');
   window.scrollTo(0, 0);
 }
 let curTab = 'text';
 async function viewChapter(b, n, keepTab) {
   if (!keepTab) curTab = 'text';
-  shell(b.name, '<p class="cap">جارٍ التحميل…</p>', '#/b/' + b.id);
+  shell(esc(b.name), '<p class="cap">جارٍ التحميل…</p>', '#/b/' + b.id);
   let data;
   try { data = await getBook(b); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
   const i = data.findIndex(c => c.n === n); if (i < 0) { location.hash = '#/b/' + b.id; return; }
   const ch = data[i], rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
-  let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>إصحاح في دقيقة | ${esc(ch.t)}</h2><div class="tabs" role="tablist">${TABS.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+  let body = `<p class="cap">الإصحاح ${ar(n)}</p><h2>${APPX} | ${esc(ch.t)}</h2><div class="tabs" role="tablist">${TABS.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
   if (curTab === 'text') body += ch.v.map(v => `<p class="v" id="v${v.n}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('');
   else if (curTab === 'pts') body += `<div class="pts">${ch.pts.map((p, j) => { const r = pr.includes(n + '.' + j); return `<button class="pt${r ? ' read' : ''}" data-pt="${j}"><span class="top"><span class="badge">${r ? '✓' : ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : '')}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${esc(p.t)}</span></button>`; }).join('')}</div>`;
   else if (curTab === 'tafsir') body += `<div class="sec"><p>${esc(ch.s)}</p>${ch.secs.map(s => `<h3>الآيات ${esc(ar(s.r))}${s.t ? ': ' + esc(s.t) : ''}</h3>${String(s.p).split(/\n\n+/).map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}${ch.url ? `<p><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا على كنوز قبطية</a></p>` : ''}</div>`;
@@ -152,7 +154,7 @@ async function viewChapter(b, n, keepTab) {
 let searchTok = 0;
 async function viewSearch(q) {
   const tok = ++searchTok, k = norm(q);
-  shell('نتائج البحث', `<p class="cap">البحث عن «${esc(q)}»</p><div class="prog"><i id="sp"></i></div><p class="cap" id="sst">جارٍ البحث…</p><div id="sres" class="pts"></div>`, '#/');
+  shell(esc('نتائج البحث'), `<p class="cap">البحث عن «${esc(q)}»</p><div class="prog"><i id="sp"></i></div><p class="cap" id="sst">جارٍ البحث…</p><div id="sres" class="pts"></div>`, '#/');
   const out = []; let i = 0;
   for (const b of BOOKS) {
     if (tok !== searchTok) return;
