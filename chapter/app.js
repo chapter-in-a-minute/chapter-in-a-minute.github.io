@@ -343,7 +343,7 @@ function apoloBoxes(list, kind, openIdx, offset) {
         if (kind === 'o') inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div><span class="apq-l">الرد</span>${b.reply.map(p => `<p>${refsHTML(p)}</p>`).join('')}`;
         else inner += (b.body || []).map(p => `<p>${refsHTML(p)}</p>`).join('');
         if ((b.verses || []).length) inner += `<div class="apvs">${b.verses.map(v => `<p class="v"><b>${esc(v.ref)}</b>${esc(v.text)}</p>`).join('')}</div>`;
-        if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote></details>`).join('')}</div>`;
+        if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote>${f.url ? `<p class="cap"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source || 'المصدر')}</a></p>` : ''}</details>`).join('')}</div>`;
         const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('');
         const srch = b.title + ' ' + (b.objection || (b.body || []).join(' ')) + ' ' + (b.tags || []).join(' ');
         return cardSection(offset + i, `${esc(b.title)} ${tags}`, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
