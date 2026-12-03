@@ -6,6 +6,32 @@ const APPX = 'إصحاح <span class="x">X</span> دقيقة';
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
 const unar = s => String(s).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي');
+// ---------- source-tag cleanup (render time) ----------
+// The delivered tafsir/fathers data still carries the source's own footnote and
+// verse-range tags: [12], [9 - 12], [7.], [6، 8 - 11], [١ - ٢], [29ـ 32], [(1)],
+// [3 LXX], [[4]]. They are stripped as the data is read into the app, so the
+// stored JSON stays exactly as delivered and a later data fix cannot bring them back.
+// Bracketed prose such as [أو حرفيا ليكن الآن] is left alone.
+const SRC_TAGS = [
+    /\[\[(?=[^\[\]]*\d)[^\[\]]{0,16}\]\]/g,
+    /\[\(\s*[\d٠-٩]{1,3}\s*\)\]/g,
+    /\[[\d٠-٩][\d٠-٩\s\-–—ـ،,.:؛]{0,18}\]/g,
+    /\[[\d٠-٩]{1,3}\s+[A-Za-z]{1,6}\]/g
+];
+function cleanSrc(s) {
+    if (typeof s !== 'string') return s;
+    let t = s;
+    for (const re of SRC_TAGS) t = t.replace(re, '');
+    return t.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+([.،؛:!؟»)"'])/g, '$1').replace(/[ \t]+$/gm, '');
+}
+function sanitizeCh(c) {
+    if (c.secs) c.secs = c.secs.map(s => Object.assign({}, s, { t: cleanSrc(s.t), p: cleanSrc(s.p), r: cleanSrc(s.r) }));
+    if (c.fq) c.fq = c.fq.map(q => Object.assign({}, q, { q: cleanSrc(q.q), src: cleanSrc(q.src), who: cleanSrc(q.who) }));
+    if (c.pts) c.pts = c.pts.map(p => Object.assign({}, p, { t: cleanSrc(p.t), a: cleanSrc(p.a), b: cleanSrc(p.b) }));
+    if (c.jb) c.jb = Object.fromEntries(Object.entries(c.jb).map(([k, v]) => [k, cleanSrc(v)]));
+    if (c.p) c.p = cleanSrc(c.p);
+    return c;
+}
 const ICONS = [
     [/محرق|نار|يوقد|لهيب/, '🔥'], [/ذبيح|ذبح|فداء|كفار|تكفير|صليب|افتد/, '✝️'], [/(^|[^ء-ي])(ال|و|ب|ف|ل|ك|وب|ول|فب|فل|بال|وال|لل|فال|كال)?دم(اء|ه|ها|ك|كم|نا|هم)?([^ء-ي]|$)/, '🩸'],
     [/صلا|دعا|صرخ|نداء|يسلم/, '🙏'], [/روح|حمام|طير|يمام/, '🕊️'], [/ملك|عرش|مملك/, '👑'],
@@ -134,7 +160,7 @@ async function getBook(b) {
         if (!res.ok) throw new Error('load');
         try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
     }
-    cacheMem[b.id] = await res.json();
+    cacheMem[b.id] = (await res.json()).map(sanitizeCh);
     return cacheMem[b.id];
 }
 async function getMeta(b) {
@@ -146,7 +172,8 @@ async function getMeta(b) {
         res = await fetch(url); if (!res.ok) throw new Error('meta');
         try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
     }
-    return res.json();
+    const m = await res.json();
+    return Object.assign({}, m, { intro: cleanSrc(m.intro), summary: cleanSrc(m.summary) });
 }
 const dl = { done: 0, total: 0, running: false, err: false };
 async function downloadAll() {
