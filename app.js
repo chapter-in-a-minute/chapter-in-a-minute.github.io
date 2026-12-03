@@ -386,7 +386,7 @@ async function viewChapter(b, n, keepTab) {
             if (!g) { g = { who: who, items: [] }; fg.push(g); }
             g.items.push({ q: q, j: j });
         });
-        const cntLbl = n => n === 1 ? '' : (n === 2 ? ' · قولان' : ' · ' + ar(n) + ' أقوال');
+        const cntLbl = n => n === 1 ? '' : (n === 2 ? ' (قولان)' : ' (' + ar(n) + ' أقوال)');
         body += `<input class="find" data-find="fq" placeholder="ابحث في أقوال الآباء" aria-label="بحث في الأقوال">` + (fg.length ? `<div class="secs">${fg.map((g, gi) => {
             const srcs = [...new Set(g.items.map(i => String(i.q.src || i.q.s || '').trim()).filter(Boolean))];
             const shared = srcs.length === 1 ? srcs[0] : '';
