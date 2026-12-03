@@ -169,38 +169,17 @@ function sup(bid, ch, v1, v2, label) {
 function refsHTML(s) {
     let t = esc(s);
     if (NOTES) {
-        // a parenthetical that is really a citation goes to the notes as a whole
-        t = t.replace(REF_PAREN, (m, inner) => {
-            const scan = new RegExp(REF_RE.source, 'g');
-            if (!scan.test(inner)) return m;
-            const rest = inner.replace(new RegExp(REF_RE.source, 'g'), ' ').replace(/[،؛,\s]+/g, ' ').trim();
-            if (rest.length > 22 || /[.؟!؛]/.test(rest)) return m;
-            const re = new RegExp(REF_RE.source, 'g');
-            const out = [];
-            let mm, first = true;
-            while ((mm = re.exec(inner))) {
-                const bid = resolveRef(mm[1], mm[2]);
-                if (!bid) continue;
-                const lead = first ? inner.slice(0, mm.index).trim() : '';
-                const label = (lead ? lead + ' ' : '') + mm[0].trim();
-                out.push(sup(bid, unar(mm[3]), unar(mm[4]), mm[5] ? unar(mm[5]) : '', label));
-                first = false;
-            }
-            return out.length ? out.join('') : m;
-        });
-    }
-    if (NOTES) {
         // a citation lifted out of the prose at load time becomes a numbered note
         t = t.replace(/@@S(\d{1,4})@@/g, (m, num) => SRC_TXT[num] ? srcSup(addSrcNote(SRC_TXT[num])) : '');
     }
+    // the Bible witness stays in the text: a verse reference is written in place, never numbered
     return t.replace(REF_RE, (m, ord, word, ch, v1, v2) => {
         const bid = resolveRef(ord, word);
-        if (!bid) return `<span class="ref">${m}</span>`;
-        const c = unar(ch), a = unar(v1), b = v2 ? unar(v2) : '';
-        if (NOTES) return sup(bid, c, a, b, m.trim());
-        return refBtn(bid, c, a, b, m);
+        if (!bid) return '<span class="ref">' + m + '</span>';
+        return refBtn(bid, unar(ch), unar(v1), v2 ? unar(v2) : '', m);
     });
 }
+
 function ltrRuns(t) {
     return esc(t).replace(/([A-Za-z][A-Za-z0-9 .,:'’()\-–&;]*[A-Za-z0-9.)])/g, '<span dir="ltr">$1</span>');
 }
