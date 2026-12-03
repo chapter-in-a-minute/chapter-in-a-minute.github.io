@@ -1,5 +1,7 @@
 'use strict';
 (async () => {
+  // Legacy links: the chapter app used to live at the root with hash routes (#/b/gen/1 etc).
+  if (location.hash) { location.replace('/chapter/' + location.hash); return; }
   const $app = document.getElementById('app');
   let apps = [];
   try {
