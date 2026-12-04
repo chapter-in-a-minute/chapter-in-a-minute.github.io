@@ -51,3 +51,15 @@ html[data-lh] main p,html[data-lh] main li,html[data-lh] main td,html[data-lh] m
 .chip:active,.ghost:active,.opt:active,.myth-btn:active,.toc a:active{background:var(--soft);transform:scale(.95)}
 @media(hover:none){.card:hover{transform:none;box-shadow:none}}
 @media(prefers-color-scheme:dark){.pill-in{background:#eafffa;color:#0b4f49}}
+/* dark mode (follows the device setting) */
+@media(prefers-color-scheme:dark){
+:root{--page:#10181c;--ink:#e6eceb;--ink2:#a9b8b6;--line:#26353a;--soft:#16302d;--teal:#2dd4bf;--red:#f87171;--amber:#f5b94a}
+html,body{background:#10181c;color:#e6eceb;color-scheme:dark}
+.search,.chip,.card,blockquote,.fact,.tbl-wrap,li,.myth,.opt,.ghost,.toc a,.calc,.grid .card{background:#182328!important;color:#e6eceb;border-color:#26353a}
+.grid .card{background:linear-gradient(160deg,#182328 55%,#16302d)!important}
+.chip[aria-pressed=true],.chip.on,.chip.active{background:#0f766e!important;color:#fff}
+.top{background:#0b4f49}
+.search::placeholder{color:#7f9190}
+th,td{border-color:#26353a}
+img{opacity:.92}
+}
