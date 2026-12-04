@@ -14,7 +14,9 @@
     return;
   }
 
-  let booksData = null, readHtml = '';
+  let booksData = null;
+  const loadReading = async () => {
+  let readHtml = '';
   try {
     const rb = await fetch('chapter/books.json', { cache: 'no-cache' });
     booksData = (await rb.json()).books;
@@ -48,26 +50,30 @@
       </a>`;
     }
   } catch (e) { /* reading widgets stay hidden without data */ }
+  const slot = document.getElementById('reading'); if (slot) slot.innerHTML = readHtml;
+  };
 
   const hh = new Date().getHours();
   const greet = hh < 12 ? 'صباح الخير' : hh >= 17 ? 'مساء الخير' : 'نهارك سعيد';
   $app.innerHTML = `<div class="wrap">
-<header class="top"><img src="icons/hub-192.png" alt="" width="44" height="44"><div><h1>المدخل</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div></header>
+<header class="top"><img src="icons/hub-96.png" alt="" width="44" height="44"><div><h1>المدخل</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div></header>
 <div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div>
 <div id="sr" hidden></div>
 <div id="home">
-${readHtml}
+<div id="reading"></div>
 <p class="sec-h">التطبيقات</p>
 <div class="grid">${apps.map((a, i) => `<a class="card" style="--i:${i}" href="${esc(a.url)}"><img src="${esc(a.icon)}" alt="" width="120" height="120"><span class="nm">${esc(a.name)}</span></a>`).join('')}</div>
 <footer>يعمل دون إنترنت</footer>
 </div>
 </div>`;
 
+  const readP = loadReading();
   // Unified search: chapters (books.json) + characters (search-index.json)
   let charIdx = null;
   const q = document.getElementById('q'), sr = document.getElementById('sr'), home = document.getElementById('home');
   const qc = document.getElementById('qc');
   q.addEventListener('input', async () => {
+    await readP;
     qc.hidden = !q.value;
     const t = norm(q.value.trim());
     if (t.length < 2) { sr.hidden = true; home.hidden = false; sr.innerHTML = ''; return; }
