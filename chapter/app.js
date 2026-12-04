@@ -210,10 +210,9 @@ async function openRef(bid, ch, range) {
     el.querySelector('.shc').innerHTML = '<p class="cap">جارٍ التحميل…</p>';
     el.querySelector('.shf').innerHTML = `<button class="btn on" id="shgo">اذهب إلى النص</button>`;
     el.classList.add('open');
-    let data = null;
-    try { data = await getBook(b); } catch (e) { }
-    if (!data) { el.querySelector('.shc').innerHTML = '<p class="cap">هذا السفر غير محفوظ على الجهاز. افتح التطبيق مرة باتصال بالإنترنت.</p>'; return; }
-    const c = data.find(x => +x.n === +ch);
+    let c = null, failed = false;
+    try { c = await getChapter(b, ch); } catch (e) { failed = true; }
+    if (failed) { el.querySelector('.shc').innerHTML = '<p class="cap">هذا السفر غير محفوظ على الجهاز. افتح التطبيق مرة باتصال بالإنترنت.</p>'; return; }
     if (!c) { el.querySelector('.shc').innerHTML = '<p class="cap">لم يُعثر على الإصحاح.</p>'; return; }
     const vs = c.v.filter(v => +v.n >= +v1 && +v.n <= +v2);
     el.querySelector('.shc').innerHTML = vs.length ? vs.map(v => `<p class="v"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('') : '<p class="cap">لم يُعثر على الآية.</p>';
@@ -233,8 +232,7 @@ function openVerse(b, n, vn) {
     el.querySelector('.shc').innerHTML = '<p class="cap">جارٍ التحميل…</p>';
     el.querySelector('.shf').innerHTML = '';
     el.classList.add('open');
-    getBook(b).then(data => {
-        const c = data && data.find(x => +x.n === +n);
+    getChapter(b, n).then(c => {
         const v = c && (c.v || []).find(x => +x.n === +vn);
         if (!v) { el.querySelector('.shc').innerHTML = '<p class="cap">تعذّر تحميل هذه الآية.</p>'; return; }
         const sel = selVerses[key] || [];
@@ -346,6 +344,53 @@ async function getBook(b) {
     cacheMem[b.id] = (await res.json()).map(sanitizeCh);
     return cacheMem[b.id];
 }
+async function getChapter(b, n) {
+    if (cacheMem[b.id]) { const c0 = cacheMem[b.id].find(x => +x.n === +n); if (c0) return c0; }
+    const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
+    if (h) {
+        const url = 'data/c/' + h + '/' + n + '.json';
+        try {
+            let res = null, dc = null;
+            try { if (window.caches) { dc = await caches.open(DATA_CACHE); res = await dc.match(url); } } catch (e) { }
+            if (!res) {
+                res = await fetch(url);
+                if (!res.ok) throw new Error('ch');
+                if (dc) dc.put(url, res.clone()).catch(() => { });
+            }
+            return sanitizeCh(await res.json());
+        } catch (e) { /* fall back to the whole book (offline copy) */ }
+    }
+    const data = await getBook(b);
+    return data.find(x => +x.n === +n) || null;
+}
+async function getSmall(url) {
+    let res = null, dc = null;
+    try { if (window.caches) { dc = await caches.open(DATA_CACHE); res = await dc.match(url); } } catch (e) { }
+    if (!res) {
+        res = await fetch(url);
+        if (!res.ok) throw new Error('x');
+        if (dc) dc.put(url, res.clone()).catch(() => { });
+    }
+    return res.json();
+}
+const apH = b => ((b.ap || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
+async function getApoloCh(b, n) {
+    if (!b || !b.ap) return null;
+    const k = b.id + '.ap';
+    if (cacheMem[k]) return (cacheMem[k].chapters || []).find(x => x.n === n) || null;
+    const h = apH(b);
+    if (h) { try { return await getSmall('data/c/' + h + '/a' + n + '.json'); } catch (e) { } }
+    const apd = await getApolo(b);
+    return apd ? (apd.chapters || []).find(x => x.n === n) || null : null;
+}
+async function getApoloBook(b) {
+    if (!b || !b.ap) return null;
+    const k = b.id + '.ap';
+    if (cacheMem[k]) return cacheMem[k];
+    const h = apH(b);
+    if (h) { try { return { book: await getSmall('data/c/' + h + '/book.json') }; } catch (e) { } }
+    return getApolo(b);
+}
 async function getMeta(b) {
     if (!b || !b.meta) return null;
     const url = 'data/' + b.meta;
@@ -409,12 +454,12 @@ async function downloadAll() {
         for (const b of BOOKS) {
             for (const f of [b.file, b.meta, b.ap].filter(Boolean)) {
                 const url = 'data/' + f;
-                if (!(await c.match(url))) { const r = await fetch(url); if (!r.ok) throw new Error('dl'); await c.put(url, r); }
+                if (!(await c.match(url))) { const r = await fetch(url, { priority: 'low' }); if (!r.ok) throw new Error('dl'); await c.put(url, r); await new Promise(z => setTimeout(z, 600)); }
             }
             dl.done++; paintDl();
         }
     } catch (e) { dl.err = true; }
-    dl.running = false; paintDl();
+    dl.running = false; if (!dl.err) { try { localStorage.setItem('ekhah-dl-ok', '1'); } catch (e) { } } paintDl();
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
 }
 let dlOpen = false, dlRows = null;
@@ -424,7 +469,7 @@ function paintDl() {
     const supported = window.caches && ('serviceWorker' in navigator);
     if (!supported) { el.innerHTML = '<p class="cap">هذا المتصفح لا يدعم العمل دون إنترنت.</p>'; return; }
     if (dl.err) { el.innerHTML = '<p class="cap">توقف التنزيل (تحقق من الاتصال). <button class="btn" id="dlretry">إعادة المحاولة</button></p>'; const r = document.getElementById('dlretry'); if (r) r.onclick = downloadAll; return; }
-    if (!dl.running && !(dl.total && dl.done === dl.total)) { el.innerHTML = ''; return; }
+    if (!dl.running && !(dl.total && dl.done === dl.total)) { el.innerHTML = '<button class="btn" id="dlgo">نزّل الكتب للعمل دون إنترنت (نحو ٢٤ ميجا، يفضَّل مع واي فاي)</button>'; const g = document.getElementById('dlgo'); if (g) g.onclick = () => { try { localStorage.setItem('ekhah-dl-ok', '1'); } catch (e) { } downloadAll(); }; return; }
     const msg = dl.running ? `جارٍ تنزيل الكتب للعمل دون إنترنت: ${ar(dl.done)} من ${ar(dl.total)}` : '✓ كل الكتب محفوظة على هذا الجهاز وتعمل دون إنترنت.';
     el.innerHTML = `<button class="pcard dlc" id="dlc" aria-expanded="${dlOpen}" aria-controls="dllist"><span class="pct"><span class="pck">الكتب على هذا الجهاز</span><span class="pcn">${msg}</span></span>${dl.running ? `<span class="pcbar" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}<span class="pcgo">${dlOpen ? 'اطوِ القائمة ‹' : 'اعرض الكتب ›'}</span></button><div class="pcl" id="dllist"${dlOpen ? '' : ' hidden'}>${dlOpen && dlRows ? dlRows : ''}</div>`;
     const c = document.getElementById('dlc'), l = document.getElementById('dllist');
@@ -502,7 +547,7 @@ function viewIndex() {
     const list = b => !k || norm(b.name).includes(k) || b.ch.some(c => norm(c.t).includes(k) || norm(c.g).includes(k));
     const sec = (t, label) => { const l = BOOKS.filter(b => b.test === t && list(b)); return l.length ? `<h2>${label} <span class="cap">${ar(l.length)} سفرًا</span></h2><div class="grid">${l.map(b => { const r = (read[b.id] || []).length; return `<a class="card" href="#/b/${b.id}"><span class="nm">${esc(b.name)}</span><span class="dt">${ar(b.ch.length)} إصحاحًا${r ? ' · قرأتَ ' + ar(r) : ''}</span></a>`; }).join('')}</div>` : ''; };
     const lt = lastTarget(), rt = readTotals();
-  shell(APPX, `<a class="hero hcard" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}" aria-label="متابعة القراءة"><img src="icons/hero.jpg" alt="${APP}" width="640" height="640"><span class="herocap"><span class="hck">${lt && last ? 'متابعة القراءة' : 'ابدأ القراءة'}</span><span class="hct">${lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : APPX}</span></span><span class="hcx" aria-hidden="true">←</span></a>
+  shell(APPX, `<a class="hero hcard" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}" aria-label="متابعة القراءة"><img src="icons/hero.jpg" fetchpriority="low" decoding="async" alt="${APP}" width="640" height="640"><span class="herocap"><span class="hck">${lt && last ? 'متابعة القراءة' : 'ابدأ القراءة'}</span><span class="hct">${lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : APPX}</span></span><span class="hcx" aria-hidden="true">←</span></a>
   <button class="pcard" id="pcard" aria-expanded="false" aria-controls="plist"><span class="pct"><span class="pck">تقدّمك في القراءة</span><span class="pcn">قرأتَ ${ar(rt.r)} من ${ar(rt.t)} إصحاحًا</span></span><span class="pcbar" aria-hidden="true"><i style="width:${rt.pct}%"></i></span><span class="pcgo">اعرض تقدمك ›</span></button>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   ${(() => { const fl = []; BOOKS.forEach(b => (fav[b.id] || []).forEach(n => { const c = b.ch.find(x => x.n === n); if (c) fl.push({ b, c }); })); return fl.length ? `<h2>★ المفضلة <span class="cap">${ar(fl.length)} ${fl.length === 1 ? 'إصحاح واحد' : fl.length === 2 ? 'إصحاحان' : fl.length <= 10 ? 'إصحاحات' : 'إصحاحًا'}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t)}</span></a>`).join('')}</div>` : ''; })()}
@@ -561,7 +606,7 @@ async function viewBook(b, keep) {
     let meta = null;
     if (b.meta) { try { meta = await getMeta(b); } catch (e) { } }
     let apd = null;
-    if (b.ap) { try { apd = await getApolo(b); } catch (e) { } }
+    if (b.ap) { try { apd = await getApoloBook(b); } catch (e) { } }
     const hasApBO = !!(apd && (apd.book.objections || []).length);
     const hasApBD = !!(apd && (apd.book.doctrines || []).length);
     if ((!meta && bookTab !== 'ch' && bookTab !== 'apolo' && bookTab !== 'apold') || (bookTab === 'apolo' && !hasApBO) || (bookTab === 'apold' && !hasApBD)) bookTab = 'ch';
@@ -649,12 +694,12 @@ async function viewChapter(b, n, keepTab) {
     if (!keepTab) { curTab = st.tab || 'text'; ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
     shell(esc(b.name), '<p class="cap">جارٍ التحميل…</p>', '#/b/' + b.id);
-    let data;
-    try { data = await getBook(b); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
-    const i = data.findIndex(c => c.n === n); if (i < 0) { location.hash = '#/b/' + b.id; return; }
-    const ch = data[i], rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
+    let data = b.ch, ch0 = null;
+    try { ch0 = await getChapter(b, n); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
+    const i = data.findIndex(c => c.n === n); if (i < 0 || !ch0) { location.hash = '#/b/' + b.id; return; }
+    const ch = ch0, rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
     let apCh = null, apO = 0, apD = 0;
-    if (b.ap) { try { const apd = await getApolo(b); if (apd) { const c = (apd.chapters || []).find(x => x.n === n); if (c) { apO = (c.objections || []).length; apD = (c.doctrines || []).length; if (apO || apD) apCh = c; } } } catch (e) { } }
+    if (b.ap) { try { { const c = await getApoloCh(b, n); if (c && c.n) { apO = (c.objections || []).length; apD = (c.doctrines || []).length; if (apO || apD) apCh = c; } } } catch (e) { } }
     const tabs = tabsFor(ch, apO > 0, apD > 0);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
@@ -844,5 +889,6 @@ window.addEventListener('hashchange', route);
         const j = await res.json(); BOOKS = j.books; BUILD = j.build;
     } catch (e) { $app.innerHTML = '<p style="padding:20px">تعذر تحميل الفهرس. افتح التطبيق مرة واحدة مع اتصال بالإنترنت.</p>'; return; }
     route();
-    setTimeout(downloadAll, 1500);
+    let autoDl = false; try { autoDl = !!localStorage.getItem('ekhah-dl-ok'); } catch (e) { }
+    if (autoDl) setTimeout(downloadAll, 15000); else paintDl();
 })();
