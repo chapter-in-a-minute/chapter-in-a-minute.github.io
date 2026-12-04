@@ -7,8 +7,8 @@
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="/" aria-label="المدخل">المدخل</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;
   let D;
-  try { D = await (await fetch('data/occ.json', { cache: 'no-cache' })).json(); }
-  catch (e) { try { D = await (await fetch('data/occ.json')).json(); } catch (e2) { $app.innerHTML = '<p class="loading">تعذّر تحميل العظات.</p>'; return; } }
+  try { D = await (await fetch('data/occ-lite.json', { cache: 'no-cache' })).json(); }
+  catch (e) { try { D = await (await fetch('data/occ-lite.json')).json(); } catch (e2) { $app.innerHTML = '<p class="loading">تعذّر تحميل العظات.</p>'; return; } }
   const secs = D.sections;
   let fav = ls('occ-fav.v1', []), read = ls('occ-read.v1', []);
   let done = ls('occ-done.v1', []);
@@ -57,8 +57,15 @@
     h += t.s.length ? `<div class="grid">${t.s.map((x, i) => row(s, ti, i, x, x.ref)).join('')}</div>` : '<p class="empty">عظات هذا العنوان قيد الإعداد.</p>';
     return h;
   }
+  const bodyP = {};
+  const ensure = sid => bodyP[sid] || (bodyP[sid] = fetch('data/occ-body-' + sid + '.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(b => { const s = secs.find(z => z.id === sid); s.titles.forEach((t, ti) => t.s.forEach((x, i) => { x.items = (b[ti] || [])[i] || []; })); }).catch(e => { delete bodyP[sid]; throw e; }));
   function sermon(sid, ti, i) {
     const s = secs.find(x => x.id === sid), t = s && s.titles[ti], x = t && t.s[i]; if (!x) return home();
+    if (!x.items) {
+      const hh = location.hash;
+      ensure(sid).then(() => { if (location.hash === hh) route(); }, () => { if (location.hash === hh) { const w = document.querySelector('.wrap .loading'); if (w) w.innerHTML = 'تعذّر تحميل العظة.<br><button class="ib" id="rt">إعادة المحاولة</button>'; const b = document.getElementById('rt'); if (b) b.onclick = () => route(); } });
+      return head(t.n, s.name, '#/t/' + sid + '/' + ti) + '<p class="loading">جارٍ تحميل العظة…</p>';
+    }
     const k = key(sid, ti, i);
     if (!read.includes(k)) { read.push(k); sv('occ-read.v1', read); }
     sv('occ-last.v1', k);
