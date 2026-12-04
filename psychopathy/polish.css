@@ -1,0 +1,26 @@
+/* polish pass (override layer): motion, depth, affordances. Additive only. */
+#px-prog{position:fixed;top:0;inset-inline:0;height:3px;transform:scaleX(0);transform-origin:right;background:linear-gradient(90deg,var(--teal),#22c3a6);z-index:60;pointer-events:none;transition:transform .1s linear}
+@keyframes pxRise{from{opacity:0;transform:translateY(10px)}}
+@keyframes pxFade{from{opacity:0;transform:translateY(-4px)}}
+@keyframes pxOk{0%{transform:scale(1)}40%{transform:scale(1.02)}100%{transform:scale(1)}}
+.page>*{animation:pxRise .45s cubic-bezier(.2,.7,.2,1) backwards}
+.grid .card{animation:pxRise .45s cubic-bezier(.2,.7,.2,1) backwards}
+.grid .card:nth-child(2){animation-delay:.05s}
+.grid .card:nth-child(3){animation-delay:.1s}
+.grid .card:nth-child(4){animation-delay:.15s}
+.grid .card:nth-child(5){animation-delay:.2s}
+.grid .card:nth-child(6){animation-delay:.25s}
+.grid .card:nth-child(n+7){animation-delay:.3s}
+.card{transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px #1f293314}
+.card:active{transform:scale(.985)}
+.chip,.ghost,.toc a,.opt,.tbtn,.myth-btn,.search{transition:background .2s,color .2s,border-color .2s,transform .15s,box-shadow .2s}
+.chip:active,.ghost:active,.toc a:active,.opt:active,.tbtn:active,.myth-btn:active{transform:scale(.97)}
+.chip:hover,.ghost:hover,.toc a:hover{border-color:var(--teal);color:var(--teal)}
+.toc a.cur{color:var(--teal);border-color:var(--teal);background:var(--soft)}
+.myth-body{animation:pxFade .25s ease both}
+.opt.right{animation:pxOk .3s ease}
+.top{box-shadow:0 2px 12px #0b2b241f}
+.search:focus{box-shadow:0 0 0 4px #0f766e1f}
+:where(.chip,.ghost,.toc a,.opt,.tbtn,.search):focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
