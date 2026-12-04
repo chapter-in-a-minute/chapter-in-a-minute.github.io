@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'occp0l1sh2a3b';
+const BUILD = 'occsw2n1f3c';
 const SHELL = 'occ-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'data/occ.json', 'icons/icon-192.png', 'icons/icon-512.png', 'fonts/cairo-arabic-700.woff2', 'fonts/arefruqaa-arabic-700.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })))))); });
@@ -9,6 +9,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (/\/(app\.js|style\.css)$/.test(url.pathname)) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put(req, cp)); return r; }).catch(() => caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }))));
+    return;
+  }
   if (url.pathname.endsWith('/data/occ.json')) {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put(req, cp)); return r; }).catch(() => caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }))));
     return;
