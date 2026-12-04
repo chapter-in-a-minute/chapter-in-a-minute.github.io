@@ -1,7 +1,8 @@
 'use strict';
-const BUILD = 'occske1e2d3';
+const BUILD = 'occnf1e2d4';
 const SHELL = 'occ-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'data/occ.json', 'icons/icon-192.png', 'icons/icon-512.png', 'fonts/cairo-arabic-700.woff2', 'fonts/arefruqaa-arabic-700.woff2'];
+const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })))))); });
 self.addEventListener('activate', e => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('occ-shell-') && k !== SHELL) await caches.delete(k); await self.clients.claim(); })()); });
 self.addEventListener('fetch', e => {
@@ -17,6 +18,6 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put(req, cp)); return r; }).catch(() => caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }))));
     return;
   }
-  if (req.mode === 'navigate') { e.respondWith(caches.open(SHELL).then(c => c.match('index.html')).then(r => r || fetch(req))); return; }
+  if (req.mode === 'navigate') { e.respondWith(caches.open(SHELL).then(c => nf(req, c, 'index.html'))); return; }
   e.respondWith(caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true })).then(r => r || fetch(req)));
 });
