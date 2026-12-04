@@ -61,11 +61,12 @@ a.row .st{color:var(--gold);font-size:1.2rem}
 
 /* ---------- علامة على كل عنصر داخل العناصر ---------- */
 .pts li.pt{cursor:pointer;display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:5px 8px;margin-inline-start:-8px;transition:background .18s,color .18s}
-.pts li.pt .ptck{flex:none;width:1.15em;height:1.15em;line-height:1.15em;text-align:center;border-radius:999px;font-weight:700;font-size:.78em;border:1px solid rgba(0,0,0,.22);color:transparent;margin-top:.35em;transition:all .18s}
+.pts li.pt .ptck{flex:none;width:1.15em;height:1.15em;line-height:1.15em;text-align:center;border-radius:999px;font-weight:700;font-size:.78em;border:2px solid rgba(0,0,0,.4);color:transparent;margin-top:.35em;transition:all .18s}
 .pts li.pt.on{background:rgba(15,118,110,.12);color:#0b5f58;font-weight:600}
 .pts li.pt.on .ptck{background:#0f766e;border-color:#0f766e;color:#fff}
 .pts li.pt:active{background:rgba(15,118,110,.2)}
 @media(prefers-color-scheme:dark){
+.pts li.pt .ptck{border-color:rgba(255,255,255,.6)}
 .pts li.pt.on{background:rgba(79,179,166,.18);color:#cdeee8}
 .pts li.pt.on .ptck{background:#2f8f84;border-color:#2f8f84;color:#fff}
 }
