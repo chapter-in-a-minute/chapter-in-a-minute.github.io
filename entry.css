@@ -67,3 +67,9 @@ p.sec-h{color:var(--mut);font-size:.8rem;font-weight:700;letter-spacing:.02em;ma
 footer{opacity:.75}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #sr:not([hidden]){animation:riseIn .3s ease both}
+
+/* touch: no 300ms delay, instant pressed feedback, comfortable targets */
+a,button,summary,label,input,select,textarea,[role=button],.card,.tbtn,.ib,[data-go]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08)}
+a:active,button:active,[role=button]:active,.card:active,.tbtn:active,.ib:active{opacity:.82;transform:scale(.97);transition:transform .06s,opacity .06s}
+button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
+@media (hover:none){*{-webkit-touch-callout:none}a,button{-webkit-user-select:none;user-select:none}}

@@ -97,3 +97,9 @@ a.cont:active{transform:scale(.99)}
 .sk-l.s{width:55%;height:11px}
 @keyframes skShine{0%{background-position:100% 0}100%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.sk-l{animation:none}}
+
+/* touch: no 300ms delay, instant pressed feedback, comfortable targets */
+a,button,summary,label,input,select,textarea,[role=button],.card,.tbtn,.ib,[data-go]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08)}
+a:active,button:active,[role=button]:active,.card:active,.tbtn:active,.ib:active{opacity:.82;transform:scale(.97);transition:transform .06s,opacity .06s}
+button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
+@media (hover:none){*{-webkit-touch-callout:none}a,button{-webkit-user-select:none;user-select:none}}
