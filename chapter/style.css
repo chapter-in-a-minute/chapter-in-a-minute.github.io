@@ -310,3 +310,4 @@ a,button,summary,label,input,select,textarea,[role=button],.card,.tbtn,.ib,[data
 a:active,button:active,[role=button]:active,.card:active,.tbtn:active,.ib:active{opacity:.82;transform:scale(.97);transition:transform .06s,opacity .06s}
 button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 @media (hover:none){*{-webkit-touch-callout:none}a,button{-webkit-user-select:none;user-select:none}}
+button.btn,.btn{min-height:44px;min-width:44px}
