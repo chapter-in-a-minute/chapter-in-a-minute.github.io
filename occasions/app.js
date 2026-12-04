@@ -10,6 +10,9 @@
   catch (e) { try { D = await (await fetch('data/occ.json')).json(); } catch (e2) { $app.innerHTML = '<p class="loading">تعذّر تحميل العظات.</p>'; return; } }
   const secs = D.sections;
   let fav = ls('occ-fav.v1', []), read = ls('occ-read.v1', []);
+  let used = ls('occ-used.v1', []);
+  const usedOf = (s, ti, i) => { const base = key(s.id, ti, i) + '.'; return used.filter(u => u.indexOf(base) === 0).length; };
+  const doneTitle = (s, ti) => { const t = s.titles[ti]; return t.s.filter((x, i) => { const n = (x.items || []).length; return n > 0 && usedOf(s, ti, i) >= n; }).length; };
   let fs = ls('occ-fs.v1', 1.05);
   const key = (a, b, c) => a + '.' + b + '.' + c;
   const total = t => t.s.length;
@@ -35,12 +38,14 @@
   }
   function row(s, ti, i, x, sub) {
     const k = key(s.id, ti, i), done = read.includes(k);
-    return `<a class="row${done ? ' done' : ''}" href="#/d/${s.id}/${ti}/${i}"><span class="no">${done ? '✓' : ar(i + 1)}</span><span class="tx"><span class="tt">${esc(x.t)}</span><span class="sub">${esc(sub || x.ref)}</span></span>${fav.includes(k) ? '<span class="st">★</span>' : ''}</a>`;
+    const un = usedOf(s, ti, i), ut = (x.items || []).length, all = ut > 0 && un >= ut;
+    const chip = un ? `<span class="chip${all ? ' full' : ''}">${ar(un)}/${ar(ut)}</span>` : '';
+    return `<a class="row${done ? ' done' : ''}" href="#/d/${s.id}/${ti}/${i}"><span class="no">${all ? '✓' : ar(i + 1)}</span><span class="tx"><span class="tt">${esc(x.t)}</span><span class="sub">${esc(sub || x.ref)}</span></span>${chip}${fav.includes(k) ? '<span class="st">★</span>' : ''}</a>`;
   }
   function section(sid) {
     const s = secs.find(x => x.id === sid); if (!s) return home();
     let h = head(s.name, ar(s.titles.length) + ' عناوين', '#/');
-    h += `<div class="grid">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? ar(t.s.length) + ' عظات' : 'قيد الإعداد'}</span></span></a>`).join('')}</div>`;
+    h += `<div class="grid">${s.titles.map((t, ti) => { const d = doneTitle(s, ti); return `<a class="row${t.s.length && d >= t.s.length ? ' done' : ''}" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? ar(t.s.length) + ' عظات' + (d ? ' · ' + ar(d) + ' مكتملة' : '') : 'قيد الإعداد'}</span></span>${d ? `<span class="chip${d >= t.s.length ? ' full' : ''}">${ar(d)}/${ar(t.s.length)}</span>` : ''}</a>`; }).join('')}</div>`;
     return h;
   }
   function title(sid, ti) {
@@ -59,7 +64,8 @@
     <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><button class="ib" data-a="plus">أ+</button><button class="ib" data-a="minus">أ−</button></div>`;
     x.items.forEach((it, n) => {
       const cls = n === 0 ? 'verse' : (it.w ? 'fa' : '');
-      h += `<div class="item ${cls}"><div class="ih"><span class="in">${ar(n + 1)}</span><span class="is">${esc(it.s)}</span></div>${it.l?`<ol class="pts">${it.l.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>`:`${it.l?`<ol class="pts">${it.l.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>`:`<p class="ix">${esc(it.x)}</p>`}`}${it.r ? `<span class="rf">${esc(it.r)}</span>` : ''}${it.w ? `<span class="wh">${esc(it.w)}</span><span class="sr">${it.o ? esc(it.o) + ' · ' : ''}من تفسير القمص تادرس يعقوب ملطي، ${esc(it.c)}</span>` : ''}</div>`;
+      const uk = k + '.' + n, isU = used.includes(uk);
+      h += `<div class="item ${cls}${isU ? ' used' : ''}"><div class="ih"><span class="in">${ar(n + 1)}</span><span class="is">${esc(it.s)}</span><button class="imark${isU ? ' on' : ''}" data-a="use" data-e="${n}" aria-pressed="${isU}" aria-label="علامة الاستخدام">${isU ? 'تم ✓' : 'علّم'}</button></div>${it.l?`<ol class="pts">${it.l.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>`:`${it.l?`<ol class="pts">${it.l.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>`:`<p class="ix">${esc(it.x)}</p>`}`}${it.r ? `<span class="rf">${esc(it.r)}</span>` : ''}${it.w ? `<span class="wh">${esc(it.w)}</span><span class="sr">${it.o ? esc(it.o) + ' · ' : ''}من تفسير القمص تادرس يعقوب ملطي، ${esc(it.c)}</span>` : ''}</div>`;
     });
     const pv = i > 0 ? `<a class="ib" href="#/d/${sid}/${ti}/${i - 1}">› السابقة</a>` : '', nx = i < t.s.length - 1 ? `<a class="ib" href="#/d/${sid}/${ti}/${i + 1}">التالية ‹</a>` : '';
     h += `<div class="nav">${nx}${pv}</div></div>`;
@@ -82,6 +88,17 @@
     if (sb) sb.oninput = () => { const q = sb.value.trim(); const w = document.querySelector('.wrap'); const keep = sb.selectionStart; w.innerHTML = home(q); const nb = w.querySelector('.search'); nb.focus(); nb.setSelectionRange(keep, keep); nb.oninput = sb.oninput; };
     document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       const a = b.dataset.a, k = key(p[1], p[2], p[3]);
+      if (a === 'use') {
+        const uk2 = k + '.' + b.dataset.e;
+        used = used.includes(uk2) ? used.filter(z => z !== uk2) : used.concat(uk2);
+        sv('occ-used.v1', used);
+        const on = used.includes(uk2);
+        b.classList.toggle('on', on);
+        b.textContent = on ? 'تم ✓' : 'علّم';
+        b.setAttribute('aria-pressed', String(on));
+        const card = b.closest('.item'); if (card) card.classList.toggle('used', on);
+        return;
+      }
       if (a === 'fav') { fav = fav.includes(k) ? fav.filter(z => z !== k) : fav.concat(k); sv('occ-fav.v1', fav); const on = fav.includes(k); b.classList.toggle('on', on); b.textContent = on ? '★ في المفضلة' : '☆ أضف للمفضلة'; }
       else if (a === 'copy') { const t = plain(p[1], +p[2], +p[3]); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ')); }
       else { fs = Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); document.querySelector('.sermon').style.setProperty('--fs', fs + 'rem'); }
