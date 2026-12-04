@@ -585,6 +585,22 @@ function bindInteractions(b, key) {
 let curTab = 'text';
 let ptIndex = 0;
 let pending = null;
+/* ---------- aids de lecture ---------- */
+const LHS = [1.85, 2.05, 2.3, 2.6];
+let lhIdx = Math.min(LHS.length - 1, Math.max(0, store.get('ekhah-lh.v1', 1)));
+let rmode = !!store.get('ekhah-rmode.v1', false);
+let selVerses = {};
+function applyRead() {
+    document.documentElement.style.setProperty('--lh', LHS[lhIdx]);
+    document.documentElement.classList.toggle('reading', rmode);
+}
+function updateRProg() {
+    const bar = document.getElementById('rprogbar');
+    if (!bar) return;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? Math.min(100, Math.max(0, scrollY / h * 100)) : 0) + '%';
+}
+addEventListener('scroll', updateRProg, { passive: true });
 async function viewChapter(b, n, keepTab) {
     NOTES = [];
     if (last && (last.b !== b.id || last.n !== n)) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); } else if (!last) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); }
@@ -604,7 +620,9 @@ async function viewChapter(b, n, keepTab) {
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(n)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${c.n === n ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${c.n === n ? ' ✓' : ''}</a>`).join('')}</div><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
 
     if (curTab === 'text') {
-        body += `<input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><div id="vlist">${ch.v.map(v => `<p class="v" id="v${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
+        const prevN = i > 0 ? data[i - 1].n : null, nextN = i < data.length - 1 ? data[i + 1].n : null;
+        const sel = selVerses[b.id + '.' + n] || [];
+        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="zb"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div><button class="btn t-gold" id="lhbtn" aria-label="تباعد الأسطر">تباعد الأسطر</button><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}">وضع القراءة</button></div><div class="rnav">${prevN ? `<a class="btn nav" href="#/b/${b.id}/${prevN}">‹ الإصحاح السابق</a>` : ''}${nextN ? `<a class="btn nav" href="#/b/${b.id}/${nextN}">الإصحاح التالي ›</a>` : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتظليلها، واضغط مرة أخرى لإزالة التظليل.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
@@ -698,6 +716,17 @@ async function viewChapter(b, n, keepTab) {
         if (el) { el.classList.add('hi'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     }
     pending = null;
+    applyRead();
+    const lhb = document.getElementById('lhbtn');
+    if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v1', lhIdx); applyRead(); };
+    const rmb = document.getElementById('rmbtn');
+    if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
+    $app.querySelectorAll('.v').forEach(v => v.onclick = () => {
+        const k = b.id + '.' + n, arr = selVerses[k] || [], vn = +v.dataset.vn;
+        selVerses[k] = arr.includes(vn) ? arr.filter(x => x !== vn) : [...arr, vn];
+        v.classList.toggle('sel');
+    });
+    updateRProg();
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
     const fb = document.getElementById('fv'); if (fb) fb.onclick = () => { const a = fav[b.id] || []; fav[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-fav.v1', fav); viewChapter(b, n, true); };
     const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);

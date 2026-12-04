@@ -1,11 +1,11 @@
-:root{--bg:#f7f4ee;--card:#fff;--ink:#1d2b2a;--ink2:#5b6b69;--line:rgba(0,0,0,.12);--teal:#0f766e;--tealbg:#e3f1ee;--gold:#c9a227;--red:#c62828;--z:1;--font-head:'Aref Ruqaa','Amiri','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif;--font-pt:'Cairo','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif}
+:root{--lh:1.9;--bg:#f7f4ee;--card:#fff;--ink:#1d2b2a;--ink2:#5b6b69;--line:rgba(0,0,0,.12);--teal:#0f766e;--tealbg:#e3f1ee;--gold:#c9a227;--red:#c62828;--z:1;--font-head:'Aref Ruqaa','Amiri','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif;--font-pt:'Cairo','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111716;--card:#1a2321;--ink:#e8efed;--ink2:#a0b0ad;--line:rgba(255,255,255,.14);--teal:#4fb3a6;--tealbg:#17302c;--red:#ff7b72;--gold:#e3b45c}}
 :root[data-theme=dark]{--bg:#111716;--card:#1a2321;--ink:#e8efed;--ink2:#a0b0ad;--line:rgba(255,255,255,.14);--teal:#4fb3a6;--tealbg:#17302c;--red:#ff7b72;--gold:#e3b45c}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","NotoHeb","NotoGrk","Segoe UI",Tahoma,system-ui,sans-serif;font-size:calc(17px*var(--z));line-height:1.9}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","NotoHeb","NotoGrk","Segoe UI",Tahoma,system-ui,sans-serif;font-size:calc(17px*var(--z));line-height:var(--lh)}
 #app{max-width:860px;margin:0 auto;padding:0 14px 90px}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
 header.top h1{margin:0;font-family:var(--font-head);font-size:calc(20px*var(--z));line-height:1.65;flex:1;font-weight:700;letter-spacing:0;padding-block:2px}
@@ -267,3 +267,28 @@ input[type=search]:focus,.find:focus{border-color:var(--teal);outline:0;box-shad
 .apfs{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
 .apf{margin:4px 0}
 .apf summary{cursor:pointer;font-weight:700;font-size:.85rem;color:var(--cdac,var(--teal))}
+
+/* ---------- أدوات القراءة: أزرار أكبر وألوان أوضح ---------- */
+.btn{min-height:46px;padding:9px 16px;border-radius:14px;font-weight:600}
+.tabs .btn{min-height:44px;padding:8px 15px;border-radius:999px;font-weight:700}
+.tabs .btn.on{background:var(--teal);color:#fff;box-shadow:0 2px 8px rgba(15,118,110,.28)}
+.btn.t-teal{background:var(--tealbg);border-color:var(--teal);color:var(--teal)}
+.btn.t-gold{background:rgba(201,162,39,.16);border-color:var(--gold);color:#8a6d10}
+:root[data-theme=dark] .btn.t-gold{color:var(--gold)}
+.btn.nav{flex:1;display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:#fff;border-color:var(--teal);min-height:50px;font-weight:700;text-decoration:none}
+.btn.nav:hover{filter:brightness(1.06)}
+.rtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
+.rtools .zb{gap:8px}
+.rtools .zb .btn{min-width:52px;font-size:calc(17px*var(--z));font-weight:700}
+.rnav{display:flex;gap:8px;margin:8px 0 12px}
+.rprog{position:sticky;top:0;z-index:4;height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .15s linear}
+.rhelp{margin:2px 0 10px;color:var(--ink2);font-size:calc(12.5px*var(--z))}
+.v{line-height:var(--lh);padding:6px 10px;border-radius:10px;border-inline-start:4px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.v:hover{background:rgba(15,118,110,.06)}
+.v.sel{background:rgba(201,162,39,.18);border-inline-start-color:var(--gold)}
+:root[data-theme=dark] .v.sel{background:rgba(227,180,92,.18)}
+html.reading header.top{display:none}
+html.reading .tabs,html.reading .rnav,html.reading .rhelp{display:none}
+html.reading #app{max-width:720px}
+html.reading .v{font-size:calc(18.5px*var(--z))}
