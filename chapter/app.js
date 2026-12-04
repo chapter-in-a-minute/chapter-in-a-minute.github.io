@@ -106,9 +106,9 @@ const ICONS = [
     [/برص|طهارة|طاهر|نجس|مرض/, '🧼'], [/احص|عد |محاسب|جيش|حرب|قتال|سيف/, '⚔️'], [/غنم|بقر|ثور|كبش|حيوان|بهائم|ضان/, '🐑'],
 ];
 const iconFor = t => { const n = norm(t); for (const [re, ic] of ICONS) if (re.test(n)) return ic; return '📖'; };
-const TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['apolo', 'دفاع وعقيدة'], ['app', 'التطبيق']];
+const TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['apolo', 'دفاعيات'], ['apold', 'عقيدة'], ['app', 'التطبيق']];
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
-const tabsFor = (ch, hasAp) => TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'apolo' || hasAp));
+const tabsFor = (ch, hasApO, hasApD) => TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
 
 // ---------- verse references ----------
 const ABBR = {
@@ -519,14 +519,16 @@ async function viewBook(b, keep) {
     if (b.meta) { try { meta = await getMeta(b); } catch (e) { } }
     let apd = null;
     if (b.ap) { try { apd = await getApolo(b); } catch (e) { } }
-    const hasApB = !!(apd && ((apd.book.objections || []).length || (apd.book.doctrines || []).length));
-    if ((!meta && bookTab !== 'ch' && bookTab !== 'apolo') || (bookTab === 'apolo' && !hasApB)) bookTab = 'ch';
-    const bTabs = hasApB ? BOOK_TABS.concat([['apolo', 'دفاع وعقيدة']]) : BOOK_TABS;
+    const hasApBO = !!(apd && (apd.book.objections || []).length);
+    const hasApBD = !!(apd && (apd.book.doctrines || []).length);
+    if ((!meta && bookTab !== 'ch' && bookTab !== 'apolo' && bookTab !== 'apold') || (bookTab === 'apolo' && !hasApBO) || (bookTab === 'apold' && !hasApBD)) bookTab = 'ch';
+    const bTabs = BOOK_TABS.concat(hasApBO ? [['apolo', 'دفاعيات']] : [], hasApBD ? [['apold', 'عقيدة']] : []);
     let body = '';
-    if (meta || hasApB) body += `<div class="tabs booktabs" role="tablist">${bTabs.map(([v, l]) => `<button class="btn${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+    if (meta || hasApBO || hasApBD) body += `<div class="tabs booktabs" role="tablist">${bTabs.map(([v, l]) => `<button class="btn${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${l}</button>`).join('')}</div>`;
     if (bookTab === 'intro' && meta) body += metaBody(b, meta, b.id + '.intro', 'intro');
     else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
-    else if (bookTab === 'apolo' && hasApB) body += apoloBody(apd.book.objections || [], apd.book.doctrines || [], -1);
+    else if (bookTab === 'apolo' && hasApBO) body += apoloBody(apd.book.objections || [], [], -1);
+    else if (bookTab === 'apold' && hasApBD) body += apoloBody([], apd.book.doctrines || [], -1);
     else body += `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${rd.includes(c.n) ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</a>`).join('')}</div><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`;
     shell(esc(b.name), body, '#/');
     $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
@@ -592,9 +594,9 @@ async function viewChapter(b, n, keepTab) {
     try { data = await getBook(b); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
     const i = data.findIndex(c => c.n === n); if (i < 0) { location.hash = '#/b/' + b.id; return; }
     const ch = data[i], rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
-    let apCh = null;
-    if (b.ap) { try { const apd = await getApolo(b); if (apd) { const c = (apd.chapters || []).find(x => x.n === n); if (c && ((c.objections || []).length || (c.doctrines || []).length)) apCh = c; } } catch (e) { } }
-    const tabs = tabsFor(ch, !!apCh);
+    let apCh = null, apO = 0, apD = 0;
+    if (b.ap) { try { const apd = await getApolo(b); if (apd) { const c = (apd.chapters || []).find(x => x.n === n); if (c) { apO = (c.objections || []).length; apD = (c.doctrines || []).length; if (apO || apD) apCh = c; } } } catch (e) { } }
+    const tabs = tabsFor(ch, apO > 0, apD > 0);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(n)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${c.n === n ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${c.n === n ? ' ✓' : ''}</a>`).join('')}</div><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
@@ -645,8 +647,10 @@ async function viewChapter(b, n, keepTab) {
             }).join('');
             return cardSection(gi, esc(g.who + cntLbl(g.items.length)), inner, gi === (st.fq == null ? 0 : st.fq), g.who + ' ' + g.items.map(i => String(i.q.src || i.q.s || '') + ' ' + i.q.q).join(' '), 't-indigo');
         }).join('')}</div>` : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
-    } else if (curTab === 'apolo') {
-        body += (apCh ? `<input class="find" data-find="ap" placeholder="ابحث في الشبهات والعقائد" aria-label="بحث في الدفاع والعقيدة">` : '') + (apCh ? apoloBody(apCh.objections || [], apCh.doctrines || [], st.ap == null ? -1 : st.ap) : '<div class="box">لا يوجد محتوى دفاعي أو عقائدي لهذا الإصحاح بعد.</div>');
+    } else if (curTab === 'apolo' || curTab === 'apold') {
+        const isO = curTab === 'apolo';
+        const list = apCh ? (isO ? (apCh.objections || []) : (apCh.doctrines || [])) : [];
+        body += (list.length ? `<input class="find" data-find="ap" placeholder="${isO ? 'ابحث في الشبهات والردود' : 'ابحث في العقائد'}" aria-label="${isO ? 'بحث في الدفاعيات' : 'بحث في العقيدة'}">` : '') + (list.length ? apoloBody(isO ? list : [], isO ? [] : list, st.ap == null ? -1 : st.ap) : `<div class="box">${isO ? 'لا يوجد محتوى دفاعي لهذا الإصحاح بعد.' : 'لا يوجد محتوى عقائدي لهذا الإصحاح بعد.'}</div>`);
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }
@@ -655,12 +659,12 @@ async function viewChapter(b, n, keepTab) {
     $app.querySelector('main').innerHTML = body;
 
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
-    const cardTab = curTab === 'tafsir' || curTab === 'fathers' || curTab === 'bg' || curTab === 'apolo';
+    const cardTab = curTab === 'tafsir' || curTab === 'fathers' || curTab === 'bg' || curTab === 'apolo' || curTab === 'apold';
     bindInteractions(b, cardTab ? key : null);
     if (cardTab) {
         $app.querySelectorAll('.cd').forEach(cd => {
             const h = cd.querySelector('.cd-h');
-            h.onclick = () => { cd.classList.toggle('open'); const slot = curTab === 'tafsir' ? 'open' : (curTab === 'fathers' ? 'fq' : (curTab === 'apolo' ? 'ap' : 'bg')); savePos(key, { [slot]: cd.classList.contains('open') ? +cd.dataset.i : -1 }); };
+            h.onclick = () => { cd.classList.toggle('open'); const slot = curTab === 'tafsir' ? 'open' : (curTab === 'fathers' ? 'fq' : ((curTab === 'apolo' || curTab === 'apold') ? 'ap' : 'bg')); savePos(key, { [slot]: cd.classList.contains('open') ? +cd.dataset.i : -1 }); };
         });
     }
     if (curTab === 'pts') {
