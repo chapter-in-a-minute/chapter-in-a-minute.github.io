@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'e8bc0083acff6';
+const BUILD = 'e9f21b72b7723';
 const SHELL = 'ekhah-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'books-index.json', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/cairo-arabic-700.woff2', 'fonts/arefruqaa-arabic-700.woff2'];
 const REST = ['books.json', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-48.png', 'icons/hero.jpg', 'fonts/cairo-latin-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/noto-greek-700.woff2'];
