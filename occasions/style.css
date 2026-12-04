@@ -106,3 +106,22 @@ button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 @media (hover:none){*{-webkit-touch-callout:none}a,button{-webkit-user-select:none;user-select:none}}
 
 .zb{display:inline-flex;gap:4px;align-items:center}.ib.zv{min-width:58px;font-size:.85rem}.ib.lhb{font-size:.85rem}
+
+/* livelier layer: icons, press feedback, progress grow, check pop */
+a.card .nm::before{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;margin-inline-end:.5rem;border-radius:50%;background:var(--soft);border:1.5px solid var(--gold);font-size:1.05rem;vertical-align:middle;font-family:system-ui,sans-serif;transition:transform .25s}
+a.card[href$="/afrah"] .nm::before{content:"💍"}
+a.card[href$="/eyad"] .nm::before{content:"🕯️"}
+a.card[href$="/ganayez"] .nm::before{content:"🕊️"}
+a.card[href$="/khidma"] .nm::before{content:"📖"}
+a.card[href$="/other"] .nm::before{content:"✨"}
+a.card:active .nm::before{transform:scale(1.2) rotate(-8deg)}
+a.card:active,a.row:active{box-shadow:0 1px 3px rgba(0,0,0,.2);background:var(--soft)}
+a.row{transition:transform .12s,background .12s}
+a.row:active{transform:scale(.98)}
+@keyframes occGrow{from{transform:scaleX(0)}}
+a.card .bar i{transform-origin:right;animation:occGrow .8s cubic-bezier(.2,.7,.2,1) .25s backwards}
+@keyframes occPop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.pts li.pt.on .ptck{animation:occPop .35s ease}
+.ib.on{animation:occPop .3s ease}
+.ib:active{background:var(--soft)}
+@media(prefers-reduced-motion:reduce){a.card .bar i,.pts li.pt.on .ptck,.ib.on{animation:none}}
