@@ -59,13 +59,13 @@ a.row .st{color:var(--gold);font-size:1.2rem}
 
 .pts{margin:.2rem 0 0;padding:0 1.3rem 0 0;line-height:1.9;font-size:var(--fs,1rem)}.pts li{margin:.35rem 0}
 
-/* ---------- علامة الاستخدام ---------- */
-.chip{flex:none;align-self:center;font-family:var(--font-pt,system-ui);font-size:.72em;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(15,118,110,.12);color:#0f766e;border:1px solid rgba(15,118,110,.28)}
-.chip.full{background:#0f766e;color:#fff;border-color:#0f766e}
-.row.done .chip{opacity:.9}
-.imark{flex:none;margin-inline-start:auto;font:inherit;font-size:.78em;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:transparent;color:inherit;cursor:pointer;min-height:34px}
-.imark.on{background:#0f766e;border-color:#0f766e;color:#fff}
-.item{position:relative;transition:box-shadow .2s,border-color .2s}
-.item.used{border-color:rgba(15,118,110,.55);box-shadow:0 0 0 1px rgba(15,118,110,.25) inset}
-.item.used::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;border-start-start-radius:inherit;border-end-start-radius:inherit;background:#0f766e}
-@media(prefers-color-scheme:dark){.chip{background:rgba(79,179,166,.16);color:#9fe0d6;border-color:rgba(79,179,166,.35)}.chip.full{background:#2f8f84;color:#fff}}
+/* ---------- علامة على كل عنصر داخل العناصر ---------- */
+.pts li.pt{cursor:pointer;display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:5px 8px;margin-inline-start:-8px;transition:background .18s,color .18s}
+.pts li.pt .ptck{flex:none;width:1.15em;height:1.15em;line-height:1.15em;text-align:center;border-radius:999px;font-weight:700;font-size:.78em;border:1px solid rgba(0,0,0,.22);color:transparent;margin-top:.35em;transition:all .18s}
+.pts li.pt.on{background:rgba(15,118,110,.12);color:#0b5f58;font-weight:600}
+.pts li.pt.on .ptck{background:#0f766e;border-color:#0f766e;color:#fff}
+.pts li.pt:active{background:rgba(15,118,110,.2)}
+@media(prefers-color-scheme:dark){
+.pts li.pt.on{background:rgba(79,179,166,.18);color:#cdeee8}
+.pts li.pt.on .ptck{background:#2f8f84;border-color:#2f8f84;color:#fff}
+}

@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '321691a01adc';
+const BUILD = 'e8c094a33edf';
 const SHELL = 'occ-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'data/occ.json', 'icons/icon-192.png', 'icons/icon-512.png', 'fonts/cairo-arabic-700.woff2', 'fonts/arefruqaa-arabic-700.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })))))); });
