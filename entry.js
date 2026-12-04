@@ -74,7 +74,7 @@ ${readHtml}
     let h = '';
     if (bkHits.length) h += `<h2 class="sh">الأسفار</h2>` + bkHits.slice(0, 4).map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join('');
     if (chHits.length) h += `<h2 class="sh">الإصحاحات <span class="sc">${ar(chHits.length)}</span></h2>` + chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${c.n}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join('');
-    if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="/bible-characters/#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${esc(x[2])}</span></a>`).join('');
+    if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3] || '/bible-characters/')}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${esc(x[2])}</span></a>`).join('');
     sr.innerHTML = h || `<p class="loading">لا نتائج لـ «${esc(q.value.trim())}».</p>`;
     sr.hidden = false; home.hidden = true;
   });

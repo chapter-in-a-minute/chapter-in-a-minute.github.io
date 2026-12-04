@@ -1,7 +1,7 @@
 'use strict';
-const BUILD = '93bd4c73dac9';
+const BUILD = 'c421b36be466';
 const SHELL = 'hub-shell-' + BUILD;
-const FILES = ['./', 'index.html', 'entry.css', 'entry.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-192.png', 'icons/hub-512.png', 'icons/taamolat.png', 'icons/chapter.png', 'icons/characters.png', 'icons/psychopathy.png', 'icons/occasions.png'];
+const FILES = ['./', 'index.html', 'entry.css', 'entry.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-192.png', 'icons/hub-512.png', 'icons/taamolat.png', 'icons/chapter.png', 'icons/men.png', 'icons/women.png', 'icons/psychopathy.png', 'icons/occasions.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })))))); });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
