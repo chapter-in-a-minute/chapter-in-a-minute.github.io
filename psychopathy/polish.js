@@ -29,3 +29,23 @@
   setInterval(tick, 1200);
   tick();
 })();
+
+/* line spacing: 6 steps, default (step 4) leaves the original look untouched */
+(function () {
+  var S = [1.4, 1.55, 1.7, 1.9, 2.15, 2.4], D = 3, K = 'psy.lh', t;
+  var i = D;
+  try { var v = parseInt(localStorage.getItem(K), 10); if (v >= 0 && v < S.length) i = v; } catch (e) {}
+  function apply() {
+    var r = document.documentElement;
+    if (i === D) r.removeAttribute('data-lh'); else { r.setAttribute('data-lh', i); r.style.setProperty('--lhv', S[i]); }
+  }
+  apply();
+  window.pxLh = function () {
+    i = (i + 1) % S.length; apply();
+    try { localStorage.setItem(K, i); } catch (e) {}
+    var n = document.getElementById('px-toast');
+    if (!n) { n = document.createElement('div'); n.id = 'px-toast'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+    n.textContent = 'تباعد الأسطر: ' + (i + 1).toLocaleString('ar-EG') + ' من ' + S.length.toLocaleString('ar-EG') + (i === D ? ' (الأصلي)' : '');
+    n.className = 'on'; clearTimeout(t); t = setTimeout(function () { n.className = ''; }, 1400);
+  };
+})();

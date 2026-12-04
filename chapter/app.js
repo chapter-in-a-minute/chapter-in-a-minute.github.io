@@ -695,8 +695,11 @@ let curTab = 'text';
 let ptIndex = 0;
 let pending = null;
 /* ---------- aids de lecture ---------- */
-const LHS = [1.85, 2.05, 2.3, 2.6];
-let lhIdx = Math.min(LHS.length - 1, Math.max(0, store.get('ekhah-lh.v1', 1)));
+const LHS = [1.4, 1.55, 1.7, 1.85, 2.05, 2.3, 2.6], LHD = 4;
+/* v2 adds three tighter steps in front; the old stored index (0-3) maps +3, and the default (2.05) stays the default */
+let lhIdx = store.get('ekhah-lh.v2', null);
+if (lhIdx === null) { const o = store.get('ekhah-lh.v1', 1); lhIdx = Math.min(3, Math.max(0, o)) + 3; }
+lhIdx = Math.min(LHS.length - 1, Math.max(0, lhIdx));
 let rmode = !!store.get('ekhah-rmode.v1', false);
 let selVerses = {};
 function applyRead() {
@@ -732,7 +735,7 @@ async function viewChapter(b, n, keepTab) {
     if (curTab === 'text') {
         const prevN = i > 0 ? data[i - 1].n : null, nextN = i < data.length - 1 ? data[i + 1].n : null;
         const sel = selVerses[b.id + '.' + n] || [];
-        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="zb"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div><button class="btn t-gold" id="lhbtn" aria-label="تباعد الأسطر">تباعد الأسطر</button><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}">وضع القراءة</button></div><div class="rnav">${prevN ? `<a class="btn nav" href="#/b/${b.id}/${prevN}">‹ الإصحاح السابق</a>` : ''}${nextN ? `<a class="btn nav" href="#/b/${b.id}/${nextN}">الإصحاح التالي ›</a>` : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
+        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="zb"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div><button class="btn t-gold" id="lhbtn" aria-label="تباعد الأسطر">تباعد الأسطر ${ar(lhIdx + 1)}/${ar(LHS.length)}</button><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}">وضع القراءة</button></div><div class="rnav">${prevN ? `<a class="btn nav" href="#/b/${b.id}/${prevN}">‹ الإصحاح السابق</a>` : ''}${nextN ? `<a class="btn nav" href="#/b/${b.id}/${nextN}">الإصحاح التالي ›</a>` : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
@@ -832,7 +835,7 @@ async function viewChapter(b, n, keepTab) {
     pending = null;
     applyRead();
     const lhb = document.getElementById('lhbtn');
-    if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v1', lhIdx); applyRead(); };
+    if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v2', lhIdx); applyRead(); lhb.textContent = 'تباعد الأسطر ' + ar(lhIdx + 1) + '/' + ar(LHS.length); };
     const rmb = document.getElementById('rmbtn');
     if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
     $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => openVerse(b, n, +v.dataset.vn));

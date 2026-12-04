@@ -43,7 +43,7 @@ a.row .st{color:var(--gold);font-size:1.2rem}
 .item .ih{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .item .in{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:.85rem}
 .item .is{font-weight:700;color:var(--acc);font-size:.95rem}
-.item .ix{font-size:var(--fs,1.05rem);line-height:2}
+.item .ix{font-size:var(--fs,1.05rem);line-height:calc(2*var(--lm,1))}
 .item.verse{border-color:var(--gold);background:linear-gradient(var(--card),var(--card)) padding-box}
 .item.verse .ix{font-size:calc(var(--fs,1.05rem) + .08rem)}
 .item .rf{display:block;color:var(--mut);font-size:.8rem;margin-top:6px}
@@ -57,7 +57,7 @@ a.row .st{color:var(--gold);font-size:1.2rem}
 .toast.show{opacity:.95}
 @media(min-width:560px){.wrap{padding-top:28px}}
 
-.pts{margin:.2rem 0 0;padding:0 1.3rem 0 0;line-height:1.9;font-size:var(--fs,1rem)}.pts li{margin:.35rem 0}
+.pts{margin:.2rem 0 0;padding:0 1.3rem 0 0;line-height:calc(1.9*var(--lm,1));font-size:var(--fs,1rem)}.pts li{margin:.35rem 0}
 
 /* ---------- علامة على كل عنصر داخل العناصر ---------- */
 .pts li.pt{cursor:pointer;display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:5px 8px;margin-inline-start:-8px;transition:background .18s,color .18s}
@@ -104,3 +104,5 @@ a,button,summary,label,input,select,textarea,[role=button],.card,.tbtn,.ib,[data
 a:active,button:active,[role=button]:active,.card:active,.tbtn:active,.ib:active{opacity:.82;transform:scale(.97);transition:transform .06s,opacity .06s}
 button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 @media (hover:none){*{-webkit-touch-callout:none}a,button{-webkit-user-select:none;user-select:none}}
+
+.zb{display:inline-flex;gap:4px;align-items:center}.ib.zv{min-width:58px;font-size:.85rem}.ib.lhb{font-size:.85rem}

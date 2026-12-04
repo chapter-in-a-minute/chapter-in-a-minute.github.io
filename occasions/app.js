@@ -14,6 +14,8 @@
   let fav = ls('occ-fav.v1', []), read = ls('occ-read.v1', []);
   let done = ls('occ-done.v1', []);
   let fs = ls('occ-fs.v1', 1.05);
+  const LM = [.7, .8, .9, 1, 1.15, 1.3], LD = 3; let lh = ls('occ-lh.v1', LD); if (!(lh >= 0 && lh < LM.length)) lh = LD;
+  const pc = f => Math.round(f / 1.05 * 100).toLocaleString('ar-EG') + '٪';
   const key = (a, b, c) => a + '.' + b + '.' + c;
   const total = t => t.s.length;
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
@@ -72,8 +74,8 @@
     sv('occ-last.v1', k);
     const isF = fav.includes(k);
     let h = head(t.n, s.name, '#/t/' + sid + '/' + ti);
-    h += `<div class="sermon" style="--fs:${fs}rem"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p><h2>${esc(x.t)}</h2>
-    <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><button class="ib" data-a="plus">أ+</button><button class="ib" data-a="minus">أ−</button></div>`;
+    h += `<div class="sermon" style="--fs:${fs}rem;--lm:${LM[lh]}"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p><h2>${esc(x.t)}</h2>
+    <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><span class="zb" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">أ−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">أ+</button></span><button class="ib lhb" data-a="lh" aria-label="تباعد الأسطر">↕ التباعد</button></div>`;
     x.items.forEach((it, n) => {
       const cls = n === 0 ? 'verse' : (it.w ? 'fa' : '');
       const pts = it.l ? `<ol class="pts">${it.l.map((z, pi) => { const dk = k + '.' + n + '.' + pi, on = done.includes(dk); return `<li class="pt${on ? ' on' : ''}" data-a="pt" data-e="${n}" data-p="${pi}" role="button" tabindex="0"><span class="ptck" aria-hidden="true">${on ? '✓' : ''}</span><span class="ptx">${esc(z)}</span></li>`; }).join('')}</ol>` : `<p class="ix">${esc(it.x)}</p>`;
@@ -112,7 +114,8 @@
       }
       if (a === 'fav') { fav = fav.includes(k) ? fav.filter(z => z !== k) : fav.concat(k); sv('occ-fav.v1', fav); const on = fav.includes(k); b.classList.toggle('on', on); b.textContent = on ? '★ في المفضلة' : '☆ أضف للمفضلة'; }
       else if (a === 'copy') { const t = plain(p[1], +p[2], +p[3]); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ')); }
-      else { fs = Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); document.querySelector('.sermon').style.setProperty('--fs', fs + 'rem'); }
+      else if (a === 'lh') { lh = (lh + 1) % LM.length; sv('occ-lh.v1', lh); document.querySelector('.sermon').style.setProperty('--lm', LM[lh]); toast('تباعد الأسطر: ' + (lh + 1).toLocaleString('ar-EG') + ' من ' + LM.length.toLocaleString('ar-EG') + (lh === LD ? ' (الأصلي)' : '')); }
+      else { fs = a === 'zreset' ? 1.05 : Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); document.querySelector('.sermon').style.setProperty('--fs', fs + 'rem'); const zv = document.querySelector('.zv'); if (zv) zv.textContent = pc(fs); }
     });
   }
   const pg = document.createElement('div'); pg.className = 'pgbar'; pg.setAttribute('aria-hidden', 'true'); document.body.appendChild(pg);

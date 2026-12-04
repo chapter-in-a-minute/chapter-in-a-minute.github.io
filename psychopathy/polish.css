@@ -30,3 +30,24 @@ a,button,summary,label,input,select,textarea,[role=button],.card,.tbtn,.ib,[data
 a:active,button:active,[role=button]:active,.card:active,.tbtn:active,.ib:active{opacity:.82;transform:scale(.97);transition:transform .06s,opacity .06s}
 button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 @media (hover:none){*{-webkit-touch-callout:none}a,button{-webkit-user-select:none;user-select:none}}
+
+/* header controls: text size (with % and reset), line spacing, hub pill */
+.top{gap:6px;padding-block:6px}
+.top .brand{font-size:calc(15.5px*var(--z));overflow:hidden;text-overflow:ellipsis}
+.zb{display:flex;gap:3px;align-items:center;direction:rtl}
+.top .tbtn{min-width:38px;height:38px;min-height:38px;border-radius:12px;padding:0 6px;font-size:15px;line-height:1}
+.top .tbtn.zv{min-width:50px;font-size:13px;font-variant-numeric:tabular-nums}
+.top .tbtn.lhb{font-size:19px}
+.pill-in{flex:none;display:inline-flex;align-items:center;height:38px;padding:0 12px;border-radius:999px;background:#fff;color:#0f766e;font:700 13px/1 inherit;font-family:inherit;text-decoration:none;box-shadow:0 1px 4px #0003;transition:transform .06s}
+.pill-in:active{transform:scale(.95)}
+#px-toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90%;padding:10px 16px;border-radius:999px;background:#1f2933e6;color:#fff;font-size:14px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:70}
+#px-toast.on{opacity:1;transform:none}
+html[data-lh] main p,html[data-lh] main li,html[data-lh] main td,html[data-lh] main dd,html[data-lh] main blockquote{line-height:var(--lhv)!important}
+/* livelier cards */
+.grid .card{border-radius:20px;border:1px solid #e3ded3;background:linear-gradient(160deg,#fff 60%,var(--soft));box-shadow:0 2px 8px #1f29330d;position:relative;overflow:hidden}
+.grid .card::before{content:"";position:absolute;inset-inline-end:-22px;top:-22px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#0f766e22,transparent 70%);pointer-events:none}
+.grid .card:active{transform:scale(.97);box-shadow:0 1px 3px #1f293322;background:var(--soft)}
+.chip,.ghost,.opt,.myth-btn{border-radius:14px}
+.chip:active,.ghost:active,.opt:active,.myth-btn:active,.toc a:active{background:var(--soft);transform:scale(.95)}
+@media(hover:none){.card:hover{transform:none;box-shadow:none}}
+@media(prefers-color-scheme:dark){.pill-in{background:#eafffa;color:#0b4f49}}
