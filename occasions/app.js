@@ -19,7 +19,7 @@
   const head = (title, sub, back) => `<header class="top">${back ? `<a class="ib" href="${back}" aria-label="رجوع">›</a>` : `<a class="ib" href="/" aria-label="المدخل">المدخل</a>`}<h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></header>`;
 
   function home(q) {
-    let h = head('عظات مناسبات', ar(secs.reduce((n, s) => n + secCount(s), 0)) + ' عظة، كل عظة خمسة عناصر');
+    let h = head('عظات مناسبات', ar(secs.reduce((n, s) => n + secCount(s), 0)) + ' عظة، لكل عظة الآية وأقوال الآباء وثلاث نقاط');
     h += `<input class="search" type="search" placeholder="ابحث في العناوين والعظات" value="${esc(q || '')}" aria-label="بحث">`;
     if (q) {
       const r = [];
