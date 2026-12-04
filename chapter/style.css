@@ -303,3 +303,4 @@ html.reading .v{font-size:calc(18.5px*var(--z))}
 @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #app main{animation:fadeup .3s ease both}
 @media(prefers-reduced-motion:reduce){#app main{animation:none}}
+@media(min-width:700px){.hero.hcard{max-width:440px;margin-inline:auto}}
