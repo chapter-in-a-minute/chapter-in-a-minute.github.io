@@ -344,6 +344,28 @@ async function getBook(b) {
     cacheMem[b.id] = (await res.json()).map(sanitizeCh);
     return cacheMem[b.id];
 }
+let fullP = null;
+function loadFullBooks() {
+    if (fullP) return fullP;
+    fullP = (async () => {
+        let j = null;
+        for (let k = 0; k < 3 && !j; k++) {
+            try { const r = await fetch('books.json', { cache: 'no-cache' }); if (r.ok) j = await r.json(); } catch (e) { }
+            if (!j) await new Promise(z => setTimeout(z, 1000 * (k + 1)));
+        }
+        if (!j) { fullP = null; return; }
+        j.books.forEach(f => { const b = BOOKS.find(x => x.id === f.id); if (b && b._stub) { b.ch = f.ch; b._stub = 0; } });
+        const h = location.hash;
+        if ((h === '' || h === '#' || h === '#/') && !document.querySelector('input:focus')) route();
+    })();
+    return fullP;
+}
+async function ensureCh(b) {
+    if (!b || !b._stub) return;
+    const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
+    if (h) { try { b.ch = await getSmall('data/c/' + h + '/ch.json'); b._stub = 0; return; } catch (e) { } }
+    await loadFullBooks();
+}
 async function getChapter(b, n) {
     if (cacheMem[b.id]) { const c0 = cacheMem[b.id].find(x => +x.n === +n); if (c0) return c0; }
     const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
@@ -600,6 +622,7 @@ function metaBody(b, meta, key, which) {
     <div class="secs">${body}</div>${notesHTML()}</div>`;
 }
 async function viewBook(b, keep) {
+    await ensureCh(b);
     NOTES = null;
     if (!keep) bookTab = 'ch';
     const rd = read[b.id] || [];
@@ -688,6 +711,7 @@ function updateRProg() {
 }
 addEventListener('scroll', updateRProg, { passive: true });
 async function viewChapter(b, n, keepTab) {
+    await ensureCh(b);
     NOTES = [];
     if (last && (last.b !== b.id || last.n !== n)) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); } else if (!last) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); }
     const key = posKey(b, n), st = getPos(key);
@@ -884,11 +908,15 @@ window.addEventListener('hashchange', route);
 (async function init() {
     setupSW();
     try {
-        let res = await fetch('books.json', { cache: 'no-cache' }).catch(() => null);
-        if (!res || !res.ok) res = await caches.match('books.json');
+        let res = await fetch('books-index.json', { cache: 'no-cache' }).catch(() => null);
+        let stub = true;
+        if (!res || !res.ok) res = await caches.match('books-index.json');
+        if (!res) { stub = false; res = await fetch('books.json', { cache: 'no-cache' }).catch(() => null); if (!res || !res.ok) res = await caches.match('books.json'); }
         const j = await res.json(); BOOKS = j.books; BUILD = j.build;
+        if (stub) BOOKS.forEach(b => { b._stub = 1; b.ch.forEach(c => { c.t = ''; c.g = ''; }); });
     } catch (e) { $app.innerHTML = '<p style="padding:20px">تعذر تحميل الفهرس. افتح التطبيق مرة واحدة مع اتصال بالإنترنت.</p>'; return; }
     route();
+    if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
     let autoDl = false; try { autoDl = !!localStorage.getItem('ekhah-dl-ok'); } catch (e) { }
     if (autoDl) setTimeout(downloadAll, 15000); else paintDl();
 })();
