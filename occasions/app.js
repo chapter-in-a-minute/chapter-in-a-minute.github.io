@@ -21,12 +21,18 @@
 
   function home(q) {
     let h = head('عظات مناسبات', ar(secs.reduce((n, s) => n + secCount(s), 0)) + ' عظة، لكل عظة الآية وأقوال الآباء وسبع نقاط');
-    h += `<input class="search" type="search" placeholder="ابحث في العناوين والعظات" value="${esc(q || '')}" aria-label="بحث">`;
+    h += `<div class="sbox"><input class="search" type="search" placeholder="ابحث في العناوين والعظات" value="${esc(q || '')}" aria-label="بحث"><button class="qc" type="button" aria-label="مسح البحث">✕</button></div>`;
     if (q) {
       const r = [];
       secs.forEach(s => s.titles.forEach((t, ti) => t.s.forEach((x, i) => { if ((t.n + ' ' + x.t + ' ' + x.ref).includes(q)) r.push({ s, t, ti, x, i }); })));
       h += r.length ? `<div class="grid">${r.slice(0, 60).map(o => row(o.s, o.ti, o.i, o.x, o.s.name + ' · ' + o.t.n)).join('')}</div>` : '<p class="empty">لا نتائج.</p>';
       return h;
+    }
+    const lk = ls('occ-last.v1', null);
+    if (lk) {
+      const [lsid, lti, li] = String(lk).split('.');
+      const lsec = secs.find(z => z.id === lsid), ltt = lsec && lsec.titles[+lti], lsm = ltt && ltt.s[+li];
+      if (lsm) h += `<a class="cont" href="#/d/${lsid}/${lti}/${li}"><span class="ck">تابع من حيث توقفت</span><span class="ct">${esc(lsm.t)}</span><span class="cs">${esc(lsec.name)} · ${esc(ltt.n)}</span></a>`;
     }
     const f = fav.length;
     h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card" href="#/s/${s.id}"><span class="nm">${esc(s.name)}</span><span class="ct">${s.titles.length ? ar(s.titles.length) + ' عناوين' : ''}${c ? ' · ' + ar(c) + ' عظة' : ' · قيد الإعداد'}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
@@ -54,6 +60,7 @@
     const s = secs.find(x => x.id === sid), t = s && s.titles[ti], x = t && t.s[i]; if (!x) return home();
     const k = key(sid, ti, i);
     if (!read.includes(k)) { read.push(k); sv('occ-read.v1', read); }
+    sv('occ-last.v1', k);
     const isF = fav.includes(k);
     let h = head(t.n, s.name, '#/t/' + sid + '/' + ti);
     h += `<div class="sermon" style="--fs:${fs}rem"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p><h2>${esc(x.t)}</h2>
@@ -79,6 +86,7 @@
     else if (p[0] === 'd') h = sermon(p[1], +p[2], +p[3]);
     else h = home();
     $app.innerHTML = `<div class="wrap">${h}</div>`;
+    document.querySelectorAll('.qc').forEach(b => b.onclick = () => { location.hash = '#/'; });
     window.scrollTo(0, 0);
     const sb = document.querySelector('.search');
     if (sb) sb.oninput = () => { const q = sb.value.trim(); const w = document.querySelector('.wrap'); const keep = sb.selectionStart; w.innerHTML = home(q); const nb = w.querySelector('.search'); nb.focus(); nb.setSelectionRange(keep, keep); nb.oninput = sb.oninput; };
@@ -98,6 +106,8 @@
       else { fs = Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); document.querySelector('.sermon').style.setProperty('--fs', fs + 'rem'); }
     });
   }
+  const pg = document.createElement('div'); pg.className = 'pgbar'; pg.setAttribute('aria-hidden', 'true'); document.body.appendChild(pg);
+  addEventListener('scroll', () => { const d = document.documentElement, m = d.scrollHeight - d.clientHeight; pg.style.transform = 'scaleX(' + (m > 0 ? Math.min(1, d.scrollTop / m) : 0) + ')'; }, { passive: true });
   window.addEventListener('hashchange', route);
   route();
   if ('serviceWorker' in navigator) { try { await navigator.serviceWorker.register('sw.js'); } catch (e) {} }
