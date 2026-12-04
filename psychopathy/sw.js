@@ -1,4 +1,4 @@
-const C='psy-mx88wbna';const F=["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-16.png","favicon-32.png","favicon-48.png","photos/door-cover.png","assets/index-Cn0vRYmU.js","assets/index-CevOlcb3.css"];
+const C='psy-1acd372b';const F=["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-16.png","favicon-32.png","favicon-48.png","photos/door-cover.png","assets/index-e21a0e66.js","assets/index-CevOlcb3.css"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('psy-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
