@@ -56,3 +56,5 @@ a.row .st{color:var(--gold);font-size:1.2rem}
 .toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:.95}
 @media(min-width:560px){.wrap{padding-top:28px}}
+
+.pts{margin:.2rem 0 0;padding:0 1.3rem 0 0;line-height:1.9;font-size:var(--fs,1rem)}.pts li{margin:.35rem 0}

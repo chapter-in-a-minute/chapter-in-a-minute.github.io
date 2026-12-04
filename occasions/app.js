@@ -59,7 +59,7 @@
     <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><button class="ib" data-a="plus">أ+</button><button class="ib" data-a="minus">أ−</button></div>`;
     x.items.forEach((it, n) => {
       const cls = n === 0 ? 'verse' : (it.w ? 'fa' : '');
-      h += `<div class="item ${cls}"><div class="ih"><span class="in">${ar(n + 1)}</span><span class="is">${esc(it.s)}</span></div><p class="ix">${esc(it.x)}</p>${it.r ? `<span class="rf">${esc(it.r)}</span>` : ''}${it.w ? `<span class="wh">${esc(it.w)}</span><span class="sr">${it.o ? esc(it.o) + ' · ' : ''}من تفسير القمص تادرس يعقوب ملطي، ${esc(it.c)}</span>` : ''}</div>`;
+      h += `<div class="item ${cls}"><div class="ih"><span class="in">${ar(n + 1)}</span><span class="is">${esc(it.s)}</span></div>${it.l?`<ol class="pts">${it.l.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>`:`<p class="ix">${esc(it.x)}</p>`}${it.r ? `<span class="rf">${esc(it.r)}</span>` : ''}${it.w ? `<span class="wh">${esc(it.w)}</span><span class="sr">${it.o ? esc(it.o) + ' · ' : ''}من تفسير القمص تادرس يعقوب ملطي، ${esc(it.c)}</span>` : ''}</div>`;
     });
     const pv = i > 0 ? `<a class="ib" href="#/d/${sid}/${ti}/${i - 1}">› السابقة</a>` : '', nx = i < t.s.length - 1 ? `<a class="ib" href="#/d/${sid}/${ti}/${i + 1}">التالية ‹</a>` : '';
     h += `<div class="nav">${nx}${pv}</div></div>`;
@@ -67,7 +67,7 @@
   }
   function plain(sid, ti, i) {
     const s = secs.find(x => x.id === sid), t = s.titles[ti], x = t.s[i];
-    return [t.n + ' · ' + x.t, ''].concat(x.items.map((it, n) => ar(n + 1) + '. ' + it.s + ': ' + it.x + (it.r ? ' (' + it.r + ')' : '') + (it.w ? ' (' + it.w + '، ' + it.c + ')' : ''))).join('\n');
+    return [t.n + ' · ' + x.t, ''].concat(x.items.map((it, n) => ar(n + 1) + '. ' + it.s + ': ' + (it.l ? '\n' + it.l.map(z => '- ' + z).join('\n') : it.x) + (it.r ? ' (' + it.r + ')' : '') + (it.w ? ' (' + it.w + '، ' + it.c + ')' : ''))).join('\n');
   }
   function route() {
     const p = location.hash.replace(/^#\/?/, '').split('/');
