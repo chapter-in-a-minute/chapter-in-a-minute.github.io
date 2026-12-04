@@ -32,7 +32,7 @@
         <span class="bk">تابع من حيث توقفت</span>
         <span class="bt">${esc(b.name)} · الإصحاح ${ar(ch.n)} — ${esc(ch.t)}</span>
         <span class="bpr"><i style="width:${pct}%"></i></span>
-        <span class="bp">قرأتَ ${ar(readCount)} من ${ar(total)} إصحاحًا</span>
+        <span class="bp">قرأتَ ${ar(readCount)} من ${ar(total)} إصحاحًا · <b class="pct">${ar(pct)}٪</b></span>
       </a>`;
     }
     const day = Math.floor(Date.now() / 86400000);
@@ -44,24 +44,31 @@
         <span class="tt">${esc(pick.b.name)} · الإصحاح ${ar(pick.c.n)}</span>
         <span class="td">${esc(pick.c.t)}</span>
         <span class="tg">${esc(pick.c.g)}</span>
+        <span class="go">اقرأ الآن ‹</span>
       </a>`;
     }
   } catch (e) { /* reading widgets stay hidden without data */ }
 
+  const hh = new Date().getHours();
+  const greet = hh < 12 ? 'صباح الخير' : hh >= 17 ? 'مساء الخير' : 'نهارك سعيد';
   $app.innerHTML = `<div class="wrap">
-<header class="top"><img src="icons/hub-192.png" alt="" width="44" height="44"><div><h1>المدخل</h1><p>كل التطبيقات في مكان واحد</p></div></header>
-<div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"></div>
+<header class="top"><img src="icons/hub-192.png" alt="" width="44" height="44"><div><h1>المدخل</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div></header>
+<div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div>
 <div id="sr" hidden></div>
 <div id="home">
 ${readHtml}
-<div class="grid">${apps.map(a => `<a class="card" href="${esc(a.url)}"><img src="${esc(a.icon)}" alt="" width="120" height="120"><span class="nm">${esc(a.name)}</span></a>`).join('')}</div>
+<p class="sec-h">التطبيقات</p>
+<div class="grid">${apps.map((a, i) => `<a class="card" style="--i:${i}" href="${esc(a.url)}"><img src="${esc(a.icon)}" alt="" width="120" height="120"><span class="nm">${esc(a.name)}</span></a>`).join('')}</div>
+<footer>يعمل دون إنترنت</footer>
 </div>
 </div>`;
 
   // Unified search: chapters (books.json) + characters (search-index.json)
   let charIdx = null;
   const q = document.getElementById('q'), sr = document.getElementById('sr'), home = document.getElementById('home');
+  const qc = document.getElementById('qc');
   q.addEventListener('input', async () => {
+    qc.hidden = !q.value;
     const t = norm(q.value.trim());
     if (t.length < 2) { sr.hidden = true; home.hidden = false; sr.innerHTML = ''; return; }
     if (!charIdx) { try { charIdx = await (await fetch('search-index.json', { cache: 'no-cache' })).json(); } catch (e) { charIdx = []; } }
@@ -78,6 +85,10 @@ ${readHtml}
     sr.innerHTML = h || `<p class="loading">لا نتائج لـ «${esc(q.value.trim())}».</p>`;
     sr.hidden = false; home.hidden = true;
   });
+
+  qc.addEventListener('click', () => { q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus(); });
+  const hdr = document.querySelector('header.top');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
   if ('serviceWorker' in navigator) {
     try {

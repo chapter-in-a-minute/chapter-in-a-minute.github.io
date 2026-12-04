@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '8acd0d8b2edd';
+const BUILD = 'a1f4c9d2b7e3';
 const SHELL = 'hub-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'entry.css', 'entry.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-192.png', 'icons/hub-512.png', 'icons/taamolat.png', 'icons/chapter.png', 'icons/men.png', 'icons/women.png', 'icons/psychopathy.png', 'icons/occasions.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })))))); });
