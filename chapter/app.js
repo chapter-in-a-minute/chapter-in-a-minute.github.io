@@ -251,6 +251,7 @@ const store = {
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 };
 let read = store.get('ekhah-read.v2', {});
+let fav = store.get('ekhah-fav.v1', {});
 let ptread = store.get('ekhah-ptread.v2', {});
 let zoom = store.get('ekhah-zoom.v1', 100);
 let pos = store.get('ekhah-pos.v2', {});
@@ -463,6 +464,7 @@ function viewIndex() {
   shell(APPX, `<a class="hero hcard" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}" aria-label="متابعة القراءة"><img src="icons/hero.jpg" alt="${APP}" width="640" height="640"><span class="herocap"><span class="hck">${lt && last ? 'متابعة القراءة' : 'ابدأ القراءة'}</span><span class="hct">${lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : APPX}</span></span><span class="hcx" aria-hidden="true">←</span></a>
   <button class="pcard" id="pcard" aria-expanded="false" aria-controls="plist"><span class="pct"><span class="pck">تقدّمك في القراءة</span><span class="pcn">قرأتَ ${ar(rt.r)} من ${ar(rt.t)} إصحاحًا</span></span><span class="pcbar" aria-hidden="true"><i style="width:${rt.pct}%"></i></span><span class="pcgo">اعرض تقدمك ›</span></button>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
+  ${(() => { const fl = []; BOOKS.forEach(b => (fav[b.id] || []).forEach(n => { const c = b.ch.find(x => x.n === n); if (c) fl.push({ b, c }); })); return fl.length ? `<h2>★ المفضلة <span class="cap">${ar(fl.length)} ${fl.length > 10 ? 'إصحاحًا' : fl.length > 2 ? 'إصحاحات' : 'إصحاحان'}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t)}</span></a>`).join('')}</div>` : ''; })()}
   <p class="cap">${ar(BOOKS.length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
   <div id="dl"></div>
   <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
@@ -655,7 +657,8 @@ async function viewChapter(b, n, keepTab) {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }
     body += notesHTML();
-    body += `<div class="actions"><button class="btn${rd ? ' on' : ''}" id="rd">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${data[i - 1].n}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${data[i + 1].n}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
+    const fv = (fav[b.id] || []).includes(n);
+    body += `<div class="actions"><button class="btn${rd ? ' on' : ''}" id="rd">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${data[i - 1].n}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${data[i + 1].n}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
     $app.querySelector('main').innerHTML = body;
 
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
@@ -696,6 +699,7 @@ async function viewChapter(b, n, keepTab) {
     }
     pending = null;
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
+    const fb = document.getElementById('fv'); if (fb) fb.onclick = () => { const a = fav[b.id] || []; fav[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-fav.v1', fav); viewChapter(b, n, true); };
     const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);
     if (!keepTab) window.scrollTo(0, 0);
 }

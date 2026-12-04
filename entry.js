@@ -4,6 +4,7 @@
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const norm = s => String(s).replace(/[\u064B-\u0652]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').toLowerCase();
   let apps = [];
   try {
     const r = await fetch('apps.json', { cache: 'no-cache' });
@@ -13,13 +14,12 @@
     return;
   }
 
-  // Reading widgets: continue-reading, progress, daily chapter (from the chapter app's own data)
-  let readHtml = '';
+  let booksData = null, readHtml = '';
   try {
     const rb = await fetch('chapter/books.json', { cache: 'no-cache' });
-    const books = (await rb.json()).books;
-    const total = books.reduce((s, b) => s + b.ch.length, 0);
-    const byId = {}; books.forEach(b => byId[b.id] = b);
+    booksData = (await rb.json()).books;
+    const total = booksData.reduce((s, b) => s + b.ch.length, 0);
+    const byId = {}; booksData.forEach(b => byId[b.id] = b);
     const ls = k => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
     const last = ls('ekhah-last.v1');
     const read = ls('ekhah-read.v2') || {};
@@ -35,10 +35,9 @@
         <span class="bp">قرأتَ ${ar(readCount)} من ${ar(total)} إصحاحًا</span>
       </a>`;
     }
-    // Daily chapter: fixed rotation through every chapter, no randomness
     const day = Math.floor(Date.now() / 86400000);
     let idx = total ? day % total : 0, pick = null;
-    for (const b of books) { if (idx < b.ch.length) { pick = { b, c: b.ch[idx] }; break; } idx -= b.ch.length; }
+    for (const b of booksData) { if (idx < b.ch.length) { pick = { b, c: b.ch[idx] }; break; } idx -= b.ch.length; }
     if (pick) {
       readHtml += `<a class="today" href="/chapter/#/b/${esc(pick.b.id)}/${pick.c.n}">
         <span class="tk">إصحاح اليوم</span>
@@ -51,9 +50,35 @@
 
   $app.innerHTML = `<div class="wrap">
 <header class="top"><img src="icons/hub-192.png" alt="" width="44" height="44"><div><h1>المدخل</h1><p>كل التطبيقات في مكان واحد</p></div></header>
+<div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"></div>
+<div id="sr" hidden></div>
+<div id="home">
 ${readHtml}
 <div class="grid">${apps.map(a => `<a class="card" href="${esc(a.url)}"><img src="${esc(a.icon)}" alt="" width="120" height="120"><span class="nm">${esc(a.name)}</span></a>`).join('')}</div>
+</div>
 </div>`;
+
+  // Unified search: chapters (books.json) + characters (search-index.json)
+  let charIdx = null;
+  const q = document.getElementById('q'), sr = document.getElementById('sr'), home = document.getElementById('home');
+  q.addEventListener('input', async () => {
+    const t = norm(q.value.trim());
+    if (t.length < 2) { sr.hidden = true; home.hidden = false; sr.innerHTML = ''; return; }
+    if (!charIdx) { try { charIdx = await (await fetch('search-index.json', { cache: 'no-cache' })).json(); } catch (e) { charIdx = []; } }
+    const chHits = [], bkHits = [];
+    if (booksData) booksData.forEach(b => {
+      if (norm(b.name).includes(t)) bkHits.push(b);
+      b.ch.forEach(c => { if (norm(c.t).includes(t) || norm(c.g).includes(t)) chHits.push({ b, c }); });
+    });
+    const cHits = charIdx.filter(x => norm(x[1]).includes(t) || norm(x[2]).includes(t));
+    let h = '';
+    if (bkHits.length) h += `<h2 class="sh">الأسفار</h2>` + bkHits.slice(0, 4).map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join('');
+    if (chHits.length) h += `<h2 class="sh">الإصحاحات <span class="sc">${ar(chHits.length)}</span></h2>` + chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${c.n}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join('');
+    if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="/bible-characters/#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${esc(x[2])}</span></a>`).join('');
+    sr.innerHTML = h || `<p class="loading">لا نتائج لـ «${esc(q.value.trim())}».</p>`;
+    sr.hidden = false; home.hidden = true;
+  });
+
   if ('serviceWorker' in navigator) {
     try {
       await navigator.serviceWorker.register('sw.js');
