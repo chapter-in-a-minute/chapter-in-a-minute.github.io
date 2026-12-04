@@ -19,7 +19,7 @@
   const head = (title, sub, back) => `<header class="top">${back ? `<a class="ib" href="${back}" aria-label="رجوع">›</a>` : `<a class="ib" href="/" aria-label="المدخل">المدخل</a>`}<h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></header>`;
 
   function home(q) {
-    let h = head('عظات مناسبات', ar(secs.reduce((n, s) => n + secCount(s), 0)) + ' عظة، لكل عظة الآية وأقوال الآباء وثلاث نقاط');
+    let h = head('عظات مناسبات', ar(secs.reduce((n, s) => n + secCount(s), 0)) + ' عظة، لكل عظة الآية وأقوال الآباء وسبع نقاط');
     h += `<input class="search" type="search" placeholder="ابحث في العناوين والعظات" value="${esc(q || '')}" aria-label="بحث">`;
     if (q) {
       const r = [];
@@ -59,7 +59,7 @@
     <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><button class="ib" data-a="plus">أ+</button><button class="ib" data-a="minus">أ−</button></div>`;
     x.items.forEach((it, n) => {
       const cls = n === 0 ? 'verse' : (it.w ? 'fa' : '');
-      h += `<div class="item ${cls}"><div class="ih"><span class="in">${ar(n + 1)}</span><span class="is">${esc(it.s)}</span></div>${it.l?`<ol class="pts">${it.l.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>`:`<p class="ix">${esc(it.x)}</p>`}${it.r ? `<span class="rf">${esc(it.r)}</span>` : ''}${it.w ? `<span class="wh">${esc(it.w)}</span><span class="sr">${it.o ? esc(it.o) + ' · ' : ''}من تفسير القمص تادرس يعقوب ملطي، ${esc(it.c)}</span>` : ''}</div>`;
+      h += `<div class="item ${cls}"><div class="ih"><span class="in">${ar(n + 1)}</span><span class="is">${esc(it.s)}</span></div>${it.l?`<ol class="pts">${it.l.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>`:`${it.l?`<ol class="pts">${it.l.map(z=>`<li>${esc(z)}</li>`).join('')}</ol>`:`<p class="ix">${esc(it.x)}</p>`}`}${it.r ? `<span class="rf">${esc(it.r)}</span>` : ''}${it.w ? `<span class="wh">${esc(it.w)}</span><span class="sr">${it.o ? esc(it.o) + ' · ' : ''}من تفسير القمص تادرس يعقوب ملطي، ${esc(it.c)}</span>` : ''}</div>`;
     });
     const pv = i > 0 ? `<a class="ib" href="#/d/${sid}/${ti}/${i - 1}">› السابقة</a>` : '', nx = i < t.s.length - 1 ? `<a class="ib" href="#/d/${sid}/${ti}/${i + 1}">التالية ‹</a>` : '';
     h += `<div class="nav">${nx}${pv}</div></div>`;
