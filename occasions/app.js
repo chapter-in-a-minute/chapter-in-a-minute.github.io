@@ -5,6 +5,7 @@
   const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="/" aria-label="المدخل">المدخل</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;
   let D;
   try { D = await (await fetch('data/occ.json', { cache: 'no-cache' })).json(); }
   catch (e) { try { D = await (await fetch('data/occ.json')).json(); } catch (e2) { $app.innerHTML = '<p class="loading">تعذّر تحميل العظات.</p>'; return; } }
