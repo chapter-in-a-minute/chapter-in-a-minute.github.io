@@ -225,6 +225,47 @@ async function openRef(bid, ch, range) {
         else location.hash = h;
     };
 }
+const arDigit = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function openVerse(b, n, vn) {
+    const el = sheet();
+    const key = b.id + '.' + n;
+    el.querySelector('.sht').textContent = b.name + ' ' + ar(n) + ': ' + ar(vn);
+    el.querySelector('.shc').innerHTML = '<p class="cap">جارٍ التحميل…</p>';
+    el.querySelector('.shf').innerHTML = '';
+    el.classList.add('open');
+    getBook(b).then(data => {
+        const c = data && data.find(x => +x.n === +n);
+        const v = c && (c.v || []).find(x => +x.n === +vn);
+        if (!v) { el.querySelector('.shc').innerHTML = '<p class="cap">تعذّر تحميل هذه الآية.</p>'; return; }
+        const sel = selVerses[key] || [];
+        const ptIdx = (c.pts || []).findIndex(x => +x.a <= +vn && +vn <= +x.b);
+        const tfIdx = (c.secs || []).findIndex(x => { const m = arDigit(x.r || '').match(/\d+/g) || []; if (!m.length) return false; const a = +m[0], z = +(m[1] || m[0]); return +vn >= a && +vn <= z; });
+        el.querySelector('.shc').innerHTML = '<p class="v shv"><b>' + ar(v.n) + '</b>' + esc(v.t) + '</p>' +
+            '<div class="vacts"><button class="btn t-teal" data-act="copy">نسخ الآية</button>' +
+            '<button class="btn t-gold" data-act="hl">' + (sel.includes(+vn) ? 'إزالة التظليل' : 'تظليل الآية') + '</button>' +
+            (ptIdx >= 0 ? '<button class="btn" data-act="pt">النقطة التي تشرحها</button>' : '') +
+            (tfIdx >= 0 ? '<button class="btn" data-act="tf">التفسير</button>' : '') + '</div>';
+        const hlb = el.querySelector('[data-act="hl"]');
+        if (hlb) hlb.onclick = () => {
+            const arr = selVerses[key] || [];
+            selVerses[key] = arr.includes(+vn) ? arr.filter(x => x !== +vn) : [...arr, +vn];
+            const on = selVerses[key].includes(+vn);
+            const dom = document.getElementById('v' + vn);
+            if (dom) dom.classList.toggle('sel', on);
+            hlb.textContent = on ? 'إزالة التظليل' : 'تظليل الآية';
+        };
+        const cb = el.querySelector('[data-act="copy"]');
+        if (cb) cb.onclick = async () => {
+            const txt = '(' + b.name + ' ' + ar(n) + ': ' + ar(vn) + ') ' + v.t;
+            try { await navigator.clipboard.writeText(txt); cb.textContent = 'تم النسخ ✓'; }
+            catch (e) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); cb.textContent = 'تم النسخ ✓'; } catch (_) { } t.remove(); }
+        };
+        const pb = el.querySelector('[data-act="pt"]');
+        if (pb) pb.onclick = () => { closeSheet(); curTab = 'pts'; ptIndex = ptIdx; savePos(key, { tab: 'pts', pt: ptIdx }); viewChapter(b, n, true); window.scrollTo(0, 0); };
+        const tb2 = el.querySelector('[data-act="tf"]');
+        if (tb2) tb2.onclick = () => { closeSheet(); curTab = 'tafsir'; savePos(key, { tab: 'tafsir', open: tfIdx }); viewChapter(b, n, true); window.scrollTo(0, 0); };
+    }).catch(() => { el.querySelector('.shc').innerHTML = '<p class="cap">تعذّر تحميل هذه الآية.</p>'; });
+}
 function openSrc(i) {
     const n = NOTES && NOTES[i];
     if (!n) return;
@@ -622,7 +663,7 @@ async function viewChapter(b, n, keepTab) {
     if (curTab === 'text') {
         const prevN = i > 0 ? data[i - 1].n : null, nextN = i < data.length - 1 ? data[i + 1].n : null;
         const sel = selVerses[b.id + '.' + n] || [];
-        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="zb"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div><button class="btn t-gold" id="lhbtn" aria-label="تباعد الأسطر">تباعد الأسطر</button><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}">وضع القراءة</button></div><div class="rnav">${prevN ? `<a class="btn nav" href="#/b/${b.id}/${prevN}">‹ الإصحاح السابق</a>` : ''}${nextN ? `<a class="btn nav" href="#/b/${b.id}/${nextN}">الإصحاح التالي ›</a>` : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتظليلها، واضغط مرة أخرى لإزالة التظليل.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
+        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="zb"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div><button class="btn t-gold" id="lhbtn" aria-label="تباعد الأسطر">تباعد الأسطر</button><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}">وضع القراءة</button></div><div class="rnav">${prevN ? `<a class="btn nav" href="#/b/${b.id}/${prevN}">‹ الإصحاح السابق</a>` : ''}${nextN ? `<a class="btn nav" href="#/b/${b.id}/${nextN}">الإصحاح التالي ›</a>` : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
@@ -675,6 +716,10 @@ async function viewChapter(b, n, keepTab) {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }
     body += notesHTML();
+    if (curTab === 'text') {
+        const pv2 = i > 0 ? data[i - 1].n : null, nx2 = i < data.length - 1 ? data[i + 1].n : null;
+        body += `<div class="chend"><div class="chend-t">وصلت إلى نهاية الإصحاح ${ar(n)}</div><div class="chend-b">${pv2 ? `<a class="btn nav" href="#/b/${b.id}/${pv2}">‹ الإصحاح السابق</a>` : ''}${nx2 ? `<a class="btn nav" href="#/b/${b.id}/${nx2}">الإصحاح التالي ›</a>` : ''}</div><button class="btn ghost" id="rd2">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button></div>`;
+    }
     const fv = (fav[b.id] || []).includes(n);
     body += `<div class="actions"><button class="btn${rd ? ' on' : ''}" id="rd">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${data[i - 1].n}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${data[i + 1].n}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
     $app.querySelector('main').innerHTML = body;
@@ -721,15 +766,35 @@ async function viewChapter(b, n, keepTab) {
     if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v1', lhIdx); applyRead(); };
     const rmb = document.getElementById('rmbtn');
     if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
-    $app.querySelectorAll('.v').forEach(v => v.onclick = () => {
-        const k = b.id + '.' + n, arr = selVerses[k] || [], vn = +v.dataset.vn;
-        selVerses[k] = arr.includes(vn) ? arr.filter(x => x !== vn) : [...arr, vn];
-        v.classList.toggle('sel');
-    });
+    $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => openVerse(b, n, +v.dataset.vn));
     updateRProg();
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
     const fb = document.getElementById('fv'); if (fb) fb.onclick = () => { const a = fav[b.id] || []; fav[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-fav.v1', fav); viewChapter(b, n, true); };
     const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);
+    const rd2 = document.getElementById('rd2'); if (rd2) rd2.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
+    if (curTab === 'text') {
+        const mEl = $app.querySelector('main');
+        mEl.dataset.pv = i > 0 ? data[i - 1].n : '';
+        mEl.dataset.nx = i < data.length - 1 ? data[i + 1].n : '';
+        if (!window.__swipeBound) {
+            window.__swipeBound = true;
+            const nav = to => { if (to) location.hash = location.hash.replace(/\/[^\/]+$/, '/' + to); };
+            let sx = 0, sy = 0, st = 0;
+            addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+            addEventListener('touchend', e => {
+                const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy;
+                if (Date.now() - st > 800 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
+                const m2 = document.querySelector('#app main'); if (!m2) return;
+                nav(dx < 0 ? m2.dataset.nx : m2.dataset.pv);
+            }, { passive: true });
+            addEventListener('keydown', e => {
+                if (/input|textarea/i.test(document.activeElement.tagName)) return;
+                const m2 = document.querySelector('#app main'); if (!m2) return;
+                if (e.key === 'ArrowLeft') nav(m2.dataset.nx);
+                if (e.key === 'ArrowRight') nav(m2.dataset.pv);
+            });
+        }
+    }
     if (!keepTab) window.scrollTo(0, 0);
 }
 
