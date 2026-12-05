@@ -124,3 +124,16 @@
   route();
   if ('serviceWorker' in navigator) { try { await navigator.serviceWorker.register('sw.js'); } catch (e) {} }
 })();
+
+/* زر «أعلى» للصفحات الطويلة — يظهر بعد التمرير ويرجع لأول الصفحة */
+(function () {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'totop'; b.id = 'toTop';
+  b.setAttribute('aria-label', 'العودة إلى أعلى الصفحة');
+  b.innerHTML = '<span class="tarr" aria-hidden="true">\u2191</span><span class="ttl">\u0623\u0639\u0644\u0649</span>';
+  b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  function upd() { b.classList.toggle('on', (window.scrollY || window.pageYOffset || 0) > 480); }
+  function mount() { if (!document.body.contains(b)) document.body.appendChild(b); upd(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  addEventListener('scroll', upd, { passive: true });
+})();
