@@ -235,15 +235,15 @@ function home() {
   </div></div>`;
 }
 function war() {
-  return `<div class="wrap"><div class="hero"><h1>عظات</h1><div class="rule"></div></div>
+  return head('عظات', '#/') + `<div class="wrap"><div class="hero"><h1>عظات</h1><div class="rule"></div></div>
   <div class="grid two">${cardLink('#/daily', '📅', 'يومية', 'قراءات اليوم و٣ عظات')}${cardLink('#/occ', '🎉', 'مناسبات', '٥ عظات، كل عظة ٥ عناصر')}</div></div>`;
 }
 function drasat() {
-  return `<div class="wrap"><div class="hero"><h1>دراسات</h1><div class="rule"></div></div>
+  return head('دراسات', '#/') + `<div class="wrap"><div class="hero"><h1>دراسات</h1><div class="rule"></div></div>
   <div class="grid two">${cardLink('#/char', '👥', 'شخصيات', 'رجال ونساء الكتاب')}${cardLink('#/bible', '📜', 'كتاب مقدس', 'عهد قديم وعهد جديد')}</div></div>`;
 }
 function charHome() {
-  return `<div class="wrap"><div class="hero"><h1>شخصيات</h1><div class="rule"></div></div>
+  return head('شخصيات', '#/d') + `<div class="wrap"><div class="hero"><h1>شخصيات</h1><div class="rule"></div></div>
   <div class="grid two">${cardLink('#/men', '👨', 'رجال', 'رجال الكتاب المقدس')}${cardLink('#/women', '👩', 'نساء', 'نساء الكتاب المقدس')}</div></div>`;
 }
 
