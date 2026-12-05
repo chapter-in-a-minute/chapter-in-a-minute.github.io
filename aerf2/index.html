@@ -139,6 +139,7 @@ a,button{transition:transform .12s ease,box-shadow .15s ease}
   border:2px solid var(--gold);border-radius:28px;padding:20px 20px 18px;box-shadow:var(--dsh);color:var(--ink)}
 .ocard::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold);opacity:.5;border-radius:21px;pointer-events:none}
 .ocard:active{transform:scale(.985)}
+.ochd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-bottom:6px}
 .emblem{display:grid;place-items:center;width:76px;height:76px;border-radius:22px;margin-bottom:4px;
   background:linear-gradient(180deg,#fff8e6,#f3e6c4);border:1.5px solid var(--gold2);box-shadow:var(--ish);color:var(--oc,#8c2f45)}
 .emblem svg{width:46px;height:46px;display:block}
@@ -555,8 +556,7 @@ async function occList() {
   h += `<div class="wrap"><div class="hero"><h1>عظات مناسبات</h1><p class="sub">خمس مناسبات، كل مناسبة خمسة عناصر</p><div class="rule"></div></div>`;
   h += `<div class="occ-grid">`;
   h += OCC2.map((s, i) => `<a class="ocard" href="#/occ/${i}" style="--oc:${s.accent}">
-    ${occEmblem(s)}
-    <span class="ochip">${esc(s.occ)}</span>
+    <span class="ochd">${occEmblem(s)}<span class="ochip">${esc(s.occ)}</span></span>
     <span class="onm">${esc(s.title)}</span>
     <span class="osum">${esc(s.sum)}</span>
     <span class="oref">${esc(s.ref)}</span>
@@ -567,7 +567,7 @@ async function occList() {
 function occSermon(i) {
   const s = OCC2[i];
   if (!s) return `<div class="wrap"><p class="load">العظة غير موجودة.</p></div>`;
-  let h = head(s.title, '#/occ');
+  let h = head(s.occ, '#/occ');
   h += `<div class="wrap"><div class="hero occ-hero" style="--oc:${s.accent}">${occEmblem(s, true)}
     <p class="ochipwrap"><span class="ochip">${esc(s.occ)}</span></p><h1>${esc(s.title)}</h1><p class="sub">${esc(s.ref)}</p><div class="rule"></div></div>`;
   h += `<div class="verse"><span class="vlb">الآية</span>${esc(s.ayah)}</div>`;
