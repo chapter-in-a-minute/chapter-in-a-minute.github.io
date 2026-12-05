@@ -1,4 +1,4 @@
-'use strict';
+app.js'use strict';
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const APP = 'إصحاح X دقيقة';
