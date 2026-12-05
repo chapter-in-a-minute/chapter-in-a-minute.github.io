@@ -1,7 +1,7 @@
 'use strict';
-const BUILD = 'k2';
+const BUILD = 'k3';
 const SHELL = 'kapsula-shell-' + BUILD;
-const FILES = ['./', 'index.html', 'manifest.webmanifest'];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => 0)))));
