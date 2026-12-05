@@ -685,6 +685,9 @@ async function fillHeroVerse() {
     vr.textContent = lt.b.name + ' ' + ar(lt.n) + ': ' + ar(heroV.n) + ' · فان دايك';
 }
 const ADD_IDS = ['esa', 'daa'];
+/* التتمة جزء داخل السفر، مش سفر مستقل: تظهر في صفحة السفر نفسه */
+const PART_OF = { esa: 'est', daa: 'dan' };
+const PART = { est: 'esa', dan: 'daa' };
 const isAdd = b => ADD_IDS.includes(b.id) || /^تتمة\s/.test(String((b && b.name) || ''));
 const canon = t => BOOKS.filter(b => !isAdd(b) && (!t || b.test === t));
 function bookCard(b) {
@@ -771,7 +774,7 @@ function viewTestament(t) {
     const cb = books.filter(b => !isAdd(b)), ab = books.filter(isAdd);
     const rd = cb.reduce((s, b) => s + (read[b.id] || []).length, 0);
     const tt = cb.reduce((s, b) => s + b.ch.length, 0);
-    const body = `<h2 class="tsec">${name} <span class="cap">${ar(cb.length)} سفرًا · ${ar(rd)} من ${ar(tt)} إصحاحًا</span></h2><div class="grid">${cb.map(bookCard).join('')}</div>${ab.length ? `<h2 class="allsec adds">التتمة <span class="cap">${ar(ab.length)} · موجودة في التطبيق ولا تُحسب ضمن ${ar(cb.length)} سفرًا</span></h2><div class="grid">${ab.map(bookCard).join('')}</div>` : ''}`;
+    const body = `<h2 class="tsec">${name} <span class="cap">${ar(cb.length)} سفرًا · ${ar(rd)} من ${ar(tt)} إصحاحًا</span></h2><div class="grid">${cb.map(bookCard).join('')}</div>`;
     shell('', body, '#/');
 }
 
@@ -829,7 +832,11 @@ async function viewBook(b, keep) {
     else if (bookTab === 'apolo' && hasApBO) body += apoloBody(apd.book.objections || [], [], -1);
     else if (bookTab === 'apold' && hasApBD) body += apoloBody([], apd.book.doctrines || [], -1);
     else body += `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${rd.includes(c.n) ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</a>`).join('')}</div><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`;
-    shell(esc(b.name), body, '#/');
+    if (bookTab === 'ch' && PART[b.id]) {
+        const pb = BOOKS.find(x => x.id === PART[b.id]);
+        if (pb) body += `<h2 class="allsec">جزء داخل السفر</h2><div class="grid"><a class="card" href="#/b/${pb.id}"><span class="nm">${esc(pb.name)}</span><span class="dt">${ar(pb.ch.length)} إصحاحًا · جزء داخل ${esc(b.name)}</span></a></div>`;
+    }
+    shell(esc(b.name), body, PART_OF[b.id] ? '#/b/' + PART_OF[b.id] : '#/');
     $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
     const cp = document.getElementById('chpick'), cl = document.getElementById('chplist');
     if (cp) cp.onclick = () => { const open = cp.getAttribute('aria-expanded') === 'true'; cp.setAttribute('aria-expanded', open ? 'false' : 'true'); cl.hidden = open; };
