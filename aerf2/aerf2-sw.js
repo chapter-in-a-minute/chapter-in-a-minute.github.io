@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-19';
+const BUILD = 'aerf2-20';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -9,24 +9,63 @@ const MAXCACHE = 6000000;
 const MAXENTRIES = 400;
 const NETWAIT = 2000;
 const PRECACHE_WAIT = 8000;
-const FILES = [
-  '/aerf2/', '/aerf2/index.html', '/aerf2/app.webmanifest', '/aerf2/daily/', '/aerf2/occasions/',
-  '/aerf2/bible/', '/aerf2/characters/men/', '/aerf2/characters/women/', '/aerf/20-aerf-icon-192.png',
-  '/aerf/22-aerf-icon-180.png', '/aerf/21-aerf-icon-512.png', '/aerf/23-aerf-icon-maskable-512.png',
-  '/entry.css', '/katamares/style.css', '/katamares/app.js', '/katamares/coptic.js', '/katamares/seasons.js',
-  '/katamares/data/days.json', '/katamares/data/med.json', '/occasions/style.css', '/occasions/app.js',
-  '/occasions/data/occ-lite.json', '/occasions/data/occ-body-afrah.json',
-  '/occasions/data/occ-body-eyad.json', '/occasions/data/occ-body-ganayez.json',
-  '/occasions/data/occ-body-khidma.json', '/occasions/data/occ-body-other.json', '/chapter/',
-  '/chapter/index.html', '/chapter/manifest.webmanifest', '/chapter/style.css', '/chapter/app.js',
-  '/chapter/books-index.json', '/chapter/books.json', '/chapter/data/gen.361eb33435.json',
-  '/bible-characters/style.css', '/bible-characters/app.js', '/bible-characters/men/',
-  '/bible-characters/women/', '/bible-characters/data/men-lite.json',
-  '/bible-characters/data/women-lite.json', '/bible-characters/data/portraits.json',
-  '/bible-characters/data/charbooks.json', '/aerf2/data/sermons-lite.json', '/icons/t-men.webp',
-  '/icons/t-women.webp', '/icons/t-occasions.webp', '/icons/t-chapter.webp', '/icons/t-taamolat.webp',
-  '/aerf2/icons/t-occasions-aerf2.webp', '/aerf2/icons/t-studies-aerf.webp', '/fonts/plex400.woff2',
-  '/fonts/plex700.woff2', '/bible-characters/data/k/men/p233aa1fc151b/c001.json',
+const CORE = [
+  '/aerf2/',
+  '/aerf2/index.html',
+  '/aerf2/app.webmanifest',
+  '/aerf2/daily/',
+  '/aerf2/occasions/',
+  '/aerf2/bible/',
+  '/aerf2/characters/men/',
+  '/aerf2/characters/women/',
+  '/entry.css',
+  '/katamares/style.css',
+  '/katamares/app.js',
+  '/katamares/coptic.js',
+  '/katamares/seasons.js',
+  '/occasions/style.css',
+  '/occasions/app.js',
+  '/chapter/',
+  '/chapter/index.html',
+  '/chapter/style.css',
+  '/chapter/app.js',
+  '/chapter/books-index.json',
+  '/chapter/books.json',
+  '/bible-characters/style.css',
+  '/bible-characters/app.js',
+  '/bible-characters/men/',
+  '/bible-characters/women/',
+  '/aerf/20-aerf-icon-192.png',
+  '/aerf/22-aerf-icon-180.png',
+  '/icons/t-men.webp',
+  '/icons/t-women.webp',
+  '/icons/t-occasions.webp',
+  '/icons/t-chapter.webp',
+  '/icons/t-taamolat.webp',
+  '/aerf2/icons/t-occasions-aerf2.webp',
+  '/aerf2/icons/t-studies-aerf.webp',
+  '/fonts/plex400.woff2',
+  '/fonts/plex700.woff2'];
+
+const BULK = [
+  '/aerf/21-aerf-icon-512.png',
+  '/aerf/23-aerf-icon-maskable-512.png',
+  '/katamares/data/days.json',
+  '/katamares/data/med.json',
+  '/occasions/data/occ-lite.json',
+  '/occasions/data/occ-body-afrah.json',
+  '/occasions/data/occ-body-eyad.json',
+  '/occasions/data/occ-body-ganayez.json',
+  '/occasions/data/occ-body-khidma.json',
+  '/occasions/data/occ-body-other.json',
+  '/chapter/manifest.webmanifest',
+  '/chapter/data/gen.361eb33435.json',
+  '/bible-characters/data/men-lite.json',
+  '/bible-characters/data/women-lite.json',
+  '/bible-characters/data/portraits.json',
+  '/bible-characters/data/charbooks.json',
+  '/aerf2/data/sermons-lite.json',
+  '/bible-characters/data/k/men/p233aa1fc151b/c001.json',
   '/bible-characters/data/k/men/p233aa1fc151b/c002.json',
   '/bible-characters/data/k/men/p233aa1fc151b/c277.json',
   '/bible-characters/data/k/men/p233aa1fc151b/c003.json',
@@ -204,6 +243,7 @@ const FILES = [
   '/chapter/data/c/f186769fb5/ch.json',
   '/chapter/data/c/f46a1bb3a0/ch.json'];
 
+
 const EXTRA = [
   '/chapter/data/c/05a7ea3e96/1.json',
   '/chapter/data/c/06acd109c2/1.json',
@@ -318,33 +358,28 @@ async function precache(list, waitMs) {
     delay(waitMs)
   ])));
 }
-async function fillMissing() {
-  const c = await caches.open(SHELL);
-  for (const u of FILES) {
-    const hit = await c.match(u, { ignoreSearch: true });
-    if (!hit) { try { await c.add(new Request(u, { cache: 'reload' })); } catch (e) { } }
-  }
-}
 
-async function fillExtra() {
-  if (!self.navigator || self.navigator.onLine === false) return;
+async function fillOne(c, u) {
+  try { const hit = await c.match(u, { ignoreSearch: true }); if (hit) return; } catch (e) { }
+  try { const r = await fetch(new Request(u, { cache: 'reload' })); if (r && r.ok) await c.put(u, r.clone()); } catch (e) { }
+}
+/* تعبئة تدريجية بعد التفعيل: ما لا يتّسع له التثبيت يُجلب في الخلفية */
+async function fillAll(list, conc) {
   const c = await caches.open(SHELL);
-  for (const u of EXTRA) {
-    try { const hit = await c.match(u, { ignoreSearch: true }); if (hit) continue; } catch (e) { }
-    try { const r = await fetch(u, { cache: 'reload' }); if (r && r.ok) await c.put(u, r.clone()); } catch (e) { }
-    await delay(120);
-  }
+  let i = 0;
+  const worker = async () => { while (i < list.length) { const u = list[i++]; await fillOne(c, u); } };
+  await Promise.all(Array.from({ length: conc }, worker));
 }
 self.addEventListener('install', e => {
-  e.waitUntil(precache(FILES, PRECACHE_WAIT).then(() => self.skipWaiting()));
+  e.waitUntil((async () => { try { await precache(CORE, PRECACHE_WAIT); } catch (err) { } await self.skipWaiting(); })());
 });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if ((k.startsWith('aerf2-shell-') || k.startsWith('aerf2-data-')) && k !== SHELL && k !== DATA) await caches.delete(k);
     await self.clients.claim();
-    fillMissing();
-    fillExtra();
+    fillAll(BULK, 4);
+    fillAll(EXTRA, 3);
   })());
 });
 self.addEventListener('fetch', e => {
