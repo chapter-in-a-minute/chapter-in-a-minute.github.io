@@ -107,6 +107,21 @@ const ICONS = [
 ];
 const iconFor = t => { const n = norm(t); for (const [re, ic] of ICONS) if (re.test(n)) return ic; return '📖'; };
 const TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['apolo', 'دفاعيات'], ['apold', 'عقيدة'], ['app', 'التطبيق']];
+const SVGI = (p) => '<svg class="ti" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+const TAB_ICON = {
+  text: SVGI('<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5C9.5 18 6.5 18 4 19z"/><path d="M12 6v13.5"/>'),
+  bg: SVGI('<path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'),
+  pts: SVGI('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>'),
+  tafsir: SVGI('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
+  fathers: SVGI('<path d="M12 3v18M6 9h12"/>'),
+  apolo: SVGI('<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>'),
+  apold: SVGI('<path d="M7 4h9a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M9.5 9h5M9.5 13h5"/>'),
+  app: SVGI('<path d="M12 21V11"/><path d="M12 11c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5z"/><path d="M12 14c0-3-2.2-5-5.5-5 0 3 2.2 5 5.5 5z"/>')
+};
+const IC_LH = SVGI('<path d="M4 6h16M4 12h16M4 18h16"/>');
+const IC_EYE = SVGI('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>');
+const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS.length) + '</span>';
+const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href="' + href + '"><i class="navi">' + (dir === 'nx' ? '‹' : '›') + '</i><span class="navt"><small>' + cap + '</small>الإصحاح ' + ar(n) + '</span></a>';
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
 const tabsFor = (ch, hasApO, hasApD) => TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
 
@@ -730,12 +745,12 @@ async function viewChapter(b, n, keepTab) {
     const tabs = tabsFor(ch, apO > 0, apD > 0);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
-    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(n)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${c.n === n ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${c.n === n ? ' ✓' : ''}</a>`).join('')}</div><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(n)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${c.n === n ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${c.n === n ? ' ✓' : ''}</a>`).join('')}</div><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
 
     if (curTab === 'text') {
         const prevN = i > 0 ? data[i - 1].n : null, nextN = i < data.length - 1 ? data[i + 1].n : null;
         const sel = selVerses[b.id + '.' + n] || [];
-        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="zb"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div><button class="btn t-gold" id="lhbtn" aria-label="تباعد الأسطر">تباعد الأسطر ${ar(lhIdx + 1)}/${ar(LHS.length)}</button><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}">وضع القراءة</button></div><div class="rnav">${prevN ? `<a class="btn nav" href="#/b/${b.id}/${prevN}">‹ الإصحاح السابق</a>` : ''}${nextN ? `<a class="btn nav" href="#/b/${b.id}/${nextN}">الإصحاح التالي ›</a>` : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
+        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="zb"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div><div class="rrow2"><button class="btn t-gold" id="lhbtn" aria-label="تباعد الأسطر">${lhLabel()}</button><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button></div></div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevN) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextN) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
@@ -790,7 +805,7 @@ async function viewChapter(b, n, keepTab) {
     body += notesHTML();
     if (curTab === 'text') {
         const pv2 = i > 0 ? data[i - 1].n : null, nx2 = i < data.length - 1 ? data[i + 1].n : null;
-        body += `<div class="chend"><div class="chend-t">وصلت إلى نهاية الإصحاح ${ar(n)}</div><div class="chend-b">${pv2 ? `<a class="btn nav" href="#/b/${b.id}/${pv2}">‹ الإصحاح السابق</a>` : ''}${nx2 ? `<a class="btn nav" href="#/b/${b.id}/${nx2}">الإصحاح التالي ›</a>` : ''}</div><button class="btn ghost" id="rd2">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button></div>`;
+        body += `<div class="chend"><div class="chend-t">وصلت إلى نهاية الإصحاح ${ar(n)}</div><div class="chend-b">${pv2 ? navCard('#/b/' + b.id + '/' + pv2, 'pv', 'السابق', pv2) : ''}${nx2 ? navCard('#/b/' + b.id + '/' + nx2, 'nx', 'التالي', nx2) : ''}</div><button class="btn ghost" id="rd2">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button></div>`;
     }
     const fv = (fav[b.id] || []).includes(n);
     body += `<div class="actions"><button class="btn${rd ? ' on' : ''}" id="rd">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${data[i - 1].n}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${data[i + 1].n}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
@@ -835,7 +850,7 @@ async function viewChapter(b, n, keepTab) {
     pending = null;
     applyRead();
     const lhb = document.getElementById('lhbtn');
-    if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v2', lhIdx); applyRead(); lhb.textContent = 'تباعد الأسطر ' + ar(lhIdx + 1) + '/' + ar(LHS.length); };
+    if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v2', lhIdx); applyRead(); lhb.innerHTML = lhLabel(); };
     const rmb = document.getElementById('rmbtn');
     if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
     $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => openVerse(b, n, +v.dataset.vn));

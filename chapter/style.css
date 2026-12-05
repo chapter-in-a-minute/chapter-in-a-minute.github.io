@@ -311,3 +311,34 @@ a:active,button:active,[role=button]:active,.card:active,.tbtn:active,.ib:active
 button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 @media (hover:none){*{-webkit-touch-callout:none}a,button{-webkit-user-select:none;user-select:none}}
 button.btn,.btn{min-height:44px;min-width:44px}
+
+/* ===== button system: icon tiles, grouped tools, destination cards ===== */
+.tabs:not(.booktabs){flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:6px 3px 10px;margin:10px -3px 4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs:not(.booktabs)::-webkit-scrollbar{display:none}
+.tabs .btn.tabt{flex:0 0 auto;min-width:68px;height:66px;padding:4px 8px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:calc(14px*var(--z));line-height:1.2;scroll-snap-align:center;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.tabs .btn.tabt .ti{width:23px;height:23px;color:var(--teal)}
+.tabs .btn.tabt.on{background:linear-gradient(160deg,var(--teal),#0b4f49);color:#fff;border-color:transparent;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--gold)}
+.tabs .btn.tabt.on .ti{color:#fff}
+:root[data-theme=dark] .tabs .btn.tabt.on{background:linear-gradient(160deg,#1d6b62,#0f3a35);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs .btn.tabt.on{background:linear-gradient(160deg,#1d6b62,#0f3a35);color:#fff}}
+@media(min-width:700px){.tabs:not(.booktabs){justify-content:center;overflow:visible;flex-wrap:wrap}.tabs .btn.tabt{min-width:84px;height:72px}}
+/* tools: row 1 segmented size control, row 2 two buttons */
+.rtools{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:8px 0}
+.rtools .zb{display:flex;gap:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.rtools .zb .btn{flex:1;min-width:0;min-height:46px;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:calc(17px*var(--z));font-weight:700;margin:0}
+.rtools .zb .btn+.btn{border-inline-start:1px solid var(--line)}
+.rtools .zb .btn:active{background:var(--tealbg)}
+.rrow2{display:flex;gap:8px}
+.rrow2 .btn{flex:1;min-height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:calc(15px*var(--z));font-weight:700;padding:0 8px}
+.rrow2 .btn .ti{width:20px;height:20px;flex:none}
+/* prev/next destination cards */
+.rnav,.chend-b{display:flex;gap:8px}
+.btn.nav.navc{flex:1;min-height:58px;justify-content:flex-start;gap:10px;padding:0 12px;border-radius:16px;text-align:start;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:calc(16px*var(--z))}
+.btn.nav.navc.nx{background:var(--teal);color:#fff;border-color:var(--teal)}
+:root[data-theme=dark] .btn.nav.navc.nx{background:#1d6b62;border-color:#1d6b62}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.nav.navc.nx{background:#1d6b62;border-color:#1d6b62}}
+.navc .navi{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:22px;line-height:1}
+.navc.nx .navi{background:var(--gold);color:#1a1405}
+.navc .navt{display:flex;flex-direction:column;line-height:1.25;font-weight:700}
+.navc .navt small{font-weight:400;font-size:calc(12px*var(--z));opacity:.8}
+@media(min-width:700px){.rtools{max-width:460px;margin-inline:auto}.rnav,.chend-b{max-width:460px;margin-inline:auto}}
