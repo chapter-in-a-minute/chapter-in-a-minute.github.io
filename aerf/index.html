@@ -180,6 +180,12 @@ body{background:var(--bg)}
 .hero .med-big{display:inline-grid;place-items:center;margin:0 auto 6px}
 .hero .med-big svg{width:84px;height:84px}
 
+#app.fade{animation:fadein .26s ease}
+@keyframes fadein{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:none}}
+a,button{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .2s ease,box-shadow .2s ease}
+a:active,button:active{transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){#app.fade{animation:none}a:active,button:active{transform:none}}
+
 </style>
 </head>
 <body>
@@ -664,6 +670,7 @@ async function route() {
     h = `<div class="wrap"><p class="load">تعذّر تحميل المحتوى. تحقق من الاتصال ثم أعد المحاولة.<br><br><button class="tb" onclick="location.reload()">إعادة المحاولة</button></p></div>`;
   }
   app.innerHTML = h;
+  app.classList.remove('fade'); void app.offsetWidth; app.classList.add('fade');
   bind();
   window.scrollTo(0, 0);
 }
