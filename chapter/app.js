@@ -573,7 +573,7 @@ const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
 function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div>`; }
 function shell(title, body, back, home) {
     const hd = home
-        ? `<header class="top home"><a class="brand" href="#/" aria-label="${APP}"><img src="icons/hero.jpg" alt="" width="68" height="68" decoding="async"><h1>${title}</h1></a><button class="tbtn" id="zopen" aria-label="حجم الخط وتباعد الأسطر">أ+</button><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button><a class="tbtn" href="/" aria-label="كل التطبيقات">⌂</a></header>`
+        ? `<header class="top home"><a class="brand" href="#/" aria-label="${APP}"><img src="icons/hero.jpg" alt="" width="68" height="68" decoding="async"><h1>${title}</h1></a><button class="tbtn" id="zopen" aria-label="حجم الخط وتباعد الأسطر">أ+</button><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button><a class="btn" href="/" aria-label="كل التطبيقات">المدخل</a></header>`
         : `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<a class="btn" href="/" aria-label="كل التطبيقات">المدخل</a><h1>${title}</h1><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>${zbar()}</header>`;
     $app.classList.toggle('home', !!home);
     $app.innerHTML = `${hd}<main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
