@@ -484,3 +484,19 @@ header.top.home h1{font-size:calc(19px*min(var(--z),1.4));white-space:normal;lin
 :root[data-theme=dark] .totop{background:#16221f;color:var(--goldl);border-color:rgba(255,255,255,.16)}
 body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(max-width:430px){.totop .ttl{display:none}.totop{padding:0;width:44px}}
+
+/* ---- تظبيطات مراجعة المقاسات (ديسمبر ٢٠٢٦) ---- */
+/* شريط «متابعة القراءة» ميركبش على حد الكارت */
+.cdxcta{margin:10px 10px 0}
+@media(min-width:700px){.cdxcta{margin:12px 26px 0}}
+
+/* الآيباد والكمبيوتر: كارت القراءة وصف الأزرار أقصى عرض ٧٢٠px في الوسط */
+@media(min-width:834px){
+  .codex,.cdxcta,.cdxq,.pbar,#q,.pcl{max-width:720px;margin-inline:auto}
+  .codex{margin-top:12px}
+  .cdxcta{margin-top:12px;margin-bottom:0}
+}
+
+/* المفضلة: مسافة أوضح فوق العنوان، والكارت الوحيد يمتد بعرض الصف */
+#favsec{margin-top:28px}
+#favsec + .grid > .card:only-child{grid-column:1/-1}
