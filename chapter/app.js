@@ -731,7 +731,7 @@ function viewIndex() {
     <a class="tbtn2 nt" href="#/t/NT"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا · قرأتَ ${ar(ntR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
   </div>`}
   <div class="cdxq">
-    <button class="cq" data-act="fav"><span class="qi">★</span><span>المفضلة</span></button>
+    ${fl.length ? `<button class="cq" data-act="fav"><span class="qi">★</span><span>المفضلة</span></button>` : ''}
     <button class="cq" data-act="search"><span class="qi">⌕</span><span>بحث</span></button>
     <button class="cq" data-act="dl"><span class="qi">⤓</span><span>دون إنترنت</span></button>
   </div>
@@ -741,7 +741,7 @@ function viewIndex() {
     <span class="segcap"><span>العهد القديم ${ar(otR)}</span><span>العهد الجديد ${ar(ntR)}</span></span>
   </button>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
-  ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
+  ${fl.length ? `<div id="favwrap" hidden><h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div></div>` : ''}
   <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
   ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : ''}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
@@ -757,7 +757,7 @@ function viewIndex() {
     $app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
         const a = b.dataset.act;
         const go = (el, block) => { if (el) el.scrollIntoView({ behavior: 'smooth', block: block || 'center' }); };
-        if (a === 'fav') { const f = document.getElementById('favsec'); if (f) go(f, 'start'); else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); } }
+        if (a === 'fav') { const w = document.getElementById('favwrap'); if (w) { const open = !w.hidden; w.hidden = open; b.setAttribute('aria-expanded', open ? 'false' : 'true'); if (!open) { const f = document.getElementById('favsec'); if (f) go(f, 'start'); } } }
         else if (a === 'search') { const i = document.getElementById('q'); if (i) { go(i); i.focus({ preventScroll: true }); } }
         else if (a === 'dl') { const d = document.getElementById('dl'); if (d) { go(d); d.classList.add('hi'); setTimeout(() => d.classList.remove('hi'), 2200); } }
         else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); }
