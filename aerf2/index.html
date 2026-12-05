@@ -588,12 +588,14 @@ function occSermon(i) {
 }
 
 /* ---------- الكتاب المقدس ---------- */
-/* ---------- الكتاب المقدس ---------- */
+/* الكانون المعتمد: ٤٦ عهد قديم + ٢٧ عهد جديد = ٧٣ سفرًا.
+   «تتمة أستير» و«تتمة دانيال» أجزاء داخل السفرين مش أسفار مستقلة، فمش بتتحسب. */
+const BOOK_SKIP = { esa: 1, daa: 1 };
 let BOOKS = null;
 async function booksData() {
   if (!BOOKS) {
     const j = await jget(CH + 'books-index.json');
-    BOOKS = j.books;
+    BOOKS = (j.books || j).filter(b => !BOOK_SKIP[b.id]);
   }
   return BOOKS;
 }
