@@ -40,8 +40,8 @@
     if (i === D) r.removeAttribute('data-lh'); else { r.setAttribute('data-lh', i); r.style.setProperty('--lhv', S[i]); }
   }
   apply();
-  window.pxLh = function () {
-    i = (i + 1) % S.length; apply();
+  window.pxLh = function (d) {
+    i = Math.min(S.length - 1, Math.max(0, i + (d || 1))); apply();
     try { localStorage.setItem(K, i); } catch (e) {}
     var n = document.getElementById('px-toast');
     if (!n) { n = document.createElement('div'); n.id = 'px-toast'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
@@ -49,3 +49,12 @@
     n.className = 'on'; clearTimeout(t); t = setTimeout(function () { n.className = ''; }, 1400);
   };
 })();
+
+/* manual dark / light toggle (default follows the device) */
+window.pxTheme = function () {
+  var r = document.documentElement, cur = r.getAttribute('data-theme');
+  var dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  var nx = dark ? 'light' : 'dark'; r.setAttribute('data-theme', nx);
+  try { localStorage.setItem('psy.theme', nx); } catch (e) {}
+  var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = nx === 'dark' ? '#0b4f49' : '#0f766e';
+};
