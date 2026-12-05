@@ -176,34 +176,36 @@ function jget(url) {
   return mem[url];
 }
 let SERM = null, OCC = null;   // ثلاث عظات لكل يوم من عظات «تأملات» · خمس عظات مناسبات، لكل عظة خمسة عناصر
-async function ensureData() {
-  if (!SERM) {
-    const j = await jget(K + 'data/sermons.json');
-    const out = {};
-    for (const [day, v] of Object.entries(j.days || {})) {
-      const ss = v.sermons || [], n = ss.length;
-      if (!n) continue;
-      const idx = [];
-      for (let i = 0; i < 3; i++) { const k = n > 1 ? Math.round(i * (n - 1) / 2) : 0; if (!idx.includes(k)) idx.push(k); }
-      out[day] = idx.map(k => ss[k]);
-    }
-    SERM = out;
+async function ensureSerm() {
+  if (SERM) return SERM;
+  const j = await jget(K + 'data/sermons.json');
+  const out = {};
+  for (const [day, v] of Object.entries(j.days || {})) {
+    const ss = v.sermons || [], n = ss.length;
+    if (!n) continue;
+    const idx = [];
+    for (let i = 0; i < 3; i++) { const k = n > 1 ? Math.round(i * (n - 1) / 2) : 0; if (!idx.includes(k)) idx.push(k); }
+    out[day] = idx.map(k => ss[k]);
   }
-  if (!OCC) {
-    const o = await jget('/occasions/data/occ.json');
-    OCC = (o.sections || []).map(sec => {
-      const t = sec.titles[0], sm = t.s[0], its = sm.items || [];
-      const pts = ((its.find(it => it.l) || {}).l) || [];
-      return { occ: sec.name, title: t.n, t: sm.t, ref: sm.ref || '', ayah: (its[0] || {}).x || '', father: (its[1] || {}).x || '', who: (its[1] || {}).w || '', points: pts.slice(0, 5) };
-    });
-  }
+  SERM = out;
+  return SERM;
+}
+async function ensureOcc() {
+  if (OCC) return OCC;
+  const o = await jget('/occasions/data/occ.json');
+  OCC = (o.sections || []).map(sec => {
+    const t = sec.titles[0], sm = t.s[0], its = sm.items || [];
+    const pts = ((its.find(it => it.l) || {}).l) || [];
+    return { occ: sec.name, title: t.n, t: sm.t, ref: sm.ref || '', ayah: (its[0] || {}).x || '', father: (its[1] || {}).x || '', who: (its[1] || {}).w || '', points: pts.slice(0, 5) };
+  });
+  return OCC;
 }
 
 /* ===== small html helpers ===== */
 const head = (title, back) => `<header class="top"><a class="tb" href="${back || '#/'}" aria-label="رجوع">›</a><span class="ttl">${esc(title)}</span><button class="tb" id="zm" aria-label="تصغير الخط">أ−</button><button class="tb" id="zp" aria-label="تكبير الخط">أ+</button><button class="tb" id="lh" aria-label="تباعد الأسطر">↕</button><button class="tb" id="th" aria-label="الوضع الليلي">◐</button></header>`;
 const cardLink = (href, ico, nm, ds) => `<a class="card hero-card" href="${href}"><span class="ico">${ico}</span><span><span class="nm">${esc(nm)}</span>${ds ? `<span class="ds" style="display:block">${esc(ds)}</span>` : ''}</span></a>`;
 const secHead = t => `<div class="sec"><h2>${esc(t)}</h2><span class="ln"></span></div>`;
-const loading = `<div class="wrap"><div class="sk"></div><div class="sk"></div><div class="sk"></div><p class="load">جارٍ التحضير…</p></div>`;
+const loading = `<div class="wrap"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`;
 
 /* ===== views ===== */
 function home() {
@@ -247,7 +249,6 @@ function parseRef(ref) {
 
 let DAYS = null;
 async function dailyView(iso) {
-  await ensureData();
   const g = fromIso(iso);
   if (!DAYS) DAYS = await jget(K + 'data/days.json');
   const str = i => (i == null ? '' : DAYS.strings[i] || '');
@@ -296,14 +297,9 @@ async function dailyView(iso) {
   }
   h += `<div class="list" id="rds">${rows.join('')}</div>`;
   /* العظات */
-  const day = SERM[iso];
   h += secHead('عظات');
-  if (day && day.length) {
-    h += `<div class="list">` + day.map((s, i) => `<a class="row" href="#/daily/${iso}/s/${i}">
-      <span class="no">${ar(i + 1)}</span><span class="tx"><span class="tt">${esc(s.t)}</span><span class="sub">${esc(s.src || '')}</span></span><span class="ar">›</span></a>`).join('') + `</div>`;
-  } else {
-    h += `<p class="load">لم تُكتب عظات هذا اليوم بعد.</p>`;
-  }
+  h += `<div id="sermslot"><p class="load">جارٍ تحضير عظات اليوم…</p></div>`;
+  fillSerms(iso);
   /* التأمل والسنكسار */
   h += secHead('للتأمل');
   h += `<details class="box" id="med"><summary>نقاط التأمل في قراءات اليوم</summary><div class="bd"><p class="load">جارٍ التحميل…</p></div></details>`;
@@ -379,6 +375,16 @@ async function fillSyn(el) {
   });
   bd.innerHTML = h;
 }
+
+async function fillSerms(iso) {
+  let day = null;
+  try { const s = await ensureSerm(); day = s[iso]; } catch (e) { }
+  const slot = document.getElementById('sermslot');
+  if (!slot) return;
+  if (!day || !day.length) { slot.innerHTML = '<p class="load">لم تُكتب عظات هذا اليوم بعد.</p>'; return; }
+  slot.innerHTML = `<div class="list">` + day.map((s, i) => `<a class="row" href="#/daily/${iso}/s/${i}">
+      <span class="no">${ar(i + 1)}</span><span class="tx"><span class="tt">${esc(s.t)}</span><span class="sub">${esc(s.src || '')}</span></span><span class="ar">›</span></a>`).join('') + `</div>`;
+}
 function dailySermon(iso, i) {
   const day = SERM[iso] || [];
   const s = day[i];
@@ -395,7 +401,7 @@ function dailySermon(iso, i) {
 
 /* ---------- المناسبات ---------- */
 async function occList() {
-  await ensureData();
+  await ensureOcc();
   let h = head('مناسبات', '#/w');
   h += `<div class="wrap"><div class="hero"><h1>عظات مناسبات</h1><p class="sub">خمس عظات، كل عظة خمسة عناصر</p></div><div class="list">`;
   h += OCC.map((s, i) => `<a class="row" href="#/occ/${i}"><span class="no">${ar(i + 1)}</span>
@@ -557,7 +563,7 @@ async function route() {
       if (p[2] === 's') h = dailySermon(state.iso, +p[3]);
       else h = await dailyView(state.iso);
     }
-    else if (p[0] === 'occ') { await ensureData(); h = p[1] == null ? await occList() : occSermon(+p[1]); }
+    else if (p[0] === 'occ') { await ensureOcc(); h = p[1] == null ? await occList() : occSermon(+p[1]); }
     else if (p[0] === 'char') h = charHome();
     else if (p[0] === 'men' || p[0] === 'women') {
       if (p[1] === 'e') { await charData(p[0]); h = charEra(p[0], p[2]); }
