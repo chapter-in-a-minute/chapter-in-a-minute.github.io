@@ -3,6 +3,8 @@
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const tcnt = n => n === 1 ? 'عنوان واحد' : ar(n) + ' عناوين';
+  const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="/" aria-label="المدخل">المدخل</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;
@@ -35,7 +37,7 @@
   const head = (title, sub, back) => `<header class="top">${back ? `<a class="ib" href="${back}" aria-label="رجوع">›</a>` : `<a class="ib" href="/" aria-label="المدخل">المدخل</a>`}<h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></header>`;
 
   function home(q) {
-    let h = head('عظات مناسبات', ar(secs.reduce((n, s) => n + secCount(s), 0)) + ' عظة، لكل عظة الآية وأقوال الآباء وسبع نقاط');
+    let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، لكل عظة الآية وأقوال الآباء وسبع نقاط');
     h += `<div class="sbox"><input class="search" type="search" placeholder="ابحث في العناوين والعظات" value="${esc(q || '')}" aria-label="بحث"><button class="qc" type="button" aria-label="مسح البحث">✕</button></div>`;
     if (q) {
       const r = [];
@@ -50,7 +52,7 @@
       if (lsm) h += `<a class="cont" href="#/d/${lsid}/${lti}/${li}"><span class="ck">تابع من حيث توقفت</span><span class="ct">${esc(lsm.t)}</span><span class="cs">${esc(lsec.name)} · ${esc(ltt.n)}</span></a>`;
     }
     const f = fav.length;
-    h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card" href="#/s/${s.id}"><span class="nm">${esc(s.name)}</span><span class="ct">${s.titles.length ? ar(s.titles.length) + ' عناوين' : ''}${c ? ' · ' + ar(c) + ' عظة' : ' · قيد الإعداد'}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
+    h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card" href="#/s/${s.id}"><span class="nm">${esc(s.name)}</span><span class="ct">${s.titles.length ? tcnt(s.titles.length) : ''}${c ? ' · ' + scnt(c) : ' · قيد الإعداد'}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
     if (f) h += `<p class="sec-h">المفضلة ★</p><div class="grid">${fav.map(k => { const [sid, ti, i] = k.split('.'); const s = secs.find(x => x.id === sid); if (!s) return ''; const t = s.titles[+ti]; const x = t && t.s[+i]; return x ? row(s, +ti, +i, x, s.name + ' · ' + t.n) : ''; }).join('')}</div>`;
     h += `<p class="note">${esc(D.note)}</p>`;
     return h;
@@ -61,7 +63,7 @@
   }
   function section(sid) {
     const s = secs.find(x => x.id === sid); if (!s) return home();
-    let h = head(s.name, ar(s.titles.length) + ' عناوين', '#/');
+    let h = head(s.name, tcnt(s.titles.length), '#/');
     h += `<div class="grid">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? ar(t.s.length) + ' عظات' : 'قيد الإعداد'}</span></span></a>`).join('')}</div>`;
     return h;
   }
