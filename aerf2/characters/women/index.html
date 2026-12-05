@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نساء الكتاب · اعرف</title>
+<meta name="theme-color" content="#0e3440">
+<meta name="description" content="شخصيات الكتاب المقدس، بنفس صفحات تطبيق شخصيات الكتاب. يعمل دون إنترنت.">
+<link rel="icon" href="/bible-characters/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/bible-characters/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/bible-characters/style.css">
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<noscript>يحتاج التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script>
+(async () => {
+  const KEY = 'women';
+  let cfg = null;
+  try {
+    const html = await (await fetch('/bible-characters/' + KEY + '/')).text();
+    const m = html.match(/window\.BC\s*=\s*(\{[\s\S]*?\});/);
+    if (m) cfg = (new Function('return ' + m[1]))();
+  } catch (e) { }
+  if (!cfg) cfg = { title: 'نساء الكتاب', key: KEY, data: '../data/' + KEY + '.json' };
+  const abs = v => (typeof v === 'string' && v.slice(0, 3) === '../') ? '/bible-characters/' + v.slice(3) : v;
+  for (const p in cfg) if (typeof cfg[p] === 'string') cfg[p] = abs(cfg[p]);
+  window.BC = cfg;
+  const s = document.createElement('script');
+  s.src = '/bible-characters/app.js';
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
