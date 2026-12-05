@@ -711,10 +711,10 @@ function viewIndex() {
     const chapLabel = lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : '';
     shell(APPX, `
   <section class="codex" aria-label="افتتاحية التطبيق">
-    <div class="in">
-      <span class="cdxc a"></span><span class="cdxc b"></span><span class="cdxc c"></span><span class="cdxc d"></span>
-      <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
-      <div class="cdxseal"><span class="halo"></span><span class="halo2"></span><img src="icons/hero.jpg" alt="${APP}" width="296" height="296" decoding="async"></div>
+    <img class="cdxcover" src="icons/hero.jpg" alt="" width="1200" height="1500" decoding="async" fetchpriority="high">
+    <span class="cdxshade" aria-hidden="true"></span>
+    <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
+    <div class="cdxhead">
       <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
       <div class="cdxorn">${CDX_ORN}</div>
       <p class="cdxverse" id="cdxverse"></p>
