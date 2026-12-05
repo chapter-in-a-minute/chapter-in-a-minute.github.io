@@ -108,12 +108,15 @@ button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 .zb{display:inline-flex;gap:4px;align-items:center}.ib.zv{min-width:58px;font-size:.85rem}.ib.lhb{font-size:.85rem}
 
 /* livelier layer: icons, press feedback, progress grow, check pop */
-a.card .nm::before{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;margin-inline-end:.5rem;border-radius:50%;background:var(--soft);border:1.5px solid var(--gold);font-size:1.05rem;vertical-align:middle;font-family:system-ui,sans-serif;transition:transform .25s}
-a.card[href$="/afrah"] .nm::before{content:"💍"}
-a.card[href$="/eyad"] .nm::before{content:"🕯️"}
-a.card[href$="/ganayez"] .nm::before{content:"🕊️"}
-a.card[href$="/khidma"] .nm::before{content:"📖"}
-a.card[href$="/other"] .nm::before{content:"✨"}
+a.card .nm::before{content:"";display:inline-block;width:2.1rem;height:2.1rem;margin-inline-end:.5rem;border-radius:50%;background:var(--soft);border:1.5px solid var(--gold);vertical-align:middle;transition:transform .25s;
+  -webkit-mask:var(--ic) center/60% no-repeat;mask:var(--ic) center/60% no-repeat;background-image:none;background-color:var(--gold)}
+a.card:hover .nm::before{transform:scale(1.06)}
+/* أيقونات مرسومة بدل الإيموجي: نفس الشكل على كل الأجهزة */
+a.card[href$="/afrah"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><circle cx='9' cy='14' r='5'/><circle cx='15' cy='14' r='5'/><path d='M12 5.5 10.4 3h3.2z'/></svg>")}
+a.card[href$="/eyad"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><path d='M12 3c2.2 2.4 3.4 4.3 3.4 6.2A3.4 3.4 0 0 1 12 12.6a3.4 3.4 0 0 1-3.4-3.4C8.6 7.3 9.8 5.4 12 3z'/><path d='M10.2 12.6h3.6V21h-3.6z'/><path d='M8.4 21h7.2'/></svg>")}
+a.card[href$="/ganayez"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 15c4.5-1 7-4 8.5-8 1.5 4 4 7 8.5 8-3 2.5-6 2.5-8.5 0-2.5 2.5-5.5 2.5-8.5 0z'/><path d='M12 15v6'/></svg>")}
+a.card[href$="/khidma"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 6.5C10 5 7.5 4.6 4 4.9v12.6c3.5-.3 6 .1 8 1.6 2-1.5 4.5-1.9 8-1.6V4.9c-3.5-.3-6 .1-8 1.6z'/><path d='M12 6.5v12.6'/></svg>")}
+a.card[href$="/other"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z'/><path d='M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z'/></svg>")}
 a.card:active .nm::before{transform:scale(1.2) rotate(-8deg)}
 a.card:active,a.row:active{box-shadow:0 1px 3px rgba(0,0,0,.2);background:var(--soft)}
 a.row{transition:transform .12s,background .12s}
@@ -174,3 +177,14 @@ a.row .sub{font-size:.88rem;color:var(--mut)}
 /* wide screens */
 @media(min-width:1000px){.wrap{max-width:860px}.grid:not(.two){grid-template-columns:repeat(2,1fr)}}
 .sbox .qc{width:40px;height:40px;min-width:40px;min-height:40px;top:5px;transform:none;inset-inline-end:6px;background:transparent;color:var(--mut);font-size:1.1rem}
+
+/* شاشات أكبر: عمود أوسع وشبكة أوضح */
+@media(min-width:1000px){.wrap{max-width:980px}.grid.two{grid-template-columns:repeat(3,1fr);gap:16px}a.card{padding:22px 20px}a.card .nm{font-size:1.5rem}}
+@media(min-width:1280px){.wrap{max-width:1040px}}
+
+/* زر «أعلى» للصفحات الطويلة */
+.totop{position:fixed;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--gold);background:var(--card);color:var(--acc);font-family:inherit;font-weight:700;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease;cursor:pointer}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop .tarr{font-size:17px;line-height:1}
+.totop:active{transform:scale(.94)}
+@media(max-width:430px){.totop .ttl{display:none}.totop{padding:0;width:44px}}
