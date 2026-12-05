@@ -74,7 +74,7 @@
     return h;
   }
   const bodyP = {};
-  const ensure = sid => bodyP[sid] || (bodyP[sid] = getJ(DB + 'data/occ-body-' + sid + '.json', 4).then(b => { const s = secs.find(z => z.id === sid); s.titles.forEach((t, ti) => t.s.forEach((x, i) => { x.items = (b[ti] || [])[i] || []; if (LITE && LITE.maxItems > 0) { x.items.forEach(it => { if (Array.isArray(it.l) && it.l.length > LITE.maxItems) it.l = it.l.slice(0, LITE.maxItems); }); } })); }).catch(e => { delete bodyP[sid]; throw e; }));
+  const ensure = sid => bodyP[sid] || (bodyP[sid] = getJ(DB + 'data/occ-body-' + sid + '.json', 4).then(b => { const s = secs.find(z => z.id === sid); s.titles.forEach((t, ti) => t.s.forEach((x, i) => { x.items = (b[ti] || [])[i] || []; if (LITE && LITE.maxItems > 0) x.items = x.items.slice(0, LITE.maxItems); })); }).catch(e => { delete bodyP[sid]; throw e; }));
   function sermon(sid, ti, i) {
     const s = secs.find(x => x.id === sid), t = s && s.titles[ti], x = t && t.s[i]; if (!x) return home();
     if (!x.items) {
