@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>اعرف</title>
 <meta name="description" content="اعرف: عظات يومية ومناسبات، ودراسات في شخصيات الكتاب المقدس والعهدين القديم والجديد. يعمل دون إنترنت.">
-<meta name="theme-color" content="#6b2b3c">
-<style>html{background:#f7f3ea}@media(prefers-color-scheme:dark){html{background:#12100c}}</style>
+<meta name="theme-color" content="#14100c">
+<style>html{background:#12100c}</style>
 <link rel="manifest" href="/aerf/app.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/aerf/20-aerf-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/aerf/22-aerf-icon-180.png">
@@ -186,6 +186,14 @@ a,button{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,
 a:active,button:active{transform:scale(.985)}
 @media(prefers-reduced-motion:reduce){#app.fade{animation:none}a:active,button:active{transform:none}}
 
+/* ===== v3: مربعات بزوايا حادة + ظل واضح + افتراضي غامق ===== */
+:root{--rad:6px}
+.card,.row,.prose,.verse,.pt,.fact,details.box,.search,.sk,.datebar,.chip,.tb,.row .no,.row .med,.row .emb,.card .ico,.pt .pn,.row .av,.portrait{border-radius:6px}
+.hero .rule{border-radius:2px}
+.card,.row,.prose,.verse,.pt,.fact,details.box,.search,.sk,.datebar{box-shadow:0 2px 0 rgba(0,0,0,.16),0 14px 28px -12px rgba(0,0,0,.42)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .row,html[data-theme="dark"] .prose,html[data-theme="dark"] .verse,html[data-theme="dark"] .pt,html[data-theme="dark"] .fact,html[data-theme="dark"] details.box,html[data-theme="dark"] .search,html[data-theme="dark"] .datebar{box-shadow:0 2px 0 rgba(0,0,0,.55),0 16px 32px -14px rgba(0,0,0,.8)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .row{border-color:#3a3128}
+
 </style>
 </head>
 <body>
@@ -213,7 +221,7 @@ function applyPrefs() {
   const r = document.documentElement;
   r.style.setProperty('--z', st.get('aerf-z', '1'));
   r.style.setProperty('--lh', st.get('aerf-lh', '1.85'));
-  const t = st.get('aerf-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const t = st.get('aerf-theme', 'dark');
   r.dataset.theme = t;
   const m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute('content', t === 'dark' ? '#14100c' : '#6b2b3c');
