@@ -1,4 +1,7 @@
 'use strict';
+const HOME = /^\/aerf2\//.test(location.pathname) ? '/aerf2/' : '/';
+const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
+
 (async () => {
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -7,7 +10,7 @@
   const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="/" aria-label="المدخل">المدخل</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;
+  $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="${HOME}" aria-label="${HUB}">${HUB}</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;
   /* مفتاح التبسيط: لو مش موجود، التطبيق يشتغل زي ما هو بالحرف */
   const LITE = (typeof window !== 'undefined' && window.LITE) || null;
   const DB = (LITE && LITE.base) || '';
@@ -34,7 +37,7 @@
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
   const secRead = s => s.titles.reduce((n, t, ti) => n + t.s.filter((x, i) => read.includes(key(s.id, ti, i))).length, 0);
   const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
-  const head = (title, sub, back) => `<header class="top">${back ? `<a class="ib" href="${back}" aria-label="رجوع">›</a>` : `<a class="ib" href="/" aria-label="المدخل">المدخل</a>`}<h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></header>`;
+  const head = (title, sub, back) => `<header class="top">${back ? `<a class="ib" href="${back}" aria-label="رجوع">›</a>` : `<a class="ib" href="${HOME}" aria-label="${HUB}">${HUB}</a>`}<h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></header>`;
 
   function home(q) {
     let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، لكل عظة الآية وأقوال الآباء وسبع نقاط');
