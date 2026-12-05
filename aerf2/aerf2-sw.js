@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-27';
+const BUILD = 'aerf2-28';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -42,6 +42,7 @@ const CORE = [
   '/icons/t-occasions.webp',
   '/icons/t-chapter.webp',
   '/icons/t-taamolat.webp',
+  '/icons/t-kapsula.webp',
   '/aerf2/icons/t-occasions-aerf2.webp',
   '/aerf2/icons/t-studies-aerf.webp',
   '/fonts/plex400.woff2',
