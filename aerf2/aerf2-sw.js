@@ -1,7 +1,7 @@
 'use strict';
-const BUILD = 'aerf2-1';
+const BUILD = 'aerf2-2';
 const SHELL = 'aerf2-shell-' + BUILD;
-const DATA = 'aerf2-data';
+const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
 const FILES = ['/aerf2/', '/aerf2/index.html', '/aerf2/app.webmanifest',
   '/aerf/20-aerf-icon-192.png', '/aerf/21-aerf-icon-512.png', '/aerf/22-aerf-icon-180.png',
@@ -14,7 +14,7 @@ self.addEventListener('install', e => {
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('aerf2-shell-') && k !== SHELL) await caches.delete(k);
+    for (const k of await caches.keys()) if ((k.startsWith('aerf2-shell-') || k.startsWith('aerf2-data-')) && k !== SHELL && k !== DATA) await caches.delete(k);
     await self.clients.claim();
   })());
 });
