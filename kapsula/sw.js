@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'k1';
+const BUILD = 'k2';
 const SHELL = 'kapsula-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'manifest.webmanifest'];
 self.addEventListener('install', e => {
