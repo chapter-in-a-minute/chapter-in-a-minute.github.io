@@ -518,13 +518,16 @@ function occSermon(i) {
 /* ---------- الشخصيات ---------- */
 const charCache = {};
 async function charData(kind) {
+  await loadImg();
   if (charCache[kind]) return charCache[kind];
   const j = await jget(BC + 'data/' + (kind === 'men' ? 'men.json' : 'women.json'));
   charCache[kind] = j;
   try { charCache.portraits = charCache.portraits || await jget(BC + 'data/portraits.json'); } catch (e) { charCache.portraits = {}; }
   return j;
 }
-const portraitOf = id => { const p = charCache.portraits && charCache.portraits[id]; return p && p.f ? BC + p.f : ''; };
+let IMG = {}, IMG_READY = false;
+async function loadImg() { if (IMG_READY) return; IMG_READY = true; try { IMG = await jget('/aerf/img-map.json'); } catch (e) { IMG = {}; } }
+const portraitOf = id => { const p = charCache.portraits && charCache.portraits[id]; if (p && p.f) return BC + p.f; const m = IMG[id]; return m && m.u ? m.u : ''; };
 async function charList(kind) {
   const j = await charData(kind);
   const eras = j.eras || [];
@@ -561,7 +564,7 @@ function charPage(kind, id) {
   if (!c) return `<div class="wrap"><p class="load">الشخصية غير موجودة.</p></div>`;
   let h = head(c.name, `#/${kind}`);
   const pp = portraitOf(c.id);
-  h += `<div class="wrap"><div class="hero">${pp ? `<img class="portrait" src="${esc(pp)}" alt="">` : `<span class="portrait med-big" aria-hidden="true">${med(c.id).replace('class="med"', 'class="med2"')}</span>`}<h1>${esc(c.name)}</h1>${c.books ? `<p class="sub">${esc(c.books)}</p>` : ''}<div class="rule"></div></div>`;
+  h += `<div class="wrap"><div class="hero">${pp ? `<img class="portrait" src="${esc(pp)}" alt="">` : `<span class="portrait med-big" aria-hidden="true">${med(c.id).replace('class="med"', 'class="med2"')}</span>`}<h1>${esc(c.name)}</h1>${c.books ? `<p class="sub">${esc(c.books)}</p>` : ''}${(!portraitOf(c.id) || (charCache.portraits && charCache.portraits[c.id])) ? '' : `<p class="credit">الصورة: ويكيميديا كومنز${IMG[c.id] && IMG[c.id].l ? ' · ' + esc(IMG[c.id].l) : ''}</p>`}<div class="rule"></div></div>`;
   for (const [lab, txt] of (c.facts || [])) h += `<div class="fact"><h4>${esc(lab)}</h4><p>${esc(txt)}</p></div>`;
   for (const p of (c.paras || [])) h += `<div class="prose" style="margin-bottom:12px"><p>${esc(p)}</p></div>`;
   const rel = (c.related || []).map(rid => j.characters.find(x => x.id === rid)).filter(Boolean);
