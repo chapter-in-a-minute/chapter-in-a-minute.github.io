@@ -214,8 +214,8 @@ function itemsOf(text,verses,fs){
       out.push({kind:'word',text:word,w:ctx.measureText(word).width,bold:bold,color:color});
     });
   };
-  paras.forEach((p,pi)=>{
-    if(pi) out.push({kind:'break'});
+  const _segs=[]; paras.forEach((p,pi)=>{ p.split(/\n/).forEach((s,si)=>_segs.push([s,pi,si])); }); _segs.forEach(([p,pi,si])=>{
+    if(pi||si) out.push(si?{kind:'sbreak'}:{kind:'break'});
     const re=/«[^»]*»|\*\*[^*]+\*\*|!![^!]+!!/g; let last=0,m;
     while((m=re.exec(p))){
       if(m.index>last) pushWords(p.slice(last,m.index),false,null);
@@ -264,10 +264,10 @@ function layout(items,maxW,fs,lh){
   const lines=[]; let cur=[],cw=0;
   const push=(isBreak)=>{ if(cur.length){ lines.push({words:cur,width:cw,center:false,last:!!isBreak}); cur=[]; cw=0; } };
   items.forEach(it=>{
-    if(it.kind==='break'){ push(true);
+    if(it.kind==='sbreak'){ push(true); if(lines.length && !lines[lines.length-1].blank) lines.push({blank:true,soft:true}); return; } if(it.kind==='break'){ push(true);
       if(lines.length && !lines[lines.length-1].blank) lines.push({blank:true});
       return; }
-    if(it.kind==='verse'){ push(); lines.push({words:[it],width:it.w,center:true}); return; }
+    if(it.kind==='verse'){ push(); const _c2=document.createElement('canvas').getContext('2d'); _c2.font=fontOf(true,fs); let _txt=it.text, _ref=''; const _li=_txt.lastIndexOf('('); if(_li>0&&_txt.trim().endsWith(')')){ _ref=_txt.slice(_li).trim(); _txt=_txt.slice(0,_li).trim(); } const _vw=_txt.split(/\s+/).filter(Boolean); if(_ref)_vw.push(_ref); const _parts=[]; let _cur='',_cw=0; _vw.forEach(w=>{ const _ww=_c2.measureText(w).width; const _sp=_cur?_c2.measureText(' ').width:0; if(_cur&&_cw+_sp+_ww>maxW&&_parts.length<2){ _parts.push(_cur); _cur=w; _cw=_ww; } else { _cur=_cur?_cur+' '+w:w; _cw+=_sp+_ww; } }); if(_cur)_parts.push(_cur); _parts.forEach((pt,pi)=>lines.push({words:[{kind:'verse',text:pt,w:_c2.measureText(pt).width}],width:_c2.measureText(pt).width,center:true,vlast:pi===_parts.length-1})); return; }
     const space=cur.length?fs*0.28:0;
     if(cur.length && cw+space+it.w>maxW){ push(); }
     const sp=cur.length?fs*0.28:0;
@@ -348,7 +348,7 @@ function renderCapsule(ctx,data,S){
   const bodyH=G.bodyBottom-G.bodyTop;
   let fs=26, lines=[], lh=0, y0=0;
   const BLANK=0.5, VERSEK=1.5;
-  const incOf=(l,fs,lh)=> l.blank?fs*BLANK:(l.words&&l.words[0].kind==='verse'?fs*VERSEK:lh);
+  const incOf=(l,fs,lh)=> l.blank?(l.soft?fs*0.25:fs*BLANK):(l.words&&l.words[0].kind==='verse'?(l.vlast===false?lh:fs*VERSEK):lh);
   function lastBaseline(lines,fs,lh){
     const y0=G.bodyTop+fs*0.95; let y=y0;
     for(let i=0;i<lines.length-1;i++) y+=incOf(lines[i],fs,lh);
@@ -373,17 +373,17 @@ function renderCapsule(ctx,data,S){
     const left=bodyH-tot;
     if(left>1){
       const cand=Math.min(lh+(left*0.99)/n, fs*2.9);
-      if(cand>lh) lh=cand;
+      if(cand>lh){ const _old=lh; lh=cand; if(!fits(lines,fs,lh)) lh=_old; }
     }
   }
   y0=G.bodyTop+fs*0.95;
   let y=y0;
   const rightEdge=W-G.right-G.padR;
   lines.forEach(l=>{
-    if(l.blank){ y+=fs*BLANK; return; }
+    if(l.blank){ y+=(l.soft?fs*0.25:fs*BLANK); return; }
     if(l.words[0].kind==='verse'){
       ctx.font=fontOf(true,fs); ctx.fillStyle=C.verseRed; ctx.textAlign='center';
-      ctx.fillText(l.words[0].text,W/2,y); y+=fs*VERSEK; return;
+      ctx.fillText(l.words[0].text,W/2,y); y+=(l.vlast===false?lh:fs*VERSEK); return;
     }
     const n=l.words.length;
     const gaps=(n>1&&!l.last&&l.width>maxW*0.78)?(maxW-l.width)/(n-1):0;
