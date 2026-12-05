@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-15';
+const BUILD = 'aerf2-16';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -11,7 +11,7 @@ const FILES = ['/aerf2/', '/aerf2/index.html', '/aerf2/app.webmanifest',
   '/occasions/style.css', '/occasions/app.js', '/occasions/data/occ-lite.json',
   '/chapter/style.css', '/chapter/app.js', '/chapter/books-index.json',
   '/bible-characters/style.css', '/bible-characters/app.js',
-  '/icons/t-men.webp', '/icons/t-women.webp', '/icons/t-occasions.webp', '/aerf2/icons/t-occasions-aerf.webp', '/aerf2/icons/t-studies-aerf.webp', '/icons/t-chapter.webp', '/icons/t-taamolat.webp',
+  '/icons/t-men.webp', '/icons/t-women.webp', '/icons/t-occasions.webp', '/aerf2/icons/t-occasions-aerf2.webp', '/aerf2/icons/t-studies-aerf.webp', '/icons/t-chapter.webp', '/icons/t-taamolat.webp',
   '/fonts/plex400.woff2', '/fonts/plex700.woff2'];
 self.addEventListener('install', e => {
   self.skipWaiting();
