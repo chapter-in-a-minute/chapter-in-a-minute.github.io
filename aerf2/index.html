@@ -6,10 +6,13 @@
 <title>اعرف</title>
 <meta name="description" content="اعرف: عظات يومية ومناسبات، ودراسات في شخصيات الكتاب المقدس والعهدين القديم والجديد.">
 <meta name="theme-color" content="#f5efe3">
+<link rel="manifest" href="/aerf2/app.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/aerf/20-aerf-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/aerf/22-aerf-icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="اعرف">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 @font-face{font-family:"HubPlex";src:url("/fonts/plex400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"HubPlex";src:url("/fonts/plex700.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -643,5 +646,14 @@ route();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/aerf/aerf-sw.js').catch(() => { });
 
 </script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  addEventListener('load', function () {
+    navigator.serviceWorker.register('/aerf2/aerf2-sw.js', { scope: '/aerf2/' }).catch(function () { });
+  });
+}
+</script>
+
 </body>
 </html>
