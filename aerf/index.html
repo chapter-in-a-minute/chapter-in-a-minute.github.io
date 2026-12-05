@@ -173,6 +173,8 @@ details.box[open]>summary::after{transform:rotate(180deg)}
 /* fill viewport so no white band under short pages */
 html,body,#app{min-height:100vh}
 body{background:var(--bg)}
+.row .med{flex:0 0 40px;height:40px;display:grid;place-items:center}
+.row .med svg{width:40px;height:40px;display:block}
 
 </style>
 </head>
@@ -252,6 +254,11 @@ async function ensureOcc() {
 }
 
 /* ===== small html helpers ===== */
+
+const PAL = [['#b0862f','#e8d3a2'],['#8c2f45','#efd6dd'],['#3f6b57','#d6e7dd'],['#4a5a8c','#d9def0'],['#8a5a2b','#ecdcc8']];
+const med = id => { const h = String(id || '').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) % PAL.length;
+  const [c1, c2] = PAL[h];
+  return `<span class="med" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="${c2}"/><circle cx="20" cy="20" r="19" fill="none" stroke="${c1}" stroke-width="1.2" opacity=".55"/><path d="M20 9.5v21M11.5 20h17" stroke="${c1}" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><circle cx="20" cy="20" r="4.6" fill="none" stroke="${c1}" stroke-width="1.3" opacity=".7"/></svg></span>`; };
 const head = (title, back) => `<header class="top"><a class="tb" href="${back || '#/'}" aria-label="رجوع">›</a><span class="ttl">${esc(title)}</span><button class="tb" id="zm" aria-label="تصغير الخط">أ−</button><button class="tb" id="zp" aria-label="تكبير الخط">أ+</button><button class="tb" id="lh" aria-label="تباعد الأسطر">↕</button><button class="tb" id="th" aria-label="الوضع الليلي">◐</button></header>`;
 const cardLink = (href, ico, nm, ds) => `<a class="card hero-card" href="${href}"><span class="ico">${ico}</span><span><span class="nm">${esc(nm)}</span>${ds ? `<span class="ds" style="display:block">${esc(ds)}</span>` : ''}</span></a>`;
 const secHead = t => `<div class="sec"><h2>${esc(t)}</h2><span class="ln"></span></div>`;
@@ -259,8 +266,16 @@ const loading = `<div class="wrap"><div class="sk"></div><div class="sk"></div><
 
 /* ===== views ===== */
 function home() {
+  const g = todayG();
+  let dstr = '';
+  try { const c = Copt.gregorianToCoptic(g.y, g.m, g.d); dstr = `${ar(c.d)} ${Copt.MONTHS[c.m - 1]} ${ar(c.y)} ق`; } catch (e) { }
   return `<div class="wrap"><div class="hero"><h1>اعرف</h1><p class="sub">عظات ودراسات في نموذج مصغّر</p><div class="rule"></div></div>
-  <div class="grid two">${cardLink('#/w', '📖', 'عظات', 'يومية ومناسبات')}${cardLink('#/d', '🎓', 'دراسات', 'شخصيات وكتاب مقدس')}</div></div>`;
+  <div class="grid two">${cardLink('#/w', '📖', 'عظات', 'يومية ومناسبات')}${cardLink('#/d', '🎓', 'دراسات', 'شخصيات وكتاب مقدس')}</div>
+  <div class="sec"><h2>اليوم</h2><span class="ln"></span></div>
+  <div class="list">
+    <a class="row" href="#/daily">${med('daily')}<span class="tx"><span class="tt">عظة اليوم</span><span class="sub">${esc(dstr ? dstr + ' · ' : '')}ثلاث عظات ونقاط تأمل</span></span><span class="ar">›</span></a>
+    <a class="row" href="#/bible">${med('bible')}<span class="tx"><span class="tt">إصحاح في دقيقة</span><span class="sub">إصحاح كامل مع ملخصه ونقاطه</span></span><span class="ar">›</span></a>
+  </div></div>`;
 }
 function war() {
   return `<div class="wrap"><div class="hero"><h1>عظات</h1><div class="rule"></div></div>
@@ -507,7 +522,7 @@ function charEra(kind, eraId) {
   h += `<div class="wrap"><div class="hero"><h1>${esc(e.title)}</h1><p class="sub">${ar(list.length)} شخصية</p></div>`;
   if (e.intro) h += `<div class="prose"><p>${esc(e.intro)}</p></div>`;
   h += `<div class="list">` + list.map(c => { const p = portraitOf(c.id);
-    return `<a class="row" href="#/${kind}/c/${c.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy">` : `<span class="no">${esc(c.name.slice(0, 2))}</span>`}
+    return `<a class="row" href="#/${kind}/c/${c.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy">` : med(c.id)}
     <span class="tx"><span class="tt">${esc(c.name)}</span><span class="sub">${esc(c.books || '')}</span></span><span class="ar">›</span></a>`; }).join('') + `</div>`;
   h += `<p class="back"><a href="#/${kind}">‹ رجوع</a></p></div>`;
   return h;
@@ -524,7 +539,7 @@ function charPage(kind, id) {
   const rel = (c.related || []).map(rid => j.characters.find(x => x.id === rid)).filter(Boolean);
   if (rel.length) {
     h += secHead('شخصيات مرتبطة');
-    h += `<div class="list">` + rel.map(r => { const p = portraitOf(r.id); return `<a class="row" href="#/${kind}/c/${r.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy">` : `<span class="no">${esc(r.name.slice(0, 2))}</span>`}<span class="tx"><span class="tt">${esc(r.name)}</span></span><span class="ar">›</span></a>`; }).join('') + `</div>`;
+    h += `<div class="list">` + rel.map(r => { const p = portraitOf(r.id); return `<a class="row" href="#/${kind}/c/${r.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy">` : med(r.id)}<span class="tx"><span class="tt">${esc(r.name)}</span></span><span class="ar">›</span></a>`; }).join('') + `</div>`;
   }
   h += `<p class="back"><a href="#/${kind}">‹ رجوع إلى القائمة</a></p></div>`;
   return h;
@@ -660,7 +675,7 @@ function bind() {
       const j = charCache[kind];
       const hits = j.characters.filter(c => (c.name || '').includes(v) || (c.aliases || []).some(a => a.includes(v))).slice(0, 60);
       cl.hidden = true; cr.hidden = false;
-      cr.innerHTML = hits.length ? hits.map(c => { const p = portraitOf(c.id); return `<a class="row" href="#/${kind}/c/${c.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy">` : `<span class="no">${esc(c.name.slice(0, 2))}</span>`}<span class="tx"><span class="tt">${esc(c.name)}</span><span class="sub">${esc(c.books || '')}</span></span><span class="ar">›</span></a>`; }).join('')
+      cr.innerHTML = hits.length ? hits.map(c => { const p = portraitOf(c.id); return `<a class="row" href="#/${kind}/c/${c.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy">` : med(c.id)}<span class="tx"><span class="tt">${esc(c.name)}</span><span class="sub">${esc(c.books || '')}</span></span><span class="ar">›</span></a>`; }).join('')
         : '<p class="load">لا نتائج.</p>';
     };
   }
