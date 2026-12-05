@@ -740,9 +740,8 @@ function viewIndex() {
   ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
     <a class="tbtn2 ot" href="#/t/OT"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا · قرأتَ ${ar(otR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
     <a class="tbtn2 nt" href="#/t/NT"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا · قرأتَ ${ar(ntR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
-  </div>
-  <h2 class="allsec" id="allbooks">كل الأسفار <span class="cap">${ar(canon().length)} سفرًا${BOOKS.filter(isAdd).length ? ' + ' + ar(BOOKS.filter(isAdd).length) + ' تتمة' : ''}</span></h2>`}
-  <div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>
+  </div>`}
+  ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
   <div id="dl"></div>
   <p class="cap">${ar(canon().length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
@@ -755,10 +754,10 @@ function viewIndex() {
     $app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
         const a = b.dataset.act;
         const go = (el, block) => { if (el) el.scrollIntoView({ behavior: 'smooth', block: block || 'center' }); };
-        if (a === 'fav') { const f = document.getElementById('favsec'); if (f) go(f, 'start'); else { const g = document.getElementById('bookgrid'); if (g) go(g, 'start'); } }
+        if (a === 'fav') { const f = document.getElementById('favsec'); if (f) go(f, 'start'); else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); } }
         else if (a === 'search') { const i = document.getElementById('q'); if (i) { go(i); i.focus({ preventScroll: true }); } }
         else if (a === 'dl') { const d = document.getElementById('dl'); if (d) { go(d); d.classList.add('hi'); setTimeout(() => d.classList.remove('hi'), 2200); } }
-        else { const g = document.getElementById('bookgrid'); if (g) go(g, 'start'); }
+        else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); }
     });
     paintDl();
     fillHeroVerse();
