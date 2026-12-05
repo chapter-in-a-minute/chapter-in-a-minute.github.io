@@ -342,3 +342,12 @@ button.btn,.btn{min-height:44px;min-width:44px}
 .navc .navt{display:flex;flex-direction:column;line-height:1.25;font-weight:700}
 .navc .navt small{font-weight:400;font-size:calc(12px*var(--z));opacity:.8}
 @media(min-width:700px){.rtools{max-width:460px;margin-inline:auto}.rnav,.chend-b{max-width:460px;margin-inline:auto}}
+/* book-level tabs and verse actions */
+.tabs.booktabs{flex-wrap:nowrap;gap:7px;margin:12px 0 6px}
+.tabs.booktabs .btn.tabt{flex:1 1 0;min-width:0;height:62px;padding:4px 4px;font-size:calc(14px*var(--z))}
+.tabs.booktabs .btn.tabt span{white-space:nowrap}
+.vacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vacts .btn{flex:none;min-height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:calc(15px*var(--z));font-weight:700;line-height:1.25;padding:6px 8px;text-align:center}
+.vacts .btn .ti{width:21px;height:21px;flex:none}
+
+@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/naskh.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}

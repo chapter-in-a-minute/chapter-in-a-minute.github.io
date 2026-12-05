@@ -118,6 +118,18 @@ const TAB_ICON = {
   apold: SVGI('<path d="M7 4h9a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M9.5 9h5M9.5 13h5"/>'),
   app: SVGI('<path d="M12 21V11"/><path d="M12 11c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5z"/><path d="M12 14c0-3-2.2-5-5.5-5 0 3 2.2 5 5.5 5z"/>')
 };
+const BTAB_ICON = {
+  ch: SVGI('<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 9h6M9 13h6"/>'),
+  intro: SVGI('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6"/>'),
+  summary: SVGI('<path d="M5 6h14M5 11h14M5 16h9"/>'),
+  apolo: TAB_ICON.apolo, apold: TAB_ICON.apold
+};
+const ACT_ICON = {
+  copy: SVGI('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
+  hl: SVGI('<path d="m4 20 4-1 10-10-3-3L5 16z"/><path d="m14 7 3 3"/>'),
+  pt: SVGI('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>'),
+  tf: TAB_ICON.tafsir
+};
 const IC_LH = SVGI('<path d="M4 6h16M4 12h16M4 18h16"/>');
 const IC_EYE = SVGI('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>');
 const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS.length) + '</span>';
@@ -254,10 +266,10 @@ function openVerse(b, n, vn) {
         const ptIdx = (c.pts || []).findIndex(x => +x.a <= +vn && +vn <= +x.b);
         const tfIdx = (c.secs || []).findIndex(x => { const m = arDigit(x.r || '').match(/\d+/g) || []; if (!m.length) return false; const a = +m[0], z = +(m[1] || m[0]); return +vn >= a && +vn <= z; });
         el.querySelector('.shc').innerHTML = '<p class="v shv"><b>' + ar(v.n) + '</b>' + esc(v.t) + '</p>' +
-            '<div class="vacts"><button class="btn t-teal" data-act="copy">نسخ الآية</button>' +
-            '<button class="btn t-gold" data-act="hl">' + (sel.includes(+vn) ? 'إزالة التظليل' : 'تظليل الآية') + '</button>' +
-            (ptIdx >= 0 ? '<button class="btn" data-act="pt">النقطة التي تشرحها</button>' : '') +
-            (tfIdx >= 0 ? '<button class="btn" data-act="tf">التفسير</button>' : '') + '</div>';
+            '<div class="vacts"><button class="btn t-teal" data-act="copy">' + ACT_ICON.copy + '<span>نسخ الآية</span></button>' +
+            '<button class="btn t-gold" data-act="hl">' + ACT_ICON.hl + '<span>' + (sel.includes(+vn) ? 'إزالة التظليل' : 'تظليل الآية') + '</span></button>' +
+            (ptIdx >= 0 ? '<button class="btn" data-act="pt">' + ACT_ICON.pt + '<span>النقطة التي تشرحها</span></button>' : '') +
+            (tfIdx >= 0 ? '<button class="btn" data-act="tf">' + ACT_ICON.tf + '<span>التفسير</span></button>' : '') + '</div>';
         const hlb = el.querySelector('[data-act="hl"]');
         if (hlb) hlb.onclick = () => {
             const arr = selVerses[key] || [];
@@ -265,13 +277,13 @@ function openVerse(b, n, vn) {
             const on = selVerses[key].includes(+vn);
             const dom = document.getElementById('v' + vn);
             if (dom) dom.classList.toggle('sel', on);
-            hlb.textContent = on ? 'إزالة التظليل' : 'تظليل الآية';
+            hlb.querySelector('span').textContent = on ? 'إزالة التظليل' : 'تظليل الآية';
         };
         const cb = el.querySelector('[data-act="copy"]');
         if (cb) cb.onclick = async () => {
             const txt = '(' + b.name + ' ' + ar(n) + ': ' + ar(vn) + ') ' + v.t;
-            try { await navigator.clipboard.writeText(txt); cb.textContent = 'تم النسخ ✓'; }
-            catch (e) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); cb.textContent = 'تم النسخ ✓'; } catch (_) { } t.remove(); }
+            try { await navigator.clipboard.writeText(txt); cb.querySelector('span').textContent = 'تم النسخ ✓'; }
+            catch (e) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); cb.querySelector('span').textContent = 'تم النسخ ✓'; } catch (_) { } t.remove(); }
         };
         const pb = el.querySelector('[data-act="pt"]');
         if (pb) pb.onclick = () => { closeSheet(); curTab = 'pts'; ptIndex = ptIdx; savePos(key, { tab: 'pts', pt: ptIdx }); viewChapter(b, n, true); window.scrollTo(0, 0); };
@@ -650,7 +662,7 @@ async function viewBook(b, keep) {
     if ((!meta && bookTab !== 'ch' && bookTab !== 'apolo' && bookTab !== 'apold') || (bookTab === 'apolo' && !hasApBO) || (bookTab === 'apold' && !hasApBD)) bookTab = 'ch';
     const bTabs = BOOK_TABS.concat(hasApBO ? [['apolo', 'دفاعيات']] : [], hasApBD ? [['apold', 'عقيدة']] : []);
     let body = '';
-    if (meta || hasApBO || hasApBD) body += `<div class="tabs booktabs" role="tablist">${bTabs.map(([v, l]) => `<button class="btn${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${l}</button>`).join('')}</div>`;
+    if (meta || hasApBO || hasApBD) body += `<div class="tabs booktabs" role="tablist">${bTabs.map(([v, l]) => `<button class="btn tabt${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${BTAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
     if (bookTab === 'intro' && meta) body += metaBody(b, meta, b.id + '.intro', 'intro');
     else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
     else if (bookTab === 'apolo' && hasApBO) body += apoloBody(apd.book.objections || [], [], -1);

@@ -127,15 +127,14 @@ a.card .bar i{transform-origin:right;animation:occGrow .8s cubic-bezier(.2,.7,.2
 @media(prefers-reduced-motion:reduce){a.card .bar i,.pts li.pt.on .ptck,.ib.on{animation:none}}
 
 /* ===== تأملات visual language: teal bar, gold accents, rounded cards with top accent and number badges ===== */
-@font-face{font-family:"OccAmiri";src:url(fonts/amiri400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"OccAmiri";src:url(fonts/amiri700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"OccAmiri";src:url(fonts/elmessiri.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--bg:#f5efe3;--card:#fffdf8;--ink:#1c2a2f;--mut:#5b686c;--line:#e4dbc7;--acc:#14566a;--gold:#a97b22;--soft:#f3e6c4;--brand:#0e3440;--sh:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.06);--dsh:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.08)}
 @media(prefers-color-scheme:dark){:root{--bg:#0c171c;--card:#13242b;--ink:#ece8dc;--mut:#9fb1b6;--line:#243e48;--acc:#7fc1d3;--gold:#e5bd6a;--soft:#2f2a18;--brand:#0a2530;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.25);--dsh:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.3)}}
 body{font-family:"OccAmiri","OccCairo","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;font-size:18px;line-height:1.9;overflow-x:hidden}
 .wrap{max-width:760px;padding:0 16px 56px}
 @media(min-width:560px){.wrap{padding-top:0}}
 header.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;margin:0 calc(50% - 50vw) 0;padding:calc(env(safe-area-inset-top) + 10px) calc(50vw - 50% + 16px) 12px;border:0;border-radius:0 0 26px 26px;box-shadow:0 2px 12px rgba(0,0,0,.25);gap:8px}
-header.top h1{font-family:"OccRuqaa","OccAmiri",serif;color:#fff;font-size:1.55rem;line-height:1.3}
+header.top h1{font-family:"OccAmiri",serif;color:#fff;font-size:1.55rem;line-height:1.3}
 header.top h1 small{font-family:"OccAmiri",serif;color:#e5bd6a;font-size:.8rem;font-weight:700;margin-top:2px}
 header.top .ib{background:rgba(255,255,255,.12);border:0;color:#fff;box-shadow:none;min-width:42px;height:42px;border-radius:14px;font-weight:700}
 header.top .ib:active{background:rgba(255,255,255,.25)}
@@ -159,11 +158,11 @@ a.row .no{width:40px;height:40px;background:linear-gradient(145deg,var(--acc),va
 a.row.done .no{background:linear-gradient(145deg,var(--gold),#7a5714)}
 a.row .tt{font-family:"OccAmiri",serif;font-size:1.1rem;font-weight:800}
 a.row .sub{font-size:.88rem;color:var(--mut)}
-.sec-h{font-family:"OccRuqaa","OccAmiri",serif;color:var(--acc);font-size:1.35rem}
+.sec-h{font-family:"OccAmiri",serif;color:var(--acc);font-size:1.35rem}
 .crumb{font-size:.9rem}
 .crumb a{color:var(--acc)}
 /* sermon page */
-.sermon h2{font-family:"OccRuqaa","OccAmiri",serif;color:var(--ink);font-size:1.9rem;line-height:1.45;padding-top:6px}
+.sermon h2{font-family:"OccAmiri",serif;color:var(--ink);font-size:1.9rem;line-height:1.45;padding-top:6px}
 .item{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:14px 16px;box-shadow:var(--sh)}
 .item .in{width:34px;height:34px;background:linear-gradient(145deg,var(--gold),#7a5714);font-family:"OccAmiri",serif;font-size:1rem;box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--gold)}
 .item .is{font-family:"OccAmiri",serif;color:var(--acc);font-size:1.1rem;font-weight:800}

@@ -83,13 +83,12 @@ html:not([data-theme=light]) img{opacity:.92}
 .top .tbtn.thm{font-size:17px}
 
 /* ===== تأملات visual language ===== */
-@font-face{font-family:"PsyAmiri";src:url(assets/amiri400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"PsyAmiri";src:url(assets/amiri700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"PsyReadex";src:url(assets/readex.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--page:#f5efe3;--line:#e4dbc7;--soft:#f3e6c4;--teal:#14566a;--gold:#a97b22;--surf:#fffdf8;--brand:#0e3440;--shd:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.06)}
 html[data-theme=dark]{--soft:#2f2a18;--gold:#e5bd6a;--surf:#13242b;--brand:#0a2530;--shd:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.25)}
 @media(prefers-color-scheme:dark){html:not([data-theme=light]){--soft:#2f2a18;--gold:#e5bd6a;--surf:#13242b;--brand:#0a2530;--shd:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.25)}}
-body{font-family:"PsyAmiri","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;font-size:18px}
-h1,h2,h3,.brand,.chip,.tbtn,.pill,.card h3,.card strong{font-family:"PsyAmiri","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+body{font-family:"PsyReadex","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;font-size:18px}
+h1,h2,h3,.brand,.chip,.tbtn,.pill,.card h3,.card strong{font-family:"PsyReadex","Geeza Pro","Segoe UI",Tahoma,sans-serif}
 .top{background:var(--brand);box-shadow:0 2px 12px rgba(0,0,0,.25);border-radius:0 0 22px 22px;padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:10px}
 .top .tbtn{background:rgba(255,255,255,.12);border-radius:14px}
 .top .tbtn:active{background:rgba(255,255,255,.25)}
