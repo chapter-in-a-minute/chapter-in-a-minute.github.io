@@ -175,6 +175,10 @@ html,body,#app{min-height:100vh}
 body{background:var(--bg)}
 .row .med{flex:0 0 40px;height:40px;display:grid;place-items:center}
 .row .med svg{width:40px;height:40px;display:block}
+.row .emb{flex:0 0 44px;height:44px}
+.row .emb svg{width:44px;height:44px;display:block}
+.hero .med-big{display:inline-grid;place-items:center;margin:0 auto 6px}
+.hero .med-big svg{width:84px;height:84px}
 
 </style>
 </head>
@@ -259,6 +263,16 @@ const PAL = [['#b0862f','#e8d3a2'],['#8c2f45','#efd6dd'],['#3f6b57','#d6e7dd'],[
 const med = id => { const h = String(id || '').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) % PAL.length;
   const [c1, c2] = PAL[h];
   return `<span class="med" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="${c2}"/><circle cx="20" cy="20" r="19" fill="none" stroke="${c1}" stroke-width="1.2" opacity=".55"/><path d="M20 9.5v21M11.5 20h17" stroke="${c1}" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><circle cx="20" cy="20" r="4.6" fill="none" stroke="${c1}" stroke-width="1.3" opacity=".7"/></svg></span>`; };
+
+const EMB = [
+  ['#8c2f45','#f2dde2','<path d="M20 9l3.2 6.6 7.3.9-5.4 5 1.4 7.2L20 25.3l-6.5 3.4 1.4-7.2-5.4-5 7.3-.9z"/>'],
+  ['#b0862f','#f3e7cd','<circle cx="16" cy="22" r="6.2" fill="none" stroke-width="2.2"/><circle cx="24" cy="22" r="6.2" fill="none" stroke-width="2.2"/>'],
+  ['#3f6b57','#dcebe3','<path d="M20 12c2.6 0 4 1.8 4 4v6h-8v-6c0-2.2 1.4-4 4-4z"/><path d="M20 22v7M16 29h8" stroke-width="2.2" stroke-linecap="round"/>'],
+  ['#4a5a8c','#dde2f0','<path d="M20 9v22M13 16h14" stroke-width="2.6" stroke-linecap="round"/>'],
+  ['#8a5a2b','#eeddc9','<circle cx="20" cy="20" r="7.5" fill="none" stroke-width="2"/><path d="M20 6v6M20 28v6M6 20h6M28 20h6" stroke-width="2" stroke-linecap="round"/>']
+];
+const emb = i => { const [c1, c2, p] = EMB[i % EMB.length];
+  return `<span class="emb" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="14" fill="${c2}"/><g fill="${c1}" stroke="${c1}">${p}</g></svg></span>`; };
 const head = (title, back) => `<header class="top"><a class="tb" href="${back || '#/'}" aria-label="رجوع">›</a><span class="ttl">${esc(title)}</span><button class="tb" id="zm" aria-label="تصغير الخط">أ−</button><button class="tb" id="zp" aria-label="تكبير الخط">أ+</button><button class="tb" id="lh" aria-label="تباعد الأسطر">↕</button><button class="tb" id="th" aria-label="الوضع الليلي">◐</button></header>`;
 const cardLink = (href, ico, nm, ds) => `<a class="card hero-card" href="${href}"><span class="ico">${ico}</span><span><span class="nm">${esc(nm)}</span>${ds ? `<span class="ds" style="display:block">${esc(ds)}</span>` : ''}</span></a>`;
 const secHead = t => `<div class="sec"><h2>${esc(t)}</h2><span class="ln"></span></div>`;
@@ -469,7 +483,7 @@ async function occList() {
   await ensureOcc();
   let h = head('مناسبات', '#/w');
   h += `<div class="wrap"><div class="hero"><h1>عظات مناسبات</h1><p class="sub">خمس عظات، كل عظة خمسة عناصر</p></div><div class="list">`;
-  h += OCC.map((s, i) => `<a class="row" href="#/occ/${i}"><span class="no">${ar(i + 1)}</span>
+  h += OCC.map((s, i) => `<a class="row" href="#/occ/${i}">${emb(i)}
     <span class="tx"><span class="tt">${esc(s.t)}</span><span class="sub">${esc(s.occ)} · ${esc(s.ref)}</span></span><span class="ar">›</span></a>`).join('');
   h += `</div><p class="back"><a href="#/w">‹ رجوع إلى عظات</a></p></div>`;
   return h;
@@ -478,7 +492,7 @@ function occSermon(i) {
   const s = OCC[i];
   if (!s) return `<div class="wrap"><p class="load">العظة غير موجودة.</p></div>`;
   let h = head(s.occ, '#/occ');
-  h += `<div class="wrap"><h2 style="margin:16px 0 6px">${esc(s.t)}</h2><p style="color:var(--mut);margin:0 0 16px">${esc(s.ref)}</p>`;
+  h += `<div class="wrap"><div class="hero">${emb(i)}<h1>${esc(s.t)}</h1><p class="sub">${esc(s.occ)} · ${esc(s.ref)}</p><div class="rule"></div></div>`;
   h += `<div class="verse">${esc(s.ayah)}</div>`;
   if (s.father) h += `<div class="fact"><h4>قول الآباء${s.who ? ' · ' + esc(s.who) : ''}</h4><p>${esc(s.father)}</p></div>`;
   h += secHead('العناصر');
@@ -533,7 +547,7 @@ function charPage(kind, id) {
   if (!c) return `<div class="wrap"><p class="load">الشخصية غير موجودة.</p></div>`;
   let h = head(c.name, `#/${kind}`);
   const pp = portraitOf(c.id);
-  h += `<div class="wrap"><div class="hero">${pp ? `<img class="portrait" src="${esc(pp)}" alt="">` : ''}<h1>${esc(c.name)}</h1>${c.books ? `<p class="sub">${esc(c.books)}</p>` : ''}<div class="rule"></div></div>`;
+  h += `<div class="wrap"><div class="hero">${pp ? `<img class="portrait" src="${esc(pp)}" alt="">` : `<span class="portrait med-big" aria-hidden="true">${med(c.id).replace('class="med"', 'class="med2"')}</span>`}<h1>${esc(c.name)}</h1>${c.books ? `<p class="sub">${esc(c.books)}</p>` : ''}<div class="rule"></div></div>`;
   for (const [lab, txt] of (c.facts || [])) h += `<div class="fact"><h4>${esc(lab)}</h4><p>${esc(txt)}</p></div>`;
   for (const p of (c.paras || [])) h += `<div class="prose" style="margin-bottom:12px"><p>${esc(p)}</p></div>`;
   const rel = (c.related || []).map(rid => j.characters.find(x => x.id === rid)).filter(Boolean);
