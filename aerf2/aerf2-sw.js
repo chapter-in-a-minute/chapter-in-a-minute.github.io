@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-30';
+const BUILD = 'aerf2-31';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -35,8 +35,8 @@ const CORE = [
   '/bible-characters/app.js',
   '/bible-characters/men/',
   '/bible-characters/women/',
-  '/aerf2/icons/3-aerf2-icon-192.png',
-  '/aerf2/icons/4-aerf2-icon-180.png',
+  '/aerf2/icons/2-aerf2-smile-192.png',
+  '/aerf2/icons/3-aerf2-smile-180.png',
   '/icons/t-men.webp',
   '/icons/t-women.webp',
   '/icons/t-occasions.webp',
@@ -499,8 +499,8 @@ const BULK = [
   '/bible-characters/data/k/women/p83d7d14fa5e5/c215.json',
   '/bible-characters/data/k/women/p83d7d14fa5e5/c248.json',
   '/bible-characters/data/k/women/p83d7d14fa5e5/c245.json',
-  '/aerf2/icons/2-aerf2-icon-512.png',
-  '/aerf2/icons/5-aerf2-icon-64.png',
+  '/aerf2/icons/1-aerf2-smile-512.png',
+  '/aerf2/icons/4-aerf2-smile-64.png',
   '/katamares/data/days.json',
   '/katamares/data/med.json',
   '/occasions/data/occ-lite.json',
