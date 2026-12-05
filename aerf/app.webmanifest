@@ -1,0 +1,33 @@
+{
+ "name": "اعرف",
+ "short_name": "اعرف",
+ "description": "عظات يومية ومناسبات، ودراسات في شخصيات الكتاب المقدس والعهدين القديم والجديد.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/aerf/",
+ "scope": "/aerf/",
+ "id": "/aerf/",
+ "display": "standalone",
+ "background_color": "#f6f2e9",
+ "theme_color": "#6b2b3c",
+ "icons": [
+  {
+   "src": "20-aerf-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "21-aerf-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "23-aerf-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
