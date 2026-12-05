@@ -1,12 +1,18 @@
 'use strict';
-const BUILD = 'aerf2-8';
+const BUILD = 'aerf2-9';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
 const FILES = ['/aerf2/', '/aerf2/index.html', '/aerf2/app.webmanifest',
-  '/aerf/20-aerf-icon-192.png', '/aerf/21-aerf-icon-512.png', '/aerf/22-aerf-icon-180.png',
-  '/aerf/23-aerf-icon-maskable-512.png', '/aerf/img-map.json',
-  '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/katamares/coptic.js', '/katamares/seasons.js'];
+  '/aerf2/daily/', '/aerf2/occasions/', '/aerf2/bible/', '/aerf2/characters/men/', '/aerf2/characters/women/',
+  '/aerf2/icon-192.png', '/aerf2/icon-180.png', '/aerf2/icon-512.png',
+  '/entry.css',
+  '/katamares/style.css', '/katamares/app.js', '/katamares/coptic.js', '/katamares/seasons.js',
+  '/occasions/style.css', '/occasions/app.js', '/occasions/data/occ-lite.json',
+  '/chapter/style.css', '/chapter/app.js', '/chapter/books-index.json',
+  '/bible-characters/style.css', '/bible-characters/app.js',
+  '/icons/t-men.webp', '/icons/t-women.webp', '/icons/t-occasions.webp', '/icons/t-chapter.webp', '/icons/t-taamolat.webp',
+  '/fonts/plex400.woff2', '/fonts/plex700.woff2'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => { })))));
@@ -51,8 +57,11 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       const c = await caches.open(SHELL);
-      try { const r = await fetch(req); if (r && r.ok) c.put('/aerf2/index.html', r.clone()); return r; }
-      catch (err) { return (await c.match('/aerf2/index.html')) || (await c.match('/aerf2/')) || Response.error(); }
+      const key = new URL(req.url).pathname;
+      try { const r = await fetch(req); if (r && r.ok) { try { await c.put(key, r.clone()); } catch (err) { } } return r; }
+      catch (err) {
+        return (await c.match(req, { ignoreSearch: true })) || (await c.match(key)) || (await c.match('/aerf2/index.html')) || (await c.match('/aerf2/')) || Response.error();
+      }
     })());
     return;
   }
