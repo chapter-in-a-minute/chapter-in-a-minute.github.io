@@ -396,7 +396,7 @@ header.top.home h1{flex:0 1 auto;min-width:0;font-size:calc(19px*min(var(--z),1.
 .cdxcta .ring b{font-family:var(--font-pt);font-size:calc(11.5px*min(var(--z),1.5));font-weight:800}
 .cdxcta .go{font-size:20px;opacity:.9}
 
-.cdxq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.cdxq{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:14px 0 0}
 .cdxq .cq{display:block;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 4px 8px;font:inherit;color:inherit;cursor:pointer}
 .cdxq .qi{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--paper2);border:1px solid var(--goldline);color:var(--goldd);font-size:15px}
 .cdxq span:last-child{display:block;font-family:var(--font-pt);font-size:calc(11.5px*min(var(--z),1.5));font-weight:700;color:var(--ink2)}
