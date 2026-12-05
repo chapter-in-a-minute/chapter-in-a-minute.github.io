@@ -188,3 +188,6 @@ a.row .sub{font-size:.88rem;color:var(--mut)}
 .totop .tarr{font-size:17px;line-height:1}
 .totop:active{transform:scale(.94)}
 @media(max-width:430px){.totop .ttl{display:none}.totop{padding:0;width:44px}}
+
+/* موبايل: آخر كارت لوحده يمتد بعرض الصف */
+@media(max-width:699px){.grid.two > a.card:last-child:nth-child(odd){grid-column:1/-1}}
