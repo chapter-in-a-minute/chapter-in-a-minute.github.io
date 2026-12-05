@@ -116,3 +116,6 @@ blockquote{border-inline-start:4px solid var(--gold)}
 .toc a{border-radius:999px;font-weight:600}
 .toc a.cur{background:var(--brand)!important;color:#fff;border-color:var(--brand)}
 #px-prog{background:linear-gradient(90deg,var(--gold),#e5bd6a)}
+.top .brand{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;min-width:52px;overflow-wrap:normal}
+.tbl-wrap tbody th{white-space:normal;min-width:7em}
+@media(max-width:600px){.tbl-wrap table{min-width:0}.tbl-wrap table{font-size:.84em}.tbl-wrap th,.tbl-wrap td{padding:8px 7px}.tbl-wrap tbody th{min-width:0}}
