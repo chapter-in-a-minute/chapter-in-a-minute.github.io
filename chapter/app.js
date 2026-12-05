@@ -726,11 +726,14 @@ function viewIndex() {
     <span class="t"><span class="k">${startLabel}</span><span class="n">${chapLabel}</span></span>
     <span class="go" aria-hidden="true">‹</span>
   </a>
+  ${searching ? '' : `<div class="tchoice" role="group" aria-label="العهدين">
+    <a class="tbtn2 ot" href="#/t/OT"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا · قرأتَ ${ar(otR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
+    <a class="tbtn2 nt" href="#/t/NT"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا · قرأتَ ${ar(ntR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
+  </div>`}
   <div class="cdxq">
     <button class="cq" data-act="fav"><span class="qi">★</span><span>المفضلة</span></button>
     <button class="cq" data-act="search"><span class="qi">⌕</span><span>بحث</span></button>
     <button class="cq" data-act="dl"><span class="qi">⤓</span><span>دون إنترنت</span></button>
-    <button class="cq" data-act="books"><span class="qi">◫</span><span>الأسفار</span></button>
   </div>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
     <span class="r"><span>تقدّمك في القراءة</span><b>${ar(rt.r)} / ${ar(rt.t)} إصحاحًا</b></span>
@@ -740,10 +743,7 @@ function viewIndex() {
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
   <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
-  ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
-    <a class="tbtn2 ot" href="#/t/OT"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا · قرأتَ ${ar(otR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
-    <a class="tbtn2 nt" href="#/t/NT"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا · قرأتَ ${ar(ntR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
-  </div>`}
+  ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : ''}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
   <div id="dl"></div>
