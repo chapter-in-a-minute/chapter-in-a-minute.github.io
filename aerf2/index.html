@@ -58,8 +58,7 @@ header.top .ttl{flex:1;font-weight:700;font-size:1.05em;color:var(--acc);text-al
 .hero .credit{margin:8px 0 0;color:var(--mut);font-size:.72em}
 /* entry cards */
 .grid{display:grid;gap:14px}
-.grid.two{grid-template-columns:1fr}
-@media(min-width:560px){.grid.two{grid-template-columns:1fr 1fr}}
+.grid.two{grid-template-columns:1fr 1fr}
 a.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
   background:var(--card);background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%);
   border:2px solid var(--gold);border-radius:28px;padding:24px 14px 20px;box-shadow:var(--dsh);color:var(--ink);
@@ -160,6 +159,16 @@ a,button{transition:transform .12s ease,box-shadow .15s ease}
 .occ-pt{border-right:4px solid var(--gold)}
 .occ-pt .ptx b{display:block;font-size:1.02em;color:var(--acc);margin-bottom:6px}
 .occ-pt .ptx p{margin:0;line-height:1.85}
+
+/* BUTTONS SIDE BY SIDE — ضبط الكروت على شاشة الموبايل */
+@media(max-width:559px){
+  .grid{gap:12px}
+  a.card{padding:16px 8px 14px;gap:9px;border-radius:24px}
+  a.card::before{inset:6px;border-radius:19px}
+  a.card .ico{width:64px;height:64px;font-size:1.85em;border-radius:18px}
+  a.card .nm{font-size:1em}
+  a.card .ds{font-size:.76em;line-height:1.45}
+}
 
 </style>
 </head>
