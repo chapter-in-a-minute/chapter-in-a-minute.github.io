@@ -131,6 +131,35 @@ a,button{transition:transform .12s ease,box-shadow .15s ease}
 .med svg{width:46px;height:46px;display:block;border-radius:14px}
 .row .av{background:linear-gradient(180deg,#fff8e6,#f3e6c4)}
 
+/* ---------- المناسبات ---------- */
+.occ-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.occ-grid{grid-template-columns:1fr 1fr}}
+.ocard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  background:var(--card);background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%);
+  border:2px solid var(--gold);border-radius:28px;padding:20px 20px 18px;box-shadow:var(--dsh);color:var(--ink)}
+.ocard::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold);opacity:.5;border-radius:21px;pointer-events:none}
+.ocard:active{transform:scale(.985)}
+.emblem{display:grid;place-items:center;width:76px;height:76px;border-radius:22px;margin-bottom:4px;
+  background:linear-gradient(180deg,#fff8e6,#f3e6c4);border:1.5px solid var(--gold2);box-shadow:var(--ish);color:var(--oc,#8c2f45)}
+.emblem svg{width:46px;height:46px;display:block}
+.emblem.big{width:104px;height:104px;border-radius:28px;margin:0 auto 10px}
+.emblem.big svg{width:62px;height:62px}
+.ochip{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.74em;font-weight:700;color:#fff;
+  background:var(--oc,#8c2f45);opacity:.94}
+.onm{font-size:1.32em;font-weight:700;color:var(--acc);margin-top:2px}
+.osum{color:var(--ink);font-size:.92em;line-height:1.65;opacity:.88}
+.oref{color:var(--mut);font-size:.78em;margin-top:2px}
+.ogo{color:var(--oc,#8c2f45);font-weight:700;font-size:.86em;margin-top:6px}
+.occ-hero .ochipwrap{margin:2px 0 8px}
+.vlb,.qlb{display:block;font-size:.72em;font-weight:700;color:var(--gold);letter-spacing:.02em;margin-bottom:7px}
+.quote{background:var(--card);border:1.5px solid var(--gold);border-radius:var(--rad);
+  padding:18px;margin:0 0 12px;box-shadow:var(--sh)}
+.quote p{margin:0;line-height:1.8}
+.qwho{display:block;margin-top:10px;font-weight:700;font-size:.82em;color:var(--acc)}
+.occ-pt{border-right:4px solid var(--gold)}
+.occ-pt .ptx b{display:block;font-size:1.02em;color:var(--acc);margin-bottom:6px}
+.occ-pt .ptx p{margin:0;line-height:1.85}
+
 </style>
 </head>
 <body>
@@ -264,7 +293,7 @@ function home() {
 }
 function war() {
   return head('عظات', '#/') + `<div class="wrap"><div class="hero"><h1>عظات</h1><div class="rule"></div></div>
-  <div class="grid two">${cardLink('#/daily', '📅', 'يومية', 'قراءات اليوم و٣ عظات')}${cardLink('#/occ', '🎉', 'مناسبات', '٥ عظات، كل عظة ٥ عناصر')}</div></div>`;
+  <div class="grid two">${cardLink('#/daily', '📅', 'يومية', 'قراءات اليوم و٣ عظات')}${cardLink('#/occ', '🎉', 'مناسبات', 'خمس مناسبات بخمسة عناصر')}</div></div>`;
 }
 function drasat() {
   return head('دراسات', '#/') + `<div class="wrap"><div class="hero"><h1>دراسات</h1><div class="rule"></div></div>
@@ -450,89 +479,106 @@ function dailySermon(iso, i) {
 }
 
 /* ---------- المناسبات ---------- */
+const OCC2 = [
+  { id: 'nat', occ: 'الأعياد', title: 'بشرى الفرح العظيم', ref: 'إنجيل لوقا ٢: ١٠-١١',
+    sum: 'الملاك يبشّر الرعاة بفرح عظيم لكل الشعب.', icon: 'star', accent: '#8c2f45',
+    ayah: 'فقال لهم الملاك: «لا تخافوا! فها أنا أبشركم بفرح عظيم يكون لجميع الشعب: أنه ولد لكم اليوم في مدينة داود مخلص هو المسيح الرب».',
+    who: 'القديس يوحنا ذهبي الفم',
+    father: 'هوذا «بيت لحم» تضاهي السماء، فتسمع فيها أصوات تسبيح الملائكة من الكواكب، وبدلًا من الشمس أشرق شمس البر في كل جانب.',
+    points: [
+      { s: 'فرح لكل الشعب', x: 'البشارة لم تُوجَّه إلى خاصة الناس: الملاك أعلن الفرح للرعاة أولًا، وهم أبسط الناس، ليقول إن الميلاد مفتوح لكل إنسان لا لفئة دون فئة.' },
+      { s: 'نزل إلينا', x: 'لم ينتظر الرب أن نصعد إليه، بل جاء إلى مدينة داود حيث نحن. التجسد يعني أن الله دخل تاريخنا بميلاد حقيقي، لا برسالة من بعيد.' },
+      { s: 'وُلد لكم مخلص', x: 'كلمة «لكم» تجعل العيد دعوة شخصية، فلا يبقى احتفالًا عامًا بلا نصيب لي فيه. الميلاد خبر خلاص قبل أن يكون ذكرى عاطفية.' },
+      { s: 'الفرح عطية لا ظرف', x: 'فرح الميلاد لا يقوم على الأحوال المتغيرة بل على حضور المخلص. لذلك يمكن أن يفرح الإنسان في وسط ضيق، لأن سبب فرحه شخص لا موقف.' },
+      { s: 'فرح يُنقل', x: 'من عرف الميلاد لا يحتفظ بفرحه لنفسه: الرعاة ذهبوا وأخبروا. العيد يكتمل حين نحمل الفرح إلى حزانى ومتعبين بدل أن نقف عند الاحتفال.' }
+    ] },
+  { id: 'wed', occ: 'الأفراح', title: 'الله هو الذي يجمع', ref: 'إنجيل متى ١٩: ٥-٦',
+    sum: 'الله يجمع، والكنيسة تصلي، والعروسان يتحدان بالمسيح.', icon: 'rings', accent: '#b0862f',
+    ayah: 'وقال: من أجل هذا يترك الرجل أباه وأمه ويلتصق بامرأته، ويكون الاثنان جسدًا واحدًا. إذا ليسا بعد اثنين بل جسد واحد. فالذي جمعه الله لا يفرقه إنسان.',
+    who: 'القديس أمبروسيوس',
+    father: 'خف الله وأصغِ لناموس الرب: «الذي جمعه الله لا يفرقه إنسان». إنك لا تهدم وصية سماوية، إنما تهدم عمل الله.',
+    points: [
+      { s: 'الله هو الجامع', x: 'الزواج المسيحي ليس عقدًا بين طرفين فقط بل عمل الله: الكاهن يصلي ليحل الروح القدس ويوحدهما، فيصير البيت دعوة لا صدفة.' },
+      { s: 'جسد واحد', x: 'الوحدة ليست شعورًا بل حياة مشتركة: أساس واحد، ووقت مشترك، وحمل مشترك. وحين يبدأ كل واحد يعيش لنفسه تتراجع الوحدة بهدوء.' },
+      { s: 'الأمانة جزء من السر', x: '«الذي جمعه الله لا يفرقه إنسان» تعني أن الأمانة ليست فضيلة إضافية بل حفظ لما صنعه الله، وأن الخيانة لا تجرح الثقة فقط بل السر نفسه.' },
+      { s: 'بيت صغير كهنوتي', x: 'الكنيسة تنظر إلى الزواج كرتبة صغيرة لبيت صغير: الزوجان يخدمان بعضهما ويصليان معًا، ويصير البيت مذبحًا عائليًا قبل أن يكون مكان راحة.' },
+      { s: 'يتحدان بالمسيح أولًا', x: 'الشركة الحقيقية ثمرة شركة مع المسيح: العروسان يتناولان معًا في القداس، فيتعلمان أن قوتهما من المذبح لا من طبعهما وحده.' }
+    ] },
+  { id: 'srv', occ: 'الخدمة', title: 'الجمرة على الشفتين', ref: 'سفر إشعياء ٦: ٦-٧',
+    sum: 'الجمرة تطهّر الشفتين قبل الإرسال.', icon: 'flame', accent: '#8a5a2b',
+    ayah: 'فطار إليّ واحد من السرافيم وبيده جمرة قد أخذها بملقط من على المذبح، ومسّ بها فمي وقال: «إن هذه قد مست شفتيك، فانتزع إثمك، وكفّر عن خطيتك».',
+    who: 'الأب ثيوناس',
+    father: 'وكما طهّرت شفتي عبدك إشعياء النبي إذ أخذ أحد السيرافيم جمرة بالملقط من على المذبح وطرحها في فيه، وقال له: إن هذه لمست شفتيك ترفع آثامك وتطهر من جميع خطاياك.',
+    points: [
+      { s: 'التطهير يسبق الإرسال', x: 'إشعياء رأى الرب، ثم مسّت الجمرة شفتيه، ثم سمع الصوت «من أرسل؟». لا يرسل الله من لم يطهّره، فالتوبة والاعتراف طريق الخدمة لا نتيجة لها.' },
+      { s: 'النار تحرق الدنس لا الإنسان', x: 'الجمرة نار من المذبح لم تُهلك إشعياء بل طهّرته. هكذا عمل النعمة في الخادم: تقسو على الخطية فيه وترفق بالخاطئ.' },
+      { s: 'من المذبح نأخذ القوة', x: 'الجمرة أُخذت من المذبح، والكنيسة ترى فيها صورة الإفخارستيا. الخادم الذي لا يتناول يخدم بيدين فارغتين، ومن المذبح يأتي ما يطهّر ويقوّي.' },
+      { s: 'الخدمة جواب لا مبادرة', x: 'بعد التطهير قال إشعياء: «ها أنذا أرسلني». الخدمة ردّ على نعمة سبقته، لا مشروعًا يبدأه الإنسان بنفسه ليثبت ذاته.' },
+      { s: 'الشفتان أولًا', x: 'مسّت الجمرة شفتي النبي لأن الكلمة هي أداة الخدمة. من يخدم بالكلام يحتاج شفتين مطهّرتين، وإلا نقل عن نفسه لا عن الله.' }
+    ] },
+  { id: 'fun', occ: 'الجنازات', title: 'لا تحزنوا كالباقين', ref: 'رسالة بولس الأولى إلى أهل تسالونيكي ٤: ١٣',
+    sum: 'حزن بلا يأس، وفراق ينتظر لقاءً.', icon: 'wheat', accent: '#4a5a8c',
+    ayah: 'ثم لا أريد أن تجهلوا أيها الإخوة من جهة الراقدين، لكي لا تحزنوا كالباقين الذين لا رجاء لهم.',
+    who: 'القديس أمبروسيوس',
+    father: 'ليس كل بكاء ينبع عن عدم إيمان أو ضعف. فالحزن الطبيعي شيء، وحزن عدم الثقة شيء آخر. هناك فارق كبير بين الاشتياق إلى ما فقدناه والنحيب بيأسٍ على ما فقدناه.',
+    points: [
+      { s: 'حزن بلا يأس', x: 'بولس لا يمنع الحزن بل يمنع الحزن الذي لا رجاء فيه. البكاء على الفراق طبيعي، أما اليأس فهو حكم على قيامة المسيح.' },
+      { s: 'الرب نفسه بكى', x: 'عند قبر لعازر بكى المسيح وهو يعلم أنه سيقيمه. فالدموع ليست ضعف إيمان، لكنها تصير في المسيحية صلاة صامتة حين تُقدَّم بثقة.' },
+      { s: 'الموت رقاد', x: 'الكنيسة تسمي الميت راقدًا والقبر مرقدًا، لا تلطيفًا للكلام بل إعلانًا لإيمان: الراقد ينتظر صوت المسيح الذي يوقظ.' },
+      { s: 'جنازة على أساس الفصح', x: 'في صلوات التجنيز تتكرر عبارة «المسيح قام من الأموات». الرجاء المسيحي مبني على قبر فارغ شهده التلاميذ، لا على تفاؤل بشري.' },
+      { s: 'الفراق لقاء مؤجل', x: 'حين يصير الرجاء يقينًا يتحول الفراق من قطع إلى انتظار. لذلك نودّع أحباءنا بالصلاة، لا بوداع أخير.' }
+    ] },
+  { id: 'ded', occ: 'مناسبات أخرى', title: 'سلم يعقوب', ref: 'سفر التكوين ٢٨: ١٢',
+    sum: 'سلم بين الأرض والسماء، وباب مفتوح.', icon: 'church', accent: '#3f6b57',
+    ayah: 'ورأى حلمًا، وإذا سلم منصوبة على الأرض ورأسها يمس السماء، وهوذا ملائكة الله صاعدة ونازلة عليها.',
+    who: 'القديس جيروم',
+    father: 'أظن أن صليب المخلص هو السلم الذي رآه يعقوب. على هذا السلم كانت الملائكة نازلة وصاعدة. على هذا السلم، أي على الصليب، كان اليهود نازلين والأمم صاعدين.',
+    points: [
+      { s: 'الكنيسة سلم يعقوب', x: 'الآباء رأوا في سلم يعقوب رمزًا للكنيسة: طرفه على الأرض وطرفه في السماء، والبشر يصعدون فيه بالصلاة والأسرار.' },
+      { s: 'باب السماء', x: 'قال يعقوب عن المكان: «ما هذا إلا بيت الله وهذا باب السماء». التدشين إعلان أن هذا البيت صار بابًا مفتوحًا، لا مبنى فقط.' },
+      { s: 'المذبح موضع اللقاء', x: 'في كل قداس تلتقي السماء بالأرض على المذبح، ولذلك يُكرَّم المذبح في التدشين قبل الجدران، فالبنيان كله من أجل هذا اللقاء.' },
+      { s: 'لا نصعد بجهدنا', x: 'السلم نفسه لا يُصعَد بقوة الإنسان: الملائكة صاعدة ونازلة، والنعمة هي التي ترفع. من ظن أنه يصعد باجتهاده وحده تعب في منتصف الطريق.' },
+      { s: 'بيت يجمعنا لنصعد معًا', x: 'التدشين ليس فرحًا بالحجر بل بالناس الذين يجتمعون فيه. الكنيسة تكتمل حين تصير جماعة واحدة تصلي وتتناول وتصعد معًا.' }
+    ] }
+];
+async function ensureOcc() { OCC = OCC2; return OCC; }
+const OCC_GLYPH = {
+  star: '<path d="M24 6.5l4.9 10 11 1.5-8 7.8 1.9 11L24 31.6l-9.8 5.2 1.9-11-8-7.8 11-1.5z"/>',
+  rings: '<circle cx="18.5" cy="27" r="8" fill="none" stroke-width="3"/><circle cx="29.5" cy="27" r="8" fill="none" stroke-width="3"/><path d="M24 8.5l-4 6h8z"/>',
+  flame: '<path d="M24 6.5c5.4 7 9.5 10.6 9.5 16.4A9.5 9.5 0 0 1 14.5 23c0-3.4 1.8-5.9 4.2-8.9.7 2.3 1.9 3.6 3.6 3.6 2.1 0 3.3-1.7 3.3-3.8 0-2.1-.9-4.1-1.6-5.7z"/>',
+  wheat: '<path d="M24 41V17" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M24 19c-4.2 0-6.3-2.7-6.3-6.3 3.8 0 6.3 2.1 6.3 6.3zm0 0c4.2 0 6.3-2.7 6.3-6.3-3.8 0-6.3 2.1-6.3 6.3zm0 8.4c-4.2 0-6.3-2.7-6.3-6.3 3.8 0 6.3 2.1 6.3 6.3zm0 0c4.2 0 6.3-2.7 6.3-6.3-3.8 0-6.3 2.1-6.3 6.3zm0 8.4c-4.2 0-6.3-2.7-6.3-6.3 3.8 0 6.3 2.1 6.3 6.3zm0 0c4.2 0 6.3-2.7 6.3-6.3-3.8 0-6.3 2.1-6.3 6.3z"/>',
+  church: '<path d="M24 6.5v9M19 11h10" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M13.5 41V24.5L24 16.5l10.5 8V41z" fill="none" stroke-width="2.6" stroke-linejoin="round"/><path d="M20.5 41v-8.5h7V41" fill="none" stroke-width="2.4"/>'
+};
+const occEmblem = (it, big) => `<span class="emblem${big ? ' big' : ''}" style="--oc:${it.accent}"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" stroke="currentColor">${OCC_GLYPH[it.icon] || OCC_GLYPH.star}</g></svg></span>`;
 async function occList() {
-  await ensureOcc();
   let h = head('مناسبات', '#/w');
-  h += `<div class="wrap"><div class="hero"><h1>عظات مناسبات</h1><p class="sub">خمس عظات، كل عظة خمسة عناصر</p></div><div class="list">`;
-  h += OCC.map((s, i) => `<a class="row" href="#/occ/${i}">${emb(i)}
-    <span class="tx"><span class="tt">${esc(s.t)}</span><span class="sub">${esc(s.occ)} · ${esc(s.ref)}</span></span><span class="ar">›</span></a>`).join('');
+  h += `<div class="wrap"><div class="hero"><h1>عظات مناسبات</h1><p class="sub">خمس مناسبات، كل مناسبة خمسة عناصر</p><div class="rule"></div></div>`;
+  h += `<div class="occ-grid">`;
+  h += OCC2.map((s, i) => `<a class="ocard" href="#/occ/${i}" style="--oc:${s.accent}">
+    ${occEmblem(s)}
+    <span class="ochip">${esc(s.occ)}</span>
+    <span class="onm">${esc(s.title)}</span>
+    <span class="osum">${esc(s.sum)}</span>
+    <span class="oref">${esc(s.ref)}</span>
+    <span class="ogo">اقرأ العظة ‹</span></a>`).join('');
   h += `</div><p class="back"><a href="#/w">‹ رجوع إلى عظات</a></p></div>`;
   return h;
 }
 function occSermon(i) {
-  const s = OCC[i];
+  const s = OCC2[i];
   if (!s) return `<div class="wrap"><p class="load">العظة غير موجودة.</p></div>`;
-  let h = head(s.occ, '#/occ');
-  h += `<div class="wrap"><div class="hero">${emb(i)}<h1>${esc(s.t)}</h1><p class="sub">${esc(s.occ)} · ${esc(s.ref)}</p><div class="rule"></div></div>`;
-  h += `<div class="verse">${esc(s.ayah)}</div>`;
-  if (s.father) h += `<div class="fact"><h4>قول الآباء${s.who ? ' · ' + esc(s.who) : ''}</h4><p>${esc(s.father)}</p></div>`;
-  h += secHead('العناصر');
-  (s.points || []).forEach((t, n) => { h += `<div class="pt"><span class="pn">${ar(n + 1)}</span><div class="ptx">${esc(t)}</div></div>`; });
+  let h = head(s.title, '#/occ');
+  h += `<div class="wrap"><div class="hero occ-hero" style="--oc:${s.accent}">${occEmblem(s, true)}
+    <p class="ochipwrap"><span class="ochip">${esc(s.occ)}</span></p><h1>${esc(s.title)}</h1><p class="sub">${esc(s.ref)}</p><div class="rule"></div></div>`;
+  h += `<div class="verse"><span class="vlb">الآية</span>${esc(s.ayah)}</div>`;
+  if (s.father) h += `<div class="quote"><span class="qlb">قول الآباء</span><p>${esc(s.father)}</p><span class="qwho">${esc(s.who)}</span></div>`;
+  h += secHead('خمسة عناصر');
+  (s.points || []).forEach((p, n) => { h += `<div class="pt occ-pt"><span class="pn">${ar(n + 1)}</span><div class="ptx"><b>${esc(p.s)}</b><p>${esc(p.x)}</p></div></div>`; });
   h += `<p class="back"><a href="#/occ">‹ رجوع إلى المناسبات</a></p></div>`;
   return h;
 }
 
-/* ---------- الشخصيات ---------- */
-const charCache = {};
-async function charData(kind) {
-  await loadImg();
-  if (charCache[kind]) return charCache[kind];
-  const j = await jget(BC + 'data/' + (kind === 'men' ? 'men.json' : 'women.json'));
-  charCache[kind] = j;
-  try { charCache.portraits = charCache.portraits || await jget(BC + 'data/portraits.json'); } catch (e) { charCache.portraits = {}; }
-  return j;
-}
-let IMG = {}, IMG_READY = false;
-async function loadImg() { if (IMG_READY) return; IMG_READY = true; try { IMG = await jget('/aerf/img-map.json'); } catch (e) { IMG = {}; } }
-const portraitOf = id => { const p = charCache.portraits && charCache.portraits[id]; if (p && p.f) return BC + p.f; const m = IMG[id]; return m && m.u ? m.u : ''; };
-async function charList(kind) {
-  const j = await charData(kind);
-  const eras = j.eras || [];
-  const byEra = {};
-  for (const c of j.characters) (byEra[c.era] = byEra[c.era] || []).push(c);
-  let h = head(kind === 'men' ? 'رجال الكتاب' : 'نساء الكتاب', '#/char');
-  h += `<div class="wrap"><div class="hero"><h1>${kind === 'men' ? 'رجال الكتاب' : 'نساء الكتاب'}</h1><p class="sub">${ar(j.characters.length)} شخصية</p></div>`;
-  h += `<input class="search" id="q" type="search" placeholder="ابحث بالاسم" aria-label="بحث">`;
-  h += `<div class="list" id="cl">`;
-  for (const e of eras) {
-    const list = byEra[e.id] || [];
-    if (!list.length) continue;
-    h += `<a class="row" href="#/${kind}/e/${e.id}"><span class="no">${ar(list.length)}</span><span class="tx"><span class="tt">${esc(e.title)}</span><span class="sub">${esc((e.intro || '').slice(0, 70))}${(e.intro || '').length > 70 ? '…' : ''}</span></span><span class="ar">›</span></a>`;
-  }
-  h += `</div><div class="list" id="cr" hidden></div><p class="back"><a href="#/char">‹ رجوع إلى دراسات</a></p></div>`;
-  return h;
-}
-function charEra(kind, eraId) {
-  const j = charCache[kind];
-  const e = (j.eras || []).find(x => x.id === eraId) || { title: '', intro: '' };
-  const list = j.characters.filter(c => c.era === eraId);
-  let h = head(e.title, `#/${kind}`);
-  h += `<div class="wrap"><div class="hero"><h1>${esc(e.title)}</h1><p class="sub">${ar(list.length)} شخصية</p></div>`;
-  if (e.intro) h += `<div class="prose"><p>${esc(e.intro)}</p></div>`;
-  h += `<div class="list">` + list.map(c => { const p = portraitOf(c.id);
-    return `<a class="row" href="#/${kind}/c/${c.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy" data-cid="${c.id}" data-med="av">` : med(c.id)}
-    <span class="tx"><span class="tt">${esc(c.name)}</span><span class="sub">${esc(c.books || '')}</span></span><span class="ar">›</span></a>`; }).join('') + `</div>`;
-  h += `<p class="back"><a href="#/${kind}">‹ رجوع</a></p></div>`;
-  return h;
-}
-function charPage(kind, id) {
-  const j = charCache[kind];
-  const c = j.characters.find(x => x.id === id);
-  if (!c) return `<div class="wrap"><p class="load">الشخصية غير موجودة.</p></div>`;
-  let h = head(c.name, `#/${kind}`);
-  const pp = portraitOf(c.id);
-  h += `<div class="wrap"><div class="hero">${pp ? `<img class="portrait" src="${esc(pp)}" alt="" data-cid="${c.id}" data-med="hero">` : `<span class="portrait med-big" aria-hidden="true">${med(c.id).replace('class="med"', 'class="med2"')}</span>`}<h1>${esc(c.name)}</h1>${c.books ? `<p class="sub">${esc(c.books)}</p>` : ''}${(!portraitOf(c.id) || (charCache.portraits && charCache.portraits[c.id])) ? '' : `<p class="credit">الصورة: ويكيميديا كومنز${IMG[c.id] && IMG[c.id].l ? ' · ' + esc(IMG[c.id].l) : ''}</p>`}<div class="rule"></div></div>`;
-  for (const [lab, txt] of (c.facts || [])) h += `<div class="fact"><h4>${esc(lab)}</h4><p>${esc(txt)}</p></div>`;
-  for (const p of (c.paras || [])) h += `<div class="prose" style="margin-bottom:12px"><p>${esc(p)}</p></div>`;
-  const rel = (c.related || []).map(rid => j.characters.find(x => x.id === rid)).filter(Boolean);
-  if (rel.length) {
-    h += secHead('شخصيات مرتبطة');
-    h += `<div class="list">` + rel.map(r => { const p = portraitOf(r.id); return `<a class="row" href="#/${kind}/c/${r.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy" data-cid="${r.id}" data-med="av">` : med(r.id)}<span class="tx"><span class="tt">${esc(r.name)}</span></span><span class="ar">›</span></a>`; }).join('') + `</div>`;
-  }
-  h += `<p class="back"><a href="#/${kind}">‹ رجوع إلى القائمة</a></p></div>`;
-  return h;
-}
-
+/* ---------- الكتاب المقدس ---------- */
 /* ---------- الكتاب المقدس ---------- */
 let BOOKS = null;
 async function booksData() {
