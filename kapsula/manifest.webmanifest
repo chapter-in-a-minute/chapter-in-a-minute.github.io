@@ -1,15 +1,16 @@
 {
-  "name": "كبسولة اليوم",
-  "short_name": "كبسولة",
+  "name": "كبسولة اليوم — إنشاء صورة",
+  "short_name": "كبسولة اليوم",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f4ee",
+  "background_color": "#eef2f6",
   "theme_color": "#0f766e",
   "icons": [
-    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }
