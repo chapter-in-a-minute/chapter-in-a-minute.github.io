@@ -1,9 +1,9 @@
 'use strict';
-const BUILD = 'aerf2';
+const BUILD = 'aerf3';
 const SHELL = 'aerf-shell-' + BUILD;
 const FILES = ['/aerf/', '/aerf/index.html', '/aerf/app.webmanifest', '/aerf/20-aerf-icon-192.png',
   '/aerf/21-aerf-icon-512.png', '/aerf/22-aerf-icon-180.png', '/aerf/23-aerf-icon-maskable-512.png',
-  '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/katamares/coptic.js', '/katamares/seasons.js', '/katamares/data/sermons.json'];
+  '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/katamares/coptic.js', '/katamares/seasons.js'];
 const DATA = 'aerf-data';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => { }))))); });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
@@ -21,8 +21,14 @@ self.addEventListener('fetch', e => {
   if (/^\/(katamares|occasions|bible-characters|chapter)\//.test(url.pathname)) {
     e.respondWith((async () => {
       const c = await caches.open(DATA);
-      try { const r = await fetch(req); if (r && r.ok) c.put(req, r.clone()); return r; }
-      catch (err) { const hit = await c.match(req); return hit || Response.error(); }
+      const hit = await c.match(req);
+      if (hit) return hit;
+      const r = await fetch(req);
+      if (r && r.ok) {
+        const len = +(r.headers.get('content-length') || 0);
+        if (!len || len < 1200000) { try { await c.put(req, r.clone()); } catch (err) { } }
+      }
+      return r;
     })());
     return;
   }
