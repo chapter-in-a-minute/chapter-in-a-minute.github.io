@@ -571,6 +571,20 @@ const totalCh = () => BOOKS.reduce((s, b) => s + b.ch.length, 0);
 const totalPts = () => BOOKS.reduce((s, b) => s + b.ch.reduce((x, c) => x + c.c, 0), 0);
 const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
 function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div>`; }
+function mountTop() {
+    let b = document.getElementById('toTop');
+    if (!b) {
+        b = document.createElement('button');
+        b.id = 'toTop'; b.type = 'button'; b.className = 'totop';
+        b.setAttribute('aria-label', 'العودة إلى أعلى الصفحة');
+        b.innerHTML = '<span class="tarr" aria-hidden="true">↑</span><span class="ttl">أعلى</span>';
+        b.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.body.appendChild(b);
+        const upd = () => b.classList.toggle('on', window.scrollY > 480);
+        addEventListener('scroll', upd, { passive: true });
+        upd();
+    }
+}
 function shell(title, body, back, home) {
     const hd = home
         ? `<header class="top home"><a class="brand" href="#/" aria-label="${APP}"><img src="icons/hero.jpg" alt="" width="68" height="68" decoding="async"><h1>${title}</h1></a><button class="tbtn" id="zopen" aria-label="حجم الخط وتباعد الأسطر">أ+</button><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button><a class="btn" href="/" aria-label="كل التطبيقات">المدخل</a></header>`
@@ -583,6 +597,7 @@ function shell(title, body, back, home) {
     const zo = $app.querySelector('#zopen');
     if (zo) zo.onclick = openZSheet;
     applyPrefs();
+    mountTop();
     if (updateReady) showUpd();
 }
 
@@ -639,6 +654,7 @@ function route() {
         if (b) return h[2] ? viewChapter(b, +h[2]) : viewBook(b);
     }
     if (h[0] === 's') return viewSearch(decodeURIComponent(h[1] || ''));
+    if (h[0] === 't' && h[1]) return viewTestament(String(h[1]).toUpperCase() === 'NT' ? 'NT' : 'OT');
     viewIndex();
 }
 let idxQ = '';
@@ -668,6 +684,14 @@ async function fillHeroVerse() {
     el.textContent = t;
     vr.textContent = lt.b.name + ' ' + ar(lt.n) + ': ' + ar(heroV.n) + ' · فان دايك';
 }
+const ADD_IDS = ['esa', 'daa'];
+const isAdd = b => ADD_IDS.includes(b.id) || /^تتمة\s/.test(String((b && b.name) || ''));
+const canon = t => BOOKS.filter(b => !isAdd(b) && (!t || b.test === t));
+function bookCard(b) {
+    const r = (read[b.id] || []).length;
+    const tag = isAdd(b) ? '<span class="tagadd">تتمة</span>' : '';
+    return `<a class="card" href="#/b/${b.id}"><span class="nm">${esc(b.name)}${tag}</span><span class="dt">${ar(b.ch.length)} إصحاحًا${r ? ' · قرأتَ ' + ar(r) : ''}</span></a>`;
+}
 function viewIndex() {
     NOTES = null;
     const k = norm(idxQ.trim());
@@ -678,8 +702,7 @@ function viewIndex() {
     const otR = sumRead('OT'), ntR = sumRead('NT');
     const fl = [];
     BOOKS.forEach(b => (fav[b.id] || []).forEach(n => { const c = b.ch.find(x => x.n === n); if (c) fl.push({ b, c }); }));
-    const bookCard = b => { const r = (read[b.id] || []).length; return `<a class="card" href="#/b/${b.id}"><span class="nm">${esc(b.name)}</span><span class="dt">${ar(b.ch.length)} إصحاحًا${r ? ' · قرأتَ ' + ar(r) : ''}</span></a>`; };
-    const shown = searching ? BOOKS.filter(list) : BOOKS.filter(b => b.test === homeTab && list(b));
+    const shown = BOOKS.filter(list);
     const R = 2 * Math.PI * 19, off = R * (1 - Math.min(100, Math.max(0, rt.pct)) / 100);
     const startLabel = lt && last ? 'متابعة القراءة' : 'ابدأ القراءة';
     const chapLabel = lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : '';
@@ -687,7 +710,7 @@ function viewIndex() {
   <section class="codex" aria-label="افتتاحية التطبيق">
     <div class="in">
       <span class="cdxc a"></span><span class="cdxc b"></span><span class="cdxc c"></span><span class="cdxc d"></span>
-      <p class="cdxk">الكتاب المقدس · ${ar(BOOKS.length)} سفرًا</p>
+      <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
       <div class="cdxseal"><span class="halo"></span><span class="halo2"></span><img src="icons/hero.jpg" alt="${APP}" width="296" height="296" decoding="async"></div>
       <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
       <div class="cdxorn">${CDX_ORN}</div>
@@ -714,22 +737,21 @@ function viewIndex() {
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
   <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
-  ${searching ? '' : `<div class="ctabs" role="tablist"><button role="tab" data-tab="OT" class="${homeTab === 'OT' ? 'on' : ''}" aria-selected="${homeTab === 'OT'}">العهد القديم</button><button role="tab" data-tab="NT" class="${homeTab === 'NT' ? 'on' : ''}" aria-selected="${homeTab === 'NT'}">العهد الجديد</button></div>`}
+  ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
+    <a class="tbtn2 ot" href="#/t/OT"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا · قرأتَ ${ar(otR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
+    <a class="tbtn2 nt" href="#/t/NT"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا · قرأتَ ${ar(ntR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
+  </div>
+  <h2 class="allsec" id="allbooks">كل الأسفار <span class="cap">${ar(canon().length)} سفرًا${BOOKS.filter(isAdd).length ? ' + ' + ar(BOOKS.filter(isAdd).length) + ' تتمة' : ''}</span></h2>`}
   <div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
   <div id="dl"></div>
-  <p class="cap">${ar(BOOKS.length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
+  <p class="cap">${ar(canon().length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
   <p class="cap">نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>`, null, true);
     const q = document.getElementById('q');
     q.oninput = () => { idxQ = q.value; const p = q.selectionStart; viewIndex(); const n = document.getElementById('q'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) { } } };
     document.getElementById('deep').onclick = () => { if (norm(idxQ.trim()).length < 2) { q.focus(); return; } location.hash = '#/s/' + encodeURIComponent(idxQ.trim()); };
     const pc = document.getElementById('pcard'), pl = document.getElementById('plist');
     if (pc && pl) pc.onclick = () => { const open = pc.getAttribute('aria-expanded') === 'true'; pc.setAttribute('aria-expanded', open ? 'false' : 'true'); pl.hidden = open; };
-    $app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
-        homeTab = b.dataset.tab; viewIndex();
-        const g = document.getElementById('bookgrid');
-        if (g) window.scrollTo({ top: Math.max(0, g.getBoundingClientRect().top + scrollY - 76), behavior: 'smooth' });
-    });
     $app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
         const a = b.dataset.act;
         const go = (el, block) => { if (el) el.scrollIntoView({ behavior: 'smooth', block: block || 'center' }); };
@@ -740,6 +762,18 @@ function viewIndex() {
     });
     paintDl();
     fillHeroVerse();
+}
+
+// ---------- testament section ----------
+function viewTestament(t) {
+    const isNT = t === 'NT';
+    const name = isNT ? 'العهد الجديد' : 'العهد القديم';
+    const books = BOOKS.filter(b => b.test === t);
+    const cb = books.filter(b => !isAdd(b)), ab = books.filter(isAdd);
+    const rd = cb.reduce((s, b) => s + (read[b.id] || []).length, 0);
+    const tt = cb.reduce((s, b) => s + b.ch.length, 0);
+    const body = `<h2 class="tsec">${name} <span class="cap">${ar(cb.length)} سفرًا · ${ar(rd)} من ${ar(tt)} إصحاحًا</span></h2><div class="grid">${cb.map(bookCard).join('')}</div>${ab.length ? `<h2 class="allsec adds">التتمة <span class="cap">${ar(ab.length)} · موجودة في التطبيق ولا تُحسب ضمن ${ar(cb.length)} سفرًا</span></h2><div class="grid">${ab.map(bookCard).join('')}</div>` : ''}`;
+    shell('', body, '#/');
 }
 
 // ---------- book page: chapters / introduction / summary ----------
