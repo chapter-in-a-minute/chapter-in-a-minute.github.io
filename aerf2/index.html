@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اعرف</title>
+<meta name="description" content="اعرف: عظات يومية ومناسبات، ودراسات في شخصيات الكتاب المقدس والعهدين القديم والجديد.">
+<meta name="theme-color" content="#f5efe3">
+<link rel="icon" type="image/png" sizes="192x192" href="/aerf/20-aerf-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/aerf/22-aerf-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اعرف">
+<style>
+@font-face{font-family:"HubPlex";src:url("/fonts/plex400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"HubPlex";src:url("/fonts/plex700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --z:1;--lh:1.9;
+  --bg:#f5efe3;--card:#fffdf7;--ink:#2b2118;--mut:#6b5d4d;--line:#e0d5c0;
+  --acc:#7c2233;--gold:#b08d3f;--gold2:#cbb173;--lite:rgba(255,255,255,.6);
+  --dsh:0 14px 34px rgba(90,60,30,.20),0 3px 8px rgba(90,60,30,.10);
+  --sh:0 2px 10px rgba(90,60,30,.10);--ish:0 10px 26px rgba(90,60,30,.28);--ring:rgba(176,141,63,.35);
+  --rad:26px;
+  --orn:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%23b08d3f' stroke-opacity='.18' stroke-width='1'><path d='M32 6l5 9-5 9-5-9z'/><path d='M32 40l5 9-5 9-5-9z'/><path d='M6 32l9-5 9 5-9 5z'/><path d='M40 32l9-5 9 5-9 5z'/><circle cx='32' cy='32' r='6'/></g></svg>");
+}
+:root[data-theme="dark"]{
+  --bg:#171310;--card:#241d17;--ink:#efe7da;--mut:#b3a693;--line:#3a2f24;--acc:#d08a97;--gold:#d9b36a;
+  --lite:rgba(255,255,255,.07);
+  --dsh:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);--sh:0 2px 10px rgba(0,0,0,.4);
+  --ish:0 10px 26px rgba(0,0,0,.55);--ring:rgba(217,179,106,.4);
+  --orn:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%23d9b36a' stroke-opacity='.16' stroke-width='1'><path d='M32 6l5 9-5 9-5-9z'/><path d='M32 40l5 9-5 9-5-9z'/><path d='M6 32l9-5 9 5-9 5z'/><path d='M40 32l9-5 9 5-9 5z'/><circle cx='32' cy='32' r='6'/></g></svg>");
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"HubPlex","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
+  font-size:calc(18px * var(--z));line-height:var(--lh);min-height:100vh;
+  background-image:var(--orn);background-size:64px 64px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px calc(56px + env(safe-area-inset-bottom))}
+/* top bar like the hub */
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
+  padding:calc(env(safe-area-inset-top) + 8px) 12px 10px;border-bottom:1.5px solid var(--gold);
+  background:var(--bg);margin:0 0 18px;box-shadow:0 10px 22px -18px rgba(60,35,10,.85)}
+header.top .ttl{flex:1;font-weight:700;font-size:1.05em;color:var(--acc);text-align:center}
+.tb{min-width:42px;height:42px;display:grid;place-items:center;border-radius:14px;border:1.5px solid var(--gold);
+  background:var(--card);color:var(--acc);font-weight:700;font-size:.95em;box-shadow:var(--sh);cursor:pointer}
+.tb:active{transform:scale(.96)}
+/* hero */
+.hero{text-align:center;padding:10px 0 4px}
+.hero h1{margin:0;font-size:1.9em;font-weight:700;color:var(--acc);letter-spacing:0}
+.hero .sub{margin:8px 0 0;color:var(--mut);font-size:.92em}
+.hero .rule{width:74px;height:3px;margin:16px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero .portrait{width:136px;height:136px;border-radius:26px;object-fit:cover;object-position:50% 18%;margin:0 auto 14px;
+  border:2px solid var(--gold);box-shadow:var(--ish),0 0 0 3px var(--ring);background:var(--card)}
+.hero .credit{margin:8px 0 0;color:var(--mut);font-size:.72em}
+/* entry cards */
+.grid{display:grid;gap:14px}
+.grid.two{grid-template-columns:1fr}
+@media(min-width:560px){.grid.two{grid-template-columns:1fr 1fr}}
+a.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+  background:var(--card);background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%);
+  border:2px solid var(--gold);border-radius:28px;padding:24px 14px 20px;box-shadow:var(--dsh);color:var(--ink);
+  transition:transform .12s ease,box-shadow .12s ease}
+a.card::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold);opacity:.5;border-radius:21px;pointer-events:none}
+a.card:active{transform:scale(.97)}
+a.card .ico{width:96px;height:96px;display:grid;place-items:center;font-size:2.6em;line-height:1;border-radius:24px;
+  background:linear-gradient(180deg,#fff8e6,#f3e6c4);border:1px solid var(--gold2);box-shadow:var(--ish)}
+a.card .nm{font-size:1.3em;font-weight:700;color:var(--acc)}
+a.card .ds{color:var(--mut);font-size:.88em;margin-top:4px}
+/* sections + rows */
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sec h2{margin:0;font-size:1.05em;font-weight:700;color:var(--acc)}
+.sec .ln{flex:1;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent)}
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1.5px solid var(--gold);
+  border-radius:22px;box-shadow:var(--dsh);position:relative}
+.row:active{transform:scale(.985)}
+.row .tx{flex:1;min-width:0;display:block}
+.row .tt{display:block;font-weight:700;color:var(--acc);font-size:1.02em}
+.row .sub{display:block;color:var(--mut);font-size:.82em;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .ar{color:var(--gold);font-size:1.2em;font-weight:700}
+.row .av{flex:0 0 54px;height:54px;width:54px;border-radius:16px;object-fit:cover;object-position:50% 20%;
+  border:1.5px solid var(--gold2);box-shadow:var(--sh)}
+.row .no{flex:0 0 40px;height:40px;display:grid;place-items:center;border-radius:14px;font-weight:700;font-size:.9em;
+  background:linear-gradient(180deg,#fff8e6,#f3e6c4);border:1px solid var(--gold2);color:var(--acc)}
+.row .med,.row .emb{flex:0 0 46px;height:46px;display:grid;place-items:center}
+.row .med svg,.row .emb svg{width:46px;height:46px;display:block;border-radius:14px}
+/* reading / prose */
+.prose,.verse,.pt,.fact,details.box{background:var(--card);border:1.5px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh)}
+.prose{padding:18px}
+.verse{padding:18px;border-color:var(--gold);border-right:4px solid var(--gold);font-size:1.02em}
+.pt{display:flex;gap:12px;padding:16px;margin:0 0 12px}
+.pt .pn{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:12px;font-weight:700;font-size:.85em;
+  background:linear-gradient(180deg,#fff8e6,#f3e6c4);border:1px solid var(--gold2);color:var(--acc)}
+.ptx{flex:1;min-width:0}
+.fact{padding:16px;margin:0 0 12px}
+.fact h4{margin:0 0 8px;color:var(--acc);font-size:.95em}
+details.box{padding:2px 16px;margin:0 0 12px}
+details.box>summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--acc);list-style:none}
+details.box>summary::-webkit-details-marker{display:none}
+.datebar{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--gold);border-radius:20px;
+  padding:10px 12px;box-shadow:var(--dsh);margin:6px 0 0}
+.datebar .d{flex:1;text-align:center}
+.datebar .d b{display:block;color:var(--acc);font-size:1.02em}
+.datebar .d small{color:var(--mut);font-size:.8em}
+.chip{display:inline-block;padding:5px 12px;border-radius:12px;font-size:.78em;margin:0 6px 6px 0;
+  background:linear-gradient(180deg,#fff8e6,#f3e6c4);border:1px solid var(--gold2);color:var(--acc)}
+.search{width:100%;padding:14px 16px;border-radius:18px;border:1.5px solid var(--gold);background:var(--card);
+  color:var(--ink);font:inherit;box-shadow:var(--sh)}
+.load{color:var(--mut);text-align:center;padding:18px 0}
+.sk{height:74px;border-radius:20px;margin:0 0 12px;background:linear-gradient(90deg,var(--card),#efe6d4,var(--card));
+  background-size:200% 100%;animation:sk 1.2s infinite;border:1.5px solid var(--line)}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.back{margin:22px 0 0;text-align:center;color:var(--mut);font-size:.9em}
+.back a{color:var(--acc);font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap>*{animation:rise .3s ease both}
+#app.fade{animation:fadein .24s ease}
+@keyframes fadein{from{opacity:.45}to{opacity:1}}
+a,button{transition:transform .12s ease,box-shadow .15s ease}
+@media(prefers-reduced-motion:reduce){.wrap>*,#app.fade{animation:none}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script src="/katamares/coptic.js"></script>
+<script src="/katamares/seasons.js"></script>
+<script>
+'use strict';
+/* «اعرف» — تطبيق مصغّر من تطبيقات الموقع: عظات (يومية، مناسبات) ودراسات (شخصيات، كتاب مقدس) */
+const app = document.getElementById('app');
+const K = '/katamares/', CH = '/chapter/', BC = '/bible-characters/';
+const ar = n => String(n == null ? '' : n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const unar = s => String(s).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const P = n => String(n).padStart(2, '0');
+const GM = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+/* ===== prefs: zoom, line height, theme ===== */
+const st = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+};
+function applyPrefs() {
+  const r = document.documentElement;
+  r.style.setProperty('--z', st.get('aerf-z', '1'));
+  r.style.setProperty('--lh', st.get('aerf-lh', '1.85'));
+  const t = st.get('aerf2-theme', 'light');
+  r.dataset.theme = t;
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', t === 'dark' ? '#14100c' : '#6b2b3c');
+}
+applyPrefs();
+function zoom(k) {
+  const z = Math.min(1.5, Math.max(.85, +( +st.get('aerf-z', '1') + k).toFixed(2)));
+  st.set('aerf-z', z); applyPrefs();
+}
+function lhStep() {
+  const v = st.get('aerf-lh', '1.85');
+  const next = v === '1.85' ? '2.1' : v === '2.1' ? '1.6' : '1.85';
+  st.set('aerf-lh', next); applyPrefs();
+}
+
+/* ===== data ===== */
+const mem = {};
+function jget(url) {
+  if (mem[url]) return mem[url];
+  mem[url] = fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.json(); })
+    .catch(e => { delete mem[url]; throw e; });
+  return mem[url];
+}
+let SERM = null, OCC = null;   // ثلاث عظات لكل يوم من عظات «تأملات» · خمس عظات مناسبات، لكل عظة خمسة عناصر
+async function ensureSerm() {
+  if (SERM) return SERM;
+  const j = await jget(K + 'data/sermons.json');
+  const out = {};
+  for (const [day, v] of Object.entries(j.days || {})) {
+    const ss = v.sermons || [], n = ss.length;
+    if (!n) continue;
+    const idx = [];
+    for (let i = 0; i < 3; i++) { const k = n > 1 ? Math.round(i * (n - 1) / 2) : 0; if (!idx.includes(k)) idx.push(k); }
+    out[day] = idx.map(k => ss[k]);
+  }
+  SERM = out;
+  return SERM;
+}
+async function ensureOcc() {
+  if (OCC) return OCC;
+  const o = await jget('/occasions/data/occ.json');
+  OCC = (o.sections || []).map(sec => {
+    const t = sec.titles[0], sm = t.s[0], its = sm.items || [];
+    const pts = ((its.find(it => it.l) || {}).l) || [];
+    return { occ: sec.name, title: t.n, t: sm.t, ref: sm.ref || '', ayah: (its[0] || {}).x || '', father: (its[1] || {}).x || '', who: (its[1] || {}).w || '', points: pts.slice(0, 5) };
+  });
+  return OCC;
+}
+
+/* ===== small html helpers ===== */
+
+const PAL = [['#b0862f','#e8d3a2'],['#8c2f45','#efd6dd'],['#3f6b57','#d6e7dd'],['#4a5a8c','#d9def0'],['#8a5a2b','#ecdcc8']];
+const med = id => { const h = String(id || '').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) % PAL.length;
+  const [c1, c2] = PAL[h];
+  return `<span class="med" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="${c2}"/><circle cx="20" cy="20" r="19" fill="none" stroke="${c1}" stroke-width="1.2" opacity=".55"/><path d="M20 9.5v21M11.5 20h17" stroke="${c1}" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><circle cx="20" cy="20" r="4.6" fill="none" stroke="${c1}" stroke-width="1.3" opacity=".7"/></svg></span>`; };
+
+const EMB = [
+  ['#8c2f45','#f2dde2','<path d="M20 9l3.2 6.6 7.3.9-5.4 5 1.4 7.2L20 25.3l-6.5 3.4 1.4-7.2-5.4-5 7.3-.9z"/>'],
+  ['#b0862f','#f3e7cd','<circle cx="16" cy="22" r="6.2" fill="none" stroke-width="2.2"/><circle cx="24" cy="22" r="6.2" fill="none" stroke-width="2.2"/>'],
+  ['#3f6b57','#dcebe3','<path d="M20 12c2.6 0 4 1.8 4 4v6h-8v-6c0-2.2 1.4-4 4-4z"/><path d="M20 22v7M16 29h8" stroke-width="2.2" stroke-linecap="round"/>'],
+  ['#4a5a8c','#dde2f0','<path d="M20 9v22M13 16h14" stroke-width="2.6" stroke-linecap="round"/>'],
+  ['#8a5a2b','#eeddc9','<circle cx="20" cy="20" r="7.5" fill="none" stroke-width="2"/><path d="M20 6v6M20 28v6M6 20h6M28 20h6" stroke-width="2" stroke-linecap="round"/>']
+];
+const emb = i => { const [c1, c2, p] = EMB[i % EMB.length];
+  return `<span class="emb" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="14" fill="${c2}"/><g fill="${c1}" stroke="${c1}">${p}</g></svg></span>`; };
+const head = (title, back) => `<header class="top"><a class="tb" href="${back || '#/'}" aria-label="رجوع">›</a><span class="ttl">${esc(title)}</span><button class="tb" id="zm" aria-label="تصغير الخط">أ−</button><button class="tb" id="zp" aria-label="تكبير الخط">أ+</button><button class="tb" id="lh" aria-label="تباعد الأسطر">↕</button><button class="tb" id="th" aria-label="الوضع الليلي">◐</button></header>`;
+const cardLink = (href, ico, nm, ds) => `<a class="card hero-card" href="${href}"><span class="ico">${ico}</span><span><span class="nm">${esc(nm)}</span>${ds ? `<span class="ds" style="display:block">${esc(ds)}</span>` : ''}</span></a>`;
+const secHead = t => `<div class="sec"><h2>${esc(t)}</h2><span class="ln"></span></div>`;
+const loading = `<div class="wrap"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`;
+
+/* ===== views ===== */
+function home() {
+  const g = todayG();
+  let dstr = '';
+  try { const c = Copt.gregorianToCoptic(g.y, g.m, g.d); dstr = `${ar(c.d)} ${Copt.MONTHS[c.m - 1]} ${ar(c.y)} ق`; } catch (e) { }
+  return `<div class="wrap"><div class="hero"><h1>اعرف</h1><p class="sub">عظات ودراسات في نموذج مصغّر</p><div class="rule"></div></div>
+  <div class="grid two">${cardLink('#/w', '📖', 'عظات', 'يومية ومناسبات')}${cardLink('#/d', '🎓', 'دراسات', 'شخصيات وكتاب مقدس')}</div>
+  <div class="sec"><h2>اليوم</h2><span class="ln"></span></div>
+  <div class="list">
+    <a class="row" href="#/daily">${med('daily')}<span class="tx"><span class="tt">عظة اليوم</span><span class="sub">${esc(dstr ? dstr + ' · ' : '')}ثلاث عظات ونقاط تأمل</span></span><span class="ar">›</span></a>
+    <a class="row" href="#/bible">${med('bible')}<span class="tx"><span class="tt">إصحاح في دقيقة</span><span class="sub">إصحاح كامل مع ملخصه ونقاطه</span></span><span class="ar">›</span></a>
+  </div></div>`;
+}
+function war() {
+  return `<div class="wrap"><div class="hero"><h1>عظات</h1><div class="rule"></div></div>
+  <div class="grid two">${cardLink('#/daily', '📅', 'يومية', 'قراءات اليوم و٣ عظات')}${cardLink('#/occ', '🎉', 'مناسبات', '٥ عظات، كل عظة ٥ عناصر')}</div></div>`;
+}
+function drasat() {
+  return `<div class="wrap"><div class="hero"><h1>دراسات</h1><div class="rule"></div></div>
+  <div class="grid two">${cardLink('#/char', '👥', 'شخصيات', 'رجال ونساء الكتاب')}${cardLink('#/bible', '📜', 'كتاب مقدس', 'عهد قديم وعهد جديد')}</div></div>`;
+}
+function charHome() {
+  return `<div class="wrap"><div class="hero"><h1>شخصيات</h1><div class="rule"></div></div>
+  <div class="grid two">${cardLink('#/men', '👨', 'رجال', 'رجال الكتاب المقدس')}${cardLink('#/women', '👩', 'نساء', 'نساء الكتاب المقدس')}</div></div>`;
+}
+
+/* ---------- اليومية ---------- */
+const MIN = 2026, MAX = 2035;
+const todayG = () => { const n = new Date(); return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() }; };
+const isoOf = g => `${g.y}-${P(g.m)}-${P(g.d)}`;
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return { y, m, d }; };
+const inRange = g => g.y >= MIN && g.y <= MAX;
+
+function parseRef(ref) {
+  const out = [];
+  let m = String(ref).match(/^(\d+):(\d+)-(\d+):(\d+)$/);
+  if (m) { const c1 = +m[1], v1 = +m[2], c2 = +m[3], v2 = +m[4];
+    for (let c = c1; c <= c2; c++) out.push([c, c === c1 ? v1 : 1, c === c2 ? v2 : 999]);
+    return out; }
+  m = String(ref).match(/^(\d+):(.+)$/);
+  if (!m) return out;
+  for (const part of m[2].split(',')) {
+    const r = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if (r) out.push([+m[1], +r[1], r[2] ? +r[2] : +r[1]]);
+  }
+  return out;
+}
+
+let DAYS = null;
+async function dailyView(iso) {
+  const g = fromIso(iso);
+  if (!DAYS) DAYS = await jget(K + 'data/days.json');
+  const str = i => (i == null ? '' : DAYS.strings[i] || '');
+  const c = Copt.gregorianToCoptic(g.y, g.m, g.d);
+  const wd = Copt.WEEKDAYS[c.wd];
+  const idx = Copt.gToDay(g.y, g.m, g.d) - Copt.gToDay(MIN, 1, 1);
+  const blk = inRange(g) ? DAYS.blocks[DAYS.days[idx]] : null;
+  const title = blk && blk[0] != null ? str(blk[0]) : '';
+  const info = blk && blk[1] != null ? str(blk[1]) : '';
+  let h = head('يومية', '#/w');
+  h += `<div class="wrap">
+  <div class="datebar"><a class="tb" href="#/daily/${isoShift(iso, -1)}" aria-label="اليوم السابق">‹</a>
+    <div class="d"><b>${ar(g.d)} ${GM[g.m - 1]} ${ar(g.y)}</b><small>${esc(wd)} · ${ar(c.d)} ${Copt.MONTHS[c.m - 1]} ${ar(c.y)} ق</small></div>
+    <a class="tb" href="#/daily/${isoShift(iso, 1)}" aria-label="اليوم التالي">›</a></div>
+  <div style="text-align:center;margin:6px 0 0"><a class="tb" href="#/daily/${isoOf(todayG())}">اليوم</a></div>`;
+  if (title) h += `<p style="text-align:center;margin:12px 0 0"><span class="chip">${esc(title)}</span>${info ? `<span class="chip">${esc(info)}</span>` : ''}</p>`;
+  if (!blk) {
+    h += `<p class="load">قراءات القطمارس متوفرة للسنوات ${ar(MIN)} إلى ${ar(MAX)}.</p></div>`;
+    return h;
+  }
+  /* القراءات */
+  h += secHead('قراءات اليوم');
+  const ORD_M = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن'];
+  const ORD_F = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة'];
+  const rows = [];
+  for (const sec of blk[2]) {
+    const secName = str(sec[0]) || 'القراءات';
+    const items = [];
+    for (const sub of sec[1]) for (const rd of sub[1]) items.push({ rd, label: str(sub[0]) || 'النبوة' });
+    const cnt = new Map();
+    items.forEach(it => cnt.set(it.label, (cnt.get(it.label) || 0) + 1));
+    const seen = new Map();
+    items.forEach((it, i) => {
+      let label = it.label;
+      if (cnt.get(label) > 1) {
+        const k = seen.get(label) || 0; seen.set(label, k + 1);
+        const ords = label === 'النبوة' ? ORD_F : ORD_M;
+        label = label + ' ' + (ords[k] || ar(k + 1));
+      }
+      const rd = it.rd;
+      rows.push(`<div class="row" data-rd='${esc(JSON.stringify(rd[2]))}' data-in="${rd[0] ?? ''}" data-co="${rd[1] ?? ''}">
+        <span class="no">${ar(i + 1)}</span>
+        <span class="tx"><span class="tt">${esc(label)}</span><span class="sub">${esc(secName === 'قداس' ? 'القداس · ' : secName + ' · ')}${rd[2].map(p => esc(DAYS.books[p[0]] + ' ' + ar(p[2]))).join('، ')}</span></span>
+        <span class="ar">▾</span></div>`);
+    });
+  }
+  h += `<div class="list" id="rds">${rows.join('')}</div>`;
+  /* العظات */
+  h += secHead('عظات');
+  h += `<div id="sermslot"><p class="load">جارٍ تحضير عظات اليوم…</p></div>`;
+  fillSerms(iso);
+  /* التأمل والسنكسار */
+  h += secHead('للتأمل');
+  h += `<details class="box" id="med"><summary>نقاط التأمل في قراءات اليوم</summary><div class="bd"><p class="load">جارٍ التحميل…</p></div></details>`;
+  h += `<details class="box" id="syn"><summary>السنكسار · سير قديسي اليوم</summary><div class="bd" data-cm="${c.m}" data-cd="${c.d}"><p class="load">جارٍ التحميل…</p></div></details>`;
+  h += `<p class="back"><a href="#/w">‹ رجوع إلى عظات</a></p></div>`;
+  return h;
+}
+function isoShift(iso, k) {
+  const g = fromIso(iso);
+  const n = Copt.gToDay(g.y, g.m, g.d) + k;
+  const x = Copt.dayToG(n);
+  return `${x.y}-${P(x.m)}-${P(x.d)}`;
+}
+async function fillReading(row) {
+  const box = row.nextElementSibling;
+  if (box && box.classList.contains('rdtxt')) { box.remove(); row.querySelector('.ar').textContent = '▾'; return; }
+  row.querySelector('.ar').textContent = '▴';
+  const d = document.createElement('div');
+  d.className = 'rdtxt prose';
+  d.innerHTML = '<p class="load">جارٍ التحميل…</p>';
+  row.after(d);
+  const V = await jget(K + 'data/verses.json');
+  const rs = JSON.parse(row.dataset.rd);
+  let h = '';
+  if (row.dataset.in) h += `<p>${esc(DAYS.strings[+row.dataset.in] || '')}</p>`;
+  for (const p of rs) {
+    h += `<div class="chip">${esc(DAYS.books[p[0]] + ' ' + ar(p[2]))}</div>`;
+    const bk = V[p[0]]; if (!bk) continue;
+    let last = null; const seen = new Set();
+    for (const [ch, a, z] of parseRef(p[2])) {
+      const cc = bk[ch]; if (!cc) continue;
+      for (const v of Object.keys(cc).map(Number).sort((x, y) => x - y)) {
+        if (v < a || v > z || seen.has(ch + ':' + v)) continue;
+        seen.add(ch + ':' + v);
+        if (last !== null && ch !== last) h += `<div class="chip">الإصحاح ${ar(ch)}</div>`;
+        last = ch;
+        h += `<p><sup>${ar(v)}</sup>${esc(cc[v])}</p>`;
+      }
+    }
+  }
+  if (row.dataset.co) h += `<p><b>${esc(DAYS.strings[+row.dataset.co] || '')}</b></p>`;
+  d.innerHTML = h || '<p class="load">تعذّر تحميل النص.</p>';
+}
+async function fillMed(el) {
+  const bd = el.querySelector('.bd');
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  const g = fromIso(state.iso);
+  const idx = Copt.gToDay(g.y, g.m, g.d) - Copt.gToDay(MIN, 1, 1);
+  const blk = DAYS.blocks[DAYS.days[idx]];
+  const M = await jget(K + 'data/med.json');
+  const str = i => (i == null ? '' : DAYS.strings[i] || '');
+  let h = '', n = 0;
+  for (const sec of blk[2]) for (const sub of sec[1]) for (const rd of sub[1]) {
+    const t = rd[2].map(p => M[p[0] + '|' + p[2]]).filter(Boolean);
+    if (!t.length) continue;
+    n++;
+    h += `<div class="fact"><h4>${esc(str(sub[0]) || 'قراءة')} · ${esc(rd[2].map(p => DAYS.books[p[0]] + ' ' + ar(p[2])).join('، '))}</h4>${t.map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
+  }
+  bd.innerHTML = n ? h : '<p class="load">لم تُكتب نقاط تأمل لهذا اليوم بعد.</p>';
+}
+async function fillSyn(el) {
+  const bd = el.querySelector('.bd');
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  const S = await jget(K + 'data/synaxarium.json');
+  const d = S.days[bd.dataset.cm + '-' + bd.dataset.cd];
+  if (!d) { bd.innerHTML = '<p class="load">لا يوجد مدخل لهذا اليوم في السنكسار.</p>'; return; }
+  let h = `<p><b>${esc(d.t)}</b></p>`;
+  d.c.forEach((cm, i) => {
+    if (!(i === 0 && cm[0] === d.t)) h += `<h4>${esc(cm[0])}</h4>`;
+    for (const t of cm[1]) h += `<p>${esc(t)}</p>`;
+  });
+  bd.innerHTML = h;
+}
+
+async function fillSerms(iso) {
+  let day = null;
+  try { const s = await ensureSerm(); day = s[iso]; } catch (e) { }
+  const slot = document.getElementById('sermslot');
+  if (!slot) return;
+  if (!day || !day.length) { slot.innerHTML = '<p class="load">لم تُكتب عظات هذا اليوم بعد.</p>'; return; }
+  slot.innerHTML = `<div class="list">` + day.map((s, i) => `<a class="row" href="#/daily/${iso}/s/${i}">
+      <span class="no">${ar(i + 1)}</span><span class="tx"><span class="tt">${esc(s.t)}</span><span class="sub">${esc(s.src || '')}</span></span><span class="ar">›</span></a>`).join('') + `</div>`;
+}
+function dailySermon(iso, i) {
+  const day = SERM[iso] || [];
+  const s = day[i];
+  if (!s) return `<div class="wrap"><p class="load">العظة غير موجودة.</p></div>`;
+  let h = head('عظة', `#/daily/${iso}`);
+  h += `<div class="wrap"><h2 style="margin:16px 0 6px">${esc(s.t)}</h2><p style="color:var(--mut);margin:0 0 16px">${esc(s.src || '')}</p>`;
+  if (s.m) h += `<div class="prose"><p>${esc(s.m)}</p></div>`;
+  (s.items || []).forEach((it, n) => {
+    h += `<div class="pt"><span class="pn">${ar(n + 1)}</span><div class="ptx"><b>${esc(it.s)}</b><p style="margin:6px 0 0">${esc(it.x)}</p></div></div>`;
+  });
+  h += `<p class="back"><a href="#/daily/${iso}">‹ رجوع إلى يوم ${esc(iso)}</a></p></div>`;
+  return h;
+}
+
+/* ---------- المناسبات ---------- */
+async function occList() {
+  await ensureOcc();
+  let h = head('مناسبات', '#/w');
+  h += `<div class="wrap"><div class="hero"><h1>عظات مناسبات</h1><p class="sub">خمس عظات، كل عظة خمسة عناصر</p></div><div class="list">`;
+  h += OCC.map((s, i) => `<a class="row" href="#/occ/${i}">${emb(i)}
+    <span class="tx"><span class="tt">${esc(s.t)}</span><span class="sub">${esc(s.occ)} · ${esc(s.ref)}</span></span><span class="ar">›</span></a>`).join('');
+  h += `</div><p class="back"><a href="#/w">‹ رجوع إلى عظات</a></p></div>`;
+  return h;
+}
+function occSermon(i) {
+  const s = OCC[i];
+  if (!s) return `<div class="wrap"><p class="load">العظة غير موجودة.</p></div>`;
+  let h = head(s.occ, '#/occ');
+  h += `<div class="wrap"><div class="hero">${emb(i)}<h1>${esc(s.t)}</h1><p class="sub">${esc(s.occ)} · ${esc(s.ref)}</p><div class="rule"></div></div>`;
+  h += `<div class="verse">${esc(s.ayah)}</div>`;
+  if (s.father) h += `<div class="fact"><h4>قول الآباء${s.who ? ' · ' + esc(s.who) : ''}</h4><p>${esc(s.father)}</p></div>`;
+  h += secHead('العناصر');
+  (s.points || []).forEach((t, n) => { h += `<div class="pt"><span class="pn">${ar(n + 1)}</span><div class="ptx">${esc(t)}</div></div>`; });
+  h += `<p class="back"><a href="#/occ">‹ رجوع إلى المناسبات</a></p></div>`;
+  return h;
+}
+
+/* ---------- الشخصيات ---------- */
+const charCache = {};
+async function charData(kind) {
+  await loadImg();
+  if (charCache[kind]) return charCache[kind];
+  const j = await jget(BC + 'data/' + (kind === 'men' ? 'men.json' : 'women.json'));
+  charCache[kind] = j;
+  try { charCache.portraits = charCache.portraits || await jget(BC + 'data/portraits.json'); } catch (e) { charCache.portraits = {}; }
+  return j;
+}
+let IMG = {}, IMG_READY = false;
+async function loadImg() { if (IMG_READY) return; IMG_READY = true; try { IMG = await jget('/aerf/img-map.json'); } catch (e) { IMG = {}; } }
+const portraitOf = id => { const p = charCache.portraits && charCache.portraits[id]; if (p && p.f) return BC + p.f; const m = IMG[id]; return m && m.u ? m.u : ''; };
+async function charList(kind) {
+  const j = await charData(kind);
+  const eras = j.eras || [];
+  const byEra = {};
+  for (const c of j.characters) (byEra[c.era] = byEra[c.era] || []).push(c);
+  let h = head(kind === 'men' ? 'رجال الكتاب' : 'نساء الكتاب', '#/char');
+  h += `<div class="wrap"><div class="hero"><h1>${kind === 'men' ? 'رجال الكتاب' : 'نساء الكتاب'}</h1><p class="sub">${ar(j.characters.length)} شخصية</p></div>`;
+  h += `<input class="search" id="q" type="search" placeholder="ابحث بالاسم" aria-label="بحث">`;
+  h += `<div class="list" id="cl">`;
+  for (const e of eras) {
+    const list = byEra[e.id] || [];
+    if (!list.length) continue;
+    h += `<a class="row" href="#/${kind}/e/${e.id}"><span class="no">${ar(list.length)}</span><span class="tx"><span class="tt">${esc(e.title)}</span><span class="sub">${esc((e.intro || '').slice(0, 70))}${(e.intro || '').length > 70 ? '…' : ''}</span></span><span class="ar">›</span></a>`;
+  }
+  h += `</div><div class="list" id="cr" hidden></div><p class="back"><a href="#/char">‹ رجوع إلى دراسات</a></p></div>`;
+  return h;
+}
+function charEra(kind, eraId) {
+  const j = charCache[kind];
+  const e = (j.eras || []).find(x => x.id === eraId) || { title: '', intro: '' };
+  const list = j.characters.filter(c => c.era === eraId);
+  let h = head(e.title, `#/${kind}`);
+  h += `<div class="wrap"><div class="hero"><h1>${esc(e.title)}</h1><p class="sub">${ar(list.length)} شخصية</p></div>`;
+  if (e.intro) h += `<div class="prose"><p>${esc(e.intro)}</p></div>`;
+  h += `<div class="list">` + list.map(c => { const p = portraitOf(c.id);
+    return `<a class="row" href="#/${kind}/c/${c.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy">` : med(c.id)}
+    <span class="tx"><span class="tt">${esc(c.name)}</span><span class="sub">${esc(c.books || '')}</span></span><span class="ar">›</span></a>`; }).join('') + `</div>`;
+  h += `<p class="back"><a href="#/${kind}">‹ رجوع</a></p></div>`;
+  return h;
+}
+function charPage(kind, id) {
+  const j = charCache[kind];
+  const c = j.characters.find(x => x.id === id);
+  if (!c) return `<div class="wrap"><p class="load">الشخصية غير موجودة.</p></div>`;
+  let h = head(c.name, `#/${kind}`);
+  const pp = portraitOf(c.id);
+  h += `<div class="wrap"><div class="hero">${pp ? `<img class="portrait" src="${esc(pp)}" alt="">` : `<span class="portrait med-big" aria-hidden="true">${med(c.id).replace('class="med"', 'class="med2"')}</span>`}<h1>${esc(c.name)}</h1>${c.books ? `<p class="sub">${esc(c.books)}</p>` : ''}${(!portraitOf(c.id) || (charCache.portraits && charCache.portraits[c.id])) ? '' : `<p class="credit">الصورة: ويكيميديا كومنز${IMG[c.id] && IMG[c.id].l ? ' · ' + esc(IMG[c.id].l) : ''}</p>`}<div class="rule"></div></div>`;
+  for (const [lab, txt] of (c.facts || [])) h += `<div class="fact"><h4>${esc(lab)}</h4><p>${esc(txt)}</p></div>`;
+  for (const p of (c.paras || [])) h += `<div class="prose" style="margin-bottom:12px"><p>${esc(p)}</p></div>`;
+  const rel = (c.related || []).map(rid => j.characters.find(x => x.id === rid)).filter(Boolean);
+  if (rel.length) {
+    h += secHead('شخصيات مرتبطة');
+    h += `<div class="list">` + rel.map(r => { const p = portraitOf(r.id); return `<a class="row" href="#/${kind}/c/${r.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy">` : med(r.id)}<span class="tx"><span class="tt">${esc(r.name)}</span></span><span class="ar">›</span></a>`; }).join('') + `</div>`;
+  }
+  h += `<p class="back"><a href="#/${kind}">‹ رجوع إلى القائمة</a></p></div>`;
+  return h;
+}
+
+/* ---------- الكتاب المقدس ---------- */
+let BOOKS = null;
+async function booksData() {
+  if (!BOOKS) {
+    const j = await jget(CH + 'books-index.json');
+    BOOKS = j.books;
+  }
+  return BOOKS;
+}
+async function bibleHome() {
+  const b = await booksData();
+  const ot = b.filter(x => x.test === 'OT').length, nt = b.length - ot;
+  return head('كتاب مقدس', '#/d') + `<div class="wrap"><div class="hero"><h1>كتاب مقدس</h1><p class="sub">${ar(b.length)} سفرًا</p></div>
+  <div class="grid two">${cardLink('#/bible/ot', '📜', 'العهد القديم', ar(ot) + ' سفرًا')}${cardLink('#/bible/nt', '✝️', 'العهد الجديد', ar(nt) + ' أسفار')}</div>
+  <p class="back"><a href="#/d">‹ رجوع إلى دراسات</a></p></div>`;
+}
+async function bibleTest(t) {
+  const b = await booksData();
+  const list = b.filter(x => (t === 'ot' ? x.test === 'OT' : x.test !== 'OT'));
+  let h = head(t === 'ot' ? 'العهد القديم' : 'العهد الجديد', '#/bible');
+  h += `<div class="wrap"><div class="hero"><h1>${t === 'ot' ? 'العهد القديم' : 'العهد الجديد'}</h1></div><div class="list">`;
+  h += list.map(x => `<a class="row" href="#/bible/b/${x.id}"><span class="no">${ar(b.indexOf(x) + 1)}</span>
+    <span class="tx"><span class="tt">${esc(x.name)}</span><span class="sub">${ar(x.ch.length)} إصحاحًا</span></span><span class="ar">›</span></a>`).join('');
+  h += `</div><p class="back"><a href="#/bible">‹ رجوع</a></p></div>`;
+  return h;
+}
+async function bibleBook(id) {
+  const b = (await booksData()).find(x => x.id === id);
+  if (!b) return `<div class="wrap"><p class="load">السفر غير موجود.</p></div>`;
+  let h = head(b.name, b.test === 'OT' ? '#/bible/ot' : '#/bible/nt');
+  h += `<div class="wrap"><div class="hero"><h1>${esc(b.name)}</h1><p class="sub">${ar(b.ch.length)} إصحاحًا</p></div>`;
+  h += `<div class="list" style="grid-template-columns:repeat(auto-fill,minmax(72px,1fr));display:grid">`;
+  h += b.ch.map(c => `<a class="row" style="justify-content:center;padding:14px 6px" href="#/bible/b/${id}/${c.n}"><span class="tt">${ar(c.n)}</span></a>`).join('');
+  h += `</div><p class="back"><a href="#/${b.test === 'OT' ? 'bible/ot' : 'bible/nt'}">‹ رجوع</a></p></div>`;
+  return h;
+}
+async function chapterData(b, n) {
+  const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
+  if (h) {
+    try { return await jget(CH + 'data/c/' + h + '/' + n + '.json'); } catch (e) { }
+  }
+  const all = await jget(CH + 'data/' + b.file);
+  return (all || []).find(x => +x.n === +n) || null;
+}
+async function bibleChapter(id, n) {
+  const b = (await booksData()).find(x => x.id === id);
+  if (!b) return `<div class="wrap"><p class="load">السفر غير موجود.</p></div>`;
+  const c = await chapterData(b, n);
+  if (!c) return `<div class="wrap"><p class="load">لم يُعثر على الإصحاح.</p></div>`;
+  const prev = +n > 1 ? `<a class="tb" href="#/bible/b/${id}/${+n - 1}">‹ السابق</a>` : '<span></span>';
+  const next = +n < b.ch.length ? `<a class="tb" href="#/bible/b/${id}/${+n + 1}">التالي ›</a>` : '<span></span>';
+  let h = head(b.name + ' ' + ar(n), '#/bible/b/' + id);
+  h += `<div class="wrap"><div class="hero"><h1>${esc(c.t || b.name + ' ' + ar(n))}</h1><p class="sub">${esc(b.name)} · الإصحاح ${ar(n)}</p></div>`;
+  if (c.g) h += `<p style="text-align:center;color:var(--brand);font-weight:600;margin:6px 0 18px">«${esc(c.g)}»</p>`;
+  if (c.s) h += `<div class="prose" style="margin-bottom:14px"><p>${esc(c.s)}</p></div>`;
+  if ((c.v || []).length) {
+    h += secHead('النص');
+    for (const v of c.v) h += `<div class="verse"><sup>${ar(v.n)}</sup>${esc(v.t)}</div>`;
+  }
+  if ((c.pts || []).length) {
+    h += secHead('النقاط');
+    c.pts.forEach((p, i) => { h += `<div class="pt"><span class="pn">${ar(i + 1)}</span><div class="ptx">${esc(p.t)}</div></div>`; });
+  }
+  if (c.p) h += secHead('التطبيق') + `<div class="prose"><p>${esc(c.p)}</p></div>`;
+  h += `<div class="datebar" style="margin-top:22px">${prev}${next}</div>`;
+  h += `<p class="back"><a href="#/bible/b/${id}">‹ رجوع إلى ${esc(b.name)}</a></p></div>`;
+  return h;
+}
+
+/* ===== router ===== */
+const state = { iso: isoOf(todayG()) };
+function parseHash() {
+  return location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+}
+async function route() {
+  const p = parseHash();
+  app.innerHTML = loading;
+  let h = '';
+  try {
+    if (!p.length) h = home();
+    else if (p[0] === 'w') h = war();
+    else if (p[0] === 'd') h = drasat();
+    else if (p[0] === 'daily') {
+      state.iso = /^\d{4}-\d{2}-\d{2}$/.test(p[1] || '') ? p[1] : isoOf(todayG());
+      if (p[2] === 's') h = dailySermon(state.iso, +p[3]);
+      else h = await dailyView(state.iso);
+    }
+    else if (p[0] === 'occ') { await ensureOcc(); h = p[1] == null ? await occList() : occSermon(+p[1]); }
+    else if (p[0] === 'char') h = charHome();
+    else if (p[0] === 'men' || p[0] === 'women') {
+      if (p[1] === 'e') { await charData(p[0]); h = charEra(p[0], p[2]); }
+      else if (p[1] === 'c') { await charData(p[0]); h = charPage(p[0], p[2]); }
+      else h = await charList(p[0]);
+    }
+    else if (p[0] === 'bible') {
+      if (!p[1]) h = await bibleHome();
+      else if (p[1] === 'ot' || p[1] === 'nt') h = await bibleTest(p[1]);
+      else if (p[1] === 'b') h = p[3] ? await bibleChapter(p[2], +p[3]) : await bibleBook(p[2]);
+      else h = await bibleHome();
+    }
+    else h = home();
+  } catch (e) {
+    h = `<div class="wrap"><p class="load">تعذّر تحميل المحتوى. تحقق من الاتصال ثم أعد المحاولة.<br><br><button class="tb" onclick="location.reload()">إعادة المحاولة</button></p></div>`;
+  }
+  app.innerHTML = h;
+  app.classList.remove('fade'); void app.offsetWidth; app.classList.add('fade');
+  bind();
+  window.scrollTo(0, 0);
+}
+function bind() {
+  const zm = document.getElementById('zm'), zp = document.getElementById('zp'),
+    lhb = document.getElementById('lh'), th = document.getElementById('th');
+  if (zm) zm.onclick = () => zoom(-.1);
+  if (zp) zp.onclick = () => zoom(.1);
+  if (lhb) lhb.onclick = lhStep;
+  if (th) th.onclick = () => { st.set('aerf2-theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); applyPrefs(); };
+  document.querySelectorAll('.row[data-rd]').forEach(r => r.onclick = () => fillReading(r));
+  const med = document.getElementById('med');
+  if (med) med.addEventListener('toggle', () => { if (med.open) fillMed(med).catch(() => { }); });
+  const syn = document.getElementById('syn');
+  if (syn) syn.addEventListener('toggle', () => { if (syn.open) fillSyn(syn).catch(() => { }); });
+  const q = document.getElementById('q');
+  if (q) {
+    const cl = document.getElementById('cl'), cr = document.getElementById('cr');
+    const kind = parseHash()[0];
+    q.oninput = () => {
+      const v = q.value.trim();
+      if (!v) { cl.hidden = false; cr.hidden = true; cr.innerHTML = ''; return; }
+      const j = charCache[kind];
+      const hits = j.characters.filter(c => (c.name || '').includes(v) || (c.aliases || []).some(a => a.includes(v))).slice(0, 60);
+      cl.hidden = true; cr.hidden = false;
+      cr.innerHTML = hits.length ? hits.map(c => { const p = portraitOf(c.id); return `<a class="row" href="#/${kind}/c/${c.id}">${p ? `<img class="av" src="${esc(p)}" alt="" loading="lazy">` : med(c.id)}<span class="tx"><span class="tt">${esc(c.name)}</span><span class="sub">${esc(c.books || '')}</span></span><span class="ar">›</span></a>`; }).join('')
+        : '<p class="load">لا نتائج.</p>';
+    };
+  }
+}
+addEventListener('hashchange', route);
+route();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/aerf/aerf-sw.js').catch(() => { });
+
+</script>
+</body>
+</html>
