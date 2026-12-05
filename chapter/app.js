@@ -1,4 +1,8 @@
 'use strict';
+/* lite mode: absent = unchanged behaviour */
+const LITE = (typeof window !== 'undefined' && window.LITE) || null;
+const DB = (LITE && LITE.base) || '';
+const DU = u => DB + u;
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const APP = 'إصحاح X دقيقة';
@@ -360,7 +364,7 @@ const DATA_CACHE = 'ekhah-data';
 async function getBook(b) {
     if (!b) throw new Error('book');
     if (cacheMem[b.id]) return cacheMem[b.id];
-    const url = 'data/' + b.file;
+    const url = DU('data/' + b.file);
     let res = null;
     try { if (window.caches) res = await caches.match(url); } catch (e) { }
     if (!res) {
@@ -377,7 +381,7 @@ function loadFullBooks() {
     fullP = (async () => {
         let j = null;
         for (let k = 0; k < 3 && !j; k++) {
-            try { const r = await fetch('books.json', { cache: 'no-cache' }); if (r.ok) j = await r.json(); } catch (e) { }
+            try { const r = await fetch(DU('books.json'), { cache: 'no-cache' }); if (r.ok) j = await r.json(); } catch (e) { }
             if (!j) await new Promise(z => setTimeout(z, 1000 * (k + 1)));
         }
         if (!j) { fullP = null; return; }
@@ -397,7 +401,7 @@ async function getChapter(b, n) {
     if (cacheMem[b.id]) { const c0 = cacheMem[b.id].find(x => +x.n === +n); if (c0) return c0; }
     const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
     if (h) {
-        const url = 'data/c/' + h + '/' + n + '.json';
+        const url = DU('data/c/' + h + '/' + n + '.json');
         try {
             let res = null, dc = null;
             try { if (window.caches) { dc = await caches.open(DATA_CACHE); res = await dc.match(url); } } catch (e) { }
@@ -442,7 +446,7 @@ async function getApoloBook(b) {
 }
 async function getMeta(b) {
     if (!b || !b.meta) return null;
-    const url = 'data/' + b.meta;
+    const url = DU('data/' + b.meta);
     let res = null;
     try { if (window.caches) res = await caches.match(url); } catch (e) { }
     if (!res) {
@@ -462,7 +466,7 @@ async function getApolo(b) {
     if (!b || !b.ap) return null;
     const k = b.id + '.ap';
     if (cacheMem[k]) return cacheMem[k];
-    const url = 'data/' + b.ap;
+    const url = DU('data/' + b.ap);
     let res = null;
     try { if (window.caches) res = await caches.match(url); } catch (e) { }
     if (!res) {
@@ -502,7 +506,7 @@ async function downloadAll() {
         dl.total = BOOKS.length; dl.done = 0;
         for (const b of BOOKS) {
             for (const f of [b.file, b.meta, b.ap].filter(Boolean)) {
-                const url = 'data/' + f;
+                const url = DU('data/' + f);
                 if (!(await c.match(url))) { const r = await fetch(url, { priority: 'low' }); if (!r.ok) throw new Error('dl'); await c.put(url, r); await new Promise(z => setTimeout(z, 600)); }
             }
             dl.done++; paintDl();
@@ -711,10 +715,10 @@ function viewIndex() {
     const chapLabel = lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : '';
     shell(APPX, `
   <section class="codex" aria-label="افتتاحية التطبيق">
-    <img class="cdxcover" src="icons/hero.jpg" alt="" width="1200" height="1500" decoding="async" fetchpriority="high">
-    <span class="cdxshade" aria-hidden="true"></span>
-    <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
-    <div class="cdxhead">
+    <div class="in">
+      <span class="cdxc a"></span><span class="cdxc b"></span><span class="cdxc c"></span><span class="cdxc d"></span>
+      <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
+      <div class="cdxseal"><span class="halo"></span><span class="halo2"></span><img src="icons/hero.jpg" alt="${APP}" width="296" height="296" decoding="async"></div>
       <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
       <div class="cdxorn">${CDX_ORN}</div>
       <p class="cdxverse" id="cdxverse"></p>
@@ -726,14 +730,11 @@ function viewIndex() {
     <span class="t"><span class="k">${startLabel}</span><span class="n">${chapLabel}</span></span>
     <span class="go" aria-hidden="true">‹</span>
   </a>
-  ${searching ? '' : `<div class="tchoice" role="group" aria-label="العهدين">
-    <a class="tbtn2 ot" href="#/t/OT"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا · قرأتَ ${ar(otR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
-    <a class="tbtn2 nt" href="#/t/NT"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا · قرأتَ ${ar(ntR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
-  </div>`}
   <div class="cdxq">
-    ${fl.length ? `<button class="cq" data-act="fav"><span class="qi">★</span><span>المفضلة</span></button>` : ''}
+    <button class="cq" data-act="fav"><span class="qi">★</span><span>المفضلة</span></button>
     <button class="cq" data-act="search"><span class="qi">⌕</span><span>بحث</span></button>
     <button class="cq" data-act="dl"><span class="qi">⤓</span><span>دون إنترنت</span></button>
+    <button class="cq" data-act="books"><span class="qi">◫</span><span>الأسفار</span></button>
   </div>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
     <span class="r"><span>تقدّمك في القراءة</span><b>${ar(rt.r)} / ${ar(rt.t)} إصحاحًا</b></span>
@@ -741,9 +742,12 @@ function viewIndex() {
     <span class="segcap"><span>العهد القديم ${ar(otR)}</span><span>العهد الجديد ${ar(ntR)}</span></span>
   </button>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
-  ${fl.length ? `<div id="favwrap" hidden><h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div></div>` : ''}
+  ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
   <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
-  ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : ''}
+  ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
+    <a class="tbtn2 ot" href="#/t/OT"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا · قرأتَ ${ar(otR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
+    <a class="tbtn2 nt" href="#/t/NT"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا · قرأتَ ${ar(ntR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
+  </div>`}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
   <div id="dl"></div>
@@ -757,7 +761,7 @@ function viewIndex() {
     $app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
         const a = b.dataset.act;
         const go = (el, block) => { if (el) el.scrollIntoView({ behavior: 'smooth', block: block || 'center' }); };
-        if (a === 'fav') { const w = document.getElementById('favwrap'); if (w) { const open = !w.hidden; w.hidden = open; b.setAttribute('aria-expanded', open ? 'false' : 'true'); if (!open) { const f = document.getElementById('favsec'); if (f) go(f, 'start'); } } }
+        if (a === 'fav') { const f = document.getElementById('favsec'); if (f) go(f, 'start'); else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); } }
         else if (a === 'search') { const i = document.getElementById('q'); if (i) { go(i); i.focus({ preventScroll: true }); } }
         else if (a === 'dl') { const d = document.getElementById('dl'); if (d) { go(d); d.classList.add('hi'); setTimeout(() => d.classList.remove('hi'), 2200); } }
         else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); }
@@ -1106,10 +1110,10 @@ window.addEventListener('hashchange', route);
 (async function init() {
     setupSW();
     try {
-        let res = await fetch('books-index.json', { cache: 'no-cache' }).catch(() => null);
+        let res = await fetch(DU('books-index.json'), { cache: 'no-cache' }).catch(() => null);
         let stub = true;
         if (!res || !res.ok) res = await caches.match('books-index.json');
-        if (!res) { stub = false; res = await fetch('books.json', { cache: 'no-cache' }).catch(() => null); if (!res || !res.ok) res = await caches.match('books.json'); }
+        if (!res) { stub = false; res = await fetch(DU('books.json'), { cache: 'no-cache' }).catch(() => null); if (!res || !res.ok) res = await caches.match(DU('books.json')); }
         const j = await res.json(); BOOKS = j.books; BUILD = j.build;
         if (stub) BOOKS.forEach(b => { b._stub = 1; b.ch.forEach(c => { c.t = ''; c.g = ''; }); });
     } catch (e) { $app.innerHTML = '<p style="padding:20px">تعذر تحميل الفهرس. افتح التطبيق مرة واحدة مع اتصال بالإنترنت.</p>'; return; }
