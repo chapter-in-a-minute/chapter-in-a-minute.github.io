@@ -897,7 +897,7 @@ let curTab = 'text';
 let ptIndex = 0;
 let pending = null;
 /* ---------- aids de lecture ---------- */
-const LHS = [1.4, 1.55, 1.7, 1.85, 2.05, 2.3, 2.6], LHD = 4;
+const LHS = [1.15, 1.25, 1.4, 1.55, 1.7, 1.85, 2.05], LHD = 2;
 /* v2 adds three tighter steps in front; the old stored index (0-3) maps +3, and the default (2.05) stays the default */
 let lhIdx = store.get('ekhah-lh.v2', null);
 if (lhIdx === null) { const o = store.get('ekhah-lh.v1', 1); lhIdx = Math.min(3, Math.max(0, o)) + 3; }
