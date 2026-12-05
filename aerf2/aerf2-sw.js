@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-20';
+const BUILD = 'aerf2-21';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -378,8 +378,7 @@ self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if ((k.startsWith('aerf2-shell-') || k.startsWith('aerf2-data-')) && k !== SHELL && k !== DATA) await caches.delete(k);
     await self.clients.claim();
-    fillAll(BULK, 4);
-    fillAll(EXTRA, 3);
+    await Promise.all([fillAll(BULK, 6), fillAll(EXTRA, 6)]);
   })());
 });
 self.addEventListener('fetch', e => {
