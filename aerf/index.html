@@ -270,16 +270,29 @@ async function dailyView(iso) {
   }
   /* القراءات */
   h += secHead('قراءات اليوم');
+  const ORD_M = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن'];
+  const ORD_F = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة'];
   const rows = [];
   for (const sec of blk[2]) {
     const secName = str(sec[0]) || 'القراءات';
-    for (const sub of sec[1]) for (const rd of sub[1]) {
-      const label = str(sub[0]) || 'النبوة';
+    const items = [];
+    for (const sub of sec[1]) for (const rd of sub[1]) items.push({ rd, label: str(sub[0]) || 'النبوة' });
+    const cnt = new Map();
+    items.forEach(it => cnt.set(it.label, (cnt.get(it.label) || 0) + 1));
+    const seen = new Map();
+    items.forEach((it, i) => {
+      let label = it.label;
+      if (cnt.get(label) > 1) {
+        const k = seen.get(label) || 0; seen.set(label, k + 1);
+        const ords = label === 'النبوة' ? ORD_F : ORD_M;
+        label = label + ' ' + (ords[k] || ar(k + 1));
+      }
+      const rd = it.rd;
       rows.push(`<div class="row" data-rd='${esc(JSON.stringify(rd[2]))}' data-in="${rd[0] ?? ''}" data-co="${rd[1] ?? ''}">
-        <span class="no">${esc(secName === 'قداس' ? 'ق' : secName.slice(0, 1))}</span>
-        <span class="tx"><span class="tt">${esc(label)}</span><span class="sub">${rd[2].map(p => esc(DAYS.books[p[0]] + ' ' + ar(p[2]))).join('، ')}</span></span>
+        <span class="no">${ar(i + 1)}</span>
+        <span class="tx"><span class="tt">${esc(label)}</span><span class="sub">${esc(secName === 'قداس' ? 'القداس · ' : secName + ' · ')}${rd[2].map(p => esc(DAYS.books[p[0]] + ' ' + ar(p[2]))).join('، ')}</span></span>
         <span class="ar">▾</span></div>`);
-    }
+    });
   }
   h += `<div class="list" id="rds">${rows.join('')}</div>`;
   /* العظات */
