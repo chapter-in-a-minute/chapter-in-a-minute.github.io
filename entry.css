@@ -100,13 +100,16 @@ button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 
 /* كمبيوتر: البحث وكارت «إصحاح اليوم» جنب بعض في صف واحد */
 @media(min-width:1000px){
-  .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
-  header.top,.wrap>#sr,.wrap>p.sec-h,.wrap>.grid,.wrap>footer{grid-column:1/-1}
-  .sbox{grid-column:1;grid-row:2;margin-bottom:0}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  header.top{grid-column:1/-1;grid-row:1}
+  .wrap>.sbox{grid-column:1;grid-row:2;margin-bottom:0;align-self:start}
+  .wrap>#sr{grid-column:1/-1}
   #home{display:contents}
   #home[hidden]{display:none}
-  #reading{grid-column:2;grid-row:2;min-width:0}
-  #reading:empty{display:none}
-  #reading a.today{margin-bottom:0}
+  #home>#reading{grid-column:2;grid-row:2;min-width:0}
+  #home>#reading:empty{display:none}
+  #home>p.sec-h{grid-column:1/-1;grid-row:3}
+  #home>.grid{grid-column:1/-1;grid-row:4}
+  #home>footer{grid-column:1/-1;grid-row:5}
   a.today .tt{font-size:1.1rem}
 }
