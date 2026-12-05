@@ -6,11 +6,24 @@
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="/" aria-label="المدخل">المدخل</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;
+  /* مفتاح التبسيط: لو مش موجود، التطبيق يشتغل زي ما هو بالحرف */
+  const LITE = (typeof window !== 'undefined' && window.LITE) || null;
+  const DB = (LITE && LITE.base) || '';
   let D;
   const getJ = async (url, tries) => { for (let k = 0; k < tries; k++) { try { const r = await fetch(url); if (r.ok) return await r.json(); } catch (e) { } await new Promise(z => setTimeout(z, 800 * (k + 1))); } throw 0; };
-  try { D = await getJ('data/occ-lite.json', 4); }
+  try { D = await getJ(DB + 'data/occ-lite.json', 4); }
   catch (e2) { $app.innerHTML = '<p class="loading">تعذّر تحميل العظات. الاتصال ضعيف.<br><button class="ib" onclick="location.reload()">إعادة المحاولة</button></p>'; return; }
   const secs = D.sections;
+  if (LITE) {
+    let left = LITE.maxTitles > 0 ? LITE.maxTitles : Infinity;
+    for (const s of secs) {
+      const n = Math.max(0, Math.min(s.titles.length, left));
+      s.titles = s.titles.slice(0, n); left -= n;
+      if (LITE.maxSermons > 0) s.titles.forEach(t => { t.s = t.s.slice(0, LITE.maxSermons); });
+    }
+    if (LITE.maxSections > 0) secs.length = Math.min(secs.length, LITE.maxSections);
+    for (let i = secs.length - 1; i >= 0; i--) if (!secs[i].titles.length) secs.splice(i, 1);
+  }
   let fav = ls('occ-fav.v1', []), read = ls('occ-read.v1', []);
   let done = ls('occ-done.v1', []);
   let fs = ls('occ-fs.v1', 1.05);
@@ -61,7 +74,7 @@
     return h;
   }
   const bodyP = {};
-  const ensure = sid => bodyP[sid] || (bodyP[sid] = getJ('data/occ-body-' + sid + '.json', 4).then(b => { const s = secs.find(z => z.id === sid); s.titles.forEach((t, ti) => t.s.forEach((x, i) => { x.items = (b[ti] || [])[i] || []; })); }).catch(e => { delete bodyP[sid]; throw e; }));
+  const ensure = sid => bodyP[sid] || (bodyP[sid] = getJ(DB + 'data/occ-body-' + sid + '.json', 4).then(b => { const s = secs.find(z => z.id === sid); s.titles.forEach((t, ti) => t.s.forEach((x, i) => { x.items = (b[ti] || [])[i] || []; if (LITE && LITE.maxItems > 0) x.items = x.items.slice(0, LITE.maxItems); })); }).catch(e => { delete bodyP[sid]; throw e; }));
   function sermon(sid, ti, i) {
     const s = secs.find(x => x.id === sid), t = s && s.titles[ti], x = t && t.s[i]; if (!x) return home();
     if (!x.items) {
