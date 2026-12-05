@@ -203,7 +203,7 @@ async function ensureData() {
 const head = (title, back) => `<header class="top"><a class="tb" href="${back || '#/'}" aria-label="رجوع">›</a><span class="ttl">${esc(title)}</span><button class="tb" id="zm" aria-label="تصغير الخط">أ−</button><button class="tb" id="zp" aria-label="تكبير الخط">أ+</button><button class="tb" id="lh" aria-label="تباعد الأسطر">↕</button><button class="tb" id="th" aria-label="الوضع الليلي">◐</button></header>`;
 const cardLink = (href, ico, nm, ds) => `<a class="card hero-card" href="${href}"><span class="ico">${ico}</span><span><span class="nm">${esc(nm)}</span>${ds ? `<span class="ds" style="display:block">${esc(ds)}</span>` : ''}</span></a>`;
 const secHead = t => `<div class="sec"><h2>${esc(t)}</h2><span class="ln"></span></div>`;
-const loading = `<div class="wrap"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`;
+const loading = `<div class="wrap"><div class="sk"></div><div class="sk"></div><div class="sk"></div><p class="load">جارٍ التحضير…</p></div>`;
 
 /* ===== views ===== */
 function home() {
