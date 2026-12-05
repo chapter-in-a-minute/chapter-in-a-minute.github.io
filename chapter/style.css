@@ -458,3 +458,23 @@ header.top.home h1{font-size:calc(19px*min(var(--z),1.4));white-space:normal;lin
 .cdxq .cq{overflow:hidden}
 .cdxq span:last-child{overflow-wrap:anywhere;line-height:1.35}
 .pbar .r{flex-wrap:wrap}
+
+/* testament: two separate entry buttons */
+.tchoice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 8px}
+.tbtn2{position:relative;display:flex;flex-direction:column;gap:3px;padding:14px 34px 13px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:transform .16s ease,box-shadow .16s ease}
+.tbtn2:active{transform:scale(.985)}
+.tbtn2 .tn{font-family:var(--font-head);font-size:calc(17px*min(var(--z),1.35));line-height:1.25;color:var(--wine);font-weight:700}
+.tbtn2 .tc{font-family:var(--font-pt);font-size:calc(11.5px*min(var(--z),1.35));color:var(--ink2)}
+.tbtn2 .tgo{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:22px;line-height:1}
+.tbtn2.ot{border-color:rgba(15,118,110,.35);background:linear-gradient(180deg,rgba(15,118,110,.07),transparent 70%)}
+.tbtn2.nt{border-color:rgba(201,162,39,.5);background:linear-gradient(180deg,rgba(201,162,39,.12),transparent 70%)}
+:root[data-theme=dark] .tbtn2{background:var(--card)}
+:root[data-theme=dark] .tbtn2 .tn{color:var(--goldl)}
+:root[data-theme=dark] .tbtn2.ot{border-color:rgba(15,118,110,.6);background:linear-gradient(180deg,rgba(15,118,110,.22),transparent 70%)}
+:root[data-theme=dark] .tbtn2.nt{border-color:rgba(201,162,39,.55);background:linear-gradient(180deg,rgba(201,162,39,.18),transparent 70%)}
+.allsec,.tsec{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 10px;font-family:var(--font-head);font-size:calc(18px*min(var(--z),1.3));color:var(--ink)}
+.allsec .cap,.tsec .cap{font-family:var(--font-pt);font-size:calc(12px*min(var(--z),1.3));color:var(--ink2);font-weight:400}
+@media(max-width:340px){.tchoice{grid-template-columns:1fr}}
+.tagadd{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:8px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.45);color:#8a6d12;font-family:var(--font-pt);font-size:10.5px;font-weight:700;vertical-align:middle}
+:root[data-theme=dark] .tagadd{color:var(--goldl);background:rgba(201,162,39,.2)}
+.allsec.adds{margin-top:22px}
