@@ -1,4 +1,6 @@
 'use strict';
+const HOME = /^\/aerf2\//.test(location.pathname) ? '/aerf2/' : '/';
+
 /* lite mode: absent = unchanged behaviour */
 const LITE = (typeof window !== 'undefined' && window.LITE) || null;
 const DB = (LITE && LITE.base) || '';
@@ -591,8 +593,8 @@ function mountTop() {
 }
 function shell(title, body, back, home) {
     const hd = home
-        ? `<header class="top home"><a class="brand" href="#/" aria-label="${APP}"><img src="icons/hero.jpg" alt="" width="68" height="68" decoding="async"><h1>${title}</h1></a><button class="tbtn" id="zopen" aria-label="حجم الخط وتباعد الأسطر">أ+</button><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button><a class="btn" href="/" aria-label="كل التطبيقات">المدخل</a></header>`
-        : `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<a class="btn" href="/" aria-label="كل التطبيقات">المدخل</a><h1>${title}</h1><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>${zbar()}</header>`;
+        ? `<header class="top home"><a class="brand" href="#/" aria-label="${APP}"><img src="icons/hero.jpg" alt="" width="68" height="68" decoding="async"><h1>${title}</h1></a><button class="tbtn" id="zopen" aria-label="حجم الخط وتباعد الأسطر">أ+</button><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button><a class="btn" href="${HOME}" aria-label="كل التطبيقات">المدخل</a></header>`
+        : `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<a class="btn" href="${HOME}" aria-label="كل التطبيقات">المدخل</a><h1>${title}</h1><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>${zbar()}</header>`;
     $app.classList.toggle('home', !!home);
     $app.innerHTML = `${hd}<main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
     $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
