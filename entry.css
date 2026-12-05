@@ -75,3 +75,38 @@ a,button,summary,label,input,select,textarea,[role=button],.card,.tbtn,.ib,[data
 a:active,button:active,[role=button]:active,.card:active,.tbtn:active,.ib:active{opacity:.82;transform:scale(.97);transition:transform .06s,opacity .06s}
 button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 @media (hover:none){*{-webkit-touch-callout:none}a,button{-webkit-user-select:none;user-select:none}}
+
+/* ---- مقاسات أكبر: آيباد أفقي وشاشات الكمبيوتر ---- */
+@media(min-width:700px){
+  .wrap{max-width:780px;padding:28px 22px 56px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  a.card{padding:28px 14px 24px}
+  a.card img{width:132px;height:132px}
+  a.card .nm{font-size:1.25rem}
+}
+@media(min-width:1000px){
+  .wrap{max-width:1000px}
+  a.card img{width:148px;height:148px;border-radius:32px}
+  a.card{padding:32px 16px 26px;border-radius:30px}
+  a.card .nm{font-size:1.35rem}
+  header.top h1{font-size:1.7rem}
+  header.top img{width:52px;height:52px}
+  a.today,a.banner{padding:20px 22px}
+}
+@media(min-width:1280px){
+  .wrap{max-width:1120px}
+  a.card img{width:164px;height:164px}
+}
+
+/* كمبيوتر: البحث وكارت «إصحاح اليوم» جنب بعض في صف واحد */
+@media(min-width:1000px){
+  .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
+  header.top,.wrap>#sr,.wrap>p.sec-h,.wrap>.grid,.wrap>footer{grid-column:1/-1}
+  .sbox{grid-column:1;grid-row:2;margin-bottom:0}
+  #home{display:contents}
+  #home[hidden]{display:none}
+  #reading{grid-column:2;grid-row:2;min-width:0}
+  #reading:empty{display:none}
+  #reading a.today{margin-bottom:0}
+  a.today .tt{font-size:1.1rem}
+}
