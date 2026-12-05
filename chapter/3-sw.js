@@ -1,4 +1,4 @@
-'use strict';
+sw.js'use strict';
 const BUILD = 'c5d18be4a7902';
 const SHELL = 'ekhah-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'books-index.json', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/cairo-arabic-700.woff2', 'fonts/naskh.woff2', 'fonts/arefruqaa-arabic-700.woff2'];
