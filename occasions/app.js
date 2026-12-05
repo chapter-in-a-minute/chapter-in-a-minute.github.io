@@ -15,10 +15,8 @@
   catch (e2) { $app.innerHTML = '<p class="loading">تعذّر تحميل العظات. الاتصال ضعيف.<br><button class="ib" onclick="location.reload()">إعادة المحاولة</button></p>'; return; }
   const secs = D.sections;
   if (LITE) {
-    let left = LITE.maxTitles > 0 ? LITE.maxTitles : Infinity;
     for (const s of secs) {
-      const n = Math.max(0, Math.min(s.titles.length, left));
-      s.titles = s.titles.slice(0, n); left -= n;
+      if (LITE.maxTitles > 0) s.titles = s.titles.slice(0, LITE.maxTitles);
       if (LITE.maxSermons > 0) s.titles.forEach(t => { t.s = t.s.slice(0, LITE.maxSermons); });
     }
     if (LITE.maxSections > 0) secs.length = Math.min(secs.length, LITE.maxSections);
