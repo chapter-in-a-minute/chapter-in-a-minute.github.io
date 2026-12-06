@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آيات</title>
 <meta name="theme-color" content="#f6f1e7">
-<link rel="manifest" href="manifest.webmanifest?v=p65d0ab069a">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=p65d0ab069a">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=p65d0ab069a">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=p65d0ab069a">
-<link rel="stylesheet" href="data/f/Tajawal700.css?v=p65d0ab069a">
-<link rel="stylesheet" href="data/f/Cairo400.css?v=p65d0ab069a">
+<link rel="manifest" href="manifest.webmanifest?v=pff551021fb">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pff551021fb">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pff551021fb">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pff551021fb">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=pff551021fb">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=pff551021fb">
 <style>
 :root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b;
  --bg:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,#f7f2e8 60%,#efe7d6 100%);--btn:var(--wine);--btn2:var(--wine);--on:var(--ink);--tabtxt:var(--wine);--sheet:#fffdf8;--star:var(--gold);--chipb:var(--gold);--chipt:var(--wine);--glow:rgba(60,42,34,.22)}
@@ -136,12 +136,12 @@ textarea{height:58px;resize:none}
 </div>
 
 <script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);</script>
-<script src="data/scenes.js?v=p65d0ab069a"></script>
+<script src="data/scenes.js?v=pff551021fb"></script>
 <script>
 // الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
 window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false};
 </script>
-<script src="engine.js?v=p65d0ab069a"></script>
+<script src="engine.js?v=pff551021fb"></script>
 <script>
 var THEME_AR = {water:'مياه وأنهار', sea:'بحر', mountain:'جبال', desert:'برية', field:'حقول',
   forest:'غابات', space:'سماء وفضاء', architecture:'بيت الرب', pasture:'مراعٍ', garden:'جنات وأزهار', craft:'حكمة وكتاب', ornament:'بهاء وزخرفة'};
@@ -155,7 +155,7 @@ function loadScene(sc){
   return new Promise(function(res, rej){
     var done = function(){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); }; i.onerror = rej; i.src = window.SCENE_SRC[sc.id]; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p65d0ab069a'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pff551021fb'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
   });
 }
 function scenesFor(theme){
@@ -236,7 +236,7 @@ function loadFonts(){
   (function next(){
     if (i >= LAZY.length) return;
     var id = LAZY[i][0], fam = LAZY[i][1]; i++;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=p65d0ab069a';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pff551021fb';
     l.onload = function(){
       document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ window.AYAT_READY[id] = true; setTimeout(next, 250); });
     };
