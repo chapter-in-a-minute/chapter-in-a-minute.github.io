@@ -25,7 +25,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
       if (LITE.maxSermons > 0) s.titles.forEach(t => { t.s = t.s.slice(0, LITE.maxSermons); });
     }
     if (LITE.maxSections > 0) secs.length = Math.min(secs.length, LITE.maxSections);
-    for (let i = secs.length - 1; i >= 0; i--) if (!secs[i].titles.length) secs.splice(i, 1);
+    for (let i = secs.length - 1; i >= 0; i--) if (!secs[i].titles.length && !secs[i].pending) secs.splice(i, 1);
   }
   let fav = ls('occ-fav.v1', []), read = ls('occ-read.v1', []);
   let done = ls('occ-done.v1', []);
@@ -55,7 +55,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
       if (lsm) h += `<a class="cont" href="#/d/${lsid}/${lti}/${li}"><span class="ck">تابع من حيث توقفت</span><span class="ct">${esc(lsm.t)}</span><span class="cs">${esc(lsec.name)} · ${esc(ltt.n)}</span></a>`;
     }
     const f = fav.length;
-    h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card" href="#/s/${s.id}"><span class="nm">${esc(s.name)}</span><span class="ct">${s.titles.length ? tcnt(s.titles.length) : ''}${c ? ' · ' + scnt(c) : ' · قيد الإعداد'}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
+    h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); const sub = c ? (s.titles.length ? tcnt(s.titles.length) + ' · ' : '') + scnt(c) : 'قيد الإعداد'; return `<a class="card${c ? '' : ' soon'}" href="#/s/${s.id}"><span class="nm">${esc(s.name)}</span><span class="ct">${sub}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
     if (f) h += `<p class="sec-h">المفضلة ★</p><div class="grid">${fav.map(k => { const [sid, ti, i] = k.split('.'); const s = secs.find(x => x.id === sid); if (!s) return ''; const t = s.titles[+ti]; const x = t && t.s[+i]; return x ? row(s, +ti, +i, x, s.name + ' · ' + t.n) : ''; }).join('')}</div>`;
     h += `<p class="note">${esc(D.note)}</p>`;
     return h;
@@ -66,8 +66,8 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
   }
   function section(sid) {
     const s = secs.find(x => x.id === sid); if (!s) return home();
-    let h = head(s.name, tcnt(s.titles.length), '#/');
-    h += `<div class="grid">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? scnt(t.s.length) : 'قيد الإعداد'}</span></span></a>`).join('')}</div>`;
+    let h = head(s.name, s.titles.length ? tcnt(s.titles.length) : 'قيد الإعداد', '#/');
+    h += s.titles.length ? `<div class="grid">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? scnt(t.s.length) : 'قيد الإعداد'}</span></span></a>`).join('')}</div>` : `<p class="empty">عظات هذا القسم قيد الإعداد.<br>هنضيفها هنا قريبًا.</p>`;
     return h;
   }
   function title(sid, ti) {

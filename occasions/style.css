@@ -117,6 +117,8 @@ a.card[href$="/eyad"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w
 a.card[href$="/ganayez"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 15c4.5-1 7-4 8.5-8 1.5 4 4 7 8.5 8-3 2.5-6 2.5-8.5 0-2.5 2.5-5.5 2.5-8.5 0z'/><path d='M12 15v6'/></svg>")}
 a.card[href$="/khidma"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 6.5C10 5 7.5 4.6 4 4.9v12.6c3.5-.3 6 .1 8 1.6 2-1.5 4.5-1.9 8-1.6V4.9c-3.5-.3-6 .1-8 1.6z'/><path d='M12 6.5v12.6'/></svg>")}
 a.card[href$="/other"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z'/><path d='M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z'/></svg>")}
+a.card[href$="/shabab"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='10.5' cy='9' r='3.1'/><path d='M4.6 20c.7-3.5 3-5.5 5.9-5.5s5.2 2 5.9 5.5'/><path d='M18.4 4.4l.75 2 2 .75-2 .75-.75 2-.75-2-2-.75 2-.75z'/></svg>")}
+a.card.soon .ct{color:var(--gold);font-weight:700}
 a.card:active .nm::before{transform:scale(1.2) rotate(-8deg)}
 a.card:active,a.row:active{box-shadow:0 1px 3px rgba(0,0,0,.2);background:var(--soft)}
 a.row{transition:transform .12s,background .12s}
