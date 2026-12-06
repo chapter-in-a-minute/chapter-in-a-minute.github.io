@@ -58,3 +58,31 @@ window.pxTheme = function () {
   try { localStorage.setItem('psy.theme', nx); } catch (e) {}
   var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = nx === 'dark' ? '#0b4f49' : '#0f766e';
 };
+
+/* personality-patterns section: adds one card into the app grid (link to the standalone section) */
+(function () {
+  var HREF = '/psychopathy/patterns/', MARK = 'data-anmat';
+  var ICON = '<span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M4 4.5 6.2 6.7M20 4.5 17.8 6.7"></path></svg></span>';
+  function inject() {
+    if (document.querySelector('[' + MARK + ']')) return;
+    var grid = document.querySelector('.grid');
+    if (!grid) return;
+    var a = document.createElement('a');
+    a.className = 'card ready';
+    a.href = HREF;
+    a.setAttribute(MARK, '1');
+    a.innerHTML = ICON +
+      '<span class="card-title">أنماط الشخصية</span>' +
+      '<span class="card-desc">اثنا عشر نمطًا، والأمزجة الأربعة، وطرق التعامل، واختبار سريع.</span>' +
+      '<span class="pill open">افتح القسم</span>';
+    grid.insertBefore(a, grid.firstChild);
+  }
+  var t = null;
+  try {
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(inject, 120); })
+      .observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
+  addEventListener('hashchange', function () { setTimeout(inject, 150); });
+  addEventListener('load', inject);
+  setTimeout(inject, 500);
+})();
