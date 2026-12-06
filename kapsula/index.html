@@ -267,7 +267,14 @@ function layout(items,maxW,fs,lh){
     if(it.kind==='break'){ push(true);
       if(lines.length && !lines[lines.length-1].blank) lines.push({blank:true});
       return; }
-    if(it.kind==='verse'){ push(); lines.push({words:[it],width:it.w,center:true}); return; }
+    if(it.kind==='verse'){ push();
+      const vmax=maxW-fs*0.6;
+      if(it.w<=vmax){ lines.push({words:[it],width:it.w,center:true}); return; }
+      const mc=document.createElement('canvas').getContext('2d'); mc.font=fontOf(true,fs);
+      const ws=it.text.split(/\s+/).filter(Boolean); let row='';
+      const flush=()=>{ if(row){ lines.push({words:[{kind:'verse',text:row,w:mc.measureText(row).width}],width:mc.measureText(row).width,center:true,vcont:true}); row=''; } };
+      ws.forEach(w=>{ const t=row?row+' '+w:w; if(row&&mc.measureText(t).width>vmax){ flush(); row=w; } else row=t; });
+      flush(); return; }
     const space=cur.length?fs*0.28:0;
     if(cur.length && cw+space+it.w>maxW){ push(); }
     const sp=cur.length?fs*0.28:0;
@@ -347,9 +354,9 @@ function renderCapsule(ctx,data,S){
   const maxW=bw-G.padL-G.padR;
   const bodyH=G.bodyBottom-G.bodyTop;
   let fs=22, lines=[], lh=0, y0=0;
-  const incOf=(l,fs,lh)=> l.blank?lh:(l.words&&l.words[0].kind==='verse'?fs*1.35:lh);
+  const incOf=(l,fs,lh)=> lh;
   function lastBaseline(lines,fs,lh){
-    const y0=G.bodyTop+fs*0.95; let y=y0;
+    const y0=G.bodyTop+fs*1.2; let y=y0;
     for(let i=0;i<lines.length-1;i++) y+=incOf(lines[i],fs,lh);
     return y;
   }
@@ -358,9 +365,9 @@ function renderCapsule(ctx,data,S){
     if(tot>bodyH) return false;
     return lastBaseline(lines,fs,lh)+fs*0.32<=G.bodyBottom;
   }
-  for(;fs>=9;fs-=0.25){
-    lines=layout(itemsOf(data.text,data.verses,fs),maxW,fs,fs*1.45);
-    lh=fs*1.45;
+  for(fs=26;fs>=9;fs-=0.25){
+    lines=layout(itemsOf(data.text,data.verses,fs),maxW,fs,fs*1.3);
+    lh=fs*1.3;
     if(fits(lines,fs,lh)) break;
   }
   // لو فيه مساحة فاضية: نوسّع التباعد شوية، بشرط يفضل جوّه الإطار
@@ -368,19 +375,19 @@ function renderCapsule(ctx,data,S){
     let tot=0; lines.forEach(l=>tot+=incOf(l,fs,lh));
     const n=Math.max(1,lines.filter(l=>!l.blank).length);
     const left=bodyH-tot;
-    if(left>1){
-      const cand=Math.min(lh+left/n, fs*1.78);
+    if(false){
+      const cand=Math.min(lh+left/n, fs*1.3);
       if(cand>lh && fits(lines,fs,cand)) lh=cand;
     }
   }
-  y0=G.bodyTop+fs*0.95;
+  y0=G.bodyTop+fs*1.2;
   let y=y0;
   const rightEdge=W-G.right-G.padR;
   lines.forEach(l=>{
     if(l.blank){ y+=lh; return; }
     if(l.words[0].kind==='verse'){
       ctx.font=fontOf(true,fs); ctx.fillStyle=C.verseRed; ctx.textAlign='center';
-      ctx.fillText(l.words[0].text,W/2,y); y+=fs*1.35; return;
+      ctx.fillText(l.words[0].text,W/2,y); y+=lh; return;
     }
     const n=l.words.length;
     const gaps=(n>1&&!l.last&&l.width>maxW*0.78)?(maxW-l.width)/(n-1):0;
