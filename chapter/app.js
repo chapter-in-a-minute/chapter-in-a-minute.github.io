@@ -15,6 +15,45 @@ const APP = 'إصحاح X دقيقة';
 const APPX = 'إصحاح <span class="x">X</span> دقيقة';
 const arsc = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
 const cleanQ = s => String(s || '').replace(/^[\s"'“”«»﴿﴾]+/, '').replace(/[\s"'“”«»﴿﴾]+$/, '');
+
+// ---------- hero verse picker: a verse must stand on its own and carry hope ----------
+const HV_CONN = new Set(['ثم','وأيضا','وأيضًا','لذلك','لأن','لأنه','لأنها','لأنهم','حينئذ','وكان','وكانت','وكانوا','وقال','وقالت','وقالوا','فقال','فقالت','فقالوا','وأجاب','فأجاب','وأجابت','وأجابوا','فلما','ولما','وبعد','فأجابوا','وفي','وأما','وإذا','فهو','فهي','فهذا','فهذه','فكان','فكانت','فصار','فصارت','فأخذ','فأخذت','فأتى','فجاء','فدخل','فخرج','فرفع','فأرسل','فأكل','فشرب','فمات','فصنع','فعمل','فكلم','فتكلم','فبارك','فأمر','فذهب','فرجع','فسار','فبنى','فغرس','فوضع','فأقام','فحمل','فأعطى','فرد','ففتح','فأغلق','فسجد','فصلى','فنادى','فصرخ','فبكى','فخاف','فعلم','فسمع','فرأى','فنظر','فتقدم','فسأل','فأمر','فبدأ','فانتهى','فحدث','فتمم','فأكمل']);
+const HV_DESC = new Set(['الذي','التي','الذين','اللذين','كما','حسبما','حيث','إذ']);
+const HV_POS = ['رحمة','رحيم','خلاص','مخلص','سلام','نور','حياة','فرح','رجاء','محبة','إيمان','قوة','حفظ','بركة','تبارك','تسبيح','سبحوا','كلمة الله','طاعة','اتكال','اتكل','مجده','أمين','صالح','حكمة','تعزية','يعزي','شفاء','استجاب','يستجيب','خلق','عطية','مواعيد','وعد'];
+const HV_NEG = ['لعن','ملعون','دينونة','عذاب','هلاك','غضب','سخط','نقمة','حزن','موت','دم','سيف','ضربة','وباء','جحيم','نار','خطية','أثم','شر','هلك','سقط','خراب','دمار','قضاء','انتقام','حرب','قتل','ضيق','وبل','دود','ظلمة','عار','خزي','سجن'];
+const hvRx = w => new RegExp('(^|[^\\u0621-\\u064A])(?:وال|فال|بال|كال|لل|ال|و|ف|ب|ل|ك)?' + w + '(?:هما|هم|هن|كما|كم|ها|نا|ه|ك|ي)?(?=$|[^\\u0621-\\u064A])');
+const HV_POS_RX = HV_POS.map(hvRx), HV_NEG_RX = HV_NEG.map(hvRx);
+const hvTerm = /[.:،؛…!?]$/;
+const hvDemo = /(^|\s)(هذا|هذه|هؤلاء)(\s|$|[.:،؛])/;
+const hvW = t => String(t).split(/\s+/).filter(Boolean).length;
+const hvHead = t => (String(t).trim().split(/[\s:،؛.»«]/)[0] || '');
+function hvMood(t) {
+    const s = cleanQ(t);
+    if (HV_POS_RX.some(r => r.test(s))) return 2;
+    if (HV_NEG_RX.some(r => r.test(s))) return 0;
+    return 1;
+}
+function hvTest(x, lo, hi, allowDemo, allowNoPunct) {
+    const s = cleanQ(x && x.t || '');
+    if (!s) return false;
+    if (!(s.endsWith('.') || (allowNoPunct && !hvTerm.test(s)))) return false;
+    const h = hvHead(s);
+    if (HV_CONN.has(h) || HV_DESC.has(h)) return false;
+    if (!allowDemo && hvDemo.test(s)) return false;
+    const n = hvW(s);
+    return n >= lo && n <= hi;
+}
+function hvPick(vs) {
+    const c = (vs || []).filter(x => x && typeof x.t === 'string' && x.t.trim().length >= 25);
+    if (!c.length) return null;
+    const dots = c.filter(x => cleanQ(x.t).endsWith('.')).length;
+    const noP = dots < 0.3 * c.length;
+    const ok = c.filter(x => hvTest(x, 6, 28, false, noP));
+    for (const want of [2, 1, 0]) { const f = ok.find(x => hvMood(x.t) === want); if (f) return f; }
+    const rel = c.filter(x => hvTest(x, 5, 35, true, true));
+    for (const want of [2, 1, 0]) { const f = rel.find(x => hvMood(x.t) === want); if (f) return f; }
+    return c.find(x => cleanQ(x.t).endsWith('.')) || c[0] || null;
+}
 const ar = n => String(n);
 const unar = s => String(s).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي');
@@ -672,9 +711,7 @@ async function fillHeroVerse() {
     if (!heroV) {
         try {
             const ch = await getChapter(lt.b, lt.n);
-            const vs = (ch && ch.v) || [];
-            const ok = vs.filter(x => x && typeof x.t === 'string' && x.t.trim().length >= 25);
-            const pick = ok.find(x => x.t.trim().length <= 180) || ok[0] || null;
+            const pick = hvPick((ch && ch.v) || []);
             if (pick) heroV = { t: cleanQ(pick.t.trim()), n: pick.n };
         } catch (e) { }
     }
