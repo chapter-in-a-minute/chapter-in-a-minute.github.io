@@ -398,11 +398,12 @@ function renderCapsule(ctx,data,S,Hx){
   // name (right aligned at 349) with ornament
   drawName(ctx,data.name,G.top+G.redH+G.whiteH/2+7);
   // title
-  ctx.textAlign='center'; ctx.font='700 27px Amiri';
-  const tx=205;
-  ctx.lineWidth=2.4; ctx.strokeStyle='#000'; ctx.lineJoin='round';
-  ctx.strokeText(data.title,tx,G.top+G.redH+G.whiteH+G.blackH/2+9.5);
-  ctx.fillStyle=C.yellow; ctx.fillText(data.title,tx,G.top+G.redH+G.whiteH+G.blackH/2+9.5);
+  ctx.textAlign='center'; ctx.font='700 29px Amiri';
+  const tx=205, ty=G.top+G.redH+G.whiteH+G.blackH/2+10;
+  ctx.lineJoin='round';
+  ctx.lineWidth=4.2; ctx.strokeStyle='#000'; ctx.strokeText(data.title,tx,ty);
+  ctx.fillStyle=C.yellow; ctx.fillText(data.title,tx,ty);
+  ctx.lineWidth=1.7; ctx.strokeStyle=C.yellow; ctx.strokeText(data.title,tx,ty);
 
   // body
   const maxW=bw-G.padL-G.padR;
@@ -460,7 +461,7 @@ function drawName(ctx,name,cy){
   for(let i=0;i<parts.length;i++){
     const t=parts[i].trim();
     if(t){ const w=ctx.measureText(t).width; ctx.fillText(t,x,cy); x-=w; }
-    if(i<parts.length-1){ const ow=20; drawOrn(ctx,x-ow-7,cy); x-=ow+14; }
+    if(i<parts.length-1){ x-=10; }
   }
 }
 function drawOrn(ctx,x,cy){
