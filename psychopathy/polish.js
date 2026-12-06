@@ -59,24 +59,159 @@ window.pxTheme = function () {
   var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = nx === 'dark' ? '#0b4f49' : '#0f766e';
 };
 
-/* personality-patterns section: adds one card into the app grid (link to the standalone section) */
+/* personality-patterns section: opens INSIDE the app as a full-screen layer.
+   No bundle changes, no page navigation, no reload. */
 (function () {
-  var HREF = '/psychopathy/patterns/', MARK = 'data-anmat';
+  var MARK = 'data-anmat';
+  var BASE = '/psychopathy/patterns/';
+  var CSS = BASE + 'patterns-app.css';
+  var JS = BASE + 'patterns-app.js';
   var ICON = '<span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M4 4.5 6.2 6.7M20 4.5 17.8 6.7"></path></svg></span>';
-  function inject() {
-    if (document.querySelector('[' + MARK + ']')) return;
-    var grid = document.querySelector('.grid');
-    if (!grid) return;
-    var a = document.createElement('a');
-    a.className = 'card ready';
-    a.href = HREF;
-    a.setAttribute(MARK, '1');
-    a.innerHTML = ICON +
-      '<span class="card-title">أنماط الشخصية</span>' +
-      '<span class="card-desc">اثنا عشر نمطًا، والأمزجة الأربعة، وطرق التعامل، واختبار سريع.</span>' +
-      '<span class="pill open">افتح القسم</span>';
-    grid.insertBefore(a, grid.firstChild);
+
+  var layer = null, cssDone = false, jsDone = false, cbQueue = [], pushed = false;
+  var FS = [15, 17, 19, 21, 24], FSD = 1, LH = [1.6, 1.85, 2.1], LHD = 1;
+
+  function pref(k, d) { try { var v = parseInt(localStorage.getItem(k), 10); return isNaN(v) ? d : v; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function ensure(cb) {
+    if (cssDone && jsDone && window.AnmatApp) { cb(); return; }
+    cbQueue.push(cb);
+    if (!cssDone) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = CSS;
+      l.onload = function () { cssDone = true; flush(); };
+      l.onerror = function () { cssDone = true; flush(); };
+      document.head.appendChild(l);
+    }
+    if (!jsDone) {
+      var s = document.createElement('script');
+      s.src = JS;
+      s.onload = function () { jsDone = true; flush(); };
+      s.onerror = function () { jsDone = true; flush(); };
+      document.head.appendChild(s);
+    }
   }
+  function flush() {
+    if (!(cssDone && jsDone && window.AnmatApp)) return;
+    var q = cbQueue; cbQueue = [];
+    q.forEach(function (f) { try { f(); } catch (e) {} });
+  }
+
+  function applyType() {
+    if (!layer) return;
+    layer.style.setProperty('--anm-fs', FS[FSD] + 'px');
+    layer.style.setProperty('--anm-lh', LH[LHD]);
+  }
+
+  function build() {
+    var d = document.createElement('div');
+    d.id = 'anmat-layer';
+    d.dir = 'rtl';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-label', 'أنماط الشخصية');
+    d.innerHTML =
+      '<header class="top anm-top">' +
+        '<button type="button" class="tbtn anm-back" aria-label="رجوع إلى الأقسام">→</button>' +
+        '<span class="brand">أنماط الشخصية</span>' +
+        '<div class="zb" role="group" aria-label="حجم الخط">' +
+          '<button type="button" class="tbtn" data-fs="-1" aria-label="تصغير الخط">أ−</button>' +
+          '<button type="button" class="tbtn zv" data-fs="0" aria-label="إعادة الحجم الأصلي">١٠٠٪</button>' +
+          '<button type="button" class="tbtn" data-fs="1" aria-label="تكبير الخط">أ+</button>' +
+        '</div>' +
+        '<div class="zb" role="group" aria-label="تباعد الأسطر">' +
+          '<button type="button" class="tbtn" data-lh="-1" aria-label="تقليل تباعد الأسطر">ت−</button>' +
+          '<button type="button" class="tbtn" data-lh="1" aria-label="زيادة تباعد الأسطر">ت+</button>' +
+        '</div>' +
+      '</header>' +
+      '<div class="anm-main" id="anmat-main"></div>' +
+      '<button type="button" class="anm-up" aria-label="أعلى">↑</button>';
+    return d;
+  }
+
+  function open(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (layer) return;
+    FSD = Math.min(FS.length - 1, Math.max(0, pref('anm.fs', 1)));
+    LHD = Math.min(LH.length - 1, Math.max(0, pref('anm.lh', 1)));
+    layer = build();
+    document.body.appendChild(layer);
+    document.body.style.overflow = 'hidden';
+    applyType();
+
+    var main = layer.querySelector('#anmat-main');
+    var up = layer.querySelector('.anm-up');
+    main.addEventListener('scroll', function () {
+      up.classList.toggle('on', main.scrollTop > 600);
+    }, { passive: true });
+    up.onclick = function () { main.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+    layer.querySelector('.anm-back').onclick = function () { close(false); };
+    layer.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-fs],[data-lh]') : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      if (b.hasAttribute('data-fs')) {
+        var v = parseInt(b.getAttribute('data-fs'), 10);
+        FSD = v === 0 ? 1 : Math.min(FS.length - 1, Math.max(0, FSD + v));
+        save('anm.fs', FSD);
+      } else {
+        LHD = Math.min(LH.length - 1, Math.max(0, LHD + parseInt(b.getAttribute('data-lh'), 10)));
+        save('anm.lh', LHD);
+      }
+      applyType();
+    }, true);
+
+    try { history.pushState({ anmatOpen: 1 }, ''); pushed = true; } catch (e) {}
+
+    ensure(function () {
+      if (!layer) return;
+      window.AnmatApp.reset();
+      window.AnmatApp.mount(layer.querySelector('#anmat-main'));
+    });
+    // start loading the assets early so the second open is instant
+    ensure(function () {});
+  }
+
+  function teardown() {
+    if (!layer) return;
+    layer.remove();
+    layer = null;
+    document.body.style.overflow = '';
+  }
+
+  function close(fromPop) {
+    if (!layer) return;
+    teardown();
+    if (!fromPop && pushed) { pushed = false; try { history.back(); } catch (e) {} }
+    else { pushed = false; }
+  }
+
+  addEventListener('popstate', function () { if (layer) { pushed = false; close(true); } });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && layer) close(false); });
+
+  function inject() {
+    var a = document.querySelector('[' + MARK + ']');
+    if (!a) {
+      var grid = document.querySelector('.grid');
+      if (!grid) return;
+      a = document.createElement('a');
+      a.className = 'card ready';
+      a.href = BASE;
+      a.setAttribute(MARK, '1');
+      a.innerHTML = ICON +
+        '<span class="card-title">أنماط الشخصية</span>' +
+        '<span class="card-desc">اثنا عشر نمطًا، والأمزجة الأربعة، وطرق التعامل، واختبار سريع.</span>' +
+        '<span class="pill open">افتح القسم</span>';
+      grid.insertBefore(a, grid.firstChild);
+    }
+    if (!a.__anmBound) {
+      a.__anmBound = 1;
+      a.addEventListener('click', open);
+    }
+  }
+
   var t = null;
   try {
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(inject, 120); })
