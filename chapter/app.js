@@ -6,7 +6,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
 const LITE = (typeof window !== 'undefined' && window.LITE) || null;
 const DB = (LITE && LITE.base) || '';
 const DU = u => DB + u;
-const AP2 = 'apolo2.44cc2a8122.json';
+const AP2 = 'apolo2.58834170f9.json';
 const AP2BOOKS = 'gen,exo,dan,lev,num,de,jo,jdg,rut,sa1,sa2,ki1,ki2,chr1,chr2,ezr,neh,est,job,pro,ecc,isa,jer,lam,tob,jdt,esa,sng'.split(',');
 const ap2Has = b => !!b && AP2BOOKS.indexOf(b.id) >= 0;
 const $app = document.getElementById('app');
@@ -500,6 +500,17 @@ async function getApolo2(b) {
     const one = cacheMem[k] && cacheMem[k].books && cacheMem[k].books[b.id];
     return one ? { book: one } : null;
 }
+function srcBadge(t) {
+    const x = String(t || '');
+    if (!x) return '';
+    if (x.indexOf('أرثوذكسي') >= 0) return 'أرثوذكسي';
+    if (x.indexOf('كاثوليكي') >= 0) return 'كاثوليكي';
+    if (x.indexOf('بروتستانتي') >= 0 || x.indexOf('إنجيلي') >= 0) return 'بروتستانتي';
+    if (x.indexOf('يهودي') >= 0) return 'يهودي';
+    if (x.indexOf('آبائي') >= 0) return 'آبائي';
+    if (x.indexOf('أكاديمي') >= 0 || x.indexOf('محكّم') >= 0) return 'أكاديمي';
+    return 'مرجع';
+}
 function apoloBoxes(list, kind, openIdx, offset) {
     return list.map((b, i) => {
         let inner = '';
@@ -509,10 +520,14 @@ function apoloBoxes(list, kind, openIdx, offset) {
         if ((b.verses || []).length) inner += `<div class="apvs">${b.verses.map(v => `<p class="v"><b>${esc(v.ref)}</b>${esc(v.text)}</p>`).join('')}</div>`;
         if (b.quote) inner += `<blockquote class="fqq">«${refsHTML(b.quote)}»</blockquote>`;
         if ((b.srcs || []).length) inner += `<div class="apfs">${b.srcs.map(s => `<p class="cap"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}${s.type ? ` · ${esc(s.type)}` : ''}</a></p>`).join('')}</div>`;
+        const badge = b.badge || srcBadge(((b.srcs || [])[0] || {}).type);
+        if (badge) inner = inner.replace('<div class="apfs">', '<div class="apfs"><span class="apbadge">' + esc(badge) + '</span>');
+        if ((b.more || []).length) inner += '<div class="apfs"><p class="cap aplab">مصادر أخرى</p>' + b.more.map(m => '<p class="cap"><a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.name) + (m.type ? ' · ' + esc(m.type) : '') + '</a></p>').join('') + '</div>';
+        if (b.note) inner += '<div class="apnote"><b>ملاحظة</b><p>' + refsHTML(b.note) + '</p></div>';
         if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote>${f.url ? `<p class="cap"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source || 'المصدر')}</a></p>` : ''}</details>`).join('')}</div>`;
         const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('');
-        const srch = b.title + ' ' + (b.objection || (b.body || []).join(' ')) + ' ' + (b.tags || []).join(' ') + ' ' + (b.who || '') + ' ' + (b.quote || '') + ' ' + (b.srcs || []).map(s => s.name).join(' ');
-        return cardSection(offset + i, `${esc(b.title)} ${tags}`, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
+        const srch = b.title + ' ' + (b.objection || (b.body || []).join(' ')) + ' ' + (b.tags || []).join(' ') + ' ' + (b.who || '') + ' ' + (b.quote || '') + ' ' + (b.note || '') + ' ' + (b.srcs || []).concat(b.more || []).map(s => s.name).join(' ');
+        return cardSection(offset + i, <span class="cd-tl">${esc(b.title)}</span>${tags ? `<span class="aptags">${tags}</span>` : ''}, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
     }).join('');
 }
 function apoloBody(obj, doc, openIdx, intro) {
@@ -690,6 +705,7 @@ function route() {
     if (h[0] === 't' && h[1]) return viewTestament(String(h[1]).toUpperCase() === 'NT' ? 'NT' : 'OT');
     viewIndex();
 }
+addEventListener('hashchange', () => { if (BOOKS.length) route(); });
 let idxQ = '';
 const CDX_ORN = '<svg width="230" height="18" viewBox="0 0 230 18" fill="none" aria-hidden="true"><path d="M0 9h86" stroke="currentColor" stroke-width="1" opacity=".45"/><path d="M144 9h86" stroke="currentColor" stroke-width="1" opacity=".45"/><path d="M115 1l8 8-8 8-8-8z" fill="currentColor" opacity=".9"/><circle cx="97" cy="9" r="2.4" fill="currentColor" opacity=".8"/><circle cx="133" cy="9" r="2.4" fill="currentColor" opacity=".8"/></svg>';
 let homeTab = 'OT';
@@ -884,7 +900,7 @@ async function viewBook(b, keep) {
     const hasApBO = !!((apd && (apd.book.objections || []).length) || ap2Has(b));
     let ap2 = null;
     if (bookTab === 'apolo' && ap2Has(b)) { try { ap2 = await getApolo2(b); } catch (e) { } }
-    const apObjs = [].concat((apd && apd.book.objections) || [], (ap2 && ap2.book.objections) || []);
+    const apObjs = (ap2 && ap2.book.objections && ap2.book.objections.length) ? ap2.book.objections.slice() : ((apd && apd.book.objections) || []);
     const hasApBD = !!(apd && (apd.book.doctrines || []).length);
     if ((!meta && bookTab !== 'ch' && bookTab !== 'apolo' && bookTab !== 'apold') || (bookTab === 'apolo' && !hasApBO) || (bookTab === 'apold' && !hasApBD)) bookTab = 'ch';
     const bTabs = BOOK_TABS.concat(hasApBO ? [['apolo', 'دفاعيات']] : [], hasApBD ? [['apold', 'عقيدة']] : []);
