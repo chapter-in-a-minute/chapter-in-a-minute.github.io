@@ -691,6 +691,29 @@ async function fillHeroVerse() {
     el.textContent = t;
     vr.textContent = lt.b.name + ' ' + ar(lt.n) + ': ' + ar(heroV.n) + ' · فان دايك';
 }
+let heroScrollFn = null;
+function heroMotion() {
+    if (heroScrollFn) { removeEventListener('scroll', heroScrollFn); heroScrollFn = null; }
+    const cov = document.querySelector('.cdxcover');
+    if (!cov) return;
+    const ring = document.querySelector('.cdxcta .ring circle:nth-child(2)');
+    if (ring) {
+        const target = ring.getAttribute('stroke-dashoffset');
+        ring.setAttribute('stroke-dashoffset', ring.getAttribute('stroke-dasharray'));
+        requestAnimationFrame(() => requestAnimationFrame(() => ring.setAttribute('stroke-dashoffset', target)));
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    heroScrollFn = () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+            raf = 0;
+            const y = Math.max(0, Math.min(1, (window.scrollY || 0) / 420));
+            cov.style.transform = 'translate3d(0,' + (-y * 12).toFixed(1) + 'px,0) scale(' + (1 + y * 0.04).toFixed(3) + ')';
+        });
+    };
+    addEventListener('scroll', heroScrollFn, { passive: true });
+}
 const ADD_IDS = ['esa', 'daa'];
 /* التتمة جزء داخل السفر، مش سفر مستقل: تظهر في صفحة السفر نفسه */
 const PART_OF = { esa: 'est', daa: 'dan' };
@@ -718,14 +741,18 @@ function viewIndex() {
     const chapLabel = lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : '';
     shell(APPX, `
   <section class="codex" aria-label="افتتاحية التطبيق">
-    <div class="in">
-      <span class="cdxc a"></span><span class="cdxc b"></span><span class="cdxc c"></span><span class="cdxc d"></span>
+    <div class="cdxcover-wrap" aria-hidden="true"><img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high"></div>
+    <span class="cdxshade" aria-hidden="true"></span>
+    <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="cdxsheen" aria-hidden="true"></span>
+    <div class="cdxbody">
       <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
-      <div class="cdxseal"><span class="halo"></span><span class="halo2"></span><img src="icons/hero.jpg" alt="${APP}" width="296" height="296" decoding="async"></div>
-      <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
-      <div class="cdxorn">${CDX_ORN}</div>
-      <p class="cdxverse" id="cdxverse"></p>
-      <p class="cdxvref" id="cdxvref"></p>
+      <div class="cdxend">
+        <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
+        <div class="cdxorn">${CDX_ORN}</div>
+        <p class="cdxverse" id="cdxverse"></p>
+        <p class="cdxvref" id="cdxvref"></p>
+      </div>
     </div>
   </section>
   <a class="cdxcta" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
@@ -737,7 +764,6 @@ function viewIndex() {
     <button class="cq" data-act="fav"><span class="qi">★</span><span>المفضلة</span></button>
     <button class="cq" data-act="search"><span class="qi">⌕</span><span>بحث</span></button>
     <button class="cq" data-act="dl"><span class="qi">⤓</span><span>دون إنترنت</span></button>
-    <button class="cq" data-act="books"><span class="qi">◫</span><span>الأسفار</span></button>
   </div>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
     <span class="r"><span>تقدّمك في القراءة</span><b>${ar(rt.r)} / ${ar(rt.t)} إصحاحًا</b></span>
@@ -771,6 +797,7 @@ function viewIndex() {
     });
     paintDl();
     fillHeroVerse();
+    heroMotion();
 }
 
 // ---------- testament section ----------
