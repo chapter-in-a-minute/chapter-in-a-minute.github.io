@@ -5,6 +5,20 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8b0000">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="كبسولات روحية">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="splash/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="splash/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="splash/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="splash/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="splash/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="splash/1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="splash/1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--r:#8b0000;--bg:#fbf6ec;--c:#fff;--t:#2b2118;--m:#8a7f74}
@@ -38,6 +52,11 @@ body.full header,body.full .crumb,body.full .bar,body.full #top{display:none}
 body.full main{padding:0;max-width:none}
 body.full .view img{border-radius:0;width:100vw}
 #top{position:fixed;bottom:18px;left:18px;width:44px;height:44px;border-radius:50%;background:var(--r);color:#fff;border:0;font-size:1.2em;display:none;cursor:pointer;box-shadow:0 3px 10px #0003;z-index:6}
+.row.three{flex-wrap:nowrap;gap:6px}
+.row.three .btn{flex:1 1 0;min-width:0;padding:9px 4px;font-size:.78em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid.m4{grid-template-columns:repeat(4,1fr);gap:8px}
+.grid.m4 .card{padding:14px 4px}
+.grid.m4 .card b{font-size:1em}
 </style></head><body>
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
 <header><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></header>
@@ -68,7 +87,7 @@ function home(){
   const open=today||last;
   m.innerHTML=
   `<button class="big" onclick="go('${open.id}')">${today?'كبسولة اليوم':'آخر كبسولة'}<span>${open?ymd(open):''}</span></button>
-   <div class="row">
+   <div class="row three">
      ${lastSeen?`<button class="btn l s" onclick="go('${lastSeen.id}')">↩ آخر ما قرأته</button>`:''}
      <button class="btn l s" onclick="randomCap()">🎲 عشوائي</button>
      <button class="btn l s" onclick="favList()">★ المفضلة (${A(fav.size)})</button>
@@ -79,7 +98,7 @@ function home(){
    </div>
    <div class="row"><span id="prog">قرأت ${A(seen.size)} من ${A(D.length)} كبسولة</span></div>
    <div class="grid">`+
-   Object.keys(ys).sort().reverse().map(y=>`<a class="card" href="#/y/${y}"><b>${A(y)}</b><span>${A(ys[y])} كبسولة</span></a>`).join('')+
+   Object.keys(ys).sort().map(y=>`<a class="card" href="#/y/${y}"><b>${A(y)}</b></a>`).join('')+
    `${nd?`<a class="card" href="#/o"><b>صور أخرى</b><span>${A(nd)} صورة بدون تاريخ</span></a>`:''}</div>
    <div class="row"><button class="btn l" onclick="saveAll()">حفظ الكل للقراءة بدون إنترنت</button></div><div id="prog2"></div>`;
   scrollTo(0,0);
@@ -94,8 +113,8 @@ function jump(){
 }
 function year(y){
   const ms={};D.filter(x=>x.d.startsWith(y)).forEach(x=>{const k=x.d.slice(5,7);ms[k]=(ms[k]||0)+1});
-  m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › ${A(y)}</div><div class="grid">`+
-   Object.keys(ms).sort().reverse().map(k=>`<a class="card" href="#/m/${y}-${k}"><b>${M[+k-1]}</b><span>${A(ms[k])} كبسولة</span></a>`).join('')+`</div>`;
+  m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › ${A(y)}</div><div class="grid m4">`+
+   Object.keys(ms).sort().map(k=>`<a class="card" href="#/m/${y}-${k}"><b>${M[+k-1]}</b></a>`).join('')+`</div>`;
   scrollTo(0,0);
 }
 function month(ym){
