@@ -67,7 +67,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
   function section(sid) {
     const s = secs.find(x => x.id === sid); if (!s) return home();
     let h = head(s.name, tcnt(s.titles.length), '#/');
-    h += `<div class="grid">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? ar(t.s.length) + ' عظات' : 'قيد الإعداد'}</span></span></a>`).join('')}</div>`;
+    h += `<div class="grid">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? scnt(t.s.length) : 'قيد الإعداد'}</span></span></a>`).join('')}</div>`;
     return h;
   }
   function title(sid, ti) {
