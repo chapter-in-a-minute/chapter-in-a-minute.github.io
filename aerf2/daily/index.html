@@ -45,7 +45,14 @@ header.top{margin-top:0!important}
 .logo{font-size:1.05rem}
 
 </style>
-</head>
+<style>
+.tiles .rd>button,.sermcard,.secb,.medbtn,.footbox{border:1.5px solid var(--gold,#b08a3a)!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(90,60,30,.14)!important}
+@media (prefers-reduced-motion: no-preference){
+  .tiles .rd,.sermcard,.secb,.medbtn{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
+  .tiles .rd:hover,.sermcard:hover{transform:translateY(-3px)}
+}
+@media (prefers-reduced-motion: reduce){.tiles .rd,.sermcard,.secb,.medbtn{animation:none!important;transition:none!important}}
+</style></head>
 <body>
 <div id="app" aria-live="polite"></div>
 <noscript>يحتاج التطبيق إلى تفعيل جافاسكريبت.</noscript>

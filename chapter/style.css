@@ -650,3 +650,21 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 
 @media(min-width:700px){.cdxphoto{aspect-ratio:1/1;height:auto}.cdxphoto::before{content:none}}
 @media(min-width:700px){.cdxframe{aspect-ratio:auto;inset:10px;height:auto}}
+
+/* aerf-soul */
+
+/* ===== اعرف: نفس الروح والطابع ===== */
+header.top a[aria-label="رجوع"]{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;
+  min-height:44px;height:auto;min-width:0;padding:0 16px;
+  border:1.5px solid var(--gold,#b08a3a);border-radius:999px;
+  font-weight:800;font-size:1rem;line-height:1;text-decoration:none;white-space:nowrap;
+  box-shadow:0 3px 10px rgba(0,0,0,.14)}
+header.top a[aria-label="رجوع"]::before{content:"\203A";font-size:1.35em;line-height:1;color:var(--gold,#b08a3a)}
+@keyframes aerfRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.prow,.tchoice,.cdxq{border:1.5px solid var(--gold,#b08a3a);border-radius:20px;box-shadow:0 8px 20px rgba(90,60,30,.14)}
+@media (prefers-reduced-motion: no-preference){
+  .prow,.tchoice,.cdxq{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
+  .prow:hover,.tchoice:hover{transform:translateY(-3px)}
+}
+@media (prefers-reduced-motion: reduce){.prow,.tchoice,.cdxq{animation:none;transition:none}}

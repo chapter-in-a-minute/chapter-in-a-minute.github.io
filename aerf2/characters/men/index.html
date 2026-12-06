@@ -38,10 +38,21 @@ header.top{margin-top:0!important}
 
 /* الكروت متساوية ومتوسّطة */
 .picks{gap:12px}
-.pick{display:flex;flex-direction:column;justify-content:center;min-height:96px}
+.pick{min-height:96px}
 
 </style>
-</head>
+<style>
+.pick,.srow{border:1.5px solid var(--gold,#b08a3a)!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(90,60,30,.14)!important}
+@media (prefers-reduced-motion: no-preference){
+  .pick,.srow{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
+  .pick:hover,.srow:hover{transform:translateY(-3px)}
+}
+@media (prefers-reduced-motion: reduce){.pick,.srow{animation:none!important;transition:none!important}}
+</style><style>.pick::before{display:none!important}</style><style>
+.pick,.prow,.tchoice{background-image:none!important}
+.pick *,.prow *,.tchoice *{background-image:none!important}
+.pick::before,.pick::after,.prow::before,.prow::after,.tchoice::before,.tchoice::after{display:none!important}
+</style></head>
 <body>
 <div id="app" aria-live="polite"></div>
 <noscript>يحتاج التطبيق إلى تفعيل جافاسكربت.</noscript>

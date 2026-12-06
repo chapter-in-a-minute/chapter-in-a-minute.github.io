@@ -43,7 +43,18 @@ header.top{margin-top:0!important}
 header.top .brand img{width:84px;height:84px;border-radius:20px}
 
 </style>
-</head>
+<style>
+.prow,.tchoice,.cdxq{border:1.5px solid var(--gold,#b08a3a)!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(90,60,30,.14)!important}
+@media (prefers-reduced-motion: no-preference){
+  .prow,.tchoice,.cdxq{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
+  .prow:hover,.tchoice:hover{transform:translateY(-3px)}
+}
+@media (prefers-reduced-motion: reduce){.prow,.tchoice,.cdxq{animation:none!important;transition:none!important}}
+</style><style>
+.pick,.prow,.tchoice{background-image:none!important}
+.pick *,.prow *,.tchoice *{background-image:none!important}
+.pick::before,.pick::after,.prow::before,.prow::after,.tchoice::before,.tchoice::after{display:none!important}
+</style></head>
 <body>
 <div id="app"></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
