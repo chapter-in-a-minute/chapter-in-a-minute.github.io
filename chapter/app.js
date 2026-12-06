@@ -1018,7 +1018,9 @@ async function viewChapter(b, n, keepTab) {
     const ch = ch0, rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
     let apCh = null, apO = 0, apD = 0;
     if (b.ap) { try { { const c = await getApoloCh(b, n); if (c && c.n) { apO = (c.objections || []).length; apD = (c.doctrines || []).length; if (apO || apD) apCh = c; } } } catch (e) { } }
-    const tabs = tabsFor(ch, apO > 0, apD > 0);
+    let ap2ForCh = [];
+    if (ap2Has(b)) { try { const a2 = await getApolo2(b); const objs = (a2 && a2.book && a2.book.objections) || []; if (objs.length) ap2ForCh = objs.filter(o => { const t = String(o.title || ''); const hasNum = /[0-9\u0660-\u0669]/.test(t); return !hasNum || t.indexOf(ar(n)) >= 0 || t.indexOf(String(n)) >= 0; }); } catch (e) { } }
+    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(n)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${c.n === n ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${c.n === n ? ' ✓' : ''}</a>`).join('')}</div><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
@@ -1073,7 +1075,7 @@ async function viewChapter(b, n, keepTab) {
         }).join('')}</div>` : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
     } else if (curTab === 'apolo' || curTab === 'apold') {
         const isO = curTab === 'apolo';
-        const list = apCh ? (isO ? (apCh.objections || []) : (apCh.doctrines || [])) : [];
+        const list = (isO && ap2ForCh.length) ? ap2ForCh : (apCh ? (isO ? (apCh.objections || []) : (apCh.doctrines || [])) : []);
         body += (list.length ? `<input class="find" data-find="ap" placeholder="${isO ? 'ابحث في الشبهات والردود' : 'ابحث في العقائد'}" aria-label="${isO ? 'بحث في الدفاعيات' : 'بحث في العقيدة'}">` : '') + (list.length ? apoloBody(isO ? list : [], isO ? [] : list, st.ap == null ? -1 : st.ap) : `<div class="box">${isO ? 'لا يوجد محتوى دفاعي لهذا الإصحاح بعد.' : 'لا يوجد محتوى عقائدي لهذا الإصحاح بعد.'}</div>`);
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
