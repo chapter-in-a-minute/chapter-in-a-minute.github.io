@@ -725,7 +725,6 @@ function route() {
 }
 addEventListener('hashchange', () => { if (BOOKS.length) route(); });
 let idxQ = '';
-const CDX_ORN = '<svg width="230" height="18" viewBox="0 0 230 18" fill="none" aria-hidden="true"><path d="M0 9h86" stroke="currentColor" stroke-width="1" opacity=".45"/><path d="M144 9h86" stroke="currentColor" stroke-width="1" opacity=".45"/><path d="M115 1l8 8-8 8-8-8z" fill="currentColor" opacity=".9"/><circle cx="97" cy="9" r="2.4" fill="currentColor" opacity=".8"/><circle cx="133" cy="9" r="2.4" fill="currentColor" opacity=".8"/></svg>';
 let homeTab = 'OT';
 let heroV = null, heroKey = '';
 async function fillHeroVerse() {
@@ -819,7 +818,6 @@ function viewIndex() {
     </div>
     <div class="cdxbody">
       <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
-      <div class="cdxorn">${CDX_ORN}</div>
     </div>
   </section>
   <a class="cdxcta" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
