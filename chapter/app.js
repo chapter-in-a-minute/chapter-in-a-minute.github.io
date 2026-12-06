@@ -14,6 +14,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const APP = 'إصحاح X دقيقة';
 const APPX = 'إصحاح <span class="x">X</span> دقيقة';
 const arsc = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const cleanQ = s => String(s || '').replace(/^[\s"'“”«»﴿﴾]+/, '').replace(/[\s"'“”«»﴿﴾]+$/, '');
 const ar = n => String(n);
 const unar = s => String(s).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي');
@@ -674,7 +675,7 @@ async function fillHeroVerse() {
             const vs = (ch && ch.v) || [];
             const ok = vs.filter(x => x && typeof x.t === 'string' && x.t.trim().length >= 25);
             const pick = ok.find(x => x.t.trim().length <= 180) || ok[0] || null;
-            if (pick) heroV = { t: pick.t.trim(), n: pick.n };
+            if (pick) heroV = { t: cleanQ(pick.t.trim()), n: pick.n };
         } catch (e) { }
     }
     const el = document.getElementById('cdxverse');
