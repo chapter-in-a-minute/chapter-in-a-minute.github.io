@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-t="ruby">
+<html lang="ar" dir="rtl" data-t="ruby" data-d="b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آيات</title>
 <meta name="theme-color" content="#f6f1e7">
-<link rel="manifest" href="manifest.webmanifest?v=pb971f58ab1">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pb971f58ab1">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pb971f58ab1">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pb971f58ab1">
-<link rel="stylesheet" href="data/f/Tajawal700.css?v=pb971f58ab1">
-<link rel="stylesheet" href="data/f/Cairo400.css?v=pb971f58ab1">
+<link rel="manifest" href="manifest.webmanifest?v=pb688b98ca2e">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pb688b98ca2e">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pb688b98ca2e">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pb688b98ca2e">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=pb688b98ca2e">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=pb688b98ca2e">
 <style>
 :root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b;
  --bg:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,#f7f2e8 60%,#efe7d6 100%);--btn:var(--wine);--btn2:var(--wine);--on:var(--ink);--tabtxt:var(--wine);--sheet:#fffdf8;--star:var(--gold);--chipb:var(--gold);--chipt:var(--wine);--glow:rgba(60,42,34,.22)}
@@ -77,6 +77,57 @@ textarea{height:58px;resize:none}
 @media (max-width:400px){.tab{font-size:11.5px}.sw{gap:4px}}
 @media (max-height:700px){.lbl{margin:5px 2px 3px}.chip{height:34px}.sheet{padding-top:6px}.actions{padding:4px 16px 6px}.actions button{height:40px}.stage{padding:8px 18px}}
 @media (max-height:640px){.top .sub{display:none}.pane{min-height:80px}textarea{height:46px}}
+
+/* ===== اتجاهات الترويسة والإطار الموحّد (data-d) ===== */
+html[data-d] .app::after{content:'';position:fixed;inset:5px;border:1.5px solid #8e1536;border-radius:18px;pointer-events:none;z-index:6;box-shadow:inset 0 0 0 3px #fff7e6,inset 0 0 0 4.5px #d9b15a}
+html[data-d] .top{flex-direction:column;justify-content:center;gap:1px;text-align:center;border:0;box-shadow:none;position:relative}
+html[data-d] .top h1{font-size:27px;line-height:1.15}
+html[data-d] .top .sub{font-size:12px}
+html[data-d] .top::after{content:'';display:block;width:170px;height:9px;margin-top:4px;background:radial-gradient(circle at 50% 50%,#c8962e 0 3px,transparent 3.5px),linear-gradient(90deg,transparent,#c8962e 18%,#c8962e 42%,transparent 42%,transparent 58%,#c8962e 58%,#c8962e 82%,transparent);background-size:100% 100%,100% 1px;background-position:center,center;background-repeat:no-repeat}
+html[data-d] .stage{padding-inline:22px}
+html[data-d] .actions{padding-inline:22px}
+html[data-d] .actions button:not(.primary){border:1.5px solid #d9b15a;background:linear-gradient(#fffdf8,#fbf0dc);box-shadow:0 2px 6px rgba(110,20,45,.12)}
+html[data-d] .actions button.primary{box-shadow:0 0 0 2px #fff7e6,0 0 0 3.5px #d9b15a,0 8px 18px rgba(110,20,45,.32),inset 0 1px 0 rgba(255,235,180,.4)}
+html[data-d] .sheet{margin:0 10px 10px;border:1.5px solid #d9b15a;border-radius:20px;box-shadow:inset 0 0 0 3px #fffaf1,inset 0 0 0 4px #ecd9a8,0 6px 18px rgba(110,20,45,.14);padding:9px 12px 10px}
+html[data-d] .tabs{border-radius:999px;background:#f7ead3;box-shadow:inset 0 0 0 1px #e3c883}
+html[data-d] .tab{border-radius:999px}
+html[data-d] .chip,html[data-d] .fbtn{border-color:#e3c883;background:linear-gradient(#fffdf8,#fbf1de)}
+html[data-d] .chip.on,html[data-d] .fbtn.on{background:var(--on);border-color:#a87618}
+html[data-d] #cv{outline-offset:6px;outline-width:1.5px}
+html[data-d] .chip-theme{border-color:#d9b15a}
+/* أ: ترويسة على الكريمي */
+html[data-d=a] .top{background:transparent;padding:calc(16px + env(safe-area-inset-top)) 18px 2px}
+html[data-d=a] .top h1{color:#8e1536}
+html[data-d=a] .top h1 span{color:#c8962e}
+html[data-d=a] .top .sub{color:#7a5560}
+/* ب: لوح ياقوتي منحني داخل الإطار */
+html[data-d=b] .top{margin:12px 12px 0;padding:10px 16px 14px;background:linear-gradient(135deg,#a01c3b,#6e0d29);border-radius:16px 16px 44px 44px/16px 16px 26px 26px;box-shadow:0 0 0 1.5px #e6bf5e,0 0 0 4px #fff7e6,0 0 0 5px #d9b15a,0 8px 18px rgba(110,20,45,.3)}
+html[data-d=b] .top h1{color:#fff3d6}
+html[data-d=b] .top h1 span{color:#e6bf5e}
+html[data-d=b] .top .sub{color:#f0d9b0}
+html[data-d=b] .top::after{background:radial-gradient(circle at 50% 50%,#e6bf5e 0 3px,transparent 3.5px),linear-gradient(90deg,transparent,#e6bf5e 18%,#e6bf5e 42%,transparent 42%,transparent 58%,#e6bf5e 58%,#e6bf5e 82%,transparent);background-size:100% 100%,100% 1px;background-position:center;background-repeat:no-repeat}
+/* ج: مخطوطة: ترويسة كريمية بخطين مزدوجين وصلبان */
+html[data-d=c] .top{margin:14px 14px 0;padding:8px 14px 8px;background:linear-gradient(#fff8e8,#f6e6c8);border-top:1.5px solid #c8962e;border-bottom:1.5px solid #c8962e;box-shadow:inset 0 3px 0 -1px #fff8e8,inset 0 4px 0 -1px #e3c883,inset 0 -3px 0 -1px #fff8e8,inset 0 -4px 0 -1px #e3c883}
+html[data-d=c] .top h1{color:#8e1536}
+html[data-d=c] .top h1 span{color:#c8962e}
+html[data-d=c] .top h1::before,html[data-d=c] .top h1::after{content:'✢';color:#c8962e;font-size:15px;vertical-align:middle;margin:0 10px}
+html[data-d=c] .top .sub{color:#8e1536;opacity:.85}
+html[data-d=c] .top::after{display:none}
+@media (max-height:700px){html[data-d] .top h1{font-size:23px}html[data-d] .top::after{margin-top:2px}html[data-d=a] .top{padding-top:12px}html[data-d=b] .top{margin-top:10px;padding:6px 14px 11px}html[data-d=c] .top{margin-top:11px}}
+
+@media (min-width:900px){
+ html[data-d] .top{flex-direction:row;justify-content:space-between;gap:14px;margin:12px 16px 0;padding:8px 22px;border-radius:14px 14px 30px 30px/14px 14px 18px 18px}
+ html[data-d] .top h1{font-size:23px}
+ html[data-d] .top::after{display:none}
+ html[data-d] .main{padding:6px 22px 18px}
+ html[data-d] .sheet{width:400px;margin:0;padding:10px 14px}
+ html[data-d] .pane{margin-bottom:7px;padding-bottom:7px}
+ html[data-d] .chip{height:32px;font-size:12.5px}
+ html[data-d] .lbl{margin:5px 2px 3px}
+ html[data-d] textarea{height:46px}
+ html[data-d] .fbtn{height:30px;font-size:14.5px}
+ html[data-d] .actions{padding-inline:0}
+}
 </style>
 </head>
 <body>
@@ -155,14 +206,14 @@ textarea{height:58px;resize:none}
   </div>
 </div>
 
-<script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);</script>
+<script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);var _d=new URLSearchParams(location.search).get('d');if(_d)document.documentElement.setAttribute('data-d',_d);</script>
 <script>(function(){function f(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--h',Math.round(h)+'px');}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,200)});if(window.visualViewport)visualViewport.addEventListener('resize',f);})();</script>
-<script src="data/scenes.js?v=pb971f58ab1"></script>
+<script src="data/scenes.js?v=pb688b98ca2e"></script>
 <script>
 // الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
 window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false};
 </script>
-<script src="engine.js?v=pb971f58ab1"></script>
+<script src="engine.js?v=pb688b98ca2e"></script>
 <script>
 var THEME_AR = {water:'مياه وأنهار', sea:'بحر', mountain:'جبال', desert:'برية', field:'حقول',
   forest:'غابات', space:'سماء وفضاء', architecture:'بيت الرب', pasture:'مراعٍ', garden:'جنات وأزهار', craft:'حكمة وكتاب', ornament:'بهاء وزخرفة'};
@@ -178,7 +229,7 @@ function loadScene(sc){
   return new Promise(function(res, rej){
     var done = function(){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); }; i.onerror = rej; i.src = window.SCENE_SRC[sc.id]; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pb971f58ab1'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pb688b98ca2e'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
   });
 }
 function scenesFor(theme){
@@ -262,7 +313,7 @@ function ensureFont(id){
   fontP[id] = new Promise(function(res){
     var fin = function(){ document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ if (window.AYAT_READY && id in window.AYAT_READY) window.AYAT_READY[id] = true; res(); }, res); };
     if (id === 'tajawal' || id === 'cairo') { fin(); return; }
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pb971f58ab1';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pb688b98ca2e';
     l.onload = fin; l.onerror = function(){ res(); }; document.head.appendChild(l);
   });
   return fontP[id];
