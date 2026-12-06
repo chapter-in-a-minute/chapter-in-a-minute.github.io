@@ -40,7 +40,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
   const head = (title, sub, back) => `<header class="top">${back ? `<a class="ib" href="${back}" aria-label="رجوع">›</a>` : `<a class="ib" href="${HOME}" aria-label="${HUB}">${HUB}</a>`}<h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></header>`;
 
   function home(q) {
-    let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، لكل عظة الآية وأقوال الآباء وسبع نقاط');
+    let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، لكل عظة خمسة عناصر');
     h += `<div class="sbox"><input class="search" type="search" placeholder="ابحث في العناوين والعظات" value="${esc(q || '')}" aria-label="بحث"><button class="qc" type="button" aria-label="مسح البحث">✕</button></div>`;
     if (q) {
       const r = [];
