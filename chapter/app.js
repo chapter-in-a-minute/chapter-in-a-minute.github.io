@@ -755,7 +755,6 @@ function viewIndex() {
       <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </div>
     <div class="cdxbody">
-      <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
       <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
       <div class="cdxorn">${CDX_ORN}</div>
     </div>
