@@ -5,214 +5,242 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آيات</title>
 <meta name="theme-color" content="#f6f1e7">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="data/fonts.css">
+<link rel="manifest" href="manifest.webmanifest?v=pb6a73a8049">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pb6a73a8049">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pb6a73a8049">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pb6a73a8049">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=pb6a73a8049">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=pb6a73a8049">
 <style>
-:root{
-  --ivory:#f7f2e8; --ivory2:#efe8da; --ink:#3c2a22; --ink2:#6b5647; --gold:#b99a63; --line:#ddd2bd;
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{
-  background:var(--ivory); color:var(--ink);
-  font-family:'Tajawal700','Cairo400',sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
-h1{font-family:'NotoNaskh700',serif;font-size:34px;margin:0;letter-spacing:.5px}
-h1 span{color:var(--gold)}
-.sub{font-size:13px;color:var(--ink2)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(60,42,34,.07)}
-canvas{width:100%;height:auto;display:block;border-radius:8px}
-.panel{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(60,42,34,.06)}
-label{display:block;font-size:13px;color:var(--ink2);margin:12px 0 5px}
-select,textarea,input[type=text]{
-  width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;
-  padding:10px 12px;font-family:'NotoNaskh700',serif;font-size:19px;color:var(--ink);line-height:1.7
-}
-textarea{min-height:86px;resize:vertical}
-input[type=text]{font-size:16px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-button{
-  font-family:'Tajawal700',sans-serif;font-size:15px;border-radius:10px;padding:10px 16px;cursor:pointer;
-  border:1px solid var(--line);background:#fff;color:var(--ink);transition:.15s
-}
-button:hover{border-color:var(--gold);color:#2f2018}
-button.primary{background:var(--ink);color:#fdf8ee;border-color:var(--ink)}
-button.primary:hover{background:#513a2e;color:#fff}
-.theme{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);
-  background:var(--ivory2);border-radius:999px;padding:5px 11px;margin-top:14px}
+:root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,var(--ivory) 60%,#efe7d6 100%);color:var(--ink);
+  font-family:'Tajawal700','Cairo400',sans-serif;-webkit-font-smoothing:antialiased}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:1200px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(6px + env(safe-area-inset-top)) 16px 2px;min-height:42px}
+.top h1{margin:0;font-size:24px;letter-spacing:.5px}.top h1 span{color:var(--gold)}
+.top .sub{font-size:12px;color:var(--ink2)}
+.main{flex:1;min-height:0;display:flex;flex-direction:column}
+.left{flex:1;min-height:0;display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;padding:4px 16px;position:relative}
+#cv{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 22px rgba(60,42,34,.22));transition:opacity .18s}
+#cv.busy{opacity:.55}
+.chip-theme{position:absolute;top:10px;inset-inline-start:22px;background:rgba(247,242,232,.9);border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--ink2);padding:3px 10px;display:flex;gap:5px;align-items:center}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.hint{font-size:12px;color:#8b7767;margin-top:10px;line-height:1.7}
+.actions{display:flex;gap:8px;padding:6px 16px 8px}
+button{white-space:nowrap;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:44px;cursor:pointer;transition:.15s;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button.primary{background:var(--wine);color:#fff8ec;border-color:var(--wine);flex:2;font-size:16px}
+.actions button{flex:1}.actions button.primary{flex:2}
+.sheet{background:#fffdf8;border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -8px 28px rgba(60,42,34,.08);padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+.tabs{display:flex;gap:4px;background:var(--ivory2);border-radius:12px;padding:3px;margin-bottom:8px}
+.tab{flex:1;height:34px;border:0;background:transparent;border-radius:9px;font-size:13.5px;color:var(--ink2);padding:0}
+.tab.on{background:#fff;color:var(--wine);box-shadow:0 1px 4px rgba(60,42,34,.15)}
+.pane{display:none;min-height:92px}.pane.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:38px;border-radius:999px;padding:0 10px;font-size:13px;background:#fff}
+.chip.on{background:var(--ink);color:#fdf8ee;border-color:var(--ink)}
+.chip.gold{border-color:var(--gold);color:var(--wine)}
+.lbl{font-size:11.5px;color:var(--ink2);margin:6px 2px 4px}.lbl:first-child{margin-top:0}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 11px;color:var(--ink);font-family:'Tajawal700','Cairo400',sans-serif;font-size:16px;line-height:1.6}
+textarea{height:58px;resize:none}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
 .hidden{display:none}
-.footer{font-size:12px;color:#8b7767;margin-top:22px;text-align:center}
+/* iPad عريض وسطح المكتب: المعاينة ثابتة على جنب والأوامر كلها ظاهرة */
+@media (min-width:900px){
+  .main{flex-direction:row-reverse;gap:22px;padding:6px 20px 16px}
+  .left{flex:1}
+  .sheet{width:380px;border:1px solid var(--line);border-radius:18px;box-shadow:none;overflow:auto;padding:14px;align-self:stretch}
+  .tabs{display:none}
+  .pane{display:block!important;min-height:0;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+  .pane:last-child{border-bottom:0}
+  .stage{padding:4px 0}
+}
+@media (max-height:640px){.top .sub{display:none}.pane{min-height:80px}textarea{height:46px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>آيــات <span>✦</span></h1>
-    <div class="sub">صمّم آية بكلماتها ومعناها</div>
-  </header>
-
-  <div class="grid">
-    <div>
-      <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas></div>
-      <div class="footer">يعمل بدون إنترنت · كل الصور والخطوط داخل التطبيق</div>
-    </div>
-
-    <div class="panel">
-      <label for="verse">نص الآية</label>
-      <textarea id="verse">اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ</textarea>
-
-      <label for="ref">المرجع</label>
-      <input id="ref" type="text" value="مزمور ٢٣: ١">
-
-      <label for="sig">التوقيع</label>
-      <input id="sig" type="text" value="Fr. Tawadrous">
-
-      <label for="size">المقاس</label>
-      <select id="size">
-        <option value="1080x1350">عمودي ٤:٥ (إنستجرام)</option>
-        <option value="1080x1080">مربع ١:١ (إنستجرام)</option>
-        <option value="1080x1920">قصة ٩:١٦ (ستوري)</option>
-        <option value="1600x900">أفقي ١٦:٩ (واتساب)</option>
-      </select>
-      <label for="comp">توزيع النص</label>
-      <select id="comp">
-        <option value="">تلقائي (متنوع)</option>
-        <option value="center">وسط بإطار نور</option>
-        <option value="split">نص مقسوم</option>
-        <option value="vertical">نص جانبي رأسي</option>
-      </select>
-      <label for="frame">الإطار</label>
-      <select id="frame">
-        <option value="">تلقائي (متنوع)</option>
-        <option value="none">بدون إطار</option>
-        <option value="coptic">زخرفة قبطية</option>
-        <option value="corners">زوايا ذهبية بصلبان</option>
-        <option value="paper">ورق قديم</option>
-        <option value="thin">خط رفيع</option>
-      </select>
-      <div class="row">
-        <button class="primary" id="go">صمّم</button>
-        <button id="again">صمّم تاني</button>
-        <button id="save">حمّل الصورة</button>
+<div class="app">
+  <div class="top"><h1>آيــات <span>✦</span></h1><div class="sub">صمّم آية بكلماتها ومعناها</div></div>
+  <div class="main">
+    <div class="left">
+      <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas>
+        <div class="chip-theme"><span class="dot"></span><span id="themeLabel">المرعى</span></div></div>
+      <div class="actions">
+        <button class="primary" id="go">✦ صمّم</button>
+        <button id="again">↻ تاني</button>
+        <button id="save">⬇ حمّل</button>
       </div>
-      <div class="row">
-        <button id="pick">صورة من عندك</button>
-        <button id="plain">بدون صورة</button>
+    </div>
+    <div class="sheet">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-p="p-img">الصورة</button>
+        <button class="tab" data-p="p-txt">النص</button>
+        <button class="tab" data-p="p-size">المقاس</button>
+        <button class="tab" data-p="p-style">الشكل</button>
+      </div>
+      <div class="pane on" id="p-img">
+        <div class="lbl">بدّل الصورة وشوف النتيجة فورًا (٥٣ منظرًا)</div>
+        <div class="chips">
+          <button class="chip gold" id="prevSc">‹ سابقة</button>
+          <button class="chip gold" id="nextSc">تالية ›</button>
+          <button class="chip" id="pick">📷 صورتك</button>
+          <button class="chip" id="plain">بدون صورة</button>
+        </div>
         <input type="file" id="file" accept="image/*" class="hidden">
       </div>
-
-      <div class="theme"><span class="dot"></span><span id="themeLabel">المرعى</span></div>
-      <div class="hint">كل ضغطة «صمّم» تعطي تكوينًا جديدًا: منظرًا آخر من نفس المعنى، وخطًا وتوزيعًا ولونًا مختلفًا.</div>
+      <div class="pane" id="p-txt">
+        <textarea id="verse">اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ</textarea>
+        <div class="row2" style="margin-top:7px">
+          <input id="ref" type="text" value="مزمور ٢٣: ١" aria-label="المرجع" placeholder="المرجع">
+          <input id="sig" type="text" value="Fr. Tawadrous" aria-label="التوقيع" placeholder="التوقيع" dir="ltr">
+        </div>
+      </div>
+      <div class="pane" id="p-size">
+        <div class="lbl">المقاس</div>
+        <div class="chips" data-group="size">
+          <button class="chip on" data-v="1080x1350">٤:٥ إنستجرام</button>
+          <button class="chip" data-v="1080x1080">١:١ مربع</button>
+          <button class="chip" data-v="1080x1920">٩:١٦ ستوري</button>
+          <button class="chip" data-v="1600x900">١٦:٩ واتساب</button>
+        </div>
+      </div>
+      <div class="pane" id="p-style">
+        <div class="lbl">توزيع النص</div>
+        <div class="chips" data-group="comp">
+          <button class="chip on" data-v="">تلقائي</button>
+          <button class="chip" data-v="center">وسط بنور</button>
+          <button class="chip" data-v="split">مقسوم</button>
+          <button class="chip" data-v="vertical">رأسي</button>
+        </div>
+        <div class="lbl">الإطار</div>
+        <div class="chips" data-group="frame">
+          <button class="chip on" data-v="">تلقائي</button>
+          <button class="chip" data-v="none">بدون</button>
+          <button class="chip" data-v="coptic">قبطي</button>
+          <button class="chip" data-v="corners">زوايا ذهبية</button>
+          <button class="chip" data-v="paper">ورق قديم</button>
+          <button class="chip" data-v="thin">خط رفيع</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<script src="data/scenes.js"></script>
-<script src="engine.js"></script>
+<script src="data/scenes.js?v=pb6a73a8049"></script>
+<script>
+// الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
+window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false};
+</script>
+<script src="engine.js?v=pb6a73a8049"></script>
 <script>
 var THEME_AR = {water:'مياه وأنهار', sea:'بحر', mountain:'جبال', desert:'برية', field:'حقول',
   forest:'غابات', space:'سماء وفضاء', architecture:'بيت الرب', pasture:'مراعٍ', garden:'جنات وأزهار', craft:'حكمة وكتاب', ornament:'بهاء وزخرفة'};
 var FALLBACK = {field:'pasture'};
-var state = { seed: (Date.now() % 90000) + 17, scene: null, img: null, userImg: null, plain: false, last: {} };
-var cv = document.getElementById('cv');
-function SZ(){ return document.getElementById('size').value.split('x').map(Number); }
-var imgCache = {};
+var state = {seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:''};
+var cv = document.getElementById('cv'), imgCache = {}, $ = function(i){ return document.getElementById(i); };
+function SZ(){ return state.size.split('x').map(Number); }
 
 function loadScene(sc){
   if (imgCache[sc.id]) return Promise.resolve(imgCache[sc.id]);
   return new Promise(function(res, rej){
     var done = function(){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); }; i.onerror = rej; i.src = window.SCENE_SRC[sc.id]; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pb6a73a8049'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
   });
 }
 function scenesFor(theme){
   var t = FALLBACK[theme] || theme;
   var list = SCENES.filter(function(s){ return s.theme === t; });
   if (!list.length) list = SCENES.filter(function(s){ return s.theme === 'pasture' || s.theme === 'water'; });
-  if (!list.length) list = SCENES;
-  return list;
+  return list.length ? list : SCENES;
 }
-function rndPick(arr, r){ return arr[Math.floor(r * arr.length) % arr.length]; }
 
+var busyTimer = 0, running = false, again = false;
 function draw(){
-  var verse = document.getElementById('verse').value.trim() || ' ';
-  var ref = document.getElementById('ref').value.trim();
-  var sig = document.getElementById('sig').value.trim();
+  if (running) { again = true; return; }
+  running = true; again = false;
+  var verse = $('verse').value.trim() || ' ', ref = $('ref').value.trim(), sig = $('sig').value.trim();
   var theme = AYAT.pickTheme(verse, AYAT.mulberry32(state.seed));
-  document.getElementById('themeLabel').textContent = THEME_AR[theme] || 'منظر';
-
-  var attempt = 0;
-  function go(){
-    attempt++;
-    var r = AYAT.mulberry32(state.seed + attempt * 7919);
-    var list = scenesFor(theme);
-    var sc = state.userImg ? null : (state.plain ? null : rndPick(list, r()));
-    var info = AYAT.compose(cv, {
-      W: SZ()[0], H: SZ()[1],
-      comp: document.getElementById('comp').value || undefined,
-      frame: document.getElementById('frame').value || undefined,
-      bg: state.userImg || (sc ? imgCache[sc.id] : null),
-      meta: sc || {},
-      seed: state.seed + attempt * 131,
-      verse: verse, ref: ref, sig: sig
-    });
-    var key = (sc ? sc.id : (state.userImg ? 'user' : 'plain')) + '|' + info.type + '|' + info.ornament + '|' + info.align;
-    if (attempt < 24 && state.last.key === key) { setTimeout(go, 0); return; }
-    state.last = { key: key, scene: sc ? sc.id : null };
-    state.scene = sc;
-  }
-  if (state.userImg || state.plain) { go(); return; }
+  $('themeLabel').textContent = THEME_AR[theme] || 'منظر';
   var list = scenesFor(theme);
-  var pickIdx = Math.floor(AYAT.mulberry32(state.seed)() * list.length) % list.length;
-  loadScene(list[pickIdx]).then(function(img){ go(); }).catch(function(){ state.plain = true; go(); });
+  var idx = (Math.floor(AYAT.mulberry32(state.seed)() * list.length) + state.off) % list.length;
+  idx = (idx + list.length) % list.length;
+  var sc = (state.userImg || state.plain) ? null : (state.manual != null ? SCENES[state.manual] : list[idx]);
+  state.cur = sc ? SCENES.indexOf(sc) : state.cur;
+  cv.classList.add('busy');
+  var p = sc ? loadScene(sc).catch(function(){ sc = null; return null; }) : Promise.resolve(null);
+  p.then(function(){
+    requestAnimationFrame(function(){
+      AYAT.compose(cv, {W:SZ()[0], H:SZ()[1], comp:state.comp || undefined, frame:state.frame || undefined,
+        bg: state.userImg || (sc ? imgCache[sc.id] : null), meta: sc || {}, seed: state.seed + 131, verse: verse, ref: ref, sig: sig});
+      cv.classList.remove('busy'); running = false; window.__d = (window.__d||0) + 1;
+      if (again) draw();
+    });
+  });
 }
+function composeNow(newSeed){ if (newSeed) { state.seed = (state.seed * 1103515245 + 12345) % 90000; state.off = 0; state.manual = null; } draw(); }
+function stepScene(d){ state.plain = false; state.userImg = null; var n = SCENES.length; state.manual = (((state.cur || 0) + d) % n + n) % n; draw(); }
 
-function composeNow(newSeed){
-  if (newSeed) state.seed = (state.seed * 1103515245 + 12345) % 90000;
-  draw();
-}
-
-document.getElementById('go').addEventListener('click', function(){ state.last = {}; composeNow(true); });
-document.getElementById('again').addEventListener('click', function(){ composeNow(true); });
-document.getElementById('plain').addEventListener('click', function(){ state.plain = true; state.userImg = null; composeNow(true); });
-document.getElementById('pick').addEventListener('click', function(){ document.getElementById('file').click(); });
-document.getElementById('file').addEventListener('change', function(e){
+$('go').onclick = function(){ composeNow(true); };
+$('again').onclick = function(){ composeNow(true); };
+$('nextSc').onclick = function(){ stepScene(1); };
+$('prevSc').onclick = function(){ stepScene(-1); };
+$('plain').onclick = function(){ state.plain = true; state.userImg = null; draw(); };
+$('pick').onclick = function(){ $('file').click(); };
+$('file').onchange = function(e){
   var f = e.target.files && e.target.files[0]; if (!f) return;
   var fr = new FileReader();
-  fr.onload = function(){ var i = new Image(); i.onload = function(){ state.userImg = i; state.plain = false; composeNow(true); }; i.src = fr.result; };
+  fr.onload = function(){ var i = new Image(); i.onload = function(){ state.userImg = i; state.plain = false; draw(); }; i.src = fr.result; };
   fr.readAsDataURL(f);
-});
-document.getElementById('save').addEventListener('click', function(){
+};
+$('save').onclick = function(){
   cv.toBlob(function(b){
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(b);
-    a.download = 'آيات-' + (document.getElementById('ref').value.trim() || 'تصميم') + '-' + SZ().join('x') + '.png';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b);
+    a.download = 'آيات-' + ($('ref').value.trim() || 'تصميم') + '-' + state.size + '.png';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
   }, 'image/png');
+};
+// خيارات: المعاينة تتحدّث لحظيًا
+Array.prototype.forEach.call(document.querySelectorAll('.chips[data-group]'), function(g){
+  g.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    Array.prototype.forEach.call(g.children, function(c){ c.classList.toggle('on', c === b); });
+    state[g.dataset.group] = b.dataset.v; draw();
+  });
 });
-['size','comp','frame'].forEach(function(id){ document.getElementById(id).addEventListener('change', function(){ composeNow(false); }); });
-['verse','ref','sig'].forEach(function(id){
-  document.getElementById(id).addEventListener('change', function(){ composeNow(false); });
+// نص: تحديث لحظي مع تأخير بسيط
+var tt = 0;
+['verse','ref','sig'].forEach(function(id){ $(id).addEventListener('input', function(){ clearTimeout(tt); tt = setTimeout(draw, 350); }); });
+// تبويبات (الموبايل)
+Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+  t.onclick = function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(x){ x.classList.toggle('on', x === t); });
+    Array.prototype.forEach.call(document.querySelectorAll('.pane'), function(p){ p.classList.toggle('on', p.id === t.dataset.p); });
+  };
 });
 
-// تحميل مسبق للخطوط ثم أول تصميم
-var FAMS = ['Cairo400','ArefRuqaa','Tajawal700','Almarai700','Plex600','NotoNaskh700','Katibeh'];
-var ready = (document.fonts && document.fonts.load)
-  ? Promise.all(FAMS.map(function(f){ return document.fonts.load("40px '"+f+"'", 'اَلرَّبُّ Fr'); }))
-  : Promise.resolve();
-ready.then(function(){ composeNow(false); });
+// أول تصميم بالخط الأساسي، وبعده تحميل بقية الخطوط في الخلفية
+var LAZY = [['almarai','Almarai700'],['katibeh','Katibeh'],['naskh','NotoNaskh700'],['plex','Plex600'],['ruqaa','ArefRuqaa']];
+function loadFonts(){
+  var i = 0;
+  (function next(){
+    if (i >= LAZY.length) return;
+    var id = LAZY[i][0], fam = LAZY[i][1]; i++;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pb6a73a8049';
+    l.onload = function(){
+      document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ window.AYAT_READY[id] = true; setTimeout(next, 250); });
+    };
+    l.onerror = function(){ setTimeout(next, 250); };
+    document.head.appendChild(l);
+  })();
+}
+Promise.all(['Cairo400','Tajawal700'].map(function(f){ return document.fonts.load("40px '" + f + "'", 'اَلرَّبُّ Fr'); })).then(function(){
+  draw();
+  var idle = window.requestIdleCallback || function(f){ setTimeout(f, 800); };
+  idle(loadFonts);
+});
 </script>
 </body>
 </html>

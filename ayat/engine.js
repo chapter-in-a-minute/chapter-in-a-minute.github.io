@@ -401,7 +401,7 @@
     scrim(ctx, zone, W, H, pal, strength);
     if (opt.preText) opt.preText(ctx, W, H, pal, zone);
 
-    var ts = pick(rnd, TYPE);
+    var ts = pick(rnd, TYPE.filter(function(t){ return !window.AYAT_READY || window.AYAT_READY[t.id] !== false; }));
     var zx0 = zone[0] * W, zy0 = zone[1] * H, zx1 = zone[2] * W, zy1 = zone[3] * H;
     var zw = zx1 - zx0, zh = zy1 - zy0;
     var marginX = W * 0.055;
