@@ -5,12 +5,14 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
 (async () => {
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ORN = '<svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>';
+  const head = (title, sub, back) => `<header class="top"><div class="bar">${back ? `<a class="ib" href="${back}" aria-label="رجوع"><span class="ar" aria-hidden="true">›</span>رجوع</a>` : `<a class="ib" href="${HOME}" aria-label="${HUB}">${HUB}</a>`}</div><div class="hd"><h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1>${ORN}</div></header>`;
   const ar = n => String(n); /* أرقام إنجليزية */
   const tcnt = n => n === 1 ? 'عنوان واحد' : ar(n) + ' عناوين';
   const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="${HOME}" aria-label="${HUB}">${HUB}</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;
+  $app.innerHTML = `<div class="wrap">${head('عظات مناسبات', 'الأعياد والمناسبات')}<div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(6)}</div></div>`;
   /* مفتاح التبسيط: لو مش موجود، التطبيق يشتغل زي ما هو بالحرف */
   const LITE = (typeof window !== 'undefined' && window.LITE) || null;
   const DB = (LITE && LITE.base) || '';
@@ -37,17 +39,9 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
   const secRead = s => s.titles.reduce((n, t, ti) => n + t.s.filter((x, i) => read.includes(key(s.id, ti, i))).length, 0);
   const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
-  const head = (title, sub, back) => `<header class="top">${back ? `<a class="ib" href="${back}" aria-label="رجوع">›</a>` : `<a class="ib" href="${HOME}" aria-label="${HUB}">${HUB}</a>`}<h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></header>`;
 
-  function home(q) {
+  function home() {
     let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، لكل عظة خمسة عناصر');
-    h += `<div class="sbox"><input class="search" type="search" placeholder="ابحث في العناوين والعظات" value="${esc(q || '')}" aria-label="بحث"><button class="qc" type="button" aria-label="مسح البحث">✕</button></div>`;
-    if (q) {
-      const r = [];
-      secs.forEach(s => s.titles.forEach((t, ti) => t.s.forEach((x, i) => { if ((t.n + ' ' + x.t + ' ' + x.ref).includes(q)) r.push({ s, t, ti, x, i }); })));
-      h += r.length ? `<div class="grid">${r.slice(0, 60).map(o => row(o.s, o.ti, o.i, o.x, o.s.name + ' · ' + o.t.n)).join('')}</div>` : '<p class="empty">لا نتائج.</p>';
-      return h;
-    }
     const lk = ls('occ-last.v1', null);
     if (lk) {
       const [lsid, lti, li] = String(lk).split('.');
@@ -55,9 +49,9 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
       if (lsm) h += `<a class="cont" href="#/d/${lsid}/${lti}/${li}"><span class="ck">تابع من حيث توقفت</span><span class="ct">${esc(lsm.t)}</span><span class="cs">${esc(lsec.name)} · ${esc(ltt.n)}</span></a>`;
     }
     const f = fav.length;
-    h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); const sub = c ? (s.titles.length ? tcnt(s.titles.length) + ' · ' : '') + scnt(c) : 'قيد الإعداد'; return `<a class="card${c ? '' : ' soon'}" href="#/s/${s.id}"><span class="nm">${esc(s.name)}</span><span class="ct">${sub}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
+    h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card${c ? '' : ' soon'}" href="#/s/${s.id}"><img class="ph" src="${DB}img/${s.id}.jpg" alt="" width="640" height="480"><span class="nm">${esc(s.name)}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
     if (f) h += `<p class="sec-h">المفضلة ★</p><div class="grid">${fav.map(k => { const [sid, ti, i] = k.split('.'); const s = secs.find(x => x.id === sid); if (!s) return ''; const t = s.titles[+ti]; const x = t && t.s[+i]; return x ? row(s, +ti, +i, x, s.name + ' · ' + t.n) : ''; }).join('')}</div>`;
-    h += `<p class="note">${esc(D.note)}</p>`;
+    h += `<p class="note">${esc(D.note)}</p><p class="credit">صور الأقسام من مصادر حرة الاستخدام (CC0).</p>`;
     return h;
   }
   function row(s, ti, i, x, sub) {
@@ -113,10 +107,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
     else if (p[0] === 'd') h = sermon(p[1], +p[2], +p[3]);
     else h = home();
     $app.innerHTML = `<div class="wrap">${h}</div>`;
-    document.querySelectorAll('.qc').forEach(b => b.onclick = () => { location.hash = '#/'; });
     window.scrollTo(0, 0);
-    const sb = document.querySelector('.search');
-    if (sb) sb.oninput = () => { const q = sb.value.trim(); const w = document.querySelector('.wrap'); const keep = sb.selectionStart; w.innerHTML = home(q); const nb = w.querySelector('.search'); nb.focus(); nb.setSelectionRange(keep, keep); nb.oninput = sb.oninput; };
     document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       const a = b.dataset.a, k = key(p[1], p[2], p[3]);
       if (a === 'pt') {
