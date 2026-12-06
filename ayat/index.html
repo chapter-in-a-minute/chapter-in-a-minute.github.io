@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آيات</title>
 <meta name="theme-color" content="#f6f1e7">
-<link rel="manifest" href="manifest.webmanifest?v=pff551021fb">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pff551021fb">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pff551021fb">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pff551021fb">
-<link rel="stylesheet" href="data/f/Tajawal700.css?v=pff551021fb">
-<link rel="stylesheet" href="data/f/Cairo400.css?v=pff551021fb">
+<link rel="manifest" href="manifest.webmanifest?v=p941208ad59">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=p941208ad59">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=p941208ad59">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=p941208ad59">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=p941208ad59">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=p941208ad59">
 <style>
 :root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b;
  --bg:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,#f7f2e8 60%,#efe7d6 100%);--btn:var(--wine);--btn2:var(--wine);--on:var(--ink);--tabtxt:var(--wine);--sheet:#fffdf8;--star:var(--gold);--chipb:var(--gold);--chipt:var(--wine);--glow:rgba(60,42,34,.22)}
@@ -42,7 +42,7 @@ button.primary{background:var(--btn);color:#fff8ec;border-color:#d9b15a;flex:2;f
 .actions button{flex:1}.actions button.primary{flex:2}
 .sheet{background:var(--sheet);border-top:1.5px solid #d9b15a;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(110,20,45,.16);padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
 .tabs{display:flex;gap:4px;background:var(--ivory2);box-shadow:inset 0 0 0 1px #ead7b6;border-radius:12px;padding:3px;margin-bottom:8px}
-.tab{flex:1;height:34px;border:0;background:transparent;border-radius:9px;font-size:13.5px;color:var(--ink2);padding:0}
+.tab{flex:1;height:34px;border:0;background:transparent;border-radius:9px;font-size:12.5px;color:var(--ink2);padding:0}
 .tab.on{background:#fff;color:var(--tabtxt);box-shadow:0 2px 8px var(--glow);font-weight:700}
 .pane{display:none;min-height:92px}.pane.on{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -54,6 +54,16 @@ textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:
 textarea{height:58px;resize:none}
 .row2{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
 .hidden{display:none}
+.sw{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:5px}
+.sw .c{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cdb88f,0 2px 6px rgba(60,30,20,.22);padding:0;flex:none;position:relative}
+.sw .c.on{box-shadow:0 0 0 2.5px #c8962e,0 3px 8px rgba(60,30,20,.3);transform:scale(1.1)}
+.sw .c.auto{background:conic-gradient(#e6bf5e,#c2284d,#2f4e86,#7c8b3a,#e6bf5e);font-size:0}
+.shades{justify-content:center;gap:14px;background:var(--ivory2);border-radius:999px;padding:5px 10px;margin-top:3px}
+.shades .c{width:28px;height:28px}
+.fonts{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none}
+.fonts::-webkit-scrollbar{display:none}
+.fbtn{flex:none;height:40px;font-size:18px;padding:0 14px;border-radius:12px;background:#fff;line-height:1}
+.fbtn.on{background:var(--on);color:#fff;border-color:#a87618}
 /* iPad عريض وسطح المكتب: المعاينة ثابتة على جنب والأوامر كلها ظاهرة */
 @media (min-width:900px){
   .main{flex-direction:row-reverse;gap:22px;padding:6px 20px 16px}
@@ -84,6 +94,7 @@ textarea{height:58px;resize:none}
       <div class="tabs" id="tabs">
         <button class="tab on" data-p="p-img">الصورة</button>
         <button class="tab" data-p="p-txt">النص</button>
+        <button class="tab" data-p="p-look">الخط واللون</button>
         <button class="tab" data-p="p-size">المقاس</button>
         <button class="tab" data-p="p-style">الشكل</button>
       </div>
@@ -103,6 +114,13 @@ textarea{height:58px;resize:none}
           <input id="ref" type="text" value="مزمور ٢٣: ١" aria-label="المرجع" placeholder="المرجع">
           <input id="sig" type="text" value="Fr. Tawadrous" aria-label="التوقيع" placeholder="التوقيع" dir="ltr">
         </div>
+      </div>
+      <div class="pane" id="p-look">
+        <div class="lbl">لون الكتابة</div>
+        <div class="sw" id="colors"></div>
+        <div class="sw shades" id="shades"></div>
+        <div class="lbl">شكل الخط</div>
+        <div class="fonts" id="fonts"></div>
       </div>
       <div class="pane" id="p-size">
         <div class="lbl">المقاس</div>
@@ -136,17 +154,19 @@ textarea{height:58px;resize:none}
 </div>
 
 <script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);</script>
-<script src="data/scenes.js?v=pff551021fb"></script>
+<script src="data/scenes.js?v=p941208ad59"></script>
 <script>
 // الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
 window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false};
 </script>
-<script src="engine.js?v=pff551021fb"></script>
+<script src="engine.js?v=p941208ad59"></script>
 <script>
 var THEME_AR = {water:'مياه وأنهار', sea:'بحر', mountain:'جبال', desert:'برية', field:'حقول',
   forest:'غابات', space:'سماء وفضاء', architecture:'بيت الرب', pasture:'مراعٍ', garden:'جنات وأزهار', craft:'حكمة وكتاب', ornament:'بهاء وزخرفة'};
 var FALLBACK = {field:'pasture'};
-var state = {seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:''};
+var COLORS = [['white','أبيض',['#FFFFFF','#F4F1EA','#D9D6CF','#B5B2AB']],['ivory','عاجي',['#FFF8E7','#F3E6C8','#E4D2A8','#CDB682']],['gold','ذهبي',['#F2D27A','#D9AC3E','#B8860B','#8A6508']],['wine','عنابي',['#C2415C','#9B1B3A','#7B0F2B','#4F0A1C']],['navy','كحلي',['#6D8FC4','#2F4E86','#1B2F5E','#0E1B3D']],['black','أسود',['#5A5A5A','#333333','#1A1A1A','#000000']],['olive','زيتوني',['#A3B35E','#7C8B3A','#5B6A24','#3B4617']]];
+var FONTS = [['tajawal','Tajawal700','تجوال'],['cairo','Cairo400','كايرو'],['almarai','Almarai700','المراعي'],['ruqaa','ArefRuqaa','عارف رقعة'],['katibeh','Katibeh','كتبه'],['naskh','NotoNaskh700','نوتو نسخ']];
+var state = {color:null, shade:1, ci:-1, font:null, seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:''};
 var cv = document.getElementById('cv'), imgCache = {}, $ = function(i){ return document.getElementById(i); };
 function SZ(){ return state.size.split('x').map(Number); }
 
@@ -155,7 +175,7 @@ function loadScene(sc){
   return new Promise(function(res, rej){
     var done = function(){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); }; i.onerror = rej; i.src = window.SCENE_SRC[sc.id]; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pff551021fb'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p941208ad59'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
   });
 }
 function scenesFor(theme){
@@ -179,9 +199,10 @@ function draw(){
   state.cur = sc ? SCENES.indexOf(sc) : state.cur;
   cv.classList.add('busy');
   var p = sc ? loadScene(sc).catch(function(){ sc = null; return null; }) : Promise.resolve(null);
+  if (state.font) p = p.then(function(){ return ensureFont(state.font); });
   p.then(function(){
     requestAnimationFrame(function(){
-      AYAT.compose(cv, {W:SZ()[0], H:SZ()[1], comp:state.comp || undefined, frame:state.frame || undefined,
+      AYAT.compose(cv, {W:SZ()[0], H:SZ()[1], comp:state.comp || undefined, frame:state.frame || undefined, textColor:state.color || undefined, fontId:state.font || undefined,
         bg: state.userImg || (sc ? imgCache[sc.id] : null), meta: sc || {}, seed: state.seed + 131, verse: verse, ref: ref, sig: sig});
       cv.classList.remove('busy'); running = false; window.__d = (window.__d||0) + 1;
       if (again) draw();
@@ -230,20 +251,45 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
 });
 
 // أول تصميم بالخط الأساسي، وبعده تحميل بقية الخطوط في الخلفية
-var LAZY = [['almarai','Almarai700'],['katibeh','Katibeh'],['naskh','NotoNaskh700'],['plex','Plex600'],['ruqaa','ArefRuqaa']];
-function loadFonts(){
-  var i = 0;
-  (function next(){
-    if (i >= LAZY.length) return;
-    var id = LAZY[i][0], fam = LAZY[i][1]; i++;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pff551021fb';
-    l.onload = function(){
-      document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ window.AYAT_READY[id] = true; setTimeout(next, 250); });
-    };
-    l.onerror = function(){ setTimeout(next, 250); };
-    document.head.appendChild(l);
-  })();
+var FAMOF = {almarai:'Almarai700', katibeh:'Katibeh', naskh:'NotoNaskh700', plex:'Plex600', ruqaa:'ArefRuqaa', tajawal:'Tajawal700', cairo:'Cairo400'};
+var fontP = {};
+function ensureFont(id){
+  var fam = FAMOF[id]; if (!fam) return Promise.resolve();
+  if (fontP[id]) return fontP[id];
+  fontP[id] = new Promise(function(res){
+    var fin = function(){ document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ if (window.AYAT_READY && id in window.AYAT_READY) window.AYAT_READY[id] = true; res(); }, res); };
+    if (id === 'tajawal' || id === 'cairo') { fin(); return; }
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=p941208ad59';
+    l.onload = fin; l.onerror = function(){ res(); }; document.head.appendChild(l);
+  });
+  return fontP[id];
 }
+function loadFonts(){ var ids = ['almarai','katibeh','naskh','plex','ruqaa'], i = 0; (function next(){ if (i >= ids.length) return; ensureFont(ids[i++]).then(function(){ setTimeout(next, 250); }); })(); }
+// ألوان الكتابة ودرجاتها وشكل الخط
+function buildLook(){
+  var cb = $('colors'), sb = $('shades');
+  function mk(par, bg, title, on, fn, cls){ var b = document.createElement('button'); b.className = 'c' + (cls ? ' ' + cls : '') + (on ? ' on' : ''); if (bg) b.style.background = bg; b.title = title; b.setAttribute('aria-label', title); b.onclick = fn; par.appendChild(b); return b; }
+  function render(){
+    cb.innerHTML = ''; sb.innerHTML = '';
+    mk(cb, null, 'تلقائي', state.ci < 0, function(){ state.ci = -1; state.color = null; render(); draw(); }, 'auto');
+    COLORS.forEach(function(c, k){ mk(cb, c[2][state.shade], c[1], state.ci === k, function(){ state.ci = k; state.color = c[2][state.shade]; render(); draw(); }); });
+    if (state.ci >= 0) COLORS[state.ci][2].forEach(function(h, k){ mk(sb, h, 'درجة ' + (k + 1), state.shade === k, function(){ state.shade = k; state.color = h; render(); draw(); }); });
+    else sb.style.display = 'none';
+    if (state.ci >= 0) sb.style.display = 'flex';
+  }
+  render();
+  var fb = $('fonts');
+  var auto = document.createElement('button'); auto.className = 'fbtn on'; auto.textContent = 'تلقائي'; fb.appendChild(auto);
+  var btns = [auto];
+  function sel(b, id){ btns.forEach(function(x){ x.classList.toggle('on', x === b); }); state.font = id; draw(); }
+  auto.onclick = function(){ sel(auto, null); };
+  FONTS.forEach(function(f){
+    var b = document.createElement('button'); b.className = 'fbtn'; b.textContent = f[2]; b.style.fontFamily = "'" + f[1] + "','Tajawal700',sans-serif";
+    b.onclick = function(){ sel(b, f[0]); }; fb.appendChild(b); btns.push(b);
+  });
+}
+buildLook();
+Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ if (t.dataset.p === 'p-look') t.addEventListener('click', function(){ FONTS.forEach(function(f){ ensureFont(f[0]); }); }); });
 Promise.all(['Cairo400','Tajawal700'].map(function(f){ return document.fonts.load("40px '" + f + "'", 'اَلرَّبُّ Fr'); })).then(function(){
   draw();
   var idle = window.requestIdleCallback || function(f){ setTimeout(f, 800); };

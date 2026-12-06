@@ -394,14 +394,32 @@
     if (opt.zoneOverride) zone = opt.zoneOverride;
     var hz = horizonY(ctx, W, H);
     var pal = derivePalette(ctx, zone, W, H);
+    pal.bgDark = pal.dark;
+    var mismatch = false, customCol = null;
+    if (opt.textColor && /^#[0-9a-fA-F]{6}$/.test(opt.textColor)) {
+      customCol = [parseInt(opt.textColor.substr(1, 2), 16), parseInt(opt.textColor.substr(3, 2), 16), parseInt(opt.textColor.substr(5, 2), 16)];
+      var cl = (0.2126 * customCol[0] + 0.7152 * customCol[1] + 0.0722 * customCol[2]) / 255;
+      var tl = cl > 0.5;
+      mismatch = (tl !== pal.dark);
+      pal.dark = tl;
+      pal.scrim = tl ? [10, 7, 5] : [255, 249, 238];
+      pal.text = opt.textColor;
+      pal.sub = 'rgba(' + customCol.join(',') + ',.96)';
+      var gm = tl ? 0.18 : 0.30;
+      pal.accent = 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(customCol[k] * (1 - gm) + [214, 160, 60][k] * gm); }).join(',') + ')';
+    }
     var midTone = pal.L > 0.38 && pal.L < 0.56;
     var strength = pal.dark ? between(rnd, 0.16, 0.26) : between(rnd, 0.14, 0.24);
     if (midTone) strength = Math.min(0.46, strength + 0.10);
     if (!pal.dark && pal.L > 0.58) strength = Math.min(0.46, strength + 0.07);
+    if (mismatch) strength = Math.max(strength, 0.46);
     scrim(ctx, zone, W, H, pal, strength);
     if (opt.preText) opt.preText(ctx, W, H, pal, zone);
 
     var ts = pick(rnd, TYPE.filter(function(t){ return !window.AYAT_READY || window.AYAT_READY[t.id] !== false; }));
+    if (opt.fontId) { var fo = TYPE.concat([{ id: 'cairo', title: FF.cairo400, body: FF.cairo400, lh: 1.55, track: 0, refScale: 0.36 }]).filter(function (t) { return t.id === opt.fontId; })[0]; if (fo) ts = fo; }
+    var latinOk = !opt.fontId || ['tajawal', 'almarai', 'plex', 'cairo'].indexOf(opt.fontId) >= 0;
+    var bodyFam = opt.fontId ? ts.title : ts.body;
     var zx0 = zone[0] * W, zy0 = zone[1] * H, zx1 = zone[2] * W, zy1 = zone[3] * H;
     var zw = zx1 - zx0, zh = zy1 - zy0;
     var marginX = W * 0.055;
@@ -474,15 +492,13 @@
     top = clamp(top, H * 0.062, H - blockH - H * 0.062);
 
     // غسلة الفرشاة خلف العنوان
-    var useBrush = rnd() < 0.55 && lines.length === 1 && !pal.dark;
+    var useBrush = rnd() < 0.55 && lines.length === 1 && !pal.dark && !mismatch;
     if (useBrush) {
       var firstW = lineWidth(ctx, lines[0], ts.title, titleSize, ts.track,
         (useAccent && accentLine === 0) ? accentIdx : -1, accentScale);
       var bx = alignRight ? blockRight - firstW / 2 : geom.center;
       brushWash(ctx, bx, top + lineH * 0.58, firstW * 1.08, titleSize * 1.06, rnd);
-      pal.text = '#3C2A22';
-      pal.sub = 'rgba(59,16,14,.92)';
-      pal.accent = '#8A6A48';
+      if (!customCol) { pal.text = '#3C2A22'; pal.sub = 'rgba(59,16,14,.92)'; pal.accent = '#8A6A48'; }
     }
 
     // العنوان
@@ -551,7 +567,7 @@
     var refY = afterVerse + refSize * (orn === 'none' ? 1.55 : 2.3);
     ctx.save();
     ctx.direction = 'rtl'; ctx.textAlign = 'center';
-    ctx.font = px(ts.body, refSize);
+    ctx.font = px(bodyFam, refSize);
     ctx.shadowColor = pal.dark ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.65)';
     ctx.shadowBlur = W * 0.014;
     ctx.fillStyle = pal.sub; ctx.globalAlpha = 0.96;
@@ -561,7 +577,7 @@
     if (hasSig) {
       ctx.save();
       ctx.direction = 'ltr'; ctx.textAlign = 'center';
-      ctx.font = px(ts.body, sigSize);
+      ctx.font = px(latinOk ? bodyFam : FF.cairo400, sigSize);
       try { ctx.letterSpacing = (sigSize * 0.1).toFixed(2) + 'px'; } catch (e) {}
       ctx.shadowColor = pal.dark ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.7)';
       ctx.shadowBlur = W * 0.014;
@@ -585,7 +601,7 @@
 
     return {
       type: ts.id, zone: zone, dark: pal.dark, align: alignRight ? 'right' : 'center',
-      brush: useBrush, ornament: orn, dark2: pal.dark, size: Math.round(titleSize), lines: lines.length, maxW: Math.round(maxW), blockW: Math.round(blockW), zw: Math.round(zw), mh: Math.round(maxTitleByHeight)
+      brush: useBrush, ornament: orn, dark2: pal.bgDark, size: Math.round(titleSize), lines: lines.length, maxW: Math.round(maxW), blockW: Math.round(blockW), zw: Math.round(zw), mh: Math.round(maxTitleByHeight)
     };
   }
 
@@ -701,8 +717,9 @@
     var fr = mulberry32(seed + 99);
     function pre(ctx, w, h, pal, zone) {
       if (comp === 'center') layerGlow(ctx, w, h, zone);
-      if (useMist) layerMist(ctx, w, h, fr, pal.dark);
-      if (useRays) layerRays(ctx, w, h, fr, pal.dark);
+      var bd = pal.bgDark !== undefined ? pal.bgDark : pal.dark;
+      if (useMist) layerMist(ctx, w, h, fr, bd);
+      if (useRays) layerRays(ctx, w, h, fr, bd);
       if (useDust) layerDust(ctx, w, h, fr);
     }
     var info;
@@ -715,12 +732,12 @@
       var lctx = Lc.getContext('2d');
       if (opt.bg) { lctx.translate(H, 0); lctx.rotate(Math.PI / 2); lctx.drawImage(T, 0, 0); }
       var C2 = document.createElement('canvas');
-      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre });
+      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId });
       var ctxo = canvas.getContext('2d');
       ctxo.save(); ctxo.translate(0, H); ctxo.rotate(-Math.PI / 2); ctxo.drawImage(C2, 0, 0); ctxo.restore();
     } else {
       var o2 = { W: W, H: H, bg: opt.bg, meta: m2, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig,
-        noFrame: frame !== 'thin', preText: pre };
+        noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId };
       if (comp === 'center') { o2.forceCenter = true; o2.zoneOverride = (meta && meta.theme === 'ornament') ? [0.08, 0.05, 0.92, 0.33] : [0.08, 0.30, 0.92, 0.64]; }
       if (comp === 'split') o2.split = true;
       info = composeCore(canvas, o2);
