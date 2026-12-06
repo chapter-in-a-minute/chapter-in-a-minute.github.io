@@ -140,7 +140,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
 const W=488,H=800;
 const BODYFONT='Amiri';
 const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',yellow:'#FCF36C',
-         nameRed:'#9B0000',navy:'#00005A',verseRed:'#8B0000',quoteBlue:'#1F5FA8',footer:'#000050'};
+         nameRed:'#9B0000',navy:'#00005A',verseRed:'#8B0000',quoteBlue:'#00005A',footer:'#000050'};
 const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
          bodyTop:126,bodyBottom:734,padL:15,padR:8,footerY:750}
 // aerf: height of the capsule follows the text — the frame hugs the content instead of a fixed 800px
@@ -249,7 +249,7 @@ function fontOf(bold,fs){ return (bold?'700 ':'400 ')+fs+'px '+BODYFONT; }
 /* words, with anything between «» rendered bold red automatically */
 function itemsOf(text,verses,fs){
   const ctx=document.createElement('canvas').getContext('2d');
-  const paras=text.replace(/\r/g,'').split(/\n{2,}/);
+  const paras=text.replace(/\r/g,'').split(/\n+/);
   const out=[];
   const pushWords=(str,bold,color)=>{
     str.split(/\s+/).filter(Boolean).forEach(word=>{
@@ -272,7 +272,7 @@ function itemsOf(text,verses,fs){
         if(rm){ txt+=' '+rm[0].trim(); last+=rm[0].length; }
         ctx.font=fontOf(true,fs);
         out.push({kind:'break'});
-        out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'quote'});
+        out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse'});
         out.push({kind:'break'});
         continue;
       }
@@ -303,10 +303,10 @@ function itemsOf(text,verses,fs){
 }
 
 function layout(items,maxW,fs,lh){
-  const lines=[]; let cur=[],cw=0;
-  const push=(isBreak)=>{ if(cur.length){ lines.push({words:cur,width:cw,center:false,last:!!isBreak}); cur=[]; cw=0; } };
+  const lines=[]; let cur=[],cw=0; let paraStart=false;
+  const push=(isBreak)=>{ if(cur.length){ lines.push({words:cur,width:cw,center:false,last:!!isBreak,paraStart:paraStart}); cur=[]; cw=0; paraStart=false; } };
   items.forEach(it=>{
-    if(it.kind==='break'){ push(true);
+    if(it.kind==='break'){ push(true); paraStart=true;
       const pv=lines[lines.length-1];
       if(lines.length && !pv.blank && !(pv.words&&pv.words[0]&&pv.words[0].kind==='verse')) lines.push({blank:true});
       return; }
@@ -327,6 +327,7 @@ function layout(items,maxW,fs,lh){
   for(let i=0;i<lines.length;i++){
     const l=lines[i];
     if(l.blank||!l.last) continue;
+    if(l.paraStart) continue;
     let guard=0;
     while(l.words.length<3 && guard++<5){
       const prev=lines[i-1];
@@ -336,7 +337,7 @@ function layout(items,maxW,fs,lh){
       l.words.unshift(w); l.width+=w.w+(l.words.length>1?fs*0.28:0);
     }
   }
-  if(lines.length) lines[lines.length-1].center=true;
+  lines.forEach(l=>{ if(!l.blank) l.center=true; });
   return lines;
 }
 
