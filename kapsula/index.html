@@ -307,8 +307,6 @@ function layout(items,maxW,fs,lh){
   const push=(isBreak)=>{ if(cur.length){ lines.push({words:cur,width:cw,center:false,last:!!isBreak,paraStart:paraStart}); cur=[]; cw=0; paraStart=false; } };
   items.forEach(it=>{
     if(it.kind==='break'){ push(true); paraStart=true;
-      const pv=lines[lines.length-1];
-      if(lines.length && !pv.blank && !(pv.words&&pv.words[0]&&pv.words[0].kind==='verse')) lines.push({blank:true});
       return; }
     if(it.kind==='verse'){ while(lines.length&&lines[lines.length-1].blank) lines.pop(); push();
       const vmax=maxW-fs*0.6;
