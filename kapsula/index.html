@@ -68,6 +68,12 @@ button,.btn{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .badge.warn{color:#8a5a00;background:#fff4e0}
 footer.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
 </style>
+<style>
+/* aerf: preview panel stays inside short desktop windows, scrolls inside itself */
+@media (min-width:900px){
+  .preview{max-height:calc(100vh - 124px);overflow:auto;overscroll-behavior:contain}
+}
+</style>
 </head>
 <body>
 <div class="wrap">

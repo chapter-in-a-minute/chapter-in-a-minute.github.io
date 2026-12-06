@@ -13,6 +13,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="/entry.css">
+<style>
+/* aerf: home cards centered with a sensible width on desktop */
+@media (min-width:1000px){
+  #app .wrap{display:block;max-width:780px;margin:0 auto}
+  #app .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
 </head>
 <body>
 <div id="app"><p class="loading">…</p></div>
