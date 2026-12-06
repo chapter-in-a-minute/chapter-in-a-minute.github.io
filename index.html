@@ -56,6 +56,16 @@
 @media (prefers-reduced-motion: reduce){
   #app a.card,#app a.card img{animation:none!important;transition:none!important}
 }
+/* شاشة نتائج البحث بنفس الروح */
+#app #sr .srow,#app #sr a.srow{background:var(--card);border:1.5px solid var(--gold);border-radius:18px;box-shadow:var(--sh);padding:12px 14px;text-decoration:none;color:var(--ink)}
+#app #sr .srow .sn,#app #sr .srow .sh{font-family:"AmiriDisplay","HubPlex",serif;color:var(--acc);font-weight:700}
+#app #sr .srow .sd{color:var(--mut);font-size:.85rem}
+@media (prefers-reduced-motion: no-preference){
+  #app #sr .srow{transition:transform .18s cubic-bezier(.2,.75,.3,1),box-shadow .18s}
+  #app #sr .srow:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(90,60,30,.16)}
+}
+@media (prefers-reduced-motion: reduce){#app #sr,#app #sr .srow{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>

@@ -18,6 +18,29 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/cairo-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+
+<style id="aerf-soul">
+/* نفس روح اعرف: زرار رجوع بشكل حبة ذهبية + حركة ناعمة تحترم تقليل الحركة */
+header.top .ib{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;flex:none;
+  min-height:44px!important;height:auto!important;min-width:0!important;padding:0 16px!important;
+  border:1.5px solid var(--gold)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.10)!important;color:#fff!important;
+  font-weight:800!important;font-size:1rem!important;line-height:1!important;text-decoration:none!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.18)!important}
+header.top .ib::before{content:"\203A";font-size:1.35em;line-height:1;color:var(--gold)}
+header.top .ib:active{background:rgba(255,255,255,.24)!important}
+@keyframes aerfRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  a.card,a.row{transition:transform .18s cubic-bezier(.2,.75,.3,1),box-shadow .18s}
+  a.card:hover,a.row:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(90,60,30,.18)}
+  a.card:active,a.row:active{transform:translateY(-1px) scale(.985)}
+  .item{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
+  .sermon h2{animation:aerfRise .45s cubic-bezier(.2,.75,.3,1) both}
+}
+@media (prefers-reduced-motion: reduce){
+  a.card,a.row,.item,.sermon h2{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
 <div id="app"><p class="loading">…</p></div>
