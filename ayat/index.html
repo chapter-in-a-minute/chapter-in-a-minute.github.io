@@ -128,7 +128,9 @@ var imgCache = {};
 function loadScene(sc){
   if (imgCache[sc.id]) return Promise.resolve(imgCache[sc.id]);
   return new Promise(function(res, rej){
-    var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); }; i.onerror = rej; i.src = sc.src;
+    var done = function(){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); }; i.onerror = rej; i.src = window.SCENE_SRC[sc.id]; };
+    if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
   });
 }
 function scenesFor(theme){
