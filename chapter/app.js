@@ -6,8 +6,8 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
 const LITE = (typeof window !== 'undefined' && window.LITE) || null;
 const DB = (LITE && LITE.base) || '';
 const DU = u => DB + u;
-const AP2 = 'apolo2.81e22b5299.json';
-const AP2BOOKS = 'gen,exo,dan,lev,num,de,jo,jdg,rut,sa1,sa2,ki1,ki2,chr1,chr2,ezr,neh,est,job,pro,ecc,isa,jer,lam,tob,jdt,esa,sng,wisdom,sir,bar'.split(',');
+const AP2 = ['apolo2.p1.51b984e3c4.json','apolo2.p2.51b984e3c4.json','apolo2.p3.51b984e3c4.json'];
+const AP2BOOKS = 'gen,exo,dan,lev,num,de,jo,jdg,rut,sa1,sa2,ki1,ki2,chr1,chr2,ezr,neh,est,job,pro,ecc,isa,jer,lam,tob,jdt,esa,sng,wisdom,sir,bar,ezk,daa'.split(',');
 const ap2Has = b => !!b && AP2BOOKS.indexOf(b.id) >= 0;
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -487,15 +487,19 @@ async function getApolo2(b) {
     if (!b) return null;
     const k = '.ap2';
     if (!cacheMem[k]) {
-        const url = DU('data/' + AP2);
-        let res = null;
-        try { if (window.caches) res = await caches.match(url); } catch (e) { }
-        if (!res) {
-            try { res = await fetch(url); } catch (e) { return null; }
-            if (!res.ok) return null;
-            try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
+        const books = {};
+        for (const f of AP2) {
+            const url = DU('data/' + f);
+            let res = null;
+            try { if (window.caches) res = await caches.match(url); } catch (e) { }
+            if (!res) {
+                try { res = await fetch(url); } catch (e) { return null; }
+                if (!res.ok) return null;
+                try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
+            }
+            try { const j = await res.json(); Object.assign(books, j.books || {}); } catch (e) { return null; }
         }
-        try { cacheMem[k] = await res.json(); } catch (e) { return null; }
+        cacheMem[k] = { books: books };
     }
     const one = cacheMem[k] && cacheMem[k].books && cacheMem[k].books[b.id];
     return one ? { book: one } : null;
@@ -543,7 +547,7 @@ async function downloadAll() {
     dl.running = true; dl.err = false;
     try {
         const c = await caches.open(DATA_CACHE);
-        const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta, b.ap].filter(Boolean).map(f => new URL('data/' + f, location.href).href)).concat([new URL('data/' + AP2, location.href).href]));
+        const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta, b.ap].filter(Boolean).map(f => new URL('data/' + f, location.href).href)).concat(AP2.map(f => new URL('data/' + f, location.href).href)));
         for (const k of await c.keys()) if (!keep.has(k.url)) await c.delete(k);
         dl.total = BOOKS.length; dl.done = 0;
         for (const b of BOOKS) {
@@ -553,8 +557,10 @@ async function downloadAll() {
             }
             dl.done++; paintDl();
         }
-        const ap2u = DU('data/' + AP2);
-        if (!(await c.match(ap2u))) { const r2 = await fetch(ap2u, { priority: 'low' }); if (r2.ok) await c.put(ap2u, r2); }
+        for (const f of AP2) {
+            const ap2u = DU('data/' + f);
+            if (!(await c.match(ap2u))) { const r2 = await fetch(ap2u, { priority: 'low' }); if (r2.ok) await c.put(ap2u, r2); }
+        }
     } catch (e) { dl.err = true; }
     dl.running = false; if (!dl.err) { try { localStorage.setItem('ekhah-dl-ok', '1'); } catch (e) { } } paintDl();
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
