@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كبسولات روحية</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8b0000">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--r:#8b0000;--bg:#fbf6ec;--c:#fff;--t:#2b2118;--m:#8a7f74}
@@ -37,6 +39,7 @@ body.full main{padding:0;max-width:none}
 body.full .view img{border-radius:0;width:100vw}
 #top{position:fixed;bottom:18px;left:18px;width:44px;height:44px;border-radius:50%;background:var(--r);color:#fff;border:0;font-size:1.2em;display:none;cursor:pointer;box-shadow:0 3px 10px #0003;z-index:6}
 </style></head><body>
+<div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
 <header><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></header>
 <main id="m"></main>
 <button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -182,12 +185,22 @@ addEventListener('touchend',e=>{
   if(dx>0&&S[i-1])go(S[i-1].id);        /* سحب لليمين = السابقة */
   if(dx<0&&S[i+1])go(S[i+1].id);
 },{passive:true});
-fetch('data.json').then(r=>r.json()).then(d=>{
+/* شاشة البداية تتشال أول ما الفهرس يترسم */
+function hideSplash(){const s=document.getElementById('splash');if(!s)return;s.style.opacity='0';s.style.pointerEvents='none';setTimeout(()=>s.remove(),260)}
+function applyData(d){
   ALL=d.slice().sort((a,b)=>(a.d||'9999')<(b.d||'9999')?-1:1);
   D=ALL.filter(x=>x.d);
-  ALL.forEach(x=>idx[x.id]=x);
-  route();
-});
+  idx={};ALL.forEach(x=>idx[x.id]=x);
+  route();hideSplash();
+}
+/* ١) النسخة المتخزنة تفتح فورًا  ٢) الشبكة تحدّث في الخلفية */
+(async function boot(){
+  let sig=null;
+  const put=d=>{const k=d.length+':'+(d[0]&&d[0].id);if(k===sig)return;sig=k;applyData(d)};
+  try{const r=await caches.match('data.json',{ignoreSearch:true});if(r)put(await r.json())}catch(e){}
+  try{const r=await fetch('data.json',{cache:'no-cache'});if(r&&r.ok)put(await r.json())}catch(e){}
+  if(sig===null){const t=document.getElementById('splashmsg');if(t)t.textContent='محتاج نت أول مرة عشان نحمّل الكبسولات'}
+})();
 addEventListener('hashchange',route);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
