@@ -739,28 +739,37 @@ async function fillHeroVerse() {
     el.textContent = t;
     vr.textContent = lt.b.name + ' ' + ar(lt.n) + ': ' + ar(heroV.n) + ' · فان دايك';
 }
-let heroScrollFn = null;
+function updateNow(btn) {
+    const lab = btn.querySelector('span:last-child');
+    const say = t => { if (lab) lab.textContent = t; };
+    let done = false;
+    const finish = () => { if (done) return; done = true; say('تم'); setTimeout(() => location.reload(), 700); };
+    say('جاري التحديث');
+    (async () => {
+        try {
+            if (!('serviceWorker' in navigator)) { say('تم'); setTimeout(() => location.reload(), 500); return; }
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) {
+                reg.addEventListener('updatefound', () => {
+                    const w = reg.installing;
+                    if (w) w.addEventListener('statechange', () => { if (w.state === 'activated') finish(); });
+                });
+                await reg.update();
+                if (reg.waiting) { try { reg.waiting.postMessage('skip'); } catch (e) { } }
+            }
+            setTimeout(finish, 2200);
+        } catch (e) {
+            say('تعذر التحديث');
+            setTimeout(() => say('حدث الآن'), 2500);
+        }
+    })();
+}
 function heroMotion() {
-    if (heroScrollFn) { removeEventListener('scroll', heroScrollFn); heroScrollFn = null; }
-    const cov = document.querySelector('.cdxcover');
-    if (!cov) return;
     const ring = document.querySelector('.cdxcta .ring circle:nth-child(2)');
-    if (ring) {
-        const target = ring.getAttribute('stroke-dashoffset');
-        ring.setAttribute('stroke-dashoffset', ring.getAttribute('stroke-dasharray'));
-        requestAnimationFrame(() => requestAnimationFrame(() => ring.setAttribute('stroke-dashoffset', target)));
-    }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
-    heroScrollFn = () => {
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-            raf = 0;
-            const y = Math.max(0, Math.min(1, (window.scrollY || 0) / 420));
-            cov.style.transform = 'translate3d(0,' + (-y * 12).toFixed(1) + 'px,0) scale(' + (1 + y * 0.04).toFixed(3) + ')';
-        });
-    };
-    addEventListener('scroll', heroScrollFn, { passive: true });
+    if (!ring) return;
+    const target = ring.getAttribute('stroke-dashoffset');
+    ring.setAttribute('stroke-dashoffset', ring.getAttribute('stroke-dasharray'));
+    requestAnimationFrame(() => requestAnimationFrame(() => ring.setAttribute('stroke-dashoffset', target)));
 }
 const ADD_IDS = ['esa', 'daa'];
 /* التتمة جزء داخل السفر، مش سفر مستقل: تظهر في صفحة السفر نفسه */
@@ -789,19 +798,15 @@ function viewIndex() {
     const chapLabel = lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : '';
     shell(APPX, `
   <section class="codex" aria-label="افتتاحية التطبيق">
-    <div class="cdxcover-wrap" aria-hidden="true"><img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high"></div>
-    <span class="cdxshade" aria-hidden="true"></span>
-    <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="cdxsheen" aria-hidden="true"></span>
+    <div class="cdxphoto"><img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high"></div>
     <div class="cdxbody">
       <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
-      <div class="cdxend">
-        <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
-        <div class="cdxorn">${CDX_ORN}</div>
-        <p class="cdxverse" id="cdxverse"></p>
-        <p class="cdxvref" id="cdxvref"></p>
-      </div>
+      <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
+      <div class="cdxorn">${CDX_ORN}</div>
+      <p class="cdxverse" id="cdxverse"></p>
+      <p class="cdxvref" id="cdxvref"></p>
     </div>
+    <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </section>
   <a class="cdxcta" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
     <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${ar(rt.pct)}٪</b></span>
@@ -811,7 +816,7 @@ function viewIndex() {
   <div class="cdxq">
     <button class="cq" data-act="fav"><span class="qi">★</span><span>المفضلة</span></button>
     <button class="cq" data-act="search"><span class="qi">⌕</span><span>بحث</span></button>
-    <button class="cq" data-act="dl"><span class="qi">⤓</span><span>دون إنترنت</span></button>
+    <button class="cq" data-act="upd"><span class="qi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v4.2h-4.2"/></svg></span><span>حدث الآن</span></button>
   </div>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
     <span class="r"><span>تقدّمك في القراءة</span><b>${ar(rt.r)} / ${ar(rt.t)} إصحاحًا</b></span>
@@ -840,6 +845,7 @@ function viewIndex() {
         const go = (el, block) => { if (el) el.scrollIntoView({ behavior: 'smooth', block: block || 'center' }); };
         if (a === 'fav') { const f = document.getElementById('favsec'); if (f) go(f, 'start'); else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); } }
         else if (a === 'search') { const i = document.getElementById('q'); if (i) { go(i); i.focus({ preventScroll: true }); } }
+        else if (a === 'upd') { updateNow(b); }
         else if (a === 'dl') { const d = document.getElementById('dl'); if (d) { go(d); d.classList.add('hi'); setTimeout(() => d.classList.remove('hi'), 2200); } }
         else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); }
     });
