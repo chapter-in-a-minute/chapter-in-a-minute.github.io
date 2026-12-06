@@ -5,7 +5,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
 (async () => {
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const ar = n => String(n); /* أرقام إنجليزية */
   const tcnt = n => n === 1 ? 'عنوان واحد' : ar(n) + ' عناوين';
   const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
@@ -31,7 +31,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
   let done = ls('occ-done.v1', []);
   let fs = ls('occ-fs.v1', 1.05);
   const LM = [.7, .8, .9, 1, 1.15, 1.3], LD = 3; let lh = ls('occ-lh.v1', LD); if (!(lh >= 0 && lh < LM.length)) lh = LD;
-  const pc = f => Math.round(f / 1.05 * 100).toLocaleString('ar-EG') + '٪';
+  const pc = f => Math.round(f / 1.05 * 100) + '٪';
   const key = (a, b, c) => a + '.' + b + '.' + c;
   const total = t => t.s.length;
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
@@ -130,7 +130,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
       }
       if (a === 'fav') { fav = fav.includes(k) ? fav.filter(z => z !== k) : fav.concat(k); sv('occ-fav.v1', fav); const on = fav.includes(k); b.classList.toggle('on', on); b.textContent = on ? '★ في المفضلة' : '☆ أضف للمفضلة'; }
       else if (a === 'copy') { const t = plain(p[1], +p[2], +p[3]); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ')); }
-      else if (a === 'lh') { lh = (lh + 1) % LM.length; sv('occ-lh.v1', lh); document.querySelector('.sermon').style.setProperty('--lm', LM[lh]); toast('تباعد الأسطر: ' + (lh + 1).toLocaleString('ar-EG') + ' من ' + LM.length.toLocaleString('ar-EG') + (lh === LD ? ' (الأصلي)' : '')); }
+      else if (a === 'lh') { lh = (lh + 1) % LM.length; sv('occ-lh.v1', lh); document.querySelector('.sermon').style.setProperty('--lm', LM[lh]); toast('تباعد الأسطر: ' + (lh + 1) + ' من ' + LM.length + (lh === LD ? ' (الأصلي)' : '')); }
       else { fs = a === 'zreset' ? 1.05 : Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); document.querySelector('.sermon').style.setProperty('--fs', fs + 'rem'); const zv = document.querySelector('.zv'); if (zv) zv.textContent = pc(fs); }
     });
   }

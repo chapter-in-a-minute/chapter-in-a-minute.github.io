@@ -13,7 +13,8 @@ const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const APP = 'إصحاح X دقيقة';
 const APPX = 'إصحاح <span class="x">X</span> دقيقة';
-const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const arsc = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const ar = n => String(n);
 const unar = s => String(s).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي');
 // ---------- source-tag cleanup (render time) ----------
@@ -243,7 +244,7 @@ async function openRef(bid, ch, range) {
     const el = sheet();
     const b = BOOKS.find(x => x.id === bid);
     const v1 = range.split('-')[0], v2 = range.split('-')[1] || v1;
-    el.querySelector('.sht').textContent = (b ? b.name : bid) + ' ' + ar(ch) + ': ' + ar(v1) + (v2 !== v1 ? '–' + ar(v2) : '');
+    el.querySelector('.sht').textContent = (b ? b.name : bid) + ' ' + arsc(ch) + ': ' + arsc(v1) + (v2 !== v1 ? '–' + arsc(v2) : '');
     el.querySelector('.shc').innerHTML = '<p class="cap">جارٍ التحميل…</p>';
     el.querySelector('.shf').innerHTML = `<button class="btn on" id="shgo">اذهب إلى النص</button>`;
     el.classList.add('open');
@@ -252,7 +253,7 @@ async function openRef(bid, ch, range) {
     if (failed) { el.querySelector('.shc').innerHTML = '<p class="cap">هذا السفر غير محفوظ على الجهاز. افتح التطبيق مرة باتصال بالإنترنت.</p>'; return; }
     if (!c) { el.querySelector('.shc').innerHTML = '<p class="cap">لم يُعثر على الإصحاح.</p>'; return; }
     const vs = c.v.filter(v => +v.n >= +v1 && +v.n <= +v2);
-    el.querySelector('.shc').innerHTML = vs.length ? vs.map(v => `<p class="v"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('') : '<p class="cap">لم يُعثر على الآية.</p>';
+    el.querySelector('.shc').innerHTML = vs.length ? vs.map(v => `<p class="v"><b>${arsc(v.n)}</b>${esc(v.t)}</p>`).join('') : '<p class="cap">لم يُعثر على الآية.</p>';
     el.querySelector('.shf').onclick = () => {
         closeSheet();
         pending = { tab: 'text', v: v1 };
@@ -265,7 +266,7 @@ const arDigit = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.i
 function openVerse(b, n, vn) {
     const el = sheet();
     const key = b.id + '.' + n;
-    el.querySelector('.sht').textContent = b.name + ' ' + ar(n) + ': ' + ar(vn);
+    el.querySelector('.sht').textContent = b.name + ' ' + arsc(n) + ': ' + arsc(vn);
     el.querySelector('.shc').innerHTML = '<p class="cap">جارٍ التحميل…</p>';
     el.querySelector('.shf').innerHTML = '';
     el.classList.add('open');
@@ -275,7 +276,7 @@ function openVerse(b, n, vn) {
         const sel = selVerses[key] || [];
         const ptIdx = (c.pts || []).findIndex(x => +x.a <= +vn && +vn <= +x.b);
         const tfIdx = (c.secs || []).findIndex(x => { const m = arDigit(x.r || '').match(/\d+/g) || []; if (!m.length) return false; const a = +m[0], z = +(m[1] || m[0]); return +vn >= a && +vn <= z; });
-        el.querySelector('.shc').innerHTML = '<p class="v shv"><b>' + ar(v.n) + '</b>' + esc(v.t) + '</p>' +
+        el.querySelector('.shc').innerHTML = '<p class="v shv"><b>' + arsc(v.n) + '</b>' + esc(v.t) + '</p>' +
             '<div class="vacts"><button class="btn t-teal" data-act="copy">' + ACT_ICON.copy + '<span>نسخ الآية</span></button>' +
             '<button class="btn t-gold" data-act="hl">' + ACT_ICON.hl + '<span>' + (sel.includes(+vn) ? 'إزالة التظليل' : 'تظليل الآية') + '</span></button>' +
             (ptIdx >= 0 ? '<button class="btn" data-act="pt">' + ACT_ICON.pt + '<span>النقطة التي تشرحها</span></button>' : '') +
@@ -291,7 +292,7 @@ function openVerse(b, n, vn) {
         };
         const cb = el.querySelector('[data-act="copy"]');
         if (cb) cb.onclick = async () => {
-            const txt = '(' + b.name + ' ' + ar(n) + ': ' + ar(vn) + ') ' + v.t;
+            const txt = '(' + b.name + ' ' + arsc(n) + ': ' + arsc(vn) + ') ' + v.t;
             try { await navigator.clipboard.writeText(txt); cb.querySelector('span').textContent = 'تم النسخ ✓'; }
             catch (e) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); cb.querySelector('span').textContent = 'تم النسخ ✓'; } catch (_) { } t.remove(); }
         };
@@ -572,7 +573,7 @@ function paintDl() {
     const supported = window.caches && ('serviceWorker' in navigator);
     if (!supported) { el.innerHTML = '<p class="cap">هذا المتصفح لا يدعم العمل دون إنترنت.</p>'; return; }
     if (dl.err) { el.innerHTML = '<p class="cap">توقف التنزيل (تحقق من الاتصال). <button class="btn" id="dlretry">إعادة المحاولة</button></p>'; const r = document.getElementById('dlretry'); if (r) r.onclick = downloadAll; return; }
-    if (!dl.running && !(dl.total && dl.done === dl.total)) { el.innerHTML = '<button class="btn" id="dlgo">نزّل الكتب للعمل دون إنترنت (نحو ٢٤ ميجا، يفضَّل مع واي فاي)</button>'; const g = document.getElementById('dlgo'); if (g) g.onclick = () => { try { localStorage.setItem('ekhah-dl-ok', '1'); } catch (e) { } downloadAll(); }; return; }
+    if (!dl.running && !(dl.total && dl.done === dl.total)) { el.innerHTML = '<button class="btn" id="dlgo">نزّل الكتب للعمل دون إنترنت (نحو 24 ميجا، يفضَّل مع واي فاي)</button>'; const g = document.getElementById('dlgo'); if (g) g.onclick = () => { try { localStorage.setItem('ekhah-dl-ok', '1'); } catch (e) { } downloadAll(); }; return; }
     const msg = dl.running ? `جارٍ تنزيل الكتب للعمل دون إنترنت: ${ar(dl.done)} من ${ar(dl.total)}` : '✓ كل الكتب محفوظة على هذا الجهاز وتعمل دون إنترنت.';
     el.innerHTML = `<button class="pcard dlc" id="dlc" aria-expanded="${dlOpen}" aria-controls="dllist"><span class="pct"><span class="pck">الكتب على هذا الجهاز</span><span class="pcn">${msg}</span></span>${dl.running ? `<span class="pcbar" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}<span class="pcgo">${dlOpen ? 'اطوِ القائمة ‹' : 'اعرض الكتب ›'}</span></button><div class="pcl" id="dllist"${dlOpen ? '' : ' hidden'}>${dlOpen && dlRows ? dlRows : ''}</div>`;
     const c = document.getElementById('dlc'), l = document.getElementById('dllist');
@@ -737,7 +738,7 @@ async function fillHeroVerse() {
     let t = heroV.t;
     if (t.length > 190) t = t.slice(0, 190).replace(/\s+\S*$/, '') + '…';
     el.textContent = t;
-    vr.textContent = lt.b.name + ' ' + ar(lt.n) + ': ' + ar(heroV.n) + ' · فان دايك';
+    vr.textContent = lt.b.name + ' ' + arsc(lt.n) + ': ' + arsc(heroV.n) + ' · فان دايك';
 }
 function updateNow(btn) {
     const lab = btn.querySelector('span:last-child');
@@ -1183,7 +1184,7 @@ async function viewSearch(q) {
         document.getElementById('sres').innerHTML = out.join('');
         if (out.length >= 80) break;
     }
-    document.getElementById('sst').textContent = out.length ? `${ar(out.length)} نتيجة${out.length >= 80 ? ' (أول ٨٠)' : ''}` : 'لا نتائج.';
+    document.getElementById('sst').textContent = out.length ? `${ar(out.length)} نتيجة${out.length >= 80 ? ' (أول 80)' : ''}` : 'لا نتائج.';
 }
 
 // ---------- update + service worker ----------
