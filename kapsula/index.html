@@ -363,7 +363,7 @@ function renderCapsule(ctx,data,S){
   function fits(lines,fs,lh){
     let tot=0; lines.forEach(l=>tot+=incOf(l,fs,lh));
     if(tot>bodyH) return false;
-    return lastBaseline(lines,fs,lh)+fs*0.32<=G.bodyBottom;
+    return lastBaseline(lines,fs,lh)+fs*0.55<=G.bodyBottom;
   }
   for(fs=26;fs>=9;fs-=0.25){
     lines=layout(itemsOf(data.text,data.verses,fs),maxW,fs,fs*1.3);
