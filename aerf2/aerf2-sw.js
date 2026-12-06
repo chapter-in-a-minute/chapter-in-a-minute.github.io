@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-31';
+const BUILD = 'aerf2-32';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -35,8 +35,8 @@ const CORE = [
   '/bible-characters/app.js',
   '/bible-characters/men/',
   '/bible-characters/women/',
-  '/aerf2/icons/2-aerf2-smile-192.png',
-  '/aerf2/icons/3-aerf2-smile-180.png',
+  '/aerf2/icons/aerf2-icon-192-v2.png',
+  '/aerf2/icons/aerf2-icon-180-v2.png',
   '/icons/t-men.webp',
   '/icons/t-women.webp',
   '/icons/t-occasions.webp',
@@ -499,8 +499,8 @@ const BULK = [
   '/bible-characters/data/k/women/p83d7d14fa5e5/c215.json',
   '/bible-characters/data/k/women/p83d7d14fa5e5/c248.json',
   '/bible-characters/data/k/women/p83d7d14fa5e5/c245.json',
-  '/aerf2/icons/1-aerf2-smile-512.png',
-  '/aerf2/icons/4-aerf2-smile-64.png',
+  '/aerf2/icons/aerf2-icon-512-v2.png',
+  '/aerf2/icons/aerf2-icon-64-v2.png',
   '/katamares/data/days.json',
   '/katamares/data/med.json',
   '/occasions/data/occ-lite.json',
@@ -617,6 +617,22 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.pathname.indexOf('/chapter/data/') === 0) return;
+  /* المانيفست لازم ييجي من الشبكة الأول: عليه بيتوقف وصول تحديث الأيقونة والاسم */
+  if (url.pathname === '/aerf2/app.webmanifest') {
+    e.respondWith((async () => {
+      try {
+        const r = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
+        if (r && r.ok) {
+          try { const c = await caches.open(SHELL); await c.put(url.origin + url.pathname, r.clone()); } catch (err) { }
+          return r;
+        }
+        return (await fromCaches(req)) || r;
+      } catch (err) {
+        return (await fromCaches(req)) || Response.error();
+      }
+    })());
+    return;
+  }
   if (url.pathname === SERMONS_REQ) {
     /* نسخة اعرف المخففة: ٣ عظات لكل يوم بدل الملف الكامل */
     e.respondWith((async () => {
