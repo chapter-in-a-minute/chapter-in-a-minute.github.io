@@ -799,20 +799,15 @@ function viewIndex() {
     const chapLabel = lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : '';
     shell(APPX, `
   <section class="codex" aria-label="افتتاحية التطبيق">
-    <div class="cdxphoto">
-      <img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high">
-      <span class="cdxshade" aria-hidden="true"></span>
-      <div class="cdxverse-wrap">
-        <p class="cdxverse" id="cdxverse"></p>
-        <p class="cdxvref" id="cdxvref"></p>
-      </div>
-      <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    </div>
+    <div class="cdxphoto"><img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high"></div>
     <div class="cdxbody">
       <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
       <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
       <div class="cdxorn">${CDX_ORN}</div>
+      <p class="cdxverse" id="cdxverse"></p>
+      <p class="cdxvref" id="cdxvref"></p>
     </div>
+    <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </section>
   <a class="cdxcta" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
     <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${ar(rt.pct)}٪</b></span>
