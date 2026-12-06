@@ -259,20 +259,25 @@ function itemsOf(text,verses,fs){
   };
   paras.forEach((p,pi)=>{
     if(pi) out.push({kind:'break'});
+    /* النقط المرقّمة (١. ٢. 3. ...) تطلع كحلي بالكامل */
+    const num=/^\s*[0-9٠-٩]+\s*[.)\-]/.test(p);
+    /* «كما يقول الكتاب» تطلع كحلي */
+    p=p.replace(/كما يقول الكتاب/g,'!!كما يقول الكتاب!!');
+    const plain=(str)=>pushWords(str,num,num?'navy':null);
     const re=/«[^»]*»|\*\*[^*]+\*\*|!![^!]+!!/g; let last=0,m;
     while((m=re.exec(p))){
-      if(m.index>last) pushWords(p.slice(last,m.index),false,null);
+      if(m.index>last) plain(p.slice(last,m.index));
       if(m[0].slice(0,1)==='*'){ pushWords(m[0].slice(2,-2),true,'navy'); last=re.lastIndex; }
       else if(m[0].slice(0,2)==='!!'){ pushWords(m[0].slice(2,-2),true,'quote'); last=re.lastIndex; }
       else {
         // قول الأب: يطلع في سطر لوحده بالأزرق مع مرجعه
-        let txt=m[0];
         last=re.lastIndex;
         const rm=/^\s*\([^)]*\)/.exec(p.slice(last));
-        if(rm){ txt+=' '+rm[0].trim(); last+=rm[0].length; }
+        const vref=rm?rm[0].trim():'';
+        if(rm) last+=rm[0].length;
         ctx.font=fontOf(true,fs);
         out.push({kind:'break'});
-        out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse'});
+        out.push({kind:'verse',text:m[0],w:ctx.measureText(m[0]).width,vcolor:'verse',ref:vref});
         out.push({kind:'break'});
         continue;
       }
@@ -291,13 +296,13 @@ function itemsOf(text,verses,fs){
         last+=rm[0].length;
       }
     }
-    if(last<p.length) pushWords(p.slice(last),false,null);
+    if(last<p.length) plain(p.slice(last));
   });
   (verses||[]).forEach(v=>{
     if(!v||!v.t) return;
-    const txt='«'+v.t+'»'+(v.r?' ('+v.r+')':'');
+    const txt='«'+v.t+'»';
     ctx.font=fontOf(true,fs);
-    out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse'});
+    out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse',ref:v.r?('('+v.r+')'):''});
   });
   return out;
 }
@@ -310,12 +315,17 @@ function layout(items,maxW,fs,lh){
       return; }
     if(it.kind==='verse'){ while(lines.length&&lines[lines.length-1].blank) lines.pop(); push();
       const vmax=maxW-fs*0.6;
-      if(it.w<=vmax){ lines.push({words:[it],width:it.w,center:true}); return; }
-      const mc=document.createElement('canvas').getContext('2d'); mc.font=fontOf(true,fs);
-      const ws=it.text.split(/\s+/).filter(Boolean); let row='';
-      const flush=()=>{ if(row){ lines.push({words:[{kind:'verse',text:row,w:mc.measureText(row).width,vcolor:it.vcolor}],width:mc.measureText(row).width,center:true,vcont:true}); row=''; } };
-      ws.forEach(w=>{ const t=row?row+' '+w:w; if(row&&mc.measureText(t).width>vmax){ flush(); row=w; } else row=t; });
-      flush(); return; }
+      if(it.w<=vmax){ lines.push({words:[it],width:it.w,center:true}); }
+      else {
+        const mc=document.createElement('canvas').getContext('2d'); mc.font=fontOf(true,fs);
+        const ws=it.text.split(/\s+/).filter(Boolean); let row='';
+        const flush=()=>{ if(row){ lines.push({words:[{kind:'verse',text:row,w:mc.measureText(row).width,vcolor:it.vcolor}],width:mc.measureText(row).width,center:true,vcont:true}); row=''; } };
+        ws.forEach(w=>{ const t=row?row+' '+w:w; if(row&&mc.measureText(t).width>vmax){ flush(); row=w; } else row=t; });
+        flush();
+      }
+      /* المرجع بين قوسين تحت الآية بخط أصغر */
+      if(it.ref) lines.push({kind:'ref',text:it.ref,center:true});
+      return; }
     const space=cur.length?fs*0.28:0;
     if(cur.length && cw+space+it.w>maxW){ push(); }
     const sp=cur.length?fs*0.28:0;
@@ -401,6 +411,10 @@ function renderCapsule(ctx,data,S,Hx){
   const rightEdge=W-G.right-G.padR;
   lines.forEach(l=>{
     if(l.blank){ y+=lh; return; }
+    if(l.kind==='ref'){
+      ctx.font=fontOf(false,fs*0.74); ctx.fillStyle=C.verseRed; ctx.textAlign='center';
+      ctx.fillText(l.text,W/2,y+fs*0.10); y+=lh*0.86; return;
+    }
     if(l.words[0].kind==='verse'){
       ctx.font=fontOf(true,fs); ctx.fillStyle=(l.words[0].vcolor==='quote'?C.quoteBlue:C.verseRed); ctx.textAlign='center';
       ctx.fillText(l.words[0].text,W/2,y); y+=lh; return;
