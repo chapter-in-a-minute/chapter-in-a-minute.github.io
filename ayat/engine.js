@@ -462,8 +462,14 @@
       else hi = mid;
     }
     titleSize = Math.max(titleSize, W * 0.055);
+    if (opt.sizeScale && opt.sizeScale !== 1) {
+      titleSize *= opt.sizeScale;
+      var capW = W - marginX * 1.8, g = 0;
+      while (widest(titleSize) > capW && g++ < 60) titleSize *= 0.97;
+      titleSize = Math.max(titleSize, W * 0.03);
+    }
 
-    var lineH = titleSize * ts.lh;
+    var lineH = titleSize * ts.lh * (opt.lineScale || 1);
     var refSize = Math.max(refSizeBase, titleSize * ts.refScale);
     var sigSize = refSize * 0.85;
     var hasSig = !!(opt.sig && opt.sig.trim());
@@ -732,12 +738,12 @@
       var lctx = Lc.getContext('2d');
       if (opt.bg) { lctx.translate(H, 0); lctx.rotate(Math.PI / 2); lctx.drawImage(T, 0, 0); }
       var C2 = document.createElement('canvas');
-      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId });
+      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale });
       var ctxo = canvas.getContext('2d');
       ctxo.save(); ctxo.translate(0, H); ctxo.rotate(-Math.PI / 2); ctxo.drawImage(C2, 0, 0); ctxo.restore();
     } else {
       var o2 = { W: W, H: H, bg: opt.bg, meta: m2, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig,
-        noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId };
+        noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale };
       if (comp === 'center') { o2.forceCenter = true; o2.zoneOverride = (meta && meta.theme === 'ornament') ? [0.08, 0.05, 0.92, 0.33] : [0.08, 0.30, 0.92, 0.64]; }
       if (comp === 'split') o2.split = true;
       info = composeCore(canvas, o2);
