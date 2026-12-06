@@ -56,7 +56,7 @@
   const hh = new Date().getHours();
   const greet = hh < 12 ? 'صباح الخير' : hh >= 17 ? 'مساء الخير' : 'نهارك سعيد';
   $app.innerHTML = `<div class="wrap">
-<header class="top"><img src="icons/hub-96.png" alt="" width="44" height="44"><div><h1>المدخل</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div></header>
+<header class="top"><img src="icons/hub-96.png" alt="" width="44" height="44"><div><h1>personal</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div></header>
 <div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div>
 <div id="sr" hidden></div>
 <div id="home">

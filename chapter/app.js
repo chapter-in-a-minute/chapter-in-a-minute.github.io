@@ -1,6 +1,6 @@
 'use strict';
 const HOME = /^\/aerf2\//.test(location.pathname) ? '/aerf2/' : '/';
-const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
+const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
 
 /* lite mode: absent = unchanged behaviour */
 const LITE = (typeof window !== 'undefined' && window.LITE) || null;
