@@ -202,7 +202,6 @@ header.top a[aria-label="رجوع"]{display:inline-flex;align-items:center;justi
   border:1.5px solid var(--gold,#b08a3a);border-radius:999px;
   font-weight:800;font-size:1rem;line-height:1;text-decoration:none;white-space:nowrap;
   box-shadow:0 3px 10px rgba(0,0,0,.14)}
-header.top a[aria-label="رجوع"]::before{content:"\203A";font-size:1.35em;line-height:1;color:var(--gold,#b08a3a)}
 @keyframes aerfRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* الأقسام: ٣ في السطر، صورة القسم + العنوان بس */
@@ -257,3 +256,8 @@ header.top a[aria-label="رجوع"]::before{content:"\203A";font-size:1.35em;lin
   #app .grid:not(.two) a.row .tt{font-size:1.02rem!important}
   .sermon .item .is{font-size:1.15rem!important}
 }
+
+/* سهم واحد بس في زرار الرجوع: الشاشات الداخلية زرارها فيه سهم أصلاً */
+.wrap:has(> .grid:not(.two)) header.top .ib::before,
+.wrap:has(> .sermon) header.top .ib::before{content:none!important;display:none!important}
+header.top .ib::before{content:"\203A";font-size:1.25em;line-height:1;margin-inline-end:4px;color:var(--gold,#b08a3a)}
