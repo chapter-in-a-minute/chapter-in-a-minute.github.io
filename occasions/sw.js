@@ -1,9 +1,9 @@
 'use strict';
-const BUILD = 'occ6shabab-20261206';
+const BUILD = 'occ7shabab-20261206';
 const SHELL = 'occ-shell-' + BUILD;
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'data/occ-lite.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'fonts/cairo-arabic-700.woff2', 'fonts/elmessiri.woff2', 'fonts/arefruqaa-arabic-700.woff2'];
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'data/occ-lite.json', 'data/occ-body-shabab.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'fonts/cairo-arabic-700.woff2', 'fonts/elmessiri.woff2', 'fonts/arefruqaa-arabic-700.woff2'];
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => { await Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })))); setTimeout(async () => { for (const f of ["data/occ-body-eyad.json", "data/occ-body-afrah.json", "data/occ-body-khidma.json", "data/occ-body-ganayez.json", "data/occ-body-other.json"]) { try { if (!(await c.match(f))) { const r = await fetch(f); if (r.ok) await c.put(f, r); } } catch (e) { } await new Promise(z => setTimeout(z, 1500)); } }, 8000); })); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => { await Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })))); setTimeout(async () => { for (const f of ["data/occ-body-eyad.json", "data/occ-body-afrah.json", "data/occ-body-khidma.json", "data/occ-body-ganayez.json", "data/occ-body-other.json", "data/occ-body-shabab.json"]) { try { if (!(await c.match(f))) { const r = await fetch(f); if (r.ok) await c.put(f, r); } } catch (e) { } await new Promise(z => setTimeout(z, 1500)); } }, 8000); })); });
 self.addEventListener('activate', e => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('occ-shell-') && k !== SHELL) await caches.delete(k); await self.clients.claim(); })()); });
 self.addEventListener('fetch', e => {
   const req = e.request;
