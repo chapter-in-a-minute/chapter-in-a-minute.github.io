@@ -524,6 +524,31 @@ async function getApolo(b) {
     cacheMem[k] = await res.json();
     return cacheMem[k];
 }
+const AP2_AR = '٠١٢٣٤٥٦٧٨٩';
+const ap2Norm = s => String(s || '').replace(/[٠-٩]/g, d => AP2_AR.indexOf(d));
+function ap2Refs(title, maxCh) {
+    const t = ap2Norm(title);
+    const out = [];
+    const re = /[\u0621-\u064A]{2,}\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?/g;
+    let m;
+    while ((m = re.exec(t))) {
+        out.push([+m[1], m[2] ? +m[2] : +m[1]]);
+        let i = re.lastIndex, k = 0;
+        const chain = /^\s*(?:و|،|,)\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?/;
+        while (k++ < 6) {
+            const mm = chain.exec(t.slice(i));
+            if (!mm) break;
+            out.push([+mm[1], mm[2] ? +mm[2] : +mm[1]]);
+            i += mm[0].length;
+        }
+    }
+    return out.filter(r => r[0] >= 1 && r[0] <= maxCh);
+}
+function ap2InCh(title, n, maxCh) {
+    const refs = ap2Refs(title, maxCh);
+    if (!refs.length) return true;
+    return refs.some(r => n >= r[0] && n <= Math.max(r[0], r[1]));
+}
 async function getApolo2(b) {
     if (!b) return null;
     const k = '.ap2';
@@ -1003,7 +1028,7 @@ async function viewChapter(b, n, keepTab) {
     let apCh = null, apO = 0, apD = 0;
     if (b.ap) { try { { const c = await getApoloCh(b, n); if (c && c.n) { apO = (c.objections || []).length; apD = (c.doctrines || []).length; if (apO || apD) apCh = c; } } } catch (e) { } }
     let ap2ForCh = [];
-    if (ap2Has(b)) { try { const a2 = await getApolo2(b); const objs = (a2 && a2.book && a2.book.objections) || []; if (objs.length) ap2ForCh = objs.filter(o => { const t = String(o.title || ''); const hasNum = /[0-9\u0660-\u0669]/.test(t); return !hasNum || t.indexOf(ar(n)) >= 0 || t.indexOf(String(n)) >= 0; }); } catch (e) { } }
+    if (ap2Has(b)) { try { const a2 = await getApolo2(b); const objs = (a2 && a2.book && a2.book.objections) || []; if (objs.length) ap2ForCh = objs.filter(o => ap2InCh(o.title, n, b.ch.length)); } catch (e) { } }
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
