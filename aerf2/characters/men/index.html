@@ -8,51 +8,12 @@
 <meta name="description" content="شخصيات الكتاب المقدس، بنفس صفحات تطبيق شخصيات الكتاب. يعمل دون إنترنت.">
 <link rel="icon" href="/bible-characters/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/bible-characters/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/bible-characters/style.css">
+<link rel="stylesheet" href="/bible-characters/style.css?v=p2b599b386ff0">
 <style id="aerf-soul">
-
-/* ===== اعرف: نفس روح الصفحة الرئيسية ===== */
-/* ١) زرار الرجوع واضح: إطار ذهبي + سهم + مساحة لمس ٤٤px */
-header.top a[aria-label="رجوع"]{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;
-  min-height:44px;padding:0 16px;border:1.5px solid var(--gold,#b08a3a);border-radius:999px;
-  font-weight:800;font-size:1rem;line-height:1;text-decoration:none;white-space:nowrap;
-  box-shadow:0 3px 10px rgba(0,0,0,.14);transition:transform .16s ease,box-shadow .16s ease;
-}
-header.top a[aria-label="رجوع"]::before{content:"›";font-size:1.35em;line-height:1;margin-inline-end:1px;color:var(--gold,#b08a3a)}
-/* ٢) مفيش فراغ أعلى الصفحة */
+/* نسخة اعرف = نسخة شخصيات الكتاب بالظبط: مفيش أي تجاوز للأيقونات أو الألوان */
 header.top{margin-top:0!important}
-/* ٣) حركة دخول ناعمة واحترام تقليل الحركة */
-@keyframes aerfRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: no-preference){
-  .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
-  .grid .card:nth-child(2),.picks .pick:nth-child(2){animation-delay:.07s}
-  .grid .card:nth-child(3),.picks .pick:nth-child(3){animation-delay:.14s}
-  .grid .card:nth-child(4){animation-delay:.21s}
-  a.card:hover,.pick:hover,.tiles .rd:hover{transform:translateY(-4px)}
-  header.top a[aria-label="رجوع"]:active{transform:scale(.95)}
-}
-@media (prefers-reduced-motion: reduce){
-  .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:none!important;transition:none!important}
-}
-
-/* الكروت متساوية ومتوسّطة */
-.picks{gap:12px}
-.pick{min-height:96px}
-
 </style>
-<style>
-.pick,.srow{border:1.5px solid var(--gold,#b08a3a)!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(90,60,30,.14)!important}
-@media (prefers-reduced-motion: no-preference){
-  .pick,.srow{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
-  .pick:hover,.srow:hover{transform:translateY(-3px)}
-}
-@media (prefers-reduced-motion: reduce){.pick,.srow{animation:none!important;transition:none!important}}
-</style><style>.pick::before{display:none!important}</style><style>
-.pick,.prow,.tchoice{background-image:none!important}
-.pick *,.prow *,.tchoice *{background-image:none!important}
-.pick::before,.pick::after,.prow::before,.prow::after,.tchoice::before,.tchoice::after{display:none!important}
-</style></head>
+</head>
 <body>
 <div id="app" aria-live="polite"></div>
 <noscript>يحتاج التطبيق إلى تفعيل جافاسكربت.</noscript>
@@ -70,8 +31,20 @@ header.top{margin-top:0!important}
   for (const p in cfg) if (typeof cfg[p] === 'string') cfg[p] = abs(cfg[p]);
   window.BC = cfg;
   const s = document.createElement('script');
-  s.src = '/bible-characters/app.js';
+  s.src = '/bible-characters/app.js?v=p2b599b386ff0';
   document.body.appendChild(s);
+})();
+</script>
+<script>
+/* أرقام إنجليزية */
+(function(){
+  var map={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+  function fix(root){ if(!root) return; var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n;
+    while(n=w.nextNode()){ if(/[٠-٩]/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/[٠-٩]/g,function(d){return map[d];}); }}
+  function all(){ fix(document.body); }
+  document.addEventListener('DOMContentLoaded',all);
+  var k=0,t=setInterval(function(){ all(); if(++k>80) clearInterval(t); },250);
+  new MutationObserver(all).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 })();
 </script>
 </body>
