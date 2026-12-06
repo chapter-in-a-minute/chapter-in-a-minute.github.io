@@ -17,29 +17,70 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="/entry.css">
 <style>
-/* aerf: home cards centered with a sensible width on desktop */
-@media (min-width:1000px){
-  #app .wrap{display:block;max-width:780px;margin:0 auto}
-  #app .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* aerf: تخطيط متوسّط في كل الصفحات، أيقونات وكلمات كبيرة، حركات ناعمة */
+#app .wrap{--g:10px;--cw:320px;max-width:780px;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;margin-inline:auto;padding:10px 14px 28px}
+#app header.top{position:static;flex:0 0 auto;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 4px;border-bottom:none;background:transparent;box-shadow:none;margin-bottom:0}
+#app header.top::after{content:"";display:block;width:min(calc((100% - var(--g))/2),var(--cw));height:1.5px;background:var(--gold);margin-top:14px}
+#app .wrap[data-lvl="sub"] header.top::after{width:min(100%,calc(2*var(--cw) + var(--g)))}
+#app header.top img{width:64px;height:64px;border-radius:18px}
+#app header.top h1{font-size:1.7rem}
+#app header.top p{font-size:.9rem}
+#app header.top a.ib{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1.5px solid var(--gold);border-radius:999px;background:var(--card);color:var(--acc);font-weight:700;font-size:1rem;text-decoration:none;box-shadow:var(--sh)}
+#app header.top a.ib::before{content:"›";font-size:1.5rem;line-height:1;margin-inline-end:6px;color:var(--gold)}
+#app header.top a.bk{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:0;border:none;border-radius:0;background:none;box-shadow:none;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#app header.top a.bk::before{content:none}
+#app header.top a.bk img{width:84px;height:84px;border-radius:24px;border:2.5px solid var(--gold);box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 4px var(--ring);display:block;transition:transform .2s cubic-bezier(.2,.75,.3,1),box-shadow .2s ease}
+#app header.top a.bk .bl{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;font-weight:700;color:var(--acc);background:var(--card);border:1.5px solid var(--gold);border-radius:999px;padding:3px 12px 3px 10px;box-shadow:var(--sh)}
+#app header.top a.bk .bl::before{content:"›";font-size:1.15rem;line-height:1;color:var(--gold)}
+@media (min-width:700px){#app header.top a.bk img{width:96px;height:96px;border-radius:26px}#app header.top a.bk .bl{font-size:.95rem}}
+@media (prefers-reduced-motion: no-preference){
+  #app header.top a.bk{transition:transform .2s ease}
+  #app header.top a.bk:hover img{transform:translateY(-3px) scale(1.06);box-shadow:0 14px 28px rgba(90,60,30,.34),0 0 0 5px var(--ring)}
+  #app header.top a.bk:active img{transform:scale(.93);box-shadow:0 3px 8px rgba(90,60,30,.3),0 0 0 3px var(--ring)}
+  #app header.top a.bk img{animation:bkPulse 3.4s ease-in-out infinite}
+  #app header.top a.bk .bl{animation:bkNudge 3.4s ease-in-out infinite}
 }
-/* aerf: الكروت التلاتة في صف واحد على كل الشاشات، الموبايل كمان */
-@media (max-width:699px){
-  #app .wrap{padding:18px 12px 40px}
-  #app .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-  #app a.card{padding:12px 5px 12px;gap:8px;border-radius:18px}
-  #app a.card::before{inset:4px;border-radius:14px}
-  #app a.card img{width:72px;height:72px;border-radius:18px;box-shadow:var(--sh),0 0 0 2px var(--ring)}
-  #app a.card .nm{font-size:.9rem;line-height:1.2}
-  #app a.card .sd{font-size:.66rem;line-height:1.4;color:var(--mut);text-align:center}
-  #app header.top{gap:8px;padding:8px 2px 10px;margin-bottom:16px}
-  #app header.top h1{font-size:1.25rem}
-  #app header.top p{font-size:.72rem}
-  #app header.top img{width:38px;height:38px;border-radius:10px}
+@keyframes bkPulse{0%,100%{box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 4px var(--ring)}50%{box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 8px rgba(176,138,58,.14)}}
+@keyframes bkNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion: reduce){#app header.top a.bk img,#app header.top a.bk .bl{animation:none!important;transition:none!important}}
+#app .grid{width:100%;max-width:calc(2*var(--cw) + var(--g));margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);justify-items:center;align-content:center;margin:18px auto 0;padding:0 0 8px}
+#app a.card{width:100%;max-width:var(--cw);aspect-ratio:.95;justify-content:center;padding:12px 8px;gap:6px;overflow:hidden}
+#app .wrap[data-lvl="home"] a.card:first-child{justify-self:center;grid-column:1/-1;width:calc(50% - var(--g)/2);max-width:var(--cw)}
+#app a.card img{width:76px;height:76px;border-radius:20px}
+#app a.card .nm{font-size:1rem;line-height:1.25}
+#app a.card .sd{font-size:.7rem;line-height:1.35;color:var(--mut);text-align:center}
+@media (min-width:700px){
+  #app header.top img{width:84px;height:84px;border-radius:22px}
+  #app header.top h1{font-size:2rem}
+  #app header.top p{font-size:1rem}
+  #app .wrap{--g:12px}
+  #app a.card{padding:22px 12px;gap:14px}
+  #app a.card img{width:140px;height:140px;border-radius:28px}
+  #app a.card .nm{font-size:1.35rem}
+  #app a.card .sd{font-size:1rem}
+}
+@media (min-width:1000px){
+  #app .wrap{max-width:900px;--cw:280px}
+  #app a.card img{width:150px;height:150px;border-radius:30px}
+  #app a.card .nm{font-size:1.5rem}
+  #app a.card .sd{font-size:1.05rem}
 }
 @media (max-width:359px){
-  #app a.card img{width:60px;height:60px}
-  #app a.card .nm{font-size:.82rem}
-  #app a.card .sd{font-size:.62rem}
+  #app a.card img{width:68px;height:68px}
+  #app a.card .nm{font-size:.95rem}
+  #app a.card .sd{font-size:.72rem}
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion: no-preference){
+  #app a.card{animation:cardIn .62s cubic-bezier(.2,.75,.3,1) both;animation-delay:calc(var(--i,0)*.09s)}
+  #app a.card img{animation:floatY 5.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.7s)}
+  #app a.card:hover{transform:translateY(-7px);box-shadow:0 24px 48px rgba(90,60,30,.30),0 6px 14px rgba(90,60,30,.16)}
+  #app a.card:hover img{transform:scale(1.08) rotate(-2deg)}
+  #app a.card:active{transform:translateY(-2px) scale(.962)}
+}
+@media (prefers-reduced-motion: reduce){
+  #app a.card,#app a.card img{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -50,34 +91,33 @@
 'use strict';
 const $app = document.getElementById('app');
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const IC = { daily: '/icons/t-taamolat.webp', occ: '/aerf2/icons/t-occasions-aerf2.webp', men: '/icons/t-men.webp', women: '/icons/t-women.webp', bible: '/icons/t-chapter.webp', studies: '/aerf2/icons/t-studies-aerf.webp', kapsula: '/icons/1-t-kapsula.webp' };
+const IC = { daily: '/icons/t-taamolat.webp', occ: '/occasions/icons/icon-192-v5.png', men: '/icons/t-men.webp', women: '/icons/t-women.webp', bible: '/icons/t-chapter.webp', studies: '/aerf2/icons/t-studies-aerf.webp', kapsula: '/icons/1-t-kapsula.webp' };
 const LEVELS = {
   '': { title: 'اعرف', sub: 'إشراف القس تاوضروس ربيع ويصا', cards: [
     { t: 'عظات', s: 'يومية ومناسبات', i: '/aerf2/icons/aerf2-icon-192-v3.png', h: '#/sermons' },
     { t: 'دراسات', s: 'دراسة الكتاب المقدس وكل الشخصيات', i: IC.studies, h: '#/studies' },
     { t: 'كبسولات روحية', s: 'نيافة الأنبا بنيامين', i: IC.kapsula, h: 'https://chapter-in-a-minute.github.io/kapsulat/' }] },
-  'sermons': { title: 'عظات', sub: 'يومية ومناسبات', back: '#/', cards: [
+  'sermons': { title: 'عظات', sub: 'يومية ومناسبات', back: '#/', bi: '/aerf2/icons/aerf2-icon-192-v3.png', cards: [
     { t: 'يومية', s: 'عظات على قراءات اليوم', i: IC.daily, h: '/aerf2/daily/' },
     { t: 'مناسبات', s: 'الأعياد والمناسبات', i: IC.occ, h: '/aerf2/occasions/' }] },
-  'studies': { title: 'دراسات', sub: 'شخصيات وكتاب مقدس', back: '#/', cards: [
+  'studies': { title: 'دراسات', sub: 'شخصيات وكتاب مقدس', back: '#/', bi: IC.studies, cards: [
     { t: 'شخصيات', s: 'رجال ونساء الكتاب', i: IC.men, h: '#/people' },
     { t: 'كتاب مقدس', s: 'العهد القديم والعهد الجديد', i: IC.bible, h: '/aerf2/bible/' }] },
-  'people': { title: 'شخصيات', sub: 'رجال ونساء الكتاب', back: '#/studies', cards: [
+  'people': { title: 'شخصيات', sub: 'رجال ونساء الكتاب', back: '#/studies', bi: IC.men, cards: [
     { t: 'رجال', s: 'شخصيات الكتاب من الرجال', i: IC.men, h: '/aerf2/characters/men/' },
     { t: 'نساء', s: 'شخصيات الكتاب من النساء', i: IC.women, h: '/aerf2/characters/women/' }] }
 };
 function render() {
   const k = (location.hash || '').replace(/^#\/?/, '');
   const L = LEVELS[k] || LEVELS[''];
-  $app.innerHTML = `<div class="wrap">
-    <header class="top">${L.back ? `<a class="ib" href="${L.back}" aria-label="رجوع">›</a>` : `<img src="/aerf2/icons/aerf2-icon-192-v3.png" alt="" width="44" height="44">`}<div><h1>${L.title}</h1><p>${L.sub}</p></div></header>
+  $app.innerHTML = `<div class="wrap" data-lvl="${L.back ? 'sub' : 'home'}">
+    <header class="top">${L.back ? `<a class="ib bk" href="${L.back}" aria-label="رجوع"><img src="${L.bi}" alt="" width="84" height="84"><span class="bl">رجوع</span></a>` : `<img src="/aerf2/icons/aerf2-icon-192-v3.png" alt="" width="44" height="44">`}<div><h1>${L.title}</h1><p>${L.sub}</p></div></header>
     <div class="grid">${L.cards.map((c, i) => `<a class="card" style="--i:${i}" href="${c.h}"><img src="${c.i}" alt="" width="120" height="120"><span class="nm">${c.t}</span><span class="sd">${c.s}</span></a>`).join('')}</div>
   </div>`;
 }
 addEventListener('hashchange', render);
 render();
 </script>
-
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/aerf2/aerf2-sw.js').catch(function(){ });</script>
 </body>
 </html>
