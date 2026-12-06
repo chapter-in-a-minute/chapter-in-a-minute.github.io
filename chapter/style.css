@@ -614,3 +614,31 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .cdxphoto .cdxcover{position:relative;z-index:1}
   .cdxframe{aspect-ratio:auto;inset:10px 10px auto 10px;height:calc(clamp(360px,54vh,470px) - 20px)}
 }
+
+/* ===== «حدث الآن» lights up when a newer build is on the server ===== */
+.cdxq .cq.hot{background:linear-gradient(180deg,#fbe6a8 0%,#efc65f 55%,#dfae3e 100%);border-color:#d9a93a;box-shadow:0 10px 22px -12px rgba(201,162,39,.85),inset 0 0 0 1px rgba(255,255,255,.45)}
+.cdxq .cq.hot .qi{background:rgba(255,255,255,.62);border-color:rgba(140,100,15,.35);color:#6b4a05}
+.cdxq .cq.hot span:last-child{color:#3d2b05}
+:root[data-theme=dark] .cdxq .cq.hot{background:linear-gradient(180deg,#f7d98f 0%,#e8bf5e 55%,#d3a53a 100%);border-color:#efd08a;box-shadow:0 10px 24px -12px rgba(240,201,106,.8),inset 0 0 0 1px rgba(255,255,255,.35)}
+:root[data-theme=dark] .cdxq .cq.hot .qi{background:rgba(255,255,255,.55);border-color:rgba(110,75,10,.4);color:#5a3c05}
+:root[data-theme=dark] .cdxq .cq.hot span:last-child{color:#2c1e04}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .cdxq .cq.hot{background:linear-gradient(180deg,#f7d98f 0%,#e8bf5e 55%,#d3a53a 100%);border-color:#efd08a;box-shadow:0 10px 24px -12px rgba(240,201,106,.8),inset 0 0 0 1px rgba(255,255,255,.35)}
+  :root:not([data-theme=light]) .cdxq .cq.hot .qi{background:rgba(255,255,255,.55);border-color:rgba(110,75,10,.4);color:#5a3c05}
+  :root:not([data-theme=light]) .cdxq .cq.hot span:last-child{color:#2c1e04}
+}
+
+/* ===== verse sits on the photo itself, no brackets, reference without the translation name ===== */
+.cdxphoto .cdxshade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,11,0) 32%,rgba(8,12,11,.22) 54%,rgba(8,12,11,.66) 78%,rgba(8,12,11,.93) 100%)}
+.cdxverse-wrap{position:absolute;inset-inline:14px;bottom:22px;z-index:3;text-align:center}
+.cdxverse-wrap .cdxverse{position:relative;margin:0 auto;padding:0;max-width:31ch;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:calc(15.5px*min(var(--z),1.4));line-height:1.6;color:#fff6e2;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.cdxverse-wrap .cdxverse::before,.cdxverse-wrap .cdxverse::after{content:none;display:none}
+.cdxverse-wrap .cdxvref{margin:7px 0 0;font-family:var(--font-pt);font-weight:700;font-size:calc(11px*min(var(--z),1.4));letter-spacing:.04em;color:#f5d68e;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.cdxverse-wrap>*{opacity:0;animation:cdxUp .8s cubic-bezier(.2,.7,.2,1) forwards}
+.cdxverse-wrap .cdxverse{animation-delay:.34s}
+.cdxverse-wrap .cdxvref{animation-delay:.46s}
+@media (prefers-reduced-motion:reduce){.cdxverse-wrap>*{animation:none;opacity:1}}
+@media(min-width:700px){
+  .cdxverse-wrap{inset-inline:26px;bottom:26px}
+  .cdxverse-wrap .cdxverse{font-size:calc(18px*min(var(--z),1.4));max-width:38ch}
+}

@@ -542,60 +542,6 @@ function apoloBody(obj, doc, openIdx, intro) {
     if (doc.length) out += `<h3 class="aph">عقائد</h3><div class="secs">${apoloBoxes(doc, 'd', openIdx, obj.length)}</div>`;
     return out || '<div class="box">لا يوجد محتوى هنا بعد.</div>';
 }
-const dl = { done: 0, total: 0, running: false, err: false };
-async function downloadAll() {
-    if (dl.running || !window.caches) return;
-    dl.running = true; dl.err = false;
-    try {
-        const c = await caches.open(DATA_CACHE);
-        const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta, b.ap].filter(Boolean).map(f => new URL('data/' + f, location.href).href)).concat(AP2.map(f => new URL('data/' + f, location.href).href)));
-        for (const k of await c.keys()) if (!keep.has(k.url)) await c.delete(k);
-        dl.total = BOOKS.length; dl.done = 0;
-        for (const b of BOOKS) {
-            for (const f of [b.file, b.meta, b.ap].filter(Boolean)) {
-                const url = DU('data/' + f);
-                if (!(await c.match(url))) { const r = await fetch(url, { priority: 'low' }); if (!r.ok) throw new Error('dl'); await c.put(url, r); await new Promise(z => setTimeout(z, 600)); }
-            }
-            dl.done++; paintDl();
-        }
-        for (const f of AP2) {
-            const ap2u = DU('data/' + f);
-            if (!(await c.match(ap2u))) { const r2 = await fetch(ap2u, { priority: 'low' }); if (r2.ok) await c.put(ap2u, r2); }
-        }
-    } catch (e) { dl.err = true; }
-    dl.running = false; if (!dl.err) { try { localStorage.setItem('ekhah-dl-ok', '1'); } catch (e) { } } paintDl();
-    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
-}
-let dlOpen = false, dlRows = null;
-function paintDl() {
-    const el = document.getElementById('dl'); if (!el) return;
-    const p = dl.total ? Math.round(dl.done / dl.total * 100) : 0;
-    const supported = window.caches && ('serviceWorker' in navigator);
-    if (!supported) { el.innerHTML = '<p class="cap">هذا المتصفح لا يدعم العمل دون إنترنت.</p>'; return; }
-    if (dl.err) { el.innerHTML = '<p class="cap">توقف التنزيل (تحقق من الاتصال). <button class="btn" id="dlretry">إعادة المحاولة</button></p>'; const r = document.getElementById('dlretry'); if (r) r.onclick = downloadAll; return; }
-    if (!dl.running && !(dl.total && dl.done === dl.total)) { el.innerHTML = '<button class="btn" id="dlgo">نزّل الكتب للعمل دون إنترنت (نحو 24 ميجا، يفضَّل مع واي فاي)</button>'; const g = document.getElementById('dlgo'); if (g) g.onclick = () => { try { localStorage.setItem('ekhah-dl-ok', '1'); } catch (e) { } downloadAll(); }; return; }
-    const msg = dl.running ? `جارٍ تنزيل الكتب للعمل دون إنترنت: ${ar(dl.done)} من ${ar(dl.total)}` : '✓ كل الكتب محفوظة على هذا الجهاز وتعمل دون إنترنت.';
-    el.innerHTML = `<button class="pcard dlc" id="dlc" aria-expanded="${dlOpen}" aria-controls="dllist"><span class="pct"><span class="pck">الكتب على هذا الجهاز</span><span class="pcn">${msg}</span></span>${dl.running ? `<span class="pcbar" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}<span class="pcgo">${dlOpen ? 'اطوِ القائمة ‹' : 'اعرض الكتب ›'}</span></button><div class="pcl" id="dllist"${dlOpen ? '' : ' hidden'}>${dlOpen && dlRows ? dlRows : ''}</div>`;
-    const c = document.getElementById('dlc'), l = document.getElementById('dllist');
-    c.onclick = async () => {
-        dlOpen = !dlOpen;
-        c.setAttribute('aria-expanded', dlOpen ? 'true' : 'false');
-        l.hidden = !dlOpen;
-        c.querySelector('.pcgo').textContent = dlOpen ? 'اطوِ القائمة ‹' : 'اعرض الكتب ›';
-        if (!dlOpen) return;
-        l.innerHTML = dlRows || '<p class="cap">جارٍ الفحص…</p>';
-        if (dlRows) return;
-        let cache = null; try { cache = await caches.open(DATA_CACHE); } catch (e) { }
-        const rows = [];
-        for (const b of BOOKS) {
-            let has = false;
-            if (cache) { try { has = !!(await cache.match('data/' + b.file)); } catch (e) { } }
-            rows.push(`<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${has ? '✓ محفوظ' : 'لم يُحفظ'}</span></a>`);
-        }
-        dlRows = rows.join(''); l.innerHTML = dlRows;
-    };
-}
-
 // ---------- prose helpers ----------
 const paras = t => String(t || '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean);
 const LEAD_RE = /^([^:：]{2,26}):\s*([\s\S]+)$/;
@@ -645,7 +591,7 @@ function shell(title, body, back, home) {
         ? `<header class="top home"><a class="brand" href="#/" aria-label="${APP}"><img src="icons/hero.jpg" alt="" width="68" height="68" decoding="async"><h1>${title}</h1></a><button class="tbtn" id="zopen" aria-label="حجم الخط وتباعد الأسطر">أ+</button><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button><a class="btn" href="${HOME}" aria-label="${HUB}">${HUB}</a></header>`
         : `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<a class="btn" href="${HOME}" aria-label="${HUB}">${HUB}</a><h1>${title}</h1><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>${zbar()}</header>`;
     $app.classList.toggle('home', !!home);
-    $app.innerHTML = `${hd}<main>${body}</main><div class="bar" id="upd"><span>يوجد تحديث للتطبيق.</span><button class="btn on" id="updbtn">تحديث الآن</button></div>`;
+    $app.innerHTML = `${hd}<main>${body}</main>`;
     $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
     const tb = $app.querySelector('[data-theme-toggle]');
     if (tb) tb.onclick = cycleTheme;
@@ -738,7 +684,7 @@ async function fillHeroVerse() {
     let t = heroV.t;
     if (t.length > 190) t = t.slice(0, 190).replace(/\s+\S*$/, '') + '…';
     el.textContent = t;
-    vr.textContent = lt.b.name + ' ' + arsc(lt.n) + ': ' + arsc(heroV.n) + ' · فان دايك';
+    vr.textContent = lt.b.name + ' ' + arsc(lt.n) + ': ' + arsc(heroV.n);
 }
 function updateNow(btn) {
     const lab = btn.querySelector('span:last-child');
@@ -799,15 +745,20 @@ function viewIndex() {
     const chapLabel = lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : '';
     shell(APPX, `
   <section class="codex" aria-label="افتتاحية التطبيق">
-    <div class="cdxphoto"><img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high"></div>
+    <div class="cdxphoto">
+      <img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high">
+      <span class="cdxshade" aria-hidden="true"></span>
+      <div class="cdxverse-wrap">
+        <p class="cdxverse" id="cdxverse"></p>
+        <p class="cdxvref" id="cdxvref"></p>
+      </div>
+      <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
     <div class="cdxbody">
       <p class="cdxk">الكتاب المقدس · ${ar(canon().length)} سفرًا</p>
       <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
       <div class="cdxorn">${CDX_ORN}</div>
-      <p class="cdxverse" id="cdxverse"></p>
-      <p class="cdxvref" id="cdxvref"></p>
     </div>
-    <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </section>
   <a class="cdxcta" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
     <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${ar(rt.pct)}٪</b></span>
@@ -833,7 +784,6 @@ function viewIndex() {
   </div>`}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
-  <div id="dl"></div>
   <p class="cap">${ar(canon().length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
   <p class="cap">نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>`, null, true);
     const q = document.getElementById('q');
@@ -850,9 +800,10 @@ function viewIndex() {
         else if (a === 'dl') { const d = document.getElementById('dl'); if (d) { go(d); d.classList.add('hi'); setTimeout(() => d.classList.remove('hi'), 2200); } }
         else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); }
     });
-    paintDl();
     fillHeroVerse();
     heroMotion();
+    markUpd();
+    checkUpd();
 }
 
 // ---------- testament section ----------
@@ -1184,7 +1135,23 @@ async function viewSearch(q) {
 
 // ---------- update + service worker ----------
 let updateReady = null;
-function showUpd() { const u = document.getElementById('upd'); if (!u) return; u.classList.add('show'); document.getElementById('updbtn').onclick = () => { if (updateReady) updateReady.postMessage('skip'); }; }
+let updPending = false;
+function showUpd() { updateReady = updateReady || true; markUpd(); }
+function markUpd() {
+    const b = document.querySelector('[data-act="upd"]');
+    if (b) b.classList.toggle('hot', !!updateReady || !!updPending);
+}
+async function checkUpd() {
+    let local = '';
+    try { if (window.caches) { const ks = await caches.keys(); const k = ks.find(x => x.indexOf('ekhah-shell-') === 0); if (k) local = k.slice(12); } } catch (e) { }
+    if (local) {
+        try {
+            const r = await fetch(new URL('sw.js', location.href).href + '?v=' + Date.now(), { cache: 'no-store' });
+            if (r.ok) { const t = await r.text(); const m = t.match(/BUILD\s*=\s*'([^']+)'/); if (m && m[1] !== local) updPending = true; }
+        } catch (e) { }
+    }
+    markUpd();
+}
 function setupSW() {
     if (!('serviceWorker' in navigator)) return;
     navigator.serviceWorker.register('sw.js').then(reg => {
@@ -1192,6 +1159,7 @@ function setupSW() {
         if (reg.waiting && navigator.serviceWorker.controller) { updateReady = reg.waiting; showUpd(); }
         reg.addEventListener('updatefound', () => track(reg.installing));
         setInterval(() => reg.update().catch(() => { }), 6 * 3600 * 1000);
+        checkUpd();
     }).catch(() => { });
     let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
@@ -1209,6 +1177,5 @@ window.addEventListener('hashchange', route);
     } catch (e) { $app.innerHTML = '<p style="padding:20px">تعذر تحميل الفهرس. افتح التطبيق مرة واحدة مع اتصال بالإنترنت.</p>'; return; }
     route();
     if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
-    let autoDl = false; try { autoDl = !!localStorage.getItem('ekhah-dl-ok'); } catch (e) { }
-    if (autoDl) setTimeout(downloadAll, 15000); else paintDl();
+    checkUpd();
 })();
