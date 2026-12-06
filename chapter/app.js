@@ -527,7 +527,7 @@ function apoloBoxes(list, kind, openIdx, offset) {
         if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote>${f.url ? `<p class="cap"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source || 'المصدر')}</a></p>` : ''}</details>`).join('')}</div>`;
         const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('');
         const srch = b.title + ' ' + (b.objection || (b.body || []).join(' ')) + ' ' + (b.tags || []).join(' ') + ' ' + (b.who || '') + ' ' + (b.quote || '') + ' ' + (b.note || '') + ' ' + (b.srcs || []).concat(b.more || []).map(s => s.name).join(' ');
-        return cardSection(offset + i, <span class="cd-tl">${esc(b.title)}</span>${tags ? `<span class="aptags">${tags}</span>` : ''}, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
+        return cardSection(offset + i, `<span class="cd-tl">${esc(b.title)}</span>${tags ? `<span class="aptags">${tags}</span>` : ''}`, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
     }).join('');
 }
 function apoloBody(obj, doc, openIdx, intro) {
