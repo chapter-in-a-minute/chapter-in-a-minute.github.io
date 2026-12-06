@@ -6,6 +6,9 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'المدخل';
 const LITE = (typeof window !== 'undefined' && window.LITE) || null;
 const DB = (LITE && LITE.base) || '';
 const DU = u => DB + u;
+const AP2 = 'apolo2.e296987338.json';
+const AP2BOOKS = 'gen,exo,dan,lev,num,de,jo,jdg,rut,sa1,sa2,ki1,ki2,chr1,chr2,ezr,neh,est,job,pro,ecc,isa,jer,lam'.split(',');
+const ap2Has = b => !!b && AP2BOOKS.indexOf(b.id) >= 0;
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const APP = 'إصحاح X دقيقة';
@@ -480,20 +483,41 @@ async function getApolo(b) {
     cacheMem[k] = await res.json();
     return cacheMem[k];
 }
+async function getApolo2(b) {
+    if (!b) return null;
+    const k = '.ap2';
+    if (!cacheMem[k]) {
+        const url = DU('data/' + AP2);
+        let res = null;
+        try { if (window.caches) res = await caches.match(url); } catch (e) { }
+        if (!res) {
+            try { res = await fetch(url); } catch (e) { return null; }
+            if (!res.ok) return null;
+            try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
+        }
+        try { cacheMem[k] = await res.json(); } catch (e) { return null; }
+    }
+    const one = cacheMem[k] && cacheMem[k].books && cacheMem[k].books[b.id];
+    return one ? { book: one } : null;
+}
 function apoloBoxes(list, kind, openIdx, offset) {
     return list.map((b, i) => {
         let inner = '';
         if (kind === 'o') inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div><span class="apq-l">الرد</span>${b.reply.map(p => `<p>${refsHTML(p)}</p>`).join('')}`;
+        if (b.who) inner += `<p class="cap">مَن يطرحه: ${esc(b.who)}</p>`;
         else inner += (b.body || []).map(p => `<p>${refsHTML(p)}</p>`).join('');
         if ((b.verses || []).length) inner += `<div class="apvs">${b.verses.map(v => `<p class="v"><b>${esc(v.ref)}</b>${esc(v.text)}</p>`).join('')}</div>`;
+        if (b.quote) inner += `<blockquote class="fqq">«${refsHTML(b.quote)}»</blockquote>`;
+        if ((b.srcs || []).length) inner += `<div class="apfs">${b.srcs.map(s => `<p class="cap"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}${s.type ? ` · ${esc(s.type)}` : ''}</a></p>`).join('')}</div>`;
         if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote>${f.url ? `<p class="cap"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source || 'المصدر')}</a></p>` : ''}</details>`).join('')}</div>`;
         const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('');
-        const srch = b.title + ' ' + (b.objection || (b.body || []).join(' ')) + ' ' + (b.tags || []).join(' ');
+        const srch = b.title + ' ' + (b.objection || (b.body || []).join(' ')) + ' ' + (b.tags || []).join(' ') + ' ' + (b.who || '') + ' ' + (b.quote || '') + ' ' + (b.srcs || []).map(s => s.name).join(' ');
         return cardSection(offset + i, `${esc(b.title)} ${tags}`, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
     }).join('');
 }
-function apoloBody(obj, doc, openIdx) {
+function apoloBody(obj, doc, openIdx, intro) {
     let out = '';
+    if (intro) out += `<div class="box">${refsHTML(intro)}</div>`;
     if (obj.length) out += `<h3 class="aph">شبهات وردود</h3><div class="secs">${apoloBoxes(obj, 'o', openIdx, 0)}</div>`;
     if (doc.length) out += `<h3 class="aph">عقائد</h3><div class="secs">${apoloBoxes(doc, 'd', openIdx, obj.length)}</div>`;
     return out || '<div class="box">لا يوجد محتوى هنا بعد.</div>';
@@ -504,7 +528,7 @@ async function downloadAll() {
     dl.running = true; dl.err = false;
     try {
         const c = await caches.open(DATA_CACHE);
-        const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta, b.ap].filter(Boolean).map(f => new URL('data/' + f, location.href).href)));
+        const keep = new Set(BOOKS.flatMap(b => [b.file, b.meta, b.ap].filter(Boolean).map(f => new URL('data/' + f, location.href).href)).concat([new URL('data/' + AP2, location.href).href]));
         for (const k of await c.keys()) if (!keep.has(k.url)) await c.delete(k);
         dl.total = BOOKS.length; dl.done = 0;
         for (const b of BOOKS) {
@@ -514,6 +538,8 @@ async function downloadAll() {
             }
             dl.done++; paintDl();
         }
+        const ap2u = DU('data/' + AP2);
+        if (!(await c.match(ap2u))) { const r2 = await fetch(ap2u, { priority: 'low' }); if (r2.ok) await c.put(ap2u, r2); }
     } catch (e) { dl.err = true; }
     dl.running = false; if (!dl.err) { try { localStorage.setItem('ekhah-dl-ok', '1'); } catch (e) { } } paintDl();
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
@@ -855,7 +881,10 @@ async function viewBook(b, keep) {
     if (b.meta) { try { meta = await getMeta(b); } catch (e) { } }
     let apd = null;
     if (b.ap) { try { apd = await getApoloBook(b); } catch (e) { } }
-    const hasApBO = !!(apd && (apd.book.objections || []).length);
+    const hasApBO = !!((apd && (apd.book.objections || []).length) || ap2Has(b));
+    let ap2 = null;
+    if (bookTab === 'apolo' && ap2Has(b)) { try { ap2 = await getApolo2(b); } catch (e) { } }
+    const apObjs = [].concat((apd && apd.book.objections) || [], (ap2 && ap2.book.objections) || []);
     const hasApBD = !!(apd && (apd.book.doctrines || []).length);
     if ((!meta && bookTab !== 'ch' && bookTab !== 'apolo' && bookTab !== 'apold') || (bookTab === 'apolo' && !hasApBO) || (bookTab === 'apold' && !hasApBD)) bookTab = 'ch';
     const bTabs = BOOK_TABS.concat(hasApBO ? [['apolo', 'دفاعيات']] : [], hasApBD ? [['apold', 'عقيدة']] : []);
@@ -863,7 +892,7 @@ async function viewBook(b, keep) {
     if (meta || hasApBO || hasApBD) body += `<div class="tabs booktabs" role="tablist">${bTabs.map(([v, l]) => `<button class="btn tabt${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${BTAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
     if (bookTab === 'intro' && meta) body += metaBody(b, meta, b.id + '.intro', 'intro');
     else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
-    else if (bookTab === 'apolo' && hasApBO) body += apoloBody(apd.book.objections || [], [], -1);
+    else if (bookTab === 'apolo' && hasApBO) body += apoloBody(apObjs, [], -1, (ap2 && ap2.book.intro) || (apd && apd.book.intro));
     else if (bookTab === 'apold' && hasApBD) body += apoloBody([], apd.book.doctrines || [], -1);
     else body += `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${rd.includes(c.n) ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</a>`).join('')}</div><div class="grid">${b.ch.map(c => `<a class="card" href="#/b/${b.id}/${c.n}"><span class="num">${ar(c.n)}${rd.includes(c.n) ? ' ✓' : ''}</span><span class="nm">${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`).join('')}</div>`;
     if (bookTab === 'ch' && PART[b.id]) {
