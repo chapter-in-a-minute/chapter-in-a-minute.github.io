@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-38';
+const BUILD = 'aerf2-39';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -14,6 +14,11 @@ const CORE = [
   '/aerf2/index.html',
   '/aerf2/app.webmanifest',
   '/aerf2/daily/',
+  '/aerf2/daily/manifest.webmanifest',
+  '/aerf2/daily/icons/icon-192-v5.png',
+  '/aerf2/daily/icons/icon-512-v5.png',
+  '/aerf2/daily/icons/maskable-512-v5.png',
+  '/aerf2/daily/icons/apple-touch-icon-v5.png',
   '/aerf2/occasions/',
   '/aerf2/bible/',
   '/aerf2/characters/men/',
