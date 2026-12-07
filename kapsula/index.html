@@ -110,6 +110,8 @@ html[data-theme="dark"] .miniBtns .mb{background:rgba(36,29,23,.94);border-color
   font-size:12px;color:#7c2233;cursor:pointer;font-family:inherit;padding:0}
 .chip.on{border-color:#7c2233;box-shadow:0 0 0 3px rgba(124,34,51,.18)}
 .chip .dot{width:22px;height:22px;border-radius:999px;display:block}
+.pqrow{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;font-weight:700;color:#7c2233;cursor:pointer}
+.pqrow input{width:20px;height:20px;accent-color:#7c2233;margin:0}
 .phrow{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fbf7ee;border:1px dashed #dcc9a2;
   border-radius:12px;padding:8px 10px;margin-top:8px;font-size:17px}
 .phrow button{border:0;background:#fdecec;color:#b3261e;font-size:15px;border-radius:9px;padding:6px 10px;cursor:pointer;font-family:inherit}
@@ -237,10 +239,12 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
         <div class="chips" id="phColors"></div>
         <label>الخط</label>
         <select id="phFont"></select>
+        <label class="pqrow"><input type="checkbox" id="pqAuto" checked> القول الآبائي «يقول القديس …» يطلع كحلي بإطار</label>
         <button class="btn ghost" id="phAdd" style="margin-top:12px">＋ ضيف العبارة</button>
         <div id="phList"></div>
         <div class="hint" id="phCount"></div>
         <div class="hint">التنسيق بيتطبق على كل مرة تظهر فيها العبارة في النص، وتقدر تضيف أكتر من عبارة.</div>
+        <div class="hint">أسهل طريقة: حدّد الكلام بعينك في خانة «نص الكبسولة» وهو هينزل في خانة العبارة لوحده.</div>
       </div>
     </div>
 
@@ -274,6 +278,8 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 const W=488,H=800;
 const BODYFONT='Amiri';
 const QFONT='ArefRuqaa';   // خط القول الآبائي
+/* PATCH27 مفتاح القول الآبائي: true = أوتوماتيك زي دلوقتي، false = نص عادي لحد ما المستخدم يختاره */
+let PQ_AUTO=true;
 const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',yellow:'#FCF36C',
          nameRed:'#9B0000',navy:'#00005A',verseRed:'#8B0000',quoteBlue:'#00005A',footer:'#000050'};
 const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
@@ -314,6 +320,7 @@ function lastBaseline(lines,fs,lh){
   return y;
 }
 function fits(lines,fs,lh){
+  if(lines.some(l=>l.overflow)) return false;
   const bodyH=BB-BT-TBH;
   let tot=0; lines.forEach(l=>tot+=incOf(l,fs,lh));
   if(tot>bodyH) return false;
@@ -525,8 +532,7 @@ function itemsOf(text,verses,fs){
   };
   const inline=(p)=>{
     const num=/^\s*[0-9٠-٩]+\s*[.)\-]/.test(p);
-    p=p.replace(/كما يقول الكتاب/g,'!!كما يقول الكتاب!!');
-    const plain=(str)=>pushWords(str,num,num?'navy':null);
+    const plain=(str)=>pushWords(str,num,null);
     const re=/«[^»]*»|\*\*[^*]+\*\*|!![^!]+!!|@@[^@]+@@/g; let last=0,m;
     while((m=re.exec(p))){
       if(m.index>last) plain(p.slice(last,m.index));
@@ -578,6 +584,7 @@ function itemsOf(text,verses,fs){
     if(pi) out.push({kind:'break'});
     let pos=0;
     const reQ=new RegExp(PQ_RE.source,'g');
+    if(!PQ_AUTO) reQ.lastIndex=p.length;
     let mm;
     while((mm=reQ.exec(p))){
       const cand=mm.index+(mm[0].length-mm[1].length);
@@ -610,6 +617,40 @@ function itemsOf(text,verses,fs){
   return out;
 }
 
+/* PATCH29 لفّ الآية: سطر واحد لو دخلت، وإلا سطور متوازنة بالطول (٢ أو ٣ أو أكتر حسب الطول)،
+   بدون كسر كلمة، وبدون سطر أخير فيه كلمة واحدة */
+function verseLines(text,mc,vmax){
+  const ws=String(text).split(/\s+/).filter(Boolean);
+  const w=ws.map(x=>mc.measureText(x).width);
+  const sp=mc.measureText(' ').width;
+  const pack=(T)=>{
+    const out=[]; let s=0,acc=0;
+    for(let i=0;i<ws.length;i++){
+      const add=(i>s?sp:0)+w[i];
+      if(i>s && acc+add>T){ out.push([s,i-1]); s=i; acc=w[i]; }
+      else acc+=add;
+    }
+    out.push([s,ws.length-1]);
+    return out;
+  };
+  let k=pack(vmax).length; if(k<2) k=2;
+  const ok=(gs)=>{ if(gs.length>k) return false;
+    if(gs.length>1 && gs[gs.length-1][1]===gs[gs.length-1][0]) return false;
+    return true; };
+  let lo=Math.max.apply(null,w), hi=vmax, best=null;
+  for(let it2=0;it2<26;it2++){
+    const T=(lo+hi)/2; const gs=pack(T);
+    if(ok(gs)){ best=gs; hi=T; } else lo=T;
+  }
+  let gs=best||pack(vmax);
+  let guard=0;
+  while(gs.length>1 && gs[gs.length-1][1]===gs[gs.length-1][0] && guard++<6){
+    const a=gs[gs.length-2], b=gs[gs.length-1];
+    if(a[1]-a[0]>=1){ a[1]=a[1]-1; b[0]=b[0]-1; } else break;
+  }
+  return gs.map(g=>{ const t=ws.slice(g[0],g[1]+1).join(' '); return {t:t,w:mc.measureText(t).width}; });
+}
+
 function layout(items,maxW,fs,lh){
   const lines=[]; let cur=[],cw=0; let paraStart=false;
   const push=(isBreak)=>{ if(cur.length){ lines.push({words:cur,width:cw,center:false,last:!!isBreak,paraStart:paraStart,qg:(cur[0].qg!=null?cur[0].qg:-1)}); cur=[]; cw=0; paraStart=false; } };
@@ -621,10 +662,9 @@ function layout(items,maxW,fs,lh){
       if(it.w<=vmax){ lines.push({words:[it],width:it.w,center:true}); }
       else {
         const mc=document.createElement('canvas').getContext('2d'); mc.font=fontOf(true,fs);
-        const ws=it.text.split(/\s+/).filter(Boolean); let row='';
-        const flush=()=>{ if(row){ lines.push({words:[{kind:'verse',text:row,w:mc.measureText(row).width,vcolor:it.vcolor}],width:mc.measureText(row).width,center:true,vcont:true}); row=''; } };
-        ws.forEach(w=>{ const t=row?row+' '+w:w; if(row&&mc.measureText(t).width>vmax){ flush(); row=w; } else row=t; });
-        flush();
+        verseLines(it.text,mc,vmax).forEach((part,idx)=>{
+          lines.push({words:[{kind:'verse',text:part.t,w:part.w,vcolor:it.vcolor}],width:part.w,center:true,vcont:idx>0,overflow:part.w>vmax});
+        });
       }
       if(it.ref) lines.push({kind:'ref',text:it.ref,center:true});
       return; }
@@ -1060,6 +1100,27 @@ if('serviceWorker' in navigator){
 </script>
 <script>/* الرجوع يرجع للصفحة اللي جه منها، ولو مفيش تاريخ تنقّل يروح للرئيسية */
 (function(){var b=document.getElementById('bk');if(!b)return;b.addEventListener('click',function(e){if(history.length>1){e.preventDefault();history.back();}});})();
+/* PATCH27 تحديد جزء من النص → خانة العبارة */
+(function(){
+  const tx=$('#text'), ph=$('#phText'); if(!tx||!ph) return;
+  const fill=()=>{
+    const a=tx.selectionStart,b=tx.selectionEnd;
+    if(a==null||b==null||b<=a) return;
+    const sel=tx.value.slice(a,b).replace(/\s+/g,' ').trim();
+    if(sel && sel.length<=160) ph.value=sel;
+  };
+  ['select','mouseup','touchend','keyup'].forEach(ev=>tx.addEventListener(ev,fill));
+  const cb=$('#pqAuto');
+  try{ if(localStorage.getItem('kapsula_pq_auto')==='0') PQ_AUTO=false; }catch(e){}
+  if(cb){
+    cb.checked=PQ_AUTO;
+    cb.addEventListener('change',()=>{
+      PQ_AUTO=cb.checked;
+      try{ localStorage.setItem('kapsula_pq_auto',cb.checked?'1':'0'); }catch(e){}
+      draw();
+    });
+  }
+})();
 </script>
 </body>
 </html>
