@@ -259,7 +259,7 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
         <canvas id="cv"></canvas>
         <button class="btn" id="dl">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
-          نزّل الصورة PNG (2x)
+          نزّل الصورة PNG (4x)
         </button>
         <div class="dlhelp">على الآيفون: التنزيل بيفتح قائمة المشاركة، اختار «حفظ في الصور».
           <br>لو مظهرش، <a id="dlsave">اضغط هنا واحفظ الصورة بالضغط المطوّل</a>.</div>
@@ -271,7 +271,7 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
       </div>
     </div>
   </div>
-  <footer class="foot">مقاس الصورة 976×1600 (488×800 بدقة 2x) — نفس مقاس القناة بالظبط</footer>
+  <footer class="foot" id="sizeFoot">مقاس الصورة —</footer>
 </div>
 
 <script>
@@ -923,6 +923,9 @@ function render(){
   const d=data(); const h=capsuleHeight(d);
   cv.width=W*S; cv.height=h*S;
   renderCapsule(cv.getContext('2d'),d,S,h);
+  /* PATCH31 الفوتر بيعرض مقاس التصدير الفعلي (نفس الدالة اللي بتعمل كانفس التصدير) */
+  const ft=$('#sizeFoot');
+  if(ft) ft.textContent='مقاس الصورة '+(W*EXPORT_SCALE)+'×'+(h*EXPORT_SCALE)+' ('+W+'×'+h+' بدقة '+EXPORT_SCALE+'x) — نفس مقاس القناة بالظبط';
 }
 function draw(){
   if(raf) return;
