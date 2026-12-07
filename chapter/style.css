@@ -833,3 +833,16 @@ header.top .tbtn.thm::before{display:block!important;font-size:18px!important;li
 #app .rprog{height:5px!important;border-radius:999px!important;background:#efe3c9!important;margin:10px 0 2px!important;overflow:hidden!important;box-shadow:inset 0 0 0 1px rgba(176,141,63,.35)!important}
 #app .rprog i{background:#b08d3f!important;border-radius:999px!important}
 :root[data-theme=dark] #app .rprog{background:#3a2f22!important}
+
+/* ===== شاشة «عن التطبيق» ===== */
+#aboutBtn{margin:6px auto 30px;display:block}
+#aboutOverlay{position:fixed;inset:0;z-index:300;background:var(--bg);color:var(--ink);overflow:auto;-webkit-overflow-scrolling:touch}
+#aboutOverlay[hidden]{display:none}
+.aboutbox{max-width:680px;margin:0 auto;padding:14px 16px 40px}
+.abouthead{display:flex;align-items:center;gap:10px;padding:6px 0 12px;border-bottom:1.5px solid var(--gold);margin-bottom:14px}
+.abouthead h2{margin:0;font-size:1.15em;color:var(--teal);font-family:var(--font-pt);font-weight:700}
+.abouthead .aback{min-height:40px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;background:var(--card);color:var(--teal);font:inherit;font-weight:700;font-size:.88em;cursor:pointer}
+.aboutbox h3{margin:18px 0 6px;font-size:1em;color:var(--teal);font-family:var(--font-pt);font-weight:700}
+.aboutbox p{margin:0 0 8px;line-height:1.9;color:var(--ink)}
+.aboutbox .aboutlead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700}
+.aboutver{color:var(--ink2);font-size:.86em}

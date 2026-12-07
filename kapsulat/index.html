@@ -139,6 +139,21 @@ header small{font-size:.66em!important;line-height:1.2}
 .drum::-webkit-scrollbar{display:none}
 .di{display:flex;align-items:center;justify-content:center;width:100%;height:40px;background:none;border:1.5px solid transparent;border-radius:13px;padding:0;font:inherit;font-weight:700;font-size:1.02em;color:#b9ad9c;cursor:pointer}
 .di.on{color:var(--r);background:var(--bg);border-color:var(--gold);box-shadow:var(--sh)}
+
+/* ===== شاشة «عن التطبيق» ===== */
+#aboutBtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px auto 34px;padding:0 18px;min-height:44px;
+  border:1.5px solid var(--gold);border-radius:999px;background:#fffdf8;color:var(--r);font:inherit;font-weight:700;font-size:.92em;cursor:pointer;
+  box-shadow:0 3px 10px rgba(0,0,0,.06)}
+#about{position:fixed;inset:0;z-index:120;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+#about[hidden]{display:none}
+.aboutbox{max-width:680px;margin:0 auto;padding:14px 16px 40px}
+.abouthead{display:flex;align-items:center;gap:10px;padding:6px 0 12px;border-bottom:1.5px solid var(--gold2);margin-bottom:14px}
+.abouthead h2{margin:0;font-size:1.15em;color:var(--r)}
+.abouthead .back{min-height:38px;padding:0 13px;font-size:.86em;cursor:pointer}
+.aboutbox h3{margin:18px 0 6px;font-size:.95em;color:var(--r)}
+.aboutbox p{margin:0 0 8px;line-height:1.9;color:var(--t)}
+.aboutbox .aboutlead{background:var(--c);border:1.5px solid var(--gold2);border-radius:16px;padding:14px;color:var(--t);font-weight:700}
+.aboutver{color:var(--m);font-size:.85em}
 </style></head><body>
 <script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
 (function(){try{
@@ -157,6 +172,30 @@ header small{font-size:.66em!important;line-height:1.2}
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
 <header><img class="hicon" src="icon-192.png" alt=""><h1>كبسولات روحية</h1><div class="rule"></div><small>نيافة الأنبا بنيامين مطران المنوفية</small></header>
 <main id="m"></main>
+<button id="aboutBtn" type="button">عن التطبيق</button>
+<div id="about" hidden>
+  <div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">
+    <div class="abouthead"><button type="button" class="back" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2>عن التطبيق</h2></div>
+    <p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p>
+    <h3>التطبيق</h3>
+    <p>أرشيف «كبسولات روحية»: كبسولة لكل يوم، مع البحث والترتيب والحفظ والمشاركة، ويعمل بدون إنترنت.</p>
+    <h3>المصادر</h3>
+    <p>محتوى الكبسولات من كبسولات نيافة الأنبا بنيامين، مطران المنوفية.</p>
+    <h3>الإصدار</h3>
+    <p class="aboutver" id="aboutVer">kaps-v4</p>
+  </div>
+</div>
+<script>
+(function(){var b=document.getElementById('aboutBtn'),o=document.getElementById('about'),c=document.getElementById('aboutClose');
+ function open(){o.hidden=false;document.body.style.overflow='hidden';o.scrollTop=0;try{history.pushState({about:1},'')}catch(e){}}
+ function close(){o.hidden=true;document.body.style.overflow='';}
+ b.onclick=open;c.onclick=close;
+ addEventListener('popstate',function(){if(!o.hidden)close();});
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.hidden)close();});
+ fetch('sw.js').then(function(r){return r.text()}).then(function(t){var m=t.match(/V\s*=\s*'([^']+)'/);var v=document.getElementById('aboutVer');if(m&&v)v.textContent=m[1];}).catch(function(){});
+})();
+</script>
+
 <button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 let ALL=[],D=[],idx={};

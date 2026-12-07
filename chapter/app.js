@@ -879,7 +879,8 @@ function viewIndex() {
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
   <p class="cap">${ar(canon().length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
-  <p class="cap">نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>`, null, true);
+  <p class="cap">نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>
+  <div class="actions"><button class="btn" id="aboutBtn" type="button">عن التطبيق</button></div>`, null, true);
     const q = document.getElementById('q');
     q.oninput = () => { idxQ = q.value; const p = q.selectionStart; viewIndex(); const n = document.getElementById('q'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) { } } };
     document.getElementById('deep').onclick = () => { if (norm(idxQ.trim()).length < 2) { q.focus(); return; } location.hash = '#/s/' + encodeURIComponent(idxQ.trim()); };
@@ -1276,4 +1277,28 @@ window.addEventListener('hashchange', route);
     route();
     if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
     checkUpd();
+})();
+
+/* ===== شاشة «عن التطبيق» ===== */
+(function () {
+  var wrap = document.createElement('div');
+  wrap.id = 'aboutOverlay';
+  wrap.hidden = true;
+  wrap.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">'
+    + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2>عن التطبيق</h2></div>'
+    + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
+    + '<h3>التطبيق</h3><p>تفسير الكتاب المقدس كله، سفرًا سفرًا، بنقاط مبسطة لكل إصحاح، مع الدفاعيات والعقائد وتطبيق عملي، ويعمل بدون إنترنت بعد التحميل.</p>'
+    + '<h3>المصادر</h3><p>نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل.</p>'
+    + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">b56812aca0</p>'
+    + '</div>';
+  document.body.appendChild(wrap);
+  function open() { wrap.hidden = false; wrap.scrollTop = 0; }
+  function close() { wrap.hidden = true; }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#aboutBtn')) { e.preventDefault(); open(); }
+    else if (t && t.id === 'aboutClose') { close(); }
+  });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wrap.hidden) close(); });
+  fetch('sw.js').then(function (r) { return r.text(); }).then(function (t) { var m = t.match(/BUILD\s*=\s*'([^']+)'/); var v = document.getElementById('aboutVer'); if (m && v) v.textContent = m[1]; }).catch(function () {});
 })();

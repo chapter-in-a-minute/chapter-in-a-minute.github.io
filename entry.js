@@ -132,3 +132,30 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     } catch (e) {}
   }
 })();
+
+/* ===== شاشة «عن التطبيق» ===== */
+(function () {
+  function mount() {
+    var app = document.getElementById('app');
+    if (!app || document.getElementById('aboutBtn')) return;
+    var b = document.createElement('button');
+    b.id = 'aboutBtn'; b.type = 'button'; b.textContent = 'عن التطبيق';
+    app.appendChild(b);
+    var o = document.createElement('div');
+    o.id = 'about'; o.hidden = true;
+    o.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">'
+      + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2>عن التطبيق</h2></div>'
+      + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
+      + '<h3>التطبيق</h3><p>المدخل: بوابة تجمع تطبيقات الخدمة في مكان واحد — تفسير الكتاب المقدس، عظات المناسبات، تأملات القطمارس، شخصيات الكتاب، افهم النفسية، وكبسولة. وكل تطبيق يعمل بدون إنترنت بعد أول فتحة.</p>'
+      + '<h3>المصادر</h3><p>كل تطبيق فيه مصادر مواده في شاشة «عن التطبيق» الخاصة به.</p>'
+      + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">hub56adc5c7f7</p>'
+      + '</div>';
+    document.body.appendChild(o);
+    b.onclick = function () { o.hidden = false; o.scrollTop = 0; };
+    o.addEventListener('click', function (e) { if (e.target && e.target.id === 'aboutClose') o.hidden = true; });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && !o.hidden) o.hidden = true; });
+    fetch('sw.js').then(function (r) { return r.text(); }).then(function (t) { var m = t.match(/BUILD\s*=\s*'([^']+)'/); var v = document.getElementById('aboutVer'); if (m && v) v.textContent = m[1]; }).catch(function () {});
+  }
+  addEventListener('load', function () { setTimeout(mount, 200); });
+  setTimeout(mount, 900);
+})();
