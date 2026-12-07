@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الجزء الرابع — دراسات في العهد الجديد</title>
+<meta name="description" content="دراسات في العهد الجديد — الجزء الرابع (رسائل الكاثوليكون + سفر الرؤيا) — القس تاوضروس ربيع ويصا">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6efe0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="الجزء الرابع">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar" id="appbar">
+    <div class="bar">
+      <button class="ico back" id="btnBack" aria-label="رجوع" title="رجوع">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="titles">
+        <div class="kicker" id="barKicker">دراسات في العهد الجديد</div>
+        <div class="ttl" id="barTitle">الجزء الرابع</div>
+      </div>
+      <a class="ico portal" href="../" title="المدخل" aria-label="المدخل">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>
+        <span>المدخل</span>
+      </a>
+    </div>
+    <div class="tools">
+      <div class="toolgroup" role="group" aria-label="حجم الخط">
+        <button class="tbtn" id="fsMinus" aria-label="تصغير الخط">A−</button>
+        <button class="tbtn pct" id="fsPct" title="إعادة الحجم">١٠٠٪</button>
+        <button class="tbtn" id="fsPlus" aria-label="تكبير الخط">A+</button>
+      </div>
+      <div class="toolgroup" role="group" aria-label="تباعد الأسطر">
+        <button class="tbtn" id="lhMinus" aria-label="تقليل التباعد">↕−</button>
+        <button class="tbtn" id="lhPlus" aria-label="زيادة التباعد">↕+</button>
+      </div>
+      <div class="toolgroup">
+        <button class="tbtn" id="btnSearch" aria-label="بحث">بحث</button>
+        <button class="tbtn" id="btnNight" aria-label="الوضع الليلي">☾</button>
+        <button class="tbtn" id="btnTop" aria-label="أعلى الصفحة">↑</button>
+      </div>
+    </div>
+    <div class="scroller" id="barProgress"></div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="foot">
+    <span>دراسات في العهد الجديد — الجزء الرابع</span>
+    <span class="dot">·</span>
+    <span>القس تاوضروس ربيع ويصا</span>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
