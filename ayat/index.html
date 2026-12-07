@@ -416,6 +416,17 @@ function loadScene(sc){
     var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p18dee32653'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
   });
 }
+var hiP = {};
+function loadHi(sc){
+  if (!sc) return Promise.resolve(null);
+  if (hiP[sc.id]) return hiP[sc.id];
+  hiP[sc.id] = new Promise(function(res){
+    var done = function(){ var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = window.SCENE_HI[sc.id]; };
+    if (window.SCENE_HI && window.SCENE_HI[sc.id]) { done(); return; }
+    var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=p18dee32653'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
+  });
+  return hiP[sc.id];
+}
 function scenesFor(theme){
   var t = FALLBACK[theme] || theme;
   var list = SCENES.filter(function(s){ return s.theme === t; });
@@ -447,6 +458,7 @@ function draw(){
   var p = sc ? loadScene(sc).catch(function(){ sc = null; return null; }) : Promise.resolve(null);
   var p2 = sc2 ? loadScene(sc2).catch(function(){ sc2 = null; return null; }) : Promise.resolve(null);
   if (state.font) p = p.then(function(){ return ensureFont(state.font); });
+  window.__cur = { sc: sc, sc2: sc2 };
   Promise.all([p, p2]).then(function(){
     requestAnimationFrame(function(){
       AYAT.compose(cv, {W:SZ()[0], H:SZ()[1], comp:state.comp || undefined, frame:state.frame || undefined, textColor:state.color || undefined, sizeScale:state.sz, lineScale:state.ls, fontId:state.font || undefined, accentN:(state.accentN && state.accentN!=='auto')?Number(state.accentN):undefined, accentStyle:(state.accStyle && state.accStyle!=='auto')?state.accStyle:undefined,
@@ -473,11 +485,26 @@ $('file').onchange = function(e){
   fr.readAsDataURL(f);
 };
 $('save').onclick = function(){
-  cv.toBlob(function(b){
-    var a = document.createElement('a'); a.href = URL.createObjectURL(b);
-    a.download = 'آيات-' + ($('ref').value.trim() || 'تصميم') + '-' + state.size + '.png';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-  }, 'image/png');
+  var S = SZ(), k = 2, cur = window.__cur || {}, sc = cur.sc, sc2 = cur.sc2;
+  var pA = (sc && !state.userImg) ? loadHi(sc) : Promise.resolve(state.userImg || (sc ? imgCache[sc.id] : null));
+  var pB = (sc2 && state.two) ? loadHi(sc2) : Promise.resolve(sc2 ? imgCache[sc2.id] : null);
+  Promise.all([pA, pB]).then(function(r){
+    var bgA = r[0] || state.userImg || (sc ? imgCache[sc.id] : null);
+    var bgB = r[1] || (sc2 ? imgCache[sc2.id] : null);
+    var out = document.createElement('canvas');
+    AYAT.compose(out, {W:S[0]*k, H:S[1]*k, comp:state.comp||undefined, frame:state.frame||undefined, textColor:state.color||undefined,
+      sizeScale:state.sz, lineScale:state.ls, fontId:state.font||undefined,
+      accentN:(state.accentN && state.accentN!=='auto')?Number(state.accentN):undefined,
+      accentStyle:(state.accStyle && state.accStyle!=='auto')?state.accStyle:undefined,
+      bg:bgA, meta: sc||{}, seed: state.seed+131, verse:($('verse').value.trim()||' '), ref:$('ref').value.trim(), sig:$('sig').value.trim(),
+      bg2:(bgB && state.two)?bgB:null, two:(bgB && state.two)?state.two:undefined});
+    window.__exportCv = out;
+    out.toBlob(function(b){
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b);
+      a.download = 'آيات-' + ($('ref').value.trim() || 'تصميم') + '-' + state.size + '.png';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    }, 'image/png');
+  });
 };
 // خيارات: المعاينة تتحدّث لحظيًا
 Array.prototype.forEach.call(document.querySelectorAll('.chips[data-group]'), function(g){
