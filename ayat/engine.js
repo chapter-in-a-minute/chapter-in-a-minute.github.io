@@ -35,7 +35,19 @@
     { id: 'plex',    title: "'Plex600', sans-serif",    body: FF.cairo400, lh: 1.52, track: 0, refScale: 0.36 },
     { id: 'naskh',   title: "'NotoNaskh700', serif",    body: FF.cairo400, lh: 1.62, track: 0, refScale: 0.38 },
     { id: 'katibeh', title: "'Katibeh', serif",         body: FF.cairo400, lh: 1.55, track: 0, refScale: 0.40 },
-    { id: 'ruqaa',   title: FF.aref,                    body: FF.cairo400, lh: 1.72, track: 0, refScale: 0.34 }
+    { id: 'ruqaa',   title: FF.aref,                    body: FF.cairo400, lh: 1.72, track: 0, refScale: 0.34 },
+    { id: 'cairo900', title: "'Cairo900', sans-serif", body: FF.cairo400, lh: 1.52, track: 0, refScale: 0.36 },
+    { id: 'tajawal900', title: "'Tajawal900', sans-serif", body: FF.cairo400, lh: 1.50, track: 0, refScale: 0.36 },
+    { id: 'almarai800', title: "'Almarai800', sans-serif", body: FF.cairo400, lh: 1.52, track: 0, refScale: 0.36 },
+    { id: 'messiri', title: "'ElMessiri700', sans-serif", body: FF.cairo400, lh: 1.56, track: 0, refScale: 0.36 },
+    { id: 'reemkufi', title: "'ReemKufi700', sans-serif", body: FF.cairo400, lh: 1.58, track: 0, refScale: 0.36 },
+    { id: 'notokufi', title: "'NotoKufi700', sans-serif", body: FF.cairo400, lh: 1.58, track: 0, refScale: 0.36 },
+    { id: 'amiri', title: "'Amiri700', serif", body: FF.cairo400, lh: 1.72, track: 0, refScale: 0.38 },
+    { id: 'scheherazade', title: "'Scheherazade700', serif", body: FF.cairo400, lh: 1.82, track: 0, refScale: 0.40 },
+    { id: 'lateef', title: "'Lateef700', serif", body: FF.cairo400, lh: 1.76, track: 0, refScale: 0.40 },
+    { id: 'rakkas', title: "'Rakkas400', serif", body: FF.cairo400, lh: 1.46, track: 0, refScale: 0.34 },
+    { id: 'lalezar', title: "'Lalezar400', sans-serif", body: FF.cairo400, lh: 1.46, track: 0, refScale: 0.34 },
+    { id: 'ruqaaInk', title: "'ArefRuqaaInk700', serif", body: FF.cairo400, lh: 1.74, track: 0, refScale: 0.34 }
   ];
 
   var ACCENT_WORDS = ['نور', 'قوة', 'سلام', 'حياة', 'راعي', 'رَاعِيَّ', 'خلاص', 'فرح', 'رجاء', 'محبة',
@@ -453,15 +465,41 @@
       return m;
     }
     var refSizeBase = W * 0.021;
-    var maxTitleByHeight = (zh * 1.42 - refSizeBase * 2.6) / (lines.length * ts.lh);
-    var lo = W * 0.045, hi = Math.min(H * 0.15, zw / 2.2);
+    var hasSig0 = !!(opt.sig && opt.sig.trim());
+    // قياس الحبر الحقيقي: التشكيل يمتد فوق الحروف، فنحسب امتداده الفعلي لكل خط
+    function inkOf(size) {
+      var a = 0, d = 0;
+      for (var li = 0; li < lines.length; li++) {
+        var sc = (useAccent && li === accentLine) ? accentScale : 1;
+        ctx.font = px(ts.title, size * sc);
+        var mm = ctx.measureText(lines[li].join(" "));
+        var aa = mm.actualBoundingBoxAscent, dd = mm.actualBoundingBoxDescent;
+        if (!(aa > 0)) aa = size * 0.85;
+        if (!(dd > 0)) dd = size * 0.35;
+        if (aa > a) a = aa;
+        if (dd > d) d = dd;
+      }
+      return { a: a, d: d };
+    }
+    function lineHFor(size) {
+      var ink = inkOf(size);
+      return Math.max(size * ts.lh, (ink.a + ink.d) * 1.05);
+    }
+    function refFor(size) { return Math.max(refSizeBase, size * ts.refScale); }
+    var availH = Math.min(zh * 1.85, H * 0.55) - refSizeBase * 2.6;
+    function fits(size) {
+      if (widest(size) > maxW) return false;
+      var rf = refFor(size), sg = hasSig0 ? rf * 0.85 : 0;
+      return lines.length * lineHFor(size) + rf * 2.55 + sg * 1.9 <= availH;
+    }
+    var lo = W * 0.03, hi = Math.min(H * 0.15, zw / 2.2);
     var titleSize = lo;
-    for (var it = 0; it < 22; it++) {
+    for (var it = 0; it < 24; it++) {
       var mid = (lo + hi) / 2;
-      if (widest(mid) <= maxW && mid <= maxTitleByHeight) { titleSize = mid; lo = mid; }
+      if (fits(mid)) { titleSize = mid; lo = mid; }
       else hi = mid;
     }
-    titleSize = Math.max(titleSize, W * 0.055);
+    if (titleSize < W * 0.045) titleSize = Math.max(titleSize, W * 0.03);
     if (opt.sizeScale && opt.sizeScale !== 1) {
       titleSize *= opt.sizeScale;
       var capW = W - marginX * 1.8, g = 0;
@@ -469,10 +507,11 @@
       titleSize = Math.max(titleSize, W * 0.03);
     }
 
-    var lineH = titleSize * ts.lh * (opt.lineScale || 1);
+    var inkT = inkOf(titleSize);
+    var lineH = Math.max(lineHFor(titleSize) * (opt.lineScale || 1), (inkT.a + inkT.d) * 1.0);
     var refSize = Math.max(refSizeBase, titleSize * ts.refScale);
     var sigSize = refSize * 0.85;
-    var hasSig = !!(opt.sig && opt.sig.trim());
+    var hasSig = hasSig0;
 
     var blockW = widest(titleSize);
     var blockH = lines.length * lineH + refSize * 2.55 + (hasSig ? sigSize * 1.9 : 0);
@@ -607,7 +646,7 @@
 
     return {
       type: ts.id, zone: zone, dark: pal.dark, align: alignRight ? 'right' : 'center',
-      brush: useBrush, ornament: orn, dark2: pal.bgDark, size: Math.round(titleSize), lines: lines.length, maxW: Math.round(maxW), blockW: Math.round(blockW), zw: Math.round(zw), mh: Math.round(maxTitleByHeight)
+      brush: useBrush, ornament: orn, dark2: pal.bgDark, size: Math.round(titleSize), lines: lines.length, maxW: Math.round(maxW), blockW: Math.round(blockW), zw: Math.round(zw), mh: Math.round(availH)
     };
   }
 

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آيات</title>
 <meta name="theme-color" content="#f6f1e7">
-<link rel="manifest" href="manifest.webmanifest?v=pd1fa891e21">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pd1fa891e21">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pd1fa891e21">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pd1fa891e21">
-<link rel="stylesheet" href="data/f/Tajawal700.css?v=pd1fa891e21">
-<link rel="stylesheet" href="data/f/Cairo400.css?v=pd1fa891e21">
+<link rel="manifest" href="manifest.webmanifest?v=pe9d8c42b47">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pe9d8c42b47">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pe9d8c42b47">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pe9d8c42b47">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=pe9d8c42b47">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=pe9d8c42b47">
 <style>
 :root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b;
  --bg:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,#f7f2e8 60%,#efe7d6 100%);--btn:var(--wine);--btn2:var(--wine);--on:var(--ink);--tabtxt:var(--wine);--sheet:#fffdf8;--star:var(--gold);--chipb:var(--gold);--chipt:var(--wine);--glow:rgba(60,42,34,.22)}
@@ -226,6 +226,32 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
   .stage{padding:8px 12px 2px!important}
   .actions button{min-height:40px!important}
 }
+
+/* ===== منتقي الخطوط ===== */
+.frow{display:flex;gap:7px;align-items:center}
+.fcur{flex:1;height:38px;min-height:0;border-radius:12px;border:1.5px solid #e3c883;
+  background:linear-gradient(#fffdf8,#fbf1de);display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;font-size:18px;color:var(--ink);overflow:hidden}
+.fcur span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcur i{font-style:normal;color:#b08d3f;font-size:12px;margin-inline-start:6px}
+.fhint{font-size:11.5px;color:#8b7767;white-space:nowrap}
+.fpick{position:fixed;inset:0;background:rgba(40,22,28,.42);z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.fpick.hidden{display:none}
+.fpick-card{width:100%;max-width:540px;max-height:78vh;background:var(--sheet,#fffaf1);
+  border:1.5px solid #d9b15a;border-radius:20px 20px 0 0;box-shadow:0 -12px 34px rgba(110,20,45,.32);
+  display:flex;flex-direction:column;overflow:hidden}
+.fpick-hd{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;
+  border-bottom:1px solid #e3c883;font-size:15px;color:#7c2233;font-family:'Tajawal700',sans-serif}
+.fpick-hd button{width:32px;height:32px;min-height:0;border-radius:999px;padding:0;border:1px solid #d9b15a;
+  background:#fffdf8;color:#7c2233;font-size:14px;line-height:1}
+.fpick-list{overflow:auto;padding:8px 10px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+.fitem{display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px;min-height:0;
+  border-radius:12px;border:1px solid #e3c883;background:#fffdf8;padding:0 14px;font-size:21px;
+  color:#3c2a22;text-align:right;line-height:1.2}
+.fitem small{font-size:11px;color:#8b7767;font-family:'Tajawal700',sans-serif;letter-spacing:.2px}
+.fitem.on{background:var(--on);color:#fff;border-color:#a87618}
+.fitem.on small{color:rgba(255,255,255,.8)}
+@media (max-width:400px){.fitem{font-size:19px;height:44px}}
 </style>
 </head>
 <body>
@@ -276,7 +302,10 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
         <div class="sw" id="colors"></div>
         <div class="sw shades" id="shades"></div>
         <div class="lbl">شكل الخط</div>
-        <div class="fonts" id="fonts"></div>
+        <div class="frow">
+          <button class="fcur" id="fcur" aria-label="اختيار الخط"><span id="fcurName">تلقائي</span><i>▾</i></button>
+          <span class="fhint" id="fhint">١٩ خطًا</span>
+        </div>
       </div>
       <div class="pane" id="p-size">
         <div class="lbl">المقاس</div>
@@ -309,20 +338,49 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
   </div>
 </div>
 
+<div class="fpick hidden" id="fpick">
+  <div class="fpick-card">
+    <div class="fpick-hd"><b>اختر الخط</b><button id="fpickX" aria-label="إغلاق">✕</button></div>
+    <div class="fpick-list" id="fpickList"></div>
+  </div>
+</div>
+
 <script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);var _d=new URLSearchParams(location.search).get('d');if(_d)document.documentElement.setAttribute('data-d',_d);</script>
 <script>(function(){function f(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--h',Math.round(h)+'px');}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,200)});if(window.visualViewport)visualViewport.addEventListener('resize',f);})();</script>
-<script src="data/scenes.js?v=pd1fa891e21"></script>
+<script src="data/scenes.js?v=pe9d8c42b47"></script>
 <script>
 // الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
-window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false};
+window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false,
+  cairo900:false, tajawal900:false, almarai800:false, messiri:false, reemkufi:false, notokufi:false,
+  amiri:false, scheherazade:false, lateef:false, rakkas:false, lalezar:false, ruqaaInk:false};
 </script>
-<script src="engine.js?v=pd1fa891e21"></script>
+<script src="engine.js?v=pe9d8c42b47"></script>
 <script>
 var THEME_AR = {water:'مياه وأنهار', sea:'بحر', mountain:'جبال', desert:'برية', field:'حقول',
   forest:'غابات', space:'سماء وفضاء', architecture:'بيت الرب', pasture:'مراعٍ', garden:'جنات وأزهار', craft:'حكمة وكتاب', ornament:'بهاء وزخرفة'};
 var FALLBACK = {field:'pasture'};
 var COLORS = [['white','أبيض',['#FFFFFF','#F4F1EA','#D9D6CF','#B5B2AB']],['ivory','عاجي',['#FFF8E7','#F3E6C8','#E4D2A8','#CDB682']],['gold','ذهبي',['#F2D27A','#D9AC3E','#B8860B','#8A6508']],['wine','عنابي',['#C2415C','#9B1B3A','#7B0F2B','#4F0A1C']],['navy','كحلي',['#6D8FC4','#2F4E86','#1B2F5E','#0E1B3D']],['black','أسود',['#5A5A5A','#333333','#1A1A1A','#000000']],['olive','زيتوني',['#A3B35E','#7C8B3A','#5B6A24','#3B4617']]];
-var FONTS = [['tajawal','Tajawal700','تجوال'],['cairo','Cairo400','كايرو'],['almarai','Almarai700','المراعي'],['ruqaa','ArefRuqaa','عارف رقعة'],['katibeh','Katibeh','كتبه'],['naskh','NotoNaskh700','نوتو نسخ']];
+var FONTS = [
+ ['tajawal','Tajawal700','تجوال','Tajawal'],
+ ['cairo','Cairo400','كايرو','Cairo'],
+ ['almarai','Almarai700','المراعي','Almarai'],
+ ['naskh','NotoNaskh700','نوتو نسخ','Noto Naskh'],
+ ['plex','Plex600','بلكس','IBM Plex'],
+ ['katibeh','Katibeh','كتبه','Katibeh'],
+ ['ruqaa','ArefRuqaa','عارف رقعة','Aref Ruqaa'],
+ ['cairo900','Cairo900','كايرو أسود','Cairo Black'],
+ ['tajawal900','Tajawal900','تجوال أسود','Tajawal Black'],
+ ['almarai800','Almarai800','المراعي عريض','Almarai XBold'],
+ ['messiri','ElMessiri700','المسيري','El Messiri'],
+ ['reemkufi','ReemKufi700','ريم كوفي','Reem Kufi'],
+ ['notokufi','NotoKufi700','نوتو كوفي','Noto Kufi'],
+ ['amiri','Amiri700','أميري','Amiri'],
+ ['scheherazade','Scheherazade700','شهرزاد','Scheherazade'],
+ ['lateef','Lateef700','لطيف','Lateef'],
+ ['rakkas','Rakkas400','رقّاص','Rakkas'],
+ ['lalezar','Lalezar400','لاله زار','Lalezar'],
+ ['ruqaaInk','ArefRuqaaInk700','رقعة حبر','Ruqaa Ink']
+];
 var state = {sz:1, ls:1, color:null, shade:1, ci:-1, font:null, seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:''};
 var cv = document.getElementById('cv'), imgCache = {}, $ = function(i){ return document.getElementById(i); };
 function SZ(){ return state.size.split('x').map(Number); }
@@ -332,7 +390,7 @@ function loadScene(sc){
   return new Promise(function(res, rej){
     var done = function(){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); }; i.onerror = rej; i.src = window.SCENE_SRC[sc.id]; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pd1fa891e21'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pe9d8c42b47'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
   });
 }
 function scenesFor(theme){
@@ -419,7 +477,9 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
 });
 
 // أول تصميم بالخط الأساسي، وبعده تحميل بقية الخطوط في الخلفية
-var FAMOF = {almarai:'Almarai700', katibeh:'Katibeh', naskh:'NotoNaskh700', plex:'Plex600', ruqaa:'ArefRuqaa', tajawal:'Tajawal700', cairo:'Cairo400'};
+var FAMOF = {almarai:'Almarai700', katibeh:'Katibeh', naskh:'NotoNaskh700', plex:'Plex600', ruqaa:'ArefRuqaa', tajawal:'Tajawal700', cairo:'Cairo400',
+  cairo900:'Cairo900', tajawal900:'Tajawal900', almarai800:'Almarai800', messiri:'ElMessiri700', reemkufi:'ReemKufi700', notokufi:'NotoKufi700',
+  amiri:'Amiri700', scheherazade:'Scheherazade700', lateef:'Lateef700', rakkas:'Rakkas400', lalezar:'Lalezar400', ruqaaInk:'ArefRuqaaInk700'};
 var fontP = {};
 function ensureFont(id){
   var fam = FAMOF[id]; if (!fam) return Promise.resolve();
@@ -427,7 +487,7 @@ function ensureFont(id){
   fontP[id] = new Promise(function(res){
     var fin = function(){ document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ if (window.AYAT_READY && id in window.AYAT_READY) window.AYAT_READY[id] = true; res(); }, res); };
     if (id === 'tajawal' || id === 'cairo') { fin(); return; }
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pd1fa891e21';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pe9d8c42b47';
     l.onload = fin; l.onerror = function(){ res(); }; document.head.appendChild(l);
   });
   return fontP[id];
@@ -446,18 +506,51 @@ function buildLook(){
     if (state.ci >= 0) sb.style.display = 'flex';
   }
   render();
-  var fb = $('fonts');
-  var auto = document.createElement('button'); auto.className = 'fbtn on'; auto.textContent = 'تلقائي'; fb.appendChild(auto);
-  var btns = [auto];
-  function sel(b, id){ btns.forEach(function(x){ x.classList.toggle('on', x === b); }); state.font = id; draw(); }
-  auto.onclick = function(){ sel(auto, null); };
+  buildFontPicker();
+}
+function fontOf(id){ for (var i = 0; i < FONTS.length; i++) if (FONTS[i][0] === id) return FONTS[i]; return null; }
+function updateFcur(){
+  var f = state.font ? fontOf(state.font) : null, el = $('fcurName');
+  el.textContent = f ? (f[2] + ' · ' + f[3]) : 'تلقائي';
+  el.style.fontFamily = f ? ("'" + f[1] + "','Tajawal700',sans-serif") : "'Tajawal700',sans-serif";
+}
+function closePicker(){ $('fpick').classList.add('hidden'); }
+function openPicker(){
+  var L = $('fpickList'); L.innerHTML = '';
+  var auto = document.createElement('button');
+  auto.className = 'fitem' + (state.font ? '' : ' on');
+  auto.innerHTML = '<span>تلقائي</span><small>حسب التصميم</small>';
+  auto.onclick = function(){ state.font = null; updateFcur(); closePicker(); draw(); };
+  L.appendChild(auto);
   FONTS.forEach(function(f){
-    var b = document.createElement('button'); b.className = 'fbtn'; b.textContent = f[2]; b.style.fontFamily = "'" + f[1] + "','Tajawal700',sans-serif";
-    b.onclick = function(){ sel(b, f[0]); }; fb.appendChild(b); btns.push(b);
+    var b = document.createElement('button');
+    b.className = 'fitem' + (state.font === f[0] ? ' on' : '');
+    b.style.fontFamily = "'" + f[1] + "','Tajawal700',sans-serif";
+    b.innerHTML = '<span>' + f[2] + '</span><small>' + f[3] + '</small>';
+    b.onclick = function(){
+      state.font = f[0]; updateFcur(); closePicker();
+      ensureFont(f[0]).then(draw, draw);
+    };
+    L.appendChild(b);
   });
+  $('fpick').classList.remove('hidden');
+  L.scrollTop = 0;
+  // تحميل الخطوط في الخلفية واحدًا واحدًا عشان كل اسم يظهر بخطه
+  var i = 0;
+  (function next(){
+    if (i >= FONTS.length) return;
+    if (document.getElementById('fpick').classList.contains('hidden')) return;
+    ensureFont(FONTS[i++][0]).then(function(){ setTimeout(next, 120); }, function(){ setTimeout(next, 120); });
+  })();
+}
+function buildFontPicker(){
+  updateFcur();
+  $('fcur').onclick = openPicker;
+  $('fpickX').onclick = closePicker;
+  $('fpick').onclick = function(e){ if (e.target === this) closePicker(); };
+  $('fhint').textContent = FONTS.length + ' خطًا';
 }
 buildLook();
-Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ if (t.dataset.p === 'p-look') t.addEventListener('click', function(){ FONTS.forEach(function(f){ ensureFont(f[0]); }); }); });
 Promise.all(['Cairo400','Tajawal700'].map(function(f){ return document.fonts.load("40px '" + f + "'", 'اَلرَّبُّ Fr'); })).then(function(){
   draw();
   var idle = window.requestIdleCallback || function(f){ setTimeout(f, 800); };
