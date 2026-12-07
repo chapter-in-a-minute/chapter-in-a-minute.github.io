@@ -435,6 +435,11 @@ function wFont(w,fs){
   return (w.bold?'700 ':'400 ')+size+'px '+fam;
 }
 /* مقارنة العبارات من غير تشكيل ولا تطويل ولا فروق في الهمزات */
+/* PATCH32 كلمات الآية — عشان التنسيق الجزئي يشتغل جوّه الآيات */
+function mkVerseWords(t,fs){
+  const c=document.createElement('canvas').getContext('2d'); c.font=fontOf(true,fs);
+  return String(t).split(/\s+/).filter(Boolean).map(w=>({kind:'word',text:w,w:c.measureText(w).width}));
+}
 function normA(x){
   return String(x).replace(/[\u064B-\u0652\u0670\u0640]/g,'')
     .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
@@ -493,6 +498,36 @@ function applyRules(out,list,fs){
   };
   out.forEach(it=>{ if(it.kind==='word') run.push(it); else flush(); });
   flush();
+  /* PATCH32 القواعد بتتطبق على كلمات الآية كمان */
+  out.forEach(it=>{
+    if(it.kind!=='verse'||!it.words||!it.words.length) return;
+    const ws=it.words, nn=ws.map(x=>normA(x.text));
+    const starts=[]; let p2=0; nn.forEach(x=>{ starts.push(p2); p2+=x.length+1; });
+    const joined=nn.join(' ');
+    let marked=false;
+    list.forEach(r=>{
+      const q=normA(r.t); if(!q) return;
+      let from=0, idx;
+      while((idx=joined.indexOf(q,from))>=0){
+        const a=idx, b=idx+q.length;
+        for(let i=0;i<ws.length;i++){
+          const st=starts[i], en=st+nn[i].length;
+          if(en<=a||st>=b) continue;
+          if(r.c){ ws[i].color=r.c; marked=true; }
+          if(r.f){ ws[i].fam=r.f; marked=true; }
+          ctx.font=wFont(ws[i],fs);
+          ws[i].w=ctx.measureText(ws[i].text).width;
+        }
+        from=idx+q.length;
+      }
+    });
+    if(marked){
+      it.marked=true;
+      ctx.font=fontOf(true,fs);
+      const sp2=ctx.measureText(' ').width;
+      it.w=ws.reduce((a,x)=>a+x.w,0)+sp2*(ws.length-1);
+    }
+  });
   return out;
 }
 /* علامة ترقيم لوحدها بتلزق في الكلمة اللي قبلها — مستحيل تطلع في سطر لوحدها */
@@ -547,7 +582,7 @@ function itemsOf(text,verses,fs){
         if(rm) last+=rm[0].length;
         ctx.font=fontOf(true,fs);
         out.push({kind:'break'});
-        out.push({kind:'verse',text:m[0],w:ctx.measureText(m[0]).width,vcolor:'verse',ref:vref});
+        out.push({kind:'verse',text:m[0],w:ctx.measureText(m[0]).width,vcolor:'verse',ref:vref,words:mkVerseWords(m[0],fs)});
         out.push({kind:'break'});
         continue;
       }
@@ -610,7 +645,7 @@ function itemsOf(text,verses,fs){
     if(!v||!v.t) return;
     const txt='«'+v.t+'»';
     ctx.font=fontOf(true,fs);
-    out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse',ref:v.r?('('+v.r+')'):''});
+    out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse',ref:v.r?('('+v.r+')'):'',words:mkVerseWords(txt,fs)});
   });
   glueStray(out,fs);
   applyRules(out,rules,fs);
@@ -619,6 +654,33 @@ function itemsOf(text,verses,fs){
 
 /* PATCH29 لفّ الآية: سطر واحد لو دخلت، وإلا سطور متوازنة بالطول (٢ أو ٣ أو أكتر حسب الطول)،
    بدون كسر كلمة، وبدون سطر أخير فيه كلمة واحدة */
+/* PATCH32 تقسيم متوازن على مصفوفة عروض (بتستخدمه الآية العادية والآية المنسّقة) */
+function balanceGroups(w,sp,vmax){
+  const pack=(T)=>{
+    const out=[]; let s=0,acc=0;
+    for(let i=0;i<w.length;i++){
+      const add=(i>s?sp:0)+w[i];
+      if(i>s && acc+add>T){ out.push([s,i-1]); s=i; acc=w[i]; }
+      else acc+=add;
+    }
+    out.push([s,w.length-1]);
+    return out;
+  };
+  let k=pack(vmax).length; if(k<2) k=2;
+  const ok=(gs)=> gs.length<=k && !(gs.length>1 && gs[gs.length-1][1]===gs[gs.length-1][0]);
+  let lo=Math.max.apply(null,w), hi=vmax, best=null;
+  for(let it2=0;it2<26;it2++){
+    const T=(lo+hi)/2; const gs=pack(T);
+    if(ok(gs)){ best=gs; hi=T; } else lo=T;
+  }
+  let gs=best||pack(vmax);
+  let guard=0;
+  while(gs.length>1 && gs[gs.length-1][1]===gs[gs.length-1][0] && guard++<6){
+    const a=gs[gs.length-2], b=gs[gs.length-1];
+    if(a[1]-a[0]>=1){ a[1]=a[1]-1; b[0]=b[0]-1; } else break;
+  }
+  return gs;
+}
 function verseLines(text,mc,vmax){
   const ws=String(text).split(/\s+/).filter(Boolean);
   const w=ws.map(x=>mc.measureText(x).width);
@@ -659,7 +721,17 @@ function layout(items,maxW,fs,lh){
       return; }
     if(it.kind==='verse'){ while(lines.length&&lines[lines.length-1].blank) lines.pop(); push();
       const vmax=maxW-fs*0.6;
-      if(it.w<=vmax){ lines.push({words:[it],width:it.w,center:true}); }
+      if(it.marked && it.words && it.words.length>1){
+        const mc2=document.createElement('canvas').getContext('2d'); mc2.font=fontOf(true,fs);
+        const sp3=mc2.measureText(' ').width;
+        balanceGroups(it.words.map(w=>w.w),sp3,vmax).forEach((g,idx)=>{
+          const parts=it.words.slice(g[0],g[1]+1);
+          const wsum=parts.reduce((a,x)=>a+x.w,0)+sp3*(parts.length-1);
+          const txt=parts.map(x=>x.text).join(' ');
+          lines.push({words:[{kind:'verse',text:txt,w:wsum,vcolor:it.vcolor,parts:parts}],width:wsum,center:true,vcont:idx>0,overflow:wsum>vmax});
+        });
+      }
+      else if(it.w<=vmax){ lines.push({words:[it],width:it.w,center:true}); }
       else {
         const mc=document.createElement('canvas').getContext('2d'); mc.font=fontOf(true,fs);
         verseLines(it.text,mc,vmax).forEach((part,idx)=>{
@@ -842,8 +914,20 @@ function renderCapsule(ctx,data,S,Hx){
       ctx.fillText(l.text,bodyCx,y+fs*0.10); y+=lh*0.86; return;
     }
     if(l.words[0].kind==='verse'){
-      ctx.font=fontOf(true,fs); ctx.fillStyle=(l.words[0].vcolor==='quote'?C.quoteBlue:C.verseRed); ctx.textAlign='center';
-      ctx.fillText(l.words[0].text,bodyCx,y); y+=lh; return;
+      const V=l.words[0];
+      if(V.parts&&V.parts.length>1){
+        let tot=0; V.parts.forEach((wd,i)=>{ tot+=wd.w+(i?gapW:0); });
+        let vx=bodyCx+tot/2;
+        V.parts.forEach(wd=>{
+          ctx.font=wFont(wd,fs);
+          ctx.fillStyle=(wd.color&&wd.color.charAt(0)==='#')?wd.color:(V.vcolor==='quote'?C.quoteBlue:C.verseRed);
+          ctx.textAlign='right'; ctx.fillText(wd.text,vx,y); vx-=wd.w+gapW;
+        });
+      } else {
+        ctx.font=fontOf(true,fs); ctx.fillStyle=(l.words[0].vcolor==='quote'?C.quoteBlue:C.verseRed); ctx.textAlign='center';
+        ctx.fillText(l.words[0].text,bodyCx,y);
+      }
+      y+=lh; return;
     }
     let total=0;
     l.words.forEach((wd,i)=>{ total+=wd.w+(i?gapW:0); });
