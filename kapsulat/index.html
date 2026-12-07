@@ -111,6 +111,7 @@ main{max-width:640px;padding:14px 16px 90px}
 .row.three .btn .ic{display:block;margin:0 auto 2px}
 .jumpcol{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0}
 .readrow{margin:2px 0 14px}
+.btn.dis{opacity:.38!important;box-shadow:none!important}
 
 /* ===== ٢) هيدر بالنص + صف واحد للسنوات والتاريخ (٧ ديسمبر) ===== */
 header{padding:7px 12px 3px!important}
@@ -149,7 +150,7 @@ const M=['يناير','فبراير','مارس','أبريل','مايو','يون�
 const A=s=>String(s);  /* أرقام إنجليزية */
 const pad=n=>(n<10?'0':'')+n;
 const m=document.getElementById('m');
-let zoom=+localStorage.kapsZoom||100;
+let zoom=+localStorage.kapsZoom||100;if(zoom<70)zoom=70;if(zoom%5)zoom=Math.round(zoom/5)*5;if(zoom>250)zoom=250;
 let order=localStorage.kapsOrder||'asc';
 let curYear=new Date().getFullYear();
 let fav=new Set(JSON.parse(localStorage.kapsFav||'[]'));
@@ -189,7 +190,7 @@ function year(y){
     yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
     `</div></div>`+
    `<input class="datein" type="date" id="jd" value="${todayStr()}"><button class="btn s" onclick="jump()">روح للتاريخ</button></div>`+
-   `<div class="row readrow"><button class="btn l s" onclick="z(-10)">A−</button><button class="btn l s" id="zp" onclick="z(0)">${zoom}%</button><button class="btn l s" onclick="z(10)">A+</button></div>`+
+   `<div class="row readrow"><button class="btn l s${zoom<=70?' dis':''}" data-z="m" onclick="z(-5)">A−</button><button class="btn l s" id="zp" onclick="z(0)">${zoom}%</button><button class="btn l s${zoom>=250?' dis':''}" data-z="p" onclick="z(5)">A+</button></div>`+
    `<div class="grid m4" id="mgrid">`+monthCards(curYear)+`</div>`;
   initDrum(yrs);
   scrollTo(0,0);
@@ -254,14 +255,14 @@ function cap(id){
    <button class="btn l s" onclick="share('${x.id}')">↗ مشاركة</button>
    <button class="btn l s" onclick="full()">⛶ عرض كامل</button>
   </div>
-  <div class="bar row"><button class="btn l s" onclick="z(-10)">A−</button><button class="btn l s" id="zp" onclick="z(0)">${zoom}%</button><button class="btn l s" onclick="z(10)">A+</button></div>
+  <div class="bar row"><button class="btn l s${zoom<=70?' dis':''}" data-z="m" onclick="z(-5)">A−</button><button class="btn l s" id="zp" onclick="z(0)">${zoom}%</button><button class="btn l s${zoom>=250?' dis':''}" data-z="p" onclick="z(5)">A+</button></div>
   <div class="view" id="vw"><div class="box"><img id="im" src="img/${x.id}.webp" alt="" style="--w:${zoom}%"></div></div>
   <div class="bar row">${next?`<a class="btn" href="#/c/${next.id}">التالية ›</a>`:''}${prev?`<a class="btn l" href="#/c/${prev.id}">‹ السابقة</a>`:''}</div>`;
   scrollTo(0,0);
 }
 function go(id){location.hash='#/c/'+id;}
 function toggleFav(id){fav.has(id)?fav.delete(id):fav.add(id);saveFav();cap(id);}
-function z(d){if(d===0)zoom=100;else zoom=Math.max(60,Math.min(250,zoom+d));localStorage.kapsZoom=zoom;const im=document.getElementById('im');if(im)im.style.setProperty('--w',zoom+'%');const b=document.getElementById('zp');if(b)b.textContent=zoom+'%';}
+function z(d){if(d===0)zoom=100;else zoom=Math.max(70,Math.min(250,zoom+d));localStorage.kapsZoom=zoom;const im=document.getElementById('im');if(im)im.style.setProperty('--w',zoom+'%');const b=document.getElementById('zp');if(b)b.textContent=zoom+'%';const bm=document.querySelector('[data-z="m"]'),bp=document.querySelector('[data-z="p"]');if(bm)bm.classList.toggle('dis',zoom<=70);if(bp)bp.classList.toggle('dis',zoom>=250);}
 function full(){document.body.classList.toggle('full');}
 async function share(id){
   const url=location.href.replace(/#.*$/,'')+'img/'+id+'.webp';
