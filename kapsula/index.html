@@ -156,6 +156,20 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 </style>
 </head>
 <body>
+<script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
+(function(){try{
+ if(sessionStorage.getItem('sh-tried'))return;
+ function fail(){
+  if(sessionStorage.getItem('sh-tried'))return;
+  sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
+  try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});}catch(e){}
+  try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){location.reload()},function(){location.reload()});}catch(e){location.reload();}
+ }
+ addEventListener('error',function(){setTimeout(fail,300)},true);
+ setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
+}catch(e){}})();
+</script>
+
 <div class="wrap">
   <div class="miniBtns">
     <button class="mb" id="tb" type="button" aria-label="تغيير الوضع">☾</button>
