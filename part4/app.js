@@ -629,6 +629,99 @@
   window.addEventListener('resize', updateProgress);
   window.addEventListener('hashchange', onHash);
 
+  /* ---------------- keyboard / presenter remote ---------------- */
+  function kbAll() {
+    var out = [];
+    BOOK.parts.forEach(function (p) {
+      p.sections.forEach(function (s) { out.push({ p: p, s: s }); });
+    });
+    return out;
+  }
+  function kbFirst() {
+    var a = kbAll();
+    return a.length ? '/p/' + a[0].p.id + '/s/' + a[0].s.id : null;
+  }
+  function kbLast() {
+    var a = kbAll();
+    if (!a.length) return null;
+    var z = a[a.length - 1];
+    return '/p/' + z.p.id + '/s/' + z.s.id;
+  }
+  function kbStep(dir) {
+    var rt = parse(curHash());
+    if (rt.v === 'section') {
+      var p = partById(rt.pid), si = -1;
+      if (!p) return null;
+      p.sections.forEach(function (s, i) { if (s.id === rt.sid) si = i; });
+      if (si < 0) return null;
+      if (dir > 0) {
+        if (si < p.sections.length - 1) return '/p/' + p.id + '/s/' + p.sections[si + 1].id;
+        var np = BOOK.parts[BOOK.parts.indexOf(p) + 1];
+        return np ? '/p/' + np.id + '/s/' + np.sections[0].id : null;
+      }
+      if (si > 0) return '/p/' + p.id + '/s/' + p.sections[si - 1].id;
+      return '/p/' + p.id;
+    }
+    if (rt.v === 'part') {
+      var pp = partById(rt.pid);
+      if (!pp) return null;
+      return dir > 0 ? '/p/' + pp.id + '/s/' + pp.sections[0].id : '/index';
+    }
+    if (rt.v === 'cover') return dir > 0 ? kbFirst() : null;
+    if (rt.v === 'index') return dir > 0 ? kbFirst() : '/';
+    return null;
+  }
+  function kbTyping(el) {
+    if (!el) return false;
+    var t = (el.tagName || '').toLowerCase();
+    return t === 'input' || t === 'textarea' || t === 'select' || el.isContentEditable === true;
+  }
+  function kbSpaceBlocked(el) {
+    if (!el) return false;
+    var t = (el.tagName || '').toLowerCase();
+    return t === 'button' || t === 'input' || t === 'textarea' || t === 'select' || el.isContentEditable === true;
+  }
+  function kbAtTop() { return (window.scrollY || 0) <= 2; }
+  function kbAtBottom() {
+    var d = document.documentElement;
+    return (window.scrollY || 0) + window.innerHeight >= d.scrollHeight - 4;
+  }
+  function kbJump(route, toBottom) {
+    if (!route) return;
+    nav(route);
+    if (toBottom) setTimeout(function () { window.scrollTo(0, document.documentElement.scrollHeight); }, 90);
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (kbTyping(e.target)) return;
+    var k = e.key || e.keyIdentifier || '';
+    if (k === 'Esc') k = 'Escape';
+    if (k === 'Spacebar') k = ' ';
+
+    if (k === 'Escape') { e.preventDefault(); kbJump('/index'); return; }
+    if (k === 'Home') { e.preventDefault(); kbJump('/', false); return; }
+    if (k === 'End') { e.preventDefault(); kbJump(kbLast(), true); return; }
+
+    var dir = 0;
+    if (k === 'ArrowRight' || k === 'Right' || k === 'PageDown' || k === ' ' || k === 'Space') dir = 1;
+    else if (k === 'ArrowLeft' || k === 'Left' || k === 'PageUp') dir = -1;
+    if (!dir) return;
+    if (k === ' ' && kbSpaceBlocked(e.target)) return;
+
+    e.preventDefault();
+    var vh = Math.max(120, window.innerHeight - 88);
+    if (dir > 0) {
+      if (!kbAtBottom()) { window.scrollBy(0, vh); return; }
+      var nr = kbStep(1);
+      if (nr) kbJump(nr, false);
+      return;
+    }
+    if (!kbAtTop()) { window.scrollBy(0, -vh); return; }
+    var pr = kbStep(-1);
+    if (pr) kbJump(pr, false);
+  }, true);
+
   /* ---------------- boot ---------------- */
   BOOK.parts.forEach(function (p) { TOTAL += p.sections.length; });
   applySettings();
