@@ -17,14 +17,6 @@
 <style id="aerf-soul">
 
 /* ===== اعرف: نفس روح الصفحة الرئيسية ===== */
-/* ١) زرار الرجوع واضح: إطار ذهبي + سهم + مساحة لمس ٤٤px */
-header.top a[aria-label="رجوع"]{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;
-  min-height:44px;padding:0 16px;border:1.5px solid var(--gold,#b08a3a);border-radius:999px;
-  font-weight:800;font-size:1rem;line-height:1;text-decoration:none;white-space:nowrap;
-  box-shadow:0 3px 10px rgba(0,0,0,.14);transition:transform .16s ease,box-shadow .16s ease;
-}
-header.top a[aria-label="رجوع"]::before{content:"›";font-size:1.35em;line-height:1;margin-inline-end:1px;color:var(--gold,#b08a3a)}
 /* ٢) مفيش فراغ أعلى الصفحة */
 header.top{margin-top:0!important}
 /* ٣) حركة دخول ناعمة واحترام تقليل الحركة */
@@ -35,14 +27,11 @@ header.top{margin-top:0!important}
   .grid .card:nth-child(3),.picks .pick:nth-child(3){animation-delay:.14s}
   .grid .card:nth-child(4){animation-delay:.21s}
   a.card:hover,.pick:hover,.tiles .rd:hover{transform:translateY(-4px)}
-  header.top a[aria-label="رجوع"]:active{transform:scale(.95)}
 }
 @media (prefers-reduced-motion: reduce){
   .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:none!important;transition:none!important}
 }
 
-/* أيقونة/عنوان التأملات أوضح */
-.logo{font-size:1.05rem}
 
 </style>
 <style>
