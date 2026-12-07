@@ -1,4 +1,24 @@
 'use strict';
+// ---------- الوضع الليلي (نهاري / ليلي / تلقائي) — نفس مفاتيح باقي التطبيقات ----------
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+let theme = store.get('ekhah-theme.v1', 'auto');
+const prefersDark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches;
+const THEME_ICON = { auto: '◐', light: '☀', dark: '☾' };
+const THEME_LBL = { auto: 'الوضع: تلقائي (يتبع النظام)', light: 'الوضع: نهاري', dark: 'الوضع: ليلي' };
+function applyPrefs() {
+  const dark = theme === 'dark' || (theme === 'auto' && prefersDark());
+  const r = document.documentElement;
+  r.dataset.theme = dark ? 'dark' : 'light';
+  r.dataset.pref = theme;
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', dark ? '#0e1a24' : '#f5efe3');
+  const b = document.getElementById('tb');
+  if (b) { b.textContent = THEME_ICON[theme] || '◐'; b.title = THEME_LBL[theme] || ''; b.setAttribute('aria-label', THEME_LBL[theme] || 'تغيير الوضع'); }
+}
+applyPrefs();
+try { matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (theme === 'auto') applyPrefs(); }); } catch (e) {}
+const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light' ? 'dark' : 'auto'; store.set('ekhah-theme.v1', theme); applyPrefs(); };
+
 (async () => {
   if (location.hash) { location.replace('/chapter/' + location.hash); return; }
   const $app = document.getElementById('app');
@@ -57,7 +77,7 @@
   const greet = hh < 12 ? 'صباح الخير' : hh >= 17 ? 'مساء الخير' : 'نهارك سعيد';
   $app.innerHTML = `<div class="wrap">
 <header class="top">
-<div class="row nav"><a class="tbtn hub" href="/" data-back aria-label="رجوع">رجوع</a><button class="tbtn home" id="hm" aria-label="أعلى الصفحة"></button></div>
+<div class="row nav"><a class="tbtn hub" href="/" data-back aria-label="رجوع">رجوع</a><button class="tbtn home" id="hm" aria-label="أعلى الصفحة"></button><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button></div>
 <a class="ttl" href="/" data-back aria-label="personal"><img class="seal" src="icons/hub-96.png" alt="" width="56" height="56"><h1>personal</h1><small>${greet} · كل التطبيقات في مكان واحد</small></a>
 <svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>
 <div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div>
@@ -101,6 +121,8 @@
   addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
   document.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => { if (history.length > 1) { e.preventDefault(); history.back(); } }));
   const hm = document.getElementById('hm'); if (hm) hm.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const tb = document.getElementById('tb'); if (tb) tb.onclick = cycleTheme;
+  applyPrefs();
 
   if ('serviceWorker' in navigator) {
     try {
