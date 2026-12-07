@@ -69,7 +69,8 @@ window.pxTheme = function () {
   var ICON = '<span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M4 4.5 6.2 6.7M20 4.5 17.8 6.7"></path></svg></span>';
 
   var layer = null, cssDone = false, jsDone = false, cbQueue = [], pushed = false;
-  var FS = [15, 17, 19, 21, 24], FSD = 1, LH = [1.6, 1.85, 2.1], LHD = 1;
+  var FS = [70,75,80,85,90,95,100,105,110,115,120,125,130], FSD = 6, LH = [1.6, 1.85, 2.1], LHD = 1;
+  var FS_BASE = 19; /* 100% = 19px */
 
   function pref(k, d) { try { var v = parseInt(localStorage.getItem(k), 10); return isNaN(v) ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -100,7 +101,8 @@ window.pxTheme = function () {
 
   function applyType() {
     if (!layer) return;
-    layer.style.setProperty('--anm-fs', FS[FSD] + 'px');
+    layer.style.setProperty('--anm-fs', (FS_BASE * FS[FSD] / 100).toFixed(2) + 'px');
+    var zl = layer.querySelector('.zb .zv'); if (zl) zl.textContent = FS[FSD].toLocaleString('ar-EG') + '\u066a';
     layer.style.setProperty('--anm-lh', LH[LHD]);
   }
 
@@ -133,7 +135,7 @@ window.pxTheme = function () {
   function open(ev) {
     if (ev && ev.preventDefault) ev.preventDefault();
     if (layer) return;
-    FSD = Math.min(FS.length - 1, Math.max(0, pref('anm.fs', 1)));
+    FSD = Math.min(FS.length - 1, Math.max(0, pref('anm.fs', 6)));
     LHD = Math.min(LH.length - 1, Math.max(0, pref('anm.lh', 1)));
     layer = build();
     document.body.appendChild(layer);
@@ -154,7 +156,7 @@ window.pxTheme = function () {
       e.preventDefault(); e.stopPropagation();
       if (b.hasAttribute('data-fs')) {
         var v = parseInt(b.getAttribute('data-fs'), 10);
-        FSD = v === 0 ? 1 : Math.min(FS.length - 1, Math.max(0, FSD + v));
+        FSD = v === 0 ? 6 : Math.min(FS.length - 1, Math.max(0, FSD + v));
         save('anm.fs', FSD);
       } else {
         LHD = Math.min(LH.length - 1, Math.max(0, LHD + parseInt(b.getAttribute('data-lh'), 10)));
