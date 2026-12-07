@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كبسولات روحية</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8b0000">
+<link rel="manifest" href="manifest.json">
+<script>window.MB='https://chapter-in-a-minute.github.io/kapsulat-media/';</script><meta name="theme-color" content="#8b0000">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -286,13 +287,13 @@ function randomCap(){const x=D[Math.floor(Math.random()*D.length)];go(x.id);}
 function favList(){
   const L=D.filter(x=>fav.has(x.id));
   m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › ★ المفضلة</div>`+
-   (L.length?`<div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="th/${x.id}.webp" alt=""><span class="star">★</span></a>`).join('')+`</div>`
+   (L.length?`<div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="${MB}th/${x.id}.webp" alt=""><span class="star">★</span></a>`).join('')+`</div>`
    :`<p style="text-align:center;color:#8a7f74">لسه مفيش كبسولات في المفضلة. افتح أي كبسولة واضغط ★</p>`);
   scrollTo(0,0);
 }
 function other(){
   const L=ALL.filter(x=>!x.d);
-  m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › صور أخرى</div><div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="th/${x.id}.webp" alt=""></a>`).join('')+`</div>`;
+  m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › صور أخرى</div><div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="${MB}th/${x.id}.webp" alt=""></a>`).join('')+`</div>`;
 }
 function cap(id){
   const x0=ALL.find(x=>x.id===id);if(!x0){home();return}
@@ -304,12 +305,12 @@ function cap(id){
   m.innerHTML=`<div class="topbar"><a class="back" href="${back}">رجوع</a><div class="crumb">${x.d?mName(x.d)+' '+A(x.d.slice(0,4)):'صور أخرى'}</div></div>
   <div class="bar row">
    <button class="btn s" onclick="toggleFav('${x.id}')">${on?'★ في المفضلة':'☆ ضيف للمفضلة'}</button>
-   <a class="btn l s" href="img/${x.id}.webp" download="كبسولة-${x.id}.webp">⤓ تنزيل</a>
+   <a class="btn l s" href="${MB}img/${x.id}.webp" download="كبسولة-${x.id}.webp">⤓ تنزيل</a>
    <button class="btn l s" onclick="share('${x.id}')">↗ مشاركة</button>
    <button class="btn l s" onclick="full()">⛶ عرض كامل</button>
   </div>
   <div class="bar row"><button class="btn l s${zoom<=70?' dis':''}" data-z="m" onclick="z(-5)">A−</button><button class="btn l s" id="zp" onclick="z(0)">${zoom}%</button><button class="btn l s${zoom>=250?' dis':''}" data-z="p" onclick="z(5)">A+</button></div>
-  <div class="view" id="vw"><div class="box"><img id="im" src="img/${x.id}.webp" alt="" style="--w:${zoom}%"></div></div>
+  <div class="view" id="vw"><div class="box"><img id="im" src="${MB}img/${x.id}.webp" alt="" style="--w:${zoom}%"></div></div>
   <div class="bar row">${next?`<a class="btn" href="#/c/${next.id}">التالية ›</a>`:''}${prev?`<a class="btn l" href="#/c/${prev.id}">‹ السابقة</a>`:''}</div>`;
   scrollTo(0,0);
 }
@@ -318,7 +319,7 @@ function toggleFav(id){fav.has(id)?fav.delete(id):fav.add(id);saveFav();cap(id);
 function z(d){if(d===0)zoom=100;else zoom=Math.max(70,Math.min(250,zoom+d));localStorage.kapsZoom=zoom;const im=document.getElementById('im');if(im)im.style.setProperty('--w',zoom+'%');const b=document.getElementById('zp');if(b)b.textContent=zoom+'%';const bm=document.querySelector('[data-z="m"]'),bp=document.querySelector('[data-z="p"]');if(bm)bm.classList.toggle('dis',zoom<=70);if(bp)bp.classList.toggle('dis',zoom>=250);}
 function full(){document.body.classList.toggle('full');}
 async function share(id){
-  const url=location.href.replace(/#.*$/,'')+'img/'+id+'.webp';
+  const url=MB+'img/'+id+'.webp';
   try{
     if(navigator.canShare&&navigator.canShare({url})){await navigator.share({title:'كبسولة روحية',url});return}
     if(navigator.share){await navigator.share({title:'كبسولة روحية',url});return}
@@ -327,7 +328,7 @@ async function share(id){
 }
 async function saveAll(){
   const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v1');let n=0;
-  for(const x of D){for(const u of ['img/'+x.id+'.webp','th/'+x.id+'.webp']){if(!(await c.match(u)))try{await c.add(u)}catch(e){}}
+  for(const x of D){for(const u of [MB+'img/'+x.id+'.webp',MB+'th/'+x.id+'.webp']){if(!(await c.match(u)))try{await c.add(new Request(u,{mode:'cors'}))}catch(e){}}
     if(++n%25==0)p.textContent='تم حفظ '+A(n)+' من '+A(D.length)}
   p.textContent='تم حفظ الكل. التطبيق شغال بدون إنترنت.';
 }
