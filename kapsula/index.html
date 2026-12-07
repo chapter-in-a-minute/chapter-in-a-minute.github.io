@@ -933,7 +933,17 @@ window.addEventListener('resize',draw);
 </script>
 <script>
 if('serviceWorker' in navigator){
-  addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})});
+  var hadSW=!!navigator.serviceWorker.controller,reloading=false;
+  addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){
+      try{reg.update()}catch(e){}
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden){ try{reg.update()}catch(e){} } });
+      setInterval(function(){ try{reg.update()}catch(e){} },1800000);
+    }).catch(function(){});
+  });
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(hadSW&&!reloading){ reloading=true; location.reload(); }
+  });
 }
 </script>
 <script>
