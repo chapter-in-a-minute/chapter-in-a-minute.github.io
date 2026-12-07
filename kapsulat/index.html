@@ -239,7 +239,7 @@ function year(y){
   const yrs=yearsList();
   curYear=yrs.indexOf(+y)>=0?+y:curYear;
   if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
-  m.innerHTML=`<div class="topbar"><a class="back" href="/aerf2/">رجوع</a></div>`+
+  m.innerHTML=`<div class="topbar"><a class="back" href="/aerf2/" onclick="if(history.length>1){event.preventDefault();history.back()}">رجوع</a></div>`+
    `<div class="ctrls"><div class="drumwrap"><div class="drum" id="drum">`+
     yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
     `</div></div>`+

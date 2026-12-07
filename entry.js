@@ -119,7 +119,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   qc.addEventListener('click', () => { q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus(); });
   const hdr = document.querySelector('header.top');
   addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
-  document.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => { if (history.length > 1) { e.preventDefault(); history.back(); } }));
+  document.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => { if (history.length > 1 && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); } }));
   const hm = document.getElementById('hm'); if (hm) hm.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   const tb = document.getElementById('tb'); if (tb) tb.onclick = cycleTheme;
   applyPrefs();

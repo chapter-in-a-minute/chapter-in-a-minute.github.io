@@ -58,6 +58,7 @@ header.top .brand img{width:84px;height:84px;border-radius:20px}
 <body>
 <div id="app"></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aerf2/bible/sw.js', { scope: '/aerf2/bible/', updateViaCache: 'none' }).catch(function () { }); }</script>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="/chapter/app.js"></script>
 </body>

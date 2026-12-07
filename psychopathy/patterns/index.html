@@ -20,6 +20,7 @@
 </header>
 <main id="app"><p class="load">…</p></main>
 <button id="top" class="totop" aria-label="أعلى">↑</button>
+<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () { }); }</script>
 <script src="patterns.js"></script>
 </body>
 </html>

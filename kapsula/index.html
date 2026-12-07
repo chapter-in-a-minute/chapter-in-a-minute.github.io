@@ -192,7 +192,7 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 <div class="wrap">
   <div class="miniBtns">
     <button class="mb" id="tb" type="button" aria-label="تغيير الوضع">☾</button>
-    <a class="mb" href="/" aria-label="رجوع">‹ رجوع</a>
+    <a class="mb" href="/" id="bk" aria-label="رجوع">‹ رجوع</a>
   </div>
   <div class="grid">
     <div>
@@ -1046,6 +1046,9 @@ if('serviceWorker' in navigator){
   if(b) b.addEventListener('click',function(){ apply(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'); });
  });
 })();
+</script>
+<script>/* الرجوع يرجع للصفحة اللي جه منها، ولو مفيش تاريخ تنقّل يروح للرئيسية */
+(function(){var b=document.getElementById('bk');if(!b)return;b.addEventListener('click',function(e){if(history.length>1){e.preventDefault();history.back();}});})();
 </script>
 </body>
 </html>
