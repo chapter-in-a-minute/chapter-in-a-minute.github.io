@@ -493,6 +493,13 @@
     var zones = meta.zones || null;
     var zone = zones && zones.length ? pick(rnd, zones) : autoZone(ctx, W, H);
     if (opt.zoneOverride) zone = opt.zoneOverride;
+    // تحريك النص يدويًا: بنزح منطقة الكتابة نفسها، فالغسلة ولوحة الألوان يتحركوا مع النص
+    var manualText = !!(opt.dx || opt.dy);
+    if (manualText) {
+      var zdx = clamp(opt.dx || 0, -0.12 - zone[0], 1.12 - zone[2]);
+      var zdy = clamp(opt.dy || 0, -0.12 - zone[1], 1.12 - zone[3]);
+      zone = [zone[0] + zdx, zone[1] + zdy, zone[2] + zdx, zone[3] + zdy];
+    }
     var hz = horizonY(ctx, W, H);
     var pal = derivePalette(ctx, zone, W, H);
     pal.bgDark = pal.dark;
@@ -644,12 +651,17 @@
     top = clamp(top, H * 0.062, H - blockH - H * 0.062);
     // النص يبقى فوق خط الأفق أو تحته بفاصل ثابت، فيبدو داخل المشهد لا فوقه
     var hzPx = opt.forceCenter ? -1e6 : hz * H;
-    if (top + blockH < hzPx + H * 0.02) {
-      top = Math.min(top, hzPx - blockH - H * 0.035);
-    } else if (top > hzPx - H * 0.02) {
-      top = Math.max(top, hzPx + H * 0.035);
+    if (!manualText) {
+      if (top + blockH < hzPx + H * 0.02) {
+        top = Math.min(top, hzPx - blockH - H * 0.035);
+      } else if (top > hzPx - H * 0.02) {
+        top = Math.max(top, hzPx + H * 0.035);
+      }
+      top = clamp(top, H * 0.062, H - blockH - H * 0.062);
+    } else {
+      top = clamp(top, H * 0.02, H - blockH - H * 0.02);
     }
-    top = clamp(top, H * 0.062, H - blockH - H * 0.062);
+    if (opt.onLayout) opt.onLayout({ left: blockLeft, top: top, width: blockW, height: blockH, W: W, H: H, manual: manualText });
 
     // غسلة الفرشاة خلف العنوان
     var useBrush = rnd() < 0.55 && lines.length === 1 && !pal.dark && !mismatch;
@@ -899,12 +911,13 @@
       var lctx = Lc.getContext('2d');
       if (opt.bg) { lctx.translate(H, 0); lctx.rotate(Math.PI / 2); lctx.drawImage(T, 0, 0); }
       var C2 = document.createElement('canvas');
-      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: null, two: null });
+      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: null, two: null, dx: opt.dx, dy: opt.dy });
       var ctxo = canvas.getContext('2d');
       ctxo.save(); ctxo.translate(0, H); ctxo.rotate(-Math.PI / 2); ctxo.drawImage(C2, 0, 0); ctxo.restore();
     } else {
       var o2 = { W: W, H: H, bg: opt.bg, meta: m2, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig,
-        noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: opt.bg2, two: opt.two };
+        noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: opt.bg2, two: opt.two,
+        dx: opt.dx, dy: opt.dy, onLayout: opt.onLayout };
       if (comp === 'center') { o2.forceCenter = true; o2.zoneOverride = (meta && meta.theme === 'ornament') ? [0.08, 0.05, 0.92, 0.33] : [0.08, 0.30, 0.92, 0.64]; }
       if (comp === 'split') o2.split = true;
       info = composeCore(canvas, o2);
