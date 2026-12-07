@@ -399,8 +399,8 @@ function capsuleHeight(d){
   if(isEmpty) return H;
   const L=capsuleLayout(d);
   /* PATCH21 هامش صغير تحت آخر سطر عشان نزول الحروف ميتقطعش عند حد الإطار */
-  const need=Math.round(lastBaseline(L.lines,L.fs,L.lh)+descOf(L.lines[L.lines.length-1],L.fs)+24);
-  return Math.max(Math.min(H,need),BT+TBH+180);
+  const need=Math.round(lastBaseline(L.lines,L.fs,L.lh)+descOf(L.lines[L.lines.length-1],L.fs)+18);
+  return Math.max(Math.min(H,need),BT+TBH+70);
 }
 ;
 const PHOTO=new Image(); PHOTO.src='photos/abouna.png';
@@ -633,7 +633,8 @@ function itemsOf(text,verses,fs){
         if(rm) last+=rm[0].length;
         ctx.font=fontOf(true,fs);
         out.push({kind:'break'});
-        out.push({kind:'verse',text:m[0],w:ctx.measureText(m[0]).width,vcolor:'verse',ref:vref,words:mkVerseWords(m[0],fs)});
+        const vtxt=m[0]+(vref?(' '+vref):'');
+        out.push({kind:'verse',text:vtxt,w:ctx.measureText(vtxt).width,vcolor:'verse',ref:'',words:mkVerseWords(vtxt,fs)});
         out.push({kind:'break'});
         continue;
       }
@@ -694,9 +695,9 @@ function itemsOf(text,verses,fs){
   });
   (verses||[]).forEach(v=>{
     if(!v||!v.t) return;
-    const txt='«'+v.t+'»';
+    const txt='«'+v.t+'»'+(v.r?(' ('+v.r+')'):'');
     ctx.font=fontOf(true,fs);
-    out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse',ref:v.r?('('+v.r+')'):'',words:mkVerseWords(txt,fs)});
+    out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse',ref:'',words:mkVerseWords(txt,fs)});
   });
   glueStray(out,fs);
   applyRules(out,rules,fs);
