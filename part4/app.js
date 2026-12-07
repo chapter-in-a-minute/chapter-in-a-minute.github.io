@@ -121,34 +121,115 @@
     }
     return h + '</tbody>';
   }
-  function treeHTML(tr) {
-    var h = '<div class="plate"><div class="plate-in"><div class="tree">';
-    tr.branches.forEach(function (br) {
-      h += '<div class="branch">';
-      br.stages.forEach(function (st, si) {
-        var last = si === br.stages.length - 1 && br.stages.length > 1;
-        if (last) {
-          h += '<div class="stage kids' + (st.solid ? '' : ' pos') + '"><span class="kidrow">' +
-            st.names.map(function (n) { return '<span class="node kid">' + esc(n) + '</span>'; }).join('') +
-            '</span></div>';
-        } else if (st.kind === 'couple') {
-          h += '<div class="stage couple' + (si ? ' pos' : '') + '">' +
-            '<span class="node">' + esc(st.names[0]) + '</span>' +
-            '<span class="bond" aria-hidden="true"><i></i></span>' +
-            '<span class="node">' + esc(st.names[1]) + '</span></div>';
-        } else {
-          h += '<div class="stage single pos"><span class="node">' + esc(st.names[0]) + '</span></div>';
-        }
-      });
-      h += '</div>';
-    });
-    h += '</div></div>' +
+  function kinHTML(tr) {
+    function node(x, y, h, fs, txt, cls) {
+      return '<g class="knode' + (cls ? ' ' + cls : '') + '" transform="translate(' + x + ',' + y + ')">' +
+        '<rect x="-80" y="' + (-h / 2) + '" width="160" height="' + h + '" rx="' + Math.min(20, h / 2) + '"/>' +
+        '<text font-size="' + fs + '">' + esc(txt) + '</text></g>';
+    }
+    function lab(x, y, txt, fs, cls) {
+      return '<text class="klab' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" font-size="' + fs + '">' + esc(txt) + '</text>';
+    }
+    function line(x1, y1, x2, y2, cls) {
+      return '<line class="' + cls + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+    }
+    function dia(x, y) {
+      return '<path class="kdia" d="M' + x + ' ' + (y - 8) + 'L' + (x + 8) + ' ' + y + 'L' + x + ' ' + (y + 8) + 'L' + (x - 8) + ' ' + y + 'Z"/>';
+    }
+
+    var s = '<svg class="kin" viewBox="0 0 720 940" role="img" aria-label="daerat al-qaraba">';
+    s += '<ellipse class="kring" cx="360" cy="470" rx="165" ry="300"/>';
+
+    /* spokes from the centre */
+    s += line(360, 431, 252, 116, 'kspoke tr');
+    s += line(360, 431, 468, 116, 'kspoke tr');
+    s += line(265, 470, 176, 276, 'kspoke');
+    s += line(455, 470, 556, 276, 'kspoke tr');
+    s += line(360, 509, 283, 764, 'kspoke tr');
+    s += lab(292, 255, 'أب', 32, 'tr');
+    s += lab(428, 255, 'أم', 32, 'tr');
+    s += lab(218, 380, 'أخت', 32);
+    s += lab(508, 352, 'نسيبة', 32, 'tr');
+    s += lab(312, 650, 'نسيبة', 32, 'tr');
+
+    /* centre */
+    s += node(360, 470, 78, 36, 'مريم العذراء', 'kcentre');
+
+    /* parents */
+    s += node(250, 80, 64, 33, 'يواقيم');
+    s += node(470, 80, 64, 33, 'حنة');
+    s += line(305, 80, 425, 80, 'kbond') + dia(365, 80);
+    s += lab(365, 34, 'زوجان', 26, 'ksmall');
+
+    /* sister's family */
+    s += node(100, 250, 66, 33, 'مريم الأخرى');
+    s += node(100, 410, 62, 33, 'كلوبا');
+    s += line(100, 283, 100, 379, 'kbond') + dia(100, 331);
+    s += lab(152, 331, 'زوجان', 26, 'ksmall');
+    s += line(100, 441, 100, 478, 'kbr');
+    s += line(50, 478, 152, 478, 'kbr');
+    s += line(50, 478, 50, 490, 'kbr');
+    s += line(152, 478, 152, 490, 'kbr');
+    s += lab(54, 464, 'أولاد', 28, 'ksmall');
+    s += line(152, 546, 152, 562, 'kbr');
+    s += line(50, 546, 50, 562, 'kbr');
+    s += node(152, 518, 56, 32, 'يعقوب');
+    s += node(50, 518, 56, 32, 'يهوذا');
+    s += node(152, 590, 56, 32, 'سمعان');
+    s += node(50, 590, 56, 32, 'يوسي');
+
+    /* Elizabeth's family */
+    s += node(620, 250, 66, 33, 'اليصابات');
+    s += node(620, 410, 62, 32, 'زكريا الكاهن');
+    s += line(620, 283, 620, 379, 'kbond') + dia(620, 331);
+    s += lab(668, 331, 'زوجان', 26, 'ksmall');
+    s += line(620, 441, 620, 486, 'kbr');
+    s += lab(652, 464, 'ابن', 28, 'ksmall');
+    s += node(620, 516, 60, 32, 'يوحنا المعمدان');
+
+    /* Salome's family */
+    s += node(275, 800, 64, 33, 'سالومة');
+    s += node(455, 800, 64, 33, 'زبدي');
+    s += line(335, 800, 402, 800, 'kbond') + dia(369, 800);
+    s += lab(369, 752, 'زوجان', 26, 'ksmall');
+    s += line(360, 832, 360, 866, 'kbr');
+    s += line(300, 866, 430, 866, 'kbr');
+    s += line(300, 866, 300, 872, 'kbr');
+    s += line(430, 866, 430, 872, 'kbr');
+    s += lab(330, 852, 'ابنان', 28, 'ksmall');
+    s += node(300, 900, 56, 32, 'يعقوب');
+    s += node(430, 900, 56, 32, 'يوحنا');
+
+    s += '</svg>';
+    return '<div class="plate"><div class="plate-in">' + s +
+      '<div class="kinleg">◇ الخط المتقطّع: قرابة من التقليد أو الإنجيل، وليست من نص الكتاب</div>' +
+      '</div>' +
       '<button class="rawtoggle" type="button">النص الأصلي</button>' +
       '<pre class="rawpre" dir="rtl" hidden>' +
       tr.raw.map(function (l) { return esc(l); }).join('\n') + '</pre>' +
       '</div>';
-    return h;
   }
+  function fitKin() {
+    var svg = view.querySelector('.kin');
+    if (!svg) return;
+    var nodes = svg.querySelectorAll('.knode');
+    for (var i = 0; i < nodes.length; i++) {
+      var g = nodes[i], t = g.querySelector('text'), r = g.querySelector('rect');
+      if (!t || !r) continue;
+      var w = 0;
+      try { w = t.getBBox().width; } catch (e) { w = 0; }
+      if (!w) continue;
+      var pad = g.classList.contains('kcentre') ? 48 : 34;
+      var nw = Math.round(w + pad);
+      r.setAttribute('width', nw);
+      r.setAttribute('x', -nw / 2);
+    }
+    if (document.fonts && document.fonts.ready && !fitKin._w) {
+      fitKin._w = 1;
+      document.fonts.ready.then(function () { fitKin(); });
+    }
+  }
+
   function renderBlocks(sec) {
     return sec.blocks.map(function (b, i) {
       var t = b[0], x = b[1];
@@ -156,7 +237,7 @@
         return '<div class="tblwrap" data-i="' + i + '"><table class="tbl">' + tableHTML(x) + '</table></div>';
       }
       if (t === 'tree') {
-        return '<div class="treewrap" data-i="' + i + '">' + treeHTML(x) + '</div>';
+        return '<div class="treewrap" data-i="' + i + '">' + kinHTML(x) + '</div>';
       }
       var html = boldify(x);
       if (t === 'v') return '<div class="v" data-i="' + i + '">' + html + '</div>';
@@ -508,6 +589,7 @@
       if (!sc) { nav('/p/' + pp.id, true); return; }
       setHeader(pp.title, sc.s.title, '/p/' + pp.id);
       view.innerHTML = sectionHTML(pp, sc.s, sc.i);
+      fitKin();
       currentSec = sc.s;
       save(K_POS, { pid: pp.id, sid: sc.s.id, at: Date.now() });
       if (rt.q.b != null) {
