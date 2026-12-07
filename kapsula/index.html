@@ -280,7 +280,7 @@ const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
 // aerf: height of the capsule follows the text — the frame hugs the content instead of a fixed 800px
 /* سطر القول الآبائي محتاج مسافة أكبر عشان نزول الحروف في خط الرقعة */
 /* PATCH13 قبل صندوق القول بنسيب مسافة زيادة عشان الصندوق ميلزقش في السطر اللي فوقه */
-const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0)+(l&&l.qStart?fs*0.92:0);
+const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0)+(l&&l.qStart?fs*0.92+20:0);
 /* خط القول الآبائي نازل تحت السطر، فبياخد هامش أكبر تحت */
 const descOf=(l,fs)=> (l&&l.words&&l.words[0]&&l.words[0].pq)?fs*0.9:fs*0.6;
 /* PATCH17 مساحة النص — بتبدأ من أول الإطار لو الهيدر مقفول */
@@ -309,7 +309,7 @@ function setBody(d){
 }
 function lastBaseline(lines,fs,lh){
   /* PATCH35 لو القول أول حاجة في النص، بنزقه لتحت بنفس الحشو */
-  const y0=BT+TBH+fs*1.15+((lines[0]&&lines[0].words&&lines[0].words[0]&&lines[0].words[0].qg!=null)?fs*0.50:0); let y=y0;
+  const y0=BT+TBH+fs*1.15+((lines[0]&&lines[0].words&&lines[0].words[0]&&lines[0].words[0].qg!=null)?fs*1.05+20:0); let y=y0;
   for(let i=0;i<lines.length-1;i++) y+=incOf(lines[i],fs,lh);
   return y;
 }
@@ -867,8 +867,8 @@ function renderCapsule(ctx,data,S,Hx){
     ctx.fillText((data.title||'').trim(),bodyCx,BT+TITLE.asc);
   }
   /* PATCH35 حشو داخلي فوق جوه صندوق القول الآبائي */
-  const QPADT=fs*0.50;
-  const QFIRST=(lines[0]&&lines[0].words&&lines[0].words[0]&&lines[0].words[0].qg!=null)?QPADT:0;
+  const QPADT=fs*1.05;
+  const QFIRST=(lines[0]&&lines[0].words&&lines[0].words[0]&&lines[0].words[0].qg!=null)?QPADT+20:0;
   let y0=BT+TBH+fs*1.15+QFIRST;
   let y=y0;
   const gapW=fs*0.28;
@@ -877,8 +877,8 @@ function renderCapsule(ctx,data,S,Hx){
   lines.forEach(l=>{
     l._y=y;
     if(l.blank){ y+=lh; return; }
-    if(l.kind==='ref'){ y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.92:0); return; }
-    if(l.words[0].kind==='verse'){ y+=lh; return; }
+    if(l.kind==='ref'){ y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.92+20:0); return; }
+    if(l.words[0].kind==='verse'){ y+=lh+(l.qStart?20:0); return; }
     y+=incOf(l,fs,lh);
   });
   /* صندوق القول الآبائي: خلفية حمرا شفافة جدًا + خط رفيع على الجانب */
@@ -913,7 +913,7 @@ function renderCapsule(ctx,data,S,Hx){
     if(l.blank){ y+=lh; return; }
     if(l.kind==='ref'){
       ctx.font=fontOf(false,fs*0.74); ctx.fillStyle=C.verseRed; ctx.textAlign='center';
-      ctx.fillText(l.text,bodyCx,y+fs*0.10); y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.92:0); return;
+      ctx.fillText(l.text,bodyCx,y+fs*0.10); y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.92+20:0); return;
     }
     if(l.words[0].kind==='verse'){
       const V=l.words[0];
@@ -929,7 +929,7 @@ function renderCapsule(ctx,data,S,Hx){
         ctx.font=fontOf(true,fs); ctx.fillStyle=(l.words[0].vcolor==='quote'?C.quoteBlue:C.verseRed); ctx.textAlign='center';
         ctx.fillText(l.words[0].text,bodyCx,y);
       }
-      y+=lh; return;
+      y+=lh+(l.qStart?20:0); return;
     }
     let total=0;
     l.words.forEach((wd,i)=>{ total+=wd.w+(i?gapW:0); });
