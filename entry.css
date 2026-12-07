@@ -253,3 +253,27 @@ a.today,a.banner{border:2px solid #b08d3f!important;border-radius:28px!important
   box-shadow:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12)!important;background:#fffdf7!important}
 :root[data-theme="dark"] a.today,:root[data-theme="dark"] a.banner{background:#241d17!important;border-color:#d9b36a!important;
   box-shadow:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35)!important}
+
+/* ===== نموذج «عظات» الموحد — Personal (الجذر) ===== */
+header.top{padding-top:calc(env(safe-area-inset-top) + 10px)!important;margin-bottom:18px!important;gap:10px!important}
+header.top .ttl{margin-top:2px!important}
+header.top .ttl .seal{width:84px!important;height:84px!important;border-radius:24px!important;border:2px solid var(--gold)!important;
+  box-shadow:0 0 0 4px var(--ring),var(--ish)!important;margin:0 auto 10px!important;object-fit:cover!important}
+header.top .ttl h1{font-size:27.2px!important;line-height:1.2!important;font-weight:700!important;color:var(--acc)!important}
+header.top .ttl small{font-size:14.4px!important;font-weight:400!important;color:var(--mut)!important;margin-top:2px!important;line-height:1.55!important}
+header.top .orn{display:none!important}
+header.top .row.nav .hub{height:29px!important;min-height:29px!important;border-radius:999px!important;background:var(--card)!important;border:1.5px solid var(--gold)!important;padding:3px 12px 3px 10px!important;gap:6px!important}
+header.top .row.nav .home{width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;border-radius:999px!important;background:var(--card)!important;border:1.5px solid var(--gold)!important}
+.grid{gap:10px!important;margin-top:18px!important}
+a.card{padding:12px 8px 14px!important;gap:10px!important;border-radius:24px!important;background-image:none!important}
+a.card img{width:104px!important;height:104px!important;border-radius:22px!important}
+a.card .nm{font-size:15.2px!important;line-height:1.45!important}
+a.card .dt,a.card small{font-size:11.5px!important;color:var(--mut)!important}
+@media(min-width:700px){
+  header.top .ttl .seal{width:96px!important;height:96px!important;border-radius:26px!important}
+  header.top .ttl h1{font-size:32px!important}
+  .grid{gap:12px!important}
+  a.card{border-radius:28px!important;padding:20px 12px 22px!important}
+  a.card img{width:176px!important;height:176px!important;border-radius:34px!important}
+  a.card .nm{font-size:19.2px!important}
+}
