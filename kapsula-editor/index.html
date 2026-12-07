@@ -180,6 +180,10 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 .spins .sl{text-align:center}
 .daybox{width:auto!important;display:inline-block!important}
 .daybox select{width:auto!important;min-width:0!important;padding:8px 14px!important;text-align:center}
+/* PATCH40 يوم الأسبوع في نفس صف التاريخ */
+.spins{align-items:center!important;flex-wrap:nowrap!important;gap:6px!important}
+.spins .daybox{margin-top:0!important;flex:0 0 auto!important}
+.spins .daybox select{padding:8px 10px!important;font-size:20px!important}
 </style>
 <style>
 /* aerf: preview panel stays inside short desktop windows, scrolls inside itself */
@@ -218,8 +222,8 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
           <div><select id="m"></select></div>
           <span class="sep">/</span>
           <div><select id="y"></select></div>
+          <div class="daybox"><select id="day" disabled></select></div>
         </div>
-        <div class="daybox"><select id="day" disabled></select></div>
         <label>نص الكبسولة</label>
         <textarea id="text"></textarea>
       </div>
@@ -735,6 +739,19 @@ function verseLines(text,mc,vmax){
 }
 
 function layout(items,maxW,fs,lh){
+  /* PATCH39 الجزء المنسّق (لون/خط مختلف) بياخد سطر مستقل والكلام حواليه بيتوزّع من جديد */
+  {
+    const it2=[];
+    items.forEach(it=>{
+      const st=it.kind==='word'&&(it.color||it.fam);
+      const pv=it2[it2.length-1];
+      const pvSt=!!(pv&&pv.kind==='word'&&(pv.color||pv.fam));
+      if(st&&!pvSt) it2.push({kind:'break'});
+      if(!st&&pvSt) it2.push({kind:'break'});
+      it2.push(it);
+    });
+    items=it2;
+  }
   const lines=[]; let cur=[],cw=0; let paraStart=false;
   const push=(isBreak)=>{ if(cur.length){ lines.push({words:cur,width:cw,center:false,last:!!isBreak,paraStart:paraStart,qg:(cur[0].qg!=null?cur[0].qg:-1)}); cur=[]; cw=0; paraStart=false; } };
   items.forEach(it=>{
@@ -1108,7 +1125,6 @@ function showSaveOverlay(src){
     document.body.appendChild(ov);
     const closeOv=()=>{ ov.style.display='none'; document.body.style.overflow=''; };
     ov.querySelector('#ovclose').addEventListener('click',closeOv);
-    /* PATCH36 زرار «افتح الصورة» */
     ov.querySelector('#ovopen').addEventListener('click',()=>{
       try{
         const blob=dataURLtoBlob(ov.querySelector('#ovimg').src);
