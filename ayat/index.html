@@ -208,15 +208,28 @@ html,body{height:auto!important;min-height:100%!important;overflow:auto!importan
 .stage{flex:none!important;height:auto!important;min-height:56vh!important;padding:10px 14px 6px!important}
 #cv{max-width:100%!important;max-height:none!important;width:auto!important;height:auto!important}
 html[data-d] .app::after{display:none!important}
+
+/* ===== إزالة الستارة العلوية: التطبيق يبدأ بالمعاينة مباشرة ===== */
+html,body{height:100%!important;min-height:0!important;overflow:hidden!important;overscroll-behavior:none!important}
+.app{height:var(--h,100dvh)!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+.main{flex:1!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+.left{flex:1!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+.stage{flex:1!important;min-height:0!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:14px 14px 4px!important}
+#cv{max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important}
+.sheet{flex:none!important}
+@media (min-width:900px){
+  .main{flex-direction:row-reverse!important;gap:18px!important;padding:10px 18px 14px!important}
+  .left{flex:1!important}
+  .sheet{width:400px!important;align-self:stretch!important;overflow:auto!important;margin:0!important}
+}
+@media (max-height:700px){
+  .stage{padding:8px 12px 2px!important}
+  .actions button{min-height:40px!important}
+}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="top">
-    <button class="moon" id="tb" aria-label="تغيير الوضع"></button>
-    <a class="bk" id="back" href="/" aria-label="رجوع"><img src="icons/icon-192.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
-    <div class="hd2"><h1>آيات</h1><p>صمّم آية على صورة جاهزة</p></div>
-  </div>
   <div class="main">
     <div class="left">
       <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas>
