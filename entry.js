@@ -77,16 +77,16 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   const greet = hh < 12 ? 'صباح الخير' : hh >= 17 ? 'مساء الخير' : 'نهارك سعيد';
   $app.innerHTML = `<div class="wrap">
 <header class="top">
-<div class="row nav"><a class="tbtn hub" href="/" data-back aria-label="رجوع">رجوع</a><button class="tbtn home" id="hm" aria-label="أعلى الصفحة"></button><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button></div>
-<a class="ttl" href="/" data-back aria-label="personal"><img class="seal" src="icons/hub-96.png" alt="" width="56" height="56"><h1>personal</h1><small>${greet} · كل التطبيقات في مكان واحد</small></a>
-<svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>
+<button class="moon" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
+<a class="bk" href="/" data-back aria-label="رجوع"><img src="icons/hub-96.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
+<div class="hd2"><h1>personal</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div>
 <div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div>
 </header>
 <div id="sr" hidden></div>
 <div id="home">
 <div id="reading"></div>
 <p class="sec-h">التطبيقات</p>
-<div class="grid">${apps.map((a, i) => `<a class="card" style="--i:${i}" href="${esc(a.url)}"><img src="${esc(a.icon)}" alt="" width="120" height="120"><span class="nm">${esc(a.name)}</span></a>`).join('')}</div>
+<div class="grid">${apps.map((a, i) => `<a class="card" style="--i:${i}" href="${esc(a.url)}"><img src="${esc(a.icon)}" alt="" width="240" height="180"><span class="nm">${esc(a.name)}</span>${a.desc ? `<span class="ds">${esc(a.desc)}</span>` : ''}</a>`).join('')}</div>
 <footer>يعمل دون إنترنت</footer>
 </div>
 </div>`;
