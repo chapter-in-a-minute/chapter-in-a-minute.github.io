@@ -235,7 +235,8 @@ const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
          bodyTop:136,bodyBottom:734,padL:13,padR:13,footerY:750}
 // aerf: height of the capsule follows the text — the frame hugs the content instead of a fixed 800px
 /* سطر القول الآبائي محتاج مسافة أكبر عشان نزول الحروف في خط الرقعة */
-const incOf=(l,fs,lh)=> (l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh;
+/* PATCH13 قبل صندوق القول بنسيب مسافة زيادة عشان الصندوق ميلزقش في السطر اللي فوقه */
+const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0);
 /* خط القول الآبائي نازل تحت السطر، فبياخد هامش أكبر تحت */
 const descOf=(l,fs)=> (l&&l.words&&l.words[0]&&l.words[0].pq)?fs*0.9:fs*0.6;
 function lastBaseline(lines,fs,lh){
@@ -500,6 +501,7 @@ function itemsOf(text,verses,fs){
     if(pm) e+=pm[0].length;
     return e;
   };
+  let qid=0; /* PATCH12 رقم مجموعة لكل قول آبائي عشان يترسم لوحده صندوق */
   paras.forEach((p,pi)=>{
     if(pi) out.push({kind:'break'});
     let pos=0;
@@ -516,7 +518,10 @@ function itemsOf(text,verses,fs){
       if(cand>pos) inline(p.slice(pos,cand));
       const e=qEnd(p,cand);
       out.push({kind:'break'});
+      const q0=out.length;
       pushWords(p.slice(cand,e),true,'quote',true);
+      for(let qi=q0;qi<out.length;qi++) out[qi].qg=qid;
+      qid++;
       out.push({kind:'break'});
       pos=e; reQ.lastIndex=e;
     }
@@ -535,7 +540,7 @@ function itemsOf(text,verses,fs){
 
 function layout(items,maxW,fs,lh){
   const lines=[]; let cur=[],cw=0; let paraStart=false;
-  const push=(isBreak)=>{ if(cur.length){ lines.push({words:cur,width:cw,center:false,last:!!isBreak,paraStart:paraStart}); cur=[]; cw=0; paraStart=false; } };
+  const push=(isBreak)=>{ if(cur.length){ lines.push({words:cur,width:cw,center:false,last:!!isBreak,paraStart:paraStart,qg:(cur[0].qg!=null?cur[0].qg:-1)}); cur=[]; cw=0; paraStart=false; } };
   items.forEach(it=>{
     if(it.kind==='break'){ push(true); paraStart=true;
       return; }
@@ -585,6 +590,10 @@ function layout(items,maxW,fs,lh){
     if(!l.words.length){ lines.splice(i,1); i--; }
   }
   lines.forEach(l=>{ if(!l.blank) l.center=true; });
+  for(let i=0;i<lines.length-1;i++){
+    const nx=lines[i+1];
+    lines[i].qNext=!!(nx&&!nx.blank&&nx.words&&nx.words.length&&nx.words[0].qg!=null);
+  }
   return lines;
 }
 
@@ -651,6 +660,42 @@ function renderCapsule(ctx,data,S,Hx){
   let y=y0;
   const gapW=fs*0.28;
   ctx.direction='rtl';
+  /* PATCH12 ارتفاعات السطور الأول — عشان نرسم صندوق القول الآبائي ورا النص */
+  lines.forEach(l=>{
+    l._y=y;
+    if(l.blank){ y+=lh; return; }
+    if(l.kind==='ref'){ y+=lh*0.86; return; }
+    if(l.words[0].kind==='verse'){ y+=lh; return; }
+    y+=incOf(l,fs,lh);
+  });
+  /* صندوق القول الآبائي: خلفية حمرا شفافة جدًا + خط رفيع على الجانب */
+  {
+    const boxes=[];
+    lines.forEach(l=>{
+      if(l.kind||!l.words||!l.words.length) return;
+      if(l.words[0].qg==null) return;
+      const g=l.words[0].qg;
+      const top=l._y-fs*1.02, bot=l._y+fs*0.84;
+      const last=boxes[boxes.length-1];
+      if(last&&last.g===g){ last.top=Math.min(last.top,top); last.bot=Math.max(last.bot,bot); }
+      else boxes.push({g:g,top:top,bot:bot});
+    });
+    const qx0=bodyL-7, qx1=bodyR+7;
+    boxes.forEach(b=>{
+      /* PATCH14 الصندوق ميخرجش برا المساحة البيضا أو على الحدود */
+      b.top=Math.max(b.top,G.bodyTop-fs*0.4);
+      b.bot=Math.min(b.bot,HB-G.bottom-10);
+      const h=Math.max(b.bot-b.top,fs), r=Math.min(11,h/2);
+      ctx.save();
+      ctx.beginPath(); roundRect(ctx,qx0,b.top,qx1-qx0,h,r);
+      ctx.fillStyle='rgba(155,0,0,0.055)'; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(qx1-3.4,b.top+r*0.9); ctx.lineTo(qx1-3.4,b.bot-r*0.9);
+      ctx.lineWidth=2; ctx.lineCap='round'; ctx.strokeStyle='rgba(155,0,0,0.40)'; ctx.stroke();
+      ctx.restore();
+    });
+  }
+  y=y0;
   lines.forEach(l=>{
     if(l.blank){ y+=lh; return; }
     if(l.kind==='ref'){
