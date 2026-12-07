@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf3';
+const BUILD = 'aerf4';
 const SHELL = 'aerf-shell-' + BUILD;
 const FILES = ['/aerf/', '/aerf/index.html', '/aerf/app.webmanifest', '/aerf/20-aerf-icon-192.png',
   '/aerf/21-aerf-icon-512.png', '/aerf/22-aerf-icon-180.png', '/aerf/23-aerf-icon-maskable-512.png',
@@ -18,6 +18,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req, { cache: 'reload' }).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put('index.html', cp)); return r; }).catch(() => caches.open(SHELL).then(c => c.match('/aerf/index.html', { ignoreSearch: true }).then(h => h || c.match('./')))));
+    return;
+  }
   if (/^\/(katamares|occasions|bible-characters|chapter)\//.test(url.pathname)) {
     e.respondWith((async () => {
       const c = await caches.open(DATA);

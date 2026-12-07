@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-201';
+const BUILD = 'aerf2-202';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -649,7 +649,7 @@ self.addEventListener('fetch', e => {
       const c = await caches.open(SHELL);
       const key = url.origin + url.pathname;
       try {
-        const r = await fetch(req);
+        const r = await fetch(req, { cache: 'reload' });
         if (r && r.ok) { try { await c.put(key, r.clone()); } catch (err) { } return r; }
         return (await fromCaches(req)) || r;
       } catch (err) {

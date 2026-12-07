@@ -1252,7 +1252,7 @@ async function checkUpd() {
 }
 function setupSW() {
     if (!('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.register('sw.js').then(reg => {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
         const track = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) { updateReady = w; showUpd(); } });
         if (reg.waiting && navigator.serviceWorker.controller) { updateReady = reg.waiting; showUpd(); }
         reg.addEventListener('updatefound', () => track(reg.installing));

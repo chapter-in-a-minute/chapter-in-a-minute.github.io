@@ -120,6 +120,11 @@ function render() {
 addEventListener('hashchange', render);
 render();
 </script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/aerf2/aerf2-sw.js').catch(function(){ });</script>
+<script>if ('serviceWorker' in navigator) { var _h = !!navigator.serviceWorker.controller, _r = false;
+  navigator.serviceWorker.register('/aerf2/aerf2-sw.js', { updateViaCache: 'none' }).then(function (reg) {
+    try { reg.update(); } catch (e) {}
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) {} } });
+  }).catch(function () { });
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (_h && !_r) { _r = true; location.reload(); } }); }</script>
 </body>
 </html>
