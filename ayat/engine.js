@@ -70,6 +70,33 @@
     else { sw = img.width; sh = sw / cr; sx = 0; sy = (img.height - sh) * (fy == null ? 0.5 : fy); }
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
   }
+  // صورة ثانية ممزوجة مع الأولى بحافة ناعمة (مزج) أو حدّ شبه مستقيم (نصفين)
+  function twoLayer(ctx, img, W, H, fx, fy, mode, seed) {
+    var tr = mulberry32((seed ^ 0x5bf03635) >>> 0);
+    var T = document.createElement('canvas'); T.width = W; T.height = H;
+    var t = T.getContext('2d');
+    drawCover(t, img, W, H, fx, fy);
+    t.globalCompositeOperation = 'destination-in';
+    var g;
+    if (mode === 'split') {
+      var vert = tr() < 0.5;
+      g = vert ? t.createLinearGradient(0, 0, 0, H) : t.createLinearGradient(0, 0, W, 0);
+      var at = 0.42 + tr() * 0.16;
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(Math.max(0, at - 0.03), 'rgba(0,0,0,0)');
+      g.addColorStop(Math.min(1, at + 0.03), 'rgba(0,0,0,1)');
+      g.addColorStop(1, 'rgba(0,0,0,1)');
+    } else {
+      var diag = tr();
+      g = diag < 0.5 ? t.createLinearGradient(0, 0, 0, H) : t.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(0.40, 'rgba(0,0,0,0.10)');
+      g.addColorStop(0.70, 'rgba(0,0,0,0.82)');
+      g.addColorStop(1, 'rgba(0,0,0,1)');
+    }
+    t.fillStyle = g; t.fillRect(0, 0, W, H);
+    ctx.drawImage(T, 0, 0);
+  }
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
   function lum(c) { return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255; }
 
@@ -452,6 +479,7 @@
     var meta = opt.meta || {};
     if (opt.bg) drawCover(ctx, opt.bg, W, H, meta.fx, meta.fy);
     else proceduralBg(ctx, W, H, rnd);
+    if (opt.bg2 && opt.two) twoLayer(ctx, opt.bg2, W, H, meta.fx2, meta.fy2, opt.two, opt.seed);
 
     var zones = meta.zones || null;
     var zone = zones && zones.length ? pick(rnd, zones) : autoZone(ctx, W, H);
@@ -855,16 +883,17 @@
       var T = document.createElement('canvas'); T.width = W; T.height = H;
       var tctx = T.getContext('2d');
       if (opt.bg) drawCover(tctx, opt.bg, W, H, m2.fx, m2.fy);
+      if (opt.bg2 && opt.two) twoLayer(tctx, opt.bg2, H, W, m2.fx, m2.fy, opt.two, seed);
       var Lc = document.createElement('canvas'); Lc.width = H; Lc.height = W;
       var lctx = Lc.getContext('2d');
       if (opt.bg) { lctx.translate(H, 0); lctx.rotate(Math.PI / 2); lctx.drawImage(T, 0, 0); }
       var C2 = document.createElement('canvas');
-      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle });
+      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: null, two: null });
       var ctxo = canvas.getContext('2d');
       ctxo.save(); ctxo.translate(0, H); ctxo.rotate(-Math.PI / 2); ctxo.drawImage(C2, 0, 0); ctxo.restore();
     } else {
       var o2 = { W: W, H: H, bg: opt.bg, meta: m2, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig,
-        noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle };
+        noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: opt.bg2, two: opt.two };
       if (comp === 'center') { o2.forceCenter = true; o2.zoneOverride = (meta && meta.theme === 'ornament') ? [0.08, 0.05, 0.92, 0.33] : [0.08, 0.30, 0.92, 0.64]; }
       if (comp === 'split') o2.split = true;
       info = composeCore(canvas, o2);
