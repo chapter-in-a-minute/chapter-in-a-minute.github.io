@@ -930,10 +930,12 @@ function draw(){
   setTimeout(()=>{ if(raf===t){ try{cancelAnimationFrame(t);}catch(e){} raf=null; render(); } },250);
 }
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* PATCH30 تصدير ×٤ = ١٩٥٢ بكسل عرض (كان ×٢ = ٩٧٦) */
+const EXPORT_SCALE=4;
 function makeCanvas(){
   const d=data(); const h=capsuleHeight(d);
-  const cv=document.createElement('canvas'); cv.width=W*2; cv.height=h*2;
-  renderCapsule(cv.getContext('2d'),d,2,h);
+  const cv=document.createElement('canvas'); cv.width=W*EXPORT_SCALE; cv.height=h*EXPORT_SCALE;
+  renderCapsule(cv.getContext('2d'),d,EXPORT_SCALE,h);
   return cv;
 }
 function fileName(){ return 'kapsula-'+D.d+'-'+D.m+'-'+D.y+'.png'; }
