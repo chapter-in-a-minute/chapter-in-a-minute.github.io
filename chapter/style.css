@@ -741,5 +741,95 @@ body:has(.bar.show) .totop{bottom:calc(134px + env(safe-area-inset-bottom,0px))!
 .zfab.hide{transform:translateY(calc(100% + 24px))!important;opacity:0!important;pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){.zfab{transition:none!important}}
 
-/* ---- أسماء الأسفار الطويلة تبان كاملة في كارت «متابعة القراءة» (٣٩٠) ---- */
-.cdxcta .n{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.35}
+/* ================= block ١٥ — النموذج الموحد (مرجع «عظات») =================
+   أيقونة ٨٤ وسط · حبّة «رجوع» تحتها · العنوان · سطر الوصف · خط ذهبي ١.٥px
+   · زرار الوضع الليلي دايرة ٤٢ في الطرف المقابل · محتوى بعده ١٨px */
+:root{--bg:#f5efe3}
+:root[data-theme=dark]{--bg:#171310}
+header.top{position:sticky!important;top:0!important;z-index:20!important;display:block!important;text-align:center!important;
+  background:var(--bg)!important;border:0!important;box-shadow:none!important;
+  padding:calc(env(safe-area-inset-top) + 10px) 0 2px!important}
+header.top .wrap{position:relative!important;max-width:752px!important;margin:0 auto!important;padding:0 14px!important;line-height:0!important}
+header.top .ib.bk{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;width:max-content!important;margin:0 auto!important;line-height:0!important;
+  text-decoration:none!important;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;-webkit-tap-highlight-color:transparent!important}
+header.top .ib.bk:active{opacity:.75!important}
+header.top .ib.bk img{display:block!important;width:84px!important;height:84px!important;border:2px solid #b08d3f!important;border-radius:24px!important;
+  box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 4px rgba(176,141,63,.4)!important;background:#f3e6c4!important}
+header.top .ib.bk .bl{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:3px 12px 3px 10px!important;
+  border:1px solid #b08d3f!important;border-radius:999px!important;background:#fffdf7!important;color:#7c2233!important;
+  font-family:var(--font-pt)!important;font-size:13.6px!important;font-weight:700!important;line-height:1.6!important;
+  box-shadow:0 2px 10px rgba(90,60,30,.1)!important}
+header.top .ib.bk .bl::before{content:"\203A"!important;font-size:13px!important;font-weight:800!important;line-height:1!important}
+header.top .ttlwrap h1{font-family:var(--font-head)!important;font-size:27.2px!important;font-weight:700!important;line-height:1.5!important;
+  color:#7c2233!important;margin:0!important;text-align:center!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;letter-spacing:0!important}
+header.top .ttlwrap p{font-family:var(--font-pt)!important;font-size:14.4px!important;font-weight:400!important;line-height:1.55!important;
+  color:#6b5d4d!important;margin:2px 0 0!important;text-align:center!important}
+header.top::after{content:""!important;display:block!important;height:1.5px!important;margin:14px 14px 0!important;background:#b08d3f!important}
+header.top .tbtn.thm{position:absolute!important;inset-inline-start:14px!important;top:calc(env(safe-area-inset-top) + 10px)!important;
+  width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;padding:0!important;border-radius:999px!important;
+  background:#fffdf8!important;border:1px solid #a97b22!important;box-shadow:0 2px 6px rgba(90,60,30,.08)!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#1c2a2f!important}
+header.top .tbtn.thm::before{content:"\263E"!important;font-size:18px!important;line-height:1!important;color:inherit!important}
+:root[data-theme=dark] header.top .tbtn.thm{background:#241d17!important;border-color:#d9b36a!important;color:#d08a97!important}
+:root[data-theme=dark] header.top .tbtn.thm::before{content:"\2600"!important}
+:root[data-theme=dark] header.top .ib.bk img{border-color:#d9b36a!important;box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 0 4px rgba(217,179,106,.45)!important}
+:root[data-theme=dark] header.top .ib.bk .bl{background:#241d17!important;border-color:#d9b36a!important;color:#d08a97!important}
+:root[data-theme=dark] header.top .ttlwrap h1{color:#d08a97!important}
+:root[data-theme=dark] header.top .ttlwrap p{color:#b3a69b!important}
+:root[data-theme=dark] header.top::after{background:#d9b36a!important}
+#app main{padding-top:18px!important}
+@media(min-width:700px){
+  header.top .ib.bk img{width:96px!important;height:96px!important;border-radius:26px!important}
+  header.top .ttlwrap h1{font-size:32px!important}
+  header.top .ttlwrap p{font-size:16px!important}
+}
+header.top .ib.bk::before,header.top .ib.bk::after{content:none!important;display:none!important}
+/* النموذج: العنوان في الهيدر، فمفيش عنوان مكرر جوه صورة البداية */
+.cdxbody{display:none!important}
+/* ===== ١٦: كروت المحتوى على نموذج عظات ===== */
+#app .grid,#bookgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:18px!important}
+#app .card{position:relative!important;display:flex!important;flex-direction:column!important;gap:4px!important;background:#fffdf7!important;border:2px solid #b08d3f!important;border-top:2px solid #b08d3f!important;border-radius:22px!important;padding:12px 10px!important;min-height:0!important;box-shadow:0 8px 20px rgba(90,60,30,.28)!important;background-image:none!important;overflow:hidden!important;text-align:start!important}
+#app .card::before,#app .card::after{content:none!important}
+#app .card .nm{font-family:var(--font-head)!important;font-weight:700!important;font-size:calc(15.2px*min(var(--z),1.35))!important;line-height:1.45!important;color:#7c2233!important}
+#app .card .dt{font-size:calc(11.5px*min(var(--z),1.35))!important;color:#6b5d4d!important;line-height:1.45!important;-webkit-line-clamp:3!important}
+#app .card .num{display:inline-grid!important;place-items:center!important;min-width:30px!important;height:30px!important;border-radius:999px!important;background:#f7ecd6!important;border:1.5px solid #b08d3f!important;color:#7c2233!important;font-family:var(--font-pt)!important;font-weight:800!important;font-size:calc(13px*min(var(--z),1.35))!important;margin-bottom:2px!important}
+#app .card .rd{background:#fffdf7!important;border-color:#b08d3f!important;color:#7c2233!important}
+#app .card:active{transform:scale(.985)!important}
+/* بطاقة «متابعة القراءة»: السطر يلتف بدل ما يتقطع */
+.cdxcta .n{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.35!important}
+/* كروت النقاط ونتائج البحث */
+#app .pt{background:#fffdf7!important;border:2px solid #b08d3f!important;border-inline-start:2px solid #b08d3f!important;border-radius:20px!important;box-shadow:0 6px 16px rgba(90,60,30,.20)!important;padding:11px 13px 12px!important}
+#app .pt .badge{background:#f7ecd6!important;color:#7c2233!important;border:1px solid #b08d3f!important}
+#app .pt.read{border-color:#2f6b4f!important}
+#app .pt.cur{border-color:#7c2233!important;box-shadow:0 8px 20px rgba(124,34,51,.22)!important}
+/* عناوين الأقسام داخل الصفحة */
+#app h2{font-family:var(--font-head)!important;color:#7c2233!important;font-weight:700!important}
+/* الوضع الليلي */
+html[data-theme="dark"] #app .card,html.dark #app .card{background:#241d17!important;border-color:#d9b36a!important;box-shadow:0 8px 20px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] #app .card .nm,html.dark #app .card .nm{color:#d08a97!important}
+html[data-theme="dark"] #app .card .dt,html.dark #app .card .dt{color:#b3a69b!important}
+html[data-theme="dark"] #app .card .num,html.dark #app .card .num{background:#2f261d!important;border-color:#d9b36a!important;color:#efe7da!important}
+html[data-theme="dark"] #app .pt,html.dark #app .pt{background:#241d17!important;border-color:#d9b36a!important}
+html[data-theme="dark"] #app h2,html.dark #app h2{color:#d08a97!important}
+@media(min-width:700px){#app .grid,#bookgrid{gap:12px!important}#app .card{border-radius:26px!important;padding:20px 14px!important}#app .card .nm{font-size:calc(19.2px*min(var(--z),1.35))!important}#app .card .dt{font-size:calc(12.8px*min(var(--z),1.35))!important}}
+/* ===== ١٧: توحيد لون الأزرار والتبويبات مع النموذج (بدل التركواز) ===== */
+:root{--teal:#7c2233;--tealbg:#f7ecd6;--gold:#b08d3f}
+:root[data-theme=dark]{--teal:#d9b36a;--tealbg:#2f261d;--gold:#d9b36a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--teal:#d9b36a;--tealbg:#2f261d;--gold:#d9b36a}}
+#app .btn.on{background:#7c2233!important;border-color:#7c2233!important;color:#fffdf7!important}
+#app .btn.ghost{color:#7c2233!important}
+#app .tab[aria-selected="true"],#app .tab.on{background:#7c2233!important;border-color:#7c2233!important;color:#fffdf7!important}
+#app .prog i{background:#b08d3f!important}
+html[data-theme="dark"] #app .btn.on,html.dark #app .btn.on{background:#d9b36a!important;border-color:#d9b36a!important;color:#241d17!important}
+/* مساحة تحت المحتوى عشان زرار «ضبط الكتابة» ما يغطّيش الكلام */
+#app main{padding-bottom:118px!important}
+#app .tabs{flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important}
+#app .tab{flex:none!important}
+/* ===== ١٨: تظبيط زرار الوضع الليلي (أيقونة واحدة) + شريط التقدم + منع أي فايض أفقي ===== */
+header.top .tbtn.thm{font-size:0!important;line-height:0!important}
+header.top .tbtn.thm::before{display:block!important;font-size:18px!important;line-height:1!important;content:"\263E"!important}
+:root[data-theme=dark] header.top .tbtn.thm::before{content:"\2600"!important}
+#app main{overflow-x:clip!important;padding-bottom:132px!important}
+#app .rprog{height:5px!important;border-radius:999px!important;background:#efe3c9!important;margin:10px 0 2px!important;overflow:hidden!important;box-shadow:inset 0 0 0 1px rgba(176,141,63,.35)!important}
+#app .rprog i{background:#b08d3f!important;border-radius:999px!important}
+:root[data-theme=dark] #app .rprog{background:#3a2f22!important}

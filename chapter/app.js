@@ -682,14 +682,10 @@ function mountZfab() {
 function shell(title, body, back, home) {
     const ttlHref = back || HOME;
     const sub = topSub; topSub = '';
-    const hd = `<header class="top${home ? ' home' : ''}"><div class="wrap">
-  <div class="row nav">
-    <a class="tbtn hub" href="${HOME}" aria-label="${HUB}" data-back>${HUB}</a>
-    <button class="tbtn home" data-go="#/" aria-label="الرئيسية"></button>
-    <button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
-  </div>
-  <a class="ttl" href="${ttlHref}" aria-label="الرجوع" data-back><h1>${title}</h1>${sub ? `<small>${sub}</small>` : ''}</a>
-  <svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>
+    const hd = `<header class="top"><div class="wrap">
+  <a class="ib bk" href="${ttlHref}" aria-label="رجوع" data-back><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl">رجوع</span></a>
+  <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
+  <div class="ttlwrap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
   </div></header>`;
     $app.classList.toggle('home', !!home);
     $app.innerHTML = `${hd}<main>${body}</main>`;
