@@ -382,7 +382,7 @@ function readTotals() { const t = totalCh(); return { r: readCount(), t, pct: t 
 const posKey = (b, n) => b.id + '.' + n;
 const getPos = k => pos[k] || {};
 function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); store.set('ekhah-pos.v2', pos); }
-const applyZoom = () => { zoom = Math.min(220, Math.max(80, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = ar(zoom) + '٪'; };
+const applyZoom = () => { zoom = Math.min(220, Math.max(70, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = ar(zoom) + '٪'; };
 applyZoom();
 
 // ---------- theme (auto / light / dark) ----------
@@ -636,7 +636,7 @@ function srcLines(jb) {
 const totalCh = () => BOOKS.reduce((s, b) => s + b.ch.length, 0);
 const totalPts = () => BOOKS.reduce((s, b) => s + b.ch.reduce((x, c) => x + c.c, 0), 0);
 const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
-function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div>`; }
+function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-5" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="5" aria-label="تكبير الخط">أ+</button></div>`; }
 function mountTop() {
     let b = document.getElementById('toTop');
     if (!b) {
@@ -728,14 +728,14 @@ function openZSheet() {
         d.innerHTML = '<div class="bd" data-zclose></div><div class="pn" role="dialog" aria-modal="true" aria-label="ضبط الكتابة">'
             + '<div class="gr"></div>'
             + '<p class="ttl">حجم الخط</p>'
-            + '<div class="zrow"><button class="btn" data-zz="-10" aria-label="تصغير الخط">أ−</button><button class="btn val" id="zval" data-zreset aria-label="إعادة الحجم الأصلي"></button><button class="btn" data-zz="10" aria-label="تكبير الخط">أ+</button></div>'
+            + '<div class="zrow"><button class="btn" data-zz="-5" aria-label="تصغير الخط">أ−</button><button class="btn val" id="zval" data-zreset aria-label="إعادة الحجم الأصلي"></button><button class="btn" data-zz="5" aria-label="تكبير الخط">أ+</button></div>'
             + '<p class="ttl zttl2">تباعد الأسطر</p>'
             + '<div class="zrow"><button class="btn lhb" data-lhcyc aria-label="تباعد الأسطر">' + IC_LH + '<span>تباعد الأسطر</span></button></div>'
             + '<button class="btn zdone" data-zclose>تم</button>'
             + '</div>';
         document.body.appendChild(d);
         d.querySelectorAll('[data-zclose]').forEach(x => x.onclick = closeZSheet);
-        d.querySelectorAll('[data-zz]').forEach(x => x.onclick = () => { zoom = Math.min(220, Math.max(80, zoom + (+x.dataset.zz))); applyZoom(); syncZSheet(); });
+        d.querySelectorAll('[data-zz]').forEach(x => x.onclick = () => { zoom = Math.min(220, Math.max(70, zoom + (+x.dataset.zz))); applyZoom(); syncZSheet(); });
         d.querySelectorAll('[data-lhcyc]').forEach(x => x.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; applyLh(); });
         d.querySelectorAll('[data-zreset]').forEach(x => x.onclick = () => { zoom = 100; applyZoom(); syncZSheet(); });
     }
