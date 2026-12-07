@@ -469,7 +469,7 @@ function loadScene(sc){
   return new Promise(function(res, rej){
     var done = function(retry){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); };
       i.onerror = function(){ if (retry) { setTimeout(function(){ done(false); }, 600); } else { rej(); } };
-      i.src = window.SCENE_SRC[sc.id] + (retry ? '?r=1' : ''); };
+      var ssrc = window.SCENE_SRC[sc.id]; i.src = (retry && !/^(data|blob):/i.test(ssrc)) ? ssrc + '?r=1' : ssrc; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(true); return; }
     var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p18dee32653'; t.onload = done;
     t.onerror = function(){ var t2 = document.createElement('script'); t2.src = 'data/s/' + sc.id + '.js?r=' + Date.now();
