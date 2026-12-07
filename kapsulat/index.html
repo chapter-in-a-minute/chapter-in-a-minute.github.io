@@ -120,12 +120,11 @@ main{max-width:640px;padding:14px 16px 90px}
 .grid.dgrid .daycard .star{font-size:.9em;top:4px;right:5px;color:#c99a00}
 .grid.dgrid .daycard.empty{opacity:.42;border-style:dashed;box-shadow:none;background:transparent}
 .grid.dgrid .daycard .cnt{position:absolute;top:4px;right:4px;min-width:20px;height:20px;border-radius:999px;background:var(--c);border:1.5px solid var(--gold);color:var(--r);font-size:.62em;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
-.drumwrap{position:relative;width:104px;height:56px;flex:0 0 auto}
-.drum{height:56px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain;touch-action:pan-y;background:var(--c);border-radius:16px}
+.drumwrap{position:relative;width:108px;height:126px;flex:0 0 auto}
+.drum{height:126px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain;touch-action:pan-y;background:var(--c);border:1.5px solid var(--gold2);border-radius:18px;padding:3px}
 .drum::-webkit-scrollbar{display:none}
-.di{display:flex;align-items:center;justify-content:center;width:100%;height:56px;scroll-snap-align:center;background:none;border:0;padding:0;font:inherit;font-weight:700;font-size:1.05em;color:#b9ad9c;cursor:pointer}
-.di[aria-selected="true"]{color:var(--r)}
-.dband{position:absolute;inset:0;border:2px solid var(--gold);border-radius:16px;pointer-events:none;box-shadow:var(--sh)}
+.di{display:flex;align-items:center;justify-content:center;width:100%;height:40px;background:none;border:1.5px solid transparent;border-radius:13px;padding:0;font:inherit;font-weight:700;font-size:1.02em;color:#b9ad9c;cursor:pointer}
+.di.on{color:var(--r);background:var(--bg);border-color:var(--gold);box-shadow:var(--sh)}
 </style></head><body>
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
 <header><img class="hicon" src="icon-192.png" alt=""><h1>كبسولات روحية</h1><div class="rule"></div><small>نيافة الأنبا بنيامين مطران المنوفية</small></header>
@@ -162,12 +161,19 @@ function monthCards(y){
   const ms={};D.filter(x=>x.d.startsWith(y)).forEach(x=>{const k=x.d.slice(5,7);ms[k]=(ms[k]||0)+1});
   return Object.keys(ms).sort().map(k=>`<a class="card mcard" href="#/m/${y}-${k}"><i>${A(+k)}</i><b>${M[+k-1]}</b></a>`).join('');
 }
+function yearsList(){
+  const ys=[...new Set(D.map(x=>x.d?+x.d.slice(0,4):0).filter(y=>y>2000))].sort((a,b)=>a-b);
+  const cy=new Date().getFullYear();
+  if(ys.indexOf(cy)<0)ys.push(cy);
+  return ys.sort((a,b)=>a-b);
+}
 function year(y){
-  curYear=+y||curYear;
-  const cy=new Date().getFullYear(),yrs=[];for(let n=cy;n>=2020;n--)yrs.push(n);
+  const yrs=yearsList();
+  curYear=yrs.indexOf(+y)>=0?+y:curYear;
+  if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
   m.innerHTML=`<div class="topbar"><a class="back" href="/aerf2/">رجوع</a><div class="drumwrap"><div class="drum" id="drum">`+
-    yrs.map(n=>`<button type="button" class="di" data-y="${n}" aria-selected="${n===curYear}">${A(n)}</button>`).join('')+
-    `</div><div class="dband"></div></div></div>`+
+    yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
+    `</div></div></div>`+
    `<div class="jumpcol"><input class="datein" type="date" id="jd" value="${todayStr()}"><button class="btn s" onclick="jump()">روح للتاريخ</button></div>`+
    `<div class="row readrow"><button class="btn l s" onclick="z(-10)">A−</button><button class="btn l s" id="zp" onclick="z(0)">${zoom}%</button><button class="btn l s" onclick="z(10)">A+</button></div>`+
    `<div class="grid m4" id="mgrid">`+monthCards(curYear)+`</div>`;
@@ -176,17 +182,15 @@ function year(y){
 }
 function initDrum(yrs){
   const d=document.getElementById('drum');if(!d)return;
-  const H=d.clientHeight||56;
-  d.scrollTop=Math.max(0,yrs.indexOf(curYear))*H;
-  let t=0;
-  d.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{
-    const k=Math.max(0,Math.min(yrs.length-1,Math.round(d.scrollTop/H))),ny=yrs[k];
-    if(ny===curYear)return;
-    curYear=ny;
-    d.querySelectorAll('.di').forEach(b=>b.setAttribute('aria-selected',+b.dataset.y===ny));
-    const g=document.getElementById('mgrid');if(g)g.innerHTML=monthCards(ny);
-    history.replaceState(null,'','#/y/'+ny);
-  },110)},{passive:true});
+  const it=d.querySelector('.di'),H=it?it.offsetHeight:40,k=yrs.indexOf(curYear);
+  if(k>=0)d.scrollTop=Math.max(0,k*H-(d.clientHeight-H)/2);
+}
+function pickYear(n){
+  if(n===curYear)return;
+  curYear=n;
+  document.querySelectorAll('#drum .di').forEach(b=>b.classList.toggle('on',+b.dataset.y===n));
+  const g=document.getElementById('mgrid');if(g)g.innerHTML=monthCards(n);
+  history.replaceState(null,'','#/y/'+n);
 }
 function month(ym){
   const all=D.filter(x=>x.d.startsWith(ym)),by={};
