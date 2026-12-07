@@ -1,7 +1,7 @@
 /* تطبيقاتي — service worker: يخزّن الصفحة وأيقونات التطبيقات للعمل بدون إنترنت */
-const CACHE = 'apps-shell-v1';
+const CACHE = 'apps-shell-v2';
 const SHELL = ["/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/apps/icon-192.png", "/apps/icon-512.png", "/apps/apple-touch-icon.png"];
-const ICONS = ["/aerf2/icons/3-aerf2-icon-192.png", "/ayat/icons/icon-192.png", "/icons/characters.png", "/icons/hub-192.png", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-men.webp", "/icons/t-occasions.webp", "/icons/t-psychopathy.webp", "/icons/t-taamolat.webp", "/icons/t-women.webp", "/kapsulat/icon-192.png"];
+const ICONS = ["/aerf2/icons/3-aerf2-icon-192.png", "/ayat/icons/icon-192.png", "/icons/characters.png", "/icons/hub-192.png", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-men.webp", "/icons/t-occasions.webp", "/icons/t-psychopathy.webp", "/icons/t-taamolat.webp", "/icons/t-women.webp", "/kapsulat/icon-192.png", "/part4/icons/icon-192.png"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
