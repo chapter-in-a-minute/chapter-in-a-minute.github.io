@@ -109,7 +109,7 @@ footer.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
 .miniBtns .mb:active{transform:translateY(1px)}
 html[data-theme="dark"] .miniBtns .mb{background:rgba(36,29,23,.94);border-color:#d9b36a;color:#d08a97}
 #lhRange{background:transparent!important;border:0!important;padding:0!important;height:34px!important;accent-color:#7c2233}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips{display:grid;grid-template-columns:repeat(7,40px);justify-content:space-between;row-gap:8px;column-gap:6px;margin-top:6px}
 .chip{width:40px;height:40px;flex:0 0 auto;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;
   font-size:12px;color:#7c2233;cursor:pointer;font-family:inherit;padding:0}
 .chip.on{border-color:#7c2233;box-shadow:0 0 0 3px rgba(124,34,51,.18)}
@@ -288,7 +288,6 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
         <div class="dlhelp">على الآيفون: التنزيل بيفتح قائمة المشاركة، اختار «حفظ في الصور».
           <br>لو مظهرش، <a id="dlsave">اضغط هنا واحفظ الصورة بالضغط المطوّل</a>.</div>
         <button class="btn ghost" id="clear">امسح الكل — كبسولة فاضية</button>
-        <button class="btn ghost" id="reset">حمّل النص التجريبي</button>
         <div class="hint" style="text-align:center;margin-top:12px">
           <span class="badge" id="st">بيشتغل أوفلاين</span>
         </div>
@@ -1224,11 +1223,6 @@ $('#clear').addEventListener('click',()=>{
   D.y=TODAY.y; D.m=TODAY.m; D.d=TODAY.d;
   buildDateUI(); buildVerseUI(); draw();
 });
-$('#reset').addEventListener('click',()=>{
-  $('#text').value=SAMPLE_TITLE+String.fromCharCode(10)+SAMPLE; setTimeout(growText,0);
-  D.y=2026; D.m=12; D.d=6;
-  buildDateUI(); draw();
-});
 function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,Math.round(innerHeight*0.46),340)+'px'; }
 $('#text').addEventListener('input',growText);
 window.addEventListener('resize',growText);
@@ -1325,6 +1319,7 @@ if('serviceWorker' in navigator){
  });
 })();
 </script>
+<script>
 /* PATCH27 تحديد جزء من النص → خانة العبارة */
 (function(){
   const tx=$('#text'), ph=$('#phText'); if(!tx||!ph) return;
