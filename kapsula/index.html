@@ -72,6 +72,13 @@ button,.btn{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .badge.warn{color:#8a5a00;background:#fff4e0}
 footer.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
 
+/* PATCH23 زرار صغيرة عائمة: الوضع الليلي + الرجوع */
+.miniBtns{position:fixed;top:10px;inset-inline-end:10px;z-index:60;display:flex;gap:8px;align-items:center}
+.miniBtns .mb{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 11px;border-radius:999px;
+  background:rgba(255,255,255,.94);border:1.5px solid #dde5ee;color:#3C84C4;font-family:inherit;font-size:14px;font-weight:700;
+  text-decoration:none;box-shadow:0 2px 8px rgba(18,36,58,.10);cursor:pointer;line-height:1}
+.miniBtns .mb:active{transform:translateY(1px)}
+html[data-theme="dark"] .miniBtns .mb{background:rgba(36,29,23,.94);border-color:#d9b36a;color:#d08a97}
 #lhRange{background:transparent!important;border:0!important;padding:0!important;height:34px!important;accent-color:#7c2233}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .chip{width:40px;height:40px;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;
@@ -150,6 +157,10 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 </head>
 <body>
 <div class="wrap">
+  <div class="miniBtns">
+    <button class="mb" id="tb" type="button" aria-label="تغيير الوضع">☾</button>
+    <a class="mb" href="/" aria-label="رجوع">‹ رجوع</a>
+  </div>
   <div class="grid">
     <div>
       <div class="card">
