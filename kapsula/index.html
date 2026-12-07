@@ -53,7 +53,7 @@ h1{font-size:26px;margin:0;font-weight:700}
 .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 8px 28px rgba(18,36,58,.08)}
 .card h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:700}
 .card h2 svg{width:22px;height:22px;flex:0 0 auto;color:var(--accent)}
-label{display:block;font-size:15px;color:var(--muted);margin:12px 0 5px}
+label{display:block;font-size:15px;color:var(--muted);margin:9px 0 5px}
 input,textarea,select{width:100%;font-family:inherit;font-size:19px;color:var(--ink);
   background:#f6f8fb;border:1.5px solid #dde5ee;border-radius:14px;padding:11px 13px;outline:none;transition:.15s}
 input:focus,textarea:focus,select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(60,132,196,.12)}
@@ -105,8 +105,8 @@ footer.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
 .miniBtns .mb:active{transform:translateY(1px)}
 html[data-theme="dark"] .miniBtns .mb{background:rgba(36,29,23,.94);border-color:#d9b36a;color:#d08a97}
 #lhRange{background:transparent!important;border:0!important;padding:0!important;height:34px!important;accent-color:#7c2233}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.chip{width:40px;height:40px;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;
+.chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}
+.chip{width:100%;max-width:44px;aspect-ratio:1;height:auto;justify-self:center;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;
   font-size:12px;color:#7c2233;cursor:pointer;font-family:inherit;padding:0}
 .chip.on{border-color:#7c2233;box-shadow:0 0 0 3px rgba(124,34,51,.18)}
 .chip .dot{width:22px;height:22px;border-radius:999px;display:block}
@@ -200,7 +200,6 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 <div class="wrap">
   <div class="miniBtns">
     <button class="mb" id="tb" type="button" aria-label="تغيير الوضع">☾</button>
-    <a class="mb" href="/" id="bk" aria-label="رجوع">‹ رجوع</a>
   </div>
   <div class="grid">
     <div>
@@ -216,19 +215,15 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
         </div>
         <label>اليوم</label>
         <div class="daybox"><select id="day" disabled></select></div>
-        <div class="hint">اليوم بيتغيّر أوتوماتيك من التاريخ — مش محتاج تختاره.</div>
-        <label>العنوان (اختياري — لو سيبته فاضي، أول سطر في النص هو العنوان)</label>
-        <input id="title" value="" placeholder="سيبه فاضي وأول سطر في النص يبقى العنوان">
         <label>نص الكبسولة</label>
         <textarea id="text"></textarea>
-        <div class="hint">أي آية بين «» هتطلع بالأحمر أوتوماتيك، والمرجع بين قوسين بعدها هيفضل معاها في نفس السطر. وأي قول آبائي زي «يقول القديس …» بيطلع كحلي بخط مميز من أول العبارة لآخرها، وتقدر تحدد قول بنفسك بين @@…@@.</div>
       </div>
 
       <div class="card" style="margin-top:18px">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M9 13h6M9 17h4"/></svg>آيات إضافية (اختياري)</h2>
         <div id="verses"></div>
         <button class="btn ghost" id="addv" style="margin-top:12px">＋ ضيف آية</button>
-        <div class="hint" id="vhint">سيبها فاضية لو الآيات مكتوبة جوّه النص بين «».</div>
+        <div class="hint" id="vhint" style="display:none"></div>
       </div>
 
       <div class="card" id="phCard" style="margin-top:18px">
@@ -243,8 +238,6 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
         <button class="btn ghost" id="phAdd" style="margin-top:12px">＋ ضيف العبارة</button>
         <div id="phList"></div>
         <div class="hint" id="phCount"></div>
-        <div class="hint">التنسيق بيتطبق على كل مرة تظهر فيها العبارة في النص، وتقدر تضيف أكتر من عبارة.</div>
-        <div class="hint">أسهل طريقة: حدّد الكلام بعينك في خانة «نص الكبسولة» وهو هينزل في خانة العبارة لوحده.</div>
       </div>
     </div>
 
@@ -287,7 +280,7 @@ const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
 // aerf: height of the capsule follows the text — the frame hugs the content instead of a fixed 800px
 /* سطر القول الآبائي محتاج مسافة أكبر عشان نزول الحروف في خط الرقعة */
 /* PATCH13 قبل صندوق القول بنسيب مسافة زيادة عشان الصندوق ميلزقش في السطر اللي فوقه */
-const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0)+(l&&l.qStart?fs*0.42:0);
+const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0)+(l&&l.qStart?fs*0.92:0);
 /* خط القول الآبائي نازل تحت السطر، فبياخد هامش أكبر تحت */
 const descOf=(l,fs)=> (l&&l.words&&l.words[0]&&l.words[0].pq)?fs*0.9:fs*0.6;
 /* PATCH17 مساحة النص — بتبدأ من أول الإطار لو الهيدر مقفول */
@@ -315,7 +308,8 @@ function setBody(d){
   BB=G.bodyBottom;
 }
 function lastBaseline(lines,fs,lh){
-  const y0=BT+TBH+fs*1.15; let y=y0;
+  /* PATCH35 لو القول أول حاجة في النص، بنزقه لتحت بنفس الحشو */
+  const y0=BT+TBH+fs*1.15+((lines[0]&&lines[0].words&&lines[0].words[0]&&lines[0].words[0].qg!=null)?fs*0.50:0); let y=y0;
   for(let i=0;i<lines.length-1;i++) y+=incOf(lines[i],fs,lh);
   return y;
 }
@@ -419,9 +413,10 @@ function buildVerseUI(){
 function updateVHint(){
   const n=verses.filter(v=>v&&v.t&&v.t.trim()).length;
   const h=$('#vhint'); if(!h) return;
+  h.style.display=n?'block':'none';
   h.innerHTML=n
     ? '<b style="color:#1a7f37">✓ '+ar(n)+' آية هتطلع في آخر النص بالأحمر مع المرجع.</b>'
-    : 'سيبها فاضية لو الآيات أو أقوال الآباء مكتوبة جوّه النص بين «».';
+    : '';
 }
 
 /* ---------- layout helpers ---------- */
@@ -871,7 +866,10 @@ function renderCapsule(ctx,data,S,Hx){
     ctx.fillStyle='#0D0D0D';
     ctx.fillText((data.title||'').trim(),bodyCx,BT+TITLE.asc);
   }
-  let y0=BT+TBH+fs*1.15;
+  /* PATCH35 حشو داخلي فوق جوه صندوق القول الآبائي */
+  const QPADT=fs*0.50;
+  const QFIRST=(lines[0]&&lines[0].words&&lines[0].words[0]&&lines[0].words[0].qg!=null)?QPADT:0;
+  let y0=BT+TBH+fs*1.15+QFIRST;
   let y=y0;
   const gapW=fs*0.28;
   ctx.direction='rtl';
@@ -879,7 +877,7 @@ function renderCapsule(ctx,data,S,Hx){
   lines.forEach(l=>{
     l._y=y;
     if(l.blank){ y+=lh; return; }
-    if(l.kind==='ref'){ y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.42:0); return; }
+    if(l.kind==='ref'){ y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.92:0); return; }
     if(l.words[0].kind==='verse'){ y+=lh; return; }
     y+=incOf(l,fs,lh);
   });
@@ -890,7 +888,7 @@ function renderCapsule(ctx,data,S,Hx){
       if(l.kind||!l.words||!l.words.length) return;
       if(l.words[0].qg==null) return;
       const g=l.words[0].qg;
-      const top=l._y-fs*1.02, bot=l._y+fs*0.84;
+      const top=l._y-fs*1.02-QPADT, bot=l._y+fs*0.84;
       const last=boxes[boxes.length-1];
       if(last&&last.g===g){ last.top=Math.min(last.top,top); last.bot=Math.max(last.bot,bot); }
       else boxes.push({g:g,top:top,bot:bot});
@@ -915,7 +913,7 @@ function renderCapsule(ctx,data,S,Hx){
     if(l.blank){ y+=lh; return; }
     if(l.kind==='ref'){
       ctx.font=fontOf(false,fs*0.74); ctx.fillStyle=C.verseRed; ctx.textAlign='center';
-      ctx.fillText(l.text,bodyCx,y+fs*0.10); y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.42:0); return;
+      ctx.fillText(l.text,bodyCx,y+fs*0.10); y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.92:0); return;
     }
     if(l.words[0].kind==='verse'){
       const V=l.words[0];
@@ -992,7 +990,7 @@ const DAYMAP={'الأحد':'يَوْمُ ٱلْأَحَدِ','الاثنين':'�
 function data(){
   const wd=DAYNAMES[weekday(D.y,D.m,D.d)];
   /* PATCH20 لو خانة العنوان فاضية: أول سطر في النص هو العنوان، والباقي يبدأ من السطر التاني */
-  let ttl=($('#title').value||'').trim();
+  let ttl=(($('#title')&&$('#title').value)||'').trim();
   let bdy=$('#text').value||'';
   if(!ttl){
     const ls=bdy.replace(/\r/g,'').split('\n');
@@ -1086,19 +1084,19 @@ $('#dl').addEventListener('click',()=>{
 });
 $('#dlsave').addEventListener('click',()=>{ showSaveOverlay(makeCanvas().toDataURL('image/png')); });
 $('#clear').addEventListener('click',()=>{
-  $('#title').value=''; $('#text').value=''; verses=[]; rules=[]; phColor=null; phFont=''; buildRulesUI(); setTimeout(growText,0);
+  $('#text').value=''; verses=[]; rules=[]; phColor=null; phFont=''; buildRulesUI(); setTimeout(growText,0);
   D.y=TODAY.y; D.m=TODAY.m; D.d=TODAY.d;
   buildDateUI(); buildVerseUI(); draw();
 });
 $('#reset').addEventListener('click',()=>{
-  $('#title').value=SAMPLE_TITLE; $('#text').value=SAMPLE; setTimeout(growText,0);
+  $('#text').value=SAMPLE_TITLE+String.fromCharCode(10)+SAMPLE; setTimeout(growText,0);
   D.y=2026; D.m=12; D.d=6;
   buildDateUI(); draw();
 });
 function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,Math.round(innerHeight*0.46),340)+'px'; }
 $('#text').addEventListener('input',growText);
 window.addEventListener('resize',growText);
-['title','text'].forEach(id=>$('#'+id).addEventListener('input',draw));
+$('#text').addEventListener('input',draw);
 ['#d','#m','#y'].forEach(sel=>$(sel).addEventListener('change',()=>{
   D.d=+$('#d').value; D.m=+$('#m').value; D.y=+$('#y').value;
   buildDateUI(); draw();
@@ -1191,8 +1189,6 @@ if('serviceWorker' in navigator){
  });
 })();
 </script>
-<script>/* الرجوع يرجع للصفحة اللي جه منها، ولو مفيش تاريخ تنقّل يروح للرئيسية */
-(function(){var b=document.getElementById('bk');if(!b)return;b.addEventListener('click',function(e){if(history.length>1){e.preventDefault();history.back();}});})();
 /* PATCH27 تحديد جزء من النص → خانة العبارة */
 (function(){
   const tx=$('#text'), ph=$('#phText'); if(!tx||!ph) return;
