@@ -89,9 +89,7 @@ html[data-d] .actions{padding-inline:22px}
 html[data-d] .actions button:not(.primary){border:1.5px solid #d9b15a;background:linear-gradient(#fffdf8,#fbf0dc);box-shadow:0 2px 6px rgba(110,20,45,.12)}
 html[data-d] .actions button.primary{box-shadow:0 0 0 2px #fff7e6,0 0 0 3.5px #d9b15a,0 8px 18px rgba(110,20,45,.32),inset 0 1px 0 rgba(255,235,180,.4)}
 html[data-d] .sheet{margin:0 10px 10px;border:1.5px solid #d9b15a;border-radius:20px;box-shadow:inset 0 0 0 3px #fffaf1,inset 0 0 0 4px #ecd9a8,0 6px 18px rgba(110,20,45,.14);padding:9px 12px 10px}
-html[data-d] .tabs{border-radius:999px;background:#f7ead3;box-shadow:inset 0 0 0 1px #e3c883}
-html[data-d] .tab{border-radius:999px}
-html[data-d] .chip,html[data-d] .fbtn{border-color:#e3c883;background:linear-gradient(#fffdf8,#fbf1de)}
+htmlhtml[data-d] .chip,html[data-d] .fbtn{border-color:#e3c883;background:linear-gradient(#fffdf8,#fbf1de)}
 html[data-d] .chip.on,html[data-d] .fbtn.on{background:var(--on);border-color:#a87618}
 html[data-d] #cv{outline-offset:6px;outline-width:1.5px}
 html[data-d] .chip-theme{border-color:#d9b15a}
@@ -178,9 +176,14 @@ html,body{background:#f5efe3!important}
   box-shadow:0 2px 6px rgba(90,60,30,.08)!important;min-height:42px!important}
 .chip.on,.tab.on{background:#7c2233!important;color:#fff!important;border-color:#7c2233!important}
 /* ===== إصلاح شريط التبويبات في الوضع الليلي (مدموج في نفس البلوك) ===== */
-html[data-theme="dark"] .tabs,html[data-d] .tabs{background:#241d17!important;box-shadow:inset 0 0 0 1px #3a2f24!important}
-html[data-theme="dark"] .tabs .tab,html[data-d] .tabs .tab{background:transparent!important;color:#b3a69b!important;border:0!important;box-shadow:none!important;border-radius:999px!important}
-html[data-theme="dark"] .tabs .tab.on,html[data-d] .tabs .tab.on{background:#d08a97!important;color:#241016!important;border:0!important;box-shadow:none!important}
+html[data-theme="dark"] .tabs{background:#241d17!important;box-shadow:inset 0 0 0 1px #3a2f24!important}
+html[data-theme="dark"] .tabs .tab{background:transparent!important;color:#b3a69b!important;border:0!important;box-shadow:none!important;border-radius:999px!important}
+/* شرائح المشاهد كروت مربعة اتنين في الصف (تأكيد أبونا) */
+#p-img .chips{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+#p-img .chip{width:100%!important;height:auto!important;aspect-ratio:1/1!important;min-height:0!important;
+  border-radius:22px!important;font-size:13.5px!important;line-height:1.35!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:4px!important;padding:10px 8px!important}
+html[data-theme="dark"] .tabs .tab.on{background:#d08a97!important;color:#241016!important;border:0!important;box-shadow:none!important}
 
 .primary{background:#7c2233!important;color:#fff!important;border:1px solid #7c2233!important;border-radius:999px!important;min-height:44px!important}
 .actions button{border-radius:999px!important;min-height:44px!important}
@@ -488,10 +491,7 @@ html[data-theme="dark"] body .sheet .chip.on{background:#d08a97!important;color:
 html[data-theme="dark"] body .actions button{background:#241d17!important;color:#efe7da!important;border:1px solid #d9b36a!important}
 html[data-theme="dark"] body .actions button.primary{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
 
-[data-theme="dark"] .tabs,[data-d] .tabs{background:#241d17!important;box-shadow:inset 0 0 0 1px #3a2f24!important;border-color:#3a2f24!important}
-[data-theme="dark"] .tab,[data-d] .tab{background:transparent!important;color:#b3a69b!important;border:0!important;box-shadow:none!important}
-[data-theme="dark"] .tab.on,[data-d] .tab.on{background:#d08a97!important;color:#241016!important;box-shadow:none!important}
-
+[data-theme="dark"] .tabs,[data-theme="dark"] .tab,[data-theme="dark"] .tab.on,
 html[data-theme="dark"] #tabs .tab,[data-theme="dark"] #tabs .tab{background:transparent!important;color:#b3a69b!important;box-shadow:none!important;border:0!important}
 html[data-theme="dark"] #tabs .tab.on,[data-theme="dark"] #tabs .tab.on{background:#d08a97!important;color:#241016!important}
 html[data-theme="dark"] #tabs,[data-theme="dark"] #tabs{background:#241d17!important;box-shadow:inset 0 0 0 1px #3a2f24!important}
@@ -501,7 +501,7 @@ html[data-theme="dark"] #tabs,[data-theme="dark"] #tabs{background:#241d17!impor
 (function(){
  function fix(){
   var r=document.documentElement;
-  var dark=r.getAttribute('data-theme')==='dark'||r.hasAttribute('data-d');
+  var dark=r.getAttribute('data-theme')==='dark';
   var tabs=document.getElementById('tabs'); if(!tabs) return;
   if(dark){ tabs.style.setProperty('background','#241d17','important'); tabs.style.setProperty('box-shadow','inset 0 0 0 1px #3a2f24','important'); }
   else { tabs.style.removeProperty('background'); tabs.style.removeProperty('box-shadow'); }
