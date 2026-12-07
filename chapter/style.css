@@ -740,3 +740,6 @@ body:has(.bar.show) .totop{bottom:calc(134px + env(safe-area-inset-bottom,0px))!
 /* يختفي عند النزول ويظهر عند الطلوع */
 .zfab.hide{transform:translateY(calc(100% + 24px))!important;opacity:0!important;pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){.zfab{transition:none!important}}
+
+/* ---- أسماء الأسفار الطويلة تبان كاملة في كارت «متابعة القراءة» (٣٩٠) ---- */
+.cdxcta .n{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.35}
