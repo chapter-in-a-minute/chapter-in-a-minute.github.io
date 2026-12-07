@@ -41,6 +41,7 @@
     if (m) m.setAttribute('content', st.night ? '#151210' : '#f6efe0');
     var pct = document.getElementById('fsPct');
     if (pct) pct.textContent = ar(Math.round(st.fs / BASE * 100)) + '٪';
+    if (typeof fitTables === 'function') fitTables();
   }
   function setFs(v) { st.fs = Math.max(17, Math.min(38, v)); save(K_SET, st); applySettings(); }
   function setLh(v) { st.lh = Math.max(1.32, Math.min(2.2, Math.round(v * 100) / 100)); save(K_SET, st); applySettings(); }
@@ -111,99 +112,58 @@
 
   /* ---------------- blocks -> html ---------------- */
   function tableHTML(rows) {
-    var h = '<thead><tr>';
-    for (var i = 0; i < rows[0].length; i++) h += '<th>' + esc(rows[0][i]) + '</th>';
+    var cols = 0, i, j;
+    for (i = 0; i < rows.length; i++) if (rows[i].length > cols) cols = rows[i].length;
+    var h = '<colgroup>';
+    for (j = 0; j < cols; j++) h += '<col>';
+    h += '</colgroup><thead><tr>';
+    for (j = 0; j < rows[0].length; j++) h += '<th>' + esc(rows[0][j]) + '</th>';
     h += '</tr></thead><tbody>';
-    for (var r = 1; r < rows.length; r++) {
+    for (i = 1; i < rows.length; i++) {
       h += '<tr>';
-      for (var c = 0; c < rows[r].length; c++) h += '<td>' + boldify(rows[r][c]) + '</td>';
+      for (j = 0; j < rows[i].length; j++) h += '<td>' + boldify(rows[i][j]) + '</td>';
       h += '</tr>';
     }
     return h + '</tbody>';
   }
   function kinHTML(tr) {
-    function node(x, y, h, fs, txt, grp, cls) {
-      return '<g class="knode' + (cls ? ' ' + cls : '') + '" data-g="' + grp + '" transform="translate(' + x + ',' + y + ')">' +
-        '<rect x="-80" y="' + (-h / 2) + '" width="160" height="' + h + '" rx="' + Math.min(20, h / 2) + '"/>' +
-        '<text font-size="' + fs + '">' + esc(txt) + '</text></g>';
+    function box(t, cls) { return '<b class="kbx' + (cls ? ' ' + cls : '') + '">' + esc(t) + '</b>'; }
+    var PLUS = '<i class="kpl">+</i>';
+    function unit(rowHTML, kidList, note, kidNote) {
+      var s = '<div class="kfam"><div class="krow">' + rowHTML + '</div>';
+      if (note) s += '<div class="knote">' + esc(note) + '</div>';
+      if (kidList && kidList.length) {
+        s += '<span class="kstem"></span><div class="kkids">' +
+          kidList.map(function (n) { return box(n, 'kkid'); }).join('') + '</div>';
+        if (kidNote) s += '<div class="knote">' + esc(kidNote) + '</div>';
+      }
+      return s + '</div>';
     }
-    function lab(x, y, txt, fs, cls) {
-      return '<text class="klab' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" font-size="' + fs + '">' + esc(txt) + '</text>';
-    }
-    function line(x1, y1, x2, y2, cls) {
-      return '<line class="' + cls + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
-    }
-    function dia(x, y) {
-      return '<path class="kdia" d="M' + x + ' ' + (y - 8) + 'L' + (x + 8) + ' ' + y + 'L' + x + ' ' + (y + 8) + 'L' + (x - 8) + ' ' + y + 'Z"/>';
-    }
-
-    var s = '<svg class="kin" viewBox="0 0 720 940" role="img" aria-label="daerat al-qaraba">';
-    s += '<ellipse class="kring" cx="360" cy="470" rx="165" ry="300"/>';
-
-    /* spokes from the centre */
-    s += line(360, 431, 250, 116, 'kspoke tr');
-    s += line(360, 431, 470, 116, 'kspoke tr');
-    s += line(270, 470, 176, 276, 'kspoke');
-    s += line(450, 470, 560, 276, 'kspoke tr');
-    s += line(360, 509, 283, 764, 'kspoke tr');
-    s += lab(292, 255, 'أب', 32, 'tr');
-    s += lab(428, 255, 'أم', 32, 'tr');
-    s += lab(216, 380, 'أخت', 32);
-    s += lab(500, 340, 'نسيبة', 32, 'tr');
-    s += lab(308, 700, 'نسيبة', 32, 'tr');
-
-    /* centre */
-    s += node(360, 470, 78, 36, 'مريم العذراء', 'centre', 'kcentre');
-
-    /* parents */
-    s += node(250, 80, 64, 33, 'يواقيم', 'top');
-    s += node(470, 80, 64, 33, 'حنة', 'top');
-    s += line(298, 80, 422, 80, 'kbond') + dia(360, 80);
-    s += lab(360, 34, 'زوجان', 26, 'ksmall');
-
-    /* sister's family */
-    s += node(100, 250, 64, 33, 'مريم الأخرى', 'sister');
-    s += node(100, 410, 64, 33, 'كلوبا', 'sister');
-    s += line(100, 282, 100, 378, 'kbond') + dia(100, 330);
-    s += lab(160, 330, 'زوجان', 26, 'ksmall');
-    s += line(100, 442, 100, 486, 'kbr');
-    s += line(55, 486, 165, 486, 'kbr');
-    s += line(55, 486, 55, 498, 'kbr');
-    s += line(165, 486, 165, 498, 'kbr');
-    s += lab(56, 470, 'أولاد', 28, 'ksmall');
-    s += line(165, 554, 165, 570, 'kbr');
-    s += line(55, 554, 55, 570, 'kbr');
-    s += node(165, 526, 56, 32, 'يعقوب', 'sons');
-    s += node(55, 526, 56, 32, 'يهوذا', 'sons');
-    s += node(165, 598, 56, 32, 'سمعان', 'sons');
-    s += node(55, 598, 56, 32, 'يوسي', 'sons');
-
-    /* Elizabeth's family */
-    s += node(620, 250, 64, 33, 'اليصابات', 'eliz');
-    s += node(620, 410, 64, 32, 'زكريا الكاهن', 'eliz');
-    s += line(620, 282, 620, 378, 'kbond') + dia(620, 330);
-    s += lab(680, 330, 'زوجان', 26, 'ksmall');
-    s += line(620, 442, 620, 482, 'kbr');
-    s += lab(652, 462, 'ابن', 28, 'ksmall');
-    s += node(620, 514, 64, 32, 'يوحنا المعمدان', 'eliz');
-
-    /* Salome's family */
-    s += node(275, 800, 64, 33, 'سالومة', 'salome');
-    s += node(455, 800, 64, 33, 'زبدي', 'salome');
-    s += line(327, 800, 403, 800, 'kbond') + dia(365, 800);
-    s += lab(365, 752, 'زوجان', 26, 'ksmall');
-    s += line(360, 832, 360, 866, 'kbr');
-    s += line(300, 866, 430, 866, 'kbr');
-    s += line(300, 866, 300, 872, 'kbr');
-    s += line(430, 866, 430, 872, 'kbr');
-    s += lab(330, 852, 'ابنان', 28, 'ksmall');
-    s += node(300, 900, 56, 32, 'يعقوب', 'zsons');
-    s += node(430, 900, 56, 32, 'يوحنا', 'zsons');
-
-    s += '</svg>';
-    return '<div class="plate"><div class="plate-in">' + s +
-      '<div class="kinleg">◇ المتقطّع: من التقليد أو الإنجيل، وليست من نص الكتاب</div>' +
-      '</div>' +
+    var s = '<div class="kin2">';
+    /* his line 1:  حنة + يواقيم        مريم العذراء */
+    s += '<div class="klane">' +
+      unit(box('حنة') + PLUS + box('يواقيم')) +
+      unit(box('مريم العذراء')) +
+      '</div>';
+    /* his line 2:  مريم الأخرى + كلوبا (يعقوب +يهوذا +سمعان +يوسي) */
+    s += '<div class="klane">' +
+      unit(box('مريم الأخرى') + PLUS + box('كلوبا'),
+        ['يعقوب', 'يهوذا', 'سمعان', 'يوسي'],
+        'شقيقة السيدة العذراء · زوجة كلوبا', 'أولاد خالته') +
+      '</div>';
+    /* his line 3:  ماتان +مريم   صوفيا   اليصابات +زكريا الكاهن (يوحنا المعمدان) */
+    s += '<div class="klane">' +
+      unit(box('ماتان') + PLUS + box('مريم')) +
+      unit(box('صوفيا')) +
+      unit(box('اليصابات') + PLUS + box('زكريا الكاهن'), ['يوحنا المعمدان']) +
+      '</div>';
+    /* his line 4:  مريم   سالومة +زبدي (يعقوب +يوحنا) */
+    s += '<div class="klane">' +
+      unit(box('مريم')) +
+      unit(box('سالومة') + PLUS + box('زبدي'), ['يعقوب', 'يوحنا']) +
+      '</div>';
+    s += '</div>';
+    return '<div class="plate"><div class="plate-in">' + s + '</div>' +
       '<button class="rawtoggle" type="button">النص الأصلي</button>' +
       '<pre class="rawpre" dir="rtl" hidden>' +
       tr.raw.map(function (l) { return esc(l); }).join('\n') + '</pre>' +
@@ -241,6 +201,98 @@
     if (document.fonts && document.fonts.ready && !fitKin._w) {
       fitKin._w = 1;
       document.fonts.ready.then(function () { fitKin(); });
+    }
+  }
+
+  var _mc = null;
+  function measW(txt, font) {
+    if (!_mc) _mc = document.createElement('canvas').getContext('2d');
+    _mc.font = font;
+    return _mc.measureText(txt).width;
+  }
+  /* Column widths: each column's floor is its longest word + padding (so no word
+     is ever split), and the space left over is shared by how much text each
+     column holds. Row height then follows the tallest cell on its own. */
+  function fitTables() {
+    var v = document.getElementById('view');
+    if (!v) return;
+    var wraps = v.querySelectorAll('.tblwrap');
+    for (var k = 0; k < wraps.length; k++) {
+      var wrap = wraps[k], tbl = wrap.querySelector('table.tbl');
+      if (!tbl) continue;
+      var cw = wrap.clientWidth - 2;
+      if (!cw || cw < 60) continue;
+      var trs = tbl.querySelectorAll('tr');
+      if (!trs.length) continue;
+      var cols = 0, i, j;
+      for (i = 0; i < trs.length; i++) if (trs[i].children.length > cols) cols = trs[i].children.length;
+      var colsEl = tbl.querySelectorAll('colgroup col');
+      if (colsEl.length !== cols) continue;
+      var bodyCell = tbl.querySelector('tbody td') || trs[0].children[0];
+      var cs = window.getComputedStyle(bodyCell);
+      var font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2;
+      var vol = [], flo = [];
+      for (j = 0; j < cols; j++) { vol[j] = 0; flo[j] = 34; }
+      for (i = 0; i < trs.length; i++) {
+        var cells = trs[i].children;
+        for (j = 0; j < cells.length; j++) {
+          var txt = (cells[j].textContent || '').replace(/\s+/g, ' ').trim();
+          if (!txt) continue;
+          vol[j] += Math.pow(Math.max(6, txt.length), 0.75);
+          var ws = txt.split(' '), mw = 0, ww;
+          for (var q = 0; q < ws.length; q++) {
+            ww = measW(ws[q], font);
+            if (ww > mw) mw = ww;
+          }
+          if (mw + pad > flo[j]) flo[j] = Math.min(mw + pad, cw * (cols === 2 ? 0.4 : 0.3));
+        }
+      }
+      var sv = 0, sf = 0;
+      for (j = 0; j < cols; j++) { sv += vol[j]; sf += flo[j]; }
+      if (!sv) continue;
+      var px = [];
+      if (sf >= cw) {
+        for (j = 0; j < cols; j++) px[j] = flo[j] / sf * cw;
+      } else {
+        var rem = cw - sf;
+        for (j = 0; j < cols; j++) px[j] = flo[j] + rem * (vol[j] / sv);
+      }
+      /* on 3+ column tables no text column may swallow the others: keep each at
+         most 40% and give the surplus to the columns that still have room */
+      if (cols >= 3) {
+        var capPx = cw * 0.4;
+        for (var pass = 0; pass < 3; pass++) {
+          var over = 0, under = 0;
+          for (j = 0; j < cols; j++) {
+            if (px[j] > capPx + 0.5) { over += px[j] - capPx; px[j] = capPx; }
+            else under += px[j];
+          }
+          if (over < 0.5 || under <= 0) break;
+          for (j = 0; j < cols; j++) if (px[j] <= capPx + 0.5) px[j] += over * (px[j] / under);
+        }
+      }
+      /* columns that both carry a lot of text get the same width, so the two
+         long verse columns read alike instead of one squeezing the other */
+      var maxVol = 0;
+      for (j = 0; j < cols; j++) if (vol[j] > maxVol) maxVol = vol[j];
+      var heavy = [], q2, q3;
+      for (j = 0; j < cols; j++) if (maxVol > 0 && vol[j] >= maxVol * 0.55) heavy.push(j);
+      if (heavy.length >= 2) {
+        var hs = 0, ok = 1;
+        for (q2 = 0; q2 < heavy.length; q2++) hs += px[heavy[q2]];
+        var each = hs / heavy.length;
+        for (q2 = 0; q2 < heavy.length; q2++) if (each < flo[heavy[q2]] - 0.5) ok = 0;
+        if (ok) for (q2 = 0; q2 < heavy.length; q2++) px[heavy[q2]] = each;
+      }
+      var tot2 = 0;
+      for (j = 0; j < cols; j++) tot2 += px[j];
+      if (tot2 > 0) for (j = 0; j < cols; j++) px[j] = px[j] * cw / tot2;
+      for (j = 0; j < cols; j++) colsEl[j].style.width = (px[j] / cw * 100).toFixed(2) + '%';
+    }
+    if (document.fonts && document.fonts.ready && !fitTables._w) {
+      fitTables._w = 1;
+      document.fonts.ready.then(function () { fitTables(); });
     }
   }
 
@@ -604,6 +656,7 @@
       setHeader(pp.title, sc.s.title, '/p/' + pp.id);
       view.innerHTML = sectionHTML(pp, sc.s, sc.i);
       fitKin();
+      fitTables();
       currentSec = sc.s;
       save(K_POS, { pid: pp.id, sid: sc.s.id, at: Date.now() });
       if (rt.q.b != null) {
@@ -723,6 +776,7 @@
 
   window.addEventListener('scroll', updateProgress, { passive: true });
   window.addEventListener('resize', updateProgress);
+  window.addEventListener('resize', function () { fitTables(); });
   window.addEventListener('hashchange', onHash);
 
   /* ---------------- keyboard / presenter remote ---------------- */
