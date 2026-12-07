@@ -121,11 +121,42 @@
     }
     return h + '</tbody>';
   }
+  function treeHTML(tr) {
+    var h = '<div class="plate"><div class="plate-in"><div class="tree">';
+    tr.branches.forEach(function (br) {
+      h += '<div class="branch">';
+      br.stages.forEach(function (st, si) {
+        var last = si === br.stages.length - 1 && br.stages.length > 1;
+        if (last) {
+          h += '<div class="stage kids' + (st.solid ? '' : ' pos') + '"><span class="kidrow">' +
+            st.names.map(function (n) { return '<span class="node kid">' + esc(n) + '</span>'; }).join('') +
+            '</span></div>';
+        } else if (st.kind === 'couple') {
+          h += '<div class="stage couple' + (si ? ' pos' : '') + '">' +
+            '<span class="node">' + esc(st.names[0]) + '</span>' +
+            '<span class="bond" aria-hidden="true"><i></i></span>' +
+            '<span class="node">' + esc(st.names[1]) + '</span></div>';
+        } else {
+          h += '<div class="stage single pos"><span class="node">' + esc(st.names[0]) + '</span></div>';
+        }
+      });
+      h += '</div>';
+    });
+    h += '</div></div>' +
+      '<button class="rawtoggle" type="button">النص الأصلي</button>' +
+      '<pre class="rawpre" dir="rtl" hidden>' +
+      tr.raw.map(function (l) { return esc(l); }).join('\n') + '</pre>' +
+      '</div>';
+    return h;
+  }
   function renderBlocks(sec) {
     return sec.blocks.map(function (b, i) {
       var t = b[0], x = b[1];
       if (t === 'table') {
         return '<div class="tblwrap" data-i="' + i + '"><table class="tbl">' + tableHTML(x) + '</table></div>';
+      }
+      if (t === 'tree') {
+        return '<div class="treewrap" data-i="' + i + '">' + treeHTML(x) + '</div>';
       }
       var html = boldify(x);
       if (t === 'v') return '<div class="v" data-i="' + i + '">' + html + '</div>';
@@ -311,7 +342,15 @@
   /* ---------------- search ---------------- */
   var SIDX = null;
   function blockText(b) {
-    return b[0] === 'table' ? b[1].map(function (r) { return r.join(' '); }).join(' ') : b[1];
+    if (b[0] === 'table') return b[1].map(function (r) { return r.join(' '); }).join(' ');
+    if (b[0] === 'tree') {
+      var out = [];
+      b[1].branches.forEach(function (br) {
+        br.stages.forEach(function (st) { out.push(st.names.join(' ')); });
+      });
+      return out.join(' ') + ' ' + b[1].raw.join(' ');
+    }
+    return b[1];
   }
   function tidy(s) { return String(s).replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim(); }
   function buildIndex() {
@@ -576,6 +615,14 @@
   document.getElementById('btnSearch').addEventListener('click', function () { nav('/search'); });
   document.getElementById('btnTop').addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  view.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.rawtoggle') : null;
+    if (!b) return;
+    var pre = b.parentNode.querySelector('.rawpre');
+    if (!pre) return;
+    pre.hidden = !pre.hidden;
+    b.textContent = pre.hidden ? 'النص الأصلي' : 'إخفاء النص الأصلي';
   });
 
   window.addEventListener('scroll', updateProgress, { passive: true });
