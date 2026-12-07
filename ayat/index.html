@@ -145,21 +145,67 @@ html[data-d] .top::after{display:none}
 .lsi{color:#e6bf5e}
 @media (max-height:700px){.ttl h1{font-size:22px}.trow{min-height:32px}.hb{width:32px;height:32px;font-size:23px}.tb{height:30px}html[data-d] .top{gap:4px;padding:6px 12px 7px}.tools{padding-top:5px}}
 @media (min-width:900px){html[data-d] .top{flex-direction:column;justify-content:center;padding:8px 22px}}
+
+/* ================= نموذج صفحة البداية الموحّد ================= */
+html,body{background:#f5efe3!important}
+.top{display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:10px 0 0!important;text-align:center!important;position:relative!important;min-height:0!important;z-index:2}
+.top .trow,.top .tools{display:none!important}
+.top .moon{position:absolute!important;top:10px!important;inset-inline-start:14px!important;width:42px!important;height:42px!important;
+  min-width:42px!important;min-height:42px!important;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;
+  color:#1c2a2f!important;font-size:18px!important;line-height:1!important;padding:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.08)!important;cursor:pointer!important}
+.top .bk{display:inline-block!important;text-decoration:none!important;color:inherit!important}
+.top .bk img{display:block!important;width:84px!important;height:84px!important;border-radius:24px!important;object-fit:cover!important;
+  border:2px solid #b08d3f!important;box-shadow:0 0 0 4px rgba(176,141,63,.4),0 8px 20px rgba(90,60,30,.28)!important}
+.top .bk .bl{display:inline-flex!important;align-items:center!important;gap:4px!important;margin-top:6px!important;
+  padding:3px 12px 3px 10px!important;border:1px solid #b08d3f!important;border-radius:999px!important;background:#fffdf7!important;
+  color:#7c2233!important;font-size:13.6px!important;font-weight:700!important;line-height:1.6!important;
+  box-shadow:0 2px 10px rgba(90,60,30,.1)!important}
+.top .bk .bl::before{content:"\2039";font-size:13px!important;line-height:1!important;color:#b08d3f!important}
+.top .bk:active{opacity:.75!important}
+.top .hd2 h1{font-size:27.2px!important;font-weight:700!important;line-height:1.5!important;color:#7c2233!important;margin:0!important}
+.top .hd2 p{font-size:14.4px!important;font-weight:400!important;line-height:1.5!important;color:#6b5d4d!important;margin:2px 0 0!important}
+.top::after{content:""!important;display:block!important;width:100%!important;height:1.5px!important;background:#b08d3f!important;margin:14px 0 0!important;border-radius:0!important}
+@media(min-width:820px){
+  .top .bk img{width:96px!important;height:96px!important;border-radius:26px!important}
+  .top .hd2 h1{font-size:32px!important}
+  .top .hd2 p{font-size:16px!important}
+}
+/* الأزرار كلها من عائلة النموذج */
+.chip,.tb,.tab{border:1px solid #a97b22!important;background:#fffdf8!important;color:#2b2118!important;border-radius:999px!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.08)!important;min-height:42px!important}
+.chip.on,.tab.on{background:#7c2233!important;color:#fff!important;border-color:#7c2233!important}
+/* ===== إصلاح شريط التبويبات في الوضع الليلي (مدموج في نفس البلوك) ===== */
+html[data-theme="dark"] .tabs,html[data-d] .tabs{background:#241d17!important;box-shadow:inset 0 0 0 1px #3a2f24!important}
+html[data-theme="dark"] .tabs .tab,html[data-d] .tabs .tab{background:transparent!important;color:#b3a69b!important;border:0!important;box-shadow:none!important;border-radius:999px!important}
+html[data-theme="dark"] .tabs .tab.on,html[data-d] .tabs .tab.on{background:#d08a97!important;color:#241016!important;border:0!important;box-shadow:none!important}
+
+.primary{background:#7c2233!important;color:#fff!important;border:1px solid #7c2233!important;border-radius:999px!important;min-height:44px!important}
+.actions button{border-radius:999px!important;min-height:44px!important}
+
+body::before{content:"";position:fixed;inset:6px;border:1px solid rgba(169,123,34,.55);border-radius:16px;pointer-events:none;z-index:70}
+body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,34,.25);border-radius:12px;pointer-events:none;z-index:69}
+:root[data-theme="dark"] body::before{border-color:rgba(217,179,106,.5)}
+:root[data-theme="dark"] body::after{border-color:rgba(217,179,106,.24)}
+
+/* الصفحة بقت قابلة للتمرير عشان مساحة الصورة تفضل كافية بعد هيدر النموذج */
+html,body{height:auto!important;min-height:100%!important;overflow:auto!important;overscroll-behavior:auto!important}
+.app{height:auto!important;min-height:100dvh!important}
+.main{flex-direction:column!important}
+.left{flex:none!important;min-height:0!important}
+.stage{flex:none!important;height:auto!important;min-height:56vh!important;padding:10px 14px 6px!important}
+#cv{max-width:100%!important;max-height:none!important;width:auto!important;height:auto!important}
+html[data-d] .app::after{display:none!important}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="top">
-    <div class="trow">
-      <button class="hb" id="back" aria-label="رجوع" title="رجوع">‹</button>
-      <button class="ttl" id="ttl" aria-label="آيات - رجوع"><h1>آيــات <span>✦</span></h1></button>
-    </div>
-    <div class="tools" role="group" aria-label="ضبط الكتابة">
-      <button class="tb" id="szDn" aria-label="تصغير الخط">أ−</button>
-      <button class="tb pc" id="szPc" aria-label="حجم الخط، اضغط للرجوع إلى ١٠٠٪">١٠٠٪</button>
-      <button class="tb" id="szUp" aria-label="تكبير الخط">أ+</button>
-      <button class="tb ls" id="lsBtn" aria-label="تباعد الأسطر"><span class="lsi">↕</span> تباعد <b id="lsVal">١٫٠</b></button>
-    </div>
+    <button class="moon" id="tb" aria-label="تغيير الوضع"></button>
+    <a class="bk" id="back" href="/" aria-label="رجوع"><img src="icons/icon-192.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
+    <div class="hd2"><h1>آيات</h1><p>صمّم آية على صورة جاهزة</p></div>
   </div>
   <div class="main">
     <div class="left">
@@ -190,6 +236,12 @@ html[data-d] .top::after{display:none}
         <input type="file" id="file" accept="image/*" class="hidden">
       </div>
       <div class="pane" id="p-txt">
+        <div class="tools" role="group" aria-label="ضبط الكتابة">
+          <button class="tb" id="szDn" aria-label="تصغير الخط">أ−</button>
+          <button class="tb pc" id="szPc" aria-label="حجم الخط، اضغط للرجوع إلى ١٠٠٪">١٠٠٪</button>
+          <button class="tb" id="szUp" aria-label="تكبير الخط">أ+</button>
+          <button class="tb ls" id="lsBtn" aria-label="تباعد الأسطر"><span class="lsi">↕</span> تباعد <b id="lsVal">١٫٠</b></button>
+        </div>
         <textarea id="verse">اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ</textarea>
         <div class="row2" style="margin-top:7px">
           <input id="ref" type="text" value="مزمور ٢٣: ١" aria-label="المرجع" placeholder="المرجع">
@@ -324,7 +376,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.chips[data-group]'), fu
 // الاسم زر رجوع، وأدوات ضبط الكتابة
 function arN(x){ return String(x).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }).replace('.', '٫'); }
 function goBack(){ if (history.length > 1) history.back(); else location.href = '../'; }
-$('back').onclick = goBack; $('ttl').onclick = goBack;
+var _bk = $('back'); if (_bk) _bk.onclick = goBack; var _tl = $('ttl'); if (_tl) _tl.onclick = goBack;
 function syncTools(){ $('szPc').textContent = arN(Math.round(state.sz * 100)) + '٪'; $('lsVal').textContent = arN(state.ls.toFixed(2).replace(/0$/, '')); $('szDn').disabled = state.sz <= 0.7; $('szUp').disabled = state.sz >= 1.3; $('szDn').style.opacity = state.sz <= 0.7 ? .45 : 1; $('szUp').style.opacity = state.sz >= 1.3 ? .45 : 1; }
 $('szDn').onclick = function(){ state.sz = Math.max(0.7, Math.round((state.sz - 0.1) * 10) / 10); syncTools(); draw(); };
 $('szUp').onclick = function(){ state.sz = Math.min(1.3, Math.round((state.sz + 0.1) * 10) / 10); syncTools(); draw(); };
@@ -388,6 +440,82 @@ Promise.all(['Cairo400','Tajawal700'].map(function(f){ return document.fonts.loa
   var idle = window.requestIdleCallback || function(f){ setTimeout(f, 800); };
   idle(loadFonts);
 });
+</script>
+
+<script>
+(function(){try{
+ var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+ var theme=store.get('ekhah-theme.v1','auto');
+ var prefersDark=function(){return window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches};
+ var ICON={auto:'\u25D0',light:'\u2600',dark:'\u263E'};
+ function apply(){var dark=theme==='dark'||(theme==='auto'&&prefersDark());var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.dataset.pref=theme;
+  var b=document.getElementById('tb');if(b){b.textContent=ICON[theme]||ICON.auto;b.setAttribute('aria-label',theme==='dark'?'الوضع: ليلي':theme==='light'?'الوضع: نهاري':'الوضع: تلقائي')}}
+ apply();
+ try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){if(theme==='auto')apply()})}catch(e){}
+ var tb=document.getElementById('tb');if(tb)tb.onclick=function(){theme=theme==='auto'?'light':theme==='light'?'dark':'auto';store.set('ekhah-theme.v1',theme);apply()};
+}catch(e){}})();
+</script>
+<style>
+/* الوضع الليلي */
+:root[data-theme="dark"]{--bg:#171310;--ivory:#171310;--ivory2:#241d17;--ink:#efe7da;--ink2:#b3a69b;--gold:#d9b36a;
+  --line:#3a2f24;--wine:#d08a97;--sheet:#241d17;--star:#d9b36a;--chipb:#d9b36a;--chipt:#d08a97;--on:#efe7da;--tabtxt:#d08a97}
+:root[data-theme="dark"] html,:root[data-theme="dark"] body{background:#171310!important;color:#efe7da!important}
+:root[data-theme="dark"] .top .hd2 h1{color:#d08a97!important}
+:root[data-theme="dark"] .top .hd2 p{color:#b3a69b!important}
+:root[data-theme="dark"] .top .bk img{border-color:#d9b36a!important;box-shadow:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.5)!important}
+:root[data-theme="dark"] .top .bk .bl{background:#241d17!important;border-color:#d9b36a!important;color:#d08a97!important}
+:root[data-theme="dark"] .top::after{background:#d9b36a!important}
+:root[data-theme="dark"] .top .moon{background:#241d17!important;border-color:#d9b36a!important;color:#d08a97!important}
+:root[data-theme="dark"] .chip,:root[data-theme="dark"] .tab,:root[data-theme="dark"] .tb{background:#241d17!important;color:#efe7da!important;border-color:#d9b36a!important}
+:root[data-theme="dark"] .chip.on,:root[data-theme="dark"] .tab.on{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
+:root[data-theme="dark"] .primary{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
+
+:root[data-theme="dark"] .actions button{background:#241d17!important;color:#efe7da!important;border:1px solid #d9b36a!important}
+:root[data-theme="dark"] .actions .primary{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
+:root[data-theme="dark"] .sheet{background:#241d17!important;border-color:#d9b36a!important}
+:root[data-theme="dark"] .pane,:root[data-theme="dark"] .tabs{border-color:#3a2f24!important}
+:root[data-theme="dark"] textarea,:root[data-theme="dark"] input[type=text]{background:#1c1611!important;color:#efe7da!important;border-color:#3a2f24!important}
+:root[data-theme="dark"] .lbl{color:#b3a69b!important}
+:root[data-theme="dark"] .fbtn{background:#241d17!important;color:#efe7da!important;border-color:#d9b36a!important}
+:root[data-theme="dark"] .fbtn.on{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
+:root[data-theme="dark"] .chip-theme{background:#241d17!important;color:#b3a69b!important;border-color:#d9b36a!important}
+
+html[data-theme="dark"] body .sheet .tabs{background:#241d17!important;box-shadow:inset 0 0 0 1px #3a2f24!important}
+html[data-theme="dark"] body .sheet .tabs .tab{background:transparent!important;color:#b3a69b!important;border:0!important;box-shadow:none!important}
+html[data-theme="dark"] body .sheet .tabs .tab.on{background:#d08a97!important;color:#241016!important}
+html[data-theme="dark"] body .sheet .chip{background:#241d17!important;color:#efe7da!important;border:1px solid #d9b36a!important}
+html[data-theme="dark"] body .sheet .chip.on{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
+html[data-theme="dark"] body .actions button{background:#241d17!important;color:#efe7da!important;border:1px solid #d9b36a!important}
+html[data-theme="dark"] body .actions button.primary{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
+
+[data-theme="dark"] .tabs,[data-d] .tabs{background:#241d17!important;box-shadow:inset 0 0 0 1px #3a2f24!important;border-color:#3a2f24!important}
+[data-theme="dark"] .tab,[data-d] .tab{background:transparent!important;color:#b3a69b!important;border:0!important;box-shadow:none!important}
+[data-theme="dark"] .tab.on,[data-d] .tab.on{background:#d08a97!important;color:#241016!important;box-shadow:none!important}
+
+html[data-theme="dark"] #tabs .tab,[data-theme="dark"] #tabs .tab{background:transparent!important;color:#b3a69b!important;box-shadow:none!important;border:0!important}
+html[data-theme="dark"] #tabs .tab.on,[data-theme="dark"] #tabs .tab.on{background:#d08a97!important;color:#241016!important}
+html[data-theme="dark"] #tabs,[data-theme="dark"] #tabs{background:#241d17!important;box-shadow:inset 0 0 0 1px #3a2f24!important}
+</style>
+<script>
+/* تلوين شريط التبويبات في الوضع الليلي (inline important عشان يتغلب على قواعد التطبيق) */
+(function(){
+ function fix(){
+  var r=document.documentElement;
+  var dark=r.getAttribute('data-theme')==='dark'||r.hasAttribute('data-d');
+  var tabs=document.getElementById('tabs'); if(!tabs) return;
+  if(dark){ tabs.style.setProperty('background','#241d17','important'); tabs.style.setProperty('box-shadow','inset 0 0 0 1px #3a2f24','important'); }
+  else { tabs.style.removeProperty('background'); tabs.style.removeProperty('box-shadow'); }
+  Array.prototype.forEach.call(tabs.querySelectorAll('.tab'),function(b){
+   if(dark){ var on=b.classList.contains('on');
+     b.style.setProperty('background',on?'#d08a97':'transparent','important');
+     b.style.setProperty('color',on?'#241016':'#b3a69b','important');
+     b.style.setProperty('box-shadow','none','important');
+   } else { b.style.removeProperty('background'); b.style.removeProperty('color'); b.style.removeProperty('box-shadow'); }
+  });
+ }
+ new MutationObserver(fix).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-d']});
+ document.addEventListener('DOMContentLoaded',fix); setTimeout(fix,200); setTimeout(fix,900); setTimeout(fix,2000);
+})();
 </script>
 </body>
 </html>

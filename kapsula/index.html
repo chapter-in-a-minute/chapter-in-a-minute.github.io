@@ -67,6 +67,62 @@ button,.btn{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#1d7a4f;background:#e8f7ef;border-radius:999px;padding:4px 10px}
 .badge.warn{color:#8a5a00;background:#fff4e0}
 footer.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
+
+/* ================= نموذج صفحة البداية الموحّد ================= */
+html,body{background:#f5efe3!important}
+.wrap{padding:10px 14px 40px!important}
+.top{display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:10px 0 0!important;text-align:center!important;position:relative!important;min-height:0!important;z-index:2}
+.top .moon{position:absolute!important;top:10px!important;inset-inline-start:14px!important;width:42px!important;height:42px!important;
+  min-width:42px!important;min-height:42px!important;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;
+  color:#1c2a2f!important;font-size:18px!important;line-height:1!important;padding:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.08)!important;cursor:pointer!important}
+.top .bk{display:inline-block!important;text-decoration:none!important;color:inherit!important}
+.top .bk img{display:block!important;width:84px!important;height:84px!important;border-radius:24px!important;object-fit:cover!important;
+  border:2px solid #b08d3f!important;box-shadow:0 0 0 4px rgba(176,141,63,.4),0 8px 20px rgba(90,60,30,.28)!important;margin:0 auto!important}
+.top .bk .bl{display:inline-flex!important;align-items:center!important;gap:4px!important;margin-top:6px!important;
+  padding:3px 12px 3px 10px!important;border:1px solid #b08d3f!important;border-radius:999px!important;background:#fffdf7!important;
+  color:#7c2233!important;font-size:13.6px!important;font-weight:700!important;line-height:1.6!important;
+  box-shadow:0 2px 10px rgba(90,60,30,.1)!important}
+.top .bk .bl::before{content:"\2039";font-size:13px!important;line-height:1!important;color:#b08d3f!important}
+.top .hd2 h1{font-size:27.2px!important;font-weight:700!important;line-height:1.5!important;color:#7c2233!important;margin:6px 0 0!important}
+.top .hd2 p{font-size:14.4px!important;font-weight:400!important;line-height:1.5!important;color:#6b5d4d!important;margin:2px 0 0!important}
+.top::after{content:""!important;display:block!important;width:100%!important;height:1.5px!important;background:#b08d3f!important;margin:14px 0 12px!important}
+@media(min-width:820px){
+  .top .bk img{width:96px!important;height:96px!important;border-radius:26px!important}
+  .top .hd2 h1{font-size:32px!important}
+  .top .hd2 p{font-size:16px!important}
+}
+.card{border:1px solid #dcc9a2!important;border-radius:22px!important;background:#fffdf8!important;
+  box-shadow:0 10px 26px rgba(90,60,30,.14)!important}
+.card h2{color:#7c2233!important}
+.card h2 svg{color:#7c2233!important}
+.btn{border-radius:999px!important;background:#7c2233!important;color:#fff!important;border:1px solid #7c2233!important;
+  box-shadow:0 8px 20px rgba(124,34,51,.22)!important;min-height:46px!important}
+.btn.ghost{background:#fffdf8!important;color:#7c2233!important;border:1px solid #a97b22!important;box-shadow:none!important}
+input,textarea,select{background:#fffdf8!important;border:1px solid #dcc9a2!important;border-radius:14px!important;color:#2b2118!important}
+input:focus,textarea:focus,select:focus{border-color:#b08d3f!important;box-shadow:0 0 0 4px rgba(176,141,63,.16)!important}
+.verse{background:#fbf7ee!important;border:1px dashed #dcc9a2!important}
+body::before{content:"";position:fixed;inset:6px;border:1px solid rgba(169,123,34,.55);border-radius:16px;pointer-events:none;z-index:70}
+body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,34,.25);border-radius:12px;pointer-events:none;z-index:69}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#171310!important;color:#efe7da!important}
+html[data-theme="dark"] body::before{border-color:rgba(217,179,106,.5)!important}
+html[data-theme="dark"] body::after{border-color:rgba(217,179,106,.24)!important}
+html[data-theme="dark"] .top .hd2 h1{color:#d08a97!important}
+html[data-theme="dark"] .top .hd2 p{color:#b3a69b!important}
+html[data-theme="dark"] .top .moon{background:#241d17!important;border-color:#d9b36a!important;color:#d08a97!important}
+html[data-theme="dark"] .card{background:#241d17!important;border-color:#3a2f24!important;box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] .card h2{color:#d08a97!important}
+html[data-theme="dark"] .card h2 svg{color:#d08a97!important}
+html[data-theme="dark"] label,html[data-theme="dark"] .hint,html[data-theme="dark"] .sub,html[data-theme="dark"] .spins .sl,html[data-theme="dark"] .dlhelp,html[data-theme="dark"] footer.foot{color:#b3a69b!important}
+html[data-theme="dark"] .hint b{color:#d08a97!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#2a2219!important;color:#efe7da!important;border-color:#3a2f24!important}
+html[data-theme="dark"] .daybox select{background:#2a2219!important;color:#efe7da!important;border-color:#3a2f24!important}
+html[data-theme="dark"] .verse{background:#241d17!important;border-color:#3a2f24!important}
+html[data-theme="dark"] .btn{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
+html[data-theme="dark"] .btn.ghost{background:#241d17!important;color:#d9b36a!important;border:1px solid #d9b36a!important}
+html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color:#e8a0a0!important}
 </style>
 <style>
 /* aerf: preview panel stays inside short desktop windows, scrolls inside itself */
@@ -78,11 +134,9 @@ footer.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="logo">ك</div>
-    <div>
-      <h1>مخرج الكبسولة</h1>
-      <div class="sub">اكتب الكبسولة وشوف الصورة وهي بتتكتب، وبعدين نزّلها PNG بدقة 2x</div>
-    </div>
+    <button class="moon" id="tb" aria-label="تغيير الوضع">☾</button>
+    <a class="bk" href="/" aria-label="رجوع"><img src="6-app-icon-192.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
+    <div class="hd2"><h1>كبسولة</h1><p>اكتب الكبسولة وشوف الصورة وهي بتتكتب</p></div>
   </header>
 
   <div class="grid">
@@ -598,6 +652,18 @@ window.addEventListener('resize',draw);
 if('serviceWorker' in navigator){
   addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})});
 }
+</script>
+<script>
+(function(){
+ function apply(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('ekhah-theme.v1',JSON.stringify(t))}catch(e){}
+  var b=document.getElementById('tb'); if(b) b.textContent = t==='dark'?'\u2600':'\u263e';}
+ var saved='light'; try{var v=localStorage.getItem('ekhah-theme.v1'); if(v) saved=JSON.parse(v);}catch(e){}
+ apply(saved);
+ document.addEventListener('DOMContentLoaded',function(){ apply(saved);
+  var b=document.getElementById('tb');
+  if(b) b.addEventListener('click',function(){ apply(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'); });
+ });
+})();
 </script>
 </body>
 </html>
