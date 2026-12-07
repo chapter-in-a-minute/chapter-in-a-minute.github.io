@@ -336,7 +336,7 @@ function month(ym){
   <span class="btn l s" style="cursor:default">${A(all.length)} كبسولة</span></div>
   <div class="grid dgrid">`+nums.map(n=>{
     const key=y+'-'+p2(mm)+'-'+p2(n),list=by[key],wd=WD[new Date(key+'T12:00:00').getDay()];
-    if(!list)return `<span class="card daycard empty"><b>${A(n)}</b><span>${wd}</span></span>`;
+    if(!list)return y==='2020'?'':`<span class="card daycard empty"><b>${A(n)}</b><span>${wd}</span></span>`;
     const x=list[0];
     return `<a class="card daycard" href="#/c/${x.id}"><b>${A(n)}</b><span>${wd}</span>`+
       `${seen.has(x.id)?'<span class="badge">✓</span>':''}`+
