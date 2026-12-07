@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-198';
+const BUILD = 'aerf2-199';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -509,6 +509,7 @@ const BULK = [
   '/occasions/data/occ-body-ganayez.json',
   '/occasions/data/occ-body-khidma.json',
   '/occasions/data/occ-body-other.json',
+  '/occasions/data/occ-body-shabab.json',
   '/chapter/manifest.webmanifest',
   '/bible-characters/data/men-lite.json',
   '/bible-characters/data/women-lite.json',
