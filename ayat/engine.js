@@ -329,6 +329,8 @@
         ctx.restore();
         ctx.font = px(family, items[j].sz);
       }
+      // الكلمة المميزة جوه الصندوق الفاتح: بدون ظل غامق، لأن الظل بيتقرا كنسخة تانية من الكلمة
+      if (items[j].a && accStyle === 'box') { ctx.shadowBlur = 0; ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0; }
       ctx.fillStyle = items[j].a ? colors.accent : colors.text;
       if (items[j].a && accStyle === 'glow') {
         ctx.save();
