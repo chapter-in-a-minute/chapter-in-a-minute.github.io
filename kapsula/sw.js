@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '180378a08d';
+const BUILD = 'cf82ab2323';
 const SHELL = 'kapsula-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 self.addEventListener('install', e => {
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { if (r && r.ok) caches.open(SHELL).then(c => c.put('index.html', r.clone())); return r; }).catch(() => caches.open(SHELL).then(c => c.match('index.html').then(h => h || c.match('./')))));
+    e.respondWith(fetch(req,{cache:'reload'}).then(r => { if (r && r.ok) caches.open(SHELL).then(c => c.put('index.html', r.clone())); return r; }).catch(() => caches.open(SHELL).then(c => c.match('index.html').then(h => h || c.match('./')))));
     return;
   }
   e.respondWith(caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; }))));
