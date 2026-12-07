@@ -51,7 +51,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
     const f = fav.length;
     h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card${c ? '' : ' soon'}" href="#/s/${s.id}"><img class="ph" src="${DB}img/${s.id}.jpg" alt="" width="640" height="480"><span class="nm">${esc(s.name)}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
     if (f) h += `<p class="sec-h">المفضلة ★</p><div class="grid">${fav.map(k => { const [sid, ti, i] = k.split('.'); const s = secs.find(x => x.id === sid); if (!s) return ''; const t = s.titles[+ti]; const x = t && t.s[+i]; return x ? row(s, +ti, +i, x, s.name + ' · ' + t.n) : ''; }).join('')}</div>`;
-    h += `<p class="note">${esc(D.note)}</p><p class="credit">صور الأقسام من مصادر حرة الاستخدام (CC0).</p>`;
+    h += `<p class="note">${esc(D.note)}</p><p class="credit">صور الأقسام من مصادر حرة الاستخدام.</p>`;
     return h;
   }
   function row(s, ti, i, x, sub) {
@@ -61,7 +61,8 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
   function section(sid) {
     const s = secs.find(x => x.id === sid); if (!s) return home();
     let h = head(s.name, s.titles.length ? tcnt(s.titles.length) : 'قيد الإعداد', '#/');
-    h += s.titles.length ? `<div class="grid">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? scnt(t.s.length) : 'قيد الإعداد'}</span></span></a>`).join('')}</div>` : `<p class="empty">عظات هذا القسم قيد الإعداد.<br>هنضيفها هنا قريبًا.</p>`;
+    const mixed = s.titles.some(t => !t.s.length) && s.titles.some(t => t.s.length);
+    h += s.titles.length ? `<div class="grid${mixed ? ' counted' : ''}">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? scnt(t.s.length) : 'قيد الإعداد'}</span></span></a>`).join('')}</div>` : `<p class="empty">عظات هذا القسم قيد الإعداد.<br>هنضيفها هنا قريبًا.</p>`;
     return h;
   }
   function title(sid, ti) {

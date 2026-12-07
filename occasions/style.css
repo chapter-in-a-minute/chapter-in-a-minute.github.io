@@ -311,3 +311,4 @@ body{background:#e9dfc9}
   #app .wrap header.top .ib{background:#13242b!important;color:#e5bd6a!important;border-color:rgba(229,189,106,.7)!important}
   #app .grid.two a.card .nm{color:#f2e8d4!important;border-top-color:rgba(229,189,106,.3)}
 }
+#app .grid.counted:not(.two) a.row .sub{display:block!important}
