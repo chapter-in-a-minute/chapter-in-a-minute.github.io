@@ -1,10 +1,31 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-t="ruby" data-d="b">
+<html lang="ar" dir="rtl" data-t="ruby" data-d="b" style="background:#f7f2e8;color-scheme:light">
+<script>(function(){try{var v=JSON.parse(localStorage.getItem('ekhah-theme.v1')||'"auto"');if(v!=='dark'&&v!=='light')v=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آيات</title>
 <meta name="theme-color" content="#f6f1e7">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="آيات">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="splash/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="splash/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="splash/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="splash/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="splash/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="splash/1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="splash/1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)" href="splash/1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
+
 <link rel="manifest" href="manifest.webmanifest?v=p18dee32653">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=p18dee32653">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=p18dee32653">
@@ -41,6 +62,7 @@ button:active{transform:scale(.97)}
 button.primary{background:var(--btn);color:#fff8ec;border-color:#d9b15a;flex:2;font-size:16px;box-shadow:0 6px 16px var(--glow),inset 0 1px 0 rgba(255,235,180,.35)}
 .actions button{flex:1}.actions button.primary{flex:2}
 .sheet{background:var(--sheet);border-top:1.5px solid #d9b15a;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(110,20,45,.16);padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+.tabs .tab.dm{flex:0 0 34px;min-width:34px;padding:0;line-height:1;display:flex;align-items:center;justify-content:center;color:var(--wine)}
 .tabs{display:flex;gap:4px;background:var(--ivory2);box-shadow:inset 0 0 0 1px #ead7b6;border-radius:12px;padding:3px;margin-bottom:8px}
 .tab{flex:1;height:32px;border:0;background:transparent;border-radius:9px;font-size:12.5px;color:var(--ink2);padding:0}
 .tab.on{background:#fff;color:var(--tabtxt);box-shadow:0 2px 8px var(--glow);font-weight:700}
@@ -257,6 +279,20 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
 </style>
 </head>
 <body>
+<script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
+(function(){try{
+ if(sessionStorage.getItem('sh-tried'))return;
+ function fail(){
+  if(sessionStorage.getItem('sh-tried'))return;
+  sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
+  try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});}catch(e){}
+  try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){location.reload()},function(){location.reload()});}catch(e){location.reload();}
+ }
+ addEventListener('error',function(){setTimeout(fail,300)},true);
+ setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
+}catch(e){}})();
+</script>
+
 <div class="app">
   <div class="main">
     <div class="left">
@@ -275,6 +311,7 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
         <button class="tab" data-p="p-look">الخط واللون</button>
         <button class="tab" data-p="p-size">المقاس</button>
         <button class="tab" data-p="p-style">الشكل</button>
+        <button class="tab dm" id="dm" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
       </div>
       <div class="pane on" id="p-img">
         <div class="lbl">بدّل الصورة وشوف النتيجة فورًا (٨٥ منظرًا)</div>
@@ -379,6 +416,41 @@ window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katib
 </script>
 <script src="engine.js?v=p18dee32653"></script>
 <script>
+(function(){
+  var shown=false, ov=null, tries=0;
+  function hide(){ if(ov){ ov.style.display='none'; } }
+  window.__bootHide = hide;
+  function show(msg){
+    if (shown) { if(ov){ ov.style.display='flex'; } return; }
+    shown=true;
+    ov=document.createElement('div');
+    ov.id='bootErr';
+    ov.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;background:#171310;color:#efe7da;font-family:Tajawal700,system-ui,-apple-system,sans-serif';
+    var m=document.createElement('div');
+    m.style.cssText='font-size:19px;line-height:1.75;max-width:320px';
+    m.textContent=msg;
+    var b=document.createElement('button');
+    b.textContent='\u0623\u0639\u062f \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629';
+    b.style.cssText='font:inherit;font-size:17px;padding:12px 28px;border-radius:999px;border:1px solid #d9b36a;background:#d08a97;color:#241016';
+    b.onclick=function(){ location.reload(); };
+    ov.appendChild(m); ov.appendChild(b);
+    (document.body||document.documentElement).appendChild(ov);
+  }
+  window.__bootShow=show;
+  function check(){
+    if (window.__d>0) { hide(); return; }
+    if (navigator.onLine===false) show('\u0644\u0627 \u064a\u0648\u062c\u062f \u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062a\u0631\u0646\u062a\u060c \u0648\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0645\u062d\u062a\u0627\u062c \u064a\u062d\u0645\u0651\u0644 \u0645\u0644\u0641\u0627\u062a\u0647 \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629.');
+    else show('\u0627\u0644\u0645\u0644\u0641\u0627\u062a \u0644\u0645 \u062a\u062d\u0645\u0651\u0644 \u0643\u0627\u0645\u0644\u0629. \u0627\u0636\u063a\u0637 \u00ab\u0623\u0639\u062f \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629\u00bb.');
+  }
+  window.addEventListener('error', function(e){
+    var t=e&&e.target;
+    if (t && t.tagName==='SCRIPT') { setTimeout(check, 1500); }
+    else if (e && e.message && /AYAT is not defined|Cannot read|is not a function/.test(e.message)) { setTimeout(check, 900); }
+  }, true);
+  var iv=setInterval(function(){ tries++; if(window.__d>0){ hide(); clearInterval(iv); return; } if(tries>=4){ check(); } if(tries>=40){ clearInterval(iv); } }, 1200);
+})();
+</script>
+<script>
 var THEME_AR = {water:'مياه وأنهار', sea:'بحر', mountain:'جبال', desert:'برية', field:'حقول',
   forest:'غابات', space:'سماء وفضاء', architecture:'بيت الرب', pasture:'مراعٍ', garden:'جنات وأزهار', craft:'حكمة وكتاب', ornament:'بهاء وزخرفة', gospel:'مشاهد الإنجيل'};
 var FALLBACK = {field:'pasture'};
@@ -411,9 +483,14 @@ function SZ(){ return state.size.split('x').map(Number); }
 function loadScene(sc){
   if (imgCache[sc.id]) return Promise.resolve(imgCache[sc.id]);
   return new Promise(function(res, rej){
-    var done = function(){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); }; i.onerror = rej; i.src = window.SCENE_SRC[sc.id]; };
-    if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p18dee32653'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
+    var done = function(retry){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); };
+      i.onerror = function(){ if (retry) { setTimeout(function(){ done(false); }, 600); } else { rej(); } };
+      i.src = window.SCENE_SRC[sc.id] + (retry ? '?r=1' : ''); };
+    if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(true); return; }
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p18dee32653'; t.onload = done;
+    t.onerror = function(){ var t2 = document.createElement('script'); t2.src = 'data/s/' + sc.id + '.js?r=' + Date.now();
+      t2.onload = function(){ done(true); }; t2.onerror = function(){ rej(); }; document.head.appendChild(t2); };
+    document.head.appendChild(t);
   });
 }
 var hiP = {};
@@ -427,6 +504,43 @@ function loadHi(sc){
   });
   return hiP[sc.id];
 }
+var dmB = document.getElementById('dm');
+var DM_SVG = {
+  moon: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5 8.6 8.6 0 1 0 20.5 14.4z"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/></svg>'
+};
+var DM_KEY = 'ekhah-theme.v1';
+function dmRead(){ try { var v = JSON.parse(localStorage.getItem(DM_KEY) || '"auto"'); return (v === 'dark' || v === 'light') ? v : 'auto'; } catch(e) { return 'auto'; } }
+function dmCur(){ var t = dmRead(); if (t === 'auto') t = (window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches) ? 'dark' : 'light'; return t; }
+function dmApply(t){
+  var r = document.documentElement;
+  r.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  r.setAttribute('data-pref', dmRead());
+  if (dmB) {
+    dmB.innerHTML = t === 'dark' ? DM_SVG.sun : DM_SVG.moon;
+    dmB.title = t === 'dark' ? '\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0646\u0647\u0627\u0631\u064A' : '\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A';
+    dmB.setAttribute('aria-label', dmB.title);
+  }
+}
+function dmToggle(e){
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  var n = dmCur() === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem(DM_KEY, JSON.stringify(n)); } catch(err) {}
+  dmApply(n);
+}
+if (dmB) dmApply(dmCur());
+document.addEventListener('click', function(e){
+  var t = e.target;
+  while (t && t !== document) { if (t.id === 'dm') { dmToggle(e); return; } t = t.parentNode; }
+}, true);
+try {
+  new MutationObserver(function(){
+    if (!dmB) return;
+    var d = document.documentElement.getAttribute('data-theme') === 'dark';
+    dmB.innerHTML = d ? DM_SVG.sun : DM_SVG.moon;
+    dmB.title = d ? '\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0646\u0647\u0627\u0631\u064A' : '\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064A\u0644\u064A';
+  }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+} catch(e) {}
 function scenesFor(theme){
   var t = FALLBACK[theme] || theme;
   var list = SCENES.filter(function(s){ return s.theme === t; });
@@ -651,7 +765,17 @@ Promise.all(['Cairo400','Tajawal700'].map(function(f){ return document.fonts.loa
 :root[data-theme="dark"] .actions .primary{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
 :root[data-theme="dark"] .sheet{background:#241d17!important;border-color:#d9b36a!important}
 :root[data-theme="dark"] .pane,:root[data-theme="dark"] .tabs{border-color:#3a2f24!important}
-:root[data-theme="dark"] textarea,:root[data-theme="dark"] input[type=text]{background:#1c1611!important;color:#efe7da!important;border-color:#3a2f24!important}
+:root[data-theme="dark"] textarea,:root[data-theme="dark"] input[type=text],:root[data-theme="dark"] select{background:#1c1611!important;color:#efe7da!important;border-color:#3a2f24!important}
+:root[data-theme="dark"] select option{background:#1c1611!important;color:#efe7da!important}
+:root[data-theme="dark"] .fcur{background:#1c1611!important;color:#efe7da!important;border-color:#3a2f24!important}
+:root[data-theme="dark"] .fcur i{color:#d08a97!important}
+:root[data-theme="dark"] .fpick-card{background:#241d17!important;border-color:#d9b36a!important}
+:root[data-theme="dark"] .fpick-hd b{color:#efe7da!important}
+:root[data-theme="dark"] .fitem{background:#1c1611!important;color:#efe7da!important;border-color:#3a2f24!important}
+:root[data-theme="dark"] .fitem small{color:#b3a69b!important}
+:root[data-theme="dark"] .fitem.on{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
+:root[data-theme="dark"] .fitem.on small{color:#5b2530!important}
+:root[data-theme="dark"] .swatch,:root[data-theme="dark"] .sw{box-shadow:inset 0 0 0 1px #3a2f24!important}
 :root[data-theme="dark"] .lbl{color:#b3a69b!important}
 :root[data-theme="dark"] .fbtn{background:#241d17!important;color:#efe7da!important;border-color:#d9b36a!important}
 :root[data-theme="dark"] .fbtn.on{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
@@ -690,6 +814,13 @@ html[data-theme="dark"] #tabs,[data-theme="dark"] #tabs{background:#241d17!impor
  new MutationObserver(fix).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-d']});
  document.addEventListener('DOMContentLoaded',fix); setTimeout(fix,200); setTimeout(fix,900); setTimeout(fix,2000);
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function(){});
+  });
+}
 </script>
 </body>
 </html>

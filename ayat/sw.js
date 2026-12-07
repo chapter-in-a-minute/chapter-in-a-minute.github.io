@@ -1,28 +1,69 @@
+/* آيات — service worker
+   الغرض: التطبيق لما يتثبت على الشاشة الرئيسية لازم يفتح ويورّي تصميم حتى لو النت قطع.
+   القشرة (index + engine + scenes + الخطوط + الأيقونات) تتخزن أول مرة،
+   وملفات المناظر (data/s) وملفات التصدير (data/hi) تتخزن أول ما تُطلب. */
 const CACHE = 'ayat-v16';
-const ASSETS = ['./', 'index.html', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
+const SHELL = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'engine.js',
+  'data/scenes.js',
+  'data/fonts.css',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/maskable-192.png',
+  'icons/maskable-512.png',
+  'icons/apple-touch-icon.png'
+];
+
 self.addEventListener('install', e => {
-  // add each file on its own: one failure must not abort the whole install (keeps stale SW from surviving)
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => 0)))).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null))))
+      .then(() => self.skipWaiting())
+  );
 });
+
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(
+    caches.keys()
+      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  // التنقل: من الشبكة أولًا حتى يوصل أي تحديث، ولو النت قطع نرجع النسخة المخزنة
   if (req.mode === 'navigate') {
-    // network-first for navigations: never serve a stale shell
-    e.respondWith(fetch(req, { cache: 'reload' }).then(r => {
-      if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)).catch(() => {}); }
-      return r;
-    }).catch(() => caches.open(CACHE).then(c => c.match('index.html').then(h => h || c.match('./')))));
+    e.respondWith(
+      fetch(req)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put('index.html', copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match('index.html').then(r => r || caches.match('./')))
+    );
     return;
   }
-  e.respondWith(caches.match(req, { ignoreSearch: false }).then(r => r || fetch(req).then(res => {
-    if (res && res.ok && res.type === 'basic') { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)).catch(() => {}); }
-    return res;
-  }).catch(() => caches.match(req))));
+
+  // باقي الملفات: من الكاش أولًا (أسرع وبيشتغل أوفلاين)، ولو مش موجودة نجبها من الشبكة ونخزنها
+  e.respondWith(
+    caches.match(req).then(hit => {
+      if (hit) return hit;
+      return fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => hit);
+    })
+  );
 });
