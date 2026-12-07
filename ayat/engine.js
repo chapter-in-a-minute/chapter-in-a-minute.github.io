@@ -918,7 +918,13 @@
       var o2 = { W: W, H: H, bg: opt.bg, meta: m2, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig,
         noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: opt.bg2, two: opt.two,
         dx: opt.dx, dy: opt.dy, onLayout: opt.onLayout };
-      if (comp === 'center') { o2.forceCenter = true; o2.zoneOverride = (meta && meta.theme === 'ornament') ? [0.08, 0.05, 0.92, 0.33] : [0.08, 0.30, 0.92, 0.64]; }
+      if (comp === 'center') {
+        o2.forceCenter = true;
+        // مشاهد فيها ناس: النص الوسط ما يغطّيش الوشوش — بنستخدم منطقة الكتابة الآمنة بتاعة المشهد
+        var mz = (meta && meta.zones && meta.zones.length) ? meta.zones[Math.floor(r() * meta.zones.length)] : null;
+        var peopleScene = meta && (meta.theme === 'gospel' || meta.people === true) && mz;
+        o2.zoneOverride = (meta && meta.theme === 'ornament') ? [0.08, 0.05, 0.92, 0.33] : (peopleScene ? mz : [0.08, 0.30, 0.92, 0.64]);
+      }
       if (comp === 'split') o2.split = true;
       info = composeCore(canvas, o2);
     }
