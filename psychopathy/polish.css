@@ -152,3 +152,9 @@ html[data-theme=dark] header.top .tplhead .bl{background:#241d17!important;color
 main.page > h1:has(+ .intro){display:none!important}
 main.page > .intro{display:none!important}
 header.top .zb{margin-top:8px!important}
+
+/* عن التطبيق — العبارة الموحدة */
+.appcredit{padding:20px 18px 30px;text-align:center}
+.appcredit p{color:#6b5d4d;font-size:.68rem;opacity:.85;line-height:1.7;margin:0}
+html[data-theme="dark"] .appcredit p{color:#b3a693}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .appcredit p{color:#b3a693}}

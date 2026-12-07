@@ -188,6 +188,25 @@ header.top::after{content:""!important;display:block!important;height:1.5px!impo
   header.top small{font-size:16px!important}
 }
 
+/* ===== منتقي التاريخ بالبكرات (بدل الكتابة) ===== */
+.datebtn{min-height:44px;padding:0 14px;border:1.5px solid var(--gold);border-radius:999px;background:var(--c);color:var(--r);font:inherit;font-weight:700;font-size:.9em;cursor:pointer;white-space:nowrap;box-shadow:var(--sh);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.datebtn:active{transform:scale(.97)}
+#dpick{position:fixed;inset:0;z-index:130;background:rgba(30,20,10,.45);display:flex;align-items:flex-end;justify-content:center}
+#dpick[hidden]{display:none}
+@media(min-width:620px){#dpick{align-items:center}.dpsheet{border-radius:24px;max-width:560px}}
+.dpsheet{width:100%;max-width:520px;background:var(--bg);border-radius:24px 24px 0 0;padding:12px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(60,42,34,.28)}
+.dphead{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--gold2);padding-bottom:10px;margin-bottom:10px}
+.dphead h2{margin:0;font-size:1.05em;color:var(--r)}
+.drumrow{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
+.dcol{flex:1 1 0;min-width:0;text-align:center}
+.dcol>span{display:block;font-size:.75em;color:var(--m);margin-bottom:6px}
+.dcol .drum{height:120px;width:100%;border-radius:16px}
+.dcol .drum .di{height:40px;font-size:1em}
+:root[data-theme=dark] .datebtn{background:#241d17!important;color:#e5bd6a!important;border-color:#d9b36a!important}
+:root[data-theme=dark] .dpsheet{background:#171310!important}
+:root[data-theme=dark] .dphead h2{color:#e5bd6a!important}
+:root[data-theme=dark] .dcol>span{color:#b3a693!important}
+
 /* ===== الوضع الليلي: زرار + تحكم يدوي ===== */
 html[data-theme=dark]{background:#171310!important;color-scheme:dark!important}
 html[data-theme=light]{background:#fbf6ec!important;color-scheme:light!important}
@@ -259,6 +278,17 @@ header.top .tbtn.thm:active{transform:scale(.94)!important}
 })();
 </script>
 
+<div id="dpick" hidden>
+  <div class="dpsheet" role="dialog" aria-modal="true" aria-label="اختيار التاريخ">
+    <div class="dphead"><button type="button" class="back" id="dpCancel">‹ إلغاء</button><h2>اختار التاريخ</h2></div>
+    <div class="drumrow">
+      <div class="dcol"><span>اليوم</span><div class="drum" id="dD"></div></div>
+      <div class="dcol"><span>الشهر</span><div class="drum" id="dM"></div></div>
+      <div class="dcol"><span>السنة</span><div class="drum" id="dY"></div></div>
+    </div>
+    <button type="button" class="big" id="dpGo">روح للتاريخ<span>يفتح كبسولة اليوم ده</span></button>
+  </div>
+</div>
 <button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 let ALL=[],D=[],idx={};
@@ -279,13 +309,52 @@ const ymd=x=>A(+x.d.slice(8))+' '+mName(x.d)+' '+A(x.d.slice(0,4));
 const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
 
 function home(){year(String(new Date().getFullYear()));}
-function jump(){
-  const v=document.getElementById('jd').value; if(!v)return;
+function mdLabel(v){const p=v.split('-');return A(+p[2])+' '+M[+p[1]-1]+' '+A(+p[0]);}
+function jumpTo(v){
+  if(!v)return;
   const x=D.find(y=>y.d===v);
   if(x)return go(x.id);
   const ym=v.slice(0,7);
   if(D.some(y=>y.d.startsWith(ym)))return location.hash='#/m/'+ym;
   alert('مفيش كبسولة في التاريخ ده');
+}
+/* منتقي التاريخ بالبكرات — يوم / شهر / سنة */
+let pY=0,pM=1,pD=1;
+function fillDrum(el,items,sel,cb){
+  if(!el)return;
+  el.innerHTML=items.map(v=>`<button type="button" class="di${v===sel?' on':''}" data-v="${v}">${typeof v==='number'?A(v):v}</button>`).join('');
+  const it=el.querySelector('.di'),H=it?it.offsetHeight:40,k=items.indexOf(sel);
+  el.scrollTop=k>=0?Math.max(0,k*H-(el.clientHeight-H)/2):0;
+  el.onscroll=function(){clearTimeout(el._t);el._t=setTimeout(function(){
+    const kk=Math.max(0,Math.min(items.length-1,Math.round(el.scrollTop/H))),v=items[kk];
+    el.querySelectorAll('.di').forEach(b=>b.classList.toggle('on',(typeof v==='number'?+b.dataset.v:b.dataset.v)===v));
+    cb(v);},110);};
+  el.onclick=function(e){const b=e.target.closest('.di');if(!b)return;const v=typeof items[0]==='number'?+b.dataset.v:b.dataset.v;
+    el.scrollTo({top:Math.max(0,items.indexOf(v)*H-(el.clientHeight-H)/2),behavior:'smooth'});};
+}
+function dimOf(y,m){return new Date(y,m,0).getDate();}
+function buildPick(){
+  const yrs=yearsList(), dmax=dimOf(pY,pM);
+  if(pD>dmax)pD=dmax;
+  const days=[];for(let n=1;n<=dmax;n++)days.push(n);
+  fillDrum(document.getElementById('dD'),days,pD,v=>{pD=v;});
+  fillDrum(document.getElementById('dM'),[1,2,3,4,5,6,7,8,9,10,11,12],pM,v=>{pM=v;buildPick();});
+  fillDrum(document.getElementById('dY'),yrs,pY,v=>{pY=v;buildPick();});
+}
+function openDate(){
+  const b=document.getElementById('jdbtn');
+  const cur=(b&&b.dataset.d)||todayStr();
+  const p=cur.split('-');pY=+p[0];pM=+p[1];pD=+p[2];
+  const k=document.getElementById('dpick');
+  k.hidden=false;
+  document.body.style.overflow='hidden';
+  requestAnimationFrame(function(){buildPick();});
+}
+function closeDate(){document.getElementById('dpick').hidden=true;document.body.style.overflow='';}
+function dpGo(){
+  const v=pY+'-'+pad(pM)+'-'+pad(pD);
+  const b=document.getElementById('jdbtn');if(b){b.dataset.d=v;b.textContent=mdLabel(v);}
+  closeDate();jumpTo(v);
 }
 function monthCards(y){
   const ms={};D.filter(x=>x.d.startsWith(y)).forEach(x=>{const k=x.d.slice(5,7);ms[k]=(ms[k]||0)+1});
@@ -305,7 +374,7 @@ function year(y){
    `<div class="ctrls"><div class="drumwrap"><div class="drum" id="drum">`+
     yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
     `</div></div>`+
-   `<input class="datein" type="date" id="jd" value="${todayStr()}"><button class="btn s" onclick="jump()">روح للتاريخ</button></div>`+
+   `<button type="button" class="datebtn" id="jdbtn" onclick="openDate()">${mdLabel(todayStr())}</button><button class="btn s" onclick="openDate()">روح للتاريخ</button></div>`+
    `<div class="row readrow"><button class="btn l s${zoom<=70?' dis':''}" data-z="m" onclick="z(-5)">A−</button><button class="btn l s" id="zp" onclick="z(0)">${zoom}%</button><button class="btn l s${zoom>=250?' dis':''}" data-z="p" onclick="z(5)">A+</button></div>`+
    `<div class="grid m4" id="mgrid">`+monthCards(curYear)+`</div>`;
   initDrum(yrs);
@@ -436,6 +505,11 @@ function applyData(d){
   try{const r=await fetch('data.json',{cache:'no-cache'});if(r&&r.ok)put(await r.json())}catch(e){}
   if(sig===null){const t=document.getElementById('splashmsg');if(t)t.textContent='محتاج نت أول مرة عشان نحمّل الكبسولات'}
 })();
+(function(){var g=document.getElementById('dpGo'),c=document.getElementById('dpCancel'),k=document.getElementById('dpick');
+if(g)g.addEventListener('click',dpGo);
+if(c)c.addEventListener('click',closeDate);
+if(k)k.addEventListener('click',function(e){if(e.target===k)closeDate();});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&k&&!k.hidden)closeDate();});})();
 addEventListener('hashchange',route);
 if('serviceWorker' in navigator){
   var hadSW=!!navigator.serviceWorker.controller,reloading=false;

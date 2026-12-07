@@ -38,7 +38,8 @@
 <script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
 (function(){try{if(sessionStorage.getItem('sh-tried'))return;function fail(){if(sessionStorage.getItem('sh-tried'))return;sessionStorage.setItem('sh-tried','1');try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});}catch(e){}try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){location.reload()},function(){location.reload()});}catch(e){location.reload();}}addEventListener('error',function(){setTimeout(fail,300)},true);setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);}catch(e){}})();
 </script>
-<div id="root"></div><script src="./polish.js" defer></script><script>/* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
+<div id="root"></div>
+<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p></footer><script src="./polish.js" defer></script><script>/* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{
  if(!('serviceWorker' in navigator))return;
  var had=!!navigator.serviceWorker.controller,re=false;
