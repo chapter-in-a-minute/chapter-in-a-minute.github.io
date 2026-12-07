@@ -46,6 +46,11 @@ button.primary{background:var(--btn);color:#fff8ec;border-color:#d9b15a;flex:2;f
 .tab.on{background:#fff;color:var(--tabtxt);box-shadow:0 2px 8px var(--glow);font-weight:700}
 .pane{display:none;min-height:92px}.pane.on{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+/* صف واحد بأربعة أزرار صغيرة في تبويب الصورة */
+.chips.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.chips.row4 .chip{height:27px;min-width:0;padding:0 2px;font-size:11.5px;border-radius:9px;line-height:1;
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.chips.row4 .chip.gold{padding:0 1px}
 .chip{height:38px;border-radius:999px;padding:0 10px;font-size:13px;background:#fff}
 .chip.on{background:var(--on);color:#fff;border-color:#a87618;box-shadow:0 3px 10px rgba(168,118,24,.35);text-shadow:0 1px 1px rgba(90,50,0,.35)}
 .chip.gold{border-color:var(--chipb);color:var(--chipt)}
@@ -90,6 +95,7 @@ html[data-d] .actions button:not(.primary){border:1.5px solid #d9b15a;background
 html[data-d] .actions button.primary{box-shadow:0 0 0 2px #fff7e6,0 0 0 3.5px #d9b15a,0 8px 18px rgba(110,20,45,.32),inset 0 1px 0 rgba(255,235,180,.4)}
 html[data-d] .sheet{margin:0 10px 10px;border:1.5px solid #d9b15a;border-radius:20px;box-shadow:inset 0 0 0 3px #fffaf1,inset 0 0 0 4px #ecd9a8,0 6px 18px rgba(110,20,45,.14);padding:9px 12px 10px}
 htmlhtml[data-d] .chip,html[data-d] .fbtn{border-color:#e3c883;background:linear-gradient(#fffdf8,#fbf1de)}
+ html[data-d] .chips.row4 .chip{height:30px;font-size:12.5px}
 html[data-d] .chip.on,html[data-d] .fbtn.on{background:var(--on);border-color:#a87618}
 html[data-d] #cv{outline-offset:6px;outline-width:1.5px}
 html[data-d] .chip-theme{border-color:#d9b15a}
@@ -230,7 +236,7 @@ html[data-d] .app::after{display:none!important}
       </div>
       <div class="pane on" id="p-img">
         <div class="lbl">بدّل الصورة وشوف النتيجة فورًا (٥٣ منظرًا)</div>
-        <div class="chips">
+        <div class="chips row4">
           <button class="chip gold" id="prevSc">‹ سابقة</button>
           <button class="chip gold" id="nextSc">تالية ›</button>
           <button class="chip" id="pick">📷 صورتك</button>
@@ -260,7 +266,7 @@ html[data-d] .app::after{display:none!important}
       </div>
       <div class="pane" id="p-size">
         <div class="lbl">المقاس</div>
-        <div class="chips" data-group="size">
+        <div class="chips row4" data-group="size">
           <button class="chip on" data-v="1080x1350">٤:٥ إنستجرام</button>
           <button class="chip" data-v="1080x1080">١:١ مربع</button>
           <button class="chip" data-v="1080x1920">٩:١٦ ستوري</button>
