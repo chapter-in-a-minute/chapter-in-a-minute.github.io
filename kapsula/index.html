@@ -360,6 +360,26 @@ function normA(x){
     .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
     .replace(/\s+/g,' ').trim();
 }
+/* أي علامة ترقيم شاردة بعد آية أو مرجع بتلزق في اللي قبلها */
+function glueStray(out,fs){
+  const ctx=document.createElement('canvas').getContext('2d');
+  for(let i=0;i<out.length;i++){
+    const it=out[i];
+    if(it.kind!=='word'||!PUNCT_ONLY.test(it.text)) continue;
+    let j=i-1; while(j>=0&&out[j].kind==='break') j--;
+    if(j<0) continue;
+    const pv=out[j];
+    if(pv.kind==='word'){
+      if(pv.text.slice(-1)!==it.text){ pv.text+=it.text; ctx.font=wFont(pv,fs); pv.w=ctx.measureText(pv.text).width; }
+      out.splice(i,1); i--;
+    } else if(pv.kind==='verse'){
+      pv.ref=(pv.ref||'')+it.text;
+      out.splice(i,1); i--;
+    }
+  }
+  return out;
+}
+
 /* تطبيق تنسيق العبارات على كلمات النص */
 function applyRules(out,list,fs){
   if(!list||!list.length) return out;
@@ -410,6 +430,9 @@ function gluePunct(toks){
 }
 /* بداية القول الآبائي: «يقول القديس …» / «قال الأب …» — القول كله كحلي بخط مميز */
 const PQ_RE=/(?:^|[\s«"'\-–—])((?:و?كما(?:\s+ما)?\s+)?(?:ويقول|وتقول|وقالت|وقال|يقول|تقول|قالت|قال|ويكمل|وتكمل|يكمل|تكمل|ويعلّم|ويعلِّم|يعلّم|يعلم|ويذكر|يذكر)\s+(?:القديس|القدّيس|القديسة|الأب|الأنبا|الانبا|البابا|المعلم|العلامة|مار|الشيخ|الآباء|آباء))/;
+/* كتّاب الكتاب المقدس: اللي بعدهم آية حمرا مش قول آبائي */
+const BIBLICAL=/بولس|بطرس|يوحنا|يعقوب|متى|مرقس|لوقا|يهوذا|داود|اشعياء|ارميا|موسى|سليمان|ايوب|ابراهيم|اسحق|يعقوب|يشوع|صموئيل|حبقوق|زكريا|ملاخي|هوشع|يوئيل|عاموس|عوبديا|يونان|ناحوم|صفنيا|حجي|دانيال|حزقيال|عزرا|نحميا|ميخا|ميكاه|الياس|ايليا|فيلبس|توما|اندراوس|برنابا|استفانوس/;
+const PATQ=/ذهبى الفم|الذهبى|الذهبي|ذهبي الفم|الذهبي|الفم|الاسكندرى|الاسكندري|الرهاوى|الرهاوي/;
 
 /* words: «» آية حمرا، **…** و !!…!! كحلي، @@…@@ قول آبائي يدوي */
 function itemsOf(text,verses,fs){
@@ -466,8 +489,16 @@ function itemsOf(text,verses,fs){
   paras.forEach((p,pi)=>{
     if(pi) out.push({kind:'break'});
     const m=PQ_RE.exec(p);
+    let qs=-1;
     if(m){
-      const qs=m.index+(m[0].length-m[1].length);
+      const cand=m.index+(m[0].length-m[1].length);
+      /* نشوف الاسم اللي بعد «يقول القديس …»: لو كاتب كتابي يبقى آية،
+         إلا لو معاه وصف آبائي زي «يوحنا ذهبي الفم» */
+      const head=normA(p.slice(cand).split(/\s+/).slice(0,5).join(' '));
+      const biblical=BIBLICAL.test(head) && !PATQ.test(head);
+      if(!biblical) qs=cand;
+    }
+    if(qs>=0){
       const pre=p.slice(0,qs).trim();
       if(pre) inline(pre);
       out.push({kind:'break'});
@@ -481,6 +512,7 @@ function itemsOf(text,verses,fs){
     ctx.font=fontOf(true,fs);
     out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse',ref:v.r?('('+v.r+')'):''});
   });
+  glueStray(out,fs);
   applyRules(out,rules,fs);
   return out;
 }
