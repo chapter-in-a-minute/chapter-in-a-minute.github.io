@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="fonts/amiri-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/aref-ruqaa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-kufi-black.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="مخرج الكبسولة">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="splash/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="splash/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="splash/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="splash/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="splash/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="splash/1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="splash/1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)" href="splash/1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
+<link rel="icon" type="image/png" sizes="192x192" href="6-app-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="7-app-icon-180.png">
+<title>مخرج الكبسولة — إنشاء صورة</title>
+<style>
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:block;src:url(fonts/amiri-400.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:block;src:url(fonts/amiri-700.woff2) format('woff2')}
+@font-face{font-family:'ArefRuqaa';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/aref-ruqaa.woff2) format('woff2')}
+@font-face{font-family:'ReemKufi';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/reem-kufi.woff2) format('woff2')}
+@font-face{font-family:'Lateef';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/lateef.woff2) format('woff2')}
+@font-face{font-family:'NotoKufiBlack';font-style:normal;font-weight:900;font-display:block;src:url(fonts/noto-kufi-black.woff2) format('woff2')}/* PATCH15 عنوان الكبسولة — Noto Kufi Arabic Black (OFL 1.1) */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#eef2f6;--card:#fff;--ink:#12243a;--muted:#6b7c8f;--accent:#3C84C4;--accent2:#9B0000;--radius:20px}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:'Amiri',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:19px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 60px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 4px 18px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#3C84C4,#2b6da6);
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px;box-shadow:0 6px 18px rgba(60,132,196,.35)}
+h1{font-size:26px;margin:0;font-weight:700}
+.sub{color:var(--muted);font-size:15px;margin-top:-4px}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.preview{order:2!important;position:static!important;top:auto!important}}
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 8px 28px rgba(18,36,58,.08)}
+.card h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:700}
+.card h2 svg{width:22px;height:22px;flex:0 0 auto;color:var(--accent)}
+label{display:block;font-size:15px;color:var(--muted);margin:9px 0 5px}
+input,textarea,select{width:100%;font-family:inherit;font-size:19px;color:var(--ink);
+  background:#f6f8fb;border:1.5px solid #dde5ee;border-radius:14px;padding:11px 13px;outline:none;transition:.15s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(60,132,196,.12)}
+textarea{min-height:46vh;min-height:max(340px,46vh);resize:vertical;line-height:1.9;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:14px;color:var(--muted);margin-top:6px}
+.hint b{color:var(--accent2);font-weight:700}
+.verse{border:1.5px dashed #dde5ee;border-radius:14px;padding:10px 12px;margin-top:10px;background:#fbfcfe}
+.verse .vh{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:6px}
+.verse input{font-size:17px;padding:8px 11px}
+.verse .ref{margin-top:6px}
+.verse .vh button.del{border:0;background:#fdecec;color:#b3261e;font-size:15px;line-height:1;border-radius:9px;padding:6px 9px;cursor:pointer;font-family:inherit}
+.spins{display:flex;align-items:flex-end;gap:8px;margin:8px 0 2px}
+.spins>div{flex:1;display:flex;flex-direction:column;gap:4px}
+.spins .sl{font-size:13px;color:var(--muted);text-align:center}
+.spins .sep{font-size:22px;color:var(--muted);padding-bottom:10px}
+.spins select{text-align:center;font-size:20px;padding:10px 6px;appearance:none;-webkit-appearance:none;background:#fff}
+.daybox{margin-top:2px}
+.daybox select{width:100%;background:#eef6fd;border-color:#cfe3f5;font-weight:700;color:#123a5e;text-align:center;appearance:none;-webkit-appearance:none}
+.preview{position:sticky;top:16px;order:-1}
+#cv{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 30px rgba(18,36,58,.16);background:#3C84C4}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;
+  font-family:inherit;font-size:20px;font-weight:700;color:#fff;border:0;border-radius:16px;padding:15px 18px;
+  background:linear-gradient(135deg,#3C84C4,#2b6da6);box-shadow:0 8px 22px rgba(60,132,196,.35);cursor:pointer}
+.btn:active{transform:translateY(1px)}
+button,.btn{touch-action:manipulation;-webkit-appearance:none;appearance:none}
+#cv{pointer-events:none}
+.dlhelp{text-align:center;font-size:14px;color:var(--muted);margin-top:8px}
+.dlhelp a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(60,132,196,.4);cursor:pointer}
+#ov{position:fixed;inset:0;background:rgba(8,18,30,.94);display:none;align-items:flex-start;justify-content:center;
+  z-index:9999;padding:0 14px 22px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#ov .ovbox{max-width:560px;width:100%;text-align:center}
+#ov .ovbar{position:sticky;top:0;z-index:3;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 0 8px;background:rgba(8,18,30,.97);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+#ov .ovbar .btn{width:auto;min-width:150px;margin:0;padding:10px 26px;font-size:18px;border-radius:999px}
+#ov .ovtxt{color:#fff;font-size:17px;line-height:1.75;font-weight:700;margin-bottom:12px}
+#ov img{width:100%;height:auto;max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px);object-fit:contain;display:block;border-radius:14px;margin:0 auto 14px;
+  -webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#ov .btn{background:#fff;color:#1c4a73;box-shadow:none}
+.btn.ghost{background:#f2f5f9;color:var(--accent);box-shadow:none;font-size:17px;padding:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#1d7a4f;background:#e8f7ef;border-radius:999px;padding:4px 10px}
+.badge.warn{color:#8a5a00;background:#fff4e0}
+footer.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
+
+/* PATCH23 زرار صغيرة عائمة: الوضع الليلي + الرجوع */
+.miniBtns{position:fixed;top:10px;inset-inline-end:10px;z-index:60;display:flex;gap:8px;align-items:center}
+.miniBtns .mb{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 11px;border-radius:999px;
+  background:rgba(255,255,255,.94);border:1.5px solid #dde5ee;color:#3C84C4;font-family:inherit;font-size:14px;font-weight:700;
+  text-decoration:none;box-shadow:0 2px 8px rgba(18,36,58,.10);cursor:pointer;line-height:1}
+.miniBtns .mb:active{transform:translateY(1px)}
+html[data-theme="dark"] .miniBtns .mb{background:rgba(36,29,23,.94);border-color:#d9b36a;color:#d08a97}
+#lhRange{background:transparent!important;border:0!important;padding:0!important;height:34px!important;accent-color:#7c2233}
+.chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}
+.chip{width:100%;max-width:44px;aspect-ratio:1;height:auto;justify-self:center;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;
+  font-size:12px;color:#7c2233;cursor:pointer;font-family:inherit;padding:0}
+.chip.on{border-color:#7c2233;box-shadow:0 0 0 3px rgba(124,34,51,.18)}
+.chip .dot{width:22px;height:22px;border-radius:999px;display:block}
+.pqrow{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;font-weight:700;color:#7c2233;cursor:pointer}
+.pqrow input{width:20px;height:20px;accent-color:#7c2233;margin:0}
+.phrow{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fbf7ee;border:1px dashed #dcc9a2;
+  border-radius:12px;padding:8px 10px;margin-top:8px;font-size:17px}
+.phrow button{border:0;background:#fdecec;color:#b3261e;font-size:15px;border-radius:9px;padding:6px 10px;cursor:pointer;font-family:inherit}
+html[data-theme="dark"] .chip{background:#241d17;border-color:#3a2f24}
+html[data-theme="dark"] .phrow{background:#241d17;border-color:#3a2f24}
+
+/* ================= نموذج صفحة البداية الموحّد ================= */
+html,body{background:#f5efe3!important}
+.wrap{padding:10px 14px 40px!important}
+.top{display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:10px 0 0!important;text-align:center!important;position:relative!important;min-height:0!important;z-index:2}
+.top .moon{position:absolute!important;top:10px!important;inset-inline-start:14px!important;width:42px!important;height:42px!important;
+  min-width:42px!important;min-height:42px!important;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;
+  color:#1c2a2f!important;font-size:18px!important;line-height:1!important;padding:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.08)!important;cursor:pointer!important}
+.top .bk{display:inline-block!important;text-decoration:none!important;color:inherit!important}
+.top .bk img{display:block!important;width:84px!important;height:84px!important;border-radius:24px!important;object-fit:cover!important;
+  border:2px solid #b08d3f!important;box-shadow:0 0 0 4px rgba(176,141,63,.4),0 8px 20px rgba(90,60,30,.28)!important;margin:0 auto!important}
+.top .bk .bl{display:inline-flex!important;align-items:center!important;gap:4px!important;margin-top:6px!important;
+  padding:3px 12px 3px 10px!important;border:1px solid #b08d3f!important;border-radius:999px!important;background:#fffdf7!important;
+  color:#7c2233!important;font-size:13.6px!important;font-weight:700!important;line-height:1.6!important;
+  box-shadow:0 2px 10px rgba(90,60,30,.1)!important}
+.top .bk .bl::before{content:"\2039";font-size:13px!important;line-height:1!important;color:#b08d3f!important}
+.top .hd2 h1{font-size:27.2px!important;font-weight:700!important;line-height:1.5!important;color:#7c2233!important;margin:6px 0 0!important}
+.top .hd2 p{font-size:14.4px!important;font-weight:400!important;line-height:1.5!important;color:#6b5d4d!important;margin:2px 0 0!important}
+.top::after{content:""!important;display:block!important;width:100%!important;height:1.5px!important;background:#b08d3f!important;margin:14px 0 12px!important}
+@media(min-width:820px){
+  .top .bk img{width:96px!important;height:96px!important;border-radius:26px!important}
+  .top .hd2 h1{font-size:32px!important}
+  .top .hd2 p{font-size:16px!important}
+}
+.card{border:1px solid #dcc9a2!important;border-radius:22px!important;background:#fffdf8!important;
+  box-shadow:0 10px 26px rgba(90,60,30,.14)!important}
+.card h2{color:#7c2233!important}
+.card h2 svg{color:#7c2233!important}
+.btn{border-radius:999px!important;background:#7c2233!important;color:#fff!important;border:1px solid #7c2233!important;
+  box-shadow:0 8px 20px rgba(124,34,51,.22)!important;min-height:46px!important}
+.btn.ghost{background:#fffdf8!important;color:#7c2233!important;border:1px solid #a97b22!important;box-shadow:none!important}
+input,textarea,select{background:#fffdf8!important;border:1px solid #dcc9a2!important;border-radius:14px!important;color:#2b2118!important}
+input:focus,textarea:focus,select:focus{border-color:#b08d3f!important;box-shadow:0 0 0 4px rgba(176,141,63,.16)!important}
+.verse{background:#fbf7ee!important;border:1px dashed #dcc9a2!important}
+body::before{content:"";position:fixed;inset:6px;border:1px solid rgba(169,123,34,.55);border-radius:16px;pointer-events:none;z-index:70}
+body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,34,.25);border-radius:12px;pointer-events:none;z-index:69}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#171310!important;color:#efe7da!important}
+html[data-theme="dark"] body::before{border-color:rgba(217,179,106,.5)!important}
+html[data-theme="dark"] body::after{border-color:rgba(217,179,106,.24)!important}
+html[data-theme="dark"] .top .hd2 h1{color:#d08a97!important}
+html[data-theme="dark"] .top .hd2 p{color:#b3a69b!important}
+html[data-theme="dark"] .top .bk .bl{background:#241d17!important;color:#d08a97!important;border-color:#d9b36a!important;box-shadow:none!important}
+html[data-theme="dark"] .top .moon{background:#241d17!important;border-color:#d9b36a!important;color:#d08a97!important}
+html[data-theme="dark"] .card{background:#241d17!important;border-color:#3a2f24!important;box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] .card h2{color:#d08a97!important}
+html[data-theme="dark"] .card h2 svg{color:#d08a97!important}
+html[data-theme="dark"] label,html[data-theme="dark"] .hint,html[data-theme="dark"] .sub,html[data-theme="dark"] .spins .sl,html[data-theme="dark"] .dlhelp,html[data-theme="dark"] footer.foot{color:#b3a69b!important}
+html[data-theme="dark"] .hint b{color:#d08a97!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#2a2219!important;color:#efe7da!important;border-color:#3a2f24!important}
+html[data-theme="dark"] .daybox select{background:#2a2219!important;color:#efe7da!important;border-color:#3a2f24!important}
+html[data-theme="dark"] .verse{background:#241d17!important;border-color:#3a2f24!important}
+html[data-theme="dark"] .btn{background:#d08a97!important;color:#241016!important;border-color:#d08a97!important}
+html[data-theme="dark"] .btn.ghost{background:#241d17!important;color:#d9b36a!important;border:1px solid #d9b36a!important}
+html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color:#e8a0a0!important}
+</style>
+<style>
+/* aerf: preview panel stays inside short desktop windows, scrolls inside itself */
+@media (min-width:900px){
+  .preview{max-height:calc(100vh - 124px);overflow:auto;overscroll-behavior:contain}
+}
+</style>
+</head>
+<body>
+<script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
+(function(){try{
+ if(sessionStorage.getItem('sh-tried'))return;
+ function fail(){
+  if(sessionStorage.getItem('sh-tried'))return;
+  sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
+  try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});}catch(e){}
+  try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){location.reload()},function(){location.reload()});}catch(e){location.reload();}
+ }
+ addEventListener('error',function(){setTimeout(fail,300)},true);
+ setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
+}catch(e){}})();
+</script>
+
+<div class="wrap">
+  <div class="miniBtns">
+    <button class="mb" id="tb" type="button" aria-label="تغيير الوضع">☾</button>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>بيانات الكبسولة</h2>
+        <label>التاريخ</label>
+        <div class="spins">
+          <div><span class="sl">يوم</span><select id="d"></select></div>
+          <span class="sep">/</span>
+          <div><span class="sl">شهر</span><select id="m"></select></div>
+          <span class="sep">/</span>
+          <div><span class="sl">سنة</span><select id="y"></select></div>
+        </div>
+        <label>اليوم</label>
+        <div class="daybox"><select id="day" disabled></select></div>
+        <label>نص الكبسولة</label>
+        <textarea id="text"></textarea>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M9 13h6M9 17h4"/></svg>آيات إضافية (اختياري)</h2>
+        <div id="verses"></div>
+        <button class="btn ghost" id="addv" style="margin-top:12px">＋ ضيف آية</button>
+        <div class="hint" id="vhint" style="display:none"></div>
+      </div>
+
+      <div class="card" id="phCard" style="margin-top:18px">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l7-7M14 4l6 6M9 9l6 6M3 21l3-1 1-3-3-3-3 3 1 3z"/></svg>تنسيق عبارة — لون وخط</h2>
+        <label>العبارة</label>
+        <input id="phText" placeholder="اكتب العبارة اللي عايز تغيّر لونها أو خطها">
+        <label>اللون</label>
+        <div class="chips" id="phColors"></div>
+        <label>الخط</label>
+        <select id="phFont"></select>
+        <label class="pqrow"><input type="checkbox" id="pqAuto" checked> القول الآبائي «يقول القديس …» يطلع كحلي بإطار</label>
+        <button class="btn ghost" id="phAdd" style="margin-top:12px">＋ ضيف العبارة</button>
+        <div id="phList"></div>
+        <div class="hint" id="phCount"></div>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="card">
+        <label style="margin-top:0">تباعد الأسطر</label>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input id="lhRange" type="range" min="0" max="9" step="1" value="0" aria-label="تباعد الأسطر">
+          <span class="badge" id="lhVal" style="min-width:56px;justify-content:center">٨٥٪</span>
+        </div>
+        <canvas id="cv"></canvas>
+        <button class="btn" id="dl">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+          نزّل الصورة PNG (4x)
+        </button>
+        <div class="dlhelp">على الآيفون: التنزيل بيفتح قائمة المشاركة، اختار «حفظ في الصور».
+          <br>لو مظهرش، <a id="dlsave">اضغط هنا واحفظ الصورة بالضغط المطوّل</a>.</div>
+        <button class="btn ghost" id="clear">امسح الكل — كبسولة فاضية</button>
+        <button class="btn ghost" id="reset">حمّل النص التجريبي</button>
+        <div class="hint" style="text-align:center;margin-top:12px">
+          <span class="badge" id="st">بيشتغل أوفلاين</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot" id="sizeFoot">مقاس الصورة —</footer>
+</div>
+
+<script>
+const W=488,H=800;
+const BODYFONT='Amiri';
+const QFONT='ArefRuqaa';   // خط القول الآبائي
+/* PATCH27 مفتاح القول الآبائي: true = أوتوماتيك زي دلوقتي، false = نص عادي لحد ما المستخدم يختاره */
+let PQ_AUTO=true;
+const TITLE_BAR_SCALE=0.8;
+const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',yellow:'#FCF36C',
+         nameRed:'#9B0000',navy:'#00005A',verseRed:'#8B0000',quoteBlue:'#00005A',footer:'#000050'};
+const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
+         bodyTop:136,bodyBottom:734,padL:13,padR:13,footerY:750}
+// aerf: height of the capsule follows the text — the frame hugs the content instead of a fixed 800px
+/* سطر القول الآبائي محتاج مسافة أكبر عشان نزول الحروف في خط الرقعة */
+/* PATCH13 قبل صندوق القول بنسيب مسافة زيادة عشان الصندوق ميلزقش في السطر اللي فوقه */
+const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0)+(l&&l.qStart?fs*0.92+20:0);
+/* خط القول الآبائي نازل تحت السطر، فبياخد هامش أكبر تحت */
+const descOf=(l,fs)=> (l&&l.words&&l.words[0]&&l.words[0].pq)?fs*0.9:fs*0.6;
+/* PATCH17 مساحة النص — بتبدأ من أول الإطار لو الهيدر مقفول */
+let BT=G.bodyTop, BB=G.bodyBottom, TBH=0, TITLE=null;
+/* قياسات العنوان بخط Noto Kufi Black — بيصغر لو طويل */
+function titleMetrics(t){
+  t=(t||'').trim(); if(!t) return null;
+  const c=document.createElement('canvas').getContext('2d');
+  let fs=29, m=null;
+  for(;fs>=15;fs-=0.5){
+    c.font='900 '+fs+'px NotoKufiBlack';
+    m=c.measureText(t);
+    const hh=(m.actualBoundingBoxAscent||0)+(m.actualBoundingBoxDescent||0);
+    if(hh<=34 && m.width<=420) break;
+  }
+  const asc=m.actualBoundingBoxAscent||0, dsc=m.actualBoundingBoxDescent||0;
+  return {fs:fs,asc:asc,desc:dsc,h:asc+dsc,w:m.width};
+}
+function setBody(d){
+  if(d&&d.hideHeader){
+    BT=G.top+G.redH+G.ruleH+10;
+    TITLE=titleMetrics(d.title);
+    TBH=TITLE?(TITLE.h+16):0;
+  } else { BT=G.bodyTop; TBH=0; TITLE=null; }
+  BB=G.bodyBottom;
+}
+function lastBaseline(lines,fs,lh){
+  /* PATCH35 لو القول أول حاجة في النص، بنزقه لتحت بنفس الحشو */
+  const y0=BT+TBH+fs*1.15+((lines[0]&&lines[0].words&&lines[0].words[0]&&lines[0].words[0].qg!=null)?fs*1.05+20:0); let y=y0;
+  for(let i=0;i<lines.length-1;i++) y+=incOf(lines[i],fs,lh);
+  return y;
+}
+function fits(lines,fs,lh){
+  if(lines.some(l=>l.overflow)) return false;
+  const bodyH=BB-BT-TBH;
+  let tot=0; lines.forEach(l=>tot+=incOf(l,fs,lh));
+  if(tot>bodyH) return false;
+  return lastBaseline(lines,fs,lh)<=BB-descOf(lines[lines.length-1],fs);
+}
+function capsuleLayout(d){
+  setBody(d);
+  const maxW=(W-G.left-G.right)-G.padL-G.padR;
+  let fs=22, lines=[], lh=0;
+  for(fs=26;fs>=9;fs-=0.25){
+    lines=layout(itemsOf(d.text,d.verses,fs),maxW,fs,fs*LH0*(lhPct/100));
+    lh=fs*LH0*(lhPct/100);
+    if(fits(lines,fs,lh)) break;
+  }
+  const n=lines.length;
+  if(n>1){
+    const left=BB-fs*0.6-lastBaseline(lines,fs,lh);
+    if(left>0) lh+=Math.min(left/(n-1),2.5);
+  }
+  return {fs:fs,lines:lines,lh:lh};
+}
+function capsuleHeight(d){
+  setBody(d);
+  const isEmpty=!(d.title||'').trim() && !(d.text||'').trim()
+    && !(d.verses||[]).some(v=>v&&v.t&&v.t.trim());
+  if(isEmpty) return H;
+  const L=capsuleLayout(d);
+  /* PATCH21 هامش صغير تحت آخر سطر عشان نزول الحروف ميتقطعش عند حد الإطار */
+  const need=Math.round(lastBaseline(L.lines,L.fs,L.lh)+descOf(L.lines[L.lines.length-1],L.fs)+24);
+  return Math.max(Math.min(H,need),BT+TBH+180);
+}
+;
+const PHOTO=new Image(); PHOTO.src='photos/abouna.png';
+const SAMPLE=`القداس الإلهى هو ملاذ من له قريب قد رقد لذلك نصلى قداس فى ثالث يوم لكى نتناول جسد القيامة ونفرح بالقيامة لنغلب الموت كما فعل السيد المسيح لان بقيامته أنهى على سلطان الموت وفى ذكرى الأربعين ايضاً نصلى القداس الإلهى لكى نتذكر صعود ربنا يسوع المسيح من الارض إلى السماء لأنها مسكننا الأبدى الذى فى ملكوت السماوات **فوجودنا على الأرض مؤقتاً وسينتهى العمر وتذهب الروح إلى الفردوس الأعلى** وهى السماء الثالثة وفى يوم القيامة العامة نقوم بجسد ممجد نورانى روحانى يصعد للسماء إلى الملكوت الأبدى الذى نقيم فيه مع ربنا يسوع المسيح فى حياة تسبيح كالملائكة فى السماء **وكلنا نستعدّ لذلك بأن نعيش ونحن على الأرض فى طاعة الله وتنفيذ وصاياه فى حيّاتنا** وهكذا نكون قد أصبحنا فى معية الله نحبه ونحيا به لانه هو مصدر الحياة لذلك يقول الكتاب «لى الحياة هى المسيح والموت هو ربح» (فيلبي 1: 21) **ولذلك يجب أن تكون هذه الأمور فى فكرنا لا ننساها مطلقا بل نحيا بها** ونتعلم ما يقوله الكتاب المقدس عن محبة الله لنا فى كل ما قدمه المسيح لنا من حياة مقدسة دائما نتطلع للقداسة والحياة الصالحة التى بها ننال نعمة الحياة الكريمة فى السماء بما نلناه من الله من عطايا روحية ومقدسة`;
+
+const $=s=>document.querySelector(s);
+let verses=[];
+/* تنسيق عبارات معيّنة: لون و/أو خط مختلف */
+let rules=[];
+const RULECOLORS=[['زي النص',null],['أحمر','#9B0000'],['كحلي','#00005A'],['أخضر','#1a7f37'],['ذهبي','#8a6a00'],['أزرق','#3C84C4'],['بني','#7C2233']];
+const RULEFONTS=[['زي النص',''],['أميري','Amiri'],['رقعة','ArefRuqaa'],['كوفي','ReemKufi'],['لطيف','Lateef']];
+let phColor=null, phFont='';
+/* تباعد الأسطر: ١٠ درجات، أول درجة أقل ١٥٪ من الطبيعي */
+const LH0=1.36;
+let lhPct=85;
+const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ar=n=>String(n).replace(/[0-9]/g,d=>ARD[+d]);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const DAYNAMES=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const NOW=new Date();
+const D={y:NOW.getFullYear(),m:NOW.getMonth()+1,d:NOW.getDate()};
+const TODAY={y:D.y,m:D.m,d:D.d};
+const SAMPLE_TITLE='عزاء من له قريب رقد';
+const daysIn=(y,m)=>new Date(y,m,0).getDate();
+const weekday=(y,m,d)=>new Date(y,m-1,d).getDay();
+
+function buildDateUI(){
+  const maxD=daysIn(D.y,D.m);
+  if(D.d>maxD) D.d=maxD;
+  const dy=$('#d'), mo=$('#m'), yr=$('#y');
+  dy.innerHTML=''; for(let i=1;i<=maxD;i++) dy.add(new Option(ar(i),i));
+  mo.innerHTML=''; for(let i=1;i<=12;i++) mo.add(new Option(ar(i),i));
+  yr.innerHTML=''; for(let y=2024;y<=2032;y++) yr.add(new Option(ar(y),y));
+  dy.value=D.d; mo.value=D.m; yr.value=D.y;
+  const dsel=$('#day'); dsel.innerHTML='';
+  DAYNAMES.forEach(n=>dsel.add(new Option(n,n)));
+  dsel.value=DAYNAMES[weekday(D.y,D.m,D.d)];
+}
+
+function buildVerseUI(){
+  const box=$('#verses'); box.innerHTML='';
+  if(!verses.length){
+    box.innerHTML='<div class="hint" style="margin:0">مفيش آيات إضافية — اضغط «ضيف آية» لو عايز تضيف.</div>';
+  }
+  verses.forEach((v,i)=>{
+    const d=document.createElement('div'); d.className='verse';
+    d.innerHTML='<div class="vh"><span>آية إضافية '+ar(i+1)+'</span>'+
+      '<button class="del" data-del="'+i+'" title="امسح الآية">✕</button></div>'+
+      '<input placeholder="نص الآية" value="'+esc(v.t)+'" data-i="'+i+'" data-k="t">'+
+      '<input class="ref" placeholder="المرجع (مثال: فيلبي 1: 21)" value="'+esc(v.r)+'" data-i="'+i+'" data-k="r">';
+    box.appendChild(d);
+  });
+  box.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',e=>{
+      verses[+e.target.dataset.i][e.target.dataset.k]=e.target.value;
+      updateVHint(); draw();
+    });
+  });
+  box.querySelectorAll('button.del').forEach(b=>{
+    b.addEventListener('click',e=>{
+      verses.splice(+e.currentTarget.dataset.del,1); buildVerseUI(); draw();
+    });
+  });
+  updateVHint();
+}
+function updateVHint(){
+  const n=verses.filter(v=>v&&v.t&&v.t.trim()).length;
+  const h=$('#vhint'); if(!h) return;
+  h.style.display=n?'block':'none';
+  h.innerHTML=n
+    ? '<b style="color:#1a7f37">✓ '+ar(n)+' آية هتطلع في آخر النص بالأحمر مع المرجع.</b>'
+    : '';
+}
+
+/* ---------- layout helpers ---------- */
+function fontOf(bold,fs){ return (bold?'700 ':'400 ')+fs+'px '+BODYFONT; }
+
+/* ---------- ترقيم وأقوال آبائية ---------- */
+function qFontOf(fs){ return '700 '+(fs*1.05)+'px '+QFONT; }
+function wFont(w,fs){
+  const size=w.pq?fs*1.05:fs;
+  const fam=w.fam||(w.pq?QFONT:BODYFONT);
+  return (w.bold?'700 ':'400 ')+size+'px '+fam;
+}
+/* مقارنة العبارات من غير تشكيل ولا تطويل ولا فروق في الهمزات */
+/* PATCH32 كلمات الآية — عشان التنسيق الجزئي يشتغل جوّه الآيات */
+function mkVerseWords(t,fs){
+  const c=document.createElement('canvas').getContext('2d'); c.font=fontOf(true,fs);
+  return String(t).split(/\s+/).filter(Boolean).map(w=>({kind:'word',text:w,w:c.measureText(w).width}));
+}
+function normA(x){
+  return String(x).replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/\s+/g,' ').trim();
+}
+/* أي علامة ترقيم شاردة بعد آية أو مرجع بتلزق في اللي قبلها */
+function glueStray(out,fs){
+  const ctx=document.createElement('canvas').getContext('2d');
+  for(let i=0;i<out.length;i++){
+    const it=out[i];
+    if(it.kind!=='word'||!PUNCT_ONLY.test(it.text)) continue;
+    let j=i-1; while(j>=0&&out[j].kind==='break') j--;
+    if(j<0) continue;
+    const pv=out[j];
+    if(pv.kind==='word'){
+      if(pv.text.slice(-1)!==it.text){ pv.text+=it.text; ctx.font=wFont(pv,fs); pv.w=ctx.measureText(pv.text).width; }
+      out.splice(i,1); i--;
+    } else if(pv.kind==='verse'){
+      pv.ref=(pv.ref||'')+it.text;
+      out.splice(i,1); i--;
+    }
+  }
+  return out;
+}
+
+/* تطبيق تنسيق العبارات على كلمات النص */
+function applyRules(out,list,fs){
+  if(!list||!list.length) return out;
+  const ctx=document.createElement('canvas').getContext('2d');
+  let run=[];
+  const flush=()=>{
+    if(run.length){
+      const words=run.map(it=>normA(it.text));
+      const starts=[]; let p=0;
+      words.forEach(w=>{ starts.push(p); p+=w.length+1; });
+      const joined=words.join(' ');
+      list.forEach(r=>{
+        const q=normA(r.t); if(!q) return;
+        let from=0, idx;
+        while((idx=joined.indexOf(q,from))>=0){
+          const a=idx, b=idx+q.length;
+          for(let i=0;i<run.length;i++){
+            const st=starts[i], en=st+words[i].length;
+            if(en<=a||st>=b) continue;
+            const it=run[i];
+            if(r.c) it.color=r.c;
+            if(r.f) it.fam=r.f;
+            ctx.font=wFont(it,fs);
+            it.w=ctx.measureText(it.text).width;
+          }
+          from=idx+q.length;
+        }
+      });
+    }
+    run=[];
+  };
+  out.forEach(it=>{ if(it.kind==='word') run.push(it); else flush(); });
+  flush();
+  /* PATCH32 القواعد بتتطبق على كلمات الآية كمان */
+  out.forEach(it=>{
+    if(it.kind!=='verse'||!it.words||!it.words.length) return;
+    const ws=it.words, nn=ws.map(x=>normA(x.text));
+    const starts=[]; let p2=0; nn.forEach(x=>{ starts.push(p2); p2+=x.length+1; });
+    const joined=nn.join(' ');
+    let marked=false;
+    list.forEach(r=>{
+      const q=normA(r.t); if(!q) return;
+      let from=0, idx;
+      while((idx=joined.indexOf(q,from))>=0){
+        const a=idx, b=idx+q.length;
+        for(let i=0;i<ws.length;i++){
+          const st=starts[i], en=st+nn[i].length;
+          if(en<=a||st>=b) continue;
+          if(r.c){ ws[i].color=r.c; marked=true; }
+          if(r.f){ ws[i].fam=r.f; marked=true; }
+          ctx.font=wFont(ws[i],fs);
+          ws[i].w=ctx.measureText(ws[i].text).width;
+        }
+        from=idx+q.length;
+      }
+    });
+    if(marked){
+      it.marked=true;
+      ctx.font=fontOf(true,fs);
+      const sp2=ctx.measureText(' ').width;
+      it.w=ws.reduce((a,x)=>a+x.w,0)+sp2*(ws.length-1);
+    }
+  });
+  return out;
+}
+/* علامة ترقيم لوحدها بتلزق في الكلمة اللي قبلها — مستحيل تطلع في سطر لوحدها */
+const PUNCT_ONLY=/^[.،,؛;:؟?!…«»"'\(\)\[\]\{\}\-–—ـ\u064B-\u0652]+$/;
+function gluePunct(toks){
+  const out=[];
+  toks.forEach(t=>{
+    if(out.length&&PUNCT_ONLY.test(t)){
+      const prev=out[out.length-1];
+      /* علامة مكرّرة زي «. .» متتكررش */
+      if(prev.slice(-1)!==t) out[out.length-1]=prev+t;
+    } else out.push(t);
+  });
+  return out;
+}
+/* بداية القول الآبائي: «يقول القديس …» / «قال الأب …» — القول كله كحلي بخط مميز */
+const PQ_RE=/(?:^|[\s«"'\-–—])((?:و?كما(?:\s+ما)?\s+)?(?:ويقول|وتقول|وقالت|وقال|يقول|تقول|قالت|قال|ويكمل|وتكمل|يكمل|تكمل|ويعلّم|ويعلِّم|يعلّم|يعلم|ويذكر|يذكر)\s+(?:القديس|القدّيس|القديسة|الأب|الأنبا|الانبا|البابا|المعلم|العلامة|مار|الشيخ|الآباء|آباء))/;
+/* كتّاب الكتاب المقدس: اللي بعدهم آية حمرا مش قول آبائي */
+const BIBLICAL=/بولس|بطرس|يوحنا|يعقوب|متى|مرقس|لوقا|يهوذا|داود|اشعياء|ارميا|موسى|سليمان|ايوب|ابراهيم|اسحق|يعقوب|يشوع|صموئيل|حبقوق|زكريا|ملاخي|هوشع|يوئيل|عاموس|عوبديا|يونان|ناحوم|صفنيا|حجي|دانيال|حزقيال|عزرا|نحميا|ميخا|ميكاه|الياس|ايليا|فيلبس|توما|اندراوس|برنابا|استفانوس/;
+const PATQ=/ذهبى الفم|الذهبى|الذهبي|ذهبي الفم|الذهبي|الفم|الاسكندرى|الاسكندري|الرهاوى|الرهاوي/;
+
+/* words: «» آية حمرا، **…** و !!…!! كحلي، @@…@@ قول آبائي يدوي */
+function itemsOf(text,verses,fs){
+  const ctx=document.createElement('canvas').getContext('2d');
+  const paras=[];
+  text.replace(/\r/g,'').split(/\n+/).forEach(p=>{
+    const t=p.trim();
+    if(paras.length && t && PUNCT_ONLY.test(t.replace(/\s+/g,''))) paras[paras.length-1]+=' '+t;
+    else paras.push(p);
+  });
+  const out=[];
+  const pushWords=(str,bold,color,pq)=>{
+    gluePunct(str.split(/\s+/).filter(Boolean)).forEach(word=>{
+      ctx.font=pq?qFontOf(fs):fontOf(bold,fs);
+      out.push({kind:'word',text:word,w:ctx.measureText(word).width,bold:bold,color:color,pq:!!pq});
+    });
+  };
+  const inline=(p)=>{
+    const num=/^\s*[0-9٠-٩]+\s*[.)\-]/.test(p);
+    const plain=(str)=>pushWords(str,num,null);
+    const re=/«[^»]*»|\*\*[^*]+\*\*|!![^!]+!!|@@[^@]+@@/g; let last=0,m;
+    while((m=re.exec(p))){
+      if(m.index>last) plain(p.slice(last,m.index));
+      const head=m[0].slice(0,2);
+      if(head==='**'){ pushWords(m[0].slice(2,-2),true,'navy'); last=re.lastIndex; }
+      else if(head==='!!'){ pushWords(m[0].slice(2,-2),true,'quote'); last=re.lastIndex; }
+      else if(head==='@@'){ pushWords(m[0].slice(2,-2),true,'quote',true); last=re.lastIndex; }
+      else {
+        last=re.lastIndex;
+        const rm=/^\s*\([^)]*\)/.exec(p.slice(last));
+        const vref=rm?rm[0].trim():'';
+        if(rm) last+=rm[0].length;
+        ctx.font=fontOf(true,fs);
+        out.push({kind:'break'});
+        out.push({kind:'verse',text:m[0],w:ctx.measureText(m[0]).width,vcolor:'verse',ref:vref,words:mkVerseWords(m[0],fs)});
+        out.push({kind:'break'});
+        continue;
+      }
+      const rest=p.slice(last);
+      const rm=/^\s*\([^)]*\)/.exec(rest);
+      if(rm){
+        const tok=rm[0].trim(); const lastw=out[out.length-1];
+        if(lastw&&lastw.kind==='word'){
+          lastw.text=lastw.text+' '+tok;
+          ctx.font=wFont(lastw,fs);
+          lastw.w=ctx.measureText(lastw.text).width;
+        }
+        last+=rm[0].length;
+      }
+    }
+    if(last<p.length) plain(p.slice(last));
+  };
+  /* PATCH11 حدود القول الآبائي: يبدأ عند «يقول القديس …» وينتهي عند آخر آية ومرجعها
+     أو عند علامة إغلاق القول — أي كلام بعده يبقى نص عادي لحد القول التالي */
+  const qEnd=(p,st)=>{
+    const op=p.indexOf('«',st);
+    if(op<0) return p.length;
+    const cl=p.indexOf('»',op+1);
+    if(cl<0) return p.length;
+    let e=cl+1;
+    const rm=/^\s*\([^)]*\)/.exec(p.slice(e));
+    if(rm) e+=rm[0].length;
+    const pm=/^[\s.،,؛;:!؟?…]+/.exec(p.slice(e));
+    if(pm) e+=pm[0].length;
+    return e;
+  };
+  let qid=0; /* PATCH12 رقم مجموعة لكل قول آبائي عشان يترسم لوحده صندوق */
+  paras.forEach((p,pi)=>{
+    if(pi) out.push({kind:'break'});
+    let pos=0;
+    const reQ=new RegExp(PQ_RE.source,'g');
+    if(!PQ_AUTO) reQ.lastIndex=p.length;
+    let mm;
+    while((mm=reQ.exec(p))){
+      const cand=mm.index+(mm[0].length-mm[1].length);
+      if(cand<pos) continue;
+      /* نشوف الاسم اللي بعد «يقول القديس …»: لو كاتب كتابي يبقى آية،
+         إلا لو معاه وصف آبائي زي «يوحنا ذهبي الفم» */
+      const head=normA(p.slice(cand).split(/\s+/).slice(0,5).join(' '));
+      const biblical=BIBLICAL.test(head) && !PATQ.test(head);
+      if(biblical){ reQ.lastIndex=cand+1; continue; }
+      if(cand>pos) inline(p.slice(pos,cand));
+      const e=qEnd(p,cand);
+      out.push({kind:'break'});
+      const q0=out.length;
+      pushWords(p.slice(cand,e),true,'quote',true);
+      for(let qi=q0;qi<out.length;qi++) out[qi].qg=qid;
+      qid++;
+      out.push({kind:'break'});
+      pos=e; reQ.lastIndex=e;
+    }
+    if(pos<p.length) inline(p.slice(pos));
+  });
+  (verses||[]).forEach(v=>{
+    if(!v||!v.t) return;
+    const txt='«'+v.t+'»';
+    ctx.font=fontOf(true,fs);
+    out.push({kind:'verse',text:txt,w:ctx.measureText(txt).width,vcolor:'verse',ref:v.r?('('+v.r+')'):'',words:mkVerseWords(txt,fs)});
+  });
+  glueStray(out,fs);
+  applyRules(out,rules,fs);
+  return out;
+}
+
+/* PATCH29 لفّ الآية: سطر واحد لو دخلت، وإلا سطور متوازنة بالطول (٢ أو ٣ أو أكتر حسب الطول)،
+   بدون كسر كلمة، وبدون سطر أخير فيه كلمة واحدة */
+/* PATCH32 تقسيم متوازن على مصفوفة عروض (بتستخدمه الآية العادية والآية المنسّقة) */
+function balanceGroups(w,sp,vmax){
+  const pack=(T)=>{
+    const out=[]; let s=0,acc=0;
+    for(let i=0;i<w.length;i++){
+      const add=(i>s?sp:0)+w[i];
+      if(i>s && acc+add>T){ out.push([s,i-1]); s=i; acc=w[i]; }
+      else acc+=add;
+    }
+    out.push([s,w.length-1]);
+    return out;
+  };
+  let k=pack(vmax).length; if(k<2) k=2;
+  const ok=(gs)=> gs.length<=k && !(gs.length>1 && gs[gs.length-1][1]===gs[gs.length-1][0]);
+  let lo=Math.max.apply(null,w), hi=vmax, best=null;
+  for(let it2=0;it2<26;it2++){
+    const T=(lo+hi)/2; const gs=pack(T);
+    if(ok(gs)){ best=gs; hi=T; } else lo=T;
+  }
+  let gs=best||pack(vmax);
+  let guard=0;
+  while(gs.length>1 && gs[gs.length-1][1]===gs[gs.length-1][0] && guard++<6){
+    const a=gs[gs.length-2], b=gs[gs.length-1];
+    if(a[1]-a[0]>=1){ a[1]=a[1]-1; b[0]=b[0]-1; } else break;
+  }
+  return gs;
+}
+function verseLines(text,mc,vmax){
+  const ws=String(text).split(/\s+/).filter(Boolean);
+  const w=ws.map(x=>mc.measureText(x).width);
+  const sp=mc.measureText(' ').width;
+  const pack=(T)=>{
+    const out=[]; let s=0,acc=0;
+    for(let i=0;i<ws.length;i++){
+      const add=(i>s?sp:0)+w[i];
+      if(i>s && acc+add>T){ out.push([s,i-1]); s=i; acc=w[i]; }
+      else acc+=add;
+    }
+    out.push([s,ws.length-1]);
+    return out;
+  };
+  let k=pack(vmax).length; if(k<2) k=2;
+  const ok=(gs)=>{ if(gs.length>k) return false;
+    if(gs.length>1 && gs[gs.length-1][1]===gs[gs.length-1][0]) return false;
+    return true; };
+  let lo=Math.max.apply(null,w), hi=vmax, best=null;
+  for(let it2=0;it2<26;it2++){
+    const T=(lo+hi)/2; const gs=pack(T);
+    if(ok(gs)){ best=gs; hi=T; } else lo=T;
+  }
+  let gs=best||pack(vmax);
+  let guard=0;
+  while(gs.length>1 && gs[gs.length-1][1]===gs[gs.length-1][0] && guard++<6){
+    const a=gs[gs.length-2], b=gs[gs.length-1];
+    if(a[1]-a[0]>=1){ a[1]=a[1]-1; b[0]=b[0]-1; } else break;
+  }
+  return gs.map(g=>{ const t=ws.slice(g[0],g[1]+1).join(' '); return {t:t,w:mc.measureText(t).width}; });
+}
+
+function layout(items,maxW,fs,lh){
+  const lines=[]; let cur=[],cw=0; let paraStart=false;
+  const push=(isBreak)=>{ if(cur.length){ lines.push({words:cur,width:cw,center:false,last:!!isBreak,paraStart:paraStart,qg:(cur[0].qg!=null?cur[0].qg:-1)}); cur=[]; cw=0; paraStart=false; } };
+  items.forEach(it=>{
+    if(it.kind==='break'){ push(true); paraStart=true;
+      return; }
+    if(it.kind==='verse'){ while(lines.length&&lines[lines.length-1].blank) lines.pop(); push();
+      const vmax=maxW-fs*0.6;
+      if(it.marked && it.words && it.words.length>1){
+        const mc2=document.createElement('canvas').getContext('2d'); mc2.font=fontOf(true,fs);
+        const sp3=mc2.measureText(' ').width;
+        balanceGroups(it.words.map(w=>w.w),sp3,vmax).forEach((g,idx)=>{
+          const parts=it.words.slice(g[0],g[1]+1);
+          const wsum=parts.reduce((a,x)=>a+x.w,0)+sp3*(parts.length-1);
+          const txt=parts.map(x=>x.text).join(' ');
+          lines.push({words:[{kind:'verse',text:txt,w:wsum,vcolor:it.vcolor,parts:parts}],width:wsum,center:true,vcont:idx>0,overflow:wsum>vmax});
+        });
+      }
+      else if(it.w<=vmax){ lines.push({words:[it],width:it.w,center:true}); }
+      else {
+        const mc=document.createElement('canvas').getContext('2d'); mc.font=fontOf(true,fs);
+        verseLines(it.text,mc,vmax).forEach((part,idx)=>{
+          lines.push({words:[{kind:'verse',text:part.t,w:part.w,vcolor:it.vcolor}],width:part.w,center:true,vcont:idx>0,overflow:part.w>vmax});
+        });
+      }
+      if(it.ref) lines.push({kind:'ref',text:it.ref,center:true});
+      return; }
+    const space=cur.length?fs*0.28:0;
+    if(cur.length && cw+space+it.w>maxW){ push(); }
+    const sp=cur.length?fs*0.28:0;
+    cur.push(it); cw+=(cur.length>1?sp:0)+it.w;
+  });
+  push(true);
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i];
+    if(l.blank||!l.last) continue;
+    if(l.paraStart) continue;
+    let guard=0;
+    while(l.words.length<3 && guard++<5){
+      const prev=lines[i-1];
+      if(!prev||prev.blank||!prev.words||prev.words.length<=3) break;
+      if(!!prev.words[prev.words.length-1].pq!==!!l.words[0].pq) break;
+      const w=prev.words.pop();
+      prev.width-=w.w+(prev.words.length?fs*0.28:0);
+      l.words.unshift(w); l.width+=w.w+(l.words.length>1?fs*0.28:0);
+    }
+  }
+  /* ممنوع سطر يبدأ بعلامة ترقيم لوحدها: بتلزق في آخر كلمة في السطر اللي قبله */
+  const mc=document.createElement('canvas').getContext('2d');
+  const meas=(wd)=>{ mc.font=wFont(wd,fs); return mc.measureText(wd.text).width; };
+  for(let i=1;i<lines.length;i++){
+    const l=lines[i], prev=lines[i-1];
+    if(!l.words||!l.words.length||!prev.words||!prev.words.length) continue;
+    const f=l.words[0];
+    if(f.kind!=='word'||!PUNCT_ONLY.test(f.text)) continue;
+    const pw=prev.words[prev.words.length-1];
+    pw.text+=f.text; pw.w=meas(pw); prev.width+=f.w;
+    l.words.shift(); l.width-=f.w;
+    if(!l.words.length){ lines.splice(i,1); i--; }
+  }
+  lines.forEach(l=>{ if(!l.blank) l.center=true; });
+  const gOf=(l)=> (l&&l.words&&l.words[0]&&l.words[0].qg!=null)?l.words[0].qg:null;
+  for(let i=0;i<lines.length-1;i++){
+    const nx=lines[i+1];
+    lines[i].qNext=!!(nx&&!nx.blank&&nx.words&&nx.words.length&&nx.words[0].qg!=null);
+    /* PATCH33 المسافة الزيادة بتتحسب مرة واحدة قبل أول سطر في القول بس */
+    lines[i].qStart=lines[i].qNext && gOf(lines[i])!==gOf(nx);
+  }
+  return lines;
+}
+
+function renderCapsule(ctx,data,S,Hx){
+  const L=capsuleLayout(data), fs=L.fs, lines=L.lines, lh=L.lh;
+  const HB=(Hx||capsuleHeight(data));
+  const cw=W*S, ch=HB*S;
+  ctx.save(); ctx.scale(S,S);
+  ctx.clearRect(0,0,W,H);
+  // outer blue with rounded corners
+  ctx.beginPath(); roundRect(ctx,0,0,W,HB,10); ctx.fillStyle=C.blue; ctx.fill(); ctx.clip();
+  // inner white — الزوايا اللي تحت مدوّرة زي القناة والمرجع
+  ctx.fillStyle=C.white;
+  {
+    const x0=G.left, y0=G.top, x1=W-G.right, y1=HB-G.bottom, r=32;
+    ctx.beginPath();
+    ctx.moveTo(x0,y0); ctx.lineTo(x1,y0); ctx.lineTo(x1,y1-r);
+    ctx.quadraticCurveTo(x1,y1,x1-r,y1); ctx.lineTo(x0+r,y1);
+    ctx.quadraticCurveTo(x0,y1,x0,y1-r); ctx.closePath(); ctx.fill();
+  }
+  /* PATCH19 الهيدر: شريط التاريخ + شريط العنوان دايمًا؛ سطر الاسم والصورة بيتشالوا لو الخيار مقفول */
+  const bx=G.left, bw=W-G.left-G.right;
+  const hdrTop=(data.hideHeader?G.top+G.redH:G.top+G.redH+G.whiteH);
+  const hdrH=(hdrTop-G.top)+(data.hideHeader?0:G.blackH);
+  ctx.fillStyle=C.red;   ctx.fillRect(bx,G.top,bw,G.redH);
+  if(!data.hideHeader){
+    ctx.fillStyle=C.white; ctx.fillRect(bx,G.top+G.redH,bw,G.whiteH);
+    ctx.fillStyle=C.black; ctx.fillRect(bx,hdrTop,bw,G.blackH);
+  }
+  ctx.fillStyle=C.blue;  ctx.fillRect(bx,G.top+hdrH,bw,G.ruleH);
+
+  ctx.textBaseline='alphabetic';
+  // الهيدر: في حالة الكبسولة الفاضية بيبان «يوم» بس زي المرجع، وأول ما يتكتب حاجة التاريخ واليوم بيظهروا
+  const isEmpty=!(data.title||'').trim() && !(data.text||'').trim()
+    && !(data.verses||[]).some(v=>v&&v.t&&v.t.trim());
+  const by=G.top+G.redH/2+8.5, dayCx=178.5;
+  if(isEmpty){
+    ctx.direction='rtl'; ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.font='400 22px Amiri';
+    ctx.fillText('يوم',W/2,by-7);
+  } else {
+    // date + day (المقاس بيتظبط لو التاريخ طويل عشان ميتلاقاش مع اليوم)
+    ctx.direction='rtl'; ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.font='400 24px Amiri';
+    const dayW=ctx.measureText(data.day).width;
+    const dateMaxX=dayCx-dayW/2-7;
+    let dfs=24;
+    ctx.direction='ltr'; ctx.textAlign='left';
+    ctx.font='400 '+dfs+'px Amiri';
+    while(dfs>15 && ctx.measureText(data.date).width>dateMaxX-20){ dfs-=0.5; ctx.font='400 '+dfs+'px Amiri'; }
+    ctx.fillText(data.date,20,by+(24-dfs)*0.35);
+    // day
+    ctx.direction='rtl'; ctx.textAlign='center'; ctx.font='400 24px Amiri';
+    ctx.fillText(data.day,dayCx,by);
+  }
+  // name (right aligned at 349) with ornament
+  if(!data.hideHeader){
+  drawName(ctx,data.name,G.top+G.redH+G.whiteH/2+7);
+  }
+  if(!data.hideHeader){
+  // title
+  /* PATCH16 العنوان Noto Kufi Black — بيتوسّط جوّه الشريط الأسود، وبيصغّر لو العنوان طويل */
+  const barTop=hdrTop;
+  /* PATCH34 عنوان الشريط الأسود أصغر (TITLE_BAR_SCALE) */
+  let tfs=29*TITLE_BAR_SCALE, tm=null;
+  for(;tfs>=15;tfs-=0.5){
+    ctx.font='900 '+tfs+'px NotoKufiBlack';
+    tm=ctx.measureText(data.title);
+    const hh=(tm.actualBoundingBoxAscent||0)+(tm.actualBoundingBoxDescent||0);
+    if(hh<=G.blackH-2 && tm.width<=278) break;
+  }
+  ctx.textAlign='center';
+  const tx=205;
+  const tAsc=tm.actualBoundingBoxAscent||0, tDsc=tm.actualBoundingBoxDescent||0;
+  const ty=barTop+(G.blackH+tAsc-tDsc)/2;
+  ctx.lineJoin='round';
+  const swK=tfs*0.145, swY=tfs*0.0586;
+  ctx.lineWidth=swK; ctx.strokeStyle='#000'; ctx.strokeText(data.title,tx,ty);
+  ctx.fillStyle=C.yellow; ctx.fillText(data.title,tx,ty);
+  ctx.lineWidth=swY; ctx.strokeStyle=C.yellow; ctx.strokeText(data.title,tx,ty);
+  }
+
+  // body — متوسّط بين اليمين والشمال على مركز الإطار بالظبط
+  const bodyL=G.left+G.padL, bodyR=W-G.right-G.padR, bodyCx=(bodyL+bodyR)/2;
+  const maxW=bodyR-bodyL;
+  /* PATCH20 العنوان كعنوان داخل النص لو الهيدر مقفول */
+  if(data.hideHeader&&TITLE){
+    ctx.textAlign='center'; ctx.direction='rtl';
+    ctx.font='900 '+TITLE.fs+'px NotoKufiBlack';
+    ctx.fillStyle='#0D0D0D';
+    ctx.fillText((data.title||'').trim(),bodyCx,BT+TITLE.asc);
+  }
+  /* PATCH35 حشو داخلي فوق جوه صندوق القول الآبائي */
+  const QPADT=fs*1.05;
+  const QFIRST=(lines[0]&&lines[0].words&&lines[0].words[0]&&lines[0].words[0].qg!=null)?QPADT+20:0;
+  let y0=BT+TBH+fs*1.15+QFIRST;
+  let y=y0;
+  const gapW=fs*0.28;
+  ctx.direction='rtl';
+  /* PATCH12 ارتفاعات السطور الأول — عشان نرسم صندوق القول الآبائي ورا النص */
+  lines.forEach(l=>{
+    l._y=y;
+    if(l.blank){ y+=lh; return; }
+    if(l.kind==='ref'){ y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.92+20:0); return; }
+    if(l.words[0].kind==='verse'){ y+=lh+(l.qStart?20:0); return; }
+    y+=incOf(l,fs,lh);
+  });
+  /* صندوق القول الآبائي: خلفية حمرا شفافة جدًا + خط رفيع على الجانب */
+  {
+    const boxes=[];
+    lines.forEach(l=>{
+      if(l.kind||!l.words||!l.words.length) return;
+      if(l.words[0].qg==null) return;
+      const g=l.words[0].qg;
+      const top=l._y-fs*1.02-QPADT, bot=l._y+fs*0.84;
+      const last=boxes[boxes.length-1];
+      if(last&&last.g===g){ last.top=Math.min(last.top,top); last.bot=Math.max(last.bot,bot); }
+      else boxes.push({g:g,top:top,bot:bot});
+    });
+    const qx0=bodyL-7, qx1=bodyR+7;
+    boxes.forEach(b=>{
+      /* PATCH14 الصندوق ميخرجش برا المساحة البيضا أو على الحدود */
+      b.top=Math.max(b.top,BT+TBH-fs*0.4);
+      b.bot=Math.min(b.bot,HB-G.bottom-10);
+      const h=Math.max(b.bot-b.top,fs), r=Math.min(11,h/2);
+      ctx.save();
+      ctx.beginPath(); roundRect(ctx,qx0,b.top,qx1-qx0,h,r);
+      ctx.fillStyle='rgba(155,0,0,0.055)'; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(qx1-3.4,b.top+r*0.9); ctx.lineTo(qx1-3.4,b.bot-r*0.9);
+      ctx.lineWidth=2; ctx.lineCap='round'; ctx.strokeStyle='rgba(155,0,0,0.40)'; ctx.stroke();
+      ctx.restore();
+    });
+  }
+  y=y0;
+  lines.forEach(l=>{
+    if(l.blank){ y+=lh; return; }
+    if(l.kind==='ref'){
+      ctx.font=fontOf(false,fs*0.74); ctx.fillStyle=C.verseRed; ctx.textAlign='center';
+      ctx.fillText(l.text,bodyCx,y+fs*0.10); y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.92+20:0); return;
+    }
+    if(l.words[0].kind==='verse'){
+      const V=l.words[0];
+      if(V.parts&&V.parts.length>1){
+        let tot=0; V.parts.forEach((wd,i)=>{ tot+=wd.w+(i?gapW:0); });
+        let vx=bodyCx+tot/2;
+        V.parts.forEach(wd=>{
+          ctx.font=wFont(wd,fs);
+          ctx.fillStyle=(wd.color&&wd.color.charAt(0)==='#')?wd.color:(V.vcolor==='quote'?C.quoteBlue:C.verseRed);
+          ctx.textAlign='right'; ctx.fillText(wd.text,vx,y); vx-=wd.w+gapW;
+        });
+      } else {
+        ctx.font=fontOf(true,fs); ctx.fillStyle=(l.words[0].vcolor==='quote'?C.quoteBlue:C.verseRed); ctx.textAlign='center';
+        ctx.fillText(l.words[0].text,bodyCx,y);
+      }
+      y+=lh+(l.qStart?20:0); return;
+    }
+    let total=0;
+    l.words.forEach((wd,i)=>{ total+=wd.w+(i?gapW:0); });
+    let x=bodyCx+total/2;
+    l.words.forEach(wd=>{
+      ctx.font=wFont(wd,fs);
+      ctx.fillStyle=(wd.color&&wd.color.charAt(0)==='#')?wd.color:(wd.pq?C.quoteBlue:(wd.color==='quote'?C.quoteBlue:(wd.color==='navy'?C.navy:'#000')));
+      ctx.textAlign='right'; ctx.fillText(wd.text,x,y);
+      x-=wd.w+gapW;
+    });
+    y+=incOf(l,fs,lh);
+  });
+
+  // footer — أبيض على الشريط الأزرق تحت، زي القناة والمرجع
+  ctx.textAlign='left'; ctx.direction='ltr'; ctx.fillStyle='#fff';
+  let ffs=9.5;
+  ctx.font='400 '+ffs+'px system-ui,Arial,sans-serif';
+  const fw=ctx.measureText('Fr.Tawadrous').width;
+  if(fw>0){ ffs=ffs*43/fw; ctx.font='400 '+ffs+'px system-ui,Arial,sans-serif'; }
+  ctx.fillText('Fr.Tawadrous',57,HB-3);
+  // photo (cut-out, 1:1 with its 276x250 source at 2x)
+  if(!data.hideHeader&&PHOTO.complete&&PHOTO.naturalWidth){
+    ctx.save(); ctx.direction='ltr'; ctx.drawImage(PHOTO,350,0,138,125); ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawName(ctx,name,cy){
+  const parts=name.split('%o%');
+  ctx.font='400 17px Amiri'; ctx.fillStyle=C.nameRed; ctx.textAlign='right'; ctx.direction='rtl';
+  let x=349;
+  const ORN=22;
+  for(let i=0;i<parts.length;i++){
+    const t=parts[i].trim();
+    if(t){ const w=ctx.measureText(t).width; ctx.fillText(t,x,cy); x-=w; }
+    if(i<parts.length-1){ x-=10; }
+  }
+}
+function drawOrn(ctx,x,cy){
+  // shallow red flourish like the channel, sitting in the gap between the two name parts
+  const w=20, y=cy-2;
+  ctx.save(); ctx.strokeStyle=C.nameRed; ctx.fillStyle=C.nameRed;
+  ctx.lineWidth=1.7; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x+w,y);
+  ctx.bezierCurveTo(x+w*0.72,y-7,x+w*0.28,y-7,x,y);
+  ctx.stroke();
+  ctx.beginPath(); ctx.arc(x+0.5,y,1.6,0,7); ctx.fill();
+  ctx.restore();
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+
+/* ---------- wire up ---------- */
+const DAYMAP={'الأحد':'يَوْمُ ٱلْأَحَدِ','الاثنين':'يَوْمُ ٱلِٱثْنَيْنِ','الثلاثاء':'يَوْمُ ٱلثُّلَاثَاءِ',
+  'الأربعاء':'يَوْمُ ٱلْأَرْبِعَاءِ','الخميس':'يَوْمُ ٱلْخَمِيسِ','الجمعة':'يَوْمُ ٱلْجُمْعَةِ','السبت':'يَوْمُ ٱلسَّبْتِ'};
+function data(){
+  const wd=DAYNAMES[weekday(D.y,D.m,D.d)];
+  /* PATCH20 لو خانة العنوان فاضية: أول سطر في النص هو العنوان، والباقي يبدأ من السطر التاني */
+  let ttl=(($('#title')&&$('#title').value)||'').trim();
+  let bdy=$('#text').value||'';
+  if(!ttl){
+    const ls=bdy.replace(/\r/g,'').split('\n');
+    let i=0; while(i<ls.length && !ls[i].trim()) i++;
+    if(i<ls.length){ ttl=ls[i].trim(); bdy=ls.slice(i+1).join('\n'); }
+  }
+  return {day:(DAYMAP[wd]||wd), date:D.d+'/'+D.m+'/'+D.y, title:ttl,
+          text:bdy, verses:verses,
+          hideHeader:false, /* PATCH22 تصميم الكبسولة زي الأول: تاريخ + الاسم + شريط العنوان + الصورة */
+          name:'نِيَافَةُ ٱلْحَبْرِ ٱلْجَلِيلِ ٱلْأَنْبَا بِنْيَامِين%o% مُطْرَان ٱلْمَنْوِفِيَّة'};
+}
+let raf=null;
+function render(){
+  const cv=$('#cv');
+  const S=2;
+  const d=data(); const h=capsuleHeight(d);
+  cv.width=W*S; cv.height=h*S;
+  renderCapsule(cv.getContext('2d'),d,S,h);
+  /* PATCH31 الفوتر بيعرض مقاس التصدير الفعلي (نفس الدالة اللي بتعمل كانفس التصدير) */
+  const ft=$('#sizeFoot');
+  if(ft) ft.textContent='مقاس الصورة '+(W*EXPORT_SCALE)+'×'+(h*EXPORT_SCALE)+' ('+W+'×'+h+' بدقة '+EXPORT_SCALE+'x) — نفس مقاس القناة بالظبط';
+}
+function draw(){
+  if(raf) return;
+  const t=raf=requestAnimationFrame(()=>{ raf=null; render(); });
+  setTimeout(()=>{ if(raf===t){ try{cancelAnimationFrame(t);}catch(e){} raf=null; render(); } },250);
+}
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* PATCH30 تصدير ×٤ = ١٩٥٢ بكسل عرض (كان ×٢ = ٩٧٦) */
+const EXPORT_SCALE=4;
+function makeCanvas(){
+  const d=data(); const h=capsuleHeight(d);
+  const cv=document.createElement('canvas'); cv.width=W*EXPORT_SCALE; cv.height=h*EXPORT_SCALE;
+  renderCapsule(cv.getContext('2d'),d,EXPORT_SCALE,h);
+  return cv;
+}
+function fileName(){ return 'kapsula-'+D.d+'-'+D.m+'-'+D.y+'.png'; }
+function showSaveOverlay(src){
+  let ov=document.getElementById('ov');
+  if(!ov){
+    ov=document.createElement('div'); ov.id='ov';
+    ov.innerHTML='<div class="ovbox">'+
+      '<div class="ovbar"><button class="btn" id="ovclose" type="button">قفل</button><button class="btn" id="ovopen" type="button">افتح الصورة</button></div>'+
+      '<div class="ovtxt">اضغط مطوّلاً على الصورة واختار «حفظ في الصور» أو «تنزيل الصورة»</div>'+
+      '<img id="ovimg" alt="مخرج الكبسولة"></div>';
+    document.body.appendChild(ov);
+    const closeOv=()=>{ ov.style.display='none'; document.body.style.overflow=''; };
+    ov.querySelector('#ovclose').addEventListener('click',closeOv);
+    /* PATCH36 زرار «افتح الصورة» */
+    ov.querySelector('#ovopen').addEventListener('click',()=>{
+      try{
+        const blob=dataURLtoBlob(ov.querySelector('#ovimg').src);
+        const u=URL.createObjectURL(blob);
+        window.open(u,'_blank');
+        setTimeout(()=>{ try{URL.revokeObjectURL(u);}catch(e){} },120000);
+      }catch(e){}
+    });
+    ov.addEventListener('click',e=>{ if(e.target===ov) closeOv(); });
+  }
+  ov.querySelector('#ovimg').src=src;
+  ov.scrollTop=0;
+  document.body.style.overflow='hidden';
+  ov.style.display='flex';
+}
+function dataURLtoBlob(durl){
+  const parts=String(durl).split(',');
+  const mime=(parts[0].match(/:(.*?);/)||[,'image/png'])[1];
+  const bin=atob(parts[1]||''); const u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  return new Blob([u],{type:mime});
+}
+function saveImage(cv){
+  const name=fileName();
+  // آيفون: لازم المشاركة تتنده في نفس لحظة اللمس، فبناخد الصورة بشكل متزامن
+  if(isIOS){
+    const url=cv.toDataURL('image/png');
+    try{
+      const file=new File([dataURLtoBlob(url)],name,{type:'image/png'});
+      if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'مخرج الكبسولة'}).catch(err=>{
+          if(err&&err.name==='AbortError') return;
+          showSaveOverlay(url);
+        });
+        return;
+      }
+    }catch(e){}
+    showSaveOverlay(url);
+    return;
+  }
+  // كمبيوتر وأندرويد: تنزيل عادي
+  try{
+    const a=document.createElement('a');
+    a.download=name; a.rel='noopener'; a.href=cv.toDataURL('image/png');
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ a.remove(); },400);
+  }catch(e){ showSaveOverlay(cv.toDataURL('image/png')); }
+}
+$('#dl').addEventListener('click',()=>{
+  try{ saveImage(makeCanvas()); }catch(e){ showSaveOverlay(makeCanvas().toDataURL('image/png')); }
+});
+$('#dlsave').addEventListener('click',()=>{ showSaveOverlay(makeCanvas().toDataURL('image/png')); });
+$('#clear').addEventListener('click',()=>{
+  $('#text').value=''; verses=[]; rules=[]; phColor=null; phFont=''; buildRulesUI(); setTimeout(growText,0);
+  D.y=TODAY.y; D.m=TODAY.m; D.d=TODAY.d;
+  buildDateUI(); buildVerseUI(); draw();
+});
+$('#reset').addEventListener('click',()=>{
+  $('#text').value=SAMPLE_TITLE+String.fromCharCode(10)+SAMPLE; setTimeout(growText,0);
+  D.y=2026; D.m=12; D.d=6;
+  buildDateUI(); draw();
+});
+function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,Math.round(innerHeight*0.46),340)+'px'; }
+$('#text').addEventListener('input',growText);
+window.addEventListener('resize',growText);
+$('#text').addEventListener('input',draw);
+['#d','#m','#y'].forEach(sel=>$(sel).addEventListener('change',()=>{
+  D.d=+$('#d').value; D.m=+$('#m').value; D.y=+$('#y').value;
+  buildDateUI(); draw();
+}));
+$('#addv').addEventListener('click',()=>{
+  verses.push({t:'',r:''}); buildVerseUI(); draw();
+  const last=$('#verses').lastElementChild;
+  if(last) last.querySelector('input').focus();
+});
+
+function buildRulesUI(){
+  const cb=$('#phColors'); if(!cb) return;
+  cb.innerHTML='';
+  RULECOLORS.forEach(([name,hex])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='chip'+(phColor===hex?' on':'');
+    b.title=name; b.setAttribute('aria-label',name);
+    b.innerHTML=hex?'<span class="dot" style="background:'+hex+'"></span>':'<span>نص</span>';
+    b.addEventListener('click',()=>{ phColor=hex; buildRulesUI(); });
+    cb.appendChild(b);
+  });
+  const sel=$('#phFont');
+  if(sel && !sel.options.length){ RULEFONTS.forEach(([n,v])=>sel.add(new Option(n,v))); }
+  if(sel) sel.value=phFont;
+  const list=$('#phList'); if(list){
+    list.innerHTML='';
+    rules.forEach((r,i)=>{
+      const d=document.createElement('div'); d.className='phrow';
+      const sp=document.createElement('span');
+      sp.textContent=r.t;
+      if(r.c) sp.style.color=r.c;
+      if(r.f) sp.style.fontFamily=r.f;
+      const x=document.createElement('button'); x.type='button'; x.textContent='✕';
+      x.addEventListener('click',()=>{ rules.splice(i,1); buildRulesUI(); draw(); });
+      d.appendChild(sp); d.appendChild(x); list.appendChild(d);
+    });
+  }
+  const cnt=$('#phCount');
+  if(cnt) cnt.textContent = rules.length ? ar(rules.length)+' عبارة متنسّقة' : '';
+}
+$('#lhRange').addEventListener('input',e=>{
+  lhPct=85+5*(+e.target.value);
+  $('#lhVal').textContent=ar(lhPct)+'٪';
+  draw();
+});
+$('#phFont').addEventListener('change',e=>{ phFont=e.target.value; if(phFont&&document.fonts)document.fonts.load('700 20px '+phFont).then(()=>draw()).catch(()=>draw()); });
+$('#phAdd').addEventListener('click',()=>{
+  const t=($('#phText').value||'').trim();
+  if(!t) return;
+  rules.push({t:t,c:phColor,f:phFont||null});
+  $('#phText').value=''; phColor=null; phFont='';
+  buildRulesUI(); draw();
+});
+$('#phText').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#phAdd').click(); } });
+
+buildDateUI();
+buildVerseUI();
+buildRulesUI();
+$('#text').value=''; growText();
+if(document.fonts&&document.fonts.ready){
+  Promise.all([document.fonts.load('400 20px Amiri'),document.fonts.load('700 20px Amiri'),document.fonts.load('700 20px '+QFONT),document.fonts.load('900 29px NotoKufiBlack')])
+    .then(()=>{ PHOTO.complete?draw():PHOTO.onload=draw; })
+    .catch(()=>{ PHOTO.complete?draw():PHOTO.onload=draw; });
+} else draw();
+window.addEventListener('resize',draw);
+</script>
+<script>
+if('serviceWorker' in navigator){
+  var hadSW=!!navigator.serviceWorker.controller,reloading=false;
+  addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){
+      try{reg.update()}catch(e){}
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden){ try{reg.update()}catch(e){} } });
+      setInterval(function(){ try{reg.update()}catch(e){} },1800000);
+    }).catch(function(){});
+  });
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(hadSW&&!reloading){ reloading=true; location.reload(); }
+  });
+}
+</script>
+<script>
+(function(){
+ function apply(t){document.documentElement.setAttribute('data-theme',t);try{document.documentElement.style.colorScheme=(t==='dark'?'dark':'light');var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',t==='dark'?'#171310':'#f5efe3');}catch(e){}try{localStorage.setItem('ekhah-theme.v1',JSON.stringify(t))}catch(e){}
+  var b=document.getElementById('tb'); if(b) b.textContent = t==='dark'?'\u2600':'\u263e';}
+ var saved='light'; try{var v=localStorage.getItem('ekhah-theme.v1'); if(v) saved=JSON.parse(v);}catch(e){}
+ apply(saved);
+ document.addEventListener('DOMContentLoaded',function(){ apply(saved);
+  var b=document.getElementById('tb');
+  if(b) b.addEventListener('click',function(){ apply(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'); });
+ });
+})();
+</script>
+/* PATCH27 تحديد جزء من النص → خانة العبارة */
+(function(){
+  const tx=$('#text'), ph=$('#phText'); if(!tx||!ph) return;
+  const fill=()=>{
+    const a=tx.selectionStart,b=tx.selectionEnd;
+    if(a==null||b==null||b<=a) return;
+    const sel=tx.value.slice(a,b).replace(/\s+/g,' ').trim();
+    if(sel && sel.length<=160) ph.value=sel;
+  };
+  ['select','mouseup','touchend','keyup'].forEach(ev=>tx.addEventListener(ev,fill));
+  const cb=$('#pqAuto');
+  try{ if(localStorage.getItem('kapsula_pq_auto')==='0') PQ_AUTO=false; }catch(e){}
+  if(cb){
+    cb.checked=PQ_AUTO;
+    cb.addEventListener('change',()=>{
+      PQ_AUTO=cb.checked;
+      try{ localStorage.setItem('kapsula_pq_auto',cb.checked?'1':'0'); }catch(e){}
+      draw();
+    });
+  }
+})();
+</script>
+</body>
+</html>
