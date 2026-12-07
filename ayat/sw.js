@@ -1,25 +1,25 @@
 /* آيات — service worker
    الغرض: التطبيق لما يتثبت على الشاشة الرئيسية لازم يفتح ويورّي تصميم حتى لو النت قطع.
-   القشرة (index + engine + scenes + الخطوط + الأيقونات) تتخزن أول مرة،
-   وملفات المناظر (data/s) وملفات التصدير (data/hi) تتخزن أول ما تُطلب. */
-const CACHE = 'ayat-v19';
+   ثلاث كاشات منفصلة:
+   - القشرة (index + engine + scenes + manifest): اسمها بيتغير بس لما القشرة تتغير.
+   - صور المشاهد (data/s و data/p): كاش ثابت مايتمسحش مع تحديث التطبيق.
+   - ملفات التصدير (data/hi): كاش ثابت لوحده.
+   الأيقونات وملفات الخطوط بتتخزن أول ما تُطلب، مش في الـprecache. */
+const SHELL_CACHE = 'ayat-shell-v22';
+const IMG_CACHE = 'ayat-img-v1';
+const HI_CACHE = 'ayat-hi-v1';
+const KEEP = [SHELL_CACHE, IMG_CACHE, HI_CACHE];
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'engine.js',
-  'data/scenes.js',
-  'data/fonts.css',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/maskable-192.png',
-  'icons/maskable-512.png',
-  'icons/apple-touch-icon.png'
+  'data/scenes.js'
 ];
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE)
+    caches.open(SHELL_CACHE)
       .then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null))))
       .then(() => self.skipWaiting())
   );
@@ -28,42 +28,54 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => KEEP.indexOf(k) < 0).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
+
+function bucket(url) {
+  if (url.pathname.indexOf('/data/hi/') >= 0) return HI_CACHE;
+  if (url.pathname.indexOf('/data/s/') >= 0 || url.pathname.indexOf('/data/p/') >= 0) return IMG_CACHE;
+  return SHELL_CACHE;
+}
 
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  const name = bucket(url);
 
-  // التنقل: من الشبكة أولًا حتى يوصل أي تحديث، ولو النت قطع نرجع النسخة المخزنة
+  // التنقل: بنجيب من الشبكة، ولو الشبكة اتأخرت أكتر من ١٥٠٠ مللي بنعرض النسخة المخزنة فورًا
+  // والنسخة الجديدة بتتخزن في الخلفية عشان الفتحة اللي بعدها تبقى محدّثة. كده الفتحة مش متعلّقة بالشبكة،
+  // وفي نفس الوقت أي تحديث بيوصل في أول فتحة لو النت سليم.
   if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put('index.html', copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match('index.html').then(r => r || caches.match('./')))
-    );
+    e.respondWith((async () => {
+      const cached = await caches.match('index.html') || await caches.match('./');
+      const net = fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(SHELL_CACHE).then(c => c.put('index.html', copy)).catch(() => {});
+        return res;
+      }).catch(() => null);
+      if (!cached) return net.then(r => r || Response.error());
+      const winner = await Promise.race([net, new Promise(r => setTimeout(() => r(null), 1500))]);
+      return winner || cached;
+    })());
     return;
   }
 
-  // باقي الملفات: من الكاش أولًا (أسرع وبيشتغل أوفلاين)، ولو مش موجودة نجبها من الشبكة ونخزنها
+  // باقي الملفات: من الكاش أولًا، ولو مش موجودة نجبها من الشبكة ونخزنها في دلوها
   e.respondWith(
-    caches.match(req).then(hit => {
-      if (hit) return hit;
-      return fetch(req).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => hit);
-    })
+    caches.open(name)
+      .then(c => c.match(req).then(hit => {
+        if (hit) return hit;
+        return fetch(req).then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(name).then(c2 => c2.put(req, copy)).catch(() => {});
+          }
+          return res;
+        }).catch(() => caches.match(req));
+      }))
   );
 });
