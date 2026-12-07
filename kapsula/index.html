@@ -37,6 +37,10 @@
 @font-face{font-family:'ArefRuqaa';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/aref-ruqaa.woff2) format('woff2')}
 @font-face{font-family:'ReemKufi';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/reem-kufi.woff2) format('woff2')}
 @font-face{font-family:'Lateef';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/lateef.woff2) format('woff2')}
+@font-face{font-family:'NotoNaskh';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/noto-naskh.woff2) format('woff2')}
+@font-face{font-family:'Scheherazade';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/scheherazade.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/cairo.woff2) format('woff2')}
+@font-face{font-family:'Harmattan';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/harmattan.woff2) format('woff2')}
 @font-face{font-family:'NotoKufiBlack';font-style:normal;font-weight:900;font-display:block;src:url(fonts/noto-kufi-black.woff2) format('woff2')}/* PATCH15 عنوان الكبسولة — Noto Kufi Arabic Black (OFL 1.1) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#eef2f6;--card:#fff;--ink:#12243a;--muted:#6b7c8f;--accent:#3C84C4;--accent2:#9B0000;--radius:20px}
@@ -105,8 +109,8 @@ footer.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
 .miniBtns .mb:active{transform:translateY(1px)}
 html[data-theme="dark"] .miniBtns .mb{background:rgba(36,29,23,.94);border-color:#d9b36a;color:#d08a97}
 #lhRange{background:transparent!important;border:0!important;padding:0!important;height:34px!important;accent-color:#7c2233}
-.chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}
-.chip{width:100%;max-width:44px;aspect-ratio:1;height:auto;justify-self:center;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{width:40px;height:40px;flex:0 0 auto;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;
   font-size:12px;color:#7c2233;cursor:pointer;font-family:inherit;padding:0}
 .chip.on{border-color:#7c2233;box-shadow:0 0 0 3px rgba(124,34,51,.18)}
 .chip .dot{width:22px;height:22px;border-radius:999px;display:block}
@@ -266,7 +270,12 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 
     <div class="preview">
       <div class="card">
-        <label style="margin-top:0">تباعد الأسطر</label>
+        <label style="margin-top:0">حجم العنوان</label>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <input id="tScale" type="range" min="50" max="100" step="5" value="70" aria-label="حجم العنوان">
+          <span class="badge" id="tVal" style="min-width:56px;justify-content:center">٧٠٪</span>
+        </div>
+        <label>تباعد الأسطر</label>
         <div style="display:flex;align-items:center;gap:10px">
           <input id="lhRange" type="range" min="0" max="9" step="1" value="0" aria-label="تباعد الأسطر">
           <span class="badge" id="lhVal" style="min-width:56px;justify-content:center">٨٥٪</span>
@@ -295,7 +304,7 @@ const BODYFONT='Amiri';
 const QFONT='ArefRuqaa';   // خط القول الآبائي
 /* PATCH27 مفتاح القول الآبائي: true = أوتوماتيك زي دلوقتي، false = نص عادي لحد ما المستخدم يختاره */
 let PQ_AUTO=true;
-const TITLE_BAR_SCALE=0.7; /* اختيار أبونا ٢ — ٧٠٪ */
+let TITLE_BAR_SCALE=0.7; /* اختيار أبونا ٢ — ٧٠٪، بيتحكم فيه من الشريط */
 const QGAP=6;
 const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',yellow:'#FCF36C',
          nameRed:'#9B0000',navy:'#00005A',verseRed:'#8B0000',quoteBlue:'#00005A',footer:'#000050'};
@@ -400,8 +409,8 @@ const $=s=>document.querySelector(s);
 let verses=[];
 /* تنسيق عبارات معيّنة: لون و/أو خط مختلف */
 let rules=[];
-const RULECOLORS=[['زي النص',null],['أحمر','#9B0000'],['كحلي','#00005A'],['أخضر','#1a7f37'],['ذهبي','#8a6a00'],['أزرق','#3C84C4'],['بني','#7C2233']];
-const RULEFONTS=[['زي النص',''],['أميري','Amiri'],['رقعة','ArefRuqaa'],['كوفي','ReemKufi'],['لطيف','Lateef']];
+const RULECOLORS=[['زي النص',null],['أحمر','#9B0000'],['كحلي','#00005A'],['أخضر','#1a7f37'],['ذهبي','#8a6a00'],['أزرق','#3C84C4'],['بني','#7C2233'],['بنفسجي','#5B2A86'],['تركواز','#00695C'],['برتقالي','#B45309'],['وردي','#A3175B'],['رمادي','#3F3F46'],['زيتوني','#4D7C0F'],['نيلي','#283593']];
+const RULEFONTS=[['زي النص',''],['أميري','Amiri'],['نسخ','NotoNaskh'],['شهرزاد','Scheherazade'],['القاهرة','Cairo'],['هرمتان','Harmattan'],['رقعة','ArefRuqaa'],['كوفي','ReemKufi'],['لطيف','Lateef']];
 let phColor=null, phFont='';
 /* تباعد الأسطر: ١٠ درجات، أول درجة أقل ١٥٪ من الطبيعي */
 const LH0=1.36;
@@ -898,7 +907,9 @@ function renderCapsule(ctx,data,S,Hx){
   const barTop=hdrTop;
   /* PATCH34 عنوان الشريط الأسود أصغر (TITLE_BAR_SCALE) */
   let tfs=29*TITLE_BAR_SCALE, tm=null;
-  for(;tfs>=15;tfs-=0.5){
+  /* PATCH43 لو المقياس صغّر البداية تحت ١٥، الحلقة ماكانتش بتشتغل وtm يفضل null — فبنضمن دورة واحدة على الأقل */
+  const tFloor=Math.min(tfs,15);
+  for(;tfs>=tFloor;tfs-=0.5){
     ctx.font='900 '+tfs+'px NotoKufiBlack';
     tm=ctx.measureText(data.title);
     const hh=(tm.actualBoundingBoxAscent||0)+(tm.actualBoundingBoxDescent||0);
@@ -1035,12 +1046,21 @@ function renderCapsule(ctx,data,S,Hx){
     }
     let total=0;
     l.words.forEach((wd,i)=>{ total+=wd.w+(i?gapW:0); });
-    let x=bodyCx+total/2;
+    /* PATCH43 محاذاة من اليمين والشمال للسطور القريبة من العرض الكامل فقط */
+    let x=bodyCx+total/2, gwd=gapW;
+    /* PATCH43c المحاذاة للنص العادي بس — سطور صندوق القول الآبائي بتفضل زي ui5 بالظبط */
+    /* كل سطر داخل الفقرة يتمدّد من اليمين للشمال، وآخر سطر في الفقرة (القصير) يفضل زي ما هو
+       مع سقف لزيادة الفراغ بين الكلمات عشان مايبقاش فيه فجوات كبيرة */
+    const _n=l.words.length-1, _def=maxW-total, _add=(_n>0?_def/_n:0);
+    if(_n>0 && !l.last && !l.words[0].pq && total>=maxW*0.60 && _add<=fs*0.50){
+      gwd=gapW+_add;
+      x=bodyR;
+    }
     l.words.forEach(wd=>{
       ctx.font=wFont(wd,fs);
       ctx.fillStyle=(wd.color&&wd.color.charAt(0)==='#')?wd.color:(wd.pq?C.quoteBlue:(wd.color==='quote'?C.quoteBlue:(wd.color==='navy'?C.navy:'#000')));
       ctx.textAlign='right'; ctx.fillText(wd.text,x,y);
-      x-=wd.w+gapW;
+      x-=wd.w+gwd;
     });
     y+=incOf(l,fs,lh);
   });
@@ -1181,6 +1201,20 @@ function saveImage(cv){
     setTimeout(()=>{ a.remove(); },400);
   }catch(e){ showSaveOverlay(cv.toDataURL('image/png')); }
 }
+/* PATCH42 حجم العنوان بيتحكم فيه المستخدم وبيتخزن */
+(function(){
+  const r=$('#tScale'), v=$('#tVal'); if(!r||!v) return;
+  const KEY='kapsula_title_scale';
+  const saved=parseFloat(localStorage.getItem(KEY)||'');
+  if(saved>=0.5&&saved<=1){ TITLE_BAR_SCALE=saved; r.value=Math.round(saved*100); }
+  const paint=()=>{ v.textContent=ar(Math.round(TITLE_BAR_SCALE*100))+'٪'; };
+  paint();
+  r.addEventListener('input',()=>{
+    TITLE_BAR_SCALE=(+r.value)/100;
+    try{ localStorage.setItem(KEY,String(TITLE_BAR_SCALE)); }catch(e){}
+    paint(); draw();
+  });
+})();
 $('#dl').addEventListener('click',()=>{
   try{ saveImage(makeCanvas()); }catch(e){ showSaveOverlay(makeCanvas().toDataURL('image/png')); }
 });

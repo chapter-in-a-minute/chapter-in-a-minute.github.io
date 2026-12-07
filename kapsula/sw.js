@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '9725f27de1';
+const BUILD = '1423770d1c';
 const SHELL = 'kapsula-shell-' + BUILD;
 const FILES = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 self.addEventListener('install', e => {
