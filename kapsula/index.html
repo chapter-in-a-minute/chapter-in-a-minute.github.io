@@ -486,25 +486,41 @@ function itemsOf(text,verses,fs){
     }
     if(last<p.length) plain(p.slice(last));
   };
+  /* PATCH11 حدود القول الآبائي: يبدأ عند «يقول القديس …» وينتهي عند آخر آية ومرجعها
+     أو عند علامة إغلاق القول — أي كلام بعده يبقى نص عادي لحد القول التالي */
+  const qEnd=(p,st)=>{
+    const op=p.indexOf('«',st);
+    if(op<0) return p.length;
+    const cl=p.indexOf('»',op+1);
+    if(cl<0) return p.length;
+    let e=cl+1;
+    const rm=/^\s*\([^)]*\)/.exec(p.slice(e));
+    if(rm) e+=rm[0].length;
+    const pm=/^[\s.،,؛;:!؟?…]+/.exec(p.slice(e));
+    if(pm) e+=pm[0].length;
+    return e;
+  };
   paras.forEach((p,pi)=>{
     if(pi) out.push({kind:'break'});
-    const m=PQ_RE.exec(p);
-    let qs=-1;
-    if(m){
-      const cand=m.index+(m[0].length-m[1].length);
+    let pos=0;
+    const reQ=new RegExp(PQ_RE.source,'g');
+    let mm;
+    while((mm=reQ.exec(p))){
+      const cand=mm.index+(mm[0].length-mm[1].length);
+      if(cand<pos) continue;
       /* نشوف الاسم اللي بعد «يقول القديس …»: لو كاتب كتابي يبقى آية،
          إلا لو معاه وصف آبائي زي «يوحنا ذهبي الفم» */
       const head=normA(p.slice(cand).split(/\s+/).slice(0,5).join(' '));
       const biblical=BIBLICAL.test(head) && !PATQ.test(head);
-      if(!biblical) qs=cand;
+      if(biblical){ reQ.lastIndex=cand+1; continue; }
+      if(cand>pos) inline(p.slice(pos,cand));
+      const e=qEnd(p,cand);
+      out.push({kind:'break'});
+      pushWords(p.slice(cand,e),true,'quote',true);
+      out.push({kind:'break'});
+      pos=e; reQ.lastIndex=e;
     }
-    if(qs>=0){
-      const pre=p.slice(0,qs).trim();
-      if(pre) inline(pre);
-      out.push({kind:'break'});
-      pushWords(p.slice(qs),true,'quote',true);
-      out.push({kind:'break'});
-    } else inline(p);
+    if(pos<p.length) inline(p.slice(pos));
   });
   (verses||[]).forEach(v=>{
     if(!v||!v.t) return;
