@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-t="ruby" data-d="b" style="background:#f7f2e8;color-scheme:light">
+<html lang="ar" dir="rtl" data-t="ruby" data-d="b">
 <script>(function(){try{var v=JSON.parse(localStorage.getItem('ekhah-theme.v1')||'"auto"');if(v!=='dark'&&v!=='light')v=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آيات</title>
 <meta name="theme-color" content="#f6f1e7">
-<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -25,7 +24,6 @@
 <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
 <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
-
 <link rel="manifest" href="manifest.webmanifest?v=p18dee32653">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=p18dee32653">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=p18dee32653">
@@ -279,20 +277,6 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
 </style>
 </head>
 <body>
-<script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
-(function(){try{
- if(sessionStorage.getItem('sh-tried'))return;
- function fail(){
-  if(sessionStorage.getItem('sh-tried'))return;
-  sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});}catch(e){}
-  try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){location.reload()},function(){location.reload()});}catch(e){location.reload();}
- }
- addEventListener('error',function(){setTimeout(fail,300)},true);
- setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
-}catch(e){}})();
-</script>
-
 <div class="app">
   <div class="main">
     <div class="left">
@@ -818,9 +802,85 @@ html[data-theme="dark"] #tabs,[data-theme="dark"] #tabs{background:#241d17!impor
 <script>
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js', {updateViaCache:'none', scope: './'}).catch(function(){});
+    navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function(){});
   });
 }
+</script>
+
+<style>
+/* ===== شاشة «عن التطبيق» ===== */
+#aboutBtn{display:flex;align-items:center;justify-content:center;margin:10px auto 18px;padding:0 16px;min-height:40px;
+  border:1px solid #a97b22;border-radius:999px;background:#fffdf8;color:#7c2233;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;
+  box-shadow:0 2px 6px rgba(90,60,30,.08)}
+#about{position:fixed;inset:0;z-index:200;background:#f5efe3;overflow:auto;-webkit-overflow-scrolling:touch}
+#about[hidden]{display:none}
+.aboutbox{max-width:680px;margin:0 auto;padding:12px 14px 40px}
+.abouthead{display:flex;align-items:center;gap:10px;padding:6px 0 10px;border-bottom:1.5px solid #b08d3f;margin-bottom:12px}
+.abouthead h2{margin:0;font-size:20px;color:#7c2233}
+.abouthead .bk2{min-height:38px;padding:0 14px;border:1px solid #b08d3f;border-radius:999px;background:#fffdf7;color:#7c2233;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.aboutbox h3{margin:16px 0 6px;font-size:15px;color:#7c2233}
+.aboutbox p{margin:0 0 8px;line-height:1.9;color:#2b2118;font-size:15px}
+.aboutbox .aboutlead{background:#fffdf8;border:1px solid #dcc9a2;border-radius:16px;padding:14px;font-weight:700}
+.aboutver{color:#6b5d4d;font-size:13px}
+html[data-theme="dark"] #about{background:#171310}
+html[data-theme="dark"] #aboutBtn{background:#241d17;color:#d08a97;border-color:#d9b36a;box-shadow:none}
+html[data-theme="dark"] .abouthead{border-color:#d9b36a}
+html[data-theme="dark"] .abouthead h2{color:#d08a97}
+html[data-theme="dark"] .abouthead .bk2{background:#241d17;color:#d08a97;border-color:#d9b36a}
+html[data-theme="dark"] .aboutbox h3{color:#d08a97}
+html[data-theme="dark"] .aboutbox p{color:#efe7da}
+html[data-theme="dark"] .aboutbox .aboutlead{background:#241d17;border-color:#3a2f24}
+html[data-theme="dark"] .aboutver{color:#b3a69b}
+
+/* وضع ليلي لشاشة «عن التطبيق» (بنفس ألوان آيات) */
+:root[data-theme="dark"] #aboutBtn{background:#241d17;color:#d08a97;border-color:#d9b36a}
+:root[data-theme="dark"] #about{background:#171310;color:#efe7da}
+:root[data-theme="dark"] .abouthead{border-bottom-color:#d9b36a}
+:root[data-theme="dark"] .abouthead h2,:root[data-theme="dark"] .aboutbox h3{color:#d08a97}
+:root[data-theme="dark"] .aboutbox p{color:#efe7da}
+:root[data-theme="dark"] .abouthead .bk2{background:#241d17;color:#d08a97;border-color:#d9b36a}
+/* زرار «عن التطبيق» بعد .app: الصفحة تتزحزح قد الزرار بس، والتطبيق يفضل مقاس شاشة واحد */
+html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:auto!important}
+.app{height:var(--h,100dvh)!important;min-height:var(--h,100dvh)!important;flex:0 0 auto}
+#aboutBtn{margin-top:8px}
+
+</style>
+<button id="aboutBtn" type="button">عن التطبيق</button>
+<div id="about" hidden>
+  <div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">
+    <div class="abouthead"><button type="button" class="bk2" id="aboutClose" aria-label="رجوع">› رجوع</button><h2>عن التطبيق</h2></div>
+    <p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p>
+    <h3>التطبيق</h3>
+    <p>تصميم آية على صورة جاهزة: مناظر وخطوط وألوان ومقاسات، ثم تحميل الصورة أو مشاركتها.</p>
+    <h3>المصادر</h3>
+    <p>الصور والخطوط مُضمَّنة داخل التطبيق، فيعمل بدون إنترنت بعد أول فتحة.</p>
+    <h3>الإصدار</h3>
+    <p class="aboutver" id="aboutVer">ayat-v16</p>
+  </div>
+</div>
+<script>
+(function(){var b=document.getElementById('aboutBtn'),o=document.getElementById('about'),c=document.getElementById('aboutClose');
+ function open(){o.hidden=false;o.scrollTop=0;try{history.pushState({about:1},'')}catch(e){}}
+ function close(){o.hidden=true}
+ b.onclick=open;c.onclick=close;
+ addEventListener('popstate',function(){if(!o.hidden)close();});
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.hidden)close();});
+ fetch('sw.js').then(function(r){return r.text()}).then(function(t){var m=t.match(/CACHE\s*=\s*'([^']+)'/);var v=document.getElementById('aboutVer');if(m&&v)v.textContent=m[1];}).catch(function(){});
+})();
+</script>
+<script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
+(function(){try{
+ if(sessionStorage.getItem('sh-tried'))return;
+ function fail(){
+  if(window.__d>0)return;
+  if(sessionStorage.getItem('sh-tried'))return;
+  sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
+  try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});}catch(e){}
+  try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){location.reload()},function(){location.reload()});}catch(e){location.reload();}
+ }
+ addEventListener('error',function(){setTimeout(fail,300)},true);
+ setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
+}catch(e){}})();
 </script>
 </body>
 </html>
