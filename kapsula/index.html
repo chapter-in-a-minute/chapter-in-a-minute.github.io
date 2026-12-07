@@ -250,7 +250,6 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 
     <div class="preview">
       <div class="card">
-        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>معاينة حية</h2>
         <label style="margin-top:0">تباعد الأسطر</label>
         <div style="display:flex;align-items:center;gap:10px">
           <input id="lhRange" type="range" min="0" max="9" step="1" value="0" aria-label="تباعد الأسطر">
@@ -280,6 +279,7 @@ const BODYFONT='Amiri';
 const QFONT='ArefRuqaa';   // خط القول الآبائي
 /* PATCH27 مفتاح القول الآبائي: true = أوتوماتيك زي دلوقتي، false = نص عادي لحد ما المستخدم يختاره */
 let PQ_AUTO=true;
+const TITLE_BAR_SCALE=0.8;
 const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',yellow:'#FCF36C',
          nameRed:'#9B0000',navy:'#00005A',verseRed:'#8B0000',quoteBlue:'#00005A',footer:'#000050'};
 const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
@@ -287,7 +287,7 @@ const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
 // aerf: height of the capsule follows the text — the frame hugs the content instead of a fixed 800px
 /* سطر القول الآبائي محتاج مسافة أكبر عشان نزول الحروف في خط الرقعة */
 /* PATCH13 قبل صندوق القول بنسيب مسافة زيادة عشان الصندوق ميلزقش في السطر اللي فوقه */
-const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0);
+const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0)+(l&&l.qStart?fs*0.42:0);
 /* خط القول الآبائي نازل تحت السطر، فبياخد هامش أكبر تحت */
 const descOf=(l,fs)=> (l&&l.words&&l.words[0]&&l.words[0].pq)?fs*0.9:fs*0.6;
 /* PATCH17 مساحة النص — بتبدأ من أول الإطار لو الهيدر مقفول */
@@ -774,9 +774,12 @@ function layout(items,maxW,fs,lh){
     if(!l.words.length){ lines.splice(i,1); i--; }
   }
   lines.forEach(l=>{ if(!l.blank) l.center=true; });
+  const gOf=(l)=> (l&&l.words&&l.words[0]&&l.words[0].qg!=null)?l.words[0].qg:null;
   for(let i=0;i<lines.length-1;i++){
     const nx=lines[i+1];
     lines[i].qNext=!!(nx&&!nx.blank&&nx.words&&nx.words.length&&nx.words[0].qg!=null);
+    /* PATCH33 المسافة الزيادة بتتحسب مرة واحدة قبل أول سطر في القول بس */
+    lines[i].qStart=lines[i].qNext && gOf(lines[i])!==gOf(nx);
   }
   return lines;
 }
@@ -839,7 +842,8 @@ function renderCapsule(ctx,data,S,Hx){
   // title
   /* PATCH16 العنوان Noto Kufi Black — بيتوسّط جوّه الشريط الأسود، وبيصغّر لو العنوان طويل */
   const barTop=hdrTop;
-  let tfs=29, tm=null;
+  /* PATCH34 عنوان الشريط الأسود أصغر (TITLE_BAR_SCALE) */
+  let tfs=29*TITLE_BAR_SCALE, tm=null;
   for(;tfs>=15;tfs-=0.5){
     ctx.font='900 '+tfs+'px NotoKufiBlack';
     tm=ctx.measureText(data.title);
@@ -875,7 +879,7 @@ function renderCapsule(ctx,data,S,Hx){
   lines.forEach(l=>{
     l._y=y;
     if(l.blank){ y+=lh; return; }
-    if(l.kind==='ref'){ y+=lh*0.86; return; }
+    if(l.kind==='ref'){ y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.42:0); return; }
     if(l.words[0].kind==='verse'){ y+=lh; return; }
     y+=incOf(l,fs,lh);
   });
@@ -911,7 +915,7 @@ function renderCapsule(ctx,data,S,Hx){
     if(l.blank){ y+=lh; return; }
     if(l.kind==='ref'){
       ctx.font=fontOf(false,fs*0.74); ctx.fillStyle=C.verseRed; ctx.textAlign='center';
-      ctx.fillText(l.text,bodyCx,y+fs*0.10); y+=lh*0.86; return;
+      ctx.fillText(l.text,bodyCx,y+fs*0.10); y+=lh*0.86+(l.qNext?fs*0.30:0)+(l.qStart?fs*0.42:0); return;
     }
     if(l.words[0].kind==='verse'){
       const V=l.words[0];
