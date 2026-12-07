@@ -279,13 +279,25 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
 /* تحريك النص باللمس + مجموعات الصور */
 #cv{touch-action:none;-webkit-user-select:none;user-select:none}
 #p-img .gstrip{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
-  gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 6px!important;
-  height:46px!important;max-height:46px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 4px!important;
+  height:50px!important;max-height:50px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #p-img .gstrip::-webkit-scrollbar{display:none}
-#p-img .gstrip>.chip{flex:0 0 auto!important;width:auto!important;height:34px!important;max-height:34px!important;
-  min-height:34px!important;aspect-ratio:auto!important;border-radius:999px!important;padding:0 12px!important;
+#p-img .gstrip>.chip{flex:0 0 auto!important;width:auto!important;height:40px!important;max-height:40px!important;
+  min-height:40px!important;aspect-ratio:auto!important;border-radius:999px!important;padding:0 14px!important;
   font-size:13px!important;line-height:1!important;display:flex!important;align-items:center!important;
   justify-content:center!important;white-space:nowrap!important;letter-spacing:0!important}
+/* توحيد مقاسات كل أزرار تبويب الصورة: نفس الارتفاع ونفس الحواف */
+#p-img .chips.row4,#p-img .chips[data-group="two"],#p-img #slots{display:grid!important;gap:6px!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important}
+#p-img .chips.row4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#p-img .chips[data-group="two"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#p-img #slots{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#p-img .chips.row4>.chip,#p-img .chips[data-group="two"]>.chip,#p-img #slots>.chip{
+  width:100%!important;height:40px!important;min-height:40px!important;max-height:40px!important;
+  aspect-ratio:auto!important;border-radius:999px!important;padding:0 8px!important;font-size:13px!important;
+  line-height:1!important;display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:5px!important;white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;letter-spacing:0!important}
 #txHome{font-size:12px;padding:0 10px}
 </style>
 </head>
