@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آيات</title>
 <meta name="theme-color" content="#f6f1e7">
-<link rel="manifest" href="manifest.webmanifest?v=pe9d8c42b47">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pe9d8c42b47">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pe9d8c42b47">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pe9d8c42b47">
-<link rel="stylesheet" href="data/f/Tajawal700.css?v=pe9d8c42b47">
-<link rel="stylesheet" href="data/f/Cairo400.css?v=pe9d8c42b47">
+<link rel="manifest" href="manifest.webmanifest?v=pdce3c7b340">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pdce3c7b340">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pdce3c7b340">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pdce3c7b340">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=pdce3c7b340">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=pdce3c7b340">
 <style>
 :root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b;
  --bg:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,#f7f2e8 60%,#efe7d6 100%);--btn:var(--wine);--btn2:var(--wine);--on:var(--ink);--tabtxt:var(--wine);--sheet:#fffdf8;--star:var(--gold);--chipb:var(--gold);--chipt:var(--wine);--glow:rgba(60,42,34,.22)}
@@ -51,6 +51,8 @@ button.primary{background:var(--btn);color:#fff8ec;border-color:#d9b15a;flex:2;f
 .chips.row4 .chip{height:27px;min-width:0;padding:0 2px;font-size:11.5px;border-radius:9px;line-height:1;
   display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
 .chips.row4 .chip.gold{padding:0 1px}
+.chips.row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.chips.row5 .chip{height:27px;min-width:0;padding:0 2px;font-size:11px;border-radius:9px;line-height:1}
 #p-img .chips.row4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
 .chip{height:38px;border-radius:999px;padding:0 10px;font-size:13px;background:#fff}
 .chip.on{background:var(--on);color:#fff;border-color:#a87618;box-shadow:0 3px 10px rgba(168,118,24,.35);text-shadow:0 1px 1px rgba(90,50,0,.35)}
@@ -301,6 +303,21 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
         <div class="lbl">لون الكتابة</div>
         <div class="sw" id="colors"></div>
         <div class="sw shades" id="shades"></div>
+        <div class="lbl">كلمات بلون مختلف</div>
+        <div class="chips row4" data-group="accentN">
+          <button class="chip on" data-v="auto">تلقائي</button>
+          <button class="chip" data-v="1">كلمة</button>
+          <button class="chip" data-v="2">كلمتان</button>
+          <button class="chip" data-v="3">٣ كلمات</button>
+        </div>
+        <div class="lbl">شكل الكلمات</div>
+        <div class="chips row5" data-group="accStyle">
+          <button class="chip on" data-v="auto">تلقائي</button>
+          <button class="chip" data-v="glow">توهج</button>
+          <button class="chip" data-v="box">خلفية</button>
+          <button class="chip" data-v="big">أكبر</button>
+          <button class="chip" data-v="under">خط</button>
+        </div>
         <div class="lbl">شكل الخط</div>
         <div class="frow">
           <button class="fcur" id="fcur" aria-label="اختيار الخط"><span id="fcurName">تلقائي</span><i>▾</i></button>
@@ -347,14 +364,14 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
 
 <script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);var _d=new URLSearchParams(location.search).get('d');if(_d)document.documentElement.setAttribute('data-d',_d);</script>
 <script>(function(){function f(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--h',Math.round(h)+'px');}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,200)});if(window.visualViewport)visualViewport.addEventListener('resize',f);})();</script>
-<script src="data/scenes.js?v=pe9d8c42b47"></script>
+<script src="data/scenes.js?v=pdce3c7b340"></script>
 <script>
 // الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
 window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false,
   cairo900:false, tajawal900:false, almarai800:false, messiri:false, reemkufi:false, notokufi:false,
   amiri:false, scheherazade:false, lateef:false, rakkas:false, lalezar:false, ruqaaInk:false};
 </script>
-<script src="engine.js?v=pe9d8c42b47"></script>
+<script src="engine.js?v=pdce3c7b340"></script>
 <script>
 var THEME_AR = {water:'مياه وأنهار', sea:'بحر', mountain:'جبال', desert:'برية', field:'حقول',
   forest:'غابات', space:'سماء وفضاء', architecture:'بيت الرب', pasture:'مراعٍ', garden:'جنات وأزهار', craft:'حكمة وكتاب', ornament:'بهاء وزخرفة'};
@@ -381,7 +398,7 @@ var FONTS = [
  ['lalezar','Lalezar400','لاله زار','Lalezar'],
  ['ruqaaInk','ArefRuqaaInk700','رقعة حبر','Ruqaa Ink']
 ];
-var state = {sz:1, ls:1, color:null, shade:1, ci:-1, font:null, seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:''};
+var state = {sz:1, ls:1, color:null, shade:1, ci:-1, font:null, accentN:'auto', accStyle:'auto', seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:''};
 var cv = document.getElementById('cv'), imgCache = {}, $ = function(i){ return document.getElementById(i); };
 function SZ(){ return state.size.split('x').map(Number); }
 
@@ -390,7 +407,7 @@ function loadScene(sc){
   return new Promise(function(res, rej){
     var done = function(){ var i = new Image(); i.onload = function(){ imgCache[sc.id] = i; res(i); }; i.onerror = rej; i.src = window.SCENE_SRC[sc.id]; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pe9d8c42b47'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pdce3c7b340'; t.onload = done; t.onerror = rej; document.head.appendChild(t);
   });
 }
 function scenesFor(theme){
@@ -417,7 +434,7 @@ function draw(){
   if (state.font) p = p.then(function(){ return ensureFont(state.font); });
   p.then(function(){
     requestAnimationFrame(function(){
-      AYAT.compose(cv, {W:SZ()[0], H:SZ()[1], comp:state.comp || undefined, frame:state.frame || undefined, textColor:state.color || undefined, sizeScale:state.sz, lineScale:state.ls, fontId:state.font || undefined,
+      AYAT.compose(cv, {W:SZ()[0], H:SZ()[1], comp:state.comp || undefined, frame:state.frame || undefined, textColor:state.color || undefined, sizeScale:state.sz, lineScale:state.ls, fontId:state.font || undefined, accentN:(state.accentN && state.accentN!=='auto')?Number(state.accentN):undefined, accentStyle:(state.accStyle && state.accStyle!=='auto')?state.accStyle:undefined,
         bg: state.userImg || (sc ? imgCache[sc.id] : null), meta: sc || {}, seed: state.seed + 131, verse: verse, ref: ref, sig: sig});
       cv.classList.remove('busy'); running = false; window.__d = (window.__d||0) + 1;
       if (again) draw();
@@ -487,7 +504,7 @@ function ensureFont(id){
   fontP[id] = new Promise(function(res){
     var fin = function(){ document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ if (window.AYAT_READY && id in window.AYAT_READY) window.AYAT_READY[id] = true; res(); }, res); };
     if (id === 'tajawal' || id === 'cairo') { fin(); return; }
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pe9d8c42b47';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pdce3c7b340';
     l.onload = fin; l.onerror = function(){ res(); }; document.head.appendChild(l);
   });
   return fontP[id];

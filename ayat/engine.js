@@ -52,6 +52,16 @@
 
   var ACCENT_WORDS = ['نور', 'قوة', 'سلام', 'حياة', 'راعي', 'رَاعِيَّ', 'خلاص', 'فرح', 'رجاء', 'محبة',
     'إيمان', 'ضعفي', 'المسيح', 'أنا', 'قلبي', 'نفسي', 'تعبت', 'أقوى', 'معي', 'يخافون'];
+  // جذور للمطابقة بعد إزالة التشكيل، حتى تُلتقط الكلمة مهما كان ضميرها
+  var ACCENT_STEMS = ['نور', 'قو', 'سلام', 'حيا', 'راع', 'خلاص', 'فرح', 'رجا', 'محب', 'ايمان',
+    'ضعف', 'مسيح', 'قلب', 'نفس', 'تعبت', 'اقوي', 'معي', 'خاف', 'عزه', 'رحم', 'حنان', 'امين',
+    'مجد', 'حق', 'طريق', 'ابن', 'صليب', 'قيام', 'نعم', 'برك', 'شفا', 'غفران', 'صوت', 'وجه',
+    'يمين', 'ذراع', 'عين', 'ستر', 'عون', 'قريب', 'راعي'];
+  function stripD(x) {
+    return String(x).replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  }
+  var ACCENT_NORM = ACCENT_STEMS.map(stripD);
 
   // ---------- أدوات ----------
   function drawCover(ctx, img, W, H, fx, fy) {
@@ -232,10 +242,26 @@
   }
 
   // ---------- رسم سطر ----------
-  function lineWidth(ctx, line, family, size, track, accentIdx, accentScale) {
+  function normAcc(a) {
+    if (a == null) return [];
+    if (typeof a === 'number') return a >= 0 ? [a] : [];
+    return a;
+  }
+  function rrect(ctx, x, y, w, h, r) {
+    r = Math.min(r, h / 2, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+  function lineWidth(ctx, line, family, size, track, accList, accentScale) {
+    var acc = normAcc(accList);
     var t = 0;
     for (var i = 0; i < line.length; i++) {
-      var sz = (i === accentIdx) ? size * accentScale : size;
+      var sz = (acc.indexOf(i) >= 0) ? size * accentScale : size;
       ctx.font = px(family, sz);
       t += ctx.measureText(line[i]).width + (track || 0) * line[i].length;
     }
@@ -243,25 +269,51 @@
   }
 
   // ترسم سطرًا كاملًا بمحاذاة يمين أو وسط، وتعيد عرضه
-  function drawLine(ctx, line, family, size, track, colors, accentIdx, accentScale, geom, baseline) {
+  function drawLine(ctx, line, family, size, track, colors, accList, accentScale, geom, baseline, accStyle) {
+    var acc = normAcc(accList);
     var sp = size * 0.2, items = [];
     for (var i = 0; i < line.length; i++) {
-      var sz = (i === accentIdx) ? size * accentScale : size;
+      var isA = acc.indexOf(i) >= 0;
+      var sz = isA ? size * accentScale : size;
       ctx.font = px(family, sz);
       var w = ctx.measureText(line[i]).width + (track || 0) * line[i].length;
-      items.push({ t: line[i], w: w, sz: sz });
+      items.push({ t: line[i], w: w, sz: sz, a: isA });
     }
-    var total = lineWidth(ctx, line, family, size, track, accentIdx, accentScale);
+    var total = lineWidth(ctx, line, family, size, track, acc, accentScale);
     var x = geom.alignRight ? geom.right : geom.center + total / 2;
     ctx.save();
     ctx.textAlign = 'left';
     ctx.direction = 'rtl';
     for (var j = 0; j < items.length; j++) {
+      var wx = x - items[j].w;
       ctx.font = px(family, items[j].sz);
-      ctx.fillStyle = (j === accentIdx) ? colors.accent : colors.text;
-      x -= items[j].w;
-      ctx.fillText(items[j].t, x + (track || 0) * items[j].t.length, baseline);
-      x -= sp;
+      if (items[j].a && accStyle === 'box') {
+        var pad = items[j].sz * 0.13;
+        ctx.save();
+        ctx.shadowBlur = 0; ctx.shadowColor = 'rgba(0,0,0,0)';
+        ctx.globalAlpha = 0.15;
+        ctx.fillStyle = colors.accent;
+        rrect(ctx, wx - pad, baseline - items[j].sz * 0.74, items[j].w + pad * 2, items[j].sz * 0.92, items[j].sz * 0.16);
+        ctx.fill();
+        ctx.globalAlpha = 0.40;
+        ctx.lineWidth = Math.max(1, items[j].sz * 0.014);
+        ctx.strokeStyle = colors.accent;
+        ctx.stroke();
+        ctx.restore();
+        ctx.font = px(family, items[j].sz);
+      }
+      ctx.fillStyle = items[j].a ? colors.accent : colors.text;
+      if (items[j].a && accStyle === 'glow') {
+        ctx.save();
+        ctx.shadowColor = colors.accent;
+        ctx.shadowBlur = items[j].sz * 0.40;
+        ctx.fillText(items[j].t, wx + (track || 0) * items[j].t.length, baseline);
+        ctx.restore();
+        ctx.font = px(family, items[j].sz);
+        ctx.fillStyle = colors.accent;
+      }
+      ctx.fillText(items[j].t, wx + (track || 0) * items[j].t.length, baseline);
+      x = wx - sp;
     }
     ctx.restore();
     return total;
@@ -442,24 +494,50 @@
     var linesCount = wordsCount <= 2 ? 1 : wordsCount <= 4 ? (rnd() < 0.5 ? 1 : 2) : wordsCount <= 6 ? 2 : wordsCount <= 9 ? (rnd() < 0.5 ? 2 : 3) : wordsCount <= 13 ? 3 : 4;
     var lines = splitBalanced(ctx, opt.verse, ts.title, linesCount, 100);
 
-    // الكلمة المميزة
-    var accentLine = -1, accentIdx = -1;
-    for (var i = 0; i < lines.length && accentLine < 0; i++) {
-      for (var j = 0; j < lines[i].length; j++) {
-        var clean = lines[i][j].replace(/[.,،؛:!؟"«»()]/g, '');
-        if (ACCENT_WORDS.indexOf(clean) >= 0) { accentLine = i; accentIdx = j; break; }
+    // الكلمات المميزة: من كلمة إلى ٣ كلمات بلون وشكل مختلف
+    var wantN = opt.accentN ? Math.max(1, Math.min(3, opt.accentN)) : 1;
+    var cand = [];
+    for (var ci = 0; ci < lines.length; ci++) {
+      for (var cj = 0; cj < lines[ci].length; cj++) {
+        var clean = lines[ci][cj].replace(/[.,،؛:!؟"«»()]/g, '');
+        var hit = ACCENT_WORDS.indexOf(clean) >= 0;
+        if (!hit) {
+          var cnorm = stripD(clean);
+          for (var q = 0; q < ACCENT_NORM.length; q++) {
+            var st = ACCENT_NORM[q];
+            if (st.length >= 3 && cnorm.indexOf(st) >= 0) { hit = true; break; }
+          }
+        }
+        if (hit) cand.push({ l: ci, i: cj });
       }
     }
-    var useAccent = accentLine >= 0 && rnd() < 0.85;
+    if (!cand.length) {
+      var lastL = lines.length - 1;
+      if (lines[lastL] && lines[lastL].length) cand.push({ l: lastL, i: Math.min(1, lines[lastL].length - 1) });
+    }
+    var accSel = cand.slice(0, Math.min(wantN, cand.length));
+    var autoAcc = opt.accentN == null;
+    var useAccent = accSel.length > 0 && (autoAcc ? rnd() < 0.85 : true);
     var accentScale = useAccent ? between(rnd, 1.06, 1.14) : 1;
-    if (opt.split && lines[0] && lines[0].length) { accentLine = 0; accentIdx = 0; useAccent = true; accentScale = 1.55; }
+    var accStyle = opt.accentStyle || pick(rnd, ['glow', 'box', 'big', 'under']);
+    if (accStyle === 'big') accentScale = between(rnd, 1.16, 1.30);
+    var accMap = {};
+    if (useAccent) for (var ak = 0; ak < accSel.length; ak++) {
+      var am = accSel[ak].l;
+      (accMap[am] = accMap[am] || []).push(accSel[ak].i);
+    }
+    var accentLine = useAccent ? accSel[0].l : -1, accentIdx = useAccent ? accSel[0].i : -1;
+    if (opt.split && lines[0] && lines[0].length) {
+      accentLine = 0; accentIdx = 0; useAccent = true; accentScale = 1.55; accStyle = opt.accentStyle || 'under';
+      accSel = [{ l: 0, i: 0 }]; accMap = { 0: [0] };
+    }
 
     // حجم العنوان: أكبر حجم يدخل في العرض والارتفاع
     function widest(size) {
       var m = 0;
       for (var li = 0; li < lines.length; li++) {
         var t = lineWidth(ctx, lines[li], ts.title, size, ts.track,
-          (useAccent && li === accentLine) ? accentIdx : -1, accentScale);
+          accMap[li] || [], accentScale);
         if (t > m) m = t;
       }
       return m;
@@ -540,7 +618,7 @@
     var useBrush = rnd() < 0.55 && lines.length === 1 && !pal.dark && !mismatch;
     if (useBrush) {
       var firstW = lineWidth(ctx, lines[0], ts.title, titleSize, ts.track,
-        (useAccent && accentLine === 0) ? accentIdx : -1, accentScale);
+        accMap[0] || [], accentScale);
       var bx = alignRight ? blockRight - firstW / 2 : geom.center;
       brushWash(ctx, bx, top + lineH * 0.58, firstW * 1.08, titleSize * 1.06, rnd);
       if (!customCol) { pal.text = '#3C2A22'; pal.sub = 'rgba(59,16,14,.92)'; pal.accent = '#8A6A48'; }
@@ -558,33 +636,37 @@
     for (var li = 0; li < lines.length; li++) {
       var baseline = top + lineH * (li + 0.76);
       drawLine(ctx, lines[li], ts.title, titleSize, ts.track, pal,
-        (useAccent && li === accentLine) ? accentIdx : -1, accentScale, geom, baseline);
+        accMap[li] || [], accentScale, geom, baseline, accStyle);
     }
     ctx.restore();
 
-    // خط تحت الكلمة المميزة
-    if (useAccent && rnd() < 0.72) {
-      ctx.font = px(ts.title, titleSize * accentScale);
-      var wAcc = ctx.measureText(lines[accentLine][accentIdx]).width;
-      var yb = top + lineH * (accentLine + 0.76) + titleSize * 0.14;
-      var xRight = (function () {
-        var lw = lineWidth(ctx, lines[accentLine], ts.title, titleSize, ts.track, accentIdx, accentScale);
-        var right = alignRight ? blockRight : geom.center + lw / 2;
-        var acc = 0;
-        for (var k = 0; k < accentIdx; k++) {
-          ctx.font = px(ts.title, titleSize);
-          acc += ctx.measureText(lines[accentLine][k]).width + titleSize * 0.2;
-        }
-        return right - acc;
-      })();
-      ctx.save();
-      ctx.strokeStyle = pal.accent; ctx.lineWidth = Math.max(1.5, W * 0.0026);
-      ctx.globalAlpha = 0.92;
-      ctx.beginPath();
-      ctx.moveTo(xRight, yb);
-      ctx.quadraticCurveTo(xRight - wAcc * 0.5, yb + titleSize * 0.10, xRight - wAcc * 1.03, yb - titleSize * 0.015);
-      ctx.stroke();
-      ctx.restore();
+    // خط تحت الكلمات المميزة
+    if (useAccent && accStyle === 'under') {
+      for (var ui = 0; ui < accSel.length; ui++) {
+        var aL = accSel[ui].l, aI = accSel[ui].i;
+        if (!lines[aL] || !lines[aL][aI]) continue;
+        ctx.font = px(ts.title, titleSize * accentScale);
+        var wAcc = ctx.measureText(lines[aL][aI]).width;
+        var yb = top + lineH * (aL + 0.76) + titleSize * 0.14;
+        var xRight = (function () {
+          var lw = lineWidth(ctx, lines[aL], ts.title, titleSize, ts.track, [aI], accentScale);
+          var right = alignRight ? blockRight : geom.center + lw / 2;
+          var acc = 0;
+          for (var k = 0; k < aI; k++) {
+            ctx.font = px(ts.title, titleSize);
+            acc += ctx.measureText(lines[aL][k]).width + titleSize * 0.2;
+          }
+          return right - acc;
+        })();
+        ctx.save();
+        ctx.strokeStyle = pal.accent; ctx.lineWidth = Math.max(1.5, W * 0.0026);
+        ctx.globalAlpha = 0.92;
+        ctx.beginPath();
+        ctx.moveTo(xRight, yb);
+        ctx.quadraticCurveTo(xRight - wAcc * 0.5, yb + titleSize * 0.10, xRight - wAcc * 1.03, yb - titleSize * 0.015);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     // فاصل + مرجع + توقيع
@@ -646,7 +728,7 @@
 
     return {
       type: ts.id, zone: zone, dark: pal.dark, align: alignRight ? 'right' : 'center',
-      brush: useBrush, ornament: orn, dark2: pal.bgDark, size: Math.round(titleSize), lines: lines.length, maxW: Math.round(maxW), blockW: Math.round(blockW), zw: Math.round(zw), mh: Math.round(availH)
+      brush: useBrush, ornament: orn, accent: (useAccent ? accSel.length : 0), accStyle: accStyle, dark2: pal.bgDark, size: Math.round(titleSize), lines: lines.length, maxW: Math.round(maxW), blockW: Math.round(blockW), zw: Math.round(zw), mh: Math.round(availH)
     };
   }
 
@@ -777,12 +859,12 @@
       var lctx = Lc.getContext('2d');
       if (opt.bg) { lctx.translate(H, 0); lctx.rotate(Math.PI / 2); lctx.drawImage(T, 0, 0); }
       var C2 = document.createElement('canvas');
-      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale });
+      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle });
       var ctxo = canvas.getContext('2d');
       ctxo.save(); ctxo.translate(0, H); ctxo.rotate(-Math.PI / 2); ctxo.drawImage(C2, 0, 0); ctxo.restore();
     } else {
       var o2 = { W: W, H: H, bg: opt.bg, meta: m2, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig,
-        noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale };
+        noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle };
       if (comp === 'center') { o2.forceCenter = true; o2.zoneOverride = (meta && meta.theme === 'ornament') ? [0.08, 0.05, 0.92, 0.33] : [0.08, 0.30, 0.92, 0.64]; }
       if (comp === 'split') o2.split = true;
       info = composeCore(canvas, o2);
