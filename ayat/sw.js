@@ -5,7 +5,7 @@
    - صور المشاهد (data/s و data/p): كاش ثابت مايتمسحش مع تحديث التطبيق.
    - ملفات التصدير (data/hi): كاش ثابت لوحده.
    الأيقونات وملفات الخطوط بتتخزن أول ما تُطلب، مش في الـprecache. */
-const SHELL_CACHE = 'ayat-shell-v30';
+const SHELL_CACHE = 'ayat-shell-v31';
 const IMG_CACHE = 'ayat-img-v1';
 const HI_CACHE = 'ayat-hi-v1';
 const KEEP = [SHELL_CACHE, IMG_CACHE, HI_CACHE];
@@ -28,7 +28,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => KEEP.indexOf(k) < 0).map(k => caches.delete(k))))
+      // كاشات «آيات» القديمة بس. باقي التطبيقات على نفس الأصل ليها كاشاتها ومحدش يمسحها من هنا.
+      .then(ks => Promise.all(ks.filter(k => k.indexOf('ayat-') === 0 && KEEP.indexOf(k) < 0).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

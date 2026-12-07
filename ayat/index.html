@@ -300,6 +300,44 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
   text-overflow:ellipsis!important;letter-spacing:0!important}
 #txHome{font-size:12px;padding:0 10px}
 </style>
+<script>
+/* <<<heal-scope>>>
+   استرداد محدود النطاق: كل عملية مسح في «آيات» بتخص تسجيل الـservice worker بتاع آيات وكاشات آيات بس.
+   الأصل chapter-in-a-minute.github.io فيه تطبيقات تانية (المدخل، اعرف، تأملات، إصحاح، عظات المناسبات، رجال/نساء الكتاب)
+   ومسح كاش الأصل كله كان بيمسح التحميل الأوفلاين بتاعهم. */
+window.AYAT_SCOPE = (function(){
+  var BASE = (function(){
+    try { return new URL('./', document.baseURI).href; }
+    catch(e) { return location.href.replace(/[?#].*$/, '').replace(/[^\/]*$/, ''); }
+  })();
+  var PREFIX = ['ayat-shell-', 'ayat-img-', 'ayat-hi-'];
+  function mine(k){ for (var i = 0; i < PREFIX.length; i++) { if (k.indexOf(PREFIX[i]) === 0) return true; } return false; }
+  function regs(){
+    if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistrations) return Promise.resolve([]);
+    return navigator.serviceWorker.getRegistrations().then(function(rs){
+      return rs.filter(function(r){
+        if (r.scope === BASE) return true;
+        var w = [r.active, r.waiting, r.installing];
+        for (var i = 0; i < w.length; i++) { if (w[i] && w[i].scriptURL && w[i].scriptURL.indexOf(BASE) === 0) return true; }
+        return false;
+      });
+    }).catch(function(){ return []; });
+  }
+  function keys(){
+    return caches.keys().then(function(ks){ return ks.filter(mine); }).catch(function(){ return []; });
+  }
+  function online(){ return navigator.onLine !== false; }
+  function reset(){
+    var done = function(){ try { location.reload(); } catch(e) {} };
+    return Promise.all([
+      regs().then(function(rs){ rs.forEach(function(r){ try { r.unregister(); } catch(e) {} }); }),
+      keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })
+    ]).then(done, done);
+  }
+  return { base: BASE, regs: regs, keys: keys, online: online, reset: reset };
+})();
+/* <<<end heal-scope>>> */
+</script>
 </head>
 <body>
 <div class="app">
@@ -585,11 +623,13 @@ function scenesFor(theme){
   return list.length ? list : SCENES;
 }
 
-// خروج من الفخ: لو مفيش صورة خلفية خالص (لا معاينة ولا كبيرة) بنلغي الـSW ونمسح الكاش ونعيد التحميل مرة واحدة
+// خروج من الفخ: محدود بـ«آيات» — بيفصل تسجيل الـSW بتاع آيات ويمسح كاشات آيات بس (AYAT_SCOPE)،
+// ومش بيعمل أي مسح وهو أوفلاين. كاشات باقي التطبيقات على نفس الأصل بره النطاق خالص.
 function ayatHeal(){
-  try { if (sessionStorage.getItem('sh-tried')) return false; sessionStorage.setItem('sh-tried','1'); } catch(e) { return false; }
-  try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ try{ r.unregister(); }catch(e){} }); }); } catch(e) {}
-  try { caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }).then(function(){ location.reload(); }, function(){ location.reload(); }); } catch(e) { location.reload(); }
+  try { if (sessionStorage.getItem('sh-tried')) return false; } catch(e) { return false; }
+  if (!window.AYAT_SCOPE || !window.AYAT_SCOPE.online()) return false;
+  try { sessionStorage.setItem('sh-tried','1'); } catch(e) { return false; }
+  window.AYAT_SCOPE.reset();
   return true;
 }
 var busyTimer = 0, running = false, again = false;
@@ -1048,9 +1088,9 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
  function fail(){
   if(window.__d>0)return;
   if(sessionStorage.getItem('sh-tried'))return;
+  if(!window.AYAT_SCOPE||!window.AYAT_SCOPE.online())return;
   sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});}catch(e){}
-  try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){location.reload()},function(){location.reload()});}catch(e){location.reload();}
+  window.AYAT_SCOPE.reset();
  }
  addEventListener('error',function(){setTimeout(fail,300)},true);
  setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
