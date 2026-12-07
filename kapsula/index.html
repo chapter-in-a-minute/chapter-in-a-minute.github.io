@@ -184,6 +184,22 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 .spins{align-items:center!important;flex-wrap:nowrap!important;gap:6px!important}
 .spins .daybox{margin-top:0!important;flex:0 0 auto!important}
 .spins .daybox select{padding:8px 10px!important;font-size:20px!important}
+/* PATCH41 شاشة معاينة العبارة — الضغط على العبارة جوه الكبسولة */
+#pv{position:fixed;inset:0;background:rgba(8,18,30,.94);display:none;align-items:flex-start;justify-content:center;z-index:9998;padding:10px 12px 22px;overflow:auto}
+#pv .pvbox{max-width:560px;width:100%;background:#fffdf8;border-radius:18px;padding:12px 12px 14px;margin-top:6px}
+#pv .pvbar{display:flex;justify-content:center;margin-bottom:10px}
+#pv .pvbar .btn{width:auto;min-width:120px;margin:0;padding:8px 22px;font-size:16px;border-radius:999px}
+#pvtext{font-family:Amiri,serif;font-size:20px;line-height:1.9;color:#12243a;text-align:right;direction:rtl;
+  background:#fff;border:1px solid #e3d6bd;border-radius:14px;padding:10px 12px;max-height:46vh;overflow:auto}
+#pvtext .ph{display:inline;padding:4px 2px;border-radius:8px;cursor:pointer}
+#pvtext .ph.on{background:#fdf3d6;box-shadow:0 0 0 2px #d9b36a inset}
+#pvact{margin-top:10px}
+#pvsel{font-size:15px;color:#6b7c8f;margin-bottom:8px;text-align:center;min-height:20px}
+#pvrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+#pvrow select{font-size:15px;padding:6px 10px;border-radius:999px;border:1px solid #dcc9a2;background:#fff}
+.pvc{width:30px;height:30px;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;padding:0;cursor:pointer}
+.pvc .dot{width:16px;height:16px;border-radius:999px;display:block}
+.pvc.on{border-color:#7c2233;box-shadow:0 0 0 3px rgba(124,34,51,.18)}
 </style>
 <style>
 /* aerf: preview panel stays inside short desktop windows, scrolls inside itself */
@@ -242,7 +258,7 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
         <label>الخط</label>
         <select id="phFont"></select>
         <label class="pqrow"><input type="checkbox" id="pqAuto" checked> القول الآبائي «يقول القديس …» يطلع كحلي بإطار</label>
-        <button class="btn ghost" id="phAdd" style="margin-top:12px">＋ ضيف العبارة</button>
+        <button class="btn ghost" id="phAdd" style="margin-top:12px">معاينة العبارة</button>
         <div id="phList"></div>
         <div class="hint" id="phCount"></div>
       </div>
@@ -1295,6 +1311,125 @@ if('serviceWorker' in navigator){
       draw();
     });
   }
+})();
+</script>
+<div id="pv"><div class="pvbox">
+  <div class="pvbar"><button class="btn" id="pvclose" type="button">قفل</button></div>
+  <div id="pvtext"></div>
+  <div id="pvact">
+    <div id="pvsel"></div>
+    <div id="pvrow">
+      <button class="btn ghost" id="pvdel" type="button">امسحها</button>
+      <span id="pvcolors" style="display:flex;gap:6px;align-items:center"></span>
+      <select id="pvfont"></select>
+    </div>
+    <div style="text-align:center;margin-top:10px"><button class="btn" id="pvapply" type="button">طبّق على الكبسولة</button></div>
+  </div>
+</div></div>
+<script>
+/* PATCH41b معاينة العبارة: الوحدة هي الكلمة (لمسة متسامحة) ومدّ الاختيار بكلمة تانية يحدد العبارة بالحرف */
+(function(){
+  const pv=document.getElementById('pv'); if(!pv) return;
+  const box=document.getElementById('pvtext'), act=document.getElementById('pvact');
+  const selEl=document.getElementById('pvsel'), delBtn=document.getElementById('pvdel');
+  const colWrap=document.getElementById('pvcolors'), fontSel=document.getElementById('pvfont');
+  const applyBtn=document.getElementById('pvapply'), openBtn=document.getElementById('phAdd');
+  if(!box||!openBtn) return;
+  let anchor=-1, focus=-1, words=[], full='', pending=[];
+  function parse(){
+    full=($('#text')||{}).value||'';
+    words=[]; const re=/\S+/g; let m;
+    while((m=re.exec(full))) words.push({w:m[0], s:m.index, e:m.index+m[0].length});
+  }
+  function selRange(){
+    if(anchor<0||focus<0||!words.length) return null;
+    const lo=Math.min(anchor,focus), hi=Math.max(anchor,focus);
+    return {lo:lo, hi:hi, text: full.slice(words[lo].s, words[hi].e)};
+  }
+  function ruleAt(wordIdx){
+    const pos=words[wordIdx].s;
+    const hay=normA(full);
+    for(const r of pending.concat(rules)){
+      const q=normA(r.t); if(!q) continue;
+      let from=0, idx;
+      while((idx=hay.indexOf(q,from))>=0){
+        if(pos>=idx && pos<idx+q.length) return r;
+        from=idx+q.length;
+      }
+    }
+    return null;
+  }
+  function render(){
+    parse();
+    box.innerHTML='';
+    let line=document.createElement('div');
+    words.forEach(function(o,i){
+      const sp=document.createElement('span'); sp.className='ph'; sp.textContent=o.w; sp.dataset.i=i;
+      const r=ruleAt(i);
+      if(r){ if(r.c) sp.style.color=r.c; if(r.f) sp.style.fontFamily=r.f; }
+      if(anchor>=0&&focus>=0&&i>=Math.min(anchor,focus)&&i<=Math.max(anchor,focus)) sp.classList.add('on');
+      sp.addEventListener('click',function(e){
+        e.stopPropagation();
+        if(anchor<0){ anchor=i; focus=i; }
+        else if(anchor===i&&focus===i){ anchor=-1; focus=-1; }
+        else if(anchor===focus){ focus=i; }
+        else { anchor=i; focus=i; }
+        render();
+      });
+      line.appendChild(sp);
+      line.appendChild(document.createTextNode(' '));
+      const nx=full.slice(o.e, (words[i+1]?words[i+1].s:full.length));
+      if(nx.indexOf('\n')>=0){ box.appendChild(line); line=document.createElement('div'); }
+    });
+    box.appendChild(line);
+    const r=selRange();
+    if(r){ act.style.display='block'; selEl.textContent='العبارة المختارة: «'+r.text+'»'; }
+    else { act.style.display='none'; selEl.textContent='اضغط على أول كلمة في العبارة وآخرها.'; }
+  }
+  function setStyle(kind,val){
+    const r=selRange(); if(!r) return;
+    let pr=pending.find(x=>normA(x.t)===normA(r.text));
+    if(!pr){ pr={t:r.text}; pending.push(pr); }
+    pr[kind]=val; render();
+  }
+  function buildColors(){
+    colWrap.innerHTML='';
+    RULECOLORS.forEach(function(c){
+      if(!c[1]) return;
+      const b=document.createElement('button'); b.type='button'; b.className='pvc'; b.title=c[0];
+      b.innerHTML='<span class="dot" style="background:'+c[1]+'"></span>';
+      b.addEventListener('click',function(){ colWrap.querySelectorAll('.pvc').forEach(x=>x.classList.remove('on')); b.classList.add('on'); setStyle('c',c[1]); });
+      colWrap.appendChild(b);
+    });
+  }
+  function buildFonts(){
+    fontSel.innerHTML='';
+    RULEFONTS.forEach(function(f){ if(f[1]) fontSel.add(new Option(f[0],f[1])); });
+    fontSel.addEventListener('change',function(){ setStyle('f',fontSel.value); });
+  }
+  openBtn.addEventListener('click',function(e){
+    e.preventDefault(); anchor=-1; focus=-1; pending=[];
+    pv.style.display='flex'; document.body.style.overflow='hidden'; render();
+  });
+  document.getElementById('pvclose').addEventListener('click',function(){ pv.style.display='none'; document.body.style.overflow=''; });
+  delBtn.addEventListener('click',function(){
+    const r=selRange(); if(!r) return;
+    const t=$('#text'); if(!t) return;
+    const s0=words[r.lo].s, e0=words[r.hi].e;
+    t.value=(t.value.slice(0,s0)+t.value.slice(e0)).replace(/\s+/g,' ').trim();
+    if(window.growText) growText(); draw();
+    anchor=-1; focus=-1; render();
+  });
+  applyBtn.addEventListener('click',function(){
+    pending.forEach(function(r){
+      const ex=rules.find(x=>normA(x.t)===normA(r.t));
+      if(ex){ if(r.c) ex.c=r.c; if(r.f) ex.f=r.f; }
+      else rules.push({t:r.t,c:r.c,f:r.f});
+    });
+    pending=[]; draw();
+    pv.style.display='none'; document.body.style.overflow='';
+  });
+  buildColors(); buildFonts();
 })();
 </script>
 </body>
