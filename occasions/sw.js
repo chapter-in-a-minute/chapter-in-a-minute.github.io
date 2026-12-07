@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'occ10qana-20261207';
+const BUILD = 'occabout-20261207';
 const SHELL = 'occ-shell-' + BUILD;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'data/occ-lite.json', 'data/occ-body-shabab.json', 'icons/icon-192-v5.png', 'icons/icon-512-v5.png', 'icons/maskable-512-v5.png', 'icons/apple-touch-icon-v5.png', 'icons/icon-48-v5.png', 'icons/favicon-32-v5.png', 'icons/favicon-16-v5.png', 'icons/favicon-v5.ico', 'fonts/cairo-arabic-700.woff2', 'fonts/elmessiri.woff2', 'fonts/arefruqaa-arabic-700.woff2', 'img/eyad.jpg', 'img/shabab.jpg', 'img/afrah.jpg', 'img/khidma.jpg', 'img/ganayez.jpg', 'img/other.jpg'];
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});

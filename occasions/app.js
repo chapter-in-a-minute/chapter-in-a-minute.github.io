@@ -51,7 +51,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
     const f = fav.length;
     h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card${c ? '' : ' soon'}" href="#/s/${s.id}"><img class="ph" src="${DB}img/${s.id}.jpg" alt="" width="640" height="480"><span class="nm">${esc(s.name)}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
     if (f) h += `<p class="sec-h">المفضلة ★</p><div class="grid">${fav.map(k => { const [sid, ti, i] = k.split('.'); const s = secs.find(x => x.id === sid); if (!s) return ''; const t = s.titles[+ti]; const x = t && t.s[+i]; return x ? row(s, +ti, +i, x, s.name + ' · ' + t.n) : ''; }).join('')}</div>`;
-    h += `<p class="note">${esc(D.note)}</p><p class="credit">صور الأقسام من مصادر حرة الاستخدام.</p>`;
+    h += `<p class="credit">تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p><p class="note">${esc(D.note)}</p><p class="credit">صور الأقسام من مصادر حرة الاستخدام.</p>`;
     return h;
   }
   function row(s, ti, i, x, sub) {
