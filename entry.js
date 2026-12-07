@@ -56,8 +56,12 @@
   const hh = new Date().getHours();
   const greet = hh < 12 ? 'صباح الخير' : hh >= 17 ? 'مساء الخير' : 'نهارك سعيد';
   $app.innerHTML = `<div class="wrap">
-<header class="top"><img src="icons/hub-96.png" alt="" width="44" height="44"><div><h1>personal</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div></header>
+<header class="top">
+<div class="row nav"><a class="tbtn hub" href="/" data-back aria-label="رجوع">رجوع</a><button class="tbtn home" id="hm" aria-label="أعلى الصفحة"></button></div>
+<a class="ttl" href="/" data-back aria-label="personal"><img class="seal" src="icons/hub-96.png" alt="" width="56" height="56"><h1>personal</h1><small>${greet} · كل التطبيقات في مكان واحد</small></a>
+<svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>
 <div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div>
+</header>
 <div id="sr" hidden></div>
 <div id="home">
 <div id="reading"></div>
@@ -95,6 +99,8 @@
   qc.addEventListener('click', () => { q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus(); });
   const hdr = document.querySelector('header.top');
   addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  document.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => { if (history.length > 1) { e.preventDefault(); history.back(); } }));
+  const hm = document.getElementById('hm'); if (hm) hm.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   if ('serviceWorker' in navigator) {
     try {

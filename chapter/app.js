@@ -651,19 +651,56 @@ function mountTop() {
         upd();
     }
 }
+let topSub = '';
+function mountZfab() {
+        if (!window.__zfabScroll) {
+      window.__zfabScroll = 1;
+      let ly = window.scrollY || 0;
+      setInterval(function () {
+        const el = document.getElementById('zfab');
+        if (!el) return;
+        // الزرار بيظهر بس في صفحات القراءة (الإصحاح وصفحات النص) ومش في الرئيسية/الفهرس/البحث
+        const reading = /^#\/b\/[^\/]+\/\d+/.test(location.hash);
+        el.style.display = reading ? '' : 'none';
+        if (!reading) return;
+        const y = window.scrollY || 0, d = y - ly;
+        if (Math.abs(d) < 6) return;
+        if (d > 0 && y > 80) el.classList.add('hide'); else el.classList.remove('hide');
+        ly = y;
+      }, 200);
+    }
+    let b = document.getElementById('zfab');
+    if (!b) {
+        b = document.createElement('button');
+        b.id = 'zfab'; b.type = 'button'; b.className = 'zfab';
+        b.setAttribute('aria-label', 'ضبط الكتابة');
+        b.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h10v2M9 5v14M6.5 19h5"/><path d="M16 13h6M19 13v6"/></svg><span>ضبط الكتابة</span>';
+        b.onclick = openZSheet;
+        document.body.appendChild(b);
+    }
+}
 function shell(title, body, back, home) {
-    const hd = home
-        ? `<header class="top home"><a class="brand" href="#/" aria-label="${APP}"><img src="icons/hero.jpg" alt="" width="68" height="68" decoding="async"><h1>${title}</h1></a><button class="tbtn" id="zopen" aria-label="حجم الخط وتباعد الأسطر">أ+</button><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button><a class="btn" href="${HOME}" aria-label="${HUB}">${HUB}</a></header>`
-        : `<header class="top">${back ? `<a class="btn" href="${back}" aria-label="رجوع">←</a>` : ''}<a class="btn" href="${HOME}" aria-label="${HUB}">${HUB}</a><h1>${title}</h1><button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>${zbar()}</header>`;
+    const ttlHref = back || HOME;
+    const sub = topSub; topSub = '';
+    const hd = `<header class="top${home ? ' home' : ''}"><div class="wrap">
+  <div class="row nav">
+    <a class="tbtn hub" href="${HOME}" aria-label="${HUB}" data-back>${HUB}</a>
+    <button class="tbtn home" data-go="#/" aria-label="الرئيسية"></button>
+    <button class="tbtn" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
+  </div>
+  <a class="ttl" href="${ttlHref}" aria-label="الرجوع" data-back><h1>${title}</h1>${sub ? `<small>${sub}</small>` : ''}</a>
+  <svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>
+  </div></header>`;
     $app.classList.toggle('home', !!home);
     $app.innerHTML = `${hd}<main>${body}</main>`;
     $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
     const tb = $app.querySelector('[data-theme-toggle]');
     if (tb) tb.onclick = cycleTheme;
-    const zo = $app.querySelector('#zopen');
-    if (zo) zo.onclick = openZSheet;
+    $app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
+    $app.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => { if (history.length > 1) { e.preventDefault(); history.back(); } }));
     applyPrefs();
     mountTop();
+    mountZfab();
     if (updateReady) showUpd();
 }
 
@@ -692,19 +729,19 @@ function openZSheet() {
         d = document.createElement('div');
         d.id = 'zsh';
         d.className = 'zsh';
-        d.innerHTML = '<div class="bd" data-zclose></div><div class="pn" role="dialog" aria-modal="true" aria-label="حجم الخط وتباعد الأسطر">'
+        d.innerHTML = '<div class="bd" data-zclose></div><div class="pn" role="dialog" aria-modal="true" aria-label="ضبط الكتابة">'
             + '<div class="gr"></div>'
             + '<p class="ttl">حجم الخط</p>'
-            + '<div class="zrow"><button class="btn" data-zz="-10" aria-label="تصغير الخط">أ−</button><span class="val" id="zval"></span><button class="btn" data-zz="10" aria-label="تكبير الخط">أ+</button></div>'
-            + '<div class="zrow2"><button class="btn" id="zreset">تصفير</button><button class="btn on" data-zclose>تم</button></div>'
+            + '<div class="zrow"><button class="btn" data-zz="-10" aria-label="تصغير الخط">أ−</button><button class="btn val" id="zval" data-zreset aria-label="إعادة الحجم الأصلي"></button><button class="btn" data-zz="10" aria-label="تكبير الخط">أ+</button></div>'
             + '<p class="ttl zttl2">تباعد الأسطر</p>'
-            + '<div class="zrow"><button class="btn" data-lh="-1" aria-label="تباعد أضيق">أضيق</button><span class="val" id="lhval"></span><button class="btn" data-lh="1" aria-label="تباعد أوسع">أوسع</button></div>'
+            + '<div class="zrow"><button class="btn lhb" data-lhcyc aria-label="تباعد الأسطر">' + IC_LH + '<span>تباعد الأسطر</span></button></div>'
+            + '<button class="btn zdone" data-zclose>تم</button>'
             + '</div>';
         document.body.appendChild(d);
         d.querySelectorAll('[data-zclose]').forEach(x => x.onclick = closeZSheet);
         d.querySelectorAll('[data-zz]').forEach(x => x.onclick = () => { zoom = Math.min(220, Math.max(80, zoom + (+x.dataset.zz))); applyZoom(); syncZSheet(); });
-        d.querySelectorAll('[data-lh]').forEach(x => x.onclick = () => { lhIdx += (+x.dataset.lh); applyLh(); });
-        d.querySelector('#zreset').onclick = () => { zoom = 100; applyZoom(); syncZSheet(); };
+        d.querySelectorAll('[data-lhcyc]').forEach(x => x.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; applyLh(); });
+        d.querySelectorAll('[data-zreset]').forEach(x => x.onclick = () => { zoom = 100; applyZoom(); syncZSheet(); });
     }
     syncZSheet();
     d.classList.add('open');
@@ -805,6 +842,7 @@ function viewIndex() {
     const R = 2 * Math.PI * 19, off = R * (1 - Math.min(100, Math.max(0, rt.pct)) / 100);
     const startLabel = lt && last ? 'متابعة القراءة' : 'ابدأ القراءة';
     const chapLabel = lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.n)}` : '';
+    topSub = 'تفسير الكتاب المقدس';
     shell(APPX, `
   <section class="codex" aria-label="افتتاحية التطبيق">
     <div class="cdxphoto">
@@ -874,8 +912,9 @@ function viewTestament(t) {
     const cb = books.filter(b => !isAdd(b)), ab = books.filter(isAdd);
     const rd = cb.reduce((s, b) => s + (read[b.id] || []).length, 0);
     const tt = cb.reduce((s, b) => s + b.ch.length, 0);
-    const body = `<h2 class="tsec">${name} <span class="cap">${ar(cb.length)} سفرًا · ${ar(rd)} من ${ar(tt)} إصحاحًا</span></h2><div class="grid">${cb.map(bookCard).join('')}</div>`;
-    shell('', body, '#/');
+    const body = `<h2 class="tsec"><span class="cap">${ar(cb.length)} سفرًا · ${ar(rd)} من ${ar(tt)} إصحاحًا</span></h2><div class="grid">${cb.map(bookCard).join('')}</div>`;
+    topSub = 'الكتاب المقدس';
+    shell(name, body, '#/');
 }
 
 // ---------- book page: chapters / introduction / summary ----------
@@ -939,6 +978,7 @@ async function viewBook(b, keep) {
         const pb = BOOKS.find(x => x.id === PART[b.id]);
         if (pb) body += `<h2 class="allsec">جزء داخل السفر</h2><div class="grid"><a class="card" href="#/b/${pb.id}"><span class="nm">${esc(pb.name)}</span><span class="dt">${ar(pb.ch.length)} إصحاحًا · جزء داخل ${esc(b.name)}</span></a></div>`;
     }
+    topSub = b.test === 'NT' ? 'العهد الجديد' : 'العهد القديم';
     shell(esc(b.name), body, PART_OF[b.id] ? '#/b/' + PART_OF[b.id] : '#/');
     $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
     const cp = document.getElementById('chpick'), cl = document.getElementById('chplist');
@@ -1018,6 +1058,7 @@ async function viewChapter(b, n, keepTab) {
     const key = posKey(b, n), st = getPos(key);
     if (!keepTab) { curTab = st.tab || 'text'; ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
+    topSub = 'الإصحاح ' + arsc(n);
     shell(esc(b.name), '<p class="cap">جارٍ التحميل…</p>', '#/b/' + b.id);
     let data = b.ch, ch0 = null;
     try { ch0 = await getChapter(b, n); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
@@ -1035,7 +1076,7 @@ async function viewChapter(b, n, keepTab) {
     if (curTab === 'text') {
         const prevN = i > 0 ? data[i - 1].n : null, nextN = i < data.length - 1 ? data[i + 1].n : null;
         const sel = selVerses[b.id + '.' + n] || [];
-        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="zb"><button class="btn" data-z="-10" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="10" aria-label="تكبير الخط">أ+</button></div><div class="rrow2"><button class="btn t-gold" id="lhbtn" aria-label="تباعد الأسطر">${lhLabel()}</button><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button></div></div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevN) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextN) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
+        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button></div></div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevN) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextN) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
@@ -1175,6 +1216,7 @@ let searchTok = 0;
 async function viewSearch(q) {
     NOTES = null;
     const tok = ++searchTok, k = norm(q);
+    topSub = 'بحث في الكتاب المقدس';
     shell(esc('نتائج البحث'), `<p class="cap">البحث عن «${esc(q)}»</p><div class="prog"><i id="sp"></i></div><p class="cap" id="sst">جارٍ البحث…</p><div id="sres" class="pts"></div>`, '#/');
     const out = []; let i = 0;
     for (const b of BOOKS) {
