@@ -221,3 +221,31 @@ window.pxTheme = function () {
   addEventListener('load', inject);
   setTimeout(inject, 500);
 })();
+
+/* ===== ترويسة النموذج الموحّد (اعرف) ===== */
+(function () {
+  var HOME = 'https://chapter-in-a-minute.github.io/';
+  function build() {
+    var h = document.querySelector('header.top');
+    if (!h || h.getAttribute('data-tpl') === '1') return;
+    h.setAttribute('data-tpl', '1');
+    var hub = h.querySelector('a.hub'); if (hub) hub.style.display = 'none';
+    var brand = h.querySelector('.brand');
+    if (brand) brand.classList.add('tpltitle');
+    var wrap = document.createElement('div');
+    wrap.className = 'tplhead';
+    wrap.innerHTML = '<a class="bk" href="' + HOME + '" aria-label="رجوع"><img src="/psychopathy/apple-touch-icon.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>';
+    h.insertBefore(wrap, h.firstChild);
+    if (brand && !h.querySelector('.tplsub')) {
+      var p = document.createElement('p');
+      p.className = 'tplsub';
+      p.textContent = 'علم النفس والاضطرابات والسلوك بلغة واضحة';
+      brand.parentNode.insertBefore(p, brand.nextSibling);
+    }
+    var thm = h.querySelector('.thm'); if (thm) thm.classList.add('tplmoon');
+  }
+  build();
+  document.addEventListener('DOMContentLoaded', build);
+  setTimeout(build, 400); setTimeout(build, 1600);
+  new MutationObserver(build).observe(document.documentElement, { childList: true, subtree: true });
+})();

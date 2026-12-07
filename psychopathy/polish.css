@@ -119,3 +119,36 @@ blockquote{border-inline-start:4px solid var(--gold)}
 .top .brand{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;min-width:52px;overflow-wrap:normal}
 .tbl-wrap tbody th{white-space:normal;min-width:7em}
 @media(max-width:600px){.tbl-wrap table{min-width:0}.tbl-wrap table{font-size:.84em}.tbl-wrap th,.tbl-wrap td{padding:8px 7px}.tbl-wrap tbody th{min-width:0}}
+
+/* ===== ترويسة النموذج الموحّد (اعرف) ===== */
+body{background:#f5efe3!important}
+header.top{background:transparent!important;border:0!important;box-shadow:none!important;padding:10px 0 0!important;
+  position:relative!important;display:block!important;text-align:center!important}
+.tplhead{text-align:center}
+.tplhead .bk{display:inline-block;text-decoration:none}
+.tplhead .bk img{display:block;margin:0 auto;width:84px;height:84px;border-radius:24px;object-fit:cover;
+  border:2px solid #b08d3f;box-shadow:0 0 0 4px rgba(176,141,63,.4),0 8px 20px rgba(90,60,30,.28)}
+.tplhead .bk .bl{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 12px 3px 10px;
+  border:1px solid #b08d3f;border-radius:999px;background:#fffdf7;color:#7c2233;font-size:13.6px;font-weight:700;line-height:1.6}
+.tplhead .bk .bl::before{content:"\2039";font-size:13px;color:#b08d3f}
+header.top .brand{display:block!important;font-size:27.2px!important;font-weight:700!important;color:#7c2233!important;
+  margin:6px 0 0!important;text-align:center!important;background:none!important;border:0!important;line-height:1.5!important}
+header.top .tplsub{font-size:14.4px;color:#6b5d4d;margin:2px 0 0;text-align:center;line-height:1.5}
+header.top::after{content:"";display:block;width:100%;height:1.5px;background:#b08d3f;margin:14px 0 10px}
+header.top .zb{display:inline-flex;gap:7px;justify-content:center;margin:0 3px}
+header.top .tbtn{background:#fffdf8!important;color:#2b2118!important;border:1px solid #a97b22!important;
+  border-radius:999px!important;min-height:42px!important;box-shadow:0 2px 6px rgba(90,60,30,.08)!important}
+header.top .tbtn.tplmoon{position:absolute!important;top:10px!important;inset-inline-start:14px!important;
+  width:42px!important;height:42px!important;min-width:42px!important;border-radius:999px!important;
+  border:1px solid #a97b22!important;background:#fffdf8!important;color:#1c2a2f!important;font-size:18px!important;padding:0!important}
+@media(min-width:820px){.tplhead .bk img{width:96px;height:96px;border-radius:26px}header.top .brand{font-size:32px!important}header.top .tplsub{font-size:16px}}
+html[data-theme=dark] body{background:#171310!important;color:#efe7da!important}
+html[data-theme=dark] header.top .brand{color:#d08a97!important}
+html[data-theme=dark] header.top .tplsub{color:#b3a69b!important}
+html[data-theme=dark] header.top::after{background:#d9b36a}
+html[data-theme=dark] header.top .tbtn{background:#241d17!important;color:#efe7da!important;border-color:#d9b36a!important;box-shadow:none!important}
+html[data-theme=dark] header.top .tbtn.tplmoon{background:#241d17!important;color:#d08a97!important;border-color:#d9b36a!important}
+html[data-theme=dark] header.top .tplhead .bl{background:#241d17!important;color:#d08a97!important;border-color:#d9b36a!important;box-shadow:none!important}
+main.page > h1:has(+ .intro){display:none!important}
+main.page > .intro{display:none!important}
+header.top .zb{margin-top:8px!important}
