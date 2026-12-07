@@ -482,7 +482,7 @@ function loadHi(sc){
   if (!sc) return Promise.resolve(null);
   if (hiP[sc.id]) return hiP[sc.id];
   hiP[sc.id] = new Promise(function(res){
-    var done = function(){ var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = window.SCENE_HI[sc.id]; };
+    var done = function(){ var src = window.SCENE_HI && window.SCENE_HI[sc.id]; if (!src) { res(null); return; } var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_HI && window.SCENE_HI[sc.id]) { done(); return; }
     var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=p18dee32653'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
   });
