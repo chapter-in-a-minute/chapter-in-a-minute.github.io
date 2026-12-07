@@ -217,8 +217,34 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .row{border-color:#3a3128}
 </style>
 </head>
 <body>
-<script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
-(function(){try{if(sessionStorage.getItem('sh-tried'))return;function fail(){if(sessionStorage.getItem('sh-tried'))return;sessionStorage.setItem('sh-tried','1');try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});}catch(e){}try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){location.reload()},function(){location.reload()});}catch(e){location.reload();}}addEventListener('error',function(){setTimeout(fail,300)},true);setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);}catch(e){}})();
+<script>/* <<<heal-scope>>>
+ self-heal محدود بالنطاق: بنفصل تسجيل الـSW بتاع صفحة /aerf/ القديمة وبنمسح كاشاته هو بس، ومش بنعمل أي مسح وإحنا أوفلاين. */
+(function(){try{
+ if(sessionStorage.getItem('sh-tried'))return;
+ var PREFIX=['aerf-shell-','aerf-data'];
+ var BASE=(function(){try{return new URL('./',document.baseURI).href}catch(e){return location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}})();
+ function mine(k){for(var i=0;i<PREFIX.length;i++)if(k.indexOf(PREFIX[i])===0)return true;return false}
+ function ownCaches(){return caches.keys().then(function(ks){return ks.filter(mine)}).catch(function(){return[]})}
+ function ownRegs(){
+  if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve([]);
+  return navigator.serviceWorker.getRegistrations().then(function(rs){return rs.filter(function(r){
+   if(r.scope===BASE)return true;
+   var w=[r.active,r.waiting,r.installing];
+   for(var i=0;i<w.length;i++)if(w[i]&&w[i].scriptURL&&w[i].scriptURL.indexOf(BASE)===0)return true;
+   return false})}).catch(function(){return[]});
+ }
+ function fail(){
+  if(sessionStorage.getItem('sh-tried'))return;
+  if(navigator.onLine===false)return;
+  sessionStorage.setItem('sh-tried','1');
+  var done=function(){try{location.reload()}catch(e){}};
+  Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
+               ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
+ }
+ addEventListener('error',function(){setTimeout(fail,300)},true);
+ setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
+}catch(e){}})();
+/* <<<end heal-scope>>> */
 </script>
 
 <div id="app"></div>

@@ -155,6 +155,68 @@ header small{font-size:.66em!important;line-height:1.2}
 .aboutbox p{margin:0 0 8px;line-height:1.9;color:var(--t)}
 .aboutbox .aboutlead{background:var(--c);border:1.5px solid var(--gold2);border-radius:16px;padding:14px;color:var(--t);font-weight:700}
 .aboutver{color:var(--m);font-size:.85em}
+
+/* ===== نموذج «عظات» الموحد — هيدر كبسولات ===== */
+header.top{position:sticky!important;top:0!important;z-index:20!important;display:block!important;text-align:center!important;
+  margin:0!important;padding:calc(env(safe-area-inset-top) + 10px) 14px 2px!important;background:var(--bg)!important;
+  color:var(--r)!important;border:0!important;box-shadow:none!important}
+header.top .bar{display:flex!important;justify-content:center!important;width:100%!important;height:auto!important;
+  min-height:0!important;margin:0!important;line-height:0!important}
+header.top button.tbk{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;
+  width:max-content!important;margin:0 auto!important;background:none!important;border:0!important;padding:0!important;
+  box-shadow:none!important;line-height:0!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
+header.top button.tbk:active{opacity:.75!important}
+header.top img.hicon{width:84px!important;height:84px!important;border-radius:24px!important;margin:0!important;
+  border:2px solid var(--gold)!important;background:var(--c)!important;object-fit:cover!important;
+  box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 4px rgba(176,141,63,.4)!important}
+header.top .tbk .bl{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:3px 12px 3px 10px!important;
+  border:1px solid var(--gold)!important;border-radius:999px!important;background:var(--c)!important;color:var(--r)!important;
+  font-size:13.6px!important;font-weight:700!important;line-height:1.6!important;box-shadow:0 2px 10px rgba(90,60,30,.1)!important}
+header.top .tbk .bl::before{content:"\203A"!important;font-size:13px!important;font-weight:800!important;line-height:1!important;margin:0!important}
+header.top .tbk.plain .bl{visibility:hidden!important}
+header.top .hd{display:block!important;width:100%!important;text-align:center!important;line-height:normal!important}
+header.top h1{font-size:27.2px!important;line-height:1.5!important;font-weight:700!important;color:var(--r)!important;
+  margin:0!important;letter-spacing:0!important;font-family:'KapsNaskh',serif!important}
+header.top small{display:block!important;font-size:14.4px!important;font-weight:400!important;line-height:1.55!important;
+  color:var(--m)!important;margin:2px 0 0!important}
+header.top::after{content:""!important;display:block!important;height:1.5px!important;background:var(--gold)!important;margin:14px 14px 0!important}
+.topbar .back{display:none!important}
+.topbar{justify-content:center!important;margin:0 0 8px!important;min-height:0!important}
+@media(min-width:700px){
+  header.top img.hicon{width:96px!important;height:96px!important;border-radius:26px!important}
+  header.top h1{font-size:32px!important}
+  header.top small{font-size:16px!important}
+}
+
+/* ===== الوضع الليلي: زرار + تحكم يدوي ===== */
+html[data-theme=dark]{background:#171310!important;color-scheme:dark!important}
+html[data-theme=light]{background:#fbf6ec!important;color-scheme:light!important}
+header.top .tbtn.thm{position:absolute!important;inset-inline-start:14px!important;top:calc(env(safe-area-inset-top) + 10px)!important;
+  width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;padding:0!important;border-radius:999px!important;
+  background:#fffdf8!important;border:1px solid #a97b22!important;box-shadow:0 2px 6px rgba(90,60,30,.08)!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#1c2a2f!important;
+  font-size:18px!important;line-height:1!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
+header.top .tbtn.thm:active{transform:scale(.94)!important}
+:root[data-theme=dark]{--bg:#171310;--c:#241d17;--t:#f2e8d4;--m:#b3a693;--line:#3a2f24;--gold:#d9b36a;--gold2:#4a3a24}
+:root[data-theme=dark] body{background:#171310!important;color:#f2e8d4!important}
+:root[data-theme=dark] header.top{background:#171310!important}
+:root[data-theme=dark] header.top h1{color:#e5bd6a!important}
+:root[data-theme=dark] header.top small{color:#b3a693!important}
+:root[data-theme=dark] header.top .tbtn.thm{background:#241d17!important;border-color:rgba(229,189,106,.7)!important;color:#e5bd6a!important}
+:root[data-theme=dark] header.top .tbk .bl{background:#241d17!important;color:#f2e8d4!important;border-color:rgba(229,189,106,.7)!important}
+:root[data-theme=dark] .datein{background:#241d17!important;color:#f2e8d4!important;border-color:#5a4a2e!important}
+:root[data-theme=dark] .drum{background:#241d17!important;border-color:#5a4a2e!important}
+:root[data-theme=dark] .di.on{background:#171310!important}
+:root[data-theme=dark] .abouthead h2,:root[data-theme=dark] .aboutbox h3{color:#e5bd6a!important}
+:root[data-theme=dark] .aboutbox p{color:#f2e8d4!important}
+:root[data-theme=dark] .aboutlead{background:#241d17!important;border-color:#5a4a2e!important;color:#f2e8d4!important}
+:root[data-theme=dark] .back{background:#241d17!important;color:#e5bd6a!important;border-color:#d9b36a!important}
+:root[data-theme=dark] #about{background:#171310!important}
+:root[data-theme=dark] .credit{color:#b3a693!important}
+
+:root[data-theme=dark] .card b,:root[data-theme=dark] .mcard b,:root[data-theme=dark] .daycard b{color:#f2e8d4!important}
+:root[data-theme=dark] .mcard i,:root[data-theme=dark] .daycard .cnt{color:#7a2230!important}
+:root[data-theme=dark] .card *, :root[data-theme=dark] .mcard *{border-color:#5a4a2e}
 </style></head><body>
 <script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
 (function(){try{
@@ -171,7 +233,7 @@ header small{font-size:.66em!important;line-height:1.2}
 </script>
 
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
-<header><img class="hicon" src="icon-192.png" alt=""><h1>كبسولات روحية</h1><div class="rule"></div><small>نيافة الأنبا بنيامين مطران المنوفية</small></header>
+<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar"><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div></header>
 <main id="m"></main>
 <button id="aboutBtn" type="button">عن التطبيق</button>
 <div id="about" hidden>
@@ -183,7 +245,7 @@ header small{font-size:.66em!important;line-height:1.2}
     <h3>المصادر</h3>
     <p>محتوى الكبسولات من كبسولات نيافة الأنبا بنيامين، مطران المنوفية.</p>
     <h3>الإصدار</h3>
-    <p class="aboutver" id="aboutVer">kaps-v4</p>
+    <p class="aboutver" id="aboutVer">٤</p>
   </div>
 </div>
 <script>
@@ -193,7 +255,7 @@ header small{font-size:.66em!important;line-height:1.2}
  b.onclick=open;c.onclick=close;
  addEventListener('popstate',function(){if(!o.hidden)close();});
  addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.hidden)close();});
- fetch('sw.js').then(function(r){return r.text()}).then(function(t){var m=t.match(/V\s*=\s*'([^']+)'/);var v=document.getElementById('aboutVer');if(m&&v)v.textContent=m[1];}).catch(function(){});
+ fetch('sw.js').then(function(r){return r.text()}).then(function(t){var m=t.match(/V\s*=\s*'([^']+)'/);}).catch(function(){});
 })();
 </script>
 
@@ -239,7 +301,7 @@ function year(y){
   const yrs=yearsList();
   curYear=yrs.indexOf(+y)>=0?+y:curYear;
   if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
-  m.innerHTML=`<div class="topbar"><a class="back" href="/aerf2/" onclick="if(history.length>1){event.preventDefault();history.back()}">رجوع</a></div>`+
+  m.innerHTML=`<div class="topbar"><a class="back" href="#/">رجوع</a></div>`+
    `<div class="ctrls"><div class="drumwrap"><div class="drum" id="drum">`+
     yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
     `</div></div>`+
@@ -385,4 +447,24 @@ if('serviceWorker' in navigator){
     if(hadSW&&!reloading){ reloading=true; location.reload(); }
   });
 }
-</script></body></html>
+</script><script>(function(){var pill=document.querySelector('header.top .tbk');if(!pill)return;
+function src(){return document.querySelector('#m .topbar a.back');}
+function sync(){var a=src();if(a){pill.classList.remove('plain');pill.setAttribute('aria-label','رجوع');}else{pill.classList.add('plain');pill.removeAttribute('aria-label');}}
+pill.addEventListener('click',function(){var a=src();if(a){a.click();}});
+var m=document.getElementById('m');
+new MutationObserver(sync).observe(m,{childList:true,subtree:true});
+addEventListener('hashchange',function(){setTimeout(sync,30);});
+setTimeout(sync,50);})();</script>
+<script>(function(){var K='ekhah-theme.v1',theme='auto';
+try{var v=localStorage.getItem(K);if(v)theme=JSON.parse(v);}catch(e){}
+var ICON={auto:'\u25D0',light:'\u2600',dark:'\u263E'},LBL={auto:'الوضع: تلقائي (يتبع النظام)',light:'الوضع: نهاري',dark:'الوضع: ليلي'};
+function pd(){return window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;}
+function apply(){var dark=theme==='dark'||(theme==='auto'&&pd());var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.dataset.pref=theme;
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#171310':'#fbf6ec');
+var b=document.getElementById('tb');if(b){var ic=ICON[theme]||ICON.auto;if(b.textContent!==ic)b.textContent=ic;b.title=LBL[theme]||'';b.setAttribute('aria-label',LBL[theme]||'تغيير الوضع');}}
+function cycle(){theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem(K,JSON.stringify(theme));}catch(e){}apply();}
+apply();
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){if(theme==='auto')apply();});}catch(e){}
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(t){e.preventDefault();cycle();}},true);
+})();</script>
+</body></html>

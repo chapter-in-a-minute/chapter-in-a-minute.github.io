@@ -5,7 +5,8 @@
 <base href="/chapter/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>كتاب مقدس · اعرف</title>
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f5efe3">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#171310">
 <style>html{background:#f7f4ee}html[data-theme=dark]{background:#111716}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#111716}}</style>
 <script>try{var _t=JSON.parse(localStorage.getItem('ekhah-theme.v1')||'"auto"');var _d=_t==='dark'||(_t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);var _r=document.documentElement;_r.dataset.theme=_d?'dark':'light';_r.dataset.pref=_t;}catch(e){}</script>
 <meta name="description" content="الكتاب المقدس بنص فان دايك، بنفس صفحات تطبيق إصحاح في دقيقة. يعمل دون إنترنت.">
@@ -15,14 +16,6 @@
 <style id="aerf-soul">
 
 /* ===== اعرف: نفس روح الصفحة الرئيسية ===== */
-/* ١) زرار الرجوع واضح: إطار ذهبي + سهم + مساحة لمس ٤٤px */
-header.top a[aria-label="رجوع"]{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;
-  min-height:44px;padding:0 16px;border:1.5px solid var(--gold,#b08a3a);border-radius:999px;
-  font-weight:800;font-size:1rem;line-height:1;text-decoration:none;white-space:nowrap;
-  box-shadow:0 3px 10px rgba(0,0,0,.14);transition:transform .16s ease,box-shadow .16s ease;
-}
-header.top a[aria-label="رجوع"]::before{content:"›";font-size:1.35em;line-height:1;margin-inline-end:1px;color:var(--gold,#b08a3a)}
 /* ٢) مفيش فراغ أعلى الصفحة */
 header.top{margin-top:0!important}
 /* ٣) حركة دخول ناعمة واحترام تقليل الحركة */
@@ -33,14 +26,11 @@ header.top{margin-top:0!important}
   .grid .card:nth-child(3),.picks .pick:nth-child(3){animation-delay:.14s}
   .grid .card:nth-child(4){animation-delay:.21s}
   a.card:hover,.pick:hover,.tiles .rd:hover{transform:translateY(-4px)}
-  header.top a[aria-label="رجوع"]:active{transform:scale(.95)}
 }
 @media (prefers-reduced-motion: reduce){
   .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:none!important;transition:none!important}
 }
 
-/* أيقونة التطبيق أكبر */
-header.top .brand img{width:84px;height:84px;border-radius:20px}
 
 </style>
 <style>

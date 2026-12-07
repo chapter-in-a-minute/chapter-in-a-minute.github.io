@@ -6,7 +6,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ORN = '<svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>';
-  const head = (title, sub, back) => `<header class="top"><div class="bar">${back ? `<a class="ib" href="${back}" aria-label="رجوع"><span class="ar" aria-hidden="true">›</span>رجوع</a>` : `<a class="ib" href="${HOME}" aria-label="${HUB}">${HUB}</a>`}</div><div class="hd"><h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1>${ORN}</div></header>`;
+  const head = (title, sub, back) => `<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar">${back ? `<a class="tbk" href="${back}" aria-label="رجوع"><img src="/occasions/icons/icon-192.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>` : `<a class="tbk plain" href="${HOME}" aria-label="${HUB}"><img src="/occasions/icons/icon-192.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>`}</div><div class="hd"><h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></div></header>`;
   const ar = n => String(n); /* أرقام إنجليزية */
   const tcnt = n => n === 1 ? 'عنوان واحد' : ar(n) + ' عناوين';
   const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
@@ -152,4 +152,25 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
   function mount() { if (!document.body.contains(b)) document.body.appendChild(b); upd(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
   addEventListener('scroll', upd, { passive: true });
+})();
+
+/* ---------- الوضع: تلقائي / نهاري / ليلي ---------- */
+(function(){
+  var K='ekhah-theme.v1',theme='auto';
+  try{var v=localStorage.getItem(K);if(v)theme=JSON.parse(v);}catch(e){}
+  var ICON={auto:'\u25D0',light:'\u2600',dark:'\u263E'};
+  var LBL={auto:'الوضع: تلقائي (يتبع النظام)',light:'الوضع: نهاري',dark:'الوضع: ليلي'};
+  function pd(){return window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;}
+  function apply(){
+    var dark=theme==='dark'||(theme==='auto'&&pd());var r=document.documentElement;
+    r.dataset.theme=dark?'dark':'light';r.dataset.pref=theme;
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#0a1317':'#f5efe3');
+    var b=document.getElementById('tb');
+    if(b){var ic=ICON[theme]||ICON.auto;if(b.textContent!==ic)b.textContent=ic;b.title=LBL[theme]||'';b.setAttribute('aria-label',LBL[theme]||'تغيير الوضع');}
+  }
+  function cycle(){theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem(K,JSON.stringify(theme));}catch(e){}apply();}
+  apply();
+  try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){if(theme==='auto')apply();});}catch(e){}
+  document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(t){e.preventDefault();cycle();}},true);
+  new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
 })();
