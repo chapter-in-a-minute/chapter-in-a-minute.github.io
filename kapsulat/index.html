@@ -111,6 +111,19 @@ main{max-width:640px;padding:14px 16px 90px}
 .row.three .btn .ic{display:block;margin:0 auto 2px}
 .jumpcol{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0}
 .readrow{margin:2px 0 14px}
+
+/* ===== ٢) هيدر بالنص + صف واحد للسنوات والتاريخ (٧ ديسمبر) ===== */
+header{padding:7px 12px 3px!important}
+header img.hicon{width:44px!important;height:44px!important;border-radius:13px!important;margin:0 auto 5px!important;border:2px solid var(--gold)!important;box-shadow:0 3px 10px rgba(90,60,30,.2),0 0 0 3px var(--ring)!important}
+header h1{font-size:1.16em!important;letter-spacing:.2px}
+header .rule{width:min(100%,140px)!important;margin:4px auto 3px!important;height:2px!important}
+header small{font-size:.66em!important;line-height:1.2}
+@media(min-width:700px){header img.hicon{width:52px!important;height:52px!important;border-radius:15px!important}header h1{font-size:1.28em!important}}
+.topbar{margin:0 0 4px}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 2px;flex-wrap:nowrap}
+.ctrls .datein{width:140px;min-width:0;font-size:.88em;padding:0 6px;min-height:44px}
+.ctrls .btn.s{font-size:.8em;padding:0 12px;min-height:44px;white-space:nowrap;flex:0 0 auto}
+.drumwrap{width:68px!important;height:126px!important}
 .readrow .btn.s{min-height:40px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center}
 .grid.dgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px;direction:rtl}
 .grid.dgrid .daycard{padding:10px 4px 12px;gap:2px}
@@ -171,10 +184,11 @@ function year(y){
   const yrs=yearsList();
   curYear=yrs.indexOf(+y)>=0?+y:curYear;
   if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
-  m.innerHTML=`<div class="topbar"><a class="back" href="/aerf2/">رجوع</a><div class="drumwrap"><div class="drum" id="drum">`+
+  m.innerHTML=`<div class="topbar"><a class="back" href="/aerf2/">رجوع</a></div>`+
+   `<div class="ctrls"><div class="drumwrap"><div class="drum" id="drum">`+
     yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
-    `</div></div></div>`+
-   `<div class="jumpcol"><input class="datein" type="date" id="jd" value="${todayStr()}"><button class="btn s" onclick="jump()">روح للتاريخ</button></div>`+
+    `</div></div>`+
+   `<input class="datein" type="date" id="jd" value="${todayStr()}"><button class="btn s" onclick="jump()">روح للتاريخ</button></div>`+
    `<div class="row readrow"><button class="btn l s" onclick="z(-10)">A−</button><button class="btn l s" id="zp" onclick="z(0)">${zoom}%</button><button class="btn l s" onclick="z(10)">A+</button></div>`+
    `<div class="grid m4" id="mgrid">`+monthCards(curYear)+`</div>`;
   initDrum(yrs);
