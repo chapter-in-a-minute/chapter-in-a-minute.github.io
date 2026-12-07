@@ -321,5 +321,14 @@ function applyData(d){
   if(sig===null){const t=document.getElementById('splashmsg');if(t)t.textContent='محتاج نت أول مرة عشان نحمّل الكبسولات'}
 })();
 addEventListener('hashchange',route);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator){
+  var hadSW=!!navigator.serviceWorker.controller,reloading=false;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+    try{reg.update()}catch(e){}
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden){ try{reg.update()}catch(e){} } });
+  }).catch(function(){});
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(hadSW&&!reloading){ reloading=true; location.reload(); }
+  });
+}
 </script></body></html>
