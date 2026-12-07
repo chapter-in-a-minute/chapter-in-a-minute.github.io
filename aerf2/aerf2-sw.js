@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-178';
+const BUILD = 'aerf2-179';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
