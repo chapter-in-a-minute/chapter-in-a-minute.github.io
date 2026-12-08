@@ -166,7 +166,7 @@ header.top[data-appbar]{min-height:52px!important;max-height:52px!important;box-
 </style>
 <style>
 header.top[data-appbar]{
-  height:var(--bar-h,65px)!important;min-height:var(--bar-h,65px)!important;max-height:var(--bar-h,65px)!important;
+  height:var(--bar-h,195px)!important;min-height:var(--bar-h,195px)!important;max-height:var(--bar-h,195px)!important;
   padding:0 12px!important;box-sizing:border-box!important;width:100%!important;max-width:560px!important;
   margin-inline:auto!important;align-items:center!important;display:grid!important}
 header.top[data-appbar] .hd2{height:100%!important}
@@ -176,6 +176,17 @@ header.top[data-appbar]{grid-template-columns:auto 1fr auto!important}
 header.top .bk{grid-column:1!important;justify-self:start!important}
 header.top .hd2{grid-column:2!important}
 header.top .moon{grid-column:3!important;justify-self:end!important}
+</style>
+<style>
+/* ===== توزيع الستارة: عمود متوسّط رأسيًا داخل ارتفاع ١٩٥ ===== */
+header.top[data-appbar]{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:0 12px!important;height:var(--bar-h,195px)!important;min-height:var(--bar-h,195px)!important;max-height:var(--bar-h,195px)!important;overflow:hidden!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important}
+header.top[data-appbar] .bk{order:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;margin:0!important}
+header.top[data-appbar] .bk img{width:64px!important;height:64px!important;border-radius:18px!important}
+header.top[data-appbar] .bk .bl{height:auto!important;min-height:0!important;font-size:12.5px!important;padding:3px 12px 3px 10px!important}
+header.top[data-appbar] .hd2{order:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;text-align:center!important;height:auto!important}
+header.top[data-appbar] .hd2 h1{text-align:center!important;font-size:24px!important;line-height:1.3!important;margin:0!important}
+header.top[data-appbar] .hd2 p{display:block!important;text-align:center!important;font-size:13.5px!important;margin:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+header.top[data-appbar] .moon{position:absolute!important;top:10px!important;inset-inline-start:12px!important;width:44px!important;height:44px!important;min-width:44px!important;margin:0!important;z-index:2!important}
 </style>
 </head>
 <body>
