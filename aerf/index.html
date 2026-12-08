@@ -658,7 +658,7 @@ async function bibleBook(id) {
   let h = head(b.name, b.test === 'OT' ? '#/bible/ot' : '#/bible/nt');
   h += `<div class="wrap"><div class="hero"><h1>${esc(b.name)}</h1><p class="sub">${ar(b.ch.length)} إصحاحًا</p></div>`;
   h += `<div class="list" style="grid-template-columns:repeat(auto-fill,minmax(72px,1fr));display:grid">`;
-  h += b.ch.map(c => `<a class="row" style="justify-content:center;padding:14px 6px" href="#/bible/b/${id}/${c.n}"><span class="tt">${ar(c.n)}</span></a>`).join('');
+  h += b.ch.map(c => `<a class="row" style="justify-content:center;padding:14px 6px" href="#/bible/b/${id}/${c.k != null ? c.k : c.n}"><span class="tt">${ar(c.n)}</span></a>`).join('');
   h += `</div><p class="back"><a href="#/${b.test === 'OT' ? 'bible/ot' : 'bible/nt'}">‹ رجوع</a></p></div>`;
   return h;
 }
@@ -668,17 +668,19 @@ async function chapterData(b, n) {
     try { return await jget(CH + 'data/c/' + h + '/' + n + '.json'); } catch (e) { }
   }
   const all = await jget(CH + 'data/' + b.file);
-  return (all || []).find(x => +x.n === +n) || null;
+  return (all || []).find(x => String(x.k != null ? x.k : x.n) === String(n)) || null;
 }
 async function bibleChapter(id, n) {
   const b = (await booksData()).find(x => x.id === id);
   if (!b) return `<div class="wrap"><p class="load">السفر غير موجود.</p></div>`;
   const c = await chapterData(b, n);
   if (!c) return `<div class="wrap"><p class="load">لم يُعثر على الإصحاح.</p></div>`;
-  const prev = +n > 1 ? `<a class="tb" href="#/bible/b/${id}/${+n - 1}">‹ السابق</a>` : '<span></span>';
-  const next = +n < b.ch.length ? `<a class="tb" href="#/bible/b/${id}/${+n + 1}">التالي ›</a>` : '<span></span>';
-  let h = head(b.name + ' ' + ar(n), '#/bible/b/' + id);
-  h += `<div class="wrap"><div class="hero"><h1>${esc(c.t || b.name + ' ' + ar(n))}</h1><p class="sub">${esc(b.name)} · الإصحاح ${ar(n)}</p></div>`;
+  /* الإصحاح بيتحدد بمفتاحه (c.k) لأن دانيال وأستير فيهم إصحاحات تتمة بنفس الرقم */
+  const kn = x => (x.k != null ? x.k : x.n), ci = b.ch.findIndex(x => String(kn(x)) === String(n));
+  const prev = ci > 0 ? `<a class="tb" href="#/bible/b/${id}/${kn(b.ch[ci - 1])}">‹ السابق</a>` : '<span></span>';
+  const next = ci >= 0 && ci < b.ch.length - 1 ? `<a class="tb" href="#/bible/b/${id}/${kn(b.ch[ci + 1])}">التالي ›</a>` : '<span></span>';
+  let h = head(b.name + ' ' + ar(c.n), '#/bible/b/' + id);
+  h += `<div class="wrap"><div class="hero"><h1>${esc(c.t || b.name + ' ' + ar(c.n))}</h1><p class="sub">${esc(b.name)} · الإصحاح ${ar(c.n)}${c.add ? ' (تتمة)' : ''}</p></div>`;
   if (c.g) h += `<p style="text-align:center;color:var(--brand);font-weight:600;margin:6px 0 18px">«${esc(c.g)}»</p>`;
   if (c.s) h += `<div class="prose" style="margin-bottom:14px"><p>${esc(c.s)}</p></div>`;
   if ((c.v || []).length) {

@@ -458,6 +458,8 @@ header.top.home h1{font-size:calc(19px*min(var(--z),1.4));white-space:normal;lin
 @media(max-width:340px){.tchoice{grid-template-columns:1fr}}
 .tagadd{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:8px;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.45);color:#8a6d12;font-family:var(--font-pt);font-size:10.5px;font-weight:700;vertical-align:middle}
 :root[data-theme=dark] .tagadd{color:var(--goldl);background:rgba(201,162,39,.2)}
+.chchip .tagadd{font-size:8.5px;padding:0 4px;border-radius:6px;margin-inline-start:3px;vertical-align:super}
+.card .num .tagadd{font-size:9.5px;padding:0 5px;border-radius:6px;margin-inline-start:5px}
 .allsec.adds{margin-top:22px}
 .totop{position:fixed;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--wine);font-family:var(--font-pt);font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.16);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
