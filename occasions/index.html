@@ -76,12 +76,15 @@
 <script>/* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{
  if(!('serviceWorker' in navigator))return;
- var had=!!navigator.serviceWorker.controller,re=false;
- function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(r)try{r.update()}catch(e){}})}catch(e){}}
+ var had=!!navigator.serviceWorker.controller,re=false,GUARD='occ-sw-reloaded';
+ function reloadOnce(){ if(!had||re)return; try{ if(sessionStorage.getItem(GUARD))return; sessionStorage.setItem(GUARD,'1'); }catch(e){} re=true; location.reload(); }
+ function poke(r){ try{ if(r&&r.waiting){ r.waiting.postMessage('skip'); reloadOnce(); } }catch(e){} }
+ function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update()}catch(e){};poke(r);
+   var n=0,iv=setInterval(function(){n++;poke(r);if(n>15)clearInterval(iv)},1000);})}catch(e){}}
  addEventListener('load',upd);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
  setInterval(upd,1800000);
- navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!re){re=true;location.reload()}});
+ navigator.serviceWorker.addEventListener('controllerchange',reloadOnce);
 }catch(e){}})();
 </script>
 <style>.appcredit{padding:20px 18px 30px;text-align:center}.appcredit p{color:#6b5d4d;font-size:.7rem;opacity:.85;line-height:1.7;margin:0}html[data-theme="dark"] .appcredit p{color:#b3a693}</style><footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p></footer>
