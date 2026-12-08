@@ -2,10 +2,8 @@
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
 <meta charset="utf-8">
-<link rel="preload" href="fonts/amiri-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/aref-ruqaa.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/noto-kufi-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/amiri-700.eab4a738.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -28,20 +26,20 @@
 <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
 <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
-<link rel="icon" type="image/png" sizes="192x192" href="6-app-icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.5395fd35.png">
 <link rel="apple-touch-icon" sizes="180x180" href="7-app-icon-180.png">
 <title>مخرج الكبسولة — إنشاء صورة</title>
 <style>
-@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:block;src:url(fonts/amiri-400.woff2) format('woff2')}
-@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:block;src:url(fonts/amiri-700.woff2) format('woff2')}
-@font-face{font-family:'ArefRuqaa';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/aref-ruqaa.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-400.c35e08d6.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-700.eab4a738.woff2) format('woff2')}
+@font-face{font-family:'ArefRuqaa';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/aref-ruqaa.616342d1.woff2) format('woff2')}
 @font-face{font-family:'ReemKufi';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/reem-kufi.woff2) format('woff2')}
 @font-face{font-family:'Lateef';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/lateef.woff2) format('woff2')}
-@font-face{font-family:'NotoNaskh';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/noto-naskh.woff2) format('woff2')}
-@font-face{font-family:'Scheherazade';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/scheherazade.woff2) format('woff2')}
-@font-face{font-family:'Cairo';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/cairo.woff2) format('woff2')}
-@font-face{font-family:'Harmattan';font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/harmattan.woff2) format('woff2')}
-@font-face{font-family:'NotoKufiBlack';font-style:normal;font-weight:900;font-display:block;src:url(fonts/noto-kufi-black.woff2) format('woff2')}/* PATCH15 عنوان الكبسولة — Noto Kufi Arabic Black (OFL 1.1) */
+@font-face{font-family:'NotoNaskh';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-naskh.woff2) format('woff2')}
+@font-face{font-family:'Scheherazade';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/scheherazade.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/cairo.woff2) format('woff2')}
+@font-face{font-family:'Harmattan';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/harmattan.woff2) format('woff2')}
+@font-face{font-family:'NotoKufiBlack';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/noto-kufi-black.b5a03333.woff2) format('woff2')}/* PATCH15 عنوان الكبسولة — Noto Kufi Arabic Black (OFL 1.1) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#eef2f6;--card:#fff;--ink:#12243a;--muted:#6b7c8f;--accent:#3C84C4;--accent2:#9B0000;--radius:20px}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
@@ -205,6 +203,22 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 .pvc{width:30px;height:30px;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;padding:0;cursor:pointer}
 .pvc .dot{width:16px;height:16px;border-radius:999px;display:block}
 .pvc.on{border-color:#7c2233;box-shadow:0 0 0 3px rgba(124,34,51,.18)}
+#kaps-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#f5efe3;transition:opacity .28s ease}
+#kaps-splash.ks-out{opacity:0;pointer-events:none}
+#kaps-splash .ks-in{display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+#kaps-splash .ks-logo{filter:drop-shadow(0 8px 18px rgba(124,34,51,.18))}
+#kaps-splash .ks-name{font-size:20px;font-weight:700;color:#7c2233}
+#kaps-splash .ks-wait{font-size:15px;color:#8a6a2a}
+#kaps-splash .ks-bar{width:118px;height:3px;border-radius:99px;background:rgba(169,123,34,.22);overflow:hidden;margin-top:2px}
+#kaps-splash .ks-bar i{display:block;width:42%;height:100%;border-radius:99px;background:#7c2233;animation:ksbar 1.15s ease-in-out infinite}
+@keyframes ksbar{0%{transform:translateX(-115%)}100%{transform:translateX(330%)}}
+@media (prefers-reduced-motion:reduce){#kaps-splash .ks-bar i{animation:none;width:100%}}
+html[data-theme="dark"] #kaps-splash{background:#171310}
+html[data-theme="dark"] #kaps-splash .ks-name{color:#d08a97}
+html[data-theme="dark"] #kaps-splash .ks-wait{color:#d9b36a}
+html[data-theme="dark"] #kaps-splash .ks-bar{background:rgba(217,179,106,.2)}
+html[data-theme="dark"] #kaps-splash .ks-bar i{background:#d08a97}
+html[data-theme="dark"] #kaps-splash .ks-logo rect{fill:#241d17}
 </style>
 <style>
 /* aerf: preview panel stays inside short desktop windows, scrolls inside itself */
@@ -212,9 +226,22 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
   .preview{max-height:calc(100vh - 124px);overflow:auto;overscroll-behavior:contain}
 }
 </style>
-<style>html,body{overflow-x:hidden}</style>
 </head>
 <body>
+<div id="kaps-splash" data-kaps-splash>
+ <div class="ks-in">
+  <svg class="ks-logo" viewBox="0 0 64 64" width="78" height="78" aria-hidden="true">
+   <rect x="7" y="5" width="50" height="54" rx="11" fill="#fffdf8" stroke="#a97b22" stroke-width="2"/>
+   <path d="M32 15v34" stroke="#7c2233" stroke-width="2.2" stroke-linecap="round"/>
+   <path d="M21 23c3.4-1.8 7.2-1.8 10.4 0M21 32.5c3.4-1.8 7.2-1.8 10.4 0M21 42c3.4-1.8 7.2-1.8 10.4 0" stroke="#c9a45c" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+   <path d="M43 23c-3.4-1.8-7.2-1.8-10.4 0M43 32.5c-3.4-1.8-7.2-1.8-10.4 0M43 42c-3.4-1.8-7.2-1.8-10.4 0" stroke="#c9a45c" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="ks-name">مخرج الكبسولة</div>
+  <div class="ks-wait">بيتجهّز…</div>
+  <div class="ks-bar"><i></i></div>
+ </div>
+</div>
+<script>window.__kapsReady=(function(){var done=false;return function(){if(done)return;done=true;var s=document.getElementById('kaps-splash');if(!s)return;s.className='ks-out';setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},420);};})();setTimeout(function(){try{window.__kapsReady()}catch(e){}},6000);</script>
 <script>/* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع مخرج الكبسولة وبنمسح كاشه هو بس
  (kapsula-editor-shell-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
@@ -240,7 +267,7 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
                ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
  addEventListener('error',function(){setTimeout(fail,300)},true);
- setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
+ setTimeout(function(){ if(!window.__kapsBooted && document.readyState==='complete') fail(); },8000);
 }catch(e){}})();
 /* <<<end heal-scope>>> */
 </script>
@@ -278,6 +305,7 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
         <div class="chips" id="phColors"></div>
         <label>الخط</label>
         <select id="phFont"></select>
+        <div class="hint" id="phFontWait" style="display:none">بيجهّز الخط… الكبسولة هتترسم أول ما يوصل.</div>
         <label class="pqrow"><input type="checkbox" id="pqAuto" checked> القول الآبائي «يقول القديس …» يطلع كحلي بإطار</label>
         <button class="btn ghost" id="phAdd" style="margin-top:12px">معاينة العبارة</button>
         <div id="phList"></div>
@@ -297,7 +325,7 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
           <input id="lhRange" type="range" min="0" max="9" step="1" value="0" aria-label="تباعد الأسطر">
           <span class="badge" id="lhVal" style="min-width:56px;justify-content:center">٨٥٪</span>
         </div>
-        <canvas id="cv"></canvas>
+        <canvas id="cv" width="976" height="1600"></canvas>
         <button class="btn" id="dl">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
           نزّل الصورة PNG (4x)
@@ -317,8 +345,8 @@ html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color
 
 <script>
 const W=488,H=800;
-const BODYFONT='Amiri';
-const QFONT='ArefRuqaa';   // خط القول الآبائي
+const BODYFONT="Amiri,system-ui,-apple-system,'Segoe UI',sans-serif";
+const QFONT="ArefRuqaa,Amiri,system-ui,sans-serif";   // خط القول الآبائي
 /* PATCH27 مفتاح القول الآبائي: true = أوتوماتيك زي دلوقتي، false = نص عادي لحد ما المستخدم يختاره */
 let PQ_AUTO=true;
 let TITLE_BAR_SCALE=0.7; /* اختيار أبونا ٢ — ٧٠٪، بيتحكم فيه من الشريط */
@@ -341,7 +369,7 @@ function titleMetrics(t){
   const c=document.createElement('canvas').getContext('2d');
   let fs=29, m=null;
   for(;fs>=15;fs-=0.5){
-    c.font='900 '+fs+'px NotoKufiBlack';
+    c.font='900 '+fs+'px NotoKufiBlack,system-ui,sans-serif';
     m=c.measureText(t);
     const hh=(m.actualBoundingBoxAscent||0)+(m.actualBoundingBoxDescent||0);
     if(hh<=34 && m.width<=420) break;
@@ -419,7 +447,7 @@ function capsuleHeight(d){
   return Math.max(Math.min(H,need),BT+TBH+70);
 }
 ;
-const PHOTO=new Image(); PHOTO.src='photos/abouna.png';
+const PHOTO=new Image(); PHOTO.src='photos/abouna.29b9593d.webp';
 const SAMPLE=`القداس الإلهى هو ملاذ من له قريب قد رقد لذلك نصلى قداس فى ثالث يوم لكى نتناول جسد القيامة ونفرح بالقيامة لنغلب الموت كما فعل السيد المسيح لان بقيامته أنهى على سلطان الموت وفى ذكرى الأربعين ايضاً نصلى القداس الإلهى لكى نتذكر صعود ربنا يسوع المسيح من الارض إلى السماء لأنها مسكننا الأبدى الذى فى ملكوت السماوات **فوجودنا على الأرض مؤقتاً وسينتهى العمر وتذهب الروح إلى الفردوس الأعلى** وهى السماء الثالثة وفى يوم القيامة العامة نقوم بجسد ممجد نورانى روحانى يصعد للسماء إلى الملكوت الأبدى الذى نقيم فيه مع ربنا يسوع المسيح فى حياة تسبيح كالملائكة فى السماء **وكلنا نستعدّ لذلك بأن نعيش ونحن على الأرض فى طاعة الله وتنفيذ وصاياه فى حيّاتنا** وهكذا نكون قد أصبحنا فى معية الله نحبه ونحيا به لانه هو مصدر الحياة لذلك يقول الكتاب «لى الحياة هى المسيح والموت هو ربح» (فيلبي 1: 21) **ولذلك يجب أن تكون هذه الأمور فى فكرنا لا ننساها مطلقا بل نحيا بها** ونتعلم ما يقوله الكتاب المقدس عن محبة الله لنا فى كل ما قدمه المسيح لنا من حياة مقدسة دائما نتطلع للقداسة والحياة الصالحة التى بها ننال نعمة الحياة الكريمة فى السماء بما نلناه من الله من عطايا روحية ومقدسة`;
 
 const $=s=>document.querySelector(s);
@@ -928,7 +956,7 @@ function renderCapsule(ctx,data,S,Hx){
   /* PATCH43 لو المقياس صغّر البداية تحت ١٥، الحلقة ماكانتش بتشتغل وtm يفضل null — فبنضمن دورة واحدة على الأقل */
   const tFloor=Math.min(tfs,15);
   for(;tfs>=tFloor;tfs-=0.5){
-    ctx.font='900 '+tfs+'px NotoKufiBlack';
+    ctx.font='900 '+tfs+'px NotoKufiBlack,system-ui,sans-serif';
     tm=ctx.measureText(data.title);
     const hh=(tm.actualBoundingBoxAscent||0)+(tm.actualBoundingBoxDescent||0);
     if(hh<=G.blackH-2 && tm.width<=278) break;
@@ -950,7 +978,7 @@ function renderCapsule(ctx,data,S,Hx){
   /* PATCH20 العنوان كعنوان داخل النص لو الهيدر مقفول */
   if(data.hideHeader&&TITLE){
     ctx.textAlign='center'; ctx.direction='rtl';
-    ctx.font='900 '+TITLE.fs+'px NotoKufiBlack';
+    ctx.font='900 '+TITLE.fs+'px NotoKufiBlack,system-ui,sans-serif';
     ctx.fillStyle='#0D0D0D';
     ctx.fillText((data.title||'').trim(),bodyCx,BT+TITLE.asc);
   }
@@ -1150,6 +1178,7 @@ function render(){
   cv.width=W*S; cv.height=h*S;
   renderCapsule(cv.getContext('2d'),d,S,h);
   /* PATCH31 الفوتر بيعرض مقاس التصدير الفعلي (نفس الدالة اللي بتعمل كانفس التصدير) */
+  if(window.__kapsReady) window.__kapsReady();
   const ft=$('#sizeFoot');
   if(ft) ft.textContent='مقاس الصورة '+(W*EXPORT_SCALE)+'×'+(h*EXPORT_SCALE)+' ('+W+'×'+h+' بدقة '+EXPORT_SCALE+'x) — نفس مقاس القناة بالظبط';
 }
@@ -1298,7 +1327,15 @@ $('#lhRange').addEventListener('input',e=>{
   $('#lhVal').textContent=ar(lhPct)+'٪';
   draw();
 });
-$('#phFont').addEventListener('change',e=>{ phFont=e.target.value; if(phFont&&document.fonts)document.fonts.load('700 20px '+phFont).then(()=>draw()).catch(()=>draw()); });
+$('#phFont').addEventListener('change',e=>{
+  phFont=e.target.value;
+  const sel=e.target, wt=$('#phFontWait');
+  const done=()=>{ if(wt) wt.style.display='none'; if(sel) sel.classList.remove('loading'); draw(); };
+  if(!phFont||!document.fonts){ done(); return; }
+  if(wt) wt.style.display='block';
+  if(sel) sel.classList.add('loading');
+  document.fonts.load('700 20px '+phFont).then(done).catch(done);
+});
 $('#phAdd').addEventListener('click',()=>{
   const t=($('#phText').value||'').trim();
   if(!t) return;
@@ -1312,26 +1349,38 @@ buildDateUI();
 buildVerseUI();
 buildRulesUI();
 $('#text').value=''; growText();
-if(document.fonts&&document.fonts.ready){
-  Promise.all([document.fonts.load('400 20px Amiri'),document.fonts.load('700 20px Amiri'),document.fonts.load('700 20px '+QFONT),document.fonts.load('900 29px NotoKufiBlack')])
-    .then(()=>{ PHOTO.complete?draw():PHOTO.onload=draw; })
-    .catch(()=>{ PHOTO.complete?draw():PHOTO.onload=draw; });
-} else draw();
+/* PATCH50 الرسم بيبدأ فورًا بخط النظام — الخطوط بقت بره المسار الحرج */
+window.__kapsBooted=true;
+try{ draw(); }catch(e){}
+if(PHOTO.complete&&PHOTO.naturalWidth) draw(); else PHOTO.addEventListener('load',function(){ draw(); });
+(function(){
+  if(!document.fonts) return;
+  var core=['400 20px Amiri','700 20px Amiri'];
+  var rest=function(){
+    ['900 29px NotoKufiBlack','700 20px ArefRuqaa'].forEach(function(f){
+      try{ document.fonts.load(f).then(function(){ draw(); }).catch(function(){}); }catch(e){}
+    });
+  };
+  /* خطوط العرض التانية بتستنى أميري يخلص عشان ميزاحماهوش على النت */
+  Promise.all(core.map(function(f){ return document.fonts.load(f).catch(function(){ return 0; }); }))
+    .then(function(){ draw(); setTimeout(rest,400); })
+    .catch(function(){ setTimeout(rest,400); });
+})();
 window.addEventListener('resize',draw);
 </script>
 <script>
 if('serviceWorker' in navigator){
-  var hadSW=!!navigator.serviceWorker.controller,reloading=false;
   addEventListener('load',function(){
     navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){
       try{reg.update()}catch(e){}
       document.addEventListener('visibilitychange',function(){ if(!document.hidden){ try{reg.update()}catch(e){} } });
       setInterval(function(){ try{reg.update()}catch(e){} },1800000);
-      var _n=0,_iv=setInterval(function(){ _n++; try{ if(reg.waiting){ reg.waiting.postMessage('skip'); if(hadSW&&!reloading){ try{ if(sessionStorage.getItem('ked-sw-reloaded'))return; sessionStorage.setItem('ked-sw-reloaded','1'); }catch(e){} reloading=true; location.reload(); } } }catch(e){} if(_n>15)clearInterval(_iv); },1000);
+      /* PATCH51 مفيش إعادة تحميل قسرية بعد التحديث: أسماء الملفات فيها hash، فالنسخة القديمة
+         بتفضل شغالة والنسخة الجديدة بتيجي في الفتحة اللي بعدها */
+      var warm=function(){ try{ if(navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({type:'warm'}); }catch(e){} };
+      navigator.serviceWorker.ready.then(function(){ setTimeout(warm,1500); }).catch(function(){});
+      navigator.serviceWorker.addEventListener('controllerchange',function(){ setTimeout(warm,1500); });
     }).catch(function(){});
-  });
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(hadSW&&!reloading){ reloading=true; location.reload(); }
   });
 }
 </script>
