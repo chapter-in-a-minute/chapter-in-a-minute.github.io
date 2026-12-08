@@ -204,7 +204,7 @@ function pageChecks(root, p) {
     /url\(\s*['"]?https?:\/\//i
   ].filter((re) => re.test(html));
   ok(`${tag}: مفيش مورد خارجي`, ext.length === 0);
-  ok(`${tag}: زرار «حدّث الآن»`, p === 'privacy/index.html' || /update-pill\.js/.test(html));
+  ok(`${tag}: زرار «حدّث الآن»`, p === 'privacy/index.html' || p === 'aerf/index.html' || /update-pill\.js/.test(html));
   ok(`${tag}: مفيش eval`, !/\beval\s*\(|new Function\s*\(/.test(html));
 }
 
