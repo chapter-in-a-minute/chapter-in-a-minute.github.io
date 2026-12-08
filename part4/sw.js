@@ -1,8 +1,8 @@
-var CACHE = 'part4-v19';
+var CACHE = 'part4-v20';
 var ASSETS = ['./', './index.html', './app.css', './app.js', './data.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './sfx/turn.webm', './sfx/turn.mp3'];
+  './sfx/turn.webm', './sfx/turn.ogg', './sfx/turn.mp3'];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();

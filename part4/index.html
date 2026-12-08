@@ -18,7 +18,7 @@
 try{var s0=JSON.parse(localStorage.getItem('part4.v1.settings')||'null')||{};
 var de=document.documentElement;
 de.setAttribute('data-theme', s0.night?'night':'day');
-if(s0.mono) de.setAttribute('data-mono','1');}catch(e){}
+}catch(e){}
 </script>
 <link rel="stylesheet" href="app.css">
 </head>
@@ -54,7 +54,6 @@ if(s0.mono) de.setAttribute('data-mono','1');}catch(e){}
         <button class="tbtn" id="btnSearch" aria-label="بحث">بحث</button>
         <button class="tbtn" id="btnNight" aria-label="الوضع الليلي">☾</button>
         <button class="tbtn snd" id="btnSnd" aria-label="الصوت" title="الصوت" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.3 9.4h3L12 5.4v13.2l-4.7-4H4.3z"/><path class="wv" d="M15.1 9.5a4.1 4.1 0 0 1 0 5"/><path class="wv" d="M17.8 7.3a7.9 7.9 0 0 1 0 9.4"/><path class="sl" d="M5 19 19 5"/></svg></button>
-        <button class="tbtn mono" id="btnMono" aria-label="إلغاء الألوان" title="إلغاء الألوان" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" stroke="none"/></svg></button>
         <button class="tbtn" id="btnTop" aria-label="أعلى الصفحة">↑</button>
       </div>
     </div>
