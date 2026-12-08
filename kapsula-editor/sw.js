@@ -149,7 +149,7 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = 'c77568d563';
+const BUILD = 'cfe9d737fa';
 const SHELL = 'kapsula-editor-shell-' + BUILD;
 const IMMC = 'kapsula-editor-imm-' + BUILD;
 const IMMUTABLE = [

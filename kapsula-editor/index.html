@@ -269,6 +269,38 @@ html[data-theme="dark"] .whl-it{color:#efe7da}
 html[data-theme="dark"] .whl-it.on{color:#e6bf5e}
 @media (min-width:700px){textarea#text{min-height:clamp(240px,34vh,400px)}}
 @media (min-width:900px){.preview{top:8px}}
+/* ===== تصغير الأجزاء الثابتة لأقل ارتفاع: العنوان، العجلات، العبارة، شريط الألوان.
+   مكان الكتابة (#text) والمعاينة (#cv) زي ما هما. أهداف اللمس مش أقل من 44px. ===== */
+.grid{gap:14px}
+.grid>div:first-child>.card{padding:9px 11px!important;border-radius:14px!important}
+.grid>div:first-child>.card>h2{font-size:15px!important;margin:0 0 3px!important;gap:6px!important;line-height:1.5!important}
+.grid>div:first-child>.card>h2 svg{width:15px!important;height:15px!important}
+#phCard{margin-top:9px!important}
+label{font-size:12.5px!important;margin:5px 0 2px!important;line-height:1.5!important}
+/* العجلات: ٣ صفوف × ٣٠px = ٩٠px بدل ١٣٢px */
+.spins{gap:5px!important;align-items:center!important;margin:3px 0 0!important}
+.spins .sep{font-size:15px!important;padding:0!important}
+.spins .daybox{margin-top:0!important}
+.spins .daybox select{font-size:12.5px!important;padding:4px 3px!important;border-radius:10px!important;height:30px!important;white-space:nowrap}
+.whl{height:90px!important;border-radius:10px!important}
+.whl::before,.whl::after{height:30px!important}
+.whl-box{padding:30px 0!important}
+.whl-it{height:30px!important;font-size:15.5px!important}
+/* الحقول: ارتفاع ٤٤px (هدف لمس) بدل ~٤٨px */
+#phText,#phFont{font-size:16px!important;padding:0 10px!important;border-radius:10px!important;height:44px!important;min-height:44px!important}
+/* شريط الألوان: النقطة المصغّرة جوه هدف لمس ٤٤×٤٤ */
+.chips{margin-top:5px!important;padding:0!important;gap:2px!important;height:44px!important;align-items:center;justify-content:flex-start!important}
+.chip{width:44px!important;height:44px!important;flex:0 0 44px!important;border:0!important;background:transparent!important;
+  position:relative!important;display:grid!important;place-items:center!important;font-size:11px!important;padding:0!important}
+.chip::before{content:"";position:absolute;inset:7px;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;pointer-events:none}
+.chip .dot{position:relative;z-index:1;width:20px!important;height:20px!important}
+.chip.on::before{border-color:#7c2233;box-shadow:0 0 0 3px rgba(124,34,51,.18)}
+html[data-theme="dark"] .chip{background:transparent!important;border:0!important}
+html[data-theme="dark"] .chip::before{background:#241d17;border-color:#3a2f24}
+html[data-theme="dark"] .chip.on::before{border-color:#e6bf5e;box-shadow:0 0 0 3px rgba(230,191,94,.2)}
+.grid>div:first-child .hint{font-size:12px!important;margin-top:4px!important}
+/* على الشاشات الكبيرة الكتابة تاخد المساحة الفاضلة */
+@media (min-width:900px){textarea#text{min-height:max(400px,52vh)!important}}
 </style>
 </head>
 <body>
