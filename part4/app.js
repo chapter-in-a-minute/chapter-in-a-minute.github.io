@@ -80,6 +80,8 @@
       var c = s.charAt(i);
       if (c === '\u0001') { flush(); if (!open) { out += '<strong>'; open = true; } }
       else if (c === '\u0002') { flush(); if (open) { out += '</strong>'; open = false; } }
+      else if (c === '\u0003') { flush(); out += '<span class="vi">'; }
+      else if (c === '\u0004') { flush(); out += '</span>'; }
       else buf += c;
     }
     flush();
@@ -104,7 +106,7 @@
     var out = '', map = [];
     for (var i = 0; i < s.length; i++) {
       var c = s.charAt(i);
-      if (DIA.test(c)) continue;
+      if (DIA.test(c) || c === '\u0001' || c === '\u0002' || c === '\u0003' || c === '\u0004') continue;
       out += canon(c); map.push(i);
     }
     return { s: out, map: map };
@@ -252,6 +254,10 @@
       for (j = 0; j < cols; j++) { sv += vol[j]; sf += flo[j]; }
       if (!sv) continue;
       var px = [];
+      /* if the columns cannot be squeezed without cutting words, let the table
+         scroll sideways inside its frame instead of clipping the text */
+      if (sf > cw * 1.15) tbl.style.minWidth = Math.ceil(sf) + 'px';
+      else tbl.style.minWidth = '';
       if (sf >= cw) {
         for (j = 0; j < cols; j++) px[j] = flo[j] / sf * cw;
       } else {
@@ -296,22 +302,60 @@
     }
   }
 
+  var NUMRE = /^\s*[\(\u0660-\u0669\d]{1,3}[\)\-–.]|^\s*[\u0660-\u0669\d]{1,2}[\-–.]/;
+  function plainOf(x) {
+    return String(x).replace(/[\u0001-\u0004\u00ad]/g, '').replace(/[\u064B-\u0652\u0670]/g, '');
+  }
   function renderBlocks(sec) {
-    return sec.blocks.map(function (b, i) {
-      var t = b[0], x = b[1];
-      if (t === 'table') {
-        return '<div class="tblwrap" data-i="' + i + '"><table class="tbl">' + tableHTML(x) + '</table></div>';
+    var deco = /خصائص|سمات|صفات/.test(sec.title || '');
+    var out = [], open = false, buf = [];
+    function flushCards() {
+      if (buf.length >= 2) out.push('<div class="cards">' + buf.join('') + '</div>');
+      else if (buf.length) out.push(buf.join(''));
+      buf = [];
+    }
+    function closeGrp() { flushCards(); if (open) { out.push('</div></section>'); open = false; } }
+    sec.blocks.forEach(function (b, i) {
+      var t = b[0], x = b[1], html = '';
+      if (t !== 'table' && t !== 'tree') html = boldify(x);
+      if (t === 'h2' || t === 'h3') {
+        closeGrp();
+        out.push('<section class="grp"><' + t + ' class="' + t + ' h2tog" id="b' + i + '" data-i="' + i + '">' +
+          html + '</' + t + '><div class="gbody">');
+        open = true;
+        return;
       }
-      if (t === 'tree') {
-        return '<div class="treewrap" data-i="' + i + '">' + kinHTML(x) + '</div>';
+      var item;
+      if (t === 'table') item = '<div class="tblwrap" data-i="' + i + '"><table class="tbl">' + tableHTML(x) + '</table></div>';
+      else if (t === 'tree') item = '<div class="treewrap" data-i="' + i + '">' + kinHTML(x) + '</div>';
+      else if (t === 'v') item = '<div class="v" data-i="' + i + '">' + html + '</div>';
+      else if (t === 'li') item = '<div class="li" data-i="' + i + '"><span>' + html + '</span></div>';
+      else if (t === 'pre') item = '<pre class="pre" data-i="' + i + '">' + html + '</pre>';
+      else item = '<p class="p" data-i="' + i + '">' + html + '</p>';
+
+      if (deco && (t === 'li' || t === 'p')) {
+        var plain = plainOf(x).trim();
+        if (t === 'li' && plain.length <= 34) {
+          flushCards();
+          out.push('<div class="li tag" data-i="' + i + '"><span>' + html + '</span></div>');
+          return;
+        }
+        var num = '', body = String(x);
+        var m1 = body.match(/^\s*\(([\u0660-\u0669\d]{1,2})\)\s*/);
+        var m2 = body.match(/^\s*([\u0660-\u0669\d]{1,2})\s*[\-\u2013.]\s*/);
+        if (m1) { num = m1[1]; body = body.slice(m1[0].length); }
+        else if (m2) { num = m2[1]; body = body.slice(m2[0].length); }
+        if (plain.length <= (num ? 150 : 80)) {
+          buf.push('<p class="p" data-i="' + i + '">' +
+            (num ? '<b class="cnum">' + esc(num) + '</b>' : '') + boldify(body) + '</p>');
+          return;
+        }
       }
-      var html = boldify(x);
-      if (t === 'v') return '<div class="v" data-i="' + i + '">' + html + '</div>';
-      if (t === 'li') return '<div class="li" data-i="' + i + '"><span>' + html + '</span></div>';
-      if (t === 'h3') return '<h3 class="h3" data-i="' + i + '">' + html + '</h3>';
-      if (t === 'pre') return '<pre class="pre" data-i="' + i + '">' + html + '</pre>';
-      return '<p class="p" data-i="' + i + '">' + html + '</p>';
-    }).join('');
+      flushCards();
+      out.push(item);
+    });
+    closeGrp();
+    return out.join('');
   }
 
   /* ---------------- routing ---------------- */
@@ -462,6 +506,19 @@
     return html + '</div></div>';
   }
 
+  function secNav(sec) {
+    var heads = [];
+    sec.blocks.forEach(function (b, i) {
+      if (b[0] === 'h2' || b[0] === 'h3') heads.push([i, plainOf(b[1] || '').trim()]);
+    });
+    if (heads.length < 3) return '';
+    var open = heads.length <= 6 ? ' open' : '';
+    return '<details class="secnav"' + open + '><summary>محتويات القسم (' + ar(heads.length) + ')</summary>' +
+      '<div class="secnav-list">' +
+      heads.map(function (h) {
+        return '<a class="jump" data-i="' + h[0] + '">' + esc(h[1]) + '</a>';
+      }).join('') + '</div></details>';
+  }
   function sectionHTML(p, sec, si) {
     var prev = si > 0 ? p.sections[si - 1] : null;
     var next = si < p.sections.length - 1 ? p.sections[si + 1] : null;
@@ -475,7 +532,7 @@
     var html = '<article class="reader" id="reader">' +
       '<div class="crumb">' + esc(p.title) + ' · القسم ' + ar(si + 1) + ' من ' + ar(p.sections.length) + '</div>' +
       '<h1 class="sechead">' + esc(sec.title) + '</h1>' +
-      '<div class="rule"></div>' +
+      '<div class="rule"></div>' + secNav(sec) +
       '<div id="content">' + renderBlocks(sec) + '</div>' +
       '<div class="markdone"><button id="markBtn" class="' + (isRead(sec.id) ? 'on' : '') + '">' +
         (isRead(sec.id) ? '✓ تمت قراءة هذا القسم' : 'تحديد كمقروء') + '</button></div>' +
@@ -772,6 +829,33 @@
     if (!pre) return;
     pre.hidden = !pre.hidden;
     b.textContent = pre.hidden ? 'النص الأصلي' : 'إخفاء النص الأصلي';
+  });
+
+  /* tap a heading to fold its group, tap a verse to mark it */
+  view.addEventListener('click', function (e) {
+    var j = e.target.closest ? e.target.closest('.jump') : null;
+    if (j) {
+      var tg = view.querySelector('#b' + j.getAttribute('data-i'));
+      if (tg) {
+        var gg = tg.closest('.grp');
+        if (gg && gg.classList.contains('closed')) gg.classList.remove('closed');
+        var yy = tg.getBoundingClientRect().top + window.pageYOffset - 150;
+        window.scrollTo({ top: yy < 0 ? 0 : yy, behavior: 'smooth' });
+      }
+      return;
+    }
+    var h = e.target.closest ? e.target.closest('.h2tog') : null;
+    if (h) {
+      var g = h.parentNode;
+      if (g && g.classList.contains('grp')) g.classList.toggle('closed');
+      return;
+    }
+    var v = e.target.closest ? e.target.closest('.v, .vi') : null;
+    if (!v) return;
+    var on = v.classList.contains('vsel');
+    var sel = view.querySelectorAll('.vsel');
+    for (var i = 0; i < sel.length; i++) sel[i].classList.remove('vsel');
+    if (!on) v.classList.add('vsel');
   });
 
   window.addEventListener('scroll', updateProgress, { passive: true });
