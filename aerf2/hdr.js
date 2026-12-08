@@ -10,10 +10,14 @@
     else { s.push(cur); if(s.length>40) s=s.slice(-40); }
     write(s);
   }
-  function back(fallback){
-    var s=read();
-    if(s.length>1){ history.back(); return; }
-    location.href = fallback || '/aerf2/';
+  function back(to){
+    /* رجوع داخلي بالكامل: مفيش history.back() ولا خروج برة التطبيق */
+    var t = to || '#/';
+    try{
+      var u = new URL(t, location.href);
+      if(u.origin === location.origin && /^\/aerf2\//.test(u.pathname)){ location.href = t; return; }
+    }catch(e){}
+    location.href = '/aerf2/';
   }
   function theme(){
     var cur=document.documentElement.getAttribute('data-theme');
@@ -32,7 +36,7 @@
     var icon=o.icon||'/aerf2/icons/aerf2-icon-192-v3.png';
     var ib = o.back
       ? '<a class="ib bk" href="'+o.back+'" data-aerf-back aria-label="رجوع"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl">رجوع</span></a>'
-      : '<a class="ib plain" href="'+(o.home||'#/')+'" aria-label="'+(o.title||'')+'"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl" aria-hidden="true">رجوع</span></a>';
+      : '<a class="ib plain" aria-disabled="true" aria-label="'+(o.title||'')+'"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl" aria-hidden="true" style="visibility:hidden">رجوع</span></a>';
     return '<header class="aerf-hdr"><div class="hwrap">'
       + '<button class="thm" type="button" data-aerf-theme aria-label="الوضع الليلي"></button>'
       + ib

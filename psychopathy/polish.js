@@ -226,8 +226,18 @@ window.pxTheme = function () {
 
 /* ===== ترويسة النموذج الموحّد (اعرف) ===== */
 (function () {
-  var HOME = 'https://chapter-in-a-minute.github.io/';
+  var HOME = '/' + (location.pathname.split('/')[1] || '') + '/';
+  function syncLabel() {
+    var bk = document.querySelector('.tplhead a.bk');
+    if (!bk) return;
+    var bl = bk.querySelector('.bl');
+    var atRoot = (location.hash === '' || location.hash === '#' || location.hash === '#/');
+    if (bl) bl.style.visibility = atRoot ? 'hidden' : '';
+    if (atRoot) bk.removeAttribute('href'); else bk.setAttribute('href', '#/');
+  }
+  addEventListener('hashchange', syncLabel);
   function build() {
+    syncLabel();
     var h = document.querySelector('header.top');
     if (!h || h.getAttribute('data-tpl') === '1') return;
     h.setAttribute('data-tpl', '1');
@@ -236,7 +246,7 @@ window.pxTheme = function () {
     if (brand) brand.classList.add('tpltitle');
     var wrap = document.createElement('div');
     wrap.className = 'tplhead';
-    wrap.innerHTML = '<a class="bk" href="' + HOME + '" aria-label="رجوع"><img src="/psychopathy/apple-touch-icon.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>';
+    wrap.innerHTML = '<a class="bk" href="#/" aria-label="رجوع"><img src="/psychopathy/apple-touch-icon.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>';
     h.insertBefore(wrap, h.firstChild);
     if (brand && !h.querySelector('.tplsub')) {
       var p = document.createElement('p');
@@ -247,7 +257,25 @@ window.pxTheme = function () {
     var thm = h.querySelector('.thm'); if (thm) thm.classList.add('tplmoon');
   }
   build();
+  syncLabel();
   document.addEventListener('DOMContentLoaded', build);
   setTimeout(build, 400); setTimeout(build, 1600);
   new MutationObserver(build).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+/* ===== حماية: مفيش أي رابط يطلّع المستخدم برة التطبيق ===== */
+(function () {
+  function off(h) {
+    if (!h || h.charAt(0) === '#') return false;
+    var u; try { u = new URL(h, location.href); } catch (e) { return false; }
+    if (u.pathname.indexOf('/privacy') === 0) return false;      /* صفحة الخصوصية مستثناة */
+    if (u.origin !== location.origin) return true;
+    if (u.pathname === '/' || u.pathname === '/index.html') return true;
+    return u.pathname.indexOf('/psychopathy/') !== 0;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    if (off(a.getAttribute('href'))) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 })();

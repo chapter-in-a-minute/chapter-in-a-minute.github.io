@@ -1,5 +1,5 @@
 'use strict';
-const HOME = /^\/aerf2\//.test(location.pathname) ? '/aerf2/' : '/';
+const HOME = /^\/aerf2\//.test(location.pathname) ? '/aerf2/' : ('/' + (location.pathname.split('/')[1] || '') + '/');
 const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
 
 /* lite mode: absent = unchanged behaviour */
@@ -681,10 +681,10 @@ function mountZfab() {
     }
 }
 function shell(title, body, back, home) {
-    const ttlHref = back || HOME;
+    const ttlHref = back || (HOME === location.pathname ? '' : HOME);
     const sub = topSub; topSub = '';
     const hd = `<header class="top"><div class="wrap">
-  <a class="ib bk" href="${ttlHref}" aria-label="رجوع" data-back><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl">رجوع</span></a>
+  ${ttlHref ? `<a class="ib bk" href="${ttlHref}" aria-label="رجوع" data-back><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl">رجوع</span></a>` : `<a class="ib bk" aria-disabled="true" aria-label="رجوع"><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl" style="visibility:hidden">رجوع</span></a>`}
   <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
   <div class="ttlwrap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
   </div></header>`;
@@ -694,7 +694,13 @@ function shell(title, body, back, home) {
     const tb = $app.querySelector('[data-theme-toggle]');
     if (tb) tb.onclick = cycleTheme;
     $app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
-    $app.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => { if (history.length > 1) { e.preventDefault(); history.back(); } }));
+    $app.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = a.getAttribute('href');
+      if (!t) return;                                  /* مفيش هدف داخلي: الزرار معطّل */
+      if (t.charAt(0) === '#') { location.hash = t.slice(1); return; }
+      if (/^\/[a-z0-9-]+\//i.test(t)) { location.href = t; }   /* جذر التطبيق نفسه، داخلي */
+    }));
     applyPrefs();
     mountTop();
     mountZfab();
