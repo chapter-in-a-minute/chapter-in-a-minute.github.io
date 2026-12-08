@@ -537,7 +537,6 @@ var FONTS = [
  ['almarai','Almarai700','المراعي','Almarai'],
  ['naskh','NotoNaskh700','نوتو نسخ','Noto Naskh'],
  ['plex','Plex600','بلكس','IBM Plex'],
- ['katibeh','Katibeh','كتبه','Katibeh'],
  ['ruqaa','ArefRuqaa','عارف رقعة','Aref Ruqaa'],
 ];
 var state = {sz:1, ls:1, color:null, shade:1, ci:-1, font:null, accentN:'auto', accStyle:'auto', seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:'', two:'', tx:0, ty:0, group:null, sceneB:null, pick:'A'};
@@ -794,7 +793,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
 });
 
 // أول تصميم بالخط الأساسي، وبعده تحميل بقية الخطوط في الخلفية
-var FAMOF = {almarai:'Almarai700', katibeh:'Katibeh', naskh:'NotoNaskh700', plex:'Plex600', ruqaa:'ArefRuqaa', tajawal:'Tajawal700', cairo:'Cairo400'};
+var FAMOF = {almarai:'Almarai700', naskh:'NotoNaskh700', plex:'Plex600', ruqaa:'ArefRuqaa', tajawal:'Tajawal700', cairo:'Cairo400'};
 var fontP = {};
 function ensureFont(id){
   var fam = FAMOF[id]; if (!fam) return Promise.resolve();
