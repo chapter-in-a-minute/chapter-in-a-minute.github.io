@@ -684,7 +684,7 @@ function shell(title, body, back, home) {
     const ttlHref = back || (HOME === location.pathname ? '' : HOME);
     const sub = topSub; topSub = '';
     const hd = `<header class="top"><div class="wrap">
-  ${ttlHref ? `<a class="ib bk" href="${ttlHref}" aria-label="رجوع" data-back><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl">رجوع</span></a>` : `<a class="ib bk" aria-disabled="true" aria-label="رجوع"><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl" style="visibility:hidden">رجوع</span></a>`}
+  ${ttlHref ? `<a class="ib bk" href="${ttlHref}" aria-label="رجوع" data-back><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl">رجوع</span></a>` : `<a class="ib bk" aria-disabled="true" aria-label="رجوع" hidden style="display:none!important"><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl">رجوع</span></a>`}
   <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
   <div class="ttlwrap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
   </div></header>`;

@@ -232,8 +232,10 @@ window.pxTheme = function () {
     if (!bk) return;
     var bl = bk.querySelector('.bl');
     var atRoot = (location.hash === '' || location.hash === '#' || location.hash === '#/');
-    if (bl) bl.style.visibility = atRoot ? 'hidden' : '';
-    if (atRoot) bk.removeAttribute('href'); else bk.setAttribute('href', '#/');
+    if (bl) bl.style.visibility = '';
+    if (atRoot) bk.style.setProperty('display','none','important'); else bk.style.removeProperty('display');
+    if (atRoot) { bk.setAttribute('hidden', ''); bk.removeAttribute('href'); }
+    else { bk.removeAttribute('hidden'); bk.setAttribute('href', '#/'); }
   }
   addEventListener('hashchange', syncLabel);
   function build() {

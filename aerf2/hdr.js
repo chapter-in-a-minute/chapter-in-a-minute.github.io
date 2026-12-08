@@ -36,7 +36,7 @@
     var icon=o.icon||'/aerf2/icons/aerf2-icon-192-v3.png';
     var ib = o.back
       ? '<a class="ib bk" href="'+o.back+'" data-aerf-back aria-label="رجوع"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl">رجوع</span></a>'
-      : '<a class="ib plain" aria-disabled="true" aria-label="'+(o.title||'')+'"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl" aria-hidden="true" style="visibility:hidden">رجوع</span></a>';
+      : '<a class="ib plain" aria-disabled="true" aria-label="'+(o.title||'')+'" hidden style="display:none!important"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl" aria-hidden="true">رجوع</span></a>';
     return '<header class="aerf-hdr"><div class="hwrap">'
       + '<button class="thm" type="button" data-aerf-theme aria-label="الوضع الليلي"></button>'
       + ib
