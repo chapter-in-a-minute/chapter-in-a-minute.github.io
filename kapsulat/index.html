@@ -237,18 +237,35 @@ header.top .tbtn.thm:active{transform:scale(.94)!important}
 :root[data-theme=dark] .mcard i,:root[data-theme=dark] .daycard .cnt{color:#7a2230!important}
 :root[data-theme=dark] .card *, :root[data-theme=dark] .mcard *{border-color:#5a4a2e}
 </style></head><body>
-<script>/* self-heal: لو الصفحة ما رسمتش، امسح الكاش وافصل الـ SW وأعد التحميل مرة واحدة */
+<script>/* <<<heal-scope>>>
+ self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع كبسولات روحية وبنمسح كاشه هو بس
+ (kaps-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
+ على نفس الأصل، ومش بنعمل أي مسح وإحنا أوفلاين. */
 (function(){try{
  if(sessionStorage.getItem('sh-tried'))return;
+ var BASE=(function(){try{return new URL('./',document.baseURI).href}catch(e){return location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}})();
+ function ownCaches(){return caches.keys().then(function(ks){return ks.filter(function(k){return k.indexOf('kaps-')===0})}).catch(function(){return[]})}
+ function ownRegs(){
+  if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve([]);
+  return navigator.serviceWorker.getRegistrations().then(function(rs){return rs.filter(function(r){
+   if(r.scope===BASE)return true;
+   var bp;try{bp=new URL(BASE).pathname}catch(e){bp='/'}
+   var w=[r.active,r.waiting,r.installing];
+   for(var i=0;i<w.length;i++){var u=w[i]&&w[i].scriptURL;if(u){var p;try{p=new URL(u).pathname}catch(e){p=''};p=p.slice(0,p.lastIndexOf('/')+1);if(p===bp)return true}}
+   return false})}).catch(function(){return[]});
+ }
  function fail(){
   if(sessionStorage.getItem('sh-tried'))return;
+  if(navigator.onLine===false)return;
   sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})});}catch(e){}
-  try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(function(){location.reload()},function(){location.reload()});}catch(e){location.reload();}
+  var done=function(){try{location.reload()}catch(e){}};
+  Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
+               ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
  addEventListener('error',function(){setTimeout(fail,300)},true);
  setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
 }catch(e){}})();
+/* <<<end heal-scope>>> */
 </script>
 
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
