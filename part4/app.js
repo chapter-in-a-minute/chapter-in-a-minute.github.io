@@ -1093,7 +1093,12 @@
     navigator.serviceWorker.addEventListener('controllerchange', doReload);
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
-        try { reg.update(); } catch (e) { }
+        /* متعملش update() فورًا بعد register: في أول زيارة الـSW لسه مش مثبّت، فبترمي
+           "Failed to update a ServiceWorker ... Not found" وبتسقط الـregistration كلها.
+           بنستنى ready (يعني اتثبّت واشتغل) وبعدها نتحقق من التحديث. */
+        navigator.serviceWorker.ready.then(function () {
+          setTimeout(function () { try { reg.update(); } catch (e) { } }, 5000);
+        }).catch(function () { });
         if (reg.waiting && navigator.serviceWorker.controller) { try { reg.waiting.postMessage('skip'); } catch (e) { } doReload(); }
         reg.addEventListener('updatefound', function () {
           var nw = reg.installing;

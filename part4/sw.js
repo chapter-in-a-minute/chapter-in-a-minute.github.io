@@ -1,4 +1,4 @@
-var CACHE = 'part4-v20';
+var CACHE = 'part4-v22';
 var ASSETS = ['./', './index.html', './app.css', './app.js', './data.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
@@ -6,7 +6,13 @@ var ASSETS = ['./', './index.html', './app.css', './app.js', './data.js',
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }));
+  /* بنحمّل كل ملف لوحده: لو ملف واحد ناقص على السيرفر، التثبيت مايفشلش كله
+     والكاش مايفضلش فاضي (addAll كانت بتفشل كلها لو واحد رجع 404) */
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(ASSETS.map(function (u) {
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () { });
+    }));
+  }));
 });
 
 /* لو الصفحة طلبت التفعيل الفوري */
