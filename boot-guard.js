@@ -18,17 +18,41 @@
     return false;
   }
 
+  /* الإصلاح مقصور على التطبيق الحالي: كاشات التطبيق ده بس، وعامله هو بس.
+     (قبل كده كان بيمسح كاشات كل التطبيقات، فتطبيق واحد بايظ يوقّع الباقي.) */
+  var APPS = [
+    ['/', ['hub-shell-']],
+    ['/aerf2/', ['aerf2-']],
+    ['/katamares/', ['kat-']],
+    ['/bible-characters/men/', ['bcm-']],
+    ['/bible-characters/women/', ['bcw-']],
+    ['/bible-characters/', ['bcx-']],
+    ['/chapter/', ['ekhah-']],
+    ['/occasions/', ['occ-']],
+    ['/psychopathy/', ['psy-']],
+    ['/part4/', ['part4-']],
+    ['/kapsulat/', ['kaps-']],
+    ['/ayat/', ['ayat-']]
+  ];
+  var here = location.pathname.replace(/[^/]*$/, '') || '/';
+  var pref = [];
+  for (var i = 0; i < APPS.length; i++) if (APPS[i][0] === here) { pref = APPS[i][1]; break; }
+
   function clearAll() {
     var jobs = [];
     try {
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
         jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
-          return Promise.all(rs.map(function (r) { return r.unregister(); }));
+          return Promise.all(rs.filter(function (r) {
+            try { return new URL(r.scope).pathname === here; } catch (e) { return false; }
+          }).map(function (r) { return r.unregister(); }));
         }).catch(function () { }));
       }
-      if (window.caches) {
+      if (window.caches && pref.length) {
         jobs.push(caches.keys().then(function (ks) {
-          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+          return Promise.all(ks.filter(function (k) {
+            return pref.some(function (p) { return k.indexOf(p) === 0; });
+          }).map(function (k) { return caches.delete(k); }));
         }).catch(function () { }));
       }
     } catch (e) { }
