@@ -35,6 +35,20 @@
     }
     collectSubs();
     measure();
+    ensureChip();
+  }
+  var chip = null;
+  function ensureChip() {
+    if (chip && document.body.contains(chip)) return;
+    if (!H) return;
+    var t = H.querySelector('h1');
+    var txt = t ? (t.textContent || '').trim() : '';
+    if (!txt) return;
+    chip = document.createElement('div');
+    chip.className = 'appbar-chip';
+    chip.setAttribute('aria-hidden', 'true');
+    chip.textContent = txt;
+    document.body.appendChild(chip);
   }
   function show() {
     if (!hidden) return;

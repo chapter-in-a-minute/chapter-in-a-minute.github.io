@@ -868,3 +868,104 @@ header.top .tbtn.thm::before{display:block!important;font-size:18px!important;li
 .ytr:active{transform:scale(.99)}
 .ytr .ytplay{width:26px;height:26px}
 .ytr .ytplay::after{border-width:5px 0 5px 8px}
+
+/* ===== ضبط الستارة: صف متوازن بدل العمود المتوسّط ===== */
+header.top .wrap{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;
+  gap:10px!important;padding:0 14px!important;line-height:normal!important}
+header.top .tbtn.thm{grid-column:1!important;grid-row:1!important;position:static!important;margin:0!important;flex:0 0 auto!important}
+header.top .ttlwrap{grid-column:2!important;grid-row:1!important;text-align:start!important;min-width:0!important}
+header.top .ttlwrap h1{text-align:start!important;font-size:clamp(19px,5.2vw,26px)!important;line-height:1.3!important}
+header.top .ttlwrap p{text-align:start!important}
+header.top .ib.bk{grid-column:3!important;grid-row:1!important;margin:0!important;flex:0 0 auto!important}
+header.top .ib.bk img{width:60px!important;height:60px!important;border-radius:16px!important}
+header.top .ib.bk .bl{font-size:12px!important;padding:2px 10px 2px 8px!important}
+
+/* ===== خط المراعي (محلي، مفيش مورد خارجي) ===== */
+@font-face{font-family:'Almarai700';font-style:normal;font-weight:400 800;font-display:swap;
+  src:url('fonts/almarai-700.ttf') format('truetype')}
+/* عنوان الإصحاح: في المنتصف بخط المراعي */
+#app main > h2{text-align:center!important;font-family:'Almarai700',var(--font-head)!important;
+  font-size:calc(22px*var(--z))!important;line-height:1.65!important;margin:18px 0 10px!important}
+/* اسمع العظة: الاسم فوق والأيقونة في المنتصف تحته بلون يوتيوب */
+.ytb{flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;gap:9px!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;padding:10px 12px!important;margin:14px 0 6px!important}
+.ytb .ytt{order:1!important;align-items:center!important;flex:0 0 auto!important}
+.ytb .ytplay{order:2!important;width:44px!important;height:44px!important;background:#f00!important;
+  box-shadow:0 3px 12px rgba(255,0,0,.32)!important}
+.ytb .ytlbl{color:#7c2233!important}
+.ytb .ytd{color:#6b5d4d!important}
+
+/* ===== الستارة: حركة ناعمة عند النزول + مساحة أصغر ===== */
+header.top[data-appbar]{transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .2s ease;will-change:transform}
+html.appbar-hidden header.top[data-appbar]{transform:translateY(-100%)}
+header.top[data-appbar].appbar-scrolled{box-shadow:0 1px 0 var(--line)}
+.appbar-chip{position:fixed;top:0;inset-inline:0;z-index:19;height:38px;display:flex;align-items:center;justify-content:center;
+  padding:0 14px;background:var(--bg);color:#7c2233;font-family:'Almarai700',var(--font-head);font-weight:700;font-size:15px;
+  border-bottom:1px solid rgba(176,141,63,.45);transform:translateY(-102%);transition:transform .28s cubic-bezier(.2,.7,.3,1);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme=dark] .appbar-chip{background:#171310;color:#d08a97;border-bottom-color:rgba(217,179,106,.45)}
+html.appbar-hidden .appbar-chip{transform:none}
+@media(prefers-reduced-motion:reduce){header.top[data-appbar],.appbar-chip{transition:none}}
+@media(max-width:430px){
+  header.top .wrap{padding:0 12px!important}
+  header.top .ttlwrap h1{font-size:20px!important}
+  header.top .ib.bk img{width:50px!important;height:50px!important;border-radius:14px!important}
+  header.top::after{margin:8px 12px 0!important}
+}
+
+/* ===== ستارة رفيعة: سطر واحد صغير (أيقونة + عنوان + رجوع + الوضع) ===== */
+header.top .wrap{display:grid!important;grid-template-columns:auto 1fr auto auto!important;align-items:center!important;
+  gap:8px!important;max-width:560px!important;padding:6px 12px!important;line-height:normal!important}
+header.top .tbtn.thm{grid-column:4!important;grid-row:1!important;position:static!important;width:32px!important;height:32px!important;
+  min-width:32px!important;margin:0!important;font-size:15px!important}
+header.top .ttlwrap{grid-column:2!important;grid-row:1!important;text-align:start!important;min-width:0!important}
+header.top .ttlwrap h1{text-align:start!important;font-size:16px!important;line-height:1.25!important;margin:0!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+header.top .ttlwrap p{display:none!important}
+header.top .ib.bk{grid-column:3!important;grid-row:1!important;flex-direction:row!important;align-items:center!important;
+  gap:6px!important;margin:0!important}
+header.top .ib.bk img{width:30px!important;height:30px!important;border-radius:9px!important;border-width:1px!important;
+  box-shadow:none!important}
+header.top .ib.bk .bl{font-size:11px!important;padding:2px 8px 2px 6px!important;line-height:1.4!important}
+header.top::after{display:none!important}
+
+/* ===== ضبط الارتفاع النهائي: ٤٨ بكسل (أقل مساحة قابلة للدوس والقراءة) ===== */
+header.top{width:100%!important}
+header.top .wrap{padding:2px 12px!important}
+header.top .tbtn.thm{width:44px!important;height:44px!important;min-width:44px!important}
+header.top .ib.bk{min-height:44px!important}
+header.top .ib.bk img{width:28px!important;height:28px!important}
+header.top .ib.bk .bl{height:44px!important;display:inline-flex!important;align-items:center!important}
+
+header.top{padding-top:2px!important;padding-bottom:2px!important}
+
+header.top[data-appbar]{padding:2px 0!important}
+
+/* ===== توحيد الستارة: ارتفاع واحد في كل التطبيقات ===== */
+:root{--bar-pad:2px}
+header.top[data-appbar],header.aerf-hdr[data-appbar]{
+  padding:calc(var(--bar-pad) + env(safe-area-inset-top,0px)) 12px var(--bar-pad)!important;
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important}
+header.top[data-appbar] .wrap,header.aerf-hdr[data-appbar] .hwrap{
+  max-width:560px!important;width:100%!important;margin-inline:auto!important;padding:0!important}
+
+/* ارتفاع ثابت للصف = ٤٨ بكسل في كل التطبيقات */
+header.top[data-appbar] .wrap,header.aerf-hdr[data-appbar] .hwrap{height:48px!important;min-height:48px!important;max-height:48px!important;overflow:hidden!important}
+header.top[data-appbar]{display:flex!important;justify-content:center!important}
+header.top[data-appbar] .hd2{display:flex!important;flex-direction:column!important;justify-content:center!important;height:48px!important;overflow:hidden!important}
+header.aerf-hdr[data-appbar] .hwrap>h1,.header.aerf-hdr[data-appbar] .hwrap>p{line-height:1.2!important}
+
+/* ===== ارتفاع الستارة بمتغيّر واحد: --bar-h ===== */
+header.top[data-appbar],header.aerf-hdr[data-appbar]{
+  height:var(--bar-h,65px)!important;min-height:var(--bar-h,65px)!important;max-height:var(--bar-h,65px)!important;
+  padding:0 12px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:100%!important;margin:0!important}
+header.top[data-appbar] .wrap,header.aerf-hdr[data-appbar] .hwrap{
+  height:100%!important;max-width:560px!important;width:100%!important;margin-inline:auto!important;padding:0!important}
+
+/* ===== ترتيب موحّد للصف: أيقونة+رجوع (يمين) ← عنوان ← وضع (شمال) ===== */
+header.top .wrap{grid-template-columns:auto 1fr auto!important}
+header.top .ib.bk{grid-column:1!important;justify-self:start!important}
+header.top .ttlwrap{grid-column:2!important}
+header.top .tbtn.thm{grid-column:3!important;justify-self:end!important}
