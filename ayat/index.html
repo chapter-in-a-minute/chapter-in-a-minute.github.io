@@ -367,6 +367,8 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 .top::after{margin:6px 0 2px!important}
 .top .moon{position:absolute!important;right:auto!important;left:10px!important;top:calc(8px + env(safe-area-inset-top))!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;color:#1c2a2f!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;font-size:16px!important;line-height:1!important;box-shadow:0 2px 6px rgba(90,60,30,.08)!important;cursor:pointer;z-index:3;transform:none!important}
 .top .moon svg{width:17px;height:17px}
+.top .chip-theme{position:absolute!important;inset-inline-start:auto!important;inset-inline-end:auto!important;left:52px!important;right:auto!important;top:calc(15px + env(safe-area-inset-top))!important;background:#fffdf8!important;border:1px solid #a97b22!important;color:#7c2233!important;font-size:10.5px!important;padding:2px 8px!important;z-index:3}
+
 @media (max-width:360px){.top{padding-inline:54px!important}.top .bk .bl{display:none!important}}
 @media (max-height:700px){.top .hd2 p{display:none!important}}
 </style>
@@ -377,13 +379,13 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 <div class="app">
   <div class="top">
     <button class="moon" id="dm" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
+    <div class="chip-theme"><span class="dot"></span><span id="themeLabel">المرعى</span></div>
     <a class="bk" href="/" aria-label="رجوع إلى المدخل"><img src="icons/icon-192.png?v=p9e1c4b27" alt="آيات"><span class="bl">رجوع</span></a>
     <div class="hd2"><h1>آيات</h1><p class="sub">تصميم آية على صورة</p></div>
   </div>
   <div class="main">
     <div class="left">
-      <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas>
-        <div class="chip-theme"><span class="dot"></span><span id="themeLabel">المرعى</span></div></div>
+      <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas></div>
       <div class="actions">
         <button class="primary" id="go">✦ صمّم</button>
         <button id="again">↻ تاني</button>
