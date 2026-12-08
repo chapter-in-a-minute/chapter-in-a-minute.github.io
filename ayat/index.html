@@ -356,11 +356,12 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 </style>
 <style>
 /* ترويسة آيات: نفس عناصر نموذج الصفحة الموحّد (أيقونة رجوع + عنوان + زر وضع) بمقاس مدمج يناسب شاشة التصميم */
-.top{position:relative;padding:calc(6px + env(safe-area-inset-top)) 60px 4px!important}
+.top{position:relative;padding:calc(6px + env(safe-area-inset-top)) 78px 6px!important;min-height:calc(94px + env(safe-area-inset-top))!important}
 .top .hd2{position:relative;z-index:1}
-.top .bk{position:absolute!important;left:auto!important;right:10px!important;top:calc(6px + env(safe-area-inset-top))!important;display:flex!important;flex-direction:column;align-items:center;gap:2px;text-decoration:none!important;color:inherit!important;z-index:3}
-.top .bk img{width:40px!important;height:40px!important;border-radius:12px!important;border:1.5px solid #b08d3f!important;object-fit:cover!important;background:#fff7e6;box-shadow:0 0 0 3px rgba(176,141,63,.28),0 3px 10px rgba(90,60,30,.18)!important;display:block!important;margin:0!important}
-.top .bk .bl{display:inline-flex!important;align-items:center;padding:0 7px!important;border-radius:999px!important;background:#fffdf7!important;border:1px solid #b08d3f!important;color:#7c2233!important;font-size:9.5px!important;font-weight:700!important;line-height:1.7!important;margin:2px 0 0!important;box-shadow:none!important;white-space:nowrap}
+.top .bk{border:0!important;background:none!important;padding:0!important;font:inherit!important;cursor:pointer!important;position:absolute!important;left:auto!important;right:10px!important;top:calc(6px + env(safe-area-inset-top))!important;display:flex!important;flex-direction:column;align-items:center;gap:2px;text-decoration:none!important;color:inherit!important;z-index:3}
+.top .bk[hidden]{display:none!important}
+.top .bk img{width:56px!important;height:56px!important;border-radius:16px!important;border:1.5px solid #b08d3f!important;object-fit:cover!important;background:#fff7e6;box-shadow:0 0 0 3px rgba(176,141,63,.28),0 3px 10px rgba(90,60,30,.18)!important;display:block!important;margin:0!important}
+.top .bk .bl{display:inline-flex!important;align-items:center;padding:0 10px!important;border-radius:999px!important;background:#fffdf7!important;border:1px solid #b08d3f!important;color:#7c2233!important;font-size:12.5px!important;font-weight:700!important;line-height:1.9!important;margin:3px 0 0!important;box-shadow:none!important;white-space:nowrap}
 .top .bk .bl::before{content:"\2039";margin-inline-end:2px;color:#b08d3f}
 .top .hd2 h1{font-size:21px!important;line-height:1.35!important;margin:2px 0 0!important}
 .top .hd2 p{font-size:11.5px!important;line-height:1.5!important;margin:0!important}
@@ -369,7 +370,7 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 .top .moon svg{width:17px;height:17px}
 .top .chip-theme{position:absolute!important;inset-inline-start:auto!important;inset-inline-end:auto!important;left:52px!important;right:auto!important;top:calc(15px + env(safe-area-inset-top))!important;background:#fffdf8!important;border:1px solid #a97b22!important;color:#7c2233!important;font-size:10.5px!important;padding:2px 8px!important;z-index:3}
 
-@media (max-width:360px){.top{padding-inline:54px!important}.top .bk .bl{display:none!important}}
+@media (max-width:360px){.top{padding-inline:70px!important}}
 @media (max-height:700px){.top .hd2 p{display:none!important}}
 </style>
 </head>
@@ -380,7 +381,7 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
   <div class="top">
     <button class="moon" id="dm" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
     <div class="chip-theme"><span class="dot"></span><span id="themeLabel">المرعى</span></div>
-    <a class="bk" href="/" aria-label="رجوع إلى المدخل"><img src="icons/icon-192.png?v=p9e1c4b27" alt="آيات"><span class="bl">رجوع</span></a>
+    <button class="bk" id="appBack" type="button" aria-label="رجوع" hidden><img src="icons/icon-192.png?v=p9e1c4b27" alt="آيات"><span class="bl">رجوع</span></button>
     <div class="hd2"><h1>آيات</h1><p class="sub">تصميم آية على صورة</p></div>
   </div>
   <div class="main">
@@ -1180,6 +1181,37 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
 }catch(e){}})();
 </script>
 <script src="/boot-guard.js" defer></script>
+<script>
+/* زرار الرجوع: داخلي بالكامل — مفيش أي مسار منه لبرة التطبيق.
+   بيظهر بس لما يبقى فيه حاجة يرجعها (شيت الخط أو شاشة عن التطبيق)، ويختفي على الجذر. */
+(function(){
+  var bk=document.getElementById('appBack');
+  function pk(){ return document.getElementById('fpick'); }
+  function ab(){ return document.getElementById('about'); }
+  function isOpen(n,cls){ return !!n && (cls ? !n.classList.contains(cls) : !n.hidden); }
+  function sync(){
+    if(!bk) return;
+    var open = isOpen(pk(),'hidden') || isOpen(ab());
+    bk.hidden = !open;
+  }
+  function back(e){
+    if(e) e.preventDefault();
+    var p=pk(), a=ab();
+    if(isOpen(p,'hidden')){ p.classList.add('hidden'); sync(); return; }
+    if(isOpen(a)){ try{ history.back(); }catch(_){ a.hidden=true; } sync(); return; }
+    sync();
+  }
+  if(bk){
+    bk.addEventListener('click',back);
+    sync();
+    try{
+      var mo=new MutationObserver(sync);
+      [pk(),ab()].forEach(function(n){ if(n) mo.observe(n,{attributes:true,attributeFilter:['class','hidden']}); });
+    }catch(_){}
+    addEventListener('popstate',function(){ setTimeout(sync,0); });
+  }
+})();
+</script>
 <script src="/update-pill.js" defer></script>
 </body>
 </html>
