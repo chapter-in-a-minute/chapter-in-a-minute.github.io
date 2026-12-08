@@ -26,10 +26,12 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== location.origin) return;
   var isNav = req.mode === 'navigate';
   var isSW = /(^|\/)sw\.js$/.test(url.pathname);
-  /* التنقلات وسكربت الـSW: من الشبكة الأول، والكاش احتياطي بس */
-  if (isNav || isSW) {
+  var isCode = /(^|\/)(app\.js|app\.css)$/.test(url.pathname);
+  /* التنقلات وسكربت الـSW: من الشبكة الأول. والكود (app.js/app.css) كمان من الشبكة
+     مع إعادة تحقق، عشان مايحصلش أبدًا إن index.html جديد يشتغل مع app.js قديم من الكاش */
+  if (isNav || isSW || isCode) {
     e.respondWith(
-      fetch(req, { cache: 'no-store' }).then(function (res) {
+      fetch(req, { cache: (isNav || isSW) ? 'no-store' : 'no-cache' }).then(function (res) {
         if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(isNav ? './index.html' : req, cp); }); }
         return res;
       }).catch(function () {
