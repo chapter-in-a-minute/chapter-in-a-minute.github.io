@@ -239,7 +239,10 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   // Apps on this domain have their own workers (or manage their own caches); only serve the entry's own files.
-  if (/^\/(katamares|bible-characters|psychopathy|chapter|occasions|diag|ayat|kapsulat)(\/|$)/.test(url.pathname)) return;
+  // كل مسارات التطبيقات بتتخطى هنا: كل تطبيق له عامله وكاشه. القايمة كانت ناقصة
+  // kapsula-editor و kapsula و part4 و aerf و aerf2 و privacy، فلما عامل تطبيق لسه
+  // ما اشتغلش (أول زيارة) أو فشل تسجيله، الجذر كان بياخد المسار ويرجّع صفحته.
+  if (/^\/(katamares|bible-characters|psychopathy|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|aerf2|aerf|part4|privacy)(\/|$)/.test(url.pathname)) return;
   if (req.mode === 'navigate') { healShell(); e.respondWith(navigation(req)); return; }
   // apps.json: network first so new apps appear, fall back to cache
   if (url.pathname.endsWith('/apps.json')) {
