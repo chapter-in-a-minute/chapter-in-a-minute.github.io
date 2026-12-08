@@ -745,6 +745,9 @@ function openZSheet() {
     document.documentElement.style.overflow = 'hidden';
 }
 addEventListener('keydown', e => { if (e.key === 'Escape') closeZSheet(); });
+/* الزرار العائم ما يغطّيش خانة كتابة وهي شغالة */
+document.addEventListener('focusin', e => { if (e.target && e.target.matches && e.target.matches('input,textarea')) document.body.classList.add('typing'); });
+document.addEventListener('focusout', e => { if (e.target && e.target.matches && e.target.matches('input,textarea')) document.body.classList.remove('typing'); });
 
 function route() {
     const h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);

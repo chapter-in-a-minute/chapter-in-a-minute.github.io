@@ -997,3 +997,11 @@ header.top[data-appbar] > .wrap > .ttlwrap{order:2!important;flex:0 0 auto!impor
     padding:4px 4px!important;font-size:calc(13px*var(--z))!important;scroll-snap-align:none!important}
   #app .tabs:not(.booktabs) .btn.tabt span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 }
+
+/* ===== الزرار العائم «ضبط الكتابة»: مساحة سفلية بقدر ارتفاعه + ١٦px ===== */
+:root{--zfab-h:44px}
+#app main{padding-bottom:max(132px,calc(var(--zfab-h) + 16px))!important}
+/* وما يغطّيش أي خانة كتابة: بيختفي وهي شغالة، والخانة بتطلع فوقه */
+#app input,#app textarea{scroll-margin-bottom:calc(var(--zfab-h) + 16px)}
+body:has(input:focus) .zfab,body:has(input:focus) .totop,body.typing .zfab,body.typing .totop{opacity:0!important;pointer-events:none!important}
+body.typing .zfab,body.typing .totop{transition:none!important}
