@@ -2,7 +2,7 @@
    يبني تصميمًا جديدًا في كل مرة من مكوّنات: خلفية + نظام خطي + زخرفة + توزيع + بالِت مشتق من الصورة.
    كل شيء يعمل أوفلاين: الخلفيات والخطوط ملفات محلية. */
 (function (global) {
-  'use strict';
+    'use strict';
 
   // ---------- عشوائية ثابتة ----------
   function mulberry32(a) {
@@ -350,11 +350,20 @@
 
 
   // ---------- اختيار منطقة النص تلقائيًا: أقل تفاصيل (سماء/ماء/فراغ) ----------
-  function autoZone(ctx, W, H) {
+  // قراءة واحدة صغيرة للكانفس تخدم autoZone و horizonY مع بعض (كانوا قراءتين منفصلتين = ~١٦٠ مللي)
+  var SNAP = { cv: null, w: 0, h: 0, d: null };
+  function snapReset() { SNAP.d = null; }
+  function snapGray(ctx, W, H) {
     var sw = 96, sh = Math.round(sw * H / W);
+    if (SNAP.cv === ctx.canvas && SNAP.w === W && SNAP.h === H && SNAP.d) return { d: SNAP.d, sw: sw, sh: sh };
     var c = document.createElement('canvas'); c.width = sw; c.height = sh;
     var g = c.getContext('2d'); g.drawImage(ctx.canvas, 0, 0, sw, sh);
     var d = g.getImageData(0, 0, sw, sh).data;
+    SNAP = { cv: ctx.canvas, w: W, h: H, d: d };
+    return { d: d, sw: sw, sh: sh };
+  }
+  function autoZone(ctx, W, H) {
+    var sp = snapGray(ctx, W, H), sw = sp.sw, sh = sp.sh, d = sp.d;
     var n = sw * sh, lum = new Float32Array(n), i;
     for (i = 0; i < n; i++) lum[i] = (0.2126*d[i*4] + 0.7152*d[i*4+1] + 0.0722*d[i*4+2]) / 255;
     var ed = new Float32Array(n);
@@ -425,10 +434,7 @@
 
 
   function horizonY(ctx, W, H) {
-    var sw = 96, sh = Math.round(sw * H / W);
-    var c = document.createElement('canvas'); c.width = sw; c.height = sh;
-    var g = c.getContext('2d'); g.drawImage(ctx.canvas, 0, 0, sw, sh);
-    var d = g.getImageData(0, 0, sw, sh).data;
+    var sp = snapGray(ctx, W, H), sw = sp.sw, sh = sp.sh, d = sp.d;
     var L = new Float32Array(sw * sh);
     for (var i = 0; i < sw * sh; i++) L[i] = (0.2126*d[i*4] + 0.7152*d[i*4+1] + 0.0722*d[i*4+2]) / 255;
     var bestRow = -1, best = -1;
@@ -443,12 +449,15 @@
 
   // لمسة سينمائية: توهّج + تدرّج لوني موحّد
   function bloom(ctx, W, H, amt) {
-    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    // بلور التوهّج بالتصغير والتكبير بدل canvas filter (البلور على ١٠٨٠×١٣٥٠ بيكلّف ثانية كاملة على الموبايل)
+    var q = 6, c = document.createElement('canvas');
+    c.width = Math.max(2, Math.round(W / q)); c.height = Math.max(2, Math.round(H / q));
     var g = c.getContext('2d');
-    if ('filter' in g) g.filter = 'blur(' + Math.round(W * 0.028) + 'px)';
-    g.drawImage(ctx.canvas, 0, 0);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(ctx.canvas, 0, 0, c.width, c.height);
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = amt;
-    ctx.drawImage(c, 0, 0); ctx.restore();
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(c, 0, 0, W, H); ctx.restore();
   }
 
   function grade(ctx, W, H, warm) {
@@ -489,6 +498,7 @@
     if (opt.bg) drawCover(ctx, opt.bg, W, H, meta.fx, meta.fy);
     else proceduralBg(ctx, W, H, rnd);
     if (opt.bg2 && opt.two) twoLayer(ctx, opt.bg2, W, H, meta.fx2, meta.fy2, opt.two, opt.seed);
+    snapReset();
 
     var zones = meta.zones || null;
     var zone = zones && zones.length ? pick(rnd, zones) : autoZone(ctx, W, H);
@@ -688,7 +698,6 @@
         accMap[li] || [], accentScale, geom, baseline, accStyle);
     }
     ctx.restore();
-
     // خط تحت الكلمات المميزة
     if (useAccent && accStyle === 'under') {
       for (var ui = 0; ui < accSel.length; ui++) {
@@ -783,45 +792,60 @@
 
 
   // ---------- طبقات الجو ----------
+  // طبقة مساعدة: بنرسم على كانفس صغيرة وبعدين نكبّرها — نفس نعومة البلور بدون filter blur الغالي
+  function fxLayer(ctx, W, H, q, mode, fn) {
+    var c = document.createElement('canvas');
+    c.width = Math.max(2, Math.round(W / q)); c.height = Math.max(2, Math.round(H / q));
+    var g = c.getContext('2d');
+    g.scale(c.width / W, c.height / H);
+    fn(g, q);
+    ctx.save(); ctx.globalCompositeOperation = mode;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(c, 0, 0, W, H); ctx.restore();
+  }
   function layerRays(ctx, W, H, fr, dark) {
     var ox = between(fr, 0.1, 0.9) * W, oy = -0.06 * H, n = 4 + Math.floor(fr() * 3);
-    ctx.save(); ctx.globalCompositeOperation = 'screen';
-    if ('filter' in ctx) ctx.filter = 'blur(' + Math.round(W * 0.008) + 'px)';
-    var base = between(fr, -0.35, 0.35);
+    var base = between(fr, -0.35, 0.35), rays = [];
     for (var i = 0; i < n; i++) {
-      var a = base + (i - n / 2) * between(fr, 0.10, 0.17), wd = between(fr, 0.03, 0.08);
-      var L = H * 1.25;
-      var x1 = ox + Math.sin(a - wd) * L, y1 = oy + Math.cos(a - wd) * L;
-      var x2 = ox + Math.sin(a + wd) * L, y2 = oy + Math.cos(a + wd) * L;
-      var g = ctx.createLinearGradient(ox, oy, (x1 + x2) / 2, (y1 + y2) / 2);
-      g.addColorStop(0, 'rgba(255,240,208,' + (dark ? 0.16 : 0.20) + ')');
-      g.addColorStop(1, 'rgba(255,240,208,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.closePath(); ctx.fill();
+      var a = base + (i - n / 2) * between(fr, 0.10, 0.17), wd = between(fr, 0.03, 0.08), L = H * 1.25;
+      rays.push([ox + Math.sin(a - wd) * L, oy + Math.cos(a - wd) * L, ox + Math.sin(a + wd) * L, oy + Math.cos(a + wd) * L]);
     }
-    ctx.restore();
+    fxLayer(ctx, W, H, 4, 'screen', function (g) {
+      g.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < rays.length; i++) {
+        var r = rays[i];
+        var gr = g.createLinearGradient(ox, oy, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2);
+        gr.addColorStop(0, 'rgba(255,240,208,' + (dark ? 0.16 : 0.20) + ')');
+        gr.addColorStop(1, 'rgba(255,240,208,0)');
+        g.fillStyle = gr; g.beginPath(); g.moveTo(ox, oy); g.lineTo(r[0], r[1]); g.lineTo(r[2], r[3]); g.closePath(); g.fill();
+      }
+    });
   }
   function layerDust(ctx, W, H, fr) {
-    ctx.save(); ctx.globalCompositeOperation = 'screen';
-    var s = W / 1080;
-    for (var i = 0; i < 70; i++) {
-      var r = between(fr, 1, 4.2) * s, a = between(fr, 0.15, 0.5);
-      ctx.shadowColor = 'rgba(255,244,222,' + a + ')'; ctx.shadowBlur = r * 4;
-      ctx.fillStyle = 'rgba(255,246,228,' + a + ')';
-      ctx.beginPath(); ctx.arc(fr() * W, fr() * H, r, 0, 6.2832); ctx.fill();
-    }
-    ctx.restore();
+    var s2 = W / 1080, pts = [];
+    for (var i = 0; i < 70; i++) pts.push([between(fr, 1, 4.2) * s2, between(fr, 0.15, 0.5), fr() * W, fr() * H]);
+    fxLayer(ctx, W, H, 3, 'screen', function (g, q) {
+      for (var i = 0; i < pts.length; i++) {
+        var r = pts[i][0], a = pts[i][1];
+        g.shadowColor = 'rgba(255,244,222,' + a + ')'; g.shadowBlur = r * 4 / q;
+        g.fillStyle = 'rgba(255,246,228,' + a + ')';
+        g.beginPath(); g.arc(pts[i][2], pts[i][3], r, 0, 6.2832); g.fill();
+      }
+    });
   }
   function layerMist(ctx, W, H, fr, dark) {
     var c = dark ? '206,214,228' : '244,240,232';
     var g = ctx.createLinearGradient(0, H * 0.66, 0, H);
     g.addColorStop(0, 'rgba(' + c + ',0)'); g.addColorStop(1, 'rgba(' + c + ',' + (dark ? 0.30 : 0.42) + ')');
-    ctx.save(); ctx.fillStyle = g; ctx.fillRect(0, H * 0.6, W, H * 0.4);
-    if ('filter' in ctx) ctx.filter = 'blur(' + Math.round(W * 0.03) + 'px)';
-    for (var i = 0; i < 4; i++) {
-      ctx.fillStyle = 'rgba(' + c + ',' + between(fr, 0.08, 0.16) + ')';
-      ctx.beginPath(); ctx.ellipse(fr() * W, H * between(fr, 0.72, 0.95), W * between(fr, 0.25, 0.5), H * 0.035, 0, 0, 6.2832); ctx.fill();
-    }
-    ctx.restore();
+    ctx.save(); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+    var els = [];
+    for (var i = 0; i < 4; i++) els.push([fr() * W, H * between(fr, 0.72, 0.95), W * between(fr, 0.25, 0.5), H * 0.035, between(fr, 0.08, 0.16)]);
+    fxLayer(ctx, W, H, 6, 'source-over', function (gg) {
+      for (var i = 0; i < els.length; i++) {
+        gg.fillStyle = 'rgba(' + c + ',' + els[i][4] + ')';
+        gg.beginPath(); gg.ellipse(els[i][0], els[i][1], els[i][2], els[i][3], 0, 0, 6.2832); gg.fill();
+      }
+    });
   }
   function layerGlow(ctx, W, H, zone) {
     var cx = (zone[0] + zone[2]) / 2 * W, cy = (zone[1] + zone[3]) / 2 * H;

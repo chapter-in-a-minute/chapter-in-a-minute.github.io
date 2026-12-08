@@ -5,7 +5,7 @@
    - صور المشاهد (data/s و data/p): كاش ثابت مايتمسحش مع تحديث التطبيق.
    - ملفات التصدير (data/hi): كاش ثابت لوحده.
    الأيقونات وملفات الخطوط بتتخزن أول ما تُطلب، مش في الـprecache. */
-const SHELL_CACHE = 'ayat-shell-v32';
+const SHELL_CACHE = 'ayat-shell-v33';
 const IMG_CACHE = 'ayat-img-v1';
 const HI_CACHE = 'ayat-hi-v1';
 const KEEP = [SHELL_CACHE, IMG_CACHE, HI_CACHE];
