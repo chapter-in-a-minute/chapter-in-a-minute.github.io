@@ -306,7 +306,67 @@
   function plainOf(x) {
     return String(x).replace(/[\u0001-\u0004\u00ad]/g, '').replace(/[\u064B-\u0652\u0670]/g, '');
   }
+  /* ---------------- topics sections: accordion cards ---------------- */
+  /* which block starts each topic. Every entry is a block that already exists in
+     the document and already reads like a heading (h3, "(أ)" line, or the short
+     lead line); nothing here is written by hand, it only marks boundaries. */
+  var TOPIC_START = {
+    p1s8: [0, 27], p2s8: [0, 14, 33], p3s8: [3, 17, 25],
+    p4s8: [0, 18], p5s8: [0, 7, 12], p6s8: [0, 1, 4, 5]
+  };
+  function isTopics(sec) { return !!(sec && sec.id && TOPIC_START[sec.id]); }
+  function cleanTxt(s) { return String(s).replace(/[\u0001-\u0004]/g, '').replace(/\s+/g, ' ').trim(); }
+  /* a verse glued inside a paragraph becomes a block of its own again. The words
+     and their order are untouched: the \u0003..\u0004 markers are read as the
+     boundary, and a '+' left over in front of one verse is dropped. */
+  function expandInline(b) {
+    if (!b || typeof b[1] !== 'string' || b[0] === 'table' || b[0] === 'tree') return [b];
+    var rest = b[1], out = [];
+    while (true) {
+      var a = rest.indexOf('\u0003');
+      if (a < 0) { if (rest.trim()) out.push([b[0], rest]); break; }
+      var z = rest.indexOf('\u0004', a);
+      if (z < 0) z = rest.length;
+      var before = rest.slice(0, a), verse = rest.slice(a + 1, z).replace(/^\s*\+\s*/, '');
+      if (before.trim()) out.push([b[0], before]);
+      if (verse.trim()) out.push(['v', verse]);
+      rest = rest.slice(z + 1);
+    }
+    return out.length ? out : [b];
+  }
+  function blockItemHTML(b, i) {
+    var t = b[0], x = b[1], html = '';
+    if (t !== 'table' && t !== 'tree') html = boldify(x);
+    if (t === 'table') return '<div class="tblwrap" data-i="' + i + '"><table class="tbl">' + tableHTML(x) + '</table></div>';
+    if (t === 'tree') return '<div class="treewrap" data-i="' + i + '">' + kinHTML(x) + '</div>';
+    if (t === 'v') return '<div class="v" data-i="' + i + '">' + html + '</div>';
+    if (t === 'li') return '<div class="li" data-i="' + i + '"><span>' + html + '</span></div>';
+    if (t === 'pre') return '<pre class="pre" data-i="' + i + '">' + html + '</pre>';
+    return '<p class="p" data-i="' + i + '">' + html + '</p>';
+  }
+  function renderTopics(sec) {
+    var starts = TOPIC_START[sec.id], out = '', i, j;
+    for (i = 0; i < starts[0]; i++) {
+      expandInline(sec.blocks[i]).forEach(function (nb) { out += blockItemHTML(nb, i); });
+    }
+    out += '<div class="topicsec">';
+    for (i = 0; i < starts.length; i++) {
+      var from = starts[i], to = (i + 1 < starts.length) ? starts[i + 1] : sec.blocks.length;
+      var title = cleanTxt(sec.blocks[from][1]), body = '';
+      for (j = from + 1; j < to; j++) {
+        expandInline(sec.blocks[j]).forEach(function (nb) { body += blockItemHTML(nb, j); });
+      }
+      out += '<div class="tcard' + (i === 0 ? ' open' : '') + '">' +
+        '<button class="tchead" type="button" aria-expanded="' + (i === 0 ? 'true' : 'false') + '">' +
+        '<span class="tcnum">' + ar(i + 1) + '</span>' +
+        '<span class="tctitle">' + esc(title) + '</span>' +
+        '<svg class="tcch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+        '</button><div class="tcbody">' + body + '</div></div>';
+    }
+    return out + '</div>';
+  }
   function renderBlocks(sec) {
+    if (isTopics(sec)) return renderTopics(sec);
     var deco = /خصائص|سمات|صفات/.test(sec.title || '');
     var out = [], open = false, buf = [];
     function flushCards() {
@@ -842,6 +902,17 @@
         var yy = tg.getBoundingClientRect().top + window.pageYOffset - 150;
         window.scrollTo({ top: yy < 0 ? 0 : yy, behavior: 'smooth' });
       }
+      return;
+    }
+    var tc = e.target.closest ? e.target.closest('.tchead') : null;
+    if (tc) {
+      var card = tc.parentNode, wrap = card.parentNode, was = card.classList.contains('open');
+      Array.prototype.forEach.call(wrap.children, function (c) { c.classList.remove('open'); });
+      if (!was) card.classList.add('open');
+      Array.prototype.forEach.call(wrap.children, function (c) {
+        var hh = c.querySelector('.tchead');
+        if (hh) hh.setAttribute('aria-expanded', c.classList.contains('open') ? 'true' : 'false');
+      });
       return;
     }
     var h = e.target.closest ? e.target.closest('.h2tog') : null;
