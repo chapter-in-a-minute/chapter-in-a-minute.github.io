@@ -42,18 +42,20 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     return ['', seg];                                                        // «٢٥» أو «٧٣ – ٨٣»
   };
   const refChip = t => `<bdi class="rc"${hasLetter(t) ? '' : ' dir="ltr"'}>${esc(t)}</bdi>`;
+  // كل مرجع في سطر مستقل، والمرجع اللي بيكمّل نفس السفر بياخد اسم السفر معاه عشان مايتلزقش باللي قبله
   const refsHtml = s => {
-    const groups = [];
+    const rows = [];
+    let book = '';
     String(s).split('\u061B').forEach(raw => {
       const seg = raw.trim();
       if (!seg) return;
       const parts = splitRef(seg);
-      if (parts[0]) groups.push({ book: parts[0], items: [] });
-      if (!groups.length) groups.push({ book: '', items: [] });
-      const g = groups[groups.length - 1], t = parts[0] ? parts[1] : seg;
-      if (t) g.items.push(t);
+      if (parts[0]) book = parts[0];
+      const nums = parts[0] ? parts[1] : seg;
+      if (!nums) return;
+      rows.push(`<span class="rf">${book ? `<bdi class="rb">${esc(book)}</bdi>` : ''}${refChip(nums)}</span>`);
     });
-    return groups.map(g => `<span class="rg">${g.book ? `<bdi class="rb">${esc(g.book)}</bdi>` : ''}${g.items.map(refChip).join('')}</span>`).join('');
+    return `<span class="rlist">${rows.join('')}</span>`;
   };
   let apps = [];
   try {
