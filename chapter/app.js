@@ -1048,6 +1048,27 @@ function updateRProg() {
     bar.style.width = (h > 0 ? Math.min(100, Math.max(0, scrollY / h * 100)) : 0) + '%';
 }
 addEventListener('scroll', updateRProg, { passive: true });
+// ---------- «اسمع العظة»: عظات قناة يوتيوب المرتبطة بالإصحاح نفسه ----------
+// sermons.json: { books: { <bookId>: { <chapter>: [{t:title, i:videoId, d:duration}] } } }
+// لا يظهر الزر إلا إذا كان لهذا السفر وهذا الإصحاح عظة واحدة على الأقل.
+let YT = null, ytTried = 0;
+async function getSermons() {
+    if (YT || ytTried >= 2) return;
+    ytTried++;
+    try { YT = await getSmall(DU('sermons.json')); } catch (e) { YT = null; }
+}
+const ytList = (bid, n) => (YT && YT.books && YT.books[bid] && YT.books[bid][n]) || [];
+const ytURL = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+function ytHTML(list) {
+    if (!list || !list.length) return '';
+    if (list.length === 1) {
+        const v = list[0];
+        return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytplay" aria-hidden="true"></span><span class="ytt"><span class="ytlbl">اسمع العظة</span><span class="ytd">${esc(v.d)} · يوتيوب</span></span></a>`;
+    }
+    return `<div class="ytbox"><div class="ythd"><span class="ytplay" aria-hidden="true"></span><span class="ytlbl">اسمع العظة</span><span class="ytn">${ar(list.length)} عظات</span></div>` +
+        list.map(v => `<a class="ytr" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytplay" aria-hidden="true"></span><span class="ytt"><span class="yttx">${esc(v.t)}</span><span class="ytd">${esc(v.d)}</span></span></a>`).join('') + '</div>';
+}
+
 async function viewChapter(b, n, keepTab) {
     await ensureCh(b);
     NOTES = [];
@@ -1061,6 +1082,8 @@ async function viewChapter(b, n, keepTab) {
     try { ch0 = await getChapter(b, n); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
     const i = data.findIndex(c => c.n === n); if (i < 0 || !ch0) { location.hash = '#/b/' + b.id; return; }
     const ch = ch0, rd = (read[b.id] || []).includes(n), pr = ptread[b.id] || [];
+    await getSermons();
+    const ytB = ytHTML(ytList(b.id, n));
     let apCh = null, apO = 0, apD = 0;
     if (b.ap) { try { { const c = await getApoloCh(b, n); if (c && c.n) { apO = (c.objections || []).length; apD = (c.doctrines || []).length; if (apO || apD) apCh = c; } } } catch (e) { } }
     let ap2ForCh = [];
@@ -1068,7 +1091,7 @@ async function viewChapter(b, n, keepTab) {
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
-    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(n)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${c.n === n ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${c.n === n ? ' ✓' : ''}</a>`).join('')}</div><h2>${esc(ch.t)}</h2><div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
+    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(n)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => `<a class="chchip${c.n === n ? ' r' : ''}" href="#/b/${b.id}/${c.n}">${ar(c.n)}${c.n === n ? ' ✓' : ''}</a>`).join('')}</div><h2>${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
 
     if (curTab === 'text') {
         const prevN = i > 0 ? data[i - 1].n : null, nextN = i < data.length - 1 ? data[i + 1].n : null;

@@ -21,6 +21,20 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
   try { D = await getJ(DB + 'data/occ-lite.json', 4); }
   catch (e2) { $app.innerHTML = '<p class="loading">تعذّر تحميل العظات. الاتصال ضعيف.<br><button class="ib" onclick="location.reload()">إعادة المحاولة</button></p>'; return; }
   const secs = D.sections;
+  /* «اسمع العظة»: عظات القناة المرتبطة بعنوان المناسبة نفسه (data/occ-sermons.json) */
+  let YT = { map: {} };
+  try { YT = await getJ(DB + 'data/occ-sermons.json', 2); } catch (e) { YT = { map: {} }; }
+  const ytURL = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+  function ytBlock(sid, name) {
+    const list = (YT.map && YT.map[sid + '|' + name]) || [];
+    if (!list.length) return '';
+    if (list.length === 1) {
+      const v = list[0];
+      return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytplay" aria-hidden="true"></span><span class="ytt"><span class="ytlbl">اسمع العظة</span><span class="ytd">${esc(v.d)} · يوتيوب</span></span></a>`;
+    }
+    return `<div class="ytbox"><div class="ythd"><span class="ytplay" aria-hidden="true"></span><span class="ytlbl">اسمع العظة</span><span class="ytn">${ar(list.length)} عظات</span></div>` +
+      list.map(v => `<a class="ytr" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytplay" aria-hidden="true"></span><span class="ytt"><span class="yttx">${esc(v.t)}</span><span class="ytd">${esc(v.d)}</span></span></a>`).join('') + '</div>';
+  }
   if (LITE) {
     for (const s of secs) {
       if (LITE.maxTitles > 0) s.titles = s.titles.slice(0, LITE.maxTitles);
@@ -68,6 +82,7 @@ const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
   function title(sid, ti) {
     const s = secs.find(x => x.id === sid), t = s && s.titles[ti]; if (!t) return home();
     let h = head(t.n, s.name, '#/s/' + sid);
+    h += ytBlock(s.id, t.n);
     h += t.s.length ? `<div class="grid">${t.s.map((x, i) => row(s, ti, i, x, x.ref)).join('')}</div>` : '<p class="empty">عظات هذا العنوان قيد الإعداد.</p>';
     return h;
   }

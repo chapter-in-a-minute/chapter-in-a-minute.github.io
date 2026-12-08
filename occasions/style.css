@@ -379,3 +379,23 @@ html[data-theme=light]{background:#f5efe3!important}
 :root:not([data-theme=light]) .pts li.pt.on{background:rgba(79,179,166,.18);color:#cdeee8}
 :root:not([data-theme=light]) .pts li.pt.on .ptck{background:#2f8f84;border-color:#2f8f84;color:#fff}
 }
+
+/* ---------- «اسمع العظة»: عظة قناة يوتيوب على عنوان المناسبة ---------- */
+.ytb,.ytbox{margin:0 0 16px}
+.ytb{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--sh)}
+.ytb:active{transform:scale(.985)}
+.ytplay{flex:none;width:40px;height:40px;border-radius:50%;background:var(--acc);position:relative;box-shadow:0 2px 8px rgba(124,34,51,.3)}
+.ytplay::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff;transform:translateX(2px)}
+.ytt{display:flex;flex-direction:column;min-width:0;flex:1}
+.ytlbl{font-family:"OccRuqaa","OccCairo",serif;font-weight:700;font-size:1.25rem;line-height:1.4;color:var(--acc)}
+.ytd{color:var(--mut);font-size:.82rem;line-height:1.5}
+.yttx{font-weight:700;font-size:1rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ytbox{background:var(--soft);border:2px solid var(--gold);border-radius:18px;padding:10px 12px}
+.ythd{display:flex;align-items:center;gap:10px}
+.ythd .ytplay{width:32px;height:32px}
+.ythd .ytplay::after{border-width:6px 0 6px 9px}
+.ytn{margin-inline-start:auto;color:var(--mut);font-size:.82rem}
+.ytr{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:9px 11px;margin-top:8px;text-decoration:none;color:var(--ink);box-shadow:var(--sh)}
+.ytr:active{transform:scale(.99)}
+.ytr .ytplay{width:28px;height:28px}
+.ytr .ytplay::after{border-width:5px 0 5px 8px}
