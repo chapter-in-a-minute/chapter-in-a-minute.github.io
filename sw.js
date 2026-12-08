@@ -1,13 +1,58 @@
 'use strict';
-const BUILD = 'hub7c1e5a2d91';
+const BUILD = 'hub7c1e5a2d92';
 const SHELL = 'hub-shell-' + BUILD;
-const FILES = ['./', 'entry.css', 'fonts/plex400.woff2', 'fonts/amiri-display-700.woff2', 'fonts/plex700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-192.png', 'icons/apple-touch-icon.png', 'icons/hub-96.png', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-psychopathy.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp'];
-const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'no-cache' })))))); });
+/* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
+   لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ. */
+const PREV = ['hub-shell-hub7c1e5a2d91'];
+const FILES = ['./', 'index.html', 'entry.css', 'fonts/plex400.woff2', 'fonts/amiri-display-700.woff2', 'fonts/plex700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-192.png', 'icons/apple-touch-icon.png', 'icons/hub-96.png', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-psychopathy.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp', '/boot-guard.js'];
+
+const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}<\/script>';
+const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+
+async function shellOf(c) {
+  return (await c.match('index.html', { ignoreSearch: true }))
+    || (await c.match('./', { ignoreSearch: true }))
+    || (await c.match(new URL('./', self.registration.scope).href, { ignoreSearch: true }))
+    || null;
+}
+async function fromCaches(req) {
+  for (const name of [SHELL].concat(PREV)) {
+    try {
+      const c = await caches.open(name);
+      const h = (await c.match(req, { ignoreSearch: true })) || (await c.match(req));
+      if (h) return h;
+    } catch (e) { }
+  }
+  return null;
+}
+/* التنقل: الشبكة الأول بمهلة ٣ ثواني، وبعدها القشرة المتخزنة، وأخيرًا صفحة عربية بدل شاشة بيضا */
+async function navigation(req) {
+  const c = await caches.open(SHELL);
+  const net = fetch(req, { cache: 'reload' }).then(r => {
+    if (r && r.ok) { c.put('index.html', r.clone()).catch(() => { }); }
+    return r;
+  }).catch(() => null);
+  const winner = await Promise.race([net, new Promise(r => setTimeout(() => r(null), 3000))]);
+  if (winner && winner.ok) return winner;
+  const cached = await shellOf(c);
+  if (cached) return cached;
+  if (winner) return winner;
+  return offline();
+}
+
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(SHELL);
+    await Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'no-cache' })).catch(() => 0)));
+    /* متفعّلش نسخة ناقصة: لازم القشرة نفسها تكون اتخزنت */
+    if (!(await shellOf(c))) throw new Error('shell incomplete');
+    await self.skipWaiting();
+  })());
+});
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('hub-shell-') && k !== SHELL) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('hub-shell-') && k !== SHELL && PREV.indexOf(k) < 0) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -18,11 +63,14 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   // Apps on this domain have their own workers (or manage their own caches); only serve the entry's own files.
   if (/^\/(katamares|bible-characters|psychopathy|chapter|occasions|diag|ayat|kapsulat)(\/|$)/.test(url.pathname)) return;
-  if (req.mode === 'navigate') { e.respondWith(caches.open(SHELL).then(c => nf(req, c, 'index.html'))); return; }
+  if (req.mode === 'navigate') { e.respondWith(navigation(req)); return; }
   // apps.json: network first so new apps appear, fall back to cache
   if (url.pathname.endsWith('/apps.json')) {
-    e.respondWith(fetch(req).catch(() => caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }))));
+    e.respondWith(fetch(req).catch(() => fromCaches(req)));
     return;
   }
-  e.respondWith(caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true })).then(r => r || fetch(req)));
+  e.respondWith(fromCaches(req).then(r => r || fetch(req).then(n => {
+    if (n && n.ok && n.type === 'basic') caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { });
+    return n;
+  }).catch(() => offline())));
 });

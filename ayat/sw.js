@@ -5,7 +5,12 @@
    - صور المشاهد (data/s و data/p): كاش ثابت مايتمسحش مع تحديث التطبيق.
    - ملفات التصدير (data/hi): كاش ثابت لوحده.
    الأيقونات وملفات الخطوط بتتخزن أول ما تُطلب، مش في الـprecache. */
-const SHELL_CACHE = 'ayat-shell-v33';
+const SHELL_CACHE = 'ayat-shell-v34';
+const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}<\/script>';
+const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+/* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
+   المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
+async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 const IMG_CACHE = 'ayat-img-v1';
 const HI_CACHE = 'ayat-hi-v1';
 const KEEP = [SHELL_CACHE, IMG_CACHE, HI_CACHE];
@@ -16,7 +21,8 @@ const SHELL = [
   'engine.js',
   'data/scenes.js',
   'data/f/Tajawal700.css',
-  'data/f/Cairo400.css'
+  'data/f/Cairo400.css',
+  '/boot-guard.js'
 ];
 
 self.addEventListener('install', e => {
@@ -29,9 +35,9 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys()
+    clientsOpen().then(open => open ? null : caches.keys()
       // كاشات «آيات» القديمة بس. باقي التطبيقات على نفس الأصل ليها كاشاتها ومحدش يمسحها من هنا.
-      .then(ks => Promise.all(ks.filter(k => k.indexOf('ayat-') === 0 && KEEP.indexOf(k) < 0).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k.indexOf('ayat-') === 0 && KEEP.indexOf(k) < 0).map(k => caches.delete(k)))))
       .then(() => self.clients.claim())
   );
 });
@@ -60,7 +66,7 @@ self.addEventListener('fetch', e => {
         caches.open(SHELL_CACHE).then(c => c.put('index.html', copy)).catch(() => {});
         return res;
       }).catch(() => null);
-      if (!cached) return net.then(r => r || Response.error());
+      if (!cached) return net.then(r => r || offline());
       const winner = await Promise.race([net, new Promise(r => setTimeout(() => r(null), 1500))]);
       return winner || cached;
     })());

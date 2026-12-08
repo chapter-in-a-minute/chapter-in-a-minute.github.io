@@ -1,8 +1,12 @@
 'use strict';
-const BUILD = 'aerf2-204';
+const BUILD = 'aerf2-205';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
+/* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة لازم تلاقي ملفاتها */
+const PREV = ['aerf2-shell-aerf2-204', 'aerf2-data-aerf2-204'];
+const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}<\/script>';
+const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 const LITE_SERMONS = location.origin + '/aerf2/data/sermons-lite.json';
 const SERMONS_REQ = '/katamares/data/sermons.json';
 const MAXCACHE = 6000000;
@@ -56,7 +60,8 @@ const CORE = [
   '/aerf2/icons/t-occasions-aerf2.webp',
   '/aerf2/icons/t-studies-aerf.webp',
   '/fonts/plex400.woff2',
-  '/fonts/plex700.woff2'];
+  '/fonts/plex700.woff2',
+  '/boot-guard.js'];
 
 /* أُزيلت قائمة BULK: كانت ٤٨٩ مسارًا، ٤٥٠ منها ٤٠٤ (مجلد bible-characters/data/k اتشال).
    البيانات بقت runtime caching من نفس الـfetch handler (fromNet → كاش DATA). */
@@ -68,7 +73,7 @@ function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 /* أي حاجة متخزنة في DATA أو SHELL — SHELL تبقى احتياطي حقيقي */
 async function fromCaches(req) {
-  for (const name of [DATA, SHELL]) {
+  for (const name of [DATA, SHELL].concat(PREV)) {
     const c = await caches.open(name);
     const hit = (await c.match(req)) || (await c.match(req, { ignoreSearch: true }));
     if (hit) return hit;
@@ -114,12 +119,19 @@ async function fillAll(list, conc) {
   await Promise.all(Array.from({ length: conc }, worker));
 }
 self.addEventListener('install', e => {
-  e.waitUntil((async () => { try { await precache(CORE, PRECACHE_WAIT); } catch (err) { } await self.skipWaiting(); })());
+  e.waitUntil((async () => {
+    try { await precache(CORE, PRECACHE_WAIT); } catch (err) { }
+    /* متفعّلش نسخة ناقصة: لازم القشرة نفسها تكون في الكاش */
+    const c = await caches.open(SHELL);
+    const shell = (await c.match('/aerf2/index.html', { ignoreSearch: true })) || (await c.match('/aerf2/', { ignoreSearch: true }));
+    if (!shell) throw new Error('shell incomplete');
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if ((k.startsWith('aerf2-shell-') || k.startsWith('aerf2-data-')) && k !== SHELL && k !== DATA) await caches.delete(k);
+    for (const k of await caches.keys()) if ((k.startsWith('aerf2-shell-') || k.startsWith('aerf2-data-')) && k !== SHELL && k !== DATA && PREV.indexOf(k) < 0) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -180,7 +192,7 @@ self.addEventListener('fetch', e => {
         if (r && r.ok) { try { await c.put(key, r.clone()); } catch (err) { } return r; }
         return (await fromCaches(req)) || r;
       } catch (err) {
-        return (await fromCaches(req)) || (await c.match(key, { ignoreSearch: true })) || (await c.match(location.origin + '/aerf2/index.html')) || (await c.match(location.origin + '/aerf2/')) || Response.error();
+        return (await fromCaches(req)) || (await c.match(key, { ignoreSearch: true })) || (await c.match(location.origin + '/aerf2/index.html')) || (await c.match(location.origin + '/aerf2/')) || offline();
       }
     })());
     return;
