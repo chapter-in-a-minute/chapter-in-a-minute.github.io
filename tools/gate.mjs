@@ -1,0 +1,229 @@
+#!/usr/bin/env node
+// gate.mjs — بوابة النشر. لو أي فحص فشل، الباب مقفول والنشر مرفوض.
+// الاستخدام:
+//   node tools/gate.mjs --dir .            # قبل الكوميت، على شجرة الملفات
+//   node tools/gate.mjs --url https://...  # بعد النشر، على اللايف
+import fs from 'node:fs';
+import path from 'node:path';
+import { runSW, fire, tick, FakeResponse as R } from './sw-test.mjs';
+
+const APPS = [
+  { app: 'personal',         sw: 'sw.js',                  scope: '/',                    prefixes: ['hub-shell-'] },
+  { app: 'aerf2',            sw: 'aerf2/aerf2-sw.js',      scope: '/aerf2/',              prefixes: ['aerf2-'] },
+  { app: 'aerf',             sw: 'aerf/aerf-sw.js',        scope: '/aerf/',               prefixes: ['aerf-shell-', 'aerf-data'] },
+  { app: 'chapter',          sw: 'chapter/sw.js',          scope: '/chapter/',            prefixes: ['ekhah-'] },
+  { app: 'occasions',        sw: 'occasions/sw.js',        scope: '/occasions/',          prefixes: ['occ-'] },
+  { app: 'psychopathy',      sw: 'psychopathy/sw.js',      scope: '/psychopathy/',        prefixes: ['psy-'] },
+  { app: 'part4',            sw: 'part4/sw.js',            scope: '/part4/',              prefixes: ['part4-'] },
+  { app: 'kapsulat',         sw: 'kapsulat/sw.js',         scope: '/kapsulat/',           prefixes: ['kaps-'] },
+  { app: 'ayat',             sw: 'ayat/sw.js',             scope: '/ayat/',               prefixes: ['ayat-'] },
+  { app: 'katamares',        sw: 'katamares/sw.js',        scope: '/katamares/',          prefixes: ['kat-'] },
+  { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/',   prefixes: ['bcx-', 'bcm-', 'bcw-', 'bc-'] }
+];
+const PAGES = ['index.html', 'aerf2/index.html', 'aerf/index.html', 'ayat/index.html', 'chapter/index.html',
+  'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'psychopathy/index.html',
+  'bible-characters/index.html', 'bible-characters/men/index.html', 'privacy/index.html'];
+
+const ORIGIN = 'https://site.test';
+const unhandled = [];
+process.on('unhandledRejection', (e) => { unhandled.push(String((e && e.message) || e)); });
+let pass = 0, fail = 0;
+const fails = [];
+function ok(name, cond, detail = '') {
+  if (cond) { pass++; return true; }
+  fail++; fails.push(`${name}${detail ? ' — ' + detail : ''}`);
+  return false;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function swChecks(root, a) {
+  const file = path.join(root, a.sw);
+  const tag = `sw:${a.app}`;
+  if (!ok(`${tag}: موجود`, fs.existsSync(file))) return;
+  const src = fs.readFileSync(file, 'utf8');
+  if (process.env.GATE_DEBUG) console.log('stage1', tag);
+
+  ok(`${tag}: shield موجود`, src.includes('shield v1'));
+  ok(`${tag}: APP صح`, src.includes(`var APP = '${a.app}'`));
+  ok(`${tag}: النطاق صح`, src.includes(`var SCOPE_PATH = '${a.scope}'`));
+  ok(`${tag}: كل بادئات كاشه`, a.prefixes.every((p) => src.includes(`"${p}"`)));
+  ok(`${tag}: صفحة الطوارئ مقصورة`, !/rs\.map\(function\s*\(r\)\s*\{\s*return r\.unregister\(\)/.test(src));
+
+  const uBefore = unhandled.length;
+  // التثبيت: skipWaiting مايتنفذش قبل ما التخزين يخلص
+  const fetchOk = async () => { await sleep(2); return new R('<html><body>SHELL</body></html>', { headers: { 'Content-Type': 'text/html' } }); };
+  if (process.env.GATE_DEBUG) console.log('stage2', tag);
+  let r = await runSW(src, ORIGIN, a.scope, { fetchImpl: fetchOk });
+  if (!ok(`${tag}: يتحمّل`, !r.loadError, r.loadError && String(r.loadError))) return;
+  let { ev, waits } = fire(r.env, 'install', {});
+  await Promise.all(waits); await tick();
+  const logAfter = r.env.log.slice();
+  const iSkip = logAfter.indexOf('skipWaiting');
+  const lastAdd = logAfter.reduce((acc, x, i) => (x.startsWith('add:') ? i : acc), -1);
+  ok(`${tag}: بيتثبت`, lastAdd >= 0, 'مفيش ملفات اتخزنت');
+  ok(`${tag}: skipWaiting بعد التخزين`, iSkip === -1 || lastAdd === -1 || iSkip > lastAdd,
+     `add@${lastAdd} skip@${iSkip}`);
+
+  // تحديث: فيه نسخة قديمة شغالة → ممنوع التفعيل الذاتي
+  let rA = await runSW(src, ORIGIN, a.scope, { fetchImpl: fetchOk, hasActive: true });
+  const insA = fire(rA.env, 'install', {}); await Promise.all(insA.waits); await tick();
+  ok(`${tag}: التحديث مايتفعّلش لوحده`, !rA.env.log.includes('skipWaiting'), rA.env.log.slice(-3).join(','));
+
+  // وبعد ما الصفحة تبعت 'skip' (زرار «حدّث الآن») → يتفعّل
+  const msg = fire(rA.env, 'message', { data: 'skip' }); await tick();
+  ok(`${tag}: بيتفعّل لما الصفحة تطلب`, rA.env.log.includes('skipWaiting'));
+
+  // أول تثبيت أصلًا (مفيش نسخة شغالة) → يتفعّل عادي
+  let rB = await runSW(src, ORIGIN, a.scope, { fetchImpl: fetchOk, hasActive: false });
+  const insB = fire(rB.env, 'install', {}); await Promise.all(insB.waits); await tick();
+  ok(`${tag}: أول تثبيت بيتفعّل`, rB.env.log.includes('skipWaiting'));
+
+  // زرار «حدّث الآن» بيتخزن مع القشرة
+  ok(`${tag}: precache للزرار`, src.includes('/update-pill.js'));
+
+  // الإصلاح الذاتي لسه موجود
+  if (a.app !== 'aerf') ok(`${tag}: الإصلاح الذاتي موجود`, src.includes('sw-heal'));
+
+  // التفعيل: كاشات التطبيقات التانية ما تتمسحش
+  r.env.store.set('occ-shell-old', new Map());
+  r.env.store.set('kat-old', new Map());
+  r.env.store.set('hub-shell-old', new Map());
+  const before = [...r.env.store.keys()];
+  const act = fire(r.env, 'activate', {});
+  await Promise.all(act.waits); await tick();
+  for (const foreign of ['occ-shell-old', 'kat-old', 'hub-shell-old']) {
+    if (a.prefixes.some((p) => foreign.startsWith(p))) continue;
+    ok(`${tag}: مامسحش ${foreign}`, r.env.store.has(foreign));
+  }
+
+  // مفيش نت + مفيش كاش: لازم Response حقيقي للصفحة
+  if (process.env.GATE_DEBUG) console.log('stage3', tag);
+  let r2 = await runSW(src, ORIGIN, a.scope, { fetchImpl: async () => { throw new Error('offline'); } });
+  let nav = fire(r2.env, 'fetch', { request: { url: ORIGIN + a.scope, method: 'GET', mode: 'navigate' } });
+  let res = nav.ev.__resp ? await nav.ev.__resp.catch(() => null) : null;
+  ok(`${tag}: صفحة طوارئ وقت القطع`, !!res && res.status > 0 && res.status < 500 && String(res.body).includes('ما فتحش'));
+
+  // مفيش نت + فيه كاش: لازم القشرة المتخزنة
+  if (process.env.GATE_DEBUG) console.log('stage4', tag);
+  let r3 = await runSW(src, ORIGIN, a.scope, { fetchImpl: fetchOk });
+  const ins = fire(r3.env, 'install', {}); await Promise.all(ins.waits); await tick();
+  r3.env.sandbox.fetch = async () => { throw new Error('offline'); };
+  nav = fire(r3.env, 'fetch', { request: { url: ORIGIN + a.scope, method: 'GET', mode: 'navigate' } });
+  res = nav.ev.__resp ? await nav.ev.__resp.catch(() => null) : null;
+  ok(`${tag}: بيفتح من الكاش وقت القطع`, !!res && res.status === 200 && String(res.body).includes('SHELL'));
+
+  // ملف جوه النطاق من الكاش وقت القطع
+  const assetPath = a.scope + 'index.html';
+  nav = fire(r3.env, 'fetch', { request: { url: ORIGIN + assetPath, method: 'GET', mode: 'cors' } });
+  res = nav.ev.__resp ? await nav.ev.__resp.catch(() => null) : null;
+  ok(`${tag}: ملف من الكاش وقت القطع`, !!res && res.status > 0 && res.status < 500, res ? String(res.status) : 'مفيش');
+
+  // طلب من أصل تاني: مايتدخلش
+  let cross = fire(r3.env, 'fetch', { request: { url: 'https://other.test/x.js', method: 'GET', mode: 'cors' } });
+  ok(`${tag}: مابيتدخلش في أصل تاني`, cross.ev.__resp === undefined);
+
+  // طلب تبع تطبيق تاني: مايتدخلش
+  const otherPath = a.scope === '/' ? '/chapter/app.js' : '/zzz-other/app.js';
+  let outScope = fire(r3.env, 'fetch', { request: { url: ORIGIN + otherPath, method: 'GET', mode: 'cors' } });
+  ok(`${tag}: مابيتدخلش في ${otherPath}`, outScope.ev.__resp === undefined);
+
+  // هيدرز الأمان على HTML
+  if (process.env.GATE_DEBUG) console.log('stage5', tag);
+  let r4 = await runSW(src, ORIGIN, a.scope, { fetchImpl: async () => new R('<html><body>NET</body></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }) });
+  nav = fire(r4.env, 'fetch', { request: { url: ORIGIN + a.scope, method: 'GET', mode: 'navigate' } });
+  res = nav.ev.__resp ? await nav.ev.__resp.catch(() => null) : null;
+  const csp = res && res.headers && res.headers.get('Content-Security-Policy');
+  ok(`${tag}: CSP على الصفحة`, !!csp && csp.includes("default-src 'self'"), csp || 'مفيش');
+  ok(`${tag}: referrer/no-sniff`, !!res && res.headers.get('Referrer-Policy') === 'no-referrer' && res.headers.get('X-Content-Type-Options') === 'nosniff');
+
+  // محاولة مسح كاش تطبيق تاني من جوه الـSW: لازم ترفض
+  const foreignName = 'zzz-foreign-cache';
+  r4.env.store.set(foreignName, new Map());
+  let delRes;
+  try { delRes = await r4.env.sandbox.caches.delete(foreignName); } catch (e) { delRes = 'threw:' + e.message; }
+  ok(`${tag}: مفيش وعد سايب من غير معالجة`, unhandled.length === uBefore, unhandled.slice(uBefore).join(' | '));
+  ok(`${tag}: قفل المسح شغال`, delRes === false && r4.env.store.has(foreignName), String(delRes));
+}
+
+async function fixCardCheck(root, a) {
+  const src = fs.readFileSync(path.join(root, a.sw), 'utf8');
+  const m = src.match(/function fix\(\)\{[\s\S]*?\}<\/script>/);
+  const tag = `fix:${a.app}`;
+  if (!m) return; // التطبيق ده مالوش صفحة طوارئ جوه الـSW
+  const code = m[0].replace(/<\/script>$/, '');
+  const deleted = [], unreg = [];
+  const scope = ORIGIN + a.scope;
+  const page = {
+    navigator: { serviceWorker: { getRegistrations: async () => [
+      { scope }, { scope: ORIGIN + '/other/' }, { scope: ORIGIN + '/' } ] } },
+    caches: { keys: async () => [...a.prefixes.map((p) => p + 'own'), 'occ-x', 'hub-shell-y'],
+      delete: async (k) => { deleted.push(k); return true; } },
+    location: { reload() {} }, Promise, console, setTimeout, URL
+  };
+  page.caches.delete = async (k) => { deleted.push(k); return true; };
+  const vm = await import('node:vm');
+  const ctx = vm.createContext(page);
+  try { vm.runInContext(code + ';fix();', ctx); } catch (e) { }
+  await sleep(30);
+  ok(`${tag}: مامسحش كاش غريب`, deleted.every((k) => a.prefixes.some((p) => k.startsWith(p))), deleted.join(','));
+}
+
+function pageChecks(root, p) {
+  const file = path.join(root, p);
+  const tag = `page:${p}`;
+  if (!ok(`${tag}: موجود`, fs.existsSync(file))) return;
+  const html = fs.readFileSync(file, 'utf8');
+  ok(`${tag}: CSP`, /http-equiv="Content-Security-Policy"/i.test(html) && html.includes("default-src 'self'"));
+  ok(`${tag}: referrer`, /name="referrer"/i.test(html));
+  const ext = [
+    /<script[^>]+src="https?:\/\//i, /<link[^>]+href="https?:\/\//i,
+    /<img[^>]+src="https?:\/\//i, /<iframe[^>]+src="https?:\/\//i,
+    /url\(\s*['"]?https?:\/\//i
+  ].filter((re) => re.test(html));
+  ok(`${tag}: مفيش مورد خارجي`, ext.length === 0);
+  ok(`${tag}: زرار «حدّث الآن»`, p === 'privacy/index.html' || /update-pill\.js/.test(html));
+  ok(`${tag}: مفيش eval`, !/\beval\s*\(|new Function\s*\(/.test(html));
+}
+
+// ---------- live mode ----------
+async function liveChecks(base) {
+  const get = async (u) => {
+    const url = u + (u.includes('?') ? '&' : '?') + 'cb=' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+    const r = await fetch(url, { redirect: 'follow', headers: { 'Cache-Control': 'no-cache' } });
+    return { s: r.status, t: await r.text() };
+  };
+  for (const a of APPS) {
+    const u = base.replace(/\/$/, '') + '/' + a.sw;
+    let r; try { r = await get(u); } catch (e) { ok(`live:${a.app}`, false, 'fetch failed'); continue; }
+    ok(`live:${a.app}: 200`, r.s === 200, String(r.s));
+    ok(`live:${a.app}: shield`, r.t.includes('shield v1') && r.t.includes(`var APP = '${a.app}'`));
+  }
+  for (const p of PAGES) {
+    const u = base.replace(/\/$/, '') + '/' + p;
+    let r; try { r = await get(u); } catch (e) { ok(`live:${p}`, false, 'fetch failed'); continue; }
+    ok(`live:${p}: 200`, r.s === 200, String(r.s));
+    ok(`live:${p}: CSP`, /http-equiv="Content-Security-Policy"/i.test(r.t));
+  }
+}
+
+// ---------- run ----------
+const args = process.argv.slice(2);
+const urlIdx = args.indexOf('--url');
+if (urlIdx >= 0) {
+  await liveChecks(args[urlIdx + 1]);
+} else {
+  const dirIdx = args.indexOf('--dir');
+  const root = dirIdx >= 0 ? args[dirIdx + 1] : '.';
+  for (const a of APPS) { await swChecks(root, a); await fixCardCheck(root, a); console.log('… ' + a.app); }
+  for (const p of PAGES) pageChecks(root, p);
+  const pillPath = path.join(root, 'update-pill.js');
+  if (ok('pill: موجود', fs.existsSync(pillPath))) {
+    const pill = fs.readFileSync(pillPath, 'utf8');
+    ok('pill: بيبعت skip', pill.includes("'skip'"));
+    ok('pill: بيبعت SKIP_WAITING', pill.includes('SKIP_WAITING'));
+    ok('pill: مفيش مورد خارجي', !/https?:\/\//.test(pill));
+  }
+}
+console.log(`\n${pass} نجح · ${fail} فشل`);
+if (fail) { console.log('\nاللي فشل:'); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }
+console.log('البوابة مفتوحة ✅');

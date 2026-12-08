@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl" data-theme="dark" style="background:#f5efe3;color-scheme:light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-title" content="اعرف">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/1290x2796.png">
@@ -774,6 +776,7 @@ if ('serviceWorker' in navigator) { var _h = !!navigator.serviceWorker.controlle
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (_h && !_r) { _r = true; location.reload(); } }); }
 
 </script>
+<script src="/update-pill.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 </body>
 </html>

@@ -99,8 +99,11 @@
     /* النسخة الجديدة بتاخد التحكم → إعادة تحميل واحدة. ولو ماردّتش في ٥ ثواني، منعّلش المستخدم */
     sw.addEventListener('controllerchange', reload);
     try {
-      if (reg && reg.waiting) reg.waiting.postMessage('skip');
-      else reload();
+      if (reg && reg.waiting) {
+        /* الشكلين: النص 'skip' اللي كل الـSWs الحالية بتفهمه، والكائن لو طبقة الدرع غيّرت العقد */
+        reg.waiting.postMessage('skip');
+        try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (e) { }
+      } else reload();
     } catch (e) { reload(); }
     setTimeout(reload, 5000);
   }
@@ -108,6 +111,9 @@
   function watch(worker) {
     if (!worker || worker.__upWatched) return;
     worker.__upWatched = true;
+    /* نسخة أحدث: نلغي «بعدين» القديم، التحديث الجديد يستاهل يبان */
+    dismissed = false;
+    try { sessionStorage.removeItem('up-dismiss'); } catch (e) { }
     worker.addEventListener('statechange', function () {
       if (worker.state === 'installed' && sw.controller) show();
       if (worker.state === 'redundant') hide();

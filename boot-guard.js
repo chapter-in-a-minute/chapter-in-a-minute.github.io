@@ -1,44 +1,61 @@
-/* boot-guard — شبكة أمان لفتح التطبيقات.
-   لو التطبيق خلّص تحميل الصفحة وما رسمش محتوى، أو حصل خطأ قبل الرسم:
-   محاولة إصلاح تلقائية واحدة (تفكيك الـSW + مسح الكاش + إعادة تحميل)،
-   ولو رجعت تاني بتظهر كارت عربي فيه زر «حدّث». مفيش شاشة بيضا ومفيش خطأ صامت. */
+/* boot-guard v2 — شبكة أمان فتح التطبيقات + فصل التخزين بين التطبيقات.
+   (١) لو الصفحة خلّصت تحميل وما رسمتش محتوى: محاولة إصلاح واحدة، وبعدها كارت عربي.
+   (٢) الإصلاح مقصور على التطبيق الحالي: كاشاته هو، والـSW بتاعه هو، ومفاتيح تخزينه هو.
+   (٣) window.__shield واجهة صغيرة لأي زرار «إعادة ضبط» جوه أي تطبيق.
+   تحميله: <script src="/boot-guard.js" defer> في كل صفحة. */
 (function () {
   if (window.__bootGuard) return;
   window.__bootGuard = true;
-  var KEY = 'bootguard:' + location.pathname.replace(/[?#].*$/, '');
-  var fired = false;
 
-  function hasContent() {
-    var el = document.getElementById('app') || document.querySelector('main') || document.body;
-    if (!el) return false;
-    var t = (el.innerText || '').replace(/[\s…·.\u200f\u200e]/g, '');
-    if (t.length > 40) return true;
-    /* نص قليل بس فيه عناصر مرسومة = التطبيق فتح وبيعرض حاجة، مش شاشة بيضا */
-    try { if (el.querySelectorAll('*').length >= 6) return true; } catch (e) { }
-    return false;
-  }
-
-  /* الإصلاح مقصور على التطبيق الحالي: كاشات التطبيق ده بس، وعامله هو بس.
-     (قبل كده كان بيمسح كاشات كل التطبيقات، فتطبيق واحد بايظ يوقّع الباقي.) */
-  var APPS = [
-    ['/', ['hub-shell-']],
-    ['/aerf2/', ['aerf2-']],
-    ['/katamares/', ['kat-']],
-    ['/bible-characters/men/', ['bcm-']],
-    ['/bible-characters/women/', ['bcw-']],
-    ['/bible-characters/', ['bcx-']],
-    ['/chapter/', ['ekhah-']],
-    ['/occasions/', ['occ-']],
-    ['/psychopathy/', ['psy-']],
-    ['/part4/', ['part4-']],
-    ['/kapsulat/', ['kaps-']],
-    ['/ayat/', ['ayat-']]
-  ];
   var here = location.pathname.replace(/[^/]*$/, '') || '/';
-  var pref = [];
-  for (var i = 0; i < APPS.length; i++) if (APPS[i][0] === here) { pref = APPS[i][1]; break; }
+  if (here.length > 1 && here.slice(-1) !== '/') here += '/';
 
-  function clearAll() {
+  var APPS = [
+    ['/', ['hub-shell-'], ['hub:', 'hub.']],
+    ['/aerf2/', ['aerf2-'], ['aerf2:', 'aerf2.']],
+    ['/aerf/', ['aerf-shell-', 'aerf-data'], ['aerf:', 'aerf.']],
+    ['/katamares/', ['kat-'], ['kat:', 'kat.']],
+    ['/bible-characters/men/', ['bcm-', 'bcx-'], ['bc:', 'bcm:']],
+    ['/bible-characters/women/', ['bcw-', 'bcx-'], ['bc:', 'bcw:']],
+    ['/bible-characters/', ['bcx-', 'bcm-', 'bcw-'], ['bc:', 'bc.']],
+    ['/chapter/', ['ekhah-'], ['ekhah:', 'ekhah-']],
+    ['/occasions/', ['occ-'], ['occ:', 'occ.']],
+    ['/psychopathy/', ['psy-'], ['psy:', 'psy.']],
+    ['/part4/', ['part4-'], ['part4:', 'part4.']],
+    ['/kapsulat/', ['kaps-'], ['kaps:', 'kaps.']],
+    ['/ayat/', ['ayat-'], ['ayat:', 'ayat.']],
+    ['/privacy/', ['hub-shell-'], ['hub:', 'hub.']]
+  ];
+  var pref = [], storePref = [];
+  for (var i = 0; i < APPS.length; i++) {
+    if (APPS[i][0] === here) { pref = APPS[i][1]; storePref = APPS[i][2]; break; }
+  }
+  if (!pref.length) { var m = here.match(/^\/([a-z0-9-]+)\/$/); if (m) { pref = [m[1] + '-']; storePref = [m[1] + ':', m[1] + '.']; } }
+
+  function ownName(n) { n = String(n); for (var i = 0; i < pref.length; i++) if (n.indexOf(pref[i]) === 0) return true; return false; }
+  function ownKey(k) { k = String(k); for (var i = 0; i < storePref.length; i++) if (k.indexOf(storePref[i]) === 0) return true; return false; }
+
+  /* clear() في أي تطبيق مايمسحش بيانات تطبيق تاني */
+  try {
+    ['localStorage', 'sessionStorage'].forEach(function (name) {
+      var s;
+      try { s = window[name]; } catch (e) { return; }
+      if (!s || !s.clear) return;
+      try {
+        Object.defineProperty(s, 'clear', {
+          configurable: true, writable: true,
+          value: function () {
+            if (!storePref.length) return;
+            var dead = [];
+            for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k !== null && ownKey(k)) dead.push(k); }
+            for (var j = 0; j < dead.length; j++) { try { s.removeItem(dead[j]); } catch (e) { } }
+          }
+        });
+      } catch (e) { }
+    });
+  } catch (e) { }
+
+  function resetApp() {
     var jobs = [];
     try {
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
@@ -50,19 +67,29 @@
       }
       if (window.caches && pref.length) {
         jobs.push(caches.keys().then(function (ks) {
-          return Promise.all(ks.filter(function (k) {
-            return pref.some(function (p) { return k.indexOf(p) === 0; });
-          }).map(function (k) { return caches.delete(k); }));
+          return Promise.all(ks.filter(ownName).map(function (k) { return caches.delete(k); }));
         }).catch(function () { }));
       }
     } catch (e) { }
     return Promise.all(jobs);
   }
+  window.__shield = { app: here, cachePrefixes: pref, storagePrefixes: storePref, reset: resetApp, version: 2 };
 
-  function reload() {
-    var go = function () { location.reload(); };
-    clearAll().then(go, go);
+  try { if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () { }); } } catch (e) { }
+
+  var KEY = 'bootguard:' + here;
+  var fired = false;
+
+  function hasContent() {
+    var el = document.getElementById('app') || document.querySelector('main') || document.body;
+    if (!el) return false;
+    var t = (el.innerText || '').replace(/[\s…·.\u200f\u200e]/g, '');
+    if (t.length > 40) return true;
+    try { if (el.querySelectorAll('*').length >= 6) return true; } catch (e) { }
+    return false;
   }
+
+  function reload() { resetApp().then(function () { location.reload(); }, function () { location.reload(); }); }
 
   function card() {
     if (document.getElementById('bootguard-card')) return;
@@ -72,7 +99,7 @@
     wrap.innerHTML = '<div style="position:fixed;inset:0;z-index:2147483647;background:#f5efe3;color:#2b2118;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,\'Segoe UI\',Tahoma,Arial,sans-serif">'
       + '<div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px;box-shadow:0 6px 24px rgba(0,0,0,.08)">'
       + '<div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div>'
-      + '<p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">غالبًا نسخة قديمة عالقة على الجهاز. دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p>'
+      + '<p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">غالبًا نسخة قديمة عالقة على الجهاز. دوس «حدّث» وهيتنضّف كاش التطبيق ده لوحده ويتحمّل من جديد.</p>'
       + '<button id="bootguard-btn" type="button" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff;cursor:pointer">حدّث</button>'
       + '</div></div>';
     (document.body || document.documentElement).appendChild(wrap);
@@ -85,11 +112,7 @@
     fired = true;
     var seen = false;
     try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) { }
-    if (!seen) {
-      try { sessionStorage.setItem(KEY, '1'); } catch (e) { }
-      reload();
-      return;
-    }
+    if (!seen) { try { sessionStorage.setItem(KEY, '1'); } catch (e) { } reload(); return; }
     card();
   }
 
@@ -104,7 +127,7 @@
   setTimeout(tick, 3000);
 
   addEventListener('error', function (e) {
-    if (e && e.target && e.target.tagName && e.target !== window) return; /* أخطاء تحميل الأصول مش أخطاء تشغيل */
+    if (e && e.target && e.target.tagName && e.target !== window) return;
     setTimeout(fail, 1500);
   }, true);
   addEventListener('unhandledrejection', function () { setTimeout(fail, 1500); });
