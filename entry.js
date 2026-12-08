@@ -112,8 +112,9 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 <button class="moon" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
 <a class="bk" href="/" data-back aria-label="رجوع"><img src="icons/hub-96.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
 <div class="hd2"><h1>personal</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div>
-<div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div>
+
 </header>
+<div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
 <div id="sr" hidden></div>
 <div id="home">
 <div id="reading"></div>
