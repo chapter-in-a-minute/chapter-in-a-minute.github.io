@@ -437,7 +437,7 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
         <div class="lbl">شكل الخط</div>
         <div class="frow">
           <button class="fcur" id="fcur" aria-label="اختيار الخط"><span id="fcurName">تلقائي</span><i>▾</i></button>
-          <span class="fhint" id="fhint">١٩ خطًا</span>
+          <span class="fhint" id="fhint">٧ خطًا</span>
         </div>
       </div>
       <div class="pane" id="p-size">
@@ -538,6 +538,7 @@ var FONTS = [
  ['naskh','NotoNaskh700','نوتو نسخ','Noto Naskh'],
  ['plex','Plex600','بلكس','IBM Plex'],
  ['ruqaa','ArefRuqaa','عارف رقعة','Aref Ruqaa'],
+ ['amiri','Amiri700','أميري','Amiri'],
 ];
 var state = {sz:1, ls:1, color:null, shade:1, ci:-1, font:null, accentN:'auto', accStyle:'auto', seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:'', two:'', tx:0, ty:0, group:null, sceneB:null, pick:'A'};
 var cv = document.getElementById('cv'), imgCache = {}, $ = function(i){ return document.getElementById(i); };
@@ -793,7 +794,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
 });
 
 // أول تصميم بالخط الأساسي، وبعده تحميل بقية الخطوط في الخلفية
-var FAMOF = {almarai:'Almarai700', naskh:'NotoNaskh700', plex:'Plex600', ruqaa:'ArefRuqaa', tajawal:'Tajawal700', cairo:'Cairo400'};
+var FAMOF = {almarai:'Almarai700', naskh:'NotoNaskh700', plex:'Plex600', ruqaa:'ArefRuqaa', tajawal:'Tajawal700', cairo:'Cairo400', amiri:'Amiri700'};
 var fontP = {};
 function ensureFont(id){
   var fam = FAMOF[id]; if (!fam) return Promise.resolve();
@@ -806,7 +807,7 @@ function ensureFont(id){
   });
   return fontP[id];
 }
-function loadFonts(){ var ids = ['almarai','katibeh','naskh','plex','ruqaa'], i = 0; (function next(){ if (i >= ids.length) return; ensureFont(ids[i++]).then(function(){ setTimeout(next, 250); }); })(); }
+function loadFonts(){ var ids = ['almarai','naskh','plex','ruqaa'], i = 0; (function next(){ if (i >= ids.length) return; ensureFont(ids[i++]).then(function(){ setTimeout(next, 250); }); })(); }
 // ألوان الكتابة ودرجاتها وشكل الخط
 function buildLook(){
   var cb = $('colors'), sb = $('shades');
@@ -863,7 +864,7 @@ function buildFontPicker(){
   $('fcur').onclick = openPicker;
   $('fpickX').onclick = closePicker;
   $('fpick').onclick = function(e){ if (e.target === this) closePicker(); };
-  $('fhint').textContent = FONTS.length + ' خطًا';
+  $('fhint').textContent = arN(FONTS.length) + ' خطًا';
 }
 buildLook();
 Promise.all(['Cairo400','Tajawal700'].map(function(f){ return document.fonts.load("40px '" + f + "'", 'اَلرَّبُّ Fr'); })).then(function(){

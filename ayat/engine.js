@@ -523,7 +523,7 @@
     if (opt.preText) opt.preText(ctx, W, H, pal, zone);
 
     var ts = pick(rnd, TYPE.filter(function(t){ return !window.AYAT_READY || window.AYAT_READY[t.id] !== false; }));
-    if (opt.fontId) { var fo = TYPE.concat([{ id: 'cairo', title: FF.cairo400, body: FF.cairo400, lh: 1.55, track: 0, refScale: 0.36 }]).filter(function (t) { return t.id === opt.fontId; })[0]; if (fo) ts = fo; }
+    if (opt.fontId) { var fo = TYPE.concat([{ id: 'cairo', title: FF.cairo400, body: FF.cairo400, lh: 1.55, track: 0, refScale: 0.36 }, { id: 'amiri', title: FF.amiri700, body: FF.cairo400, lh: 1.64, track: 0, refScale: 0.38 }]).filter(function (t) { return t.id === opt.fontId; })[0]; if (fo) ts = fo; }
     var latinOk = !opt.fontId || ['tajawal', 'almarai', 'plex', 'cairo'].indexOf(opt.fontId) >= 0;
     var bodyFam = opt.fontId ? ts.title : ts.body;
     var zx0 = zone[0] * W, zy0 = zone[1] * H, zx1 = zone[2] * W, zy1 = zone[3] * H;
