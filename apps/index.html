@@ -308,9 +308,7 @@ footer .fnote{margin-top:6px}
           document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) { } } });
           setInterval(function () { try { reg.update(); } catch (e) { } }, 1800000);
         }
-        addEventListener('load', function () {
-          navigator.serviceWorker.register('/apps/sw.js', { updateViaCache: 'none' }).then(start).catch(function () { });
-        });
+        navigator.serviceWorker.register('/apps/sw.js', { updateViaCache: 'none' }).then(start).catch(function () { });
       }
     });
   }

@@ -4,6 +4,7 @@ const SHELL = ["/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/app
 const ICONS = ["/aerf2/icons/3-aerf2-icon-192.png", "/ayat/icons/icon-192.png", "/icons/characters.png", "/icons/hub-192.png", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-men.webp", "/icons/t-occasions.webp", "/icons/t-psychopathy.webp", "/icons/t-taamolat.webp", "/icons/t-women.webp", "/kapsulat/icon-192.png", "/part4/icons/icon-192.png"];
 
 self.addEventListener('install', (e) => {
+  self.skipWaiting();
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     for (const u of SHELL) { try { await c.add(new Request(u, {cache:'reload'})); } catch (err) {} }
@@ -11,6 +12,8 @@ self.addEventListener('install', (e) => {
     self.skipWaiting();
   })());
 });
+
+self.addEventListener('message', (e) => { if (e.data === 'skip') self.skipWaiting(); });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
