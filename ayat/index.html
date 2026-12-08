@@ -26,12 +26,12 @@
 <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
 <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
-<link rel="manifest" href="manifest.webmanifest?v=p7d3e9a10">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=p7d3e9a10">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=p7d3e9a10">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=p7d3e9a10">
-<link rel="stylesheet" href="data/f/Tajawal700.css?v=p7d3e9a10">
-<link rel="stylesheet" href="data/f/Cairo400.css?v=p7d3e9a10">
+<link rel="manifest" href="manifest.webmanifest?v=p9e1c4b27">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=p9e1c4b27">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=p9e1c4b27">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=p9e1c4b27">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=p9e1c4b27">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=p9e1c4b27">
 <style>
 :root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b;
  --bg:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,#f7f2e8 60%,#efe7d6 100%);--btn:var(--wine);--btn2:var(--wine);--on:var(--ink);--tabtxt:var(--wine);--sheet:#fffdf8;--star:var(--gold);--chipb:var(--gold);--chipt:var(--wine);--glow:rgba(60,42,34,.22)}
@@ -354,11 +354,32 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 #go.busybtn::after{content:"";display:inline-block;width:12px;height:12px;margin-inline-start:8px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
+<style>
+/* ترويسة آيات: نفس عناصر نموذج الصفحة الموحّد (أيقونة رجوع + عنوان + زر وضع) بمقاس مدمج يناسب شاشة التصميم */
+.top{position:relative;padding:calc(6px + env(safe-area-inset-top)) 60px 4px!important}
+.top .hd2{position:relative;z-index:1}
+.top .bk{position:absolute!important;left:auto!important;right:10px!important;top:calc(6px + env(safe-area-inset-top))!important;display:flex!important;flex-direction:column;align-items:center;gap:2px;text-decoration:none!important;color:inherit!important;z-index:3}
+.top .bk img{width:40px!important;height:40px!important;border-radius:12px!important;border:1.5px solid #b08d3f!important;object-fit:cover!important;background:#fff7e6;box-shadow:0 0 0 3px rgba(176,141,63,.28),0 3px 10px rgba(90,60,30,.18)!important;display:block!important;margin:0!important}
+.top .bk .bl{display:inline-flex!important;align-items:center;padding:0 7px!important;border-radius:999px!important;background:#fffdf7!important;border:1px solid #b08d3f!important;color:#7c2233!important;font-size:9.5px!important;font-weight:700!important;line-height:1.7!important;margin:2px 0 0!important;box-shadow:none!important;white-space:nowrap}
+.top .bk .bl::before{content:"\2039";margin-inline-end:2px;color:#b08d3f}
+.top .hd2 h1{font-size:21px!important;line-height:1.35!important;margin:2px 0 0!important}
+.top .hd2 p{font-size:11.5px!important;line-height:1.5!important;margin:0!important}
+.top::after{margin:6px 0 2px!important}
+.top .moon{position:absolute!important;right:auto!important;left:10px!important;top:calc(8px + env(safe-area-inset-top))!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;color:#1c2a2f!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;font-size:16px!important;line-height:1!important;box-shadow:0 2px 6px rgba(90,60,30,.08)!important;cursor:pointer;z-index:3;transform:none!important}
+.top .moon svg{width:17px;height:17px}
+@media (max-width:360px){.top{padding-inline:54px!important}.top .bk .bl{display:none!important}}
+@media (max-height:700px){.top .hd2 p{display:none!important}}
+</style>
 </head>
 <body>
 <div id="boot"><div class="bw"><div class="bl">آيات</div><div class="bs">بيتجهّز…</div><div class="bd"><i></i><i></i><i></i></div></div></div>
 <script>window.__bootDone=function(){var b=document.getElementById('boot');if(!b)return;b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){if(b&&b.parentNode)b.parentNode.removeChild(b)},400)};</script>
 <div class="app">
+  <div class="top">
+    <button class="moon" id="dm" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
+    <a class="bk" href="/" aria-label="رجوع إلى المدخل"><img src="icons/icon-192.png?v=p9e1c4b27" alt="آيات"><span class="bl">رجوع</span></a>
+    <div class="hd2"><h1>آيات</h1><p class="sub">تصميم آية على صورة</p></div>
+  </div>
   <div class="main">
     <div class="left">
       <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas>
@@ -376,12 +397,11 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
         <button class="tab" data-p="p-look">الخط واللون</button>
         <button class="tab" data-p="p-size">المقاس</button>
         <button class="tab" data-p="p-style">الشكل</button>
-        <button class="tab dm" id="dm" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
       </div>
       <div class="pane on" id="p-img">
         <div class="lbl">مجموعات الصور بالتصنيف</div>
         <div class="gstrip" id="groups"></div>
-        <div class="lbl">بدّل الصورة وشوف النتيجة فورًا (٨٥ منظرًا)</div>
+        <div class="lbl">بدّل الصورة وشوف النتيجة فورًا (<span id="scCount">٧٥</span> منظرًا)</div>
         <div class="chips row4">
           <button class="chip gold" id="prevSc">‹ سابقة</button>
           <button class="chip gold" id="nextSc">تالية ›</button>
@@ -480,14 +500,14 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 
 <script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);var _d=new URLSearchParams(location.search).get('d');if(_d)document.documentElement.setAttribute('data-d',_d);</script>
 <script>(function(){function f(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--h',Math.round(h)+'px');}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,200)});if(window.visualViewport)visualViewport.addEventListener('resize',f);})();</script>
-<script src="data/scenes.js?v=p7d3e9a10"></script>
+<script src="data/scenes.js?v=p9e1c4b27"></script>
 <script>
 // الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
 window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false,
   cairo900:false, tajawal900:false, almarai800:false, messiri:false, reemkufi:false, notokufi:false,
   amiri:false, scheherazade:false, lateef:false, rakkas:false, lalezar:false, ruqaaInk:false};
 </script>
-<script src="engine.js?v=p7d3e9a10"></script>
+<script src="engine.js?v=p9e1c4b27"></script>
 <script>
 (function(){
   var shown=false, ov=null, tries=0;
@@ -528,7 +548,7 @@ window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katib
 </script>
 <script>
 var THEME_AR = {water:'مياه وأنهار', sea:'بحر', mountain:'جبال', desert:'برية', field:'حقول',
-  forest:'غابات', space:'سماء وفضاء', architecture:'بيت الرب', pasture:'مراعٍ', garden:'جنات وأزهار', craft:'حكمة وكتاب', ornament:'بهاء وزخرفة', gospel:'مشاهد الإنجيل'};
+  forest:'غابات', space:'سماء وفضاء', architecture:'بيت الرب', pasture:'مراعٍ', garden:'جنات وأزهار', craft:'حكمة وكتاب', ornament:'بهاء وزخرفة'};
 var FALLBACK = {field:'pasture'};
 var COLORS = [['white','أبيض',['#FFFFFF','#F4F1EA','#D9D6CF','#B5B2AB']],['ivory','عاجي',['#FFF8E7','#F3E6C8','#E4D2A8','#CDB682']],['gold','ذهبي',['#F2D27A','#D9AC3E','#B8860B','#8A6508']],['wine','عنابي',['#C2415C','#9B1B3A','#7B0F2B','#4F0A1C']],['navy','كحلي',['#6D8FC4','#2F4E86','#1B2F5E','#0E1B3D']],['black','أسود',['#5A5A5A','#333333','#1A1A1A','#000000']],['olive','زيتوني',['#A3B35E','#7C8B3A','#5B6A24','#3B4617']]];
 var FONTS = [
@@ -542,6 +562,7 @@ var FONTS = [
 ];
 var state = {sz:1, ls:1, color:null, shade:1, ci:-1, font:null, accentN:'auto', accStyle:'auto', seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:'', two:'', tx:0, ty:0, group:null, sceneB:null, pick:'A'};
 var cv = document.getElementById('cv'), imgCache = {}, $ = function(i){ return document.getElementById(i); };
+var _scN = document.getElementById('scCount'); if (_scN) _scN.textContent = arN(SCENES.length);
 function SZ(){ return state.size.split('x').map(Number); }
 
   // اسم الملف فيه hash المحتوى، والخريطة جوّه data/scenes.js (مافيش طلب شبكة زيادة)
@@ -564,7 +585,7 @@ function loadScene(sc){
       i.src = (retry && !/^(data|blob):/i.test(src)) ? src + '?r=1' : src;
     };
     if (window.SCENE_PREV && window.SCENE_PREV[sc.id]) { done(true); return; }
-    var t = document.createElement('script'); t.src = sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js?v=p7d3e9a10');
+    var t = document.createElement('script'); t.src = sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js?v=p9e1c4b27');
     t.onload = function(){ done(true); };
     t.onerror = function(){ var t2 = document.createElement('script'); t2.src = (sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js')) + '?r=' + Date.now();
       t2.onload = function(){ done(true); }; t2.onerror = function(){ rej(); }; document.head.appendChild(t2); };
@@ -583,7 +604,7 @@ function sharpScene(sc){
     try { draw(); } catch(e) {}
   };
   i.onerror = function(){ sharpP[sc.id] = 0; };
-  i.src = sceneFile(sc.id, 1) || ('data/p/' + sc.id + '.webp?v=p7d3e9a10');
+  i.src = sceneFile(sc.id, 1) || ('data/p/' + sc.id + '.webp?v=p9e1c4b27');
 }
 // الصورة الكبيرة (2160×2700) بتتحمّل وقت التصدير بس، عشان الشاشة تفضل خفيفة
 var fullCache = {}, fullP = {};
@@ -595,7 +616,7 @@ function loadFull(sc){
     var done = function(){ var src = window.SCENE_SRC && window.SCENE_SRC[sc.id]; if (!src) { res(null); return; }
       var i = new Image(); i.onload = function(){ fullCache[sc.id] = i; res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p7d3e9a10'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p9e1c4b27'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
   });
   return fullP[sc.id];
 }
@@ -606,7 +627,7 @@ function loadHi(sc){
   hiP[sc.id] = new Promise(function(res){
     var done = function(){ var src = window.SCENE_HI && window.SCENE_HI[sc.id]; if (!src) { res(null); return; } var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_HI && window.SCENE_HI[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=p7d3e9a10'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=p9e1c4b27'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
   });
   return hiP[sc.id];
 }
@@ -802,7 +823,7 @@ function ensureFont(id){
   fontP[id] = new Promise(function(res){
     var fin = function(){ document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ if (window.AYAT_READY && id in window.AYAT_READY) window.AYAT_READY[id] = true; res(); }, res); };
     if (id === 'tajawal' || id === 'cairo') { fin(); return; }
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=p7d3e9a10';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=p9e1c4b27';
     l.onload = fin; l.onerror = function(){ res(); }; document.head.appendChild(l);
   });
   return fontP[id];

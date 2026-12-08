@@ -385,7 +385,6 @@
 
   // ---------- ربط معنى الآية بموضوع المنظر ----------
   var THEMES = [
-    { id: 'gospel',    kw: ['المسيح','مسيح','يسوع','الراعي','راعي','راعيا','شفاء','يشفي','اشفي','أشفى','مريض','مرضى','تلاميذ','التلاميذ','صليب','قيامة','القيامة','قبر','القبر','خبز','سمك','توبة','غفران','يغفر','معمودية','يعمد','عرس','عشاء','ملكوت','طفل','أطفال','اطفال'] },
     { id: 'water',    kw: ['مياه','المياه','انهار','أنهار','نهر','النهر','يردني','ماء','الماء','ينبوع','بحيرة','سيول','جداول','ساقية','مجرى'] },
     { id: 'sea',      kw: ['بحر','البحر','امواج','أمواج','سفينة','لجج','عمق','غرق','اللجج','موج'] },
     { id: 'mountain', kw: ['جبال','الجبال','جبل','صهيون','تل','التلال','مرتفعات','جبلية','الصخر','صخرة'] },
@@ -402,16 +401,10 @@
   function stripT(s) { return (s || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, ''); }
   function pickTheme(verse, rnd) {
     var v = stripT(verse);
-    // المشاهد المرسومة لها الأولوية إن وُجد كلمة من كلماتها
-    for (var gi = 0; gi < THEMES.length; gi++) {
-      if (THEMES[gi].id !== 'gospel') continue;
-      for (var gj = 0; gj < THEMES[gi].kw.length; gj++) if (v.indexOf(THEMES[gi].kw[gj]) >= 0) return 'gospel';
-    }
     var scores = [];
     for (var i = 0; i < THEMES.length; i++) {
       var sc = 0;
-      var wgt = THEMES[i].id === 'gospel' ? 1.6 : 1; // المشاهد المرسومة تُقدَّم عند التعادل أو القرب
-      for (var j = 0; j < THEMES[i].kw.length; j++) if (v.indexOf(THEMES[i].kw[j]) >= 0) sc += wgt;
+      for (var j = 0; j < THEMES[i].kw.length; j++) if (v.indexOf(THEMES[i].kw[j]) >= 0) sc += 1;
       if (sc) scores.push({ id: THEMES[i].id, sc: sc });
     }
     if (!scores.length) return null;
@@ -948,7 +941,7 @@
         o2.forceCenter = true;
         // مشاهد فيها ناس: النص الوسط ما يغطّيش الوشوش — بنستخدم منطقة الكتابة الآمنة بتاعة المشهد
         var mz = (meta && meta.zones && meta.zones.length) ? meta.zones[Math.floor(r() * meta.zones.length)] : null;
-        var peopleScene = meta && (meta.theme === 'gospel' || meta.people === true) && mz;
+        var peopleScene = meta && meta.people === true && mz;
         o2.zoneOverride = (meta && meta.theme === 'ornament') ? [0.08, 0.05, 0.92, 0.33] : (peopleScene ? mz : [0.08, 0.30, 0.92, 0.64]);
       }
       if (comp === 'split') o2.split = true;
