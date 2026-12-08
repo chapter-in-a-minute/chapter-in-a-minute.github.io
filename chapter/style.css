@@ -843,7 +843,7 @@ header.top .tbtn.thm::before{display:block!important;font-size:18px!important;li
 .aboutbox{max-width:680px;margin:0 auto;padding:14px 16px 40px}
 .abouthead{display:flex;align-items:center;gap:10px;padding:6px 0 12px;border-bottom:1.5px solid var(--gold);margin-bottom:14px}
 .abouthead h2{margin:0;font-size:1.15em;color:var(--teal);font-family:var(--font-pt);font-weight:700}
-.abouthead .aback{min-height:40px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;background:var(--card);color:var(--teal);font:inherit;font-weight:700;font-size:.88em;cursor:pointer}
+.abouthead .aback{min-height:44px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;background:var(--card);color:var(--teal);font:inherit;font-weight:700;font-size:.88em;cursor:pointer}
 .aboutbox h3{margin:18px 0 6px;font-size:1em;color:var(--teal);font-family:var(--font-pt);font-weight:700}
 .aboutbox p{margin:0 0 8px;line-height:1.9;color:var(--ink)}
 .aboutbox .aboutlead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700}
@@ -990,7 +990,7 @@ header.top[data-appbar] > .wrap > .ttlwrap{order:2!important;flex:0 0 auto!impor
 
 /* ===== تبويبات الإصحاح على الشاشات الضيقة: صفّين ٤+٤ بدل شريط بيتسحب ===== */
 @media (max-width:430px){
-  #app .tabs:not(.booktabs){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  html:not(.reading) #app .tabs:not(.booktabs){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
     gap:7px!important;flex-wrap:wrap!important;overflow:visible!important;margin:10px 0 4px!important;padding:0!important;
     scroll-snap-type:none!important}
   #app .tabs:not(.booktabs) .btn.tabt{min-width:0!important;width:100%!important;height:62px!important;
