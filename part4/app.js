@@ -44,7 +44,7 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', st.night ? '#151210' : '#f6efe0');
     var pct = document.getElementById('fsPct');
-    if (pct) pct.textContent = ar(Math.round(st.fs / BASE * 100)) + '٪';
+    if (pct) pct.textContent = Math.round(st.fs / BASE * 100) + '٪';
     if (typeof fitTables === 'function') fitTables();
   }
   function setFs(v) { st.fs = Math.max(17, Math.min(38, v)); save(K_SET, st); applySettings(); }

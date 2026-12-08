@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl" class="lite">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مناسبات · اعرف</title>
 <meta name="theme-color" content="#7c2233">
@@ -20,8 +22,12 @@
 <body>
 <div id="app"><p class="loading">…</p></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script>/* صفحة مدمجة جوه اعرف: مفيش SW خاص بيها — نستخدم /aerf2/aerf2-sw.js بنطاق /aerf2/ */
+(function(){var sw=navigator.serviceWorker;if(!sw||!sw.register)return;var orig=sw.register.bind(sw);
+sw.register=function(u,o){try{var s=String(u);if(/^\.?\/?sw\.js(\?|$)/.test(s)){u='/aerf2/aerf2-sw.js';o=Object.assign({},o||{},{scope:'/aerf2/'});}}catch(e){}return orig(u,o);};})();</script>
 <script>window.LITE = { base: '/occasions/', maxSections: 6, maxTitles: 0, maxSermons: 0, maxItems: 0 };</script>
 <script src="/occasions/app.js"></script>
 <script src="/occasions/appbar.js" defer></script>
+<script src="/update-pill.js" defer></script>
 </body>
 </html>

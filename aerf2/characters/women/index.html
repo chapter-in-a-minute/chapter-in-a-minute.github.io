@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl" class="lite">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نساء الكتاب · اعرف</title>
 <meta name="theme-color" content="#0e3440">
@@ -21,14 +23,21 @@ header.top{margin-top:0!important}
 <body>
 <div id="app" aria-live="polite"></div>
 <noscript>يحتاج التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script>/* صفحة مدمجة جوه اعرف: مفيش SW خاص بيها — نستخدم /aerf2/aerf2-sw.js بنطاق /aerf2/ */
+(function(){var sw=navigator.serviceWorker;if(!sw||!sw.register)return;var orig=sw.register.bind(sw);
+sw.register=function(u,o){try{var s=String(u);if(/^\.?\/?sw\.js(\?|$)/.test(s)){u='/aerf2/aerf2-sw.js';o=Object.assign({},o||{},{scope:'/aerf2/'});}}catch(e){}return orig(u,o);};})();</script>
 <script>
 (async () => {
   const KEY = 'women';
   let cfg = null;
   try {
     const html = await (await fetch('/bible-characters/' + KEY + '/')).text();
-    const m = html.match(/window\.BC\s*=\s*(\{[\s\S]*?\});/);
-    if (m) cfg = (new Function('return ' + m[1]))();
+    const m = html.match(/window\.BC\s*=\s*\{([\s\S]*?)\};/);
+    if (m) {
+      const o = {}, re = /([A-Za-z_$][\w$]*)\s*:\s*(?:'([^']*)'|"([^"]*)"|(-?\d+))/g;
+      let x; while ((x = re.exec(m[1]))) o[x[1]] = x[2] !== undefined ? x[2] : (x[3] !== undefined ? x[3] : Number(x[4]));
+      if (o.key) cfg = o;
+    }
   } catch (e) { }
   if (!cfg) cfg = { title: 'نساء الكتاب', key: KEY, data: '../data/' + KEY + '.json' };
   const abs = v => (typeof v === 'string' && v.slice(0, 3) === '../') ? '/bible-characters/' + v.slice(3) : v;
@@ -52,5 +61,6 @@ header.top{margin-top:0!important}
 })();
 </script>
 <script src="/bible-characters/appbar.js" defer></script>
+<script src="/update-pill.js" defer></script>
 </body>
 </html>
