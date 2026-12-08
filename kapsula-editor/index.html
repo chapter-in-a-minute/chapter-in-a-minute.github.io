@@ -120,7 +120,7 @@ html[data-theme="dark"] .phrow{background:#241d17;border-color:#3a2f24}
 
 /* ================= نموذج صفحة البداية الموحّد ================= */
 html,body{background:#f5efe3!important}
-.wrap{padding:10px 14px 40px!important}
+.wrap{padding:14px 12px 24px!important}
 .top{display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;
   padding:10px 0 0!important;text-align:center!important;position:relative!important;min-height:0!important;z-index:2}
 .top .moon{position:absolute!important;top:10px!important;inset-inline-start:14px!important;width:42px!important;height:42px!important;
@@ -240,8 +240,35 @@ html[data-theme="dark"] .badge{color:#e6bf5e!important;background:#241d17!import
 #ov .ovbar{background:rgba(23,19,16,.98);box-shadow:0 6px 14px rgba(0,0,0,.45)}
 #ov .ovtxt{color:#f0d9b0}
 #ov .btn{background:#fffdf8;color:#7c2233;border:1px solid #a97b22}
+/* مفيش ستارة ولا شريط فوق: اسم التطبيق وزرار الوضع في الفوتر تحت */
+.fbar{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 2px}
+.fbar .fname{font-size:19px;font-weight:700;color:#7c2233;line-height:1}
+.fbar .fmoon{width:34px;height:34px;flex:0 0 34px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0;border-radius:999px;border:1px solid #a97b22;background:#fffdf8;color:#1c2a2f;font-size:16px;line-height:1;cursor:pointer}
+html[data-theme="dark"] .fbar .fname{color:#d08a97}
+html[data-theme="dark"] .fbar .fmoon{background:#241d17;border-color:#d9b36a;color:#d08a97}
+/* عجلة التاريخ: الأرقام بتتظبط بالعجلة مش بقائمة منسدلة */
+.spins>div{flex:1 1 0!important;min-width:0!important}
+.spins{gap:4px!important}
+.spins .daybox{flex:1 1 0!important;min-width:0!important;font-size:15px!important}
+.spins .daybox select{font-size:15px!important;padding:0 4px!important;text-align:center}
+.spins .sep{font-size:15px}
+.whl{position:relative;height:132px;overflow:hidden;border:1px solid #dcc9a2;border-radius:14px;background:#fffdf8}
+.whl::before,.whl::after{content:"";position:absolute;left:0;right:0;height:44px;pointer-events:none;z-index:2}
+.whl::before{top:0;background:linear-gradient(#fffdf8,rgba(255,253,248,0))}
+.whl::after{bottom:0;background:linear-gradient(rgba(255,253,248,0),#fffdf8)}
+.whl-box{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-ms-overflow-style:none;padding:44px 0;overscroll-behavior:contain}
+.whl-box::-webkit-scrollbar{display:none;width:0;height:0}
+.whl-it{height:44px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:17px;color:#2b2118;cursor:pointer;white-space:nowrap}
+.whl-it.on{color:#7c2233;font-weight:700}
+.whl-sel{display:none!important}
+html[data-theme="dark"] .whl{background:#241d17;border-color:#3a2f24}
+html[data-theme="dark"] .whl::before{background:linear-gradient(#241d17,rgba(36,29,23,0))}
+html[data-theme="dark"] .whl::after{background:linear-gradient(rgba(36,29,23,0),#241d17)}
+html[data-theme="dark"] .whl-it{color:#efe7da}
+html[data-theme="dark"] .whl-it.on{color:#e6bf5e}
 @media (min-width:700px){textarea#text{min-height:clamp(240px,34vh,400px)}}
-@media (min-width:900px){.preview{top:calc(var(--kh,0px) + 16px)}}
+@media (min-width:900px){.preview{top:8px}}
 </style>
 </head>
 <body>
@@ -287,11 +314,6 @@ html[data-theme="dark"] .badge{color:#e6bf5e!important;background:#241d17!import
 </script>
 
 <div class="wrap">
-  <div class="top">
-    <button class="moon" id="tb" type="button" aria-label="تغيير الوضع">☾</button>
-    <a class="bk" href="/" aria-label="رجوع إلى المدخل"><img src="6-app-icon-192.png" alt="صياغة"><span class="bl">رجوع</span></a>
-    <div class="hd2"><h1>صياغة</h1><p>تحرير كبسولة القناة</p></div>
-  </div>
   <div class="grid">
     <div>
       <div class="card">
@@ -348,12 +370,13 @@ html[data-theme="dark"] .badge{color:#e6bf5e!important;background:#241d17!import
         <button class="btn ghost" id="clear">امسح الكل — كبسولة فاضية</button>
         <div class="hint" style="text-align:center;margin-top:12px">
           <span class="badge" id="st">بيشتغل أوفلاين</span>
-          <span class="badge" id="ver">نسخة ٨ ديسمبر ٢٠٢٦</span>
+          <span class="badge" id="ver">نسخة ٩ ديسمبر ٢٠٢٦</span>
         </div>
       </div>
     </div>
   </div>
   <footer class="foot" id="sizeFoot">مقاس الصورة —</footer>
+  <div class="fbar"><b class="fname">صياغة</b><button class="fmoon" id="tb" type="button" aria-label="تغيير الوضع">☾</button></div>
 <p class="credit">تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p>
 </div>
 
@@ -494,7 +517,7 @@ function buildDateUI(){
   const dy=$('#d'), mo=$('#m'), yr=$('#y');
   dy.innerHTML=''; for(let i=1;i<=maxD;i++) dy.add(new Option(ar(i),i));
   mo.innerHTML=''; for(let i=1;i<=12;i++) mo.add(new Option(ar(i),i));
-  yr.innerHTML=''; for(let y=2024;y<=2032;y++) yr.add(new Option(ar(y),y));
+  yr.innerHTML=''; for(let y=2020;y<=2035;y++) yr.add(new Option(ar(y),y));
   dy.value=D.d; mo.value=D.m; yr.value=D.y;
   const dsel=$('#day'); dsel.innerHTML='';
   DAYNAMES.forEach(n=>dsel.add(new Option(n,n)));
@@ -1309,6 +1332,41 @@ window.addEventListener('resize',growText);
 $('#text').addEventListener('input',draw);
 /* خط القول الآبائي بيتحمّل أول ما يبدأ يكتب حاجة — مش مع الشل */
 $('#text').addEventListener('input',function(){ if(window.ensureQFont) ensureQFont(); });
+/* عجلة التاريخ: بتلف باللمس/السكرول وبتكتب القيمة في نفس الـselect القديم
+   عشان كل الكود اللي بيقرا #d/#m/#y يفضل شغال زي ما هو */
+function wheelify(sel){
+  const s=$(sel); if(!s||s.dataset.whl) return; s.dataset.whl='1';
+  const wrap=document.createElement('div'); wrap.className='whl';
+  const box=document.createElement('div'); box.className='whl-box'; wrap.appendChild(box);
+  s.parentNode.insertBefore(wrap,s); s.classList.add('whl-sel');
+  function build(){
+    box.innerHTML='';
+    [].forEach.call(s.options,function(o){
+      const b=document.createElement('div'); b.className='whl-it'; b.textContent=o.textContent; b.dataset.v=o.value; box.appendChild(b);
+    });
+  }
+  function mark(){ [].forEach.call(box.children,function(b){ b.classList.toggle('on', +b.dataset.v===+s.value); }); }
+  function center(smooth){
+    const it=[].filter.call(box.children,function(b){ return +b.dataset.v===+s.value; })[0]; if(!it) return;
+    const top=it.offsetTop-box.clientHeight/2+it.offsetHeight/2;
+    if(smooth&&box.scrollTo) box.scrollTo({top:top,behavior:'smooth'}); else box.scrollTop=top;
+    mark();
+  }
+  build(); requestAnimationFrame(function(){ center(false); });
+  let t=0;
+  box.addEventListener('scroll',function(){
+    clearTimeout(t); t=setTimeout(function(){
+      const mid=box.scrollTop+box.clientHeight/2; let best=null,bd=1e9;
+      [].forEach.call(box.children,function(b){ const c=b.offsetTop+b.offsetHeight/2; const d=Math.abs(c-mid); if(d<bd){bd=d;best=b;} });
+      if(best&&+best.dataset.v!==+s.value){ s.value=best.dataset.v; s.dispatchEvent(new Event('change',{bubbles:true})); }
+      center(true);
+    },150);
+  },{passive:true});
+  new MutationObserver(function(){ build(); center(false); }).observe(s,{childList:true});
+  s.addEventListener('change',function(){ mark(); });
+  return wrap;
+}
+['#d','#m','#y'].forEach(function(sel){ try{ wheelify(sel); }catch(e){} });
 ['#d','#m','#y'].forEach(sel=>$(sel).addEventListener('change',()=>{
   D.d=+$('#d').value; D.m=+$('#m').value; D.y=+$('#y').value;
   buildDateUI(); draw();
