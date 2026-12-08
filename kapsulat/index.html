@@ -236,6 +236,77 @@ header.top .tbtn.thm:active{transform:scale(.94)!important}
 :root[data-theme=dark] .card b,:root[data-theme=dark] .mcard b,:root[data-theme=dark] .daycard b{color:#f2e8d4!important}
 :root[data-theme=dark] .mcard i,:root[data-theme=dark] .daycard .cnt{color:#7a2230!important}
 :root[data-theme=dark] .card *, :root[data-theme=dark] .mcard *{border-color:#5a4a2e}
+
+/* ===== واجهة «كبسولات روحية» على نمط «اعرف» (٨ ديسمبر ٢٠٢٦) ===== */
+@font-face{font-family:'KapsAmiri';src:url('fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'KapsAmiri';src:url('fonts/amiri-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'KapsPlex';src:url('fonts/plex400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'KapsPlex';src:url('fonts/plex700.woff2') format('woff2');font-weight:600 800;font-display:swap}
+:root{--bg:#f5efe3;--bg2:#efe7d8;--c:#fffdf7;--t:#2b2118;--m:#6b5d4d;--r:#7c2233;--gold:#b08d3f;--gold2:#c9a15e;--line:#e0d5c0;--lite:rgba(255,255,255,.6);--ring:rgba(176,141,63,.4);--dsh:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);--ish:0 10px 26px rgba(90,60,30,.32);--sh:0 2px 10px rgba(90,60,30,.1)}
+html{background:var(--bg)!important;color-scheme:light}
+html[data-theme=dark]{--bg:#171310;--bg2:#12100c;--c:#241d17;--t:#f2e8d4;--m:#b3a693;--line:#3a2f24;--gold:#d9b36a;--gold2:#5a4a2e;--lite:rgba(255,255,255,.07);--ring:rgba(217,179,106,.45)}
+html[data-theme=dark]{background:#171310!important;color-scheme:dark!important}
+body{font-family:'KapsPlex','Segoe UI',Tahoma,sans-serif!important;color:var(--t);font-size:19px;min-height:100dvh;
+ background:radial-gradient(1100px 420px at 50% -8%,rgba(176,141,63,.10),transparent 70%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+html[data-theme=dark] body{background:#171310!important}
+body::before{content:"";position:fixed;inset:6px;border:1px solid rgba(169,123,34,.55);border-radius:16px;pointer-events:none;z-index:70}
+body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,34,.25);border-radius:12px;pointer-events:none;z-index:69}
+html[data-theme=dark] body::before{border-color:rgba(217,179,106,.5)}
+html[data-theme=dark] body::after{border-color:rgba(217,179,106,.22)}
+/* ===== الهيدر زي «اعرف» ===== */
+header.top{background:var(--bg)!important;border-bottom:1.5px solid var(--gold)!important;box-shadow:0 1px 0 rgba(176,141,63,.25)!important}
+header.top img.hicon{width:84px!important;height:84px!important;border-radius:24px!important;border:2px solid var(--gold)!important;box-shadow:0 0 0 4px var(--ring),0 8px 20px rgba(90,60,30,.28)!important}
+header.top h1{font-family:'KapsPlex',sans-serif!important;font-size:27.2px!important;line-height:1.25!important;font-weight:700!important;color:var(--r)!important;margin:10px 0 0!important;letter-spacing:0!important}
+header.top small{font-family:'KapsPlex',sans-serif!important;font-size:14.4px!important;font-weight:400!important;line-height:1.55!important;color:var(--m)!important;margin:2px 0 0!important}
+header.top .tbk .bl{font-family:'KapsPlex',sans-serif!important;font-size:13.6px!important;font-weight:700!important;color:var(--r)!important;background:var(--c)!important;border:1.5px solid var(--gold)!important;border-radius:999px!important;padding:6px 12px 6px 10px!important;box-shadow:var(--sh)!important;line-height:1!important}
+header.top::after{height:1.5px!important;background:var(--gold)!important;margin:14px 0 0!important}
+header.top .tbtn.thm{background:var(--c)!important;border:1px solid var(--gold)!important;color:var(--r)!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;font-size:18px!important}
+@media(min-width:700px){header.top img.hicon{width:96px!important;height:96px!important;border-radius:26px!important}header.top h1{font-size:32px!important}header.top small{font-size:16px!important}}
+/* ===== الكروت زي «اعرف» ===== */
+main{max-width:980px;padding:14px 16px 90px}
+.card{background:var(--c)!important;background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%)!important;border:2px solid var(--gold)!important;border-radius:26px!important;box-shadow:var(--dsh)!important;color:var(--t)!important;padding:16px 10px 14px!important;gap:8px!important;justify-content:flex-start!important}
+.card::before{inset:7px!important;border:1px solid var(--gold)!important;opacity:.55!important;border-radius:19px!important}
+.card .ph{display:block;width:100%;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#f7eeda,#ebdfc3);box-shadow:0 6px 16px rgba(90,60,30,.18),0 0 0 2px var(--ring)}
+.card .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.card .nm{display:block;font-family:'KapsAmiri',serif!important;font-size:1.35rem!important;font-weight:700!important;color:var(--r)!important;line-height:1.3!important}
+.card .sd{display:block;font-family:'KapsPlex',sans-serif!important;font-size:.82rem!important;color:var(--m)!important;line-height:1.45}
+.hero{max-width:300px;margin:2px auto 16px;padding:18px 12px 16px!important}
+.hero .ph{height:150px}
+.hero .nm{font-size:1.6rem!important;margin-top:4px}
+.hero .sd{font-size:.9rem!important}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;direction:rtl}
+.kgrid .card{padding:12px 10px 13px!important}
+.kgrid .ph{height:112px}
+@media(min-width:700px){.hero{max-width:340px}.hero .ph{height:170px}.hero .nm{font-size:1.8rem!important}
+ .kgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.kgrid .ph{height:130px}.kgrid .card .nm{font-size:1.45rem!important}}
+@media(min-width:1000px){.kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.kgrid .ph{height:150px}}
+/* ===== شريط السنة والتاريخ والمقاس ===== */
+.toolcard{background:var(--c);border:1.5px solid var(--gold);border-radius:24px;box-shadow:var(--sh);padding:12px 12px 10px;margin:0 auto 16px;max-width:560px}
+.ctrls{display:flex!important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0!important}
+.drumwrap{width:74px!important;height:118px!important}
+.drum{height:118px!important;border:1.5px solid var(--gold)!important;border-radius:18px!important;background:var(--c)!important;padding:3px!important}
+.di{height:37px!important;font-family:'KapsPlex',sans-serif!important;font-size:1.05em!important;color:#b9ad9c;border-radius:13px!important}
+.di.on{color:var(--r)!important;background:var(--bg)!important;border-color:var(--gold)!important;box-shadow:var(--sh)!important}
+.datebtn{font-family:'KapsPlex',sans-serif!important;font-size:1rem!important;font-weight:700!important;min-height:46px!important;padding:0 16px!important;border:1.5px solid var(--gold)!important;border-radius:999px!important;background:var(--c)!important;color:var(--r)!important;box-shadow:var(--sh)!important}
+.gobtn{font-family:'KapsPlex',sans-serif!important;font-size:.95rem!important;font-weight:700!important;min-height:46px!important;padding:0 18px!important;border:0!important;border-radius:999px!important;background:var(--r)!important;color:#fff!important;box-shadow:0 8px 20px rgba(124,34,51,.25)!important;cursor:pointer}
+.zoomrow{display:flex;gap:8px;justify-content:center;margin:10px 0 0}
+.zoomrow .btn{font-family:'KapsPlex',sans-serif!important;font-size:.9rem!important;min-height:40px;padding:0 16px!important;border:1.5px solid var(--gold)!important;border-radius:999px!important;background:var(--c)!important;color:var(--r)!important;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--sh)!important}
+/* ===== شاشة الشهر ===== */
+.grid.dgrid .daycard{background:var(--c)!important;border:2px solid var(--gold)!important;border-radius:20px!important;box-shadow:var(--sh)!important;padding:10px 4px 12px!important;text-align:center!important;justify-content:center!important;align-items:center!important}
+.grid.dgrid .daycard b{font-family:'KapsAmiri',serif!important;font-size:1.5rem!important;color:var(--r)!important;line-height:1.2!important}
+.grid.dgrid .daycard span{font-family:'KapsPlex',sans-serif!important;font-size:.72rem!important;color:var(--m)!important}
+.grid.dgrid .daycard.empty{opacity:.35!important;border-style:dashed!important;box-shadow:none!important;background:transparent!important}
+/* ===== الوضع الليلي ===== */
+html[data-theme=dark] .card{background:#241d17!important;border-color:#d9b36a!important}
+html[data-theme=dark] .card .ph{background:linear-gradient(160deg,#2c2318,#1d1710)!important}
+html[data-theme=dark] .card .nm{color:#e5bd6a!important}
+html[data-theme=dark] .card .sd{color:#b3a693!important}
+html[data-theme=dark] .toolcard{background:#241d17!important;border-color:#5a4a2e!important}
+html[data-theme=dark] .datebtn,html[data-theme=dark] .zoomrow .btn,html[data-theme=dark] .di.on{background:#241d17!important;color:#e5bd6a!important;border-color:#d9b36a!important}
+html[data-theme=dark] .drum{background:#241d17!important;border-color:#5a4a2e!important}
+html[data-theme=dark] .gobtn{background:#7c2233!important;color:#fff!important}
+html[data-theme=dark] .grid.dgrid .daycard b{color:#e5bd6a!important}
+html[data-theme=dark] header.top h1{color:#e5bd6a!important}
 </style><link rel="stylesheet" href="appbar.css">
 </head><body>
 <script>/* <<<heal-scope>>>
@@ -326,7 +397,34 @@ const mName=ym=>M[+ym.slice(5,7)-1];
 const ymd=x=>A(+x.d.slice(8))+' '+mName(x.d)+' '+A(x.d.slice(0,4));
 const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
 
-function home(){year(String(new Date().getFullYear()));}
+function heroCard(){
+  const t=todayStr();
+  const x=D.find(y=>y.d===t)||D[D.length-1];
+  if(!x)return '';
+  const today=(x.d===t);
+  return `<a class="card hero" href="#/c/${x.id}"><span class="ph"><img loading="eager" src="${MB}th/${x.id}.webp" alt="" onerror="this.style.display='none'"></span>`+
+    `<span class="nm">${today?'كبسولة اليوم':'آخر كبسولة'}</span>`+
+    `<span class="sd">${mdLabel(x.d)}</span></a>`;
+}
+function home(y){
+  const yrs=yearsList(),want=+y;
+  if(want&&yrs.indexOf(want)>=0)curYear=want;
+  else if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
+  m.innerHTML=heroCard()+
+   `<div class="toolcard">`+
+     `<div class="ctrls"><div class="drumwrap"><div class="drum" id="drum">`+
+       yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
+     `</div></div>`+
+     `<button type="button" class="datebtn" id="jdbtn" onclick="openDate()">${mdLabel(todayStr())}</button>`+
+     `<button type="button" class="btn gobtn" onclick="openDate()">روح للتاريخ</button></div>`+
+     `<div class="zoomrow"><button type="button" class="btn l s${zoom<=70?' dis':''}" data-z="m" onclick="z(-5)">A−</button>`+
+       `<button type="button" class="btn l s" id="zp" onclick="z(0)">${zoom}%</button>`+
+       `<button type="button" class="btn l s${zoom>=250?' dis':''}" data-z="p" onclick="z(5)">A+</button></div>`+
+   `</div>`+
+   `<div class="kgrid" id="mgrid">`+monthCards(curYear)+`</div>`;
+  initDrum(yrs);
+  scrollTo(0,0);
+}
 function mdLabel(v){const p=v.split('-');return A(+p[2])+' '+M[+p[1]-1]+' '+A(+p[0]);}
 function jumpTo(v){
   if(!v)return;
@@ -375,8 +473,9 @@ function dpGo(){
   closeDate();jumpTo(v);
 }
 function monthCards(y){
-  const ms={};D.filter(x=>x.d.startsWith(y)).forEach(x=>{const k=x.d.slice(5,7);ms[k]=(ms[k]||0)+1});
-  return Object.keys(ms).sort().map(k=>`<a class="card mcard" href="#/m/${y}-${k}"><i>${A(+k)}</i><b>${M[+k-1]}</b></a>`).join('');
+  const ms={},last={};
+  D.filter(x=>x.d.startsWith(y)).forEach(x=>{const k=x.d.slice(5,7);ms[k]=(ms[k]||0)+1;last[k]=x.id});
+  return Object.keys(ms).sort().map(k=>`<a class="card" href="#/m/${y}-${k}"><span class="ph"><img loading="lazy" src="${MB}th/${last[k]}.webp" alt="" onerror="this.style.display='none'"></span><span class="nm">${M[+k-1]}</span><span class="sd">${A(ms[k])} كبسولة</span></a>`).join('');
 }
 function yearsList(){
   const ys=[...new Set(D.map(x=>x.d?+x.d.slice(0,4):0).filter(y=>y>2000))].sort((a,b)=>a-b);
@@ -384,20 +483,7 @@ function yearsList(){
   if(ys.indexOf(cy)<0)ys.push(cy);
   return ys.sort((a,b)=>a-b);
 }
-function year(y){
-  const yrs=yearsList();
-  curYear=yrs.indexOf(+y)>=0?+y:curYear;
-  if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
-  m.innerHTML=`<div class="topbar"><a class="back" href="#/">رجوع</a></div>`+
-   `<div class="ctrls"><div class="drumwrap"><div class="drum" id="drum">`+
-    yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
-    `</div></div>`+
-   `<button type="button" class="datebtn" id="jdbtn" onclick="openDate()">${mdLabel(todayStr())}</button><button class="btn s" onclick="openDate()">روح للتاريخ</button></div>`+
-   `<div class="row readrow"><button class="btn l s${zoom<=70?' dis':''}" data-z="m" onclick="z(-5)">A−</button><button class="btn l s" id="zp" onclick="z(0)">${zoom}%</button><button class="btn l s${zoom>=250?' dis':''}" data-z="p" onclick="z(5)">A+</button></div>`+
-   `<div class="grid m4" id="mgrid">`+monthCards(curYear)+`</div>`;
-  initDrum(yrs);
-  scrollTo(0,0);
-}
+
 function initDrum(yrs){
   const d=document.getElementById('drum');if(!d)return;
   const it=d.querySelector('.di'),H=it?it.offsetHeight:40,k=yrs.indexOf(curYear);
@@ -418,7 +504,7 @@ function month(ym){
   let nums=[];for(let n=1;n<=dim;n++)nums.push(n);
   if(order==='desc')nums.reverse();
   const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-  m.innerHTML=`<div class="topbar"><a class="back" href="#/y/${y}">رجوع</a><div class="crumb">${mName(ym)} ${A(y)}</div></div>
+  m.innerHTML=`<div class="topbar"><a class="back" href="#/">رجوع</a><div class="crumb">${mName(ym)} ${A(y)}</div></div>
   <div class="row"><button class="btn l s" onclick="setOrder()">${order==='desc'?'⬇ الأحدث أولاً':'⬆ الأقدم أولاً'}</button>
   <span class="btn l s" style="cursor:default">${A(all.length)} كبسولة</span></div>
   <div class="grid dgrid">`+nums.map(n=>{
@@ -484,7 +570,7 @@ async function saveAll(){
 function route(){
   document.body.classList.remove('full');
   const h=location.hash.slice(2).split('/');
-  if(h[0]=='y')year(h[1]);else if(h[0]=='m')month(h[1]);else if(h[0]=='c')cap(h[1]);
+  if(h[0]=='y')home(h[1]);else if(h[0]=='m')month(h[1]);else if(h[0]=='c')cap(h[1]);
   else if(h[0]=='o')other();else if(h[0]=='f')favList();else home();
 }
 addEventListener('scroll',()=>{document.getElementById('top').style.display=scrollY>600?'block':'none'});
