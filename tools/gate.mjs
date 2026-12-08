@@ -20,11 +20,12 @@ const APPS = [
   { app: 'katamares',        sw: 'katamares/sw.js',        scope: '/katamares/',          prefixes: ['kat-'] },
   { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/',   prefixes: ['bcx-', 'bcm-', 'bcw-', 'bc-'] },
   { app: 'bc-men',           sw: 'bible-characters/men/sw.js',   scope: '/bible-characters/men/',   prefixes: ['bcm-'] },
-  { app: 'bc-women',         sw: 'bible-characters/women/sw.js', scope: '/bible-characters/women/', prefixes: ['bcw-'] }
+  { app: 'bc-women',         sw: 'bible-characters/women/sw.js', scope: '/bible-characters/women/', prefixes: ['bcw-'] },
+  { app: 'siyagha', sw: 'kapsula-editor/sw.js', scope: '/kapsula-editor/', prefixes: ['kapsula-editor-shell-', 'kapsula-editor-imm-'] }
 ];
 const PAGES = ['index.html', 'aerf2/index.html', 'aerf/index.html', 'ayat/index.html', 'chapter/index.html',
   'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'psychopathy/index.html',
-  'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'privacy/index.html'];
+  'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'kapsula-editor/index.html', 'privacy/index.html'];
 
 const ORIGIN = 'https://site.test';
 const unhandled = [];
@@ -48,7 +49,7 @@ async function swChecks(root, a) {
   ok(`${tag}: shield موجود`, src.includes('shield v1'));
   ok(`${tag}: APP صح`, src.includes(`var APP = '${a.app}'`));
   ok(`${tag}: النطاق صح`, src.includes(`var SCOPE_PATH = '${a.scope}'`));
-  ok(`${tag}: كل بادئات كاشه`, a.prefixes.every((p) => src.includes(`"${p}"`)));
+  ok(`${tag}: كل بادئات كاشه`, a.prefixes.every((p) => src.includes(`"${p}"`) || src.includes(`'${p}'`)));
   ok(`${tag}: صفحة الطوارئ مقصورة`, !/rs\.map\(function\s*\(r\)\s*\{\s*return r\.unregister\(\)/.test(src));
 
   const uBefore = unhandled.length;
@@ -82,6 +83,26 @@ async function swChecks(root, a) {
 
   // زرار «حدّث الآن» بيتخزن مع القشرة
   ok(`${tag}: precache للزرار`, src.includes('/update-pill.js'));
+
+  // قائمة الـprecache: كل مسار مطلق لازم يكون جوه نطاق التطبيق أو من تبعياته
+  {
+    const fm = src.match(/const F\s*=\s*\[([\s\S]*?)\];/) || src.match(/FILES\s*=\s*\[([\s\S]*?)\];/);
+    if (fm) {
+      const depsM = src.match(/var DEPS = (\[[^\]]*\])/);
+      let deps = [];
+      try { deps = JSON.parse(depsM ? depsM[1] : '[]'); } catch (e) { deps = []; }
+      const items = [...fm[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]);
+      const bad = items.filter((it) => {
+        if (!it.startsWith('/')) return false;              // نسبي = جوه النطاق
+        if (it.startsWith(a.scope)) return false;           // جوه نطاقه
+        const SHARED = ['/update-pill.js', '/boot-guard.js']; // ملفات مشتركة على نفس الأصل
+        if (SHARED.includes(it)) return false;
+        return !deps.some((d) => it.startsWith(d));         // أو تبعية مسجّلة
+      });
+      ok(`${tag}: precache كله جوه نطاقه`, bad.length === 0, bad.join(','));
+      ok(`${tag}: precache مش فاضي`, items.length > 0);
+    }
+  }
 
   // الإصلاح الذاتي لسه موجود
   if (a.app !== 'aerf') ok(`${tag}: الإصلاح الذاتي موجود`, src.includes('sw-heal'));
@@ -219,6 +240,34 @@ if (urlIdx >= 0) {
   const root = dirIdx >= 0 ? args[dirIdx + 1] : '.';
   for (const a of APPS) { await swChecks(root, a); await fixCardCheck(root, a); console.log('… ' + a.app); }
   for (const p of PAGES) pageChecks(root, p);
+
+  // بوابة: ممنوع أي إرسال 'skip' تلقائي أو reload تلقائي من الصفحة
+  for (const p of PAGES) {
+    const f = path.join(root, p);
+    if (!fs.existsSync(f)) continue;
+    const h = fs.readFileSync(f, 'utf8');
+    ok(`صفحة ${p}: مفيش skip تلقائي`, !/postMessage\(\s*['"]skip['"]\s*\)/.test(h) && !h.includes('SKIP_WAITING'));
+    ok(`صفحة ${p}: مفيش reload تلقائي بعد controllerchange`, !/controllerchange[\s\S]{0,400}?location\.reload/.test(h));
+  }
+  // بوابة: ستايل فوتر الصفحة الرئيسية ولينك الخصوصية
+  {
+    const f = path.join(root, 'index.html');
+    if (fs.existsSync(f)) {
+      const h = fs.readFileSync(f, 'utf8');
+      ok('root: ستايل الفوتر', h.includes('shield-footer-fix'));
+      ok('root: لينك الخصوصية موجود', h.includes('href="/privacy/"'));
+      ok('root: لينك الخصوصية بلون مقروء', /body>footer a\[href="\/privacy\/"\]\{color:var\(--mut\)/.test(h));
+    }
+  }
+  // بوابة: جارد الـreload المزدوج + خط aerf2 في الـprecache
+  {
+    const pill = path.join(root, 'update-pill.js');
+    if (fs.existsSync(pill)) ok('pill: بيعلّم __updGoing', fs.readFileSync(pill, 'utf8').includes('__updGoing'));
+    const en = path.join(root, 'entry.js');
+    if (fs.existsSync(en)) ok('entry: بيحترم __updGoing', fs.readFileSync(en, 'utf8').includes('__updGoing'));
+    const a2 = path.join(root, 'aerf2/aerf2-sw.js');
+    if (fs.existsSync(a2)) ok('aerf2: الخط في الـprecache', fs.readFileSync(a2, 'utf8').includes("'/aerf2/fonts/amiri-display-700.woff2'"));
+  }
   const pillPath = path.join(root, 'update-pill.js');
   if (ok('pill: موجود', fs.existsSync(pillPath))) {
     const pill = fs.readFileSync(pillPath, 'utf8');

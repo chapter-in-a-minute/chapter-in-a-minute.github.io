@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/amiri-700.eab4a738.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
@@ -11,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="مخرج الكبسولة">
+<meta name="apple-mobile-web-app-title" content="صياغة">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash/1179x2556.png">
 <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash/1284x2778.png">
@@ -28,7 +30,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.5395fd35.png">
 <link rel="apple-touch-icon" sizes="180x180" href="7-app-icon-180.png">
-<title>مخرج الكبسولة — إنشاء صورة</title>
+<title>صياغة — إنشاء صورة</title>
 <style>
 @font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-400.c35e08d6.woff2) format('woff2')}
 @font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-700.eab4a738.woff2) format('woff2')}
@@ -39,7 +41,7 @@
 @font-face{font-family:'Scheherazade';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/scheherazade.woff2) format('woff2')}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/cairo.woff2) format('woff2')}
 @font-face{font-family:'Harmattan';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/harmattan.woff2) format('woff2')}
-@font-face{font-family:'NotoKufiBlack';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/noto-kufi-black.b5a03333.woff2) format('woff2')}/* PATCH15 عنوان الكبسولة — Noto Kufi Arabic Black (OFL 1.1) */
+@font-face{font-family:'NotoKufiBlack';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/noto-kufi-black.b5a03333.woff2) format('woff2')}@font-face{font-family:'Tajawal';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/tajawal-53a4dddb.woff2) format('woff2')}@font-face{font-family:'Almarai';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/almarai-47f3fafc.woff2) format('woff2')}@font-face{font-family:'Plex';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/plex-5b5cb220.woff2) format('woff2')}@font-face{font-family:'Katibeh';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/katibeh-58c3c4a9.woff2) format('woff2')}/* PATCH15 عنوان الكبسولة — Noto Kufi Arabic Black (OFL 1.1) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#eef2f6;--card:#fff;--ink:#12243a;--muted:#6b7c8f;--accent:#3C84C4;--accent2:#9B0000;--radius:20px}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
@@ -238,7 +240,7 @@ html[data-theme="dark"] #kaps-splash .ks-retry{background:#d08a97;border-color:#
    <path d="M21 23c3.4-1.8 7.2-1.8 10.4 0M21 32.5c3.4-1.8 7.2-1.8 10.4 0M21 42c3.4-1.8 7.2-1.8 10.4 0" stroke="#c9a45c" stroke-width="1.9" fill="none" stroke-linecap="round"/>
    <path d="M43 23c-3.4-1.8-7.2-1.8-10.4 0M43 32.5c-3.4-1.8-7.2-1.8-10.4 0M43 42c-3.4-1.8-7.2-1.8-10.4 0" stroke="#c9a45c" stroke-width="1.9" fill="none" stroke-linecap="round"/>
   </svg>
-  <div class="ks-name">مخرج الكبسولة</div>
+  <div class="ks-name">صياغة</div>
   <div class="ks-wait">بيتجهّز…</div>
   <div class="ks-bar"><i></i></div>
  </div>
@@ -454,7 +456,7 @@ let verses=[];
 /* تنسيق عبارات معيّنة: لون و/أو خط مختلف */
 let rules=[];
 const RULECOLORS=[['زي النص',null],['أحمر','#9B0000'],['كحلي','#00005A'],['أخضر','#1a7f37'],['ذهبي','#8a6a00'],['أزرق','#3C84C4'],['بني','#7C2233'],['بنفسجي','#5B2A86'],['تركواز','#00695C'],['برتقالي','#B45309'],['وردي','#A3175B'],['رمادي','#3F3F46'],['زيتوني','#4D7C0F'],['نيلي','#283593']];
-const RULEFONTS=[['زي النص',''],['أميري','Amiri'],['نسخ','NotoNaskh'],['شهرزاد','Scheherazade'],['القاهرة','Cairo'],['هرمتان','Harmattan'],['رقعة','ArefRuqaa'],['كوفي','ReemKufi'],['لطيف','Lateef']];
+const RULEFONTS=[['زي النص',''],['أميري','Amiri'],['نسخ','NotoNaskh'],['شهرزاد','Scheherazade'],['القاهرة','Cairo'],['هرمتان','Harmattan'],['رقعة','ArefRuqaa'],['كوفي','ReemKufi'],['لطيف','Lateef'],['تجوال','Tajawal'],['المراعي','Almarai'],['بلكس','Plex'],['كتبه','Katibeh']];
 let phColor=null, phFont='';
 /* تباعد الأسطر: ١٠ درجات، أول درجة أقل ١٥٪ من الطبيعي */
 const LH0=1.36;
@@ -1210,7 +1212,7 @@ function showSaveOverlay(src){
     ov.innerHTML='<div class="ovbox">'+
       '<div class="ovbar"><button class="btn" id="ovclose" type="button">قفل</button><button class="btn" id="ovopen" type="button">افتح الصورة</button></div>'+
       '<div class="ovtxt">اضغط مطوّلاً على الصورة واختار «حفظ في الصور» أو «تنزيل الصورة»</div>'+
-      '<img id="ovimg" alt="مخرج الكبسولة"></div>';
+      '<img id="ovimg" alt="صياغة"></div>';
     document.body.appendChild(ov);
     const closeOv=()=>{ ov.style.display='none'; document.body.style.overflow=''; };
     ov.querySelector('#ovclose').addEventListener('click',closeOv);
@@ -1244,7 +1246,7 @@ function saveImage(cv){
     try{
       const file=new File([dataURLtoBlob(url)],name,{type:'image/png'});
       if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
-        navigator.share({files:[file],title:'مخرج الكبسولة'}).catch(err=>{
+        navigator.share({files:[file],title:'صياغة'}).catch(err=>{
           if(err&&err.name==='AbortError') return;
           showSaveOverlay(url);
         });
@@ -1545,5 +1547,6 @@ if('serviceWorker' in navigator){
   buildColors(); buildFonts();
 })();
 </script>
+<script src="/update-pill.js" defer></script>
 </body>
 </html>

@@ -36,18 +36,6 @@
     { id: 'naskh',   title: "'NotoNaskh700', serif",    body: FF.cairo400, lh: 1.62, track: 0, refScale: 0.38 },
     { id: 'katibeh', title: "'Katibeh', serif",         body: FF.cairo400, lh: 1.55, track: 0, refScale: 0.40 },
     { id: 'ruqaa',   title: FF.aref,                    body: FF.cairo400, lh: 1.72, track: 0, refScale: 0.34 },
-    { id: 'cairo900', title: "'Cairo900', sans-serif", body: FF.cairo400, lh: 1.52, track: 0, refScale: 0.36 },
-    { id: 'tajawal900', title: "'Tajawal900', sans-serif", body: FF.cairo400, lh: 1.50, track: 0, refScale: 0.36 },
-    { id: 'almarai800', title: "'Almarai800', sans-serif", body: FF.cairo400, lh: 1.52, track: 0, refScale: 0.36 },
-    { id: 'messiri', title: "'ElMessiri700', sans-serif", body: FF.cairo400, lh: 1.56, track: 0, refScale: 0.36 },
-    { id: 'reemkufi', title: "'ReemKufi700', sans-serif", body: FF.cairo400, lh: 1.58, track: 0, refScale: 0.36 },
-    { id: 'notokufi', title: "'NotoKufi700', sans-serif", body: FF.cairo400, lh: 1.58, track: 0, refScale: 0.36 },
-    { id: 'amiri', title: "'Amiri700', serif", body: FF.cairo400, lh: 1.72, track: 0, refScale: 0.38 },
-    { id: 'scheherazade', title: "'Scheherazade700', serif", body: FF.cairo400, lh: 1.82, track: 0, refScale: 0.40 },
-    { id: 'lateef', title: "'Lateef700', serif", body: FF.cairo400, lh: 1.76, track: 0, refScale: 0.40 },
-    { id: 'rakkas', title: "'Rakkas400', serif", body: FF.cairo400, lh: 1.46, track: 0, refScale: 0.34 },
-    { id: 'lalezar', title: "'Lalezar400', sans-serif", body: FF.cairo400, lh: 1.46, track: 0, refScale: 0.34 },
-    { id: 'ruqaaInk', title: "'ArefRuqaaInk700', serif", body: FF.cairo400, lh: 1.74, track: 0, refScale: 0.34 }
   ];
 
   var ACCENT_WORDS = ['نور', 'قوة', 'سلام', 'حياة', 'راعي', 'رَاعِيَّ', 'خلاص', 'فرح', 'رجاء', 'محبة',
@@ -568,6 +556,20 @@
     if (!cand.length) {
       var lastL = lines.length - 1;
       if (lines[lastL] && lines[lastL].length) cand.push({ l: lastL, i: Math.min(1, lines[lastL].length - 1) });
+    }
+    // لو المستخدم اختار «كلمة/كلمتان/٣ كلمات» ومفيش كلمات مميزة كفاية في الآية،
+    // نكمّل من كلمات الآية نفسها عشان الاختيار يبان دايمًا
+    if (opt.accentN && cand.length < wantN) {
+      var haveK = {};
+      for (var hk = 0; hk < cand.length; hk++) haveK[cand[hk].l + ':' + cand[hk].i] = 1;
+      for (var l2 = 0; l2 < lines.length && cand.length < wantN; l2++) {
+        for (var i2 = 0; i2 < lines[l2].length && cand.length < wantN; i2++) {
+          if (haveK[l2 + ':' + i2]) continue;
+          var w2 = lines[l2][i2].replace(/[^\u0621-\u064A]/g, '');
+          if (w2.length < 3) continue;
+          cand.push({ l: l2, i: i2 });
+        }
+      }
     }
     var accSel = cand.slice(0, Math.min(wantN, cand.length));
     var autoAcc = opt.accentN == null;
