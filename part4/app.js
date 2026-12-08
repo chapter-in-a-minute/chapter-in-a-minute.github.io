@@ -1036,9 +1036,32 @@
   render();
   updateProgress();
 
+  /* تحديث تلقائي: تحديث عند كل تحميل + تفعيل فوري + reload مرة واحدة بس */
   if ('serviceWorker' in navigator) {
+    var hadSW = !!navigator.serviceWorker.controller, reloaded = false;
+    var GUARD = 'part4-sw-reloaded';
+    function doReload() {
+      if (!hadSW || reloaded) return;
+      try { if (sessionStorage.getItem(GUARD)) return; sessionStorage.setItem(GUARD, '1'); } catch (e) { }
+      reloaded = true;
+      location.reload();
+    }
+    navigator.serviceWorker.addEventListener('controllerchange', doReload);
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { });
+      navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
+        try { reg.update(); } catch (e) { }
+        if (reg.waiting && navigator.serviceWorker.controller) { try { reg.waiting.postMessage('skip'); } catch (e) { } doReload(); }
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) { try { nw.postMessage('skip'); } catch (e) { } doReload(); }
+          });
+        });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) { } } });
+        setInterval(function () { try { reg.update(); } catch (e) { } }, 1800000);
+        var n = 0, iv = setInterval(function () { n++; try { if (reg.waiting) { reg.waiting.postMessage('skip'); doReload(); } } catch (e) { } if (n > 15) clearInterval(iv); }, 1000);
+      }).catch(function () { });
     });
   }
 })();

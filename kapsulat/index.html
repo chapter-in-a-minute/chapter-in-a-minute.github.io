@@ -530,13 +530,22 @@ addEventListener('keydown',function(e){if(e.key==='Escape'&&k&&!k.hidden)closeDa
 addEventListener('hashchange',route);
 if('serviceWorker' in navigator){
   var hadSW=!!navigator.serviceWorker.controller,reloading=false;
+  var GUARD='kaps-sw-reloaded';
+  function reloadOnce(){
+    if(!hadSW||reloading)return;
+    try{ if(sessionStorage.getItem(GUARD))return; sessionStorage.setItem(GUARD,'1'); }catch(e){}
+    reloading=true; location.reload();
+  }
+  navigator.serviceWorker.addEventListener('controllerchange',reloadOnce);
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
     try{reg.update()}catch(e){}
+    if(reg.waiting&&navigator.serviceWorker.controller){ try{reg.waiting.postMessage('skip')}catch(e){} reloadOnce(); }
+    reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw)return;
+      nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller){ try{nw.postMessage('skip')}catch(e){} reloadOnce(); } }); });
     document.addEventListener('visibilitychange',function(){ if(!document.hidden){ try{reg.update()}catch(e){} } });
+    setInterval(function(){ try{reg.update()}catch(e){} },1800000);
+    var n=0,iv=setInterval(function(){ n++; try{ if(reg.waiting){ reg.waiting.postMessage('skip'); reloadOnce(); } }catch(e){} if(n>15)clearInterval(iv); },1000);
   }).catch(function(){});
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(hadSW&&!reloading){ reloading=true; location.reload(); }
-  });
 }
 </script><script>(function(){var pill=document.querySelector('header.top .tbk');if(!pill)return;
 function src(){return document.querySelector('#m .topbar a.back');}
