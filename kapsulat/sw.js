@@ -183,7 +183,9 @@ async function healShell() {
 
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
-  const u=new URL(e.request.url),core=/(\/|index\.html|data\.json|manifest\.json|sw\.js)$/.test(u.pathname);
+  const u=new URL(e.request.url);
+  if(u.origin!==location.origin)return; /* طلبات أي أصل تاني بتعدّي للشبكة زي ما هي، ومش بتتخزن في كاش التطبيق */
+  const core=/(\/|index\.html|data\.json|manifest\.json|sw\.js)$/.test(u.pathname);
   if(core){if(e.request.mode==='navigate')healShell();e.respondWith(fetch(e.request,{cache:'reload'}).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(e.request,cp));return res}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(h=>h||caches.match('index.html')).then(h=>h||offline())));return}
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{
     if(res.ok&&u.origin===location.origin){const cp=res.clone();caches.open(V).then(c=>c.put(e.request,cp))}
