@@ -29,16 +29,20 @@
   var BASE = window.innerWidth >= 820 ? 25 : 23;
   var st = load(K_SET, null);
   if (!st) {
-    st = { fs: BASE, lh: 1.7, night: false };
+    st = { fs: BASE, lh: 1.7, night: false, mono: false };
     save(K_SET, st);
   }
   if (typeof st.fs !== 'number' || !isFinite(st.fs)) st.fs = BASE;
+  if (typeof st.mono !== 'boolean') st.mono = false;
   function applySettings() {
     document.documentElement.style.setProperty('--fs', st.fs + 'px');
     document.documentElement.style.setProperty('--lh', String(st.lh));
     document.documentElement.setAttribute('data-theme', st.night ? 'night' : 'day');
+    document.documentElement.setAttribute('data-mono', st.mono ? '1' : '0');
+    var mb = document.getElementById('btnMono');
+    if (mb) mb.setAttribute('aria-pressed', st.mono ? 'true' : 'false');
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', st.night ? '#151210' : '#f6efe0');
+    if (m) m.setAttribute('content', st.mono ? (st.night ? '#0b0b0b' : '#ffffff') : (st.night ? '#151210' : '#f6efe0'));
     var pct = document.getElementById('fsPct');
     if (pct) pct.textContent = ar(Math.round(st.fs / BASE * 100)) + '٪';
     if (typeof fitTables === 'function') fitTables();
@@ -880,6 +884,9 @@
   document.getElementById('lhMinus').addEventListener('click', function () { setLh(st.lh - 0.12); });
   document.getElementById('btnNight').addEventListener('click', function () {
     st.night = !st.night; save(K_SET, st); applySettings();
+  });
+  document.getElementById('btnMono').addEventListener('click', function () {
+    st.mono = !st.mono; save(K_SET, st); applySettings();
   });
   document.getElementById('btnSearch').addEventListener('click', function () { nav('/search'); });
   document.getElementById('btnTop').addEventListener('click', function () {

@@ -385,3 +385,44 @@ html[data-theme="night"] .tbl tbody tr:hover{background:rgba(216,176,106,.12)}
 .tcbody{display:none;padding:0 14px 14px}
 .tcard.open .tcbody{display:block}
 .tpre{margin:0 0 10px}
+
+/* ---------- إلغاء الألوان (وضع اللون الواحد) ---------- */
+.tbtn.mono{display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.tbtn.mono svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tbtn.mono[aria-pressed="true"]{background:var(--maroon);color:#fff}
+html[data-mono="1"]{
+  --paper:#ffffff; --card:#ffffff; --ink:#000000; --ink2:#111111;
+  --muted:#555555; --line:#c8c8c8; --maroon:#000000; --gold:#000000;
+  --gold-soft:rgba(0,0,0,.055); --ok:#000000;
+}
+html[data-mono="1"][data-theme="night"]{
+  --paper:#0b0b0b; --card:#151515; --ink:#ffffff; --ink2:#f0f0f0;
+  --muted:#a6a6a6; --line:#3a3a3a; --maroon:#ffffff; --gold:#ffffff;
+  --gold-soft:rgba(255,255,255,.09); --ok:#ffffff;
+}
+html[data-mono="1"] *,html[data-mono="1"] *::before,html[data-mono="1"] *::after{
+  background-image:none!important;text-shadow:none!important;box-shadow:none!important;
+  border-color:var(--line)!important;
+}
+html[data-mono="1"] .tbtn.mono[aria-pressed="true"]{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+html[data-mono="1"] .scroller{background:var(--ink)!important}
+html[data-mono="1"] .tbtn.portal{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-mono="1"] .plate,html[data-mono="1"] .plate-in,html[data-mono="1"] .secnav,
+html[data-mono="1"] .tblwrap,html[data-mono="1"] .cards>.p,html[data-mono="1"] .cards>.li,
+html[data-mono="1"] .rawpre,html[data-mono="1"] .node,html[data-mono="1"] .kbx,
+html[data-mono="1"] .tbl thead th{background:var(--card)!important}
+html[data-mono="1"] .btn.primary{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+html[data-mono="1"] .sread{background:rgba(0,0,0,.05)!important}
+html[data-mono="1"][data-theme="night"] .sread{background:rgba(255,255,255,.08)!important}
+html[data-mono="1"] .sread .snum,html[data-mono="1"] .cnum,html[data-mono="1"] .li.tag{background:var(--card)!important;color:var(--ink)!important}
+html[data-mono="1"] .tbl tbody tr:nth-child(even){background:rgba(0,0,0,.045)!important}
+html[data-mono="1"][data-theme="night"] .tbl tbody tr:nth-child(even){background:rgba(255,255,255,.05)!important}
+html[data-mono="1"] .tbl tbody tr:hover{background:rgba(0,0,0,.09)!important}
+html[data-mono="1"][data-theme="night"] .tbl tbody tr:hover{background:rgba(255,255,255,.1)!important}
+html[data-mono="1"] .res mark{background:rgba(0,0,0,.16)!important;color:inherit!important}
+html[data-mono="1"][data-theme="night"] .res mark{background:rgba(255,255,255,.24)!important}
+html[data-mono="1"] .markdone button.on{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+html[data-mono="1"] .kstem,html[data-mono="1"] .bond,
+html[data-mono="1"] .kkids::before,html[data-mono="1"] .kkid::before,
+html[data-mono="1"] .stage::before,html[data-mono="1"] .node.kid::before{background:var(--line)!important}
+html[data-mono="1"] img{filter:none}
