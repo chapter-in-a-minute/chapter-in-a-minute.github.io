@@ -12,7 +12,7 @@
 :root{
   --paper:#f6efe0; --card:#fffdf7; --ink:#2b2117; --ink2:#4b3a29;
   --muted:#8a7660; --line:#e3d4b8; --maroon:#7b1f2c; --gold:#b3873a;
-  --gold-soft:rgba(179,135,58,.14); --ok:#2e7d4f;
+  --gold-soft:rgba(179,135,58,.14); --ok:#2e7d4f; --tbl-hi:#ffffff; --tbl-lo:rgba(96,62,16,.72); --tbl-edge:rgba(179,135,58,.46); --tbl-in-lo:rgba(96,62,16,.18); --tbl-line:rgba(179,135,58,.34); --tbl-line2:rgba(179,135,58,.62); --tbl-sh1:rgba(90,60,30,.24); --tbl-sh2:rgba(90,60,30,.17);
   --font-body:'Scheherazade','Noto Naskh Arabic','Traditional Arabic',serif;
   --font-head:'Ruqaa','Scheherazade',serif;
   --font-ui:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
@@ -22,7 +22,7 @@
 html[data-theme="night"]{
   --paper:#151210; --card:#1e1a15; --ink:#ecdfc8; --ink2:#d6c6ac;
   --muted:#9d8c74; --line:#372d23; --maroon:#e28b98; --gold:#d8b06a;
-  --gold-soft:rgba(216,176,106,.13); --ok:#7fca9b;
+  --gold-soft:rgba(216,176,106,.13); --ok:#7fca9b; --tbl-hi:rgba(255,244,222,.34); --tbl-lo:rgba(0,0,0,.88); --tbl-edge:rgba(216,176,106,.34); --tbl-in-lo:rgba(0,0,0,.62); --tbl-line:rgba(216,176,106,.30); --tbl-line2:rgba(216,176,106,.62); --tbl-sh1:rgba(0,0,0,.72); --tbl-sh2:rgba(0,0,0,.52);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -271,6 +271,37 @@ html[data-theme="night"] .cnum{border-color:rgba(216,176,106,.42)}
 html[data-theme="night"] .tbl thead th{background:linear-gradient(180deg,rgba(216,176,106,.24),rgba(216,176,106,.10));border-bottom-color:rgba(216,176,106,.45)}
 html[data-theme="night"] .tbl tbody tr:nth-child(even){background:rgba(216,176,106,.06)}
 html[data-theme="night"] .tbl tbody tr:hover{background:rgba(216,176,106,.12)}
+/* ---------- حدود الجداول المجسّمة (كل الجداول، نهاري وليلي) ---------- */
+.tblwrap{
+  border-width:1px 1px 2px 1px;
+  border-style:solid;
+  border-color:var(--tbl-edge);
+  border-top-color:var(--tbl-hi);
+  border-left-color:var(--tbl-hi);
+  border-right-color:var(--tbl-lo);
+  border-bottom-color:var(--tbl-lo);
+  box-shadow:inset 0 1px 0 var(--tbl-hi), inset 1px 0 0 var(--tbl-hi),
+             inset 0 -1px 0 var(--tbl-in-lo), 0 3px 0 -1px var(--tbl-lo),
+             0 12px 28px var(--tbl-sh1), 0 3px 8px var(--tbl-sh2);
+}
+.tbl th,.tbl td{border-bottom-color:var(--tbl-line)}
+.tbl th + th,.tbl td + td{border-right-color:var(--tbl-line)}
+.tbl thead th{border-bottom-color:var(--tbl-line2);box-shadow:0 1px 0 var(--tbl-hi) inset}
+/* رأس الجدول بلون مختلف: خمري في النهاري، خمري مهدّى في الليلي */
+.tbl thead th{
+  background:linear-gradient(180deg,#8c2634 0%,#6d1a26 100%);
+  color:#fdf4e2;
+  border-bottom-color:rgba(0,0,0,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20), inset 0 -1px 0 rgba(0,0,0,.22);
+  text-shadow:0 1px 0 rgba(0,0,0,.28);
+}
+html[data-theme="night"] .tbl thead th{
+  background:linear-gradient(180deg,rgba(226,139,152,.30) 0%,rgba(150,60,74,.22) 100%);
+  color:#f7dcae;
+  border-bottom-color:rgba(216,176,106,.50);
+  box-shadow:inset 0 1px 0 rgba(255,244,222,.16), inset 0 -1px 0 rgba(0,0,0,.45);
+  text-shadow:none;
+}
 .flash{animation:flash 1.7s ease-out}
 @keyframes flash{0%{background:rgba(179,135,58,.4)}100%{background:transparent}}
 .endnav{display:flex;gap:10px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}

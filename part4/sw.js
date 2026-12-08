@@ -1,4 +1,4 @@
-var CACHE = 'part4-v23';
+var CACHE = 'part4-v25';
 var ASSETS = ['./', './index.html', './app.css', './app.js', './data.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
