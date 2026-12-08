@@ -1327,6 +1327,7 @@ if('serviceWorker' in navigator){
       try{reg.update()}catch(e){}
       document.addEventListener('visibilitychange',function(){ if(!document.hidden){ try{reg.update()}catch(e){} } });
       setInterval(function(){ try{reg.update()}catch(e){} },1800000);
+      var _n=0,_iv=setInterval(function(){ _n++; try{ if(reg.waiting){ reg.waiting.postMessage('skip'); if(hadSW&&!reloading){ try{ if(sessionStorage.getItem('ked-sw-reloaded'))return; sessionStorage.setItem('ked-sw-reloaded','1'); }catch(e){} reloading=true; location.reload(); } } }catch(e){} if(_n>15)clearInterval(_iv); },1000);
     }).catch(function(){});
   });
   navigator.serviceWorker.addEventListener('controllerchange',function(){

@@ -48,7 +48,32 @@ header.top{margin-top:0!important}
 <body>
 <div id="app"></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
-<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aerf2/bible/sw.js', { scope: '/aerf2/bible/', updateViaCache: 'none' }).catch(function () { }); }</script>
+<script>if ('serviceWorker' in navigator) { if ('serviceWorker' in navigator) {
+  var hadSW = !!navigator.serviceWorker.controller, done = false, GUARD = 'bible-sw-reloaded';
+  function reloadOnce() {
+    if (!hadSW || done) return;
+    try { if (sessionStorage.getItem(GUARD)) return; sessionStorage.setItem(GUARD, '1'); } catch (e) { }
+    done = true; location.reload();
+  }
+  function poke(reg) { try { if (reg && reg.waiting) { reg.waiting.postMessage('skip'); reloadOnce(); } } catch (e) { } }
+  function start(reg) {
+    try { reg.update(); } catch (e) { }
+    poke(reg);
+    if (reg.waiting && navigator.serviceWorker.controller) reloadOnce();
+    reg.addEventListener('updatefound', function () {
+      var nw = reg.installing; if (!nw) return;
+      nw.addEventListener('statechange', function () {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) { try { nw.postMessage('skip'); } catch (e) { } reloadOnce(); }
+      });
+    });
+    var n = 0, iv = setInterval(function () { n++; poke(reg); if (n > 15) clearInterval(iv); }, 1000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) { } } });
+    setInterval(function () { try { reg.update(); } catch (e) { } }, 1800000);
+  }
+  addEventListener('load', function () {
+    navigator.serviceWorker.register('/aerf2/bible/sw.js', { scope: '/aerf2/bible/', updateViaCache: 'none' }).then(start).catch(function () { });
+  });
+} }</script>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="/chapter/app.js"></script>
 </body>
