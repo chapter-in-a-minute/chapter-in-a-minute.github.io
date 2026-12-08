@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = 'aerf2-202';
+const BUILD = 'aerf2-203';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -19,6 +19,16 @@ const CORE = [
   '/aerf2/characters/men/',
   '/aerf2/characters/women/',
   '/entry.css',
+  '/aerf2/appbar.css',
+  '/aerf2/appbar.js',
+  '/katamares/appbar.css',
+  '/katamares/appbar.js',
+  '/occasions/appbar.css',
+  '/occasions/appbar.js',
+  '/chapter/appbar.css',
+  '/chapter/appbar.js',
+  '/bible-characters/appbar.css',
+  '/bible-characters/appbar.js',
   '/katamares/style.css',
   '/katamares/app.js',
   '/katamares/coptic.js',

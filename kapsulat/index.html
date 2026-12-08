@@ -236,7 +236,8 @@ header.top .tbtn.thm:active{transform:scale(.94)!important}
 :root[data-theme=dark] .card b,:root[data-theme=dark] .mcard b,:root[data-theme=dark] .daycard b{color:#f2e8d4!important}
 :root[data-theme=dark] .mcard i,:root[data-theme=dark] .daycard .cnt{color:#7a2230!important}
 :root[data-theme=dark] .card *, :root[data-theme=dark] .mcard *{border-color:#5a4a2e}
-</style></head><body>
+</style><link rel="stylesheet" href="appbar.css">
+</head><body>
 <script>/* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع كبسولات روحية وبنمسح كاشه هو بس
  (kaps-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
@@ -567,4 +568,5 @@ apply();
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){if(theme==='auto')apply();});}catch(e){}
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(t){e.preventDefault();cycle();}},true);
 })();</script>
+<script src="appbar.js" defer></script>
 </body></html>
