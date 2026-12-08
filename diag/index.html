@@ -1,10 +1,18 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فحص التطبيقات</title>
-<style>body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;margin:0;padding:16px;background:#f6f1e7;color:#1d2b2f}h1{font-size:22px;margin:0 0 4px}p{margin:4px 0}.r{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;border:1px solid #e2d9c6}.ok{color:#0a7a3d;font-weight:700}.no{color:#b3261e;font-weight:700}.w{color:#9a6700;font-weight:700}small{color:#5b6b70;display:block;word-break:break-all;direction:ltr;text-align:left}button{font:inherit;padding:10px 14px;border-radius:10px;border:0;background:#0e3440;color:#fff;margin:6px 0}#sum{font-size:18px;font-weight:700;margin:10px 0}</style></head>
+<style>body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;margin:0;padding:16px;background:#f6f1e7;color:#1d2b2f}h1{font-size:22px;margin:0 0 4px}p{margin:4px 0}.r{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;border:1px solid #e2d9c6}.ok{color:#0a7a3d;font-weight:700}.no{color:#b3261e;font-weight:700}.w{color:#9a6700;font-weight:700}small{color:#5b6b70;display:block;word-break:break-all;direction:ltr;text-align:left}button{font:inherit;padding:10px 14px;border-radius:10px;border:0;background:#0e3440;color:#fff;margin:6px 0}#sum{font-size:18px;font-weight:700;margin:10px 0}#acts{margin:14px 0}#fullbox{margin-top:14px;border-top:1px dashed #e2d9c6;padding-top:12px}.warnp{color:#8a1f1a;font-weight:700;margin:6px 0}#cfm{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #cbbfa5;box-sizing:border-box;width:100%;max-width:420px;margin:6px 0;background:#fff;display:block}#full{background:#8a1f1a}button:disabled{opacity:.45}</style></head>
 <body><h1>فحص التطبيقات</h1><p>انتظر حتى تظهر كلمة «انتهى» ثم التقط صورة للشاشة كلها وأرسلها.</p>
 <div id="sum">جارٍ الفحص…</div><div id="out"></div>
-<button id="fix" hidden>مسح النسخة المحفوظة وإعادة التحميل</button>
+<div id="acts" hidden>
+  <button id="fix">إصلاح هذا التطبيق (كاش وتسجيل /diag/ فقط)</button>
+  <div id="fullbox">
+    <p class="warnp">إعادة الضبط الكاملة تفصل <b>كل</b> الـservice workers على الموقع وتمسح <b>كل</b> الكاشات. التطبيقات التانية هتحتاج تحمّل تاني من الإنترنت.</p>
+    <label for="cfm">للتأكيد اكتب الجملة: <b>إعادة ضبط كاملة</b></label>
+    <input id="cfm" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجملة هنا">
+    <button id="full" disabled>إعادة ضبط كاملة</button>
+  </div>
+</div>
 <script>
 (function(){
 var out=document.getElementById('out'),bad=0,warn=0;
@@ -52,8 +60,36 @@ sw().then(cs).then(st).then(function(){var p=Promise.resolve();steps.forEach(fun
  s.textContent='انتهى · '+(bad?bad+' مشكلة':'لا مشاكل')+(warn?' · '+warn+' تنبيه':'')+' · '+new Date().toLocaleTimeString('ar-EG');
  var b=document.getElementById('fix');b.hidden=false;
 });
+var ACTS=document.getElementById('acts'),CFM=document.getElementById('cfm'),FULL=document.getElementById('full');
+ACTS.hidden=false;
+/* الإصلاح المحدود: نطاق /diag/ بس — كاشاته وتسجيله هو، مش الأصل كله */
+function diagBase(){try{return new URL('./',document.baseURI).pathname}catch(e){return '/diag/'}}
+function ownCaches(){return caches.keys().then(function(ks){return ks.filter(function(k){return k.indexOf('diag-')===0})}).catch(function(){return[]})}
+function ownRegs(){
+ if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve([]);
+ var b=diagBase();
+ return navigator.serviceWorker.getRegistrations().then(function(rs){return rs.filter(function(r){
+  if(r.scope&&new URL(r.scope).pathname===b)return true;
+  var w=[r.active,r.waiting,r.installing];
+  for(var i=0;i<w.length;i++){var u=w[i]&&w[i].scriptURL;if(u&&new URL(u).pathname.indexOf(b)===0)return true}
+  return false})}).catch(function(){return[]});
+}
 document.getElementById('fix').onclick=function(){
- var p=[];if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
+ var btn=this;btn.disabled=true;
+ Promise.all([ownRegs().then(function(rs){return Promise.all(rs.map(function(r){try{r.unregister()}catch(e){}})).then(function(){return rs.length})}),
+              ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)})).then(function(){return ks.length})})])
+ .then(function(n){row('إصلاح /diag/ تم: '+n[1]+' كاش و'+n[0]+' تسجيل — الباقي على الموقع ما اتلمسش','ok');location.reload()},
+       function(){btn.disabled=false;row('إصلاح /diag/ فشل','no')});
+};
+/* إعادة الضبط الكاملة: لازم جملة التأكيد حرفيًا، وبعدها تأكيد أخير */
+var PHRASE='إعادة ضبط كاملة';
+CFM.addEventListener('input',function(){FULL.disabled=CFM.value.trim()!==PHRASE});
+FULL.onclick=function(){
+ if(CFM.value.trim()!==PHRASE)return;
+ if(!confirm('إعادة ضبط كاملة: هتفصل كل الـservice workers وتمسح كل الكاشات على الموقع. متأكد؟'))return;
+ FULL.disabled=true;
+ var p=[];
+ if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
  if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
  Promise.all(p).then(function(){location.reload()},function(){location.reload()});
 };
