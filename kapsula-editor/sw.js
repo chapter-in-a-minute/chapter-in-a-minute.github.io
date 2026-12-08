@@ -149,9 +149,10 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = 'cfe9d737fa';
+const BUILD = '2aa5c0f0ee';
 const SHELL = 'kapsula-editor-shell-' + BUILD;
 const IMMC = 'kapsula-editor-imm-' + BUILD;
+const PREV = ['kapsula-editor-shell-cfe9d737fa', 'kapsula-editor-imm-cfe9d737fa']; /* النسخة القديمة تفضل للصفحات المفتوحة */
 const IMMUTABLE = [
   'fonts/amiri-400.c35e08d6.woff2',
   'fonts/amiri-700.eab4a738.woff2',
@@ -199,7 +200,7 @@ self.addEventListener('message', function(e){
 self.addEventListener('activate', function(e){
   e.waitUntil((async function(){
     for (const k of await caches.keys()) {
-      if ((k.indexOf('kapsula-editor-shell-') === 0 || k.indexOf('kapsula-editor-imm-') === 0) && k !== SHELL && k !== IMMC) await caches.delete(k);
+      if ((k.indexOf('kapsula-editor-shell-') === 0 || k.indexOf('kapsula-editor-imm-') === 0) && k !== SHELL && k !== IMMC && PREV.indexOf(k) < 0) await caches.delete(k);
     }
     await self.clients.claim();
   })());
