@@ -238,7 +238,9 @@ self.addEventListener('fetch', function(e){
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
     healShell();
-    e.respondWith(fetch(req).then(function(r){
+    /* PATCH53 التنقل بيتخطى كاش المتصفح والـCDN (GitHub Pages بيدّي html ماكس-إيدج ٦٠٠ ثانية)،
+       فالنسخة الجديدة بتوصل أول فتحة على النت مش بعد عشر دقايق. الأوفلاين لسه من الكاش. */
+    e.respondWith(fetch(req,{cache:'no-store'}).then(function(r){
       if (r && r.ok) caches.open(SHELL).then(function(c){ c.put('index.html', r.clone()); });
       return r;
     }).catch(function(){

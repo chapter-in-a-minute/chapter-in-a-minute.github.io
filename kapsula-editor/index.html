@@ -336,6 +336,7 @@ html[data-theme="dark"] #kaps-splash .ks-retry{background:#d08a97;border-color:#
         <button class="btn ghost" id="clear">امسح الكل — كبسولة فاضية</button>
         <div class="hint" style="text-align:center;margin-top:12px">
           <span class="badge" id="st">بيشتغل أوفلاين</span>
+          <span class="badge" id="ver">نسخة ٨ ديسمبر ٢٠٢٦</span>
         </div>
       </div>
     </div>
@@ -456,7 +457,7 @@ let verses=[];
 /* تنسيق عبارات معيّنة: لون و/أو خط مختلف */
 let rules=[];
 const RULECOLORS=[['زي النص',null],['أحمر','#9B0000'],['كحلي','#00005A'],['أخضر','#1a7f37'],['ذهبي','#8a6a00'],['أزرق','#3C84C4'],['بني','#7C2233'],['بنفسجي','#5B2A86'],['تركواز','#00695C'],['برتقالي','#B45309'],['وردي','#A3175B'],['رمادي','#3F3F46'],['زيتوني','#4D7C0F'],['نيلي','#283593']];
-const RULEFONTS=[['زي النص',''],['أميري','Amiri'],['نسخ','NotoNaskh'],['شهرزاد','Scheherazade'],['القاهرة','Cairo'],['هرمتان','Harmattan'],['رقعة','ArefRuqaa'],['كوفي','ReemKufi'],['لطيف','Lateef'],['تجوال','Tajawal'],['المراعي','Almarai'],['بلكس','Plex'],['كتبه','Katibeh']];
+const RULEFONTS=[['زي النص',''],['تجوال','Tajawal'],['كايرو','Cairo'],['المراعي','Almarai'],['نوتو نسخ','NotoNaskh'],['بلكس','Plex'],['كتبه','Katibeh'],['عارف رقعة','ArefRuqaa'],['أميري','Amiri'],['شهرزاد','Scheherazade'],['هرمتان','Harmattan'],['كوفي','ReemKufi'],['لطيف','Lateef']];
 let phColor=null, phFont='';
 /* تباعد الأسطر: ١٠ درجات، أول درجة أقل ١٥٪ من الطبيعي */
 const LH0=1.36;
@@ -1369,6 +1370,8 @@ if(PHOTO.complete&&PHOTO.naturalWidth) draw(); else PHOTO.addEventListener('load
   var rest=function(){
     /* خط العنوان بس. خط القول الآبائي (رقعة) بيتحمّل عند أول نص بيستخدمه — مش مع الشل */
     try{ document.fonts.load('900 29px NotoKufiBlack').then(function(){ draw(); }).catch(function(){}); }catch(e){}
+    /* PATCH53 خطوط القايمة بتتحمّل في الخلفية بعد أميري، عشان تبقى جاهزة أول ما يختار */
+    ['700 20px Tajawal','700 20px Cairo','700 20px Almarai','700 20px NotoNaskh','700 20px Plex','400 20px Katibeh','700 20px ArefRuqaa'].forEach(function(f){ try{ document.fonts.load(f).catch(function(){}); }catch(e){} });
   };
   /* خطوط العرض التانية بتستنى أميري يخلص عشان ميزاحماهوش على النت */
   Promise.all(core.map(function(f){ return document.fonts.load(f).catch(function(){ return 0; }); }))
