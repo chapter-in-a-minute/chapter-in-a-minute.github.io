@@ -43,7 +43,7 @@ a{color:inherit}
   box-shadow:0 1px 0 rgba(179,135,58,.18);
 }
 .appbar .bar{position:relative;height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 8px}
-.titles{flex:1 1 auto;min-width:0;text-align:center;padding:0 50px}
+.titles{flex:1 1 auto;min-width:0;text-align:center;padding:0 50px 0 108px}
 .kicker{font-family:var(--font-ui);font-size:10.5px;letter-spacing:.06em;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl{font-family:var(--font-head);font-size:19px;line-height:1.35;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ico{
@@ -359,11 +359,16 @@ html[data-theme="night"] .tbl tbody tr:hover{background:rgba(216,176,106,.12)}
 /* ---------- back button ---------- */
 .appbar .bar .ico.back{left:6px;width:44px;height:44px;border-radius:14px;gap:5px;background:var(--gold-soft);border-color:rgba(179,135,58,.45)}
 .appbar .bar .ico.back svg{width:24px;height:24px;stroke-width:2.6}
+.appbar .bar .ico.idx{position:absolute;top:50%;transform:translateY(-50%);z-index:2;left:56px;width:44px;height:44px;border-radius:14px;gap:5px;background:var(--gold-soft);border-color:rgba(179,135,58,.45)}
+.appbar .bar .ico.idx svg{width:22px;height:22px;stroke-width:2.2}
+.idxword{display:none;font-family:var(--font-ui);font-size:12.5px;font-weight:700;line-height:1;color:var(--maroon)}
 .backword{display:none;font-family:var(--font-ui);font-size:12.5px;font-weight:700;line-height:1;color:var(--maroon)}
 @media (min-width:560px){
   .appbar .bar .ico.back{width:auto;padding:0 13px 0 11px}
   .backword{display:inline}
-  .titles{padding:0 100px}
+  .appbar .bar .ico.idx{left:100px;width:auto;padding:0 13px 0 11px}
+  .idxword{display:inline}
+  .titles{padding:0 100px 0 212px}
 }
 
 .endnav .btn.primary small{color:rgba(255,246,230,.86)}

@@ -423,6 +423,7 @@
   var barTitle = document.getElementById('barTitle');
   var barKicker = document.getElementById('barKicker');
   var btnBack = document.getElementById('btnBack');
+  var btnIndex = document.getElementById('btnIndex');
   var barProgress = document.getElementById('barProgress');
   var hist = [], pushed = [], navIntent = null;
 
@@ -481,7 +482,9 @@
     if (backRoute) { btnBack.disabled = false; btnBack.dataset.to = backRoute; }
     else { btnBack.disabled = true; btnBack.dataset.to = ''; }
     btnBack.style.visibility = backRoute ? 'visible' : 'hidden';
+    if (btnIndex) btnIndex.style.visibility = (parse(curHash()).v === 'index') ? 'hidden' : 'visible';
   }
+  if (btnIndex) btnIndex.addEventListener('click', function () { nav('/index'); });
   btnBack.addEventListener('click', function () {
     var to = btnBack.dataset.to;
     if (!to) return;
