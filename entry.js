@@ -25,6 +25,36 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const norm = s => String(s).replace(/[\u064B-\u0652]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').toLowerCase();
+  // ---------- مراجع الآيات: كل مرجع شريحة مستقلة، والمدى يُعزل اتجاهيًا فيُقرأ تصاعديًا ----------
+  // البيانات لا تُلمس: التقسيم على «؛» للعرض فقط.
+  const DIG = '[0-9\u0660-\u0669]';
+  const hasLetter = t => /[\u0621-\u064A]/.test(t);
+  // يفصل اسم السفر عن أرقام الإصحاح والآية داخل المرجع الواحد
+  const splitRef = seg => {
+    if (!new RegExp(DIG).test(seg)) return [seg, ''];                        // سفر من غير إصحاح، مثل «الأناجيل»
+    const toks = seg.split(/\s+/);
+    for (let i = 1; i < toks.length; i++) {
+      const head = toks.slice(0, i).join(' '), tail = toks.slice(i).join(' ');
+      if (!new RegExp('^' + DIG).test(tail) || hasLetter(tail)) continue;     // الباقي أرقام بس
+      if (!hasLetter(head) || new RegExp(DIG + '[^\\s]').test(head)) continue; // «١ أخبار الأيام»، مش «١ صموئيل ١٦»
+      return [head, tail];
+    }
+    return ['', seg];                                                        // «٢٥» أو «٧٣ – ٨٣»
+  };
+  const refChip = t => `<bdi class="rc"${hasLetter(t) ? '' : ' dir="ltr"'}>${esc(t)}</bdi>`;
+  const refsHtml = s => {
+    const groups = [];
+    String(s).split('\u061B').forEach(raw => {
+      const seg = raw.trim();
+      if (!seg) return;
+      const parts = splitRef(seg);
+      if (parts[0]) groups.push({ book: parts[0], items: [] });
+      if (!groups.length) groups.push({ book: '', items: [] });
+      const g = groups[groups.length - 1], t = parts[0] ? parts[1] : seg;
+      if (t) g.items.push(t);
+    });
+    return groups.map(g => `<span class="rg">${g.book ? `<bdi class="rb">${esc(g.book)}</bdi>` : ''}${g.items.map(refChip).join('')}</span>`).join('');
+  };
   let apps = [];
   try {
     const r = await fetch('apps.json', { cache: 'no-cache' });
@@ -111,7 +141,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     let h = '';
     if (bkHits.length) h += `<h2 class="sh">الأسفار</h2>` + bkHits.slice(0, 4).map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join('');
     if (chHits.length) h += `<h2 class="sh">الإصحاحات <span class="sc">${ar(chHits.length)}</span></h2>` + chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${c.n}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join('');
-    if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3] || '/bible-characters/')}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${esc(x[2])}</span></a>`).join('');
+    if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3] || '/bible-characters/')}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`).join('');
     sr.innerHTML = h || `<p class="loading">لا نتائج لـ «${esc(q.value.trim())}».</p>`;
     sr.hidden = false; home.hidden = true;
   });
