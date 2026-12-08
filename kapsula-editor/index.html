@@ -219,6 +219,8 @@ html[data-theme="dark"] #kaps-splash .ks-wait{color:#d9b36a}
 html[data-theme="dark"] #kaps-splash .ks-bar{background:rgba(217,179,106,.2)}
 html[data-theme="dark"] #kaps-splash .ks-bar i{background:#d08a97}
 html[data-theme="dark"] #kaps-splash .ks-logo rect{fill:#241d17}
+#kaps-splash .ks-retry{margin-top:6px;padding:11px 26px;border-radius:999px;border:1px solid #7c2233;background:#7c2233;color:#fffdf8;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;font-weight:700;box-shadow:0 8px 20px rgba(124,34,51,.22)}
+html[data-theme="dark"] #kaps-splash .ks-retry{background:#d08a97;border-color:#d08a97;color:#241016;box-shadow:none}
 </style>
 <style>
 /* aerf: preview panel stays inside short desktop windows, scrolls inside itself */
@@ -242,34 +244,31 @@ html[data-theme="dark"] #kaps-splash .ks-logo rect{fill:#241d17}
  </div>
 </div>
 <script>window.__kapsReady=(function(){var done=false;return function(){if(done)return;done=true;var s=document.getElementById('kaps-splash');if(!s)return;s.className='ks-out';setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},420);};})();setTimeout(function(){try{window.__kapsReady()}catch(e){}},6000);</script>
-<script>/* <<<heal-scope>>>
- self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع مخرج الكبسولة وبنمسح كاشه هو بس
- (kapsula-editor-shell-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
- على نفس الأصل، ومش بنعمل أي مسح وإحنا أوفلاين. */
+<script>/* <<<boot-watch>>>
+ حراسة الإقلاع: لو التطبيق ما اشتغلش خلال ٩ ثواني بنقول للمستخدم ونخليه هو اللي يحدّث.
+ مفيش unregister للـservice worker، مفيش مسح كاش، ومفيش إعادة تحميل تلقائية:
+ الكاش هو اللي بينقذ المستخدم في الفتحة الجاية، وأي خطأ في مورد واحد مش سبب كافي. */
 (function(){try{
- if(sessionStorage.getItem('sh-tried'))return;
- var BASE=(function(){try{return new URL('./',document.baseURI).href}catch(e){return location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}})();
- function ownCaches(){return caches.keys().then(function(ks){return ks.filter(function(k){return k.indexOf('kapsula-editor-shell-')===0})}).catch(function(){return[]})}
- function ownRegs(){
-  if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve([]);
-  return navigator.serviceWorker.getRegistrations().then(function(rs){return rs.filter(function(r){
-   if(r.scope===BASE)return true;
-   var w=[r.active,r.waiting,r.installing];
-   for(var i=0;i<w.length;i++)if(w[i]&&w[i].scriptURL&&w[i].scriptURL.indexOf(BASE)===0)return true;
-   return false})}).catch(function(){return[]});
+ var shown=false;
+ function notice(){
+  if(shown||window.__kapsBooted)return;
+  shown=true;
+  try{
+   var d=document.getElementById('kaps-splash');
+   if(!d)return;
+   var w=d.querySelector('.ks-wait'); if(w) w.textContent='التطبيق مش بيتحمّل صح';
+   var bar=d.querySelector('.ks-bar'); if(bar) bar.style.display='none';
+   if(d.querySelector('.ks-retry'))return;
+   var b=document.createElement('button');
+   b.type='button'; b.className='ks-retry';
+   b.textContent=(navigator.onLine===false?'مفيش نت — جرّب تاني':'حدّث الصفحة');
+   b.onclick=function(){ try{location.reload()}catch(e){} };
+   var inn=d.querySelector('.ks-in'); if(inn) inn.appendChild(b);
+  }catch(e){}
  }
- function fail(){
-  if(sessionStorage.getItem('sh-tried'))return;
-  if(navigator.onLine===false)return;
-  sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  var done=function(){try{location.reload()}catch(e){}};
-  Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
-               ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
- }
- addEventListener('error',function(){setTimeout(fail,300)},true);
- setTimeout(function(){ if(!window.__kapsBooted && document.readyState==='complete') fail(); },8000);
+ setTimeout(notice,9000);
 }catch(e){}})();
-/* <<<end heal-scope>>> */
+/* <<<end boot-watch>>> */
 </script>
 
 <div class="wrap">
@@ -524,7 +523,14 @@ function fontOf(bold,fs){ return (bold?'700 ':'400 ')+fs+'px '+BODYFONT; }
 
 /* ---------- ترقيم وأقوال آبائية ---------- */
 function qFontOf(fs){ return '700 '+(fs*1.05)+'px '+QFONT; }
+let QSTATE=0; /* 0 لسه، 1 بيتحمّل، 2 جاهز */
+function ensureQFont(){
+  if(QSTATE||!document.fonts) return;
+  QSTATE=1;
+  document.fonts.load('700 20px ArefRuqaa').then(function(){ QSTATE=2; draw(); }).catch(function(){ QSTATE=2; });
+}
 function wFont(w,fs){
+  if(w.pq) ensureQFont();
   const size=w.pq?fs*1.05:fs;
   const fam=w.fam||(w.pq?QFONT:BODYFONT);
   return (w.bold?'700 ':'400 ')+size+'px '+fam;
@@ -1283,6 +1289,8 @@ function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=M
 $('#text').addEventListener('input',growText);
 window.addEventListener('resize',growText);
 $('#text').addEventListener('input',draw);
+/* خط القول الآبائي بيتحمّل أول ما يبدأ يكتب حاجة — مش مع الشل */
+$('#text').addEventListener('input',function(){ if(window.ensureQFont) ensureQFont(); });
 ['#d','#m','#y'].forEach(sel=>$(sel).addEventListener('change',()=>{
   D.d=+$('#d').value; D.m=+$('#m').value; D.y=+$('#y').value;
   buildDateUI(); draw();
@@ -1357,9 +1365,8 @@ if(PHOTO.complete&&PHOTO.naturalWidth) draw(); else PHOTO.addEventListener('load
   if(!document.fonts) return;
   var core=['400 20px Amiri','700 20px Amiri'];
   var rest=function(){
-    ['900 29px NotoKufiBlack','700 20px ArefRuqaa'].forEach(function(f){
-      try{ document.fonts.load(f).then(function(){ draw(); }).catch(function(){}); }catch(e){}
-    });
+    /* خط العنوان بس. خط القول الآبائي (رقعة) بيتحمّل عند أول نص بيستخدمه — مش مع الشل */
+    try{ document.fonts.load('900 29px NotoKufiBlack').then(function(){ draw(); }).catch(function(){}); }catch(e){}
   };
   /* خطوط العرض التانية بتستنى أميري يخلص عشان ميزاحماهوش على النت */
   Promise.all(core.map(function(f){ return document.fonts.load(f).catch(function(){ return 0; }); }))

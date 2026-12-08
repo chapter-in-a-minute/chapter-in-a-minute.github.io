@@ -2,7 +2,7 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = '19a4576ec1';
+const BUILD = '0131f8a47b';
 const SHELL = 'kapsula-editor-shell-' + BUILD;
 const IMMC = 'kapsula-editor-imm-' + BUILD;
 const IMMUTABLE = [
@@ -24,6 +24,7 @@ self.addEventListener('install', function(){ self.skipWaiting(); });
 function warm(){
   return caches.open(IMMC).then(function(c){
     return Promise.all(IMMUTABLE.map(function(p){
+      if (p.indexOf('aref-ruqaa') >= 0) return 0; /* خط القول الآبائي بيتحمّل عند الحاجة بس */
       var u = scopeURL(p);
       return c.match(u).then(function(hit){
         if(hit) return 0;
