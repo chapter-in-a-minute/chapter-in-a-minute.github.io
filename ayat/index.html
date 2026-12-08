@@ -302,7 +302,7 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
   text-overflow:ellipsis!important;letter-spacing:0!important}
 #txHome{font-size:12px;padding:0 10px}
 </style>
-<script>
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر */
 /* <<<heal-scope>>>
    استرداد محدود النطاق: كل عملية مسح في «آيات» بتخص تسجيل الـservice worker بتاع آيات وكاشات آيات بس.
    الأصل chapter-in-a-minute.github.io فيه تطبيقات تانية (المدخل، اعرف، تأملات، إصحاح، عظات المناسبات، رجال/نساء الكتاب)
@@ -330,7 +330,7 @@ window.AYAT_SCOPE = (function(){
   }
   function online(){ return navigator.onLine !== false; }
   function reset(){
-    var done = function(){ try { location.reload(); } catch(e) {} };
+    var done = function(){ try { void 0; } catch(e) {} };
     return Promise.all([
       regs().then(function(rs){ rs.forEach(function(r){ try { r.unregister(); } catch(e) {} }); }),
       keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })
@@ -961,16 +961,16 @@ html[data-theme="dark"] #tabs,[data-theme="dark"] #tabs{background:#241d17!impor
  document.addEventListener('DOMContentLoaded',fix); setTimeout(fix,200); setTimeout(fix,900); setTimeout(fix,2000);
 })();
 </script>
-<script>
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر */
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   if ('serviceWorker' in navigator) {
   var hadSW = !!navigator.serviceWorker.controller, done = false, GUARD = 'ayat-sw-reloaded';
   function reloadOnce() {
     if (!hadSW || done) return;
     try { if (sessionStorage.getItem(GUARD)) return; sessionStorage.setItem(GUARD, '1'); } catch (e) { }
-    done = true; location.reload();
+    done = true; void 0;
   }
-  function poke(reg) { try { if (reg && reg.waiting) { reg.waiting.postMessage('skip'); reloadOnce(); } } catch (e) { } }
+  function poke(reg) { try { if (reg && reg.waiting) { void 0; reloadOnce(); } } catch (e) { } }
   function start(reg) {
     try { reg.update(); } catch (e) { }
     poke(reg);
@@ -978,7 +978,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     reg.addEventListener('updatefound', function () {
       var nw = reg.installing; if (!nw) return;
       nw.addEventListener('statechange', function () {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) { try { nw.postMessage('skip'); } catch (e) { } reloadOnce(); }
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) { try { void 0; } catch (e) { } reloadOnce(); }
       });
     });
     var n = 0, iv = setInterval(function () { n++; poke(reg); if (n > 15) clearInterval(iv); }, 1000);

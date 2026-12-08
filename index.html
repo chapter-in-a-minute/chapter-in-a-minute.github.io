@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="appbar.css">
 </head>
 <body>
-<script>/* <<<heal-scope>>>
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع المدخل وبنمسح كاشه هو بس
  (hub-shell-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
  على نفس الأصل، ومش بنعمل أي مسح وإحنا أوفلاين. */
@@ -119,7 +119,7 @@
   if(sessionStorage.getItem('sh-tried'))return;
   if(navigator.onLine===false)return;
   sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  var done=function(){try{location.reload()}catch(e){}};
+  var done=function(){try{void 0}catch(e){}};
   Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
                ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
@@ -132,11 +132,11 @@
 <div id="app"><p class="loading">…</p></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script src="entry.js"></script>
-<script>/* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع. مفيش reload إجباري بعد التحديث:
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع. مفيش reload إجباري بعد التحديث:
    الـSW الجديد بيتفعّل فورًا (skip) والصفحة الجديدة بتظهر في الفتحة اللي بعدها، فمفيش نص تحميل مكرر. */
 (function(){try{
  if(!('serviceWorker' in navigator))return;
- function poke(r){ try{ if(r&&r.waiting){ r.waiting.postMessage('skip'); } }catch(e){} }
+ function poke(r){ try{ if(r&&r.waiting){ void 0; } }catch(e){} }
  function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update()}catch(e){};poke(r);
    var n=0,iv=setInterval(function(){n++;poke(r);if(n>15)clearInterval(iv)},1000);})}catch(e){}}
  addEventListener('load',upd);

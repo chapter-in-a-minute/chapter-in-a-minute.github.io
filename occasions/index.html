@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="appbar.css">
 </head>
 <body>
-<script>/* <<<heal-scope>>>
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع عظات مناسبات وبنمسح كاشه هو بس
  (occ-shell-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
  على نفس الأصل، ومش بنعمل أي مسح وإحنا أوفلاين. */
@@ -63,7 +63,7 @@
   if(sessionStorage.getItem('sh-tried'))return;
   if(navigator.onLine===false)return;
   sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  var done=function(){try{location.reload()}catch(e){}};
+  var done=function(){try{void 0}catch(e){}};
   Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
                ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
@@ -76,12 +76,12 @@
 <div id="app"><p class="loading">…</p></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script src="app.js"></script>
-<script>/* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{
  if(!('serviceWorker' in navigator))return;
  var had=!!navigator.serviceWorker.controller,re=false,GUARD='occ-sw-reloaded';
- function reloadOnce(){ if(!had||re)return; try{ if(sessionStorage.getItem(GUARD))return; sessionStorage.setItem(GUARD,'1'); }catch(e){} re=true; location.reload(); }
- function poke(r){ try{ if(r&&r.waiting){ r.waiting.postMessage('skip'); reloadOnce(); } }catch(e){} }
+ function reloadOnce(){ if(!had||re)return; try{ if(sessionStorage.getItem(GUARD))return; sessionStorage.setItem(GUARD,'1'); }catch(e){} re=true; void 0; }
+ function poke(r){ try{ if(r&&r.waiting){ void 0; reloadOnce(); } }catch(e){} }
  function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update()}catch(e){};poke(r);
    var n=0,iv=setInterval(function(){n++;poke(r);if(n>15)clearInterval(iv)},1000);})}catch(e){}}
  addEventListener('load',upd);

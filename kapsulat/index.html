@@ -311,7 +311,7 @@ html[data-theme=dark] .grid.dgrid .daycard b{color:#e5bd6a!important}
 html[data-theme=dark] header.top h1{color:#e5bd6a!important}
 </style><link rel="stylesheet" href="appbar.css">
 </head><body>
-<script>/* <<<heal-scope>>>
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع كبسولات روحية وبنمسح كاشه هو بس
  (kaps-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
  على نفس الأصل، ومش بنعمل أي مسح وإحنا أوفلاين. */
@@ -332,7 +332,7 @@ html[data-theme=dark] header.top h1{color:#e5bd6a!important}
   if(sessionStorage.getItem('sh-tried'))return;
   if(navigator.onLine===false)return;
   sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  var done=function(){try{location.reload()}catch(e){}};
+  var done=function(){try{void 0}catch(e){}};
   Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
                ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
@@ -381,7 +381,7 @@ html[data-theme=dark] header.top h1{color:#e5bd6a!important}
   </div>
 </div>
 <button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
-<script>
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر */
 let ALL=[],D=[],idx={};
 const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const A=s=>String(s);  /* أرقام إنجليزية */
@@ -623,17 +623,17 @@ if('serviceWorker' in navigator){
   function reloadOnce(){
     if(!hadSW||reloading)return;
     try{ if(sessionStorage.getItem(GUARD))return; sessionStorage.setItem(GUARD,'1'); }catch(e){}
-    reloading=true; location.reload();
+    reloading=true; void 0;
   }
   navigator.serviceWorker.addEventListener('controllerchange',reloadOnce);
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
     try{reg.update()}catch(e){}
-    if(reg.waiting&&navigator.serviceWorker.controller){ try{reg.waiting.postMessage('skip')}catch(e){} reloadOnce(); }
+    if(reg.waiting&&navigator.serviceWorker.controller){ try{void 0}catch(e){} reloadOnce(); }
     reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw)return;
-      nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller){ try{nw.postMessage('skip')}catch(e){} reloadOnce(); } }); });
+      nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller){ try{void 0}catch(e){} reloadOnce(); } }); });
     document.addEventListener('visibilitychange',function(){ if(!document.hidden){ try{reg.update()}catch(e){} } });
     setInterval(function(){ try{reg.update()}catch(e){} },1800000);
-    var n=0,iv=setInterval(function(){ n++; try{ if(reg.waiting){ reg.waiting.postMessage('skip'); reloadOnce(); } }catch(e){} if(n>15)clearInterval(iv); },1000);
+    var n=0,iv=setInterval(function(){ n++; try{ if(reg.waiting){ void 0; reloadOnce(); } }catch(e){} if(n>15)clearInterval(iv); },1000);
   }).catch(function(){});
 }
 </script><script>(function(){var pill=document.querySelector('header.top .tbk');if(!pill)return;

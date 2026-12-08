@@ -111,7 +111,7 @@
 </head>
 <body>
 <script src="/aerf2/hdr.js"></script>
-<script>/* <<<heal-scope>>>
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal محدود بالنطاق: بنفصل تسجيل الـSW بتاع «اعرف» (aerf2) وبنمسح كاشاته هو بس، ومش بنعمل أي مسح وإحنا أوفلاين. */
 (function(){try{
  if(sessionStorage.getItem('sh-tried'))return;
@@ -131,7 +131,7 @@
   if(sessionStorage.getItem('sh-tried'))return;
   if(navigator.onLine===false)return;
   sessionStorage.setItem('sh-tried','1');
-  var done=function(){try{location.reload()}catch(e){}};
+  var done=function(){try{void 0}catch(e){}};
   Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
                ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
@@ -175,12 +175,12 @@ function render() {
 addEventListener('hashchange', render);
 render();
 </script>
-<script>if ('serviceWorker' in navigator) { var _h = !!navigator.serviceWorker.controller, _r = false;
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر */if ('serviceWorker' in navigator) { var _h = !!navigator.serviceWorker.controller, _r = false;
   navigator.serviceWorker.register('/aerf2/aerf2-sw.js', { updateViaCache: 'none' }).then(function (reg) {
     try { reg.update(); } catch (e) {}
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) {} } });
   }).catch(function () { });
-  navigator.serviceWorker.addEventListener('controllerchange', function () { if (_h && !_r) { _r = true; location.reload(); } }); }</script>
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (_h && !_r) { _r = true; void 0; } }); }</script>
 <script src="/aerf2/appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>

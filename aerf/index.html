@@ -219,7 +219,7 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .row{border-color:#3a3128}
 </style>
 </head>
 <body>
-<script>/* <<<heal-scope>>>
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal محدود بالنطاق: بنفصل تسجيل الـSW بتاع صفحة /aerf/ القديمة وبنمسح كاشاته هو بس، ومش بنعمل أي مسح وإحنا أوفلاين. */
 (function(){try{
  if(sessionStorage.getItem('sh-tried'))return;
@@ -239,7 +239,7 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .row{border-color:#3a3128}
   if(sessionStorage.getItem('sh-tried'))return;
   if(navigator.onLine===false)return;
   sessionStorage.setItem('sh-tried','1');
-  var done=function(){try{location.reload()}catch(e){}};
+  var done=function(){try{void 0}catch(e){}};
   Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
                ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
@@ -253,7 +253,7 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .row{border-color:#3a3128}
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script src="/katamares/coptic.js"></script>
 <script src="/katamares/seasons.js"></script>
-<script>
+<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر */
 'use strict';
 /* «اعرف» — تطبيق مصغّر من تطبيقات الموقع: عظات (يومية، مناسبات) ودراسات (شخصيات، كتاب مقدس) */
 const app = document.getElementById('app');
@@ -732,7 +732,7 @@ async function route() {
     }
     else h = home();
   } catch (e) {
-    h = `<div class="wrap"><p class="load">تعذّر تحميل المحتوى. تحقق من الاتصال ثم أعد المحاولة.<br><br><button class="tb" onclick="location.reload()">إعادة المحاولة</button></p></div>`;
+    h = `<div class="wrap"><p class="load">تعذّر تحميل المحتوى. تحقق من الاتصال ثم أعد المحاولة.<br><br><button class="tb" onclick="void 0">إعادة المحاولة</button></p></div>`;
   }
   app.innerHTML = h;
   app.classList.remove('fade'); void app.offsetWidth; app.classList.add('fade');
@@ -773,7 +773,7 @@ if ('serviceWorker' in navigator) { var _h = !!navigator.serviceWorker.controlle
     try { reg.update(); } catch (e) {}
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) {} } });
   }).catch(function () { });
-  navigator.serviceWorker.addEventListener('controllerchange', function () { if (_h && !_r) { _r = true; location.reload(); } }); }
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (_h && !_r) { _r = true; void 0; } }); }
 
 </script>
 <script src="/update-pill.js" defer></script>
