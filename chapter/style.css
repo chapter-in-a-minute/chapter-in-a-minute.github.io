@@ -987,3 +987,13 @@ header.top[data-appbar]{padding:0!important;height:var(--bar-h,195px)!important;
 header.top[data-appbar] > .wrap{height:100%!important;min-height:100%!important;max-height:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:0 12px!important;box-sizing:border-box!important}
 header.top[data-appbar] > .wrap > .ib.bk{order:1!important;flex:0 0 auto!important}
 header.top[data-appbar] > .wrap > .ttlwrap{order:2!important;flex:0 0 auto!important}
+
+/* ===== تبويبات الإصحاح على الشاشات الضيقة: صفّين ٤+٤ بدل شريط بيتسحب ===== */
+@media (max-width:430px){
+  #app .tabs:not(.booktabs){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:7px!important;flex-wrap:wrap!important;overflow:visible!important;margin:10px 0 4px!important;padding:0!important;
+    scroll-snap-type:none!important}
+  #app .tabs:not(.booktabs) .btn.tabt{min-width:0!important;width:100%!important;height:62px!important;
+    padding:4px 4px!important;font-size:calc(13px*var(--z))!important;scroll-snap-align:none!important}
+  #app .tabs:not(.booktabs) .btn.tabt span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+}
