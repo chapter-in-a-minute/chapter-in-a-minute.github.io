@@ -378,31 +378,51 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 <div id="boot"><div class="bw"><div class="bl">آيات</div><div class="bs">بيتجهّز…</div><div class="bd"><i></i><i></i><i></i></div></div></div>
 <script>window.__bootDone=function(){var b=document.getElementById('boot');if(!b)return;b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){if(b&&b.parentNode)b.parentNode.removeChild(b)},400)};</script>
 <div class="app">
-  <div class="top">
-    <button class="moon" id="dm" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
-    <div class="chip-theme"><span class="dot"></span><span id="themeLabel">المرعى</span></div>
-    <button class="bk" id="appBack" type="button" aria-label="رجوع" hidden><img src="icons/icon-192.png?v=p9e1c4b27" alt="آيات"><span class="bl">رجوع</span></button>
-    <div class="hd2"><h1>آيات</h1><p class="sub">تصميم آية على صورة</p></div>
-  </div>
   <div class="main">
     <div class="left">
       <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas></div>
       <div class="actions">
         <button class="primary" id="go">✦ صمّم</button>
-        <button id="again">↻ تاني</button>
         <button id="save">⬇ حمّل</button>
+        <button class="more-btn" id="moreBtn" type="button" aria-label="خيارات أكتر" aria-expanded="false">⋯</button>
+      </div>
+      <div class="more hidden" id="more">
+        <div class="more-card" role="dialog" aria-modal="true" aria-label="خيارات أكتر">
+          <div class="more-hd"><b>خيارات أكتر</b><button id="moreX" type="button" aria-label="إغلاق">✕</button></div>
+          <button class="mrow" id="again" type="button">↻ تاني — تصميم تاني لنفس الآية</button>
+          <button class="mrow" id="newDesign" type="button">↺ تصميم جديد</button>
+          <div class="mlbl">المقاس</div>
+          <div class="chips row4" data-group="size">
+            <button class="chip on" data-v="1080x1350">٤:٥ إنستجرام</button>
+            <button class="chip" data-v="1080x1080">١:١ مربع</button>
+            <button class="chip" data-v="1080x1920">٩:١٦ ستوري</button>
+            <button class="chip" data-v="1600x900">١٦:٩ واتساب</button>
+          </div>
+          <div class="mlbl">صورتان معًا</div>
+          <div class="chips row4" data-group="two">
+            <button class="chip on" data-v="">بدون</button>
+            <button class="chip" data-v="fade">مزج ناعم</button>
+            <button class="chip" data-v="split">نصفين</button>
+          </div>
+          <div class="mlbl" id="slotLbl">بتغيّر الصورة الأولى</div>
+          <div class="gstrip" id="slots">
+            <button class="chip gold on" data-slot="A">الصورة الأولى</button>
+            <button class="chip" data-slot="B">الصورة التانية</button>
+          </div>
+          <button class="mrow" id="mDark" type="button" aria-label="الوضع الليلي"><span class="mico" id="dm"></span><span>الوضع الليلي</span></button>
+          <button class="mrow" id="mAbout" type="button">عن التطبيق</button>
+          <div class="more-ft">آيات · تصميم آية على صورة</div>
+        </div>
       </div>
     </div>
     <div class="sheet">
       <div class="tabs" id="tabs">
         <button class="tab on" data-p="p-img">الصورة</button>
         <button class="tab" data-p="p-txt">النص</button>
-        <button class="tab" data-p="p-look">الخط واللون</button>
-        <button class="tab" data-p="p-size">المقاس</button>
         <button class="tab" data-p="p-style">الشكل</button>
       </div>
       <div class="pane on" id="p-img">
-        <div class="lbl">مجموعات الصور بالتصنيف</div>
+        <div class="lbl">مجموعات الصور بالتصنيف<span class="thn" id="themeLabel">المرعى</span></div>
         <div class="gstrip" id="groups"></div>
         <div class="lbl">بدّل الصورة وشوف النتيجة فورًا (<span id="scCount">٧٥</span> منظرًا)</div>
         <div class="chips row4">
@@ -410,17 +430,6 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
           <button class="chip gold" id="nextSc">تالية ›</button>
           <button class="chip" id="pick">📷 صورتك</button>
           <button class="chip" id="plain">بدون صورة</button>
-        </div>
-        <div class="lbl">صورتان معًا</div>
-        <div class="chips row4" data-group="two">
-          <button class="chip on" data-v="">بدون</button>
-          <button class="chip" data-v="fade">مزج ناعم</button>
-          <button class="chip" data-v="split">نصفين</button>
-        </div>
-        <div class="lbl" id="slotLbl">بتغيّر الصورة الأولى</div>
-        <div class="gstrip" id="slots">
-          <button class="chip gold on" data-slot="A">الصورة الأولى</button>
-          <button class="chip" data-slot="B">الصورة التانية</button>
         </div>
         <input type="file" id="file" accept="image/*" class="hidden">
       </div>
@@ -432,16 +441,22 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
           <button class="tb" id="txHome" aria-label="إرجاع النص لمكانه">وسط النص</button>
           <button class="tb ls" id="lsBtn" aria-label="تباعد الأسطر"><span class="lsi">↕</span> تباعد <b id="lsVal">١٫٠</b></button>
         </div>
-        <textarea id="verse">اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ</textarea>
-        <div class="row2" style="margin-top:7px">
-          <input id="ref" type="text" value="مزمور ٢٣: ١" aria-label="المرجع" placeholder="المرجع">
+        <textarea id="verse">اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ
+- مزمور ٢٣: ١</textarea>
+        <div class="row2 sigrow" style="margin-top:7px">
           <input id="sig" type="text" value="Fr. Tawadrous" aria-label="التوقيع" placeholder="التوقيع" dir="ltr">
+          <button class="chip" id="shBtn" type="button" aria-label="الشاهد">− الشاهد</button>
         </div>
-      </div>
-      <div class="pane" id="p-look">
         <div class="lbl">لون الكتابة</div>
         <div class="sw" id="colors"></div>
         <div class="sw shades" id="shades"></div>
+      </div>
+      <div class="pane" id="p-style">
+        <div class="lbl">شكل الخط</div>
+        <div class="frow">
+          <button class="fcur" id="fcur" aria-label="اختيار الخط"><span id="fcurName">تلقائي</span><i>▾</i></button>
+          <span class="fhint" id="fhint">٧ خطًا</span>
+        </div>
         <div class="lbl">كلمات بلون مختلف</div>
         <div class="chips row4" data-group="accentN">
           <button class="chip on" data-v="auto">تلقائي</button>
@@ -457,22 +472,6 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
           <button class="chip" data-v="big">أكبر</button>
           <button class="chip" data-v="under">خط</button>
         </div>
-        <div class="lbl">شكل الخط</div>
-        <div class="frow">
-          <button class="fcur" id="fcur" aria-label="اختيار الخط"><span id="fcurName">تلقائي</span><i>▾</i></button>
-          <span class="fhint" id="fhint">٧ خطًا</span>
-        </div>
-      </div>
-      <div class="pane" id="p-size">
-        <div class="lbl">المقاس</div>
-        <div class="chips row4" data-group="size">
-          <button class="chip on" data-v="1080x1350">٤:٥ إنستجرام</button>
-          <button class="chip" data-v="1080x1080">١:١ مربع</button>
-          <button class="chip" data-v="1080x1920">٩:١٦ ستوري</button>
-          <button class="chip" data-v="1600x900">١٦:٩ واتساب</button>
-        </div>
-      </div>
-      <div class="pane" id="p-style">
         <div class="lbl">توزيع النص</div>
         <div class="chips" data-group="comp">
           <button class="chip on" data-v="">تلقائي</button>
@@ -563,7 +562,7 @@ var FONTS = [
  ['ruqaa','ArefRuqaa','عارف رقعة','Aref Ruqaa'],
  ['amiri','Amiri700','أميري','Amiri'],
 ];
-var state = {sz:1, ls:1, color:null, shade:1, ci:-1, font:null, accentN:'auto', accStyle:'auto', seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:'', two:'', tx:0, ty:0, group:null, sceneB:null, pick:'A'};
+var state = {ws:[], sz:1, ls:1, color:null, shade:1, ci:-1, font:null, accentN:'auto', accStyle:'auto', seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:'', two:'', tx:0, ty:0, group:null, sceneB:null, pick:'A'};
 var cv = document.getElementById('cv'), imgCache = {}, $ = function(i){ return document.getElementById(i); };
 var _scN = document.getElementById('scCount'); if (_scN) _scN.textContent = arN(SCENES.length);
 function SZ(){ return state.size.split('x').map(Number); }
@@ -661,7 +660,7 @@ function dmToggle(e){
 if (dmB) dmApply(dmCur());
 document.addEventListener('click', function(e){
   var t = e.target;
-  while (t && t !== document) { if (t.id === 'dm') { dmToggle(e); return; } t = t.parentNode; }
+  while (t && t !== document) { if (t.id === 'dm' || t.id === 'mDark') { dmToggle(e); return; } t = t.parentNode; }
 }, true);
 try {
   new MutationObserver(function(){
@@ -691,7 +690,8 @@ var busyTimer = 0, running = false, again = false;
 function draw(){
   if (running) { again = true; return; }
   running = true; again = false;
-  var verse = $('verse').value.trim() || ' ', ref = $('ref').value.trim(), sig = $('sig').value.trim();
+  var sp = splitShahid($('verse').value), verse = sp.verse.trim() || ' ', ref = sp.shahid, sig = $('sig').value.trim();
+  var shb = $('shBtn'); if (shb) shb.textContent = ref ? '− الشاهد' : '+ الشاهد';
   var theme = AYAT.pickTheme(verse, AYAT.mulberry32(state.seed));
   $('themeLabel').textContent = THEME_AR[theme] || 'منظر';
   var list = scenesFor(theme);
@@ -719,6 +719,7 @@ function draw(){
     requestAnimationFrame(function(){
       AYAT.compose(cv, {W:SZ()[0], H:SZ()[1], comp:state.comp || undefined, frame:state.frame || undefined, textColor:state.color || undefined, sizeScale:state.sz, lineScale:state.ls, fontId:state.font || undefined, accentN:(state.accentN && state.accentN!=='auto')?Number(state.accentN):undefined, accentStyle:(state.accStyle && state.accStyle!=='auto')?state.accStyle:undefined,
         dx: state.tx, dy: state.ty, onLayout: function(r){ window.__rect = r; },
+        wordStyles: state.ws, onWords: function(r){ window.__wrects = r; },
         bg: state.userImg || (sc ? imgCache[sc.id] : null), meta: sc || {}, seed: state.seed + 131, verse: verse, ref: ref, sig: sig,
         bg2: (sc2 && imgCache[sc2.id]) || null, two: (sc2 && state.two) || undefined});
       cv.classList.remove('busy'); running = false; window.__d = (window.__d||0) + 1;
@@ -770,12 +771,13 @@ $('save').onclick = function(){
       accentN:(state.accentN && state.accentN!=='auto')?Number(state.accentN):undefined,
       accentStyle:(state.accStyle && state.accStyle!=='auto')?state.accStyle:undefined,
       dx: state.tx, dy: state.ty,
-      bg:bgA, meta: sc||{}, seed: state.seed+131, verse:($('verse').value.trim()||' '), ref:$('ref').value.trim(), sig:$('sig').value.trim(),
+      bg:bgA, meta: sc||{}, seed: state.seed+131, verse:(splitShahid($('verse').value).verse.trim()||' '), ref:splitShahid($('verse').value).shahid, sig:$('sig').value.trim(),
+      wordStyles: state.ws,
       bg2:(bgB && state.two)?bgB:null, two:(bgB && state.two)?state.two:undefined});
     window.__exportCv = out;
     out.toBlob(function(b){
       var a = document.createElement('a'); a.href = URL.createObjectURL(b);
-      a.download = 'آيات-' + ($('ref').value.trim() || 'تصميم') + '-' + state.size + '.png';
+      a.download = 'آيات-' + (splitShahid($('verse').value).shahid || 'تصميم') + '-' + state.size + '.png';
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
     }, 'image/png');
   });
@@ -808,7 +810,41 @@ $('lsBtn').onclick = function(){ var i = LS.indexOf(state.ls); state.ls = LS[(i 
 syncTools();
 // نص: تحديث لحظي مع تأخير بسيط
 var tt = 0;
-['verse','ref','sig'].forEach(function(id){ $(id).addEventListener('input', function(){ clearTimeout(tt); tt = setTimeout(draw, 350); }); });
+['verse','sig'].forEach(function(id){ $(id).addEventListener('input', function(){ clearTimeout(tt); tt = setTimeout(draw, 350); }); });
+// الشاهد: سطر أخير في الآية يبدأ بشرطة (أو بين قوسين) — جزء من النص، مش خانة لوحدها
+function splitShahid(t){
+  var s = String(t == null ? '' : t).replace(/\s+$/, '');
+  var i = s.lastIndexOf('\n');
+  if (i < 0) return { verse: s, shahid: '' };
+  var last = s.slice(i + 1).trim();
+  if (!last) return { verse: s, shahid: '' };
+  var m = last.match(/^[-\u2013\u2014\u0640_]{1,3}\s*(.+)$/) || last.match(/^[\(\(]\s*(.+?)\s*[\)\)]$/);
+  if (!m) return { verse: s, shahid: '' };
+  var r = (m[1] || '').trim();
+  if (!r) return { verse: s, shahid: '' };
+  return { verse: s.slice(0, i).replace(/\s+$/, ''), shahid: r };
+}
+$('shBtn').onclick = function(){
+  var t = $('verse'), sp = splitShahid(t.value);
+  if (sp.shahid) { t.value = sp.verse; }
+  else { var base = t.value.replace(/\s+$/, ''); t.value = (base ? base + '\n' : '\n') + '- مزمور ٢٣: ١'; }
+  t.focus(); try { t.setSelectionRange(t.value.length, t.value.length); } catch(e) {}
+  draw();
+};
+// قائمة الخيارات الأكتر (تاني، تصميم جديد، المقاس، صورتان، الوضع الليلي، عن التطبيق)
+(function(){
+  var box = $('more'), btn = $('moreBtn');
+  if (!box || !btn) return;
+  function open(v){ box.classList.toggle('hidden', !v); btn.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+  btn.onclick = function(){ open(box.classList.contains('hidden')); };
+  $('moreX').onclick = function(){ open(false); };
+  box.addEventListener('click', function(e){
+    if (e.target === box) { open(false); return; }
+    var r = e.target.closest ? e.target.closest('.mrow') : null;
+    if (r) setTimeout(function(){ open(false); }, 120);
+  });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') open(false); });
+})();
 // تبويبات (الموبايل)
 Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
   t.onclick = function(){
@@ -1047,7 +1083,6 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
 #aboutBtn{margin-top:8px}
 
 </style>
-<button id="aboutBtn" type="button">عن التطبيق</button>
 <div id="about" hidden>
   <div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">
     <div class="abouthead"><button type="button" class="bk2" id="aboutClose" aria-label="رجوع">› رجوع</button><h2>عن التطبيق</h2></div>
@@ -1061,7 +1096,7 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
   </div>
 </div>
 <script>
-(function(){var b=document.getElementById('aboutBtn'),o=document.getElementById('about'),c=document.getElementById('aboutClose');
+(function(){var b=document.getElementById('mAbout'),o=document.getElementById('about'),c=document.getElementById('aboutClose');
  function open(){o.hidden=false;o.scrollTop=0;try{history.pushState({about:1},'')}catch(e){}}
  function close(){o.hidden=true}
  b.onclick=open;c.onclick=close;
@@ -1213,5 +1248,195 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
 })();
 </script>
 <script src="/update-pill.js" defer></script>
+
+<style>
+/* ===== تنسيق كلمة لوحدها: لوحة صغيرة أسفل الشاشة ===== */
+.newd{text-align:center;padding:0 16px 6px}
+.newd button{border:0;background:none;color:#8a7a66;font:inherit;font-size:12.5px;padding:6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wpanel{position:fixed;left:0;right:0;bottom:0;z-index:300;background:#fffaf1;border-top:1px solid #d9b15a;
+  border-radius:18px 18px 0 0;box-shadow:0 -8px 26px rgba(60,42,34,.22);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));max-height:46vh;overflow:auto;font-family:inherit}
+.wpanel[hidden]{display:none!important}
+.wpanel-hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.wpanel-hd b{font-size:14px;color:#7b2d3b;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
+.wpanel-hd .wsel{font-size:11px;color:#8a7a66;flex:1;text-align:start}
+.wpanel-hd button{width:30px;height:30px;min-height:0;flex:0 0 30px;border-radius:999px;border:1px solid #d9b15a;
+  background:#fffdf8;color:#7b2d3b;font-size:13px;line-height:1;padding:0;cursor:pointer}
+.wrow{display:flex;align-items:center;gap:6px;margin:3px 0}
+.wrow .wlbl{font-size:11px;color:#8a7a66;flex:0 0 32px}
+.wchips{display:flex;gap:6px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none;min-width:0}
+.wchips::-webkit-scrollbar{display:none;height:0}
+.wchip{flex:0 0 auto;height:34px;min-width:34px;padding:0 10px;border-radius:999px;border:1px solid #d9b15a;
+  background:#fffdf8;color:#7b2d3b;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.wchip.on{background:#7b2d3b;color:#fff8ec;border-color:#7b2d3b}
+.wdot{width:32px;height:32px;flex:0 0 32px;border-radius:999px;border:2px solid #dcc9a2;padding:0;cursor:pointer}
+.wdot.on{box-shadow:0 0 0 3px rgba(124,34,51,.25);border-color:#7b2d3b}
+.wpanel-ft{display:flex;gap:6px;margin-top:5px}
+.wbtn{flex:1;height:36px;border-radius:12px;border:1px solid #d9b15a;background:#fffdf8;color:#7b2d3b;
+  font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.wbtn.ghost{background:#f7efe2;color:#8a6a48}
+html[data-theme="dark"] .wpanel{background:#241d17;border-top-color:#d9b36a}
+html[data-theme="dark"] .wpanel-hd b{color:#e6bf5e}
+html[data-theme="dark"] .wpanel-hd button,html[data-theme="dark"] .wchip,html[data-theme="dark"] .wbtn{background:#2c231b;border-color:#d9b36a;color:#efe7da}
+html[data-theme="dark"] .wchip.on{background:#e6bf5e;color:#241d17}
+html[data-theme="dark"] .newd button{color:#b3a69b}
+</style>
+<div class="wpanel" id="wpanel" hidden>
+  <div class="wpanel-hd">
+    <b id="wtitle">الكلمة</b><span class="wsel" id="whint">خط ولون للكلمة لوحدها</span>
+    <button id="wclose" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="wrow"><span class="wlbl">الخط</span><div class="wchips" id="wfonts"></div></div>
+  <div class="wrow"><span class="wlbl">اللون</span><div class="wchips" id="wcolors"></div></div>
+  <div class="wpanel-ft">
+    <button class="wbtn" id="wreset" type="button">كلمة عادية</button>
+    <button class="wbtn ghost" id="wclearall" type="button">امسح تنسيق الكلمات</button>
+  </div>
+</div>
+<script>
+/* تنسيق كلمة واحدة: اختيار الكلمة بالضغط عليها في المعاينة، وتغيير خطها ولونها لوحدها.
+   المفتاح = رقم الكلمة + الكلمة نفسها، فلو النص اتغيّر التنسيق ما يروحش لكلمة غلط. */
+(function(){
+  var cv=document.getElementById('cv'), panel=document.getElementById('wpanel');
+  if(!cv||!panel) return;
+  var fBox=document.getElementById('wfonts'), cBox=document.getElementById('wcolors'), ttl=document.getElementById('wtitle');
+  var sel=-1, sd=0, DK='ayat.design.v1';
+  function el(id){ return document.getElementById(id); }
+  function words(){ var v=el('verse'); return v ? v.value.trim().split(/\s+/).filter(Boolean) : []; }
+  function wAt(i){ return words()[i] || ''; }
+  function find(i,w){ for(var k=0;k<state.ws.length;k++){ if(state.ws[k].i===i && state.ws[k].w===w) return state.ws[k]; } return null; }
+  function paint(){
+    if(sel<0){ panel.hidden=true; return; }
+    var w=wAt(sel), e=find(sel,w)||{};
+    ttl.textContent = w ? '«'+w+'»' : 'الكلمة';
+    [].forEach.call(fBox.children,function(b){ b.classList.toggle('on', (b.dataset.f||'')===(e.f||'')); });
+    [].forEach.call(cBox.children,function(b){ b.classList.toggle('on', (b.dataset.c||'')===(e.c||'')); });
+  }
+  function setW(i,patch){
+    var w=wAt(i); if(!w) return;
+    var e=find(i,w);
+    if(!e){ e={i:i,w:w}; state.ws.push(e); }
+    if('f' in patch) e.f=patch.f;
+    if('c' in patch) e.c=patch.c;
+    if(!e.f && !e.c){ var k=state.ws.indexOf(e); if(k>=0) state.ws.splice(k,1); }
+    draw(); paint(); saveSoon();
+  }
+  function open(i){ sel=i; panel.hidden=false; paint(); }
+  function close(){ sel=-1; panel.hidden=true; }
+  function mkFonts(){
+    var d=document.createElement('button'); d.type='button'; d.className='wchip'; d.textContent='تلقائي'; d.dataset.f='';
+    d.onclick=function(){ setW(sel,{f:null}); }; fBox.appendChild(d);
+    FONTS.forEach(function(f){
+      var b=document.createElement('button'); b.type='button'; b.className='wchip'; b.textContent=f[2]; b.dataset.f=f[0];
+      b.onclick=function(){ var id=f[0]; Promise.resolve(ensureFont?ensureFont(id):null).then(function(){ setW(sel,{f:id}); }); };
+      fBox.appendChild(b);
+    });
+  }
+  function mkColors(){
+    var d=document.createElement('button'); d.type='button'; d.className='wdot'; d.dataset.c=''; d.title='لون النص';
+    d.style.background='transparent'; d.style.borderStyle='dashed';
+    d.onclick=function(){ setW(sel,{c:null}); }; cBox.appendChild(d);
+    COLORS.forEach(function(c){
+      var hex=c[2][state.shade]||c[2][2];
+      var b=document.createElement('button'); b.type='button'; b.className='wdot'; b.dataset.c=hex; b.style.background=hex; b.title=c[1];
+      b.onclick=function(){ setW(sel,{c:hex}); };
+      cBox.appendChild(b);
+    });
+  }
+  mkFonts(); mkColors();
+  el('wclose').onclick=close;
+  el('wreset').onclick=function(){ if(sel>=0) setW(sel,{f:null,c:null}); };
+  el('wclearall').onclick=function(){ state.ws=[]; draw(); saveSoon(); paint(); };
+  // ضغطة برة اللوحة تقفلها
+  document.addEventListener('pointerdown', function(e){
+    if(!panel.hidden && !panel.contains(e.target) && e.target!==cv) close();
+  }, true);
+  // ضغطة واحدة على الكلمة = اختيارها (السحب لسه بيحرك النص، وإصبعين تكبير)
+  var t0=null;
+  cv.addEventListener('pointerdown', function(e){ if(e.isPrimary===false) return; t0={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId}; }, {passive:true});
+  cv.addEventListener('pointerup', function(e){
+    if(!t0 || t0.id!==e.pointerId) return;
+    var dx=e.clientX-t0.x, dy=e.clientY-t0.y, dt=Date.now()-t0.t; t0=null;
+    if(Math.sqrt(dx*dx+dy*dy)>10 || dt>700) return;
+    var r=cv.getBoundingClientRect();
+    var x=(e.clientX-r.left)*(cv.width/r.width), y=(e.clientY-r.top)*(cv.height/r.height);
+    var rs=window.__wrects||[], hit=null;
+    for(var i=0;i<rs.length;i++){ var w=rs[i]; if(x>=w.x-8 && x<=w.x+w.w+8 && y>=w.y-6 && y<=w.y+w.h+6){ hit=w; break; } }
+    if(hit) open(hit.i); else close();
+  });
+  // حفظ التصميم كله مع تنسيق الكلمات
+  function saveNow(){
+    try{
+      var g=function(id){ var n=el(id); return n?n.value:''; };
+      localStorage.setItem(DK, JSON.stringify({v:1, verse:g('verse'), sig:g('sig'),
+        st:{sz:state.sz,ls:state.ls,color:state.color,ci:state.ci,shade:state.shade,font:state.font,
+            accentN:state.accentN,accStyle:state.accStyle,seed:state.seed,size:state.size,comp:state.comp,
+            frame:state.frame,two:state.two,plain:state.plain,group:state.group,sceneB:state.sceneB,off:state.off,
+            manual:state.manual,tx:state.tx,ty:state.ty},
+        ws:state.ws}));
+    }catch(e){}
+  }
+  function saveSoon(){ clearTimeout(sd); sd=setTimeout(saveNow,700); }
+  ['input','change','click'].forEach(function(ev){ document.addEventListener(ev, saveSoon, true); });
+  window.addEventListener('pagehide', saveNow);
+  // استرجاع التصميم آخر مرة
+  setTimeout(function(){
+    try{
+      var o=JSON.parse(localStorage.getItem(DK)||'null');
+      if(!o || o.v!==1) return;
+      ['verse','sig'].forEach(function(id){ var n=el(id); if(n && o[id]!=null) n.value=o[id]; });
+      var st=o.st||{}; for(var k in st){ if(st[k]!==undefined) state[k]=st[k]; }
+      if(Array.isArray(o.ws)) state.ws=o.ws; else state.ws=[];
+      draw();
+    }catch(e){}
+  }, 80);
+  var nd=el('newDesign');
+  if(nd) nd.onclick=function(){
+    state.ws=[]; state.sz=1; state.ls=1; state.color=null; state.ci=-1; state.shade=1; state.font=null;
+    state.accentN='auto'; state.accStyle='auto'; state.seed=(Date.now()%90000)+17;
+    state.comp=''; state.frame=''; state.two=''; state.plain=false; state.group=null; state.sceneB=null;
+    state.manual=null; state.tx=0; state.ty=0;
+    ['verse','sig'].forEach(function(id){ var n=el(id); if(n) n.value=''; });
+    try{ localStorage.removeItem(DK); }catch(e){}
+    close(); draw();
+  };
+})();
+</script>
+
+<style id="v2css">
+/* ===== v2: من غير شريط فوق المحتوى، أزرار أهدى، كارت أكبر ===== */
+.actions .more-btn{flex:0 0 52px;font-size:20px;line-height:1;padding:0}
+.thn{display:inline-flex;align-items:center;gap:5px;margin-inline-start:6px;padding:1px 8px;border-radius:999px;
+  background:var(--ivory2);border:1px solid var(--line);color:var(--ink2);font-size:11.5px;font-weight:400}
+.thn::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--star)}
+.row2.sigrow{grid-template-columns:1fr auto;align-items:center;gap:6px}
+#shBtn{height:38px;padding:0 12px;font-size:12.5px}
+#p-txt textarea{height:74px}
+.more{position:fixed;inset:0;z-index:120;background:rgba(30,18,14,.42);display:flex;align-items:flex-end;justify-content:center}
+.more.hidden{display:none}
+.more-card{width:100%;max-width:520px;background:var(--sheet);border-radius:20px 20px 0 0;border:1.5px solid #d9b15a;border-bottom:0;
+  padding:10px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 34px rgba(60,20,30,.3);max-height:84vh;overflow:auto}
+.more-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.more-hd b{font-size:15px;color:var(--wine)}
+.more-hd button{width:44px;height:44px;border-radius:999px;border:1px solid #d9b15a;background:#fffdf8;font-size:16px;padding:0}
+.mrow{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-bottom:7px;padding:0 14px;border-radius:14px;
+  border:1px solid #d9b15a;background:#fffdf8;color:#3c2a22;font:inherit;font-weight:700;font-size:14px;text-align:start;cursor:pointer}
+.mlbl{font-size:12px;color:var(--ink2);margin:9px 2px 5px}
+.more-ft{text-align:center;font-size:11.5px;color:var(--ink2);margin-top:10px}
+html[data-theme="dark"] .more-card,html[data-theme="dark"] .mrow{background:#241d17;border-color:#d9b36a;color:#efe7da}
+html[data-theme="dark"] .more-hd b{color:#d08a97}
+html[data-theme="dark"] .more-hd button{background:#241d17;border-color:#d9b36a;color:#efe7da}
+html[data-theme="dark"] .thn{background:#2c231b;border-color:#3a2f24;color:#b3a69b}
+.mico{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;color:var(--wine)}
+html[data-theme="dark"] .mico{color:#d08a97}
+/* على الموبايل: الشيت ما ياكدش على الكارت — أقصى ارتفاع ثابت والبانل بيتزحلق جواه */
+@media (max-width:430px){
+  .pane.on{max-height:260px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .pane.on::-webkit-scrollbar{width:0;height:0}
+  .sheet{padding-top:6px}
+  .tabs{margin-bottom:6px}
+  .lbl{margin:6px 2px 4px}
+}
+</style>
 </body>
 </html>
