@@ -29,11 +29,12 @@
   var BASE = window.innerWidth >= 820 ? 25 : 23;
   var st = load(K_SET, null);
   if (!st) {
-    st = { fs: BASE, lh: 1.7, night: false, mono: false };
+    st = { fs: BASE, lh: 1.7, night: false, mono: false, snd: true };
     save(K_SET, st);
   }
   if (typeof st.fs !== 'number' || !isFinite(st.fs)) st.fs = BASE;
   if (typeof st.mono !== 'boolean') st.mono = false;
+  if (typeof st.snd !== 'boolean') st.snd = true;
   function applySettings() {
     document.documentElement.style.setProperty('--fs', st.fs + 'px');
     document.documentElement.style.setProperty('--lh', String(st.lh));
@@ -41,6 +42,9 @@
     document.documentElement.setAttribute('data-mono', st.mono ? '1' : '0');
     var mb = document.getElementById('btnMono');
     if (mb) mb.setAttribute('aria-pressed', st.mono ? 'true' : 'false');
+    document.documentElement.setAttribute('data-snd', st.snd ? '1' : '0');
+    var sb = document.getElementById('btnSnd');
+    if (sb) sb.setAttribute('aria-pressed', st.snd ? 'true' : 'false');
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', st.mono ? (st.night ? '#0b0b0b' : '#ffffff') : (st.night ? '#151210' : '#f6efe0'));
     var pct = document.getElementById('fsPct');
@@ -49,6 +53,32 @@
   }
   function setFs(v) { st.fs = Math.max(17, Math.min(38, v)); save(K_SET, st); applySettings(); }
   function setLh(v) { st.lh = Math.max(1.32, Math.min(2.2, Math.round(v * 100) / 100)); save(K_SET, st); applySettings(); }
+
+  /* ---------------- صوت تقليب الورق ---------------- */
+  var sfxEl = null, sfxLast = 0;
+  function sfxGet() {
+    if (!sfxEl) sfxEl = document.getElementById('sfxTurn');
+    return sfxEl;
+  }
+  function turnSound() {
+    if (!st.snd) return;
+    var a = sfxGet();
+    if (!a) return;
+    var now = Date.now();
+    if (now - sfxLast < 170) return;          /* صوت واحد في المرة */
+    sfxLast = now;
+    try { a.pause(); a.currentTime = 0; } catch (e) { }
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { });   /* iOS بيمنع قبل أول لمسة: نسكت وخلاص */
+  }
+  function openSound() {
+    if (!st.snd) return;
+    var a = sfxGet();
+    if (!a) return;
+    if (a.readyState >= 3) { turnSound(); return; }
+    var once = function () { a.removeEventListener('canplaythrough', once); turnSound(); };
+    a.addEventListener('canplaythrough', once);
+  }
 
   /* ---------------- read state ---------------- */
   var read = load(K_READ, {});
@@ -888,6 +918,17 @@
   document.getElementById('btnMono').addEventListener('click', function () {
     st.mono = !st.mono; save(K_SET, st); applySettings();
   });
+  document.getElementById('btnSnd').addEventListener('click', function () {
+    st.snd = !st.snd; save(K_SET, st); applySettings();
+    if (st.snd) { sfxLast = 0; turnSound(); }
+  });
+  /* صوت خفيف عند أزرار التنقّل بس */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#btnSnd')) return;
+    if (t.closest('a[href^="#"], #btnBack, #btnIndex, #btnSearch')) turnSound();
+  }, true);
   document.getElementById('btnSearch').addEventListener('click', function () { nav('/search'); });
   document.getElementById('btnTop').addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1074,4 +1115,8 @@
       }).catch(function () { });
     });
   }
+
+  /* صوت فتح التطبيق: بنجرّبه مرة واحدة. لو iOS منعه (قبل أول لمسة) بنسكت، وأول ضغطة بتشغّله */
+  if (document.readyState === 'complete') setTimeout(openSound, 120);
+  else window.addEventListener('load', function () { setTimeout(openSound, 120); });
 })();

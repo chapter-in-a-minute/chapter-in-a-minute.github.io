@@ -426,3 +426,28 @@ html[data-mono="1"] .kstem,html[data-mono="1"] .bond,
 html[data-mono="1"] .kkids::before,html[data-mono="1"] .kkid::before,
 html[data-mono="1"] .stage::before,html[data-mono="1"] .node.kid::before{background:var(--line)!important}
 html[data-mono="1"] img{filter:none}
+
+/* ---------- زر الصوت ---------- */
+.tbtn.snd{display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.tbtn.snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tbtn.snd svg .sp{fill:currentColor;stroke:none}
+.tbtn.snd svg .sl{display:none}
+html[data-snd="0"] .tbtn.snd svg .wv{display:none}
+html[data-snd="0"] .tbtn.snd svg .sl{display:inline}
+html[data-snd="0"] .tbtn.snd{opacity:.5}
+html[data-mono="1"] .tbtn.snd svg{stroke:currentColor!important}
+html[data-mono="1"] .tbtn.mono svg,html[data-snd="0"] .tbtn.mono svg{stroke:currentColor!important}
+
+/* شريط الأدوات على الشاشات الضيقة: ٥ أزرار في المجموعة الأخيرة لازم تدخل */
+@media (max-width:430px){
+  .tools{gap:3px;padding:0 5px 6px}
+  .toolgroup{gap:2px;padding:1px}
+  .tbtn{min-width:28px;padding:0 4px;font-size:12.5px}
+  .tbtn.pct{min-width:40px;font-size:11.5px}
+  .tbtn.mono,.tbtn.snd{padding:0 3px}
+  .tbtn.mono svg,.tbtn.snd svg{width:16px;height:16px}
+}
+@media (max-width:360px){
+  .tbtn{min-width:26px;padding:0 3px;font-size:12px}
+  .tbtn.pct{min-width:36px}
+}

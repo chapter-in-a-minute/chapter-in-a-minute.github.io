@@ -53,7 +53,8 @@ if(s0.mono) de.setAttribute('data-mono','1');}catch(e){}
       <div class="toolgroup">
         <button class="tbtn" id="btnSearch" aria-label="بحث">بحث</button>
         <button class="tbtn" id="btnNight" aria-label="الوضع الليلي">☾</button>
-        <button class="tbtn mono" id="btnMono" aria-label="إلغاء الألوان" title="إلغاء الألوان" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6c3.7 4.3 6.1 7.1 6.1 10.1a6.1 6.1 0 0 1-12.2 0c0-3 2.4-5.8 6.1-10.1z"/><path d="M5.4 18.6 18.6 5.4"/></svg></button>
+        <button class="tbtn snd" id="btnSnd" aria-label="الصوت" title="الصوت" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.3 9.4h3L12 5.4v13.2l-4.7-4H4.3z"/><path class="wv" d="M15.1 9.5a4.1 4.1 0 0 1 0 5"/><path class="wv" d="M17.8 7.3a7.9 7.9 0 0 1 0 9.4"/><path class="sl" d="M5 19 19 5"/></svg></button>
+        <button class="tbtn mono" id="btnMono" aria-label="إلغاء الألوان" title="إلغاء الألوان" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" stroke="none"/></svg></button>
         <button class="tbtn" id="btnTop" aria-label="أعلى الصفحة">↑</button>
       </div>
     </div>
@@ -68,6 +69,12 @@ if(s0.mono) de.setAttribute('data-mono','1');}catch(e){}
     <span class="fname">القس تاوضروس ربيع ويصا</span>
   </footer>
 </div>
+
+<audio id="sfxTurn" preload="auto" playsinline>
+  <source src="sfx/turn.webm" type="audio/webm;codecs=opus">
+  <source src="sfx/turn.ogg" type="audio/ogg;codecs=vorbis">
+  <source src="sfx/turn.mp3" type="audio/mpeg">
+</audio>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
