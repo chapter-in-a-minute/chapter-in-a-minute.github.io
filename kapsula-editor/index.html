@@ -53,6 +53,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:6px 4px 18px}
 h1{font-size:26px;margin:0;font-weight:700}
 .sub{color:var(--muted);font-size:15px;margin-top:-4px}
 .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:start}
+.grid>div{min-width:0}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.preview{order:2!important;position:static!important;top:auto!important}}
 .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 8px 28px rgba(18,36,58,.08)}
 .card h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:700}
@@ -110,7 +111,8 @@ p.credit{text-align:center;color:var(--muted);font-size:12px;opacity:.85;line-he
 .miniBtns .mb:active{transform:translateY(1px)}
 html[data-theme="dark"] .miniBtns .mb{background:rgba(36,29,23,.94);border-color:#d9b36a;color:#d08a97}
 #lhRange{background:transparent!important;border:0!important;padding:0!important;height:34px!important;accent-color:#7c2233}
-.chips{display:grid;grid-template-columns:repeat(7,40px);justify-content:space-between;row-gap:8px;column-gap:6px;margin-top:6px}
+.chips{display:flex;gap:8px;justify-content:space-between;margin-top:12px;max-width:100%;padding:2px 1px 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none;width:0;height:0}
 .chip{width:40px;height:40px;flex:0 0 auto;border-radius:999px;border:2px solid #dcc9a2;background:#fffdf8;display:grid;place-items:center;
   font-size:12px;color:#7c2233;cursor:pointer;font-family:inherit;padding:0}
 .chip.on{border-color:#7c2233;box-shadow:0 0 0 3px rgba(124,34,51,.18)}
@@ -302,14 +304,10 @@ html[data-theme="dark"] #kaps-splash .ks-retry{background:#d08a97;border-color:#
       <div class="card" id="phCard" style="margin-top:18px">
                 <label>العبارة</label>
         <input id="phText" placeholder="اكتب العبارة اللي عايز تغيّر لونها أو خطها">
-        <label>اللون</label>
         <div class="chips" id="phColors"></div>
-        <div class="hint" id="phLive" style="margin-top:8px">اللون والخط بيتطبقوا على طول جوه إطار المعاينة.</div>
         <label>الخط</label>
         <select id="phFont"></select>
         <div class="hint" id="phFontWait" style="display:none">بيجهّز الخط… الكبسولة هتترسم أول ما يوصل.</div>
-        <label class="pqrow"><input type="checkbox" id="pqAuto" checked> القول الآبائي «يقول القديس …» يطلع كحلي بإطار</label>
-        <button class="btn ghost" id="phAdd" style="margin-top:12px">معاينة العبارة</button>
         <div id="phList"></div>
         <div class="hint" id="phCount"></div>
       </div>
@@ -1325,18 +1323,26 @@ function phApply(){
   const ex=rules.find(x=>normA(x.t)===normA(t));
   if(ex){ ex.c=phColor||null; ex.f=phFont||null; }
   else rules.push({t:t,c:phColor||null,f:phFont||null});
+  /* لو الخط لسه بيتحمّل، نعيد الرسم أول ما يوصل */
+  if(phFont&&document.fonts){ try{ document.fonts.load('700 20px '+phFont).then(function(){ draw(); }).catch(function(){}); }catch(e){} }
   buildRulesUI(); draw();
   return true;
 }
 function buildRulesUI(){
   const cb=$('#phColors'); if(!cb) return;
-  cb.innerHTML='';
-  RULECOLORS.forEach(([name,hex])=>{
-    const b=document.createElement('button'); b.type='button'; b.className='chip'+(phColor===hex?' on':'');
-    b.title=name; b.setAttribute('aria-label',name);
-    b.innerHTML=hex?'<span class="dot" style="background:'+hex+'"></span>':'<span>نص</span>';
-    b.addEventListener('click',()=>{ phColor=hex; phApply(); });
-    cb.appendChild(b);
+  /* PATCH55 الألوان بتتبني مرة واحدة (سطر واحد بيتسحب) عشان موضع السحب مايرجعش لأوّله */
+  if(!cb.children.length){
+    RULECOLORS.forEach(([name,hex])=>{
+      const b=document.createElement('button'); b.type='button'; b.className='chip';
+      b.title=name; b.setAttribute('aria-label',name);
+      b.setAttribute('data-hex',hex||'');
+      b.innerHTML=hex?'<span class="dot" style="background:'+hex+'"></span>':'<span>نص</span>';
+      b.addEventListener('click',()=>{ phColor=hex; phApply(); });
+      cb.appendChild(b);
+    });
+  }
+  Array.prototype.forEach.call(cb.children,b=>{
+    b.classList.toggle('on',(b.getAttribute('data-hex')||null)===phColor);
   });
   const sel=$('#phFont');
   if(sel && !sel.options.length){ RULEFONTS.forEach(([n,v])=>sel.add(new Option(n,v))); }
@@ -1371,10 +1377,6 @@ $('#phFont').addEventListener('change',e=>{
   if(wt) wt.style.display='block';
   if(sel) sel.classList.add('loading');
   document.fonts.load('700 20px '+phFont).then(done).catch(done);
-});
-$('#phAdd').addEventListener('click',()=>{
-  /* الزر بقى بيفتح محرّر التحديد باللمس — التنسيق نفسه بيحصل من اللون والخط على طول */
-  phApply();
 });
 $('#phText').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); phApply(); } });
 
@@ -1441,16 +1443,8 @@ if('serviceWorker' in navigator){
     if(sel && sel.length<=160) ph.value=sel;
   };
   ['select','mouseup','touchend','keyup'].forEach(ev=>tx.addEventListener(ev,fill));
-  const cb=$('#pqAuto');
-  try{ if(localStorage.getItem('kapsula_pq_auto')==='0') PQ_AUTO=false; }catch(e){}
-  if(cb){
-    cb.checked=PQ_AUTO;
-    cb.addEventListener('change',()=>{
-      PQ_AUTO=cb.checked;
-      try{ localStorage.setItem('kapsula_pq_auto',cb.checked?'1':'0'); }catch(e){}
-      draw();
-    });
-  }
+  /* PATCH55 البوكس اتشال من القسم — كشف القول الآبائي بيفضل شغال دايمًا */
+  PQ_AUTO=true;
 })();
 </script>
 <div id="pv"><div class="pvbox">
