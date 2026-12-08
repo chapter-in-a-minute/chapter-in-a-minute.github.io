@@ -147,7 +147,7 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'aerf2-206';
+const BUILD = 'aerf2-207';
 const SHELL = 'aerf2-shell-' + BUILD;
 const DATA = 'aerf2-data-' + BUILD;
 const IMGS = 'aerf2-img';
@@ -210,6 +210,7 @@ const CORE = [
   '/fonts/plex400.woff2',
   '/fonts/plex700.woff2',
   '/aerf2/fonts/amiri-display-700.woff2',
+  '/aerf2/lite.css', '/aerf2/lite.js',
   '/boot-guard.js', '/update-pill.js'];
 
 /* أُزيلت قائمة BULK: كانت ٤٨٩ مسارًا، ٤٥٠ منها ٤٠٤ (مجلد bible-characters/data/k اتشال).

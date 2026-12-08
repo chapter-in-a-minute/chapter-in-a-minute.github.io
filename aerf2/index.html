@@ -169,7 +169,7 @@ function render() {
   const k = (location.hash || '').replace(/^#\/?/, '');
   const L = LEVELS[k] || LEVELS[''];
   $app.innerHTML = `<div class="wrap" data-lvl="${L.back ? 'sub' : 'home'}">
-    ${AERF.hdr({title:L.title, sub:L.sub, icon:(L.back ? L.bi : '/aerf2/icons/aerf2-icon-192-v3.webp'), back:(L.back || null)})}
+    ${AERF.hdr({title:L.title, sub:L.sub, icon:(L.back ? L.bi : '/aerf2/icons/aerf2-icon-192-v3.webp'), back:(L.back || '/')})}
     <div class="grid">${L.cards.map((c, i) => `<a class="card" style="--i:${i}" href="${c.h}"><img src="${c.i}" alt="" width="120" height="120"><span class="nm">${c.t}</span><span class="sd">${c.s}</span></a>`).join('')}</div>
   </div>`;
 }

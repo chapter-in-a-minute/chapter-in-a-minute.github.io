@@ -1259,6 +1259,8 @@ async function viewSearch(q) {
         document.getElementById('sres').innerHTML = out.join('');
         if (out.length >= 80) break;
     }
+    const spb = document.getElementById('sp');
+    if (spb) { const box = spb.parentElement; if (box) box.remove(); }
     document.getElementById('sst').textContent = out.length ? `${ar(out.length)} نتيجة${out.length >= 80 ? ' (أول 80)' : ''}` : 'لا نتائج.';
 }
 
@@ -1291,7 +1293,7 @@ function setupSW() {
         checkUpd();
     }).catch(() => { });
     let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { reloaded = true; });
 }
 window.addEventListener('hashchange', route);
 (async function init() {
