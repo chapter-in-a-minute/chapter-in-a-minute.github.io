@@ -18,11 +18,13 @@ const APPS = [
   { app: 'kapsulat',         sw: 'kapsulat/sw.js',         scope: '/kapsulat/',           prefixes: ['kaps-'] },
   { app: 'ayat',             sw: 'ayat/sw.js',             scope: '/ayat/',               prefixes: ['ayat-'] },
   { app: 'katamares',        sw: 'katamares/sw.js',        scope: '/katamares/',          prefixes: ['kat-'] },
-  { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/',   prefixes: ['bcx-', 'bcm-', 'bcw-', 'bc-'] }
+  { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/',   prefixes: ['bcx-', 'bcm-', 'bcw-', 'bc-'] },
+  { app: 'bc-men',           sw: 'bible-characters/men/sw.js',   scope: '/bible-characters/men/',   prefixes: ['bcm-'] },
+  { app: 'bc-women',         sw: 'bible-characters/women/sw.js', scope: '/bible-characters/women/', prefixes: ['bcw-'] }
 ];
 const PAGES = ['index.html', 'aerf2/index.html', 'aerf/index.html', 'ayat/index.html', 'chapter/index.html',
   'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'psychopathy/index.html',
-  'bible-characters/index.html', 'bible-characters/men/index.html', 'privacy/index.html'];
+  'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'privacy/index.html'];
 
 const ORIGIN = 'https://site.test';
 const unhandled = [];
@@ -129,11 +131,12 @@ async function swChecks(root, a) {
 
   // هيدرز الأمان على HTML
   if (process.env.GATE_DEBUG) console.log('stage5', tag);
-  let r4 = await runSW(src, ORIGIN, a.scope, { fetchImpl: async () => new R('<html><body>NET</body></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }) });
+  let r4 = await runSW(src, ORIGIN, a.scope, { fetchImpl: async () => new R('<html><body>NET</body></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Content-Encoding': 'gzip', 'Content-Length': '27' } }) });
   nav = fire(r4.env, 'fetch', { request: { url: ORIGIN + a.scope, method: 'GET', mode: 'navigate' } });
   res = nav.ev.__resp ? await nav.ev.__resp.catch(() => null) : null;
   const csp = res && res.headers && res.headers.get('Content-Security-Policy');
   ok(`${tag}: CSP على الصفحة`, !!csp && csp.includes("default-src 'self'"), csp || 'مفيش');
+  ok(`${tag}: مفيش Content-Encoding على HTML`, !!res && !res.headers.get('Content-Encoding'), res && String(res.headers.get('Content-Encoding')));
   ok(`${tag}: referrer/no-sniff`, !!res && res.headers.get('Referrer-Policy') === 'no-referrer' && res.headers.get('X-Content-Type-Options') === 'nosniff');
 
   // محاولة مسح كاش تطبيق تاني من جوه الـSW: لازم ترفض
