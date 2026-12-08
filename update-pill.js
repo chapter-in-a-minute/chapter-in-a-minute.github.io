@@ -99,6 +99,7 @@
     /* النسخة الجديدة بتاخد التحكم → إعادة تحميل واحدة. ولو ماردّتش في ٥ ثواني، منعّلش المستخدم */
     sw.addEventListener('controllerchange', reload);
     try {
+      try { window.__updGoing = true; } catch (e) { }
       if (reg && reg.waiting) {
         /* الشكلين: النص 'skip' اللي كل الـSWs الحالية بتفهمه، والكائن لو طبقة الدرع غيّرت العقد */
         reg.waiting.postMessage('skip');

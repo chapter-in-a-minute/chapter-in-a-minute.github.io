@@ -129,7 +129,30 @@
 /* <<<end heal-scope>>> */
 </script>
 
-<div id="app"><p class="loading">…</p></div>
+<div id="app"><div class="wrap">
+<header class="top">
+<button class="moon" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
+<a class="bk" href="/" data-back aria-label="رجوع"><img src="icons/hub-96.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
+<div class="hd2"><h1>personal</h1><p>كل التطبيقات في مكان واحد</p></div>
+
+</header>
+<div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
+<div id="sr" hidden></div>
+<div id="home">
+<div id="reading"></div>
+<p class="sec-h">التطبيقات</p>
+<div class="grid">
+<a class="card" style="--i:0" href="/katamares/"><img src="icons/t-taamolat.webp" alt="" width="240" height="180"><span class="nm">تأملات</span><span class="ds">قراءات اليوم ونقاط للتأمل</span></a>
+<a class="card" style="--i:1" href="/chapter/"><img src="icons/t-chapter.webp" alt="" width="240" height="180"><span class="nm">إصحاح X دقيقة</span><span class="ds">نص الإصحاح وتفسيره ونقاطه</span></a>
+<a class="card" style="--i:2" href="/bible-characters/men/"><img src="icons/t-men.webp" alt="" width="240" height="180"><span class="nm">رجال الكتاب</span><span class="ds">سير رجال الكتاب ومراجعهم</span></a>
+<a class="card" style="--i:3" href="/bible-characters/women/"><img src="icons/t-women.webp" alt="" width="240" height="180"><span class="nm">نساء الكتاب</span><span class="ds">سير نساء الكتاب ومراجعهن</span></a>
+<a class="card" style="--i:4" href="/psychopathy/"><img src="icons/t-psychopathy.webp" alt="" width="240" height="180"><span class="nm">افهم النفسية</span><span class="ds">أنماط الشخصية والأمزجة وطرق التعامل</span></a>
+<a class="card" style="--i:5" href="/occasions/"><img src="icons/t-occasions.webp" alt="" width="240" height="180"><span class="nm">عظات مناسبات</span><span class="ds">عظات الأعياد والمناسبات</span></a>
+<a class="card" style="--i:6" href="/part4/"><img src="/part4/icons/icon-192.png" alt="" width="240" height="180"><span class="nm">الجزء الرابع</span><span class="ds">رسائل الكاثوليكون وسفر الرؤيا</span></a>
+</div>
+<footer>يعمل دون إنترنت</footer>
+</div>
+</div></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script src="entry.js"></script>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع. مفيش reload إجباري بعد التحديث:

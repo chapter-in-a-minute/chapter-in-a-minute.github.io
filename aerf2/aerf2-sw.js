@@ -209,6 +209,7 @@ const CORE = [
   '/aerf2/icons/t-studies-aerf.webp',
   '/fonts/plex400.woff2',
   '/fonts/plex700.woff2',
+  '/aerf2/fonts/amiri-display-700.woff2',
   '/boot-guard.js', '/update-pill.js'];
 
 /* أُزيلت قائمة BULK: كانت ٤٨٩ مسارًا، ٤٥٠ منها ٤٠٤ (مجلد bible-characters/data/k اتشال).

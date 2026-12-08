@@ -57,20 +57,25 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     });
     return `<span class="rlist">${rows.join('')}</span>`;
   };
+  // الكروت بقت مكتوبة في index.html نفسه، فمفيش سبب نستنى طلب شبكة قبل ما نرسمها.
+  // لو الصفحة قديمة (مفيش كروت) بنرجع للطريقة القديمة زي ما هي.
   let apps = [];
-  try {
-    const r = await fetch('apps.json', { cache: 'no-cache' });
-    apps = await r.json();
-  } catch (e) {
-    $app.innerHTML = '<p class="loading">تعذّر تحميل القائمة.</p>';
-    return;
+  const hasCards = !!document.querySelector('#app .card');
+  if (!hasCards) {
+    try {
+      const r = await fetch('apps.json', { cache: 'no-cache' });
+      apps = await r.json();
+    } catch (e) {
+      $app.innerHTML = '<p class="loading">تعذّر تحميل القائمة.</p>';
+      return;
+    }
   }
 
   let booksData = null;
   const loadReading = async () => {
   let readHtml = '';
   try {
-    const rb = await fetch('chapter/books.json', { cache: 'no-cache' });
+    const rb = await fetch('chapter/books.json');
     booksData = (await rb.json()).books;
     const total = booksData.reduce((s, b) => s + b.ch.length, 0);
     const byId = {}; booksData.forEach(b => byId[b.id] = b);
@@ -107,7 +112,10 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 
   const hh = new Date().getHours();
   const greet = hh < 12 ? 'صباح الخير' : hh >= 17 ? 'مساء الخير' : 'نهارك سعيد';
-  $app.innerHTML = `<div class="wrap">
+  if (hasCards) {
+    const gp = $app.querySelector('header.top p');
+    if (gp) gp.textContent = `${greet} · كل التطبيقات في مكان واحد`;
+  } else $app.innerHTML = `<div class="wrap">
 <header class="top">
 <button class="moon" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
 <a class="bk" href="/" data-back aria-label="رجوع"><img src="icons/hub-96.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
@@ -124,7 +132,11 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 </div>
 </div>`;
 
-  const readP = loadReading();
+  // بيانات القراءة (books.json) مالهاش لازمة قبل أول رسم — بنأجلها لبعد ما الشاشة تظهر
+  const readP = new Promise(res => {
+    const go = () => res(loadReading());
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 200);
+  });
   // Unified search: chapters (books.json) + characters (search-index.json)
   let charIdx = null;
   const q = document.getElementById('q'), sr = document.getElementById('sr'), home = document.getElementById('home');
@@ -159,9 +171,18 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 
   if ('serviceWorker' in navigator) {
     try {
+      // أول زيارة: مفيش SW مسيطر، والـSW الجديد بياخد السيطرة بعد التثبيت.
+      // الـreload هنا كان بيخلي الصفحة تنزّل نفسها كلها مرتين وتفضى الشاشة في النص.
+      // بنعمل reload بس لو كان فيه SW شغال قبل التحميل (يعني نسخة جديدة نزلت).
+      const hadController = !!navigator.serviceWorker.controller;
       await navigator.serviceWorker.register('sw.js');
       let reloaded = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloaded || !hadController) return;
+        if (window.__updGoing) return;   // الزرار هو اللي بيعمل الـreload
+        reloaded = true;
+        location.reload();
+      });
     } catch (e) {}
   }
 })();
