@@ -10,7 +10,6 @@ import { runSW, fire, tick, FakeResponse as R } from './sw-test.mjs';
 const APPS = [
   { app: 'personal',         sw: 'sw.js',                  scope: '/',                    prefixes: ['hub-shell-'] },
   { app: 'aerf2',            sw: 'aerf2/aerf2-sw.js',      scope: '/aerf2/',              prefixes: ['aerf2-'] },
-  { app: 'aerf',             sw: 'aerf/aerf-sw.js',        scope: '/aerf/',               prefixes: ['aerf-shell-', 'aerf-data'] },
   { app: 'chapter',          sw: 'chapter/sw.js',          scope: '/chapter/',            prefixes: ['ekhah-'] },
   { app: 'occasions',        sw: 'occasions/sw.js',        scope: '/occasions/',          prefixes: ['occ-'] },
   { app: 'psychopathy',      sw: 'psychopathy/sw.js',      scope: '/psychopathy/',        prefixes: ['psy-'] },

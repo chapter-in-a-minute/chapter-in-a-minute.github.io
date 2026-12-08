@@ -768,12 +768,7 @@ function bind() {
 }
 addEventListener('hashchange', route);
 route();
-if ('serviceWorker' in navigator) { var _h = !!navigator.serviceWorker.controller, _r = false;
-  navigator.serviceWorker.register('/aerf/aerf-sw.js', { updateViaCache: 'none' }).then(function (reg) {
-    try { reg.update(); } catch (e) {}
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) {} } });
-  }).catch(function () { });
-  navigator.serviceWorker.addEventListener('controllerchange', function () { if (_h && !_r) { _r = true; void 0; } }); }
+/* الصفحة دي بتحوّل على /aerf2/ فورًا؛ عامل الخدمة القديم بتاعها اتشال (aerf/aerf-sw.js). */
 
 </script>
 <script src="/update-pill.js" defer></script>
