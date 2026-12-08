@@ -228,16 +228,21 @@ window.pxTheme = function () {
 (function () {
   var HOME = '/' + (location.pathname.split('/')[1] || '') + '/';
   function syncLabel() {
-    var bk = document.querySelector('.tplhead a.bk');
+    var bk = document.querySelector('.tplhead .bk');
     if (!bk) return;
     var bl = bk.querySelector('.bl');
     var atRoot = (location.hash === '' || location.hash === '#' || location.hash === '#/');
-    if (bl) bl.style.visibility = '';
-    if (atRoot) bk.style.setProperty('display','none','important'); else bk.style.removeProperty('display');
-    if (atRoot) { bk.setAttribute('hidden', ''); bk.removeAttribute('href'); }
-    else { bk.removeAttribute('hidden'); bk.setAttribute('href', '#/'); }
+    if (bl) bl.style.display = atRoot ? 'none' : '';
+    bk.style.cursor = atRoot ? 'default' : 'pointer';
+    bk.style.pointerEvents = atRoot ? 'none' : 'auto';
+    if (atRoot) bk.setAttribute('aria-hidden', 'true'); else bk.removeAttribute('aria-hidden');
   }
   addEventListener('hashchange', syncLabel);
+  document.addEventListener('click', function (e) {
+    var bk = e.target && e.target.closest ? e.target.closest('.tplhead .bk') : null;
+    if (!bk) return;
+    if (location.hash && location.hash !== '#' && location.hash !== '#/') location.hash = '#/';
+  });
   function build() {
     syncLabel();
     var h = document.querySelector('header.top');
@@ -248,7 +253,7 @@ window.pxTheme = function () {
     if (brand) brand.classList.add('tpltitle');
     var wrap = document.createElement('div');
     wrap.className = 'tplhead';
-    wrap.innerHTML = '<a class="bk" href="#/" aria-label="رجوع"><img src="/psychopathy/apple-touch-icon.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>';
+    wrap.innerHTML = '<span class="bk"><img src="/psychopathy/apple-touch-icon.png" width="84" height="84" alt=""><span class="bl">رجوع</span></span>';
     h.insertBefore(wrap, h.firstChild);
     if (brand && !h.querySelector('.tplsub')) {
       var p = document.createElement('p');
