@@ -45,6 +45,12 @@ html.lite header.top a.cont.mini .cs{font-size:11px;line-height:1.3;overflow:vis
 /* الفراغ الزيادة آخر الصفحة */
 html.lite .wrap{min-height:0!important;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
 </style>
+<style id="card-tokens">
+/* card-tokens (shared): same card as يومية */
+:root{--card-r:20px;--card-border:1px solid #b08d3f;--card-shadow:0 8px 20px rgba(90,60,30,.14);--card-bg:#fffdf7}
+html[data-theme=dark]{--card-bg:#13242b;--card-border:1px solid #e5bd6a}
+.card,.row{border:var(--card-border)!important;border-radius:var(--card-r)!important;box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important;overflow:hidden}
+</style>
 </head>
 <body>
 <div id="app"><p class="loading">…</p></div>
