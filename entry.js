@@ -177,9 +177,18 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   const goHome = (e) => {
     if (e) e.preventDefault();
     q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = '';
-    setSearchMode(false); window.scrollTo({ top: 0, behavior: 'smooth' }); q.focus();
+    setSearchMode(false);
+    /* الفوكس ما يسبقش الرجوع لفوق، وإلا الصفحة تفضل واقفة عند خانة البحث */
+    try { q.focus({ preventScroll: true }); } catch (_) { q.focus(); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   if (bk) bk.addEventListener('click', (e) => { if (bk.classList.contains('on')) goHome(e); });
+  /* الشريط الرفيع اللي بيظهر لما الستارة تنزل فيه نفس زر الرجوع (بيبنيه appbar.js):
+     بنخليه يستخدم goHome زي #bk بالظبط، بدل ما يعمل تحميل صفحة كامل من جديد. */
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('.appbar-chip .appbar-back') : null;
+    if (a && a.getAttribute('href')) goHome(e);
+  });
   const hdr = document.querySelector('header.top');
   addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
   const hm = document.getElementById('hm'); if (hm) hm.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
