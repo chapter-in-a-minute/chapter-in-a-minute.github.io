@@ -324,6 +324,14 @@ html[data-theme="dark"] .hd-icon{background:#0d0b09}
 /* pager: hide placeholder so it takes no grid cell */
 .pager a.ghost-link{display:none!important}
 
+/* ============ الخبز: الاسم الطويل يلفّ بدل القطع (٣٩٠) ============ */
+@media (max-width:599px){
+  .crumbs{flex-wrap:wrap;overflow:visible;white-space:normal;line-height:1.55;row-gap:2px}
+  .crumbs>*{flex:0 1 auto;max-width:100%}
+  .crumbs>*:last-child{overflow:visible;text-overflow:clip;white-space:normal;min-width:0;flex:0 1 auto}
+  .crumbs>span[aria-hidden]:nth-child(n+4){display:none}
+}
+
 /* ============ mobile: كارتين جنب بعض (٣٩٠) ============ */
 @media (max-width:599px){
   .grid{gap:10px}
