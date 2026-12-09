@@ -842,5 +842,7 @@ addEventListener('resize',place,{passive:true});})();</script>
   border:1.5px solid var(--gold)!important;
   background:linear-gradient(180deg,var(--bg2),var(--c) 62%)!important;
 }
+/* نفس التدرّج في الوضع الليلي (قواعد الليلي في التطبيق بتتغلّب عليه بأولوية أعلى) */
+html[data-theme=dark] .card,html[data-theme=dark] .hero,html[data-theme=dark] .toolcard,html[data-theme=dark] .cap,html[data-theme=dark] .aboutbox,html[data-theme=dark] .daycard,html[data-theme=dark] .big,html[data-theme=dark] .btn,html[data-theme=dark] .gobtn,html[data-theme=dark] .datebtn,html[data-theme=dark] .zoomrow .btn{background:linear-gradient(180deg,var(--bg2),var(--c) 62%)!important}
 </style>
 </body></html>
