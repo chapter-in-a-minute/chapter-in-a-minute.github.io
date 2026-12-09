@@ -15,7 +15,11 @@
     }
     var bk = h.querySelector('a.bk,a.tbk');
     if (bk && bk.classList.contains('plain')) bk.classList.remove('plain');
-    if (bk && CFG.back && bk.getAttribute('href') !== CFG.back) bk.setAttribute('href', CFG.back);
+    /* لو التطبيق اللي جوّه اعرف حدّد بنفسه خطوة رجوع جوه التطبيق (مسار هاش أعمق من '#/')
+       بنسيبها زي ما هي؛ رجوع اعرف بيتحط بس لما مايكونش فيه رجوع أعمق من جذر التطبيق. */
+    var href = bk ? (bk.getAttribute('href') || '') : '';
+    var own = /^#\/(?!$)/.test(href);
+    if (bk && CFG.back && !own && href !== CFG.back) bk.setAttribute('href', CFG.back);
     if (bk && !bk.getAttribute('aria-label')) bk.setAttribute('aria-label', 'رجوع');
   }
   function boot() {
