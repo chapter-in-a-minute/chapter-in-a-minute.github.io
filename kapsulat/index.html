@@ -376,31 +376,32 @@ main#m{padding:14px 14px 90px!important}
 @media(min-width:700px){.hero{max-width:380px!important}.hero .ph{height:230px!important}.hero .nm{font-size:2rem!important}}
 
 /* كارت الأدوات */
-.toolcard{max-width:520px!important;margin:0 auto 22px!important;padding:14px 14px 12px!important;border-radius:26px!important;box-shadow:0 10px 26px rgba(60,42,34,.10)!important}
+.toolcard{max-width:520px!important;margin:0 auto 22px!important;padding:10px 10px 8px!important;border-radius:26px!important;box-shadow:0 10px 26px rgba(60,42,34,.10)!important}
 html[data-theme=dark] .toolcard{box-shadow:0 10px 26px rgba(0,0,0,.35)!important}
 
 /* شريط السنوات: بيت واحد لكل سنة بدل عجلة */
-.drum.ybar{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:auto!important;overflow:visible!important;border:0!important;background:transparent!important;padding:0!important}
+.drum.ybar{display:grid!important;grid-template-columns:repeat(4,max-content)!important;justify-content:center!important;gap:6px!important;height:auto!important;overflow:visible!important;border:0!important;background:transparent!important;padding:0!important}
 .drum.ybar::-webkit-scrollbar{display:none}
-.ybar .di{width:auto!important;flex:0 0 auto!important;height:46px!important;min-width:62px!important;padding:0 15px!important;font-size:1.05rem!important;border:1.5px solid var(--gold2)!important;border-radius:999px!important;background:var(--c)!important;color:var(--m)!important;box-shadow:0 2px 6px rgba(60,42,34,.06)!important}
+.ybar .di{width:auto!important;flex:0 0 auto!important;height:32px!important;min-width:43px!important;padding:0 10px!important;font-size:.735rem!important;border:1.5px solid var(--gold2)!important;border-radius:999px!important;background:var(--c)!important;color:var(--m)!important;box-shadow:0 2px 6px rgba(60,42,34,.06)!important}
 .ybar .di.on{background:var(--r)!important;color:#fff!important;border-color:var(--r)!important;box-shadow:0 6px 14px rgba(139,0,0,.24)!important}
 html[data-theme=dark] .ybar .di.on{background:#7c2233!important;border-color:#7c2233!important;box-shadow:0 6px 14px rgba(0,0,0,.4)!important}
 
 /* زر واحد «روح لتاريخ» — بدل زرّين لنفس الحكاية */
-.row1{display:flex!important;margin:12px 0 0!important}
-#jdbtn{width:100%!important;min-height:58px!important;border:0!important;border-radius:18px!important;background:var(--r)!important;color:#fff!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:9px 14px!important;box-shadow:0 8px 18px rgba(139,0,0,.20)!important;cursor:pointer}
-#jdbtn .dvl{font-size:.85rem!important;font-weight:600!important;opacity:.92!important;line-height:1.2!important}
-#jdbtn .dvv{font-size:1.15rem!important;font-weight:700!important;line-height:1.3!important}
+.row1{display:flex!important;margin:8px 0 0!important}
+#jdbtn{width:100%!important;min-height:41px!important;border:0!important;border-radius:13px!important;background:var(--r)!important;color:#fff!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:6px 10px!important;box-shadow:0 6px 13px rgba(139,0,0,.20)!important;cursor:pointer}
+#jdbtn .dvl{font-size:11px!important;font-weight:600!important;opacity:.92!important;line-height:1.2!important}
+#jdbtn .dvv{font-size:.805rem!important;font-weight:700!important;line-height:1.3!important}
 html[data-theme=dark] #jdbtn{background:#7c2233!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important}
 #jdbtn:active{transform:scale(.985)}
 
 /* تكبير/تصغير الصور */
-.zoomrow{margin:10px 0 0!important;gap:10px!important}
-.zoomrow .btn{min-height:48px!important;min-width:70px!important;font-size:1.05rem!important;border-radius:999px!important}
+.zoomrow{margin:7px 0 0!important;gap:7px!important}
+.zoomrow .btn{min-height:34px!important;min-width:49px!important;font-size:.735rem!important;border-radius:999px!important}
 .zoomrow .btn:active{transform:scale(.97)}
 
+.kempty{grid-column:1/-1;margin:0;padding:18px 6px;text-align:center;color:var(--m);font-size:.95rem;line-height:1.7}
 /* شبكة الأشهر سيبتها زي ما هي بالحرف (٤ / ٤ / ٦) — الكلام اللي اتوافق عليه في batch23 */
-@media(min-width:700px){.ybar{gap:5px!important}.ybar .di{min-width:48px!important;padding:0 9px!important;font-size:.98rem!important}}
+@media(min-width:700px){.drum.ybar{grid-template-columns:repeat(8,max-content)!important;gap:4px!important}.ybar .di{min-width:0!important;padding:0 4px!important;font-size:.686rem!important}}
 </style><style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style></head><body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع كبسولات روحية وبنمسح كاشه هو بس
@@ -505,7 +506,7 @@ function home(y){
   m.innerHTML=heroCard()+
    `<div class="toolcard">`+
      `<div class="drum ybar" id="drum">`+
-       yrs.slice().reverse().map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
+       yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
      `</div>`+
      `<div class="row1"><button type="button" class="datebtn" id="jdbtn" onclick="openDate()">`+
        `<span class="dvl">روح لتاريخ</span><span class="dvv" id="jdv">${mdLabel(todayStr())}</span></button></div>`+
@@ -513,7 +514,7 @@ function home(y){
        `<button type="button" class="btn l s" id="zp" onclick="z(0)">${zoom}%</button>`+
        `<button type="button" class="btn l s${zoom>=250?' dis':''}" data-z="p" onclick="z(5)">A+</button></div>`+
    `</div>`+
-   `<div class="kgrid" id="mgrid">`+monthCards(curYear)+`</div>`;
+   `<div class="kgrid" id="mgrid">`+mgridHtml(curYear)+`</div>`;
   initDrum(yrs);
   scrollTo(0,0);
 }
@@ -569,10 +570,17 @@ function monthCards(y){
   D.filter(x=>x.d.startsWith(y)).forEach(x=>{const k=x.d.slice(5,7);ms[k]=(ms[k]||0)+1;last[k]=x.id});
   return Object.keys(ms).sort().map(k=>`<a class="card" href="#/m/${y}-${k}"><span class="ph"><img loading="lazy" src="${MB}th/${last[k]}.webp" alt="" onerror="this.style.display='none'"></span><span class="nm">${M[+k-1]}</span><span class="sd">${A(ms[k])} كبسولة</span></a>`).join('');
 }
+/* كروت شهور السنة، ولو السنة لسه مفيهاش كبسولات بنقولها بصراحة بدل شبكة فاضية */
+function mgridHtml(y){
+  const h=monthCards(y);
+  return h||`<p class="kempty">مفيش كبسولات لسه في ${A(y)}</p>`;
+}
 function yearsList(){
   const ys=[...new Set(D.map(x=>x.d?+x.d.slice(0,4):0).filter(y=>y>2000))].sort((a,b)=>a-b);
   const cy=new Date().getFullYear();
   if(ys.indexOf(cy)<0)ys.push(cy);
+  /* السنة الجاية زرّها موجود على طول حتى لو لسه مفيهاش كبسولات */
+  if(ys.indexOf(cy+1)<0)ys.push(cy+1);
   return ys.sort((a,b)=>a-b);
 }
 
@@ -590,7 +598,7 @@ function pickYear(n){
   if(n===curYear)return;
   curYear=n;
   document.querySelectorAll('#drum .di').forEach(b=>b.classList.toggle('on',+b.dataset.y===n));
-  const g=document.getElementById('mgrid');if(g)g.innerHTML=monthCards(n);
+  const g=document.getElementById('mgrid');if(g)g.innerHTML=mgridHtml(n);
   history.replaceState(null,'','#/y/'+n);
 }
 function month(ym){
