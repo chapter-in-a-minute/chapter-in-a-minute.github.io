@@ -626,6 +626,13 @@ var hiP = {};
 function loadHi(sc){
   if (!sc) return Promise.resolve(null);
   if (hiP[sc.id]) return hiP[sc.id];
+  // بس المناظر اللي ليها نسخة عالية الدقة فعلًا (المعلنة في scenes.js) هي اللي بتتطلب،
+  // عشان مفيش طلب 404 لملف مش موجود ونرجع للصورة العادية بهدوء.
+  // لو القائمة نفسها مش موجودة (نسخة scenes.js قديمة متخزنة) بنكمل بالطريقة القديمة
+  if (!(window.SCENE_HI && window.SCENE_HI[sc.id]) &&
+      window.SCENE_HI_IDS && window.SCENE_HI_IDS.indexOf(sc.id) < 0) {
+    return Promise.resolve(null);
+  }
   hiP[sc.id] = new Promise(function(res){
     var done = function(){ var src = window.SCENE_HI && window.SCENE_HI[sc.id]; if (!src) { res(null); return; } var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_HI && window.SCENE_HI[sc.id]) { done(); return; }
@@ -880,6 +887,7 @@ function buildLook(){
     else sb.style.display = 'none';
     if (state.ci >= 0) sb.style.display = 'flex';
   }
+  window.__lookRefresh = render;
   render();
   buildFontPicker();
 }
@@ -927,6 +935,28 @@ function buildFontPicker(){
   $('fhint').textContent = arN(FONTS.length) + ' خطًا';
 }
 buildLook();
+// الشيب والألوان واسم الخط لازم يقرأوا من الحالة، مش يفضلوا على الوضع الافتراضي بعد إعادة التحميل
+function syncChips(){
+  Array.prototype.forEach.call(document.querySelectorAll('.chips[data-group]'), function(g){
+    var k = g.dataset.group;
+    var v = (state[k] === undefined || state[k] === null) ? '' : String(state[k]);
+    var any = false;
+    Array.prototype.forEach.call(g.children, function(c){
+      var cv = (c.dataset.v === undefined || c.dataset.v === null) ? '' : String(c.dataset.v);
+      var on = (cv === v);
+      c.classList.toggle('on', on);
+      if (on) any = true;
+    });
+    if (!any) { var first = g.querySelector('.chip'); if (first) first.classList.add('on'); }
+  });
+}
+function syncUI(){
+  try { syncChips(); } catch(e) {}
+  try { if (window.__lookRefresh) window.__lookRefresh(); } catch(e) {}
+  try { updateFcur(); } catch(e) {}
+  try { syncTools(); } catch(e) {}
+}
+syncUI();
 Promise.all(['Cairo400','Tajawal700'].map(function(f){ return document.fonts.load("40px '" + f + "'", 'اَلرَّبُّ Fr'); })).then(function(){
   draw();
 });
@@ -1383,12 +1413,14 @@ html[data-theme="dark"] .newd button{color:#b3a69b}
   setTimeout(function(){
     try{
       var o=JSON.parse(localStorage.getItem(DK)||'null');
-      if(!o || o.v!==1) return;
-      ['verse','sig'].forEach(function(id){ var n=el(id); if(n && o[id]!=null) n.value=o[id]; });
-      var st=o.st||{}; for(var k in st){ if(st[k]!==undefined) state[k]=st[k]; }
-      if(Array.isArray(o.ws)) state.ws=o.ws; else state.ws=[];
-      draw();
+      if(o && o.v===1){
+        ['verse','sig'].forEach(function(id){ var n=el(id); if(n && o[id]!=null) n.value=o[id]; });
+        var st=o.st||{}; for(var k in st){ if(st[k]!==undefined) state[k]=st[k]; }
+        if(Array.isArray(o.ws)) state.ws=o.ws; else state.ws=[];
+        draw();
+      }
     }catch(e){}
+    try{ syncUI(); }catch(e){}
   }, 80);
   var nd=el('newDesign');
   if(nd) nd.onclick=function(){
@@ -1398,7 +1430,7 @@ html[data-theme="dark"] .newd button{color:#b3a69b}
     state.manual=null; state.tx=0; state.ty=0;
     ['verse','sig'].forEach(function(id){ var n=el(id); if(n) n.value=''; });
     try{ localStorage.removeItem(DK); }catch(e){}
-    close(); draw();
+    close(); draw(); try{ syncUI(); }catch(e){}
   };
 })();
 </script>
