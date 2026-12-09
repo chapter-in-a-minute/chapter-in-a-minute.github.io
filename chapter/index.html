@@ -73,7 +73,11 @@ html[data-theme=dark]{--card-bg:#13242b;--card-border:1px solid #e5bd6a}
 .cq:not(.hot),.pbar,.tbtn2,a.card{border:var(--card-border)!important;border-radius:var(--card-r)!important;box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important}
 .cq.hot{border-radius:var(--card-r)!important}
 </style>
-<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style></head>
+<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><style id="chapter-back-pill">/* حبة رجوع 78×34 تحت دايرة الوضع — صفحة إصحاح بس (appbar.css المشترك بيخفيها لما الرجوع يبقى "/") */
+html body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{display:inline-flex!important;top:64px!important;right:12px!important;left:auto!important}
+html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{background:linear-gradient(180deg,#352b21,#241d17)!important}
+</style>
+</head>
 <body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع إصحاح X دقيقة وبنمسح كاشه هو بس
