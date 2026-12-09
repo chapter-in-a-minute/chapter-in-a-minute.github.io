@@ -396,6 +396,46 @@ html[data-theme=dark] .ybar .di.on{background:#7c2233!important;border-color:#7c
 .kempty{grid-column:1/-1;margin:0;padding:18px 6px;text-align:center;color:var(--m);font-size:.95rem;line-height:1.7}
 /* شبكة الأشهر سيبتها زي ما هي بالحرف (٤ / ٤ / ٦) — الكلام اللي اتوافق عليه في batch23 */
 @media(min-width:700px){.drum.ybar{grid-template-columns:repeat(8,max-content)!important;gap:4px!important}.ybar .di{min-width:0!important;padding:0 4px!important;font-size:.686rem!important}}
+</style><style id="b43-kaps-hdr">
+/* ===== b43: زرارين الهيدر + تفتيح الفراغ + قص كارت كبسولة اليوم ===== */
+header.top .hbtns{position:absolute!important;inset-inline-end:14px!important;top:calc(env(safe-area-inset-top) + 10px)!important;
+  display:flex!important;flex-direction:column!important;gap:6px!important;width:104px!important;z-index:7}
+header.top .hbtns .hbtn{display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:42px!important;box-sizing:border-box!important;padding:0 6px!important;
+  border:1.5px solid var(--gold)!important;border-radius:999px!important;background:var(--c)!important;color:var(--r)!important;
+  font-family:'KapsPlex',sans-serif!important;font-size:13px!important;font-weight:700!important;line-height:1!important;
+  text-decoration:none!important;box-shadow:var(--sh)!important;white-space:nowrap!important}
+header.top .hbtns a.hbtn:active{transform:scale(.97)!important}
+html[data-theme=dark] header.top .hbtns .hbtn{background:#241d17!important;color:#f2e8d4!important;border-color:rgba(229,189,106,.7)!important}
+@media(max-width:359px){header.top .hbtns{width:92px!important}header.top .hbtns .hbtn{font-size:11.5px!important;height:40px!important}}
+/* الفراغ اللي كان محجوز لزر «رجوع» المخفي تحت الأيقونة */
+header.top .tbk.plain .bl{display:none!important}
+/* الخط الأفقي تحت العنوان والفراغ اللي بعده */
+header.top::after{display:none!important}
+header.top{padding-bottom:0!important;border-bottom:0!important;box-shadow:none!important}
+main{padding-top:6px!important}
+.hero{margin:8px auto 16px!important}
+/* كارت كبسولة اليوم: التاريخ + الاسم + العنوان + الصورة بس */
+.hero .ph{aspect-ratio:440/108!important;height:auto!important}
+/* ===== صفحة كل الكبسولات ===== */
+.allsum{text-align:center;color:var(--m);font-family:'KapsPlex',sans-serif;font-size:.8rem;margin:2px 0 12px}
+.ayr{background:var(--c);border:1.5px solid var(--gold);border-radius:20px;box-shadow:var(--sh);padding:10px 12px 12px;margin:0 0 14px}
+.ayr h2{margin:0 0 8px;font-family:'KapsPlex',sans-serif;font-size:1.05rem;font-weight:700;color:var(--r);display:flex;align-items:center;gap:8px}
+.ayr h2 span{font-size:.72rem;font-weight:400;color:var(--m)}
+.amrow{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:1px dashed rgba(176,141,63,.4)}
+.amrow:nth-of-type(1){border-top:0}
+.amn{flex:0 0 56px;text-align:center;padding-top:5px;font-family:'KapsPlex',sans-serif;font-size:.72rem;font-weight:700;color:var(--r)}
+.adays{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:4px}
+.aday{position:relative;min-width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--gold2);border-radius:9px;background:var(--bg);color:var(--t);
+  font-family:'KapsPlex',sans-serif;font-size:11.5px;font-weight:700;text-decoration:none}
+.aday:active{transform:scale(.94)}
+.aday i{position:absolute;top:-5px;inset-inline-start:-4px;background:var(--r);color:#fff;border-radius:999px;
+  font-style:normal;font-size:8px;line-height:12px;padding:0 3px}
+html[data-theme=dark] .ayr{background:#241d17!important;border-color:#5a4a2e!important}
+html[data-theme=dark] .ayr h2,html[data-theme=dark] .amn{color:#e5bd6a!important}
+html[data-theme=dark] .aday{background:#171310!important;color:#f2e8d4!important;border-color:#5a4a2e!important}
+html[data-theme=dark] .amrow{border-top-color:rgba(217,179,106,.28)!important}
 </style><style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style></head><body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع كبسولات روحية وبنمسح كاشه هو بس
@@ -429,7 +469,7 @@ html[data-theme=dark] .ybar .di.on{background:#7c2233!important;border-color:#7c
 </script>
 
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
-<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar"><a class="bk bkmirror" data-back aria-hidden="true" tabindex="-1"></a><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" href="/aerf2/" data-back aria-label="رجوع">رجوع</a></header>
+<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="hbtns"><span class="hbtn stat" id="hbcnt" aria-label="عدد الكبسولات">— كبسولة</span><a class="hbtn" href="#/all">كل الكبسولات</a></div><div class="bar"><a class="bk bkmirror" data-back aria-hidden="true" tabindex="-1"></a><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" href="/aerf2/" data-back aria-label="رجوع">رجوع</a></header>
 <main id="m"></main>
 <button id="aboutBtn" type="button">عن التطبيق</button>
 <div id="about" hidden>
@@ -627,6 +667,24 @@ function other(){
   const L=ALL.filter(x=>!x.d);
   m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › صور أخرى</div><div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="${MB}th/${x.id}.webp" alt=""></a>`).join('')+`</div>`;
 }
+function allCaps(){
+  const yrs=[...new Set(D.map(x=>+x.d.slice(0,4)))].sort((a,b)=>b-a);
+  const by={};D.forEach(x=>{(by[x.d]=by[x.d]||[]).push(x)});
+  const f=D[0],l=D[D.length-1];
+  let out=`<div class="topbar"><a class="back" href="#/">رجوع</a><div class="crumb">كل الكبسولات</div></div>`+
+    `<p class="allsum">${A(D.length)} كبسولة · من ${mName(f.d)} ${A(f.d.slice(0,4))} لـ ${mName(l.d)} ${A(l.d.slice(0,4))}</p>`;
+  out+=yrs.map(y=>{
+    const keys=Object.keys(by).filter(k=>k.slice(0,4)===A(y)).sort();
+    const total=keys.reduce((s,k)=>s+by[k].length,0),months={};
+    keys.forEach(k=>{const mo=k.slice(5,7);(months[mo]=months[mo]||[]).push(k)});
+    return `<section class="ayr"><h2>${A(y)}<span>${A(total)} كبسولة</span></h2>`+
+      Object.keys(months).sort().map(mo=>`<div class="amrow"><span class="amn">${M[+mo-1]}</span><div class="adays">`+
+        months[mo].map(k=>{const L=by[k],d=+k.slice(8);
+          return `<a class="aday" href="#/c/${L[0].id}" aria-label="${A(d)} ${M[+mo-1]} ${A(y)}">${A(d)}${L.length>1?`<i>${A(L.length)}</i>`:''}</a>`}).join('')+
+        `</div></div>`).join('')+`</section>`;
+  }).join('');
+  m.innerHTML=out;scrollTo(0,0);
+}
 function cap(id){
   const x0=ALL.find(x=>x.id===id);if(!x0){home();return}
   const S=x0.d?D:ALL.filter(x=>!x.d),i=S.indexOf(x0),x=x0;
@@ -668,7 +726,7 @@ function route(){
   document.body.classList.remove('full');
   const h=location.hash.slice(2).split('/');
   if(h[0]=='y')home(h[1]);else if(h[0]=='m')month(h[1]);else if(h[0]=='c')cap(h[1]);
-  else if(h[0]=='o')other();else if(h[0]=='f')favList();else home();
+  else if(h[0]=='o')other();else if(h[0]=='f')favList();else if(h[0]=='all')allCaps();else home();
 }
 addEventListener('scroll',()=>{document.getElementById('top').style.display=scrollY>600?'block':'none'});
 addEventListener('keydown',e=>{
@@ -696,6 +754,7 @@ function applyData(d){
   ALL=d.slice().sort((a,b)=>(a.d||'9999')<(b.d||'9999')?-1:1);
   D=ALL.filter(x=>x.d);
   idx={};ALL.forEach(x=>idx[x.id]=x);
+  const hc=document.getElementById('hbcnt');if(hc)hc.textContent=A(D.length)+' كبسولة';
   route();hideSplash();
 }
 /* ١) النسخة المتخزنة تفتح فورًا  ٢) الشبكة تحدّث في الخلفية */
@@ -754,5 +813,4 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 <script src="appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
-<script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
 </body></html>
