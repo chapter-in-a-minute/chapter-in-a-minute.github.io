@@ -311,6 +311,57 @@ html[data-theme=dark] .grid.dgrid .daycard b{color:#e5bd6a!important}
 html[data-theme=dark] header.top h1{color:#e5bd6a!important}
 </style><link rel="stylesheet" href="appbar.css">
 <style id="chip-mirror">header.top .bkmirror{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}</style>
+<style id="kaps-fix">
+/* ===== ١) زر رجوع واضح في الركن اليمين تحت زرار الوضع (٩ ديسمبر) ===== */
+header.top .bkhub{position:absolute!important;top:calc(env(safe-area-inset-top) + 68px)!important;right:12px!important;z-index:6;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+  min-height:32px!important;padding:0 11px 0 9px!important;border:1.5px solid var(--gold)!important;border-radius:999px!important;
+  background:var(--c)!important;color:var(--r)!important;font-family:'KapsPlex',sans-serif!important;font-weight:700!important;
+  font-size:12px!important;line-height:1!important;text-decoration:none!important;box-shadow:var(--sh)!important}
+header.top .bkhub::before{content:"\2039";font-size:15px!important;line-height:1!important;color:var(--gold)!important;font-weight:800!important}
+header.top .bkhub:active{transform:scale(.97)}
+html[data-theme=dark] header.top .bkhub{background:#241d17!important;color:#f2e8d4!important;border-color:rgba(229,189,106,.7)!important}
+html[data-theme=dark] header.top .bkhub::before{color:#e5bd6a!important}
+@media(min-width:700px){header.top .bkhub{min-height:36px!important;font-size:13px!important;padding:0 13px 0 11px!important}}
+
+/* ===== ٢) كارت كبسولة اليوم: الجزء العلوي بس (شريط التاريخ + شريط العنوان) ===== */
+.hero{margin:2px auto 10px!important}
+.hero .ph{height:auto!important;aspect-ratio:4.06/1!important}
+.hero .nm{margin-top:2px!important;font-size:1.7rem!important}
+@media(min-width:700px){.hero .nm{font-size:1.9rem!important}}
+
+/* ===== ٣) بلوك التحكم: صفين بس جنب بكرة السنوات، مرفوع لفوق ===== */
+.toolcard{padding:8px 12px!important;margin:0 auto 14px!important}
+.ctrls{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important;margin:0!important}
+.ctrls>.drumwrap{grid-column:1!important;grid-row:1!important}
+.ctlrows{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:8px!important;min-width:0!important}
+.ctlrows .row1{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:center!important;gap:8px!important;min-width:0}
+.ctlrows .row1 .datebtn{flex:1 1 0!important;min-width:0!important;min-height:42px!important;padding:0 8px!important;font-size:.85rem!important;white-space:nowrap!important;justify-content:center}
+.ctlrows .row1 .gobtn{flex:1 1 0!important;min-width:0!important;min-height:42px!important;padding:0 8px!important;font-size:.85rem!important;white-space:nowrap!important}
+.ctlrows .zoomrow{margin:0!important;gap:8px!important}
+.ctlrows .zoomrow .btn{min-height:38px!important}
+@media(min-width:700px){
+  .ctlrows .row1 .datebtn{flex:0 1 auto!important;min-height:46px!important;padding:0 16px!important;font-size:1rem!important}
+  .ctlrows .row1 .gobtn{flex:0 0 auto!important;min-height:46px!important;padding:0 18px!important;font-size:.95rem!important}
+  .ctlrows .zoomrow .btn{min-height:40px!important}
+}
+
+/* ===== ٤) كروت الأشهر: ٤ في السطر على الموبايل والآيباد، ٦ على الديسكتوب ===== */
+.kgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.kgrid .card{padding:7px 5px 8px!important;border-radius:16px!important;gap:3px!important}
+.kgrid .card::before{inset:4px!important;border-radius:12px!important}
+.kgrid .ph{height:auto!important;aspect-ratio:1.4/1!important}
+.kgrid .card .nm{font-size:.78rem!important;line-height:1.3!important}
+.kgrid .card .sd{font-size:.65rem!important;line-height:1.3!important}
+@media(min-width:700px){
+  .kgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+  .kgrid .card{padding:12px 10px 13px!important;border-radius:24px!important;gap:6px!important}
+  .kgrid .card::before{inset:7px!important;border-radius:19px!important}
+  .kgrid .card .nm{font-size:1.2rem!important}
+  .kgrid .card .sd{font-size:.78rem!important}
+}
+@media(min-width:1000px){.kgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+</style>
 </head><body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع كبسولات روحية وبنمسح كاشه هو بس
@@ -344,7 +395,7 @@ html[data-theme=dark] header.top h1{color:#e5bd6a!important}
 </script>
 
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
-<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar"><a class="bk bkmirror" data-back aria-hidden="true" tabindex="-1"></a><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div></header>
+<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar"><a class="bk bkmirror" data-back aria-hidden="true" tabindex="-1"></a><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" href="/aerf2/" data-back aria-label="رجوع">رجوع</a></header>
 <main id="m"></main>
 <button id="aboutBtn" type="button">عن التطبيق</button>
 <div id="about" hidden>
@@ -406,8 +457,7 @@ function heroCard(){
   if(!x)return '';
   const today=(x.d===t);
   return `<a class="card hero" href="#/c/${x.id}"><span class="ph"><img loading="eager" src="${MB}th/${x.id}.webp" alt="" onerror="this.style.display='none'"></span>`+
-    `<span class="nm">${today?'كبسولة اليوم':'آخر كبسولة'}</span>`+
-    `<span class="sd">${mdLabel(x.d)}</span></a>`;
+    `<span class="nm">${today?'كبسولة اليوم':'آخر كبسولة'}</span></a>`;
 }
 function home(y){
   const yrs=yearsList(),want=+y;
@@ -418,12 +468,13 @@ function home(y){
      `<div class="ctrls"><div class="drumwrap"><div class="drum" id="drum">`+
        yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
      `</div></div>`+
-     `<button type="button" class="datebtn" id="jdbtn" onclick="openDate()">${mdLabel(todayStr())}</button>`+
-     `<button type="button" class="btn gobtn" onclick="openDate()">روح للتاريخ</button></div>`+
+     `<div class="ctlrows"><div class="row1">`+
+       `<button type="button" class="datebtn" id="jdbtn" onclick="openDate()">${mdLabel(todayStr())}</button>`+
+       `<button type="button" class="btn gobtn" onclick="openDate()">روح للتاريخ</button></div>`+
      `<div class="zoomrow"><button type="button" class="btn l s${zoom<=70?' dis':''}" data-z="m" onclick="z(-5)">A−</button>`+
        `<button type="button" class="btn l s" id="zp" onclick="z(0)">${zoom}%</button>`+
        `<button type="button" class="btn l s${zoom>=250?' dis':''}" data-z="p" onclick="z(5)">A+</button></div>`+
-   `</div>`+
+   `</div></div></div>`+
    `<div class="kgrid" id="mgrid">`+monthCards(curYear)+`</div>`;
   initDrum(yrs);
   scrollTo(0,0);
