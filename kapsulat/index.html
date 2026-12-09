@@ -828,4 +828,19 @@ function place(){var t=document.querySelector('.tbtn.thm,[data-theme-toggle],#th
  p.style.setProperty('top','8px','important');p.style.setProperty('right','14px','important');}
 place();setTimeout(place,250);setTimeout(place,900);
 addEventListener('resize',place,{passive:true});})();</script>
+<style id="unify-aerf">
+/* ===== توحيد الكروت والأزرار على لغة «اعرف»: نصف قطر ٢٠ · حد ١٫٥ ذهبي · نفس التدرج ===== */
+.card,.hero,.toolcard,.cap,.aboutbox,.aboutbox .aboutlead,.kgrid .card,.grid.dgrid .daycard,.daycard,.big{
+  border-radius:20px!important;
+  border:1.5px solid var(--gold)!important;
+  background:linear-gradient(180deg,var(--bg2),var(--c) 62%)!important;
+}
+.card::before,.kgrid .card::before,.big::before{border-radius:15px!important;border:1px solid var(--gold2)!important}
+.card .ph,.hero .ph{border-radius:14px!important}
+.btn,.gobtn,.datebtn,.zoomrow .btn{
+  border-radius:20px!important;
+  border:1.5px solid var(--gold)!important;
+  background:linear-gradient(180deg,var(--bg2),var(--c) 62%)!important;
+}
+</style>
 </body></html>
