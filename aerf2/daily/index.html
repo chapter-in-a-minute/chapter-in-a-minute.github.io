@@ -64,6 +64,13 @@ header.top{margin-top:0!important}
 /* الزرار هو الكارت: الخلفية منه مش من المغلّف */
 .tiles .rd>button{background:var(--card-bg)!important}
 </style>
+<style id="wide-card-row">
+/* wide cards (span 3+): الاسم يمين والشاهد شمال في سطر واحد */
+.tiles .rd[style*="span 3"]>button,.tiles .rd[style*="span 4"]>button,.tiles .rd[style*="span 5"]>button,.tiles .rd[style*="span 6"]>button{
+  flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;padding:7px 14px!important}
+.tiles .rd[style*="span 3"]>button .k,.tiles .rd[style*="span 4"]>button .k,.tiles .rd[style*="span 5"]>button .k,.tiles .rd[style*="span 6"]>button .k{flex:none;text-align:start}
+.tiles .rd[style*="span 3"]>button .refs,.tiles .rd[style*="span 4"]>button .refs,.tiles .rd[style*="span 5"]>button .refs,.tiles .rd[style*="span 6"]>button .refs{flex:1 1 auto;min-width:0;text-align:end}
+</style>
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
