@@ -283,10 +283,27 @@ label{font-size:12.5px!important;margin:5px 0 2px!important;line-height:1.5!impo
 .spins .daybox{margin-top:0!important;flex:0 0 auto!important;min-width:46px!important}
 .spins .daybox select{width:100%!important;padding:0 2px!important}
 .spins .daybox select{font-size:12.5px!important;padding:0 2px!important;border-radius:8px!important;height:22px!important;line-height:1!important;white-space:nowrap}
-.whl{height:38px!important;border-radius:9px!important}
-.whl::before,.whl::after{height:2px!important}
-.whl-box{padding:4px 0!important}
-.whl-it{height:28px!important;font-size:22px!important;line-height:1!important;color:#9a8f80!important;opacity:.55}
+.whl{height:50px!important;border-radius:9px!important}
+.whl::before,.whl::after{height:8px!important}
+.whl-box{padding:14px 0!important}
+.whl-it{height:20px!important;font-size:18px!important;line-height:1!important;color:#9a8f80!important;opacity:.55}
+/* PATCH57 مقاسات أبونا لعرض الخانات: اليوم والشهر نص العرض، السنة زي ما هي، واسم اليوم واخد الباقي */
+.spins>[data-whl="d"],.spins>[data-whl="m"]{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+.spins>[data-whl="y"]{flex:2 2 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+.spins .daybox{flex:3 3 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+.spins .daybox select{width:100%!important}
+/* PATCH58 خانة اسم اليوم بنفس ارتفاع العجلات ونفس لون ووضوح الأرقام */
+.spins .daybox{height:50px!important;display:flex!important;align-items:center!important}
+.spins .daybox select{height:50px!important;border-radius:9px!important;font-size:17px!important;font-weight:700!important;
+  color:#7c2233!important;-webkit-text-fill-color:#7c2233!important;opacity:1!important;
+  background:#fffdf8!important;border:1px solid #dcc9a2!important;padding:0 6px!important;line-height:1!important;text-align:center!important}
+html[data-theme="dark"] .spins .daybox select{color:#e6bf5e!important;-webkit-text-fill-color:#e6bf5e!important;background:#241d17!important;border-color:#3a2f24!important}
+/* PATCH59 حجم العنوان وتباعد الأسطر: الكلمة والقيمة والسلايدر في سطر واحد والفراغات أقل ما يمكن */
+.ctlrow{display:flex;align-items:center;gap:6px;margin:0 0 4px!important;min-height:44px}
+.ctlrow:last-of-type{margin-bottom:8px!important}
+.ctlrow label{margin:0!important;font-size:12.5px!important;line-height:1.2!important;white-space:nowrap;flex:0 0 auto}
+.ctlrow .badge{min-width:44px!important;flex:0 0 auto;justify-content:center;font-size:12.5px!important;padding:3px 8px!important}
+.ctlrow input[type=range]{flex:1 1 0;width:auto!important;min-width:56px;margin:0!important;height:34px!important}
 .whl-it.on{opacity:1!important;color:#7c2233!important;font-weight:700!important}
 html[data-theme="dark"] .whl-it{color:#b3a69b!important}
 html[data-theme="dark"] .whl-it.on{color:#e6bf5e!important}
@@ -403,15 +420,15 @@ html[data-theme="dark"] .palbtn.on{background:#e6bf5e;color:#241d17;border-color
 
     <div class="preview">
       <div class="card">
-        <label style="margin-top:0">حجم العنوان</label>
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="ctlrow" id="tRow">
+          <label for="tScale">حجم العنوان</label>
+          <span class="badge" id="tVal">٧٠٪</span>
           <input id="tScale" type="range" min="50" max="100" step="5" value="70" aria-label="حجم العنوان">
-          <span class="badge" id="tVal" style="min-width:56px;justify-content:center">٧٠٪</span>
         </div>
-        <label>تباعد الأسطر</label>
-        <div style="display:flex;align-items:center;gap:10px">
+        <div class="ctlrow" id="lRow">
+          <label for="lhRange">تباعد الأسطر</label>
+          <span class="badge" id="lhVal">٨٥٪</span>
           <input id="lhRange" type="range" min="0" max="9" step="1" value="0" aria-label="تباعد الأسطر">
-          <span class="badge" id="lhVal" style="min-width:56px;justify-content:center">٨٥٪</span>
         </div>
         <canvas id="cv" width="976" height="1600"></canvas>
         <button class="btn" id="dl">
@@ -1391,7 +1408,7 @@ function wheelify(sel){
   const s=$(sel); if(!s||s.dataset.whl) return; s.dataset.whl='1';
   const wrap=document.createElement('div'); wrap.className='whl';
   const box=document.createElement('div'); box.className='whl-box'; wrap.appendChild(box);
-  s.parentNode.insertBefore(wrap,s); s.classList.add('whl-sel');
+  s.parentNode.setAttribute('data-whl', sel.slice(1)); s.parentNode.insertBefore(wrap,s); s.classList.add('whl-sel');
   function build(){
     box.innerHTML='';
     [].forEach.call(s.options,function(o){
