@@ -50,3 +50,22 @@ th{background:#f1ead9;font-weight:600}
 .totop.on{display:block}
 .ref{font-size:.88em;color:#445;margin:.35em 0;direction:ltr;text-align:left}
 @media(min-width:900px){main{max-width:860px;padding:22px 20px 100px}.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+
+/* ===== توحيد الشكل مع يومية: رأس، كروت، أزرار، إيقاع فراغات ١٢/٢٤ ===== */
+:root{--u-hi:rgba(255,255,255,.62);--u-sh:0 6px 16px rgba(90,60,30,.14);--u-gold:#b08d3f}
+html body .hdr{background:var(--bg);color:var(--acc2);border-bottom:1.5px solid var(--u-gold);box-shadow:0 4px 12px rgba(90,60,30,.12);flex-wrap:wrap;padding:10px 14px 12px;gap:10px 8px;justify-content:space-between}
+html body .hdr .ttl{order:3;flex:1 0 100%;text-align:center;font-size:1.25em;color:var(--acc2)}
+html body .hdr .home{order:1;font-size:0;width:78px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--u-gold);border-radius:999px;background:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0)),#fffdf8;box-shadow:var(--u-sh);color:var(--acc2)}
+html body .hdr .home::after{content:"رجوع";font-size:15px;font-weight:700;line-height:1}
+html body .hdr .tools{order:2;gap:8px}
+html body .hdr button{min-width:46px;min-height:40px;border:1.5px solid var(--u-gold);border-radius:999px;background:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0)),#fffdf8;color:var(--acc2);font-weight:700;font-size:.95em;box-shadow:var(--u-sh)}
+html body .tabs{top:0;position:static;gap:12px}
+html body main{padding-top:20px}
+html body .grid,html body .chips{gap:12px}
+html body .card,html body .sec,html body .q,html body .key,html body .callout,html body .verse,html body .disc{border:1.5px solid var(--u-gold);border-radius:20px;box-shadow:var(--u-sh);background-image:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0) 60%)}
+html body .grid{align-items:stretch}
+html body .card{display:flex;flex-direction:column;justify-content:center}
+html body .chip,html body .tabs a,html body .scale button{border:1.5px solid var(--u-gold);background:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0)),var(--card);box-shadow:0 4px 10px rgba(90,60,30,.10);min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px}
+html body .tabs a.on,html body .scale button.on{background:var(--acc);border-color:var(--acc)}
+html body .sec,html body .q,html body .key,html body .callout,html body .verse,html body .disc{margin:12px 0}
+html body table{border:1.5px solid var(--u-gold);border-radius:20px;box-shadow:var(--u-sh);border-collapse:separate;border-spacing:0}
