@@ -51,6 +51,11 @@ html.lite .wrap{min-height:0!important;padding-bottom:calc(22px + env(safe-area-
 html[data-theme=dark]{--card-bg:#13242b;--card-border:1px solid #e5bd6a}
 .card,.row{border:var(--card-border)!important;border-radius:var(--card-r)!important;box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important;overflow:hidden}
 </style>
+<style id="card-tokens-occ">
+/* card-tokens: occasions hub, stronger selectors */
+#app .grid.two a.card.card,#app a.row.row{border:var(--card-border)!important;border-radius:var(--card-r)!important;box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important;overflow:hidden}
+#app .grid.two a.card.card::before{display:none!important}
+</style>
 </head>
 <body>
 <div id="app"><p class="loading">…</p></div>
