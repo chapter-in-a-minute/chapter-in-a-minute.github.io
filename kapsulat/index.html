@@ -668,7 +668,7 @@ function other(){
   m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › صور أخرى</div><div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="${MB}th/${x.id}.webp" alt=""></a>`).join('')+`</div>`;
 }
 function allCaps(){
-  const yrs=[...new Set(D.map(x=>+x.d.slice(0,4)))].sort((a,b)=>b-a);
+  const yrs=[...new Set(D.map(x=>+x.d.slice(0,4)))].sort((a,b)=>a-b);
   const by={};D.forEach(x=>{(by[x.d]=by[x.d]||[]).push(x)});
   const f=D[0],l=D[D.length-1];
   let out=`<div class="topbar"><div class="crumb"><a href="#/">الفهرس</a> › كل الكبسولات</div></div>`+
