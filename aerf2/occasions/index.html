@@ -21,25 +21,26 @@
 <style id="occ-hub-fix">
 /* ===== عظات مناسبات داخل اعرف: زر رجوع قياسي + مربع «تابع من حيث توقفت» في ركن الستارة فوق شمال ===== */
 html.lite header.top .hubbox{position:absolute;top:calc(env(safe-area-inset-top) + 5px);left:0;z-index:3;
-  display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:min(132px,36vw);text-align:start}
-html.lite header.top .bkhub{display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  display:flex;flex-direction:column;align-items:flex-start;width:132px;max-width:calc(50vw - 34px);text-align:start}
+html.lite header.top .bkhub{position:absolute;top:58px;right:12px;z-index:4;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
   min-height:32px;padding:0 11px 0 9px;border:1.5px solid var(--gold,#a97b22);border-radius:999px;
   background:var(--card,#fffdf8);color:var(--acc,#14566a);font-family:inherit;font-weight:800;font-size:12px;
   line-height:1;text-decoration:none;box-shadow:0 2px 8px -4px rgba(60,35,10,.35)}
 html.lite header.top .bkhub::before{content:"\2039";font-size:15px;line-height:1;color:var(--gold,#a97b22)}
 html.lite header.top .bkhub:active{transform:scale(.97)}
-html.lite header.top a.cont.mini{margin:0;padding:5px 7px;border-radius:12px;border:1px solid rgba(169,123,34,.5);
-  box-shadow:none;gap:1px;text-align:start;width:100%}
-html.lite header.top a.cont.mini .ck{font-size:9px;line-height:1.3}
-html.lite header.top a.cont.mini .ct{font-size:11px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.lite header.top a.cont.mini .cs{font-size:8.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.lite header.top a.cont.mini{margin:0;padding:7px 9px;border-radius:12px;border:1px solid rgba(169,123,34,.5);
+  box-shadow:none;gap:2px;text-align:start;width:100%;white-space:normal}
+html.lite header.top a.cont.mini .ck{font-size:11px;line-height:1.3}
+html.lite header.top a.cont.mini .ct{font-size:15px;line-height:1.25;overflow:visible;text-overflow:clip;white-space:normal}
+html.lite header.top a.cont.mini .cs{font-size:11px;line-height:1.3;overflow:visible;text-overflow:clip;white-space:normal}
 @media (min-width:700px){
-  html.lite header.top .hubbox{width:180px}
+  html.lite header.top .hubbox{width:300px;max-width:none}
   html.lite header.top .bkhub{min-height:36px;font-size:13px;padding:0 13px 0 11px}
-  html.lite header.top a.cont.mini{padding:6px 9px}
-  html.lite header.top a.cont.mini .ck{font-size:10.5px}
-  html.lite header.top a.cont.mini .ct{font-size:12.5px}
-  html.lite header.top a.cont.mini .cs{font-size:9.5px}
+  html.lite header.top a.cont.mini{padding:9px 11px}
+  html.lite header.top a.cont.mini .ck{font-size:13px}
+  html.lite header.top a.cont.mini .ct{font-size:17px}
+  html.lite header.top a.cont.mini .cs{font-size:13px}
 }
 /* الفراغ الزيادة آخر الصفحة */
 html.lite .wrap{min-height:0!important;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}

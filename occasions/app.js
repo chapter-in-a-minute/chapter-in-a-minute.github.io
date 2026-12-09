@@ -65,7 +65,7 @@ const LITE_PAGE = document.documentElement.classList.contains('lite'); /* الص
       if (lsm) resume = `<a class="cont${LITE_PAGE ? ' mini' : ''}" href="#/d/${lsid}/${lti}/${li}"><span class="ck">تابع من حيث توقفت</span><span class="ct">${esc(lsm.t)}</span><span class="cs">${esc(lsec.name)} · ${esc(ltt.n)}</span></a>`;
     }
     /* داخل اعرف: زر الرجوع القياسي + «تابع من حيث توقفت» في مربع صغير فوق شمال جوه الستارة */
-    if (LITE_PAGE) h = h.replace('<header class="top">', '<header class="top"><div class="hubbox"><a class="bkhub" href="/" data-back aria-label="رجوع">رجوع</a>' + resume + '</div>');
+    if (LITE_PAGE) h = h.replace('<header class="top">', '<header class="top"><a class="bkhub" href="/" data-back aria-label="رجوع">رجوع</a><div class="hubbox">' + resume + '</div>');
     else h += resume;
     const f = fav.length;
     h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card${c ? '' : ' soon'}" href="#/s/${s.id}"><img class="ph" src="${DB}img/${s.id}.jpg" alt="" width="640" height="480"><span class="nm">${esc(s.name)}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
