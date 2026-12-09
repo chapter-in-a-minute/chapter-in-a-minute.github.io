@@ -1,52 +1,51 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>أنماط الشخصية · اعرف الشخصية</title>
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f5efe3">
 <meta name="description" content="أنماط الشخصية: النماذج العلمية، والأمزجة الأربعة، وطرق قراءة المتحدث، وأسلوب التعامل مع كل نمط. يعمل دون إنترنت.">
+<link rel="icon" type="image/png" sizes="32x32" href="/psychopathy/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/psychopathy/favicon-16.png">
+<link rel="apple-touch-icon" href="/psychopathy/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("psy.theme");if(t)document.documentElement.setAttribute("data-theme",t);
+var z=localStorage.getItem("psy.z"),lh=localStorage.getItem("psy.lh");
+if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.documentElement.style.setProperty("--lh",lh);}catch(e){}</script>
+<link rel="stylesheet" href="/psychopathy/ui.css">
 <link rel="stylesheet" href="patterns.css">
 </head>
 <body>
-<header class="hdr">
-  <a class="home" href="./" aria-label="رجوع">→</a>
-  <div class="ttl">أنماط الشخصية</div>
-  <div class="tools">
-    <button id="fsm" aria-label="تصغير الخط">A−</button>
-    <button id="fsp" aria-label="تكبير الخط">A+</button>
-    <button id="ls" aria-label="تباعد الأسطر">↕</button>
+<div class="prog" aria-hidden="true"></div>
+<header class="hd">
+  <div class="hd-in">
+    <div class="hd-top">
+      <div class="side"><a class="pillbtn" href="/psychopathy/" data-back aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>رجوع</span></a></div>
+      <a class="hd-icon" href="./" aria-label="أنماط الشخصية"><img src="/psychopathy/icon-192.png" alt="" width="58" height="58"></a>
+      <div class="side"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
+    </div>
+    <div class="hd-t">
+      <h1>أنماط الشخصية</h1>
+      <p>كيف تفهم شخصية من أمامك وتتعامل معه</p>
+    </div>
+    <div class="tools" role="group" aria-label="أدوات القراءة">
+      <button class="pillbtn" type="button" data-act="zout" aria-label="تصغير الخط">أ−</button>
+      <button class="pillbtn pct" type="button" data-act="pct" aria-label="إرجاع حجم الخط إلى ١٠٠٪">١٠٠٪</button>
+      <button class="pillbtn" type="button" data-act="zin" aria-label="تكبير الخط">أ+</button>
+      <button class="pillbtn" type="button" data-act="lhout" aria-label="تقليل تباعد الأسطر">ت−</button>
+      <button class="pillbtn" type="button" data-act="lhin" aria-label="زيادة تباعد الأسطر">ت+</button>
+    </div>
   </div>
 </header>
-<main id="app"><p class="load">…</p></main>
-<button id="top" class="totop" aria-label="أعلى">↑</button>
-<script>if ('serviceWorker' in navigator) { if ('serviceWorker' in navigator) {
-  var hadSW = !!navigator.serviceWorker.controller, done = false, GUARD = 'anmat-sw-reloaded';
-  function reloadOnce() {
-    if (!hadSW || done) return;
-    try { if (sessionStorage.getItem(GUARD)) return; sessionStorage.setItem(GUARD, '1'); } catch (e) { }
-    done = true; location.reload();
-  }
-  function poke(reg) { try { if (reg && reg.waiting) { reg.waiting.postMessage('skip'); reloadOnce(); } } catch (e) { } }
-  function start(reg) {
-    try { reg.update(); } catch (e) { }
-    poke(reg);
-    if (reg.waiting && navigator.serviceWorker.controller) reloadOnce();
-    reg.addEventListener('updatefound', function () {
-      var nw = reg.installing; if (!nw) return;
-      nw.addEventListener('statechange', function () {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) { try { nw.postMessage('skip'); } catch (e) { } reloadOnce(); }
-      });
-    });
-    var n = 0, iv = setInterval(function () { n++; poke(reg); if (n > 15) clearInterval(iv); }, 1000);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) { } } });
-    setInterval(function () { try { reg.update(); } catch (e) { } }, 1800000);
-  }
-  addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(start).catch(function () { });
-  });
-} }</script>
-<script src="patterns.js"></script>
+<main id="app"><p class="empty">…</p></main>
+<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer>
+<button class="totop" type="button" data-act="top" aria-label="أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:22px;height:22px"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="/psychopathy/ui.js" defer></script>
+<script src="patterns.js" defer></script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})})}</script>
 </body>
 </html>

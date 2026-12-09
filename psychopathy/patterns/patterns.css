@@ -1,71 +1,31 @@
-:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#233;--muted:#6b7280;--line:#e4dccb;--acc:#0f766e;--acc2:#7c2233;--gold:#b0862f;--fs:17px;--lh:1.85}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:var(--fs);line-height:var(--lh);-webkit-text-size-adjust:100%}
-.hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--acc);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.hdr .home{color:#fff;text-decoration:none;font-size:22px;line-height:1;padding:4px 8px;border-radius:10px;background:rgba(255,255,255,.15)}
-.hdr .ttl{font-weight:700;font-size:1.05em;flex:1}
-.hdr .tools{display:flex;gap:6px}
-.hdr button{border:0;border-radius:10px;padding:7px 11px;font:inherit;font-size:.85em;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
-main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
-.load{text-align:center;color:var(--muted);padding:40px}
-h1{font-size:1.45em;margin:.2em 0 .4em;line-height:1.5}
-h2{font-size:1.18em;margin:1.2em 0 .4em;color:var(--acc2)}
-h3{font-size:1.05em;margin:1em 0 .3em;color:var(--acc)}
-p{margin:.55em 0}
-ul{margin:.5em 0;padding-inline-start:1.2em}
-li{margin:.3em 0}
-.lead{color:#455;font-size:1.02em}
-.disc{background:#fff7e6;border:1px solid #eadcbb;border-radius:14px;padding:10px 12px;color:#6b5316;font-size:.9em;margin:12px 0}
-.key{background:linear-gradient(180deg,#fffdf6,#fdf6e6);border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:1.02em}
-.key p{margin:.35em 0}
-.callout{background:#eef7f5;border:1px solid #cfe6e1;border-radius:14px;padding:11px 13px;margin:12px 0}
-.verse{background:#fbf7ef;border:1px dashed #d9c9a8;border-radius:14px;padding:11px 13px;margin:12px 0;color:#5b4a2a}
-.verse .ref{display:block;color:var(--gold);font-size:.85em;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:.88em;color:#334;text-decoration:none}
-.chip:active{background:#f0e8d8}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:14px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04);text-decoration:none;color:inherit;display:block}
-.card:active{transform:scale(.99)}
-.card .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--acc);color:#fff;font-size:.78em;margin-inline-end:6px}
-.card b{font-size:1.02em}
-.card span.s{display:block;color:var(--muted);font-size:.85em;margin-top:4px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0;position:sticky;top:52px;background:var(--bg);z-index:10}
-.tabs a{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:.86em;color:#334;text-decoration:none}
-.tabs a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.sec{border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin:12px 0;background:var(--card)}
-.sec h3{margin-top:0}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9em;background:var(--card);border-radius:12px;overflow:hidden}
-th,td{border:1px solid var(--line);padding:8px 9px;text-align:start;vertical-align:top}
-th{background:#f1ead9;font-weight:600}
-.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin:10px 0}
-.q .t{margin-bottom:8px}
-.scale{display:flex;gap:6px;flex-wrap:wrap}
-.scale button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:.85em;cursor:pointer}
-.scale button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.bar{height:8px;background:#eee5d3;border-radius:99px;overflow:hidden;margin:6px 0}
-.bar i{display:block;height:100%;background:var(--acc)}
-.totop{position:fixed;inset-inline-start:14px;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--acc2);color:#fff;font-size:20px;box-shadow:0 3px 10px rgba(0,0,0,.25);display:none;z-index:30}
-.totop.on{display:block}
-.ref{font-size:.88em;color:#445;margin:.35em 0;direction:ltr;text-align:left}
-@media(min-width:900px){main{max-width:860px;padding:22px 20px 100px}.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
-
-/* ===== توحيد الشكل مع يومية: رأس، كروت، أزرار، إيقاع فراغات ١٢/٢٤ ===== */
-:root{--u-hi:rgba(255,255,255,.62);--u-sh:0 6px 16px rgba(90,60,30,.14);--u-gold:#b08d3f}
-html body .hdr{background:var(--bg);color:var(--acc2);border-bottom:1.5px solid var(--u-gold);box-shadow:0 4px 12px rgba(90,60,30,.12);flex-wrap:wrap;padding:10px 14px 12px;gap:10px 8px;justify-content:space-between}
-html body .hdr .ttl{order:3;flex:1 0 100%;text-align:center;font-size:1.25em;color:var(--acc2)}
-html body .hdr .home{order:1;font-size:0;width:78px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--u-gold);border-radius:999px;background:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0)),#fffdf8;box-shadow:var(--u-sh);color:var(--acc2)}
-html body .hdr .home::after{content:"رجوع";font-size:15px;font-weight:700;line-height:1}
-html body .hdr .tools{order:2;gap:8px}
-html body .hdr button{min-width:46px;min-height:40px;border:1.5px solid var(--u-gold);border-radius:999px;background:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0)),#fffdf8;color:var(--acc2);font-weight:700;font-size:.95em;box-shadow:var(--u-sh)}
-html body .tabs{top:0;position:static;gap:12px}
-html body main{padding-top:20px}
-html body .grid,html body .chips{gap:12px}
-html body .card,html body .sec,html body .q,html body .key,html body .callout,html body .verse,html body .disc{border:1.5px solid var(--u-gold);border-radius:20px;box-shadow:var(--u-sh);background-image:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0) 60%)}
-html body .grid{align-items:stretch}
-html body .card{display:flex;flex-direction:column;justify-content:center}
-html body .chip,html body .tabs a,html body .scale button{border:1.5px solid var(--u-gold);background:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0)),var(--card);box-shadow:0 4px 10px rgba(90,60,30,.10);min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px}
-html body .tabs a.on,html body .scale button.on{background:var(--acc);border-color:var(--acc)}
-html body .sec,html body .q,html body .key,html body .callout,html body .verse,html body .disc{margin:12px 0}
-html body table{border:1.5px solid var(--u-gold);border-radius:20px;box-shadow:var(--u-sh);border-collapse:separate;border-spacing:0}
+/* «أنماط الشخصية» — طبقة خاصة فوق نظام تصميم «افهم النفسية» */
+main{padding-top:14px}
+.lead{color:var(--muted);font-size:.95em;margin:.2em 0 .8em}
+.disc{margin:12px 0;padding:12px 14px;border:1px solid var(--gold-soft);border-inline-start:5px solid var(--gold);
+  border-radius:var(--r-sm);background:var(--surface2);font-size:.86em;line-height:1.8;color:var(--ink)}
+.key{margin:14px 0;padding:14px 16px;border:1px solid var(--gold-soft);border-inline-start:5px solid var(--gold);
+  border-radius:var(--r-sm);background:var(--surface2);font-size:.95em}
+.key p{margin:0 0 .6em}.key p:last-child{margin:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin:6px 0 0;-webkit-overflow-scrolling:touch}
+.tabs a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:0 15px;border-radius:999px;
+  border:1.5px solid var(--gold);background:var(--surface);color:var(--ink);text-decoration:none;font-size:.83em;font-weight:700}
+.tabs a.on{background:var(--maroon);border-color:var(--maroon);color:#fffdf7}
+.patnum{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;
+  background:var(--maroon);color:#fffdf7;font-size:.72em;font-weight:700;margin-inline-end:10px;vertical-align:middle}
+.pat-h{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.pat-h h1{margin:0;font-size:1.24em;line-height:1.45;color:var(--maroon-ink)}
+.secblock{margin:16px 0 0}
+.secblock h3{margin:0 0 8px;font-size:1em;color:var(--teal)}
+.secblock p{margin:.5em 0}
+.bar{height:10px;border-radius:999px;background:var(--surface2);border:1px solid var(--gold-soft);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--maroon),var(--gold));border-radius:999px}
+.scale{display:grid;gap:8px;margin-top:10px}
+@media(min-width:560px){.scale{grid-auto-flow:column;grid-auto-columns:1fr}}
+.scale button{min-height:46px;border:1.5px solid var(--gold-soft);border-radius:12px;background:var(--surface);
+  color:inherit;font:inherit;font-size:.85em;cursor:pointer}
+.scale button.on{border-color:var(--maroon);background:var(--maroon);color:#fffdf7;font-weight:700}
+.qrow{padding:14px;border:1px solid var(--gold-soft);border-radius:var(--r-sm);background:var(--surface2);margin-bottom:12px}
+.qrow .t{font-weight:700;font-size:.92em;margin-bottom:8px}
+#qdone{min-height:50px;padding:0 22px;border:1.5px solid var(--maroon);border-radius:999px;background:var(--maroon);
+  color:#fffdf7;font:inherit;font-weight:700;font-size:.92em;cursor:pointer;margin:6px 0 0}
+.ref{font-size:.86em;color:var(--muted);margin:.4em 0;line-height:1.8}

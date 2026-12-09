@@ -1,91 +1,227 @@
 <!doctype html>
-<html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta charset="utf-8" />
+<meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5efe3">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="افهم النفسية">
-<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/1290x2796.png">
-<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash/1179x2556.png">
-<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash/1284x2778.png">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="splash/1242x2688.png">
-<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="splash/1170x2532.png">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="splash/1125x2436.png">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="splash/828x1792.png">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="splash/750x1334.png">
-<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="splash/1536x2048.png">
-<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="splash/1668x2388.png">
-<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
-<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)" href="splash/1640x2360.png">
-<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
-<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
-
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0f766e" />
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
-<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png" />
-<link rel="manifest" href="./manifest.webmanifest" />
-<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="/psychopathy/splash/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="/psychopathy/splash/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="/psychopathy/splash/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="/psychopathy/splash/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="/psychopathy/splash/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="/psychopathy/splash/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="/psychopathy/splash/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="/psychopathy/splash/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="/psychopathy/splash/1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="/psychopathy/splash/1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="/psychopathy/splash/2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)" href="/psychopathy/splash/1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="/psychopathy/splash/1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="/psychopathy/splash/1488x2266.png">
+<meta name="description" content="تطبيق تفاعلي يشرح علم النفس والاضطرابات النفسية والسلوك بلغة واضحة، بمصادر حديثة.">
+<link rel="icon" type="image/png" sizes="32x32" href="/psychopathy/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/psychopathy/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/psychopathy/favicon-48.png">
+<link rel="manifest" href="/psychopathy/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/psychopathy/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>افهم النفسية</title>
-  <script type="module" crossorigin src="./assets/index-e21a0e66.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CevOlcb3.css">
-  <link rel="stylesheet" href="./polish.css">
-  <script>try{var t=localStorage.getItem("psy.theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="appbar.css">
-<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style></head>
+<script>try{var t=localStorage.getItem("psy.theme");if(t)document.documentElement.setAttribute("data-theme",t);
+var z=localStorage.getItem("psy.z"),lh=localStorage.getItem("psy.lh");
+if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.documentElement.style.setProperty("--lh",lh);}catch(e){}</script>
+<link rel="stylesheet" href="/psychopathy/ui.css">
+</head>
 <body>
-<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
- self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع افهم نفسية وبنمسح كاشه هو بس
- (psy-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
- على نفس الأصل، ومش بنعمل أي مسح وإحنا أوفلاين. */
-(function(){try{
- if(sessionStorage.getItem('sh-tried'))return;
- var BASE=(function(){try{return new URL('./',document.baseURI).href}catch(e){return location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}})();
- function ownCaches(){return caches.keys().then(function(ks){return ks.filter(function(k){return k.indexOf('psy-')===0})}).catch(function(){return[]})}
- function ownRegs(){
-  if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve([]);
-  return navigator.serviceWorker.getRegistrations().then(function(rs){return rs.filter(function(r){
-   if(r.scope===BASE)return true;
-   var bp;try{bp=new URL(BASE).pathname}catch(e){bp='/'}
-   var w=[r.active,r.waiting,r.installing];
-   for(var i=0;i<w.length;i++){var u=w[i]&&w[i].scriptURL;if(u){var p;try{p=new URL(u).pathname}catch(e){p=''};p=p.slice(0,p.lastIndexOf('/')+1);if(p===bp)return true}}
-   return false})}).catch(function(){return[]});
- }
- function fail(){
-  if(sessionStorage.getItem('sh-tried'))return;
-  if(navigator.onLine===false)return;
-  sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  var done=function(){try{void 0}catch(e){}};
-  Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
-               ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
- }
- addEventListener('error',function(){setTimeout(fail,300)},true);
- setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
-}catch(e){}})();
-/* <<<end heal-scope>>> */
-</script>
-<div id="root"></div>
-<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer><script src="./polish.js" defer></script><script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
-(function(){try{
- if(!('serviceWorker' in navigator))return;
- var had=!!navigator.serviceWorker.controller,re=false,GUARD='psy-sw-reloaded';
- function reloadOnce(){ if(!had||re)return; try{ if(sessionStorage.getItem(GUARD))return; sessionStorage.setItem(GUARD,'1'); }catch(e){} re=true; void 0; }
- function poke(r){ try{ if(r&&r.waiting){ void 0; reloadOnce(); } }catch(e){} }
- function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update()}catch(e){};poke(r);
-   var n=0,iv=setInterval(function(){n++;poke(r);if(n>15)clearInterval(iv)},1000);})}catch(e){}}
- addEventListener('load',upd);
- document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
- setInterval(upd,1800000);
- navigator.serviceWorker.addEventListener('controllerchange',reloadOnce);
-}catch(e){}})();
-</script>
-<script src="appbar.js" defer></script>
+<div class="prog" aria-hidden="true"></div>
+<header class="hd">
+  <div class="hd-in">
+    <div class="hd-top">
+      <div class="side"><a class="pillbtn" href="/aerf2/" data-back aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>رجوع</span></a></div>
+      <a class="hd-icon" href="/psychopathy/" aria-label="افهم النفسية"><img src="/psychopathy/icon-192.png" alt="" width="58" height="58"></a>
+      <div class="side"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
+    </div>
+    <div class="hd-t">
+      <h1>افهم النفسية</h1>
+      <p>علم النفس والاضطرابات والسلوك بلغة واضحة</p>
+    </div>
+    <div class="tools" role="group" aria-label="أدوات القراءة">
+  <button class="pillbtn" type="button" data-act="zout" aria-label="تصغير الخط">أ−</button>
+  <button class="pillbtn pct" type="button" data-act="pct" aria-label="إرجاع حجم الخط إلى ١٠٠٪">١٠٠٪</button>
+  <button class="pillbtn" type="button" data-act="zin" aria-label="تكبير الخط">أ+</button>
+  <button class="pillbtn" type="button" data-act="lhout" aria-label="تقليل تباعد الأسطر">ت−</button>
+  <button class="pillbtn" type="button" data-act="lhin" aria-label="زيادة تباعد الأسطر">ت+</button>
+</div>
+  </div>
+</header>
+<main class="wide">
+  <nav class="crumbs" aria-label="مسار"><a href="/aerf2/">المدخل</a><span aria-hidden="true">/</span><span>افهم النفسية</span></nav>
+  <figure class="cover"><img src="/psychopathy/photos/door-cover.png" alt="" width="1200" height="750" loading="eager"><figcaption>صورة توضيحية أنشئت لهذا التطبيق، وليست صورة شخص.</figcaption></figure>
+  <div class="searchbox">
+    <label class="sr" for="q">ابحث في الأقسام والمواضيع</label>
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في الأقسام والمواضيع" data-search>
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
+  </div>
+  <div class="chips" role="group" aria-label="تصفية الأقسام"><button class="chip" type="button" data-filter="all" aria-pressed="true">الكل</button>
+<button class="chip" type="button" data-filter="intro" aria-pressed="false">مدخل إلى علم النفس</button>
+<button class="chip" type="button" data-filter="brain" aria-pressed="false">الدماغ والسلوك</button>
+<button class="chip" type="button" data-filter="personality" aria-pressed="false">الشخصية</button>
+<button class="chip" type="button" data-filter="psychopathy" aria-pressed="false">السيكوباتي واضطرابات الشخصية</button>
+<button class="chip" type="button" data-filter="disorders" aria-pressed="false">الاضطرابات الشائعة</button>
+<button class="chip" type="button" data-filter="why" aria-pressed="false">لماذا نفعل ما نفعل</button>
+<button class="chip" type="button" data-filter="child" aria-pressed="false">الطفل والمراهق</button>
+<button class="chip" type="button" data-filter="treatment" aria-pressed="false">العلاج والشفاء</button>
+<button class="chip" type="button" data-filter="spiritual" aria-pressed="false">الجانب الروحي والرعوي</button>
+<button class="chip" type="button" data-filter="skills" aria-pressed="false">مهارات عملية وحماية</button>
+<button class="chip" type="button" data-filter="patterns" aria-pressed="false">أنماط الشخصية</button></div>
+  <div class="sec-h"><h2>الفهرس</h2><span class="cnt">عشرة أقسام</span></div>
+  <div class="grid" data-grid>
+<a class="card" href="/psychopathy/sec/intro.html" data-id="intro" data-topics="علم النفس والطب النفسي|كيف يُشخَّص الاضطراب|مناهج البحث في علم النفس|الدليل DSM-5-TR وتصنيف ICD-11" data-search-text="مدخل إلى علم النفس ما الفرق بين علم النفس والطب النفسي، وكيف يُشخَّص الاضطراب. علم النفس والطب النفسي كيف يُشخَّص الاضطراب مناهج البحث في علم النفس الدليل DSM-5-TR وتصنيف ICD-11">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A2 2 0 0 1 6.5 3.5h5v17h-5a2 2 0 0 1-2-2v-13Z"/><path d="M19.5 5.5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 0 2-2v-13Z"/></svg></span>
+    <h3>مدخل إلى علم النفس</h3>
+  </div>
+  <p>ما الفرق بين علم النفس والطب النفسي، وكيف يُشخَّص الاضطراب.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">4 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/sec/brain.html" data-id="brain" data-topics="اللوزة الدماغية والخوف|الذاكرة والنسيان|النوم والمزاج|الناقلات العصبية" data-search-text="الدماغ والسلوك كيف يصنع الدماغ المشاعر والذاكرة والعادة. اللوزة الدماغية والخوف الذاكرة والنسيان النوم والمزاج الناقلات العصبية">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6a3 3 0 0 0-5.8-.9A3 3 0 0 0 4 8.7a3 3 0 0 0 .8 4.7A3 3 0 0 0 8 18a3 3 0 0 0 4-2.8V6.6Z"/><path d="M12 6.6a3 3 0 0 1 5.8-.9A3 3 0 0 1 20 8.7a3 3 0 0 1-.8 4.7A3 3 0 0 1 16 18a3 3 0 0 1-4-2.8V6.6Z"/></svg></span>
+    <h3>الدماغ والسلوك</h3>
+  </div>
+  <p>كيف يصنع الدماغ المشاعر والذاكرة والعادة.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">4 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/sec/personality.html" data-id="personality" data-topics="السمات الخمس الكبرى|الطبع والتطبع|متى تصبح السمة اضطراباً" data-search-text="الشخصية الطباع والسمات، والشخصية السوية مقابل المضطربة. السمات الخمس الكبرى الطبع والتطبع متى تصبح السمة اضطراباً">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12.2a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z"/><path d="M5 20c0-3.4 3.1-6.2 7-6.2s7 2.8 7 6.2"/></svg></span>
+    <h3>الشخصية</h3>
+  </div>
+  <p>الطباع والسمات، والشخصية السوية مقابل المضطربة.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">3 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/sec/psychopathy.html" data-id="psychopathy" data-topics="ما هو السيكوباتي|الأرقام والانتشار|المعادية للمجتمع والسيكوباتي والسوسيوباتي|أربعة أوجه للسمات|الأسباب|العلاج|خرافة أم حقيقة|كيف أتعامل مع شخص بهذه السمات|اختبر فهمك|مصادر" data-search-text="السيكوباتي واضطرابات الشخصية المعادية للمجتمع، النرجسية، الحدودية وغيرها. ما هو السيكوباتي الأرقام والانتشار المعادية للمجتمع والسيكوباتي والسوسيوباتي أربعة أوجه للسمات الأسباب العلاج خرافة أم حقيقة كيف أتعامل مع شخص بهذه السمات اختبر فهمك مصادر">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.2c3-1.4 5-1.4 8 0 3-1.4 5-1.4 8 0v4.9c0 4.4-3.6 8-8 8s-8-3.6-8-8V6.2Z"/><path d="M9 11.4h.01M15 11.4h.01"/></svg></span>
+    <h3>السيكوباتي واضطرابات الشخصية</h3>
+  </div>
+  <p>المعادية للمجتمع، النرجسية، الحدودية وغيرها.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">10 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/sec/disorders.html" data-id="disorders" data-topics="القلق|الاكتئاب|ثنائي القطب|اضطراب ما بعد الصدمة PTSD|الفصام|اضطرابات الأكل|الوسواس القهري|الإدمان|اضطرابات السلوك|اضطرابات النمو العصبي مثل التوحد وفرط الحركة" data-search-text="الاضطرابات الشائعة القلق، الاكتئاب، ثنائي القطب، الصدمة، الفصام، الأكل، الوسواس القهري، الإدمان. القلق الاكتئاب ثنائي القطب اضطراب ما بعد الصدمة PTSD الفصام اضطرابات الأكل الوسواس القهري الإدمان اضطرابات السلوك اضطرابات النمو العصبي مثل التوحد وفرط الحركة">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg></span>
+    <h3>الاضطرابات الشائعة</h3>
+  </div>
+  <p>القلق، الاكتئاب، ثنائي القطب، الصدمة، الفصام، الأكل، الوسواس القهري، الإدمان.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">10 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/sec/why.html" data-id="why" data-topics="التحيزات المعرفية|العادة والدافع|الضغط والتوتر|التأثير الاجتماعي" data-search-text="لماذا نفعل ما نفعل الدوافع والتحيزات والضغط والتأثير الاجتماعي. التحيزات المعرفية العادة والدافع الضغط والتوتر التأثير الاجتماعي">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9.5L4 20V6Z"/><path d="M8 11h8"/></svg></span>
+    <h3>لماذا نفعل ما نفعل</h3>
+  </div>
+  <p>الدوافع والتحيزات والضغط والتأثير الاجتماعي.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">4 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/sec/child.html" data-id="child" data-topics="التعلق في الطفولة|اضطراب السلوك|التنمر|المراهقة والشاشات" data-search-text="الطفل والمراهق النمو والتعلق والوقاية المبكرة. التعلق في الطفولة اضطراب السلوك التنمر المراهقة والشاشات">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.4a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8Z"/><path d="M7 20v-2.6a5 5 0 0 1 10 0V20"/></svg></span>
+    <h3>الطفل والمراهق</h3>
+  </div>
+  <p>النمو والتعلق والوقاية المبكرة.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">4 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/sec/treatment.html" data-id="treatment" data-topics="العلاج المعرفي السلوكي|الأدوية النفسية|دور الأسرة|الانتكاس والتعافي" data-search-text="العلاج والشفاء العلاج المعرفي والسلوكي والأدوية ودور الأسرة. العلاج المعرفي السلوكي الأدوية النفسية دور الأسرة الانتكاس والتعافي">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20 20 10a4 4 0 0 0-5.7-5.7L4.3 14.3A4 4 0 0 0 10 20Z"/><path d="M8 16 16 8"/></svg></span>
+    <h3>العلاج والشفاء</h3>
+  </div>
+  <p>العلاج المعرفي والسلوكي والأدوية ودور الأسرة.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">4 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/sec/spiritual.html" data-id="spiritual" data-topics="الإيمان والمرض النفسي|الإرشاد الرعوي والعلاج|الوصمة" data-search-text="الجانب الروحي والرعوي كيف تتعامل الكنيسة مع المرض النفسي بلا وصمة. الإيمان والمرض النفسي الإرشاد الرعوي والعلاج الوصمة">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7 8.5h10"/></svg></span>
+    <h3>الجانب الروحي والرعوي</h3>
+  </div>
+  <p>كيف تتعامل الكنيسة مع المرض النفسي بلا وصمة.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">3 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/sec/skills.html" data-id="skills" data-topics="وضع الحدود|الإسعاف النفسي الأول|أين أطلب مساعدة في مصر" data-search-text="مهارات عملية وحماية حدود صحية، وأين تطلب مساعدة في مصر. وضع الحدود الإسعاف النفسي الأول أين أطلب مساعدة في مصر">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 6v6.2c0 4-3 7-7 8.8-4-1.8-7-4.8-7-8.8V6l7-2.8Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <h3>مهارات عملية وحماية</h3>
+  </div>
+  <p>حدود صحية، وأين تطلب مساعدة في مصر.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">3 مواضيع</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+<a class="card" href="/psychopathy/patterns/" data-id="patterns" data-topics="" data-search-text="أنماط الشخصية اثنا عشر نمطًا، والأمزجة الأربعة، وطرق التعامل، واختبار سريع. ">
+  <div class="card-top">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M3.5 19.5c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><path d="M16 5.4a3 3 0 0 1 0 5.2"/><path d="M17.4 14.6c2 .6 3.4 2.4 3.4 4.9"/></svg></span>
+    <h3>أنماط الشخصية</h3>
+  </div>
+  <p>اثنا عشر نمطًا، والأمزجة الأربعة، وطرق التعامل، واختبار سريع.</p>
+  <span class="card-hit" style="display:none"></span>
+  <div class="card-foot">
+    <span class="tag">12 نمطًا</span>
+    <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </div>
+</a>
+  </div>
+  <div class="empty" data-empty style="display:none">لا يوجد قسم يطابق بحثك.</div>
+  <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2، 3 ديسمبر 2026.</p>
+</main>
+<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer>
+<button class="totop" type="button" data-act="top" aria-label="أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:22px;height:22px"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="/psychopathy/ui.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/psychopathy/sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})})}</script>
 </body>
 </html>
