@@ -387,15 +387,9 @@ html[data-theme=dark] .toolcard{box-shadow:0 10px 26px rgba(0,0,0,.35)!important
 html[data-theme=dark] .ybar .di.on{background:#7c2233!important;border-color:#7c2233!important;box-shadow:0 6px 14px rgba(0,0,0,.4)!important}
 
 /* زر واحد «روح لتاريخ» — بدل زرّين لنفس الحكاية */
-.row1{display:flex!important;margin:8px 0 0!important}
-#jdbtn{width:100%!important;min-height:41px!important;border:0!important;border-radius:13px!important;background:var(--r)!important;color:#fff!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:6px 10px!important;box-shadow:0 6px 13px rgba(139,0,0,.20)!important;cursor:pointer}
-#jdbtn .dvl{font-size:11px!important;font-weight:600!important;opacity:.92!important;line-height:1.2!important}
-#jdbtn .dvv{font-size:.805rem!important;font-weight:700!important;line-height:1.3!important}
-html[data-theme=dark] #jdbtn{background:#7c2233!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important}
-#jdbtn:active{transform:scale(.985)}
 
 /* تكبير/تصغير الصور */
-.zoomrow{margin:7px 0 0!important;gap:7px!important}
+.zoomrow{margin:12px 0 0!important;gap:7px!important}
 .zoomrow .btn{min-height:34px!important;min-width:49px!important;font-size:.735rem!important;border-radius:999px!important}
 .zoomrow .btn:active{transform:scale(.97)}
 
@@ -508,8 +502,6 @@ function home(y){
      `<div class="drum ybar" id="drum">`+
        yrs.map(n=>`<button type="button" class="di${n===curYear?' on':''}" data-y="${n}" onclick="pickYear(${n})">${A(n)}</button>`).join('')+
      `</div>`+
-     `<div class="row1"><button type="button" class="datebtn" id="jdbtn" onclick="openDate()">`+
-       `<span class="dvl">روح لتاريخ</span><span class="dvv" id="jdv">${mdLabel(todayStr())}</span></button></div>`+
      `<div class="zoomrow"><button type="button" class="btn l s${zoom<=70?' dis':''}" data-z="m" onclick="z(-5)">A−</button>`+
        `<button type="button" class="btn l s" id="zp" onclick="z(0)">${zoom}%</button>`+
        `<button type="button" class="btn l s${zoom>=250?' dis':''}" data-z="p" onclick="z(5)">A+</button></div>`+
@@ -550,9 +542,9 @@ function buildPick(){
   fillDrum(document.getElementById('dM'),[1,2,3,4,5,6,7,8,9,10,11,12],pM,v=>{pM=v;buildPick();});
   fillDrum(document.getElementById('dY'),yrs,pY,v=>{pY=v;buildPick();});
 }
+let pickD='';   /* آخر تاريخ اتختار من المنتقي — الزر اتشال فبنفتكره في متغيّر */
 function openDate(){
-  const b=document.getElementById('jdbtn');
-  const cur=(b&&b.dataset.d)||todayStr();
+  const cur=pickD||todayStr();
   const p=cur.split('-');pY=+p[0];pM=+p[1];pD=+p[2];
   const k=document.getElementById('dpick');
   k.hidden=false;
@@ -562,7 +554,7 @@ function openDate(){
 function closeDate(){document.getElementById('dpick').hidden=true;document.body.style.overflow='';}
 function dpGo(){
   const v=pY+'-'+pad(pM)+'-'+pad(pD);
-  const b=document.getElementById('jdbtn');if(b){b.dataset.d=v;const t=document.getElementById('jdv');if(t)t.textContent=mdLabel(v);else b.textContent=mdLabel(v);}
+  pickD=v;
   closeDate();jumpTo(v);
 }
 function monthCards(y){
