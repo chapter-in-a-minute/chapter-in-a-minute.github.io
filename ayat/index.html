@@ -388,7 +388,7 @@ html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
 <div class="app">
   <div class="main">
     <div class="left">
-      <div class="backrow"><a class="bkhub" href="/apps/" aria-label="رجوع">رجوع</a></div>
+      <div class="backrow"><a class="bkhub" id="backPill2" href="/apps/" aria-label="رجوع">رجوع</a></div>
       <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas></div>
       <div class="actions">
         <button class="primary" id="go">✦ صمّم</button>
@@ -1527,5 +1527,6 @@ function tabs(){document.querySelectorAll('button.tab').forEach(function(b){b.st
 function all(){fix();tabs();}
 if(document.readyState!=='loading')all();else document.addEventListener('DOMContentLoaded',all);setTimeout(all,1200);setTimeout(all,2500);})();</script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
+<style id="back-pill">#backPill2{width:78px!important;min-width:78px!important;height:34px!important;min-height:34px!important;max-height:34px!important;box-sizing:border-box;border-radius:999px;border:1px solid #a97b22;background:#fffdf8;color:#7c2233;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:800 14px/1 "Almarai",system-ui,sans-serif;text-decoration:none;padding:0}#backPill2::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}html[data-theme=dark] #backPill2{background:#241d17;border-color:rgba(217,179,106,.75);color:#d08a97}html[data-theme=dark] #backPill2::before{color:#d9b36a}</style>
 </body>
 </html>

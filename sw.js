@@ -147,11 +147,11 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub7c1e5a2d9c';
+const BUILD = 'hubbb6700fe49';
 const SHELL = 'hub-shell-' + BUILD;
 /* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
    لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ. */
-const PREV = ['hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96', 'hub-shell-hub7c1e5a2d96'];
+const PREV = ['hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
 /* القشرة + الخطوط + أيقونات الكروت بس. اللي اتشال من هنا:
    - icons/hub-192.png و icons/apple-touch-icon.png (١٢١ كيلو): دول أيقونات تثبيت بيجيبها النظام بنفسه، مش حاجة الصفحة بترسمها.
    الباقي بيتكاش عند أول استخدام من الـfetch handler تحت (runtime cache)، فالملفات دي لسه شغالة أوفلاين بعد أول فتحة. */
