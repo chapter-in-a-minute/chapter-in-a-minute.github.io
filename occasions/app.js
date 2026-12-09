@@ -2,6 +2,8 @@
 const HOME = /^\/aerf2\//.test(location.pathname) ? '/aerf2/' : ('/' + (location.pathname.split('/')[1] || '') + '/');
 const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
 const LITE_PAGE = document.documentElement.classList.contains('lite'); /* الصفحة مدمجة جوه اعرف */
+/* زر الرجوع في صفحة البداية: الصفحة الأب = اعرف. جوّه اعرف نفسه الغلاف بيرسم زر الرجوع، فمابنكرروش. */
+const HUB_BACK = LITE_PAGE ? '' : '/aerf2/';
 
 (async () => {
   const $app = document.getElementById('app');
@@ -13,7 +15,7 @@ const LITE_PAGE = document.documentElement.classList.contains('lite'); /* الص
   const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  $app.innerHTML = `<div class="wrap">${head('عظات مناسبات', 'الأعياد والمناسبات')}<div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(6)}</div></div>`;
+  $app.innerHTML = `<div class="wrap">${head('عظات مناسبات', 'الأعياد والمناسبات', HUB_BACK)}<div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(6)}</div></div>`;
   /* مفتاح التبسيط: لو مش موجود، التطبيق يشتغل زي ما هو بالحرف */
   const LITE = (typeof window !== 'undefined' && window.LITE) || null;
   const DB = (LITE && LITE.base) || '';
@@ -56,7 +58,7 @@ const LITE_PAGE = document.documentElement.classList.contains('lite'); /* الص
   const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
 
   function home() {
-    let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، لكل عظة خمسة عناصر');
+    let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، لكل عظة خمسة عناصر', HUB_BACK);
     const lk = ls('occ-last.v1', null);
     let resume = '';
     if (lk) {
