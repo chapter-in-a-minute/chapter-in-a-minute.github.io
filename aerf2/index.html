@@ -69,6 +69,7 @@
 #app .grid{width:100%;max-width:calc(2*var(--cw) + var(--g));margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);justify-items:center;align-content:center;margin:18px auto 0;padding:0 0 8px}
 #app a.card{width:100%;max-width:var(--cw);aspect-ratio:.92;justify-content:center;padding:12px 8px;gap:6px;overflow:hidden}
 #app .wrap[data-lvl="home"] a.card:first-child{justify-self:center;grid-column:1/-1;width:calc(50% - var(--g)/2);max-width:var(--cw)}
+#app .wrap[data-lvl="home"][data-cards="2"] a.card:first-child{grid-column:auto;width:100%}
 #app a.card img{width:104px;height:104px;border-radius:26px}
 #app a.card .nm{font-family:"AmiriDisplay","HubPlex",serif;font-size:.95rem;line-height:1.35;letter-spacing:0}
 #app a.card .sd{font-size:.62rem;line-height:1.3;color:var(--mut);text-align:center}
@@ -149,12 +150,11 @@
 'use strict';
 const $app = document.getElementById('app');
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const IC = { daily: '/icons/t-taamolat.webp', occ: '/aerf2/icons/t-occasions-aerf2.webp', men: '/icons/t-men.webp', women: '/icons/t-women.webp', bible: '/icons/t-chapter.webp', studies: '/aerf2/icons/t-studies-aerf.webp', kapsula: '/icons/1-t-kapsula.webp' };
+const IC = { daily: '/icons/t-taamolat.webp', occ: '/aerf2/icons/t-occasions-aerf2.webp', men: '/icons/t-men.webp', women: '/icons/t-women.webp', bible: '/icons/t-chapter.webp', studies: '/aerf2/icons/t-studies-aerf.webp' };
 const LEVELS = {
   '': { title: 'اعرف', sub: 'إشراف القس تاوضروس ربيع ويصا', cards: [
     { t: 'عظات', s: 'يومية ومناسبات', i: '/aerf2/icons/aerf2-icon-192-v3.webp', h: '#/sermons' },
-    { t: 'دراسات', s: 'دراسة الكتاب المقدس وكل الشخصيات', i: IC.studies, h: '#/studies' },
-    { t: 'كبسولات روحية', s: 'نيافة الأنبا بنيامين', i: IC.kapsula, h: 'https://chapter-in-a-minute.github.io/kapsulat/' }] },
+    { t: 'دراسات', s: 'دراسة الكتاب المقدس وكل الشخصيات', i: IC.studies, h: '#/studies' }] },
   'sermons': { title: 'عظات', sub: 'يومية ومناسبات', back: '#/', bi: '/aerf2/icons/aerf2-icon-192-v3.webp', cards: [
     { t: 'يومية', s: 'عظات على قراءات اليوم', i: IC.daily, h: '/aerf2/daily/' },
     { t: 'مناسبات', s: 'الأعياد والمناسبات', i: IC.occ, h: '/aerf2/occasions/' }] },
@@ -168,7 +168,7 @@ const LEVELS = {
 function render() {
   const k = (location.hash || '').replace(/^#\/?/, '');
   const L = LEVELS[k] || LEVELS[''];
-  $app.innerHTML = `<div class="wrap" data-lvl="${L.back ? 'sub' : 'home'}">
+  $app.innerHTML = `<div class="wrap" data-lvl="${L.back ? 'sub' : 'home'}" data-cards="${L.cards.length}">
     ${AERF.hdr({title:L.title, sub:L.sub, icon:(L.back ? L.bi : '/aerf2/icons/aerf2-icon-192-v3.webp'), back:(L.back || '')})}
     <div class="grid">${L.cards.map((c, i) => `<a class="card" style="--i:${i}" href="${c.h}"><img src="${c.i}" alt="" width="120" height="120"><span class="nm">${c.t}</span><span class="sd">${c.s}</span></a>`).join('')}</div>
   </div>`;
