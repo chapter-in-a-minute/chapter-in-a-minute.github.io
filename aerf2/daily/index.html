@@ -45,6 +45,14 @@ header.top{margin-top:0!important}
 <link rel="stylesheet" href="/aerf2/lite.css">
 <script>window.LITEHDR={"title": "يومية", "sub": "عظات على قراءات اليوم", "back": "/aerf2/"};</script>
 <script src="/aerf2/lite.js" defer></script>
+<style id="daily-wheel-look">
+/* يومية: شكل بكرات التاريخ زي آخر تحديث قبل النهارده. تأملات ليها شكلها الجديد،
+   فالتغييرات دي مقصورة على صفحة يومية بس (نفس الملفات المشتركة /katamares/style.css). */
+.picker .fields .whf:nth-child(1),.picker .fields .whf:nth-child(2),.picker .fields .whf:nth-child(3){flex:1 1 0%!important}
+.picker{--whr:20px;--whh:50px}
+.picker .whi{font-size:calc(18px*var(--z))!important}
+.hbar .daybtn{width:min(calc(var(--dayw,250px)*var(--z)),calc(100vw - 40px))!important;padding:7px 22px!important;gap:8px!important;font-size:calc(17px*var(--z))!important}
+</style>
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
