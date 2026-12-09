@@ -34,10 +34,19 @@ hr{border:0;border-top:1px solid #e2d6c3;margin:26px 0}
  hr{border-top-color:#3a322a}
 }
 </style>
+<style id="back-pill">/* حبة «رجوع» موحّدة 78×34 — الصفحة دي مالهاش زر وضع داكن، فالحبة في أول الصفحة على اليمين */
+#backPill{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+ width:78px!important;min-width:78px!important;height:34px!important;min-height:34px!important;box-sizing:border-box!important;
+ margin:0 0 10px!important;padding:0!important;border-radius:999px!important;border:1px solid #a97b22!important;
+ background:#fffdf8!important;color:#7c2233!important;font:800 14px/1 "Almarai",system-ui,sans-serif!important;text-decoration:none!important}
+#backPill::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}
+html[data-theme=dark] #backPill{background:#241d17!important;border-color:rgba(217,179,106,.75)!important;color:#d08a97!important}
+html[data-theme=dark] #backPill::before{color:#d9b36a}
+</style>
 </head>
 <body>
 <main>
-<a class="back" href="/">← رجوع للمدخل</a>
+<a class="back" id="backPill" href="/" aria-label="رجوع">رجوع</a>
 <h1>الخصوصية</h1>
 <p class="small">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
 

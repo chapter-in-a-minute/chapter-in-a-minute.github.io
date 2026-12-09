@@ -36,6 +36,43 @@
 <link rel="stylesheet" href="style.css">
 
 <link rel="stylesheet" href="appbar.css">
+<style id="aerf-soul">
+
+/* ===== اعرف: نفس روح الصفحة الرئيسية ===== */
+/* ٢) مفيش فراغ أعلى الصفحة */
+header.top{margin-top:0!important}
+/* ٣) حركة دخول ناعمة واحترام تقليل الحركة */
+@keyframes aerfRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
+  .grid .card:nth-child(2),.picks .pick:nth-child(2){animation-delay:.07s}
+  .grid .card:nth-child(3),.picks .pick:nth-child(3){animation-delay:.14s}
+  .grid .card:nth-child(4){animation-delay:.21s}
+  a.card:hover,.pick:hover,.tiles .rd:hover{transform:translateY(-4px)}
+}
+@media (prefers-reduced-motion: reduce){
+  .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:none!important;transition:none!important}
+}
+
+
+</style><style>
+.prow,.tchoice,.cdxq{border:1.5px solid var(--gold,#b08a3a)!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(90,60,30,.14)!important}
+@media (prefers-reduced-motion: no-preference){
+  .prow,.tchoice,.cdxq{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
+  .prow:hover,.tchoice:hover{transform:translateY(-3px)}
+}
+@media (prefers-reduced-motion: reduce){.prow,.tchoice,.cdxq{animation:none!important;transition:none!important}}
+</style><style>
+.pick,.prow,.tchoice{background-image:none!important}
+.pick *,.prow *,.tchoice *{background-image:none!important}
+.pick::before,.pick::after,.prow::before,.prow::after,.tchoice::before,.tchoice::after{display:none!important}
+</style><style id="card-tokens">
+/* card-tokens (shared): same card as يومية */
+:root{--card-r:20px;--card-border:1px solid #b08d3f;--card-shadow:0 8px 20px rgba(90,60,30,.14);--card-bg:#fffdf7}
+html[data-theme=dark]{--card-bg:#13242b;--card-border:1px solid #e5bd6a}
+.cq:not(.hot),.pbar,.tbtn2,a.card{border:var(--card-border)!important;border-radius:var(--card-r)!important;box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important}
+.cq.hot{border-radius:var(--card-r)!important}
+</style>
 <style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style></head>
 <body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
@@ -71,6 +108,7 @@
 
 <div id="app"></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script>window.LITE = { base: '/chapter/' };</script>
 <script src="app.js"></script>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{
