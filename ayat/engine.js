@@ -781,25 +781,38 @@
     }
 
     var refY = afterVerse + refSize * (orn === 'none' ? 1.55 : 2.3);
+    var refFam = (opt.refFont && FAMID[opt.refFont]) || bodyFam;
+    var refTxt = '(' + opt.ref + ')';
     ctx.save();
     ctx.direction = 'rtl'; ctx.textAlign = 'center';
-    ctx.font = px(bodyFam, refSize);
+    ctx.font = px(refFam, refSize);
     ctx.shadowColor = pal.dark ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.65)';
     ctx.shadowBlur = W * 0.014;
-    ctx.fillStyle = pal.sub; ctx.globalAlpha = 0.96;
-    ctx.fillText('(' + opt.ref + ')', centerX, refY);
+    ctx.fillStyle = opt.refColor || pal.sub; ctx.globalAlpha = 0.96;
+    ctx.fillText(refTxt, centerX, refY);
+    var _refW = ctx.measureText(refTxt).width;
     ctx.restore();
 
+    var _sigW = 0;
     if (hasSig) {
+      var sigFam = (opt.sigFont && FAMID[opt.sigFont]) || (latinOk ? bodyFam : FF.cairo400);
+      var sigTxt = opt.sig.trim();
       ctx.save();
       ctx.direction = 'ltr'; ctx.textAlign = 'center';
-      ctx.font = px(latinOk ? bodyFam : FF.cairo400, sigSize);
+      ctx.font = px(sigFam, sigSize);
       try { ctx.letterSpacing = (sigSize * 0.1).toFixed(2) + 'px'; } catch (e) {}
       ctx.shadowColor = pal.dark ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.7)';
       ctx.shadowBlur = W * 0.014;
-      ctx.fillStyle = pal.sub; ctx.globalAlpha = 0.9;
-      ctx.fillText(opt.sig.trim(), centerX, refY + sigSize * 1.85);
+      ctx.fillStyle = opt.sigColor || pal.sub; ctx.globalAlpha = 0.9;
+      ctx.fillText(sigTxt, centerX, refY + sigSize * 1.85);
+      _sigW = ctx.measureText(sigTxt).width;
       ctx.restore();
+    }
+    // مستطيلات الشاهد والتوقيع: يتلمسوا ويتلوّنوا زي أي كلمة
+    if (opt.onWords) {
+      if (opt.ref) _rects.push({ i: 'ref', kind: 'ref', t: opt.ref, x: centerX - _refW / 2, y: refY - refSize * 0.95, w: _refW, h: refSize * 1.3 });
+      if (hasSig) _rects.push({ i: 'sig', kind: 'sig', t: opt.sig.trim(), x: centerX - _sigW / 2, y: refY + sigSize * 1.85 - sigSize * 0.95, w: _sigW, h: sigSize * 1.3 });
+      opt.onWords(_rects);
     }
 
     if (rnd() < 0.3 && !opt.noFrame) {
@@ -811,9 +824,11 @@
     }
 
     grade(ctx, W, H, pal.dark ? false : true);
-    bloom(ctx, W, H, between(rnd, 0.05, 0.10));
-    vignette(ctx, W, H, between(rnd, 0.10, 0.18));
-    grain(ctx, W, H, 0.03);
+    if (!opt.noFx) {
+      bloom(ctx, W, H, between(rnd, 0.05, 0.10));
+      vignette(ctx, W, H, between(rnd, 0.10, 0.18));
+      grain(ctx, W, H, 0.03);
+    }
 
     return {
       type: ts.id, zone: zone, dark: pal.dark, align: alignRight ? 'right' : 'center',
@@ -946,10 +961,11 @@
     var rf = r();
     var frame = opt.frame || (rf < 0.28 ? 'none' : rf < 0.50 ? 'coptic' : rf < 0.72 ? 'corners' : rf < 0.88 ? 'paper' : 'thin');
     var useRays = r() < 0.45, useDust = r() < 0.55, useMist = r() < 0.5;
-    if (opt.layers === false) { useRays = useDust = useMist = false; }
+    var noFx = opt.noFx === true;
+    if (opt.layers === false || noFx) { useRays = useDust = useMist = false; }
     var fr = mulberry32(seed + 99);
     function pre(ctx, w, h, pal, zone) {
-      if (comp === 'center') layerGlow(ctx, w, h, zone);
+      if (comp === 'center' && !noFx) layerGlow(ctx, w, h, zone);
       var bd = pal.bgDark !== undefined ? pal.bgDark : pal.dark;
       if (useMist) layerMist(ctx, w, h, fr, bd);
       if (useRays) layerRays(ctx, w, h, fr, bd);
@@ -966,13 +982,14 @@
       var lctx = Lc.getContext('2d');
       if (opt.bg) { lctx.translate(H, 0); lctx.rotate(Math.PI / 2); lctx.drawImage(T, 0, 0); }
       var C2 = document.createElement('canvas');
-      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: null, two: null, dx: opt.dx, dy: opt.dy, wordStyles: opt.wordStyles, onWords: opt.onWords });
+      info = composeCore(C2, { W: H, H: W, bg: opt.bg ? Lc : null, meta: {}, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig, noFrame: true, preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: null, two: null, dx: opt.dx, dy: opt.dy, wordStyles: opt.wordStyles, onWords: opt.onWords, refFont: opt.refFont, refColor: opt.refColor, sigFont: opt.sigFont, sigColor: opt.sigColor, noFx: noFx });
       var ctxo = canvas.getContext('2d');
       ctxo.save(); ctxo.translate(0, H); ctxo.rotate(-Math.PI / 2); ctxo.drawImage(C2, 0, 0); ctxo.restore();
     } else {
       var o2 = { W: W, H: H, bg: opt.bg, meta: m2, seed: seed, verse: opt.verse, ref: opt.ref, sig: opt.sig,
         noFrame: frame !== 'thin', preText: pre, textColor: opt.textColor, fontId: opt.fontId, sizeScale: opt.sizeScale, lineScale: opt.lineScale, accentN: opt.accentN, accentStyle: opt.accentStyle, bg2: opt.bg2, two: opt.two,
-        dx: opt.dx, dy: opt.dy, onLayout: opt.onLayout, wordStyles: opt.wordStyles, onWords: opt.onWords };
+        dx: opt.dx, dy: opt.dy, onLayout: opt.onLayout, wordStyles: opt.wordStyles, onWords: opt.onWords,
+        refFont: opt.refFont, refColor: opt.refColor, sigFont: opt.sigFont, sigColor: opt.sigColor, noFx: noFx };
       if (comp === 'center') {
         o2.forceCenter = true;
         // مشاهد فيها ناس: النص الوسط ما يغطّيش الوشوش — بنستخدم منطقة الكتابة الآمنة بتاعة المشهد

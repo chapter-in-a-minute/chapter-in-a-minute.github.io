@@ -472,6 +472,11 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
           <button class="chip" data-v="big">أكبر</button>
           <button class="chip" data-v="under">خط</button>
         </div>
+        <div class="lbl">مؤثرات الصورة (الأشعة والضوء)</div>
+        <div class="chips row4" data-group="fx">
+          <button class="chip on" data-v="">مفتوحة</button>
+          <button class="chip" data-v="off">مقفولة</button>
+        </div>
         <div class="lbl">توزيع النص</div>
         <div class="chips" data-group="comp">
           <button class="chip on" data-v="">تلقائي</button>
@@ -562,7 +567,7 @@ var FONTS = [
  ['ruqaa','ArefRuqaa','عارف رقعة','Aref Ruqaa'],
  ['amiri','Amiri700','أميري','Amiri'],
 ];
-var state = {ws:[], sz:1, ls:1, color:null, shade:1, ci:-1, font:null, accentN:'auto', accStyle:'auto', seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:'', two:'', tx:0, ty:0, group:null, sceneB:null, pick:'A'};
+var state = {ws:[], refStyle:{f:null,c:null}, sigStyle:{f:null,c:null}, fx:'', sz:1, ls:1, color:null, shade:1, ci:-1, font:null, accentN:'auto', accStyle:'auto', seed:(Date.now() % 90000) + 17, off:0, userImg:null, plain:false, size:'1080x1350', comp:'', frame:'', two:'', tx:0, ty:0, group:null, sceneB:null, pick:'A'};
 var cv = document.getElementById('cv'), imgCache = {}, $ = function(i){ return document.getElementById(i); };
 var _scN = document.getElementById('scCount'); if (_scN) _scN.textContent = arN(SCENES.length);
 function SZ(){ return state.size.split('x').map(Number); }
@@ -727,6 +732,9 @@ function draw(){
       AYAT.compose(cv, {W:SZ()[0], H:SZ()[1], comp:state.comp || undefined, frame:state.frame || undefined, textColor:state.color || undefined, sizeScale:state.sz, lineScale:state.ls, fontId:state.font || undefined, accentN:(state.accentN && state.accentN!=='auto')?Number(state.accentN):undefined, accentStyle:(state.accStyle && state.accStyle!=='auto')?state.accStyle:undefined,
         dx: state.tx, dy: state.ty, onLayout: function(r){ window.__rect = r; },
         wordStyles: state.ws, onWords: function(r){ window.__wrects = r; },
+        refFont: state.refStyle.f || undefined, refColor: state.refStyle.c || undefined,
+        sigFont: state.sigStyle.f || undefined, sigColor: state.sigStyle.c || undefined,
+        noFx: state.fx === 'off',
         bg: state.userImg || (sc ? imgCache[sc.id] : null), meta: sc || {}, seed: state.seed + 131, verse: verse, ref: ref, sig: sig,
         bg2: (sc2 && imgCache[sc2.id]) || null, two: (sc2 && state.two) || undefined});
       cv.classList.remove('busy'); running = false; window.__d = (window.__d||0) + 1;
@@ -780,6 +788,9 @@ $('save').onclick = function(){
       dx: state.tx, dy: state.ty,
       bg:bgA, meta: sc||{}, seed: state.seed+131, verse:(splitShahid($('verse').value).verse.trim()||' '), ref:splitShahid($('verse').value).shahid, sig:$('sig').value.trim(),
       wordStyles: state.ws,
+      refFont: state.refStyle.f || undefined, refColor: state.refStyle.c || undefined,
+      sigFont: state.sigStyle.f || undefined, sigColor: state.sigStyle.c || undefined,
+      noFx: state.fx === 'off',
       bg2:(bgB && state.two)?bgB:null, two:(bgB && state.two)?state.two:undefined});
     window.__exportCv = out;
     out.toBlob(function(b){
@@ -1330,15 +1341,18 @@ html[data-theme="dark"] .newd button{color:#b3a69b}
   var cv=document.getElementById('cv'), panel=document.getElementById('wpanel');
   if(!cv||!panel) return;
   var fBox=document.getElementById('wfonts'), cBox=document.getElementById('wcolors'), ttl=document.getElementById('wtitle');
-  var sel=-1, sd=0, DK='ayat.design.v1';
+  var sel=-1, kind='w', sd=0, DK='ayat.design.v1';
+  var hint=document.getElementById('whint');
   function el(id){ return document.getElementById(id); }
   function words(){ var v=el('verse'); return v ? v.value.trim().split(/\s+/).filter(Boolean) : []; }
   function wAt(i){ return words()[i] || ''; }
   function find(i,w){ for(var k=0;k<state.ws.length;k++){ if(state.ws[k].i===i && state.ws[k].w===w) return state.ws[k]; } return null; }
+  function cur(){ return kind==='ref' ? state.refStyle : kind==='sig' ? state.sigStyle : (find(sel,wAt(sel))||{}); }
   function paint(){
-    if(sel<0){ panel.hidden=true; return; }
-    var w=wAt(sel), e=find(sel,w)||{};
-    ttl.textContent = w ? '«'+w+'»' : 'الكلمة';
+    if(kind==='w' && sel<0){ panel.hidden=true; return; }
+    var w=wAt(sel), e=cur()||{};
+    ttl.textContent = kind==='ref' ? 'الشاهد' : kind==='sig' ? 'التوقيع' : (w ? '«'+w+'»' : 'الكلمة');
+    if(hint) hint.textContent = kind==='ref' ? 'خط ولون الشاهد لوحده' : kind==='sig' ? 'خط ولون التوقيع لوحده' : 'خط ولون للكلمة لوحدها';
     [].forEach.call(fBox.children,function(b){ b.classList.toggle('on', (b.dataset.f||'')===(e.f||'')); });
     [].forEach.call(cBox.children,function(b){ b.classList.toggle('on', (b.dataset.c||'')===(e.c||'')); });
   }
@@ -1351,31 +1365,45 @@ html[data-theme="dark"] .newd button{color:#b3a69b}
     if(!e.f && !e.c){ var k=state.ws.indexOf(e); if(k>=0) state.ws.splice(k,1); }
     draw(); paint(); saveSoon();
   }
-  function open(i){ sel=i; panel.hidden=false; paint(); }
-  function close(){ sel=-1; panel.hidden=true; }
+  // الشاهد والتوقيع ليهم نفس التحكم: {f: خط, c: لون}
+  function setT(k, patch){
+    var st = k==='ref' ? state.refStyle : state.sigStyle;
+    if(!st) return;
+    if('f' in patch) st.f = patch.f;
+    if('c' in patch) st.c = patch.c;
+    draw(); paint(); saveSoon();
+  }
+  function apply(patch){ if(kind==='w') setW(sel,patch); else setT(kind,patch); }
+  function open(hit){
+    if(!hit){ close(); return; }
+    if(hit.kind==='ref' || hit.kind==='sig'){ kind=hit.kind; sel=-1; }
+    else { kind='w'; sel=hit.i; }
+    panel.hidden=false; paint();
+  }
+  function close(){ sel=-1; kind='w'; panel.hidden=true; }
   function mkFonts(){
     var d=document.createElement('button'); d.type='button'; d.className='wchip'; d.textContent='تلقائي'; d.dataset.f='';
-    d.onclick=function(){ setW(sel,{f:null}); }; fBox.appendChild(d);
+    d.onclick=function(){ apply({f:null}); }; fBox.appendChild(d);
     FONTS.forEach(function(f){
       var b=document.createElement('button'); b.type='button'; b.className='wchip'; b.textContent=f[2]; b.dataset.f=f[0];
-      b.onclick=function(){ var id=f[0]; Promise.resolve(ensureFont?ensureFont(id):null).then(function(){ setW(sel,{f:id}); }); };
+      b.onclick=function(){ var id=f[0]; Promise.resolve(ensureFont?ensureFont(id):null).then(function(){ apply({f:id}); }); };
       fBox.appendChild(b);
     });
   }
   function mkColors(){
     var d=document.createElement('button'); d.type='button'; d.className='wdot'; d.dataset.c=''; d.title='لون النص';
     d.style.background='transparent'; d.style.borderStyle='dashed';
-    d.onclick=function(){ setW(sel,{c:null}); }; cBox.appendChild(d);
+    d.onclick=function(){ apply({c:null}); }; cBox.appendChild(d);
     COLORS.forEach(function(c){
       var hex=c[2][state.shade]||c[2][2];
       var b=document.createElement('button'); b.type='button'; b.className='wdot'; b.dataset.c=hex; b.style.background=hex; b.title=c[1];
-      b.onclick=function(){ setW(sel,{c:hex}); };
+      b.onclick=function(){ apply({c:hex}); };
       cBox.appendChild(b);
     });
   }
   mkFonts(); mkColors();
   el('wclose').onclick=close;
-  el('wreset').onclick=function(){ if(sel>=0) setW(sel,{f:null,c:null}); };
+  el('wreset').onclick=function(){ if(kind!=='w' || sel>=0) apply({f:null,c:null}); };
   el('wclearall').onclick=function(){ state.ws=[]; draw(); saveSoon(); paint(); };
   // ضغطة برة اللوحة تقفلها
   document.addEventListener('pointerdown', function(e){
@@ -1392,7 +1420,7 @@ html[data-theme="dark"] .newd button{color:#b3a69b}
     var x=(e.clientX-r.left)*(cv.width/r.width), y=(e.clientY-r.top)*(cv.height/r.height);
     var rs=window.__wrects||[], hit=null;
     for(var i=0;i<rs.length;i++){ var w=rs[i]; if(x>=w.x-8 && x<=w.x+w.w+8 && y>=w.y-6 && y<=w.y+w.h+6){ hit=w; break; } }
-    if(hit) open(hit.i); else close();
+    open(hit);
   });
   // حفظ التصميم كله مع تنسيق الكلمات
   function saveNow(){
@@ -1402,6 +1430,7 @@ html[data-theme="dark"] .newd button{color:#b3a69b}
         st:{sz:state.sz,ls:state.ls,color:state.color,ci:state.ci,shade:state.shade,font:state.font,
             accentN:state.accentN,accStyle:state.accStyle,seed:state.seed,size:state.size,comp:state.comp,
             frame:state.frame,two:state.two,plain:state.plain,group:state.group,sceneB:state.sceneB,off:state.off,
+            refStyle:state.refStyle,sigStyle:state.sigStyle,fx:state.fx,
             manual:state.manual,tx:state.tx,ty:state.ty},
         ws:state.ws}));
     }catch(e){}
@@ -1424,7 +1453,7 @@ html[data-theme="dark"] .newd button{color:#b3a69b}
   }, 80);
   var nd=el('newDesign');
   if(nd) nd.onclick=function(){
-    state.ws=[]; state.sz=1; state.ls=1; state.color=null; state.ci=-1; state.shade=1; state.font=null;
+    state.ws=[]; state.refStyle={f:null,c:null}; state.sigStyle={f:null,c:null}; state.fx=''; state.sz=1; state.ls=1; state.color=null; state.ci=-1; state.shade=1; state.font=null;
     state.accentN='auto'; state.accStyle='auto'; state.seed=(Date.now()%90000)+17;
     state.comp=''; state.frame=''; state.two=''; state.plain=false; state.group=null; state.sceneB=null;
     state.manual=null; state.tx=0; state.ty=0;
