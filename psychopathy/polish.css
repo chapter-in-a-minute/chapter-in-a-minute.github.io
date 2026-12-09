@@ -179,3 +179,6 @@ html body .opt{min-height:52px!important}
 html body .chips,html body .facts,html body .myths,html body .q-opts,html body .rows,html body .toc{gap:12px!important}
 html body .grid{gap:12px!important}
 html body .block{gap:12px!important}
+
+/* رجوع مخفي في الرئيسية فقط (رابطه الموقع الرئيسي)، ظاهر في كل الداخلي */
+html body header.top .tplhead .bk[href="/"] .bl{display:none!important}
