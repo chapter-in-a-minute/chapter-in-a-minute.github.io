@@ -681,7 +681,7 @@ function mountZfab() {
     }
 }
 function shell(title, body, back, home) {
-    const ttlHref = back || (HOME === location.pathname ? '' : HOME);
+    const ttlHref = back || (HOME === location.pathname ? '/' : HOME);   /* في الجذر: رجوع للمدخل */
     const sub = topSub; topSub = '';
     const hd = `<header class="top"><div class="wrap">
   ${ttlHref ? `<a class="ib bk" href="${ttlHref}" aria-label="رجوع" data-back><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl">رجوع</span></a>` : `<span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.png" alt="" width="84" height="84"></span>`}
@@ -699,7 +699,7 @@ function shell(title, body, back, home) {
       const t = a.getAttribute('href');
       if (!t) return;                                  /* مفيش هدف داخلي: الزرار معطّل */
       if (t.charAt(0) === '#') { location.hash = t.slice(1); return; }
-      if (/^\/[a-z0-9-]+\//i.test(t)) { location.href = t; }   /* جذر التطبيق نفسه، داخلي */
+      if (t === '/' || /^\/[a-z0-9-]+\//i.test(t)) { location.href = t; }   /* جذر التطبيق أو المدخل */
     }));
     applyPrefs();
     mountTop();

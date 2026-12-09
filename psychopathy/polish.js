@@ -232,10 +232,12 @@ window.pxTheme = function () {
     if (!bk) return;
     var bl = bk.querySelector('.bl');
     var atRoot = (location.hash === '' || location.hash === '#' || location.hash === '#/');
-    if (bl) bl.style.display = atRoot ? 'none' : '';
-    bk.style.cursor = atRoot ? 'default' : 'pointer';
-    bk.style.pointerEvents = atRoot ? 'none' : 'auto';
-    if (atRoot) bk.setAttribute('aria-hidden', 'true'); else bk.removeAttribute('aria-hidden');
+    /* الرجوع ظاهر دايمًا: جوّه التطبيق بيرجّع للصفحة الرئيسية، وفي الجذر بيرجّع للمدخل */
+    if (bl) bl.style.display = '';
+    bk.style.cursor = 'pointer';
+    bk.style.pointerEvents = 'auto';
+    bk.removeAttribute('aria-hidden');
+    if (bk.tagName === 'A') bk.setAttribute('href', atRoot ? '/' : '#/');
   }
   addEventListener('hashchange', syncLabel);
   document.addEventListener('click', function (e) {
@@ -251,9 +253,10 @@ window.pxTheme = function () {
     var hub = h.querySelector('a.hub'); if (hub) hub.style.display = 'none';
     var brand = h.querySelector('.brand');
     if (brand) brand.classList.add('tpltitle');
+    if (brand && brand.textContent.trim()) h.setAttribute('data-chip', brand.textContent.trim());
     var wrap = document.createElement('div');
     wrap.className = 'tplhead';
-    wrap.innerHTML = '<span class="bk"><img src="/psychopathy/apple-touch-icon.png" width="84" height="84" alt=""><span class="bl">رجوع</span></span>';
+    wrap.innerHTML = '<a class="bk" href="/" aria-label="رجوع"><img src="/psychopathy/apple-touch-icon.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>';
     h.insertBefore(wrap, h.firstChild);
     if (brand && !h.querySelector('.tplsub')) {
       var p = document.createElement('p');
@@ -283,6 +286,10 @@ window.pxTheme = function () {
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
-    if (off(a.getAttribute('href'))) { e.preventDefault(); e.stopPropagation(); }
+    /* زر الرجوع مستثنى: في الجذر بيرجّع للمدخل (/) وجوّه التطبيق بيرجّع للصفحة الرئيسية (#/) */
+    var isBack = a.classList && (a.classList.contains('bk') || a.classList.contains('appbar-back'));
+    var hh = a.getAttribute('href') || '';
+    if (isBack && (hh === '/' || hh.charAt(0) === '#')) return;
+    if (off(hh)) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 })();
