@@ -56,6 +56,17 @@ html[data-theme=dark]{--card-bg:#13242b;--card-border:1px solid #e5bd6a}
 #app .grid.two a.card.card,#app a.row.row{border:var(--card-border)!important;border-radius:var(--card-r)!important;box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important;overflow:hidden}
 #app .grid.two a.card.card::before{display:none!important}
 </style>
+<style id="daily-unify">
+/* توحيد مع يومية: رأس (قمر 44، رجوع 78×34 تحته)، كروت (حد ذهبي 1.5 + تدرج + ظل)، فراغات 12 */
+html.lite body header.top button#tb.tbtn.thm{flex:none!important;width:44px!important;min-width:44px!important;height:44px!important}
+html.lite body header.top a.bkhub,html.lite body header.top .bar a.tbk span.bl{position:absolute!important;top:64px!important;right:14px!important;left:auto!important;margin:0!important;min-width:78px!important;height:34px!important;min-height:34px!important;max-height:none!important;box-sizing:border-box!important;line-height:1!important;padding:0 16px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;font-size:14px!important;font-weight:700!important;border:1.5px solid var(--gold,#a97b22)!important;border-radius:999px!important;background:linear-gradient(180deg,#fffdf7,#f6ead0)!important;color:var(--acc,#14566a)!important;box-shadow:0 3px 9px rgba(90,60,30,.18),inset 0 1px 0 rgba(255,255,255,.8)!important;z-index:4}
+html.lite body header.top .bar a.tbk span.bl::before{content:"\2039";font-size:16px;line-height:1;color:var(--gold,#a97b22)}
+html body header.top .bar,html body header.top .bar .tbk{position:static!important}
+html.lite[data-theme=dark] body header.top a.bkhub,html.lite[data-theme=dark] body header.top .bar a.tbk span.bl{background:linear-gradient(180deg,#352b21,#241d17)!important;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html body #app .grid,html body #app .grid.two{gap:12px!important;align-items:stretch!important}
+html body #app .grid.two a.card.card,html body #app a.row.row{border:1.5px solid #b08d3f!important;border-radius:20px!important;box-shadow:0 6px 16px rgba(90,60,30,.14)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 60%)!important}
+html[data-theme=dark] body #app .grid.two a.card.card,html[data-theme=dark] body #app a.row.row{border-color:#e5bd6a!important;box-shadow:0 6px 16px rgba(0,0,0,.5)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)!important}
+</style>
 </head>
 <body>
 <div id="app"><p class="loading">…</p></div>
