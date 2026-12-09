@@ -5,7 +5,7 @@
 html[data-theme="dark"] .lite{--lite-card:#241d17;--lite-wine:#d08a97;--lite-mut:#b3a69b;--lite-gold:#d9b36a;--lite-ring:rgba(217,179,106,.45)}
 
 .lite header.top[data-appbar]{
-  height:195px!important;min-height:195px!important;max-height:195px!important;
+  height:auto!important;min-height:195px!important;max-height:none!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
   gap:6px!important;padding:0 12px!important;box-sizing:border-box!important;position:sticky!important;top:0!important;
   width:100%!important;max-width:100%!important;margin:0!important;overflow:hidden!important;text-align:center!important}

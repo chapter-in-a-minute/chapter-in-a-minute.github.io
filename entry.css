@@ -310,3 +310,8 @@ html[data-theme="dark"] .aboutbox .aboutlead{background:#241d17;border-color:#3a
 html[data-theme="dark"] .aboutver{color:#b3a69b}
 /* خط الشاشة: نفس خط الواجهة (بيتجنب كسر الحروف في العناوين) */
 .abouthead h2,.aboutbox h3,.aboutbox p,.aboutbox .aboutlead,.abouthead .aback{font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif!important}
+
+/* زر الرجوع في شاشة نتايج البحث: في الرئيسية أيقونة بس (مش زرار)، ووقت البحث أيقونة + «رجوع» */
+header.top .bk:not(.on){pointer-events:none!important}
+header.top .bk:not(.on) .bl{display:none!important}
+header.top a.bk[href]{cursor:pointer}

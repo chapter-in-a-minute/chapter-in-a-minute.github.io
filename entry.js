@@ -118,7 +118,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   } else $app.innerHTML = `<div class="wrap">
 <header class="top">
 <button class="moon" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
-<span class="bk" aria-hidden="true" style="pointer-events:none"><img src="icons/hub-96.png" width="84" height="84" alt=""></span>
+<a class="bk" id="bk" aria-hidden="true"><img src="icons/hub-96.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
 <div class="hd2"><h1>personal</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div>
 
 </header>
@@ -141,11 +141,23 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   let charIdx = null;
   const q = document.getElementById('q'), sr = document.getElementById('sr'), home = document.getElementById('home');
   const qc = document.getElementById('qc');
+  /* زر رجوع حقيقي لشاشة نتايج البحث: في الرئيسية أيقونة بس، ووقت البحث بيبقى زرار «رجوع» */
+  const bk = document.getElementById('bk');
+  const setSearchMode = (on) => {
+    if (!bk) return;
+    if (on) {
+      bk.setAttribute('href', '/'); bk.setAttribute('aria-label', 'رجوع');
+      bk.removeAttribute('aria-hidden'); bk.classList.add('on');
+    } else {
+      bk.removeAttribute('href'); bk.removeAttribute('aria-label');
+      bk.setAttribute('aria-hidden', 'true'); bk.classList.remove('on');
+    }
+  };
   q.addEventListener('input', async () => {
     await readP;
     qc.hidden = !q.value;
     const t = norm(q.value.trim());
-    if (t.length < 2) { sr.hidden = true; home.hidden = false; sr.innerHTML = ''; return; }
+    if (t.length < 2) { sr.hidden = true; home.hidden = false; sr.innerHTML = ''; setSearchMode(false); return; }
     if (!charIdx) { try { charIdx = await (await fetch('search-index.json', { cache: 'no-cache' })).json(); } catch (e) { charIdx = []; } }
     const chHits = [], bkHits = [];
     if (booksData) booksData.forEach(b => {
@@ -158,10 +170,16 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     if (chHits.length) h += `<h2 class="sh">الإصحاحات <span class="sc">${ar(chHits.length)}</span></h2>` + chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${c.n}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join('');
     if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3] || '/bible-characters/')}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`).join('');
     sr.innerHTML = h || `<p class="loading">لا نتائج لـ «${esc(q.value.trim())}».</p>`;
-    sr.hidden = false; home.hidden = true;
+    sr.hidden = false; home.hidden = true; setSearchMode(true);
   });
 
   qc.addEventListener('click', () => { q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus(); });
+  const goHome = (e) => {
+    if (e) e.preventDefault();
+    q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = '';
+    setSearchMode(false); window.scrollTo({ top: 0, behavior: 'smooth' }); q.focus();
+  };
+  if (bk) bk.addEventListener('click', (e) => { if (bk.classList.contains('on')) goHome(e); });
   const hdr = document.querySelector('header.top');
   addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
   const hm = document.getElementById('hm'); if (hm) hm.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
