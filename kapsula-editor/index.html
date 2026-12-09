@@ -535,7 +535,7 @@ function fits(lines,fs,lh){
   if(tot>bodyH) return false;
   return lastBaseline(lines,fs,lh)<=BB-descOf(lines[lines.length-1],fs);
 }
-let LAST_FS=22;
+let LAST_FS=22, __prevLen=-1;
 function capsuleLayout(d){
   setBody(d);
   const maxW=(W-G.left-G.right)-G.padL-G.padR;
@@ -544,12 +544,18 @@ function capsuleLayout(d){
      النتيجة نفسها بالظبط: أكبر مقاس بخطوات ٠٫٢٥ اللي بيدخل. */
   const mkF=(f)=>{ const l=f*LH0*(lhPct/100); const ls=layout(itemsOf(d.text,d.verses,f),maxW,f,l); return {f:f,lines:ls,lh:l,ok:fits(ls,f,l)}; };
   const q4=(x)=>Math.round(x*4)/4;
+  const __len=(d.text||'').length;
+  const __grew=(__prevLen>=0 && __len>=__prevLen);
+  __prevLen=__len;
   const start=q4(Math.min(26,Math.max(9,LAST_FS)));
   let best=null;
   const cur=mkF(start);
   if(cur.ok){
     best=cur;
-    for(let f=q4(start+0.25); f<=26; f=q4(f+0.25)){ const nx=mkF(f); if(!nx.ok) break; best=nx; }
+    /* لو النص كبر (كتابة) فمستحيل يدخل مقاس أكبر من اللي دخل قبل كده، فمش محتاجين نطلع فوق */
+    if(!__grew){
+      for(let f=q4(start+0.25); f<=26; f=q4(f+0.25)){ const nx=mkF(f); if(!nx.ok) break; best=nx; }
+    }
   } else {
     for(let f=q4(start-0.25); f>=9; f=q4(f-0.25)){ const nx=mkF(f); if(nx.ok){ best=nx; break; } }
     if(!best) best=mkF(9);
@@ -1310,6 +1316,15 @@ function data(){
 let raf=null;
 function render(){
   const cv=$('#cv');
+  /* PATCH65 الكانفس مش بيتـرسم وهو برّه الشاشة: بنعلّمه إنه محتاج رسم ونرسمه أول ما يظهر */
+  /* PATCH67 قرار التخطي من علم المراقب بس (قراءة خاصية، مفيش layout) —
+     مفيش أي قراءة حدود أو getBoundingClientRect في المسار الساخن */
+  if(window.__kapsSeen && !window.__kapsVisible){
+    window.__kapsDirty=true;
+    if(window.__kapsArm) window.__kapsArm();
+    return;
+  }
+  window.__kapsSeen=true; window.__kapsDirty=false;
   const S=2;
   const d=data(); const h=capsuleHeight(d);
   /* PATCH63 الكانفس بيتخصّص بس لما مقاسه يتغيّر — إعادة التخصيص بتمسح وبتكلّف كل مرة */
@@ -1835,6 +1850,42 @@ if('serviceWorker' in navigator){
   if(document.fonts&&document.fonts.addEventListener){
     document.fonts.addEventListener('loadingdone', function(){ mc.clear(); lc.clear(); });
   }
+  /* PATCH66 الرسم المعلّق بيتم أول ما الكانفس يدخل الشاشة فعليًا.
+     مش معتمدين على تغيّر isIntersecting: rootMargin 80px كان بيخليها true من الأول فمفيش نداء بيجي وقت الدخول */
+  window.__kapsVisible=true; window.__kapsDirty=false;
+  var kapsTimer=0, kapsTries=0;
+  function kapsFlush(){
+    kapsTimer=0;
+    if(!window.__kapsDirty){ kapsTries=0; return; }
+    var cv=document.getElementById('cv'); if(!cv) return;
+    var r=cv.getBoundingClientRect();
+    if(r.bottom>0 && r.top<innerHeight){
+      kapsTries=0; window.__kapsVisible=true;
+      try{ window.render(); }catch(e){}
+      return;
+    }
+    window.__kapsVisible=false;
+    /* fallback محدود: ٨ محاولات (~٣ ثواني) وبعدها نسيبها للسكرول/الريزن */
+    if(!document.hidden && kapsTries<8){ kapsTries++; kapsTimer=setTimeout(kapsFlush,400); }
+  }
+  window.__kapsFlush=kapsFlush;
+  window.__kapsArm=function(){ kapsTries=0; if(!kapsTimer) kapsTimer=setTimeout(kapsFlush,400); };
+  var kapsOnScroll=function(){ if(window.__kapsDirty) kapsFlush(); };
+  document.addEventListener('scroll',kapsOnScroll,{passive:true,capture:true});
+  window.addEventListener('scroll',kapsOnScroll,{passive:true});
+  window.addEventListener('resize',kapsOnScroll,{passive:true});
+  window.addEventListener('orientationchange',kapsOnScroll,{passive:true});
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden && window.__kapsDirty) kapsFlush(); });
+  try{
+    var cvEl=document.getElementById('cv');
+    if(cvEl && window.IntersectionObserver){
+      new IntersectionObserver(function(es){
+        var v=!!(es[0]&&es[0].isIntersecting);
+        window.__kapsVisible=v;
+        if(v && window.__kapsDirty) kapsFlush();
+      },{rootMargin:'0px'}).observe(cvEl);
+    }
+  }catch(e){}
 })();
 </script>
 <script src="/update-pill.js" defer></script>
