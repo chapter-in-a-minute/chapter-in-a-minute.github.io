@@ -291,6 +291,11 @@ label{font-size:12.5px!important;margin:5px 0 2px!important;line-height:1.5!impo
 .spins>[data-whl="d"],.spins>[data-whl="m"]{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
 .spins>[data-whl="y"]{flex:2 2 0!important;width:auto!important;min-width:0!important;max-width:none!important}
 .spins .daybox{flex:3 3 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+/* PATCH61 عرض خانة اسم اليوم ٧٠٪ من عرضها (3/7 → 2.1/7) والفرق موزّع على خانة رقم اليوم وخانة الشهر
+   النسب: رقم اليوم 29 · الشهر 29 · السنة 40 · اسم اليوم 42  (المجموع 140 = 7 وحدات زي الأول) */
+.spins>[data-whl="d"],.spins>[data-whl="m"]{flex:29 29 0!important}
+.spins>[data-whl="y"]{flex:40 40 0!important}
+.spins .daybox{flex:42 42 0!important}
 .spins .daybox select{width:100%!important}
 /* PATCH58 خانة اسم اليوم بنفس ارتفاع العجلات ونفس لون ووضوح الأرقام */
 .spins .daybox{height:50px!important;display:flex!important;align-items:center!important}
