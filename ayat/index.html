@@ -1504,5 +1504,18 @@ html[data-d] .app::after{inset:-16px 5px 5px 5px;border-radius:0 0 18px 18px}
   .lbl{margin:6px 2px 4px}
 }
 </style>
+<style id="touch44-patch">
+/* PATCH68 أهداف لمس ٤٤px من غير تكبير الشكل + مفيش نص مقصوص عند التكبير ٢٠٠٪ */
+.chip{position:relative}
+.chip::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+button.c{position:relative}
+button.c::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
+#fcur{min-height:44px!important}
+</style>
+<script id="touch44-js">(function(){var ids=['prevSc','nextSc','pick','plain'];function fix(){ids.forEach(function(id){var b=document.getElementById(id);if(!b)return;
+['max-height:none','min-height:44px','height:44px','white-space:normal','overflow:visible','line-height:1.2','padding:4px 6px','box-sizing:border-box','overflow-wrap:anywhere'].forEach(function(p){var i=p.indexOf(':');b.style.setProperty(p.slice(0,i),p.slice(i+1),'important');});});}
+function tabs(){document.querySelectorAll('button.tab').forEach(function(b){b.style.setProperty('min-height','44px','important');});document.querySelectorAll('button.chip').forEach(function(b){if(!b.id){b.style.setProperty('min-height','44px','important');b.style.setProperty('display','inline-flex','important');b.style.setProperty('align-items','center','important');b.style.setProperty('justify-content','center','important');}});}
+function all(){fix();tabs();}
+if(document.readyState!=='loading')all();else document.addEventListener('DOMContentLoaded',all);setTimeout(all,1200);setTimeout(all,2500);})();</script>
 </body>
 </html>
