@@ -225,7 +225,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     o.id = 'about'; o.hidden = true;
     o.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">'
       + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2>عن التطبيق</h2></div>'
-      + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
+      + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
       + '<h3>التطبيق</h3><p>المدخل: بوابة تجمع تطبيقات الخدمة في مكان واحد — تفسير الكتاب المقدس، عظات المناسبات، تأملات القطمارس، شخصيات الكتاب، افهم النفسية، وكبسولة. وكل تطبيق يعمل بدون إنترنت بعد أول فتحة.</p>'
       + '<h3>المصادر</h3><p>كل تطبيق فيه مصادره وموادّه في شاشة «عن التطبيق» الخاصة به.</p>'
       + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">hub56adc5c7f7</p>'

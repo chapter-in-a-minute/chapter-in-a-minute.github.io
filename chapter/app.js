@@ -1327,7 +1327,7 @@ window.addEventListener('hashchange', route);
   wrap.hidden = true;
   wrap.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">'
     + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2>عن التطبيق</h2></div>'
-    + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
+    + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
     + '<h3>التطبيق</h3><p>تفسير الكتاب المقدس كله، سفرًا سفرًا، بنقاط مبسطة لكل إصحاح، مع الدفاعيات والعقائد وتطبيق عملي، ويعمل بدون إنترنت بعد التحميل.</p>'
     + '<h3>المصادر</h3><p>نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل.</p>'
     + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">b56812aca0</p>'
