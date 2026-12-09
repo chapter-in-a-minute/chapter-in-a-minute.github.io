@@ -158,3 +158,24 @@ header.top .zb{margin-top:8px!important}
 .appcredit p{color:#6b5d4d;font-size:.68rem;opacity:.85;line-height:1.7;margin:0}
 html[data-theme="dark"] .appcredit p{color:#b3a693}
 @media(prefers-color-scheme:dark){html:not([data-theme="light"]) .appcredit p{color:#b3a693}}
+
+/* ===== توحيد الشكل مع يومية: رأس، كروت، أزرار، إيقاع فراغات ١٢/٢٤ ===== */
+:root{--u-hi:rgba(255,255,255,.62);--u-sh:0 6px 16px rgba(90,60,30,.14);--u-ins:inset 0 1px 0 rgba(255,255,255,.9);--u-gold:#b08d3f}
+html[data-theme=dark]{--u-hi:rgba(255,255,255,.07);--u-sh:0 6px 16px rgba(0,0,0,.5);--u-ins:inset 0 1px 0 rgba(255,255,255,.08);--u-gold:#d9b36a}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]){--u-hi:rgba(255,255,255,.07);--u-sh:0 6px 16px rgba(0,0,0,.5);--u-ins:inset 0 1px 0 rgba(255,255,255,.08);--u-gold:#d9b36a}}
+html body header.top .tplhead{position:relative!important}
+html body header.top .tplhead .bk{display:block!important;height:84px!important;margin:0 auto!important;width:96px!important}
+html body header.top .tplhead .bk img{width:84px!important;height:84px!important;margin:0 auto!important;display:block!important}
+html body header.top .tplhead .bk .bl{position:absolute!important;right:16px!important;left:auto!important;top:56px!important;margin:0!important;height:34px!important;min-width:78px!important;padding:0 16px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;font-size:calc(14px*var(--z,1))!important;font-weight:700!important;border:1.5px solid var(--u-gold)!important;border-radius:999px!important;background-image:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0) 60%)!important;box-shadow:0 3px 9px rgba(90,60,30,.18),var(--u-ins)!important}
+html body header.top .tbtn.tplmoon{width:44px!important;height:44px!important;top:10px!important;box-shadow:0 3px 10px rgba(90,60,30,.16),var(--u-ins)!important}
+html body header.top .brand{margin-top:10px!important}
+html body header.top .zb{margin-top:12px!important}
+html body header.top .zb .tbtn{min-height:44px!important;background-image:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0) 60%)!important;border:1.5px solid var(--u-gold)!important;box-shadow:0 3px 9px rgba(90,60,30,.16),var(--u-ins)!important}
+html body .card,html body .fact,html body .rows>li,html body .myth,html body .opt,html body .search{border:1.5px solid var(--u-gold)!important;border-radius:20px!important;box-shadow:var(--u-sh),var(--u-ins)!important;background-image:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0) 62%)!important}
+html body .chip,html body .toc a,html body .ghost{border:1.5px solid var(--u-gold)!important;box-shadow:0 3px 9px rgba(90,60,30,.14),var(--u-ins)!important;background-image:linear-gradient(180deg,var(--u-hi),rgba(255,255,255,0) 60%)!important;min-height:46px!important}
+html body .toc a{display:inline-flex;align-items:center}
+html body .search{min-height:52px!important}
+html body .opt{min-height:52px!important}
+html body .chips,html body .facts,html body .myths,html body .q-opts,html body .rows,html body .toc{gap:12px!important}
+html body .grid{gap:12px!important}
+html body .block{gap:12px!important}
