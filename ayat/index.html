@@ -373,13 +373,22 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 @media (max-width:360px){.top{padding-inline:70px!important}}
 @media (max-height:700px){.top .hd2 p{display:none!important}}
 </style>
-<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style></head>
+<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><style id="ayat-back">/* زر الرجوع: نفس شكل زر الرجوع في صفحات اعرف الداخلية (حبة ذهبية + «› رجوع») */
+.backrow{display:flex;justify-content:flex-start;padding:calc(env(safe-area-inset-top) + 8px) 14px 0}
+.backrow .bkhub{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:62px;min-height:38px;padding:0 12px 0 10px;border:1.5px solid #a97b22;border-radius:999px;background:#fffdf8;color:#7c2233;font-family:inherit;font-weight:800;font-size:13px;line-height:1;text-decoration:none;box-shadow:0 2px 8px -4px rgba(60,35,10,.35)}
+.backrow .bkhub::before{content:"\2039";font-size:16px;line-height:1;color:#a97b22}
+.backrow .bkhub:active{transform:scale(.97)}
+html[data-theme="dark"] .backrow .bkhub{background:#241d17;color:#d08a97;border-color:#d9b36a;box-shadow:none}
+html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
+</style>
+</head>
 <body>
 <div id="boot"><div class="bw"><div class="bl">آيات</div><div class="bs">بيتجهّز…</div><div class="bd"><i></i><i></i><i></i></div></div></div>
 <script>window.__bootDone=function(){var b=document.getElementById('boot');if(!b)return;b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){if(b&&b.parentNode)b.parentNode.removeChild(b)},400)};</script>
 <div class="app">
   <div class="main">
     <div class="left">
+      <div class="backrow"><a class="bkhub" href="/apps/" aria-label="رجوع">رجوع</a></div>
       <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas></div>
       <div class="actions">
         <button class="primary" id="go">✦ صمّم</button>
