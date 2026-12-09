@@ -185,3 +185,10 @@ a.row .sub{font-size:.88rem;color:var(--mut)}
 .totop .tarr{font-size:17px;line-height:1}
 .totop:active{transform:scale(.94)}
 @media(max-width:430px){.totop .ttl{display:none}.totop{padding:0;width:44px}}
+
+/* ===== زرار «أعلى»: بعيد عن نص العظة والصفوف (٩ ديسمبر) ===== */
+.totop{inset-inline-start:auto!important;inset-inline-end:3px!important;width:34px!important;min-width:34px!important;height:44px!important;padding:0!important;border-radius:13px!important}
+.totop .ttl{display:none!important}
+@media(min-width:700px){.totop{inset-inline-end:8px!important}}
+/* مسافة تحت آخر صف/عظة عشان الزرار ما يلمسهاش */
+.wrap{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
