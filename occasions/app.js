@@ -3,7 +3,7 @@ const HOME = /^\/aerf2\//.test(location.pathname) ? '/aerf2/' : ('/' + (location
 const HUB = HOME === '/aerf2/' ? 'رجوع' : 'personal';
 const LITE_PAGE = document.documentElement.classList.contains('lite'); /* الصفحة مدمجة جوه اعرف */
 /* زر الرجوع في صفحة البداية: الصفحة الأب = اعرف. جوّه اعرف نفسه الغلاف بيرسم زر الرجوع، فمابنكرروش. */
-const HUB_BACK = LITE_PAGE ? '' : '/aerf2/';
+const HUB_BACK = LITE_PAGE ? '' : '/';
 
 (async () => {
   const $app = document.getElementById('app');

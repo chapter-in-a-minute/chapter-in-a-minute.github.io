@@ -110,6 +110,5 @@ html[data-theme=dark] body header.top .bar a.tbk span.bl,html[data-theme=dark] b
 html body #app .grid,html body #app .grid.two{gap:12px!important;align-items:stretch!important}
 html body #app .grid.two a.card.card,html body #app a.row.row{border:1.5px solid #b08d3f!important;border-radius:20px!important;box-shadow:0 6px 16px rgba(90,60,30,.14)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 60%)!important}
 html[data-theme=dark] body #app .grid.two a.card.card,html[data-theme=dark] body #app a.row.row{border-color:#e5bd6a!important;box-shadow:0 6px 16px rgba(0,0,0,.5)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)!important}
-html body header.top,
 html body header.top .bar a.tbk[href="/aerf2/"] span.bl,html body #app .wrap header.top .bar a.tbk[href="/aerf2/"] span.bl{display:none!important}
 html body header.top .bar a.tbk[href="/aerf2/"],html body #app .wrap header.top .bar a.tbk[href="/aerf2/"]{pointer-events:none}
