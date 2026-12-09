@@ -100,3 +100,19 @@ html .appbar-chip .appbar-back::before{content:"\2039";font-size:17px;line-heigh
 html .appbar-chip.has-back .appbar-back{display:inline-flex}
 html .appbar-chip .appbar-back:active{transform:scale(.97)}
 @media (prefers-reduced-motion: reduce){html .appbar-chip{transition:none!important}}
+
+
+/* ===== توحيد الشكل مع يومية: رأس (قمر 44، رجوع 78×34 تحته)، كروت وأزرار بحد ذهبي 1.5 وتدرج وظل، فراغات 12 ===== */
+html body header.top .wrap{position:relative!important}
+html body header.top[data-appbar] .ttlwrap{padding-top:32px!important}
+html body header.top .ib.bk{position:static!important}
+html body header.top[data-appbar] .wrap .ib.bk .bl{position:absolute!important;top:54px!important;right:12px!important;left:auto!important;margin:0!important;min-width:78px!important;height:34px!important;min-height:34px!important;max-height:none!important;box-sizing:border-box!important;line-height:1!important;padding:0 16px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;font-size:14px!important;font-weight:700!important;border:1.5px solid #b08d3f!important;border-radius:999px!important;background:linear-gradient(180deg,#fffdf7,#f6ead0)!important;color:#7c2233!important;box-shadow:0 3px 9px rgba(90,60,30,.18),inset 0 1px 0 rgba(255,255,255,.8)!important;z-index:4}
+html body header.top[data-appbar] .wrap .ib.bk .bl::before{font-size:16px!important}
+html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk .bl{background:linear-gradient(180deg,#352b21,#241d17)!important;color:#f2e8d4!important;border-color:#d9b36a!important;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{display:none!important}
+html body header.top button.thm{width:44px!important;height:44px!important;min-width:44px!important;flex:none!important}
+html body a.card,html body a.pt,html body .chend,html body .btn:not(.nav),html body .tabt {border:1.5px solid #b08d3f!important;box-shadow:0 6px 16px rgba(90,60,30,.14)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 60%)!important}
+html body a.card,html body a.pt,html body .chend{border-radius:20px!important}
+html body .btn.tabt.on,html body .btn.t-teal,html body .btn.pri,html body .btn.primary{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)!important}
+html body .btn:not(.nav),html body .tabt{min-height:46px!important}
+html[data-theme=dark] body a.card,html[data-theme=dark] body a.pt,html[data-theme=dark] body .chend,html[data-theme=dark] body .btn:not(.nav),html[data-theme=dark] body .tabt {border-color:#d9b36a!important;box-shadow:0 6px 16px rgba(0,0,0,.5)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)!important}
