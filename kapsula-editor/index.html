@@ -535,7 +535,7 @@ function fits(lines,fs,lh){
   if(tot>bodyH) return false;
   return lastBaseline(lines,fs,lh)<=BB-descOf(lines[lines.length-1],fs);
 }
-let LAST_FS=22, __prevLen=-1;
+let LAST_FS=22;
 function capsuleLayout(d){
   setBody(d);
   const maxW=(W-G.left-G.right)-G.padL-G.padR;
@@ -544,18 +544,12 @@ function capsuleLayout(d){
      النتيجة نفسها بالظبط: أكبر مقاس بخطوات ٠٫٢٥ اللي بيدخل. */
   const mkF=(f)=>{ const l=f*LH0*(lhPct/100); const ls=layout(itemsOf(d.text,d.verses,f),maxW,f,l); return {f:f,lines:ls,lh:l,ok:fits(ls,f,l)}; };
   const q4=(x)=>Math.round(x*4)/4;
-  const __len=(d.text||'').length;
-  const __grew=(__prevLen>=0 && __len>=__prevLen);
-  __prevLen=__len;
   const start=q4(Math.min(26,Math.max(9,LAST_FS)));
   let best=null;
   const cur=mkF(start);
   if(cur.ok){
     best=cur;
-    /* لو النص كبر (كتابة) فمستحيل يدخل مقاس أكبر من اللي دخل قبل كده، فمش محتاجين نطلع فوق */
-    if(!__grew){
-      for(let f=q4(start+0.25); f<=26; f=q4(f+0.25)){ const nx=mkF(f); if(!nx.ok) break; best=nx; }
-    }
+    for(let f=q4(start+0.25); f<=26; f=q4(f+0.25)){ const nx=mkF(f); if(!nx.ok) break; best=nx; }
   } else {
     for(let f=q4(start-0.25); f>=9; f=q4(f-0.25)){ const nx=mkF(f); if(nx.ok){ best=nx; break; } }
     if(!best) best=mkF(9);
@@ -1316,22 +1310,6 @@ function data(){
 let raf=null;
 function render(){
   const cv=$('#cv');
-  /* PATCH65 الكانفس مش بيتـرسم وهو برّه الشاشة: بنعلّمه إنه محتاج رسم ونرسمه أول ما يظهر */
-  if(window.__kapsSeen){
-    var _r=cv.getBoundingClientRect();
-    if(_r.bottom<=0 || _r.top>=innerHeight){
-      window.__kapsDirty=true;
-      /* شبكة أمان: كل ٤٠٠ms نشوف إذا كان ظهر، عشان لو الـIntersectionObserver فوّت */
-      if(!window.__kapsTimer) window.__kapsTimer=setTimeout(function(){
-        window.__kapsTimer=0;
-        if(!window.__kapsDirty) return;
-        var r2=cv.getBoundingClientRect();
-        if(r2.bottom>0 && r2.top<innerHeight){ try{ window.render(); }catch(e){} }
-      },400);
-      return;
-    }
-  }
-  window.__kapsSeen=true; window.__kapsDirty=false;
   const S=2;
   const d=data(); const h=capsuleHeight(d);
   /* PATCH63 الكانفس بيتخصّص بس لما مقاسه يتغيّر — إعادة التخصيص بتمسح وبتكلّف كل مرة */
@@ -1857,18 +1835,6 @@ if('serviceWorker' in navigator){
   if(document.fonts&&document.fonts.addEventListener){
     document.fonts.addEventListener('loadingdone', function(){ mc.clear(); lc.clear(); });
   }
-  /* PATCH65 مراقبة ظهور الكانفس: وهو مش ظاهر مفيش رسم خالص، وأول ما يظهر بنرسمه */
-  window.__kapsVisible=true; window.__kapsDirty=false;
-  try{
-    var cvEl=document.getElementById('cv');
-    if(cvEl && window.IntersectionObserver){
-      new IntersectionObserver(function(es){
-        var v=!!(es[0]&&es[0].isIntersecting);
-        window.__kapsVisible=v;
-        if(v && window.__kapsDirty){ try{ window.render(); }catch(e){} }
-      },{rootMargin:'80px'}).observe(cvEl);
-    }
-  }catch(e){}
 })();
 </script>
 <script src="/update-pill.js" defer></script>
