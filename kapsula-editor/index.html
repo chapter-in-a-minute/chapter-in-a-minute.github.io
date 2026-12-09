@@ -286,7 +286,7 @@ label{font-size:12.5px!important;margin:5px 0 2px!important;line-height:1.5!impo
 .whl{height:50px!important;border-radius:9px!important}
 .whl::before,.whl::after{height:8px!important}
 .whl-box{padding:14px 0!important}
-.whl-it{height:20px!important;font-size:18px!important;line-height:1!important;color:#9a8f80!important;opacity:.55}
+.whl-it{height:20px!important;font-size:18px!important;line-height:1!important;color:#9a8f80!important;opacity:.55;direction:ltr!important;unicode-bidi:isolate!important}
 /* PATCH57 مقاسات أبونا لعرض الخانات: اليوم والشهر نص العرض، السنة زي ما هي، واسم اليوم واخد الباقي */
 .spins>[data-whl="d"],.spins>[data-whl="m"]{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
 .spins>[data-whl="y"]{flex:2 2 0!important;width:auto!important;min-width:0!important;max-width:none!important}
@@ -440,7 +440,7 @@ html[data-theme="dark"] .palbtn.on{background:#e6bf5e;color:#241d17;border-color
         <button class="btn ghost" id="clear">امسح الكل — كبسولة فاضية</button>
         <div class="hint" style="text-align:center;margin-top:12px">
           <span class="badge" id="st">بيشتغل أوفلاين</span>
-          <span class="badge" id="ver">نسخة ٩ ديسمبر ٢٠٢٦</span>
+          <span class="badge" id="ver">نسخة 9 ديسمبر 2026</span>
         </div>
       </div>
     </div>
@@ -585,9 +585,10 @@ function buildDateUI(){
   const maxD=daysIn(D.y,D.m);
   if(D.d>maxD) D.d=maxD;
   const dy=$('#d'), mo=$('#m'), yr=$('#y');
-  dy.innerHTML=''; for(let i=1;i<=maxD;i++) dy.add(new Option(ar(i),i));
-  mo.innerHTML=''; for(let i=1;i<=12;i++) mo.add(new Option(ar(i),i));
-  yr.innerHTML=''; for(let y=2020;y<=2035;y++) yr.add(new Option(ar(y),y));
+  /* PATCH60 أرقام عجلات التاريخ لاتينية (2026 / 12 / 9) زي ما أبونا طلب */
+  dy.innerHTML=''; for(let i=1;i<=maxD;i++) dy.add(new Option(String(i),i));
+  mo.innerHTML=''; for(let i=1;i<=12;i++) mo.add(new Option(String(i),i));
+  yr.innerHTML=''; for(let y=2020;y<=2035;y++) yr.add(new Option(String(y),y));
   dy.value=D.d; mo.value=D.m; yr.value=D.y;
   const dsel=$('#day'); dsel.innerHTML='';
   DAYNAMES.forEach(n=>dsel.add(new Option(n,n)));
