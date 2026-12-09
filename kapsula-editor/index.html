@@ -282,11 +282,11 @@ label{font-size:12.5px!important;margin:5px 0 2px!important;line-height:1.5!impo
 .spins .sep{font-size:11px!important;padding:0!important;opacity:.65}
 .spins .daybox{margin-top:0!important;flex:0 0 auto!important;min-width:46px!important}
 .spins .daybox select{width:100%!important;padding:0 2px!important}
-.spins .daybox select{font-size:10.5px!important;padding:0 2px!important;border-radius:8px!important;height:22px!important;line-height:1!important;white-space:nowrap}
+.spins .daybox select{font-size:12.5px!important;padding:0 2px!important;border-radius:8px!important;height:22px!important;line-height:1!important;white-space:nowrap}
 .whl{height:57px!important;border-radius:9px!important}
 .whl::before,.whl::after{height:19px!important}
 .whl-box{padding:19px 0!important}
-.whl-it{height:19px!important;font-size:12.5px!important;line-height:1!important;color:#9a8f80!important;opacity:.55}
+.whl-it{height:19px!important;font-size:15.5px!important;line-height:1!important;color:#9a8f80!important;opacity:.55}
 .whl-it.on{opacity:1!important;color:#7c2233!important;font-weight:700!important}
 html[data-theme="dark"] .whl-it{color:#b3a69b!important}
 html[data-theme="dark"] .whl-it.on{color:#e6bf5e!important}
@@ -305,6 +305,19 @@ html[data-theme="dark"] .chip.on::before{border-color:#e6bf5e;box-shadow:0 0 0 3
 .grid>div:first-child .hint{font-size:12px!important;margin-top:4px!important}
 /* على الشاشات الكبيرة الكتابة تاخد المساحة الفاضلة */
 @media (min-width:900px){textarea#text{min-height:max(400px,52vh)!important}}
+/* ===== PATCH56: ستة ألوان جاهزة بتتغيّر من منتقي اللون، وأرقام عجلات التاريخ أكبر ===== */
+.chip.pal .dot{width:20px!important;height:20px!important;border-radius:999px!important;display:block!important;box-shadow:0 0 0 1px rgba(0,0,0,.14) inset}
+.chip>span:not(.dot){position:relative;z-index:2;font-size:11px;line-height:1}
+.chip.pal.editing::before{border-style:dashed!important;border-color:#7c2233!important}
+.palrow{display:flex;align-items:center;gap:4px;margin-top:5px}
+.palrow .chips{margin-top:0!important;flex:1 1 auto;min-width:0;gap:0!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.palbtn{flex:0 0 44px;width:44px;height:44px;border-radius:999px;border:1px solid #dcc9a2;background:#fffdf8;color:#7c2233;font-family:inherit;font-weight:700;font-size:11px;line-height:1.1;padding:0;cursor:pointer}
+.palbtn.on{background:#7c2233;color:#fff;border-color:#7c2233}
+.palhint{display:none;font-size:11.5px;line-height:1.5;color:#8a6a2a;text-align:center;margin:2px 2px 0}
+.pvc.editing{border-style:dashed;border-color:#7c2233}
+html[data-theme="dark"] .chip.pal.editing::before{border-color:#e6bf5e!important}
+html[data-theme="dark"] .palbtn{background:#241d17;border-color:#3a2f24;color:#e6bf5e}
+html[data-theme="dark"] .palbtn.on{background:#e6bf5e;color:#241d17;border-color:#e6bf5e}
 </style>
 </head>
 <body>
@@ -375,7 +388,11 @@ html[data-theme="dark"] .chip.on::before{border-color:#e6bf5e;box-shadow:0 0 0 3
       <div class="card" id="phCard" style="margin-top:18px">
                 <label>العبارة</label>
         <input id="phText" placeholder="اكتب العبارة اللي عايز تغيّر لونها أو خطها">
-        <div class="chips" id="phColors"></div>
+        <div class="palrow">
+          <div class="chips" id="phColors"></div>
+          <button type="button" class="palbtn" id="palEdit">تعديل</button>
+        </div>
+        <div class="palhint" id="palHint">دوس على أي دايرة تغيّر لونها — بيتحفظ لوحده</div>
         <label>الخط</label>
         <select id="phFont"></select>
         <div class="hint" id="phFontWait" style="display:none">بيجهّز الخط… الكبسولة هتترسم أول ما يوصل.</div>
@@ -1413,6 +1430,68 @@ $('#addv').addEventListener('click',()=>{
   if(last) last.querySelector('input').focus();
 });
 
+/* PATCH56 ستة ألوان جاهزة: كل واحد بيتغيّر من منتقي اللون، والاختيار بيتحفظ ويرجع بعد إعادة التحميل */
+var PAL_KEY='kapsula.pal6.v1';
+var PAL_DEF=['#7C2233','#00005A','#9B0000','#1a7f37','#8a6a00','#3C84C4'];
+var PAL={c:(function(){
+  try{
+    var a=JSON.parse(localStorage.getItem(PAL_KEY)||'null');
+    if(Object.prototype.toString.call(a)==='[object Array]'&&a.length===6&&a.every(function(h){return typeof h==='string'&&/^#[0-9a-fA-F]{6}$/.test(h)})) return a.slice();
+  }catch(e){}
+  return PAL_DEF.slice();
+})(),edit:false};
+window.PAL=PAL;
+function palSave(){ try{ localStorage.setItem(PAL_KEY,JSON.stringify(PAL.c)); }catch(e){} }
+var palInp=null,palSlot=-1,palOld=null;
+function palSync(){
+  var wrap=document.getElementById('phColors');
+  if(wrap){
+    Array.prototype.forEach.call(wrap.querySelectorAll('.chip.pal'),function(b){
+      var i=+b.getAttribute('data-slot'),d=b.querySelector('.dot');
+      if(d) d.style.background=PAL.c[i];
+      b.setAttribute('data-hex',PAL.c[i]); b.title=PAL.c[i];
+      b.setAttribute('aria-label','لون '+ar(i+1));
+      b.classList.toggle('on',!!phColor&&String(phColor).toLowerCase()===String(PAL.c[i]).toLowerCase());
+      b.classList.toggle('editing',!!PAL.edit);
+    });
+  }
+  var pv=document.getElementById('pvcolors');
+  if(pv){
+    Array.prototype.forEach.call(pv.querySelectorAll('.pvc'),function(b){
+      var i=+b.getAttribute('data-slot'),d=b.querySelector('.dot');
+      if(d) d.style.background=PAL.c[i];
+      b.classList.toggle('editing',!!PAL.edit);
+    });
+  }
+  var h=document.getElementById('palHint'); if(h) h.style.display=PAL.edit?'block':'none';
+  var e=document.getElementById('palEdit'); if(e){ e.classList.toggle('on',!!PAL.edit); e.textContent=PAL.edit?'تم':'تعديل'; e.setAttribute('aria-pressed',PAL.edit?'true':'false'); }
+}
+function palToggleEdit(){
+  PAL.edit=!PAL.edit;
+  palSync();
+  if(PAL.edit){ var h=document.getElementById('palHint'); if(h&&h.scrollIntoView) try{ h.scrollIntoView({block:'nearest'}); }catch(e){} }
+}
+function palOpen(i){
+  if(!palInp){
+    palInp=document.createElement('input'); palInp.type='color'; palInp.id='palPick';
+    palInp.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;border:0;padding:0';
+    document.body.appendChild(palInp);
+    function onPick(){
+      var hex=String(palInp.value||'').toLowerCase();
+      if(!/^#[0-9a-f]{6}$/.test(hex)||palSlot<0||palSlot>5) return;
+      PAL.c[palSlot]=hex;
+      if(palOld&&palOld!==hex){ rules.forEach(function(r){ if(r.c&&String(r.c).toLowerCase()===palOld) r.c=hex; }); }
+      palOld=hex;
+      if(phColor&&String(phColor).toLowerCase()===hex) phColor=hex;
+      palSave(); palSync(); buildRulesUI(); draw();
+    }
+    palInp.addEventListener('input',onPick);
+    palInp.addEventListener('change',onPick);
+  }
+  palSlot=i; palOld=String(PAL.c[i]||'').toLowerCase();
+  try{ palInp.value=PAL.c[i]; }catch(e){}
+  try{ palInp.click(); }catch(e){}
+}
 /* PATCH54 العبارة اللي في الخانة بتتنسّق على طول: أي لون أو خط بيتثبّت في الكبسولة فورًا */
 function phApply(){
   const inp=$('#phText'); if(!inp) return false;
@@ -1440,14 +1519,24 @@ function buildRulesUI(){
   const cb=$('#phColors'); if(!cb) return;
   /* PATCH55 الألوان بتتبني مرة واحدة (سطر واحد بيتسحب) عشان موضع السحب مايرجعش لأوّله */
   if(!cb.children.length){
-    RULECOLORS.forEach(([name,hex])=>{
-      const b=document.createElement('button'); b.type='button'; b.className='chip';
-      b.title=name; b.setAttribute('aria-label',name);
-      b.setAttribute('data-hex',hex||'');
-      b.innerHTML=hex?'<span class="dot" style="background:'+hex+'"></span>':'<span>نص</span>';
-      b.addEventListener('click',()=>{ phColor=hex; phApply(); });
+    /* PATCH56 ست دوائر ألوان جاهزة + زر تعديل + زر الرجوع للنص */
+    for(let i=0;i<6;i++){
+      const b=document.createElement('button'); b.type='button'; b.className='chip pal';
+      b.setAttribute('data-slot',String(i));
+      b.innerHTML='<span class="dot"></span>';
+      b.addEventListener('click',()=>{
+        if(PAL.edit){ palOpen(i); return; }
+        phColor=PAL.c[i]; phApply();
+      });
       cb.appendChild(b);
-    });
+    }
+    const rz=document.createElement('button'); rz.type='button'; rz.className='chip';
+    rz.title='زي النص'; rz.setAttribute('aria-label','زي النص'); rz.setAttribute('data-hex','');
+    rz.innerHTML='<span>نص</span>';
+    rz.addEventListener('click',()=>{ phColor=null; phApply(); });
+    cb.appendChild(rz);
+    const ed=document.getElementById('palEdit');
+    if(ed&&!ed.dataset.wired){ ed.dataset.wired='1'; ed.addEventListener('click',()=>palToggleEdit()); }
   }
   Array.prototype.forEach.call(cb.children,b=>{
     b.classList.toggle('on',(b.getAttribute('data-hex')||null)===phColor);
@@ -1470,6 +1559,7 @@ function buildRulesUI(){
   }
   const cnt=$('#phCount');
   if(cnt) cnt.textContent = rules.length ? ar(rules.length)+' عبارة متنسّقة' : '';
+  palSync();
 }
 $('#lhRange').addEventListener('input',e=>{
   lhPct=85+5*(+e.target.value);
@@ -1636,13 +1726,16 @@ if('serviceWorker' in navigator){
   }
   function buildColors(){
     colWrap.innerHTML='';
-    RULECOLORS.forEach(function(c){
-      if(!c[1]) return;
-      const b=document.createElement('button'); b.type='button'; b.className='pvc'; b.title=c[0];
-      b.innerHTML='<span class="dot" style="background:'+c[1]+'"></span>';
-      b.addEventListener('click',function(){ colWrap.querySelectorAll('.pvc').forEach(x=>x.classList.remove('on')); b.classList.add('on'); setStyle('c',c[1]); });
+    for(let i=0;i<6;i++){
+      const b=document.createElement('button'); b.type='button'; b.className='pvc'; b.setAttribute('data-slot',String(i)); b.title='لون '+(i+1);
+      b.innerHTML='<span class="dot"></span>';
+      b.addEventListener('click',function(){
+        if(window.PAL&&PAL.edit){ palOpen(i); return; }
+        colWrap.querySelectorAll('.pvc').forEach(x=>x.classList.remove('on')); b.classList.add('on'); setStyle('c',PAL.c[i]);
+      });
       colWrap.appendChild(b);
-    });
+    }
+    palSync();
   }
   function buildFonts(){
     fontSel.innerHTML='';
