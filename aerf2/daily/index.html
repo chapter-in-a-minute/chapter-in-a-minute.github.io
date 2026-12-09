@@ -45,6 +45,25 @@ header.top{margin-top:0!important}
 <link rel="stylesheet" href="/aerf2/lite.css">
 <script>window.LITEHDR={"title": "يومية", "sub": "عظات على قراءات اليوم", "back": "/aerf2/"};</script>
 <script src="/aerf2/lite.js" defer></script>
+<style id="card-tokens">
+/* card-tokens: يومية — كل كارت بنفس مرجع كروت القراءات */
+:root{
+  --card-r:20px;
+  --card-border:1px solid var(--gold,#b08d3f);
+  --card-shadow:0 8px 20px rgba(90,60,30,.14);
+  --card-bg:var(--surface,#fffdf7);
+}
+/* المغلّف .rd مجرد حاوية: الكارت هو الزرار نفسه (يشيل الإطار المزدوج والخلفية الرمادية) */
+.tiles .rd{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:var(--card-r)!important}
+.tiles .rd.open{box-shadow:0 0 0 2px var(--gold,#b08d3f)!important}
+/* كروت المحتوى المفتوحة */
+.rdpanel,.sermpanel,.sermitem,.refl,.footbox{
+  border:var(--card-border)!important;border-radius:var(--card-r)!important;
+  box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important}
+.sermitem{border-inline-start:var(--card-border)!important}
+/* الزرار هو الكارت: الخلفية منه مش من المغلّف */
+.tiles .rd>button{background:var(--card-bg)!important}
+</style>
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
