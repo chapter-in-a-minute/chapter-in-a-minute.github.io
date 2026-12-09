@@ -28,6 +28,21 @@ header.top{margin-top:0!important}
   width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
   border-radius:12px!important;font-size:15px!important;line-height:1!important;visibility:visible!important;opacity:1!important}
 #app .wrap .row.tools .tbtn.zv{width:auto!important;min-width:52px!important;padding:0 6px!important}
+/* دايرة الوضع الليلي: نفس إزاحة «يومية» بالظبط (١٢px من جنب الإطار، ١٨px من فوقه) */
+#app > header.top > .wrap{position:relative!important}
+#app header.top[data-appbar] .moon,
+#app header.top[data-appbar] [data-theme-toggle]{position:absolute!important;top:10px!important;
+  inset-inline-start:auto!important;inset-inline-end:12px!important;left:auto!important;right:12px!important;
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+/* أزرار الأدوات في الدارك: غامقة زي باقي الصفحة بدل الشيب الأبيض */
+html[data-theme="dark"] #app .wrap .row.tools .tbtn{background:#241d17!important;color:#d08a97!important;border:1.5px solid #d9b36a!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.35)!important}
+html[data-theme="dark"] #app .wrap .row.tools .tbtn svg{stroke:currentColor!important;color:inherit!important}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) #app .wrap .row.tools .tbtn{background:#241d17!important;color:#d08a97!important;border:1.5px solid #d9b36a!important;
+    box-shadow:0 2px 8px rgba(0,0,0,.35)!important}
+  html:not([data-theme="light"]) #app .wrap .row.tools .tbtn svg{stroke:currentColor!important;color:inherit!important}
+}
 </style>
 <script>window.LITEHDR={"title": "رجال الكتاب", "sub": "رجال الكتاب المقدس", "back": "/aerf2/"};</script>
 <script src="/aerf2/lite.js" defer></script>
