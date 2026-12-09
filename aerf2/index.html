@@ -150,10 +150,10 @@
 'use strict';
 const $app = document.getElementById('app');
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const IC = { daily: '/icons/t-taamolat.webp', occ: '/aerf2/icons/t-occasions-aerf2.webp', men: '/icons/t-men.webp', women: '/icons/t-women.webp', bible: '/icons/t-chapter.webp', studies: '/icons/occasions.png', kapsula: '/icons/1-t-kapsula.webp' };
+const IC = { daily: '/icons/t-taamolat.webp', occ: '/aerf2/icons/t-occasions-aerf2.webp', men: '/icons/t-men.webp', women: '/icons/t-women.webp', bible: '/icons/t-chapter.webp', studies: '/aerf2/icons/t-studies-aerf.webp', kapsula: '/icons/1-t-kapsula.webp' };
 const LEVELS = {
   '': { title: 'اعرف', sub: 'إشراف القس تاوضروس ربيع ويصا', cards: [
-    { t: 'عظات', s: 'يومية ومناسبات', i: '/aerf2/icons/3-aerf2-icon-192.png', h: '#/sermons' },
+    { t: 'عظات', s: 'يومية ومناسبات', i: '/aerf2/icons/aerf2-icon-192-v3.webp', h: '#/sermons' },
     { t: 'دراسات', s: 'دراسة الكتاب المقدس وكل الشخصيات', i: IC.studies, h: '#/studies' },
     { t: 'كبسولات روحية', s: 'نيافة الأنبا بنيامين', i: IC.kapsula, h: '/kapsulat/' }] },
   'sermons': { title: 'عظات', sub: 'يومية ومناسبات', back: '#/', bi: '/aerf2/icons/aerf2-icon-192-v3.webp', cards: [
