@@ -105,6 +105,33 @@ header.top{margin-top:0!important}
 #app .hero>.col .gd{justify-self:center!important}
 #app .hero>.col>.tags{justify-self:end!important;flex-wrap:wrap!important;justify-content:flex-end!important;grid-column:3!important}
 </style>
+<style id="daily-polish">
+/* تنسيق الرأس: صف علوي واحد (الوضع الليلي + الأيقونة + الأربعاء)، وصف ثاني (رجوع + إخفاء التاريخ)، فراغات ١٠px ثابتة، وأزرار أكبر بلمسة هوية اعرف */
+#app .tplhead>#th{top:14px!important;right:12px!important;width:44px!important;height:44px!important;box-shadow:0 3px 10px rgba(90,60,30,.16),inset 0 1px 0 rgba(255,255,255,.6)!important}
+#app .tplhead>.bk{margin-top:-8px!important;min-height:97px!important}
+#app .tplhead>.hdl{left:12px!important;top:14px!important;width:124px!important;gap:10px!important}
+#app .tplhead>.hdl>.daybar{width:124px!important;height:48px!important}
+#app .tplhead>.hdl>.daybar .daybtn{height:48px!important;min-height:48px!important;font-size:calc(18px*var(--z,1))!important;padding:7px 14px!important;border-width:1.5px!important;background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)!important;box-shadow:0 5px 14px rgba(90,60,30,.24),inset 0 1px 0 rgba(255,255,255,.28)!important}
+#app .tplhead>.hdl>.chg{height:34px!important;min-height:34px!important;font-size:calc(14px*var(--z,1))!important;padding:2px 10px!important;border-width:1.5px!important;background-image:linear-gradient(180deg,#fffdf7,#f6ead0)!important;box-shadow:0 3px 9px rgba(90,60,30,.18),inset 0 1px 0 rgba(255,255,255,.8)!important}
+#app .tplhead>.bk .bl{top:72px!important;right:12px!important;height:34px!important;min-width:78px!important;padding:0 16px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;font-size:calc(14px*var(--z,1))!important;font-weight:700!important;border-width:1.5px!important;background-image:linear-gradient(180deg,#fffdf7,#f6ead0)!important;box-shadow:0 3px 9px rgba(90,60,30,.18),inset 0 1px 0 rgba(255,255,255,.8)!important}
+html[data-theme="dark"] #app .tplhead>.hdl>.chg,html.dark #app .tplhead>.hdl>.chg{background-image:linear-gradient(180deg,#352b21,#241d17)!important;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html[data-theme="dark"] #app .tplhead>.hdl>.daybar .daybtn,html.dark #app .tplhead>.hdl>.daybar .daybtn{box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)!important}
+html[data-theme="dark"] #app .tplhead>.bk .bl,html.dark #app .tplhead>.bk .bl{box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7)!important}
+/* كروت يومية: لمسة واحدة موحدة (تدرّج خفيف + ظل ناعم + حد ذهبي) وإيقاع فراغات ثابت: ١٢px جوه المجموعة، ٢٤px بين المجموعات */
+#app .tiles{gap:12px!important}
+#app section.reading{margin-top:24px!important}
+#app .secb{margin-top:12px!important}
+#app .sermbtn{margin-top:12px!important}
+#app .sermbtn:first-of-type{margin-top:24px!important}
+#app .footbtn{margin-top:24px!important}
+#app .sech,#app .sermbtn,#app .footbtn{min-height:50px!important;border-width:1.5px!important;background-image:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 58%)!important;box-shadow:0 4px 12px rgba(90,60,30,.16),inset 0 1px 0 rgba(255,255,255,.45)!important}
+#app .sermbtn:not(.reflbtn){background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 58%)!important;box-shadow:0 5px 14px rgba(90,60,30,.26),inset 0 1px 0 rgba(255,255,255,.24)!important}
+#app .tiles .rd>button,#app .sermcard{min-height:64px!important;padding:10px 14px!important;border-width:1.5px!important;background-image:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0) 62%),linear-gradient(0deg,rgba(176,141,63,.07),rgba(176,141,63,0) 45%)!important;box-shadow:0 6px 16px rgba(90,60,30,.14),inset 0 1px 0 rgba(255,255,255,.9)!important}
+#app .tiles .rd[style*="span 2"]>button{min-height:78px!important;padding:8px 8px!important}
+#app .tiles .rd[style*="span 2"]>button .refs{font-size:calc(12px*var(--z,1))!important}
+html[data-theme="dark"] #app .sech,html[data-theme="dark"] #app .sermbtn,html[data-theme="dark"] #app .footbtn,html.dark #app .sech,html.dark #app .sermbtn,html.dark #app .footbtn{background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 58%)!important;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)!important}
+html[data-theme="dark"] #app .tiles .rd>button,html[data-theme="dark"] #app .sermcard,html.dark #app .tiles .rd>button,html.dark #app .sermcard{background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 62%),linear-gradient(0deg,rgba(229,189,106,.06),rgba(229,189,106,0) 45%)!important;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)!important}
+</style>
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
