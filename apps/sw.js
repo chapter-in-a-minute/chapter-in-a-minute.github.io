@@ -1,15 +1,69 @@
 /* تطبيقاتي — service worker: يخزّن الصفحة وأيقونات التطبيقات للعمل بدون إنترنت */
-const CACHE = 'apps-shell-v15';
+const CACHE = 'apps-shell-v16';
 const SHELL = ["/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/apps/icon-192-v3.png", "/apps/icon-512-v3.png", "/apps/apple-touch-icon-v3.png", "/apps/icon-mark-192-v3.png", "/apps/favicon-48-v3.png"];
 const ICONS = ["/ayat/icons/icon-192.png", "/icons/characters.png", "/icons/hub-mark-v2.png", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-men.webp", "/icons/t-occasions.webp", "/icons/t-taamolat.webp", "/icons/t-women.webp", "/kapsulat/icon-192.png", "/part4/icons/icon-192.png"];
+const FILES = SHELL.concat(ICONS);
+/* علامة «الكاش ده كامل» — بتتحفظ جوّه الكاش نفسه، والتفعيل بيعتمد عليها قبل ما يمسح نسخة قديمة */
+const MARK = '__complete';
+
+async function fillOnce(c, list) {
+  const bad = [];
+  for (const u of list) {
+    try { await c.add(new Request(u, { cache: 'reload' })); } catch (err) { bad.push(u); }
+  }
+  return bad;
+}
+/* محاولة تانية للملفات اللي فشلت — تعثّر لحظي مايعلّمش الكاش ناقص */
+async function fillWithRetry(c, list) {
+  let bad = await fillOnce(c, list);
+  if (bad.length) bad = await fillOnce(c, bad);
+  return bad;
+}
+async function markComplete(name) {
+  try { const c = await caches.open(name); await c.put(MARK, new Response('ok')); } catch (e) { }
+}
+let _complete = null;
+function isComplete(name) {
+  if (name !== CACHE) return Promise.resolve(false);
+  if (!_complete) _complete = caches.open(CACHE).then(c => c.match(MARK)).then(r => !!r).catch(() => false);
+  return _complete;
+}
+let dropped = false;
+async function dropOld() {
+  if (dropped) return;
+  try {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.indexOf('apps-') === 0 && k !== CACHE).map(k => caches.delete(k)));
+    dropped = true;
+  } catch (e) { }
+}
+/* إكمال الكاش الناقص لما الشبكة ترجع. بيتنادى في التفعيل وعند كل فتح —
+   محاولة واحدة متزامنة على الأكثر، والتكلفة عند الفشل طلب واحد لكل ملف ناقص. */
+let topping = false;
+async function topUp() {
+  if (topping) return;
+  if (await isComplete(CACHE)) { await dropOld(); return; }
+  topping = true;
+  try {
+    const c = await caches.open(CACHE);
+    const missing = [];
+    for (const u of FILES) {
+      let hit = null;
+      try { hit = await c.match(u, { ignoreSearch: true }); } catch (e) { }
+      if (!hit) missing.push(u);
+    }
+    const bad = missing.length ? await fillWithRetry(c, missing) : [];
+    if (!bad.length) { await markComplete(CACHE); _complete = Promise.resolve(true); await dropOld(); }
+  } catch (e) { } finally { topping = false; }
+}
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    for (const u of SHELL) { try { await c.add(new Request(u, {cache:'reload'})); } catch (err) {} }
-    for (const u of ICONS) { try { await c.add(new Request(u, {cache:'reload'})); } catch (err) {} }
-    self.skipWaiting();
+    const bad = await fillWithRetry(c, FILES);
+    /* الكاش الجديد مايتعلّمش «كامل» غير لما كل الملفات توصل */
+    if (!bad.length) await markComplete(CACHE);
   })());
 });
 
@@ -17,11 +71,32 @@ self.addEventListener('message', (e) => { if (e.data === 'skip') self.skipWaitin
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.indexOf('apps-') === 0 && k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
+    /* كامل: امسح القديم. ناقص: سيب القديم مكانه وحاول تكمّل */
+    await topUp();
   })());
 });
+
+/* القراءة: النسخة الحالية لو كاملة، وإلا النسخة القديمة الكاملة الأول —
+   عشان لو التحديث اتعثّر يفتح الأب نسخة قديمة كاملة، مش نسخة مخلوطة ناقصة. */
+async function lookup(req) {
+  const cur = await caches.open(CACHE);
+  if (await isComplete(CACHE)) {
+    const hit = await cur.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+  } else {
+    const keys = await caches.keys();
+    for (const k of keys) {
+      if (k === CACHE || k.indexOf('apps-') !== 0) continue;
+      let hit = null;
+      try { hit = await (await caches.open(k)).match(req, { ignoreSearch: true }); } catch (e) { }
+      if (hit) return hit;
+    }
+  }
+  const own = await cur.match(req, { ignoreSearch: true });
+  if (own) return own;
+  return caches.match(req, { ignoreSearch: true });
+}
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
@@ -30,24 +105,24 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
+      topUp();   /* فرصة لإكمال الكاش الناقص عند أول فتح بعد رجوع الشبكة */
       try {
         const r = await fetch(req);
-        const c = await caches.open(CACHE);
-        c.put('/apps/', r.clone()).catch(() => {});
+        if (r && r.ok) { const c = await caches.open(CACHE); c.put('/apps/', r.clone()).catch(() => { }); }
         return r;
       } catch (err) {
-        return (await caches.match('/apps/')) || (await caches.match('/apps/index.html')) || Response.error();
+        return (await lookup(new Request('/apps/'))) || Response.error();
       }
     })());
     return;
   }
   e.respondWith((async () => {
-    const hit = await caches.match(req, {ignoreSearch: true});
+    const hit = await lookup(req);
     if (hit) return hit;
     try {
       const r = await fetch(req);
-      if (r && r.ok && (url.pathname.startsWith('/apps/') || url.pathname.startsWith('/icons/'))) {
-        const c = await caches.open(CACHE); c.put(req, r.clone()).catch(() => {});
+      if (r && r.ok && (url.pathname.indexOf('/apps/') === 0 || url.pathname.indexOf('/icons/') === 0)) {
+        const c = await caches.open(CACHE); c.put(req, r.clone()).catch(() => { });
       }
       return r;
     } catch (err) {
