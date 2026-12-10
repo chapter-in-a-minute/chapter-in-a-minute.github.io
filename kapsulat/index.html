@@ -133,7 +133,7 @@ header small{font-size:.66em!important;line-height:1.2}
 .grid.dgrid .daycard{padding:10px 4px 12px;gap:2px}
 .grid.dgrid .daycard b{font-size:1.4em;line-height:1.25}
 .grid.dgrid .daycard span{font-size:.68em;line-height:1.3;white-space:nowrap}
-.grid.dgrid .daycard .badge{width:22px;height:22px;line-height:22px;font-size:.74em;font-weight:700;top:4px;left:4px;box-shadow:0 2px 6px rgba(90,60,30,.25);color:#fff}
+.grid.dgrid .daycard .badge{width:18px;height:18px;line-height:18px;font-size:.66em;font-weight:700;top:3px;left:3px;box-shadow:0 2px 6px rgba(90,60,30,.25);color:#fff}
 .grid.dgrid .daycard .star{font-size:.9em;top:4px;right:5px;color:#c99a00}
 .grid.dgrid .daycard.empty{opacity:.42;border-style:dashed;box-shadow:none;background:transparent}
 .grid.dgrid .daycard .cnt{position:absolute;top:4px;right:4px;min-width:20px;height:20px;border-radius:999px;background:var(--c);border:1.5px solid var(--gold);color:var(--r);font-size:.62em;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
@@ -438,7 +438,12 @@ html[data-theme=dark] .aday{background:#171310!important;color:#f2e8d4!important
 html[data-theme=dark] .amrow{border-top-color:rgba(217,179,106,.28)!important}
 </style><style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><link rel="stylesheet" href="/shared/datewheel.css">
 <style>.dpsheet .fields{width:100%}</style>
-</head><body>
+<style>/* أيقونة الوضع: SVG بدل الحرف النصي */
+.thmico{width:21px;height:21px;display:block}
+.thmico .i-moon{display:none}
+html[data-theme=dark] .thmico .i-sun{display:none}
+html[data-theme=dark] .thmico .i-moon{display:block}
+</style></head><body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع كبسولات روحية وبنمسح كاشه هو بس
  (kaps-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
@@ -471,7 +476,7 @@ html[data-theme=dark] .amrow{border-top-color:rgba(217,179,106,.28)!important}
 </script>
 
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
-<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar"><img class="hicon" src="icon-192.png" alt=""></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع">رجوع</a></header>
+<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></g><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></g></svg></button><div class="bar"><img class="hicon" src="icon-192.png" alt=""></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع">رجوع</a></header>
 <main id="m"></main>
 <button id="aboutBtn" type="button">عن التطبيق</button>
 <div id="about" hidden>
@@ -829,11 +834,11 @@ if('serviceWorker' in navigator){
 })();</script>
 <script>(function(){var K='ekhah-theme.v1',theme='auto';
 try{var v=localStorage.getItem(K);if(v)theme=JSON.parse(v);}catch(e){}
-var ICON={auto:'\u25D0',light:'\u2600',dark:'\u263E'},LBL={auto:'الوضع: تلقائي (يتبع النظام)',light:'الوضع: نهاري',dark:'الوضع: ليلي'};
+var LBL={auto:'الوضع: تلقائي (يتبع النظام)',light:'الوضع: نهاري',dark:'الوضع: ليلي'};
 function pd(){return window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;}
 function apply(){var dark=theme==='dark'||(theme==='auto'&&pd());var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.dataset.pref=theme;
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#171310':'#fbf6ec');
-var b=document.getElementById('tb');if(b){var ic=ICON[theme]||ICON.auto;if(b.textContent!==ic)b.textContent=ic;b.title=LBL[theme]||'';b.setAttribute('aria-label',LBL[theme]||'تغيير الوضع');}}
+var b=document.getElementById('tb');if(b){b.title=LBL[theme]||'';b.setAttribute('aria-label',LBL[theme]||'تغيير الوضع');}}
 function cycle(){theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem(K,JSON.stringify(theme));}catch(e){}apply();}
 apply();
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){if(theme==='auto')apply();});}catch(e){}
