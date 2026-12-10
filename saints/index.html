@@ -12,12 +12,33 @@
 #boot b{display:block;color:#0e3440;font-size:21px;margin-bottom:6px}
 </style>
 <script>
-(function(){var M={"d-chars.json":"3-d-chars.json","d-syn.json":"4-d-syn.json","d-m1.json":"5-d-m1.json","d-m2.json":"6-d-m2.json","d-m3.json":"7-d-m3.json","d-m4.json":"8-d-m4.json","d-m5.json":"9-d-m5.json","d-m6.json":"10-d-m6.json","d-m7.json":"11-d-m7.json","d-m8.json":"12-d-m8.json","d-m9.json":"13-d-m9.json","d-m10.json":"14-d-m10.json","d-m11.json":"15-d-m11.json","d-m12.json":"16-d-m12.json","d-m13.json":"17-d-m13.json","d-c1.json":"18-d-c1.json","d-c2.json":"19-d-c2.json","d-c3.json":"20-d-c3.json","d-c4.json":"21-d-c4.json","d-c5.json":"22-d-c5.json","d-c6.json":"23-d-c6.json","d-c7.json":"24-d-c7.json","d-c8.json":"25-d-c8.json","d-c9.json":"26-d-c9.json"};var f=window.fetch;window.fetch=function(u,o){var s=String(u);for(var k in M){if(s.slice(-k.length)===k){return f(s.slice(0,s.length-k.length)+M[k],o);}}return f(u,o);};})();
+(function(){
+var M={"d-chars.json":"3-d-chars.json","d-syn.json":"4-d-syn.json","d-m1.json":"5-d-m1.json","d-m2.json":"6-d-m2.json","d-m3.json":"7-d-m3.json","d-m4.json":"8-d-m4.json","d-m5.json":"9-d-m5.json","d-m6.json":"10-d-m6.json","d-m7.json":"11-d-m7.json","d-m8.json":"12-d-m8.json","d-m9.json":"13-d-m9.json","d-m10.json":"14-d-m10.json","d-m11.json":"15-d-m11.json","d-m12.json":"16-d-m12.json","d-m13.json":"17-d-m13.json","d-c1.json":"18-d-c1.json","d-c2.json":"19-d-c2.json","d-c3.json":"20-d-c3.json","d-c4.json":"21-d-c4.json","d-c5.json":"22-d-c5.json","d-c6.json":"23-d-c6.json","d-c7.json":"24-d-c7.json","d-c8.json":"25-d-c8.json","d-c9.json":"26-d-c9.json"}, LK='1-d-links.json', f=window.fetch, P=null;
+function links(){ if(!P) P=f(LK).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}); return P; }
+window.fetch=function(u,o){
+  var s=String(u), isC=/d-chars\.json$/.test(s), isS=/d-syn\.json$/.test(s), t=s, k;
+  for(k in M){ if(s.slice(-k.length)===k){ t=s.slice(0,s.length-k.length)+M[k]; break; } }
+  if(!isC&&!isS) return f(t,o);
+  return Promise.all([f(t,o), links()]).then(function(res){
+    var r=res[0]; if(!r.ok) return r;
+    var L=res[1]||{};
+    return r.json().then(function(d){
+      if(isS){ d.forEach(function(e){ var v=L[e.id]; if(v&&!e.c) e.c=v.c; }); }
+      else {
+        var add={};
+        Object.keys(L).forEach(function(id){ var v=L[id]; (add[v.c]=add[v.c]||[]).push(v.d); });
+        d.forEach(function(c){ var a=add[c.id]; if(a){ c.days=c.days||[]; a.forEach(function(dd){ if(c.days.indexOf(dd)<0) c.days.push(dd); }); } });
+      }
+      return new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}});
+    });
+  });
+};
+})();
 </script>
 </head>
 <body>
 <div id="app" aria-live="polite"><div id="boot"><b>كل القديسين</b>جارٍ التحميل…</div></div>
 <noscript>يحتاج التطبيق إلى تفعيل جافاسكريبت.</noscript>
-<script src="1-app.js?v=2"></script>
+<script src="1-app.js?v=3"></script>
 </body>
 </html>
