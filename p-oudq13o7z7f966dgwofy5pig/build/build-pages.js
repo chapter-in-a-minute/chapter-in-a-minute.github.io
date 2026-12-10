@@ -45,6 +45,7 @@ function shell(o){
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5efe3">
@@ -69,7 +70,7 @@ if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.document
 <header class="hd">
   <div class="hd-in">
     <div class="hd-top">
-      <div class="side"><a class="pillbtn" href="${o.back}" data-back aria-label="رجوع">${arrowL}<span>رجوع</span></a></div>
+      ${o.back ? `<div class="side"><a class="pillbtn" href="${o.back}" data-back aria-label="رجوع">${arrowL}<span>رجوع</span></a></div>` : '<div class="side"></div>'}
       <a class="hd-icon" href="/p-oudq13o7z7f966dgwofy5pig/" aria-label="افهم النفسية"><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="58" height="58"></a>
       <div class="side"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
     </div>
@@ -81,7 +82,7 @@ if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.document
   </div>
 </header>
 ${o.main}
-<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer>
+<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p></footer>
 <button class="totop" type="button" data-act="top" aria-label="أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:22px;height:22px"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="/p-oudq13o7z7f966dgwofy5pig/ui.js" defer></script>
 <script src="/boot-guard.js" defer></script>
@@ -222,14 +223,11 @@ const cards=HOME_CARDS.map(c=>`<a class="card" href="${c.href}" data-id="${attr(
 </a>`).join('\n');
 
 const homeMain=`<main class="wide">
-  <nav class="crumbs" aria-label="مسار"><a href="/">بيت أبويا</a><span aria-hidden="true">/</span><span>افهم النفسية</span></nav>
-  <figure class="cover"><img src="/p-oudq13o7z7f966dgwofy5pig/photos/door-cover.png" alt="" width="1200" height="750" loading="eager"><figcaption>${esc(C.cover.caption)}</figcaption></figure>
   <div class="searchbox">
     <label class="sr" for="q">ابحث في الأقسام والمواضيع</label>
     <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في الأقسام والمواضيع" data-search>
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
   </div>
-  <div class="chips" role="group" aria-label="تصفية الأقسام">${chips}</div>
   <div class="sec-h"><h2>الفهرس</h2><span class="cnt">عشرة أقسام</span></div>
   <div class="grid" data-grid>
 ${cards}
@@ -238,7 +236,7 @@ ${cards}
   <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2، 3 ديسمبر 2026.</p>
 </main>`;
 
-fs.writeFileSync(path.join(ROOT,'index.html'),shell({title:'افهم النفسية',back:'/',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main:homeMain}));
+fs.writeFileSync(path.join(ROOT,'index.html'),shell({title:'افهم النفسية',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main:homeMain}));
 
 /* ---------- section pages ---------- */
 const order=C.sections.map(s=>s.id);
@@ -282,7 +280,7 @@ ${renderNodes(b.nodes,s.id)}
 </nav>`;
 
   const main=`<main>
-  <nav class="crumbs" aria-label="مسار"><a href="/">بيت أبويا</a><span aria-hidden="true">/</span><a href="/p-oudq13o7z7f966dgwofy5pig/">افهم النفسية</a><span aria-hidden="true">/</span><span>${esc(s.title)}</span></nav>
+  <nav class="crumbs" aria-label="مسار"><a href="/p-oudq13o7z7f966dgwofy5pig/">افهم النفسية</a><span aria-hidden="true">/</span><span>${esc(s.title)}</span></nav>
   <div class="hero">
     <span class="ico">${svg(s.icon)}</span>
     <div>
