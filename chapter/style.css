@@ -1025,20 +1025,3 @@ header.top .ib.bk{cursor:default}
 header.top .ib.bk .bl{display:none!important}
 /* ===== ١٠ ديسمبر (قرار Main): زرار الوضع الليلي شمال فوق، والحبة يمين — رأس متوازن ===== */
 header.top .tbtn.thm{left:14px!important;right:auto!important;position:absolute!important;top:18px!important}
-
-/* ===== «اسمع العظة» في الستارة (١١ ديسمبر ٢٠٢٦): تحت اسم الإصحاح وفوق الخط الذهبي ===== */
-#app header.top[data-appbar].has-yt{height:auto!important;min-height:var(--bar-h,195px)!important;max-height:none!important}
-#app header.top[data-appbar].has-yt>.wrap{height:auto!important;min-height:0!important;max-height:none!important}
-#app header.top[data-appbar] .ytb{order:3!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
-  gap:8px!important;min-height:44px!important;box-sizing:border-box!important;max-width:100%!important;margin:2px 0 0!important;padding:0 16px!important;
-  border:1.5px solid var(--teal,#0f766e)!important;border-radius:999px!important;background:var(--tealbg,#e3f1ee)!important;
-  box-shadow:none!important;text-decoration:none!important;color:var(--ink)!important}
-#app header.top[data-appbar] .ytb:active{transform:scale(.985)}
-#app header.top[data-appbar] .ytb .ytplay{order:1!important;width:26px!important;height:26px!important;min-width:26px!important;background:#f00!important;box-shadow:none!important}
-#app header.top[data-appbar] .ytb .ytplay::after{border-width:5px 0 5px 8px!important;transform:none!important}
-#app header.top[data-appbar] .ytb .ytt{order:2!important;flex:0 0 auto!important;flex-direction:row!important;align-items:baseline!important;gap:5px!important;min-width:0!important;text-align:start!important}
-#app header.top[data-appbar] .ytb .ytlbl{font-size:15px!important;line-height:1.2!important;white-space:nowrap!important;color:#7c2233!important}
-#app header.top[data-appbar] .ytb .ytd{font-size:12.5px!important;line-height:1.2!important;white-space:nowrap!important;color:#6b5d4d!important}
-#app header.top[data-appbar] .ytb .ytd::before{content:"· ";font-weight:700}
-html[data-theme=dark] #app header.top[data-appbar] .ytb .ytlbl{color:#f0cf87!important}
-html[data-theme=dark] #app header.top[data-appbar] .ytb .ytd{color:#cbb99d!important}
