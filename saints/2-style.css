@@ -1,4 +1,4 @@
-@font-face{font-family:"SaintsMarkazi";src:url(markazi.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:120%}
+@font-face{font-family:"SaintsMarkazi";src:url(6-markazi.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:120%}
 :root{--z:1;--bg:#f5efe3;--surface:#fffdf8;--ink:#1c2a2f;--ink2:#5b686c;--line:#e4dbc7;--brand:#0e3440;--brand2:#14566a;--gold:#a97b22;--goldsoft:#f3e6c4;--chip:#ece3cf;--shadow:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.06);--r:18px;
 --body:"SaintsMarkazi","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;--head:"SaintsMarkazi","Geeza Pro","Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=dark]{--bg:#0c171c;--surface:#13242b;--ink:#ece8dc;--ink2:#9fb1b6;--line:#243e48;--brand:#0a2530;--brand2:#7fc1d3;--gold:#e5bd6a;--goldsoft:#2f2a18;--chip:#1d343d;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.25)}
@@ -89,7 +89,7 @@ mark{background:#ffe08a;color:#000;border-radius:4px;padding:0 2px}
 .ch-hero .meta b{color:#f0d79a;font-weight:700}
 
 .tabs{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
-.tab{flex:1 1 200px;border:1.5px solid var(--line);background:var(--surface);border-radius:16px;min-height:52px;font-family:var(--head);font-weight:800;font-size:calc(15px*var(--z));color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
+.tab{flex:1 1 140px;border:1.5px solid var(--line);background:var(--surface);border-radius:16px;min-height:52px;font-family:var(--head);font-weight:800;font-size:calc(15px*var(--z));color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
 .tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 :root[data-theme=dark] .tab[aria-selected=true]{background:var(--brand2);border-color:var(--brand2);color:#06222c}
 .tab .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
@@ -142,3 +142,49 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(12.5px*var(--z));pad
   .tabs{max-width:900px;margin-inline:auto}
   .grid{margin-top:18px}
 }
+
+/* ===== السنة الكاملة ===== */
+.rail{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.railb{flex:none;min-width:42px;height:42px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-family:var(--head);font-weight:800;font-size:calc(16px*var(--z));color:var(--ink);display:inline-flex;align-items:center;justify-content:center;position:relative}
+.railb[aria-pressed=true]{background:var(--goldsoft);border-color:var(--gold);color:var(--ink)}
+.railb small{position:absolute;bottom:1px;font-size:9px;opacity:.6;font-weight:700}
+
+/* featured strip */
+.fstrip{margin:16px 0 0}
+.fstrip .fh{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.fstrip h2{font-family:var(--head);font-size:calc(17px*var(--z));margin:0;font-weight:800;display:flex;align-items:center;gap:8px}
+.fstrip h2::before{content:"";width:4px;height:18px;border-radius:3px;background:var(--gold)}
+.fstrip .fh p{margin:0;font-size:calc(13px*var(--z));color:var(--ink2)}
+.fgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.fgrid{grid-template-columns:repeat(3,1fr)}}
+.fcard{display:flex;gap:12px;align-items:center;background:linear-gradient(140deg,#fffdf8,#f7efdd);border:1px solid var(--gold);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);text-decoration:none;color:inherit}
+:root[data-theme=dark] .fcard{background:linear-gradient(140deg,#1a262c,#15201f);border-color:#5b4a20}
+.fav{width:58px;height:58px;flex:none;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:24px;color:#fff;background:linear-gradient(145deg,#a97b22,#7a5612)}
+.fav img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.fbody{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fnm{font-family:var(--head);font-weight:800;font-size:calc(17px*var(--z));line-height:1.4}
+.fday{font-size:calc(12.5px*var(--z));color:var(--gold);font-weight:700;font-family:var(--head)}
+.fsub{font-size:calc(12.5px*var(--z));color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftags{display:flex;gap:5px;margin-top:3px}
+.tag.d{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+
+/* skeleton + more */
+.skel{height:120px;border-radius:18px;background:linear-gradient(90deg,var(--chip),var(--surface),var(--chip));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.more{display:block;width:100%;margin:16px 0 4px;min-height:52px;border-radius:16px;border:1.5px dashed var(--line);background:var(--surface);font-family:var(--head);font-weight:800;font-size:calc(15px*var(--z));color:var(--brand2)}
+:root[data-theme=dark] .more{color:var(--gold)}
+
+/* month view */
+.daygroup{margin:16px 0 0}
+.dayh{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.dayh b{font-family:var(--head);font-size:calc(16px*var(--z));font-weight:800;background:var(--brand);color:#fff;border-radius:12px;padding:2px 12px}
+:root[data-theme=dark] .dayh b{background:var(--brand2);color:#06222c}
+.dayh span{font-size:calc(13px*var(--z));color:var(--ink2)}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dlrow{display:flex;gap:10px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:inherit}
+.dlrow .n{font-family:var(--head);font-weight:800;font-size:calc(15.5px*var(--z));flex:1;line-height:1.5}
+.dlrow .k{font-size:calc(12px*var(--z));color:var(--ink2);flex:none}
+.dlrow .lnk{font-size:calc(11.5px*var(--z));font-family:var(--head);font-weight:800;color:#12433a;background:#dcebe6;border-radius:999px;padding:1px 8px;flex:none}
+:root[data-theme=dark] .dlrow .lnk{background:#173a35;color:#9fe0c9}
