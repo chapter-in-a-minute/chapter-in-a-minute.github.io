@@ -319,3 +319,6 @@ html[data-theme="dark"] .aboutver{color:#b3a69b}
 header.top .bk:not(.on){pointer-events:none!important}
 header.top .bk:not(.on) .bl{display:none!important}
 header.top a.bk[href]{cursor:pointer}
+
+/* ===== لينك «الخصوصية» في فوتر المدخل: مساحة لمس ٤٤px (١١ ديسمبر ٢٠٢٦) ===== */
+body>footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px}
