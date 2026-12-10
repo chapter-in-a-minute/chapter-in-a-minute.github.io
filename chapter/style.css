@@ -42,7 +42,7 @@ input[type=search]{width:100%;padding:10px 14px;border-radius:12px;border:1px so
 blockquote{margin:12px 0;padding-inline-start:12px;border-inline-start:3px solid var(--teal)}
 .src{color:var(--ink2);font-size:.85em}
 .box{background:var(--tealbg);border-radius:14px;padding:12px 14px;margin:10px 0}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .bar{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:none;justify-content:center;gap:10px;align-items:center;z-index:6}
 .bar.show{display:flex}
 .prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--teal);width:0}
@@ -735,8 +735,8 @@ body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,3
 body:has(.zsh.open) .zfab{display:none!important}
 
 /* مساحة سفلية للزرار العائم + ما يعلوه فوق أي شريط سفلي */
-#app{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
-.cdxq{margin-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+#app{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+.cdxq{margin-bottom:14px!important}
 body:has(.bar.show) .zfab{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 body:has(.bar.show) .totop{bottom:calc(134px + env(safe-area-inset-bottom,0px))!important}
 /* يختفي عند النزول ويظهر عند الطلوع */
@@ -1000,7 +1000,7 @@ header.top[data-appbar] > .wrap > .ttlwrap{order:2!important;flex:0 0 auto!impor
 
 /* ===== الزرار العائم «ضبط الكتابة»: مساحة سفلية بقدر ارتفاعه + ١٦px ===== */
 :root{--zfab-h:44px}
-#app main{padding-bottom:24px!important}
+#app main{padding-bottom:8px!important}
 /* وما يغطّيش أي خانة كتابة: بيختفي وهي شغالة، والخانة بتطلع فوقه */
 #app input,#app textarea{scroll-margin-bottom:calc(var(--zfab-h) + 16px)}
 body:has(input:focus) .zfab,body:has(input:focus) .totop,body.typing .zfab,body.typing .totop{opacity:0!important;pointer-events:none!important}
