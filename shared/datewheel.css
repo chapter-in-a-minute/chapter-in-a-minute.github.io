@@ -1,0 +1,29 @@
+/* ══════════════════════════════════════════════════════════════════
+   datewheel.css — مكوّن عجلة التاريخ الموحّد لكل تطبيقات الموقع
+   الشكل: عجلة الآيفون — أعمدة مكشوفة، وشريط اختيار مدوّر خلف الصف المختار
+   الصف 34px · الرقم 16px · المختار أغمق وأسمك · اللي فوق وتحت باهت
+   الشريك: /shared/datewheel.js  (DateWheel.markup · mount · realign)
+   ══════════════════════════════════════════════════════════════════ */
+.fields{display:flex;gap:0;align-items:flex-start}
+.whf{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fields .whf:nth-child(1){flex:29 1 0%}
+.fields .whf:nth-child(2){flex:29 1 0%}
+.fields .whf:nth-child(3){flex:40 1 0%}
+.whl{font-family:var(--head);font-size:calc(11px*var(--z,1));color:var(--ink2);font-weight:600;text-align:center;line-height:1.25}
+.whw{position:relative;width:100%}
+.wh{position:relative;z-index:2;width:100%;height:calc(102px*var(--z,1));overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border:0;border-radius:0;background:transparent;touch-action:auto;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.10) 0,#000 34%,#000 66%,rgba(0,0,0,.10) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.10) 0,#000 34%,#000 66%,rgba(0,0,0,.10) 100%)}
+.wh::-webkit-scrollbar{display:none}
+.whs{height:calc(34px*var(--z,1))}
+.whi{display:flex;width:100%;height:calc(34px*var(--z,1));min-height:0;align-items:center;justify-content:center;border:0;background:none;padding:0 2px;
+  font-family:var(--head);font-weight:600;font-size:calc(16px*var(--z,1));color:var(--ink2);opacity:.55;scroll-snap-align:center;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:auto}
+.whi:active{transform:none;filter:none}
+.whi[aria-selected="true"]{font-weight:800;color:var(--ink);opacity:1}
+#w-gd .whi,#w-gy .whi{transform:translateY(calc(4px*var(--z,1)))}
+.whw .band{position:absolute;z-index:1;inset-inline:0;top:calc(34px*var(--z,1));height:calc(34px*var(--z,1));border:0;border-radius:0;background:rgba(176,141,63,.17);pointer-events:none}
+.fields .whf:first-child .band{border-start-start-radius:12px;border-end-start-radius:12px}
+.fields .whf:last-child .band{border-start-end-radius:12px;border-end-end-radius:12px}
+:root[data-theme=dark] .whw .band,html.dark .whw .band{background:rgba(217,179,106,.20)}
+@media(max-width:359px){.whi{font-size:calc(15px*var(--z,1))}}
