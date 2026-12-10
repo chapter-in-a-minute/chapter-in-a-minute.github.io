@@ -57,7 +57,7 @@
       else if (m.t === 'full') { FULL = true; FERR = null; if (route() === 's') render(); }
       else if (m.t === 'fullerr') { FERR = m.msg || 'حصل خطأ'; if (route() === 's') render(); }
       else if (m.t === 'needfull') { needFull(); }
-      else if (m.t === 'suggest') { clearTimeout(askSuggest._t); BUSY = false; SUG = m.data; POS = Object.create(null); CUR = m.q; if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
+      else if (m.t === 'suggest') { clearTimeout(askSuggest._t); BUSY = false; SUG = m.data; POS = Object.create(null); SUG.hidden = {}; CUR = m.q; if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
       else if (m.t === 'search') { RES = m.data; render(); }
       else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
     };
@@ -155,10 +155,38 @@
     try { return TansiqEngine.bestParagraph(ps.map(function (p) { return p.text; }), text).para; }
     catch (e) { return 0; }
   }
+  function pkey(kind, i) { return kind === 'q' ? 'q*' : posKey(kind, i); }
   function posOf(kind, i, text) {
-    var k = posKey(kind, i);
-    if (POS[k] === undefined) POS[k] = bestParaFor(text);
+    var k = pkey(kind, i);
+    if (POS[k] === undefined) {
+      var txt = text;
+      if (kind === 'q' && SUG && SUG.sayings && SUG.sayings.length) {
+        txt = SUG.sayings.map(function (x) { return x.text; }).join(' ');
+      }
+      POS[k] = bestParaFor(txt);
+    }
     return POS[k];
+  }
+  function lineOf(kind, i) {
+    var it = kind === 'q' ? (SUG.sayings || [])[i] : (SUG.verses || [])[i];
+    if (!it) return '';
+    return kind === 'q' ? sayingLine(it) : verseLine(it);
+  }
+  function isAdded(line) {
+    return !!line && (ST.blocks || []).indexOf(line) >= 0 && (ST.text || '').indexOf(line) >= 0;
+  }
+  function removeLine(line) {
+    var t = ST.text || '';
+    var at = t.indexOf(line);
+    if (at < 0 || (ST.blocks || []).indexOf(line) < 0) { toast('مش لاقي السطر في المقال'); return; }
+    var before = t.slice(0, at).replace(/\n+$/, '');
+    var after = t.slice(at + line.length).replace(/^\n+/, '');
+    var out = before + (before && after ? '\n\n' : '') + after;
+    pushUndo(t);
+    ST.text = out;
+    ST.blocks = (ST.blocks || []).filter(function (x) { return x !== line; });
+    save(LS_ART, ST); render();
+    toast('شلتها من المقال');
   }
   function insertBlock(block, paraIdx) {
     var ps = paras(), t = ST.text || '';
@@ -278,9 +306,10 @@
     }
     function whereRow(kind, i, text) {
       var ps = paras(), pi = posOf(kind, i, text);
+      var who = kind === 'q' ? 'الأقوال التلاتة هتتحط مع بعض بعد الفقرة' : 'هيتحط بعد الفقرة';
       var label = ps.length > 1
-        ? 'هيتحط بعد الفقرة <b>' + (pi + 1) + '</b> من ' + ps.length + ': «' + esc(paraPreview(ps[pi] || { text: '' })) + '»'
-        : 'هيتحط في آخر المقال (المقال فقرة واحدة)';
+        ? who + ' <b>' + (pi + 1) + '</b> من ' + ps.length + ': «' + esc(paraPreview(ps[pi] || { text: '' })) + '»'
+        : (kind === 'q' ? 'الأقوال التلاتة هتتحط مع بعض في آخر المقال' : 'هيتحط في آخر المقال (المقال فقرة واحدة)');
       var btns = ps.length > 1
         ? '<span class="mvp"><button class="mv" data-a="pos-up" data-k="' + kind + '" data-i="' + i + '" aria-label="فقرة أعلى">▲</button>' +
           '<button class="mv" data-a="pos-dn" data-k="' + kind + '" data-i="' + i + '" aria-label="فقرة أسفل">▼</button></span>'
@@ -288,12 +317,22 @@
       return '<div class="where">' + btns + '<span class="wl">' + label + '</span>' +
         '<button class="lnk" data-a="pos-cur" data-k="' + kind + '" data-i="' + i + '">حدّد من النص</button></div>';
     }
+    var HID = SUG.hidden || (SUG.hidden = {});
+    var shown = 0;
     SUG.verses.forEach(function (v, i) {
-      h += '<div class="sug">' +
-        '<div class="sh"><span class="ref">' + esc(v.ref) + '</span><span class="num">' + (i + 1) + '</span></div>' +
+      if (HID['v' + i]) return;
+      shown++;
+      var added = isAdded(lineOf('v', i));
+      h += '<div class="sug' + (added ? ' on' : '') + '">' +
+        '<div class="sh"><span class="ref">' + esc(v.ref) + '</span><span class="shx">' +
+        (added ? '<span class="onchip">مضافة ✓</span>' : '') +
+        '<span class="num">' + shown + '</span>' +
+        '<button class="x" data-a="dismiss" data-k="v" data-i="' + i + '" aria-label="إلغاء الاقتراح">×</button></span></div>' +
         '<p class="vt">' + (SET.bookSay === false ? '' : '<span class="lead">يقول الكتاب: </span>') + esc(v.text) + '</p>' +
         whereRow('v', i, v.text) +
-        '<div class="acts"><button class="btn small" data-a="add-v" data-i="' + i + '">أضف الآية هنا</button>' +
+        '<div class="acts">' + (added
+          ? '<button class="btn ghost small" data-a="del-line" data-k="v" data-i="' + i + '">شيلها من المقال</button>'
+          : '<button class="btn small" data-a="add-v" data-i="' + i + '">أضف الآية هنا</button>') +
         (v.saying ? '<button class="btn ghost small" data-a="add-s" data-i="' + i + '">أضف القول</button>' : '') + '</div>' +
         (v.saying ? '<div class="say"><div class="fa">' + esc(v.saying.father) + '</div>' +
           '<p class="st">' + esc(v.saying.text) + '</p>' +
@@ -303,14 +342,23 @@
     });
     if (SUG.sayings && SUG.sayings.length) {
       h += '<h2 style="margin-top:16px"><span class="dot"></span>أقوال الآباء (' + esc(String(SUG.sayings.length)) + ')</h2>';
+      var shownQ = 0;
       SUG.sayings.forEach(function (s, i) {
-        h += '<div class="sug saycard"><div class="sh"><span class="ref">' + esc(s.verse) + '</span><span class="num">' + (i + 1) + '</span></div>' +
+        if (HID['q' + i]) return;
+        shownQ++;
+        var addedQ = isAdded(lineOf('q', i));
+        h += '<div class="sug saycard' + (addedQ ? ' on' : '') + '"><div class="sh"><span class="ref">' + esc(s.verse) + '</span><span class="shx">' +
+          (addedQ ? '<span class="onchip">مضاف ✓</span>' : '') +
+          '<span class="num">' + shownQ + '</span>' +
+          '<button class="x" data-a="dismiss" data-k="q" data-i="' + i + '" aria-label="إلغاء الاقتراح">×</button></span></div>' +
           '<div class="fa">' + esc(s.father) + '</div>' +
           '<p class="st">' + esc(s.text) + '</p>' +
           '<span class="sr">' + (s.ref ? esc(s.ref) + ' · ' : '') + 'من تفسير القمص تادرس يعقوب ملطي على ' + esc(s.verse) +
           (s.link ? ' · <a href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>' : '') + '</span>' +
           whereRow('q', i, s.text) +
-          '<div class="acts"><button class="btn small" data-a="add-q" data-i="' + i + '">أضف القول هنا</button></div></div>';
+          '<div class="acts">' + (addedQ
+            ? '<button class="btn ghost small" data-a="del-line" data-k="q" data-i="' + i + '">شيله من المقال</button>'
+            : '<button class="btn small" data-a="add-q" data-i="' + i + '">أضف القول هنا</button>') + '</div></div>';
       });
     }
     h += '<div class="row" style="margin-top:12px"><button class="btn ghost" data-a="sug">اقترح غيرها</button>' +
@@ -478,7 +526,17 @@
       var it = items[idx]; if (!it) return;
       var ps = paras(), cur = posOf(kind, idx, it.text);
       var np = a === 'pos-up' ? Math.max(0, cur - 1) : Math.min(ps.length - 1, cur + 1);
-      POS[posKey(kind, idx)] = np; render();
+      POS[pkey(kind, idx)] = np; render();
+    }
+    else if (a === 'dismiss') {
+      var dk = t.getAttribute('data-k'), di = t.getAttribute('data-i');
+      SUG.hidden = SUG.hidden || {}; SUG.hidden[dk + di] = 1; render();
+      toast('شلت الاقتراح من القايمة');
+    }
+    else if (a === 'del-line') {
+      var gk = t.getAttribute('data-k'), gi = +t.getAttribute('data-i');
+      var gl = lineOf(gk, gi);
+      if (gl) removeLine(gl);
     }
     else if (a === 'pos-cur') {
       var k2 = t.getAttribute('data-k'), i2 = +t.getAttribute('data-i');
