@@ -388,17 +388,18 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 <div class="app">
   <div class="main">
     <div class="left">
+      <div class="backrow"><a id="backPill" class="bkhub" href="/" aria-label="رجوع" data-back>رجوع</a></div>
       <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas></div>
       <div class="actions">
-        <button class="primary" id="go">✦ صمّم</button>
-        <button id="save">⬇ حمّل</button>
-        <button class="more-btn" id="moreBtn" type="button" aria-label="خيارات أكتر" aria-expanded="false">⋯</button>
+        <button class="primary" id="go"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4l1.85 5.35L19.2 10.6l-5.35 1.85L12 17.8l-1.85-5.35L4.8 10.6l5.35-1.85z"/></svg></span>صمّم</button>
+        <button id="save"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.5"/><path d="M7.6 10.6 12 15l4.4-4.4"/><path d="M5 19.5h14"/></svg></span>حمّل</button>
+        <button class="more-btn" id="moreBtn" type="button" aria-label="خيارات أكتر" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
       </div>
       <div class="more hidden" id="more">
         <div class="more-card" role="dialog" aria-modal="true" aria-label="خيارات أكتر">
-          <div class="more-hd"><b>خيارات أكتر</b><button id="moreX" type="button" aria-label="إغلاق">✕</button></div>
-          <button class="mrow" id="again" type="button">↻ تاني — تصميم تاني لنفس الآية</button>
-          <button class="mrow" id="newDesign" type="button">↺ تصميم جديد</button>
+          <div class="more-hd"><b>خيارات أكتر</b><button id="moreX" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 6.2 17.8 17.8"/><path d="M17.8 6.2 6.2 17.8"/></svg></button></div>
+          <button class="mrow" id="again" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.6v4.1h-4.1"/></svg></span>تاني — تصميم تاني لنفس الآية</button>
+          <button class="mrow" id="newDesign" type="button"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.66"/><path d="M4 4.6v4.1h4.1"/></svg></span>تصميم جديد</button>
           <div class="mlbl">المقاس</div>
           <div class="chips row4" data-group="size">
             <button class="chip on" data-v="1080x1350">4:5 إنستجرام</button>
@@ -434,9 +435,9 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
         <div class="gstrip" id="groups"></div>
         <div class="lbl">بدّل الصورة وشوف النتيجة فورًا (<span id="scCount">75</span> منظرًا)</div>
         <div class="chips row4">
-          <button class="chip gold" id="prevSc">‹ سابقة</button>
-          <button class="chip gold" id="nextSc">تالية ›</button>
-          <button class="chip" id="pick">📷 صورتك</button>
+          <button class="chip gold" id="prevSc"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 6.2 15.2 12l-5.6 5.8"/></svg></span>سابقة</button>
+          <button class="chip gold" id="nextSc">تالية<span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.4 6.2 8.8 12l5.6 5.8"/></svg></span></button>
+          <button class="chip" id="pick"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.6h3.2L8.3 6.4h7.4l1.6 2.2h3.2v9.4a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z"/><circle cx="12" cy="13" r="3.1"/></svg></span>صورتك</button>
           <button class="chip" id="plain">بدون صورة</button>
         </div>
         <input type="file" id="file" accept="image/*" class="hidden">
@@ -447,7 +448,7 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
           <button class="tb pc" id="szPc" aria-label="حجم الخط، اضغط للرجوع إلى 100٪">100٪</button>
           <button class="tb" id="szUp" aria-label="تكبير الخط">أ+</button>
           <button class="tb" id="txHome" aria-label="إرجاع النص لمكانه">وسط النص</button>
-          <button class="tb ls" id="lsBtn" aria-label="تباعد الأسطر"><span class="lsi">↕</span> تباعد <b id="lsVal">1.0</b></button>
+          <button class="tb ls" id="lsBtn" aria-label="تباعد الأسطر"><span class="lsi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5h12M9 12h12M9 18.5h12"/><path d="M4 7v10"/><path d="M1.8 9 4 6.8 6.2 9"/><path d="M1.8 15 4 17.2 6.2 15"/></svg></span> تباعد <b id="lsVal">1.0</b></button>
         </div>
         <textarea id="verse">اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ
 - مزمور ٢٣: ١</textarea>
@@ -462,7 +463,7 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
       <div class="pane" id="p-style">
         <div class="lbl">شكل الخط</div>
         <div class="frow">
-          <button class="fcur" id="fcur" aria-label="اختيار الخط"><span id="fcurName">تلقائي</span><i>▾</i></button>
+          <button class="fcur" id="fcur" aria-label="اختيار الخط"><span id="fcurName">تلقائي</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 9.6 12 15.2l5.6-5.6"/></svg></i></button>
           <span class="fhint" id="fhint">7 خطًا</span>
         </div>
         <div class="lbl">كلمات بلون مختلف</div>
@@ -508,7 +509,7 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 
 <div class="fpick hidden" id="fpick">
   <div class="fpick-card">
-    <div class="fpick-hd"><b>اختر الخط</b><button id="fpickX" aria-label="إغلاق">✕</button></div>
+    <div class="fpick-hd"><b>اختر الخط</b><button id="fpickX" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 6.2 17.8 17.8"/><path d="M17.8 6.2 6.2 17.8"/></svg></button></div>
     <div class="fpick-list" id="fpickList"></div>
   </div>
 </div>
@@ -1135,7 +1136,7 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
 </style>
 <div id="about" hidden>
   <div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">
-    <div class="abouthead"><button type="button" class="bk2" id="aboutClose" aria-label="رجوع">› رجوع</button><h2>عن التطبيق</h2></div>
+    <div class="abouthead"><button type="button" class="bk2" id="aboutClose" aria-label="رجوع"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.4 6.2 8.8 12l5.6 5.8"/></svg></span>رجوع</button><h2>عن التطبيق</h2></div>
     <p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p>
     <h3>التطبيق</h3>
     <p>تصميم آية على صورة جاهزة: مناظر وخطوط وألوان ومقاسات، ثم تحميل الصورة أو مشاركتها.</p>
@@ -1334,7 +1335,7 @@ html[data-theme="dark"] .newd button{color:#b3a69b}
 <div class="wpanel" id="wpanel" hidden>
   <div class="wpanel-hd">
     <b id="wtitle">الكلمة</b><span class="wsel" id="whint">خط ولون للكلمة لوحدها</span>
-    <button id="wclose" type="button" aria-label="إغلاق">✕</button>
+    <button id="wclose" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 6.2 17.8 17.8"/><path d="M17.8 6.2 6.2 17.8"/></svg></button>
   </div>
   <div class="wrow"><span class="wlbl">الخط</span><div class="wchips" id="wfonts"></div></div>
   <div class="wrow"><span class="wlbl">اللون</span><div class="wchips" id="wcolors"></div></div>
@@ -1541,6 +1542,41 @@ html[data-theme="dark"] #fpickX{background:#2c231b!important;border-color:#d9b36
 html[data-theme="dark"] #fhint{color:#b3a69b!important}
 /* توحيد حواف لوحة الكلمة مع باقي الكروت */
 .wpanel{border-radius:20px 20px 0 0!important}
+</style>
+
+<style id="ayat-review2">
+/* أهداف لمس ٤٤px في لوحة الكلمة ومنتقي الخطوط — الشكل زي ما هو */
+#fpickX,.wpanel-hd button{position:relative}
+#fpickX::after,.wpanel-hd button::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.wchip,.wbtn{position:relative}
+.wchips{min-height:44px;align-items:center}
+.wchip::after,.wbtn::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+</style>
+
+<style id="ayat-review3">
+/* حبة «رجوع» موحّدة — نفس ماركب وكلاسات القطمارس (78×44) */
+.backrow{display:flex;justify-content:flex-start;padding:calc(env(safe-area-inset-top) + 8px) 14px 0}
+#backPill{position:relative;width:78px!important;min-width:78px!important;height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box;border-radius:999px;border:1px solid #a97b22;background:#fffdf8;color:#7c2233;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;z-index:60}
+#backPill::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}
+html[data-theme=dark] #backPill{background:#241d17;border-color:rgba(217,179,106,.75);color:#d08a97}
+html[data-theme=dark] #backPill::before{color:#d9b36a}
+/* أيقونات من نموذج القطمارس */
+.actions .more-btn{display:inline-flex;align-items:center;justify-content:center}
+.lsi{display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px}
+.lsi svg{display:block}
+</style>
+
+<style id="ayat-icons">
+/* أيقونات SVG بنفس عيلة النموذج: stroke 2، مقاس ١٦–١٩، currentColor — مفيش إيموجي */
+.ic{display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px}
+.ic svg{display:block}
+#go .ic,#save .ic,.mrow .ic,#pick .ic{margin-inline-end:6px}
+#prevSc .ic{margin-inline-end:4px}
+#nextSc .ic{margin-inline-start:4px}
+.bk2 .ic{margin-inline-end:5px}
+#fcur i{display:inline-flex;align-items:center;justify-content:center}
+#fcur i svg{display:block}
+#moreX svg,#fpickX svg,#wclose svg{display:block}
 </style>
 </body>
 </html>
