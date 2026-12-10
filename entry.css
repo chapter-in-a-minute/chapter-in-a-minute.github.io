@@ -193,7 +193,7 @@ header.top .row.nav .tbtn[data-theme-toggle]{flex:0 0 auto!important;width:42px!
 :root[data-theme="dark"] .sbox input{background:#241d17!important;border-color:#d9b36a!important;color:#efe7da!important}
 :root[data-theme="dark"] .sbox input::placeholder{color:#b3a69b!important}
 
-/* ================= نموذج صفحة البداية — المواصفة الموحدة (المرجع: اعرف/عظات) =================
+/* ================= نموذج صفحة البداية — المواصفة الموحدة (المرجع: بيت أبويا/عظات) =================
    أيقونة ٨٤ (٩٦ على ٨٢٠) جوه زرار الرجوع · حبّة رجوع ٦px تحتها · عنوان ٢٧.٢ · وصف ١٤.٤
    · خط ذهبي ١.٥px · كروت ١٧٦×١٩١ بزوايا ٢٨ وظل 0 14px 34px · دايرة وضع ليلي ٤٢ في الطرف المقابل */
 .wrap{max-width:640px!important;margin:0 auto!important;padding:0 14px 108px!important}
@@ -261,7 +261,7 @@ a.today,a.banner{border:2px solid #b08d3f!important;border-radius:28px!important
 :root[data-theme="dark"] a.today,:root[data-theme="dark"] a.banner{background:#241d17!important;border-color:#d9b36a!important;
   box-shadow:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35)!important}
 
-/* ===== نموذج «عظات» الموحد — Personal (الجذر) ===== */
+/* ===== نموذج «عظات» الموحد — بيت أبويا (الجذر) ===== */
 header.top{padding-top:calc(env(safe-area-inset-top) + 10px)!important;margin-bottom:18px!important;gap:10px!important}
 header.top .ttl{margin-top:2px!important}
 header.top .ttl .seal{width:84px!important;height:84px!important;border-radius:24px!important;border:2px solid var(--gold)!important;

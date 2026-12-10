@@ -1,6 +1,6 @@
 'use strict';
 const HOME = '/' + (location.pathname.split('/')[1] || '') + '/';
-const HUB = 'personal';
+const HUB = 'بيت أبويا';
 
 /* lite mode: absent = unchanged behaviour */
 const LITE = (typeof window !== 'undefined' && window.LITE) || null;
@@ -699,7 +699,7 @@ function shell(title, body, back, home) {
       const t = a.getAttribute('href');
       if (!t) return;                                  /* مفيش هدف داخلي: الزرار معطّل */
       if (t.charAt(0) === '#') { location.hash = t.slice(1); return; }
-      if (t === '/' || /^\/[a-z0-9-]+\//i.test(t)) { location.href = t; }   /* جذر التطبيق أو المدخل */
+      if (t === '/' || /^\/[a-z0-9-]+\//i.test(t)) { location.href = t; }   /* جذر التطبيق أو بيت أبويا */
     }));
     applyPrefs();
     mountTop();

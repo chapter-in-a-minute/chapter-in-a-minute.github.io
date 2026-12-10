@@ -5,7 +5,7 @@
   const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="/" aria-label="personal">personal</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;
+  $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="/" aria-label="بيت أبويا">بيت أبويا</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;
   let D;
   const getJ = async (url, tries) => { for (let k = 0; k < tries; k++) { try { const r = await fetch(url); if (r.ok) return await r.json(); } catch (e) { } await new Promise(z => setTimeout(z, 800 * (k + 1))); } throw 0; };
   try { D = await getJ('data/occ-lite.json', 4); }
@@ -21,7 +21,7 @@
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
   const secRead = s => s.titles.reduce((n, t, ti) => n + t.s.filter((x, i) => read.includes(key(s.id, ti, i))).length, 0);
   const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
-  const head = (title, sub, back) => `<header class="top">${back ? `<a class="ib" href="${back}" aria-label="رجوع">›</a>` : `<a class="ib" href="/" aria-label="personal">personal</a>`}<h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></header>`;
+  const head = (title, sub, back) => `<header class="top">${back ? `<a class="ib" href="${back}" aria-label="رجوع">›</a>` : `<a class="ib" href="/" aria-label="بيت أبويا">بيت أبويا</a>`}<h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></header>`;
 
   function home(q) {
     let h = head('عظات مناسبات', ar(secs.reduce((n, s) => n + secCount(s), 0)) + ' عظة، لكل عظة الآية وأقوال الآباء وسبع نقاط');

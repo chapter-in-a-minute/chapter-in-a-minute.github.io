@@ -220,7 +220,7 @@ html[data-theme="dark"] #kaps-splash .ks-logo rect{fill:#241d17}
 html[data-theme="dark"] #kaps-splash .ks-retry{background:#d08a97;border-color:#d08a97;color:#241016;box-shadow:none}
 </style>
 <style>
-/* aerf: preview panel stays inside short desktop windows, scrolls inside itself */
+/* preview panel stays inside short desktop windows, scrolls inside itself */
 @media (min-width:900px){
   .preview{max-height:calc(100vh - 124px);overflow:auto;overscroll-behavior:contain}
 }
@@ -484,7 +484,7 @@ const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',yellow:'#F
          nameRed:'#9B0000',navy:'#00005A',verseRed:'#8B0000',quoteBlue:'#00005A',footer:'#000050'};
 const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
          bodyTop:136,bodyBottom:734,padL:13,padR:13,footerY:750}
-// aerf: height of the capsule follows the text — the frame hugs the content instead of a fixed 800px
+// height of the capsule follows the text — the frame hugs the content instead of a fixed 800px
 /* سطر القول الآبائي محتاج مسافة أكبر عشان نزول الحروف في خط الرقعة */
 /* PATCH13 قبل صندوق القول بنسيب مسافة زيادة عشان الصندوق ميلزقش في السطر اللي فوقه */
 const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0)+(l&&l.qStart?fs*0.92+20:0);

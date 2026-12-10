@@ -1,7 +1,7 @@
 'use strict';
 const HOME = '/' + (location.pathname.split('/')[1] || '') + '/';
-const HUB = 'personal';
-const LITE_PAGE = document.documentElement.classList.contains('lite'); /* الصفحة مدمجة جوه اعرف */
+const HUB = 'بيت أبويا';
+const LITE_PAGE = document.documentElement.classList.contains('lite'); /* الصفحة مدمجة جوه بيت أبويا */
 /* زر الرجوع في صفحة البداية: الصفحة الأب = بيت أبويا. */
 const HUB_BACK = LITE_PAGE ? '' : '/';
 
@@ -66,7 +66,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
       const lsec = secs.find(z => z.id === lsid), ltt = lsec && lsec.titles[+lti], lsm = ltt && ltt.s[+li];
       if (lsm) resume = `<a class="cont${LITE_PAGE ? ' mini' : ''}" href="#/d/${lsid}/${lti}/${li}"><span class="ck">تابع من حيث توقفت</span><span class="ct">${esc(lsm.t)}</span><span class="cs">${esc(lsec.name)} · ${esc(ltt.n)}</span></a>`;
     }
-    /* داخل اعرف: زر الرجوع القياسي + «تابع من حيث توقفت» في مربع صغير فوق شمال جوه الستارة */
+    /* داخل بيت أبويا: زر الرجوع القياسي + «تابع من حيث توقفت» في مربع صغير فوق شمال جوه الستارة */
     if (LITE_PAGE) h = h.replace('<header class="top">', '<header class="top"><a class="bkhub" href="/" data-back aria-label="رجوع">رجوع</a><div class="hubbox">' + resume + '</div>');
     else h += resume;
     const f = fav.length;

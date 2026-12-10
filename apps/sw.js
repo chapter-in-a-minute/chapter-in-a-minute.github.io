@@ -1,5 +1,5 @@
 /* تطبيقاتي — service worker: يخزّن الصفحة وأيقونات التطبيقات للعمل بدون إنترنت */
-const CACHE = 'apps-shell-v8';
+const CACHE = 'apps-shell-v9';
 const SHELL = ["/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/apps/icon-192.png", "/apps/icon-512.png", "/apps/apple-touch-icon.png"];
 const ICONS = ["/ayat/icons/icon-192.png", "/icons/characters.png", "/icons/hub-192.png", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-men.webp", "/icons/t-occasions.webp", "/icons/t-psychopathy.webp", "/icons/t-taamolat.webp", "/icons/t-women.webp", "/kapsulat/icon-192.png", "/part4/icons/icon-192.png"];
 

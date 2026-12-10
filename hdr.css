@@ -1,4 +1,4 @@
-/* ===== اعرف — الهيدر الموحد (مكوّن واحد لكل الصفحات) ===== */
+/* ===== بيت أبويا — الهيدر الموحد (مكوّن واحد لكل الصفحات) ===== */
 :root{--hdr-gold:#b08d3f;--hdr-wine:#7c2233;--hdr-mut:#6b5d4d;--hdr-bg:#f7f4ee;--hdr-card:#fffdf7}
 html[data-theme="dark"]{--hdr-gold:#d9b36a;--hdr-wine:#d08a97;--hdr-mut:#b3a69b;--hdr-bg:#171310;--hdr-card:#241d17}
 header.aerf-hdr{position:sticky;top:0;z-index:40;display:flex;flex-direction:column;align-items:center;

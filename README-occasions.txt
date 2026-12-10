@@ -4,7 +4,7 @@
 الملفات المعدّلة (تُنسخ فوق نفس المسارات في ريبو chapter-in-a-minute.github.io):
   occasions/index.html            (اتشالت منه بلوكات الستايل الإنلاين القديمة، وtheme-color بقى كريمي)
   occasions/style.css             (طبقة جديدة في آخر الملف: إطار الصفحة + الترويسة الموحّدة + كروت الصور، واتشال كود خانة البحث)
-  occasions/app.js                (الترويسة الجديدة، كروت بصور، شيل البحث، زر المدخل بدل personal)
+  occasions/app.js                (الترويسة الجديدة، كروت بصور، شيل البحث، زر بيت أبويا)
   occasions/sw.js                 (BUILD جديد + صور الأقسام الستة في قائمة الكاش)
   occasions/manifest.webmanifest  (theme_color كريمي)
   occasions/img/eyad.jpg shabab.jpg afrah.jpg khidma.jpg ganayez.jpg other.jpg   (ملفات جديدة 640×480)

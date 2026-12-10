@@ -25,7 +25,7 @@ row('الصفحة فتحت وجافاسكربت يعمل','ok',navigator.userAge
 row('الاتصال: '+(navigator.onLine?'متصل':'غير متصل')+(navigator.connection?' · '+(navigator.connection.effectiveType||'')+' · '+(navigator.connection.downlink||'?')+' Mbps · rtt '+(navigator.connection.rtt||'?')+' ms':''),navigator.onLine?'ok':'no');
 row('وضع التشغيل: '+((navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'تطبيق على الشاشة الرئيسية':'متصفح'),'ok');
 var steps=[];
-steps.push(function(){return get('/','المدخل (الصفحة)')});
+steps.push(function(){return get('/','بيت أبويا (الصفحة)')});
 steps.push(function(){return get('/apps.json','قائمة التطبيقات')});
 steps.push(function(){return get('/icons/t-chapter.webp','أيقونة تطبيق')});
 steps.push(function(){return get('/chapter/','إصحاح X دقيقة (الصفحة)')});

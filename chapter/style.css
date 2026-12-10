@@ -655,7 +655,7 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 
 /* aerf-soul */
 
-/* ===== اعرف: نفس الروح والطابع ===== */
+/* ===== بيت أبويا: نفس الروح والطابع ===== */
 header.top a[aria-label="رجوع"]{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;
   min-height:44px;height:auto;min-width:0;padding:0 16px;
   border:1.5px solid var(--gold,#b08a3a);border-radius:999px;
