@@ -494,7 +494,21 @@
         if (topicHit[h].strength >= 3 && nameHit) keep.push(topicHit[h]);
       }
       topicHit = keep;
-      if (topicHit.length > 1) topicHit = topicHit.slice(0, 1);
+      if (topicHit.length > 1) {
+        /* لو أكتر من موضوع طابق: نختار الموضوع اللي محتواه أكمل (أقوال آباء أكتر، وبعده آيات أكتر)،
+           وبعدها الأقوى مطابقة — عشان «الميلاد» و«القيامة» يوصلوا للموضوع اللي فيه ٣ أقوال و١٠ آيات. */
+        var _qn = function (id) { var a = TOPIC_Q && TOPIC_Q[id]; return a ? a.length : 0; };
+        var _rf = function (id) {
+          for (var _q = 0; _q < TOPICS.length; _q++) if (TOPICS[_q].id === id) return TOPICS[_q].refs.length;
+          return 0;
+        };
+        topicHit.sort(function (a, b) {
+          var d = _qn(b.id) - _qn(a.id); if (d) return d;
+          d = _rf(b.id) - _rf(a.id); if (d) return d;
+          return b.strength - a.strength;
+        });
+        topicHit = topicHit.slice(0, 1);
+      }
     }).call(this);
 
     /* دالة: قد إيه القول متصل بكلام المقال (كلمات مميزة مشتركة) */

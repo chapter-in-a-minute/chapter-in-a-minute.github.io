@@ -364,7 +364,7 @@
         (v.saying ? '<button class="btn ghost small" data-a="add-s" data-i="' + i + '">أضف القول</button>' : '') + '</div>' +
         (v.saying ? '<div class="say"><div class="fa">' + esc(v.saying.father) + '</div>' +
           '<p class="st">' + esc(v.saying.text) + '</p>' +
-          '<span class="sr">' + (v.saying.ref ? refHtml(v.saying.ref) : esc('من تفسير القمص تادرس يعقوب ملطي على ' + v.ref)) +
+          '<span class="sr">' + esc('من تفسير القمص تادرس يعقوب ملطي على ' + v.ref) + (v.saying.ref ? ' · ' + refHtml(v.saying.ref) : '') +
           (v.saying.link ? ' · <a href="' + esc(v.saying.link) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>' : '') + '</span></div>' : '') +
         '</div>';
     });
@@ -382,7 +382,7 @@
           '<button class="x" data-a="dismiss" data-k="q" data-i="' + i + '" aria-label="إلغاء الاقتراح">×</button></span></div>' +
           '<div class="fa">' + esc(s.father) + '</div>' +
           '<p class="st">' + esc(s.text) + '</p>' +
-          '<span class="sr">' + (s.ref ? refHtml(s.ref) + ' · ' : '') + 'من تفسير القمص تادرس يعقوب ملطي على ' + esc(s.verse) +
+          '<span class="sr">' + 'من تفسير القمص تادرس يعقوب ملطي على ' + esc(s.verse) + (s.ref ? ' · ' + refHtml(s.ref) : '') +
           (s.link ? ' · <a href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>' : '') + '</span>' +
           whereRow('q', i, s.text) +
           '<div class="acts">' + (addedQ
