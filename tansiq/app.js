@@ -57,7 +57,9 @@
       else if (m.t === 'full') { FULL = true; FERR = null; if (route() === 's') render(); }
       else if (m.t === 'fullerr') { FERR = m.msg || 'حصل خطأ'; if (route() === 's') render(); }
       else if (m.t === 'needfull') { needFull(); }
-      else if (m.t === 'suggest') { clearTimeout(askSuggest._t); BUSY = false; SUG = m.data; POS = Object.create(null); SUG.hidden = {}; CUR = m.q; if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
+      else if (m.t === 'suggest') { clearTimeout(askSuggest._t); BUSY = false; SUG = m.data; POS = Object.create(null); SUG.hidden = {}; CUR = m.q;
+        (SUG.verses || []).forEach(function (v) { SHOWN_V[v.b + '.' + v.c + '.' + v.v] = 1; });
+        (SUG.sayings || []).forEach(function (q) { if (q.qi != null) SHOWN_Q[q.qi] = 1; }); if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
       else if (m.t === 'search') { RES = m.data; render(); }
       else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
     };
@@ -208,9 +210,11 @@
       var sepAfter = tailSep.indexOf('\n') >= 0 ? tailSep : '\n';
       var out = head + gap + block + sepAfter + t.slice(at + tailSep.length);
       var insStart = head.length + gap.length;
+      var keepY = window.scrollY;
       pushUndo(t); ST.text = out; ST.blocks.push(block); save(LS_ART, ST); render();
       var ta2 = document.getElementById('art');
-      if (ta2) { ta2.focus(); try { ta2.setSelectionRange(insStart + block.length, insStart + block.length); } catch (e) { } }
+      if (ta2) { try { ta2.focus({ preventScroll: true }); } catch (e0) { ta2.focus(); } try { ta2.setSelectionRange(insStart + block.length, insStart + block.length); } catch (e) { } }
+      window.scrollTo(0, keepY);
       toast('نزلت بعد الفقرة ' + (paraIdx + 1));
       return;
     }
@@ -228,6 +232,7 @@
     if (lineEmpty && s > 0) out = t.slice(0, s) + block + '\n' + t.slice(e);
     else if (e >= t.length) out = t.replace(/\s*$/, '') + (SET.gap ? '\n\n' : '\n') + block + '\n';
     else out = t.slice(0, e) + (SET.gap ? '\n\n' : '\n') + block + '\n' + t.slice(e);
+    var keepY2 = window.scrollY;
     pushUndo(t);
     ST.text = out;
     ST.blocks.push(block);
@@ -236,9 +241,10 @@
     var ta2 = document.getElementById('art');
     if (ta2) {
       var at = out.indexOf(block);
-      ta2.focus();
+      try { ta2.focus({ preventScroll: true }); } catch (e0) { ta2.focus(); }
       try { ta2.setSelectionRange(at + block.length, at + block.length); } catch (e2) { }
     }
+    window.scrollTo(0, keepY2);
     toast('اتضافت في المقال');
   }
   function pushUndo(t) { ST.undo = (ST.undo || []).concat([t]).slice(-40); }
@@ -361,7 +367,7 @@
             : '<button class="btn small" data-a="add-q" data-i="' + i + '">أضف القول هنا</button>') + '</div></div>';
       });
     }
-    h += '<div class="row" style="margin-top:12px"><button class="btn ghost" data-a="sug">اقترح غيرها</button>' +
+    h += '<div class="row" style="margin-top:12px"><button class="btn ghost" data-a="sug-more">اقترح غيرها</button>' +
       '<button class="btn ghost" data-a="copy">انسخ الناتج كله</button></div></div>';
     return h;
   }
@@ -514,7 +520,8 @@
     else if (a === 'go-search') location.hash = '#/s';
     else if (a === 'go-set') location.hash = '#/set';
     else if (a === 'go-sug') { location.hash = '#/e'; setTimeout(function () { askSuggest(); }, 60); }
-    else if (a === 'sug') askSuggest();
+    else if (a === 'sug') askSuggest(false);
+    else if (a === 'sug-more') askSuggest(true);
     else if (a === 'reset') { if (confirm('تبدأ مقال جديد؟ المقال المحفوظ هيتشال.')) { ST = { orig: '', text: '', blocks: [], undo: [] }; SUG = null; save(LS_ART, ST); render(); } }
     else if (a === 'demo') { demo(); }
     else if (a === 'add-v') { var v0 = SUG.verses[i]; if (v0) insertBlock(verseLine(v0), posOf('v', i, v0.text)); }
@@ -526,11 +533,11 @@
       var it = items[idx]; if (!it) return;
       var ps = paras(), cur = posOf(kind, idx, it.text);
       var np = a === 'pos-up' ? Math.max(0, cur - 1) : Math.min(ps.length - 1, cur + 1);
-      POS[pkey(kind, idx)] = np; render();
+      var ky2 = window.scrollY; POS[pkey(kind, idx)] = np; render(); window.scrollTo(0, ky2);
     }
     else if (a === 'dismiss') {
       var dk = t.getAttribute('data-k'), di = t.getAttribute('data-i');
-      SUG.hidden = SUG.hidden || {}; SUG.hidden[dk + di] = 1; render();
+      var ky1 = window.scrollY; SUG.hidden = SUG.hidden || {}; SUG.hidden[dk + di] = 1; render(); window.scrollTo(0, ky1);
       toast('شلت الاقتراح من القايمة');
     }
     else if (a === 'del-line') {
@@ -568,11 +575,15 @@
     }
   }
 
-  function askSuggest() {
+  var SHOWN_V = Object.create(null), SHOWN_Q = Object.create(null), SUG_TXT = '';
+  function askSuggest(more) {
     if (!READY) { PEND_SUG = true; toast('لسه بجهّز النص… ' + Math.round(PROG * 100) + '٪ — هيبدأ الاقتراح لوحده أول ما يخلص'); render(); return; }
     if (ERR) { toast('النص ما اتحمّلش — دوس «حاول تاني»'); return; }
     var txt = (ST.text || '').trim();
     if (txt.length < 60) { toast('اكتب فقرة على الأقل'); return; }
+    var keyTxt = txt;
+    (ST.blocks || []).forEach(function (bk) { if (bk) keyTxt = keyTxt.split(bk).join(''); });
+    if (keyTxt !== SUG_TXT) { SUG_TXT = keyTxt; SHOWN_V = Object.create(null); SHOWN_Q = Object.create(null); more = false; }
     BUSY = true; SUG_NOQ = !SAY; render();
     clearTimeout(askSuggest._t);
     askSuggest._t = setTimeout(function () {
@@ -580,7 +591,8 @@
       BUSY = false; SUG = null; ERR = 'الاقتراح خد وقت أطول من اللازم. جرّب تاني.';
       render(); toast('الاقتراح ما وصلش — حاول تاني');
     }, 25000);
-    try { W.postMessage({ cmd: 'suggest', text: txt, n: 10, seed: Math.random() }); }
+    var ex = more ? { v: SHOWN_V, q: SHOWN_Q } : null;
+    try { W.postMessage({ cmd: 'suggest', text: txt, n: 10, more: !!more, exclude: ex, seed: Math.random() }); }
     catch (e) { BUSY = false; ERR = 'حصل خطأ. جرّب تاني.'; render(); }
   }
 

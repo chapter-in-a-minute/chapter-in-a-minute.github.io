@@ -214,8 +214,10 @@
     }
   }
 
-  Tansiq.prototype.suggest = function (article, n) {
+  Tansiq.prototype.suggest = function (article, n, opts) {
     n = n || 4;
+    var EXV = (opts && opts.v) || null;   /* آيات اتعرضت قبل كده: مانكرّرهاش */
+    var EXQ = (opts && opts.q) || null;   /* أقوال اتعرضت قبل كده */
     var idx = this.idx, counts = Object.create(null), toks = tokenize(article), i;
     for (i = 0; i < toks.length; i++) counts[toks[i]] = (counts[toks[i]] || 0) + 1;
     var keys = Object.keys(counts);
@@ -288,7 +290,9 @@
     cands.sort(function (a, b) { return b[1] - a[1]; });
 
     var seenId = Object.create(null), ordered = [], self2 = this;
-    function pushId(id) { if (id != null && id >= 0 && !seenId[id]) { seenId[id] = 1; ordered.push(id); } }
+    function vkey(id) { return idx.bk[id] + '.' + idx.ch[id] + '.' + idx.vs[id]; }
+    function skipV(id) { return !!(EXV && EXV[vkey(id)]); }
+    function pushId(id) { if (id != null && id >= 0 && !seenId[id] && !skipV(id)) { seenId[id] = 1; ordered.push(id); } }
     for (var th1 = 0; th1 < topicHit.length; th1++) {
       var T0 = null;
       for (var q1 = 0; q1 < TOPICS.length; q1++) if (TOPICS[q1].id === topicHit[th1].id) { T0 = TOPICS[q1]; break; }
@@ -305,7 +309,7 @@
     var picked = [], perBook = Object.create(null), perChap = Object.create(null);
     for (i = 0; i < ordered.length && picked.length < n; i++) {
       var vid2 = ordered[i];
-      if (!idx.tx[vid2]) continue;
+      if (!idx.tx[vid2] || skipV(vid2)) continue;
       var b = idx.bk[vid2], c = idx.ch[vid2], v = idx.vs[vid2];
       var ck = b + ':' + c;
       if (perChap[ck]) continue;
@@ -315,7 +319,7 @@
     }
     for (i = 0; i < ordered.length && picked.length < n; i++) {
       var vid3 = ordered[i];
-      if (!idx.tx[vid3]) continue;
+      if (!idx.tx[vid3] || skipV(vid3)) continue;
       var dup2 = false;
       for (var pi = 0; pi < picked.length; pi++) if (picked[pi].id === vid3) { dup2 = true; break; }
       if (dup2) continue;
@@ -372,6 +376,7 @@
         for (i = 0; i < scored2.length && sayings.length < want; i++) {
           var qi = scored2[i][0], x3 = qs[qi];
           if (used[qi]) continue;
+          if (EXQ && EXQ[qi]) continue;
           if (!tiers[ti](scored2[i][2])) continue;
           var fa = this.qb.f[x3[4]];
           if (seenFather[fa]) continue;
@@ -379,7 +384,7 @@
           if (seenTxt[sig]) continue;
           seenTxt[sig] = 1; seenFather[fa] = 1; used[qi] = 1;
           sayings.push({ text: x3[6], father: fa, ref: this.qb.r[x3[5]], link: this.qb.l[x3[7]],
-            verse: idx.ref(x3[0] - 1, x3[1] - 1, x3[2] - 1), score: scored2[i][1] });
+            verse: idx.ref(x3[0] - 1, x3[1] - 1, x3[2] - 1), score: scored2[i][1], qi: qi });
         }
       }
     }

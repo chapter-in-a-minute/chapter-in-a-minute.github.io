@@ -123,7 +123,7 @@ function handle(e) {
 
   if (m.cmd === 'suggest' && T) {
     if (!QL && !qLoading) loadQuotes();
-    try { postMessage({ t: 'suggest', data: T.suggest(m.text || '', m.n || 4), q: m.text }); }
+    try { postMessage({ t: 'suggest', data: T.suggest(m.text || '', m.n || 4, m.exclude || null), q: m.text, more: !!m.more }); }
     catch (err) { postMessage({ t: 'suggest', data: { verses: [], sayings: [], topics: [] }, q: m.text }); }
     return;
   }
