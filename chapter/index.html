@@ -73,9 +73,19 @@ html[data-theme=dark]{--card-bg:#13242b;--card-border:1px solid #e5bd6a}
 .cq:not(.hot),.pbar,.tbtn2,a.card{border:var(--card-border)!important;border-radius:var(--card-r)!important;box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important}
 .cq.hot{border-radius:var(--card-r)!important}
 </style>
-<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><style id="chapter-back-pill">/* حبة رجوع 78×34 تحت دايرة الوضع — صفحة إصحاح بس (appbar.css المشترك بيخفيها لما الرجوع يبقى "/") */
-html body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{display:inline-flex!important;top:64px!important;right:12px!important;left:auto!important}
-html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{background:linear-gradient(180deg,#352b21,#241d17)!important}
+<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><style id="chapter-back-pill">/* حبة «رجوع» في المنتصف تحت أيقونة التطبيق وفوق اسم السفر مباشرة */
+html body header.top[data-appbar] .wrap .ib.bk .bl{position:static!important;inset:auto!important;transform:none!important;margin:0!important}
+html body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{display:inline-flex!important}
+html body header.top[data-appbar] .wrap .ttlwrap{padding-top:0!important}
+html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk .bl{background:linear-gradient(180deg,#352b21,#241d17)!important}
+</style>
+<style id="chapter-layout-2026-12-10">/* تظبيط الأماكن (١٠ ديسمبر ٢٠٢٦): زرار اختيار الإصحاح في سطر واحد، و«اسمع العظة» جانب زرار التشغيل */
+#app .pcard.chpc{flex-wrap:nowrap!important;gap:6px 10px!important;align-items:center!important;padding:11px 16px!important}
+#app .pcard.chpc .pct{flex:1 1 auto!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 8px!important;min-width:0!important}
+#app .pcard.chpc .pcgo{flex:0 0 auto!important;white-space:nowrap!important}
+#app .ytb{flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:10px!important;padding:8px 12px!important}
+#app .ytb .ytplay{order:1!important}
+#app .ytb .ytt{order:2!important;align-items:flex-start!important;text-align:start!important}
 </style>
 </head>
 <body>
