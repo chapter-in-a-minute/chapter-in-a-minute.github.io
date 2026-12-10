@@ -152,8 +152,12 @@ header.top .orn{display:block!important;width:150px!important;height:19px!import
 header.top .sbox{margin:10px 0 0!important}
 header.top .sbox input{height:46px!important;border-radius:999px!important;border:1.5px solid var(--gold)!important;background:var(--card)!important;padding:0 44px 0 20px!important}
 header.top .sbox .qc{inset-inline-end:9px!important}
-body::before{content:"";position:fixed;inset:6px;border:1px solid rgba(169,123,34,.55);border-radius:16px;pointer-events:none;z-index:70}
-body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,34,.25);border-radius:12px;pointer-events:none;z-index:69}
+/* الإطار الذهبي: كان مثبّت على الشاشة (fixed) فالمحتوى بيمر تحته، ولما الصفحة
+   بقت أطول من الشاشة كان خط الإطار بيقطع آخر كارت. بقى جزء من الصفحة نفسها
+   (absolute) فبيحيط بالمحتوى كله وبيمشي معاه، ومش بيرسم فوق أي كارت. */
+body{position:relative}
+body::before{content:"";position:absolute;inset:6px;border:1px solid rgba(169,123,34,.55);border-radius:16px;pointer-events:none;z-index:auto}
+body::after{content:"";position:absolute;inset:11px;border:1px solid rgba(169,123,34,.25);border-radius:12px;pointer-events:none;z-index:auto}
 
 .wrap{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
 
