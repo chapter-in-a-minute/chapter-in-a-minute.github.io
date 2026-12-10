@@ -26,12 +26,12 @@
 <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
 <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
-<link rel="manifest" href="manifest.webmanifest?v=pbc9a87e5">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pbc9a87e5">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pbc9a87e5">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pbc9a87e5">
-<link rel="stylesheet" href="data/f/Tajawal700.css?v=pbc9a87e5">
-<link rel="stylesheet" href="data/f/Cairo400.css?v=pbc9a87e5">
+<link rel="manifest" href="manifest.webmanifest?v=pd90fcacf">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pd90fcacf">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pd90fcacf">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pd90fcacf">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=pd90fcacf">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=pd90fcacf">
 <style>
 :root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b;
  --bg:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,#f7f2e8 60%,#efe7d6 100%);--btn:var(--wine);--btn2:var(--wine);--on:var(--ink);--tabtxt:var(--wine);--sheet:#fffdf8;--star:var(--gold);--chipb:var(--gold);--chipt:var(--wine);--glow:rgba(60,42,34,.22)}
@@ -402,10 +402,10 @@ html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
           <button class="mrow" id="newDesign" type="button">↺ تصميم جديد</button>
           <div class="mlbl">المقاس</div>
           <div class="chips row4" data-group="size">
-            <button class="chip on" data-v="1080x1350">٤:٥ إنستجرام</button>
-            <button class="chip" data-v="1080x1080">١:١ مربع</button>
-            <button class="chip" data-v="1080x1920">٩:١٦ ستوري</button>
-            <button class="chip" data-v="1600x900">١٦:٩ واتساب</button>
+            <button class="chip on" data-v="1080x1350">4:5 إنستجرام</button>
+            <button class="chip" data-v="1080x1080">1:1 مربع</button>
+            <button class="chip" data-v="1080x1920">9:16 ستوري</button>
+            <button class="chip" data-v="1600x900">16:9 واتساب</button>
           </div>
           <div class="mlbl">صورتان معًا</div>
           <div class="chips row4" data-group="two">
@@ -433,7 +433,7 @@ html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
       <div class="pane on" id="p-img">
         <div class="lbl">مجموعات الصور بالتصنيف<span class="thn" id="themeLabel">المرعى</span></div>
         <div class="gstrip" id="groups"></div>
-        <div class="lbl">بدّل الصورة وشوف النتيجة فورًا (<span id="scCount">٧٥</span> منظرًا)</div>
+        <div class="lbl">بدّل الصورة وشوف النتيجة فورًا (<span id="scCount">75</span> منظرًا)</div>
         <div class="chips row4">
           <button class="chip gold" id="prevSc">‹ سابقة</button>
           <button class="chip gold" id="nextSc">تالية ›</button>
@@ -445,10 +445,10 @@ html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
       <div class="pane" id="p-txt">
         <div class="tools" role="group" aria-label="ضبط الكتابة">
           <button class="tb" id="szDn" aria-label="تصغير الخط">أ−</button>
-          <button class="tb pc" id="szPc" aria-label="حجم الخط، اضغط للرجوع إلى ١٠٠٪">١٠٠٪</button>
+          <button class="tb pc" id="szPc" aria-label="حجم الخط، اضغط للرجوع إلى 100٪">100٪</button>
           <button class="tb" id="szUp" aria-label="تكبير الخط">أ+</button>
           <button class="tb" id="txHome" aria-label="إرجاع النص لمكانه">وسط النص</button>
-          <button class="tb ls" id="lsBtn" aria-label="تباعد الأسطر"><span class="lsi">↕</span> تباعد <b id="lsVal">١٫٠</b></button>
+          <button class="tb ls" id="lsBtn" aria-label="تباعد الأسطر"><span class="lsi">↕</span> تباعد <b id="lsVal">1.0</b></button>
         </div>
         <textarea id="verse">اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ
 - مزمور ٢٣: ١</textarea>
@@ -464,14 +464,14 @@ html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
         <div class="lbl">شكل الخط</div>
         <div class="frow">
           <button class="fcur" id="fcur" aria-label="اختيار الخط"><span id="fcurName">تلقائي</span><i>▾</i></button>
-          <span class="fhint" id="fhint">٧ خطًا</span>
+          <span class="fhint" id="fhint">7 خطًا</span>
         </div>
         <div class="lbl">كلمات بلون مختلف</div>
         <div class="chips row4" data-group="accentN">
           <button class="chip on" data-v="auto">تلقائي</button>
           <button class="chip" data-v="1">كلمة</button>
           <button class="chip" data-v="2">كلمتان</button>
-          <button class="chip" data-v="3">٣ كلمات</button>
+          <button class="chip" data-v="3">3 كلمات</button>
         </div>
         <div class="lbl">شكل الكلمات</div>
         <div class="chips row5" data-group="accStyle">
@@ -516,14 +516,14 @@ html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
 
 <script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);var _d=new URLSearchParams(location.search).get('d');if(_d)document.documentElement.setAttribute('data-d',_d);</script>
 <script>(function(){function f(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--h',Math.round(h)+'px');}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,200)});if(window.visualViewport)visualViewport.addEventListener('resize',f);})();</script>
-<script src="data/scenes.js?v=pbc9a87e5"></script>
+<script src="data/scenes.js?v=pd90fcacf"></script>
 <script>
 // الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
 window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false,
   cairo900:false, tajawal900:false, almarai800:false, messiri:false, reemkufi:false, notokufi:false,
   amiri:false, scheherazade:false, lateef:false, rakkas:false, lalezar:false, ruqaaInk:false};
 </script>
-<script src="engine.js?v=pbc9a87e5"></script>
+<script src="engine.js?v=pd90fcacf"></script>
 <script>
 (function(){
   var shown=false, ov=null, tries=0;
@@ -601,7 +601,7 @@ function loadScene(sc){
       i.src = (retry && !/^(data|blob):/i.test(src)) ? src + '?r=1' : src;
     };
     if (window.SCENE_PREV && window.SCENE_PREV[sc.id]) { done(true); return; }
-    var t = document.createElement('script'); t.src = sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js?v=pbc9a87e5');
+    var t = document.createElement('script'); t.src = sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js?v=pd90fcacf');
     t.onload = function(){ done(true); };
     t.onerror = function(){ var t2 = document.createElement('script'); t2.src = (sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js')) + '?r=' + Date.now();
       t2.onload = function(){ done(true); }; t2.onerror = function(){ rej(); }; document.head.appendChild(t2); };
@@ -620,7 +620,7 @@ function sharpScene(sc){
     try { draw(); } catch(e) {}
   };
   i.onerror = function(){ sharpP[sc.id] = 0; };
-  i.src = sceneFile(sc.id, 1) || ('data/p/' + sc.id + '.webp?v=pbc9a87e5');
+  i.src = sceneFile(sc.id, 1) || ('data/p/' + sc.id + '.webp?v=pd90fcacf');
 }
 // الصورة الكبيرة (2160×2700) بتتحمّل وقت التصدير بس، عشان الشاشة تفضل خفيفة
 var fullCache = {}, fullP = {};
@@ -632,7 +632,7 @@ function loadFull(sc){
     var done = function(){ var src = window.SCENE_SRC && window.SCENE_SRC[sc.id]; if (!src) { res(null); return; }
       var i = new Image(); i.onload = function(){ fullCache[sc.id] = i; res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pbc9a87e5'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pd90fcacf'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
   });
   return fullP[sc.id];
 }
@@ -650,7 +650,7 @@ function loadHi(sc){
   hiP[sc.id] = new Promise(function(res){
     var done = function(){ var src = window.SCENE_HI && window.SCENE_HI[sc.id]; if (!src) { res(null); return; } var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_HI && window.SCENE_HI[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=pbc9a87e5'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=pd90fcacf'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
   });
   return hiP[sc.id];
 }
@@ -824,7 +824,8 @@ Array.prototype.forEach.call(document.querySelectorAll('.chips[data-group]'), fu
   });
 });
 // الاسم زر رجوع، وأدوات ضبط الكتابة
-function arN(x){ return String(x).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }).replace('.', '٫'); }
+/* الأرقام في الواجهة إنجليزي (قرار أبونا) — إشارات الآيات بس هي اللي بتفضل عربية-هندية، وهي جاية من نص المستخدم */
+function arN(x){ return String(x); }
 function goBack(){ if (history.length > 1) history.back(); else location.href = '../'; }
 var _bk = $('back'); if (_bk) _bk.onclick = goBack; var _tl = $('ttl'); if (_tl) _tl.onclick = goBack;
 function syncTools(){ $('szPc').textContent = arN(Math.round(state.sz * 100)) + '٪'; $('lsVal').textContent = arN(state.ls.toFixed(2).replace(/0$/, '')); $('szDn').disabled = state.sz <= 0.5; $('szUp').disabled = state.sz >= 2; $('szDn').style.opacity = state.sz <= 0.5 ? .45 : 1; $('szUp').style.opacity = state.sz >= 2 ? .45 : 1; }
@@ -889,7 +890,7 @@ function ensureFont(id){
   fontP[id] = new Promise(function(res){
     var fin = function(){ document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ if (window.AYAT_READY && id in window.AYAT_READY) window.AYAT_READY[id] = true; res(); }, res); };
     if (id === 'tajawal' || id === 'cairo') { fin(); return; }
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pbc9a87e5';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pd90fcacf';
     l.onload = fin; l.onerror = function(){ res(); }; document.head.appendChild(l);
   });
   return fontP[id];
@@ -1528,5 +1529,21 @@ function all(){fix();tabs();}
 if(document.readyState!=='loading')all();else document.addEventListener('DOMContentLoaded',all);setTimeout(all,1200);setTimeout(all,2500);})();</script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
 <style id="back-pill">#backPill2{width:78px!important;min-width:78px!important;height:34px!important;min-height:34px!important;max-height:34px!important;box-sizing:border-box;border-radius:999px;border:1px solid #a97b22;background:#fffdf8;color:#7c2233;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:800 14px/1 "Almarai",system-ui,sans-serif;text-decoration:none;padding:0}#backPill2::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}html[data-theme=dark] #backPill2{background:#241d17;border-color:rgba(217,179,106,.75);color:#d08a97}html[data-theme=dark] #backPill2::before{color:#d9b36a}</style>
+
+<style id="ayat-review1">
+/* جولة مراجعة آيات: حبة الرجوع وحبات الكتابة بهدف لمس ٤٤px من غير تكبير الشكل */
+#backPill2{position:relative}
+#backPill2::after{content:'';position:absolute;left:0;right:0;top:50%;height:52px;transform:translateY(-50%)}
+#szDn,#szPc,#szUp,#txHome,#lsBtn,#shBtn{position:relative}
+#szDn::after,#szPc::after,#szUp::after,#txHome::after,#lsBtn::after,#shBtn::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* صف ألوان الكتابة: هامش جوهري يخلي حلقة اللون المختار والحبة ٤٤px جوّا الكارت */
+#colors,#wcolors{padding-inline:7px;box-sizing:border-box;overflow:hidden}
+/* زر إغلاق قائمة الخطوط في الوضع الليلي زي باقي الأزرار */
+html[data-theme="dark"] #fpickX{background:#2c231b!important;border-color:#d9b36a!important;color:#efe7da!important}
+/* نص التلميح في الوضع الليلي كان تباينه ضعيف */
+html[data-theme="dark"] #fhint{color:#b3a69b!important}
+/* توحيد حواف لوحة الكلمة مع باقي الكروت */
+.wpanel{border-radius:20px 20px 0 0!important}
+</style>
 </body>
 </html>
