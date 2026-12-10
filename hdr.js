@@ -1,4 +1,4 @@
-/* اعرف — الهيدر الموحد: مكوّن واحد بيرسم نفس الهيدر في كل الصفحات */
+/* الهيدر الموحد: مكوّن واحد بيرسم نفس الهيدر في كل الصفحات */
 (function(){
   var KEY='aerf-nav-v1';
   function read(){try{return JSON.parse(sessionStorage.getItem(KEY)||'[]')}catch(e){return []}}
@@ -11,13 +11,13 @@
     write(s);
   }
   function back(to){
-    /* رجوع داخلي بالكامل: مفيش history.back() ولا خروج برة التطبيق */
-    var t = to || '#/';
+    /* رجوع داخلي بالكامل: مفيش history.back() ولا خروج برة الموقع */
+    var t = to || '/';
     try{
       var u = new URL(t, location.href);
-      if(u.origin === location.origin && /^\/aerf2\//.test(u.pathname)){ location.href = t; return; }
+      if(u.origin === location.origin){ location.href = t; return; }
     }catch(e){}
-    location.href = '/aerf2/';
+    location.href = '/';
   }
   function theme(){
     var cur=document.documentElement.getAttribute('data-theme');
@@ -33,7 +33,7 @@
   window.AERF = window.AERF || {};
   window.AERF.hdr = function(o){
     o=o||{};
-    var icon=o.icon||'/aerf2/icons/aerf2-icon-192-v3.png';
+    var icon=o.icon||'/icons/hub-192.png';
     var ib = o.back
       ? '<a class="ib bk" href="'+o.back+'" data-aerf-back aria-label="رجوع"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl">رجوع</span></a>'
       : '<span class="ib plain" aria-hidden="true" style="pointer-events:none"><img src="'+icon+'" alt="" width="84" height="84"></span>';

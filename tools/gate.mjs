@@ -9,7 +9,6 @@ import { runSW, fire, tick, FakeResponse as R } from './sw-test.mjs';
 
 const APPS = [
   { app: 'personal',         sw: 'sw.js',                  scope: '/',                    prefixes: ['hub-shell-'] },
-  { app: 'aerf2',            sw: 'aerf2/aerf2-sw.js',      scope: '/aerf2/',              prefixes: ['aerf2-'] },
   { app: 'chapter',          sw: 'chapter/sw.js',          scope: '/chapter/',            prefixes: ['ekhah-'] },
   { app: 'occasions',        sw: 'occasions/sw.js',        scope: '/occasions/',          prefixes: ['occ-'] },
   { app: 'psychopathy',      sw: 'psychopathy/sw.js',      scope: '/psychopathy/',        prefixes: ['psy-'] },
@@ -22,7 +21,7 @@ const APPS = [
   { app: 'bc-women',         sw: 'bible-characters/women/sw.js', scope: '/bible-characters/women/', prefixes: ['bcw-'] },
   { app: 'siyagha', sw: 'kapsula-editor/sw.js', scope: '/kapsula-editor/', prefixes: ['kapsula-editor-shell-', 'kapsula-editor-imm-'] }
 ];
-const PAGES = ['index.html', 'aerf2/index.html', 'aerf/index.html', 'ayat/index.html', 'chapter/index.html',
+const PAGES = ['index.html', 'ayat/index.html', 'chapter/index.html',
   'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'psychopathy/index.html',
   'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'kapsula-editor/index.html', 'privacy/index.html'];
 
@@ -104,7 +103,7 @@ async function swChecks(root, a) {
   }
 
   // الإصلاح الذاتي لسه موجود
-  if (a.app !== 'aerf') ok(`${tag}: الإصلاح الذاتي موجود`, src.includes('sw-heal'));
+  ok(`${tag}: الإصلاح الذاتي موجود`, src.includes('sw-heal'));
 
   // التفعيل: كاشات التطبيقات التانية ما تتمسحش
   r.env.store.set('occ-shell-old', new Map());
@@ -204,7 +203,7 @@ function pageChecks(root, p) {
     /url\(\s*['"]?https?:\/\//i
   ].filter((re) => re.test(html));
   ok(`${tag}: مفيش مورد خارجي`, ext.length === 0);
-  ok(`${tag}: زرار «حدّث الآن»`, p === 'privacy/index.html' || p === 'aerf/index.html' || /update-pill\.js/.test(html));
+  ok(`${tag}: زرار «حدّث الآن»`, p === 'privacy/index.html' || /update-pill\.js/.test(html));
   ok(`${tag}: مفيش eval`, !/\beval\s*\(|new Function\s*\(/.test(html));
 }
 
@@ -258,14 +257,12 @@ if (urlIdx >= 0) {
       ok('root: لينك الخصوصية بلون مقروء', /body>footer a\[href="\/privacy\/"\]\{color:var\(--mut\)/.test(h));
     }
   }
-  // بوابة: جارد الـreload المزدوج + خط aerf2 في الـprecache
+  // بوابة: جارد الـreload المزدوج
   {
     const pill = path.join(root, 'update-pill.js');
     if (fs.existsSync(pill)) ok('pill: بيعلّم __updGoing', fs.readFileSync(pill, 'utf8').includes('__updGoing'));
     const en = path.join(root, 'entry.js');
     if (fs.existsSync(en)) ok('entry: بيحترم __updGoing', fs.readFileSync(en, 'utf8').includes('__updGoing'));
-    const a2 = path.join(root, 'aerf2/aerf2-sw.js');
-    if (fs.existsSync(a2)) ok('aerf2: الخط في الـprecache', fs.readFileSync(a2, 'utf8').includes("'/aerf2/fonts/amiri-display-700.woff2'"));
   }
   const pillPath = path.join(root, 'update-pill.js');
   if (ok('pill: موجود', fs.existsSync(pillPath))) {

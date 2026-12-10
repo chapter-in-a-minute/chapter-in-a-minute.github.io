@@ -238,7 +238,7 @@ ${cards}
   <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2، 3 ديسمبر 2026.</p>
 </main>`;
 
-fs.writeFileSync(path.join(ROOT,'index.html'),shell({title:'افهم النفسية',back:'/aerf2/',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main:homeMain}));
+fs.writeFileSync(path.join(ROOT,'index.html'),shell({title:'افهم النفسية',back:'/',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main:homeMain}));
 
 /* ---------- section pages ---------- */
 const order=C.sections.map(s=>s.id);

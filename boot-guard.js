@@ -12,8 +12,6 @@
 
   var APPS = [
     ['/', ['hub-shell-'], ['hub:', 'hub.']],
-    ['/aerf2/', ['aerf2-'], ['aerf2:', 'aerf2.']],
-    ['/aerf/', ['aerf-shell-', 'aerf-data'], ['aerf:', 'aerf.']],
     ['/katamares/', ['kat-'], ['kat:', 'kat.']],
     ['/bible-characters/men/', ['bcm-', 'bcx-'], ['bc:', 'bcm:']],
     ['/bible-characters/women/', ['bcw-', 'bcx-'], ['bc:', 'bcw:']],

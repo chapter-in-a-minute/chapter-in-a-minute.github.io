@@ -13,7 +13,7 @@
   var PREFIXES = ["hub-shell-"];
   var SCOPE_PATH = '/';
   var DEPS = [];
-  var EXCLUDE = ["/aerf2/", "/aerf/", "/chapter/", "/occasions/", "/psychopathy/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/", "/saints/"];
+  var EXCLUDE = ["/chapter/", "/occasions/", "/psychopathy/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/", "/saints/"];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
   var SEC = {
@@ -147,15 +147,15 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub64ba55ed47';
+const BUILD = 'huba95ca7f367';
 const SHELL = 'hub-shell-' + BUILD;
 /* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
    لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ. */
-const PREV = ['hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
+const PREV = ['hub-shell-hub64ba55ed47', 'hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
 /* القشرة + الخطوط + أيقونات الكروت بس. اللي اتشال من هنا:
    - icons/hub-192.png و icons/apple-touch-icon.png (١٢١ كيلو): دول أيقونات تثبيت بيجيبها النظام بنفسه، مش حاجة الصفحة بترسمها.
    الباقي بيتكاش عند أول استخدام من الـfetch handler تحت (runtime cache)، فالملفات دي لسه شغالة أوفلاين بعد أول فتحة. */
-const FILES = ['./', 'index.html', 'today.json', 'entry.css', 'fonts/plex400.woff2', 'fonts/plex700.woff2', 'fonts/amiri-display-700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-96.png', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-psychopathy.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp', '/boot-guard.js', '/update-pill.js'];
+const FILES = ['./', 'index.html', 'today.json', 'entry.css', 'fonts/plex400.woff2', 'fonts/plex700.woff2', 'fonts/amiri-display-700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'hdr.css', 'hdr.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-96.png', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-psychopathy.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp', '/boot-guard.js', '/update-pill.js'];
 
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/",P=["hub-shell-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
@@ -240,9 +240,9 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   // Apps on this domain have their own workers (or manage their own caches); only serve the entry's own files.
   // كل مسارات التطبيقات بتتخطى هنا: كل تطبيق له عامله وكاشه. القايمة كانت ناقصة
-  // kapsula-editor و kapsula و part4 و aerf و aerf2 و privacy، فلما عامل تطبيق لسه
+  // kapsula-editor و kapsula و part4 و privacy، فلما عامل تطبيق لسه
   // ما اشتغلش (أول زيارة) أو فشل تسجيله، الجذر كان بياخد المسار ويرجّع صفحته.
-  if (/^\/(katamares|bible-characters|psychopathy|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|aerf2|aerf|part4|privacy)(\/|$)/.test(url.pathname)) return;
+  if (/^\/(katamares|bible-characters|psychopathy|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|part4|privacy)(\/|$)/.test(url.pathname)) return;
   if (req.mode === 'navigate') { healShell(); e.respondWith(navigation(req)); return; }
   // apps.json: network first so new apps appear, fall back to cache
   if (url.pathname.endsWith('/apps.json')) {

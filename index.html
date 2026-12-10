@@ -25,22 +25,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بيت أبويا</title>
 <meta name="theme-color" content="#7c2233">
-<link rel="preload" href="/aerf2/fonts/amiri-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/amiri-display-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>html{background:#f5efe3}@media(prefers-color-scheme:dark){html{background:#171310}}</style>
 <meta name="description" content="بيت أبويا: كل تطبيقات الخدمة في مكان واحد — إصحاح اليوم، تأمل اليوم، قديس اليوم، كبسولة، وعظة مناسبة.">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/aerf2/icons/aerf2-icon-192-v3.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/aerf2/icons/aerf2-icon-32-v3.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/aerf2/icons/aerf2-icon-16-v3.png">
-<link rel="icon" href="/aerf2/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="/aerf2/icons/aerf2-icon-180-v3.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/hub-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/hub-96.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="/entry.css">
-<link rel="stylesheet" href="/aerf2/hdr.css">
+<link rel="stylesheet" href="/hdr.css">
 <style>
-@font-face{font-family:"AmiriDisplay";src:url(/aerf2/fonts/amiri-display-700.woff2) format("woff2");font-weight:700;font-display:swap}
-/* aerf: تخطيط متوسّط في كل الصفحات، أيقونات وكلمات كبيرة، حركات ناعمة */
+@font-face{font-family:"AmiriDisplay";src:url(/fonts/amiri-display-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* بيت أبويا: تخطيط متوسّط في كل الصفحات، أيقونات وكلمات كبيرة، حركات ناعمة */
 #app .wrap{--g:10px;--cw:320px;max-width:780px;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;margin-inline:auto;padding:10px 14px 28px}
 #app header.top{position:static;flex:0 0 auto;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 4px;border-bottom:none;background:transparent;box-shadow:none;margin-bottom:0}
 #app header.top::after{content:"";display:block;width:min(calc((100% - var(--g))/2),var(--cw));height:1.5px;background:var(--gold);margin-top:14px}
@@ -109,7 +108,7 @@
 }
 </style>
 <style>.appcredit{padding:20px 18px 30px;text-align:center}.appcredit p{color:#6b5d4d;font-size:.68rem;opacity:.85;line-height:1.7;margin:0}html[data-theme="dark"] .appcredit p{color:#b3a693}</style>
-<link rel="stylesheet" href="/aerf2/appbar.css">
+<link rel="stylesheet" href="/appbar.css">
 <style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><style>
 /* ===== الوش: ٥ أزرار مختصرة ===== */
 #app .quick{width:100%;max-width:calc(2*var(--cw,320px) + var(--g,10px));margin:16px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -179,7 +178,7 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
 <div id="app"><div class="wrap" data-lvl="home">
   <header class="aerf-hdr top"><div class="hwrap">
     <button class="thm" type="button" data-aerf-theme aria-label="الوضع الليلي"></button>
-    <span class="ib plain" aria-hidden="true" style="pointer-events:none"><img src="/aerf2/icons/aerf2-icon-192-v3.webp" alt="" width="84" height="84"></span>
+    <span class="ib plain" aria-hidden="true" style="pointer-events:none"><img src="/icons/hub-192.png" alt="" width="84" height="84"></span>
     <h1>بيت أبويا</h1>
     <p id="subline">إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span></p>
     <span class="rule"></span>
@@ -207,7 +206,7 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
 </div></div>
 <footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمته</p></footer>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
-<script src="/aerf2/hdr.js"></script>
+<script src="/hdr.js"></script>
 <script>/* تجربة: الملفات النسبية تُقرأ من الجذر لأن الصفحة على مسار تجريبي */
 (function(){var f=window.fetch;window.fetch=function(u,o){try{if(typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u))u='/'+u;}catch(e){}return f.call(this,u,o)}})();
 </script>
@@ -227,7 +226,7 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
   setTimeout(sync,1200); setTimeout(sync,2600); setTimeout(sync,4500);
 })();
 </script>
-<script src="/aerf2/appbar.js" defer></script>
+<script src="/appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
 <footer style="text-align:center;padding:16px 12px 28px;font-size:.8rem;line-height:1.8"><a href="/privacy/" style="color:#8a7a66;text-decoration:none">الخصوصية</a></footer>

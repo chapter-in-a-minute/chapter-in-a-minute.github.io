@@ -7,7 +7,6 @@
   occasions/app.js                (الترويسة الجديدة، كروت بصور، شيل البحث، زر المدخل بدل personal)
   occasions/sw.js                 (BUILD جديد + صور الأقسام الستة في قائمة الكاش)
   occasions/manifest.webmanifest  (theme_color كريمي)
-  aerf2/occasions/index.html      (اتشال بلوك الستايل الإنلاين القديم اللي كان بيفرض شكل الترويسة القديم)
   occasions/img/eyad.jpg shabab.jpg afrah.jpg khidma.jpg ganayez.jpg other.jpg   (ملفات جديدة 640×480)
 
 مش محتاج أي تعديل تاني في index.html (مفيش توكن نسخة على style.css/app.js في التطبيق ده).
