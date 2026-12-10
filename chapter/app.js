@@ -684,8 +684,9 @@ function shell(title, body, back, home) {
     const ttlHref = back || (HOME === location.pathname ? '/' : HOME);   /* في الجذر: رجوع للمدخل */
     const sub = topSub; topSub = '';
     const hd = `<header class="top"><div class="wrap">
-  ${ttlHref ? `<a class="ib bk" href="${ttlHref}" aria-label="رجوع" data-back><img src="icons/icon-192.png" alt="" width="84" height="84"><span class="bl">رجوع</span></a>` : `<span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.png" alt="" width="84" height="84"></span>`}
+  <span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.png" alt="" width="84" height="84"></span>
   <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
+  <a id="backPill" class="bkhub" href="${ttlHref || '/'}" aria-label="رجوع" data-back>رجوع</a>
   <div class="ttlwrap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
   </div></header>`;
     $app.classList.toggle('home', !!home);

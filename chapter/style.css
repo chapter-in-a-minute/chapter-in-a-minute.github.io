@@ -1007,3 +1007,12 @@ body:has(input:focus) .zfab,body:has(input:focus) .totop,body.typing .zfab,body.
 body.typing .zfab,body.typing .totop{transition:none!important}
 /* patch-gaps: مساحة شريط الأدوات السفلي (zfab) تتحرك تحت الفوتر بدل ما تتكرر جوه main */
 body:has(#zfab:not([style*="none"])) footer.appcredit{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+
+/* ===== ١٠ ديسمبر: حبة «رجوع» واحدة يمين، زي القطمارس (٧٨×٤٤ · ٩٩٩px · شيفرون + «رجوع») ===== */
+header.top .wrap{position:relative}
+#backPill{position:absolute!important;right:0!important;left:auto!important;top:64px!important;width:78px!important;min-width:78px!important;max-width:78px!important;height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;color:#7c2233!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none;z-index:60;padding:0!important}
+#backPill::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}
+html[data-theme=dark] #backPill,html.night #backPill{background:#241d17!important;border-color:rgba(217,179,106,.75)!important;color:#d08a97!important}
+html[data-theme=dark] #backPill::before,html.night #backPill::before{color:#d9b36a}
+header.top .ib.bk{cursor:default}
+header.top .ib.bk .bl{display:none!important}
