@@ -62,7 +62,7 @@ label{display:block;font-size:15px;color:var(--muted);margin:9px 0 5px}
 input,textarea,select{width:100%;font-family:inherit;font-size:19px;color:var(--ink);
   background:#f6f8fb;border:1.5px solid #dde5ee;border-radius:14px;padding:11px 13px;outline:none;transition:.15s}
 input:focus,textarea:focus,select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(60,132,196,.12)}
-textarea{min-height:46vh;min-height:max(340px,46vh);resize:vertical;line-height:1.9;overflow:hidden}
+textarea{min-height:160px;resize:vertical;line-height:1.9;overflow:hidden}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hint{font-size:14px;color:var(--muted);margin-top:6px}
 .hint b{color:var(--accent2);font-weight:700}
@@ -329,7 +329,7 @@ html[data-theme="dark"] .chip::before{background:#241d17;border-color:#3a2f24}
 html[data-theme="dark"] .chip.on::before{border-color:#e6bf5e;box-shadow:0 0 0 3px rgba(230,191,94,.2)}
 .grid>div:first-child .hint{font-size:12px!important;margin-top:4px!important}
 /* على الشاشات الكبيرة الكتابة تاخد المساحة الفاضلة */
-@media (min-width:900px){textarea#text{min-height:max(400px,52vh)!important}}
+@media (min-width:900px){textarea#text{min-height:160px!important}}
 /* ===== PATCH56: ستة ألوان جاهزة بتتغيّر من منتقي اللون، وأرقام عجلات التاريخ أكبر ===== */
 .chip.pal .dot{width:20px!important;height:20px!important;border-radius:999px!important;display:block!important;box-shadow:0 0 0 1px rgba(0,0,0,.14) inset}
 .chip>span:not(.dot){position:relative;z-index:2;font-size:11px;line-height:1}
@@ -406,9 +406,8 @@ html body .grid{gap:12px!important}
 <script src="/shared/datewheel.js"></script>
 <div class="wrap">
   <header class="ed-hdr">
-    <a class="ed-back bk" href="/kapsulat/" aria-label="رجوع إلى الكبسولات"><span class="ed-ar">‹</span>رجوع</a>
     <div class="ed-ttl"><b>صياغة كبسولة</b><span>إنشاء صورة الكبسولة وتحميلها</span></div>
-    <img class="ed-ico" src="/kapsulat/icon-192.png" alt="" width="40" height="40" onerror="this.style.display='none'">
+    <img class="ed-ico" src="siyagha-mark-96.png" alt="صياغة" width="40" height="40" onerror="this.style.display='none'">
     <button class="ed-theme" id="tb" type="button" aria-label="تغيير الوضع">☾</button>
   </header>
   <div class="grid">
@@ -486,7 +485,7 @@ const QFONT="ArefRuqaa,Amiri,system-ui,sans-serif";   // خط القول الآ�
 let PQ_AUTO=true;
 let TITLE_BAR_SCALE=0.7; /* اختيار أبونا ٢ — ٧٠٪، بيتحكم فيه من الشريط */
 const QGAP=6;
-const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',yellow:'#FCF36C',
+const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',gold:'#E6BF5E',
          nameRed:'#9B0000',navy:'#00005A',verseRed:'#8B0000',quoteBlue:'#00005A',footer:'#000050'};
 const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
          bodyTop:136,bodyBottom:734,padL:13,padR:13,footerY:750}
@@ -1131,8 +1130,8 @@ function renderCapsule(ctx,data,S,Hx){
   ctx.lineJoin='round';
   const swK=tfs*0.145, swY=tfs*0.0586;
   ctx.lineWidth=swK; ctx.strokeStyle='#000'; ctx.strokeText(data.title,tx,ty);
-  ctx.fillStyle=C.yellow; ctx.fillText(data.title,tx,ty);
-  ctx.lineWidth=swY; ctx.strokeStyle=C.yellow; ctx.strokeText(data.title,tx,ty);
+  ctx.fillStyle=C.gold; ctx.fillText(data.title,tx,ty);
+  ctx.lineWidth=swY; ctx.strokeStyle=C.gold; ctx.strokeText(data.title,tx,ty);
   }
 
   // body — متوسّط بين اليمين والشمال على مركز الإطار بالظبط
@@ -1453,7 +1452,7 @@ $('#clear').addEventListener('click',()=>{
   D.y=TODAY.y; D.m=TODAY.m; D.d=TODAY.d;
   buildDateUI(); buildVerseUI(); draw();
 });
-function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,Math.min(Math.round(innerHeight*0.46),420),340)+'px'; }
+function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,160)+'px'; }
 $('#text').addEventListener('input',growText);
 window.addEventListener('resize',growText);
 $('#text').addEventListener('input',draw);
@@ -1933,16 +1932,13 @@ html[data-theme="dark"] body .grid>div:first-child>.card,html[data-theme="dark"]
 
 /* ===== patch-39: هيدر حقيقي + زر رجوع ظاهر في محرر الكبسولة ===== */
 .ed-hdr{display:grid;grid-template-columns:minmax(78px,1fr) 44px minmax(78px,1fr);align-items:center;gap:6px 8px;padding:4px 2px 14px;border-bottom:1px solid #b08d3f;margin-bottom:16px}
-.ed-back,.ed-theme{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;box-sizing:border-box;padding:0;border:1px solid #a97b22;border-radius:999px;background:#fffdf8;color:#7c2233;font-family:inherit;line-height:1;text-decoration:none;cursor:pointer}
-.ed-back{grid-column:1;grid-row:1;justify-self:start;width:78px;font-size:14px;font-weight:800}
-.ed-back .ed-ar{color:#a97b22;font-size:17px;line-height:1}
+.ed-theme{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;box-sizing:border-box;padding:0;border:1px solid #a97b22;border-radius:999px;background:#fffdf8;color:#7c2233;font-family:inherit;line-height:1;text-decoration:none;cursor:pointer}
 .ed-theme{grid-column:3;grid-row:1;justify-self:end;width:44px;font-size:18px}
 .ed-ttl{grid-column:1/-1;grid-row:2;display:flex;align-items:center;flex-direction:column;gap:1px;text-align:center}
 .ed-ttl b{font-size:19px;font-weight:700;color:#7c2233}
 .ed-ttl span{font-size:13px;color:#65594e}
 .ed-ico{grid-column:2;grid-row:1;justify-self:center;width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(18,36,58,.14)}
-html[data-theme="dark"] .ed-back,html[data-theme="dark"] .ed-theme{background:#241d17;border-color:#d9b36a;color:#f2e8d4}
-html[data-theme="dark"] .ed-back .ed-ar{color:#d9b36a}
+html[data-theme="dark"] .ed-theme{background:#241d17;border-color:#d9b36a;color:#f2e8d4}
 html[data-theme="dark"] .ed-ttl b{color:#d08a97}
 html[data-theme="dark"] .ed-ttl span{color:#b3a69b}
 html[data-theme="dark"] .dw-spins .dw{--ink:#f2e8d4;--ink2:#ded0b6}
@@ -1950,6 +1946,15 @@ html[data-theme="dark"] .dw-spins .dw .whi{opacity:.85}
 html[data-theme="dark"] .dw-spins .dw .whi[aria-selected="true"],html[data-theme="dark"] .dw-spins .daybox select{opacity:1}
 @media(max-width:420px){.ed-ttl b{font-size:17px}.ed-ttl span{display:none}}
 
+
+/* PATCH-SIYAGHA: مسح الفراغات الزايدة + الأيقونة الجديدة */
+html body .wrap{padding:10px 12px 16px!important}
+html body .grid{gap:10px!important}
+/* الهيدر بقى صف واحد: أيقونة + الاسم + زر الوضع، بدل صفّين وفراغ */
+html body .ed-hdr{grid-template-columns:auto 1fr 44px!important;align-items:center!important;padding:2px 2px 8px!important;margin-bottom:10px!important}
+html body .ed-ico{grid-column:1!important;grid-row:1!important;justify-self:start!important;width:36px!important;height:36px!important;border-radius:10px!important}
+html body .ed-ttl{grid-column:2!important;grid-row:1!important;flex-direction:row!important;justify-content:center!important}
+html body .ed-theme{grid-column:3!important;grid-row:1!important}
 </style>
 
 </body>
