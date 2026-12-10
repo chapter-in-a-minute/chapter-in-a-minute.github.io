@@ -654,31 +654,10 @@ function mountTop() {
 }
 let topSub = '';
 function mountZfab() {
-        if (!window.__zfabScroll) {
-      window.__zfabScroll = 1;
-      let ly = window.scrollY || 0;
-      setInterval(function () {
-        const el = document.getElementById('zfab');
-        if (!el) return;
-        // الزرار بيظهر بس في صفحات القراءة (الإصحاح وصفحات النص) ومش في الرئيسية/الفهرس/البحث
-        const reading = /^#\/b\/[^\/]+\/[^\/]+/.test(location.hash);
-        el.style.display = reading ? '' : 'none';
-        if (!reading) return;
-        const y = window.scrollY || 0, d = y - ly;
-        if (Math.abs(d) < 6) return;
-        if (d > 0 && y > 80) el.classList.add('hide'); else el.classList.remove('hide');
-        ly = y;
-      }, 200);
-    }
-    let b = document.getElementById('zfab');
-    if (!b) {
-        b = document.createElement('button');
-        b.id = 'zfab'; b.type = 'button'; b.className = 'zfab';
-        b.setAttribute('aria-label', 'ضبط الكتابة');
-        b.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h10v2M9 5v14M6.5 19h5"/><path d="M16 13h6M19 13v6"/></svg><span>ضبط الكتابة</span>';
-        b.onclick = openZSheet;
-        document.body.appendChild(b);
-    }
+    /* الزرار العائم اتشال: ضبط الكتابة بقى زرار ثابت في الستارة جنب زرار الوضع،
+       عشان ما يغطيش أي سطر من النص وهو ظاهر */
+    const old = document.getElementById('zfab');
+    if (old) old.remove();
 }
 function shell(title, body, back, home) {
     const ttlHref = back || (HOME === location.pathname ? '/' : HOME);   /* في الجذر: رجوع للمدخل */
@@ -686,6 +665,7 @@ function shell(title, body, back, home) {
     const hd = `<header class="top"><div class="wrap">
   <span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.png" alt="" width="84" height="84"></span>
   <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
+  <button class="tbtn zsb" id="zsb" type="button" aria-label="ضبط الكتابة" title="ضبط الكتابة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h10v2M9 5v14M6.5 19h5"/><path d="M14.5 12h6M17.5 12v7M15.5 19h4"/></svg></button>
   <a id="backPill" class="bkhub" href="${ttlHref || '/'}" aria-label="رجوع" data-back>رجوع</a>
   <div class="ttlwrap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
   </div></header>`;
@@ -694,6 +674,8 @@ function shell(title, body, back, home) {
     $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
     const tb = $app.querySelector('[data-theme-toggle]');
     if (tb) tb.onclick = cycleTheme;
+    const zsb = $app.querySelector('#zsb');
+    if (zsb) zsb.onclick = openZSheet;
     $app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
     $app.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
