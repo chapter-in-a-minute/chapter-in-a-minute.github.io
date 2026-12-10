@@ -11,7 +11,7 @@
   'use strict';
   var APP = 'psychopathy';
   var PREFIXES = ["psy-"];
-  var SCOPE_PATH = '/psychopathy/';
+  var SCOPE_PATH = '/p-oudq13o7z7f966dgwofy5pig/';
   var DEPS = ["/boot-guard.js"];
   var EXCLUDE = [];
 
@@ -146,9 +146,9 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const C='psy-d1a843f89a';
-const PREV = ['psy-f895234ff8', 'psy-14db1b940e', 'psy-c31dbf3e4c', 'psy-c41b7e9d02', 'psy-00c376955b', 'psy-b1e24ca59e', 'psy-b172941544']; /* النسخة القديمة للصفحات المفتوحة */const F=["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-16.png","favicon-32.png","favicon-48.png","photos/door-cover.png","ui.css","ui.js","assets/readex.woff2","/boot-guard.js","/update-pill.js","sec/intro.html","sec/brain.html","sec/personality.html","sec/psychopathy.html","sec/disorders.html","sec/why.html","sec/child.html","sec/treatment.html","sec/spiritual.html","sec/skills.html"];
-const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/psychopathy/",P=["psy-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
+const C='psy-a710e24d31';
+const PREV = ['psy-d1a843f89a', 'psy-f895234ff8', 'psy-14db1b940e', 'psy-c31dbf3e4c', 'psy-c41b7e9d02', 'psy-00c376955b', 'psy-b1e24ca59e', 'psy-b172941544']; /* النسخة القديمة للصفحات المفتوحة */const F=["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-16.png","favicon-32.png","favicon-48.png","photos/door-cover.png","ui.css","ui.js","assets/readex.woff2","/boot-guard.js","/update-pill.js","sec/intro.html","sec/brain.html","sec/personality.html","sec/psychopathy.html","sec/disorders.html","sec/why.html","sec/child.html","sec/treatment.html","sec/spiritual.html","sec/skills.html"];
+const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/p-oudq13o7z7f966dgwofy5pig/",P=["psy-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
@@ -183,6 +183,6 @@ async function healShell() {
 
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
-if(u.pathname.indexOf('/psychopathy/patterns/')===0)return;
+if(u.pathname.indexOf('/p-oudq13o7z7f966dgwofy5pig/patterns/')===0)return;
 if(e.request.mode==='navigate'){healShell();const KEY=u.origin+u.pathname;e.respondWith(fetch(e.request,{cache:'reload'}).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(KEY,cp));return r}).catch(()=>caches.open(C).then(async c=>{const exact=await c.match(KEY,{ignoreSearch:true});if(exact)return exact;const shell=await c.match('./');return shell||offline()})));return}
 e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n}).catch(()=>caches.match('./'))))});

@@ -18,7 +18,7 @@
     ['/bible-characters/', ['bcx-', 'bcm-', 'bcw-'], ['bc:', 'bc.']],
     ['/chapter/', ['ekhah-'], ['ekhah:', 'ekhah-']],
     ['/occasions/', ['occ-'], ['occ:', 'occ.']],
-    ['/psychopathy/', ['psy-'], ['psy:', 'psy.']],
+    ['/p-oudq13o7z7f966dgwofy5pig/', ['psy-'], ['psy:', 'psy.']],
     ['/part4/', ['part4-'], ['part4:', 'part4.']],
     ['/kapsulat/', ['kaps-'], ['kaps:', 'kaps.']],
     ['/ayat/', ['ayat-'], ['ayat:', 'ayat.']],

@@ -53,7 +53,7 @@
         '<div class="card-foot"><span class="tag">نمط ' + p.n + '</span><span class="go">افتح <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></div></a>';
     }).join('');
     var secChips = D.sections.map(function (s) { return '<a class="chip" href="#/s/' + s.id + '">' + esc(s.nav) + '</a>'; }).join('');
-    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/psychopathy/' }, { t: 'أنماط الشخصية' }]) +
+    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/p-oudq13o7z7f966dgwofy5pig/' }, { t: 'أنماط الشخصية' }]) +
       '<section class="hero"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M3.5 19.5c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><path d="M16 5.4a3 3 0 0 1 0 5.2"/><path d="M17.4 14.6c2 .6 3.4 2.4 3.4 4.9"/></svg></span><div><h1>' + esc(D.meta.title) + '</h1><p class="lead">' + esc(D.meta.intro) + '</p></div></section>' +
       '<div class="disc">' + esc(D.meta.disclaimer) + '</div>' +
       '<div class="chips"><a class="chip" href="#/t">الأمزجة الأربعة</a><a class="chip" href="#/bf">الخمسة الكبار</a><a class="chip" href="#/tables">الجداول</a><a class="chip" href="#/quiz">اختبار سريع</a><a class="chip" href="#/refs">المراجع</a></div>' +
@@ -69,7 +69,7 @@
     var s = D.sections[i];
     var prev = D.sections[i - 1] ? { label: D.sections[i - 1].nav, id: D.sections[i - 1].id } : null;
     var next = D.sections[i + 1] ? { label: D.sections[i + 1].nav, id: D.sections[i + 1].id } : null;
-    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/psychopathy/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: s.nav }]) +
+    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/p-oudq13o7z7f966dgwofy5pig/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: s.nav }]) +
       '<section class="hero"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A2 2 0 0 1 6.5 3.5h5v17h-5a2 2 0 0 1-2-2v-13Z"/><path d="M19.5 5.5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 0 2-2v-13Z"/></svg></span><div><h1>' + esc(s.title) + '</h1><p>' + esc(s.nav) + '</p></div></section>' +
       '<section class="blk">' + prose(s.blocks) + '</section>' +
       navPager(prev, next, function (x) { return '#/s/' + x.id; });
@@ -91,7 +91,7 @@
     var prev = D.patterns[i - 1] ? { label: D.patterns[i - 1].name, id: D.patterns[i - 1].id } : null;
     var next = D.patterns[i + 1] ? { label: D.patterns[i + 1].name, id: D.patterns[i + 1].id } : null;
 
-    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/psychopathy/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: p.name }]) +
+    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/p-oudq13o7z7f966dgwofy5pig/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: p.name }]) +
       '<section class="hero"><span class="ico" style="font-weight:700;font-size:1.05em">' + p.n + '</span><div><div class="pat-h"><h1>' + esc(p.name) + '</h1></div><p>' + esc(p.short) + '</p></div></section>' +
       '<div class="tabs" role="tablist">' + T.map(function (t) {
         return '<a role="tab" class="' + (t[0] === tab ? 'on' : '') + '" aria-selected="' + (t[0] === tab) + '" href="#/p/' + p.id + '/' + t[0] + '">' + t[1] + '</a>';
@@ -107,7 +107,7 @@
         '<h3>التعامل</h3><ul>' + t.dealing.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         '<div class="quote">' + esc(t.holiness.text) + (t.holiness.ref ? '<div class="cap">' + esc(t.holiness.ref) + '</div>' : '') + '</div></div></section>';
     }).join('');
-    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/psychopathy/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'الأمزجة الأربعة' }]) +
+    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/p-oudq13o7z7f966dgwofy5pig/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'الأمزجة الأربعة' }]) +
       '<section class="hero"><div><h1>الأمزجة الأربعة</h1><p>' + D.temperaments.length + ' أمزجة</p></div></section>' + cards;
   }
 
@@ -116,7 +116,7 @@
       return '<section class="blk"><div class="blk-eyebrow">' + b.n + '</div><h2>' + esc(b.name) + ' <span class="cnt">' + esc(b.en) + '</span></h2>' +
         '<div class="prose"><p><b>الطرف المرتفع:</b> ' + esc(b.high) + '</p><p><b>الطرف المنخفض:</b> ' + esc(b.low) + '</p><p><b>السؤال العملي:</b> ' + esc(b.ask) + '</p></div></section>';
     }).join('');
-    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/psychopathy/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'الخمسة الكبار' }]) +
+    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/p-oudq13o7z7f966dgwofy5pig/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'الخمسة الكبار' }]) +
       '<section class="hero"><div><h1>الخمسة الكبار</h1><p>' + D.bigFive.length + ' أبعاد</p></div></section>' + cards;
   }
 
@@ -127,19 +127,19 @@
         x.rows.map(function (r) { return '<tr><th scope="row">' + esc(r.label) + '</th>' + (r.values || []).map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') +
         '</tbody></table></div></section>';
     }).join('');
-    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/psychopathy/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'الجداول' }]) +
+    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/p-oudq13o7z7f966dgwofy5pig/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'الجداول' }]) +
       '<section class="hero"><div><h1>الجداول</h1><p>' + D.tables.length + ' جداول</p></div></section>' + t;
   }
 
   function refs() {
     var r = D.references.map(function (x, i) { return '<p class="ref">' + (i + 1) + '. ' + esc(x) + '</p>'; }).join('');
-    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/psychopathy/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'المراجع' }]) +
+    return crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/p-oudq13o7z7f966dgwofy5pig/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'المراجع' }]) +
       '<section class="hero"><div><h1>المراجع</h1><p>' + D.references.length + ' مرجعًا</p></div></section><section class="blk">' + r + '</section>';
   }
 
   function quiz() {
     var q = D.quiz;
-    var h = crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/psychopathy/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'اختبار سريع' }]) +
+    var h = crumbs([{ t: 'بيت أبويا', h: '/' }, { t: 'افهم النفسية', h: '/p-oudq13o7z7f966dgwofy5pig/' }, { t: 'أنماط الشخصية', h: '#/' }, { t: 'اختبار سريع' }]) +
       '<section class="hero"><div><h1>اختبار سريع</h1><p class="lead">' + esc(q.intro) + '</p></div></section>' +
       '<div class="disc">' + esc(q.note) + '</div>';
     h += q.questions.map(function (x, i) {

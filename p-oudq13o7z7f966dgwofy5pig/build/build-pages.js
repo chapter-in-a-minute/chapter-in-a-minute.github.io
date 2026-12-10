@@ -26,7 +26,7 @@ const SPLASH=[
  ['390','844','3','1170x2532'],['375','812','3','1125x2436'],['414','896','2','828x1792'],['375','667','2','750x1334'],
  ['768','1024','2','1536x2048'],['834','1194','2','1668x2388'],['1024','1366','2','2048x2732'],['820','1180','2','1640x2360'],
  ['810','1080','2','1620x2160'],['744','1133','2','1488x2266']
-].map(s=>`<link rel="apple-touch-startup-image" media="(device-width: ${s[0]}px) and (device-height: ${s[1]}px) and (-webkit-device-pixel-ratio: ${s[2]})" href="/psychopathy/splash/${s[3]}.png">`).join('\n');
+].map(s=>`<link rel="apple-touch-startup-image" media="(device-width: ${s[0]}px) and (device-height: ${s[1]}px) and (-webkit-device-pixel-ratio: ${s[2]})" href="/p-oudq13o7z7f966dgwofy5pig/splash/${s[3]}.png">`).join('\n');
 
 const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 
@@ -52,17 +52,17 @@ function shell(o){
 <meta name="apple-mobile-web-app-title" content="افهم النفسية">
 ${SPLASH}
 <meta name="description" content="تطبيق تفاعلي يشرح علم النفس والاضطرابات النفسية والسلوك بلغة واضحة، بمصادر حديثة.">
-<link rel="icon" type="image/png" sizes="32x32" href="/psychopathy/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/psychopathy/favicon-16.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/psychopathy/favicon-48.png">
-<link rel="manifest" href="/psychopathy/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/psychopathy/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/p-oudq13o7z7f966dgwofy5pig/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/p-oudq13o7z7f966dgwofy5pig/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/p-oudq13o7z7f966dgwofy5pig/favicon-48.png">
+<link rel="manifest" href="/p-oudq13o7z7f966dgwofy5pig/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/p-oudq13o7z7f966dgwofy5pig/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>${esc(o.title)}</title>
 <script>try{var t=localStorage.getItem("psy.theme");if(t)document.documentElement.setAttribute("data-theme",t);
 var z=localStorage.getItem("psy.z"),lh=localStorage.getItem("psy.lh");
 if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.documentElement.style.setProperty("--lh",lh);}catch(e){}</script>
-<link rel="stylesheet" href="/psychopathy/ui.css">
+<link rel="stylesheet" href="/p-oudq13o7z7f966dgwofy5pig/ui.css">
 </head>
 <body>
 <div class="prog" aria-hidden="true"></div>
@@ -70,7 +70,7 @@ if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.document
   <div class="hd-in">
     <div class="hd-top">
       <div class="side"><a class="pillbtn" href="${o.back}" data-back aria-label="رجوع">${arrowL}<span>رجوع</span></a></div>
-      <a class="hd-icon" href="/psychopathy/" aria-label="افهم النفسية"><img src="/psychopathy/icon-192.png" alt="" width="58" height="58"></a>
+      <a class="hd-icon" href="/p-oudq13o7z7f966dgwofy5pig/" aria-label="افهم النفسية"><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="58" height="58"></a>
       <div class="side"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
     </div>
     <div class="hd-t">
@@ -83,11 +83,11 @@ if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.document
 ${o.main}
 <footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer>
 <button class="totop" type="button" data-act="top" aria-label="أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:22px;height:22px"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<script src="/psychopathy/ui.js" defer></script>
+<script src="/p-oudq13o7z7f966dgwofy5pig/ui.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/psychopathy/sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})})}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/p-oudq13o7z7f966dgwofy5pig/sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})})}</script>
 </body>
 </html>`;
 }
@@ -201,8 +201,8 @@ function firstText(nodes){
 
 /* ---------- home ---------- */
 const HOME_CARDS=[
-  ...C.sections.map((s,i)=>({id:s.id,href:'/psychopathy/sec/'+s.id+'.html',icon:s.icon,title:s.title,desc:s.desc,count:s.topics.length,topics:s.topics})),
-  {id:'patterns',href:'/psychopathy/patterns/',icon:'patterns',title:'أنماط الشخصية',desc:'اثنا عشر نمطًا، والأمزجة الأربعة، وطرق التعامل، واختبار سريع.',count:12,topics:[]}
+  ...C.sections.map((s,i)=>({id:s.id,href:'/p-oudq13o7z7f966dgwofy5pig/sec/'+s.id+'.html',icon:s.icon,title:s.title,desc:s.desc,count:s.topics.length,topics:s.topics})),
+  {id:'patterns',href:'/p-oudq13o7z7f966dgwofy5pig/patterns/',icon:'patterns',title:'أنماط الشخصية',desc:'اثنا عشر نمطًا، والأمزجة الأربعة، وطرق التعامل، واختبار سريع.',count:12,topics:[]}
 ];
 
 const chips=['<button class="chip" type="button" data-filter="all" aria-pressed="true">الكل</button>']
@@ -223,7 +223,7 @@ const cards=HOME_CARDS.map(c=>`<a class="card" href="${c.href}" data-id="${attr(
 
 const homeMain=`<main class="wide">
   <nav class="crumbs" aria-label="مسار"><a href="/">بيت أبويا</a><span aria-hidden="true">/</span><span>افهم النفسية</span></nav>
-  <figure class="cover"><img src="/psychopathy/photos/door-cover.png" alt="" width="1200" height="750" loading="eager"><figcaption>${esc(C.cover.caption)}</figcaption></figure>
+  <figure class="cover"><img src="/p-oudq13o7z7f966dgwofy5pig/photos/door-cover.png" alt="" width="1200" height="750" loading="eager"><figcaption>${esc(C.cover.caption)}</figcaption></figure>
   <div class="searchbox">
     <label class="sr" for="q">ابحث في الأقسام والمواضيع</label>
     <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في الأقسام والمواضيع" data-search>
@@ -277,12 +277,12 @@ ${renderNodes(b.nodes,s.id)}
 
   const prev=C.sections[idx-1], next=C.sections[idx+1];
   const pager=`<nav class="pager" aria-label="التنقل بين الأقسام">
-  ${prev?`<a href="/psychopathy/sec/${prev.id}.html"><span class="lb">السابق</span><b>${esc(prev.title)}</b></a>`:'<a class="ghost-link" href="#" aria-hidden="true" tabindex="-1"></a>'}
-  ${next?`<a class="next" href="/psychopathy/sec/${next.id}.html"><span class="lb">التالي</span><b>${esc(next.title)}</b></a>`:'<a class="ghost-link" href="#" aria-hidden="true" tabindex="-1"></a>'}
+  ${prev?`<a href="/p-oudq13o7z7f966dgwofy5pig/sec/${prev.id}.html"><span class="lb">السابق</span><b>${esc(prev.title)}</b></a>`:'<a class="ghost-link" href="#" aria-hidden="true" tabindex="-1"></a>'}
+  ${next?`<a class="next" href="/p-oudq13o7z7f966dgwofy5pig/sec/${next.id}.html"><span class="lb">التالي</span><b>${esc(next.title)}</b></a>`:'<a class="ghost-link" href="#" aria-hidden="true" tabindex="-1"></a>'}
 </nav>`;
 
   const main=`<main>
-  <nav class="crumbs" aria-label="مسار"><a href="/">بيت أبويا</a><span aria-hidden="true">/</span><a href="/psychopathy/">افهم النفسية</a><span aria-hidden="true">/</span><span>${esc(s.title)}</span></nav>
+  <nav class="crumbs" aria-label="مسار"><a href="/">بيت أبويا</a><span aria-hidden="true">/</span><a href="/p-oudq13o7z7f966dgwofy5pig/">افهم النفسية</a><span aria-hidden="true">/</span><span>${esc(s.title)}</span></nav>
   <div class="hero">
     <span class="ico">${svg(s.icon)}</span>
     <div>
@@ -300,7 +300,7 @@ ${pager}
   <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2، 3 ديسمبر 2026.</p>
 </main>`;
 
-  fs.writeFileSync(path.join(ROOT,'sec',s.id+'.html'),shell({title:s.title+' · افهم النفسية',back:'/psychopathy/',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main}));
+  fs.writeFileSync(path.join(ROOT,'sec',s.id+'.html'),shell({title:s.title+' · افهم النفسية',back:'/p-oudq13o7z7f966dgwofy5pig/',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main}));
 });
 
 console.log('built index.html + '+C.sections.length+' section pages');

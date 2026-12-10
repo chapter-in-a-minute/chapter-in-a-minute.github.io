@@ -11,7 +11,7 @@ const APPS = [
   { app: 'personal',         sw: 'sw.js',                  scope: '/',                    prefixes: ['hub-shell-'] },
   { app: 'chapter',          sw: 'chapter/sw.js',          scope: '/chapter/',            prefixes: ['ekhah-'] },
   { app: 'occasions',        sw: 'occasions/sw.js',        scope: '/occasions/',          prefixes: ['occ-'] },
-  { app: 'psychopathy',      sw: 'psychopathy/sw.js',      scope: '/psychopathy/',        prefixes: ['psy-'] },
+  { app: 'psychopathy',      sw: 'p-oudq13o7z7f966dgwofy5pig/sw.js',      scope: '/p-oudq13o7z7f966dgwofy5pig/',        prefixes: ['psy-'] },
   { app: 'part4',            sw: 'part4/sw.js',            scope: '/part4/',              prefixes: ['part4-'] },
   { app: 'kapsulat',         sw: 'kapsulat/sw.js',         scope: '/kapsulat/',           prefixes: ['kaps-'] },
   { app: 'ayat',             sw: 'ayat/sw.js',             scope: '/ayat/',               prefixes: ['ayat-'] },
@@ -22,7 +22,7 @@ const APPS = [
   { app: 'siyagha', sw: 'kapsula-editor/sw.js', scope: '/kapsula-editor/', prefixes: ['kapsula-editor-shell-', 'kapsula-editor-imm-'] }
 ];
 const PAGES = ['index.html', 'ayat/index.html', 'chapter/index.html',
-  'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'psychopathy/index.html',
+  'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'p-oudq13o7z7f966dgwofy5pig/index.html',
   'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'kapsula-editor/index.html', 'privacy/index.html'];
 
 const ORIGIN = 'https://site.test';

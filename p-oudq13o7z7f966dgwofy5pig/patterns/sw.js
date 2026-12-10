@@ -1,10 +1,10 @@
 'use strict';
-/* أنماط الشخصية: service worker خاص بـ /psychopathy/patterns/ عشان الصفحة تشتغل أوفلاين.
-   الـsw بتاع /psychopathy/ بيتخطى المسار ده عن قصد، فده بيمسكه لوحده. */
-const BUILD = 'anmat-4';
+/* أنماط الشخصية: service worker خاص بـ /p-oudq13o7z7f966dgwofy5pig/patterns/ عشان الصفحة تشتغل أوفلاين.
+   الـsw بتاع /p-oudq13o7z7f966dgwofy5pig/ بيتخطى المسار ده عن قصد، فده بيمسكه لوحده. */
+const BUILD = 'anmat-5';
 const SHELL = 'anmat-shell-' + BUILD;
 const PAGE = './';
-const FILES = [PAGE, 'patterns.css', 'patterns.js', 'anmat.json', '/psychopathy/ui.css', '/psychopathy/ui.js', '/psychopathy/assets/readex.woff2'];
+const FILES = [PAGE, 'patterns.css', 'patterns.js', 'anmat.json', '/p-oudq13o7z7f966dgwofy5pig/ui.css', '/p-oudq13o7z7f966dgwofy5pig/ui.js', '/p-oudq13o7z7f966dgwofy5pig/assets/readex.woff2'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
