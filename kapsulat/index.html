@@ -471,7 +471,7 @@ html[data-theme=dark] .amrow{border-top-color:rgba(217,179,106,.28)!important}
 </script>
 
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
-<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar"><a class="bk bkmirror" data-back aria-hidden="true" tabindex="-1"></a><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع">رجوع</a></header>
+<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar"><img class="hicon" src="icon-192.png" alt=""></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع">رجوع</a></header>
 <main id="m"></main>
 <button id="aboutBtn" type="button">عن التطبيق</button>
 <div id="about" hidden>
@@ -552,7 +552,6 @@ function toolsHtml(){
    `<button class="kbtn" type="button" onclick="z(-5)" aria-label="تصغير الخط">A−</button>`+
    `<button class="kbtn kz" type="button" id="zp" onclick="z(0)">${A(zoom)}%</button>`+
    `<button class="kbtn" type="button" onclick="z(5)" aria-label="تكبير الخط">A+</button>`+
-   `<button class="kbtn" type="button" aria-label="الوضع الليلي" onclick="var t=document.querySelector('[data-theme-toggle]');if(t)t.click();"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>`+
    `</div>`;
 }
 function dateHtml(){
@@ -816,14 +815,18 @@ if('serviceWorker' in navigator){
     var n=0,iv=setInterval(function(){ n++; try{ if(reg.waiting){ void 0; reloadOnce(); } }catch(e){} if(n>15)clearInterval(iv); },1000);
   }).catch(function(){});
 }
-</script><script>(function(){var pill=document.querySelector('header.top .tbk');if(!pill)return;
-function src(){return document.querySelector('#m .topbar a.back');}
-function sync(){var a=src();var mir=document.querySelector('header.top .bkmirror');if(a){pill.classList.remove('plain');pill.setAttribute('aria-label','رجوع');if(mir&&a.getAttribute('href'))mir.setAttribute('href',a.getAttribute('href'));}else{pill.classList.add('plain');pill.removeAttribute('aria-label');if(mir)mir.removeAttribute('href');}}
-pill.addEventListener('click',function(){var a=src();if(a){a.click();}});
-var m=document.getElementById('m');
-new MutationObserver(sync).observe(m,{childList:true,subtree:true});
-addEventListener('hashchange',function(){setTimeout(sync,30);});
-setTimeout(sync,50);})();</script>
+</script><script>(function(){
+  var pill=document.getElementById('backPill');
+  function syncBack(){
+    var back=document.querySelector('#m .topbar a.back');
+    var h=location.hash, href=back&&back.getAttribute('href');
+    href=href||(h&&h!=='#/'?'#/':'/');
+    if(pill.getAttribute('href')!==href)pill.setAttribute('href',href);
+  }
+  new MutationObserver(syncBack).observe(document.getElementById('m'),{childList:true});
+  addEventListener('hashchange',syncBack);
+  syncBack();
+})();</script>
 <script>(function(){var K='ekhah-theme.v1',theme='auto';
 try{var v=localStorage.getItem(K);if(v)theme=JSON.parse(v);}catch(e){}
 var ICON={auto:'\u25D0',light:'\u2600',dark:'\u263E'},LBL={auto:'الوضع: تلقائي (يتبع النظام)',light:'الوضع: نهاري',dark:'الوضع: ليلي'};
@@ -846,14 +849,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 html[data-theme=dark] #backPill{background:#241d17;border-color:rgba(217,179,106,.75);color:#d08a97}
 html[data-theme=dark] #backPill::before{color:#d9b36a}
 </style>
-<script>/* مكان الحبة: تحت زر الوضع الداكن على اليمين، ولو مفيش زر وضع تبقى يمين فوق */
-(function(){var p=document.getElementById('backPill');if(!p)return;
-function place(){var t=document.querySelector('.tbtn.thm,[data-theme-toggle],#thm,.thm');
- var W=document.documentElement.clientWidth||390;
- if(t){var r=t.getBoundingClientRect();if(r.width>0){p.style.setProperty('top',Math.round(r.bottom+10+(window.pageYOffset||0))+'px','important');p.style.setProperty('right',Math.round(W-r.right)+'px','important');return}}
- p.style.setProperty('top','8px','important');p.style.setProperty('right','14px','important');}
-place();setTimeout(place,250);setTimeout(place,900);
-addEventListener('resize',place,{passive:true});})();</script>
+
 <style id="unify-aerf">
 /* ===== توحيد الكروت والأزرار على لغة «بيت أبويا»: نصف قطر ٢٠ · حد ١٫٥ ذهبي · نفس التدرج ===== */
 .card,.hero,.toolcard,.cap,.aboutbox,.aboutbox .aboutlead,.kgrid .card,.grid.dgrid .daycard,.daycard,.big{
@@ -963,12 +959,16 @@ main{padding-top:2px!important}
 }
 </style>
 <style id="owner-home-adjustments">
-/* Repack the top row after moving the all-capsules button, with no vacant header slot. */
-body.khome header.top{display:grid!important;grid-template-columns:minmax(42px,1fr) 84px minmax(78px,1fr);align-items:center;justify-items:center;gap:0;padding:calc(env(safe-area-inset-top) + 8px) 14px 4px!important}
-body.khome header.top .tbtn.thm{position:static!important;grid-column:1;grid-row:1;justify-self:start}
-body.khome header.top .bar{grid-column:2;grid-row:1;width:84px!important;justify-self:center}
-body.khome header.top .bkhub{position:static!important;grid-column:3;grid-row:1;justify-self:end;margin:0!important}
-body.khome header.top .hd{display:none!important}
+/* Keep both controls on the same row, with the icon centered. */
+body header.top,body.khome header.top{display:grid!important;grid-template-columns:minmax(78px,1fr) 84px minmax(78px,1fr);align-items:center;justify-items:center;gap:0;padding:calc(env(safe-area-inset-top) + 8px) 14px 4px!important}
+body header.top .tbtn.thm#tb{position:static!important;grid-column:3;grid-row:1;justify-self:end;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important}
+body header.top .bar{grid-column:2;grid-row:1;width:84px!important;justify-self:center}
+body header.top .bkhub#backPill{position:static!important;grid-column:1;grid-row:1;justify-self:start;margin:0!important;height:44px!important;min-height:44px!important;max-height:44px!important;width:78px!important;padding:0!important}
+body header.top .hd{grid-column:1/-1;grid-row:2}
+body.khome header.top .hd,body.full header.top{display:none!important}
+:root[data-theme=dark] #dpick .dw{--ink:#f2e8d4;--ink2:#ded0b6}
+:root[data-theme=dark] #dpick .dw .whi{opacity:.85}
+:root[data-theme=dark] #dpick .dw .whi[aria-selected="true"]{opacity:1}
 /* Move the existing all-capsules button below the year cards, retaining its pill style. */
 .kall{display:flex;justify-content:center;margin:12px 0 18px}
 .kall .hbtn{display:flex;align-items:center;justify-content:center;width:104px;height:42px;box-sizing:border-box;padding:0 6px;

@@ -65,22 +65,25 @@
       /* سحب بالماوس: المتصفح مش بيعمل سكرول للعنصر بالسحب، فبنعمله بإيدينا */
       var drag = null;
       w.addEventListener('pointerdown', function (e) {
-        if (e.pointerType === 'touch') return;
-        e.preventDefault();
+        if (e.pointerType === 'touch' || !e.isPrimary || e.button !== 0) return;
         drag = { y: e.clientY, top: w.scrollTop, id: e.pointerId, moved: false };
-        user = true;
-        w.style.scrollSnapType = 'none';
-        try { w.setPointerCapture(e.pointerId); } catch (x) {}
       });
       w.addEventListener('pointermove', function (e) {
         if (!drag || e.pointerId !== drag.id) return;
-        if (Math.abs(e.clientY - drag.y) > 4) drag.moved = true;
+        if (!drag.moved) {
+          if (Math.abs(e.clientY - drag.y) <= 4) return;
+          drag.moved = true;
+          w.style.scrollSnapType = 'none';
+          try { w.setPointerCapture(e.pointerId); } catch (x) {}
+        }
         w.scrollTop = drag.top - (e.clientY - drag.y);
       });
-      var endDrag = function () {
-        if (!drag) return;
-        if (drag.moved) lastDragEnd = Date.now();
+      var endDrag = function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var moved = drag.moved;
         drag = null;
+        if (!moved) return;
+        lastDragEnd = Date.now();
         clearTimeout(t); t = 0; user = false;
         w.style.scrollSnapType = '';
         var i = Math.max(0, Math.min(items.length - 1, Math.round(w.scrollTop / step())));
@@ -89,6 +92,9 @@
       };
       w.addEventListener('pointerup', endDrag);
       w.addEventListener('pointercancel', endDrag);
+      w.addEventListener('pointerleave', function (e) {
+        if (drag && !drag.moved && e.pointerId === drag.id) drag = null;
+      });
       w.addEventListener('click', function (e) {
         if (Date.now() - lastDragEnd < 450) return;
         var b = e.target.closest('.whi'); if (!b) return;

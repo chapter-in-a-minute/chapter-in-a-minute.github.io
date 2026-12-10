@@ -409,6 +409,7 @@ html body .grid{gap:12px!important}
     <a class="ed-back bk" href="/kapsulat/" aria-label="رجوع إلى الكبسولات"><span class="ed-ar">‹</span>رجوع</a>
     <div class="ed-ttl"><b>صياغة كبسولة</b><span>إنشاء صورة الكبسولة وتحميلها</span></div>
     <img class="ed-ico" src="/kapsulat/icon-192.png" alt="" width="40" height="40" onerror="this.style.display='none'">
+    <button class="ed-theme" id="tb" type="button" aria-label="تغيير الوضع">☾</button>
   </header>
   <div class="grid">
     <div>
@@ -473,7 +474,7 @@ html body .grid{gap:12px!important}
     </div>
   </div>
   <footer class="foot" id="sizeFoot">مقاس الصورة —</footer>
-  <div class="fbar"><b class="fname">صياغة</b><button class="fmoon" id="tb" type="button" aria-label="تغيير الوضع">☾</button></div>
+  <div class="fbar"><b class="fname">صياغة</b></div>
 <p class="credit">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p>
 </div>
 
@@ -1931,14 +1932,23 @@ html body .grid>div:first-child>.card,html body .grid>div:first-child>div>.card{
 html[data-theme="dark"] body .grid>div:first-child>.card,html[data-theme="dark"] body .grid>div:first-child>div>.card{border-color:#d9b36a!important;background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)!important}
 
 /* ===== patch-39: هيدر حقيقي + زر رجوع ظاهر في محرر الكبسولة ===== */
-.ed-hdr{display:flex;align-items:center;gap:10px;padding:4px 2px 14px;border-bottom:1px solid #e2e8ee;margin-bottom:16px}
-.ed-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;border:1.5px solid var(--accent,#3C84C4);border-radius:999px;background:var(--card,#fff);color:var(--accent,#3C84C4);font-weight:700;font-size:16px;text-decoration:none;flex:none}
-.ed-back .ed-ar{font-size:20px;line-height:1}
-.ed-ttl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.ed-ttl b{font-size:19px;font-weight:700;color:var(--ink,#12243a)}
-.ed-ttl span{font-size:13px;color:var(--muted,#6b7c8f)}
-.ed-ico{width:40px;height:40px;border-radius:12px;flex:none;object-fit:cover;box-shadow:0 4px 12px rgba(18,36,58,.14)}
-@media (max-width:420px){.ed-ttl b{font-size:17px}.ed-ttl span{display:none}}
+.ed-hdr{display:grid;grid-template-columns:minmax(78px,1fr) 44px minmax(78px,1fr);align-items:center;gap:6px 8px;padding:4px 2px 14px;border-bottom:1px solid #b08d3f;margin-bottom:16px}
+.ed-back,.ed-theme{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;box-sizing:border-box;padding:0;border:1px solid #a97b22;border-radius:999px;background:#fffdf8;color:#7c2233;font-family:inherit;line-height:1;text-decoration:none;cursor:pointer}
+.ed-back{grid-column:1;grid-row:1;justify-self:start;width:78px;font-size:14px;font-weight:800}
+.ed-back .ed-ar{color:#a97b22;font-size:17px;line-height:1}
+.ed-theme{grid-column:3;grid-row:1;justify-self:end;width:44px;font-size:18px}
+.ed-ttl{grid-column:1/-1;grid-row:2;display:flex;align-items:center;flex-direction:column;gap:1px;text-align:center}
+.ed-ttl b{font-size:19px;font-weight:700;color:#7c2233}
+.ed-ttl span{font-size:13px;color:#65594e}
+.ed-ico{grid-column:2;grid-row:1;justify-self:center;width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(18,36,58,.14)}
+html[data-theme="dark"] .ed-back,html[data-theme="dark"] .ed-theme{background:#241d17;border-color:#d9b36a;color:#f2e8d4}
+html[data-theme="dark"] .ed-back .ed-ar{color:#d9b36a}
+html[data-theme="dark"] .ed-ttl b{color:#d08a97}
+html[data-theme="dark"] .ed-ttl span{color:#b3a69b}
+html[data-theme="dark"] .dw-spins .dw{--ink:#f2e8d4;--ink2:#ded0b6}
+html[data-theme="dark"] .dw-spins .dw .whi{opacity:.85}
+html[data-theme="dark"] .dw-spins .dw .whi[aria-selected="true"],html[data-theme="dark"] .dw-spins .daybox select{opacity:1}
+@media(max-width:420px){.ed-ttl b{font-size:17px}.ed-ttl span{display:none}}
 
 </style>
 

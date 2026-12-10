@@ -49,7 +49,15 @@
   function ensureChip() {
     if (!H) return;
     var t = H.querySelector('h1');
-    var txt = t ? (t.textContent || '').trim() : '';
+    /* عنوان الشريط: أول نص في h1 بس (بدون العنوان الفرعي) عشان ما يلزقش «البشارةالأعياد» */
+    var txt = '';
+    if (t) {
+      for (var i = 0; i < t.childNodes.length; i++) {
+        var nd = t.childNodes[i];
+        if (nd.nodeType === 3 && (nd.textContent || '').trim()) { txt = nd.textContent.trim(); break; }
+      }
+      if (!txt) txt = (t.textContent || '').trim();
+    }
     var back = headerBack();
     if (!txt && !back) return;
     if (!chip || !document.body.contains(chip)) {
