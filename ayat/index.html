@@ -3,7 +3,7 @@
 <script>(function(){try{var v=JSON.parse(localStorage.getItem('ekhah-theme.v1')||'"auto"');if(v!=='dark'&&v!=='light')v=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data: https://image.pollinations.ai; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>آيات</title>
@@ -381,6 +381,23 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 @media (max-height:700px){.top .hd2 p{display:none!important}}
 </style>
 <style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style>
+
+<style id="gen-css">
+/* ===== مولّد الخلفيات المجاني ===== */
+#p-img .genblock{margin-top:9px}
+#p-img .genrow{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:6px;align-items:center}
+#p-img .genrow input[type=text]{height:27px;padding:0 9px;font-size:11.5px;border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--ink);font-family:inherit;min-width:0}
+#p-img .genrow #genBtn{width:auto!important;height:29px!important;aspect-ratio:auto!important;border-radius:999px!important;padding:0 12px!important;font-size:12.5px!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;white-space:nowrap!important}
+#p-img .genstatus{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;line-height:1.4;color:var(--ink2);background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:6px 9px}
+#p-img .genstatus.err{border-color:#dcaeae;background:#fdf4f4;color:#8d2f2f}
+#p-img .genstatus>span{display:flex;align-items:center;min-width:0}
+#p-img .genstatus .gspin{width:11px;height:11px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold);animation:gspin .8s linear infinite;flex:0 0 auto;margin-inline-end:6px}
+#p-img .genstatus .gretry{flex:0 0 auto;height:24px;padding:0 10px;font-size:11px;border-radius:8px;border:1px solid var(--chipb);background:#fff;color:var(--chipt);font-family:inherit}
+#p-img #genBtn.busybtn{opacity:.6}
+@keyframes gspin{to{transform:rotate(360deg)}}
+[data-theme="dark"] #p-img .genrow input[type=text],[data-theme="dark"] #p-img .genstatus{background:#241d17}
+[data-theme="dark"] #p-img .genstatus .gretry{background:#241d17}
+</style>
 </head>
 <body>
 <div id="boot"><div class="bw"><div class="bl">آيات</div><div class="bs">بيتجهّز…</div><div class="bd"><i></i><i></i><i></i></div></div></div>
@@ -441,6 +458,14 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
           <button class="chip" id="plain">بدون صورة</button>
         </div>
         <input type="file" id="file" accept="image/*" class="hidden">
+        <div class="genblock">
+          <div class="lbl">ولّد خلفية بكلامك <span class="thn">مجاني</span></div>
+          <div class="genrow">
+            <input id="genPrompt" type="text" autocomplete="off" aria-label="وصف الخلفية" placeholder="اكتب المشهد… (فاضي = فكرة من الآية)">
+            <button class="chip gold" id="genBtn" type="button">ولّد</button>
+          </div>
+          <div class="genstatus" id="genStatus" aria-live="polite" hidden></div>
+        </div>
       </div>
       <div class="pane" id="p-txt">
         <div class="tools" role="group" aria-label="ضبط الكتابة">
@@ -1578,5 +1603,6 @@ html[data-theme=dark] #backPill::before{color:#d9b36a}
 #fcur i svg{display:block}
 #moreX svg,#fpickX svg,#wclose svg{display:block}
 </style>
+<script src="gen.js" defer></script>
 </body>
 </html>
