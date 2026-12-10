@@ -39,11 +39,17 @@
 
   /* ===== العامل الخلفي (فهرسة النص) ===== */
   function startWorker() {
-    try { W = new Worker('worker.js'); } catch (e) { return; }
+    try { W = new Worker('worker.js'); } catch (e) { ERR = 'المتصفح ما قدرش يشغّل التطبيق. اقفله وافتحه تاني.'; return; }
+    clearTimeout(startWorker._t);
+    startWorker._t = setTimeout(function () {
+      if (READY || ERR) return;
+      ERR = 'التحميل خد وقت أطول من اللازم. اتأكد إن فيه نت وجرّب تاني.';
+      render();
+    }, 30000);
     W.onmessage = function (e) {
       var m = e.data || {};
       if (m.t === 'progress') { PROG = m.p; LOADMSG = m.msg || LOADMSG; if (route() === '') renderSoft(); }
-      else if (m.t === 'ready') { READY = true; ERR = null; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); if (route() === 's') needFull(); if (PEND_SUG) { PEND_SUG = false; setTimeout(askSuggest, 80); } if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
+      else if (m.t === 'ready') { clearTimeout(startWorker._t); READY = true; ERR = null; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); if (route() === 's') needFull(); if (PEND_SUG) { PEND_SUG = false; setTimeout(askSuggest, 80); } if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
       else if (m.t === 'sayings') { SAY = true; if (SUG && SUG_NOQ) { SUG_NOQ = false; askSuggest(); } else render(); }
       else if (m.t === 'qprogress') { QERR = false; var qe = document.getElementById('qmsg'); if (qe) qe.textContent = 'بجيب أقوال الآباء… ' + Math.round((m.p || 0) * 100) + '٪'; }
       else if (m.t === 'qerr') { QERR = true; if (route() === 'e') render(); }
@@ -51,7 +57,7 @@
       else if (m.t === 'full') { FULL = true; FERR = null; if (route() === 's') render(); }
       else if (m.t === 'fullerr') { FERR = m.msg || 'حصل خطأ'; if (route() === 's') render(); }
       else if (m.t === 'needfull') { needFull(); }
-      else if (m.t === 'suggest') { BUSY = false; SUG = m.data; CUR = m.q; if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
+      else if (m.t === 'suggest') { clearTimeout(askSuggest._t); BUSY = false; SUG = m.data; CUR = m.q; if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
       else if (m.t === 'search') { RES = m.data; render(); }
       else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
     };
@@ -158,7 +164,8 @@
       '<h2><span class="dot"></span>الصق مقالك هنا</h2>' +
       '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(ST.text) + '</textarea>' +
       '<p class="hint">كلامك بيفضل زي ما هو حرف بحرف. التطبيق بيضيف سطور الآيات والأقوال <b>في سطر لوحدها</b>، وما بيلمسش سطر من سطورك.</p>' +
-      '<div class="row"><button class="btn" data-a="go-sug">' + (READY ? 'اقترح آيات وأقوال' : 'بجهّز النص… ' + Math.round(PROG * 100) + '٪') + '</button>' +
+      '<div class="row">' + (ERR ? '<button class="btn" data-a="retry">حاول تاني</button>'
+        : '<button class="btn' + (READY ? '' : ' busy') + '" data-a="go-sug">' + (READY ? 'اقترح آيات وأقوال' : (PROG > 0.02 ? 'بيحمّل… ' + Math.round(PROG * 100) + '٪' : 'بيجهّز…')) + '</button>') +
       '<button class="btn ghost" data-a="go-search">بحث في الكتاب المقدس</button></div>' +
       (has ? '<div class="row"><button class="btn ghost" data-a="go-edit">افتح المقال المحفوظ</button><button class="btn ghost" data-a="reset">ابدأ مقال جديد</button></div>' : '') +
       (READY ? '' : (ERR ? errCard('تجهيز النص', ERR, 'retry')
@@ -181,7 +188,8 @@
     h += '<div class="card">' + tools() +
       '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(t) + '</textarea>' +
       '<div class="meta"><span>' + (words ? (ar(words) + ' كلمة') : 'لسه فاضي') + '</span><span id="guard">' + guard() + '</span></div>' +
-      '<div class="row"><button class="btn" data-a="sug">' + (BUSY ? 'بجهّز الاقتراحات…' : (READY ? 'اقترح آيات وأقوال' : 'بجهّز النص… ' + Math.round(PROG * 100) + '٪')) + '</button>' +
+      '<div class="row">' + (ERR && !BUSY ? '<button class="btn" data-a="retry">حاول تاني</button>'
+        : '<button class="btn' + ((BUSY || !READY) ? ' busy' : '') + '" data-a="sug">' + (BUSY ? 'بجهّز الاقتراحات…' : (READY ? 'اقترح آيات وأقوال' : (PROG > 0.02 ? 'بيحمّل… ' + Math.round(PROG * 100) + '٪' : 'بيجهّز…'))) + '</button>') +
       '<button class="btn ghost" data-a="go-search">بحث في الكتاب المقدس</button></div>' +
       (READY ? '' : (ERR ? errCard('تجهيز النص', ERR, 'retry')
         : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint">' + esc(LOADMSG) + '</p>')) +
@@ -292,6 +300,16 @@
   }
 
   function render() {
+    try { render2(); } catch (e) {
+      try { console.error('render', e); } catch (e2) { }
+      $app.innerHTML = '<div class="wrap"><div class="card"><h2><span class="dot"></span>حصل خطأ في العرض</h2>' +
+        '<p class="hint">حصل خطأ في العرض. جرّب تاني.</p>' +
+        '<p class="hint">اضغط «حاول تاني». كلامك محفوظ زي ما هو.</p>' +
+        '<div class="row"><button class="btn" data-a="hard-retry">حاول تاني</button></div></div></div>';
+      applyLook();
+    }
+  }
+  function render2() {
     var r = route(), h;
     if (r === '') h = viewHome();
     else if (r === 'e') h = viewEditor();
@@ -363,6 +381,7 @@
     }
     else if (a === 'copy') { copyText(ST.text || ''); }
     else if (a === 'retry') restart();
+    else if (a === 'hard-retry') { var f = document.getElementById('fatal'); if (f && f.parentNode) f.parentNode.removeChild(f); restart(); }
     else if (a === 'retry-q') { QERR = false; if (W) W.postMessage({ cmd: 'quotes' }); render(); }
     else if (a === 'retry-full') { FERR = null; FPROG = 0; needFull(); render(); }
     else if (a === 'go-home') location.hash = '#/';
@@ -406,7 +425,14 @@
     var txt = (ST.text || '').trim();
     if (txt.length < 60) { toast('اكتب فقرة على الأقل'); return; }
     BUSY = true; SUG_NOQ = !SAY; render();
-    W.postMessage({ cmd: 'suggest', text: txt, n: 4, seed: Math.random() });
+    clearTimeout(askSuggest._t);
+    askSuggest._t = setTimeout(function () {
+      if (!BUSY) return;
+      BUSY = false; SUG = null; ERR = 'الاقتراح خد وقت أطول من اللازم. جرّب تاني.';
+      render(); toast('الاقتراح ما وصلش — حاول تاني');
+    }, 25000);
+    try { W.postMessage({ cmd: 'suggest', text: txt, n: 4, seed: Math.random() }); }
+    catch (e) { BUSY = false; ERR = 'حصل خطأ. جرّب تاني.'; render(); }
   }
 
   var DEMO = 'المحبة هي الوصية العظمى التي أوصانا بها السيد المسيح. قال إن محبة الله من كل القلب ومحبة القريب كالنفس هي أعظم وصية في الناموس. والمحبة ليست شعوراً عابراً، بل بذل وعطاء وتأنٍّ ورفق. ومن لا يحب لم يعرف الله، لأن الله محبة. وبالمحبة يعرف العالم أننا تلاميذ المسيح، لأنها العلامة التي تميّز أولاده. فلتكن محبتنا بلا رياء، تخدم ولا تنتظر مقابل، وتغفر كما غفر لنا.';
@@ -459,6 +485,23 @@
       }, function () { });
     } catch (e) { }
   }
+
+  /* ===== شبكة أمان: أي استثناء يظهر كرسالة، مش شاشة سودا ===== */
+  function fatal(msg) {
+    try {
+      if (!document.getElementById('fatal')) {
+        var d = document.createElement('div');
+        d.id = 'fatal'; d.className = 'card fatal';
+        try { console.error('[tansiq]', msg); } catch (e3) { }
+        d.innerHTML = '<h2><span class="dot"></span>حصل خطأ</h2><p class="hint">حصل خطأ غير متوقع في التطبيق.</p>' +
+          '<p class="hint">كلامك محفوظ. اضغط «حاول تاني».</p>' +
+          '<div class="row"><button class="btn" data-a="hard-retry">حاول تاني</button></div>';
+        document.body.appendChild(d);
+      }
+    } catch (e) { }
+  }
+  window.addEventListener('error', function (e) { fatal((e && e.message) || 'خطأ'); });
+  window.addEventListener('unhandledrejection', function (e) { fatal((e && e.reason && (e.reason.message || e.reason)) || 'خطأ'); });
 
   /* ===== البداية ===== */
   applyLook(); render(); startWorker(); watchUpdate();

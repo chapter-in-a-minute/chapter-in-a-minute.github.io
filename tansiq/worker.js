@@ -10,9 +10,24 @@ var loading = false, qLoading = false, loadingFull = false, FULL = false;
 function prog(p, msg) { postMessage({ t: 'progress', p: p, msg: msg }); }
 function progFull(p, msg) { postMessage({ t: 'fprogress', p: p, msg: msg }); }
 
+function friendly(err) {
+  try { console.error('[tansiq]', err && (err.stack || err.message || err)); } catch (e) { }
+  var m = String((err && err.message) || err || '');
+  if (/http-|fetch|network|Failed|Load failed|timeout/i.test(m)) return 'النت قطع والملف ما وصلش. جرّب تاني.';
+  if (/Unexpected|JSON\.parse|is not valid JSON|position/i.test(m)) return 'الملف ما وصلش كامل. جرّب تاني.';
+  return 'حصل خطأ في التحميل. جرّب تاني.';
+}
+
+function withTimeout(p, ms, what) {
+  return new Promise(function (res, rej) {
+    var t = setTimeout(function () { rej(new Error('timeout ' + what)); }, ms);
+    p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); });
+  });
+}
+
 function fetchJson(url, onProgress) {
   return fetch(url, { credentials: 'same-origin' }).then(function (r) {
-    if (!r.ok) throw new Error('تعذّر تحميل ' + url + ' (' + r.status + ')');
+    if (!r.ok) throw new Error('http-' + r.status + ' ' + url);
     var total = +(r.headers.get('Content-Length') || 0);
     if (!r.body || !r.body.getReader || !total) return r.json();
     var reader = r.body.getReader(), chunks = [], got = 0;
@@ -36,7 +51,7 @@ function loadQuotes() {
   if (QL || qLoading) return;
   qLoading = true;
   postMessage({ t: 'qprogress', p: 0, msg: 'بجيب أقوال الآباء…' });
-  fetchJson('data/suggest-quotes.json', function (f) {
+  fetchJson('data/sug-quotes.json', function (f) {
     postMessage({ t: 'qprogress', p: f, msg: 'بجيب أقوال الآباء… ' + Math.round(f * 100) + '٪' });
   })
     .then(function (q) {
@@ -48,15 +63,19 @@ function loadQuotes() {
 }
 
 self.onmessage = function (e) {
+  try { handle(e); } catch (err) { postMessage({ t: 'error', msg: String((err && err.message) || err) }); }
+};
+
+function handle(e) {
   var m = e.data || {};
 
   if (m.cmd === 'init') {
     if (loading || T) return;
     loading = true;
     prog(0.05, 'بجيب نص الكتاب المقدس…');
-    fetchJson('data/suggest-bible.json', function (f) {
+    withTimeout(fetchJson('data/sug-bible.json', function (f) {
       prog(0.05 + f * 0.85, 'بجيب نص الكتاب المقدس… ' + Math.round(f * 100) + '٪');
-    })
+    }), 25000, 'نص الاقتراح')
       .then(function (bible) {
         prog(0.93, 'بفهرس النص…');
         return new Promise(function (res) { setTimeout(res, 20); }).then(function () { return bible; });
@@ -67,11 +86,10 @@ self.onmessage = function (e) {
         prog(1, 'جاهز');
         postMessage({ t: 'ready', books: T.idx.books.map(function (b) { return b.n; }) });
         loading = false;
-        loadQuotes();
       })
       .catch(function (err) {
         loading = false;
-        postMessage({ t: 'error', msg: String((err && err.message) || err) });
+        postMessage({ t: 'error', msg: friendly(err) });
       });
     return;
   }
@@ -83,9 +101,9 @@ self.onmessage = function (e) {
     if (loadingFull) return;
     loadingFull = true;
     progFull(0.03, 'بجيب النص الكامل…');
-    fetchJson('data/bible.json', function (f) {
+    withTimeout(fetchJson('data/bible.json', function (f) {
       progFull(0.03 + f * 0.87, 'بجيب النص الكامل… ' + Math.round(f * 100) + '٪');
-    })
+    }), 60000, 'النص الكامل')
       .then(function (bible) {
         progFull(0.95, 'بفهرس البحث…');
         return new Promise(function (res) { setTimeout(res, 20); }).then(function () { return bible; });
@@ -98,12 +116,13 @@ self.onmessage = function (e) {
       })
       .catch(function (err) {
         loadingFull = false;
-        postMessage({ t: 'fullerr', msg: String((err && err.message) || err) });
+        postMessage({ t: 'fullerr', msg: friendly(err) });
       });
     return;
   }
 
   if (m.cmd === 'suggest' && T) {
+    if (!QL && !qLoading) loadQuotes();
     try { postMessage({ t: 'suggest', data: T.suggest(m.text || '', m.n || 4), q: m.text }); }
     catch (err) { postMessage({ t: 'suggest', data: { verses: [], sayings: [], topics: [] }, q: m.text }); }
     return;
@@ -115,4 +134,4 @@ self.onmessage = function (e) {
     catch (err) { postMessage({ t: 'search', data: [] }); }
     return;
   }
-};
+}

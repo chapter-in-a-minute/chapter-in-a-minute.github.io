@@ -129,3 +129,11 @@ footer.credit p{color:var(--muted);font-size:.72rem;opacity:.9;line-height:1.8;m
 /* شريط «فيه نسخة جديدة» */
 .upd{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:88vw;z-index:70;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;color:#fff;background:#7c2233;box-shadow:0 12px 26px -10px rgba(60,10,20,.75)}
 .upd:active{transform:scale(.97)}
+
+/* سبينر على الزرار وقت التحميل والاقتراح */
+.btn.busy{position:relative;padding-inline-end:48px;color:#fff}
+.btn.busy::after{content:"";position:absolute;inset-inline-end:18px;top:50%;width:15px;height:15px;margin-top:-7.5px;
+  border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:tspin .8s linear infinite}
+@keyframes tspin{to{transform:rotate(360deg)}}
+/* كارت الخطأ العام */
+.card.fatal{position:relative;z-index:20;margin:14px 16px;background:var(--card);border:1.5px solid #b03a2e}
