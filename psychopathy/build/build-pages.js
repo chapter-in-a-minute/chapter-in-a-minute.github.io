@@ -222,7 +222,7 @@ const cards=HOME_CARDS.map(c=>`<a class="card" href="${c.href}" data-id="${attr(
 </a>`).join('\n');
 
 const homeMain=`<main class="wide">
-  <nav class="crumbs" aria-label="مسار"><a href="/aerf2/">المدخل</a><span aria-hidden="true">/</span><span>افهم النفسية</span></nav>
+  <nav class="crumbs" aria-label="مسار"><a href="/">المدخل</a><span aria-hidden="true">/</span><span>افهم النفسية</span></nav>
   <figure class="cover"><img src="/psychopathy/photos/door-cover.png" alt="" width="1200" height="750" loading="eager"><figcaption>${esc(C.cover.caption)}</figcaption></figure>
   <div class="searchbox">
     <label class="sr" for="q">ابحث في الأقسام والمواضيع</label>
@@ -282,7 +282,7 @@ ${renderNodes(b.nodes,s.id)}
 </nav>`;
 
   const main=`<main>
-  <nav class="crumbs" aria-label="مسار"><a href="/aerf2/">المدخل</a><span aria-hidden="true">/</span><a href="/psychopathy/">افهم النفسية</a><span aria-hidden="true">/</span><span>${esc(s.title)}</span></nav>
+  <nav class="crumbs" aria-label="مسار"><a href="/">المدخل</a><span aria-hidden="true">/</span><a href="/psychopathy/">افهم النفسية</a><span aria-hidden="true">/</span><span>${esc(s.title)}</span></nav>
   <div class="hero">
     <span class="ico">${svg(s.icon)}</span>
     <div>

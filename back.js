@@ -52,14 +52,13 @@
     for (var i = 0; i < list.length; i++) if (shown(list[i])) return true;
     return false;
   }
+  /* بنعالج بس الأشرطة الثابتة (بانر التثبيت، شريط سفلي) — مش محتوى الصفحة العادي */
   function blocker(hit, self) {
     if (!hit || hit === self || self.contains(hit)) return false;
     var n = hit, i = 0;
-    while (n && n !== document.body && i < 8) {
-      var s = getComputedStyle(n);
-      if (s.position === 'fixed' || s.position === 'sticky') return true;   // بانر تثبيت أو شريط سفلي
-      var t = n.tagName;
-      if (t === 'A' || t === 'BUTTON' || t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return true;
+    while (n && n !== document.body && i < 10) {
+      var cs = getComputedStyle(n);
+      if (cs.position === 'fixed' || cs.position === 'sticky') return true;
       n = n.parentElement; i++;
     }
     return false;
@@ -72,14 +71,13 @@
     b.textContent = 'رجوع';
     b.setAttribute('aria-label', 'رجوع خطوة واحدة');
     b.style.cssText = 'position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-end:10px;z-index:2147483000;' +
-      'min-height:44px;min-width:78px;padding:0 16px;border-radius:999px;border:1px solid rgba(169,123,34,.75);' +
-      'background:#fffdf8;color:#7c2233;font:800 15px/1 "Almarai",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;' +
-      'box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px';
-    if (document.documentElement.getAttribute('data-theme') === 'dark' ||
-        (!document.documentElement.getAttribute('data-theme') && matchMedia && matchMedia('(prefers-color-scheme:dark)').matches)) {
-      b.style.background = '#241d17';
-      b.style.color = '#f2e8d4';
-    }
+      'min-height:44px;min-width:84px;padding:0 18px;' +
+      'border-radius:var(--r,var(--radius,18px));' +
+      'border:1px solid var(--gold,var(--accent,rgba(0,0,0,.18)));' +
+      'background:var(--card,var(--bg,#fffdf8));color:var(--ink,#1c2a2f);' +
+      'font-family:inherit;font-weight:800;font-size:15px;line-height:1;' +
+      'box-shadow:var(--shadow,0 6px 18px rgba(0,0,0,.18));cursor:pointer;' +
+      'display:inline-flex;align-items:center;justify-content:center;gap:6px';
     document.body.appendChild(b);
     /* ما يغطّيش زر ولا بانر تثبيت: لو فيه حاجة تحته، يطلع لفوق */
     var step = 0;
