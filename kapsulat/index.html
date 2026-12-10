@@ -469,7 +469,7 @@ html[data-theme=dark] .amrow{border-top-color:rgba(217,179,106,.28)!important}
 </script>
 
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
-<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="hbtns"><span class="hbtn stat" id="hbcnt" aria-label="عدد الكبسولات">— كبسولة</span><a class="hbtn" href="#/all">كل الكبسولات</a></div><div class="bar"><a class="bk bkmirror" data-back aria-hidden="true" tabindex="-1"></a><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع">رجوع</a></header>
+<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="hbtns"><a class="hbtn" href="#/all">كل الكبسولات</a></div><div class="bar"><a class="bk bkmirror" data-back aria-hidden="true" tabindex="-1"></a><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع">رجوع</a></header>
 <main id="m"></main>
 <button id="aboutBtn" type="button">عن التطبيق</button>
 <div id="about" hidden>
@@ -537,7 +537,7 @@ function home(y){
   const yrs=yearsList(),want=+y;
   if(want&&yrs.indexOf(want)>=0)return yearView(want);
   if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
-  m.innerHTML=coverHtml()+toolsHtml()+dateHtml()+chipsHtml(yrs)+heroCard()+yearsIdxHtml(yrs);
+  m.innerHTML=coverHtml()+toolsHtml()+dateHtml()+heroCard()+yearsIdxHtml(yrs);
   scrollTo(0,0);
 }
 function withData(yrs){return yrs.filter(n=>D.some(x=>x.d&&x.d.startsWith(String(n))));}
@@ -545,7 +545,7 @@ function coverHtml(){
   const ys=withData(yearsList()),from=ys[0],to=ys[ys.length-1];
   return `<div class="kcover">`+
    `<h1>كبسولات روحية</h1><p class="ksub">نيافة الأنبا بنيامين مطران المنوفية</p>`+
-   `<p class="kcnt"><b>${A(D.length)}</b> كبسولة${from?` · من ${A(from)} لـ ${A(to)}`:''}</p></div>`;
+   `<div class="kstat" role="group" aria-label="عدد الكبسولات"><span class="kstat-main"><span class="kstat-num">${A(D.length)}</span><span class="kstat-lbl">كبسولة</span></span>${from?`<span class="kstat-rng">من ${A(from)} لـ ${A(to)}</span>`:''}</div></div>`;
 }
 function toolsHtml(){
   return `<div class="ktools">`+
@@ -933,5 +933,36 @@ body.khome header.top .hd{display:none!important}
 :root[data-theme=dark] .kchip.on{background:var(--r)!important;border-color:var(--r)!important;color:#fff!important}
 :root[data-theme=dark] .kbtn,:root[data-theme=dark] .kcover h1,:root[data-theme=dark] .kyear .yr,:root[data-theme=dark] .ycard .ring,:root[data-theme=dark] .kback a{color:#f2e8d4!important}
 :root[data-theme=dark] .card.hero .go,:root[data-theme=dark] .kdatebtn b{color:#e5bd6a!important}
+</style>
+<style id="kaps-ux27">
+/* ===== ux27 (١٠ ديسمبر): العدّاد خانة مميزة · شيل شريط السنين · كروت سنين أقصر · ضغط الفراغات ===== */
+.kcover{gap:4px!important;padding:0!important}
+.kcover h1{font-size:26px!important;margin:2px 0 0!important}
+.kcover .ksub{font-size:14px!important;line-height:1.45!important}
+.kstat{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+  width:100%;box-sizing:border-box;margin:10px 0 0;padding:11px 16px 10px;border:1.5px solid var(--gold);border-radius:18px;
+  background:linear-gradient(180deg,var(--bg2),var(--c) 62%);box-shadow:var(--sh)}
+.kstat::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid var(--gold2);pointer-events:none}
+.kstat-main{display:flex;align-items:baseline;gap:8px;justify-content:center}
+.kstat-num{font-family:var(--head);font-size:38px;font-weight:800;line-height:1;color:var(--r);letter-spacing:.5px}
+.kstat-lbl{font-family:var(--head);font-size:15px;font-weight:700;color:var(--r);opacity:.9;line-height:1.2}
+.kstat-rng{font-size:12.5px;color:var(--m);line-height:1.3}
+:root[data-theme=dark] .kstat{background:#241d17!important;border-color:#d9b36a!important}
+:root[data-theme=dark] .kstat::before{border-color:#5a4a2e!important}
+:root[data-theme=dark] .kstat-num,:root[data-theme=dark] .kstat-lbl{color:#e5bd6a!important}
+main{padding-top:2px!important}
+.ktools{margin:10px 0 0!important}
+.kdate{margin:10px 0 0!important}
+.card.hero{margin:10px 0 0!important}
+.yidx{margin:10px 0 0!important}
+.ycard{padding:9px 8px 8px!important;gap:3px!important;border-radius:16px!important}
+.ycard::before{inset:4px!important;border-radius:12px!important}
+.ycard .ring{width:42px!important;height:42px!important;font-size:15px!important}
+.ycard .cnt{font-size:12.5px!important;line-height:1.3!important}
+@media(min-width:560px){.yidx{gap:10px!important}}
+@media(min-width:700px){
+  .kcover,.ktools,.kdate,.card.hero,.yidx,.kstat{max-width:620px!important;margin-left:auto!important;margin-right:auto!important}
+  .kstat-num{font-size:42px!important}
+}
 </style>
 </body></html>
