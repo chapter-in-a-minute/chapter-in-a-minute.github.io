@@ -7,20 +7,18 @@
 <meta name="description" content="كل القديسين: سير قديسي الكتاب المقدس وذكراهم في السنكسار في تطبيق واحد. تجربة شهر كيهك.">
 <meta name="theme-color" content="#0e3440">
 <link rel="stylesheet" href="2-style.css">
-<style>@font-face{font-family:"SaintsMarkazi";src:url("6-markazi.woff2") format("woff2");font-weight:400 700;font-display:swap;size-adjust:120%}</style>
+<style>
+@font-face{font-family:"SaintsMarkaziFix";src:url("6-markazi.woff2") format("woff2");font-weight:400 700;font-display:swap;size-adjust:120%}
+:root{--body:"SaintsMarkaziFix","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;--head:"SaintsMarkaziFix","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+#boot{max-width:520px;margin:0 auto;padding:44px 20px;text-align:center;color:#5b686c;font:600 16px/1.8 system-ui,-apple-system,Tahoma,Arial,sans-serif}
+#boot b{display:block;color:#0e3440;font-size:21px;margin-bottom:6px}
+</style>
 <script>
-(function(){
- var M={"c014.jpg":"7-c014.jpg","c028.jpg":"8-c028.jpg","c033.jpg":"9-c033.jpg","c052.jpg":"10-c052.jpg","c057.jpg":"11-c057.jpg","c061.jpg":"12-c061.jpg","c071.jpg":"13-c071.jpg","c074.jpg":"14-c074.jpg","c322.jpg":"15-c322.jpg"};
- var f=window.fetch;
- window.fetch=function(u,o){var s=String(u);
-  if(s.indexOf("chars.json")>-1){return f(s.replace("chars.json","4-chars.json"),o).then(function(r){return r.text()}).then(function(t){t=t.replace(/"c\d{3}\.jpg"/g,function(a){var k=a.slice(1,-1);return '"'+(M[k]||k)+'"'});return new Response(t,{headers:{"Content-Type":"application/json"}})});}
-  if(s.indexOf("koiak.json")>-1){return f(s.replace("koiak.json","5-koiak.json"),o);}
-  return f(u,o)};
-})();
+(function(){var M={"c014.jpg":"7-c014.jpg","c028.jpg":"8-c028.jpg","c033.jpg":"9-c033.jpg","c052.jpg":"10-c052.jpg","c057.jpg":"11-c057.jpg","c061.jpg":"12-c061.jpg","c071.jpg":"13-c071.jpg","c074.jpg":"14-c074.jpg","c322.jpg":"15-c322.jpg"};var f=window.fetch;window.fetch=function(u,o){var s=String(u);if(s.indexOf("chars.json")>-1){return f(s.replace("chars.json","4-chars.json"),o).then(function(r){return r.text()}).then(function(t){t=t.replace(/"c\d{3}\.jpg"/g,function(a){var k=a.slice(1,-1);return '"'+(M[k]||k)+'"'});return new Response(t,{headers:{"Content-Type":"application/json"}})});}if(s.indexOf("koiak.json")>-1){return f(s.replace("koiak.json","5-koiak.json"),o);}return f(u,o)};})();
 </script>
 </head>
 <body>
-<div id="app" aria-live="polite"></div>
+<div id="app" aria-live="polite"><div id="boot"><b>كل القديسين</b>جارٍ التحميل…</div></div>
 <noscript>يحتاج التطبيق إلى تفعيل جافاسكريبت.</noscript>
 <script src="3-app.js"></script>
 </body>
