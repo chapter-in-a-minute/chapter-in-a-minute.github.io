@@ -19,7 +19,7 @@ const ICONS={
   patterns:'<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M3.5 19.5c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><path d="M16 5.4a3 3 0 0 1 0 5.2"/><path d="M17.4 14.6c2 .6 3.4 2.4 3.4 4.9"/>'
 };
 const svg=(name,cls)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'>'+(ICONS[name]||ICONS.book)+'</svg>';
-const arrowL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const arrowL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 
 const SPLASH=[
  ['430','932','3','1290x2796'],['393','852','3','1179x2556'],['428','926','3','1284x2778'],['414','896','3','1242x2688'],
@@ -71,9 +71,9 @@ if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.document
 <header class="hd">
   <div class="hd-in">
     <div class="hd-top">
-      ${o.back ? `<div class="side"><a class="pillbtn" href="${o.back}" data-back aria-label="رجوع">${arrowL}<span>رجوع</span></a></div>` : '<div class="side"></div>'}
-      <a class="hd-icon" href="/p-oudq13o7z7f966dgwofy5pig/" aria-label="افهم النفسية"><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="58" height="58"></a>
       <div class="side"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
+      <a class="hd-icon" href="/p-oudq13o7z7f966dgwofy5pig/" aria-label="افهم النفسية"><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="84" height="84"></a>
+      ${o.back ? `<div class="side end"><a class="pillbtn bk" href="${o.back}" data-back aria-label="رجوع">${arrowL}<span>رجوع</span></a></div>` : '<div class="side end"></div>'}
     </div>
     <div class="hd-t">
       <h1>${o.h1||'افهم النفسية'}</h1>

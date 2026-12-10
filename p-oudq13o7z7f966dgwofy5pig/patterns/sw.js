@@ -1,7 +1,7 @@
 'use strict';
 /* أنماط الشخصية: service worker خاص بـ /p-oudq13o7z7f966dgwofy5pig/patterns/ عشان الصفحة تشتغل أوفلاين.
    الـsw بتاع /p-oudq13o7z7f966dgwofy5pig/ بيتخطى المسار ده عن قصد، فده بيمسكه لوحده. */
-const BUILD = 'anmat-7';
+const BUILD = 'anmat-8';
 const SHELL = 'anmat-shell-' + BUILD;
 const PAGE = './';
 const FILES = [PAGE, 'patterns.css', 'patterns.js', 'anmat.json', '/p-oudq13o7z7f966dgwofy5pig/ui.css', '/p-oudq13o7z7f966dgwofy5pig/ui.js', '/p-oudq13o7z7f966dgwofy5pig/assets/readex.woff2'];
