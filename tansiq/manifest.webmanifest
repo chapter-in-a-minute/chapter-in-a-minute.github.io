@@ -1,0 +1,21 @@
+{
+  "name": "تنسيق — آيات وأقوال آبائية لمقالك",
+  "short_name": "تنسيق",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5efe3",
+  "theme_color": "#f5efe3",
+  "description": "تلزق مقالك فيقترح آيات بنص فان دايك وأقوال آبائية باسم الأب ومرجعه، وتنزل جوه المقال بعلامة واضحة من غير ما يتغيّر كلامك. وفيه بحث في نص الكتاب المقدس كله.",
+  "id": "./",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},
+    {"src":"icons/icon-180.png","sizes":"180x180","type":"image/png","purpose":"any"}
+  ]
+}

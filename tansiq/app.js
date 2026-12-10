@@ -1,0 +1,383 @@
+'use strict';
+/* ══════════════════════════════════════════════════════════════════
+   «تنسيق» — يقترح آيات بنص فان دايك وأقوال آبائية على مقال قصير،
+   وينزلها جوه المقال بعلامة واضحة، من غير ما يتغيّر حرف من كلام صاحبه.
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  var $app = document.getElementById('app');
+  var LS_SET = 'tansiq-set.v1', LS_ART = 'tansiq-art.v1';
+  var DEF = { theme: 'light', fs: 1, lh: 3, fmt: 'siyagha', refs: true, gap: true };
+  var SET = load(LS_SET, DEF), ST = load(LS_ART, { orig: '', text: '', blocks: [], undo: [] });
+  var W = null, READY = false, PROG = 0, BOOKS = null, LOADMSG = 'بجهّز النص…';
+  var BUSY = false, SUG = null, RES = null, Q = '', CUR = null;
+  var AUTODEMO = /[?&]demo=1/.test(location.search), AUTODONE = false;
+
+  function load(k, d) { try { var v = localStorage.getItem(k); if (!v) return clone(d); var o = JSON.parse(v); return Object.assign(clone(d), o); } catch (e) { return clone(d); } }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ar(n) { return String(n); } /* أرقام إنجليزية زي باقي التطبيقات */
+  function route() { var h = (location.hash || '#/').replace(/^#\/?/, ''); return h.split('/')[0] || ''; }
+
+  /* ===== الوضع الليلي وحجم الخط ===== */
+  function applyLook() {
+    document.documentElement.setAttribute('data-theme', SET.theme === 'dark' ? 'dark' : 'light');
+    document.documentElement.style.setProperty('--fs', SET.fs);
+    document.documentElement.style.setProperty('--lm', (1.35 + SET.lh * 0.16).toFixed(2));
+    var m = document.querySelector('meta[name=theme-color]');
+    if (m) m.setAttribute('content', SET.theme === 'dark' ? '#171310' : '#f5efe3');
+  }
+  function toast(msg) {
+    var t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+
+  /* ===== العامل الخلفي (فهرسة النص) ===== */
+  function startWorker() {
+    try { W = new Worker('worker.js'); } catch (e) { return; }
+    W.onmessage = function (e) {
+      var m = e.data || {};
+      if (m.t === 'progress') { PROG = m.p; LOADMSG = m.msg || LOADMSG; if (route() === '') renderSoft(); }
+      else if (m.t === 'ready') { READY = true; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
+      else if (m.t === 'suggest') { BUSY = false; SUG = m.data; CUR = m.q; if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
+      else if (m.t === 'search') { RES = m.data; render(); }
+      else if (m.t === 'error') { BUSY = false; LOADMSG = 'تعذّر التحميل: ' + (m.msg || '') + ' — افتح التطبيق من النت مرة واحدة'; PROG = 0; toast('تعذّر التحميل'); render(); }
+    };
+    W.postMessage({ cmd: 'init' });
+  }
+
+  /* ===== الهيدر ===== */
+  function header(title, sub, back, backLabel) {
+    var icon = 'icons/icon-192.png';
+    return '<header class="top">' +
+      '<button class="moon" id="tb" type="button" aria-label="تغيير الوضع">' + (SET.theme === 'dark' ? '☀' : '☾') + '</button>' +
+      '<a class="bk" href="' + esc(back) + '" aria-label="' + esc(backLabel) + '"><img src="' + icon + '" alt=""><span class="bl">' + esc(backLabel) + '</span></a>' +
+      '<h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</header>';
+  }
+
+  /* ===== شريط الأدوات ===== */
+  function tools() {
+    return '<div class="tools">' +
+      '<span class="zb" role="group" aria-label="حجم الخط">' +
+      '<button class="ib" data-a="fs-">أ−</button>' +
+      '<button class="ib zv" data-a="fs0">' + Math.round(SET.fs * 100) + '٪</button>' +
+      '<button class="ib" data-a="fs+">أ+</button></span>' +
+      '<button class="ib" data-a="lh" title="تباعد الأسطر">↕ التباعد</button>' +
+      '<button class="ib" data-a="undo">↶ تراجع</button>' +
+      '<button class="ib" data-a="copy">نسخ الناتج</button>' +
+      '</div>';
+  }
+
+  /* ===== تنسيق السطر اللي هينزل في المقال ===== */
+  /* علامات التنصيص جوّه الآية بتتحول لعلامات إنجليزية " " عشان «صياغة» تلوّن الآية كلها
+     مرة واحدة (المحرّك بتاعها بيمسك من أول « لأول »). الكلمات نفسها ما بتتغيّرش. */
+  function innerSafe(t) { return String(t).replace(/«/g, '"').replace(/»/g, '"'); }
+  function mark() { return SET.fmt === 'diamond' ? '❖ ' : (SET.fmt === 'star' ? '✦ ' : ''); }
+  function verseLine(v) {
+    var line = mark() + '«' + innerSafe(v.text) + '»';
+    if (SET.refs) line += ' (' + v.ref + ')';
+    return line;
+  }
+  function sayingLine(s) {
+    var ref = s.ref ? s.ref : ('من تفسير القمص تادرس يعقوب ملطي على ' + s.verse);
+    var who = /^(مار|أنبا|الأنبا|البابا|المعلم|العلامة)\s/.test(s.father) ? s.father : ('الأب ' + s.father);
+    var line = mark() + 'يقول ' + who + ': «' + innerSafe(s.text) + '»';
+    if (SET.refs) line += ' (' + ref + ')';
+    return line;
+  }
+
+  /* ===== الإدخال في المقال ===== */
+  function isSubseq(a, b) { /* كل حروف a موجودة في b بنفس الترتيب = مفيش حرف اتشال ولا اتغيّر */
+    var i = 0, j = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; } else j++; }
+    return i === a.length;
+  }
+  function insertBlock(block) {
+    var ta = document.getElementById('art');
+    var t = ST.text || '';
+    var pos = (ta && document.activeElement === ta) ? ta.selectionStart : t.length;
+    if (pos == null || pos < 0 || pos > t.length) pos = t.length;
+    var s = t.lastIndexOf('\n', pos - 1) + 1;
+    var e = t.indexOf('\n', pos); if (e < 0) e = t.length;
+    var lineEmpty = t.slice(s, e).trim() === '';
+    var out;
+    if (lineEmpty && s > 0) out = t.slice(0, s) + block + '\n' + t.slice(e);
+    else if (e >= t.length) out = t.replace(/\s*$/, '') + (SET.gap ? '\n\n' : '\n') + block + '\n';
+    else out = t.slice(0, e) + (SET.gap ? '\n\n' : '\n') + block + '\n' + t.slice(e);
+    pushUndo(t);
+    ST.text = out;
+    ST.blocks.push(block);
+    save(LS_ART, ST);
+    render();
+    var ta2 = document.getElementById('art');
+    if (ta2) {
+      var at = out.indexOf(block);
+      ta2.focus();
+      try { ta2.setSelectionRange(at + block.length, at + block.length); } catch (e2) { }
+    }
+    toast('اتضافت في المقال');
+  }
+  function pushUndo(t) { ST.undo = (ST.undo || []).concat([t]).slice(-40); }
+
+  /* ===== الصفحة الرئيسية ===== */
+  function viewHome() {
+    var has = (ST.text || '').trim().length > 0;
+    var h = header('تنسيق', 'آيات بنص فان دايك وأقوال آبائية لمقالك', '/', 'المدخل');
+    h += '<div class="card">' +
+      '<h2><span class="dot"></span>الصق مقالك هنا</h2>' +
+      '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(ST.text) + '</textarea>' +
+      '<p class="hint">كلامك بيفضل زي ما هو حرف بحرف. التطبيق بيضيف سطور الآيات والأقوال <b>في سطر لوحدها</b>، وما بيلمسش سطر من سطورك.</p>' +
+      '<div class="row"><button class="btn" data-a="go-sug" ' + (READY ? '' : 'disabled') + '>اقترح آيات وأقوال</button>' +
+      '<button class="btn ghost" data-a="go-search" ' + (READY ? '' : 'disabled') + '>بحث في الكتاب المقدس</button></div>' +
+      (has ? '<div class="row"><button class="btn ghost" data-a="go-edit">افتح المقال المحفوظ</button><button class="btn ghost" data-a="reset">ابدأ مقال جديد</button></div>' : '') +
+      (READY ? '' : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint" id="loadmsg">' + esc(LOADMSG) + ' — مرة واحدة بس، وبعد كده التطبيق يشتغل أوفلاين.</p>') +
+      '</div>';
+    h += '<div class="card"><h2><span class="dot"></span>إزاي بيشتغل</h2>' +
+      '<p class="hint">1) تلزق المقال. 2) تدوس «اقترح آيات وأقوال» فيطلعلك ٤ آيات، ومعاها قول آبائي على كل آية. 3) تدوس «أضف» فينزل السطر جوه المقال في مكانه، بعلامة واضحة تفرّقه عن كلامك.</p>' +
+      '<p class="hint">النص اللي بيطلع جاهز للّزق في تطبيق <b>صياغة</b>: كل آية بين «» في سطر لوحدها، وكل قول آبائي في سطر لوحده — فيتلوّنوا هناك على طول.</p>' +
+      '<p class="hint">الأقوال من مكتبة أقوال الآباء (مأخوذة من تفسير القمص تادرس يعقوب ملطي)، وكل قول باسم الأب ومرجعه.</p>' +
+      '<p class="hint"><button class="btn ghost small" data-a="demo">جرّب بمقال نموذجي</button> <button class="btn ghost small" data-a="go-set">الإعدادات</button></p>' +
+      '</div>';
+    return h;
+  }
+
+  /* ===== صفحة المقال والاقتراحات ===== */
+  function viewEditor() {
+    var t = ST.text || '', words = (t.trim().match(/\S+/g) || []).length;
+    var h = header('تنسيق المقال', words ? (ar(words) + ' كلمة · ' + ar((ST.blocks || []).length) + ' إضافة') : 'الصق مقالك', '#/', 'رجوع');
+    h += '<div class="card">' + tools() +
+      '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(t) + '</textarea>' +
+      '<div class="meta"><span>' + (words ? (ar(words) + ' كلمة') : 'لسه فاضي') + '</span><span id="guard">' + guard() + '</span></div>' +
+      '<div class="row"><button class="btn" data-a="sug" ' + (READY ? '' : 'disabled') + '>' + (BUSY ? 'بجهّز الاقتراحات…' : 'اقترح آيات وأقوال') + '</button>' +
+      '<button class="btn ghost" data-a="go-search">بحث في الكتاب المقدس</button></div>' +
+      (READY ? '' : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint">' + esc(LOADMSG) + '</p>') +
+      '</div>';
+    h += '<div id="sugbox">' + viewSuggestions() + '</div>';
+    h += '<p class="hint" style="text-align:center;margin-top:14px"><button class="btn ghost small" data-a="go-set">الإعدادات</button></p>';
+    return h;
+  }
+  function guard() {
+    if (!ST.orig) return '<span class="chipstate">مفيش إضافات لسه</span>';
+    var ok = isSubseq(ST.orig, ST.text || '');
+    return ok ? '<span class="chipstate">كلامك زي ما هو ✓</span>'
+      : '<span class="chipstate bad">فيه تعديل في كلامك</span>';
+  }
+  function viewSuggestions() {
+    if (BUSY) return '<div class="card"><p class="loading">بدوّر على آيات على قد كلامك…</p></div>';
+    if (!SUG) return '';
+    var h = '<div class="card"><h2><span class="dot"></span>آيات مقترحة على كلامك</h2>';
+    if (SUG.topics && SUG.topics.length) {
+      var names = { love: 'المحبة', repent: 'التوبة', faith: 'الإيمان', hope: 'الرجاء', pray: 'الصلاة', humility: 'الاتضاع', service: 'الخدمة', peace: 'السلام', trial: 'الضيق', thanks: 'الشكر', joy: 'الفرح', patience: 'الصبر', salvation: 'الخلاص', sin: 'الخطية', heal: 'الشفاء', shepherd: 'الراعي', light: 'النور', mary: 'العذراء', cross: 'الصليب', resurrect: 'القيامة', grace: 'النعمة', giving: 'العطاء', feargod: 'مخافة الله', word: 'الكلمة', church: 'الكنيسة', family: 'الأسرة', death: 'الرحيل', nativity: 'الميلاد', youth: 'الشباب' };
+      h += '<div class="chips">' + SUG.topics.map(function (x) { return '<span class="chip">' + esc(names[x.id] || x.id) + '</span>'; }).join('') + '</div>';
+    }
+    if (!SUG.verses.length) {
+      h += '<p class="hint">محتاج كلام أكتر عشان أقدر أقترح. اكتب فقرة أو فقرتين وبعدين دوس تاني.</p></div>';
+      return h;
+    }
+    SUG.verses.forEach(function (v, i) {
+      h += '<div class="sug">' +
+        '<div class="sh"><span class="ref">' + esc(v.ref) + '</span></div>' +
+        '<p class="vt">' + esc(v.text) + '</p>' +
+        '<div class="acts"><button class="btn small" data-a="add-v" data-i="' + i + '">أضف الآية</button>' +
+        (v.saying ? '<button class="btn ghost small" data-a="add-s" data-i="' + i + '">أضف القول</button>' : '') + '</div>' +
+        (v.saying ? '<div class="say"><div class="fa">' + esc(v.saying.father) + '</div>' +
+          '<p class="st">' + esc(v.saying.text) + '</p>' +
+          '<span class="sr">' + esc(v.saying.ref ? v.saying.ref : 'من تفسير القمص تادرس يعقوب ملطي على ' + v.ref) +
+          (v.saying.link ? ' · <a href="' + esc(v.saying.link) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>' : '') + '</span></div>' : '') +
+        '</div>';
+    });
+    if (SUG.sayings && SUG.sayings.length) {
+      h += '<h2 style="margin-top:16px"><span class="dot"></span>أقوال على الموضوع نفسه</h2>';
+      SUG.sayings.forEach(function (s, i) {
+        h += '<div class="sug"><div class="sh"><span class="ref">' + esc(s.verse) + '</span></div>' +
+          '<p class="st">' + esc(s.text) + '</p>' +
+          '<span class="sr">' + esc(s.father) + (s.ref ? ' · ' + esc(s.ref) : ' · من تفسير القمص تادرس يعقوب ملطي') + '</span>' +
+          '<div class="acts"><button class="btn small" data-a="add-q" data-i="' + i + '">أضف القول</button></div></div>';
+      });
+    }
+    h += '<div class="row" style="margin-top:12px"><button class="btn ghost" data-a="sug">اقترح غيرها</button>' +
+      '<button class="btn ghost" data-a="copy">انسخ الناتج كله</button></div></div>';
+    return h;
+  }
+
+  /* ===== صفحة البحث ===== */
+  function viewSearch() {
+    var h = header('بحث في الكتاب المقدس', 'نص فان دايك كله — 66 سفر', '#/e', 'رجوع');
+    h += '<div class="card"><div class="searchbar"><input id="q" type="search" placeholder="اكتب كلمة أو عبارة… مثال: النعمة والحق" value="' + esc(Q) + '" autocomplete="off" enterkeyhint="search"></div>' +
+      '<p class="hint">بتدور على كلمة أو جملة، والنتيجة تظهر بالآية ومرجعها. دوس على أي نتيجة تنزل في المقال.</p>';
+    if (!READY) h += '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint">' + esc(LOADMSG) + '</p>';
+    if (RES) {
+      h += '<div class="res">' + (RES.length ? RES.map(function (r, i) {
+        return '<div class="r" data-a="pick" data-i="' + i + '"><span class="rr">' + esc(r.ref) + '</span><div class="rt">' + esc(r.text) + '</div></div>';
+      }).join('') : '<p class="hint">مفيش نتيجة بالكلمات دي. جرّب كلمة أقصر.</p>') + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* ===== الإعدادات ===== */
+  function viewSet() {
+    var h = header('الإعدادات', 'شكل السطر اللي بينزل في المقال', '#/', 'رجوع');
+    function seg(name, val, opts) {
+      return '<div class="seg">' + opts.map(function (o) {
+        return '<button data-a="set" data-k="' + name + '" data-v="' + o[0] + '" class="' + (String(SET[name]) === o[0] ? 'on' : '') + '">' + o[1] + '</button>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="card">' +
+      '<div class="opt"><div><div class="ol">شكل العلامة</div><div class="od">«صياغة» معناها: الآية بين «» والقول بيبدأ بـ«يقول الأب …» — فيتلوّنوا في تطبيق صياغة على طول.</div></div>' +
+      seg('fmt', SET.fmt, [['siyagha', 'صياغة'], ['diamond', '❖'], ['star', '✦']]) + '</div>' +
+      '<div class="opt"><div><div class="ol">المراجع</div><div class="od">مرجع الآية، ومرجع القول الآبائي بعد كل سطر.</div></div>' +
+      seg('refs', SET.refs, [['true', 'ظاهرة'], ['false', 'مخفية']]) + '</div>' +
+      '<div class="opt"><div><div class="ol">سطر فاضي بين كل إضافة</div><div class="od">يخلي الشكل أهدى في الطباعة.</div></div>' +
+      seg('gap', SET.gap, [['true', 'نعم'], ['false', 'لا']]) + '</div>' +
+      '<div class="opt"><div><div class="ol">الوضع</div><div class="od">نهاري أو ليلي.</div></div>' +
+      seg('theme', SET.theme, [['light', 'نهاري'], ['dark', 'ليلي']]) + '</div>' +
+      '<p class="hint">ملاحظة: لو الآية فيها تنصيص جوّاها، بيتحول لعلامات " " عشان صياغة تلوّن الآية كلها مرة واحدة. الكلمات ما بتتغيّرش.</p>' +
+      '</div>';
+    return h;
+  }
+
+  /* ===== الرسم ===== */
+  function grow(ta) {
+    if (!ta) return;
+    ta.style.height = 'auto';
+    var h = ta.scrollHeight + 4, max = Math.round(window.innerHeight * 0.72);
+    ta.style.height = Math.min(Math.max(h, 230), Math.max(max, 230)) + 'px';
+    ta.style.overflowY = h > max ? 'auto' : 'hidden';
+  }
+
+  function render() {
+    var r = route(), h;
+    if (r === '') h = viewHome();
+    else if (r === 'e') h = viewEditor();
+    else if (r === 's') h = viewSearch();
+    else if (r === 'set') h = viewSet();
+    else h = viewHome();
+    $app.innerHTML = '<div class="wrap">' + h + '</div>' +
+      '<footer class="credit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span style="color:var(--acc)">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم<br>نص الكتاب المقدس: ترجمة فان دايك · الأقوال: مكتبة أقوال الآباء من تفسير القمص تادرس يعقوب ملطي</p></footer>';
+    applyLook();
+    bind();
+    grow(document.getElementById('art'));
+  }
+  function renderSoft() { /* تحديث شريط التحميل بدون ما نفقد المؤشر */
+    var b = document.querySelector('.bar i'); if (b) b.style.width = Math.round(PROG * 100) + '%';
+    var m = document.getElementById('loadmsg'); if (m) m.textContent = LOADMSG + ' — مرة واحدة بس، وبعد كده التطبيق يشتغل أوفلاين.';
+  }
+  function scrollToSug() {
+    var b = document.getElementById('sugbox');
+    if (b && b.scrollIntoView) setTimeout(function () { b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  }
+
+  /* ===== الأحداث ===== */
+  function bind() {
+    var tb = document.getElementById('tb');
+    if (tb) tb.onclick = function () { SET.theme = SET.theme === 'dark' ? 'light' : 'dark'; save(LS_SET, SET); render(); };
+    var ta = document.getElementById('art');
+    if (ta) {
+      ta.addEventListener('input', function () {
+        ST.text = ta.value;
+        grow(ta);
+        if (!ST.orig && ST.text.trim()) ST.orig = '';
+        save(LS_ART, ST);
+        var g = document.getElementById('guard'); if (g) g.innerHTML = guard();
+        var m = ta.closest('.card').querySelector('.meta span'); if (m) { var w = (ST.text.trim().match(/\S+/g) || []).length; m.textContent = w ? (ar(w) + ' كلمة') : 'لسه فاضي'; }
+      });
+      ta.addEventListener('paste', function () {
+        setTimeout(function () {
+          ST.text = ta.value;
+        grow(ta); ST.orig = ta.value; ST.blocks = []; ST.undo = [];
+          save(LS_ART, ST); render();
+        }, 30);
+      });
+    }
+    var q = document.getElementById('q');
+    if (q) {
+      var tm = null;
+      q.addEventListener('input', function () {
+        Q = q.value;
+        clearTimeout(tm);
+        tm = setTimeout(function () {
+          if (!READY) return;
+          if (Q.trim().length < 2) { RES = null; return; }
+          W.postMessage({ cmd: 'search', q: Q });
+        }, 260);
+      });
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-a]') : null;
+    if (!t) return;
+    var a = t.getAttribute('data-a'), i = +t.getAttribute('data-i');
+    if (a === 'fs+') { SET.fs = Math.min(1.6, +(SET.fs + 0.1).toFixed(2)); save(LS_SET, SET); render(); }
+    else if (a === 'fs-') { SET.fs = Math.max(0.8, +(SET.fs - 0.1).toFixed(2)); save(LS_SET, SET); render(); }
+    else if (a === 'fs0') { SET.fs = 1; save(LS_SET, SET); render(); }
+    else if (a === 'lh') { SET.lh = (SET.lh + 1) % 6; save(LS_SET, SET); render(); }
+    else if (a === 'undo') {
+      if (ST.undo && ST.undo.length) { ST.text = ST.undo.pop(); ST.blocks = (ST.blocks || []).slice(0, -1); save(LS_ART, ST); render(); toast('اتشال آخر إضافة'); }
+      else toast('مفيش حاجة أترجع');
+    }
+    else if (a === 'copy') { copyText(ST.text || ''); }
+    else if (a === 'go-edit') location.hash = '#/e';
+    else if (a === 'go-search') location.hash = '#/s';
+    else if (a === 'go-set') location.hash = '#/set';
+    else if (a === 'go-sug') { location.hash = '#/e'; setTimeout(function () { askSuggest(); }, 60); }
+    else if (a === 'sug') askSuggest();
+    else if (a === 'reset') { if (confirm('تبدأ مقال جديد؟ المقال المحفوظ هيتشال.')) { ST = { orig: '', text: '', blocks: [], undo: [] }; SUG = null; save(LS_ART, ST); render(); } }
+    else if (a === 'demo') { demo(); }
+    else if (a === 'add-v') { insertBlock(verseLine(SUG.verses[i])); }
+    else if (a === 'add-s') { var v = SUG.verses[i]; if (v && v.saying) insertBlock(sayingLine(v.saying)); }
+    else if (a === 'add-q') { var s = SUG.sayings[i]; if (s) insertBlock(sayingLine(s)); }
+    else if (a === 'pick') { var r = RES[i]; if (r) { insertBlock(verseLine(r)); location.hash = '#/e'; } }
+    else if (a === 'set') {
+      var k = t.getAttribute('data-k'), v = t.getAttribute('data-v');
+      if (k === 'refs' || k === 'gap') SET[k] = (v === 'true');
+      else SET[k] = v;
+      save(LS_SET, SET); render();
+    }
+  }, true);
+
+  function copyText(txt) {
+    if (!txt) { toast('مفيش نص ينسخ'); return; }
+    var done = function () { toast('اتنسخ — الصقه في صياغة'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('ما قدرتش أنسخ — حدّد النص وانسخه'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function askSuggest() {
+    if (!READY) { toast('لسه بحمّل النص، ثانية'); return; }
+    var txt = (ST.text || '').trim();
+    if (txt.length < 60) { toast('اكتب فقرة على الأقل'); return; }
+    BUSY = true; render();
+    W.postMessage({ cmd: 'suggest', text: txt, n: 4, seed: Math.random() });
+  }
+
+  var DEMO = 'المحبة هي الوصية العظمى التي أوصانا بها السيد المسيح. قال إن محبة الله من كل القلب ومحبة القريب كالنفس هي أعظم وصية في الناموس. والمحبة ليست شعوراً عابراً، بل بذل وعطاء وتأنٍّ ورفق. ومن لا يحب لم يعرف الله، لأن الله محبة. وبالمحبة يعرف العالم أننا تلاميذ المسيح، لأنها العلامة التي تميّز أولاده. فلتكن محبتنا بلا رياء، تخدم ولا تنتظر مقابل، وتغفر كما غفر لنا.';
+  function demo() { ST = { orig: DEMO, text: DEMO, blocks: [], undo: [] }; save(LS_ART, ST); location.hash = '#/e'; }
+
+  /* ===== شريط علوي يختفي مع النزول ===== */
+  var lastY = 0;
+  window.addEventListener('scroll', function () {
+    var hd = document.querySelector('header.top'); if (!hd) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if (y <= 8) hd.classList.remove('hide');
+    else if (y > lastY + 8 && y > 90) hd.classList.add('hide');
+    else if (y < lastY - 8) hd.classList.remove('hide');
+    lastY = y;
+  }, { passive: true });
+
+  window.addEventListener('hashchange', function () { RES = null; if (route() !== 'e') SUG = SUG; render(); window.scrollTo(0, 0); });
+
+  /* ===== البداية ===== */
+  applyLook(); render(); startWorker();
+  if (route() === '' && (ST.text || '').trim()) { /* كمّل من حيث وقفت */ }
+})();

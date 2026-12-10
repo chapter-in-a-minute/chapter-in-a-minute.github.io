@@ -1,0 +1,251 @@
+/* ═══════════════════════════════════════════════════════════════════
+   shield v1 — طبقة الحماية والفصل المشتركة لكل service workers
+   تتكتب أول الملف قبل أي كود تاني. وظيفتها ٤ حاجات:
+   1) ممنوع أي SW يمسح كاش مش بتاعه (حتى لو الكود بتاعه غلط).
+   2) ممنوع skipWaiting قبل ما التثبيت (تخزين القشرة) يخلص.
+   3) الـSW بيتعامل مع طلبات نطاقه هو بس + تبعياته المسجّلة، ومش بيرجّع
+      خطأ شبكة أبدًا للصفحة (لازم Response حقيقي دايمًا).
+   4) أي صفحة HTML بتخرج من الـSW بتاخد هيدرز أمان (CSP وغيره).
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var APP = 'tansiq';
+  var PREFIXES = ["tansiq-shell-", "tansiq-imm-"];
+  var SCOPE_PATH = '/tansiq/';
+  var DEPS = [];
+  var EXCLUDE = [];
+
+  var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
+  var SEC = {
+    'Content-Security-Policy': CSP,
+    'Referrer-Policy': 'no-referrer',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Permissions-Policy': 'geolocation=(), camera=(), microphone=(), payment=(), usb=()',
+    'Cross-Origin-Opener-Policy': 'same-origin'
+  };
+
+  var OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">جرّب تفتحه تاني بعد شوية. لو المشكلة فضلت، افتح التطبيق من النت مرة واحدة.</p></div></body></html>';
+
+  function isOwn(name) {
+    var n = String(name);
+    for (var i = 0; i < PREFIXES.length; i++) if (n.indexOf(PREFIXES[i]) === 0) return true;
+    return false;
+  }
+  function inScope(path) {
+    if (path.indexOf(SCOPE_PATH) === 0) return true;
+    for (var i = 0; i < DEPS.length; i++) if (path.indexOf(DEPS[i]) === 0) return true;
+    return false;
+  }
+  function excluded(path) {
+    for (var i = 0; i < EXCLUDE.length; i++) if (path.indexOf(EXCLUDE[i]) === 0) return true;
+    return false;
+  }
+
+  /* (١) قفل المسح: أي كاش مش بتاع التطبيق ده مرفوض، والكود مايعرفش يمسحه */
+  try {
+    var _del = CacheStorage.prototype.delete;
+    CacheStorage.prototype.delete = function (name) {
+      if (!isOwn(name)) {
+        try { console.warn('[shield:' + APP + '] blocked foreign cache delete: ' + name); } catch (e) { }
+        return Promise.resolve(false);
+      }
+      return _del.call(this, name);
+    };
+  } catch (e) { }
+
+  /* (٣-أ) شبكة أمان لنتيجة الطلب: مفيش Response.error ولا undefined للصفحة */
+  function offlinePage() {
+    return new Response(OFFLINE_HTML, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  }
+  function failResponse(req) {
+    if (req && req.mode === 'navigate') return offlinePage();
+    return new Response('', { status: 504, statusText: 'offline' });
+  }
+  function withHeaders(res) {
+    try {
+      var ct = (res.headers.get('Content-Type') || '');
+      if (ct.indexOf('text/html') === -1) return res;
+      var h = new Headers(res.headers);
+      /* الجسم هنا مفكوك بالفعل، فلازم نشيل هيدرز الضغط/الطول وإلا المتصفح يحاول يفكّه تاني */
+      h.delete('Content-Encoding'); h.delete('Content-Length'); h.delete('Transfer-Encoding');
+      for (var k in SEC) h.set(k, SEC[k]);
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    } catch (e) { return res; }
+  }
+  function harden(req, p) {
+    return Promise.resolve(p).then(function (res) {
+      if (!res || typeof res !== 'object' || !('headers' in res) || res.status === 0 || res.type === 'error') {
+        return failResponse(req);
+      }
+      return withHeaders(res);
+    }, function () { return failResponse(req); });
+  }
+
+  var _add = self.addEventListener.bind(self);
+  var _skip = self.skipWaiting ? self.skipWaiting.bind(self) : null;
+  var readyResolve;
+  var ready = new Promise(function (r) { readyResolve = r; });
+  setTimeout(function () { try { readyResolve(); } catch (e) { } }, 20000);
+
+  /* (٢) skipWaiting محكوم بقاعدتين:
+     - مايتنفذش قبل ما التثبيت (تخزين القشرة) يخلص.
+     - لو فيه نسخة قديمة شغالة (تحديث)، مايتنفّذش لوحده: بيستنى رسالة 'skip'
+       من الصفحة (زرار «حدّث الآن»). أول تثبيت أصلًا بيتفعّل عادي.
+     وبكده النسخة الجديدة تفضل «مستنية» والكاش القديم مايتمسحش، والزرار يضوي. */
+  var skipRequested = false;
+  var hadController = false;
+  try { hadController = !!(self.registration && self.registration.active); } catch (e) { }
+  _add('message', function (ev) {
+    try {
+      var d = ev && ev.data;
+      if (d === 'skip' || (d && typeof d === 'object' && d.type === 'SKIP_WAITING')) skipRequested = true;
+    } catch (e) { }
+  });
+  if (_skip) {
+    self.skipWaiting = function () {
+      ready.then(function () {
+        if (!skipRequested && hadController) return; /* استنى دورك */
+        try { _skip(); } catch (e) { }
+      });
+      return Promise.resolve();
+    };
+  }
+
+  self.addEventListener = function (type, fn, opts) {
+    if (typeof fn !== 'function') return _add(type, fn, opts);
+
+    if (type === 'install') {
+      return _add(type, function (ev) {
+        var waits = [];
+        var _w = ev.waitUntil.bind(ev);
+        ev.waitUntil = function (p) { waits.push(Promise.resolve(p)); return _w(p); };
+        try { fn(ev); } catch (e) { try { console.error('[shield] install error', e); } catch (e2) { } }
+        Promise.all(waits).then(function () { readyResolve(); }, function () { readyResolve(); });
+      }, opts);
+    }
+
+    if (type !== 'fetch') return _add(type, fn, opts);
+
+    return _add(type, function (ev) {
+      var req = ev.request;
+      if (!req || req.method !== 'GET') return;
+      var url;
+      try { url = new URL(req.url); } catch (e) { return; }
+      if (url.origin !== self.location.origin) return;      /* مش أصلنا */
+      if (!inScope(url.pathname)) return;                    /* مش نطاقنا */
+      if (excluded(url.pathname)) return;                    /* تطبيق تاني على نفس الأصل */
+      var _resp = ev.respondWith.bind(ev);
+      ev.respondWith = function (p) { _resp(harden(req, p)); };
+      try { fn(ev); } catch (e) {
+        try { console.error('[shield] fetch error', e); } catch (e2) { }
+        _resp(Promise.resolve(failResponse(req)));
+      }
+    }, opts);
+  };
+})();
+
+'use strict';
+/* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
+   ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
+   الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
+const BUILD = 'BUILD_TANSIQ_1';
+const SHELL = 'tansiq-shell-' + BUILD;
+const IMMC = 'tansiq-imm-' + BUILD;
+const DATA = 'tansiq-data-' + BUILD;
+const SHELL_FILES = [
+  'index.html', 'style.css', 'app.js', 'engine.js', 'worker.js', 'manifest.webmanifest',
+  'icons/icon-192.png', 'icons/icon-96.png', 'icons/icon-32.png', 'icons/icon-180.png',
+  'icons/icon-512.png', 'icons/icon-maskable-512.png'
+];
+const IMM_FILES = [
+  'fonts/amiri-400.c35e08d6.woff2', 'fonts/amiri-700.eab4a738.woff2',
+  'fonts/aref-ruqaa.616342d1.woff2', 'fonts/noto-naskh.woff2'
+];
+const scopeURL = function (p) { return new URL(p, self.registration.scope).href; };
+
+self.addEventListener('install', function (e) {
+  e.waitUntil((async function () {
+    const c = await caches.open(SHELL);
+    await Promise.all(SHELL_FILES.map(function (p) {
+      return c.add(new Request(p, { cache: 'no-cache' })).catch(function () { return 0; });
+    }));
+  })());
+  self.skipWaiting();
+});
+
+async function warmImm() {
+  const c = await caches.open(IMMC);
+  await Promise.all(IMM_FILES.map(async function (p) {
+    const u = scopeURL(p);
+    if (await c.match(u)) return 0;
+    try { const r = await fetch(u, { credentials: 'same-origin' }); if (r && r.ok) await c.put(u, r); } catch (e) { }
+  }));
+}
+self.addEventListener('message', function (e) {
+  if (e.data === 'skip') return self.skipWaiting();
+  if (e.data && e.data.type === 'warm') e.waitUntil(warmImm());
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    const keys = await caches.keys();
+    for (const k of keys) {
+      const mine = k.indexOf('tansiq-shell-') === 0 || k.indexOf('tansiq-imm-') === 0 || k.indexOf('tansiq-data-') === 0;
+      if (mine && k !== SHELL && k !== IMMC && k !== DATA) await caches.delete(k);
+    }
+    await self.clients.claim();
+  })());
+});
+
+function offlinePage() {
+  return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تنسيق</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,Tahoma,Arial;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fffdf7;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش</div><p style="margin:0;font-size:.9rem;line-height:1.7;color:#6b5d4d">افتحه من النت مرة واحدة وبعدها يشتغل أوفلاين.</p></div></body></html>', { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
+self.addEventListener('fetch', function (e) {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  const p = url.pathname;
+  if (p.indexOf('/tansiq/') !== 0) return;
+
+  if (req.mode === 'navigate') {
+    e.respondWith((async function () {
+      try {
+        const r = await fetch(req, { cache: 'no-cache' });
+        if (r && r.ok) { const c = await caches.open(SHELL); c.put('index.html', r.clone()).catch(function () { }); return r; }
+      } catch (err) { }
+      const c = await caches.open(SHELL);
+      const hit = await c.match('index.html', { ignoreSearch: true });
+      return hit || offlinePage();
+    })());
+    return;
+  }
+
+  if (p.indexOf('/tansiq/data/') === 0) {
+    e.respondWith((async function () {
+      const c = await caches.open(DATA);
+      const hit = await c.match(req, { ignoreSearch: true });
+      const net = fetch(req).then(function (r) {
+        if (r && r.ok) c.put(req, r.clone()).catch(function () { });
+        return r;
+      }).catch(function () { return null; });
+      if (hit) { net.catch(function () { }); return hit; }
+      const r = await net;
+      return r || new Response('', { status: 504 });
+    })());
+    return;
+  }
+
+  e.respondWith((async function () {
+    const c1 = await caches.open(IMMC), c2 = await caches.open(SHELL);
+    const hit = (await c1.match(req, { ignoreSearch: true })) || (await c2.match(req, { ignoreSearch: true }));
+    if (hit) return hit;
+    try {
+      const r = await fetch(req);
+      if (r && r.ok) { c2.put(req, r.clone()).catch(function () { }); }
+      return r;
+    } catch (err) { return new Response('', { status: 504 }); }
+  })());
+});
