@@ -406,3 +406,13 @@ html[data-theme=light]{background:#f5efe3!important}
 @media(min-width:700px){.totop{inset-inline-end:8px!important}}
 /* مسافة تحت آخر صف/عظة عشان الزرار ما يلمسهاش */
 .wrap{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+
+/* ===== ١٠ ديسمبر: حبة «رجوع» واحدة يمين، زي القطمارس (٧٨×٤٤ · ٩٩٩px · شيفرون + «رجوع») ===== */
+header.top{position:relative}
+#backPill{position:absolute!important;right:14px!important;left:auto!important;top:10px!important;width:78px!important;min-width:78px!important;max-width:78px!important;height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;color:#7c2233!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none;z-index:60;padding:0!important}
+#backPill::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}
+html[data-theme=dark] #backPill,html.night #backPill{background:#241d17!important;border-color:rgba(217,179,106,.75)!important;color:#d08a97!important}
+html[data-theme=dark] #backPill::before,html.night #backPill::before{color:#d9b36a}
+#app .wrap header.top a.tbk .bl{display:none!important}
+/* قرار Main: الوضع الليلي شمال فوق، والحبة يمين على نفس الصف */
+#app .wrap header.top .tbtn.thm{inset-inline-start:auto!important;left:14px!important;right:auto!important}

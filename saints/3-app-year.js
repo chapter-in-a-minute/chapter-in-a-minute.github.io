@@ -134,9 +134,13 @@
       '<button class="tbtn" type="button" data-z="0" aria-label="حجم النص الحالي" id="zp">' + Math.round(getZoom() * 100) + '%</button>' +
       '<button class="tbtn" type="button" data-z="1" aria-label="تكبير النص">A+</button>';
   }
-  function topHtml(withSearch) {
+  function topHtml(withSearch, fallback) {
+    var previous = history.state && history.state.saintsFrom;
+    var back = previous || fallback || '/';
     var h = '<header class="top"><div class="wrap"><div class="row">' +
-      '<a class="logo" href="#/">كل القديسين</a><div class="tools">' + zoomBtns() + '<button class="tbtn" id="thm" type="button"></button></div></div>';
+      '<a class="saints-back" href="' + esc(back) + '" aria-label="رجوع">رجوع</a>' +
+      '<span class="logo">كل القديسين</span><button class="tbtn" id="thm" type="button"></button></div>' +
+      '<div class="tools">' + zoomBtns() + '</div>';
     if (withSearch) {
       h += '<div class="search' + (state.q ? ' has' : '') + '">' +
         '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
@@ -221,7 +225,7 @@
 
   /* ---------- month index ---------- */
   function viewMonths() {
-    var h = topHtml(false) + '<div class="wrap"><a class="back" href="#/">← رجوع للفهرس</a>';
+    var h = topHtml(false, '#/') + '<div class="wrap">';
     h += '<section class="sec"><h2>شهور السنة القبطية</h2><p class="note">المدخل الثانوي: تتصفح بالشهر واليوم، أو تدور بالاسم من الفهرس الأبجدي.</p><div class="dl">';
     for (var i = 1; i <= 13; i++) {
       var n = D.syn.filter(function (e) { return monNum(e.d) === i; }).length;
@@ -232,7 +236,7 @@
   }
 
   function viewMonth(m) {
-    var h = topHtml(false) + '<div class="wrap"><a class="back" href="#/months">← رجوع للشهور</a>';
+    var h = topHtml(false, '#/months') + '<div class="wrap">';
     h += '<section class="sec"><h2>' + (MN[m - 1] || '') + '</h2><p class="note">كل ذكرى الشهر بالترتيب اليومي. اللي عنده سيرة في الكتاب مكتوب جنبه «سيرة كاملة».</p><div id="mbody"><div class="skel"></div></div></section></div>';
     app.innerHTML = h; after();
     var my = tok;
@@ -259,7 +263,7 @@
 
   /* ---------- detail ---------- */
   function detailShell(heroHtml, tabsHtml) {
-    return topHtml(false) + '<div class="wrap"><a class="back" href="#/">← رجوع للفهرس</a>' + heroHtml + (tabsHtml || '') + '<div id="body"><div class="skel" style="height:220px;margin-top:16px"></div></div></div>';
+    return topHtml(false, '#/') + '<div class="wrap">' + heroHtml + (tabsHtml || '') + '<div id="body"><div class="skel" style="height:220px;margin-top:16px"></div></div></div>';
   }
   function synBlock(e, full, linked) {
     var h = '<article class="synitem"><div class="synhead"><span class="daybadge">' + esc(dayLabel(e.d)) + '</span><span class="tag">' + esc(e.k) + '</span>' +
@@ -300,7 +304,7 @@
   }
   function viewChar(id, tab) {
     var c = D.charById[id];
-    if (!c) { app.innerHTML = '<div class="empty">مفيش شخص بالرقم ده.</div>'; return; }
+    if (!c) { app.innerHTML = topHtml(false, '#/') + '<div class="empty">مفيش شخص بالرقم ده.</div>'; after(); return; }
     var hasSyn = (c.days || []).length > 0;
     if (!hasSyn) tab = 'bible';
     var hero = '<div class="ch-hero"><span class="pic">' + (c.img ? '<img src="' + esc(IMG[c.id + '.jpg'] || '') + '" alt="">' : esc(firstLetter(c.name))) + '</span>' +
@@ -345,7 +349,7 @@
   }
   function viewEntry(id) {
     var e = D.synById[id];
-    if (!e) { app.innerHTML = '<div class="empty">مفيش ذكرى بالرقم ده.</div>'; return; }
+    if (!e) { app.innerHTML = topHtml(false, '#/') + '<div class="empty">مفيش ذكرى بالرقم ده.</div>'; after(); return; }
     var hero = '<div class="ch-hero syn"><span class="pic">' + esc(firstLetter(e.n)) + '</span><div><h1>' + esc(e.n) + '</h1>' +
       '<div class="meta"><b>' + esc(e.k) + '</b> · ' + esc(dayLabel(e.d)) + '</div></div></div>';
     app.innerHTML = detailShell(hero); after();
@@ -402,7 +406,10 @@
     document.querySelectorAll('[data-tab]').forEach(function (b) {
       b.addEventListener('click', function () {
         var t = b.getAttribute('data-tab'); var m = (location.hash || '').match(/^#\/c\/([^/]+)/);
-        if (m) location.hash = '#/c/' + m[1] + (t === 'syn' ? '/syn' : '');
+        if (m) {
+          history.replaceState(history.state, '', '#/c/' + m[1] + (t === 'syn' ? '/syn' : ''));
+          route();
+        }
       });
     });
     document.querySelectorAll('[data-z]').forEach(function (b) {
@@ -439,5 +446,23 @@
     build();
     route();
   }).catch(function () { app.innerHTML = '<div class="empty">تعذّر تحميل البيانات. جرّب تحديث الصفحة.</div>'; });
+  app.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    if (link.classList.contains('saints-back')) {
+      if (history.state && history.state.saintsFrom === href) {
+        e.preventDefault();
+        history.back();
+      }
+      return;
+    }
+    var current = location.hash || '#/';
+    if (href.indexOf('#/') !== 0 || href === current) return;
+    e.preventDefault();
+    history.pushState({ saintsFrom: current }, '', href);
+    route();
+  });
   window.addEventListener('hashchange', route);
 })();
