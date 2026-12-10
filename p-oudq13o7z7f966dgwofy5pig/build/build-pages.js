@@ -72,12 +72,11 @@ if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.document
   <div class="hd-in">
     <div class="hd-top">
       <div class="side"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
-      <a class="hd-icon" href="/p-oudq13o7z7f966dgwofy5pig/" aria-label="افهم النفسية"><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="84" height="84"></a>
-      ${o.back ? `<div class="side end"><a class="pillbtn bk" href="${o.back}" data-back aria-label="رجوع">${arrowL}<span>رجوع</span></a></div>` : '<div class="side end"></div>'}
-    </div>
-    <div class="hd-t">
-      <h1>${o.h1||'افهم النفسية'}</h1>
-      <p>${o.sub||'علم النفس والاضطرابات والسلوك بلغة واضحة'}</p>
+      <div class="hd-t">
+        <h1>${o.h1||'افهم النفسية'}</h1>
+        <p>${o.sub||'علم النفس والاضطرابات والسلوك بلغة واضحة'}</p>
+      </div>
+      <a class="hd-icon${o.back?' back':''}" href="/p-oudq13o7z7f966dgwofy5pig/"${o.back?' data-back aria-label="رجوع"':' aria-label="افهم النفسية"'}><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="56" height="56">${o.back?'<span class="bl">رجوع</span>':''}</a>
     </div>
     ${TOOLS}
   </div>
