@@ -26,12 +26,12 @@
 <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
 <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
-<link rel="manifest" href="manifest.webmanifest?v=p9e1c4b27">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=p9e1c4b27">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=p9e1c4b27">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=p9e1c4b27">
-<link rel="stylesheet" href="data/f/Tajawal700.css?v=p9e1c4b27">
-<link rel="stylesheet" href="data/f/Cairo400.css?v=p9e1c4b27">
+<link rel="manifest" href="manifest.webmanifest?v=pbc9a87e5">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pbc9a87e5">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pbc9a87e5">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pbc9a87e5">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=pbc9a87e5">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=pbc9a87e5">
 <style>
 :root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b;
  --bg:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,#f7f2e8 60%,#efe7d6 100%);--btn:var(--wine);--btn2:var(--wine);--on:var(--ink);--tabtxt:var(--wine);--sheet:#fffdf8;--star:var(--gold);--chipb:var(--gold);--chipt:var(--wine);--glow:rgba(60,42,34,.22)}
@@ -516,14 +516,14 @@ html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
 
 <script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);var _d=new URLSearchParams(location.search).get('d');if(_d)document.documentElement.setAttribute('data-d',_d);</script>
 <script>(function(){function f(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--h',Math.round(h)+'px');}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,200)});if(window.visualViewport)visualViewport.addEventListener('resize',f);})();</script>
-<script src="data/scenes.js?v=p9e1c4b27"></script>
+<script src="data/scenes.js?v=pbc9a87e5"></script>
 <script>
 // الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
 window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false,
   cairo900:false, tajawal900:false, almarai800:false, messiri:false, reemkufi:false, notokufi:false,
   amiri:false, scheherazade:false, lateef:false, rakkas:false, lalezar:false, ruqaaInk:false};
 </script>
-<script src="engine.js?v=p9e1c4b27"></script>
+<script src="engine.js?v=pbc9a87e5"></script>
 <script>
 (function(){
   var shown=false, ov=null, tries=0;
@@ -601,7 +601,7 @@ function loadScene(sc){
       i.src = (retry && !/^(data|blob):/i.test(src)) ? src + '?r=1' : src;
     };
     if (window.SCENE_PREV && window.SCENE_PREV[sc.id]) { done(true); return; }
-    var t = document.createElement('script'); t.src = sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js?v=p9e1c4b27');
+    var t = document.createElement('script'); t.src = sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js?v=pbc9a87e5');
     t.onload = function(){ done(true); };
     t.onerror = function(){ var t2 = document.createElement('script'); t2.src = (sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js')) + '?r=' + Date.now();
       t2.onload = function(){ done(true); }; t2.onerror = function(){ rej(); }; document.head.appendChild(t2); };
@@ -620,7 +620,7 @@ function sharpScene(sc){
     try { draw(); } catch(e) {}
   };
   i.onerror = function(){ sharpP[sc.id] = 0; };
-  i.src = sceneFile(sc.id, 1) || ('data/p/' + sc.id + '.webp?v=p9e1c4b27');
+  i.src = sceneFile(sc.id, 1) || ('data/p/' + sc.id + '.webp?v=pbc9a87e5');
 }
 // الصورة الكبيرة (2160×2700) بتتحمّل وقت التصدير بس، عشان الشاشة تفضل خفيفة
 var fullCache = {}, fullP = {};
@@ -632,7 +632,7 @@ function loadFull(sc){
     var done = function(){ var src = window.SCENE_SRC && window.SCENE_SRC[sc.id]; if (!src) { res(null); return; }
       var i = new Image(); i.onload = function(){ fullCache[sc.id] = i; res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p9e1c4b27'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pbc9a87e5'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
   });
   return fullP[sc.id];
 }
@@ -650,7 +650,7 @@ function loadHi(sc){
   hiP[sc.id] = new Promise(function(res){
     var done = function(){ var src = window.SCENE_HI && window.SCENE_HI[sc.id]; if (!src) { res(null); return; } var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_HI && window.SCENE_HI[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=p9e1c4b27'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=pbc9a87e5'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
   });
   return hiP[sc.id];
 }
@@ -889,7 +889,7 @@ function ensureFont(id){
   fontP[id] = new Promise(function(res){
     var fin = function(){ document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ if (window.AYAT_READY && id in window.AYAT_READY) window.AYAT_READY[id] = true; res(); }, res); };
     if (id === 'tajawal' || id === 'cairo') { fin(); return; }
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=p9e1c4b27';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pbc9a87e5';
     l.onload = fin; l.onerror = function(){ res(); }; document.head.appendChild(l);
   });
   return fontP[id];
