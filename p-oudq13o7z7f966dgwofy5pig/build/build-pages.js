@@ -63,6 +63,7 @@ ${SPLASH}
 <script>try{var t=localStorage.getItem("psy.theme");if(t)document.documentElement.setAttribute("data-theme",t);
 var z=localStorage.getItem("psy.z"),lh=localStorage.getItem("psy.lh");
 if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.documentElement.style.setProperty("--lh",lh);}catch(e){}</script>
+<script>/* روابط قديمة زي #/brain تروح لصفحة القسم الجديدة */(function(){var h=(location.hash||"").replace("#","");if(h.charAt(0)==="/")h=h.slice(1);if(h.charAt(h.length-1)==="/")h=h.slice(0,-1);if(!h)return;var ids={intro:1,brain:1,personality:1,psychopathy:1,disorders:"psychopathy",why:1,child:1,treatment:1,spiritual:1,skills:1};if(ids[h]!==undefined)location.replace("/p-oudq13o7z7f966dgwofy5pig/sec/"+(ids[h]===1?h:ids[h])+".html")})();</script>
 <link rel="stylesheet" href="/p-oudq13o7z7f966dgwofy5pig/ui.css">
 </head>
 <body>
@@ -228,7 +229,7 @@ const homeMain=`<main class="wide">
     <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في الأقسام والمواضيع" data-search>
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
   </div>
-  <div class="sec-h"><h2>الفهرس</h2><span class="cnt">أحد عشر قسمًا</span></div>
+  <div class="sec-h"><h2>الفهرس</h2><span class="cnt">عشرة أقسام</span></div>
   <div class="grid" data-grid>
 ${cards}
   </div>
@@ -243,14 +244,16 @@ const order=C.sections.map(s=>s.id);
 fs.mkdirSync(path.join(ROOT,'sec'),{recursive:true});
 C.sections.forEach((s,idx)=>{
   const nodes=s.nodes||[];
-  const blocks=nodes.map(n=>n.n==='sec'?{id:n.id,label:n.label,h:n.h,nodes:n.items||[]}:{id:n.id||('b'+Math.random().toString(36).slice(2,7)),label:n.label||'',h:n.h||'',nodes:[n]});
-  const toc=blocks.map((b,i)=>`<a href="#${attr(b.id)}">
-  <span class="n">${i+1}</span>
+  const blocks=nodes.map(n=>n.n==='part'?{part:true,id:n.id,h:n.h}:n.n==='sec'?{id:n.id,label:n.label,h:n.h,nodes:n.items||[]}:{id:n.id||('b'+Math.random().toString(36).slice(2,7)),label:n.label||'',h:n.h||'',nodes:[n]});
+  const topics=blocks.filter(b=>!b.part);
+  const toc=blocks.map(b=>b.part?`<a class="toc-part" href="#${attr(b.id)}"><b>${esc(b.h)}</b></a>`:`<a href="#${attr(b.id)}">
+  <span class="n">${topics.indexOf(b)+1}</span>
   <span class="tx"><b>${esc(b.h||b.label)}</b><span class="sub">${esc((firstText(b.nodes)||'').slice(0,110))}</span></span>
 </a>`).join('\n');
 
   const body=blocks.map((b,bi)=>{
-    const prevB=blocks[bi-1], nextB=blocks[bi+1];
+    if(b.part) return `<section class="part-h" id="${attr(b.id)}"><h2>${esc(b.h)}</h2></section>`;
+    const ti=topics.indexOf(b), prevB=topics[ti-1], nextB=topics[ti+1];
     const bnav=(prevB||nextB)?`<nav class="blk-nav" aria-label="التنقل بين مواضيع القسم">
   ${prevB?`<a href="#${attr(prevB.id)}"><span class="lb">السابق</span><b>${esc(prevB.h||prevB.label)}</b></a>`:''}
   ${nextB?`<a href="#${attr(nextB.id)}" class="nx"><span class="lb">التالي</span><b>${esc(nextB.h||nextB.label)}</b></a>`:''}
@@ -268,7 +271,7 @@ ${renderNodes(b.nodes,s.id)}
     return `<section class="blk" id="${attr(b.id)}"><div class="prose">${renderNodes(b.nodes,s.id)}</div>${bnav}</section>`;
   }).join('\n');
 
-  const srcBlock=(s.sources&&s.sources.length)?`<section class="blk" id="sources">
+  const srcBlock=(s.sources&&s.sources.length)?`<section class="blk" id="refs">
   <div class="blk-eyebrow">مصادر</div>
   <div class="sources">${s.sources.map(x=>`<a href="${attr(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`).join('')}</div>
 </section>`:'';
@@ -288,7 +291,7 @@ ${renderNodes(b.nodes,s.id)}
       <p>${esc(s.desc)}</p>
     </div>
   </div>
-  <div class="sec-h"><h2>في هذا القسم</h2><span class="cnt">${blocks.length} ${blocks.length>4?'مواضيع':'موضوع'}</span></div>
+  <div class="sec-h"><h2>في هذا القسم</h2><span class="cnt">${topics.length} ${topics.length>4?'مواضيع':'موضوع'}</span></div>
   <div class="toc">
 ${toc}
   </div>
