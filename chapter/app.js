@@ -659,6 +659,15 @@ function mountZfab() {
     const old = document.getElementById('zfab');
     if (old) old.remove();
 }
+/* «اسمع العظة» تطلع في الستارة تحت اسم الإصحاح وفوق الخط الذهبي (١١ ديسمبر ٢٠٢٦) */
+function placeYt() {
+    const yt = $app.querySelector('main > .ytb');
+    const hdr = $app.querySelector('header.top'), wrap = hdr && hdr.querySelector('.wrap');
+    if (!yt || !wrap) return;
+    wrap.appendChild(yt);
+    wrap.classList.add('has-yt');
+    hdr.classList.add('has-yt');
+}
 function shell(title, body, back, home) {
     const ttlHref = back || (HOME === location.pathname ? '/' : HOME);   /* في الجذر: رجوع للمدخل */
     const sub = topSub; topSub = '';
@@ -671,6 +680,7 @@ function shell(title, body, back, home) {
   </div></header>`;
     $app.classList.toggle('home', !!home);
     $app.innerHTML = `${hd}<main>${body}</main>`;
+    placeYt();
     $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
     const tb = $app.querySelector('[data-theme-toggle]');
     if (tb) tb.onclick = cycleTheme;
@@ -1155,6 +1165,7 @@ async function viewChapter(b, kIn, keepTab) {
     const fv = (fav[b.id] || []).some(x => String(x) === n);
     body += `<div class="actions"><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i - 1])}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i + 1])}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
     $app.querySelector('main').innerHTML = body;
+    placeYt();
 
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
     const cardTab = curTab === 'tafsir' || curTab === 'fathers' || curTab === 'bg' || curTab === 'apolo' || curTab === 'apold';
