@@ -6,7 +6,7 @@
 (function () {
   var $app = document.getElementById('app');
   var LS_SET = 'tansiq-set.v1', LS_ART = 'tansiq-art.v1';
-  var DEF = { theme: 'light', fs: 1, lh: 3, fmt: 'siyagha', refs: true, gap: true };
+  var DEF = { theme: 'light', fs: 1, lh: 3, fmt: 'siyagha', refs: true, gap: true, bookSay: true };
   var SET = load(LS_SET, DEF), ST = load(LS_ART, { orig: '', text: '', blocks: [], undo: [] });
   var W = null, READY = false, PROG = 0, BOOKS = null, LOADMSG = 'بجهّز النص…';
   var BUSY = false, SUG = null, RES = null, Q = '', CUR = null;
@@ -57,7 +57,7 @@
       else if (m.t === 'full') { FULL = true; FERR = null; if (route() === 's') render(); }
       else if (m.t === 'fullerr') { FERR = m.msg || 'حصل خطأ'; if (route() === 's') render(); }
       else if (m.t === 'needfull') { needFull(); }
-      else if (m.t === 'suggest') { clearTimeout(askSuggest._t); BUSY = false; SUG = m.data; CUR = m.q; if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
+      else if (m.t === 'suggest') { clearTimeout(askSuggest._t); BUSY = false; SUG = m.data; POS = Object.create(null); CUR = m.q; if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
       else if (m.t === 'search') { RES = m.data; render(); }
       else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
     };
@@ -111,7 +111,7 @@
   function innerSafe(t) { return String(t).replace(/«/g, '"').replace(/»/g, '"'); }
   function mark() { return SET.fmt === 'diamond' ? '❖ ' : (SET.fmt === 'star' ? '✦ ' : ''); }
   function verseLine(v) {
-    var line = mark() + '«' + innerSafe(v.text) + '»';
+    var line = mark() + (SET.bookSay === false ? '' : 'يقول الكتاب: ') + '«' + innerSafe(v.text) + '»';
     if (SET.refs) line += ' (' + v.ref + ')';
     return line;
   }
@@ -129,7 +129,66 @@
     while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; } else j++; }
     return i === a.length;
   }
-  function insertBlock(block) {
+  /* ===== فقرات المقال: عشان كل إضافة يبان مكانها ===== */
+  function paras() {
+    var t = ST.text || '', out = [], re = /\n\s*\n/g, m, start = 0;
+    while ((m = re.exec(t))) {
+      out.push({ start: start, end: m.index, text: t.slice(start, m.index) });
+      start = m.index + m[0].length;
+    }
+    out.push({ start: start, end: t.length, text: t.slice(start) });
+    if (out.length <= 1 && (t.match(/\n/g) || []).length >= 1) {
+      out = []; var ls = t.split('\n'), off = 0;
+      for (var i = 0; i < ls.length; i++) { out.push({ start: off, end: off + ls[i].length, text: ls[i] }); off += ls[i].length + 1; }
+    }
+    return out;
+  }
+  function paraPreview(p) {
+    var x = (p.text || '').replace(/\s+/g, ' ').trim();
+    return x.length > 46 ? x.slice(0, 46) + '…' : x;
+  }
+  var POS = Object.create(null);
+  function posKey(kind, i) { return kind + i; }
+  function bestParaFor(text) {
+    var ps = paras();
+    if (ps.length <= 1) return 0;
+    try { return TansiqEngine.bestParagraph(ps.map(function (p) { return p.text; }), text).para; }
+    catch (e) { return 0; }
+  }
+  function posOf(kind, i, text) {
+    var k = posKey(kind, i);
+    if (POS[k] === undefined) POS[k] = bestParaFor(text);
+    return POS[k];
+  }
+  function insertBlock(block, paraIdx) {
+    var ps = paras(), t = ST.text || '';
+    if (paraIdx != null && paraIdx >= 0 && ps.length > 1 && ps[paraIdx]) {
+      var at = ps[paraIdx].end;
+      // لو إضافات تانية نزلت بعد نفس الفقرة، الجديد يتحط بعدهم بالترتيب
+      for (var g = 0; g < 80; g++) {
+        var tail = t.slice(at), rest = tail.replace(/^\s+/, ''), hit = null;
+        for (var bi = 0; bi < ST.blocks.length; bi++) {
+          var bk = ST.blocks[bi];
+          if (bk && rest.indexOf(bk) === 0) { hit = bk; break; }
+        }
+        if (!hit) break;
+        at = at + (tail.length - rest.length) + hit.length;
+      }
+      var head = t.slice(0, at).replace(/\s+$/, '');
+      var gap = head ? '\n\n' : '';
+      var tailSep = /^\s*/.exec(t.slice(at))[0];
+      var sepAfter = tailSep.indexOf('\n') >= 0 ? tailSep : '\n';
+      var out = head + gap + block + sepAfter + t.slice(at + tailSep.length);
+      var insStart = head.length + gap.length;
+      pushUndo(t); ST.text = out; ST.blocks.push(block); save(LS_ART, ST); render();
+      var ta2 = document.getElementById('art');
+      if (ta2) { ta2.focus(); try { ta2.setSelectionRange(insStart + block.length, insStart + block.length); } catch (e) { } }
+      toast('نزلت بعد الفقرة ' + (paraIdx + 1));
+      return;
+    }
+    insertBlockEnd(block);
+  }
+  function insertBlockEnd(block) {
     var ta = document.getElementById('art');
     var t = ST.text || '';
     var pos = (ta && document.activeElement === ta) ? ta.selectionStart : t.length;
@@ -217,11 +276,24 @@
       h += '<p class="hint">محتاج كلام أكتر عشان أقدر أقترح. اكتب فقرة أو فقرتين وبعدين دوس تاني.</p></div>';
       return h;
     }
+    function whereRow(kind, i, text) {
+      var ps = paras(), pi = posOf(kind, i, text);
+      var label = ps.length > 1
+        ? 'هيتحط بعد الفقرة <b>' + (pi + 1) + '</b> من ' + ps.length + ': «' + esc(paraPreview(ps[pi] || { text: '' })) + '»'
+        : 'هيتحط في آخر المقال (المقال فقرة واحدة)';
+      var btns = ps.length > 1
+        ? '<span class="mvp"><button class="mv" data-a="pos-up" data-k="' + kind + '" data-i="' + i + '" aria-label="فقرة أعلى">▲</button>' +
+          '<button class="mv" data-a="pos-dn" data-k="' + kind + '" data-i="' + i + '" aria-label="فقرة أسفل">▼</button></span>'
+        : '';
+      return '<div class="where">' + btns + '<span class="wl">' + label + '</span>' +
+        '<button class="lnk" data-a="pos-cur" data-k="' + kind + '" data-i="' + i + '">حدّد من النص</button></div>';
+    }
     SUG.verses.forEach(function (v, i) {
       h += '<div class="sug">' +
-        '<div class="sh"><span class="ref">' + esc(v.ref) + '</span></div>' +
-        '<p class="vt">' + esc(v.text) + '</p>' +
-        '<div class="acts"><button class="btn small" data-a="add-v" data-i="' + i + '">أضف الآية</button>' +
+        '<div class="sh"><span class="ref">' + esc(v.ref) + '</span><span class="num">' + (i + 1) + '</span></div>' +
+        '<p class="vt">' + (SET.bookSay === false ? '' : '<span class="lead">يقول الكتاب: </span>') + esc(v.text) + '</p>' +
+        whereRow('v', i, v.text) +
+        '<div class="acts"><button class="btn small" data-a="add-v" data-i="' + i + '">أضف الآية هنا</button>' +
         (v.saying ? '<button class="btn ghost small" data-a="add-s" data-i="' + i + '">أضف القول</button>' : '') + '</div>' +
         (v.saying ? '<div class="say"><div class="fa">' + esc(v.saying.father) + '</div>' +
           '<p class="st">' + esc(v.saying.text) + '</p>' +
@@ -230,12 +302,15 @@
         '</div>';
     });
     if (SUG.sayings && SUG.sayings.length) {
-      h += '<h2 style="margin-top:16px"><span class="dot"></span>أقوال على الموضوع نفسه</h2>';
+      h += '<h2 style="margin-top:16px"><span class="dot"></span>أقوال الآباء (' + esc(String(SUG.sayings.length)) + ')</h2>';
       SUG.sayings.forEach(function (s, i) {
-        h += '<div class="sug"><div class="sh"><span class="ref">' + esc(s.verse) + '</span></div>' +
+        h += '<div class="sug saycard"><div class="sh"><span class="ref">' + esc(s.verse) + '</span><span class="num">' + (i + 1) + '</span></div>' +
+          '<div class="fa">' + esc(s.father) + '</div>' +
           '<p class="st">' + esc(s.text) + '</p>' +
-          '<span class="sr">' + esc(s.father) + (s.ref ? ' · ' + esc(s.ref) : ' · من تفسير القمص تادرس يعقوب ملطي') + '</span>' +
-          '<div class="acts"><button class="btn small" data-a="add-q" data-i="' + i + '">أضف القول</button></div></div>';
+          '<span class="sr">' + (s.ref ? esc(s.ref) + ' · ' : '') + 'من تفسير القمص تادرس يعقوب ملطي على ' + esc(s.verse) +
+          (s.link ? ' · <a href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>' : '') + '</span>' +
+          whereRow('q', i, s.text) +
+          '<div class="acts"><button class="btn small" data-a="add-q" data-i="' + i + '">أضف القول هنا</button></div></div>';
       });
     }
     h += '<div class="row" style="margin-top:12px"><button class="btn ghost" data-a="sug">اقترح غيرها</button>' +
@@ -279,6 +354,8 @@
     h += '<div class="card">' +
       '<div class="opt"><div><div class="ol">شكل العلامة</div><div class="od">«صياغة» معناها: الآية بين «» والقول بيبدأ بـ«يقول الأب …» — فيتلوّنوا في تطبيق صياغة على طول.</div></div>' +
       seg('fmt', SET.fmt, [['siyagha', 'صياغة'], ['diamond', '❖'], ['star', '✦']]) + '</div>' +
+      '<div class="opt"><div><div class="ol">«يقول الكتاب» قبل الآية</div><div class="od">لما تضيف آية للمقال، السطر يبدأ بـ«يقول الكتاب: ». تقدر تشيلها من هنا.</div></div>' +
+      seg('bookSay', SET.bookSay, [['true', 'مكتوبة'], ['false', 'مخفية']]) + '</div>' +
       '<div class="opt"><div><div class="ol">المراجع</div><div class="od">مرجع الآية، ومرجع القول الآبائي بعد كل سطر.</div></div>' +
       seg('refs', SET.refs, [['true', 'ظاهرة'], ['false', 'مخفية']]) + '</div>' +
       '<div class="opt"><div><div class="ol">سطر فاضي بين كل إضافة</div><div class="od">يخلي الشكل أهدى في الطباعة.</div></div>' +
@@ -392,12 +469,26 @@
     else if (a === 'sug') askSuggest();
     else if (a === 'reset') { if (confirm('تبدأ مقال جديد؟ المقال المحفوظ هيتشال.')) { ST = { orig: '', text: '', blocks: [], undo: [] }; SUG = null; save(LS_ART, ST); render(); } }
     else if (a === 'demo') { demo(); }
-    else if (a === 'add-v') { insertBlock(verseLine(SUG.verses[i])); }
-    else if (a === 'add-s') { var v = SUG.verses[i]; if (v && v.saying) insertBlock(sayingLine(v.saying)); }
-    else if (a === 'add-q') { var s = SUG.sayings[i]; if (s) insertBlock(sayingLine(s)); }
+    else if (a === 'add-v') { var v0 = SUG.verses[i]; if (v0) insertBlock(verseLine(v0), posOf('v', i, v0.text)); }
+    else if (a === 'add-s') { var v1 = SUG.verses[i]; if (v1 && v1.saying) insertBlock(sayingLine(v1.saying), posOf('v', i, v1.text)); }
+    else if (a === 'add-q') { var s0 = SUG.sayings[i]; if (s0) insertBlock(sayingLine(s0), posOf('q', i, s0.text)); }
+    else if (a === 'pos-up' || a === 'pos-dn') {
+      var kind = t.getAttribute('data-k'), idx = +t.getAttribute('data-i');
+      var items = kind === 'q' ? (SUG.sayings || []) : (SUG.verses || []);
+      var it = items[idx]; if (!it) return;
+      var ps = paras(), cur = posOf(kind, idx, it.text);
+      var np = a === 'pos-up' ? Math.max(0, cur - 1) : Math.min(ps.length - 1, cur + 1);
+      POS[posKey(kind, idx)] = np; render();
+    }
+    else if (a === 'pos-cur') {
+      var k2 = t.getAttribute('data-k'), i2 = +t.getAttribute('data-i');
+      POS[posKey(k2, i2)] = 'cursor';
+      render(); toast('حط المؤشر في المكان اللي تحبه جوّه النص، وبعدين اضغط «أضف»');
+    }
     else if (a === 'pick') { var r = RES[i]; if (r) { insertBlock(verseLine(r)); location.hash = '#/e'; } }
     else if (a === 'set') {
       var k = t.getAttribute('data-k'), v = t.getAttribute('data-v');
+      if (v === 'true') v = true; else if (v === 'false') v = false;
       if (k === 'refs' || k === 'gap') SET[k] = (v === 'true');
       else SET[k] = v;
       save(LS_SET, SET); render();
@@ -431,7 +522,7 @@
       BUSY = false; SUG = null; ERR = 'الاقتراح خد وقت أطول من اللازم. جرّب تاني.';
       render(); toast('الاقتراح ما وصلش — حاول تاني');
     }, 25000);
-    try { W.postMessage({ cmd: 'suggest', text: txt, n: 4, seed: Math.random() }); }
+    try { W.postMessage({ cmd: 'suggest', text: txt, n: 10, seed: Math.random() }); }
     catch (e) { BUSY = false; ERR = 'حصل خطأ. جرّب تاني.'; render(); }
   }
 

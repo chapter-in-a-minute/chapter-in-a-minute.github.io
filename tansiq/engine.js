@@ -189,6 +189,19 @@
     return s;
   }
 
+  /* ====== مطابقة فقرة: أنسب مكان في مقال المستخدم لكل اقتراح ====== */
+  function bestParagraph(paragraphs, text) {
+    var tk = tokenize(text), want = Object.create(null);
+    for (var i = 0; i < tk.length; i++) want[tk[i]] = 1;
+    var best = -1, bestS = 0;
+    for (var p = 0; p < paragraphs.length; p++) {
+      var pt = tokenize(paragraphs[p]), uniq = Object.create(null), u = 0;
+      for (var j = 0; j < pt.length; j++) if (want[pt[j]] && !uniq[pt[j]]) { uniq[pt[j]] = 1; u++; }
+      if (u > bestS) { bestS = u; best = p; }
+    }
+    return { para: best, score: bestS };
+  }
+
   /* ====== المحرك ====== */
   function Tansiq(bible, quotes) {
     this.idx = new Index(bible);
@@ -214,6 +227,12 @@
       arr.sort(function (a, b) { return b[1] - a[1]; });
       for (var q = 0; q < arr.length && q < 5; q++) if (arr[q][1] > 6) topKeys[arr[q][0]] = 1;
     })();
+
+    var hasTop = Object.create(null);
+    for (var tk0 in topKeys) {
+      var pl0 = idx.post[tk0];
+      if (pl0) for (var z0 = 0; z0 < pl0.length; z0++) hasTop[pl0[z0]] = 1;
+    }
 
     var score = Object.create(null);
     for (i = 0; i < keys.length; i++) {
@@ -259,21 +278,48 @@
     for (var id in score) {
       var s2 = score[id], t = idx.tx[id], L = t.length;
       var ntok = tokenize(t).length || 1;
-      s2 = s2 / Math.pow(ntok, 0.45);      /* عشان الآيات الطويلة ما تكسبش بمجرد طولها */
+      var ov = overlap(t);
+      if (ov.n < 1) continue;
+      s2 = (ov.w * 1.15 + s2 * 0.35) / Math.pow(ntok, 0.45);
       if (L > 340) s2 *= 0.82; else if (L < 45) s2 *= 0.8;
       if ((t.match(/ٱبْن|وَلَدَ/g) || []).length >= 3) s2 *= 0.55;
-      cands.push([+id, s2]);
+      cands.push([+id, s2, ov.n, ov.top]);
     }
     cands.sort(function (a, b) { return b[1] - a[1]; });
 
+    var seenId = Object.create(null), ordered = [], self2 = this;
+    function pushId(id) { if (id != null && id >= 0 && !seenId[id]) { seenId[id] = 1; ordered.push(id); } }
+    for (var th1 = 0; th1 < topicHit.length; th1++) {
+      var T0 = null;
+      for (var q1 = 0; q1 < TOPICS.length; q1++) if (TOPICS[q1].id === topicHit[th1].id) { T0 = TOPICS[q1]; break; }
+      if (!T0) continue;
+      for (var r0 = 0; r0 < T0.refs.length; r0++) {
+        var rf = T0.refs[r0];
+        pushId(self2.vid(rf[0] - 1, rf[1] - 1, rf[2] - 1));
+      }
+    }
+    for (i = 0; i < cands.length && ordered.length < n * 4; i++) if (cands[i][2] >= 2) pushId(cands[i][0]);
+    for (i = 0; i < cands.length && ordered.length < n * 8; i++) pushId(cands[i][0]);
+
+    var perBookMax = n >= 8 ? 3 : 2;
     var picked = [], perBook = Object.create(null), perChap = Object.create(null);
-    for (i = 0; i < cands.length && picked.length < n; i++) {
-      var vid2 = cands[i][0], b = idx.bk[vid2], c = idx.ch[vid2], v = idx.vs[vid2];
+    for (i = 0; i < ordered.length && picked.length < n; i++) {
+      var vid2 = ordered[i];
+      if (!idx.tx[vid2]) continue;
+      var b = idx.bk[vid2], c = idx.ch[vid2], v = idx.vs[vid2];
       var ck = b + ':' + c;
       if (perChap[ck]) continue;
-      if ((perBook[b] || 0) >= 2) continue;
+      if ((perBook[b] || 0) >= perBookMax) continue;
       perChap[ck] = 1; perBook[b] = (perBook[b] || 0) + 1;
       picked.push({ b: b, c: c, v: v, id: vid2 });
+    }
+    for (i = 0; i < ordered.length && picked.length < n; i++) {
+      var vid3 = ordered[i];
+      if (!idx.tx[vid3]) continue;
+      var dup2 = false;
+      for (var pi = 0; pi < picked.length; pi++) if (picked[pi].id === vid3) { dup2 = true; break; }
+      if (dup2) continue;
+      picked.push({ b: idx.bk[vid3], c: idx.ch[vid3], v: idx.vs[vid3], id: vid3 });
     }
 
     /* القول الآبائي: لازم يكون جوّه مقطع الآية، وله صلة حقيقية بكلام المقال */
@@ -304,25 +350,37 @@
     var sayings = [], used = {};
     for (i = 0; i < out.length; i++) if (out[i].saying) used[out[i].saying.i] = 1;
     if (this.qb) {
-      var qs = this.qb.q, best2 = [];
+      var qs = this.qb.q, scored2 = [];
       for (i = 0; i < qs.length; i++) {
         if (used[i]) continue;
         var x2 = qs[i], L2 = x2[6].length;
-        if (L2 < 110 || L2 > 520) continue;
+        if (L2 < 90 || L2 > 560) continue;
         if (x2[3] - x2[2] > 14) continue;
         var ov2 = overlap(x2[6]);
-        if (ov2.n < 3 || ov2.w < 22 || ov2.top < 1) continue;
-        var sc2 = quoteBase(x2) + ov2.w * 0.6 + (BIG_FATHERS.indexOf(this.qb.f[x2[4]]) >= 0 ? 1.5 : 0);
-        best2.push([i, sc2]);
+        if (ov2.n < 1) continue;
+        var sc2 = quoteBase(x2) + ov2.w * 0.6 + (BIG_FATHERS.indexOf(this.qb.f[x2[4]]) >= 0 ? 1.5 : 0) + ov2.top * 2;
+        scored2.push([i, sc2, ov2]);
       }
-      best2.sort(function (a, b2) { return b2[1] - a[1]; });
-      var seenTxt = {};
-      for (i = 0; i < best2.length && sayings.length < 2; i++) {
-        var qi = best2[i][0], x3 = qs[qi];
-        var sig = x3[6].slice(0, 40);
-        if (seenTxt[sig]) continue; seenTxt[sig] = 1;
-        sayings.push({ text: x3[6], father: this.qb.f[x3[4]], ref: this.qb.r[x3[5]], link: this.qb.l[x3[7]],
-          verse: idx.ref(x3[0] - 1, x3[1] - 1, x3[2] - 1) });
+      scored2.sort(function (a, b2) { return b2[1] - a[1]; });
+      var seenTxt = {}, seenFather = {}, tiers = [
+        function (o) { return o.n >= 3 && o.w >= 20 && o.top >= 1; },
+        function (o) { return o.n >= 2 && o.w >= 10; },
+        function (o) { return o.n >= 1; }
+      ];
+      var want = 3;
+      for (var ti = 0; ti < tiers.length && sayings.length < want; ti++) {
+        for (i = 0; i < scored2.length && sayings.length < want; i++) {
+          var qi = scored2[i][0], x3 = qs[qi];
+          if (used[qi]) continue;
+          if (!tiers[ti](scored2[i][2])) continue;
+          var fa = this.qb.f[x3[4]];
+          if (seenFather[fa]) continue;
+          var sig = x3[6].slice(0, 40);
+          if (seenTxt[sig]) continue;
+          seenTxt[sig] = 1; seenFather[fa] = 1; used[qi] = 1;
+          sayings.push({ text: x3[6], father: fa, ref: this.qb.r[x3[5]], link: this.qb.l[x3[7]],
+            verse: idx.ref(x3[0] - 1, x3[1] - 1, x3[2] - 1), score: scored2[i][1] });
+        }
       }
     }
     return { verses: out, sayings: sayings, topics: topicHit.slice(0, 3) };
@@ -384,5 +442,5 @@
     });
   };
 
-  return { Tansiq: Tansiq, tokenize: tokenize, norm: norm, arNum: arNum, TOPICS: TOPICS };
+  return { Tansiq: Tansiq, tokenize: tokenize, norm: norm, arNum: arNum, TOPICS: TOPICS, bestParagraph: bestParagraph };
 });
