@@ -151,7 +151,7 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'tansiq-20261211-0151';
+const BUILD = 'tansiq-20261211-0157';
 const SHELL = 'tansiq-shell-' + BUILD;
 const IMMC = 'tansiq-imm-' + BUILD;
 const DATA = 'tansiq-data-' + BUILD;

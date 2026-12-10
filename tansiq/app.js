@@ -139,7 +139,7 @@
     return line;
   }
   function sayingLine(s) {
-    var ref = s.ref ? s.ref : ('من تفسير القمص تادرس يعقوب ملطي على ' + s.verse);
+    var ref = 'من تفسير القمص تادرس يعقوب ملطي على ' + s.verse + (s.ref ? ' · ' + s.ref : '');
     var who = /^(مار|أنبا|الأنبا|البابا|المعلم|العلامة)\s/.test(s.father) ? s.father : ('الأب ' + s.father);
     var line = mark() + 'يقول ' + who + ': «' + innerSafe(s.text) + '»';
     if (SET.refs) line += ' (' + ref + ')';

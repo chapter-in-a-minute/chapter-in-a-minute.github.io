@@ -172,4 +172,6 @@ html[data-theme="dark"] .where.done .wl{color:#6fcf97}
 .kwchip { cursor: pointer; font-family: inherit; }
 .kwbox .res { margin-top: 10px; }
 
-.ltr { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+.ltr { unicode-bidi: isolate; direction: ltr; display: inline-block; white-space: nowrap; }
+/* الإسناد: «صفحة المصدر» والمرجع اللاتيني ما يتقطعوش على سطرين، والسطر كله بلوك واحد بيلف طبيعي */
+.sr a, .say .sr a { white-space: nowrap; }
