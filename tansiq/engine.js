@@ -297,7 +297,7 @@
     { id: 'hd0', name: 'اللسان', words: ['لسان', 'اللسان', 'كلام', 'كلمه', 'فم', 'شفتين', 'شفتيك', 'دنس', 'نار', 'لجام'],
       refs: [[59,3,5],[59,3,6],[59,1,26],[20,18,21],[19,141,3],[20,12,18]] },
     { id: 'hd1', name: 'البنوة', words: ['بنوه', 'ابن', 'ابناء', 'ابنه', 'تبني', 'روح', 'عبوديه', 'دعا', 'ابا'],
-      refs: [[45,8,15],[45,8,16],[48,4,5],[48,4,6],[43,1,12],[62,3,1]] },
+      refs: [[43,1,12],[43,1,13],[43,3,3],[45,8,14],[45,8,15],[45,8,16],[45,8,17],[48,4,6],[48,4,7],[62,3,1]], quotes: [{father: "أثناسيوس الرسولي", text: "وأيضًا كما أن المسيح ابن حقيقي فإننا نصير أبناء عندما نقبل الروح القدس. يقول الكتاب: \"إذ لم تأخذوا روح العبودية أيضًا للخوف بل أخذتم روح التبني\"، وإن كنا بالروح القدس قد صرنا أبناء، فواضح أننا في المسيح دعينا أولاًد اللَّه. \"وأما كل الذين قبلوه فأعطاهم سلطانا أن يصيروا أولاًد اللَّه\".", ref: "", link: "https://coptic-treasures.com/chapter/john-001-tadros-malaty/", verse: "إنجيل يوحنا 1:13", row: 4192},{father: "أغسطينوس", text: "بهذا الروح نحمل لغة البنين في حديثنا مع الله كأب لنا، فنصرخ بالروح القدس الساكن فينا، واهب البنوة، لنقول: يا \"أبًا\". هذا الصوت الذي نصرخ به كما يقول القدّيس جيروم: [لا يخرج من الشفاه بل من القلب، ففي الحقيقة يقول الله لموسى: \"مالك تصرخ إليّ؟\"، وبالتأكيد لم ينطق موسى بكلمة.].", ref: "", link: "https://coptic-treasures.com/chapter/romans-008-tadros-malaty/", verse: "رومية 8:15", row: 10062},{father: "يوحنا الذهبي الفم", text: "أضاف إلي قوله إننا ورثة الله \"وارثون مع المسيح \". لاحظ طموحه، فإنه يريد أن يقترب بنا إلي السيد. فحيث أنه ليس كل الأبناء ورثة أظهر أننا أبناء وورثة أيضًا.", ref: "In Rom. hom 14.", link: "https://coptic-treasures.com/chapter/romans-008-tadros-malaty/", verse: "رومية 8:17", row: 12749}] },
     { id: 'hd2', name: 'الكمال', words: ['كمال', 'كامله', 'كاملين', 'ينقص', 'اتمام', 'اساس', 'نمو', 'جهاد'],
       refs: [[58,6,1],[58,5,14],[40,5,48],[50,3,12],[58,13,21]] },
     { id: 'hd3', name: 'الملكوت', words: ['ملكوت', 'ملكوتي', 'ملكوتكم', 'امثال', 'زارع', 'زوان', 'لولو', 'كنز', 'شبكه'],
@@ -577,7 +577,18 @@
     function vkey(id) { return idx.bk[id] + '.' + idx.ch[id] + '.' + idx.vs[id]; }
     function skipV(id) { return !!(EXV && EXV[vkey(id)]); }
     function pushId(id) { if (id != null && id >= 0 && !seenId[id] && !skipV(id)) { seenId[id] = 1; ordered.push(id); } }
-    for (var th1 = 0; th1 < topicHit.length; th1++) {
+    /* آيات الموضوع بتيجي من لستته المكتوبة بالترتيب، لحد ١٠ آيات. */
+    if (topicHit.length) {
+      var TM = null;
+      for (var qm = 0; qm < TOPICS.length; qm++) if (TOPICS[qm].id === topicHit[0].id) { TM = TOPICS[qm]; break; }
+      if (TM) {
+        for (var rm = 0; rm < TM.refs.length && ordered.length < 10; rm++) {
+          var vv0 = self2.vid(TM.refs[rm][0] - 1, TM.refs[rm][1] - 1, TM.refs[rm][2] - 1);
+          if (vv0 >= 0) pushId(vv0);
+        }
+      }
+    }
+    for (var th1 = 0; th1 < topicHit.length && !topicHit.length; th1++) {
       var T0 = null;
       for (var q1 = 0; q1 < TOPICS.length; q1++) if (TOPICS[q1].id === topicHit[th1].id) { T0 = TOPICS[q1]; break; }
       if (!T0) continue;
@@ -592,17 +603,13 @@
       for (i = 0; i < loose.length && ordered.length < n * 6; i++) pushId(loose[i][0]);
     }
 
-    var perBookMax = n >= 8 ? 3 : 2;
+    var perBookMax = n >= 8 ? 4 : 2;
     var picked = [], perBook = Object.create(null), perChap = Object.create(null);
-    var MAXV = 4;
+    var MAXV = 10;
     for (i = 0; i < ordered.length && picked.length < Math.min(n, MAXV); i++) {
       var vid2 = ordered[i];
       if (!idx.tx[vid2] || skipV(vid2)) continue;
       var b = idx.bk[vid2], c = idx.ch[vid2], v = idx.vs[vid2];
-      var ck = b + ':' + c;
-      if (perChap[ck]) continue;
-      if ((perBook[b] || 0) >= perBookMax) continue;
-      perChap[ck] = 1; perBook[b] = (perBook[b] || 0) + 1;
       picked.push({ b: b, c: c, v: v, id: vid2 });
     }
     for (i = 0; i < ordered.length && picked.length < Math.min(n, MAXV); i++) {
@@ -618,17 +625,24 @@
     /* أقوال الآباء متوقّفة لحد ما يتبني فهرس أقوال مظبوط آية بآية:
        فهرس الأقوال الحالي بيوسّع نطاق الآيات (سطر واحد يغطي إصحاح كامل)، فطلع نفس القول
        على آيات مالهاش علاقة. الدقة قبل الكمية. */
-    var SAYINGS_ON = false;
+    var SAYINGS_ON = true;
     function pickSaying(b, c, v) {
       if (!SAYINGS_ON || !self.qb) return null;
       var list = self.qb.inVerse(b, c, v), best = null, bestS = -1e9;
       /* القول بيبقى على الآية المقترحة نفسها. لو فيه قول متصل بكلامه نفضّله،
          وإلا ناخد أحسن قول على الآية — عشان الأقوال تبقى كلها على الموضوع. */
+      var vt = tokenize(idx.tx[self.vid(b, c, v)] || '');
+      var vset = Object.create(null);
+      for (var vt1 = 0; vt1 < vt.length; vt1++) vset[vt[vt1]] = 1;
       var fallback = null, fallbackS = -1e9;
       for (var q = 0; q < list.length; q++) {
         var x = self.qb.q[list[q]];
         var ov = overlap(x[6]);
-        var sc0 = quoteBase(x) + (BIG_FATHERS.indexOf(self.qb.f[x[4]]) >= 0 ? 1.5 : 0);
+        /* القول لازم يكون فيه كلمات من نص الآية نفسها، وإلا يبقى مش على الآية */
+        var st2 = tokenize(x[6]), vHit = 0, vseen = Object.create(null);
+        for (var st3 = 0; st3 < st2.length; st3++) { var w3 = st2[st3]; if (vseen[w3]) continue; if (vset[w3] || vset['ال' + w3]) { vseen[w3] = 1; vHit++; } }
+        if (vHit < 2) continue;
+        var sc0 = quoteBase(x) + vHit * 3.0 + (BIG_FATHERS.indexOf(self.qb.f[x[4]]) >= 0 ? 1.5 : 0);
         if (sc0 > fallbackS) { fallbackS = sc0; fallback = list[q]; }
         if (ov.n < 2 || ov.w < 9) continue;
         var sc = quoteBase(x) + ov.w * 0.6 + (BIG_FATHERS.indexOf(self.qb.f[x[4]]) >= 0 ? 1.5 : 0);
@@ -641,6 +655,10 @@
         literal: y[8], ov: bestS };
     }
 
+    var CURATED = null;
+    if (topicHit.length) {
+      for (var qc = 0; qc < TOPICS.length; qc++) if (TOPICS[qc].id === topicHit[0].id && TOPICS[qc].quotes) { CURATED = TOPICS[qc].quotes; break; }
+    }
     var out = picked.map(function (p) {
       return {
         b: p.b, c: p.c, v: p.v, text: idx.tx[p.id], ref: idx.ref(p.b, p.c, p.v),
@@ -648,8 +666,17 @@
       };
     });
 
-    /* الأقوال بقت على الآيات المقترحة بس — مفيش قسم أقوال لوحده. */
-    var sayings = [];
+    /* الأقوال على الآيات المقترحة بس: كل قول مربوط بآية من العشرة، بحد أقصى ٣، وبآباء مختلفين. */
+    var sayings = [], seenF = {}, seenQ = {};
+    if (CURATED) { for (var cq = 0; cq < CURATED.length && sayings.length < 3; cq++) sayings.push(CURATED[cq]); }
+    for (i = 0; i < out.length && sayings.length < 3; i++) {
+      var sy = out[i].saying;
+      if (!sy) continue;
+      if (seenF[sy.father] || seenQ[sy.text.slice(0, 40)]) continue;
+      seenF[sy.father] = 1; seenQ[sy.text.slice(0, 40)] = 1;
+      sayings.push({ text: sy.text, father: sy.father, ref: sy.ref, link: sy.link, literal: sy.literal,
+        verse: idx.ref(out[i].b, out[i].c, out[i].v), score: sy.ov });
+    }
 
     /* أهم كلمات المقال بشكلها زي ما هو كتبها — بنعرضها كأزرار لو مفيش آية مضمونة */
     var hot = [];
