@@ -219,3 +219,12 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(12.5px*var(--z));pad
 @keyframes bootspin{to{transform:rotate(360deg)}}
 /* مكان زر الرجوع لما يكون مش موجود: العنوان يفضل في نص الهيدر */
 .top .row .backslot{width:78px;height:44px;display:block}
+
+
+/* هيكل تحميل السيرة: كارت + أسطر نابضة من أول لحظة */
+.skelcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-top:16px}
+.sklh{display:block;height:20px;width:46%;border-radius:8px;margin:0 0 16px}
+.skl{display:block;height:13px;border-radius:7px;margin:0 0 11px}
+.sklh,.skl{background:linear-gradient(90deg,var(--chip) 0%,var(--surface) 45%,var(--chip) 90%);background-size:220% 100%;animation:sklp 1.25s ease-in-out infinite}
+@keyframes sklp{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){.sklh,.skl{animation:none}}

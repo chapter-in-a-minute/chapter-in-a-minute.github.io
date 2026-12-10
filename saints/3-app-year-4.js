@@ -239,7 +239,7 @@
 
   function viewMonth(m) {
     var h = topHtml(false, '#/months') + '<div class="wrap">';
-    h += '<section class="sec"><h2>' + (MN[m - 1] || '') + '</h2><p class="note">كل ذكرى الشهر بالترتيب اليومي. اللي عنده سيرة في الكتاب مكتوب جنبه «سيرة كاملة».</p><div id="mbody"><div class="skel"></div></div></section></div>';
+    h += '<section class="sec"><h2>' + (MN[m - 1] || '') + '</h2><p class="note">كل ذكرى الشهر بالترتيب اليومي. اللي عنده سيرة في الكتاب مكتوب جنبه «سيرة كاملة».</p><div id="mbody">' + skelBody(6) + '</div></section></div>';
     app.innerHTML = h; after();
     var my = tok;
     getMonth(m).then(function (arr) {
@@ -264,8 +264,13 @@
   }
 
   /* ---------- detail ---------- */
+  function skelBody(lines) {
+    var w = [92, 100, 96, 88, 100, 94, 72, 46], h = '';
+    for (var i = 0; i < (lines || 8); i++) h += '<span class="skl" style="width:' + w[i % w.length] + '%"></span>';
+    return '<div class="skelcard" aria-hidden="true"><span class="sklh"></span>' + h + '</div>';
+  }
   function detailShell(heroHtml, tabsHtml) {
-    return topHtml(false, '#/') + '<div class="wrap">' + heroHtml + (tabsHtml || '') + '<div id="body"><div class="skel" style="height:220px;margin-top:16px"></div></div></div>';
+    return topHtml(false, '#/') + '<div class="wrap">' + heroHtml + (tabsHtml || '') + '<div id="body">' + skelBody(8) + '</div></div>';
   }
   function synBlock(e, full, linked) {
     var h = '<article class="synitem"><div class="synhead"><span class="daybadge">' + esc(dayLabel(e.d)) + '</span><span class="tag">' + esc(e.k) + '</span>' +
