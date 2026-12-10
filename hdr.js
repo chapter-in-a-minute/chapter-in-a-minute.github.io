@@ -30,6 +30,7 @@
     if(saved) document.documentElement.setAttribute('data-theme',saved);
     else if(window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches) document.documentElement.setAttribute('data-theme','dark');
   }catch(e){}
+  var THM_SVG = '<svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg>';
   window.AERF = window.AERF || {};
   window.AERF.hdr = function(o){
     o=o||{};
@@ -38,7 +39,7 @@
       ? '<a class="ib bk" href="'+o.back+'" data-aerf-back aria-label="رجوع"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl">رجوع</span></a>'
       : '<span class="ib plain" aria-hidden="true" style="pointer-events:none"><img src="'+icon+'" alt="" width="84" height="84"></span>';
     return '<header class="aerf-hdr"><div class="hwrap">'
-      + '<button class="thm" type="button" data-aerf-theme aria-label="الوضع الليلي"></button>'
+      + '<button class="thm" type="button" data-aerf-theme aria-label="الوضع الليلي">' + THM_SVG + '</button>'
       + ib
       + '<h1>'+(o.title||'')+'</h1>'
       + (o.sub?'<p>'+o.sub+'</p>':'')

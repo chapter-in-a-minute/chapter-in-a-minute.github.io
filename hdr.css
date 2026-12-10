@@ -18,8 +18,11 @@ header.aerf-hdr .rule{display:block;width:100%;height:1.5px;background:var(--hdr
 header.aerf-hdr .thm{position:absolute;inset-inline-start:0;top:0;width:42px;height:42px;border-radius:999px;
   background:var(--hdr-card);border:1px solid var(--hdr-gold);display:inline-flex;align-items:center;justify-content:center;
   font-size:18px;line-height:1;color:var(--hdr-wine);cursor:pointer;padding:0}
-header.aerf-hdr .thm::before{content:"\263E"}
-html[data-theme="dark"] header.aerf-hdr .thm::before{content:"\2600"}
+header.aerf-hdr .thm::before{content:none}
+header.aerf-hdr .thm .thmico{width:21px;height:21px;display:block;pointer-events:none}
+header.aerf-hdr .thm .thmico .i-moon{display:none}
+html[data-theme="dark"] header.aerf-hdr .thm .thmico .i-sun{display:none}
+html[data-theme="dark"] header.aerf-hdr .thm .thmico .i-moon{display:block}
 @media(min-width:700px){
   header.aerf-hdr .ib img{width:96px;height:96px;border-radius:26px}
   header.aerf-hdr h1{font-size:32px}
