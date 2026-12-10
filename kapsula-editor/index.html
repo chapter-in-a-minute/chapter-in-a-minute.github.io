@@ -358,6 +358,8 @@ html[data-theme="dark"] body input:not([type=range]):not([type=checkbox]):not([t
 html body #phCard{margin-top:12px!important}
 html body .grid{gap:12px!important}
 </style>
+<link rel="stylesheet" href="/shared/datewheel.css">
+<style>.dw-spins .dw .whl{position:static!important;height:auto!important;overflow:visible!important;border:0!important;border-radius:0!important;background:none!important;padding:0!important}.dw-spins .dw .whl::before,.dw-spins .dw .whl::after{content:none!important;display:none!important}.dw-hidden{display:none!important}.dw-spins{display:flex!important;gap:8px!important;align-items:flex-end!important;flex-wrap:wrap!important}.dw-spins>#dwDate{display:flex!important;flex-direction:row!important;flex:1 1 240px!important;width:auto!important;min-width:0!important;gap:0!important;align-items:flex-start!important}.dw-spins>#dwDate .whf{flex:1 1 0%!important;min-width:0!important;width:auto!important}.dw-spins>#dwDate .whw,.dw-spins>#dwDate .wh{width:100%!important}.dw-spins .daybox{flex:0 0 auto!important}</style>
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
@@ -401,17 +403,15 @@ html body .grid{gap:12px!important}
 /* <<<end boot-watch>>> */
 </script>
 
+<script src="/shared/datewheel.js"></script>
 <div class="wrap">
   <div class="grid">
     <div>
       <div class="card">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>بيانات الكبسولة</h2>
-        <div class="spins">
-          <div><select id="d"></select></div>
-          <span class="sep">/</span>
-          <div><select id="m"></select></div>
-          <span class="sep">/</span>
-          <div><select id="y"></select></div>
+        <div class="spins dw-spins">
+          <div class="dw" id="dwDate"></div>
+          <div class="dw-hidden"><select id="d"></select><select id="m"></select><select id="y"></select></div>
           <div class="daybox"><select id="day" disabled></select></div>
         </div>
         <label>نص الكبسولة</label>
@@ -1455,39 +1455,39 @@ $('#text').addEventListener('input',draw);
 $('#text').addEventListener('input',function(){ if(window.ensureQFont) ensureQFont(); });
 /* عجلة التاريخ: بتلف باللمس/السكرول وبتكتب القيمة في نفس الـselect القديم
    عشان كل الكود اللي بيقرا #d/#m/#y يفضل شغال زي ما هو */
-function wheelify(sel){
-  const s=$(sel); if(!s||s.dataset.whl) return; s.dataset.whl='1';
-  const wrap=document.createElement('div'); wrap.className='whl';
-  const box=document.createElement('div'); box.className='whl-box'; wrap.appendChild(box);
-  s.parentNode.setAttribute('data-whl', sel.slice(1)); s.parentNode.insertBefore(wrap,s); s.classList.add('whl-sel');
-  function build(){
-    box.innerHTML='';
-    [].forEach.call(s.options,function(o){
-      const b=document.createElement('div'); b.className='whl-it'; b.textContent=o.textContent; b.dataset.v=o.value; box.appendChild(b);
-    });
-  }
-  function mark(){ [].forEach.call(box.children,function(b){ b.classList.toggle('on', +b.dataset.v===+s.value); }); }
-  function center(smooth){
-    const it=[].filter.call(box.children,function(b){ return +b.dataset.v===+s.value; })[0]; if(!it) return;
-    const top=it.offsetTop-box.clientHeight/2+it.offsetHeight/2;
-    if(smooth&&box.scrollTo) box.scrollTo({top:top,behavior:'smooth'}); else box.scrollTop=top;
-    mark();
-  }
-  build(); requestAnimationFrame(function(){ center(false); });
-  let t=0;
-  box.addEventListener('scroll',function(){
-    clearTimeout(t); t=setTimeout(function(){
-      const mid=box.scrollTop+box.clientHeight/2; let best=null,bd=1e9;
-      [].forEach.call(box.children,function(b){ const c=b.offsetTop+b.offsetHeight/2; const d=Math.abs(c-mid); if(d<bd){bd=d;best=b;} });
-      if(best&&+best.dataset.v!==+s.value){ s.value=best.dataset.v; s.dispatchEvent(new Event('change',{bubbles:true})); }
-      center(true);
-    },150);
-  },{passive:true});
-  new MutationObserver(function(){ build(); center(false); }).observe(s,{childList:true});
-  s.addEventListener('change',function(){ mark(); });
-  return wrap;
+/* عجلة التاريخ الموحّدة /shared/datewheel.js — والـselects القديمة تفضل مصدر القيمة
+   عشان كل الكود اللي بيقرا #d/#m/#y يفضل شغال زي ما هو */
+var __dwCounts='';
+function syncDwSel(){
+  var host=document.getElementById('dwDate'); if(!host) return;
+  ['d','m','y'].forEach(function(k){
+    var s=document.getElementById(k), w=document.getElementById('w-'+k); if(!s||!w) return;
+    [].forEach.call(w.querySelectorAll('.whi'),function(b){ b.setAttribute('aria-selected', b.dataset.v===s.value); });
+  });
 }
-['#d','#m','#y'].forEach(function(sel){ try{ wheelify(sel); }catch(e){} });
+function mountDateWheels(){
+  var host=document.getElementById('dwDate'); if(!host||!window.DateWheel) return;
+  var SE=['d','m','y'], LAB={d:'اليوم',m:'الشهر',y:'السنة'};
+  var counts=SE.map(function(k){var s=document.getElementById(k);return s?s.options.length:0;}).join(',');
+  if(counts===__dwCounts && host.querySelector('.wh')){ syncDwSel(); return; }
+  __dwCounts=counts;
+  var keep=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('wh')?document.activeElement.id:null;
+  host.innerHTML=SE.map(function(k){
+    var s=document.getElementById(k); if(!s) return '';
+    var opts=[].slice.call(s.options).map(function(o){return {v:o.value,t:o.textContent};});
+    return DateWheel.markup({id:k,label:LAB[k],values:opts.map(function(o){return o.v;}),
+      sel:s.value,text:function(v){var f=opts.filter(function(o){return o.v===v;})[0];return f?f.t:v;}});
+  }).join('');
+  DateWheel.mount(host,function(kind,v){
+    var s=document.getElementById(kind);
+    if(s&&s.value!==v){ s.value=v; s.dispatchEvent(new Event('change',{bubbles:true})); }
+  });
+  if(keep){var el=document.getElementById(keep); if(el) el.focus({preventScroll:true});}
+}
+var __dwT=0;
+['#d','#m','#y'].forEach(function(sel){ var s=$(sel); if(!s) return;
+  new MutationObserver(function(){ clearTimeout(__dwT); __dwT=setTimeout(mountDateWheels,30); }).observe(s,{childList:true}); });
+['#d','#m','#y'].forEach(function(sel){ try{ mountDateWheels(); }catch(e){} });
 ['#d','#m','#y'].forEach(sel=>$(sel).addEventListener('change',()=>{
   D.d=+$('#d').value; D.m=+$('#m').value; D.y=+$('#y').value;
   buildDateUI(); draw();
@@ -1925,6 +1925,6 @@ p.credit a[href="/privacy/"]{display:inline-block;padding:11px 2px;line-height:2
 html body .grid>div:first-child>.card,html body .grid>div:first-child>div>.card{border-radius:20px!important;border:1.5px solid #b08d3f!important;background-image:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 60%)!important}
 html[data-theme="dark"] body .grid>div:first-child>.card,html[data-theme="dark"] body .grid>div:first-child>div>.card{border-color:#d9b36a!important;background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)!important}
 </style>
-<script src="/back.js" defer></script>
+
 </body>
 </html>

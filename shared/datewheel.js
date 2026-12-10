@@ -8,6 +8,7 @@
      realign(root)                       → يرجّع كل عجلة على صفها المختار
    ══════════════════════════════════════════════════════════════════ */
 (function () {
+  var lastDragEnd = 0;   /* آخر سحب بالماوس: نمنع الكليك اللي بعده */
   'use strict';
 
   var rowH = function (el) {
@@ -53,6 +54,7 @@
       w.addEventListener('scroll', function () {
         clearTimeout(t);
         t = setTimeout(function fire() {
+          if (!w.isConnected) return;   /* العجلة اتبدلت بعد إعادة الرسم: السكرول ده قديم */
           if (w.dataset.touch === '1') { t = setTimeout(fire, 120); return; }
           if (!user) return;
           user = false;
@@ -60,7 +62,35 @@
           if (i !== at) { mark(i); onChange(w.id.slice(2), +items[i].dataset.v); }
         }, 160);
       }, { passive: true });
+      /* سحب بالماوس: المتصفح مش بيعمل سكرول للعنصر بالسحب، فبنعمله بإيدينا */
+      var drag = null;
+      w.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        e.preventDefault();
+        drag = { y: e.clientY, top: w.scrollTop, id: e.pointerId, moved: false };
+        user = true;
+        w.style.scrollSnapType = 'none';
+        try { w.setPointerCapture(e.pointerId); } catch (x) {}
+      });
+      w.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (Math.abs(e.clientY - drag.y) > 4) drag.moved = true;
+        w.scrollTop = drag.top - (e.clientY - drag.y);
+      });
+      var endDrag = function () {
+        if (!drag) return;
+        if (drag.moved) lastDragEnd = Date.now();
+        drag = null;
+        clearTimeout(t); t = 0; user = false;
+        w.style.scrollSnapType = '';
+        var i = Math.max(0, Math.min(items.length - 1, Math.round(w.scrollTop / step())));
+        if (i !== at) { mark(i); onChange(w.id.slice(2), +items[i].dataset.v); }
+        else { goTo(at, true); }
+      };
+      w.addEventListener('pointerup', endDrag);
+      w.addEventListener('pointercancel', endDrag);
       w.addEventListener('click', function (e) {
+        if (Date.now() - lastDragEnd < 450) return;
         var b = e.target.closest('.whi'); if (!b) return;
         var i = items.indexOf(b); mark(i); goTo(i, true); onChange(w.id.slice(2), +b.dataset.v);
       });

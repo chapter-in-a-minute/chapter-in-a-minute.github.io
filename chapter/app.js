@@ -398,7 +398,7 @@ function applyPrefs() {
     const m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', dark ? '#111716' : '#0f766e');
     const b = document.getElementById('tb');
-    if (b) { b.textContent = THEME_ICON[theme] || '◐'; b.title = THEME_LBL[theme] || ''; b.setAttribute('aria-label', THEME_LBL[theme] || 'تغيير الوضع'); }
+    if (b) { b.textContent = ''; b.dataset.pref = theme; b.title = THEME_LBL[theme] || ''; b.setAttribute('aria-label', THEME_LBL[theme] || 'تغيير الوضع'); }
 }
 applyPrefs();
 if (window.matchMedia) { try { matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (theme === 'auto') applyPrefs(); }); } catch (e) { } }
