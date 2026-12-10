@@ -39,13 +39,17 @@ img{max-width:100%}
    وزرار الرجوع في آخر الصف (شمال) — نفس ترتيب الستارة في باقي التطبيقات */
 .hd-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:56px}
 .hd-top .side{display:flex;align-items:center;gap:8px;min-height:42px}
+.hd-top .side.end{justify-content:flex-end}
 /* مفيش خلية فاضية: زرار النور في أول الصف، العنوان والوصف في النص، الأيقونة في آخره */
 .hd-icon{width:56px;height:56px;border-radius:16px;border:2px solid var(--gold);overflow:hidden;
   background:#12100e;box-shadow:0 0 0 3px rgba(176,141,63,.3),var(--shadow-sm);justify-self:end;display:block;flex:0 0 auto}
 .hd-icon img{width:100%;height:100%;object-fit:cover;display:block}
-/* الرجوع: زرار واحد فيه الأيقونة والكلمة جوّه نفس الإطار — مفيش لافتة معلّقة لوحدها */
-.pillbtn.bk{gap:8px;padding:0 12px 0 10px}
-.pillbtn.bk .bk-ic{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--gold);object-fit:cover;flex:0 0 auto}
+/* الرجوع: سهم + كلمة «رجوع» في زرار لوحده، والأيقونة جنبه في مكانها زي الرئيسية */
+.pillbtn.bk{gap:5px;padding:0 12px 0 11px;font-size:.8em}
+.pillbtn.bk svg{width:16px;height:16px}
+/* الوصف: سطر واحد قصير على الموبايل الضيّق بدل ما الصف يزحم */
+.sub-short{display:none}
+@media (max-width:399px){.sub-full{display:none}.sub-short{display:inline}}
 .pillbtn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;
   border:1.5px solid var(--gold);border-radius:999px;background:var(--surface);color:var(--ink);
