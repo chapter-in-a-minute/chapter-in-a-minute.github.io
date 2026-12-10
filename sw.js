@@ -14,6 +14,8 @@
   var SCOPE_PATH = '/';
   var DEPS = [];
   var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/tansiq/", "/katamares/", "/bible-characters/", "/saints/"];
+  /* ملفات البيت نفسه اللي بتعيش جوه مسار تطبيق تاني: مستثناة من الاستثناء */
+  var ALLOW = ["/chapter/books.json", "/saints/7-c014.jpg", "/search-index.json"];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
   var SEC = {
@@ -38,6 +40,7 @@
     return false;
   }
   function excluded(path) {
+    for (var a = 0; a < ALLOW.length; a++) if (path === ALLOW[a]) return false;
     for (var i = 0; i < EXCLUDE.length; i++) if (path.indexOf(EXCLUDE[i]) === 0) return true;
     return false;
   }
@@ -147,25 +150,53 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub20261211tansiq5';
+const BUILD = 'hub20261211offline1';
 const SHELL = 'hub-shell-' + BUILD;
 /* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
-   لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ. */
-const PREV = ['hub20261211tansiq4', 'hub20261211solo1', 'hub-shell-hub20261210v2', 'hub-shell-hub20261210ic', 'hub-shell-hubec281725fe', 'hub-shell-huba95ca7f367', 'hub-shell-hub64ba55ed47', 'hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
-/* القشرة + الخطوط + أيقونات الكروت بس. اللي اتشال من هنا:
-   - icons/hub-192.png و icons/apple-touch-icon.png (١٢١ كيلو): دول أيقونات تثبيت بيجيبها النظام بنفسه، مش حاجة الصفحة بترسمها.
-   الباقي بيتكاش عند أول استخدام من الـfetch handler تحت (runtime cache)، فالملفات دي لسه شغالة أوفلاين بعد أول فتحة. */
-const FILES = ['./', 'index.html', 'today.json', 'entry.css', 'fonts/plex400.woff2', 'fonts/plex700.woff2', 'fonts/amiri-display-700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'hdr.css', 'hdr.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-96-v2.png', 'icons/hub-mark-v2.png', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp', '/boot-guard.js', '/update-pill.js'];
+   لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ.
+   (كان فيهم اسمين ناقصين بادئة hub-shell- فكانوا بيشاوروا على كاش مش موجود،
+   والنتيجة إن نسخة الأمس كانت بتتمسح بدل ما تفضل.) */
+const PREV = ['hub-shell-hub20261211tansiq5', 'hub-shell-hub20261211tansiq4', 'hub-shell-hub20261211solo1', 'hub-shell-hub20261210v2', 'hub-shell-hub20261210ic', 'hub-shell-hubec281725fe', 'hub-shell-huba95ca7f367', 'hub-shell-hub64ba55ed47', 'hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
+/* القشرة: كل اللي البيت بيرسمه على أول شاشة.
+   - today.json (٣٤٤ كيلو) اتشال: مش مستخدم في أي صفحة، وكان بيبطّي أول تثبيت.
+   - books.json و search-index.json وصورة قديس اليوم: البيت نفسه بيطلبهم، وكانوا
+     مستثنيين من الكاش (مسارات تطبيقات تانية)، فكانوا بيضيعوا أوفلاين. */
+const FILES = ['./', 'index.html', 'entry.css', 'fonts/plex400.woff2', 'fonts/plex700.woff2', 'fonts/amiri-display-700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'hdr.css', 'hdr.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-96-v2.png', 'icons/hub-mark-v2.png', 'icons/characters.png', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp', '/saints/7-c014.jpg', '/chapter/books.json', '/search-index.json', '/boot-guard.js', '/update-pill.js'];
 
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/",P=["hub-shell-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
+/* ملفات البيت اللي بتعيش جوه مسار تطبيق تاني (shield: ALLOW) */
+const CROSS = ['/chapter/books.json', '/saints/7-c014.jpg', '/search-index.json'];
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
-async function shellOf(c) {
+/* صفحة البيت جوه كاش معيّن: صفحة الخصوصية لو المطلوب هو هي، وإلا القشرة */
+async function shellOf(c, pth) {
+  if (pth && pth.indexOf('/privacy') === 0) {
+    const p = await c.match('privacy/index.html', { ignoreSearch: true });
+    if (p) return p;
+  }
   return (await c.match('index.html', { ignoreSearch: true }))
     || (await c.match('./', { ignoreSearch: true }))
     || (await c.match(new URL('./', self.registration.scope).href, { ignoreSearch: true }))
     || null;
 }
+
+/* أي نسخة من البيت موجودة على الجهاز — مش النسخة الحالية بس.
+   ده اللي بيخلي التطبيق يفتح أوفلاين لو الكاش الحالي اتمسح أو اتنقل،
+   بدل ما يقع على «التطبيق ما فتحش» وفيه نسخة سليمة جنبه. */
+async function anyShell(pth) {
+  const names = [SHELL].concat(PREV);
+  for (const n of names) {
+    try { const c = await caches.open(n); const h = await shellOf(c, pth); if (h) return h; } catch (e) { }
+  }
+  try {
+    for (const n of await caches.keys()) {
+      if (names.indexOf(n) >= 0) continue;
+      try { const c = await caches.open(n); const h = await shellOf(c, pth); if (h) return h; } catch (e) { }
+    }
+  } catch (e) { }
+  return null;
+}
+
 async function fromCaches(req) {
   for (const name of [SHELL].concat(PREV)) {
     try {
@@ -176,20 +207,54 @@ async function fromCaches(req) {
   }
   return null;
 }
-/* التنقل: الشبكة الأول بمهلة ٣ ثواني، وبعدها القشرة المتخزنة، وأخيرًا صفحة عربية بدل شاشة بيضا */
+
+async function shellOk() {
+  try { return !!(await shellOf(await caches.open(SHELL))); } catch (e) { return false; }
+}
+
+/* تحديث صامت في الخلف: الصفحة بتتخدم من الكاش فورًا، والنسخة الجديدة بتتحفظ
+   لما الشبكة ترد — من غير ما حد يستنى. */
+function refresh(req, pth) {
+  const key = (pth && pth.indexOf('/privacy') === 0) ? 'privacy/index.html' : 'index.html';
+  fetch(req, { cache: 'reload' }).then(r => {
+    if (r && r.ok) caches.open(SHELL).then(c => c.put(key, r.clone())).catch(() => { });
+  }).catch(() => { });
+}
+
+/* التنقل: الكاش الأول (فوري، ومايستناش شبكة)، وبعده الشبكة، وبعدها صفحة عربية.
+   الأول كان بيستنى الشبكة ٣ ثواني الأول — وده اللي كان بيعمل شاشة فاضية أوفلاين. */
 async function navigation(req) {
-  const c = await caches.open(SHELL);
-  const net = fetch(req, { cache: 'reload' }).then(r => {
-    if (r && r.ok) { c.put('index.html', r.clone()).catch(() => { }); }
-    return r;
-  }).catch(() => null);
-  const winner = await Promise.race([net, new Promise(r => setTimeout(() => r(null), 3000))]);
-  if (winner && winner.ok) return winner;
   const pth = new URL(req.url).pathname;
-  const cached = (pth.indexOf('/privacy') === 0 ? await c.match('privacy/index.html', { ignoreSearch: true }) : null) || await shellOf(c);
-  if (cached) return cached;
-  if (winner) return winner;
+  const cached = await anyShell(pth);
+  if (cached) {
+    try { refresh(req, pth); } catch (e) { }
+    if (!(await shellOk())) healShell();
+    return cached;
+  }
+  const winner = await Promise.race([
+    fetch(req, { cache: 'reload' }).catch(() => null),
+    new Promise(r => setTimeout(() => r(null), 4000))
+  ]);
+  if (winner && winner.ok) {
+    caches.open(SHELL).then(c => c.put('index.html', winner.clone())).catch(() => { });
+    return winner;
+  }
   return offline();
+}
+
+/* ملفات البيت اللي جوه مسار تطبيق تاني (books.json، صورة قديس اليوم، فهرس البحث):
+   بتتخدم من الكاش فورًا وبتتجدد في الخلف. */
+async function cross(req) {
+  const hit = await fromCaches(req);
+  fetch(req).then(n => {
+    if (n && n.ok) caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { });
+  }).catch(() => { });
+  if (hit) return hit;
+  try {
+    const n = await fetch(req);
+    if (n && n.ok) caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { });
+    return n;
+  } catch (e) { return new Response('', { status: 504 }); }
 }
 
 self.addEventListener('install', e => {
@@ -210,26 +275,25 @@ self.addEventListener('activate', e => {
 });
 
 /* إصلاح ذاتي للقشرة: iOS بيمسح الكاش من غير ما يمسح الـSW. لو التنقل لقى القشرة ناقصة،
-   بنعيد تعبئتها مرة واحدة. العلامة بتتحفظ في كاش منفصل (sw-heal) وبتتشال بعد النجاح،
-   فمفيش تكرار في كل تنقل — ولو الكاش اتمسح تاني، العلامة بتكون اتمسحت معاه فيشتغل تاني. */
+   بنعيد تعبئتها. العلامة بتمنع تكرار المحاولة كل تنقل، بس بتتشال أول ما التعبئة تنجح،
+   ومدتها دقيقتين مش ٦ ساعات — قبل كده كانت محاولة أوفلاين فاشلة بتقفل الإصلاح لـ٦ ساعات. */
 let healing = false;
 async function healShell() {
   if (healing) return;
   healing = true;
   try {
     const c = await caches.open(SHELL);
-    const has = (await c.match('index.html', { ignoreSearch: true })) || (await c.match('./', { ignoreSearch: true }));
-    if (has) return;
+    if (await shellOf(c)) return;
+    /* أوفلاين مفيش حاجة نجيبه بيها — منحرقش المهلة على محاولة فاشلة */
+    try { if (self.navigator && self.navigator.onLine === false) return; } catch (e) { }
     const fc = await caches.open('sw-heal');
     const flag = 'hub-hub7c1e5a2d93';
     const prev = await fc.match(flag);
     const last = prev ? +(await prev.text() || 0) : 0;
-    if (last && Date.now() - last < 6 * 3600e3) return;
+    if (last && Date.now() - last < 2 * 60e3) return;
     await fc.put(flag, new Response(String(Date.now())));
-    try {
-      const c2 = await caches.open(SHELL);
-      await Promise.all(FILES.map(u => c2.add(new Request(u, { cache: 'no-cache' })).catch(() => 0)));
-    } catch (e) { }
+    await Promise.all(FILES.map(u => c.add(new Request(u, { cache: 'no-cache' })).catch(() => 0)));
+    if (await shellOf(c)) await fc.delete(flag).catch(() => { });
   } catch (e) { } finally { healing = false; }
 }
 
@@ -242,8 +306,9 @@ self.addEventListener('fetch', e => {
   // كل مسارات التطبيقات بتتخطى هنا: كل تطبيق له عامله وكاشه. القايمة كانت ناقصة
   // kapsula-editor و kapsula و part4 و privacy، فلما عامل تطبيق لسه
   // ما اشتغلش (أول زيارة) أو فشل تسجيله، الجذر كان بياخد المسار ويرجّع صفحته.
+  if (CROSS.indexOf(url.pathname) >= 0) { e.respondWith(cross(req)); return; }
   if (/^\/(katamares|bible-characters|p-oudq13o7z7f966dgwofy5pig|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|part4|privacy|tansiq)(\/|$)/.test(url.pathname)) return;
-  if (req.mode === 'navigate') { healShell(); e.respondWith(navigation(req)); return; }
+  if (req.mode === 'navigate') { e.respondWith(navigation(req)); return; }
   // apps.json: network first so new apps appear, fall back to cache
   if (url.pathname.endsWith('/apps.json')) {
     e.respondWith(fetch(req).catch(() => fromCaches(req)));

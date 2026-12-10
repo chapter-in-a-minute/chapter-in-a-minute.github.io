@@ -107,6 +107,9 @@
   function fail() {
     if (fired || hasContent()) return;
     fired = true;
+    /* أوفلاين: إعادة الضبط بتشيل الـSW والكاش ومبتجيبش حاجة من النت،
+       فبتحوّل عطل لحظي لتطبيق مش بيفتح خالص. الكارت بس. */
+    try { if (navigator.onLine === false) { card(); return; } } catch (e) { }
     var seen = false;
     try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) { }
     if (!seen) { try { sessionStorage.setItem(KEY, '1'); } catch (e) { } reload(); return; }
