@@ -76,7 +76,7 @@ if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.document
         <h1>${o.h1||'افهم النفسية'}</h1>
         <p>${o.sub||'علم النفس والاضطرابات والسلوك بلغة واضحة'}</p>
       </div>
-      <a class="hd-icon${o.back?' back':''}" href="/p-oudq13o7z7f966dgwofy5pig/"${o.back?' data-back aria-label="رجوع"':' aria-label="افهم النفسية"'}><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="56" height="56">${o.back?'<span class="bl">رجوع</span>':''}</a>
+      ${o.back ? `<a class="pillbtn bk" href="${o.back}" data-back aria-label="رجوع"><img class="bk-ic" src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt=""><span>رجوع</span></a>` : `<a class="hd-icon" href="/p-oudq13o7z7f966dgwofy5pig/" aria-label="افهم النفسية"><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="56" height="56"></a>`}
     </div>
     ${TOOLS}
   </div>
