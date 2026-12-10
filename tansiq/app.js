@@ -19,6 +19,19 @@
   function load(k, d) { try { var v = localStorage.getItem(k); if (!v) return clone(d); var o = JSON.parse(v); return Object.assign(clone(d), o); } catch (e) { return clone(d); } }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  /* مرجع لاتيني جوّه نص عربي: بيتلفّ في span بـdir=ltr وisolate عشان الترقيم ما يتقلبش،
+     وبنشيل النقطة الزايدة اللي بتبدأ بيها بعض المراجع. */
+  function refHtml(s) {
+    var str = String(s == null ? '' : s).replace(/^[\s.\u00b7\u2022]+/, '');
+    var re = /[A-Za-z][A-Za-z0-9 .,:;'\u2019()\/&+-]*/g, out = '', last = 0, m;
+    while ((m = re.exec(str))) {
+      var latin = m[0].replace(/\s+([.,;:])/g, '$1').replace(/\s+$/, '');
+      out += esc(str.slice(last, m.index)) + '<span class="ltr" dir="ltr">' + esc(latin) + '</span>';
+      last = m.index + m[0].length;
+    }
+    return out + esc(str.slice(last));
+  }
+
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ar(n) { return String(n); } /* أرقام إنجليزية زي باقي التطبيقات */
   function route() { var h = (location.hash || '#/').replace(/^#\/?/, ''); return h.split('/')[0] || ''; }
@@ -89,11 +102,10 @@
     if (!FULL && !FERR && !ERR && W) { W.postMessage({ cmd: 'full' }); }
   }
 
-  var THM_SVG = '<svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg>';
   /* ===== الهيدر ===== */
   function header(title, sub) {
     return '<header class="top">' +
-      '<button class="moon" id="tb" type="button" aria-label="تغيير الوضع">' + THM_SVG + '</button>' +
+      '<button class="moon" id="tb" type="button" aria-label="تغيير الوضع">' + (SET.theme === 'dark' ? '☀' : '☾') + '</button>' +
       '<h1' + (title.length > 14 ? ' class="lg"' : '') + '>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</header>';
   }
   /* تنقّل جوّه التطبيق بس: مفيش سهم رجوع في الهيدر ولا أي رابط لبرّه */
@@ -351,7 +363,7 @@
         (v.saying ? '<button class="btn ghost small" data-a="add-s" data-i="' + i + '">أضف القول</button>' : '') + '</div>' +
         (v.saying ? '<div class="say"><div class="fa">' + esc(v.saying.father) + '</div>' +
           '<p class="st">' + esc(v.saying.text) + '</p>' +
-          '<span class="sr">' + esc(v.saying.ref ? v.saying.ref : 'من تفسير القمص تادرس يعقوب ملطي على ' + v.ref) +
+          '<span class="sr">' + (v.saying.ref ? refHtml(v.saying.ref) : esc('من تفسير القمص تادرس يعقوب ملطي على ' + v.ref)) +
           (v.saying.link ? ' · <a href="' + esc(v.saying.link) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>' : '') + '</span></div>' : '') +
         '</div>';
     });
@@ -369,7 +381,7 @@
           '<button class="x" data-a="dismiss" data-k="q" data-i="' + i + '" aria-label="إلغاء الاقتراح">×</button></span></div>' +
           '<div class="fa">' + esc(s.father) + '</div>' +
           '<p class="st">' + esc(s.text) + '</p>' +
-          '<span class="sr">' + (s.ref ? esc(s.ref) + ' · ' : '') + 'من تفسير القمص تادرس يعقوب ملطي على ' + esc(s.verse) +
+          '<span class="sr">' + (s.ref ? refHtml(s.ref) + ' · ' : '') + 'من تفسير القمص تادرس يعقوب ملطي على ' + esc(s.verse) +
           (s.link ? ' · <a href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>' : '') + '</span>' +
           whereRow('q', i, s.text) +
           '<div class="acts">' + (addedQ
