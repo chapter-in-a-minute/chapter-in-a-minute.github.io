@@ -33,7 +33,7 @@
   window.AERF = window.AERF || {};
   window.AERF.hdr = function(o){
     o=o||{};
-    var icon=o.icon||'/icons/hub-mark.png';
+    var icon=o.icon||'/icons/hub-mark-v2.png';
     var ib = o.back
       ? '<a class="ib bk" href="'+o.back+'" data-aerf-back aria-label="رجوع"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl">رجوع</span></a>'
       : '<span class="ib plain" aria-hidden="true" style="pointer-events:none"><img src="'+icon+'" alt="" width="84" height="84"></span>';

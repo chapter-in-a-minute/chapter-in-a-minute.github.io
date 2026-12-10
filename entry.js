@@ -118,7 +118,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   } else $app.innerHTML = `<div class="wrap">
 <header class="top">
 <button class="moon" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
-<a class="bk" id="bk" aria-hidden="true"><img src="icons/hub-96.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
+<a class="bk" id="bk" aria-hidden="true"><img src="icons/hub-96-v2.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
 <div class="hd2"><h1>بيت أبويا</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div>
 
 </header>
