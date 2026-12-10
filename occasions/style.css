@@ -416,3 +416,9 @@ html[data-theme=dark] #backPill::before,html.night #backPill::before{color:#d9b3
 #app .wrap header.top a.tbk .bl{display:none!important}
 /* قرار Main: الوضع الليلي شمال فوق، والحبة يمين على نفس الصف */
 #app .wrap header.top .tbtn.thm{inset-inline-start:auto!important;left:14px!important;right:auto!important}
+
+/* أيقونة الوضع: SVG بدل الحرف النصي */
+.thmico{width:21px;height:21px;display:block}
+.thmico .i-moon{display:none}
+html[data-theme=dark] .thmico .i-sun{display:none}
+html[data-theme=dark] .thmico .i-moon{display:block}

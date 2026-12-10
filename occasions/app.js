@@ -9,7 +9,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ORN = '<svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>';
-  const head = (title, sub, back) => `<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar"><a class="tbk plain" aria-hidden="true" style="pointer-events:none"><img src="/occasions/icons/icon-192.png" width="84" height="84" alt=""></a></div><div class="hd"><h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></div><a id="backPill" class="bkhub" href="${back || '/'}" aria-label="رجوع" data-back>رجوع</a></header>`;
+  const head = (title, sub, back) => `<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></g><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></g></svg></button><div class="bar"><a class="tbk plain" aria-hidden="true" style="pointer-events:none"><img src="/occasions/icons/icon-192.png" width="84" height="84" alt=""></a></div><div class="hd"><h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></div><a id="backPill" class="bkhub" href="${back || '/'}" aria-label="رجوع" data-back>رجوع</a></header>`;
   const ar = n => String(n); /* أرقام إنجليزية */
   const tcnt = n => n === 1 ? 'عنوان واحد' : ar(n) + ' عناوين';
   const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
@@ -180,7 +180,6 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
 (function(){
   var K='ekhah-theme.v1',theme='auto';
   try{var v=localStorage.getItem(K);if(v)theme=JSON.parse(v);}catch(e){}
-  var ICON={auto:'\u25D0',light:'\u2600',dark:'\u263E'};
   var LBL={auto:'الوضع: تلقائي (يتبع النظام)',light:'الوضع: نهاري',dark:'الوضع: ليلي'};
   function pd(){return window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;}
   function apply(){
@@ -188,7 +187,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     r.dataset.theme=dark?'dark':'light';r.dataset.pref=theme;
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#0a1317':'#f5efe3');
     var b=document.getElementById('tb');
-    if(b){var ic=ICON[theme]||ICON.auto;if(b.textContent!==ic)b.textContent=ic;b.title=LBL[theme]||'';b.setAttribute('aria-label',LBL[theme]||'تغيير الوضع');}
+    if(b){b.title=LBL[theme]||'';b.setAttribute('aria-label',LBL[theme]||'تغيير الوضع');}
   }
   function cycle(){theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem(K,JSON.stringify(theme));}catch(e){}apply();}
   apply();
