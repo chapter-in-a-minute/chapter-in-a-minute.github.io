@@ -78,7 +78,7 @@
   Index.prototype.ref = function (b, c, v) {
     var B = this.books[b];
     var name = B.n;
-    return name + ' ' + arNum(c + 1) + ': ' + arNum(v + 1);
+    return name + ' ' + arNum(c + 1) + ':' + arNum(v + 1);   /* من غير مسافة بعد النقطتين: مع المسافة بيتقلب في العرض العربي (8:4 بدل 4:8) */
   };
 
   Index.prototype.text = function (b, c, v) {
