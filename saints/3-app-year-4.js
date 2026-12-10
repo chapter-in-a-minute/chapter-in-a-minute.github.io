@@ -37,7 +37,9 @@
   function getZoom() { var v = parseFloat(localStorage.getItem('saints-z')); return isFinite(v) ? v : 1; }
   function setZoom(v) { localStorage.setItem('saints-z', String(v)); root.style.setProperty('--z', v); }
   function getTheme() { return localStorage.getItem('saints-t') || 'light'; }
-  function setTheme(t) { localStorage.setItem('saints-t', t); root.setAttribute('data-theme', t); var b = document.getElementById('thm'); if (b) { b.textContent = t === 'dark' ? '☀' : '☾'; b.setAttribute('aria-label', t === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'); } }
+  var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>';
+  var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg>';
+  function setTheme(t) { localStorage.setItem('saints-t', t); root.setAttribute('data-theme', t); var b = document.getElementById('thm'); if (b) { b.innerHTML = t === 'dark' ? ICON_MOON : ICON_SUN; b.setAttribute('aria-label', t === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'); } }
 
   /* ---------- data -> cards ---------- */
   function build() {
@@ -138,7 +140,7 @@
     var previous = history.state && history.state.saintsFrom;
     var back = previous || fallback || '';
     var h = '<header class="top"><div class="wrap"><div class="row">' +
-      (back ? '<a class="saints-back" href="' + esc(back) + '" aria-label="رجوع">رجوع</a>' : '<span class="backslot" aria-hidden="true"></span>') +
+      (back ? '<a class="saints-back" href="' + esc(back) + '" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>رجوع</span></a>' : '<span class="backslot" aria-hidden="true"></span>') +
       '<span class="logo">كل القديسين</span><button class="tbtn" id="thm" type="button"></button></div>' +
       '<div class="tools">' + zoomBtns() + '</div>';
     if (withSearch) {
