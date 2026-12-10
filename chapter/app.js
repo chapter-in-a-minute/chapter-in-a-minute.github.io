@@ -308,7 +308,7 @@ function openVerse(b, n, vn) {
     const key = b.id + '.' + n;
     el.querySelector('.sht').textContent = b.name + ' ' + arsc(n) + ': ' + arsc(vn);
     el.querySelector('.shc').innerHTML = '<p class="cap">جارٍ التحميل…</p>';
-    el.querySelector('.shf').innerHTML = '';
+    const shfEl = el.querySelector('.shf'); shfEl.innerHTML = ''; shfEl.onclick = null;
     el.classList.add('open');
     getChapter(b, n).then(c => {
         const v = c && (c.v || []).find(x => +x.n === +vn);
