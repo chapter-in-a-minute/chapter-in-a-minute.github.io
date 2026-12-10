@@ -1042,6 +1042,9 @@ header.top .tbtn.thm{left:14px!important;right:auto!important;position:absolute!
 #app header.top[data-appbar] .ytb .ytd::before{content:"· ";font-weight:700}
 html[data-theme=dark] #app header.top[data-appbar] .ytb .ytlbl{color:#f0cf87!important}
 html[data-theme=dark] #app header.top[data-appbar] .ytb .ytd{color:#cbb99d!important}
+/* ١١ ديسمبر ٢٠٢٦ (قرار Main): المسافة بين «اسمع العظة» وخط التابات تبقى ١٦px على الأقل */
+#app header.top[data-appbar].has-yt>.wrap{gap:3px!important;padding:4px 12px 8px!important}
+#app header.top[data-appbar].has-yt>.wrap .ytb{margin:0!important}
 
 /* ===== سطر نتيجة البحث الحي تحت صندوق «ابحث» (١١ ديسمبر ٢٠٢٦) ===== */
 .find + .fstatus{margin:-4px 0 10px;font-family:var(--font-pt);font-weight:600;font-size:calc(12.5px*var(--z));line-height:1.6;color:var(--ink2)}
