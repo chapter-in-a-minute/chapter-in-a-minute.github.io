@@ -735,7 +735,7 @@ body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,3
 body:has(.zsh.open) .zfab{display:none!important}
 
 /* مساحة سفلية للزرار العائم + ما يعلوه فوق أي شريط سفلي */
-#app{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+#app{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
 .cdxq{margin-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
 body:has(.bar.show) .zfab{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 body:has(.bar.show) .totop{bottom:calc(134px + env(safe-area-inset-bottom,0px))!important}
@@ -1000,8 +1000,10 @@ header.top[data-appbar] > .wrap > .ttlwrap{order:2!important;flex:0 0 auto!impor
 
 /* ===== الزرار العائم «ضبط الكتابة»: مساحة سفلية بقدر ارتفاعه + ١٦px ===== */
 :root{--zfab-h:44px}
-#app main{padding-bottom:max(132px,calc(var(--zfab-h) + 16px))!important}
+#app main{padding-bottom:24px!important}
 /* وما يغطّيش أي خانة كتابة: بيختفي وهي شغالة، والخانة بتطلع فوقه */
 #app input,#app textarea{scroll-margin-bottom:calc(var(--zfab-h) + 16px)}
 body:has(input:focus) .zfab,body:has(input:focus) .totop,body.typing .zfab,body.typing .totop{opacity:0!important;pointer-events:none!important}
 body.typing .zfab,body.typing .totop{transition:none!important}
+/* patch-gaps: مساحة شريط الأدوات السفلي (zfab) تتحرك تحت الفوتر بدل ما تتكرر جوه main */
+body:has(#zfab:not([style*="none"])) footer.appcredit{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}

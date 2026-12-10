@@ -59,7 +59,7 @@ img{max-width:100%}
 html[data-theme="dark"] .pillbtn{background:var(--surface2)}
 
 /* ============ layout ============ */
-main{max-width:var(--maxw);margin:0 auto;padding:18px var(--pad-x) 96px}
+main{max-width:var(--maxw);margin:0 auto;padding:18px var(--pad-x) 24px}
 main.wide{max-width:var(--maxw-wide)}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 12px}
 .sec-h h2{margin:0;font-size:1.18em;color:var(--maroon-ink)}
