@@ -26,12 +26,12 @@
 <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
 <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
-<link rel="manifest" href="manifest.webmanifest?v=pd90fcacf">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=pd90fcacf">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=pd90fcacf">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=pd90fcacf">
-<link rel="stylesheet" href="data/f/Tajawal700.css?v=pd90fcacf">
-<link rel="stylesheet" href="data/f/Cairo400.css?v=pd90fcacf">
+<link rel="manifest" href="manifest.webmanifest?v=p8be8b03e">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=p8be8b03e">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=p8be8b03e">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=p8be8b03e">
+<link rel="stylesheet" href="data/f/Tajawal700.css?v=p8be8b03e">
+<link rel="stylesheet" href="data/f/Cairo400.css?v=p8be8b03e">
 <style>
 :root{--ivory:#f7f2e8;--ivory2:#efe8da;--ink:#3c2a22;--ink2:#6b5647;--gold:#b99a63;--line:#ddd2bd;--wine:#7b2d3b;
  --bg:radial-gradient(120% 80% at 50% 0%,#fbf7ee 0%,#f7f2e8 60%,#efe7d6 100%);--btn:var(--wine);--btn2:var(--wine);--on:var(--ink);--tabtxt:var(--wine);--sheet:#fffdf8;--star:var(--gold);--chipb:var(--gold);--chipt:var(--wine);--glow:rgba(60,42,34,.22)}
@@ -281,10 +281,14 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
 /* تحريك النص باللمس + مجموعات الصور */
 #cv{touch-action:none;-webkit-user-select:none;user-select:none}
 #p-img .gstrip{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
-  gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 4px!important;
-  height:50px!important;max-height:50px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-#p-img .gstrip::-webkit-scrollbar{display:none}
-#p-img .gstrip>.chip{flex:0 0 auto!important;width:auto!important;height:40px!important;max-height:40px!important;
+  gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 8px 8px!important;
+  height:50px!important;max-height:50px!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin!important;scrollbar-color:#a97b22 transparent!important;scroll-snap-type:x mandatory!important;overscroll-behavior-x:contain!important;scroll-padding-inline:8px!important;position:relative!important}
+#p-img .gstrip{scrollbar-width:thin!important;scrollbar-color:#a97b22 transparent!important;scroll-snap-type:x proximity!important;overscroll-behavior-x:contain!important;scroll-padding-inline:8px!important}
+#p-img .gstrip::-webkit-scrollbar{height:4px!important;display:block!important}
+#p-img .gstrip::-webkit-scrollbar-thumb{background:#a97b22;border-radius:999px}
+#p-img .gstrip::-webkit-scrollbar-track{background:transparent}
+#p-img .gstrip{padding-bottom:7px!important}
+#p-img .gstrip>.chip{scroll-snap-align:start!important;flex:0 0 auto!important;width:auto!important;height:40px!important;max-height:40px!important;
   min-height:40px!important;aspect-ratio:auto!important;border-radius:999px!important;padding:0 14px!important;
   font-size:13px!important;line-height:1!important;display:flex!important;align-items:center!important;
   justify-content:center!important;white-space:nowrap!important;letter-spacing:0!important}
@@ -300,6 +304,9 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
   line-height:1!important;display:flex!important;flex-direction:row!important;align-items:center!important;
   justify-content:center!important;gap:5px!important;white-space:nowrap!important;overflow:hidden!important;
   text-overflow:ellipsis!important;letter-spacing:0!important}
+#p-img .chips.row4>.chip{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;text-wrap:nowrap!important;font-size:11.5px!important;padding-inline:2px!important}
+#p-img #plain{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;text-wrap:nowrap!important;font-size:11.5px!important;padding-inline:2px!important}
+@media (max-width:380px){#p-img .chips.row4>.chip{font-size:10.5px!important;padding-inline:1px!important}}
 #txHome{font-size:12px;padding:0 10px}
 </style>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر */
@@ -373,14 +380,7 @@ html[data-theme="dark"] #boot,html[data-d] #boot{background:linear-gradient(160d
 @media (max-width:360px){.top{padding-inline:70px!important}}
 @media (max-height:700px){.top .hd2 p{display:none!important}}
 </style>
-<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><style id="ayat-back">/* زر الرجوع: نفس شكل زر الرجوع في صفحات بيت أبويا الداخلية (حبة ذهبية + «› رجوع») */
-.backrow{display:flex;justify-content:flex-start;padding:calc(env(safe-area-inset-top) + 8px) 14px 0}
-.backrow .bkhub{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:62px;min-height:38px;padding:0 12px 0 10px;border:1.5px solid #a97b22;border-radius:999px;background:#fffdf8;color:#7c2233;font-family:inherit;font-weight:800;font-size:13px;line-height:1;text-decoration:none;box-shadow:0 2px 8px -4px rgba(60,35,10,.35)}
-.backrow .bkhub::before{content:"\2039";font-size:16px;line-height:1;color:#a97b22}
-.backrow .bkhub:active{transform:scale(.97)}
-html[data-theme="dark"] .backrow .bkhub{background:#241d17;color:#d08a97;border-color:#d9b36a;box-shadow:none}
-html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
-</style>
+<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style>
 </head>
 <body>
 <div id="boot"><div class="bw"><div class="bl">آيات</div><div class="bs">بيتجهّز…</div><div class="bd"><i></i><i></i><i></i></div></div></div>
@@ -388,7 +388,6 @@ html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
 <div class="app">
   <div class="main">
     <div class="left">
-      <div class="backrow"><a class="bkhub" id="backPill2" href="/" aria-label="رجوع">رجوع</a></div>
       <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas></div>
       <div class="actions">
         <button class="primary" id="go">✦ صمّم</button>
@@ -516,14 +515,14 @@ html[data-theme="dark"] .backrow .bkhub::before{color:#d9b36a}
 
 <script>var _t=new URLSearchParams(location.search).get('t');if(_t)document.documentElement.setAttribute('data-t',_t);var _d=new URLSearchParams(location.search).get('d');if(_d)document.documentElement.setAttribute('data-d',_d);</script>
 <script>(function(){function f(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--h',Math.round(h)+'px');}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,200)});if(window.visualViewport)visualViewport.addEventListener('resize',f);})();</script>
-<script src="data/scenes.js?v=pd90fcacf"></script>
+<script src="data/scenes.js?v=p8be8b03e"></script>
 <script>
 // الخطوط الثقيلة تتحمّل بعد أول تصميم؛ أول تصميم يستخدم الخط الأساسي فقط
 window.AYAT_READY = {tajawal:true, almarai:false, plex:false, naskh:false, katibeh:false, ruqaa:false,
   cairo900:false, tajawal900:false, almarai800:false, messiri:false, reemkufi:false, notokufi:false,
   amiri:false, scheherazade:false, lateef:false, rakkas:false, lalezar:false, ruqaaInk:false};
 </script>
-<script src="engine.js?v=pd90fcacf"></script>
+<script src="engine.js?v=p8be8b03e"></script>
 <script>
 (function(){
   var shown=false, ov=null, tries=0;
@@ -601,7 +600,7 @@ function loadScene(sc){
       i.src = (retry && !/^(data|blob):/i.test(src)) ? src + '?r=1' : src;
     };
     if (window.SCENE_PREV && window.SCENE_PREV[sc.id]) { done(true); return; }
-    var t = document.createElement('script'); t.src = sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js?v=pd90fcacf');
+    var t = document.createElement('script'); t.src = sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js?v=p8be8b03e');
     t.onload = function(){ done(true); };
     t.onerror = function(){ var t2 = document.createElement('script'); t2.src = (sceneFile(sc.id, 0) || ('data/p/' + sc.id + '.js')) + '?r=' + Date.now();
       t2.onload = function(){ done(true); }; t2.onerror = function(){ rej(); }; document.head.appendChild(t2); };
@@ -620,7 +619,7 @@ function sharpScene(sc){
     try { draw(); } catch(e) {}
   };
   i.onerror = function(){ sharpP[sc.id] = 0; };
-  i.src = sceneFile(sc.id, 1) || ('data/p/' + sc.id + '.webp?v=pd90fcacf');
+  i.src = sceneFile(sc.id, 1) || ('data/p/' + sc.id + '.webp?v=p8be8b03e');
 }
 // الصورة الكبيرة (2160×2700) بتتحمّل وقت التصدير بس، عشان الشاشة تفضل خفيفة
 var fullCache = {}, fullP = {};
@@ -632,7 +631,7 @@ function loadFull(sc){
     var done = function(){ var src = window.SCENE_SRC && window.SCENE_SRC[sc.id]; if (!src) { res(null); return; }
       var i = new Image(); i.onload = function(){ fullCache[sc.id] = i; res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_SRC && window.SCENE_SRC[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=pd90fcacf'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/s/' + sc.id + '.js?v=p8be8b03e'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
   });
   return fullP[sc.id];
 }
@@ -650,7 +649,7 @@ function loadHi(sc){
   hiP[sc.id] = new Promise(function(res){
     var done = function(){ var src = window.SCENE_HI && window.SCENE_HI[sc.id]; if (!src) { res(null); return; } var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; };
     if (window.SCENE_HI && window.SCENE_HI[sc.id]) { done(); return; }
-    var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=pd90fcacf'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
+    var t = document.createElement('script'); t.src = 'data/hi/' + sc.id + '.js?v=p8be8b03e'; t.onload = done; t.onerror = function(){ res(null); }; document.head.appendChild(t);
   });
   return hiP[sc.id];
 }
@@ -890,7 +889,7 @@ function ensureFont(id){
   fontP[id] = new Promise(function(res){
     var fin = function(){ document.fonts.load("40px '" + fam + "'", 'اَلرَّبُّ Fr').then(function(){ if (window.AYAT_READY && id in window.AYAT_READY) window.AYAT_READY[id] = true; res(); }, res); };
     if (id === 'tajawal' || id === 'cairo') { fin(); return; }
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=pd90fcacf';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'data/f/' + fam + '.css?v=p8be8b03e';
     l.onload = fin; l.onerror = function(){ res(); }; document.head.appendChild(l);
   });
   return fontP[id];
@@ -1523,17 +1522,15 @@ button.c::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:
 #fcur{min-height:44px!important}
 </style>
 <script id="touch44-js">(function(){var ids=['prevSc','nextSc','pick','plain'];function fix(){ids.forEach(function(id){var b=document.getElementById(id);if(!b)return;
-['max-height:none','min-height:44px','height:44px','white-space:normal','overflow:visible','line-height:1.2','padding:4px 6px','box-sizing:border-box','overflow-wrap:anywhere'].forEach(function(p){var i=p.indexOf(':');b.style.setProperty(p.slice(0,i),p.slice(i+1),'important');});});}
+['max-height:none','min-height:44px','height:44px','overflow:visible','line-height:1.2','padding:4px 6px','box-sizing:border-box'].forEach(function(p){var i=p.indexOf(':');b.style.setProperty(p.slice(0,i),p.slice(i+1),'important');});});}
 function tabs(){document.querySelectorAll('button.tab').forEach(function(b){b.style.setProperty('min-height','44px','important');});document.querySelectorAll('button.chip').forEach(function(b){if(!b.id){b.style.setProperty('min-height','44px','important');b.style.setProperty('display','inline-flex','important');b.style.setProperty('align-items','center','important');b.style.setProperty('justify-content','center','important');}});}
 function all(){fix();tabs();}
 if(document.readyState!=='loading')all();else document.addEventListener('DOMContentLoaded',all);setTimeout(all,1200);setTimeout(all,2500);})();</script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
-<style id="back-pill">#backPill2{width:78px!important;min-width:78px!important;height:34px!important;min-height:34px!important;max-height:34px!important;box-sizing:border-box;border-radius:999px;border:1px solid #a97b22;background:#fffdf8;color:#7c2233;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:800 14px/1 "Almarai",system-ui,sans-serif;text-decoration:none;padding:0}#backPill2::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}html[data-theme=dark] #backPill2{background:#241d17;border-color:rgba(217,179,106,.75);color:#d08a97}html[data-theme=dark] #backPill2::before{color:#d9b36a}</style>
+
 
 <style id="ayat-review1">
-/* جولة مراجعة آيات: حبة الرجوع وحبات الكتابة بهدف لمس ٤٤px من غير تكبير الشكل */
-#backPill2{position:relative}
-#backPill2::after{content:'';position:absolute;left:0;right:0;top:50%;height:52px;transform:translateY(-50%)}
+/* جولة مراجعة آيات: حبات الكتابة بهدف لمس ٤٤px من غير تكبير الشكل */
 #szDn,#szPc,#szUp,#txHome,#lsBtn,#shBtn{position:relative}
 #szDn::after,#szPc::after,#szUp::after,#txHome::after,#lsBtn::after,#shBtn::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 /* صف ألوان الكتابة: هامش جوهري يخلي حلقة اللون المختار والحبة ٤٤px جوّا الكارت */
