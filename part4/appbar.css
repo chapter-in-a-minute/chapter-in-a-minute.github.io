@@ -106,7 +106,29 @@ html .appbar-chip .appbar-back:active{transform:scale(.97)}
 html body .pcard,html body .scard,html body .plate,html body .btn:not(.primary),html body .chip{border:1.5px solid #b08d3f!important;box-shadow:0 6px 16px rgba(90,60,30,.14)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 60%)!important}
 html body .pcard,html body .scard,html body .plate{border-radius:20px!important}
 html body .btn{min-height:46px!important;border-width:1.5px!important}
-html body .btn.primary{box-shadow:0 6px 16px rgba(90,60,30,.22)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)!important}
+html body .btn.primary{box-shadow:0 6px 16px rgba(90,60,30,.22)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(180deg,#8a2434,#6a1a26)!important}
 html body .chip{min-height:44px!important;border-radius:14px!important;display:inline-flex!important;align-items:center!important}
 html[data-theme="dark"] body .pcard,html[data-theme="dark"] body .scard,html[data-theme="dark"] body .plate,html[data-theme="dark"] body .btn:not(.primary),html[data-theme="dark"] body .chip,html[data-theme="night"] body .pcard,html[data-theme="night"] body .scard,html[data-theme="night"] body .plate,html[data-theme="night"] body .btn:not(.primary),html[data-theme="night"] body .chip{border-color:#d9b36a!important;box-shadow:0 6px 16px rgba(0,0,0,.5)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)!important}
 html body *:has(>.pcard),html body *:has(>.scard){gap:12px!important;row-gap:12px!important}
+
+/* ===== ١٠ ديسمبر: حبة «رجوع» موحّدة زي القطمارس (٧٨×٤٤ · ٩٩٩px · شيفرون + «رجوع») ===== */
+#btnBack.bkhub{position:absolute!important;left:6px!important;top:50%!important;transform:translateY(-50%)!important;width:78px!important;min-width:78px!important;max-width:78px!important;height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;color:#7c2233!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none;z-index:60;padding:0!important;cursor:pointer}
+#btnBack.bkhub::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}
+#btnBack.bkhub[disabled]{opacity:1}
+html[data-theme=night] #btnBack.bkhub,html[data-theme=dark] #btnBack.bkhub,html.night #btnBack.bkhub{background:#241d17!important;border-color:rgba(217,179,106,.75)!important;color:#d08a97!important}
+html[data-theme=night] #btnBack.bkhub::before,html[data-theme=dark] #btnBack.bkhub::before,html.night #btnBack.bkhub::before{color:#d9b36a}
+@media(max-width:359px){#btnBack.bkhub{width:70px!important;min-width:70px!important;font-size:13px!important}}
+/* الحبة ٧٨px: زرار الفهرس يبعد عنها على الشاشات الضيقة */
+@media(max-width:559px){.appbar .bar .ico.idx{left:90px!important}}
+/* ===== ١٠ ديسمبر (قرار Main): الحبة يمين زي القطمارس · الوضع الليلي ٤٤×٤٤ · أزرار تحت سطر واحد ===== */
+#btnBack.bkhub{left:auto!important;right:6px!important}
+@media(max-width:559px){.appbar .bar .ico.idx{left:56px!important}}
+.appbar .bar .ico.idx{left:56px!important}
+/* زر الوضع الليلي: ٤٤×٤٤ في مكان زر الرجوع القديم (شمال الرأس) */
+.appbar #btnNight{position:absolute!important;left:6px!important;top:15px!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;line-height:1!important;z-index:60;background:var(--gold-soft);border:1px solid rgba(179,135,58,.45);color:var(--maroon);padding:0!important}
+html[data-theme=night] .appbar #btnNight,html[data-theme=dark] .appbar #btnNight,html.night .appbar #btnNight{background:#241d17!important;border-color:rgba(229,189,106,.7)!important;color:#e5bd6a!important}
+/* الأزرار تحت كارت الغلاف: سطر واحد وارتفاع واحد */
+@media(max-width:430px){
+  .btnrow .btn{font-size:13px!important;padding:0 6px!important;white-space:nowrap!important;min-height:46px!important;height:46px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  .cta a.btn.primary{min-height:46px!important;height:46px!important}
+}

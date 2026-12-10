@@ -509,9 +509,9 @@
   function setHeader(kicker, title, backRoute) {
     barKicker.textContent = kicker;
     barTitle.textContent = title;
-    if (backRoute) { btnBack.disabled = false; btnBack.dataset.to = backRoute; }
-    else { btnBack.disabled = true; btnBack.dataset.to = ''; }
-    btnBack.style.visibility = backRoute ? 'visible' : 'hidden';
+    var to = backRoute || '/';
+    btnBack.disabled = false; btnBack.dataset.to = to;
+    btnBack.style.visibility = 'visible';
     if (btnIndex) btnIndex.style.visibility = (parse(curHash()).v === 'index') ? 'hidden' : 'visible';
   }
   if (btnIndex) btnIndex.addEventListener('click', function () { nav('/index'); });

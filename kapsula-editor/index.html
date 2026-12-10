@@ -405,6 +405,11 @@ html body .grid{gap:12px!important}
 
 <script src="/shared/datewheel.js"></script>
 <div class="wrap">
+  <header class="ed-hdr">
+    <a class="ed-back bk" href="/kapsulat/" aria-label="رجوع إلى الكبسولات"><span class="ed-ar">‹</span>رجوع</a>
+    <div class="ed-ttl"><b>صياغة كبسولة</b><span>إنشاء صورة الكبسولة وتحميلها</span></div>
+    <img class="ed-ico" src="/kapsulat/icon-192.png" alt="" width="40" height="40" onerror="this.style.display='none'">
+  </header>
   <div class="grid">
     <div>
       <div class="card">
@@ -1924,6 +1929,17 @@ p.credit a[href="/privacy/"]{display:inline-block;padding:11px 2px;line-height:2
 <style id="daily-unify-2">/* b56: قاعدة قديمة أقوى كانت بتخلي أول كارت في الشبكة radius 14 وحد 1px */
 html body .grid>div:first-child>.card,html body .grid>div:first-child>div>.card{border-radius:20px!important;border:1.5px solid #b08d3f!important;background-image:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 60%)!important}
 html[data-theme="dark"] body .grid>div:first-child>.card,html[data-theme="dark"] body .grid>div:first-child>div>.card{border-color:#d9b36a!important;background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)!important}
+
+/* ===== patch-39: هيدر حقيقي + زر رجوع ظاهر في محرر الكبسولة ===== */
+.ed-hdr{display:flex;align-items:center;gap:10px;padding:4px 2px 14px;border-bottom:1px solid #e2e8ee;margin-bottom:16px}
+.ed-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;border:1.5px solid var(--accent,#3C84C4);border-radius:999px;background:var(--card,#fff);color:var(--accent,#3C84C4);font-weight:700;font-size:16px;text-decoration:none;flex:none}
+.ed-back .ed-ar{font-size:20px;line-height:1}
+.ed-ttl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ed-ttl b{font-size:19px;font-weight:700;color:var(--ink,#12243a)}
+.ed-ttl span{font-size:13px;color:var(--muted,#6b7c8f)}
+.ed-ico{width:40px;height:40px;border-radius:12px;flex:none;object-fit:cover;box-shadow:0 4px 12px rgba(18,36,58,.14)}
+@media (max-width:420px){.ed-ttl b{font-size:17px}.ed-ttl span{display:none}}
+
 </style>
 
 </body>
