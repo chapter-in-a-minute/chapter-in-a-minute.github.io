@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="المدخل">
+<meta name="apple-mobile-web-app-title" content="بيت أبويا">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash/1179x2556.png">
 <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash/1284x2778.png">
@@ -23,244 +23,213 @@
 <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>personal</title>
+<title>بيت أبويا</title>
 <meta name="theme-color" content="#7c2233">
+<link rel="preload" href="/aerf2/fonts/amiri-display-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>html{background:#f5efe3}@media(prefers-color-scheme:dark){html{background:#171310}}</style>
-<meta name="description" content="المدخل: كل التطبيقات في مكان واحد — تأملات، إصحاح في دقيقة، شخصيات الكتاب، افهم النفسية. يعمل دون إنترنت.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="96x96" href="icons/hub-96.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="description" content="بيت أبويا: كل تطبيقات الخدمة في مكان واحد — إصحاح اليوم، تأمل اليوم، قديس اليوم، كبسولة، وعظة مناسبة.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/aerf2/icons/aerf2-icon-192-v3.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/aerf2/icons/aerf2-icon-32-v3.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/aerf2/icons/aerf2-icon-16-v3.png">
+<link rel="icon" href="/aerf2/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/aerf2/icons/aerf2-icon-180-v3.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="entry.css">
-
-<style id="aerf-soul">
-@font-face{font-family:"AmiriDisplay";src:url("fonts/amiri-display-700.woff2") format("woff2");font-weight:700;font-display:swap}
-/* نفس روح صفحة اعرف: مفيش فراغ فوق، كله في النص، أيقونات أكبر وكتابة أصغر، حركة ناعمة */
-#app .wrap{--g:10px;--cw:320px;max-width:780px;min-height:100dvh;display:flex;flex-direction:column;margin-inline:auto;padding:10px 14px 28px}
-#app header.top{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 4px 8px;margin-bottom:0}
-#app header.top::after{content:"";display:block;width:min(100%,calc(2*var(--cw) + var(--g)));height:1.5px;background:var(--gold);margin-top:12px}
+<link rel="stylesheet" href="/entry.css">
+<link rel="stylesheet" href="/aerf2/hdr.css">
+<style>
+@font-face{font-family:"AmiriDisplay";src:url(/aerf2/fonts/amiri-display-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* aerf: تخطيط متوسّط في كل الصفحات، أيقونات وكلمات كبيرة، حركات ناعمة */
+#app .wrap{--g:10px;--cw:320px;max-width:780px;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;margin-inline:auto;padding:10px 14px 28px}
+#app header.top{position:static;flex:0 0 auto;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 4px;border-bottom:none;background:transparent;box-shadow:none;margin-bottom:0}
+#app header.top::after{content:"";display:block;width:min(calc((100% - var(--g))/2),var(--cw));height:1.5px;background:var(--gold);margin-top:14px}
+#app .wrap[data-lvl="sub"] header.top::after{width:min(100%,calc(2*var(--cw) + var(--g)))}
 #app header.top img{width:64px;height:64px;border-radius:18px}
-#app header.top h1{font-family:"AmiriDisplay","HubPlex",serif;font-size:1.7rem;letter-spacing:0}
-#app header.top p{font-size:.85rem}
-#app .sbox{margin-top:14px}
-#app #sr{width:100%;align-self:stretch;min-width:0}
-@media (min-width:1000px){#app #sr{max-width:680px;align-self:center;margin-inline:auto}#app .qwrap{width:100%;max-width:680px;margin-inline:auto}}
-#app #sr a.srow{display:block!important;width:100%!important;text-align:right}
-#app #sr a.srow .sd{display:block!important;width:100%!important;text-align:right}
-#app #sr a.srow .rlist{display:block!important;width:100%!important}
-#app #sr a.srow .rf{display:block!important;width:100%!important;margin-top:4px;line-height:1.9}
-#app #sr a.srow .rf .rb{margin-inline-end:6px}
-#app p.sec-h{margin-top:18px}
-#app .grid{width:100%;max-width:calc(2*var(--cw) + var(--g));margin-inline:auto;gap:var(--g);justify-items:center}
-@media (min-width:700px){#app .grid{max-width:calc(3*var(--cw) + 2*var(--g))}}
+#app header.top h1{font-size:1.7rem}
+#app header.top p{font-size:.9rem}
+#app header.top a.ib{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1.5px solid var(--gold);border-radius:999px;background:var(--card);color:var(--acc);font-weight:700;font-size:1rem;text-decoration:none;box-shadow:var(--sh)}
+#app header.top a.ib::before{content:"›";font-size:1.5rem;line-height:1;margin-inline-end:6px;color:var(--gold)}
+#app header.top a.bk{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:0;border:none;border-radius:0;background:none;box-shadow:none;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#app header.top a.bk::before{content:none}
+#app header.top a.bk img{width:84px;height:84px;border-radius:24px;border:2.5px solid var(--gold);box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 4px var(--ring);display:block;transition:transform .2s cubic-bezier(.2,.75,.3,1),box-shadow .2s ease}
+#app header.top a.bk .bl{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;font-weight:700;color:var(--acc);background:var(--card);border:1.5px solid var(--gold);border-radius:999px;padding:3px 12px 3px 10px;box-shadow:var(--sh)}
+#app header.top a.bk .bl::before{content:"›";font-size:1.15rem;line-height:1;color:var(--gold)}
+@media (min-width:700px){#app header.top a.bk img{width:96px;height:96px;border-radius:26px}#app header.top a.bk .bl{font-size:.95rem}}
+@media (prefers-reduced-motion: no-preference){
+  #app header.top a.bk{transition:transform .2s ease}
+  #app header.top a.bk:hover img{transform:translateY(-3px) scale(1.06);box-shadow:0 14px 28px rgba(90,60,30,.34),0 0 0 5px var(--ring)}
+  #app header.top a.bk:active img{transform:scale(.93);box-shadow:0 3px 8px rgba(90,60,30,.3),0 0 0 3px var(--ring)}
+  #app header.top a.bk img{animation:bkPulse 3.4s ease-in-out infinite}
+  #app header.top a.bk .bl{animation:bkNudge 3.4s ease-in-out infinite}
+}
+@keyframes bkPulse{0%,100%{box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 4px var(--ring)}50%{box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 8px rgba(176,138,58,.14)}}
+@keyframes bkNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion: reduce){#app header.top a.bk img,#app header.top a.bk .bl{animation:none!important;transition:none!important}}
+#app .grid{width:100%;max-width:calc(2*var(--cw) + var(--g));margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);justify-items:center;align-content:center;margin:18px auto 0;padding:0 0 8px}
 #app a.card{width:100%;max-width:var(--cw);aspect-ratio:.92;justify-content:center;padding:12px 8px;gap:6px;overflow:hidden}
+#app .wrap[data-lvl="home"] a.card:first-child{justify-self:center;grid-column:1/-1;width:calc(50% - var(--g)/2);max-width:var(--cw)}
+#app .wrap[data-lvl="home"][data-cards="2"] a.card:first-child{grid-column:auto;width:100%}
 #app a.card img{width:104px;height:104px;border-radius:26px}
-#app a.card .nm{font-family:"AmiriDisplay","HubPlex",serif;font-size:.95rem;line-height:1.35;font-weight:700}
+#app a.card .nm{font-family:"AmiriDisplay","HubPlex",serif;font-size:.95rem;line-height:1.35;letter-spacing:0}
+#app a.card .sd{font-size:.62rem;line-height:1.3;color:var(--mut);text-align:center}
 @media (min-width:700px){
-  #app .wrap{--g:12px}
   #app header.top img{width:84px;height:84px;border-radius:22px}
   #app header.top h1{font-size:2rem}
   #app header.top p{font-size:1rem}
+  #app .wrap{--g:12px}
   #app a.card{padding:20px 12px;gap:12px}
   #app a.card img{width:176px;height:176px;border-radius:34px}
   #app a.card .nm{font-size:1.2rem}
+  #app a.card .sd{font-size:.8rem}
 }
 @media (min-width:1000px){
   #app .wrap{max-width:900px;--cw:280px}
-  #app a.card{aspect-ratio:.88}
   #app a.card img{width:190px;height:190px;border-radius:38px}
+  #app a.card{aspect-ratio:.88}
   #app a.card .nm{font-size:1.32rem}
+  #app a.card .sd{font-size:.84rem}
+}
+@media (max-width:359px){
+  #app a.card img{width:94px;height:94px}
+  #app a.card .nm{font-size:.95rem}
+  #app a.card .sd{font-size:.72rem}
 }
 @keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion: no-preference){
   #app a.card{animation:cardIn .62s cubic-bezier(.2,.75,.3,1) both;animation-delay:calc(var(--i,0)*.09s)}
+  #app a.card img{animation:floatY 5.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.7s)}
   #app a.card:hover{transform:translateY(-7px);box-shadow:0 24px 48px rgba(90,60,30,.30),0 6px 14px rgba(90,60,30,.16)}
   #app a.card:hover img{transform:scale(1.08) rotate(-2deg)}
   #app a.card:active{transform:translateY(-2px) scale(.962)}
-  #app a.card img{transition:transform .3s cubic-bezier(.2,.75,.3,1)}
 }
 @media (prefers-reduced-motion: reduce){
   #app a.card,#app a.card img{animation:none!important;transition:none!important}
 }
-/* شاشة نتائج البحث بنفس الروح */
-#app #sr .srow,#app #sr a.srow{background:var(--card);border:1.5px solid var(--gold);border-radius:18px;box-shadow:var(--sh);padding:12px 14px;text-decoration:none;color:var(--ink)}
-#app #sr .srow .sn,#app #sr .srow .sh{font-family:"AmiriDisplay","HubPlex",serif;color:var(--acc);font-weight:700}
-#app #sr .srow .sd{color:var(--mut);font-size:.85rem}
-@media (prefers-reduced-motion: no-preference){
-  #app #sr .srow{transition:transform .18s cubic-bezier(.2,.75,.3,1),box-shadow .18s}
-  #app #sr .srow:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(90,60,30,.16)}
+</style>
+<style>.appcredit{padding:20px 18px 30px;text-align:center}.appcredit p{color:#6b5d4d;font-size:.68rem;opacity:.85;line-height:1.7;margin:0}html[data-theme="dark"] .appcredit p{color:#b3a693}</style>
+<link rel="stylesheet" href="/aerf2/appbar.css">
+<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><style>
+/* ===== البيت الجديد: الوش اليومي ===== */
+#app .strip{width:100%;max-width:calc(2*var(--cw,320px) + var(--g,10px));margin:14px auto 0;display:grid;grid-template-columns:1fr;gap:var(--g,10px)}
+@media (min-width:620px){#app .strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#app .tcard{display:flex;flex-direction:column;gap:6px;background:var(--card,var(--hdr-card));border:1.5px solid var(--gold,var(--hdr-gold));border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(90,60,30,.10);-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}
+#app .tcard:active{transform:scale(.985)}
+#app .tcard .k{font-size:.78rem;font-weight:700;color:var(--acc,var(--hdr-wine));letter-spacing:.01em}
+#app .tcard .t{font-size:1.1rem;font-weight:700;line-height:1.5}
+#app .tcard .x{font-size:.9rem;line-height:1.8;color:var(--mut,var(--hdr-mut))}
+#app .tcard .go{margin-top:2px;font-size:.82rem;font-weight:700;color:var(--acc,var(--hdr-wine))}
+#app .tcard.img{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:12px}
+#app .tcard.img .kt{display:flex;flex-direction:column;gap:6px;min-width:0}
+#app .tcard.img img{width:92px;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--gold,var(--hdr-gold));background:#e9e2d4}
+#app .sec-h{width:100%;max-width:calc(2*var(--cw,320px) + var(--g,10px));margin:20px auto 0;padding-inline:4px;font-size:.82rem;font-weight:700;color:var(--mut,var(--hdr-mut))}
+#app .strip .skeleton{opacity:.5}
+
+/* ===== تثبيت شبكة الأقسام على ٢ أعمدة في كل المقاسات (تفاديًا لقواعد entry.css) ===== */
+#app #home .grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--g,10px)!important;max-width:calc(2*var(--cw,320px) + var(--g,10px))!important;margin:14px auto 0!important;padding:0 0 8px!important;justify-items:center!important;align-content:start!important}
+#app #home .grid .card{grid-column:auto!important;grid-row:auto!important;width:100%!important;max-width:var(--cw,320px)!important;aspect-ratio:.92!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:12px 8px!important;overflow:hidden!important;border-radius:22px!important;text-decoration:none!important;color:inherit!important;background:var(--card,var(--hdr-card))!important;border:1.5px solid var(--gold,var(--hdr-gold))!important}
+#app #home .grid .card img{width:96px!important;height:96px!important;border-radius:20px!important;object-fit:cover!important}
+#app #home .grid .card .nm{font-size:1.05rem!important;font-weight:700!important}
+#app #home .grid .card .sd{font-size:.78rem!important;color:var(--mut,var(--hdr-mut))!important;text-align:center!important}
+@media (min-width:700px){#app #home .grid .card img{width:120px!important;height:120px!important}}
+
+/* ===== تثبيت التخطيط: عمود واحد متمركز في كل المقاسات ===== */
+#app .qwrap,#app #reading,#app #home,#app .strip{outline:0!important;box-shadow:none!important;border:0!important;background:transparent!important}
+#app .wrap{display:block!important;width:100%!important;max-width:780px!important;margin-inline:auto!important;padding:10px 14px 28px!important;min-height:0!important}
+#app .qwrap{border:0!important;background:none!important;padding:0!important;margin:14px auto 0!important;max-width:calc(2*var(--cw,320px) + var(--g,10px))!important;box-shadow:none!important}
+#app .qwrap .sbox{width:100%!important}
+#app #reading{margin:14px auto 0!important;max-width:calc(2*var(--cw,320px) + var(--g,10px))!important}
+#app #reading .today,#app #reading .banner{max-width:100%!important}
+#app .strip{margin:14px auto 0!important}
+@media (min-width:900px){
+ #app #home .grid .card img{width:140px!important;height:140px!important}
+ #app #home .grid .card{max-width:280px!important}
+ #app #home .grid .card .nm{font-size:1.15rem!important}
+ #app #home .grid .card .sd{font-size:.85rem!important}
+ #app .tcard .t{font-size:1.2rem!important}
 }
-@media (prefers-reduced-motion: reduce){#app #sr,#app #sr .srow{animation:none!important;transition:none!important}}
 
+#app #home .grid .card:last-child:nth-child(odd){grid-column:1/-1!important;justify-self:center!important;width:calc((100% - var(--g,10px)) / 2)!important;max-width:calc((100% - var(--g,10px)) / 2)!important}
 </style>
-<link rel="stylesheet" href="appbar.css">
-<style id="shield-footer-fix">#app .wrap{padding-bottom:0!important}#home>footer{grid-row:auto!important}#app #aboutBtn{margin-top:24px!important;margin-bottom:6px!important}body>footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;margin-top:0!important}body>footer a[href="/privacy/"]{color:var(--mut)!important;text-decoration:none!important;opacity:1!important;font-size:.82rem!important}</style><style>
-/* ===== ضبط الستارة: صف متوازن بدل العمود المتوسّط ===== */
-header.top{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;max-width:560px!important;margin-inline:auto!important;
-  gap:10px!important;text-align:start!important;padding:calc(env(safe-area-inset-top) + 10px) 14px 2px!important}
-header.top .moon,header.top .tbtn,header.top .tbtn.thm{grid-column:1!important;grid-row:1!important;position:static!important;margin:0!important;flex:0 0 auto!important}
-header.top .hd2,header.top .ttlwrap{grid-column:2!important;grid-row:1!important;text-align:start!important;min-width:0!important}
-header.top .hd2 h1,header.top .ttlwrap h1{text-align:start!important;font-size:clamp(19px,5.2vw,26px)!important;line-height:1.3!important;margin:0!important}
-header.top .hd2 p,header.top .ttlwrap p{text-align:start!important;margin:2px 0 0!important}
-header.top .bk,header.top .ib.bk{grid-column:3!important;grid-row:1!important;margin:0!important;flex:0 0 auto!important}
-header.top .bk img,header.top .ib.bk img{width:60px!important;height:60px!important;border-radius:16px!important}
-header.top .bk .bl,header.top .ib.bk .bl{font-size:12px!important;padding:2px 10px 2px 8px!important}
-header.top::after{grid-column:1/-1!important;margin-top:10px!important}
+<style id="shield-footer-fix">#app .wrap{padding-bottom:0!important}#home>footer{grid-row:auto!important}#app #aboutBtn{margin-top:24px!important;margin-bottom:6px!important}body>footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;margin-top:0!important}body>footer a[href="/privacy/"]{color:var(--mut)!important;text-decoration:none!important;opacity:1!important;font-size:.82rem!important}
+/* اسم البيت في سطر واحد */
+#app .aerf-hdr h1{white-space:nowrap;font-size:1.5rem;letter-spacing:0}
+@media (max-width:420px){#app .aerf-hdr h1{font-size:1.32rem}}
+@media (min-width:700px){#app .aerf-hdr h1{font-size:1.7rem}}
 </style>
-<style>
-header.top .hd2 p,header.top .ttlwrap p{font-size:.8rem!important;line-height:1.35!important}
-header.top .bk img,header.top .ib.bk img{width:54px!important;height:54px!important}
-header.top .moon,header.top .tbtn{width:38px!important;height:38px!important;min-width:38px!important;font-size:16px!important}
-</style>
-<style>
-header.top .hd2 p,header.top .ttlwrap p{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:.74rem!important;line-height:1.3!important}
-</style>
-<style>
-/* ===== ستارة رفيعة: سطر واحد صغير (أيقونة + عنوان + رجوع + الوضع) ===== */
-header.top .wrap{display:grid!important;grid-template-columns:auto 1fr auto auto!important;align-items:center!important;
-  gap:8px!important;max-width:560px!important;padding:6px 12px!important;line-height:normal!important}
-header.top .tbtn.thm{grid-column:4!important;grid-row:1!important;position:static!important;width:32px!important;height:32px!important;
-  min-width:32px!important;margin:0!important;font-size:15px!important}
-header.top .hd2{grid-column:2!important;grid-row:1!important;text-align:start!important;min-width:0!important}
-header.top .hd2 h1{text-align:start!important;font-size:16px!important;line-height:1.25!important;margin:0!important;
-  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-header.top .hd2 p{display:none!important}
-header.top .ib.bk{grid-column:3!important;grid-row:1!important;flex-direction:row!important;align-items:center!important;
-  gap:6px!important;margin:0!important}
-header.top .ib.bk img{width:30px!important;height:30px!important;border-radius:9px!important;border-width:1px!important;
-  box-shadow:none!important}
-header.top .ib.bk .bl{font-size:11px!important;padding:2px 8px 2px 6px!important;line-height:1.4!important}
-header.top::after{display:none!important}
-</style>
-<style>
-/* ===== ضبط الارتفاع النهائي: ٤٨ بكسل (أقل مساحة قابلة للدوس والقراءة) ===== */
-header.top{width:100%!important}
-header.top .wrap{padding:2px 12px!important}
-header.top .tbtn.thm{width:44px!important;height:44px!important;min-width:44px!important}
-header.top .ib.bk{min-height:44px!important}
-header.top .ib.bk img{width:28px!important;height:28px!important}
-header.top .ib.bk .bl{height:44px!important;display:inline-flex!important;align-items:center!important}
-</style>
-<style>
-header.top .bk{flex-direction:row!important;align-items:center!important;gap:6px!important;min-height:44px!important}
-header.top .bk img{width:28px!important;height:28px!important;border-radius:9px!important}
-header.top .bk .bl{height:44px!important;display:inline-flex!important;align-items:center!important;font-size:11px!important;padding:0 8px!important}
-header.top .moon{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important}
-</style>
-<style>
-header.top[data-appbar]{padding:2px 0!important}
-header.top a.bk{display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;min-height:44px!important}
-</style>
-<style>
-/* ===== توحيد الستارة: ارتفاع واحد في كل التطبيقات ===== */
-:root{--bar-pad:2px}
-header.top[data-appbar]{
-  padding:calc(var(--bar-pad) + env(safe-area-inset-top,0px)) 12px var(--bar-pad)!important;
-  box-sizing:border-box!important;width:100%!important;max-width:560px!important;margin-inline:auto!important}
-</style>
-<style>
-header.top[data-appbar] .hd2{display:flex!important;flex-direction:column!important;justify-content:center!important;height:48px!important;overflow:hidden!important}
-header.top[data-appbar]{min-height:52px!important;max-height:52px!important;box-sizing:border-box!important;align-items:center!important}
-</style>
-<style>
-header.top[data-appbar]{
-  height:var(--bar-h,195px)!important;min-height:var(--bar-h,195px)!important;max-height:var(--bar-h,195px)!important;
-  padding:0 12px!important;box-sizing:border-box!important;width:100%!important;max-width:560px!important;
-  margin-inline:auto!important;align-items:center!important;display:grid!important}
-header.top[data-appbar] .hd2{height:100%!important}
-</style>
-<style>
-header.top[data-appbar]{grid-template-columns:auto 1fr auto!important}
-header.top .bk{grid-column:1!important;justify-self:start!important}
-header.top .hd2{grid-column:2!important}
-header.top .moon{grid-column:3!important;justify-self:end!important}
-</style>
-<style>
-/* ===== توزيع الستارة: عمود متوسّط رأسيًا داخل ارتفاع ١٩٥ ===== */
-header.top[data-appbar]{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:0 12px!important;height:var(--bar-h,195px)!important;min-height:var(--bar-h,195px)!important;max-height:var(--bar-h,195px)!important;overflow:hidden!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important}
-header.top[data-appbar] .bk{order:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;margin:0!important}
-header.top[data-appbar] .bk img{width:64px!important;height:64px!important;border-radius:18px!important}
-header.top[data-appbar] .bk .bl{height:auto!important;min-height:0!important;font-size:12.5px!important;padding:3px 12px 3px 10px!important}
-header.top[data-appbar] .hd2{order:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;text-align:center!important;height:auto!important}
-header.top[data-appbar] .hd2 h1{text-align:center!important;font-size:24px!important;line-height:1.3!important;margin:0!important}
-header.top[data-appbar] .hd2 p{display:block!important;text-align:center!important;font-size:13.5px!important;margin:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
-header.top[data-appbar] .moon{position:absolute!important;top:10px!important;inset-inline-start:12px!important;width:44px!important;height:44px!important;min-width:44px!important;margin:0!important;z-index:2!important}
-</style>
-<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style></head>
+</head>
 <body>
-<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
- self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع المدخل وبنمسح كاشه هو بس
- (hub-shell-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
- على نفس الأصل، ومش بنعمل أي مسح وإحنا أوفلاين. */
-(function(){try{
- if(sessionStorage.getItem('sh-tried'))return;
- var BASE=(function(){try{return new URL('./',document.baseURI).href}catch(e){return location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}})();
- function ownCaches(){return caches.keys().then(function(ks){return ks.filter(function(k){return k.indexOf('hub-shell-')===0})}).catch(function(){return[]})}
- function ownRegs(){
-  if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve([]);
-  return navigator.serviceWorker.getRegistrations().then(function(rs){return rs.filter(function(r){
-   if(r.scope===BASE)return true;
-   var bp;try{bp=new URL(BASE).pathname}catch(e){bp='/'}
-   var w=[r.active,r.waiting,r.installing];
-   for(var i=0;i<w.length;i++){var u=w[i]&&w[i].scriptURL;if(u){var p;try{p=new URL(u).pathname}catch(e){p=''};p=p.slice(0,p.lastIndexOf('/')+1);if(p===bp)return true}}
-   return false})}).catch(function(){return[]});
- }
- function fail(){
-  if(sessionStorage.getItem('sh-tried'))return;
-  if(navigator.onLine===false)return;
-  sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  var done=function(){try{void 0}catch(e){}};
-  Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
-               ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
- }
- addEventListener('error',function(){setTimeout(fail,300)},true);
- setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
-}catch(e){}})();
-/* <<<end heal-scope>>> */
-</script>
-
-<div id="app"><div class="wrap">
-<header class="top">
-<button class="moon" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
-<a class="bk" id="bk" aria-hidden="true"><img src="icons/hub-96.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
-<div class="hd2"><h1>personal</h1><p>كل التطبيقات في مكان واحد</p></div>
-
-</header>
-<div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
-<div id="sr" hidden></div>
-<div id="home">
-<div id="reading"></div>
-<p class="sec-h">التطبيقات</p>
-<div class="grid">
-<a class="card" style="--i:0" href="/katamares/"><img src="icons/t-taamolat.webp" alt="" width="240" height="180"><span class="nm">تأملات</span><span class="ds">قراءات اليوم ونقاط للتأمل</span></a>
-<a class="card" style="--i:1" href="/chapter/"><img src="icons/t-chapter.webp" alt="" width="240" height="180"><span class="nm">إصحاح X دقيقة</span><span class="ds">نص الإصحاح وتفسيره ونقاطه</span></a>
-<a class="card" style="--i:2" href="/bible-characters/men/"><img src="icons/t-men.webp" alt="" width="240" height="180"><span class="nm">رجال الكتاب</span><span class="ds">سير رجال الكتاب ومراجعهم</span></a>
-<a class="card" style="--i:3" href="/bible-characters/women/"><img src="icons/t-women.webp" alt="" width="240" height="180"><span class="nm">نساء الكتاب</span><span class="ds">سير نساء الكتاب ومراجعهن</span></a>
-<a class="card" style="--i:4" href="/psychopathy/"><img src="icons/t-psychopathy.webp" alt="" width="240" height="180"><span class="nm">افهم النفسية</span><span class="ds">أنماط الشخصية والأمزجة وطرق التعامل</span></a>
-<a class="card" style="--i:5" href="/occasions/"><img src="icons/t-occasions.webp" alt="" width="240" height="180"><span class="nm">عظات مناسبات</span><span class="ds">عظات الأعياد والمناسبات</span></a>
-<a class="card" style="--i:6" href="/kapsulat/"><img src="icons/1-t-kapsula.webp" alt="" width="240" height="180"><span class="nm">كبسولات روحية</span><span class="ds">أرشيف كبسولة لكل يوم — الأنبا بنيامين</span></a>
-</div>
-<footer>يعمل دون إنترنت</footer>
-</div>
+<div id="app"><div class="wrap" data-lvl="home">
+  <header class="aerf-hdr top"><div class="hwrap">
+    <button class="thm" type="button" data-aerf-theme aria-label="الوضع الليلي"></button>
+    <span class="ib plain" aria-hidden="true" style="pointer-events:none"><img src="/aerf2/icons/aerf2-icon-192-v3.webp" alt="" width="84" height="84"></span>
+    <h1>بيت أبويا</h1>
+    <p id="subline">إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span></p>
+    <span class="rule"></span>
+  </div></header>
+  <div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
+  <div id="sr" hidden></div>
+  <div id="home">
+    <div id="reading"></div>
+    <div class="strip">
+      <a class="tcard" id="c-refl" href="/aerf2/daily/"><span class="k">تأمل اليوم</span><span class="t" id="c-refl-t">…</span><span class="x" id="c-refl-x"></span><span class="go">تأمل كامل ‹</span></a>
+      <a class="tcard" id="c-saint" href="/katamares/"><span class="k">قديس اليوم · <span id="c-saint-d"></span></span><span class="t" id="c-saint-t">…</span><span class="x" id="c-saint-x"></span><span class="go">اقرأ السيرة ‹</span></a>
+      <a class="tcard img" id="c-kaps" href="/kapsulat/"><span class="kt"><span class="k">كبسولة اليوم</span><span class="t" id="c-kaps-d">…</span><span class="go">شاهد الكبسولة ‹</span></span><img id="c-kaps-img" src="/icons/1-t-kapsula.webp" alt="" width="92" height="150" loading="lazy"></a>
+      <a class="tcard" id="c-occ" href="/occasions/"><span class="k" id="c-occ-k">عظة مناسبة</span><span class="t" id="c-occ-t">…</span><span class="x" id="c-occ-x"></span><span class="go">اقرأ العظة ‹</span></a>
+    </div>
+    <p class="sec-h">الأقسام</p>
+    <div class="grid">
+        <a class="card" style="--i:0" href="/aerf2/daily/"><img src="/icons/t-taamolat.webp" alt="" width="120" height="120"><span class="nm">عظات يومية</span><span class="sd">عظات على قراءات اليوم</span></a>
+        <a class="card" style="--i:1" href="/occasions/"><img src="/icons/t-occasions.webp" alt="" width="120" height="120"><span class="nm">عظات مناسبات</span><span class="sd">الأعياد والمناسبات</span></a>
+        <a class="card" style="--i:2" href="/chapter/"><img src="/icons/t-chapter.webp" alt="" width="120" height="120"><span class="nm">إصحاح X دقيقة</span><span class="sd">نص الإصحاح وتفسيره</span></a>
+        <a class="card" style="--i:3" href="/bible-characters/men/"><img src="/icons/t-men.webp" alt="" width="120" height="120"><span class="nm">رجال الكتاب</span><span class="sd">سير رجال الكتاب المقدس</span></a>
+        <a class="card" style="--i:4" href="/bible-characters/women/"><img src="/icons/t-women.webp" alt="" width="120" height="120"><span class="nm">نساء الكتاب</span><span class="sd">سير نساء الكتاب المقدس</span></a>
+        <a class="card" style="--i:5" href="/katamares/"><img src="/icons/t-taamolat.webp" alt="" width="120" height="120"><span class="nm">تأملات</span><span class="sd">قراءات اليوم ونقاط للتأمل</span></a>
+        <a class="card" style="--i:7" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt="" width="120" height="120"><span class="nm">كبسولات روحية</span><span class="sd">أرشيف كبسولات نيافة الأنبا بنيامين</span></a>
+    </div>
+  </div>
 </div></div>
+<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمته</p></footer>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
-<script src="entry.js"></script>
-<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع. مفيش reload إجباري بعد التحديث:
-   الـSW الجديد بيتفعّل فورًا (skip) والصفحة الجديدة بتظهر في الفتحة اللي بعدها، فمفيش نص تحميل مكرر. */
-(function(){try{
- if(!('serviceWorker' in navigator))return;
- function poke(r){ try{ if(r&&r.waiting){ void 0; } }catch(e){} }
- function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update()}catch(e){};poke(r);
-   var n=0,iv=setInterval(function(){n++;poke(r);if(n>15)clearInterval(iv)},1000);})}catch(e){}}
- addEventListener('load',upd);
- document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
- setInterval(upd,1800000);
-}catch(e){}})();
+<script src="/aerf2/hdr.js"></script>
+<script>/* تجربة: الملفات النسبية تُقرأ من الجذر لأن الصفحة على مسار تجريبي */
+(function(){var f=window.fetch;window.fetch=function(u,o){try{if(typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u))u='/'+u;}catch(e){}return f.call(this,u,o)}})();
 </script>
-<script src="appbar.js" defer></script>
+<script src="/entry.js"></script>
+<script>
+(function(){
+  /* نرجّع سطر الإشراف بدل التحية اللي entry.js بيحطها */
+  var p=document.getElementById('subline');
+  if(p) p.innerHTML='إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span>';
+})();
+</script>
+<script>
+(function(){
+  var TODAY='/today.json';
+  function pad(n){return n<10?'0'+n:''+n}
+  var now=new Date(), key=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  var ar=function(s){return String(s||'').replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+  var arDate=function(iso){var p=iso.split('-');return ar(+p[2])+'/'+ar(+p[1])+'/'+ar(+p[0])};
+  fetch(TODAY,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){
+    var days=j.days||{}, ks=Object.keys(days).sort();
+    if(!ks.length) return;
+    var d=days[key];
+    if(!d){ /* أقرب يوم ≤ النهاردة، وإلا تدوير */
+      var lo=null; for(var i=0;i<ks.length;i++){ if(ks[i]<=key) lo=ks[i]; else break; }
+      d = lo ? days[lo] : days[ks[Math.floor(Date.now()/86400000)%ks.length]];
+    }
+    var set=function(id,v){var e=document.getElementById(id); if(e&&v) e.textContent=v;};
+    set('c-refl-t', d.s && d.s.t); set('c-refl-x', d.s && d.s.m);
+    set('c-saint-d', d.y && d.y.c); set('c-saint-t', d.y && d.y.t); set('c-saint-x', d.y && d.y.p);
+    if(d.k){ var im=document.getElementById('c-kaps-img'); if(im){ im.onerror=function(){ im.onerror=null; im.src='/icons/1-t-kapsula.webp'; }; im.src='https://chapter-in-a-minute.github.io/kapsulat-media/th/'+d.k.id+'.webp'; } set('c-kaps-d', arDate(d.k.d)); }
+    set('c-occ-k', d.o && d.o.l); set('c-occ-t', d.o && d.o.t); set('c-occ-x', d.o && d.o.r);
+  }).catch(function(){});
+})();
+</script>
+<script src="/aerf2/appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
-<footer style="text-align:center;padding:16px 12px 28px;font-size:.8rem;line-height:1.8"><a href="/privacy/" style="color:#8a7a66;text-decoration:none">الخصوصية</a></footer></body>
+<footer style="text-align:center;padding:16px 12px 28px;font-size:.8rem;line-height:1.8"><a href="/privacy/" style="color:#8a7a66;text-decoration:none">الخصوصية</a></footer>
+</body>
 </html>

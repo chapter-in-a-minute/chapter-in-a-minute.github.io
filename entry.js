@@ -119,7 +119,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 <header class="top">
 <button class="moon" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
 <a class="bk" id="bk" aria-hidden="true"><img src="icons/hub-96.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
-<div class="hd2"><h1>personal</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div>
+<div class="hd2"><h1>بيت أبويا</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div>
 
 </header>
 <div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
@@ -226,7 +226,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     o.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">'
       + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2>عن التطبيق</h2></div>'
       + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
-      + '<h3>التطبيق</h3><p>المدخل: بوابة تجمع تطبيقات الخدمة في مكان واحد — تفسير الكتاب المقدس، عظات المناسبات، تأملات القطمارس، شخصيات الكتاب، افهم النفسية، وكبسولة. وكل تطبيق يعمل بدون إنترنت بعد أول فتحة.</p>'
+      + '<h3>التطبيق</h3><p>المدخل: بوابة تجمع تطبيقات الخدمة في مكان واحد — تفسير الكتاب المقدس، عظات المناسبات، تأملات القطمارس، شخصيات الكتاب، وكبسولة. وكل تطبيق يعمل بدون إنترنت بعد أول فتحة.</p>'
       + '<h3>المصادر</h3><p>كل تطبيق فيه مصادره وموادّه في شاشة «عن التطبيق» الخاصة به.</p>'
       + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">hub56adc5c7f7</p>'
       + '</div>';

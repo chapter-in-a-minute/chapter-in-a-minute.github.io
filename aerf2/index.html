@@ -1,190 +1,21 @@
 <!doctype html>
-<html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="اعرف">
-<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/1290x2796.png">
-<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash/1179x2556.png">
-<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash/1284x2778.png">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="splash/1242x2688.png">
-<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="splash/1170x2532.png">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="splash/1125x2436.png">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="splash/828x1792.png">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="splash/750x1334.png">
-<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="splash/1536x2048.png">
-<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="splash/1668x2388.png">
-<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/2048x2732.png">
-<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)" href="splash/1640x2360.png">
-<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/1620x2160.png">
-<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/1488x2266.png">
-
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>اعرف</title>
-<meta name="theme-color" content="#7c2233">
-<link rel="preload" href="/aerf2/fonts/amiri-display-700.woff2" as="font" type="font/woff2" crossorigin>
-<style>html{background:#f5efe3}@media(prefers-color-scheme:dark){html{background:#171310}}</style>
-<meta name="description" content="اعرف: نموذج مصغّر من تطبيقات المدخل — عظات يومية ومناسبات، ودراسات في شخصيات الكتاب والعهدين. يعمل دون إنترنت.">
-<link rel="manifest" href="/aerf2/app.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/aerf2/icons/aerf2-icon-192-v3.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/aerf2/icons/aerf2-icon-32-v3.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/aerf2/icons/aerf2-icon-16-v3.png">
-<link rel="icon" href="/aerf2/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="/aerf2/icons/aerf2-icon-180-v3.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="/entry.css">
-<link rel="stylesheet" href="/aerf2/hdr.css">
-<style>
-@font-face{font-family:"AmiriDisplay";src:url(/aerf2/fonts/amiri-display-700.woff2) format("woff2");font-weight:700;font-display:swap}
-/* aerf: تخطيط متوسّط في كل الصفحات، أيقونات وكلمات كبيرة، حركات ناعمة */
-#app .wrap{--g:10px;--cw:320px;max-width:780px;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;margin-inline:auto;padding:10px 14px 28px}
-#app header.top{position:static;flex:0 0 auto;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 4px;border-bottom:none;background:transparent;box-shadow:none;margin-bottom:0}
-#app header.top::after{content:"";display:block;width:min(calc((100% - var(--g))/2),var(--cw));height:1.5px;background:var(--gold);margin-top:14px}
-#app .wrap[data-lvl="sub"] header.top::after{width:min(100%,calc(2*var(--cw) + var(--g)))}
-#app header.top img{width:64px;height:64px;border-radius:18px}
-#app header.top h1{font-size:1.7rem}
-#app header.top p{font-size:.9rem}
-#app header.top a.ib{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1.5px solid var(--gold);border-radius:999px;background:var(--card);color:var(--acc);font-weight:700;font-size:1rem;text-decoration:none;box-shadow:var(--sh)}
-#app header.top a.ib::before{content:"›";font-size:1.5rem;line-height:1;margin-inline-end:6px;color:var(--gold)}
-#app header.top a.bk{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:0;border:none;border-radius:0;background:none;box-shadow:none;text-decoration:none;-webkit-tap-highlight-color:transparent}
-#app header.top a.bk::before{content:none}
-#app header.top a.bk img{width:84px;height:84px;border-radius:24px;border:2.5px solid var(--gold);box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 4px var(--ring);display:block;transition:transform .2s cubic-bezier(.2,.75,.3,1),box-shadow .2s ease}
-#app header.top a.bk .bl{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;font-weight:700;color:var(--acc);background:var(--card);border:1.5px solid var(--gold);border-radius:999px;padding:3px 12px 3px 10px;box-shadow:var(--sh)}
-#app header.top a.bk .bl::before{content:"›";font-size:1.15rem;line-height:1;color:var(--gold)}
-@media (min-width:700px){#app header.top a.bk img{width:96px;height:96px;border-radius:26px}#app header.top a.bk .bl{font-size:.95rem}}
-@media (prefers-reduced-motion: no-preference){
-  #app header.top a.bk{transition:transform .2s ease}
-  #app header.top a.bk:hover img{transform:translateY(-3px) scale(1.06);box-shadow:0 14px 28px rgba(90,60,30,.34),0 0 0 5px var(--ring)}
-  #app header.top a.bk:active img{transform:scale(.93);box-shadow:0 3px 8px rgba(90,60,30,.3),0 0 0 3px var(--ring)}
-  #app header.top a.bk img{animation:bkPulse 3.4s ease-in-out infinite}
-  #app header.top a.bk .bl{animation:bkNudge 3.4s ease-in-out infinite}
-}
-@keyframes bkPulse{0%,100%{box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 4px var(--ring)}50%{box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 8px rgba(176,138,58,.14)}}
-@keyframes bkNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-2px)}}
-@media (prefers-reduced-motion: reduce){#app header.top a.bk img,#app header.top a.bk .bl{animation:none!important;transition:none!important}}
-#app .grid{width:100%;max-width:calc(2*var(--cw) + var(--g));margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);justify-items:center;align-content:center;margin:18px auto 0;padding:0 0 8px}
-#app a.card{width:100%;max-width:var(--cw);aspect-ratio:.92;justify-content:center;padding:12px 8px;gap:6px;overflow:hidden}
-#app .wrap[data-lvl="home"] a.card:first-child{justify-self:center;grid-column:1/-1;width:calc(50% - var(--g)/2);max-width:var(--cw)}
-#app .wrap[data-lvl="home"][data-cards="2"] a.card:first-child{grid-column:auto;width:100%}
-#app a.card img{width:104px;height:104px;border-radius:26px}
-#app a.card .nm{font-family:"AmiriDisplay","HubPlex",serif;font-size:.95rem;line-height:1.35;letter-spacing:0}
-#app a.card .sd{font-size:.62rem;line-height:1.3;color:var(--mut);text-align:center}
-@media (min-width:700px){
-  #app header.top img{width:84px;height:84px;border-radius:22px}
-  #app header.top h1{font-size:2rem}
-  #app header.top p{font-size:1rem}
-  #app .wrap{--g:12px}
-  #app a.card{padding:20px 12px;gap:12px}
-  #app a.card img{width:176px;height:176px;border-radius:34px}
-  #app a.card .nm{font-size:1.2rem}
-  #app a.card .sd{font-size:.8rem}
-}
-@media (min-width:1000px){
-  #app .wrap{max-width:900px;--cw:280px}
-  #app a.card img{width:190px;height:190px;border-radius:38px}
-  #app a.card{aspect-ratio:.88}
-  #app a.card .nm{font-size:1.32rem}
-  #app a.card .sd{font-size:.84rem}
-}
-@media (max-width:359px){
-  #app a.card img{width:94px;height:94px}
-  #app a.card .nm{font-size:.95rem}
-  #app a.card .sd{font-size:.72rem}
-}
-@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@media (prefers-reduced-motion: no-preference){
-  #app a.card{animation:cardIn .62s cubic-bezier(.2,.75,.3,1) both;animation-delay:calc(var(--i,0)*.09s)}
-  #app a.card img{animation:floatY 5.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.7s)}
-  #app a.card:hover{transform:translateY(-7px);box-shadow:0 24px 48px rgba(90,60,30,.30),0 6px 14px rgba(90,60,30,.16)}
-  #app a.card:hover img{transform:scale(1.08) rotate(-2deg)}
-  #app a.card:active{transform:translateY(-2px) scale(.962)}
-}
-@media (prefers-reduced-motion: reduce){
-  #app a.card,#app a.card img{animation:none!important;transition:none!important}
-}
+<title>بيت أبويا</title>
+<meta name="description" content="بيت أبويا — كل التطبيقات في مكان واحد">
+<link rel="canonical" href="/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="refresh" content="0;url=/">
+<script>location.replace('/');</script>
+<style>html,body{margin:0;height:100%;background:#f5efe3;color:#5a4a3a;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){html,body{background:#171310;color:#e8dcc8}}
+.b{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.b a{color:#b08d3f;font-weight:700;text-decoration:none;border:1.5px solid #b08d3f;border-radius:999px;padding:10px 22px}
 </style>
-<style>.appcredit{padding:20px 18px 30px;text-align:center}.appcredit p{color:#6b5d4d;font-size:.68rem;opacity:.85;line-height:1.7;margin:0}html[data-theme="dark"] .appcredit p{color:#b3a693}</style>
-<link rel="stylesheet" href="/aerf2/appbar.css">
-<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style></head>
-<body>
-<script src="/aerf2/hdr.js"></script>
-<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
- self-heal محدود بالنطاق: بنفصل تسجيل الـSW بتاع «اعرف» (aerf2) وبنمسح كاشاته هو بس، ومش بنعمل أي مسح وإحنا أوفلاين. */
-(function(){try{
- if(sessionStorage.getItem('sh-tried'))return;
- var PREFIX=['aerf2-shell-','aerf2-data-'];
- var BASE=(function(){try{return new URL('./',document.baseURI).href}catch(e){return location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}})();
- function mine(k){for(var i=0;i<PREFIX.length;i++)if(k.indexOf(PREFIX[i])===0)return true;return false}
- function ownCaches(){return caches.keys().then(function(ks){return ks.filter(mine)}).catch(function(){return[]})}
- function ownRegs(){
-  if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve([]);
-  return navigator.serviceWorker.getRegistrations().then(function(rs){return rs.filter(function(r){
-   if(r.scope===BASE)return true;
-   var w=[r.active,r.waiting,r.installing];
-   for(var i=0;i<w.length;i++)if(w[i]&&w[i].scriptURL&&w[i].scriptURL.indexOf(BASE)===0)return true;
-   return false})}).catch(function(){return[]});
- }
- function fail(){
-  if(sessionStorage.getItem('sh-tried'))return;
-  if(navigator.onLine===false)return;
-  sessionStorage.setItem('sh-tried','1');
-  var done=function(){try{void 0}catch(e){}};
-  Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
-               ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
- }
- addEventListener('error',function(){setTimeout(fail,300)},true);
- setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
-}catch(e){}})();
-/* <<<end heal-scope>>> */
-</script>
-
-<div id="app"><p class="loading">…</p></div>
-<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer>
-<noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
-<script>
-'use strict';
-const $app = document.getElementById('app');
-const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const IC = { daily: '/icons/t-taamolat.webp', occ: '/aerf2/icons/t-occasions-aerf2.webp', men: '/icons/t-men.webp', women: '/icons/t-women.webp', bible: '/icons/t-chapter.webp', studies: '/aerf2/icons/t-studies-aerf.webp', kapsula: '/icons/1-t-kapsula.webp' };
-const LEVELS = {
-  '': { title: 'اعرف', sub: 'إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span>', cards: [
-    { t: 'عظات', s: 'يومية ومناسبات', i: '/aerf2/icons/aerf2-icon-192-v3.webp', h: '#/sermons' },
-    { t: 'دراسات', s: 'دراسة الكتاب المقدس وكل الشخصيات', i: IC.studies, h: '#/studies' },
-    { t: 'كبسولات روحية', s: 'نيافة الأنبا بنيامين', i: IC.kapsula, h: '/kapsulat/' }] },
-  'sermons': { title: 'عظات', sub: 'يومية ومناسبات', back: '#/', bi: '/aerf2/icons/aerf2-icon-192-v3.webp', cards: [
-    { t: 'يومية', s: 'عظات على قراءات اليوم', i: IC.daily, h: '/aerf2/daily/' },
-    { t: 'مناسبات', s: 'الأعياد والمناسبات', i: IC.occ, h: '/aerf2/occasions/' }] },
-  'studies': { title: 'دراسات', sub: 'شخصيات وكتاب مقدس', back: '#/', bi: IC.studies, cards: [
-    { t: 'شخصيات', s: 'رجال ونساء الكتاب', i: IC.men, h: '#/people' },
-    { t: 'كتاب مقدس', s: 'العهد القديم والعهد الجديد', i: IC.bible, h: '/aerf2/bible/' }] },
-  'people': { title: 'شخصيات', sub: 'رجال ونساء الكتاب', back: '#/studies', bi: IC.men, cards: [
-    { t: 'رجال', s: 'شخصيات الكتاب من الرجال', i: IC.men, h: '/aerf2/characters/men/' },
-    { t: 'نساء', s: 'شخصيات الكتاب من النساء', i: IC.women, h: '/aerf2/characters/women/' }] }
-};
-function render() {
-  const k = (location.hash || '').replace(/^#\/?/, '');
-  const L = LEVELS[k] || LEVELS[''];
-  $app.innerHTML = `<div class="wrap" data-lvl="${L.back ? 'sub' : 'home'}" data-cards="${L.cards.length}">
-    ${AERF.hdr({title:L.title, sub:L.sub, icon:(L.back ? L.bi : '/aerf2/icons/aerf2-icon-192-v3.webp'), back:(L.back || '')})}
-    <div class="grid">${L.cards.map((c, i) => `<a class="card" style="--i:${i}" href="${c.h}"><img src="${c.i}" alt="" width="120" height="120"><span class="nm">${c.t}</span><span class="sd">${c.s}</span></a>`).join('')}</div>
-  </div>`;
-}
-addEventListener('hashchange', render);
-render();
-</script>
-<script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر */if ('serviceWorker' in navigator) { var _h = !!navigator.serviceWorker.controller, _r = false;
-  navigator.serviceWorker.register('/aerf2/aerf2-sw.js', { updateViaCache: 'none' }).then(function (reg) {
-    try { reg.update(); } catch (e) {}
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) {} } });
-  }).catch(function () { });
-  navigator.serviceWorker.addEventListener('controllerchange', function () { if (_h && !_r) { _r = true; void 0; } }); }</script>
-<script src="/aerf2/appbar.js" defer></script>
-<script src="/boot-guard.js" defer></script>
-<script src="/update-pill.js" defer></script>
+</head>
+<body><div class="b"><p>بنروح للبيت الجديد…</p><a href="/">افتح بيت أبويا</a></div><script src="/update-pill.js" defer></script>
 </body>
 </html>
