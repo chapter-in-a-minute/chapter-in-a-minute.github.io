@@ -1050,3 +1050,9 @@ html[data-theme=dark] #app header.top[data-appbar] .ytb .ytd{color:#cbb99d!impor
 .find + .fstatus.none a{color:var(--teal);font-weight:700;text-decoration:underline}
 html[data-theme=dark] .find + .fstatus.none{color:#ff9b8f}
 html[data-theme=dark] .find + .fstatus.none a{color:#f0cf87}
+
+/* ===== إصلاحات تخطيط (١١ ديسمبر ٢٠٢٦) ===== */
+/* ١) الشريط اللاصق (تبويبات الإصحاح) كانت خلفيته شفافة، فالمحتوى اللي بيتحرك تحته كان يبان فوقه */
+[data-subbar]{background:var(--bg);z-index:4}
+/* ٢) لينك «ابحث في كل الكتاب» كله يبقى قابل للضغط بمساحة ٤٤px على الأقل */
+.find + .fstatus.none a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;margin-top:2px;border:1px solid var(--line);border-radius:12px;text-decoration:none}
