@@ -228,7 +228,7 @@ const homeMain=`<main class="wide">
     <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في الأقسام والمواضيع" data-search>
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
   </div>
-  <div class="sec-h"><h2>الفهرس</h2><span class="cnt">عشرة أقسام</span></div>
+  <div class="sec-h"><h2>الفهرس</h2><span class="cnt">أحد عشر قسمًا</span></div>
   <div class="grid" data-grid>
 ${cards}
   </div>
