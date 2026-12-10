@@ -306,7 +306,7 @@
   function viewSuggestions() {
     if (BUSY) return '<div class="card"><p class="loading">بدوّر على آيات على قد كلامك…</p></div>';
     if (!SUG) return '';
-    var h = '<div class="card"><h2><span class="dot"></span>آيات مقترحة على كلامك</h2>';
+    var h = '<div class="card"><h2><span class="dot"></span>آيات مقترحة على كلامك (' + esc(String((SUG.verses || []).length)) + ')</h2>';
     if (!SAY && QERR) h += '<p class="hint" id="qmsg">أقوال الآباء ما وصلتش. <button class="btn ghost small" data-a="retry-q">حاول تاني</button></p>';
     else if (!SAY) h += '<p class="hint" id="qmsg">بجيب أقوال الآباء…</p>';
     if (SUG.topics && SUG.topics.length) {
@@ -354,6 +354,7 @@
           (v.saying.link ? ' · <a href="' + esc(v.saying.link) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>' : '') + '</span></div>' : '') +
         '</div>';
     });
+    if (!SUG.sayings || !SUG.sayings.length) h += '<p class="hint">مفيش أقوال آبائية متاحة على آيات الموضوع ده.</p>';
     if (SUG.sayings && SUG.sayings.length) {
       h += '<h2 style="margin-top:16px"><span class="dot"></span>أقوال الآباء (' + esc(String(SUG.sayings.length)) + ')</h2>';
       var shownQ = 0;
