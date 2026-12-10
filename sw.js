@@ -13,7 +13,7 @@
   var PREFIXES = ["hub-shell-"];
   var SCOPE_PATH = '/';
   var DEPS = [];
-  var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/", "/saints/"];
+  var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/tansiq/", "/katamares/", "/bible-characters/", "/saints/"];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
   var SEC = {
@@ -147,7 +147,7 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub20261210tansiq1';
+const BUILD = 'hub20261211solo1';
 const SHELL = 'hub-shell-' + BUILD;
 /* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
    لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ. */
@@ -242,7 +242,7 @@ self.addEventListener('fetch', e => {
   // كل مسارات التطبيقات بتتخطى هنا: كل تطبيق له عامله وكاشه. القايمة كانت ناقصة
   // kapsula-editor و kapsula و part4 و privacy، فلما عامل تطبيق لسه
   // ما اشتغلش (أول زيارة) أو فشل تسجيله، الجذر كان بياخد المسار ويرجّع صفحته.
-  if (/^\/(katamares|bible-characters|p-oudq13o7z7f966dgwofy5pig|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|part4|privacy)(\/|$)/.test(url.pathname)) return;
+  if (/^\/(katamares|bible-characters|p-oudq13o7z7f966dgwofy5pig|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|part4|privacy|tansiq)(\/|$)/.test(url.pathname)) return;
   if (req.mode === 'navigate') { healShell(); e.respondWith(navigation(req)); return; }
   // apps.json: network first so new apps appear, fall back to cache
   if (url.pathname.endsWith('/apps.json')) {

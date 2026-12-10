@@ -149,14 +149,15 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'BUILD_TANSIQ_1';
+const BUILD = 'BUILD_TANSIQ_3';
 const SHELL = 'tansiq-shell-' + BUILD;
 const IMMC = 'tansiq-imm-' + BUILD;
 const DATA = 'tansiq-data-' + BUILD;
 const SHELL_FILES = [
   'index.html', 'style.css', 'app.js', 'engine.js', 'worker.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-96.png', 'icons/icon-32.png', 'icons/icon-180.png',
-  'icons/icon-512.png', 'icons/icon-maskable-512.png'
+  'icons/favicon.ico', 'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-48.png',
+  'icons/icon-96.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon-180.png'
 ];
 const IMM_FILES = [
   'fonts/amiri-400.c35e08d6.woff2', 'fonts/amiri-700.eab4a738.woff2',

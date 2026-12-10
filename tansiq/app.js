@@ -49,12 +49,15 @@
   }
 
   /* ===== الهيدر ===== */
-  function header(title, sub, back, backLabel) {
-    var icon = 'icons/icon-192.png';
+  function header(title, sub) {
     return '<header class="top">' +
       '<button class="moon" id="tb" type="button" aria-label="تغيير الوضع">' + (SET.theme === 'dark' ? '☀' : '☾') + '</button>' +
-      '<a class="bk" href="' + esc(back) + '" aria-label="' + esc(backLabel) + '"><img src="' + icon + '" alt=""><span class="bl">' + esc(backLabel) + '</span></a>' +
       '<h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</header>';
+  }
+  /* تنقّل جوّه التطبيق بس: مفيش سهم رجوع في الهيدر ولا أي رابط لبرّه */
+  function navrow(extra) {
+    return '<div class="navrow">' +
+      '<button class="btn ghost small" data-a="go-home">الرئيسية</button>' + (extra || '') + '</div>';
   }
 
   /* ===== شريط الأدوات ===== */
@@ -124,7 +127,7 @@
   /* ===== الصفحة الرئيسية ===== */
   function viewHome() {
     var has = (ST.text || '').trim().length > 0;
-    var h = header('تنسيق', 'آيات بنص فان دايك وأقوال آبائية لمقالك', '/', 'المدخل');
+    var h = header('تنسيق', 'آيات بنص فان دايك وأقوال آبائية لمقالك');
     h += '<div class="card">' +
       '<h2><span class="dot"></span>الصق مقالك هنا</h2>' +
       '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(ST.text) + '</textarea>' +
@@ -146,7 +149,8 @@
   /* ===== صفحة المقال والاقتراحات ===== */
   function viewEditor() {
     var t = ST.text || '', words = (t.trim().match(/\S+/g) || []).length;
-    var h = header('تنسيق المقال', words ? (ar(words) + ' كلمة · ' + ar((ST.blocks || []).length) + ' إضافة') : 'الصق مقالك', '#/', 'رجوع');
+    var h = header('تنسيق المقال', words ? (ar(words) + ' كلمة · ' + ar((ST.blocks || []).length) + ' إضافة') : 'الصق مقالك');
+    h += navrow('<button class="btn ghost small" data-a="go-set">الإعدادات</button>');
     h += '<div class="card">' + tools() +
       '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(t) + '</textarea>' +
       '<div class="meta"><span>' + (words ? (ar(words) + ' كلمة') : 'لسه فاضي') + '</span><span id="guard">' + guard() + '</span></div>' +
@@ -155,7 +159,6 @@
       (READY ? '' : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint">' + esc(LOADMSG) + '</p>') +
       '</div>';
     h += '<div id="sugbox">' + viewSuggestions() + '</div>';
-    h += '<p class="hint" style="text-align:center;margin-top:14px"><button class="btn ghost small" data-a="go-set">الإعدادات</button></p>';
     return h;
   }
   function guard() {
@@ -204,7 +207,8 @@
 
   /* ===== صفحة البحث ===== */
   function viewSearch() {
-    var h = header('بحث في الكتاب المقدس', 'نص فان دايك كله — 66 سفر', '#/e', 'رجوع');
+    var h = header('بحث في الكتاب المقدس', 'نص فان دايك كله — 66 سفر');
+    h += navrow('<button class="btn ghost small" data-a="go-edit">المقال</button>');
     h += '<div class="card"><div class="searchbar"><input id="q" type="search" placeholder="اكتب كلمة أو عبارة… مثال: النعمة والحق" value="' + esc(Q) + '" autocomplete="off" enterkeyhint="search"></div>' +
       '<p class="hint">بتدور على كلمة أو جملة، والنتيجة تظهر بالآية ومرجعها. دوس على أي نتيجة تنزل في المقال.</p>';
     if (!READY) h += '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint">' + esc(LOADMSG) + '</p>';
@@ -219,7 +223,8 @@
 
   /* ===== الإعدادات ===== */
   function viewSet() {
-    var h = header('الإعدادات', 'شكل السطر اللي بينزل في المقال', '#/', 'رجوع');
+    var h = header('الإعدادات', 'شكل السطر اللي بينزل في المقال');
+    h += navrow();
     function seg(name, val, opts) {
       return '<div class="seg">' + opts.map(function (o) {
         return '<button data-a="set" data-k="' + name + '" data-v="' + o[0] + '" class="' + (String(SET[name]) === o[0] ? 'on' : '') + '">' + o[1] + '</button>';
@@ -279,7 +284,7 @@
       ta.addEventListener('input', function () {
         ST.text = ta.value;
         grow(ta);
-        if (!ST.orig && ST.text.trim()) ST.orig = '';
+        if (!(ST.blocks || []).length) ST.orig = ST.text; /* الأساس بيتثبت قبل أول إضافة، وبعدها مايتغيّرش */
         save(LS_ART, ST);
         var g = document.getElementById('guard'); if (g) g.innerHTML = guard();
         var m = ta.closest('.card').querySelector('.meta span'); if (m) { var w = (ST.text.trim().match(/\S+/g) || []).length; m.textContent = w ? (ar(w) + ' كلمة') : 'لسه فاضي'; }
@@ -319,6 +324,7 @@
       else toast('مفيش حاجة أترجع');
     }
     else if (a === 'copy') { copyText(ST.text || ''); }
+    else if (a === 'go-home') location.hash = '#/';
     else if (a === 'go-edit') location.hash = '#/e';
     else if (a === 'go-search') location.hash = '#/s';
     else if (a === 'go-set') location.hash = '#/set';
