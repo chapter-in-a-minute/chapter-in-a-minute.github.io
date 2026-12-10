@@ -175,6 +175,11 @@ header.aerf-hdr[data-appbar]{height:164px!important;min-height:164px!important;m
 header.aerf-hdr[data-appbar] .hwrap{gap:2px!important}
 header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
 #app .qwrap{margin-top:6px!important}
+
+/* ===== patch-36: لينك «كل التطبيقات» (/apps/) من بيت أبويا ===== */
+#app #home .more{margin:16px 0 6px;text-align:center}
+#app #home .more a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border:1.5px solid var(--gold,var(--hdr-gold));border-radius:999px;background:var(--card,var(--hdr-card));color:var(--acc,var(--hdr-wine));font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 4px 12px rgba(90,60,30,.08)}
+html[data-theme="dark"] #app #home .more a{color:var(--hdr-wine)}
 </style>
 </head>
 <body>
@@ -205,6 +210,7 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
       <a class="card" style="--i:3" href="/saints/"><img src="/icons/characters.png" alt="" width="120" height="120"><span class="nm">كل القديسين</span><span class="sd">سير القديسين في السنكسار</span></a>
       <a class="card" style="--i:4" href="/chapter/"><img src="/icons/t-chapter.webp" alt="" width="120" height="120"><span class="nm">إصحاح X دقيقة</span><span class="sd">نص الإصحاح وتفسيره</span></a>
     </div>
+    <p class="more"><a href="/apps/">كل التطبيقات ›</a></p>
   </div>
 </div></div>
 <footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمته</p></footer>
