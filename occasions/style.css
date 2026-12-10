@@ -405,4 +405,4 @@ html[data-theme=light]{background:#f5efe3!important}
 .totop .ttl{display:none!important}
 @media(min-width:700px){.totop{inset-inline-end:8px!important}}
 /* مسافة تحت آخر صف/عظة عشان الزرار ما يلمسهاش */
-.wrap{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+.wrap{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
