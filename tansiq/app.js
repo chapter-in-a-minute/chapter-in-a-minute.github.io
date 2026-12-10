@@ -10,6 +10,9 @@
   var SET = load(LS_SET, DEF), ST = load(LS_ART, { orig: '', text: '', blocks: [], undo: [] });
   var W = null, READY = false, PROG = 0, BOOKS = null, LOADMSG = 'بجهّز النص…';
   var BUSY = false, SUG = null, RES = null, Q = '', CUR = null;
+  var SAY = false, SUG_NOQ = false, QERR = false;                       /* الأقوال وصلت؟ / اقتراح اتحسب قبلها */
+  var FULL = false, FPROG = 0, FMSG = 'بجيب النص الكامل…', FERR = null, ERR = null;
+  var PEND_SUG = false;   /* دُس على الاقتراح قبل ما النص يجهز — ننفّذه أول ما يجهز */
   var AUTODEMO = /[?&]demo=1/.test(location.search), AUTODONE = false;
 
   function load(k, d) { try { var v = localStorage.getItem(k); if (!v) return clone(d); var o = JSON.parse(v); return Object.assign(clone(d), o); } catch (e) { return clone(d); } }
@@ -40,19 +43,42 @@
     W.onmessage = function (e) {
       var m = e.data || {};
       if (m.t === 'progress') { PROG = m.p; LOADMSG = m.msg || LOADMSG; if (route() === '') renderSoft(); }
-      else if (m.t === 'ready') { READY = true; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
+      else if (m.t === 'ready') { READY = true; ERR = null; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); if (route() === 's') needFull(); if (PEND_SUG) { PEND_SUG = false; setTimeout(askSuggest, 80); } if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
+      else if (m.t === 'sayings') { SAY = true; if (SUG && SUG_NOQ) { SUG_NOQ = false; askSuggest(); } else render(); }
+      else if (m.t === 'qprogress') { QERR = false; var qe = document.getElementById('qmsg'); if (qe) qe.textContent = 'بجيب أقوال الآباء… ' + Math.round((m.p || 0) * 100) + '٪'; }
+      else if (m.t === 'qerr') { QERR = true; if (route() === 'e') render(); }
+      else if (m.t === 'fprogress') { FPROG = m.p || 0; FMSG = m.msg || FMSG; if (route() === 's') render(); }
+      else if (m.t === 'full') { FULL = true; FERR = null; if (route() === 's') render(); }
+      else if (m.t === 'fullerr') { FERR = m.msg || 'حصل خطأ'; if (route() === 's') render(); }
+      else if (m.t === 'needfull') { needFull(); }
       else if (m.t === 'suggest') { BUSY = false; SUG = m.data; CUR = m.q; if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
       else if (m.t === 'search') { RES = m.data; render(); }
-      else if (m.t === 'error') { BUSY = false; LOADMSG = 'تعذّر التحميل: ' + (m.msg || '') + ' — افتح التطبيق من النت مرة واحدة'; PROG = 0; toast('تعذّر التحميل'); render(); }
+      else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
     };
     W.postMessage({ cmd: 'init' });
+  }
+
+  /* ===== شاشة الخطأ ===== */
+  function errCard(what, msg, action) {
+    return '<div class="card"><h2><span class="dot"></span>تعذّر ' + what + '</h2>' +
+      '<p class="hint">' + esc(msg || 'حصل خطأ') + '</p>' +
+      '<p class="hint">اتأكد إن فيه نت وجرّب تاني. التطبيق محتاج النت مرة واحدة بس، وبعدها يشتغل أوفلاين.</p>' +
+      '<div class="row"><button class="btn" data-a="' + action + '">حاول تاني</button></div></div>';
+  }
+  function restart() {
+    ERR = null; READY = false; PROG = 0; LOADMSG = 'بجيب نص الكتاب المقدس…';
+    try { if (W) W.terminate(); } catch (e) { }
+    W = null; startWorker(); render();
+  }
+  function needFull() {
+    if (!FULL && !FERR && !ERR && W) { W.postMessage({ cmd: 'full' }); }
   }
 
   /* ===== الهيدر ===== */
   function header(title, sub) {
     return '<header class="top">' +
       '<button class="moon" id="tb" type="button" aria-label="تغيير الوضع">' + (SET.theme === 'dark' ? '☀' : '☾') + '</button>' +
-      '<h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</header>';
+      '<h1' + (title.length > 14 ? ' class="lg"' : '') + '>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</header>';
   }
   /* تنقّل جوّه التطبيق بس: مفيش سهم رجوع في الهيدر ولا أي رابط لبرّه */
   function navrow(extra) {
@@ -132,10 +158,11 @@
       '<h2><span class="dot"></span>الصق مقالك هنا</h2>' +
       '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(ST.text) + '</textarea>' +
       '<p class="hint">كلامك بيفضل زي ما هو حرف بحرف. التطبيق بيضيف سطور الآيات والأقوال <b>في سطر لوحدها</b>، وما بيلمسش سطر من سطورك.</p>' +
-      '<div class="row"><button class="btn" data-a="go-sug" ' + (READY ? '' : 'disabled') + '>اقترح آيات وأقوال</button>' +
-      '<button class="btn ghost" data-a="go-search" ' + (READY ? '' : 'disabled') + '>بحث في الكتاب المقدس</button></div>' +
+      '<div class="row"><button class="btn" data-a="go-sug">' + (READY ? 'اقترح آيات وأقوال' : 'بجهّز النص… ' + Math.round(PROG * 100) + '٪') + '</button>' +
+      '<button class="btn ghost" data-a="go-search">بحث في الكتاب المقدس</button></div>' +
       (has ? '<div class="row"><button class="btn ghost" data-a="go-edit">افتح المقال المحفوظ</button><button class="btn ghost" data-a="reset">ابدأ مقال جديد</button></div>' : '') +
-      (READY ? '' : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint" id="loadmsg">' + esc(LOADMSG) + ' — مرة واحدة بس، وبعد كده التطبيق يشتغل أوفلاين.</p>') +
+      (READY ? '' : (ERR ? errCard('تجهيز النص', ERR, 'retry')
+        : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint" id="loadmsg">' + esc(LOADMSG) + ' — مرة واحدة بس، وبعد كده التطبيق يشتغل أوفلاين.</p>')) +
       '</div>';
     h += '<div class="card"><h2><span class="dot"></span>إزاي بيشتغل</h2>' +
       '<p class="hint">1) تلزق المقال. 2) تدوس «اقترح آيات وأقوال» فيطلعلك ٤ آيات، ومعاها قول آبائي على كل آية. 3) تدوس «أضف» فينزل السطر جوه المقال في مكانه، بعلامة واضحة تفرّقه عن كلامك.</p>' +
@@ -154,9 +181,10 @@
     h += '<div class="card">' + tools() +
       '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(t) + '</textarea>' +
       '<div class="meta"><span>' + (words ? (ar(words) + ' كلمة') : 'لسه فاضي') + '</span><span id="guard">' + guard() + '</span></div>' +
-      '<div class="row"><button class="btn" data-a="sug" ' + (READY ? '' : 'disabled') + '>' + (BUSY ? 'بجهّز الاقتراحات…' : 'اقترح آيات وأقوال') + '</button>' +
+      '<div class="row"><button class="btn" data-a="sug">' + (BUSY ? 'بجهّز الاقتراحات…' : (READY ? 'اقترح آيات وأقوال' : 'بجهّز النص… ' + Math.round(PROG * 100) + '٪')) + '</button>' +
       '<button class="btn ghost" data-a="go-search">بحث في الكتاب المقدس</button></div>' +
-      (READY ? '' : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint">' + esc(LOADMSG) + '</p>') +
+      (READY ? '' : (ERR ? errCard('تجهيز النص', ERR, 'retry')
+        : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint">' + esc(LOADMSG) + '</p>')) +
       '</div>';
     h += '<div id="sugbox">' + viewSuggestions() + '</div>';
     return h;
@@ -171,6 +199,8 @@
     if (BUSY) return '<div class="card"><p class="loading">بدوّر على آيات على قد كلامك…</p></div>';
     if (!SUG) return '';
     var h = '<div class="card"><h2><span class="dot"></span>آيات مقترحة على كلامك</h2>';
+    if (!SAY && QERR) h += '<p class="hint" id="qmsg">أقوال الآباء ما وصلتش. <button class="btn ghost small" data-a="retry-q">حاول تاني</button></p>';
+    else if (!SAY) h += '<p class="hint" id="qmsg">بجيب أقوال الآباء…</p>';
     if (SUG.topics && SUG.topics.length) {
       var names = { love: 'المحبة', repent: 'التوبة', faith: 'الإيمان', hope: 'الرجاء', pray: 'الصلاة', humility: 'الاتضاع', service: 'الخدمة', peace: 'السلام', trial: 'الضيق', thanks: 'الشكر', joy: 'الفرح', patience: 'الصبر', salvation: 'الخلاص', sin: 'الخطية', heal: 'الشفاء', shepherd: 'الراعي', light: 'النور', mary: 'العذراء', cross: 'الصليب', resurrect: 'القيامة', grace: 'النعمة', giving: 'العطاء', feargod: 'مخافة الله', word: 'الكلمة', church: 'الكنيسة', family: 'الأسرة', death: 'الرحيل', nativity: 'الميلاد', youth: 'الشباب' };
       h += '<div class="chips">' + SUG.topics.map(function (x) { return '<span class="chip">' + esc(names[x.id] || x.id) + '</span>'; }).join('') + '</div>';
@@ -209,9 +239,17 @@
   function viewSearch() {
     var h = header('بحث في الكتاب المقدس', 'نص فان دايك كله — 66 سفر');
     h += navrow('<button class="btn ghost small" data-a="go-edit">المقال</button>');
+    if (!FULL) {
+      if (ERR) return h + errCard('تجهيز النص', ERR, 'retry');
+      if (FERR) return h + errCard('تجهيز البحث', FERR, 'retry-full');
+      return h + '<div class="card"><p class="loading">بجهّز البحث في نص الكتاب المقدس… ' + Math.round(FPROG * 100) + '٪</p>' +
+        '<div class="bar"><i style="width:' + Math.round(FPROG * 100) + '%"></i></div>' +
+        '<p class="hint">' + esc(FMSG) + ' — مرة واحدة بس، وبعد كده البحث شغال أوفلاين.</p>' +
+        '<p class="hint">تقدر ترجع للمقال وتكمّل شغلك، والتحميل بيكمّل لوحده.</p>' +
+        '<div class="row"><button class="btn ghost" data-a="go-edit">رجع للمقال</button></div></div>';
+    }
     h += '<div class="card"><div class="searchbar"><input id="q" type="search" placeholder="اكتب كلمة أو عبارة… مثال: النعمة والحق" value="' + esc(Q) + '" autocomplete="off" enterkeyhint="search"></div>' +
       '<p class="hint">بتدور على كلمة أو جملة، والنتيجة تظهر بالآية ومرجعها. دوس على أي نتيجة تنزل في المقال.</p>';
-    if (!READY) h += '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint">' + esc(LOADMSG) + '</p>';
     if (RES) {
       h += '<div class="res">' + (RES.length ? RES.map(function (r, i) {
         return '<div class="r" data-a="pick" data-i="' + i + '"><span class="rr">' + esc(r.ref) + '</span><div class="rt">' + esc(r.text) + '</div></div>';
@@ -324,6 +362,9 @@
       else toast('مفيش حاجة أترجع');
     }
     else if (a === 'copy') { copyText(ST.text || ''); }
+    else if (a === 'retry') restart();
+    else if (a === 'retry-q') { QERR = false; if (W) W.postMessage({ cmd: 'quotes' }); render(); }
+    else if (a === 'retry-full') { FERR = null; FPROG = 0; needFull(); render(); }
     else if (a === 'go-home') location.hash = '#/';
     else if (a === 'go-edit') location.hash = '#/e';
     else if (a === 'go-search') location.hash = '#/s';
@@ -360,10 +401,11 @@
   }
 
   function askSuggest() {
-    if (!READY) { toast('لسه بحمّل النص، ثانية'); return; }
+    if (!READY) { PEND_SUG = true; toast('لسه بجهّز النص… ' + Math.round(PROG * 100) + '٪ — هيبدأ الاقتراح لوحده أول ما يخلص'); render(); return; }
+    if (ERR) { toast('النص ما اتحمّلش — دوس «حاول تاني»'); return; }
     var txt = (ST.text || '').trim();
     if (txt.length < 60) { toast('اكتب فقرة على الأقل'); return; }
-    BUSY = true; render();
+    BUSY = true; SUG_NOQ = !SAY; render();
     W.postMessage({ cmd: 'suggest', text: txt, n: 4, seed: Math.random() });
   }
 
@@ -381,9 +423,44 @@
     lastY = y;
   }, { passive: true });
 
-  window.addEventListener('hashchange', function () { RES = null; if (route() !== 'e') SUG = SUG; render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () { RES = null; if (route() === 's') needFull(); render(); window.scrollTo(0, 0); });
+
+  /* ===== شريط «فيه نسخة جديدة» ===== */
+  /* الـSW بيستنى إذن المستخدم قبل ما ياخد مكان القديم، فمن غير الشريط ده
+     التطبيق المثبّت على الموبايل يفضل على النسخة القديمة للأبد. */
+  function showPill() {
+    if (document.querySelector('.upd')) return;
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'upd';
+    d.textContent = 'فيه نسخة جديدة — اضغط للتحديث';
+    d.onclick = function () {
+      d.textContent = 'بحدّث…';
+      try {
+        navigator.serviceWorker.getRegistration().then(function (r) {
+          if (r && r.waiting) r.waiting.postMessage('skip'); else location.reload();
+        }, function () { location.reload(); });
+      } catch (e) { location.reload(); }
+      setTimeout(function () { location.reload(); }, 5000);
+    };
+    document.body.appendChild(d);
+  }
+  function watchUpdate() {
+    if (!('serviceWorker' in navigator)) return;
+    try {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (!reg) return;
+        var check = function () { if (reg.waiting) showPill(); };
+        check();
+        reg.addEventListener('updatefound', function () {
+          var w = reg.installing;
+          if (w) w.addEventListener('statechange', check);
+        });
+        if (navigator.serviceWorker.addEventListener) navigator.serviceWorker.addEventListener('controllerchange', function () { location.reload(); });
+      }, function () { });
+    } catch (e) { }
+  }
 
   /* ===== البداية ===== */
-  applyLook(); render(); startWorker();
+  applyLook(); render(); startWorker(); watchUpdate();
   if (route() === '' && (ST.text || '').trim()) { /* كمّل من حيث وقفت */ }
 })();

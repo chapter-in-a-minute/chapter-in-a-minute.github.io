@@ -328,6 +328,11 @@
     return { verses: out, sayings: sayings, topics: topicHit.slice(0, 3) };
   };
 
+  /* الأقوال بتوصل بعد النص، فبنركّبها على نفس المحرّك من غير ما نعيد الفهرسة */
+  Tansiq.prototype.setQuotes = function (quotes) {
+    this.qb = quotes ? new QuoteBox(quotes) : null;
+  };
+
   Tansiq.prototype.vid = function (b, c, v) {
     var idx = this.idx;
     if (!idx.books[b] || !idx.books[b].c[c] || idx.books[b].c[c][v] === undefined) return -1;

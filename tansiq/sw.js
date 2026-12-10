@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'tansiq';
-  var PREFIXES = ["tansiq-shell-", "tansiq-imm-"];
+  var PREFIXES = ["tansiq-shell-", "tansiq-imm-", "tansiq-data-"];
   var SCOPE_PATH = '/tansiq/';
   var DEPS = [];
   var EXCLUDE = [];
@@ -105,7 +105,9 @@
   if (_skip) {
     self.skipWaiting = function () {
       ready.then(function () {
-        if (!skipRequested && hadController) return; /* استنى دورك */
+        /* «تنسيق» تطبيق مستقل من غير زرار تحديث في النسخ القديمة، فلو استنينا
+           إذن الصفحة التحديث ماكانش هيوصل أبدًا. بنفعّل النسخة الجديدة على طول
+           بعد ما التثبيت يخلص، والصفحة المفتوحة بتعمل reload لما الكنترول يتغيّر. */
         try { _skip(); } catch (e) { }
       });
       return Promise.resolve();
@@ -149,7 +151,7 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'BUILD_TANSIQ_3';
+const BUILD = 'BUILD_TANSIQ_4';
 const SHELL = 'tansiq-shell-' + BUILD;
 const IMMC = 'tansiq-imm-' + BUILD;
 const DATA = 'tansiq-data-' + BUILD;
