@@ -1,6 +1,6 @@
 /* تطبيقاتي — service worker: يخزّن الصفحة وأيقونات التطبيقات للعمل بدون إنترنت */
-const CACHE = 'apps-shell-v13';
-const SHELL = ["/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/apps/icon-192-v2.png", "/apps/icon-512-v2.png", "/apps/apple-touch-icon-v2.png", "/apps/icon-mark-192-v2.png", "/apps/favicon-48-v2.png"];
+const CACHE = 'apps-shell-v14';
+const SHELL = ["/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/apps/icon-192-v3.png", "/apps/icon-512-v3.png", "/apps/apple-touch-icon-v3.png", "/apps/icon-mark-192-v3.png", "/apps/favicon-48-v3.png"];
 const ICONS = ["/ayat/icons/icon-192.png", "/icons/characters.png", "/icons/hub-mark-v2.png", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-men.webp", "/icons/t-occasions.webp", "/icons/t-taamolat.webp", "/icons/t-women.webp", "/kapsulat/icon-192.png", "/part4/icons/icon-192.png"];
 
 self.addEventListener('install', (e) => {
