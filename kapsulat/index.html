@@ -469,7 +469,7 @@ html[data-theme=dark] .amrow{border-top-color:rgba(217,179,106,.28)!important}
 </script>
 
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
-<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="hbtns"><a class="hbtn" href="#/all">كل الكبسولات</a></div><div class="bar"><a class="bk bkmirror" data-back aria-hidden="true" tabindex="-1"></a><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع">رجوع</a></header>
+<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"></button><div class="bar"><a class="bk bkmirror" data-back aria-hidden="true" tabindex="-1"></a><button type="button" class="tbk plain" aria-label="رجوع"><img class="hicon" src="icon-192.png" alt=""><span class="bl">رجوع</span></button></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع">رجوع</a></header>
 <main id="m"></main>
 <button id="aboutBtn" type="button">عن التطبيق</button>
 <div id="about" hidden>
@@ -537,7 +537,7 @@ function home(y){
   const yrs=yearsList(),want=+y;
   if(want&&yrs.indexOf(want)>=0)return yearView(want);
   if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
-  m.innerHTML=coverHtml()+toolsHtml()+dateHtml()+heroCard()+yearsIdxHtml(yrs);
+  m.innerHTML=coverHtml()+toolsHtml()+dateHtml()+heroCard()+yearsIdxHtml(yrs)+`<div class="kall"><a class="hbtn" href="#/all">كل الكبسولات</a></div>`;
   scrollTo(0,0);
 }
 function withData(yrs){return yrs.filter(n=>D.some(x=>x.d&&x.d.startsWith(String(n))));}
@@ -545,7 +545,7 @@ function coverHtml(){
   const ys=withData(yearsList()),from=ys[0],to=ys[ys.length-1];
   return `<div class="kcover">`+
    `<h1>كبسولات روحية</h1><p class="ksub">نيافة الأنبا بنيامين مطران المنوفية</p>`+
-   `<div class="kstat" role="group" aria-label="عدد الكبسولات"><span class="kstat-main"><span class="kstat-num">${A(D.length)}</span><span class="kstat-lbl">كبسولة</span></span>${from?`<span class="kstat-rng">من ${A(from)} لـ ${A(to)}</span>`:''}</div></div>`;
+   `<div class="kstat" role="group" aria-label="عدد الكبسولات"><span class="kstat-main"><span class="kstat-num">${A(D.length)}</span><span class="kstat-lbl">كبسولة</span></span>${from?`<span class="kstat-rng" dir="rtl">من <bdi dir="ltr">${A(from)}</bdi> لـ <bdi dir="ltr">${A(to)}</bdi></span>`:''}</div></div>`;
 }
 function toolsHtml(){
   return `<div class="ktools">`+
@@ -950,6 +950,7 @@ body.khome header.top .hd{display:none!important}
 :root[data-theme=dark] .kstat{background:#241d17!important;border-color:#d9b36a!important}
 :root[data-theme=dark] .kstat::before{border-color:#5a4a2e!important}
 :root[data-theme=dark] .kstat-num,:root[data-theme=dark] .kstat-lbl{color:#e5bd6a!important}
+:root[data-theme=dark] .kstat-num{color:#68d6c5!important}
 main{padding-top:2px!important}
 .ktools{margin:10px 0 0!important}
 .kdate{margin:10px 0 0!important}
@@ -963,6 +964,39 @@ main{padding-top:2px!important}
 @media(min-width:700px){
   .kcover,.ktools,.kdate,.card.hero,.yidx,.kstat{max-width:620px!important;margin-left:auto!important;margin-right:auto!important}
   .kstat-num{font-size:42px!important}
+}
+</style>
+<style id="owner-home-adjustments">
+/* Repack the top row after moving the all-capsules button, with no vacant header slot. */
+body.khome header.top{display:grid!important;grid-template-columns:minmax(42px,1fr) 84px minmax(78px,1fr);align-items:center;justify-items:center;gap:0;padding:calc(env(safe-area-inset-top) + 8px) 14px 4px!important}
+body.khome header.top .tbtn.thm{position:static!important;grid-column:1;grid-row:1;justify-self:start}
+body.khome header.top .bar{grid-column:2;grid-row:1;width:84px!important;justify-self:center}
+body.khome header.top .bkhub{position:static!important;grid-column:3;grid-row:1;justify-self:end;margin:0!important}
+body.khome header.top .hd{display:none!important}
+/* Move the existing all-capsules button below the year cards, retaining its pill style. */
+.kall{display:flex;justify-content:center;margin:12px 0 18px}
+.kall .hbtn{display:flex;align-items:center;justify-content:center;width:104px;height:42px;box-sizing:border-box;padding:0 6px;
+  border:1.5px solid var(--gold);border-radius:999px;background:var(--c);color:var(--r);
+  font-family:'KapsPlex',sans-serif;font-size:13px;font-weight:700;line-height:1;text-decoration:none;box-shadow:var(--sh);white-space:nowrap}
+.kall .hbtn:active{transform:scale(.97)}
+html[data-theme=dark] .kall .hbtn{background:#241d17;color:#f2e8d4;border-color:rgba(229,189,106,.7)}
+/* Fit count, unit and year span on one RTL line even at 360px. */
+.kstat{flex-direction:row!important;flex-wrap:nowrap!important;gap:9px!important;white-space:nowrap!important;padding:9px 10px!important}
+.kstat-main{gap:5px!important;flex:0 0 auto}
+.kstat-num{font-size:26px!important;color:#1b6f69!important}
+.kstat-lbl{font-size:14px!important}
+.kstat-rng{font-size:11px!important;flex:0 0 auto}
+/* Use the full available phone width and enlarge the capsule thumbnail with the card. */
+.card.hero{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+.card.hero .ph{width:120px!important;height:120px!important;aspect-ratio:1!important}
+@media(max-width:374px){
+  .kstat{gap:6px!important;padding-left:7px!important;padding-right:7px!important}
+  .kstat-num{font-size:25px!important}
+  .kstat-lbl{font-size:13px!important}
+  .kstat-rng{font-size:10px!important}
+  .card.hero{gap:8px!important;padding-left:10px!important;padding-right:10px!important}
+  .card.hero .ph{width:108px!important;height:108px!important}
+  .card.hero .go{font-size:12px!important}
 }
 </style>
 </body></html>
