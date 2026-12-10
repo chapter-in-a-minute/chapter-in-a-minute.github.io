@@ -128,6 +128,14 @@ function handle(e) {
     return;
   }
 
+  if (m.cmd === 'kw') {
+    /* البحث بالكلمة لازم النص الكامل؛ لو لسه، نطلب تحميله والتطبيق يستنى */
+    if (!FULL || !T) { postMessage({ t: 'kw', data: null, q: m.q, need: true }); return; }
+    try { postMessage({ t: 'kw', data: T.search(m.q || '', 12), q: m.q }); }
+    catch (err) { postMessage({ t: 'kw', data: [], q: m.q }); }
+    return;
+  }
+
   if (m.cmd === 'search') {
     if (!FULL || !T) { postMessage({ t: 'needfull' }); return; }
     try { postMessage({ t: 'search', data: T.search(m.q || '', 60) }); }

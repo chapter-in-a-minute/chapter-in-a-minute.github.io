@@ -10,7 +10,8 @@
   var SET = load(LS_SET, DEF), ST = load(LS_ART, { orig: '', text: '', blocks: [], undo: [] });
   var W = null, READY = false, PROG = 0, BOOKS = null, LOADMSG = 'بجهّز النص…';
   var BUSY = false, SUG = null, RES = null, Q = '', CUR = null;
-  var SAY = false, SUG_NOQ = false, QERR = false;                       /* الأقوال وصلت؟ / اقتراح اتحسب قبلها */
+  var SAY = false, SUG_NOQ = false, QERR = false;
+  var KWRES = null, KWQ = '', KWNEED = false;            /* نتيجة صندوق «ابحث بكلمة» اللي جوّه كارت الاقتراحات */                       /* الأقوال وصلت؟ / اقتراح اتحسب قبلها */
   var FULL = false, FPROG = 0, FMSG = 'بجيب النص الكامل…', FERR = null, ERR = null;
   var PEND_SUG = false;   /* دُس على الاقتراح قبل ما النص يجهز — ننفّذه أول ما يجهز */
   var AUTODEMO = /[?&]demo=1/.test(location.search), AUTODONE = false;
@@ -54,13 +55,19 @@
       else if (m.t === 'qprogress') { QERR = false; var qe = document.getElementById('qmsg'); if (qe) qe.textContent = 'بجيب أقوال الآباء… ' + Math.round((m.p || 0) * 100) + '٪'; }
       else if (m.t === 'qerr') { QERR = true; if (route() === 'e') render(); }
       else if (m.t === 'fprogress') { FPROG = m.p || 0; FMSG = m.msg || FMSG; if (route() === 's') render(); }
-      else if (m.t === 'full') { FULL = true; FERR = null; if (route() === 's') render(); }
+      else if (m.t === 'full') { FULL = true; FERR = null; if (KWQ.trim().length >= 2 && KWNEED) doKw(); else if (route() === 's') render(); }
       else if (m.t === 'fullerr') { FERR = m.msg || 'حصل خطأ'; if (route() === 's') render(); }
       else if (m.t === 'needfull') { needFull(); }
       else if (m.t === 'suggest') { clearTimeout(askSuggest._t); BUSY = false; SUG = m.data; POS = Object.create(null); SUG.hidden = {}; CUR = m.q;
         (SUG.verses || []).forEach(function (v) { SHOWN_V[v.b + '.' + v.c + '.' + v.v] = 1; });
         (SUG.sayings || []).forEach(function (q) { if (q.qi != null) SHOWN_Q[q.qi] = 1; }); if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
       else if (m.t === 'search') { RES = m.data; render(); }
+      else if (m.t === 'kw') {
+        KWQ = m.q || '';
+        if (m.need) { KWNEED = true; KWRES = null; needFull(); }
+        else { KWNEED = false; KWRES = m.data || []; }
+        render();
+      }
       else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
     };
     W.postMessage({ cmd: 'init' });
@@ -211,11 +218,11 @@
       var out = head + gap + block + sepAfter + t.slice(at + tailSep.length);
       var insStart = head.length + gap.length;
       var keepY = window.scrollY;
+      ST.note = { key: block, txt: 'نزلت بعد الفقرة ' + (paraIdx + 1) };
       pushUndo(t); ST.text = out; ST.blocks.push(block); save(LS_ART, ST); render();
       var ta2 = document.getElementById('art');
       if (ta2) { try { ta2.focus({ preventScroll: true }); } catch (e0) { ta2.focus(); } try { ta2.setSelectionRange(insStart + block.length, insStart + block.length); } catch (e) { } }
       window.scrollTo(0, keepY);
-      toast('نزلت بعد الفقرة ' + (paraIdx + 1));
       return;
     }
     insertBlockEnd(block);
@@ -233,6 +240,7 @@
     else if (e >= t.length) out = t.replace(/\s*$/, '') + (SET.gap ? '\n\n' : '\n') + block + '\n';
     else out = t.slice(0, e) + (SET.gap ? '\n\n' : '\n') + block + '\n' + t.slice(e);
     var keepY2 = window.scrollY;
+    ST.note = { key: block, txt: 'نزلت في آخر المقال' };
     pushUndo(t);
     ST.text = out;
     ST.blocks.push(block);
@@ -245,7 +253,6 @@
       try { ta2.setSelectionRange(at + block.length, at + block.length); } catch (e2) { }
     }
     window.scrollTo(0, keepY2);
-    toast('اتضافت في المقال');
   }
   function pushUndo(t) { ST.undo = (ST.undo || []).concat([t]).slice(-40); }
 
@@ -304,19 +311,20 @@
     else if (!SAY) h += '<p class="hint" id="qmsg">بجيب أقوال الآباء…</p>';
     if (SUG.topics && SUG.topics.length) {
       var names = { love: 'المحبة', repent: 'التوبة', faith: 'الإيمان', hope: 'الرجاء', pray: 'الصلاة', humility: 'الاتضاع', service: 'الخدمة', peace: 'السلام', trial: 'الضيق', thanks: 'الشكر', joy: 'الفرح', patience: 'الصبر', salvation: 'الخلاص', sin: 'الخطية', heal: 'الشفاء', shepherd: 'الراعي', light: 'النور', mary: 'العذراء', cross: 'الصليب', resurrect: 'القيامة', grace: 'النعمة', giving: 'العطاء', feargod: 'مخافة الله', word: 'الكلمة', church: 'الكنيسة', family: 'الأسرة', death: 'الرحيل', nativity: 'الميلاد', youth: 'الشباب' };
-      h += '<div class="chips">' + SUG.topics.map(function (x) { return '<span class="chip">' + esc(names[x.id] || x.id) + '</span>'; }).join('') + '</div>';
+      h += '<div class="chips">' + SUG.topics.map(function (x) { return '<span class="chip">' + esc(x.name || names[x.id] || x.id) + '</span>'; }).join('') + '</div>';
     }
     if (!SUG.verses.length) {
-      h += '<p class="hint">محتاج كلام أكتر عشان أقدر أقترح. اكتب فقرة أو فقرتين وبعدين دوس تاني.</p></div>';
+      h += '<p class="hint">مفيش آيات مضمونة على الموضوع ده — اكتب كلمة وأنا أجيب من الكتاب.</p>' +
+        kwBox(true) + '</div>';
       return h;
     }
     function whereRow(kind, i, text) {
-      var ps = paras(), pi = posOf(kind, i, text);
+      var ps = paras(), pi = posOf(kind, i, text), atEnd = pi < 0 || !ps[pi];
       var who = kind === 'q' ? 'الأقوال التلاتة هتتحط مع بعض بعد الفقرة' : 'هيتحط بعد الفقرة';
-      var label = ps.length > 1
-        ? who + ' <b>' + (pi + 1) + '</b> من ' + ps.length + ': «' + esc(paraPreview(ps[pi] || { text: '' })) + '»'
-        : (kind === 'q' ? 'الأقوال التلاتة هتتحط مع بعض في آخر المقال' : 'هيتحط في آخر المقال (المقال فقرة واحدة)');
-      var btns = ps.length > 1
+      var label = !atEnd
+        ? who + ' <b>' + (pi + 1) + '</b> من ' + ps.length + ': «' + esc(paraPreview(ps[pi])) + '»'
+        : (kind === 'q' ? 'الأقوال التلاتة هتتحط مع بعض في آخر المقال' : 'هيتحط في آخر المقال');
+      var btns = (!atEnd && ps.length > 1)
         ? '<span class="mvp"><button class="mv" data-a="pos-up" data-k="' + kind + '" data-i="' + i + '" aria-label="فقرة أعلى">▲</button>' +
           '<button class="mv" data-a="pos-dn" data-k="' + kind + '" data-i="' + i + '" aria-label="فقرة أسفل">▼</button></span>'
         : '';
@@ -335,7 +343,7 @@
         '<span class="num">' + shown + '</span>' +
         '<button class="x" data-a="dismiss" data-k="v" data-i="' + i + '" aria-label="إلغاء الاقتراح">×</button></span></div>' +
         '<p class="vt">' + (SET.bookSay === false ? '' : '<span class="lead">يقول الكتاب: </span>') + esc(v.text) + '</p>' +
-        whereRow('v', i, v.text) +
+        (added ? '<div class="where done"><span class="wl">✓ ' + esc((ST.note && ST.note.key === lineOf('v', i)) ? ST.note.txt : 'مضافة في المقال') + '</span></div>' : whereRow('v', i, v.text)) +
         '<div class="acts">' + (added
           ? '<button class="btn ghost small" data-a="del-line" data-k="v" data-i="' + i + '">شيلها من المقال</button>'
           : '<button class="btn small" data-a="add-v" data-i="' + i + '">أضف الآية هنا</button>') +
@@ -367,8 +375,40 @@
             : '<button class="btn small" data-a="add-q" data-i="' + i + '">أضف القول هنا</button>') + '</div></div>';
       });
     }
+    h += kwBox(false);
     h += '<div class="row" style="margin-top:12px"><button class="btn ghost" data-a="sug-more">اقترح غيرها</button>' +
       '<button class="btn ghost" data-a="copy">انسخ الناتج كله</button></div></div>';
+    return h;
+  }
+
+  function doKw() {
+    var q = String(KWQ || '').trim();
+    if (q.length < 2) { KWRES = null; render(); return; }
+    if (!W) return;
+    W.postMessage({ cmd: 'kw', q: q });
+  }
+
+  /* صندوق «ابحث بكلمة» جوّه كارت الاقتراحات: أبونا يكتب الكلمة اللي في باله ويجيله الآيات اللي فيها */
+  function kwBox(open) {
+    var h = '<div class="kwbox">';
+    if (!open) h += '<div class="kwl">مش لاقي اللي أنت عايزه؟ اكتب كلمة وأنا أجيب من الكتاب</div>';
+    h += '<div class="searchbar"><input id="kw" type="search" placeholder="اكتب كلمة… مثال: الصوم" value="' + esc(KWQ) + '" autocomplete="off" enterkeyhint="search"></div>';
+    if (SUG && SUG.hot && SUG.hot.length) {
+      h += '<div class="chips">' + SUG.hot.map(function (w) {
+        return '<button class="chip kwchip" data-a="kw" data-w="' + esc(w) + '">' + esc(w) + '</button>';
+      }).join('') + '</div>';
+    }
+    if (KWNEED) {
+      h += '<p class="hint">بجهّز البحث في الكتاب كله… ' + Math.round(FPROG * 100) + '٪ — أول مرة بس، وبعد كده البحث شغال أوفلاين.</p>' +
+        '<div class="bar"><i style="width:' + Math.round(FPROG * 100) + '%"></i></div>';
+    }
+    if (KWRES) {
+      h += '<div class="res">' + (KWRES.length ? KWRES.map(function (r) {
+        return '<div class="r"><span class="rr">' + esc(r.ref) + '</span><div class="rt">' + esc(r.text) + '</div>' +
+          '<div class="acts"><button class="btn small" data-a="kw-add" data-r="' + esc(r.ref) + '">أضف الآية</button></div></div>';
+      }).join('') : '<p class="hint">مفيش آية بالكلمة دي. جرّب كلمة أقصر.</p>') + '</div>';
+    }
+    h += '</div>';
     return h;
   }
 
@@ -484,6 +524,16 @@
         }, 30);
       });
     }
+    var kw = document.getElementById('kw');
+    if (kw) {
+      var kt = null;
+      kw.addEventListener('input', function () {
+        KWQ = kw.value;
+        clearTimeout(kt);
+        kt = setTimeout(function () { if (KWQ.trim().length >= 2) doKw(); else { KWRES = null; } }, 320);
+      });
+      if (!kw.value && SUG && !SUG.verses.length) { try { kw.focus(); } catch (e) { } }
+    }
     var q = document.getElementById('q');
     if (q) {
       var tm = null;
@@ -522,6 +572,12 @@
     else if (a === 'go-sug') { location.hash = '#/e'; setTimeout(function () { askSuggest(); }, 60); }
     else if (a === 'sug') askSuggest(false);
     else if (a === 'sug-more') askSuggest(true);
+    else if (a === 'kw') { KWQ = t.getAttribute('data-w') || ''; doKw(); }
+    else if (a === 'kw-add') {
+      var rf = t.getAttribute('data-r') || '', tx = '';
+      (KWRES || []).forEach(function (r) { if (r.ref === rf) tx = r.text; });
+      if (tx) { insertBlockEnd(verseLine({ ref: rf, text: tx })); render(); }
+    }
     else if (a === 'reset') { if (confirm('تبدأ مقال جديد؟ المقال المحفوظ هيتشال.')) { ST = { orig: '', text: '', blocks: [], undo: [] }; SUG = null; save(LS_ART, ST); render(); } }
     else if (a === 'demo') { demo(); }
     else if (a === 'add-v') { var v0 = SUG.verses[i]; if (v0) insertBlock(verseLine(v0), posOf('v', i, v0.text)); }
