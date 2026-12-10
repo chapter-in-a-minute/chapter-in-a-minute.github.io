@@ -1056,3 +1056,10 @@ html[data-theme=dark] .find + .fstatus.none a{color:#f0cf87}
 [data-subbar]{background:var(--bg);z-index:4}
 /* ٢) لينك «ابحث في كل الكتاب» كله يبقى قابل للضغط بمساحة ٤٤px على الأقل */
 .find + .fstatus.none a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;margin-top:2px;border:1px solid var(--line);border-radius:12px;text-decoration:none}
+
+/* ===== هيكل تحميل الإصحاح بدل الشاشة الفاضية (١١ ديسمبر ٢٠٢٦) ===== */
+.sk{padding:4px 0 0}
+.skbar{height:58px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);opacity:.8;margin:0 0 18px}
+.skl{display:block;height:15px;border-radius:8px;background:var(--line);margin:0 0 13px}
+@keyframes skPulse{0%,100%{opacity:.35}50%{opacity:.75}}
+@media (prefers-reduced-motion: no-preference){.skbar{animation:skPulse 1.2s ease-in-out infinite}.skl{animation:skPulse 1.2s ease-in-out infinite}.skl:nth-child(2n){animation-delay:.15s}.skl:nth-child(3n){animation-delay:.3s}}

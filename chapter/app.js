@@ -671,10 +671,17 @@ function placeYt() {
     wrap.classList.add('has-yt');
     hdr.classList.add('has-yt');
 }
+/* هيكل تحميل بدل الشاشة الفاضية: أول فتحة للإصحاح بتاخد ~٢ ثانية على الشبكة،
+   وكانت بتعرض سطر صغير وباقي الصفحة فاضي (١١ ديسمبر ٢٠٢٦). */
+function skeletonHTML() {
+    const ws = [92, 78, 86, 64, 80, 54, 88, 70];
+    return '<div class="sk" aria-hidden="true"><div class="skbar"></div>' +
+        ws.map(w => '<i class="skl" style="width:' + w + '%"></i>').join('') + '</div>';
+}
 function shell(title, body, back, home) {
     const ttlHref = back || (HOME === location.pathname ? '/' : HOME);   /* في الجذر: رجوع للمدخل */
     const sub = topSub; topSub = '';
-    const hd = `<header class="top"><div class="wrap">
+    const hd = `<header class="top" data-appbar><div class="wrap">
   <span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.png" alt="" width="84" height="84"></span>
   <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
   <button class="tbtn zsb" id="zsb" type="button" aria-label="ضبط الكتابة" title="ضبط الكتابة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h10v2M9 5v14M6.5 19h5"/><path d="M14.5 12h6M17.5 12v7M15.5 19h4"/></svg></button>
@@ -1122,7 +1129,7 @@ async function viewChapter(b, kIn, keepTab) {
     if (!keepTab) { curTab = st.tab || 'text'; ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
     topSub = 'الإصحاح ' + arsc(cnum) + (ent && ent.add ? ' (تتمة)' : '');
-    shell(esc(b.name), '<p class="cap">جارٍ التحميل…</p>', '#/b/' + b.id);
+    shell(esc(b.name), skeletonHTML(), '#/b/' + b.id);
     let data = b.ch, ch0 = null;
     try { ch0 = await getChapter(b, n); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
     const i = data.findIndex(c => ck(c) === n); if (i < 0 || !ch0) { location.hash = '#/b/' + b.id; return; }
