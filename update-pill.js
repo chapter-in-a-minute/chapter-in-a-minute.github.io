@@ -26,17 +26,17 @@
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl}" +
       '#up-pill.on{transform:translateY(0);opacity:1}' +
       '#up-pill .up-in{pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:100%;' +
-      'background:#0e3440;color:#f5efe3;border:1px solid rgba(212,175,55,.55);border-radius:999px;' +
-      'padding:9px 10px 9px 16px;box-shadow:0 10px 28px rgba(14,52,64,.28),0 0 0 0 rgba(212,175,55,.5);' +
+      'background:#0e3440;color:#f5efe3;border:1px solid rgba(176,141,63,.55);border-radius:999px;' +
+      'padding:9px 10px 9px 16px;box-shadow:0 10px 28px rgba(14,52,64,.28),0 0 0 0 rgba(176,141,63,.5);' +
       'animation:up-glow 2.6s ease-in-out infinite}' +
-      '@keyframes up-glow{0%,100%{box-shadow:0 10px 28px rgba(14,52,64,.28),0 0 0 0 rgba(212,175,55,.45)}' +
-      '50%{box-shadow:0 10px 28px rgba(14,52,64,.32),0 0 0 6px rgba(212,175,55,.16)}}' +
-      '#up-pill .up-dot{width:9px;height:9px;border-radius:50%;background:#d4af37;flex:0 0 auto;' +
+      '@keyframes up-glow{0%,100%{box-shadow:0 10px 28px rgba(14,52,64,.28),0 0 0 0 rgba(176,141,63,.45)}' +
+      '50%{box-shadow:0 10px 28px rgba(14,52,64,.32),0 0 0 6px rgba(176,141,63,.16)}}' +
+      '#up-pill .up-dot{width:9px;height:9px;border-radius:50%;background:#b08d3f;flex:0 0 auto;' +
       'animation:up-dot 2.6s ease-in-out infinite}' +
       '@keyframes up-dot{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}' +
       '#up-pill .up-tx{font-size:.86rem;font-weight:600;line-height:1.2;white-space:nowrap}' +
       '#up-pill .up-go{font:inherit;font-size:.86rem;font-weight:700;padding:8px 16px;border:0;border-radius:999px;' +
-      'background:#d4af37;color:#22303a;cursor:pointer;flex:0 0 auto}' +
+      'background:#b08d3f;color:#22303a;cursor:pointer;flex:0 0 auto}' +
       '#up-pill .up-go[disabled]{opacity:.65;cursor:default}' +
       '#up-pill .up-x{font:inherit;font-size:1rem;line-height:1;background:transparent;border:0;color:#f5efe3;' +
       'opacity:.55;padding:6px;cursor:pointer;flex:0 0 auto}' +

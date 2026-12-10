@@ -122,7 +122,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 <div class="hd2"><h1>بيت أبويا</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div>
 
 </header>
-<div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
+<div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="ابحث في الإصحاحات والشخصيات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
 <div id="sr" hidden></div>
 <div id="home">
 <div id="reading"></div>
