@@ -13,7 +13,7 @@
   var PREFIXES = ["hub-shell-"];
   var SCOPE_PATH = '/';
   var DEPS = [];
-  var EXCLUDE = ["/aerf2/", "/aerf/", "/chapter/", "/occasions/", "/psychopathy/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/"];
+  var EXCLUDE = ["/aerf2/", "/aerf/", "/chapter/", "/occasions/", "/psychopathy/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/", "/saints/"];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
   var SEC = {
