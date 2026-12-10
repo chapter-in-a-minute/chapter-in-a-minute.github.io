@@ -14,14 +14,13 @@ const APPS = [
   { app: 'psychopathy',      sw: 'p-oudq13o7z7f966dgwofy5pig/sw.js',      scope: '/p-oudq13o7z7f966dgwofy5pig/',        prefixes: ['psy-'] },
   { app: 'part4',            sw: 'part4/sw.js',            scope: '/part4/',              prefixes: ['part4-'] },
   { app: 'kapsulat',         sw: 'kapsulat/sw.js',         scope: '/kapsulat/',           prefixes: ['kaps-'] },
-  { app: 'ayat',             sw: 'ayat/sw.js',             scope: '/ayat/',               prefixes: ['ayat-'] },
   { app: 'katamares',        sw: 'katamares/sw.js',        scope: '/katamares/',          prefixes: ['kat-'] },
   { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/',   prefixes: ['bcx-', 'bcm-', 'bcw-', 'bc-'] },
   { app: 'bc-men',           sw: 'bible-characters/men/sw.js',   scope: '/bible-characters/men/',   prefixes: ['bcm-'] },
   { app: 'bc-women',         sw: 'bible-characters/women/sw.js', scope: '/bible-characters/women/', prefixes: ['bcw-'] },
   { app: 'siyagha', sw: 'kapsula-editor/sw.js', scope: '/kapsula-editor/', prefixes: ['kapsula-editor-shell-', 'kapsula-editor-imm-'] }
 ];
-const PAGES = ['index.html', 'ayat/index.html', 'chapter/index.html',
+const PAGES = ['index.html', 'chapter/index.html',
   'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'p-oudq13o7z7f966dgwofy5pig/index.html',
   'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'kapsula-editor/index.html', 'privacy/index.html'];
 

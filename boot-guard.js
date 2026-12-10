@@ -21,7 +21,6 @@
     ['/p-oudq13o7z7f966dgwofy5pig/', ['psy-'], ['psy:', 'psy.']],
     ['/part4/', ['part4-'], ['part4:', 'part4.']],
     ['/kapsulat/', ['kaps-'], ['kaps:', 'kaps.']],
-    ['/ayat/', ['ayat-'], ['ayat:', 'ayat.']],
     ['/privacy/', ['hub-shell-'], ['hub:', 'hub.']]
   ];
   var pref = [], storePref = [];
