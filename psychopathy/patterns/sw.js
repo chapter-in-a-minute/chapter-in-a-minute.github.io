@@ -1,7 +1,7 @@
 'use strict';
 /* أنماط الشخصية: service worker خاص بـ /psychopathy/patterns/ عشان الصفحة تشتغل أوفلاين.
    الـsw بتاع /psychopathy/ بيتخطى المسار ده عن قصد، فده بيمسكه لوحده. */
-const BUILD = 'anmat-3';
+const BUILD = 'anmat-4';
 const SHELL = 'anmat-shell-' + BUILD;
 const PAGE = './';
 const FILES = [PAGE, 'patterns.css', 'patterns.js', 'anmat.json', '/psychopathy/ui.css', '/psychopathy/ui.js', '/psychopathy/assets/readex.woff2'];

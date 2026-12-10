@@ -36,7 +36,6 @@ steps.push(function(){return get('/bible-characters/data/women-lite.json','نس�
 steps.push(function(){return get('/bible-characters/women/','نساء الكتاب (الصفحة)')});
 steps.push(function(){return get('/occasions/','عظات مناسبات (الصفحة)')});
 steps.push(function(){return get('/occasions/data/occ-lite.json','عظات مناسبات: القائمة (خفيفة)')});steps.push(function(){return get('/occasions/data/occ-body-eyad.json','عظات مناسبات: قسم واحد',30000)});
-steps.push(function(){return get('/psychopathy/','افهم النفسية (الصفحة)')});
 steps.push(function(){return get('/katamares/','تأملات (الصفحة)')});
 function sw(){
  if(!('serviceWorker' in navigator)){row('العمال (Service Worker): غير مدعوم في هذا المتصفح','w');return Promise.resolve()}
