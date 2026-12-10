@@ -111,29 +111,31 @@
 <style>.appcredit{padding:20px 18px 30px;text-align:center}.appcredit p{color:#6b5d4d;font-size:.68rem;opacity:.85;line-height:1.7;margin:0}html[data-theme="dark"] .appcredit p{color:#b3a693}</style>
 <link rel="stylesheet" href="/aerf2/appbar.css">
 <style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><style>
-/* ===== البيت الجديد: الوش اليومي ===== */
-#app .strip{width:100%;max-width:calc(2*var(--cw,320px) + var(--g,10px));margin:14px auto 0;display:grid;grid-template-columns:1fr;gap:var(--g,10px)}
-@media (min-width:620px){#app .strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#app .tcard{display:flex;flex-direction:column;gap:6px;background:var(--card,var(--hdr-card));border:1.5px solid var(--gold,var(--hdr-gold));border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(90,60,30,.10);-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}
-#app .tcard:active{transform:scale(.985)}
-#app .tcard .k{font-size:.78rem;font-weight:700;color:var(--acc,var(--hdr-wine));letter-spacing:.01em}
-#app .tcard .t{font-size:1.1rem;font-weight:700;line-height:1.5}
-#app .tcard .x{font-size:.9rem;line-height:1.8;color:var(--mut,var(--hdr-mut))}
-#app .tcard .go{margin-top:2px;font-size:.82rem;font-weight:700;color:var(--acc,var(--hdr-wine))}
-#app .tcard.img{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:12px}
-#app .tcard.img .kt{display:flex;flex-direction:column;gap:6px;min-width:0}
-#app .tcard.img img{width:92px;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--gold,var(--hdr-gold));background:#e9e2d4}
-#app .sec-h{width:100%;max-width:calc(2*var(--cw,320px) + var(--g,10px));margin:20px auto 0;padding-inline:4px;font-size:.82rem;font-weight:700;color:var(--mut,var(--hdr-mut))}
-#app .strip .skeleton{opacity:.5}
-
-/* ===== تثبيت شبكة الأقسام على ٢ أعمدة في كل المقاسات (تفاديًا لقواعد entry.css) ===== */
-#app #home .grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--g,10px)!important;max-width:calc(2*var(--cw,320px) + var(--g,10px))!important;margin:14px auto 0!important;padding:0 0 8px!important;justify-items:center!important;align-content:start!important}
-#app #home .grid .card{grid-column:auto!important;grid-row:auto!important;width:100%!important;max-width:var(--cw,320px)!important;aspect-ratio:.92!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:12px 8px!important;overflow:hidden!important;border-radius:22px!important;text-decoration:none!important;color:inherit!important;background:var(--card,var(--hdr-card))!important;border:1.5px solid var(--gold,var(--hdr-gold))!important}
+/* ===== الوش: ٥ أزرار مختصرة ===== */
+#app .quick{width:100%;max-width:calc(2*var(--cw,320px) + var(--g,10px));margin:16px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#app .qbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 4px;height:92px;background:var(--card,var(--hdr-card));border:1.5px solid var(--gold,var(--hdr-gold));border-radius:16px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 12px rgba(90,60,30,.08);transition:transform .16s ease,box-shadow .16s ease}
+#app .qbtn:active{transform:scale(.97);box-shadow:0 2px 6px rgba(90,60,30,.12)}
+#app .qbtn img{width:32px;height:32px;border-radius:10px;object-fit:cover;display:block}
+#app .qbtn .ql{font-size:.7rem;font-weight:700;line-height:1.35;text-align:center;color:var(--acc,var(--hdr-wine))}
+@media (min-width:620px){
+ #app .quick{gap:12px}
+ #app .qbtn{height:108px;padding:16px 8px;border-radius:18px;gap:9px}
+ #app .qbtn img{width:44px;height:44px;border-radius:13px}
+ #app .qbtn .ql{font-size:.88rem}
+}
+/* ===== شبكة الأقسام ===== */
+#app #home .grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;max-width:calc(2*var(--cw,320px) + var(--g,10px))!important;margin:12px auto 0!important;padding:0 0 8px!important;justify-items:center!important;align-content:start!important}
+#app #home .grid .card{grid-column:auto!important;grid-row:auto!important;width:100%!important;max-width:var(--cw,320px)!important;aspect-ratio:.92!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:14px 10px!important;overflow:hidden!important;border-radius:22px!important;text-decoration:none!important;color:inherit!important;background:var(--card,var(--hdr-card))!important;border:1.5px solid var(--gold,var(--hdr-gold))!important}
 #app #home .grid .card img{width:96px!important;height:96px!important;border-radius:20px!important;object-fit:cover!important}
-#app #home .grid .card .nm{font-size:1.05rem!important;font-weight:700!important}
-#app #home .grid .card .sd{font-size:.78rem!important;color:var(--mut,var(--hdr-mut))!important;text-align:center!important}
+#app #home .grid .card .nm{font-size:1.05rem!important;font-weight:700!important;line-height:1.35!important}
+#app #home .grid .card .sd{font-size:.78rem!important;line-height:1.5!important;color:var(--mut,var(--hdr-mut))!important;text-align:center!important}
 @media (min-width:700px){#app #home .grid .card img{width:120px!important;height:120px!important}}
-
+@media (min-width:900px){
+ #app #home .grid .card img{width:140px!important;height:140px!important}
+ #app #home .grid .card{max-width:280px!important}
+ #app #home .grid .card .nm{font-size:1.15rem!important}
+ #app #home .grid .card .sd{font-size:.85rem!important}
+}
 /* ===== تثبيت التخطيط: عمود واحد متمركز في كل المقاسات ===== */
 #app .qwrap,#app #reading,#app #home,#app .strip{outline:0!important;box-shadow:none!important;border:0!important;background:transparent!important}
 #app .wrap{display:block!important;width:100%!important;max-width:780px!important;margin-inline:auto!important;padding:10px 14px 28px!important;min-height:0!important}
@@ -171,22 +173,21 @@
   <div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="بحث في كل التطبيقات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
   <div id="sr" hidden></div>
   <div id="home">
-    <div id="reading"></div>
-    <div class="strip">
-      <a class="tcard" id="c-refl" href="/aerf2/daily/"><span class="k">تأمل اليوم</span><span class="t" id="c-refl-t">…</span><span class="x" id="c-refl-x"></span><span class="go">تأمل كامل ‹</span></a>
-      <a class="tcard" id="c-saint" href="/katamares/"><span class="k">قديس اليوم · <span id="c-saint-d"></span></span><span class="t" id="c-saint-t">…</span><span class="x" id="c-saint-x"></span><span class="go">اقرأ السيرة ‹</span></a>
-      <a class="tcard img" id="c-kaps" href="/kapsulat/"><span class="kt"><span class="k">كبسولة اليوم</span><span class="t" id="c-kaps-d">…</span><span class="go">شاهد الكبسولة ‹</span></span><img id="c-kaps-img" src="/icons/1-t-kapsula.webp" alt="" width="92" height="150" loading="lazy"></a>
-      <a class="tcard" id="c-occ" href="/occasions/"><span class="k" id="c-occ-k">عظة مناسبة</span><span class="t" id="c-occ-t">…</span><span class="x" id="c-occ-x"></span><span class="go">اقرأ العظة ‹</span></a>
+    <div id="reading" hidden aria-hidden="true"></div>
+    <div class="quick">
+      <a class="qbtn" id="q-chap" href="/chapter/"><img src="/icons/t-chapter.webp" alt=""><span class="ql">إصحاح اليوم</span></a>
+      <a class="qbtn" href="/aerf2/daily/"><img src="/icons/t-taamolat.webp" alt=""><span class="ql">تأمل اليوم</span></a>
+      <a class="qbtn" href="/saints/"><img src="/saints/7-c014.jpg" alt=""><span class="ql">قديس اليوم</span></a>
+      <a class="qbtn" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt=""><span class="ql">كبسولة اليوم</span></a>
+      <a class="qbtn" href="/occasions/"><img src="/icons/t-occasions.webp" alt=""><span class="ql">عظة مناسبة</span></a>
     </div>
     <p class="sec-h">الأقسام</p>
     <div class="grid">
-        <a class="card" style="--i:0" href="/aerf2/daily/"><img src="/icons/t-taamolat.webp" alt="" width="120" height="120"><span class="nm">عظات يومية</span><span class="sd">عظات على قراءات اليوم</span></a>
-        <a class="card" style="--i:1" href="/occasions/"><img src="/icons/t-occasions.webp" alt="" width="120" height="120"><span class="nm">عظات مناسبات</span><span class="sd">الأعياد والمناسبات</span></a>
-        <a class="card" style="--i:2" href="/chapter/"><img src="/icons/t-chapter.webp" alt="" width="120" height="120"><span class="nm">إصحاح X دقيقة</span><span class="sd">نص الإصحاح وتفسيره</span></a>
-        <a class="card" style="--i:3" href="/bible-characters/men/"><img src="/icons/t-men.webp" alt="" width="120" height="120"><span class="nm">رجال الكتاب</span><span class="sd">سير رجال الكتاب المقدس</span></a>
-        <a class="card" style="--i:4" href="/bible-characters/women/"><img src="/icons/t-women.webp" alt="" width="120" height="120"><span class="nm">نساء الكتاب</span><span class="sd">سير نساء الكتاب المقدس</span></a>
-        <a class="card" style="--i:5" href="/katamares/"><img src="/icons/t-taamolat.webp" alt="" width="120" height="120"><span class="nm">تأملات</span><span class="sd">قراءات اليوم ونقاط للتأمل</span></a>
-        <a class="card" style="--i:7" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt="" width="120" height="120"><span class="nm">كبسولات روحية</span><span class="sd">أرشيف كبسولات نيافة الأنبا بنيامين</span></a>
+      <a class="card" style="--i:0" href="/katamares/"><img src="/icons/t-taamolat.webp" alt="" width="120" height="120"><span class="nm">عظات يومية</span><span class="sd">قراءات اليوم ونقاط للتأمل</span></a>
+      <a class="card" style="--i:1" href="/occasions/"><img src="/icons/t-occasions.webp" alt="" width="120" height="120"><span class="nm">عظات مناسبات</span><span class="sd">الأعياد والمناسبات</span></a>
+      <a class="card" style="--i:2" href="/chapter/"><img src="/icons/t-chapter.webp" alt="" width="120" height="120"><span class="nm">إصحاح X دقيقة</span><span class="sd">نص الإصحاح وتفسيره</span></a>
+      <a class="card" style="--i:3" href="/saints/"><img src="/icons/characters.png" alt="" width="120" height="120"><span class="nm">كل القديسين</span><span class="sd">سير القديسين في السنكسار</span></a>
+      <a class="card" style="--i:4" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt="" width="120" height="120"><span class="nm">كبسولات روحية</span><span class="sd">أرشيف كبسولات الأنبا بنيامين</span></a>
     </div>
   </div>
 </div></div>
@@ -206,25 +207,10 @@
 </script>
 <script>
 (function(){
-  var TODAY='/today.json';
-  function pad(n){return n<10?'0'+n:''+n}
-  var now=new Date(), key=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
-  var ar=function(s){return String(s||'').replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
-  var arDate=function(iso){var p=iso.split('-');return ar(+p[2])+'/'+ar(+p[1])+'/'+ar(+p[0])};
-  fetch(TODAY,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){
-    var days=j.days||{}, ks=Object.keys(days).sort();
-    if(!ks.length) return;
-    var d=days[key];
-    if(!d){ /* أقرب يوم ≤ النهاردة، وإلا تدوير */
-      var lo=null; for(var i=0;i<ks.length;i++){ if(ks[i]<=key) lo=ks[i]; else break; }
-      d = lo ? days[lo] : days[ks[Math.floor(Date.now()/86400000)%ks.length]];
-    }
-    var set=function(id,v){var e=document.getElementById(id); if(e&&v) e.textContent=v;};
-    set('c-refl-t', d.s && d.s.t); set('c-refl-x', d.s && d.s.m);
-    set('c-saint-d', d.y && d.y.c); set('c-saint-t', d.y && d.y.t); set('c-saint-x', d.y && d.y.p);
-    if(d.k){ var im=document.getElementById('c-kaps-img'); if(im){ im.onerror=function(){ im.onerror=null; im.src='/icons/1-t-kapsula.webp'; }; im.src='https://chapter-in-a-minute.github.io/kapsulat-media/th/'+d.k.id+'.webp'; } set('c-kaps-d', arDate(d.k.d)); }
-    set('c-occ-k', d.o && d.o.l); set('c-occ-t', d.o && d.o.t); set('c-occ-x', d.o && d.o.r);
-  }).catch(function(){});
+  /* لينك «إصحاح اليوم» ياخده من الكارت اللي entry.js بيرسمه في #reading (مخفي) */
+  function sync(){ var t=document.querySelector('#reading .today'); var b=document.getElementById('q-chap');
+    if(t&&b&&t.getAttribute('href')) b.setAttribute('href',t.getAttribute('href')); }
+  setTimeout(sync,1200); setTimeout(sync,2600); setTimeout(sync,4500);
 })();
 </script>
 <script src="/aerf2/appbar.js" defer></script>
