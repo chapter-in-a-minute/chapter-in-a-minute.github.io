@@ -1011,26 +1011,61 @@ function bindInteractions(b, key) {
     const opc = document.getElementById('opc');
     if (opc) opc.onclick = () => { const cd = main.querySelector('.cd'); if (!cd) return; cd.classList.add('open'); cd.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     const f = main.querySelector('.find');
-    if (f) f.oninput = () => {
-        const q = norm(f.value.trim());
-        const box = main.querySelector('#ptbox'); if (box) box.classList.toggle('filtering', !!q);
-        main.querySelectorAll('[data-s]').forEach(el => {
-            const hit = !q || norm(el.dataset.s).includes(q);
-            el.classList.toggle('hide', !hit);
-            if (hit && q && el.classList.contains('cd')) el.classList.add('open');
+    if (f) {
+        /* سطر نتيجة البحث الحي (١١ ديسمبر ٢٠٢٦): البحث بيفلتر القايمة وهي بتتكتب،
+           فمن غير السطر ده الصفحة بتفضى من غير أي تفسير لما مفيش نتيجة. */
+        const st = document.createElement('p');
+        st.className = 'fstatus'; st.hidden = true; st.setAttribute('role', 'status');
+        f.insertAdjacentElement('afterend', st);
+        const showStatus = (q0, hits, total) => {
+            st.textContent = '';
+            if (!q0) { st.hidden = true; return; }
+            st.hidden = false;
+            if (hits) { st.className = 'fstatus ok'; st.textContent = ar(hits) + ' من ' + ar(total); return; }
+            st.className = 'fstatus none';
+            const t1 = document.createElement('span');
+            t1.textContent = 'مفيش نتيجة لـ«' + q0 + '» في الصفحة دي. ';
+            const a = document.createElement('a');
+            a.href = '#/s/' + encodeURIComponent(q0);
+            a.textContent = 'ابحث في كل الكتاب ›';
+            st.append(t1, a);
+        };
+        const runFilter = () => {
+            const q0 = f.value.trim();
+            const q = norm(q0);
+            const box = main.querySelector('#ptbox'); if (box) box.classList.toggle('filtering', !!q);
+            let total = 0, hits = 0;
+            main.querySelectorAll('[data-s]').forEach(el => {
+                total++;
+                const hit = !q || norm(el.dataset.s).includes(q);
+                el.classList.toggle('hide', !hit);
+                if (hit) hits++;
+                if (hit && q && el.classList.contains('cd')) el.classList.add('open');
+            });
+            // fathers: mark the quotes that match, and bring the first one into view
+            let first = null;
+            main.querySelectorAll('.fqq').forEach(b => {
+                const hit = !!q && norm(b.textContent).includes(q);
+                b.classList.toggle('hit', hit);
+                if (hit && !first) first = b;
+            });
+            showStatus(q0, hits, total);
+            if (first) {
+                const r = first.getBoundingClientRect();
+                if (r.top < 64 || r.bottom > innerHeight - 40) first.scrollIntoView({ block: 'center' });
+            }
+        };
+        f.oninput = runFilter;
+        /* Enter: يقفل الكيبورد وينزّل على أول نتيجة — على الموبايل مفيش زرار بحث ظاهر */
+        f.addEventListener('keydown', e => {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            f.blur();
+            if (!norm(f.value.trim())) return;
+            const hitEl = [].slice.call(main.querySelectorAll('[data-s]')).filter(el => !el.classList.contains('hide'))[0];
+            if (hitEl) hitEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
-        // fathers: mark the quotes that match, and bring the first one into view
-        let first = null;
-        main.querySelectorAll('.fqq').forEach(b => {
-            const hit = !!q && norm(b.textContent).includes(q);
-            b.classList.toggle('hit', hit);
-            if (hit && !first) first = b;
-        });
-        if (first) {
-            const r = first.getBoundingClientRect();
-            if (r.top < 64 || r.bottom > innerHeight - 40) first.scrollIntoView({ block: 'center' });
-        }
-    };
+    }
 }
 
 // ---------- chapter ----------

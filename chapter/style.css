@@ -1042,3 +1042,11 @@ header.top .tbtn.thm{left:14px!important;right:auto!important;position:absolute!
 #app header.top[data-appbar] .ytb .ytd::before{content:"· ";font-weight:700}
 html[data-theme=dark] #app header.top[data-appbar] .ytb .ytlbl{color:#f0cf87!important}
 html[data-theme=dark] #app header.top[data-appbar] .ytb .ytd{color:#cbb99d!important}
+
+/* ===== سطر نتيجة البحث الحي تحت صندوق «ابحث» (١١ ديسمبر ٢٠٢٦) ===== */
+.find + .fstatus{margin:-4px 0 10px;font-family:var(--font-pt);font-weight:600;font-size:calc(12.5px*var(--z));line-height:1.6;color:var(--ink2)}
+.find + .fstatus.ok{color:var(--teal)}
+.find + .fstatus.none{color:#a4262c}
+.find + .fstatus.none a{color:var(--teal);font-weight:700;text-decoration:underline}
+html[data-theme=dark] .find + .fstatus.none{color:#ff9b8f}
+html[data-theme=dark] .find + .fstatus.none a{color:#f0cf87}
