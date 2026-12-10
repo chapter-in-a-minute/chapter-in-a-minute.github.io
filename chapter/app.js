@@ -684,7 +684,7 @@ function shell(title, body, back, home) {
     const hd = `<header class="top" data-appbar><div class="wrap">
   <span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.png" alt="" width="84" height="84"></span>
   <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
-  <button class="tbtn zsb" id="zsb" type="button" aria-label="ضبط الكتابة" title="ضبط الكتابة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h10v2M9 5v14M6.5 19h5"/><path d="M14.5 12h6M17.5 12v7M15.5 19h4"/></svg></button>
+  <button class="tbtn zsb" id="zsb" type="button" aria-label="ضبط الكتابة" title="ضبط الكتابة"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="0.6"><text x="12" y="20.4" text-anchor="middle" font-size="21" font-weight="800">أ</text></svg></button>
   <a id="backPill" class="bkhub" href="${ttlHref || '/'}" aria-label="رجوع" data-back>رجوع</a>
   <div class="ttlwrap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
   </div></header>`;
