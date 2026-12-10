@@ -157,7 +157,8 @@
     var h = '<div class="rail" role="group" aria-label="حرف البداية">';
     h += '<button class="railb" type="button" data-letter="" aria-pressed="' + (!state.letter ? 'true' : 'false') + '" aria-label="كل الحروف">الكل</button>';
     LETTERS.forEach(function (L) {
-      h += '<button class="railb" type="button" data-letter="' + L + '" aria-pressed="' + (state.letter === L ? 'true' : 'false') + '">' + L + (counts[L] ? '<small>' + counts[L] + '</small>' : '') + '</button>';
+      if (!counts[L]) return; /* حرف بدون أي نتيجة ما يظهرش في الشريط */
+      h += '<button class="railb" type="button" data-letter="' + L + '" aria-pressed="' + (state.letter === L ? 'true' : 'false') + '">' + L + '<small>' + counts[L] + '</small></button>';
     });
     return h + '</div>';
   }
