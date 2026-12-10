@@ -1063,3 +1063,6 @@ html[data-theme=dark] .find + .fstatus.none a{color:#f0cf87}
 .skl{display:block;height:15px;border-radius:8px;background:var(--line);margin:0 0 13px}
 @keyframes skPulse{0%,100%{opacity:.35}50%{opacity:.75}}
 @media (prefers-reduced-motion: no-preference){.skbar{animation:skPulse 1.2s ease-in-out infinite}.skl{animation:skPulse 1.2s ease-in-out infinite}.skl:nth-child(2n){animation-delay:.15s}.skl:nth-child(3n){animation-delay:.3s}}
+
+/* ===== لينك «الخصوصية» في الفوتر: مساحة لمس ٤٤px (١١ ديسمبر ٢٠٢٦) ===== */
+.appcredit a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;vertical-align:middle}
