@@ -146,7 +146,7 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'tansiq-20261211-1350';
+const BUILD = 'tansiq-20261211-1420';
 const SHELL = 'tansiq-shell-' + BUILD;
 const IMMC = 'tansiq-imm-' + BUILD;
 const DATA = 'tansiq-data-' + BUILD;
@@ -155,6 +155,7 @@ const SHELL_FILES = [
   'icons/favicon.ico', 'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-48.png',
   'icons/icon-96.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon-180.png',
+  'search-core.js', 'data/search-names.json',
   '/update-pill.js'
 ];
 const IMM_FILES = [
@@ -169,6 +170,11 @@ self.addEventListener('install', function (e) {
     await Promise.all(SHELL_FILES.map(function (p) {
       return c.add(new Request(p, { cache: 'no-cache' })).catch(function () { return 0; });
     }));
+    /* ملف أسماء البحث بيتقرا من كاش البيانات، فلازم يتخزن هناك كمان عشان البحث يشتغل أوفلاين */
+    try {
+      const d = await caches.open(DATA);
+      await d.add(new Request('data/search-names.json', { cache: 'no-cache' })).catch(function () { return 0; });
+    } catch (e) { }
     /* القشرة اتخزنت — اطلب التفعيل؛ طبقة الدرع تقرر: أول تثبيت يتفعّل،
        والتحديث يستنى «حدّث الآن». */
     self.skipWaiting();
