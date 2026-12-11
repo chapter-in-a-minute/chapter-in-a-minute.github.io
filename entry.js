@@ -138,7 +138,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 200);
   });
   // Unified search: chapters (books.json) + characters (search-index.json)
-  let charIdx = null;
+  let charIdx = null, charIdxLoading = false;
   const q = document.getElementById('q'), sr = document.getElementById('sr'), home = document.getElementById('home');
   const qc = document.getElementById('qc');
   /* زر رجوع حقيقي لشاشة نتايج البحث: في الرئيسية أيقونة بس، ووقت البحث بيبقى زرار «رجوع» */
@@ -153,24 +153,41 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       bk.setAttribute('aria-hidden', 'true'); bk.classList.remove('on');
     }
   };
-  q.addEventListener('input', async () => {
-    await readP;
-    qc.hidden = !q.value;
+  /* البحث بيرد فورًا باللي متاح — مش بيستنى أي طلب شبكة.
+     (قبل كده كان `await readP` في أوله: لو books.json علّق، كل حرف كان بيروح على الفاضي
+     والصفحة تبان ميتة وهو جوه التطبيق. الشخصيات بتتجاب في الخلفية ونتايجها بتظهر لوحدها.) */
+  const runSearch = () => {
     const t = norm(q.value.trim());
     if (t.length < 2) { sr.hidden = true; home.hidden = false; sr.innerHTML = ''; setSearchMode(false); return; }
-    if (!charIdx) { try { charIdx = await (await fetch('search-index.json', { cache: 'no-cache' })).json(); } catch (e) { charIdx = []; } }
     const chHits = [], bkHits = [];
     if (booksData) booksData.forEach(b => {
       if (norm(b.name).includes(t)) bkHits.push(b);
       b.ch.forEach(c => { if (norm(c.t).includes(t) || norm(c.g).includes(t)) chHits.push({ b, c }); });
     });
-    const cHits = charIdx.filter(x => norm(x[1]).includes(t) || norm(x[2]).includes(t));
+    const cHits = (charIdx || []).filter(x => norm(x[1]).includes(t) || norm(x[2]).includes(t));
     let h = '';
     if (bkHits.length) h += `<h2 class="sh">الأسفار</h2>` + bkHits.slice(0, 4).map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join('');
     if (chHits.length) h += `<h2 class="sh">الإصحاحات <span class="sc">${ar(chHits.length)}</span></h2>` + chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${c.n}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join('');
     if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3] || '/bible-characters/')}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`).join('');
-    sr.innerHTML = h || `<p class="loading">لا نتائج لـ «${esc(q.value.trim())}».</p>`;
+    const ready = !!booksData || !!charIdx;
+    sr.innerHTML = h || `<p class="loading">${ready ? 'لا نتائج لـ «' + esc(q.value.trim()) + '»' : 'بيدوّر…'}</p>`;
     sr.hidden = false; home.hidden = true; setSearchMode(true);
+  };
+  const loadCharIdx = () => {
+    if (charIdx || charIdxLoading) return;
+    charIdxLoading = true;
+    const ac = new AbortController();
+    const tm = setTimeout(() => { try { ac.abort(); } catch (_) { } }, 2500);
+    fetch('search-index.json', { cache: 'no-cache', signal: ac.signal })
+      .then(r => r.json())
+      .then(j => { charIdx = Array.isArray(j) ? j : []; })
+      .catch(() => { charIdx = []; })
+      .finally(() => { clearTimeout(tm); charIdxLoading = false; if (norm(q.value.trim()).length >= 2) runSearch(); });
+  };
+  q.addEventListener('input', () => {
+    qc.hidden = !q.value;
+    if (!charIdx) loadCharIdx();
+    runSearch();
   });
 
   qc.addEventListener('click', () => { q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus(); });
