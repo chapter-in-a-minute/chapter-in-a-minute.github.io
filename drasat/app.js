@@ -137,7 +137,7 @@
         if (list[i + 1] && list[i + 1][0] === 'v') { out += '<p class="verse">' + esc(list[i + 1][1]) + '</p>'; i++; }
         out += '</div>'; i++; prevAdd = false; continue;
       }
-      if (QUOTE[t]) {
+      if (QUOTE[t] || (t === 'v' && !(i > 0 && list[i - 1][0] === 'ref'))) {
         var qadd = (b.length === 3 && b[2] === 1);
         out += '<figure class="quote' + (qadd ? ' add' : '') + '">';
         if (qadd && !prevAdd) out += '<span class="addtag">إضافة</span>';
