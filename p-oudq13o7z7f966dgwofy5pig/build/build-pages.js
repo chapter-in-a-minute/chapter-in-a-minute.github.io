@@ -29,7 +29,7 @@ const SPLASH=[
  ['810','1080','2','1620x2160'],['744','1133','2','1488x2266']
 ].map(s=>`<link rel="apple-touch-startup-image" media="(device-width: ${s[0]}px) and (device-height: ${s[1]}px) and (-webkit-device-pixel-ratio: ${s[2]})" href="/p-oudq13o7z7f966dgwofy5pig/splash/${s[3]}.png">`).join('\n');
 
-const BUILD='psy-20261211-1945';
+const BUILD='psy-20261211-2015';
 const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 
 const TOOLS=`<div class="tools" role="group" aria-label="أدوات القراءة">
