@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="b19d7a31f4">
+<meta charset="utf-8"><meta name="app-build" content="b19e5b90c2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -1555,11 +1555,37 @@ function syncDwSel(){
     [].forEach.call(w.querySelectorAll('.whi'),function(b){ b.setAttribute('aria-selected', b.dataset.v===s.value); });
   });
 }
+/* PATCH75: الصف اللي في نص العجلة = التاريخ المختار، في كل الحالات.
+   الحساب القديم كان بيعمل scrollTop = index × rowHeight، وده بيغلط لأنه بيهمل
+   المسافة اللي فوق أول عنصر وتغيّر ارتفاع الصف بعد ما الخط بيتحمّل — فالنتيجة
+   إن الصف اللي في النص بيبقى غير المختار (وده «تعارض البكرة مع اليوم»).
+   دلوقتي بنحسب من offsetTop بتاع العنصر نفسه وارتفاع العجلة، ومن مكان واحد. */
+function syncWheels(){
+  ['d','m','y'].forEach(function(k){
+    var w=document.getElementById('w-'+k); if(!w) return;
+    var items=[].slice.call(w.querySelectorAll('.whi'));
+    if(!items.length) return;
+    var i=items.findIndex(function(b){ return b.getAttribute('aria-selected')==='true'; });
+    if(i<0){
+      var sv=(document.getElementById(k)||{}).value;
+      i=items.findIndex(function(b){ return b.dataset.v===sv; });
+      if(i<0) i=0;
+      items.forEach(function(b,ix){ b.setAttribute('aria-selected', ix===i); });
+    }
+    var it=items[i];
+    var target=it.offsetTop-(w.clientHeight-it.offsetHeight)/2;
+    if(target<0) target=0;
+    if(Math.abs(w.scrollTop-target)>0.5){
+      w.style.scrollSnapType='none'; w.scrollTop=target;
+      requestAnimationFrame(function(){ w.style.scrollSnapType=''; });
+    }
+  });
+}
 function mountDateWheels(){
   var host=document.getElementById('dwDate'); if(!host||!window.DateWheel) return;
   var SE=['d','m','y'], LAB={d:'اليوم',m:'الشهر',y:'السنة'};
   var counts=SE.map(function(k){var s=document.getElementById(k);return s?s.options.length:0;}).join(',');
-  if(counts===__dwCounts && host.querySelector('.wh')){ syncDwSel(); return; }
+  if(counts===__dwCounts && host.querySelector('.wh')){ syncDwSel(); syncWheels(); requestAnimationFrame(syncWheels); return; }
   __dwCounts=counts;
   var keep=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('wh')?document.activeElement.id:null;
   host.innerHTML=SE.map(function(k){
@@ -1573,6 +1599,8 @@ function mountDateWheels(){
     if(s&&s.value!==v){ s.value=v; s.dispatchEvent(new Event('change',{bubbles:true})); }
   });
   if(keep){var el=document.getElementById(keep); if(el) el.focus({preventScroll:true});}
+  syncWheels(); [0,50,120,250,500].forEach(function(t){ setTimeout(syncWheels,t); });
+  try{ if(!host.__swObs){ host.__swObs=new MutationObserver(function(){ syncWheels(); requestAnimationFrame(syncWheels); setTimeout(syncWheels,60); }); host.__swObs.observe(host,{childList:true}); } }catch(e){}
 }
 var __dwT=0;
 ['#d','#m','#y'].forEach(function(sel){ var s=$(sel); if(!s) return;
@@ -1581,8 +1609,10 @@ var __dwT=0;
 ['#d','#m','#y'].forEach(sel=>$(sel).addEventListener('change',()=>{
   const vd=parseInt($('#d').value,10), vm=parseInt($('#m').value,10), vy=parseInt($('#y').value,10);
   if(vd>0) D.d=vd; if(vm>0) D.m=vm; if(vy>0) D.y=vy;
-  buildDateUI(); draw();
+  buildDateUI(); syncWheels(); [0,50,120,250,500].forEach(function(t){ setTimeout(syncWheels,t); }); draw();
 }));
+if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ syncWheels(); }); }
+window.addEventListener('load',function(){ syncWheels(); setTimeout(syncWheels,120); });
 $('#addv').addEventListener('click',()=>{
   verses.push({t:'',r:''}); buildVerseUI(); draw();
   const last=$('#verses').lastElementChild;
