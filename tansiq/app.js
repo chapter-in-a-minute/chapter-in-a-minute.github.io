@@ -354,6 +354,7 @@
     }
     if (!SUG) return '';
     var h = '<div class="card"><h2><span class="dot"></span>آيات مقترحة على كلامك (' + esc(String((SUG.verses || []).length)) + ')</h2>';
+    if (SUG.via === 'words') h += '<p class="hint">مفيش موضوع من مواضيع التطبيق واضح في كلامك، فالآيات دي اللي نصها فيه كلمات من مقالك — راجعها قبل ما تضيفها.</p>';
     if (!SAY && QERR) h += '<p class="hint" id="qmsg">أقوال الآباء ما وصلتش. <button class="btn ghost small" data-a="retry-q">حاول تاني</button></p>';
     else if (!SAY) h += '<p class="hint" id="qmsg">بجيب أقوال الآباء…</p>';
     if (SUG.topics && SUG.topics.length) {
@@ -361,7 +362,13 @@
       h += '<div class="chips">' + SUG.topics.map(function (x) { return '<span class="chip">' + esc(x.name || names[x.id] || x.id) + '</span>'; }).join('') + '</div>';
     }
     if (!SUG.verses.length) {
-      h += '<p class="hint">مفيش آيات مضمونة على الموضوع ده — اكتب كلمة وأنا أجيب من الكتاب.</p>' +
+      /* التطبيق بيقول السبب بنفسه بدل ما يسيب شاشة فاضية */
+      var why = SUG.reason === 'no-words'
+        ? 'مفيش كلام كفاية في المقال — اكتب جملتين تلاتة على الأقل وأنا أقترح.'
+        : (SUG.reason === 'topic-no-verses'
+          ? 'لقيت الموضوع في كلامك، بس مفيش آيات مكتوبة عليه في التطبيق.'
+          : 'مفيش آية نصها فيه كلماتك. اكتب كلمة وأنا أجيب من الكتاب.');
+      h += '<p class="hint">' + esc(why) + '</p>' +
         kwBox(true) + '</div>';
       return h;
     }

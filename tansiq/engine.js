@@ -487,7 +487,11 @@
         var nmN = nameNorm(nm), inTitle = !!nmN && titleNorm.indexOf(nmN) >= 0;
         var occ = 0, at = artNorm.indexOf(nmN);
         while (nmN && at >= 0) { occ++; at = artNorm.indexOf(nmN, at + nmN.length); }
-        var nameHit = inTitle && (nUse === 0 || nAll);
+        /* اسم الموضوع يبان في العنوان (أول سطر)، أو يبان في نص المقال مرتين على الأقل
+           وواحدة من كلماته تكون من أهم كلمات المقال. الفرع التاني كان مكتوب في الكومنت
+           بس مش متنفّذ (occ كان بيتحسب وما بيتستعملش)، وده كان بيسيب المقال اللي عنوانه
+           مش اسم موضوع من غير ولا آية. */
+        var nameHit = (inTitle && (nUse === 0 || nAll)) || (occ >= 2 && nTop);
         var share = 0;
         var tw = this.topicWords[TOPICS.indexOf(tt)];
         for (var k1 in tw) if (counts[k1]) share++;
@@ -581,8 +585,12 @@
       if (topicVids[id]) { cands.push([+id, s2, 9, ov.top]); continue; }
       /* (أ) مرساة موضوعية: لازم كلمة من أهم كلمات موضوع المقال، وواقعة في وسط الآية.
          مفيش بديل فضفاض: الآية اللي مش لاقية كلمة موضوع في نصّها ما بتتاقترحش خالص. */
-      /* مفيش اقتراح من غير موضوع مطابق: الآية لازم تكون من لستة آيات مكتوبة للموضوع ده. */
-      void ov;
+      /* مفيش موضوع مطابق للمقال: بنقترح آيات نصها فيه واحدة من أهم كلمات المقال نفسه.
+         الشرط صارم: كلمة مميزة مشتركة (ov.n) وواحدة منها من أهم ٣ كلمات في المقال
+         (ov.top أو ov.topMid) — عشان ما نرجّعش آيات بعيدة عن كلامه، وفي نفس الوقت
+         ما نسيبهوش قدام شاشة فاضية لما الموضوع مش من المواضيع المكتوبة. */
+      if (!(ov.top || ov.topMid)) continue;
+      loose.push([+id, s2, ov.n, ov.top]);
     }
     cands.sort(function (a, b) { return b[1] - a[1]; });
     loose.sort(function (a, b) { return b[1] - a[1]; });
@@ -717,7 +725,13 @@
       for (var a0 = 0; a0 < arr0.length && hot.length < 4; a0++) hot.push(disp[arr0[a0]]);
     })();
 
-    return { verses: out, sayings: sayings, topics: topicHit.slice(0, 3), hot: hot };
+    /* سبب الفراغ: التطبيق بيقوله للمستخدم بدل شاشة فاضية */
+    var reason = null;
+    if (!keys.length) reason = 'no-words';
+    else if (!out.length) reason = topicHit.length ? 'topic-no-verses' : 'no-topic';
+    /* via: الآيات جاية من موضوع مكتوب، ولا من كلمات المقال نفسها (بديل) */
+    var via = out.length ? (topicHit.length ? 'topic' : 'words') : null;
+    return { verses: out, sayings: sayings, topics: topicHit.slice(0, 3), hot: hot, reason: reason, via: via };
   };
 
   /* الأقوال بتوصل بعد النص، فبنركّبها على نفس المحرّك من غير ما نعيد الفهرسة */
