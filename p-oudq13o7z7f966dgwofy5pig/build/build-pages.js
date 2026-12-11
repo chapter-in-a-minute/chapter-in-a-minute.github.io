@@ -29,7 +29,7 @@ const SPLASH=[
  ['810','1080','2','1620x2160'],['744','1133','2','1488x2266']
 ].map(s=>`<link rel="apple-touch-startup-image" media="(device-width: ${s[0]}px) and (device-height: ${s[1]}px) and (-webkit-device-pixel-ratio: ${s[2]})" href="/p-oudq13o7z7f966dgwofy5pig/splash/${s[3]}.png">`).join('\n');
 
-const BUILD='psy-20261211-1830';
+const BUILD='psy-20261211-1935';
 const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 
 const TOOLS=`<div class="tools" role="group" aria-label="أدوات القراءة">
@@ -74,14 +74,14 @@ if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.document
 <header class="hd">
   <div class="hd-in">
     <div class="hd-top">
-      <div class="side"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
-      <div class="hd-t">
-        <h1>${o.h1||'افهم النفسية'}</h1>
-        <p><span class="sub-full">${o.sub||'علم النفس والاضطرابات والسلوك بلغة واضحة'}</span><span class="sub-short">${o.subShort||'علم النفس'}</span></p>
-      </div>
-      <div class="side end">${o.back ? `<a class="pillbtn bk" href="${o.back}" data-back aria-label="رجوع">${arrowR}<span>رجوع</span></a>` : ''}<a class="hd-icon" href="/p-oudq13o7z7f966dgwofy5pig/" aria-label="افهم النفسية"><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="56" height="56"></a></div>
+      <div class="side">${o.back ? `<a class="pillbtn bk" href="${o.back}" data-back aria-label="رجوع">${arrowR}<span>رجوع</span></a>` : ''}</div>
+      <a class="hd-icon" href="/p-oudq13o7z7f966dgwofy5pig/" aria-label="افهم النفسية"><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="56" height="56"></a>
+      <div class="side end"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
     </div>
-    ${TOOLS}
+    <div class="hd-t">
+      <h1>${o.h1||'افهم النفسية'}</h1>
+      <p><span class="sub-full">${o.sub||'علم النفس والاضطرابات والسلوك بلغة واضحة'}</span><span class="sub-short">${o.subShort||'علم النفس'}</span></p>
+    </div>
   </div>
 </header>
 ${o.main}
@@ -318,12 +318,12 @@ const homeScript=`<script>/* الخانة تفتح عناصرها تحت الش�
 })();</script>`;
 
 const homeMain=`<main class="wide">
+${TOOLS}
   <div class="searchbox">
     <label class="sr" for="q">ابحث في الأقسام والمواضيع</label>
     <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في الأقسام والمواضيع" data-search>
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="width:20px;height:20px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
   </div>
-  <div class="sec-h"><h2>الفهرس</h2><span class="cnt">عشرة أقسام</span></div>
   <div class="grid" data-grid>
 ${cards}
   </div>
@@ -382,7 +382,7 @@ ${renderNodes(b.nodes,s.id)}
 </nav>`;
 
   const main=`<main>
-  <nav class="crumbs" aria-label="مسار"><a href="/p-oudq13o7z7f966dgwofy5pig/">افهم النفسية</a><span aria-hidden="true">/</span><span>${esc(s.title)}</span></nav>
+${TOOLS}
   <div class="hero">
     <span class="ico">${svg(s.icon)}</span>
     <div>
@@ -390,7 +390,6 @@ ${renderNodes(b.nodes,s.id)}
       <p>${esc(s.desc)}</p>
     </div>
   </div>
-  <div class="sec-h"><h2>في هذا القسم</h2><span class="cnt">${topics.length} ${topics.length>4?'مواضيع':'موضوع'}</span></div>
   <div class="toc">
 ${toc}
   </div>
@@ -418,7 +417,7 @@ ${renderNodes(b.nodes,s.id)}
     const nx=nextB?`<a href="${BASE}sec/${s.id}/${attr(nextB.id)}.html" class="nx"><span class="lb">التالي</span><b>${esc(bTitle(nextB))}</b></a>`:'';
     const tnav=`<nav class="blk-nav" aria-label="التنقل بين مواضيع القسم">${pv}${nx}</nav>`;
     const tmain=`<main>
-  <nav class="crumbs" aria-label="مسار"><a href="${BASE}">افهم النفسية</a><span aria-hidden="true">/</span><a href="${BASE}sec/${s.id}.html">${esc(s.title)}</a><span aria-hidden="true">/</span><span>${esc(bTitle(b))}</span></nav>
+${TOOLS}
 ${one}
 ${tnav}
   <nav class="pager" aria-label="التنقل"><a class="ghost-link" href="#" aria-hidden="true" tabindex="-1"></a><a class="next" href="${BASE}sec/${s.id}.html"><span class="lb">القسم كامل</span><b>${esc(s.title)}</b></a></nav>

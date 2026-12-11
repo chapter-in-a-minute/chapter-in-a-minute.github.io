@@ -33,16 +33,18 @@ img{max-width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ============ header ============ */
-.hd{padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;border-bottom:1.5px solid var(--gold);background:var(--bg)}
+.hd{position:sticky;top:0;z-index:60;padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;border-bottom:1.5px solid var(--gold);background:var(--bg)}
 .hd-in{max-width:var(--maxw-wide);margin:0 auto}
 /* صف واحد: زرار النور في أول الصف (يمين في العربي)، الأيقونة في النص بالظبط،
    وزرار الرجوع في آخر الصف (شمال) — نفس ترتيب الستارة في باقي التطبيقات */
-.hd-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:56px}
+.hd-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;min-height:56px}
+.hd-top>.side{justify-self:start}
+.hd-top>.side.end{justify-self:end}
 .hd-top .side{display:flex;align-items:center;gap:8px;min-height:42px}
 .hd-top .side.end{justify-content:flex-end}
 /* مفيش خلية فاضية: زرار النور في أول الصف، العنوان والوصف في النص، الأيقونة في آخره */
 .hd-icon{width:56px;height:56px;border-radius:16px;border:2px solid var(--gold);overflow:hidden;
-  background:#12100e;box-shadow:0 0 0 3px rgba(176,141,63,.3),var(--shadow-sm);justify-self:end;display:block;flex:0 0 auto}
+  background:#12100e;box-shadow:0 0 0 3px rgba(176,141,63,.3),var(--shadow-sm);justify-self:center;display:block;flex:0 0 auto}
 .hd-icon img{width:100%;height:100%;object-fit:cover;display:block}
 /* الرجوع: سهم + كلمة «رجوع» في زرار لوحده، والأيقونة جنبه في مكانها زي الرئيسية */
 .pillbtn.bk{gap:5px;padding:0 12px 0 11px;font-size:.8em}
@@ -61,7 +63,7 @@ img{max-width:100%}
 .pillbtn.sq{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%}
 .pillbtn.bk{padding:0 14px 0 12px}
 .pillbtn svg{width:18px;height:18px}
-.hd-t{text-align:start;margin:0;min-width:0}
+.hd-t{text-align:center;margin:0;min-width:0}
 .hd-t h1{margin:0;font-size:1.22em;line-height:1.25;color:var(--maroon-ink);letter-spacing:-.2px}
 .hd-t p{margin:2px 0 0;color:var(--muted);font-size:.78em;line-height:1.3}
 .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
@@ -322,7 +324,7 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
   display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);
   transition:opacity .2s,transform .2s;z-index:30}
 .totop.on{opacity:1;pointer-events:auto;transform:none}
-.prog{position:fixed;top:0;inset-inline:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:right;
+.prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:61;background:var(--gold);transform:scaleX(0);transform-origin:right;
   z-index:40;pointer-events:none;transition:transform .08s linear}
 
 @media (prefers-reduced-motion: reduce){
@@ -449,3 +451,37 @@ html[data-theme="dark"] .card[aria-expanded="true"]{box-shadow:0 0 0 2px rgba(24
   .card-foot{flex-direction:column;align-items:flex-start;gap:6px}
   .tag,.go{font-size:.74em;min-height:26px}
 }
+/* ============ زرار الرجوع: نفس نموذج باقي التطبيقات (القطمارس/المناسبات/القديسين) ============ */
+.hd-top .side .pillbtn.bk{min-height:44px;border-radius:999px;border:1px solid var(--gold);background:var(--surface);
+  color:var(--maroon-ink);font-size:.82em;font-weight:700;padding:0 14px 0 12px;gap:5px}
+.hd-top .side .pillbtn.bk:active{transform:scale(.97)}
+html[data-theme="dark"] .hd-top .side .pillbtn.bk{background:var(--surface2);border-color:var(--gold);color:var(--maroon-ink)}
+
+/* ============ أيقونة الكارت بقت زرار بنفس نموذج زراير التطبيقات ============ */
+.card .ico{
+  width:40px;height:40px;flex:0 0 40px;border-radius:14px;
+  border:1.5px solid var(--gold);border-width:1.5px;background:var(--surface2);box-shadow:var(--shadow-sm);
+  color:var(--maroon-ink);transition:transform .16s,box-shadow .2s,border-color .2s;
+}
+.card .ico svg{width:22px;height:22px}
+.card:hover .ico{border-color:var(--maroon);box-shadow:0 6px 16px rgba(90,60,30,.18)}
+.card:active .ico{transform:scale(.94)}
+html[data-theme="dark"] .card .ico{background:var(--surface2);border-color:var(--gold)}
+@media(max-width:599px){
+  .card .ico{width:36px;height:36px;flex-basis:36px;border-radius:12px}
+  .card .ico svg{width:20px;height:20px}
+}
+@media(max-width:399px){
+  .card .ico{width:34px;height:34px;flex-basis:34px;border-radius:11px}
+  .card .ico svg{width:19px;height:19px}
+}
+/* سفاري: نفس القواعد بالبادئات */
+.card-top h3,.card p{-webkit-hyphens:auto;hyphens:auto}
+/* سفاري: مربع البحث مايتصغّرش ولا يتصادم مع اللي تحته */
+.searchbox input{-webkit-appearance:none;appearance:none;height:48px;min-height:48px;line-height:normal;box-sizing:border-box}
+.searchbox input::-webkit-search-decoration,.searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+/* أزرار الأدوات بقت جوه المحتوى (زي القطمارس): صف تحت الستارة مباشرة */
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 2px;padding:0}
+.tools .pillbtn{min-width:52px;min-height:44px;padding:0 14px}
+.tools .pillbtn.pct{min-width:70px}
+main>.tools+.searchbox{margin-top:12px}
