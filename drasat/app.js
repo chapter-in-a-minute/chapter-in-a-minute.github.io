@@ -174,20 +174,20 @@
       var stt = studyStats(s), pct = Math.round(stt.done / stt.total * 100);
       h += '<a class="studycard" href="#/s/' + s.id + '">' +
         '<span class="num">' + (i + 1) + '</span>' +
-        '<div class="st">' + esc(s.title) + '</div>' +
+        '<div class="sbody"><div class="st">' + esc(s.title) + '</div>' +
         '<div class="ss">' + esc(s.sub) + '</div>' +
         '<div class="smeta">' +
         '<span>' + pl(stt.total, 'قسم واحد', 'قسمان', 'أقسام', 'قسمًا') + '</span>' +
         (stt.done ? '<span class="chip done">' + stt.done + ' خلصوا</span>' : '<span class="chip">لم يبدأ</span>') +
         (stt.notes ? '<span class="chip notes">' + pl(stt.notes, 'ملاحظة واحدة', 'ملاحظتان', 'ملاحظات', 'ملاحظة') + '</span>' : '') +
-        '</div><div class="pbar"><i style="width:' + pct + '%"></i></div></a>';
+        '</div><div class="pbar"><i style="width:' + pct + '%"></i></div></div></a>';
     });
     (DATA.pending || []).forEach(function (s) {
       h += '<div class="studycard pending">' +
         '<span class="num">' + s.n + '</span>' +
-        '<div class="st">' + esc(s.title) + '</div>' +
+        '<div class="sbody"><div class="st">' + esc(s.title) + '</div>' +
         '<div class="ss">' + esc(s.sub) + '</div>' +
-        '<div class="smeta"><span class="chip">قيد الإضافة</span></div></div>';
+        '<div class="smeta"><span class="chip">قيد الإضافة</span></div></div></div>';
     });
     h += '</div>';
     h += '<div class="btnrow" style="display:flex;gap:9px">' +
@@ -348,6 +348,22 @@
     return lines.join('\n');
   }
 
+  var NOTE_ENDPOINT = 'https://api.web3forms.com/submit';
+  var NOTE_KEY = '29711425-8feb-4ba4-9866-99aaa12fe7e3';
+  function sendNote(payload) {
+    if (!window.fetch) return Promise.resolve(false);
+    payload.access_key = NOTE_KEY;
+    return fetch(NOTE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        return !!(r.ok && j && j.success === true);
+      });
+    }).catch(function () { return false; });
+  }
+
   function toast(msg) {
     var t = document.getElementById('dtoast');
     if (!t) {
@@ -474,17 +490,34 @@
     var sh = document.getElementById('dlgShare');
     if (sh && s) {
       var secS = secById(s, parts[2]);
+      var keyS = idOf(s, secS);
       sh.addEventListener('click', function () {
         var ta = document.getElementById('dlgText'), sel = document.getElementById('dlgPart');
         var txt = (ta.value || '').trim();
         if (!txt) { toast('اكتب الملاحظة الأول'); ta.focus(); return; }
-        var part = sel && sel.value ? ' — ' + sel.value : '';
-        var msg = 'ملاحظة على «' + s.title + '»\n' + secS.title + part + '\n\n' + txt;
-        if (navigator.share) {
-          navigator.share({ title: 'ملاحظة — ' + secS.title, text: msg }).catch(function () { });
-        } else {
-          copyText(msg, 'الجهاز ده مش بيدعم المشاركة المباشرة — الملاحظة اتنسخت، الصقها في رسالة');
-        }
+        var part = sel && sel.value ? sel.value : '';
+        /* تتحفظ محليًا الأول — لو الإرسال فشل ما تضيعش */
+        addNote(keyS, part, txt);
+        var list = document.getElementById('dlgList');
+        if (list) list.innerHTML = notesListHTML(keyS);
+        var cnt = document.querySelector('.dlg-head .cnt');
+        if (cnt) cnt.textContent = notesOf(keyS).length + ' ملاحظة';
+        ta.value = '';
+        var old = sh.textContent;
+        sh.disabled = true; sh.textContent = 'بيتبعت…';
+        sendNote({
+          subject: 'ملاحظة: ' + secS.title + ' — ' + s.title,
+          from_name: 'تطبيق الدراسات',
+          'الدراسة': s.title,
+          'القسم': secS.title,
+          'الجزء': part || 'القسم كله',
+          'الملاحظة': txt,
+          'الوقت': fmtDate(Date.now())
+        }).then(function (ok) {
+          sh.disabled = false; sh.textContent = old;
+          toast(ok ? 'الملاحظة اتبعتت' : 'مبعتتش — جرّب تاني');
+          if (!ok) { ta.value = txt; }
+        });
       });
     }
 
