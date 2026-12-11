@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="143611bfdb">
+<meta charset="utf-8"><meta name="app-build" content="b19e7c41a9">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -176,10 +176,10 @@ html[data-theme="dark"] .btn.ghost{background:#241d17!important;color:#d9b36a!im
 html[data-theme="dark"] .verse .vh button.del{background:#3a2226!important;color:#e8a0a0!important}
 /* PATCH37 خانات التاريخ واليوم على قد نصها */
 .spins>div{flex:0 0 auto!important;width:auto!important}
-.spins select{width:auto!important;min-width:0!important;padding:8px 10px!important;text-align:center}
+.spins select{width:auto!important;min-width:48px!important;padding:8px 10px!important;text-align:center;box-sizing:border-box}
 .spins .sl{text-align:center}
 .daybox{width:auto!important;display:inline-block!important}
-.daybox select{width:auto!important;min-width:0!important;padding:8px 14px!important;text-align:center}
+.daybox select{width:auto!important;min-width:48px!important;padding:8px 14px!important;text-align:center;box-sizing:border-box}
 /* PATCH40 يوم الأسبوع في نفس صف التاريخ */
 .spins{align-items:center!important;flex-wrap:nowrap!important;gap:6px!important}
 .spins .daybox{margin-top:0!important;flex:0 0 auto!important}
@@ -371,9 +371,9 @@ html body .grid{gap:12px!important}
 <link rel="stylesheet" href="/shared/datewheel.css">
 <style>.dw-spins .dw .whl{position:static!important;height:auto!important;overflow:visible!important;border:0!important;border-radius:0!important;background:none!important;padding:0!important}.dw-spins .dw .whl::before,.dw-spins .dw .whl::after{content:none!important;display:none!important}.dw-hidden{display:none!important}.dw-spins{display:flex!important;gap:8px!important;align-items:flex-end!important;flex-wrap:wrap!important}.dw-spins>#dwDate{display:flex!important;flex-direction:row!important;flex:1 1 100%!important;width:auto!important;min-width:0!important;gap:0!important;align-items:flex-start!important}.dw-spins>#dwDate .whf{flex:1 1 0%!important;min-width:0!important;width:auto!important}.dw-spins>#dwDate .whw,.dw-spins>#dwDate .wh{width:100%!important}.dw-spins .daybox{flex:0 0 auto!important;margin-inline-start:0!important;margin-inline-end:auto!important}</style>
 <style id="dw-block-right">/* PATCH68: بكرات التاريخ بلوك في أعلى الكارت على اليمين بعرض ٧٠٪ — مش بعرض الكارت كله */
-.dw-spins>#dwDate{flex:0 0 70%!important;max-width:70%!important;width:70%!important;margin-left:auto!important;margin-right:0!important}
+.dw-spins>#dwDate{flex:0 0 70%!important;max-width:70%!important;width:70%!important;margin-right:auto!important;margin-left:0!important;zoom:.7;transform-origin:top left;align-self:flex-start!important}
 .dw-spins .daybox{flex:0 0 100%!important;display:block!important;text-align:right!important;margin:0!important;width:100%!important}
-.dw-spins .daybox select{display:inline-block!important;width:auto!important;min-width:46px!important}
+.dw-spins .daybox select{display:inline-block!important;width:auto!important;min-width:48px!important;box-sizing:border-box}
 @media (max-width:480px){.dw-spins>#dwDate{flex:0 0 82%!important;max-width:82%!important;width:82%!important}}</style>
 </head>
 <body>
@@ -423,7 +423,7 @@ html body .grid{gap:12px!important}
   <header class="ed-hdr">
     <div class="ed-ttl"><b>صياغة كبسولة</b><span>إنشاء صورة الكبسولة وتحميلها</span></div>
     <img class="ed-ico" src="siyagha-mark-96.png" alt="صياغة" width="40" height="40" onerror="this.style.display='none'">
-    <button class="ed-theme" id="tb" type="button" aria-label="تغيير الوضع">☾</button>
+    <button class="ed-theme" id="tb" type="button" aria-label="تغيير الوضع"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </header>
   <div class="grid">
     <div>
@@ -1132,25 +1132,71 @@ function renderCapsule(ctx,data,S,Hx){
   /* PATCH16 العنوان Noto Kufi Black — بيتوسّط جوّه الشريط الأسود، وبيصغّر لو العنوان طويل */
   const barTop=hdrTop;
   /* PATCH34 عنوان الشريط الأسود أصغر (TITLE_BAR_SCALE) */
-  let tfs=29*TITLE_BAR_SCALE, tm=null;
-  /* PATCH43 لو المقياس صغّر البداية تحت ١٥، الحلقة ماكانتش بتشتغل وtm يفضل null — فبنضمن دورة واحدة على الأقل */
-  const tFloor=Math.min(tfs,15);
-  for(;tfs>=tFloor;tfs-=0.5){
-    ctx.font='900 '+tfs+'px NotoKufiBlack,system-ui,sans-serif';
-    tm=ctx.measureText(data.title);
-    const hh=(tm.actualBoundingBoxAscent||0)+(tm.actualBoundingBoxDescent||0);
-    if(hh<=G.blackH-2 && tm.width<=278) break;
+  /* PATCH68: العنوان بيدخل الشريط في كل الحالات — صفر خروج.
+     (١) سطر واحد وتصغير لحد أرضية ١٢px → (٢) سطرين وتصغير تاني → (٣) قطع عند آخر كلمة كاملة + «…».
+     القياس بيحسب عرض الحدّة كمان (swK)، مش نص الكلمة بس. */
+  const T_MAXW=278, T_MAXH=G.blackH-2, T_TX=205, T_FLOOR=12;
+  const tFont=fs=>'900 '+fs+'px NotoKufiBlack,system-ui,sans-serif';
+  const tSw=fs=>fs*0.145;
+  const tW=(t,fs)=>{ctx.font=tFont(fs);return ctx.measureText(t).width+tSw(fs);};
+  const ttlText=String(data.title||'').trim();
+  let tfs=29*TITLE_BAR_SCALE, tLines=[ttlText], tFit=false;
+  if(ttlText){
+    for(;tfs>=T_FLOOR;tfs-=0.5){ if(tW(ttlText,tfs)<=T_MAXW){ tLines=[ttlText]; tFit=true; break; } }
+    const words=ttlText.split(/\s+/).filter(Boolean);
+    if(!tFit && words.length>1){
+      const split=(fs)=>{
+        let best=null;
+        for(let i=1;i<words.length;i++){
+          const a=words.slice(0,i).join(' '), b=words.slice(i).join(' ');
+          const wa=tW(a,fs), wb=tW(b,fs), mx=Math.max(wa,wb);
+          if(!best||mx<best.mx) best={a:a,b:b,mx:mx};
+        }
+        return best;
+      };
+      for(tfs=29*TITLE_BAR_SCALE;tfs>=9;tfs-=0.5){
+        const sp=split(tfs);
+        if(sp && sp.mx<=T_MAXW && tfs*2*1.32<=T_MAXH){ tLines=[sp.a,sp.b]; tFit=true; break; }
+      }
+    }
+    if(!tFit){
+      tfs=T_FLOOR;
+      const w2=words.slice(); let l1=[],i=0;
+      while(i<w2.length && tW(l1.concat(w2[i]).join(' '),tfs)<=T_MAXW){ l1.push(w2[i]); i++; }
+      let l2=[];
+      while(i<w2.length && tW(l2.concat(w2[i]).join(' '),tfs)<=T_MAXW){ l2.push(w2[i]); i++; }
+      if(i<w2.length){
+        while(l2.length && tW(l2.join(' ')+'…',tfs)>T_MAXW) l2.pop();
+        if(!l2.length && l1.length>1) l2=[l1.pop()];
+        l2.push('…');
+      }
+      tLines=[l1.join(' '),l2.join(' ')].filter(x=>x&&x.trim());
+      if(!tLines.length) tLines=['…'];
+    }
   }
   ctx.textAlign='center';
-  const tx=205;
-  const tAsc=tm.actualBoundingBoxAscent||0, tDsc=tm.actualBoundingBoxDescent||0;
-  /* PATCH67: العنوان متوسّط رأسيًا في الشريط الأسود بالظبط — الفراغ فوق = الفراغ تحت */
-  const ty=barTop+(G.blackH+tAsc-tDsc)/2;
   ctx.lineJoin='round';
   const swK=tfs*0.145, swY=tfs*0.0586;
-  ctx.lineWidth=swK; ctx.strokeStyle='#000'; ctx.strokeText(data.title,tx,ty);
-  ctx.fillStyle=C.titleYellow; ctx.fillText(data.title,tx,ty);
-  ctx.lineWidth=swY; ctx.strokeStyle=C.titleYellow; ctx.strokeText(data.title,tx,ty);
+  const tLH=tfs*1.32, tN=tLines.length;
+  let tFirst;
+  ctx.font=tFont(tfs);
+  if(tN<=1){
+    const m0=ctx.measureText(tLines[0]||'');
+    const a0=m0.actualBoundingBoxAscent||0, d0=m0.actualBoundingBoxDescent||0;
+    /* PATCH67: متوسّط رأسيًا — الفراغ فوق = الفراغ تحت */
+    tFirst=barTop+(G.blackH+a0-d0)/2;
+  }else{
+    const m1=ctx.measureText(tLines[0]), m2=ctx.measureText(tLines[tN-1]);
+    const a1=m1.actualBoundingBoxAscent||0, d2=m2.actualBoundingBoxDescent||0;
+    const blockH=a1+tLH*(tN-1)+d2;
+    tFirst=barTop+(G.blackH-blockH)/2+a1;
+  }
+  for(let li=0;li<tN;li++){
+    const ty=tFirst+(li?tLH:0);
+    ctx.lineWidth=swK; ctx.strokeStyle='#000'; ctx.strokeText(tLines[li],T_TX,ty);
+    ctx.fillStyle=C.titleYellow; ctx.fillText(tLines[li],T_TX,ty);
+    ctx.lineWidth=swY; ctx.strokeStyle=C.titleYellow; ctx.strokeText(tLines[li],T_TX,ty);
+  }
   }
 
   // body — متوسّط بين اليمين والشمال على مركز الإطار بالظبط
@@ -1713,7 +1759,7 @@ if('serviceWorker' in navigator){
 <script>
 (function(){
  function apply(t){document.documentElement.setAttribute('data-theme',t);try{document.documentElement.style.colorScheme=(t==='dark'?'dark':'light');var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',t==='dark'?'#171310':'#f5efe3');}catch(e){}try{localStorage.setItem('ekhah-theme.v1',JSON.stringify(t))}catch(e){}
-  var b=document.getElementById('tb'); if(b) b.textContent = t==='dark'?'\u2600':'\u263e';}
+  }
  var saved='light'; try{var v=localStorage.getItem('ekhah-theme.v1'); if(v) saved=JSON.parse(v);}catch(e){}
  apply(saved);
  document.addEventListener('DOMContentLoaded',function(){ apply(saved);
@@ -1930,6 +1976,10 @@ if('serviceWorker' in navigator){
 <style id="touch44-patch">
 /* PATCH68 أهداف لمس ٤٤px من غير تكبير الشكل */
 #tb{position:relative}
+#tb svg{display:block;width:20px;height:20px}
+#tb .i-sun{display:none}
+html[data-theme="dark"] #tb .i-moon{display:none}
+html[data-theme="dark"] #tb .i-sun{display:block}
 #tb::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
 #lhRange,#tScale,input[type=range]{height:44px!important}
 p.credit a[href="/privacy/"]{display:inline-block;padding:11px 2px;line-height:22px}
