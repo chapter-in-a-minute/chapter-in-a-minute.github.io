@@ -14,8 +14,8 @@ const checkOnly = args.includes('--check');
 const swPath = root + '/sw.js';
 const htmlPath = root + '/index.html';
 const sw = fs.readFileSync(swPath, 'utf8');
-const m = sw.match(/const BUILD = '([^']+)';/);
-if (!m) { console.error('stamp: BUILD not found in sw.js'); process.exit(2); }
+const m = sw.match(/const BUILD = '([^']+)';/) || sw.match(/const V='([^']+)';/);
+if (!m) { console.error('stamp: BUILD (or V) not found in sw.js'); process.exit(2); }
 const build = m[1];
 
 let h = fs.readFileSync(htmlPath, 'utf8');
