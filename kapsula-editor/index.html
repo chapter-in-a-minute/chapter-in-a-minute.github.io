@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="b19n2f8c31">
+<meta charset="utf-8"><meta name="app-build" content="b19c4e8d06">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -371,10 +371,24 @@ html body .grid{gap:12px!important}
 <link rel="stylesheet" href="/shared/datewheel.css">
 <style>.dw-spins .dw .whl{position:static!important;height:auto!important;overflow:visible!important;border:0!important;border-radius:0!important;background:none!important;padding:0!important}.dw-spins .dw .whl::before,.dw-spins .dw .whl::after{content:none!important;display:none!important}.dw-hidden{display:none!important}.dw-spins{display:flex!important;gap:8px!important;align-items:flex-end!important;flex-wrap:wrap!important}.dw-spins>#dwDate{display:flex!important;flex-direction:row!important;flex:1 1 100%!important;width:auto!important;min-width:0!important;gap:0!important;align-items:flex-start!important}.dw-spins>#dwDate .whf{flex:1 1 0%!important;min-width:0!important;width:auto!important}.dw-spins>#dwDate .whw,.dw-spins>#dwDate .wh{width:100%!important}.dw-spins .daybox{flex:0 0 auto!important;margin-inline-start:0!important;margin-inline-end:auto!important}</style>
 <style id="dw-block-right">/* PATCH68: بكرات التاريخ بلوك في أعلى الكارت على اليمين بعرض ٧٠٪ — مش بعرض الكارت كله */
-.dw-spins>#dwDate{flex:0 0 70%!important;max-width:70%!important;width:70%!important;margin-right:auto!important;margin-left:0!important;zoom:.7;transform-origin:top left;align-self:flex-start!important}
-.dw-spins .daybox{flex:0 0 100%!important;display:block!important;text-align:right!important;margin:0!important;width:100%!important}
+.dw-spins>#dwDate{flex:0 0 auto!important;max-width:none!important;min-width:0!important;width:auto!important;margin-right:auto!important;margin-left:0!important;zoom:.85;transform-origin:top left;align-self:flex-start!important}
+/* PATCH70: الأعمدة متلاصقة — الفراغ بينها اتشال والمساحة راحت في حجم الرقم */
+.dw-spins>#dwDate .whf{flex:0 0 auto!important;width:auto!important;padding:0!important}
+.dw-spins>#dwDate .whf:nth-child(1){min-width:76px!important}
+.dw-spins>#dwDate .whf:nth-child(2){min-width:76px!important}
+.dw-spins>#dwDate .whf:nth-child(3){min-width:116px!important}
+.dw-spins .whl-it{font-size:26px!important}
+/* PATCH71: مربع التاريخ يلتصق بالهيدر */
+.wrap{padding-top:2px!important}
+.grid{margin-top:-10px!important}
+/* PATCH72: «نص الكبسولة» جوّه عمود «الجمعة» عشان يطلعوا كوحدة واحدة */
+.daybox{height:auto!important}
+.daybox select{height:50px!important;flex:0 0 auto!important;min-height:50px!important}
+.daybox .daylbl{display:block!important;text-align:right!important;margin:6px 0 0!important;font-size:12.5px!important;line-height:1.5!important}
+.dw-spins{align-items:flex-start!important}
+.dw-spins .daybox{order:-1!important;flex:0 0 auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:right!important;margin:0!important;width:auto!important}
 .dw-spins .daybox select{display:inline-block!important;width:auto!important;min-width:48px!important;box-sizing:border-box}
-@media (max-width:480px){.dw-spins>#dwDate{flex:0 0 82%!important;max-width:82%!important;width:82%!important}}</style>
+@media (max-width:480px){.dw-spins>#dwDate{flex:0 0 auto!important;max-width:none!important;width:auto!important}}</style>
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
@@ -432,9 +446,8 @@ html body .grid{gap:12px!important}
         <div class="spins dw-spins">
           <div class="dw" id="dwDate"></div>
           <div class="dw-hidden"><select id="d"></select><select id="m"></select><select id="y"></select></div>
-          <div class="daybox"><select id="day" disabled></select></div>
+          <div class="daybox"><select id="day" disabled></select><label class="daylbl">نص الكبسولة</label></div>
         </div>
-        <label>نص الكبسولة</label>
         <textarea id="text"></textarea>
       </div>
 
