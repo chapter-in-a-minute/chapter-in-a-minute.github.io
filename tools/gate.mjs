@@ -18,16 +18,19 @@ const APPS = [
   { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/',   prefixes: ['bcx-', 'bcm-', 'bcw-', 'bc-'] },
   { app: 'bc-men',           sw: 'bible-characters/men/sw.js',   scope: '/bible-characters/men/',   prefixes: ['bcm-'] },
   { app: 'bc-women',         sw: 'bible-characters/women/sw.js', scope: '/bible-characters/women/', prefixes: ['bcw-'] },
+  { app: 'saints',          sw: 'saints/sw.js',          scope: '/saints/',            prefixes: ['saints-'] },
+  { app: 'tansiq',          sw: 'tansiq/sw.js',          scope: '/tansiq/',            prefixes: ['tansiq-shell-', 'tansiq-imm-', 'tansiq-data-'] },
   { app: 'siyagha', sw: 'kapsula-editor/sw.js', scope: '/kapsula-editor/', prefixes: ['kapsula-editor-shell-', 'kapsula-editor-imm-'] }
 ];
 const PAGES = ['index.html', 'chapter/index.html',
   'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'p-oudq13o7z7f966dgwofy5pig/index.html',
-  'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'kapsula-editor/index.html', 'privacy/index.html'];
+  'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'kapsula-editor/index.html', 'saints/index.html', 'tansiq/index.html', 'privacy/index.html'];
 
 const ORIGIN = 'https://site.test';
 const unhandled = [];
 process.on('unhandledRejection', (e) => { unhandled.push(String((e && e.message) || e)); });
 let pass = 0, fail = 0;
+const perApp = [];
 const fails = [];
 function ok(name, cond, detail = '') {
   if (cond) { pass++; return true; }
@@ -182,7 +185,9 @@ async function swChecks(root, a) {
 }
 
 async function fixCardCheck(root, a) {
-  const src = fs.readFileSync(path.join(root, a.sw), 'utf8');
+  const f = path.join(root, a.sw);
+  if (!fs.existsSync(f)) return; /* التطبيق مش في الشجرة — مش دورنا نقع */
+  const src = fs.readFileSync(f, 'utf8');
   const m = src.match(/function fix\(\)\{[\s\S]*?\}<\/script>/);
   const tag = `fix:${a.app}`;
   if (!m) return; // التطبيق ده مالوش صفحة طوارئ جوه الـSW
@@ -250,7 +255,24 @@ if (urlIdx >= 0) {
 } else {
   const dirIdx = args.indexOf('--dir');
   const root = dirIdx >= 0 ? args[dirIdx + 1] : '.';
-  for (const a of APPS) { await swChecks(root, a); stampCheck(root, a); await fixCardCheck(root, a); console.log('… ' + a.app); }
+  for (const a of APPS) {
+    const p0 = pass, f0 = fail;
+    try {
+      const swFile = path.join(root, a.sw);
+      if (!fs.existsSync(swFile)) {
+        ok(`sw:${a.app}: موجود`, false, 'الملف مش في الشجرة — التطبيق مش هيتفحص');
+      } else {
+        await swChecks(root, a);
+        stampCheck(root, a);
+        await fixCardCheck(root, a);
+      }
+    } catch (e) {
+      ok(`sw:${a.app}: التشغيل`, false, String((e && e.message) || e));
+    }
+    const dp = pass - p0, df = fail - f0;
+    perApp.push({ app: a.app, pass: dp, fail: df });
+    console.log(`… ${a.app}: ${dp} نجح · ${df} فشل`);
+  }
   for (const p of PAGES) pageChecks(root, p);
 
   // بوابة: ممنوع أي إرسال 'skip' تلقائي أو reload تلقائي من الصفحة
@@ -286,6 +308,8 @@ if (urlIdx >= 0) {
     ok('pill: مفيش مورد خارجي', !/https?:\/\//.test(pill));
   }
 }
+console.log('\n— لكل تطبيق —');
+for (const r of perApp) console.log(`  ${r.app}: ${r.pass} نجح · ${r.fail} فشل`);
 console.log(`\n${pass} نجح · ${fail} فشل`);
 if (fail) { console.log('\nاللي فشل:'); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }
 console.log('البوابة مفتوحة ✅');
