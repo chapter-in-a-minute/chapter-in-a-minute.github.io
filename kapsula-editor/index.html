@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="b19e5b90c2">
+<meta charset="utf-8"><meta name="app-build" content="b19f2c7a83">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -378,6 +378,12 @@ html body .grid{gap:12px!important}
 .dw-spins>#dwDate .whf:nth-child(2){min-width:76px!important}
 .dw-spins>#dwDate .whf:nth-child(3){min-width:116px!important}
 .dw-spins .whl-it{font-size:26px!important}
+/* PATCH76: أرقام البكرة أكبر جوه نفس الصف — الصف والعجلة والكارت زي ما هما بالظبط */
+.dw-spins .dw .whi{font-size:calc(22px*var(--z,1))!important;font-weight:700!important;padding:0 1px!important;line-height:1!important;min-height:0!important;overflow:visible!important;text-overflow:clip!important}
+.dw-spins .dw .whi[aria-selected="true"]{font-weight:900!important}
+/* حركة سلسة: وقوف على كل رقم مع انسيابية، ونفس الوقفة في النص */
+.dw-spins .dw .wh{scroll-behavior:smooth!important;scroll-snap-type:y mandatory!important}
+.dw-spins .dw .whi{scroll-snap-align:center!important;scroll-snap-stop:always!important}
 /* PATCH71: مربع التاريخ يلتصق بالهيدر */
 .wrap{padding-top:2px!important}
 .grid{margin-top:-10px!important}
