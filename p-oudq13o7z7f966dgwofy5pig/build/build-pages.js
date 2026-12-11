@@ -29,6 +29,7 @@ const SPLASH=[
  ['810','1080','2','1620x2160'],['744','1133','2','1488x2266']
 ].map(s=>`<link rel="apple-touch-startup-image" media="(device-width: ${s[0]}px) and (device-height: ${s[1]}px) and (-webkit-device-pixel-ratio: ${s[2]})" href="/p-oudq13o7z7f966dgwofy5pig/splash/${s[3]}.png">`).join('\n');
 
+const BUILD='psy-20261211-1830';
 const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 
 const TOOLS=`<div class="tools" role="group" aria-label="أدوات القراءة">
@@ -43,7 +44,8 @@ function shell(o){
   return `<!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">${o.build?`
+<meta name="app-build" content="${BUILD}">`:""}
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
@@ -201,16 +203,34 @@ function firstText(nodes){
   return '';
 }
 
-/* ---------- home ---------- */
+/* ---------- home: عشرة أقسام في سطرين + قايمة عناصر القسم تحت الخانات ---------- */
+const BASE='/p-oudq13o7z7f966dgwofy5pig/';
+const PAT=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,'patterns','anmat.json'),'utf8'))}catch(e){return {patterns:[]}}})();
+
+/* نفس تقسيم صفحة القسم بالحرف: بارت / قسم / عقدة مفردة */
+function blocksOf(s){
+  return (s.nodes||[]).map(n=>n.n==='part'?{part:true,id:n.id,h:n.h}
+    :n.n==='sec'?{id:n.id,label:n.label,h:n.h,nodes:n.items||[]}
+    :{id:n.id,label:n.label||'',h:n.h||'',nodes:[n]});
+}
+const bTitle=b=>b.h||b.label||(firstText(b.nodes)||'').slice(0,40)||'موضوع';
+
 const HOME_CARDS=[
-  ...C.sections.map((s,i)=>({id:s.id,href:'/p-oudq13o7z7f966dgwofy5pig/sec/'+s.id+'.html',icon:s.icon,title:s.title,desc:s.desc,count:s.topics.length,topics:s.topics})),
-  {id:'patterns',href:'/p-oudq13o7z7f966dgwofy5pig/patterns/',icon:'patterns',title:'أنماط الشخصية',desc:'اثنا عشر نمطًا، والأمزجة الأربعة، وطرق التعامل، واختبار سريع.',count:12,topics:[]}
+  ...C.sections.map(s=>{
+    const blocks=blocksOf(s), topics=blocks.filter(b=>!b.part);
+    const items=blocks.map(b=>b.part?{part:true,h:b.h}
+      :{n:topics.indexOf(b)+1,t:bTitle(b),s:(firstText(b.nodes)||'').slice(0,120),href:BASE+'sec/'+s.id+'/'+b.id+'.html'});
+    const n=items.filter(x=>!x.part).length;   /* العدد من العناصر نفسها، مش من قايمة مكتوبة */
+    return {
+      id:s.id, href:BASE+'sec/'+s.id+'.html', icon:s.icon, title:s.title, desc:s.desc,
+      count:n, topics:s.topics, unit:n>4?'مواضيع':'موضوع', items:items
+    };
+  }),
+  {id:'patterns',href:BASE+'patterns/',icon:'patterns',title:'أنماط الشخصية',desc:'اثنا عشر نمطًا، والأمزجة الأربعة، وطرق التعامل، واختبار سريع.',count:(PAT.patterns||[]).length,topics:[],unit:'نمطًا',
+   items:(PAT.patterns||[]).map(p=>({n:p.n,t:p.name,s:p.short||'',href:BASE+'patterns/#/p/'+p.id}))}
 ];
 
-const chips=['<button class="chip" type="button" data-filter="all" aria-pressed="true">الكل</button>']
-  .concat(HOME_CARDS.map(c=>`<button class="chip" type="button" data-filter="${attr(c.id)}" aria-pressed="false">${esc(c.title)}</button>`)).join('\n');
-
-const cards=HOME_CARDS.map(c=>`<a class="card" href="${c.href}" data-id="${attr(c.id)}" data-topics="${attr((c.topics||[]).join('|'))}" data-search-text="${attr([c.title,c.desc,(c.topics||[]).join(' ')].join(' '))}">
+const cards=HOME_CARDS.map(c=>`<a class="card" href="${c.href}" data-id="${attr(c.id)}" data-inl="${attr(c.id)}" aria-expanded="false" aria-controls="inl-${attr(c.id)}" data-topics="${attr((c.topics||[]).join('|'))}" data-search-text="${attr([c.title,c.desc,(c.topics||[]).join(' ')].join(' '))}">
   <div class="card-top">
     <span class="ico">${svg(c.icon)}</span>
     <h3>${esc(c.title)}</h3>
@@ -218,10 +238,84 @@ const cards=HOME_CARDS.map(c=>`<a class="card" href="${c.href}" data-id="${attr(
   <p>${esc(c.desc)}</p>
   <span class="card-hit" style="display:none"></span>
   <div class="card-foot">
-    <span class="tag">${c.count} ${c.id==='patterns'?'نمطًا':'مواضيع'}</span>
+    <span class="tag">${c.count} ${c.unit}</span>
     <span class="go">افتح القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
   </div>
 </a>`).join('\n');
+
+const inlBoxes=HOME_CARDS.map(c=>{
+  const rows=c.items.map(it=>it.part
+    ?`<div class="inl-part">${esc(it.h)}</div>`
+    :`<a class="inl-row" href="${attr(it.href)}"><span class="inl-n">${it.n}</span><span class="inl-tx"><span class="inl-t">${esc(it.t)}</span>${it.s?`<span class="inl-s">${esc(it.s)}</span>`:''}</span></a>`).join('\n');
+  const n=c.items.filter(x=>!x.part).length;
+  return `<div class="inl" id="inl-${attr(c.id)}" data-inl-box="${attr(c.id)}" hidden>
+  <div class="inl-head"><span class="inl-h">${esc(c.title)}</span><span class="inl-ct">${n} ${c.unit}</span><a class="inl-all" href="${c.href}">القسم كامل</a><button class="inl-x" type="button" aria-label="إغلاق القايمة">إغلاق ✕</button></div>
+  <div class="inl-grid">
+${rows}
+  </div>
+</div>`;
+}).join('\n');
+
+const homeScript=`<script>/* الخانة تفتح عناصرها تحت الشباتر في نفس الصفحة — والعنصر يفتح في صفحة لوحده */
+(function(){
+  var KEY='psy.open.v1', wrap=document.querySelector('[data-inlwrap]');
+  var cards=[].slice.call(document.querySelectorAll('a.card[data-inl]'));
+  if(!wrap||!cards.length) return;
+  function box(id){ return document.getElementById('inl-'+id); }
+  function closeAll(keep){
+    cards.forEach(function(c){ if(c.getAttribute('data-inl')!==keep) c.setAttribute('aria-expanded','false'); });
+    [].forEach.call(wrap.children,function(b){ if(b.getAttribute('data-inl-box')!==keep) b.hidden=true; });
+  }
+  function open(id){
+    var b=box(id); if(!b) return null;
+    closeAll(id); b.hidden=false;
+    var c=document.querySelector('a.card[data-inl="'+id+'"]');
+    if(c) c.setAttribute('aria-expanded','true');
+    try{ sessionStorage.setItem(KEY,id); }catch(e){}
+    return b;
+  }
+  /* الخانة اللي اتفتحت تفضل في الشاشة، والقايمة تبان تحتها */
+  function reveal(card,b){
+    var r=b.getBoundingClientRect(), vh=window.innerHeight||0;
+    if(r.top>vh-160){
+      var y=card.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0)-12;
+      window.scrollTo({top:y<0?0:y,behavior:'smooth'});
+    }
+  }
+  function close(){
+    closeAll(null);
+    try{ sessionStorage.removeItem(KEY); sessionStorage.removeItem(KEY+'.y'); }catch(e){}
+  }
+  /* فتح خانة بلينك: ?open=intro */
+  var qopen=''; try{ qopen=new URLSearchParams(location.search).get('open')||''; }catch(e){}
+  var start=qopen||null;
+  if(!start){ try{ start=sessionStorage.getItem(KEY); }catch(e){} }
+  if(start&&box(start)){
+    var y=0; try{ y=+(sessionStorage.getItem(KEY+'.y')||0); }catch(e){}
+    open(start);
+    if(y>0) requestAnimationFrame(function(){ window.scrollTo(0,y); });
+  }
+  document.addEventListener('click',function(e){
+    var x=e.target.closest?e.target.closest('.inl-x'):null;
+    if(x){ e.preventDefault(); close(); return; }
+    var a=e.target.closest?e.target.closest('a.card[data-inl]'):null;
+    if(!a) return;
+    if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return; /* فتح في تاب جديد يفضل زي ما هو */
+    e.preventDefault();
+    var id=a.getAttribute('data-inl');
+    if(a.getAttribute('aria-expanded')==='true'){ close(); return; }
+    open(id,true);
+  },true);
+  /* أي عنصر: نتذكر مكان الصفحة عشان الرجوع يرجّعه لنفس الموضع */
+  document.addEventListener('click',function(e){
+    var r=e.target.closest?e.target.closest('.inl-row'):null;
+    if(!r) return;
+    try{ sessionStorage.setItem(KEY+'.y',String(Math.round(window.scrollY||window.pageYOffset||0))); }catch(e){}
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  var q=document.querySelector('[data-search]');
+  if(q) q.addEventListener('input',function(){ if(q.value.trim()) close(); });
+})();</script>`;
 
 const homeMain=`<main class="wide">
   <div class="searchbox">
@@ -233,20 +327,25 @@ const homeMain=`<main class="wide">
   <div class="grid" data-grid>
 ${cards}
   </div>
+  <div class="inl-wrap" data-inlwrap>
+${inlBoxes}
+  </div>
   <div class="empty" data-empty style="display:none">لا يوجد قسم يطابق بحثك.</div>
   <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2، 3 ديسمبر 2026.</p>
-</main>`;
+</main>
+${homeScript}`;
 
-fs.writeFileSync(path.join(ROOT,'index.html'),shell({title:'افهم النفسية',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main:homeMain}));
+fs.writeFileSync(path.join(ROOT,'index.html'),shell({build:1,title:'افهم النفسية',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main:homeMain}));
 
 /* ---------- section pages ---------- */
+const ALLTOPIC=[];
 const order=C.sections.map(s=>s.id);
 fs.mkdirSync(path.join(ROOT,'sec'),{recursive:true});
 C.sections.forEach((s,idx)=>{
   const nodes=s.nodes||[];
   const blocks=nodes.map(n=>n.n==='part'?{part:true,id:n.id,h:n.h}:n.n==='sec'?{id:n.id,label:n.label,h:n.h,nodes:n.items||[]}:{id:n.id||('b'+Math.random().toString(36).slice(2,7)),label:n.label||'',h:n.h||'',nodes:[n]});
   const topics=blocks.filter(b=>!b.part);
-  const toc=blocks.map(b=>b.part?`<a class="toc-part" href="#${attr(b.id)}"><b>${esc(b.h)}</b></a>`:`<a href="#${attr(b.id)}">
+  const toc=blocks.map(b=>b.part?`<a class="toc-part" href="#${attr(b.id)}"><b>${esc(b.h)}</b></a>`:`<a href="${BASE}sec/${s.id}/${attr(b.id)}.html">
   <span class="n">${topics.indexOf(b)+1}</span>
   <span class="tx"><b>${esc(b.h||b.label)}</b><span class="sub">${esc((firstText(b.nodes)||'').slice(0,110))}</span></span>
 </a>`).join('\n');
@@ -255,8 +354,8 @@ C.sections.forEach((s,idx)=>{
     if(b.part) return `<section class="part-h" id="${attr(b.id)}"><h2>${esc(b.h)}</h2></section>`;
     const ti=topics.indexOf(b), prevB=topics[ti-1], nextB=topics[ti+1];
     const bnav=(prevB||nextB)?`<nav class="blk-nav" aria-label="التنقل بين مواضيع القسم">
-  ${prevB?`<a href="#${attr(prevB.id)}"><span class="lb">السابق</span><b>${esc(prevB.h||prevB.label)}</b></a>`:''}
-  ${nextB?`<a href="#${attr(nextB.id)}" class="nx"><span class="lb">التالي</span><b>${esc(nextB.h||nextB.label)}</b></a>`:''}
+  ${prevB?`<a href="${BASE}sec/${s.id}/${attr(prevB.id)}.html"><span class="lb">السابق</span><b>${esc(prevB.h||prevB.label)}</b></a>`:''}
+  ${nextB?`<a href="${BASE}sec/${s.id}/${attr(nextB.id)}.html" class="nx"><span class="lb">التالي</span><b>${esc(nextB.h||nextB.label)}</b></a>`:''}
 </nav>`:'';
     if(b.h||b.label){
       return `<section class="blk" id="${attr(b.id)}">
@@ -302,6 +401,33 @@ ${pager}
 </main>`;
 
   fs.writeFileSync(path.join(ROOT,'sec',s.id+'.html'),shell({title:s.title+' · افهم النفسية',back:'/p-oudq13o7z7f966dgwofy5pig/',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main}));
+
+  /* ---------- صفحة لكل عنصر: نفس النص بالحرف، بس في صفحة لوحده ---------- */
+  const tdir=path.join(ROOT,'sec',s.id);
+  fs.mkdirSync(tdir,{recursive:true});
+  topics.forEach((b,ti)=>{
+    const prevB=topics[ti-1], nextB=topics[ti+1];
+    const eyebrow=b.label?`<div class="blk-eyebrow">${esc(b.label)}</div>\n`:'';
+    const hh=b.h?`<h2>${esc(b.h)}</h2>\n`:'';
+    const one=`<section class="blk" id="${attr(b.id)}">
+${eyebrow}${hh}<div class="prose">
+${renderNodes(b.nodes,s.id)}
+</div>
+</section>`;
+    const pv=prevB?`<a href="${BASE}sec/${s.id}/${attr(prevB.id)}.html"><span class="lb">السابق</span><b>${esc(bTitle(prevB))}</b></a>`:'';
+    const nx=nextB?`<a href="${BASE}sec/${s.id}/${attr(nextB.id)}.html" class="nx"><span class="lb">التالي</span><b>${esc(bTitle(nextB))}</b></a>`:'';
+    const tnav=`<nav class="blk-nav" aria-label="التنقل بين مواضيع القسم">${pv}${nx}</nav>`;
+    const tmain=`<main>
+  <nav class="crumbs" aria-label="مسار"><a href="${BASE}">افهم النفسية</a><span aria-hidden="true">/</span><a href="${BASE}sec/${s.id}.html">${esc(s.title)}</a><span aria-hidden="true">/</span><span>${esc(bTitle(b))}</span></nav>
+${one}
+${tnav}
+  <nav class="pager" aria-label="التنقل"><a class="ghost-link" href="#" aria-hidden="true" tabindex="-1"></a><a class="next" href="${BASE}sec/${s.id}.html"><span class="lb">القسم كامل</span><b>${esc(s.title)}</b></a></nav>
+  <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2، 3 ديسمبر 2026.</p>
+</main>`;
+    fs.writeFileSync(path.join(tdir,b.id+'.html'),shell({title:bTitle(b)+' · '+s.title+' · افهم النفسية',back:BASE,h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main:tmain}));
+    ALLTOPIC.push('sec/'+s.id+'/'+b.id+'.html');
+  });
 });
 
-console.log('built index.html + '+C.sections.length+' section pages');
+console.log('built index.html + '+C.sections.length+' section pages + '+ALLTOPIC.length+' topic pages');
+console.log('TOPICS='+JSON.stringify(ALLTOPIC));

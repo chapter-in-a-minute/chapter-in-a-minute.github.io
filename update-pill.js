@@ -19,8 +19,8 @@
     var s = document.createElement('style');
     s.id = 'up-style';
     s.textContent =
-      '#up-toast{position:fixed;z-index:2147482000;left:50%;top:calc(8px + env(safe-area-inset-top,0px));' +
-      'transform:translate(-50%,-140%);opacity:0;pointer-events:none;' +
+      '#up-toast{position:fixed;z-index:2147482000;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));' +
+      'transform:translate(-50%,160%);opacity:0;pointer-events:none;' +
       'background:#0e3440;color:#f5efe3;border:1px solid rgba(176,141,63,.55);border-radius:999px;' +
       'padding:8px 16px;font-size:.84rem;font-weight:700;line-height:1.2;white-space:nowrap;' +
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;" +
