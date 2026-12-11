@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub20261211upd7';
+const BUILD = 'hub20261211upd8';
 const SHELL = 'hub-shell-' + BUILD;
 /* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
    لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ.
@@ -197,6 +197,7 @@ async function anyShell(pth) {
 async function fromCaches(req) {
   for (const name of [SHELL].concat(PREV)) {
     try {
+      if (!(await caches.has(name))) continue; /* ممنوع نفتح كاش مش موجود: caches.open بتنشئه فاضي */
       const c = await caches.open(name);
       const h = (req.mode === 'navigate' ? await c.match(req, { ignoreSearch: true }) : null) || (await c.match(req));
       if (h) return h;
@@ -268,21 +269,6 @@ self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if (k.startsWith('hub-shell-') && k !== SHELL) await caches.delete(k);
     await self.clients.claim();
-    /* ده تحديث؟ يبقى الصفحة اللي فتحت بالنسخة القديمة لازم تتنقل للجديدة لوحدها. */
-    if (hadController) {
-      try {
-        const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-        for (const c of cs) {
-          /* بيت أبويا بس: التطبيقات التانية على نفس الموقع ليها تحديثها وقت ما تتفتح،
-             ومايتعملش reload لتاب فيه شغل مش متحفظ. */
-          let pth = '';
-          try { pth = new URL(c.url).pathname; } catch (e) { continue; }
-          if (pth !== '/' && pth !== '/index.html') continue;
-          try { c.postMessage({ type: 'hub-reload', build: BUILD }); } catch (e) { }
-          try { if (c.navigate) await c.navigate(c.url); } catch (e) { }
-        }
-      } catch (e) { }
-    }
   })());
 });
 
