@@ -306,8 +306,10 @@ if (urlIdx >= 0) {
   const pillPath = path.join(root, 'update-pill.js');
   if (ok('pill: موجود', fs.existsSync(pillPath))) {
     const pill = fs.readFileSync(pillPath, 'utf8');
-    ok('pill: بيبعت skip', pill.includes("'skip'"));
-    ok('pill: بيبعت SKIP_WAITING', pill.includes('SKIP_WAITING'));
+    ok('pill: مفيش زرار انتظار', !pill.includes('حدّث الآن') && !pill.includes('up-pill'));
+    ok('pill: مفيش reload', !pill.includes('location.reload'));
+    ok('pill: مش بيمسك دوس', pill.includes('pointer-events:none'));
+    ok('pill: بيسمع controllerchange', pill.includes('controllerchange'));
     ok('pill: مفيش مورد خارجي', !/https?:\/\//.test(pill));
   }
 }
