@@ -464,6 +464,14 @@ header.top.home h1{font-size:calc(19px*min(var(--z),1.4));white-space:normal;lin
 .allsec.adds{margin-top:22px}
 .totop{position:fixed;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--wine);font-family:var(--font-pt);font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.16);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
+/* شريط سفلي بيحمل زرار «أعلى» بدل ما يطفو فوق النص (١١ ديسمبر ٢٠٢٦) */
+.tobar{position:fixed;inset-inline:0;bottom:0;z-index:25;display:none;justify-content:center;align-items:center;
+  padding:6px 14px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.tobar.on{display:flex}
+.tobar .totop{position:static!important;opacity:1!important;transform:none!important;pointer-events:auto!important;
+  box-shadow:none!important;bottom:auto!important;inset-inline-start:auto!important}
+body:has(.tobar.on){padding-bottom:66px}
+body:has(.shw.open) .tobar,body:has(.zsh.open) .tobar,body:has(#aboutOverlay[style*="display: block"]) .tobar{display:none!important}
 .totop .tarr{font-size:17px;line-height:1}
 :root[data-theme=dark] .totop{background:#16221f;color:var(--goldl);border-color:rgba(255,255,255,.16)}
 body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}

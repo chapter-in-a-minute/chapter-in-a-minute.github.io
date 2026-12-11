@@ -639,15 +639,20 @@ const totalPts = () => BOOKS.reduce((s, b) => s + b.ch.reduce((x, c) => x + c.c,
 const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
 function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-5" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="5" aria-label="تكبير الخط">أ+</button></div>`; }
 function mountTop() {
-    let b = document.getElementById('toTop');
-    if (!b) {
-        b = document.createElement('button');
+    let bar = document.getElementById('tobar');
+    if (!bar) {
+        /* الزرار العائم كان بيقع فوق نص الكتاب (قياس ١١ ديسمبر: ٤٤×٤٤ فوق <main> على ٣٩٠).
+           بقى جوه شريط سفلي بعرض الشاشة، والشريط نفسه بيختفي وهو مش محتاج. */
+        bar = document.createElement('div');
+        bar.id = 'tobar'; bar.className = 'tobar';
+        const b = document.createElement('button');
         b.id = 'toTop'; b.type = 'button'; b.className = 'totop';
         b.setAttribute('aria-label', 'العودة إلى أعلى الصفحة');
         b.innerHTML = '<span class="tarr" aria-hidden="true">↑</span><span class="ttl">أعلى</span>';
         b.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.body.appendChild(b);
-        const upd = () => b.classList.toggle('on', window.scrollY > 480);
+        bar.appendChild(b);
+        document.body.appendChild(bar);
+        const upd = () => bar.classList.toggle('on', window.scrollY > 480);
         addEventListener('scroll', upd, { passive: true });
         upd();
     }

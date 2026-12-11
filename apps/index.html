@@ -62,6 +62,10 @@ html[data-theme="dark"] .brand{color:var(--gold)}
   border-radius:12px;cursor:pointer;box-shadow:var(--shadow);
 }
 .tools button:active,.tools a:active{transform:scale(.96)}
+.tools svg{width:19px;height:19px;display:block;pointer-events:none}
+.tools #tb .i-moon{display:none}
+html[data-theme="dark"] .tools #tb .i-sun{display:none}
+html[data-theme="dark"] .tools #tb .i-moon{display:block}
 .portal{font-weight:700;color:var(--maroon)}
 html[data-theme="dark"] .portal{color:var(--gold)}
 
@@ -146,6 +150,7 @@ footer .fnote{margin-top:6px}
   box-shadow:0 6px 18px rgba(29,43,47,.18);display:none;align-items:center;justify-content:center;
 }
 #top.show{display:flex}
+#top svg{width:20px;height:20px;display:block;pointer-events:none}
 .empty{display:none;text-align:center;color:var(--muted);padding:26px 0}
 .empty.show{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -187,9 +192,9 @@ footer .fnote{margin-top:6px}
     <a class="brand" href="/apps/"><img src="/apps/icon-mark-192-v3.png" alt=""><span>تطبيقاتي</span></a>
     <span class="sp"></span>
     <div class="tools">
-      <button id="f-" type="button" aria-label="تصغير الخط" title="تصغير الخط">أ−</button>
-      <button id="f+" type="button" aria-label="تكبير الخط" title="تكبير الخط">أ+</button>
-      <button id="tb" type="button" aria-label="تغيير الوضع">◐</button>
+      <button id="f-" type="button" aria-label="تصغير الخط" title="تصغير الخط"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 18.4 6 7.6l3.4 10.8"/><path d="M4 14.6h4"/><path d="M13.4 12.4h7"/></svg></button>
+      <button id="f+" type="button" aria-label="تكبير الخط" title="تكبير الخط"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 18.4 6 7.6l3.4 10.8"/><path d="M4 14.6h4"/><path d="M17 9.2v6.4"/><path d="M13.8 12.4h6.4"/></svg></button>
+      <button id="tb" type="button" aria-label="تغيير الوضع" title="الوضع"><svg class="thmico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg></button>
       <a class="portal" href="/" aria-label="بيت أبويا" title="بيت أبويا">بيت أبويا</a>
     </div>
   </div>
@@ -223,7 +228,7 @@ footer .fnote{margin-top:6px}
   </footer>
 </div>
 
-<button id="top" type="button" aria-label="أعلى الصفحة" title="أعلى الصفحة">↑</button>
+<button id="top" type="button" aria-label="أعلى الصفحة" title="أعلى الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5V5.4"/><path d="M5.6 11.8 12 5.4l6.4 6.4"/></svg></button>
 <script>
 (function(){
   var R=document.documentElement;
@@ -232,12 +237,12 @@ footer .fnote{margin-top:6px}
   /* theme */
   var theme=st.get('apps-theme.v1','auto');
   var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)');
+  function isDark(){return theme==='dark'||(theme==='auto'&&!!(mq&&mq.matches))}
   function apply(){
-    var dark=theme==='dark'||(theme==='auto'&&mq&&mq.matches);
+    var dark=isDark();
     R.setAttribute('data-theme',dark?'dark':'light');
     var b=document.getElementById('tb');
-    if(b){b.textContent=theme==='auto'?'◐':theme==='light'?'☀':'☾';
-      b.title=theme==='auto'?'الوضع: تلقائي':theme==='light'?'الوضع: نهاري':'الوضع: ليلي';}
+    if(b){b.title=dark?'الوضع: ليلي':'الوضع: نهاري';b.setAttribute('aria-label','تغيير الوضع — '+b.title);}
     var m=document.querySelector('meta[name=theme-color]');
     if(m)m.setAttribute('content',dark?'#0e1a24':'#0e3440');
   }
@@ -245,7 +250,11 @@ footer .fnote{margin-top:6px}
   if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(theme==='auto')apply()});
   var tb=document.getElementById('tb');
   if(tb)tb.addEventListener('click',function(){
-    theme=theme==='auto'?'light':theme==='light'?'dark':'auto';st.set('apps-theme.v1',theme);apply();});
+    /* القاعدة: الزرار بيقلب الحالة المعروضة نفسها، والحالة تتطبّق قبل ما تتخزن
+       (كان أول ضغط بيكتب «light» من غير ما يغيّر حاجة، فالمستخدم يحس إنه ميت) */
+    theme=isDark()?'light':'dark';
+    apply();
+    st.set('apps-theme.v1',theme);});
   /* font scale */
   var fs=st.get('apps-font.v1',1);
   function setFs(v){fs=Math.min(1.45,Math.max(.85,Math.round(v*100)/100));
