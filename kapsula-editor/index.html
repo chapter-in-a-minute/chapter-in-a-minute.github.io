@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="6fc0f0be60">
+<meta charset="utf-8"><meta name="app-build" content="1da3f4d0cb">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -335,11 +335,15 @@ html[data-theme="dark"] .chip.on::before{border-color:#e6bf5e;box-shadow:0 0 0 3
 .chip>span:not(.dot){position:relative;z-index:2;font-size:11px;line-height:1}
 .chip.pal.editing::before{border-style:dashed!important;border-color:#7c2233!important}
 .palrow{display:flex;align-items:center;gap:4px;margin-top:5px}
-/* اللافتة جوّه الحقل على اليمين، في نص ارتفاعه */
-.fld{position:relative;display:block}
-.fld>label{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:12px;margin:0!important;padding:0 6px;
+/* اللافتة جوّه الحقل على اليمين، في نص ارتفاعه.
+   PATCH66: خصائص فيزيائية (يمين/شمال) بدل المنطقية، وعرض صريح 100% للحقل — عشان الشكل
+   يفضل واحد على كل محرك وكل عرض: اللافتة دايمًا جوّه الحقل، والحقل دايمًا بعرض الكارت. */
+.fld{position:relative!important;display:block!important;padding:0!important;margin:0!important}
+.fld>label{position:absolute!important;top:50%!important;right:12px!important;left:auto!important;bottom:auto!important;
+  transform:translateY(-50%)!important;margin:0!important;padding:0 6px!important;
   font-size:12.5px!important;line-height:1!important;color:#7c2233;background:#fffdf8;border-radius:6px;pointer-events:none;z-index:2}
-.fld>#phText,.fld>#phFont{padding-inline-start:74px!important;padding-inline-end:14px!important}
+.fld>#phText,.fld>#phFont{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  margin:0!important;padding-right:74px!important;padding-left:14px!important}
 html[data-theme="dark"] .fld>label{color:#e6bf5e;background:#2a2219}
 .palrow .chips{margin-top:0!important;flex:1 1 auto;min-width:0;gap:0!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .palbtn{flex:0 0 44px;width:44px;height:44px;border-radius:999px;border:1px solid #dcc9a2;background:#fffdf8;color:#7c2233;font-family:inherit;font-weight:700;font-size:11px;line-height:1.1;padding:0;cursor:pointer}
@@ -493,7 +497,9 @@ const QFONT="ArefRuqaa,Amiri,system-ui,sans-serif";   // خط القول الآ�
 let PQ_AUTO=true;
 let TITLE_BAR_SCALE=0.7; /* اختيار أبونا ٢ — ٧٠٪، بيتحكم فيه من الشريط */
 const QGAP=6;
+const TITLE_LIFT=2.5; /* PATCH66 العنوان بيطلع لفوق جوه الشريط الأسود ٢.٥ وحدة (الفراغ اللي فوقه بيقل) */
 const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',gold:'#E6BF5E',
+         titleYellow:'#FFD400', /* PATCH66 لون عنوان الشريط الأسود: أصفر */
          nameRed:'#9B0000',navy:'#00005A',verseRed:'#8B0000',quoteBlue:'#00005A',footer:'#000050'};
 const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
          bodyTop:136,bodyBottom:734,padL:13,padR:13,footerY:750}
@@ -1134,12 +1140,16 @@ function renderCapsule(ctx,data,S,Hx){
   ctx.textAlign='center';
   const tx=205;
   const tAsc=tm.actualBoundingBoxAscent||0, tDsc=tm.actualBoundingBoxDescent||0;
-  const ty=barTop+(G.blackH+tAsc-tDsc)/2;
+  /* PATCH66: العنوان بيطلع لفوق بقدر TITLE_LIFT، بس عمره ما يقرب من حرف الشريط العلوي
+     أقل من وحدتين — لو العنوان كبير (١٠٠٪) الرفع بيقل لوحده. */
+  const slack=(G.blackH-(tAsc+tDsc))/2;
+  const lift=Math.max(0,Math.min(TITLE_LIFT,slack-2));
+  const ty=barTop+(G.blackH+tAsc-tDsc)/2-lift;
   ctx.lineJoin='round';
   const swK=tfs*0.145, swY=tfs*0.0586;
   ctx.lineWidth=swK; ctx.strokeStyle='#000'; ctx.strokeText(data.title,tx,ty);
-  ctx.fillStyle=C.gold; ctx.fillText(data.title,tx,ty);
-  ctx.lineWidth=swY; ctx.strokeStyle=C.gold; ctx.strokeText(data.title,tx,ty);
+  ctx.fillStyle=C.titleYellow; ctx.fillText(data.title,tx,ty);
+  ctx.lineWidth=swY; ctx.strokeStyle=C.titleYellow; ctx.strokeText(data.title,tx,ty);
   }
 
   // body — متوسّط بين اليمين والشمال على مركز الإطار بالظبط
