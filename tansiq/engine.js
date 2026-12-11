@@ -706,11 +706,12 @@
         if (!w0 || w0.length < 3) continue;
         var k0 = key(norm(w0));
         if (!counts[k0] || !isDistinctive(k0)) continue;
-        var base = norm(w0);
+        /* التجميع على المفتاح المطبَّع مش على الشكل المكتوب: «المحبة» و«محبة» و«ومحبة» كلمة واحدة */
+        var base = k0;
         if (seenR[base]) continue;
         seenR[base] = 1;
         cnt[base] = (cnt[base] || 0) + counts[k0];
-        disp[base] = w0;
+        if (!disp[base]) disp[base] = w0;   /* أول شكل اتكتب في المقال هو اللي يظهر */
       }
       var arr0 = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
       for (var a0 = 0; a0 < arr0.length && hot.length < 4; a0++) hot.push(disp[arr0[a0]]);
