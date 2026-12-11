@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="b19a63d5e1">
+<meta charset="utf-8"><meta name="app-build" content="b19c40d7e2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -382,7 +382,7 @@ html body .grid{gap:12px!important}
 .dw-spins .dw .whi{font-size:calc(22px*var(--z,1))!important;font-weight:700!important;padding:0 1px!important;line-height:1!important;min-height:0!important;overflow:visible!important;text-overflow:clip!important}
 .dw-spins .dw .whi[aria-selected="true"]{font-weight:900!important}
 /* حركة سلسة: وقوف على كل رقم مع انسيابية، ونفس الوقفة في النص */
-.dw-spins .dw .wh{scroll-behavior:smooth!important;scroll-snap-type:y mandatory!important}
+.dw-spins .dw .wh{scroll-behavior:auto!important;scroll-snap-type:y mandatory!important;-webkit-overflow-scrolling:touch!important}
 .dw-spins .dw .whi{scroll-snap-align:center!important;scroll-snap-stop:always!important}
 /* PATCH71: مربع التاريخ يلتصق بالهيدر */
 .wrap{padding-top:2px!important}
@@ -1577,6 +1577,17 @@ function wheelNearest(w){
 /* PATCH77: بعد أي سحب — الرقم اللي وقفت عليه العجلة هو اللي بيتسجل.
    الحساب القديم (scrollTop / rowHeight) بيغلط لأنه بيهمل المسافة اللي فوق أول عنصر،
    فالعجلة كانت تقف على رقم والقيمة تفضل على رقم تاني. */
+function whenStill(w,cb){
+  var last=null, still=0;
+  (function tick(){
+    if(!w.isConnected) return;
+    var v=w.scrollTop;
+    if(last!==null && Math.abs(v-last)<0.5){ still++; } else { still=0; }
+    last=v;
+    if(still>=3){ cb(); return; }
+    requestAnimationFrame(tick);
+  })();
+}
 function settleWheel(w){
   if(!w) return;
   var items=[].slice.call(w.querySelectorAll('.whi')); if(!items.length) return;
@@ -1635,7 +1646,7 @@ function mountDateWheels(){
     ['d','m','y'].forEach(function(k){
       var w=document.getElementById('w-'+k); if(!w||w.__wBound) return; w.__wBound=1;
       var start=function(){ __whDrag=1; w.__whUser=1; };
-      var end=function(){ __whDrag=0; clearTimeout(__whT); __whT=setTimeout(function(){ if(w.__whUser){ w.__whUser=0; settleWheel(w); } }, 220); };
+      var end=function(){ __whDrag=0; clearTimeout(__whT); whenStill(w,function(){ if(w.__whUser){ w.__whUser=0; settleWheel(w); } }); };
       w.addEventListener('pointerdown',start,{passive:true});
       w.addEventListener('touchstart',start,{passive:true});
       w.addEventListener('wheel',start,{passive:true});
@@ -1644,7 +1655,7 @@ function mountDateWheels(){
       w.addEventListener('pointercancel',end,{passive:true});
       w.addEventListener('touchend',end,{passive:true});
       w.addEventListener('touchcancel',end,{passive:true});
-      w.addEventListener('scroll',function(){ if(__whDrag||!w.__whUser) return; clearTimeout(__whT); __whT=setTimeout(function(){ if(w.__whUser){ w.__whUser=0; settleWheel(w); } },220); },{passive:true});
+      w.addEventListener('scroll',function(){ if(__whDrag||!w.__whUser) return; whenStill(w,function(){ if(w.__whUser){ w.__whUser=0; settleWheel(w); } }); },{passive:true});
     });
   }catch(e){}
 }

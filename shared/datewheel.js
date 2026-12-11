@@ -11,9 +11,26 @@
   var lastDragEnd = 0;   /* آخر سحب بالماوس: نمنع الكليك اللي بعده */
   'use strict';
 
+  /* PATCH80: scrollTop بوحدة الـlayout، و getBoundingClientRect بوحدة الشاشة.
+     لو فيه CSS zoom على أي أب (عجلة صياغة جوّه حاوية zoom:.85) الرقمين بيختلفوا
+     (34 ضد 28.89) فكل حساب index × rowH كان بيقصر → العجلة تنط لقدّام وتختار رقم غلط.
+     هنا بنقسم على حاصل الـzoom، فالنتيجة بوحدة الـscrollTop. من غير zoom (باقي
+     التطبيقات) الحاصل = 1 والرقم بيرجع زي ما هو بالظبط، مفيش أي تغيير في سلوكها. */
+  var zoomOf = function (el) {
+    var z = 1, n = el;
+    while (n && n.nodeType === 1) {
+      var zz = parseFloat(getComputedStyle(n).zoom);
+      if (zz && zz > 0 && zz !== 1) z *= zz;
+      n = n.parentElement;
+    }
+    return z;
+  };
   var rowH = function (el) {
     if (!el) return 34;
-    return el.getBoundingClientRect().height || el.offsetHeight || 34;
+    var h = el.getBoundingClientRect().height;
+    if (!h) return el.offsetHeight || 34;
+    var z = zoomOf(el);
+    return z === 1 ? h : h / z;
   };
 
   function markup(o) {
