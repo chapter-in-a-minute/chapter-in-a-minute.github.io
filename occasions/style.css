@@ -532,3 +532,33 @@ html body #app .grid:not(.two) a.row{padding:5px 5px!important;gap:1px!important
 
 /* زر الرجوع في الوضع الليلي */
 :root[data-theme=dark] .bkhub,:root[data-theme=dark] #backPill{background:#241d17!important;border-color:rgba(217,179,106,.7)!important;color:#e5bd6a!important}
+
+/* ═══════════════════════════════════════════════════════════════
+   الفهرس: صور الأقسام اتشالت — ٦ أزرار حبة واحدة في صف واحد
+   (شكل بس — الروابط والترتيب زي ما هما)
+   ═══════════════════════════════════════════════════════════════ */
+html body #app .grid.two.two{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:2px!important}
+html body #app .grid.two a.card{position:relative!important;z-index:0!important;min-height:44px!important;height:44px!important;
+  padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:999px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+html body #app .grid.two a.card::before{content:""!important;position:absolute!important;inset:4px 0!important;z-index:-1!important;
+  border:1px solid var(--occ-gold)!important;border-radius:999px!important;background:var(--occ-ivory)!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
+html body #app .grid.two a.card img.ph{display:none!important}
+html body #app .grid.two a.card .bar{display:none!important}
+html body #app .grid.two a.card .nm{margin:0!important;padding:0 2px!important;font-size:13px!important;line-height:1!important;
+  font-weight:800!important;color:var(--occ-maroon)!important;white-space:nowrap!important;display:block!important}
+/* «مناسبات أخرى» أطول من ٥٥px — بتظهر «أخرى» */
+html body #app .grid.two a.card[href$="/other"] .nm{display:none!important}
+html body #app .grid.two a.card[href$="/other"]::after{content:"أخرى";position:relative;z-index:1;
+  font-size:13px;line-height:1;font-weight:800;color:var(--occ-maroon);padding:0 2px}
+:root[data-theme=dark] html body #app .grid.two a.card::before{background:#181310!important;border-color:rgba(217,179,106,.55)!important}
+:root[data-theme=dark] html body #app .grid.two a.card .nm,
+:root[data-theme=dark] html body #app .grid.two a.card[href$="/other"]::after{color:#e5bd6a!important}
+
+/* الفهرس: الملاحظات والحقوق في آخر الإطار بدل ما الفراغ يتكدّس تحتهم */
+html body .wrap:has(> .grid.two){display:flex!important;flex-direction:column!important}
+html body .wrap:has(> .grid.two) > p.note{margin-top:auto!important}
+html body .wrap:has(> .grid.two) > p.credit{margin-bottom:2px!important}
+/* سطر «صور الأقسام» بقى مش صحيح — الصور اتشالت */
+html body .wrap:has(> .grid.two) > p.credit:not(:has(.credit-name)){display:none!important}
