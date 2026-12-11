@@ -557,8 +557,43 @@ html body #app .grid.two a.card[href$="/other"]::after{content:"أخرى";positi
 :root[data-theme=dark] html body #app .grid.two a.card[href$="/other"]::after{color:#e5bd6a!important}
 
 /* الفهرس: الملاحظات والحقوق في آخر الإطار بدل ما الفراغ يتكدّس تحتهم */
-html body .wrap:has(> .grid.two){display:flex!important;flex-direction:column!important}
-html body .wrap:has(> .grid.two) > p.note{margin-top:auto!important}
-html body .wrap:has(> .grid.two) > p.credit{margin-bottom:2px!important}
+html body .wrap:has(> .grid.two){display:block!important;min-height:auto!important}
+
+
 /* سطر «صور الأقسام» بقى مش صحيح — الصور اتشالت */
 html body .wrap:has(> .grid.two) > p.credit:not(:has(.credit-name)){display:none!important}
+
+/* ═══════════════════════════════════════════════════════════════
+   قائمة القسم بتفتح جوّه نفس الصفحة تحت صف الأزرار
+   ═══════════════════════════════════════════════════════════════ */
+#app .inl{display:flex!important;flex-direction:column!important;gap:6px!important;margin:10px 0 4px!important}
+#app .inl[hidden]{display:none!important}
+#app .inl .inl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:0 4px;margin-bottom:2px;color:var(--occ-ink2);font-size:12px;font-weight:700}
+#app .inl .inl-x{appearance:none;border:0;background:transparent;color:var(--occ-gold);font:700 12px/1 inherit;
+  min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#app .inl a.inl-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  min-height:44px!important;padding:8px 12px!important;border:1px solid var(--occ-gold)!important;border-radius:14px!important;
+  background:var(--occ-ivory)!important;text-decoration:none!important;box-shadow:0 2px 6px rgba(90,60,30,.08)!important}
+#app .inl a.inl-row .inl-n{color:var(--occ-maroon);font-size:14px;font-weight:700;line-height:1.35}
+#app .inl a.inl-row .inl-c{color:var(--occ-ink2);font-size:11.5px;font-weight:400;white-space:nowrap}
+#app .grid.two a.card[aria-expanded="true"]::before{background:var(--occ-gold-soft)!important}
+:root[data-theme=dark] #app .inl a.inl-row{background:#181310!important;border-color:rgba(217,179,106,.55)!important}
+:root[data-theme=dark] #app .inl a.inl-row .inl-n{color:#e5bd6a!important}
+:root[data-theme=dark] #app .inl a.inl-row .inl-c{color:#9fb1b6!important}
+:root[data-theme=dark] #app .inl .inl-head{color:#9fb1b6!important}
+:root[data-theme=dark] #app .grid.two a.card[aria-expanded="true"]::before{background:#241d17!important}
+
+/* كارت «تابع من حيث توقفت»: بلوك كامل مش حبة ٤٤px (كان النص بيطلع بره الحبة) */
+#app a.cont{height:auto!important;min-height:44px!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;gap:2px!important;padding:8px 12px!important;
+  border:1px solid var(--occ-gold)!important;border-radius:14px!important;background:var(--occ-ivory)!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.08)!important;text-decoration:none!important}
+#app a.cont::before{content:none!important;display:none!important}
+#app a.cont .ck{font-size:11px!important;line-height:1.2!important;color:var(--occ-gold)!important;font-weight:700!important}
+#app a.cont .ct{font-size:15px!important;line-height:1.35!important;color:var(--occ-maroon)!important;font-weight:700!important}
+#app a.cont .cs{font-size:11px!important;line-height:1.25!important;color:var(--occ-ink2)!important}
+:root[data-theme=dark] #app a.cont{background:#181310!important;border-color:rgba(217,179,106,.55)!important}
+:root[data-theme=dark] #app a.cont .ck{color:#d9b36a!important}
+:root[data-theme=dark] #app a.cont .ct{color:#e5bd6a!important}
+:root[data-theme=dark] #app a.cont .cs{color:#9fb1b6!important}

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="occasions-20261211-1350">
+<meta name="app-build" content="occasions-20261211-1400">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -96,5 +96,50 @@
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;if((t.classList&&t.classList.contains('bkhub'))||(u.pathname==='/'&&!u.search&&!u.hash))return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
+<script>/* قائمة القسم بتفتح جوّه نفس الصفحة تحت صف الأزرار — من غير انتقال لصفحة تانية */
+(function(){
+  var lite=null, cur=null, loading=false;
+  var box=null;
+  function grid(){return document.querySelector('#app .grid.two');}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function cnt(n){ if(n===1) return 'عظة واحدة'; if(n===2) return 'عظتان'; if(n>=3&&n<=10) return n+' عظات'; return n+' عظة'; }
+  function getBox(){ if(!box){ box=document.createElement('div'); box.id='inlBox'; box.className='inl'; box.hidden=true; } return box; }
+  function place(){ var g=grid(); if(!g) return null; var b=getBox(); if(b.previousElementSibling!==g) g.insertAdjacentElement('afterend', b); return b; }
+  function mark(){ var g=grid(); if(!g) return; [].forEach.call(g.querySelectorAll('a.card'), function(a){ a.setAttribute('aria-expanded', a.getAttribute('href').split('/').pop()===cur ? 'true':'false'); }); }
+  function close(){ cur=null; var b=document.getElementById('inlBox'); if(b){ b.hidden=true; b.innerHTML=''; } mark(); }
+  function render(sid){
+    var b=place(); if(!b||!lite) return;
+    var sec=(lite.sections||[]).filter(function(s){return s.id===sid;})[0];
+    if(!sec){ b.hidden=true; return; }
+    var rows=(sec.titles||[]).map(function(t,i){
+      var n=t.s?t.s.length:0;
+      return '<a class="inl-row" href="#/t/'+sid+'/'+i+'"><span class="inl-n">'+esc(t.n)+'</span><span class="inl-c">'+cnt(n)+'</span></a>';
+    }).join('');
+    b.innerHTML='<div class="inl-head"><span>'+esc(sec.name)+'</span><button class="inl-x" type="button">إغلاق ✕</button></div>'+rows;
+    b.hidden=false;
+  }
+  function load(cb){
+    if(lite) return cb();
+    if(loading) return;
+    loading=true;
+    fetch('data/occ-lite.json',{cache:'force-cache'}).then(function(r){return r.json();}).then(function(d){ lite=d; loading=false; cb(); }).catch(function(){ loading=false; });
+  }
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    if(t&&t.closest&&t.closest('.inl-x')){ e.preventDefault(); close(); return; }
+    var a=t&&t.closest?t.closest('#app .grid.two a.card'):null;
+    if(!a) return;
+    var sid=(a.getAttribute('href')||'').split('/').pop();
+    if(!sid) return;
+    e.preventDefault(); e.stopPropagation();
+    load(function(){ if(cur===sid){ close(); return; } cur=sid; render(sid); mark(); });
+  }, true);
+  window.addEventListener('hashchange', function(){ if(!grid()){ cur=null; var b=document.getElementById('inlBox'); if(b){ b.hidden=true; b.innerHTML=''; } } else if(cur){ render(cur); mark(); } });
+  document.addEventListener('DOMContentLoaded', function(){
+    var app=document.getElementById('app');
+    if(!app||!window.MutationObserver) return;
+    new MutationObserver(function(){ if(cur && grid() && !document.getElementById('inlBox')) { render(cur); mark(); } }).observe(app,{childList:true});
+  });
+})();</script>
 </body>
 </html>
