@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="b19f2c7a83">
+<meta charset="utf-8"><meta name="app-build" content="b19a63d5e1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -1566,7 +1566,31 @@ function syncDwSel(){
    المسافة اللي فوق أول عنصر وتغيّر ارتفاع الصف بعد ما الخط بيتحمّل — فالنتيجة
    إن الصف اللي في النص بيبقى غير المختار (وده «تعارض البكرة مع اليوم»).
    دلوقتي بنحسب من offsetTop بتاع العنصر نفسه وارتفاع العجلة، ومن مكان واحد. */
+var __whDrag=0, __whT=0;
+function wheelNearest(w){
+  var items=[].slice.call(w.querySelectorAll('.whi')); if(!items.length) return -1;
+  var wr=w.getBoundingClientRect(), mid=wr.top+wr.height/2, best=-1, bd=1e9;
+  items.forEach(function(b,ix){ var r=b.getBoundingClientRect(), d=Math.abs((r.top+r.height/2)-mid);
+    if(d<bd){ bd=d; best=ix; } });
+  return best;
+}
+/* PATCH77: بعد أي سحب — الرقم اللي وقفت عليه العجلة هو اللي بيتسجل.
+   الحساب القديم (scrollTop / rowHeight) بيغلط لأنه بيهمل المسافة اللي فوق أول عنصر،
+   فالعجلة كانت تقف على رقم والقيمة تفضل على رقم تاني. */
+function settleWheel(w){
+  if(!w) return;
+  var items=[].slice.call(w.querySelectorAll('.whi')); if(!items.length) return;
+  var i=wheelNearest(w); if(i<0) return;
+  var sel=items.findIndex(function(b){ return b.getAttribute('aria-selected')==='true'; });
+  if(i!==sel){
+    var k=w.id.slice(2), s=document.getElementById(k);
+    var v=items[i].dataset.v;
+    if(s && s.value!==v){ s.value=v; s.dispatchEvent(new Event('change',{bubbles:true})); return; }
+  }
+  syncWheels();
+}
 function syncWheels(){
+  if(__whDrag) return;
   ['d','m','y'].forEach(function(k){
     var w=document.getElementById('w-'+k); if(!w) return;
     var items=[].slice.call(w.querySelectorAll('.whi'));
@@ -1607,6 +1631,22 @@ function mountDateWheels(){
   if(keep){var el=document.getElementById(keep); if(el) el.focus({preventScroll:true});}
   syncWheels(); [0,50,120,250,500].forEach(function(t){ setTimeout(syncWheels,t); });
   try{ if(!host.__swObs){ host.__swObs=new MutationObserver(function(){ syncWheels(); requestAnimationFrame(syncWheels); setTimeout(syncWheels,60); }); host.__swObs.observe(host,{childList:true}); } }catch(e){}
+  try{
+    ['d','m','y'].forEach(function(k){
+      var w=document.getElementById('w-'+k); if(!w||w.__wBound) return; w.__wBound=1;
+      var start=function(){ __whDrag=1; w.__whUser=1; };
+      var end=function(){ __whDrag=0; clearTimeout(__whT); __whT=setTimeout(function(){ if(w.__whUser){ w.__whUser=0; settleWheel(w); } }, 220); };
+      w.addEventListener('pointerdown',start,{passive:true});
+      w.addEventListener('touchstart',start,{passive:true});
+      w.addEventListener('wheel',start,{passive:true});
+      w.addEventListener('keydown',start,{passive:true});
+      w.addEventListener('pointerup',end,{passive:true});
+      w.addEventListener('pointercancel',end,{passive:true});
+      w.addEventListener('touchend',end,{passive:true});
+      w.addEventListener('touchcancel',end,{passive:true});
+      w.addEventListener('scroll',function(){ if(__whDrag||!w.__whUser) return; clearTimeout(__whT); __whT=setTimeout(function(){ if(w.__whUser){ w.__whUser=0; settleWheel(w); } },220); },{passive:true});
+    });
+  }catch(e){}
 }
 var __dwT=0;
 ['#d','#m','#y'].forEach(function(sel){ var s=$(sel); if(!s) return;
