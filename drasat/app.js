@@ -96,6 +96,7 @@
 
   /* ---------------- blocks ---------------- */
   var QUOTE = { q: 1, qe: 1, cite: 1, src: 1 };
+  var QINNER = { q: 1, qe: 1, cite: 1, src: 1, url: 1 };
   function blockHTML(b, firstAdded) {
     var t = b[0], add = (b.length === 3 && b[2] === 1);
     var h = '';
@@ -107,7 +108,7 @@
       case 'kv': h += '<div class="kv"><div class="kv-k">' + esc(b[1]) + '</div><div class="kv-x">' + esc(b[2]) + '</div></div>'; break;
       case 'note': h += '<div class="note"><div class="note-k">' + esc(b[1]) + '</div><div>' + esc(b[2]) + '</div></div>'; break;
       case 'key': h += '<div class="keyverse"><span>الآية المفتاحية</span>' + esc(b[1]) + '</div>'; break;
-      case 'url': h += '<a class="srclink" href="' + esc(b[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(b[2] || b[1]) + '</a>'; break;
+      case 'url': h += '<a class="srclink" href="' + esc(b[1]) + '" target="_blank" rel="noopener noreferrer">' + esc((b.length === 3 && b[2] !== 1) ? b[2] : b[1]) + '</a>'; break;
       case 'ltr': h += '<p class="ltr" dir="ltr">' + esc(b[1]) + '</p>'; break;
       case 'label': h += '<div class="blabel">' + esc(b[1]) + '</div>'; break;
       case 'table':
@@ -136,19 +137,22 @@
         if (list[i + 1] && list[i + 1][0] === 'v') { out += '<p class="verse">' + esc(list[i + 1][1]) + '</p>'; i++; }
         out += '</div>'; i++; prevAdd = false; continue;
       }
-      if (t === 'v') { out += '<div class="vblock"><p class="verse">' + esc(b[1]) + '</p></div>'; i++; prevAdd = false; continue; }
       if (QUOTE[t]) {
-        out += '<figure class="quote">';
-        while (i < list.length && QUOTE[list[i][0]]) {
-          var q = list[i];
-          if (q[0] === 'q') out += '<div class="q-ar">' + esc(q[1]) + '</div>';
-          else if (q[0] === 'qe') out += '<div class="q-en">' + esc(q[1]) + '</div>';
-          else if (q[0] === 'cite') out += '<div class="cite">' + esc(q[1]) + '</div>';
+        var qadd = (b.length === 3 && b[2] === 1);
+        out += '<figure class="quote' + (qadd ? ' add' : '') + '">';
+        if (qadd && !prevAdd) out += '<span class="addtag">إضافة</span>';
+        while (i < list.length && QINNER[list[i][0]]) {
+          var q = list[i], qt = q[0];
+          if (qt === 'q' || qt === 'v') out += '<div class="q-ar">' + esc(q[1]) + '</div>';
+          else if (qt === 'qe') out += '<div class="q-en">' + esc(q[1]) + '</div>';
+          else if (qt === 'cite') out += '<div class="cite">' + esc(q[1]) + '</div>';
+          else if (qt === 'url') out += '<a class="qsrc" href="' + esc(q[1]) + '" target="_blank" rel="noopener noreferrer">' + esc((q.length === 3 && q[2] !== 1) ? q[2] : q[1]) + '</a>';
           else out += '<div class="qsrc">' + esc(q[1]) + '</div>';
           i++;
         }
-        out += '</figure>'; prevAdd = false; continue;
+        out += '</figure>'; prevAdd = qadd; continue;
       }
+      if (t === 'v') { out += '<div class="vblock"><p class="verse">' + esc(b[1]) + '</p></div>'; i++; prevAdd = false; continue; }
       var add = (b.length === 3 && b[2] === 1);
       out += blockHTML(b, add && !prevAdd);
       prevAdd = add; i++;
