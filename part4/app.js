@@ -143,6 +143,8 @@
   }
 
   /* ---------------- blocks -> html ---------------- */
+  /* Every cell that carries text (all but the row-label column) becomes a
+     button that opens its own panel. The text itself is never altered. */
   function tableHTML(rows) {
     var cols = 0, i, j;
     for (i = 0; i < rows.length; i++) if (rows[i].length > cols) cols = rows[i].length;
@@ -153,53 +155,87 @@
     h += '</tr></thead><tbody>';
     for (i = 1; i < rows.length; i++) {
       h += '<tr>';
-      for (j = 0; j < rows[i].length; j++) h += '<td>' + boldify(rows[i][j]) + '</td>';
+      for (j = 0; j < rows[i].length; j++) {
+        var cell = rows[i][j] || '';
+        if (j === 0) { h += '<th scope="row">' + boldify(cell) + '</th>'; continue; }
+        h += '<td tabindex="0" role="button" data-c="' + esc(rows[0][j] || '') +
+          '" data-r="' + esc(rows[i][0] || '') + '">' + boldify(cell) + '</td>';
+      }
       h += '</tr>';
     }
     return h + '</tbody>';
   }
+  function tblHTML(rows, i) {
+    return '<div class="tblwrap" data-i="' + i + '">' +
+      '<div class="tblbar"><span class="tblfs-ttl">الجدول</span>' +
+      '<button class="tblfs" type="button" aria-label="عرض الجدول على الشاشة">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>' +
+      '<span>عرض على الشاشة</span></button></div>' +
+      '<div class="tblscroll"><table class="tbl">' + tableHTML(rows) + '</table></div></div>';
+  }
+  /* ---------------- lineage plate ----------------
+     The book prints this tree as four lines of space-aligned text, and those
+     four lines are stored verbatim in data.js (block "tree", field "raw"):
+        1) حنة + يواقيم        مريم العذراء
+        2) مريم الأخرى + كلوبا (يعقوب +يهوذا +سمعان +يوسي)
+        3) ماتان +مريم  صوفيا  اليصابات +زكريا الكاهن  (يوحنا المعمدان)
+        4) مريم   سالومة +زبدي  (يعقوب +يوحنا)
+     Every name, every couple and every child-list below comes from those four
+     lines, in that order. Nothing is added, dropped or re-linked.
+       kids  = the children the source writes between brackets  -> solid line
+       adj   = one name the source puts right after the couple on the same
+               line, exactly like it prints the bracketed ones -> dashed line
+       alone = a name the source leaves on its own             -> no line
+  */
+  var KIN = [
+    { l: 1, fams: [{ pair: ['حنة', 'يواقيم'], kids: ['مريم العذراء'], adj: true }] },
+    { l: 2, fams: [{ pair: ['مريم الأخرى', 'كلوبا'], kids: ['يعقوب', 'يهوذا', 'سمعان', 'يوسي'] }] },
+    { l: 3, fams: [{ pair: ['ماتان', 'مريم'], kids: ['صوفيا'], adj: true },
+                   { pair: ['اليصابات', 'زكريا الكاهن'], kids: ['يوحنا المعمدان'] }] },
+    { l: 4, fams: [{ alone: 'مريم' },
+                   { pair: ['سالومة', 'زبدي'], kids: ['يعقوب', 'يوحنا'] }] }
+  ];
   function kinHTML(tr) {
-    function box(t, cls) { return '<b class="kbx' + (cls ? ' ' + cls : '') + '">' + esc(t) + '</b>'; }
-    var PLUS = '<i class="kpl">+</i>';
-    function unit(rowHTML, kidList, note, kidNote) {
-      var s = '<div class="kfam"><div class="krow">' + rowHTML + '</div>';
-      if (note) s += '<div class="knote">' + esc(note) + '</div>';
-      if (kidList && kidList.length) {
-        s += '<span class="kstem"></span><div class="kkids">' +
-          kidList.map(function (n) { return box(n, 'kkid'); }).join('') + '</div>';
-        if (kidNote) s += '<div class="knote">' + esc(kidNote) + '</div>';
-      }
-      return s + '</div>';
+    function nm(t, l, cls) {
+      return '<button class="kname' + (cls ? ' ' + cls : '') + '" type="button" data-l="' + l + '">' +
+        esc(t) + '</button>';
     }
-    var s = '<div class="kin2">';
-    /* his line 1:  حنة + يواقيم        مريم العذراء */
-    s += '<div class="klane">' +
-      unit(box('حنة') + PLUS + box('يواقيم')) +
-      unit(box('مريم العذراء')) +
-      '</div>';
-    /* his line 2:  مريم الأخرى + كلوبا (يعقوب +يهوذا +سمعان +يوسي) */
-    s += '<div class="klane">' +
-      unit(box('مريم الأخرى') + PLUS + box('كلوبا'),
-        ['يعقوب', 'يهوذا', 'سمعان', 'يوسي'],
-        'شقيقة السيدة العذراء · زوجة كلوبا', 'أولاد خالته') +
-      '</div>';
-    /* his line 3:  ماتان +مريم   صوفيا   اليصابات +زكريا الكاهن (يوحنا المعمدان) */
-    s += '<div class="klane">' +
-      unit(box('ماتان') + PLUS + box('مريم')) +
-      unit(box('صوفيا')) +
-      unit(box('اليصابات') + PLUS + box('زكريا الكاهن'), ['يوحنا المعمدان']) +
-      '</div>';
-    /* his line 4:  مريم   سالومة +زبدي (يعقوب +يوحنا) */
-    s += '<div class="klane">' +
-      unit(box('مريم')) +
-      unit(box('سالومة') + PLUS + box('زبدي'), ['يعقوب', 'يوحنا']) +
-      '</div>';
+    var s = '<div class="kin">';
+    KIN.forEach(function (row) {
+      s += '<div class="kline k' + row.l + '" data-l="' + row.l + '">';
+      row.fams.forEach(function (f) {
+        s += '<div class="kfam">';
+        if (f.pair) {
+          s += '<div class="kpair">' + nm(f.pair[0], row.l) + '<i class="kplus">+</i>' +
+            nm(f.pair[1], row.l) + '</div>';
+          if (f.kids) {
+            s += '<span class="kdown' + (f.adj ? ' adj' : '') + '"></span>' +
+              '<div class="kkids" style="--n:' + f.kids.length + '">' +
+              f.kids.map(function (k) { return nm(k, row.l, 'kkid'); }).join('') + '</div>';
+          }
+        } else {
+          s += '<div class="kpair">' + nm(f.alone, row.l, 'klone') + '</div>';
+        }
+        s += '</div>';
+      });
+      s += '</div>';
+    });
     s += '</div>';
-    return '<div class="plate"><div class="plate-in">' + s + '</div>' +
+    var leg = '<div class="kleg">' +
+      '<span class="klg"><i class="kseg"></i>الأبناء كما وردوا بين قوسين في المصدر</span>' +
+      '<span class="klg"><i class="kseg dash"></i>اسم ورد بعد الزوجين في نفس سطر المصدر</span>' +
+      '</div>';
+    /* the explanatory card: the book's own sentences, outside the drawing */
+    var foot = '<div class="kfoot"><span class="kfmark">توضيح</span><ul>' +
+      '<li>«مريم الأخرى»: «مريم زوجة كلوبا وشقيقة السيدة العذراء مريم والتي يُطلق عليها مريم الأخرى».</li>' +
+      '<li>«يوسى وسمعان ويهوذا … أُطلق عليهم اخوة الرب لأنهم أولاد خالته» (مت 13: 55)، (مر 6: 3).</li>' +
+      '<li>يعقوب بن كلوبا هو «يعقوب الصغير» (مر 15: 40)، «وذلك تميزًا له عن ق. يعقوب الكبير بن زبدي».</li>' +
+      '</ul><span class="kfnote">من نص القسم — ليس من الرسم نفسه</span></div>';
+    return '<div class="plate"><div class="plate-in">' + s + leg + '</div>' +
       '<button class="rawtoggle" type="button">النص الأصلي</button>' +
       '<pre class="rawpre" dir="rtl" hidden>' +
       tr.raw.map(function (l) { return esc(l); }).join('\n') + '</pre>' +
-      '</div>';
+      '</div>' + foot;
   }
   function fitKin() {
     var svg = view.querySelector('.kin');
@@ -364,14 +400,23 @@
     }
     return out.length ? out : [b];
   }
+  /* a short numbered line such as "1- الثبات في الوصية الإلهية" is a sub-heading
+     in the book's own layout, not a sentence. It only gets a style of its own;
+     its words are not touched. */
+  function isStep(x) {
+    var t = plainOf(String(x)).replace(/\s+/g, ' ').trim();
+    return t.length > 0 && t.length <= 34 &&
+      /^[\u0660-\u0669\d]{1,2}\s*[-\u2013.]\s*\S/.test(t);
+  }
   function blockItemHTML(b, i) {
     var t = b[0], x = b[1], html = '';
     if (t !== 'table' && t !== 'tree') html = boldify(x);
-    if (t === 'table') return '<div class="tblwrap" data-i="' + i + '"><table class="tbl">' + tableHTML(x) + '</table></div>';
+    if (t === 'table') return tblHTML(x, i);
     if (t === 'tree') return '<div class="treewrap" data-i="' + i + '">' + kinHTML(x) + '</div>';
     if (t === 'v') return '<div class="v" data-i="' + i + '">' + html + '</div>';
     if (t === 'li') return '<div class="li" data-i="' + i + '"><span>' + html + '</span></div>';
     if (t === 'pre') return '<pre class="pre" data-i="' + i + '">' + html + '</pre>';
+    if (t === 'p' && isStep(x)) return '<p class="p kstep" data-i="' + i + '">' + html + '</p>';
     return '<p class="p" data-i="' + i + '">' + html + '</p>';
   }
   function renderTopics(sec) {
@@ -416,11 +461,12 @@
         return;
       }
       var item;
-      if (t === 'table') item = '<div class="tblwrap" data-i="' + i + '"><table class="tbl">' + tableHTML(x) + '</table></div>';
+      if (t === 'table') item = tblHTML(x, i);
       else if (t === 'tree') item = '<div class="treewrap" data-i="' + i + '">' + kinHTML(x) + '</div>';
       else if (t === 'v') item = '<div class="v" data-i="' + i + '">' + html + '</div>';
       else if (t === 'li') item = '<div class="li" data-i="' + i + '"><span>' + html + '</span></div>';
       else if (t === 'pre') item = '<pre class="pre" data-i="' + i + '">' + html + '</pre>';
+      else if (t === 'p' && isStep(x)) item = '<p class="p kstep" data-i="' + i + '">' + html + '</p>';
       else item = '<p class="p" data-i="' + i + '">' + html + '</p>';
 
       if (deco && (t === 'li' || t === 'p')) {
@@ -971,6 +1017,99 @@
     var sel = view.querySelectorAll('.vsel');
     for (var i = 0; i < sel.length; i++) sel[i].classList.remove('vsel');
     if (!on) v.classList.add('vsel');
+  });
+
+  /* ---------------- lineage: tap a name to hold its line ---------------- */
+  view.addEventListener('click', function (e) {
+    var kin = view.querySelector('.kin');
+    if (!kin) return;
+    var b = e.target.closest ? e.target.closest('.kname') : null;
+    if (!b) {
+      if (!e.target.closest || !e.target.closest('.kin')) {
+        Array.prototype.forEach.call(kin.querySelectorAll('.on'), function (x) { x.classList.remove('on'); });
+        kin.classList.remove('focus');
+      }
+      return;
+    }
+    var l = b.getAttribute('data-l'), was = b.classList.contains('on');
+    Array.prototype.forEach.call(kin.querySelectorAll('.on'), function (x) { x.classList.remove('on'); });
+    kin.classList.remove('focus');
+    if (was) return;
+    b.classList.add('on');
+    kin.classList.add('focus');
+    var ln = kin.querySelector('.kline[data-l="' + l + '"]');
+    if (ln) ln.classList.add('on');
+  });
+
+  /* ---------------- tables: cell panel + full screen ---------------- */
+  var SHEET = null;
+  function sheet() {
+    if (SHEET) return SHEET;
+    SHEET = document.createElement('div');
+    SHEET.className = 'cellov';
+    SHEET.hidden = true;
+    SHEET.innerHTML = '<div class="cellcard" role="dialog" aria-modal="true">' +
+      '<div class="celltop"><span class="cellcol"></span><span class="cellrow"></span></div>' +
+      '<div class="cellbody"></div>' +
+      '<div class="cellfoot"><button class="cellclose" type="button">إغلاق</button></div></div>';
+    SHEET.addEventListener('click', function (e) {
+      if (e.target === SHEET || (e.target.closest && e.target.closest('.cellclose'))) closeSheet();
+    });
+    document.body.appendChild(SHEET);
+    return SHEET;
+  }
+  function closeSheet() {
+    if (!SHEET || SHEET.hidden) return;
+    SHEET.hidden = true;
+    document.body.classList.remove('cell-open');
+  }
+  function openCell(td) {
+    var s = sheet();
+    s.querySelector('.cellcol').textContent = td.getAttribute('data-c') || '';
+    s.querySelector('.cellrow').textContent = td.getAttribute('data-r') || '';
+    s.querySelector('.cellbody').innerHTML = td.innerHTML;
+    s.hidden = false;
+    document.body.classList.add('cell-open');
+    s.querySelector('.cellclose').focus();
+  }
+  function closeFs() {
+    var f = document.querySelector('.tblwrap.fs');
+    if (!f) return;
+    f.classList.remove('fs');
+    var b = f.querySelector('.tblfs');
+    if (b) b.querySelector('span').textContent = 'عرض على الشاشة';
+    document.body.classList.remove('tblfs-open');
+    window.scrollTo({ top: f.getBoundingClientRect().top + window.pageYOffset - 120 });
+    fitTables();
+  }
+  view.addEventListener('click', function (e) {
+    var fsb = e.target.closest ? e.target.closest('.tblfs') : null;
+    if (fsb) {
+      var w = fsb.closest('.tblwrap'), on = w.classList.contains('fs');
+      if (on) { closeFs(); return; }
+      w.classList.add('fs');
+      fsb.querySelector('span').textContent = 'إغلاق';
+      document.body.classList.add('tblfs-open');
+      fitTables();
+      return;
+    }
+    var td = e.target.closest ? e.target.closest('.tbl td[data-c]') : null;
+    if (td) { openCell(td); return; }
+  });
+  view.addEventListener('keydown', function (e) {
+    var td = e.target.closest ? e.target.closest('.tbl td[data-c]') : null;
+    if (!td) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCell(td); }
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (SHEET && !SHEET.hidden) { closeSheet(); return; }
+    closeFs();
+  });
+  window.addEventListener('hashchange', function () {
+    closeSheet();
+    var f = document.querySelector('.tblwrap.fs');
+    if (f) { f.classList.remove('fs'); document.body.classList.remove('tblfs-open'); }
   });
 
   window.addEventListener('scroll', updateProgress, { passive: true });
