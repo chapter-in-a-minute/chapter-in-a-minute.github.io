@@ -146,7 +146,13 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'tansiq-20261211-1420';
+const BUILD = 'tansiq-20261211-1830';
+
+/* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
+function bustReq(req) {
+  var u = req.url, sep = u.indexOf('?') < 0 ? '?' : '&';
+  return new Request(u + sep + 'b=' + encodeURIComponent(BUILD), { cache: 'no-store' });
+}
 const SHELL = 'tansiq-shell-' + BUILD;
 const IMMC = 'tansiq-imm-' + BUILD;
 const DATA = 'tansiq-data-' + BUILD;
@@ -241,7 +247,7 @@ self.addEventListener('fetch', function (e) {
     healShell();
     e.respondWith((async function () {
       try {
-        const r = await fetch(req, { cache: 'no-cache' });
+        const r = await fetch(bustReq(req));
         if (r && r.ok) { const c = await caches.open(SHELL); c.put('index.html', r.clone()).catch(function () { }); return r; }
       } catch (err) { }
       const c = await caches.open(SHELL);
@@ -266,6 +272,21 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
+  /* b17: الكود (CSS/JS) الشبكة الأول بمهلة، والكاش احتياطي. */
+  if (/\.(css|js)$/.test(p)) {
+    e.respondWith((async function () {
+      try {
+        const r = await Promise.race([
+          fetch(bustReq(req)),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 3000))
+        ]);
+        if (r && r.ok) { const c2 = await caches.open(SHELL); c2.put(req, r.clone()).catch(function () { }); return r; }
+      } catch (err) { }
+      const c1 = await caches.open(IMMC), c2 = await caches.open(SHELL);
+      return (await c1.match(req)) || (await c2.match(req)) || new Response('', { status: 504 });
+    })());
+    return;
+  }
   e.respondWith((async function () {
     const c1 = await caches.open(IMMC), c2 = await caches.open(SHELL);
     const hit = (await c1.match(req)) || (await c2.match(req));

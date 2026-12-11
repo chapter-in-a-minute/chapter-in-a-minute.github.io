@@ -143,14 +143,21 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'chapter-20261211-1530';
-const PREV = ['ekhah-shell-chapter-20261211-1335', 'ekhah-shell-chapter-20261211-1315', 'ekhah-shell-chapter-20261211-1202', 'ekhah-shell-chapter-20261211-1021', 'ekhah-shell-chapter-20261211-0155', 'ekhah-shell-chapter-20261211-0152', 'ekhah-shell-f3a9d120', 'ekhah-shell-c658d419', 'ekhah-shell-a054b540', 'ekhah-shell-484cb474', 'ekhah-shell-400ae1f7', 'ekhah-shell-c4a8d03f', 'ekhah-shell-dcf0c7bd80', 'ekhah-shell-8e9c9d82cc', 'ekhah-shell-b72e8a9d61', 'ekhah-shell-0f03f25a68', 'ekhah-shell-00db468f60', 'ekhah-shell-15cfd9999c', 'ekhah-shell-33ad392764', 'ekhah-shell-58cf9b78', 'ekhah-shell-9f3c1e7b', 'ekhah-shell-4b848f95', 'ekhah-shell-5c7d1e02', 'ekhah-shell-5c7d1e03', 'ekhah-shell-b7d2e041', 'ekhah-shell-c41e8b07']; /* النسخة القديمة للصفحات المفتوحة */
+const BUILD = 'chapter-20261211-1830';
+const PREV = ['ekhah-shell-chapter-20261211-1530', 'ekhah-shell-chapter-20261211-1335', 'ekhah-shell-chapter-20261211-1315', 'ekhah-shell-chapter-20261211-1202', 'ekhah-shell-chapter-20261211-1021', 'ekhah-shell-chapter-20261211-0155', 'ekhah-shell-chapter-20261211-0152', 'ekhah-shell-f3a9d120', 'ekhah-shell-c658d419', 'ekhah-shell-a054b540', 'ekhah-shell-484cb474', 'ekhah-shell-400ae1f7', 'ekhah-shell-c4a8d03f', 'ekhah-shell-dcf0c7bd80', 'ekhah-shell-8e9c9d82cc', 'ekhah-shell-b72e8a9d61', 'ekhah-shell-0f03f25a68', 'ekhah-shell-00db468f60', 'ekhah-shell-15cfd9999c', 'ekhah-shell-33ad392764', 'ekhah-shell-58cf9b78', 'ekhah-shell-9f3c1e7b', 'ekhah-shell-4b848f95', 'ekhah-shell-5c7d1e02', 'ekhah-shell-5c7d1e03', 'ekhah-shell-b7d2e041', 'ekhah-shell-c41e8b07']; /* النسخة القديمة للصفحات المفتوحة */
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/chapter/",P=["ekhah-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 const SHELL = 'ekhah-shell-' + BUILD;
+
+/* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد بيتحط في الاستعلام عشان النسخة
+   الجديدة توصل أول فتحة على النت، والكاش يفضل احتياطي أوفلاين. */
+function bustReq(req) {
+  var u = req.url, sep = u.indexOf('?') < 0 ? '?' : '&';
+  return new Request(u + sep + 'b=' + encodeURIComponent(BUILD), { cache: 'no-store' });
+}
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'appbar.css', 'appbar.js', 'books-index.json', 'sermons.json', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/cairo-arabic-700.woff2', 'fonts/naskh.woff2', 'fonts/arefruqaa-arabic-700.woff2', '/boot-guard.js', '/update-pill.js'];
 const REST = ['books.json', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-48.png', 'icons/hero.jpg', 'fonts/cairo-latin-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/noto-greek-700.woff2'];
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
@@ -193,7 +200,7 @@ function navTO(req) {
   const cached = () => caches.open(SHELL).then(c => c.match('index.html', { ignoreSearch: true })
     .then(h => h || c.match('./')).then(h => h || offline()));
   return Promise.race([
-    fetch(req, { cache: 'reload' }).then(r => {
+    fetch(bustReq(req)).then(r => {
       if (r && r.ok) { const cp = r.clone(); caches.open(SHELL).then(c => c.put('index.html', cp)).catch(() => { }); }
       return r;
     }),
@@ -211,6 +218,15 @@ self.addEventListener('fetch', e => {
   // books.json: network first so updates are seen, fall back to cache
   if (/\/books(-index)?\.json$/.test(url.pathname)) {
     e.respondWith(fetch(req).catch(() => caches.open(SHELL).then(c => c.match(req))));
+    return;
+  }
+  /* b17: الكود (CSS/JS) الشبكة الأول بمهلة، والكاش احتياطي. */
+  if (/\.(css|js)$/.test(url.pathname)) {
+    e.respondWith(Promise.race([
+      fetch(bustReq(req)),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 3000))
+    ]).then(n => { if (n && n.ok && n.type === 'basic') caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { }); return n; })
+      .catch(() => caches.open(SHELL).then(c => c.match(req)).then(h => h || Response.error())));
     return;
   }
   e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; }))));

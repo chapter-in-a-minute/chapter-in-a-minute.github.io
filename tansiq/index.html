@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="tansiq-20261211-1420">
+<meta name="app-build" content="tansiq-20261211-1830">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -35,7 +35,7 @@
 /* تسجيل الـservice worker: مفيش مسح كاش، مفيش إعادة تحميل تلقائية */
 (function(){try{
  if(!('serviceWorker' in navigator))return;
- navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
+ navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){});
 }catch(e){}})();
 </script>
 <script src="/update-pill.js" defer></script></body>
