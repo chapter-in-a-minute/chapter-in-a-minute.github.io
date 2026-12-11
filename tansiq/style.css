@@ -89,7 +89,7 @@ textarea::placeholder{color:var(--muted);opacity:.8}
 .sug .say .sr a{color:inherit}
 .sug .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .sug .acts .btn{width:auto;margin-top:0;min-height:40px;font-size:.9rem;padding:0 14px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
 .chip{position:relative;display:inline-flex;align-items:center;min-height:36px;font-size:.78rem;color:var(--acc);background:rgba(176,141,63,.12);border:1px solid var(--gold-l);border-radius:999px;padding:3px 12px}
 .chip::after{content:"";position:absolute;inset:-4px;border-radius:999px}
 
