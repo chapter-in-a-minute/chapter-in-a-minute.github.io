@@ -38,6 +38,7 @@ html[data-theme="dark"] header.top .moon .thmico .i-moon{display:block}
 .navrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:2px 0 10px}
 header.top h1{font-family:'Amiri',serif;font-weight:700;font-size:2rem;line-height:1.3;margin:2px 0 0;color:var(--acc);text-align:center;padding-inline:48px;max-width:100%;overflow-wrap:break-word}
 header.top h1.lg{font-size:1.62rem}
+html[data-theme="dark"] header.top h1{color:#e6bf5e}
 header.top p{margin:0;font-size:.86rem;color:var(--muted);text-align:center;max-width:32ch}
 @media (min-width:700px){header.top h1{font-size:2.15rem}header.top h1.lg{font-size:1.85rem}header.top p{font-size:.95rem;max-width:46ch}}
 
@@ -50,7 +51,8 @@ header.top p{margin:0;font-size:.86rem;color:var(--muted);text-align:center;max-
 
 /* أزرار */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:var(--sh);width:100%;margin-top:10px}
-html[data-theme="dark"] .btn{color:#1a1512;border-color:var(--acc)}
+html[data-theme="dark"] .btn:not(.ghost){color:#1a1512;border-color:var(--acc)}
+html[data-theme="dark"] .btn.ghost{color:var(--acc);background:var(--card)}
 .btn.ghost{background:var(--card);color:var(--acc);border-color:var(--gold)}
 .btn.small{min-height:42px;font-size:.92rem;padding:0 14px;width:auto;margin-top:0}
 .btn[disabled]{opacity:.5;pointer-events:none}
@@ -66,10 +68,11 @@ textarea::placeholder{color:var(--muted);opacity:.8}
 
 /* شريط الأدوات */
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.tools .ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.tools .ib{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
 .tools .ib.on{border-color:var(--gold);color:var(--acc);box-shadow:0 0 0 3px rgba(176,141,63,.16)}
 .tools .zb{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .tools .zb .ib{border:0;border-radius:0;min-height:40px}
+.tools .ib::after{content:"";position:absolute;inset:-2px}
 .tools .zb .ib+.ib{border-inline-start:1px solid var(--line)}
 .tools .zv{min-width:58px;color:var(--acc)}
 
@@ -86,7 +89,8 @@ textarea::placeholder{color:var(--muted);opacity:.8}
 .sug .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .sug .acts .btn{width:auto;margin-top:0;min-height:40px;font-size:.9rem;padding:0 14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
-.chip{font-size:.78rem;color:var(--acc);background:rgba(176,141,63,.12);border:1px solid var(--gold-l);border-radius:999px;padding:3px 10px}
+.chip{position:relative;display:inline-flex;align-items:center;min-height:36px;font-size:.78rem;color:var(--acc);background:rgba(176,141,63,.12);border:1px solid var(--gold-l);border-radius:999px;padding:3px 12px}
+.chip::after{content:"";position:absolute;inset:-4px;border-radius:999px}
 
 /* البحث */
 .searchbar{display:flex;gap:8px;align-items:center;max-width:100%}
@@ -153,22 +157,24 @@ html[data-theme="dark"] .where.done .wl{color:#6fcf97}
 .where .wl{font-size:.86rem;color:var(--ink);line-height:1.6;flex:1 1 180px}
 .where .wl b{color:var(--acc)}
 .where .mvp{display:inline-flex;gap:4px}
-.where .mv{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:.8rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.where .mv{position:relative;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:.8rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .where .mv:active{background:var(--acc);color:#fff}
+.where .mv::after{content:"";position:absolute;inset:-4px;border-radius:12px}
 .where .lnk{border:0;background:transparent;color:var(--acc);font-family:inherit;font-size:.84rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 2px}
 .saycard{border-inline-start:3px solid var(--gold)}
 .saycard .fa{font-weight:700;color:var(--acc);margin:2px 0 4px}
 
 /* الإلغاء والحذف */
 .sug .shx{display:inline-flex;align-items:center;gap:6px}
-.sug .x{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:inherit;font-size:1.05rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.sug .x{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:inherit;font-size:1.05rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .sug .x:active{background:#7c2233;border-color:#7c2233;color:#fff}
+.sug .x::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 .sug .onchip{font-size:.72rem;font-weight:700;color:#2f6b3d;background:rgba(47,107,61,.1);border-radius:999px;padding:3px 9px}
 .sug.on{border-color:rgba(47,107,61,.45);background:rgba(47,107,61,.04)}
 
 /* صندوق «ابحث بكلمة» جوّه كارت الاقتراحات */
-.kwbox { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, #e6dcc6); }
-.kwl { font-size: 14px; line-height: 1.7; color: var(--ink2, #6b5b45); margin-bottom: 8px; }
+.kwbox { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.kwl { font-size: 14px; line-height: 1.7; color: var(--muted); margin-bottom: 8px; }
 .kwchip { cursor: pointer; font-family: inherit; }
 .kwbox .res { margin-top: 10px; }
 
