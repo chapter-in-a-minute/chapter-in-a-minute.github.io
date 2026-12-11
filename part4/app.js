@@ -187,91 +187,88 @@
                line, exactly like it prints the bracketed ones -> dashed line
        alone = a name the source leaves on its own             -> no line
   */
-  var KIN = [
-    { l: 1, fams: [{ pair: ['حنة', 'يواقيم'], kids: ['مريم العذراء'], adj: true }] },
-    { l: 2, fams: [{ pair: ['مريم الأخرى', 'كلوبا'], kids: ['يعقوب', 'يهوذا', 'سمعان', 'يوسي'] }] },
-    { l: 3, fams: [{ pair: ['ماتان', 'مريم'], kids: ['صوفيا'], adj: true },
-                   { pair: ['اليصابات', 'زكريا الكاهن'], kids: ['يوحنا المعمدان'] }] },
-    { l: 4, fams: [{ alone: 'مريم' },
-                   { pair: ['سالومة', 'زبدي'], kids: ['يعقوب', 'يوحنا'] }] }
-  ];
+  var KIN = {
+    pair: ['ماتان', 'مريم'],
+    kids: [
+      { single: 'مريم', kids: [
+        { pair: ['سالومة', 'زبدي'], kids: ['يعقوب', 'يوحنا'] }
+      ] },
+      { pair: ['حنة', 'يواقيم'], hero: true, kids: [
+        { single: 'مريم العذراء' },
+        { pair: ['مريم الأخرى', 'كلوبا'], dashed: true, kids: ['يعقوب', 'يهوذا', 'سمعان', 'يوسي'] }
+      ] },
+      { single: 'صوفيا', kids: [
+        { pair: ['اليصابات', 'زكريا الكاهن'], kids: ['يوحنا المعمدان'] }
+      ] }
+    ]
+  };
   function kinHTML(tr) {
-    function nm(t, l, cls) {
-      return '<button class="kname' + (cls ? ' ' + cls : '') + '" type="button" data-l="' + l + '">' +
-        esc(t) + '</button>';
+    function nm(t, cls) {
+      return '<span class="kname' + (cls ? ' ' + cls : '') + '">' + esc(t) + '</span>';
     }
-    var s = '<div class="kin">';
-    KIN.forEach(function (row) {
-      s += '<div class="kline k' + row.l + '" data-l="' + row.l + '">';
-      row.fams.forEach(function (f) {
-        s += '<div class="kfam">';
-        if (f.pair) {
-          s += '<div class="kpair">' + nm(f.pair[0], row.l) + '<i class="kplus">+</i>' +
-            nm(f.pair[1], row.l) + '</div>';
-          if (f.kids) {
-            s += '<span class="kdown' + (f.adj ? ' adj' : '') + '"></span>' +
-              '<div class="kkids" style="--n:' + f.kids.length + '">' +
-              f.kids.map(function (k) { return nm(k, row.l, 'kkid'); }).join('') + '</div>';
-          }
-        } else {
-          s += '<div class="kpair">' + nm(f.alone, row.l, 'klone') + '</div>';
-        }
-        s += '</div>';
+    function head(n) {
+      var dash = n.dashed ? ' dash' : '';
+      if (n.pair) {
+        return '<div class="kcoup' + dash + '">' + nm(n.pair[0]) +
+          '<i class="kplus">+</i>' + nm(n.pair[1]) + '</div>';
+      }
+      return '<div class="kcoup one' + dash + '">' + nm(n.single) + '</div>';
+    }
+    function kids(n) {
+      if (!n.kids || !n.kids.length) return '';
+      var leaf = [], subs = [], out = '';
+      n.kids.forEach(function (k) { if (typeof k === 'string') leaf.push(k); else subs.push(k); });
+      subs.forEach(function (k) {
+        out += '<div class="ktkid' + (k.dashed ? ' dash' : '') + (k.hero ? ' hero' : '') + '">' +
+          '<div class="ktnode">' + head(k) + kids(k) + '</div></div>';
       });
-      s += '</div>';
-    });
-    s += '</div>';
-    var leg = '<div class="kleg">' +
-      '<span class="klg"><i class="kseg"></i>الأبناء كما وردوا بين قوسين في المصدر</span>' +
-      '<span class="klg"><i class="kseg dash"></i>اسم ورد بعد الزوجين في نفس سطر المصدر</span>' +
-      '</div>';
-    /* the explanatory card: the book's own sentences, outside the drawing */
+      if (leaf.length) {
+        out += '<div class="ktkid leaf"><div class="kgroup">' +
+          leaf.map(function (t) { return nm(t, 'kleaf'); }).join('') + '</div></div>';
+      }
+      return '<div class="ktkids"><span class="ktspine"></span>' + out + '</div>';
+    }
+    var s = '<div class="kin ktree"><div class="ktroot">' + head(KIN) + '</div>' +
+      '<div class="ksis">' + KIN.kids.map(function (k) {
+        return '<div class="kscard' + (k.hero ? ' hero' : '') + '">' +
+          head(k) + '<span class="kscap">بنت ماتان ومريم</span>' + kids(k) + '</div>';
+      }).join('') + '</div></div>';
+    /* the explanatory card: everything that is not names and lines lives here */
     var foot = '<div class="kfoot"><span class="kfmark">توضيح</span><ul>' +
-      '<li>«مريم الأخرى»: «مريم زوجة كلوبا وشقيقة السيدة العذراء مريم والتي يُطلق عليها مريم الأخرى».</li>' +
-      '<li>«يوسى وسمعان ويهوذا … أُطلق عليهم اخوة الرب لأنهم أولاد خالته» (مت 13: 55)، (مر 6: 3).</li>' +
-      '<li>يعقوب بن كلوبا هو «يعقوب الصغير» (مر 15: 40)، «وذلك تميزًا له عن ق. يعقوب الكبير بن زبدي».</li>' +
-      '</ul><span class="kfnote">من نص القسم — ليس من الرسم نفسه</span></div>';
-    return '<div class="plate"><div class="plate-in">' + s + leg + '</div>' +
+      '<li>الرسم كله مبني على سطر واحد في السنكسار (11 هاتور): «وكان لماثان هذا ثلاث بنات: الأولى مريم باسم والدتها وهي أم سالومي القابلة، والثانية صوفية أم أليصابات والدة القديس يوحنا المعمدان، والثالثة هي هذه القديسة حنة زوجة الصديق يواقيم... بذلك تكون السيدة البتول وسالومي وأليصابات بنات خالات» (سيرة القديسة حنة — السنكسار 11 هاتور، نقلاً عن قاموس آباء الكنيسة للقمص تادرس يعقوب ملطي).</li>' +
+      '<li>الخط المتقطع وحده: «مريم الأخرى» بنت حنة وأخت العذراء، «أخت أمه مريم زوجة كلوبا» (يو 19: 25)، وقال القديس جيروم إن إخوة الرب أولاد مريم زوجة كلوبا أخت العذراء (تفسير مر 6 — القمص تادرس يعقوب). هذا فهم الكنيسة القبطية، وليس نصًا في القسم.</li>' +
+      '<li>«يوسى وسمعان ويهوذا... أُطلق عليهم إخوة الرب لأنهم أولاد خالته» (مت 13: 55)، (مر 6: 3).</li>' +
+      '<li>يعقوب بن كلوبا هو «يعقوب الصغير» (مر 15: 40)، تمييزًا له عن يعقوب الكبير بن زبدي.</li>' +
+      '<li>قول إن حنة تزوجت ثلاثة (يواقيم وكلوبا وسالومة) تقليد غربي متأخر، لا يذكره السنكسار ولا المصادر القبطية؛ والسنكسار يذكر زواجها بيواقيم وحده. لذلك لم يُرسم.</li>' +
+      '</ul><span class="kfnote">من نص القسم ومعه إضافات بمراجعها — ليس من الرسم نفسه</span></div>';
+    return '<div class="plate"><div class="plate-in">' + s + '</div>' +
       '<button class="rawtoggle" type="button">النص الأصلي</button>' +
       '<pre class="rawpre" dir="rtl" hidden>' +
       tr.raw.map(function (l) { return esc(l); }).join('\n') + '</pre>' +
       '</div>' + foot;
   }
   function fitKin() {
-    var svg = view.querySelector('.kin');
-    if (!svg) return;
-    var nodes = svg.querySelectorAll('.knode');
-    if (!nodes.length) return;
-    var MINW = 90, MAXW = 176, PAD = 34, PADC = 44;
-    var need = [], groups = {}, i, g, t;
-    for (i = 0; i < nodes.length; i++) {
-      g = nodes[i]; t = g.querySelector('text');
-      var w = 0;
-      try { w = t.getBBox().width; } catch (e) { w = 0; }
-      if (!w) return;
-      var n = Math.round(w + (g.classList.contains('kcentre') ? PADC : PAD));
-      need.push(n);
-      var k = g.getAttribute('data-g') || ('_' + i);
-      if (!groups[k] || n > groups[k]) groups[k] = n;
-    }
-    var kk = Object.keys(groups);
-    for (i = 0; i < kk.length; i++) {
-      groups[kk[i]] = Math.max(MINW, Math.min(MAXW, groups[kk[i]]));
-    }
-    for (i = 0; i < nodes.length; i++) {
-      g = nodes[i];
-      var r = g.querySelector('rect');
-      var key = g.getAttribute('data-g') || ('_' + i);
-      var nw = Math.max(need[i], groups[key]);
-      r.setAttribute('width', nw);
-      r.setAttribute('x', -nw / 2);
-    }
-    if (document.fonts && document.fonts.ready && !fitKin._w) {
-      fitKin._w = 1;
-      document.fonts.ready.then(function () { fitKin(); });
+    var trees = view.querySelectorAll('.kin.ktree');
+    for (var t = 0; t < trees.length; t++) {
+      var lists = trees[t].querySelectorAll('.ktkids');
+      for (var i = 0; i < lists.length; i++) {
+        var L = lists[i], sp = L.firstElementChild;
+        if (!sp || !sp.classList.contains('ktspine')) continue;
+        var kids = L.children, last = null;
+        for (var j = kids.length - 1; j >= 0; j--) {
+          if (kids[j].classList.contains('ktkid')) { last = kids[j]; break; }
+        }
+        if (!last) { sp.style.height = '0px'; continue; }
+        var box = last.querySelector('.kcoup') || last;
+        var lr = L.getBoundingClientRect(), br = box.getBoundingClientRect();
+        sp.style.height = Math.max(0, Math.round(br.top - lr.top + br.height / 2 + 7)) + 'px';
+      }
     }
   }
 
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { try { fitKin(); } catch (e) { } });
+  }
   var _mc = null;
   function measW(txt, font) {
     if (!_mc) _mc = document.createElement('canvas').getContext('2d');
@@ -1067,8 +1064,12 @@
     var s = sheet();
     s.querySelector('.cellcol').textContent = td.getAttribute('data-c') || '';
     s.querySelector('.cellrow').textContent = td.getAttribute('data-r') || '';
-    s.querySelector('.cellbody').innerHTML = td.innerHTML;
+    var bd = s.querySelector('.cellbody');
+    bd.innerHTML = td.innerHTML;
     s.hidden = false;
+    bd.scrollTop = 0;
+    bd.classList.remove('scroll');
+    if (bd.scrollHeight > bd.clientHeight + 8) bd.classList.add('scroll');
     document.body.classList.add('cell-open');
     s.querySelector('.cellclose').focus();
   }
