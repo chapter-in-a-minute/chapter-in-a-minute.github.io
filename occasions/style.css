@@ -422,3 +422,113 @@ html[data-theme=dark] #backPill .bkar,html.night #backPill .bkar{color:#d9b36a}
 .thmico .i-moon{display:none}
 html[data-theme=dark] .thmico .i-sun{display:none}
 html[data-theme=dark] .thmico .i-moon{display:block}
+
+/* ═══════════════════════════════════════════════════════════════
+   روح «عظات يومية» — أزرار وألوان ومدوّرات (شكل بس، مفيش محتوى)
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --occ-gold:#b08d3f;
+  --occ-gold-soft:#f7ecd6;
+  --occ-ivory:#fffdf7;
+  --occ-maroon:#7c2233;
+  --occ-ink:#1c2a2f;
+  --occ-ink2:#5b686c;
+  --occ-page:#f7f4ee;
+}
+html,body{background:var(--occ-page)!important}
+.wrap{color:var(--occ-ink)}
+
+/* الهيدر الداخلي: حبة ناعمة أصغر */
+.hd{background:var(--occ-gold-soft)!important;border:1px solid var(--occ-gold)!important;border-radius:999px!important;
+    padding:6px 16px!important;margin:0 0 10px!important;text-align:center!important;
+    box-shadow:0 4px 12px rgba(90,60,30,.10)!important}
+.hd h1{color:var(--occ-maroon)!important;font-size:20px!important;font-weight:700!important;line-height:1.4!important;margin:0!important}
+.hd h1 small{color:var(--occ-ink2)!important;font-size:12px!important;font-weight:400!important;display:inline-block;margin-inline-start:6px}
+
+/* كل الأزرار: شكل ٣٦px وجسم ٤٤px للمس */
+.ib,.nav a,.cont,.ib.lhb,.ib.zv,.zb .ib{
+  position:relative!important;z-index:0!important;min-height:44px!important;height:44px!important;
+  padding:4px 12px!important;border:0!important;background:transparent!important;box-shadow:none!important;
+  color:var(--occ-maroon)!important;font-weight:700!important;font-size:15px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important}
+.ib::before,.nav a::before,.cont::before{
+  content:""!important;position:absolute!important;inset:4px 0!important;z-index:-1!important;
+  border:1px solid var(--occ-gold)!important;border-radius:999px!important;background:var(--occ-ivory)!important;
+  box-shadow:0 2px 8px rgba(90,60,30,.10)!important}
+.ib.on::before{background:var(--occ-gold-soft)!important}
+.nav a:first-child::before{background:var(--occ-gold-soft)!important}
+.ib:active,.nav a:active,.cont:active{transform:scale(.97)}
+
+/* البادجات المرقّمة: حبات صغيرة */
+#app .grid:not(.two) a.row .no,#app a.row .no,.sermon .item .in{
+  width:auto!important;min-width:30px!important;height:22px!important;border-radius:999px!important;
+  background:var(--occ-gold-soft)!important;border:1px solid var(--occ-gold)!important;color:var(--occ-maroon)!important;
+  box-shadow:none!important;font-size:12.5px!important;font-weight:800!important;line-height:20px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 8px!important;margin:0!important}
+
+/* الكروت: مسافات أضيق */
+.card,.row,.pts li.pt,.sermon .item{border:1px solid var(--occ-gold)!important;border-radius:18px!important;
+  background:var(--occ-ivory)!important;box-shadow:0 3px 10px rgba(90,60,30,.09)!important}
+.grid{gap:8px!important}
+#app .grid:not(.two) a.row{padding:12px 8px!important;gap:3px!important;justify-content:center!important;align-items:center!important;min-height:0!important}
+#app .grid:not(.two) a.row .tx{gap:1px!important;text-align:center!important}
+#app .grid:not(.two) a.row .tt{font-size:14px!important;line-height:1.4!important;color:var(--occ-maroon)!important}
+#app .grid:not(.two) a.row .sub{display:block!important;font-size:11.5px!important;color:var(--occ-ink2)!important;line-height:1.3!important}
+a.card{padding:12px!important}
+#app .grid.two a.card .nm,#app a.card .nm{color:var(--occ-maroon)!important;font-size:.9rem!important}
+
+/* النصوص */
+#app .grid:not(.two) a.row .tt,#app a.row .tt,.card .nm,.item .is,.crumb a,.sermon .crumb a{color:var(--occ-maroon)!important}
+.row .sub,.item .rf,.card .sub{color:var(--occ-ink2)!important}
+.sermon h2{color:var(--occ-maroon)!important}
+.sermon .ix,.sermon .ptx,.sermon p,.sermon li{color:var(--occ-ink)}
+.crumb,.sermon .crumb{color:var(--occ-ink2)!important}
+.credit,.note{color:var(--occ-ink2)!important}
+
+/* الوضع الليلي */
+:root[data-theme=dark]{--occ-page:#0f1d23;--occ-gold-soft:#241d17;--occ-ivory:#181310;--occ-maroon:#e5bd6a;--occ-ink:#ece8dc;--occ-ink2:#9fb1b6}
+:root[data-theme=dark] .hd{background:#241d17!important;border-color:rgba(217,179,106,.7)!important}
+:root[data-theme=dark] .hd h1{color:#e5bd6a!important}
+:root[data-theme=dark] .hd h1 small{color:#9fb1b6!important}
+:root[data-theme=dark] .ib::before,:root[data-theme=dark] .nav a::before,:root[data-theme=dark] .cont::before{background:#241d17!important;border-color:rgba(217,179,106,.7)!important}
+:root[data-theme=dark] .ib,:root[data-theme=dark] .nav a,:root[data-theme=dark] .cont{color:#e5bd6a!important}
+:root[data-theme=dark] #app .grid:not(.two) a.row .no,:root[data-theme=dark] a.row .no,:root[data-theme=dark] .sermon .item .in{background:#241d17!important;border-color:rgba(217,179,106,.7)!important;color:#e5bd6a!important}
+:root[data-theme=dark] .card,:root[data-theme=dark] .row,:root[data-theme=dark] .pts li.pt,:root[data-theme=dark] .sermon .item{background:#181310!important;border-color:rgba(217,179,106,.55)!important}
+:root[data-theme=dark] .sermon .item.verse{background:#20180f!important}
+:root[data-theme=dark] .card .nm,:root[data-theme=dark] .row .tt,:root[data-theme=dark] .item .is,:root[data-theme=dark] .sermon h2,:root[data-theme=dark] .crumb a,:root[data-theme=dark] .sermon .crumb a{color:#e5bd6a!important}
+:root[data-theme=dark] .row .sub,:root[data-theme=dark] .item .rf,:root[data-theme=dark] .credit,:root[data-theme=dark] .note,:root[data-theme=dark] .crumb{color:#9fb1b6!important}
+
+/* ═══════════════════════════════════════════════════════════════
+   تصغير نهائي: أزرار وكروت أصغر + قسم كامل في شاشة واحدة
+   (شكل بس — مفيش تغيير في المحتوى ولا الترتيب)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* سطر الحقوق مرة واحدة: نخفي المكرر اللي جوّه الصفحة ونسيب فوتر السكريبت
+   (لأنه هو اللي فيه رابط الخصوصية) */
+html body .wrap p.credit:has(.credit-name){display:none!important}
+
+/* الفوتر سطرين صغيرين، والإطار يتمدد ليملا الشاشة من غير تمرير زايد */
+html body footer.appcredit{padding:6px 16px 10px!important;font-size:12.5px!important;line-height:1.45!important}
+html body footer.appcredit p{margin:0!important}
+html body{padding-top:calc(10px + env(safe-area-inset-top,0px))!important;box-sizing:border-box!important}
+html body .wrap{margin-top:0!important;min-height:calc(100vh - 64px - env(safe-area-inset-top,0px))!important}
+@supports (height:100svh){html body .wrap{min-height:calc(100svh - 64px - env(safe-area-inset-top,0px))!important}}
+
+/* مسافات أضيق (بأولوية أعلى من قواعد appbar) */
+:root html body #app .grid{gap:6px!important}
+html body #app .grid:not(.two) a.row{padding:5px 5px!important;gap:1px!important;min-height:0!important;border-radius:16px!important}
+#app .grid:not(.two) a.row .no{height:17px!important;min-width:23px!important;font-size:11px!important;line-height:15px!important;padding:0 6px!important}
+#app .grid:not(.two) a.row .tt{font-size:13px!important;line-height:1.25!important}
+#app .grid:not(.two) a.row .sub{font-size:11px!important;line-height:1.2!important}
+
+/* الهيدر الداخلي أقرب للكروت */
+#app .wrap header.top .hd{padding:4px 14px!important;margin:0 0 6px!important}
+
+/* عنوان الهيدر ٢٠px (بأولوية أعلى من الأصل) */
+#app .wrap header.top .hd h1{font-size:20px!important;line-height:1.35!important;color:var(--occ-maroon)!important;font-weight:700!important}
+#app .wrap header.top .hd h1 small{font-size:12px!important;font-weight:400!important;color:var(--occ-ink2)!important}
+:root[data-theme=dark] #app .wrap header.top .hd h1{color:#e5bd6a!important}
+:root[data-theme=dark] #app .wrap header.top .hd h1 small{color:#9fb1b6!important}
+
+/* زر الرجوع في الوضع الليلي */
+:root[data-theme=dark] .bkhub,:root[data-theme=dark] #backPill{background:#241d17!important;border-color:rgba(217,179,106,.7)!important;color:#e5bd6a!important}
