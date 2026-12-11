@@ -107,7 +107,7 @@
   function header(title, sub) {
     return '<header class="top">' +
       '<button class="moon" id="tb" type="button" aria-label="تغيير الوضع">' + THM_SVG + '</button>' +
-      '<h1' + (title.length > 14 ? ' class="lg"' : '') + '>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</header>';
+      '<h1' + (title.length > 14 ? ' class="lg"' : (title.indexOf(' ') < 0 && title.length >= 8 ? ' class="sm"' : '')) + '>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</header>';
   }
   /* تنقّل جوّه التطبيق بس: مفيش سهم رجوع في الهيدر ولا أي رابط لبرّه */
   function navrow(extra) {
@@ -624,10 +624,9 @@
     }
     else if (a === 'pick') { var r = RES[i]; if (r) { insertBlock(verseLine(r)); location.hash = '#/e'; } }
     else if (a === 'set') {
-      var k = t.getAttribute('data-k'), v = t.getAttribute('data-v');
-      if (v === 'true') v = true; else if (v === 'false') v = false;
-      if (k === 'refs' || k === 'gap') SET[k] = (v === 'true');
-      else SET[k] = v;
+      var k = t.getAttribute('data-k'), raw = t.getAttribute('data-v');
+      var v = raw === 'true' ? true : (raw === 'false' ? false : raw);
+      SET[k] = v;
       save(LS_SET, SET); render();
     }
   }, true);
