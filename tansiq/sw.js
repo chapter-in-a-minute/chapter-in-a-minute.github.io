@@ -146,7 +146,7 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'tansiq-20261211-2052';
+const BUILD = 'tansiq-20261211-2130';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -167,6 +167,12 @@ const SHELL_FILES = [
 const IMM_FILES = [
   'fonts/amiri-400.c35e08d6.woff2', 'fonts/amiri-700.eab4a738.woff2',
   'fonts/aref-ruqaa.616342d1.woff2', 'fonts/noto-naskh.woff2'
+];
+/* ملفات البحث: النص الكامل، نص الاقتراح، الأقوال، وأسماء البحث.
+   لازم تكون في كاش البيانات (DATA)، وإلا البحث أوفلاين بيرجع صفر نتيجة:
+   الطلب بياخد ٥٠٤ والـworker ما بيلاقيش حاجة يقراها. */
+const DATA_FILES = [
+  'data/search-names.json', 'data/bible.json', 'data/sug-bible.json', 'data/sug-quotes.json'
 ];
 const scopeURL = function (p) { return new URL(p, self.registration.scope).href; };
 
@@ -198,16 +204,26 @@ async function warmImm() {
 self.addEventListener('message', function (e) {
   if (e.data === 'skip') return self.skipWaiting();
   if (e.data && e.data.type === 'warm') e.waitUntil(warmImm());
+  /* التطبيق بيطلب ده أول ما يفتح: تخزين ملفات البحث في الخلفية (مرة واحدة لكل بناء) */
+  if (e.data && e.data.type === 'warmdata') e.waitUntil(warmData());
 });
 
 self.addEventListener('activate', function (e) {
   e.waitUntil((async function () {
     const keys = await caches.keys();
+    /* أحدث كاش بيانات قديم يفضل موجود كاحتياطي لحد ما كاش البناء الجديد يكمّل،
+       وإلا البحث أوفلاين يفضل فاضي بعد كل نشر لحد ما حد يفتح التطبيق بالنت. */
+    let keepOld = null;
+    for (const k of keys) {
+      if (k.indexOf('tansiq-data-') === 0 && k !== DATA && (!keepOld || k > keepOld)) keepOld = k;
+    }
     for (const k of keys) {
       const mine = k.indexOf('tansiq-shell-') === 0 || k.indexOf('tansiq-imm-') === 0 || k.indexOf('tansiq-data-') === 0;
-      if (mine && k !== SHELL && k !== IMMC && k !== DATA) await caches.delete(k);
+      if (mine && k !== SHELL && k !== IMMC && k !== DATA && k !== keepOld) await caches.delete(k);
     }
     await self.clients.claim();
+    /* ملفات البحث بتتحمّل في الخلفية، من غير ما نمسك التفعيل */
+    warmData().catch(function () { });
   })());
 });
 
@@ -233,6 +249,66 @@ async function healShell() {
       return c.add(new Request(x, { cache: 'no-cache' })).catch(function () { return 0; });
     }));
   } catch (e) { } finally { healing = false; }
+}
+
+/* ===== ملفات البحث: تخزين مضمون، تحميل واحد مشترك، وإعادة تحميل في الخلفية ===== */
+const dataJob = new Map();
+function dataURL(p) { return new URL(p, self.registration.scope).href; }
+async function dataHit(url) {
+  try {
+    const c = await caches.open(DATA);
+    const hit = await c.match(url, { ignoreSearch: true });
+    if (hit) return hit;
+  } catch (e) { }
+  /* كاش بناء قديم لسه موجود (وقت التحديث): نستعمله بدل ما نرجّع ٥٠٤ */
+  try {
+    const keys = await caches.keys();
+    for (const k of keys) {
+      if (k === DATA || k.indexOf('tansiq-data-') !== 0) continue;
+      const c2 = await caches.open(k);
+      const hit2 = await c2.match(url, { ignoreSearch: true });
+      if (hit2) return hit2;
+    }
+  } catch (e) { }
+  return null;
+}
+/* تحميل واحد لكل ملف، كل الطلبات بتستناه بدل ما تنزّل الملف كذا مرة */
+function dataFetch(url) {
+  let job = dataJob.get(url);
+  if (job) return job;
+  job = (async function () {
+    const r = await fetch(url, { cache: 'no-cache' });
+    if (!r || !r.ok) throw new Error('http-' + (r ? r.status : 0) + ' ' + url);
+    try { const c = await caches.open(DATA); await c.put(url, r); } catch (e) { }
+    return true;
+  })();
+  dataJob.set(url, job);
+  job.then(function () { dataJob.delete(url); }, function () { dataJob.delete(url); });
+  return job;
+}
+async function ensureData(url) {
+  const hit = await dataHit(url);
+  if (hit) return hit;
+  await dataFetch(url);
+  return await dataHit(url);
+}
+/* تخزين ملفات البحث كلها مرة واحدة لكل بناء. لو النت قطع في النص، اللي اتخزن بيفضل،
+   والمرة الجاية بيكمّل من الباقي. */
+let warming = null;
+function warmData() {
+  if (warming) return warming;
+  warming = (async function () {
+    for (const p of DATA_FILES) {
+      try { await ensureData(dataURL(p)); } catch (e) { }
+    }
+    /* الجديد كمل: نمسح كاشات البيانات القديمة اللي كانت احتياطي وقت التحديث */
+    try {
+      const keys = await caches.keys();
+      for (const k of keys) if (k.indexOf('tansiq-data-') === 0 && k !== DATA) await caches.delete(k);
+    } catch (e) { }
+  })();
+  warming.then(function () { warming = null; }, function () { warming = null; });
+  return warming;
 }
 
 self.addEventListener('fetch', function (e) {
@@ -266,15 +342,15 @@ self.addEventListener('fetch', function (e) {
 
   if (p.indexOf('/tansiq/data/') === 0) {
     e.respondWith((async function () {
-      const c = await caches.open(DATA);
-      const hit = await c.match(req, { ignoreSearch: true });
-      const net = fetch(req).then(function (r) {
-        if (r && r.ok) c.put(req, r.clone()).catch(function () { });
-        return r;
-      }).catch(function () { return null; });
-      if (hit) { net.catch(function () { }); return hit; }
-      const r = await net;
-      return r || new Response('', { status: 504 });
+      const u = new URL(req.url); u.search = '';
+      const key = u.href;
+      const hit = await dataHit(key);
+      if (hit) return hit;
+      try {
+        const r = await ensureData(key);
+        if (r) return r;
+      } catch (err) { }
+      return new Response('', { status: 504 });
     })());
     return;
   }

@@ -166,9 +166,10 @@
     }
     return out;
   }
-  function paraPreview(p) {
-    var x = (p.text || '').replace(/\s+/g, ' ').trim();
-    return x.length > 46 ? x.slice(0, 46) + '…' : x;
+  /* الفقرة كلها زي ما هي: صندوق «مكان الإضافة» كان بيقصّها على ٤٦ حرف،
+     فاليوم مش عارف هو بينزل الآية فين بالظبط. مفيش قص دلوقتي. */
+  function paraFull(p) {
+    return (p.text || '').replace(/\s+/g, ' ').trim();
   }
   var POS = Object.create(null);
   function posKey(kind, i) { return kind + i; }
@@ -336,7 +337,7 @@
       var ps = paras(), pi = posOf(kind, i, text), atEnd = pi < 0 || !ps[pi];
       var who = kind === 'q' ? 'الأقوال التلاتة هتتحط مع بعض بعد الفقرة' : 'هيتحط بعد الفقرة';
       var label = !atEnd
-        ? who + ' <b>' + (pi + 1) + '</b> من ' + ps.length + ': «' + esc(paraPreview(ps[pi])) + '»'
+        ? who + ' <b>' + (pi + 1) + '</b> من ' + ps.length + ': «' + esc(paraFull(ps[pi])) + '»'
         : (kind === 'q' ? 'الأقوال التلاتة هتتحط مع بعض في آخر المقال' : 'هيتحط في آخر المقال');
       var btns = (!atEnd && ps.length > 1)
         ? '<span class="mvp"><button class="mv" data-a="pos-up" data-k="' + kind + '" data-i="' + i + '" aria-label="فقرة أعلى">▲</button>' +
@@ -734,6 +735,23 @@
   }
   window.addEventListener('error', function (e) { fatal((e && e.message) || 'خطأ'); });
   window.addEventListener('unhandledrejection', function (e) { fatal((e && e.reason && (e.reason.message || e.reason)) || 'خطأ'); });
+
+  /* ===== تخزين ملفات البحث للأوفلاين ===== */
+  /* الـservice worker بيخزّن ملفات البحث (نص الكتاب والأقوال) في الخلفية أول ما يتفتح
+     التطبيق وفيه نت. من غير كده كاش البيانات بيبدأ فاضي مع كل بناء جديد، والبحث
+     أوفلاين بيرجع صفر نتيجة لحد ما حد يفتح صفحة البحث وهو متصل. */
+  function askWarmData() {
+    try {
+      if (!('serviceWorker' in navigator)) return;
+      if (navigator.onLine === false) return;
+      navigator.serviceWorker.ready.then(function (reg) {
+        var w = reg.active || navigator.serviceWorker.controller;
+        if (w) w.postMessage({ type: 'warmdata' });
+      }).catch(function () { });
+    } catch (e) { }
+  }
+  askWarmData();
+  window.addEventListener('online', askWarmData);
 
   /* ===== البداية ===== */
   applyLook(); render(); startWorker(); watchUpdate();

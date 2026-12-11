@@ -155,7 +155,7 @@ footer.credit p{color:var(--muted);font-size:.72rem;opacity:.9;line-height:1.8;m
 .where.done{border-style:solid;border-color:rgba(31,122,74,.35);background:rgba(31,122,74,.08);padding:7px 11px}
 .where.done .wl{color:#1f7a4a;font-weight:700}
 html[data-theme="dark"] .where.done .wl{color:#6fcf97}
-.where .wl{font-size:.86rem;color:var(--ink);line-height:1.6;flex:1 1 180px}
+.where .wl{font-size:.86rem;color:var(--ink);line-height:1.6;flex:1 1 100%;min-width:0;max-width:100%;order:-1;overflow-wrap:normal;word-break:normal;hyphens:none;white-space:normal;text-align:start}
 .where .wl b{color:var(--acc)}
 .where .mvp{display:inline-flex;gap:4px}
 .where .mv{position:relative;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:.8rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}

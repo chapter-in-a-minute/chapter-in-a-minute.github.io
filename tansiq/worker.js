@@ -30,6 +30,7 @@ function progFull(p, msg) { postMessage({ t: 'fprogress', p: p, msg: msg }); }
 function friendly(err) {
   try { console.error('[tansiq]', err && (err.stack || err.message || err)); } catch (e) { }
   var m = String((err && err.message) || err || '');
+  if (/cache-miss/.test(m)) return 'ملف البحث مش متخزّن على الجهاز. افتح التطبيق من النت مرة واحدة وبعد كده يشتغل أوفلاين.';
   if (/http-|fetch|network|Failed|Load failed|timeout/i.test(m)) return 'النت قطع والملف ما وصلش. جرّب تاني.';
   if (/Unexpected|JSON\.parse|is not valid JSON|position/i.test(m)) return 'الملف ما وصلش كامل. جرّب تاني.';
   return 'حصل خطأ في التحميل. جرّب تاني.';
@@ -42,7 +43,25 @@ function withTimeout(p, ms, what) {
   });
 }
 
-function fetchJson(url, onProgress) {
+/* أوفلاين: لو الطلب فشل أو رجع ٥٠٤ من الـservice worker، نقرا نفس الملف من كاش
+   التطبيق على الجهاز. كده البحث بيفضل شغال حتى لو الـservice worker مش بيعدّي
+   طلبات الـworker عليه (ده اللي بيحصل في WebKit). */
+function cacheJson(url) {
+  if (!self.caches || !caches.keys) return Promise.reject(new Error('cache-miss ' + url));
+  var abs;
+  try { abs = new URL(url, self.location.href).href; } catch (e) { return Promise.reject(e); }
+  return caches.keys().then(function (keys) {
+    var mine = keys.filter(function (k) { return k.indexOf('tansiq-') === 0; });
+    return Promise.all(mine.map(function (k) {
+      return caches.open(k).then(function (c) { return c.match(abs, { ignoreSearch: true }); }).catch(function () { return null; });
+    }));
+  }).then(function (list) {
+    for (var i = 0; i < list.length; i++) if (list[i]) return list[i].json();
+    throw new Error('cache-miss ' + url);
+  });
+}
+
+function netJson(url, onProgress) {
   return fetch(url, { credentials: 'same-origin' }).then(function (r) {
     if (!r.ok) throw new Error('http-' + r.status + ' ' + url);
     var total = +(r.headers.get('Content-Length') || 0);
@@ -60,6 +79,14 @@ function fetchJson(url, onProgress) {
         return pump();
       });
     })();
+  });
+}
+
+function fetchJson(url, onProgress) {
+  /* أوفلاين: الكاش الأول على طول، ومفيش داعي نستنى الشبكة */
+  if (navigator.onLine === false) return cacheJson(url).catch(function () { return netJson(url, onProgress); });
+  return netJson(url, onProgress).catch(function (err) {
+    return cacheJson(url).catch(function () { throw err; });
   });
 }
 
