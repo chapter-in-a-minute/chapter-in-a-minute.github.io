@@ -36,6 +36,21 @@ function ok(name, cond, detail = '') {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// ---------- الختم: <meta name="app-build"> لازم يطابق BUILD اللي في sw.js ----------
+function stampCheck(root, a) {
+  const swFile = path.join(root, a.sw);
+  const dir = path.dirname(swFile);
+  const htmlFile = path.join(dir, 'index.html');
+  if (!fs.existsSync(swFile) || !fs.existsSync(htmlFile)) return;
+  const sw = fs.readFileSync(swFile, 'utf8');
+  const m = sw.match(/const BUILD = '([^']+)';/) || sw.match(/const V='([^']+)';/);
+  if (!m) return;
+  const h = fs.readFileSync(htmlFile, 'utf8');
+  const mm = h.match(/<meta name="app-build" content="([^"]*)">/);
+  if (!mm) return;
+  ok(`stamp:${a.app}: الختم مطابق للـBUILD`, mm[1] === m[1], `app-build="${mm[1]}" BUILD="${m[1]}"`);
+}
+
 async function swChecks(root, a) {
   const file = path.join(root, a.sw);
   const tag = `sw:${a.app}`;
@@ -235,7 +250,7 @@ if (urlIdx >= 0) {
 } else {
   const dirIdx = args.indexOf('--dir');
   const root = dirIdx >= 0 ? args[dirIdx + 1] : '.';
-  for (const a of APPS) { await swChecks(root, a); await fixCardCheck(root, a); console.log('… ' + a.app); }
+  for (const a of APPS) { await swChecks(root, a); stampCheck(root, a); await fixCardCheck(root, a); console.log('… ' + a.app); }
   for (const p of PAGES) pageChecks(root, p);
 
   // بوابة: ممنوع أي إرسال 'skip' تلقائي أو reload تلقائي من الصفحة
