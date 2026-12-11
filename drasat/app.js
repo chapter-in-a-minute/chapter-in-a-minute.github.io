@@ -221,7 +221,7 @@
   function sectionHTML(s, sec, si) {
     var k = idOf(s, sec), prev = si > 0 ? s.sections[si - 1] : null, next = si < s.sections.length - 1 ? s.sections[si + 1] : null;
     var h = '<article class="reader">' +
-      '<div class="crumb">' + esc(s.title) + ' · القسم ' + (si + 1) + ' من ' + s.sections.length + '</div>' +
+      '<div class="crumb">القسم ' + (si + 1) + ' من ' + s.sections.length + '</div>' +
       '<h1 class="sechead">' + esc(sec.title) + '</h1><div class="rule"></div>';
     if (sec.blocks.length) h += '<div class="lead">' + blocksHTML(sec.blocks) + '</div>';
     if (sec.subs.length > 2) {
