@@ -2,7 +2,10 @@
    تلات مراحل: (١) نص خفيف يكفي للاقتراح بسرعة، (٢) أقوال الآباء في الخلفية، (٣) النص الكامل للبحث. */
 'use strict';
 importScripts('engine.js');
-importScripts('search-core.js');               /* بحث «اكتب بكلمة»: كلمة → آيات بنص فان دايك */
+/* بحث «اكتب بكلمة»: كلمة → آيات بنص فان دايك. لو الملف مش موجود (كاش قديم)، العامل بيكمّل
+   بالاقتراحات والمحرّك القديم بدل ما يقف خالص. */
+var SC = null;
+try { importScripts('search-core.js'); SC = self.SC || null; } catch (e) { SC = null; }
 
 var T = null;                                  /* المحرّك الشغّال */
 var SIX = null, SBIBLE = null, SNAMES = [], NAMESREADY = false;   /* فهرس البحث + نص الكتاب + الأسماء المعروفة */
@@ -93,7 +96,7 @@ function verseSearch(q, limit) {
     list.push({ ref: ref, text: text });
   }
 
-  if (SIX) {
+  if (SIX && SC) {
     try {
       var hits = SC.names(SNAMES, query);
       named = hits.length > 0;
@@ -164,7 +167,7 @@ function handle(e) {
       })
       .then(function (bible) {
         T = new TansiqEngine.Tansiq(bible, QL);
-        try { SBIBLE = bible.books; SIX = SC.build(SBIBLE); } catch (err) { SIX = null; }
+        try { if (SC) { SBIBLE = bible.books; SIX = SC.build(SBIBLE); } } catch (err) { SIX = null; }
         FULL = true; loadingFull = false;
         progFull(1, 'جاهز');
         postMessage({ t: 'full' });
