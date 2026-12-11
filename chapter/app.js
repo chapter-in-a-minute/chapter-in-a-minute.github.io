@@ -402,7 +402,14 @@ function applyPrefs() {
 }
 applyPrefs();
 if (window.matchMedia) { try { matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (theme === 'auto') applyPrefs(); }); } catch (e) { } }
-function cycleTheme() { theme = theme === 'auto' ? 'light' : theme === 'light' ? 'dark' : 'auto'; store.set('ekhah-theme.v1', theme); applyPrefs(); }
+function cycleTheme() {
+    /* نفس منطق /apps/: الزرار بيقلب الحالة المعروضة نفسها (مش لفة auto → light → dark)،
+       فكل دوسة بتغيّر الشكل المرئي من أي حالة تبدأ منها (١١ ديسمبر ٢٠٢٦) */
+    const dark = theme === 'dark' || (theme === 'auto' && prefersDark());
+    theme = dark ? 'light' : 'dark';
+    applyPrefs();
+    store.set('ekhah-theme.v1', theme);
+}
 
 // ---------- data ----------
 let BOOKS = [], BUILD = '';
