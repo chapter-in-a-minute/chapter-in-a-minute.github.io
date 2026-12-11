@@ -16,7 +16,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
   var PREFIXES = ["hub-shell-"];
   var SCOPE_PATH = '/';
   var DEPS = [];
-  var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/tansiq/", "/katamares/", "/bible-characters/", "/saints/"];
+  var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/tansiq/", "/katamares/", "/bible-characters/", "/saints/", "/drasat/"];
   /* ملفات البيت نفسه اللي بتعيش جوه مسار تطبيق تاني: مستثناة من الاستثناء */
   var ALLOW = ["/chapter/books.json", "/saints/7-c014.jpg", "/search-index.json"];
 

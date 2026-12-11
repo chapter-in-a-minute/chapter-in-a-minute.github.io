@@ -20,6 +20,7 @@
     ['/occasions/', ['occ-'], ['occ:', 'occ.']],
     ['/p-oudq13o7z7f966dgwofy5pig/', ['psy-'], ['psy:', 'psy.']],
     ['/part4/', ['part4-'], ['part4:', 'part4.']],
+    ['/drasat/', ['drasat-'], ['drasat:', 'drasat.']],
     ['/kapsulat/', ['kaps-'], ['kaps:', 'kaps.']],
     ['/privacy/', ['hub-shell-'], ['hub:', 'hub.']]
   ];
