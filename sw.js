@@ -108,7 +108,6 @@
   if (_skip) {
     self.skipWaiting = function () {
       ready.then(function () {
-        if (!skipRequested && hadController) return; /* استنى دورك */
         try { _skip(); } catch (e) { }
       });
       return Promise.resolve();
@@ -150,13 +149,13 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub20261211ico1';
+const BUILD = 'hub20261211upd1';
 const SHELL = 'hub-shell-' + BUILD;
 /* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
    لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ.
    (كان فيهم اسمين ناقصين بادئة hub-shell- فكانوا بيشاوروا على كاش مش موجود،
    والنتيجة إن نسخة الأمس كانت بتتمسح بدل ما تفضل.) */
-const PREV = ['hub-shell-hub20261211hdr1', 'hub-shell-hub20261211audit1', 'hub-shell-hub20261211offline3', 'hub-shell-hub20261211offline2', 'hub-shell-hub20261211offline1', 'hub-shell-hub20261211tansiq5', 'hub-shell-hub20261211tansiq4', 'hub-shell-hub20261211solo1', 'hub-shell-hub20261210v2', 'hub-shell-hub20261210ic', 'hub-shell-hubec281725fe', 'hub-shell-huba95ca7f367', 'hub-shell-hub64ba55ed47', 'hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
+const PREV = ['hub-shell-hub20261211ico1', 'hub-shell-hub20261211hdr1', 'hub-shell-hub20261211audit1', 'hub-shell-hub20261211offline3', 'hub-shell-hub20261211offline2', 'hub-shell-hub20261211offline1', 'hub-shell-hub20261211tansiq5', 'hub-shell-hub20261211tansiq4', 'hub-shell-hub20261211solo1', 'hub-shell-hub20261210v2', 'hub-shell-hub20261210ic', 'hub-shell-hubec281725fe', 'hub-shell-huba95ca7f367', 'hub-shell-hub64ba55ed47', 'hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
 /* القشرة: كل اللي البيت بيرسمه على أول شاشة.
    - today.json (٣٤٤ كيلو) اتشال: مش مستخدم في أي صفحة، وكان بيبطّي أول تثبيت.
    - books.json و search-index.json وصورة قديس اليوم: البيت نفسه بيطلبهم، وكانوا
@@ -271,6 +270,16 @@ self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if (k.startsWith('hub-shell-') && k !== SHELL && PREV.indexOf(k) < 0) await caches.delete(k);
     await self.clients.claim();
+    /* ده تحديث؟ يبقى الصفحة اللي فتحت بالنسخة القديمة لازم تتنقل للجديدة لوحدها. */
+    if (hadController) {
+      try {
+        const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        for (const c of cs) {
+          try { c.postMessage({ type: 'hub-reload', build: BUILD }); } catch (e) { }
+          try { if (c.navigate && c.url) await c.navigate(c.url); } catch (e) { }
+        }
+      } catch (e) { }
+    }
   })());
 });
 
