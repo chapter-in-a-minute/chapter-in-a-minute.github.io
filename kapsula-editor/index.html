@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="4005103a88">
+<meta charset="utf-8"><meta name="app-build" content="6fc0f0be60">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -62,7 +62,7 @@ label{display:block;font-size:15px;color:var(--muted);margin:9px 0 5px}
 input,textarea,select{width:100%;font-family:inherit;font-size:19px;color:var(--ink);
   background:#f6f8fb;border:1.5px solid #dde5ee;border-radius:14px;padding:11px 13px;outline:none;transition:.15s}
 input:focus,textarea:focus,select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(60,132,196,.12)}
-textarea{min-height:160px;resize:vertical;line-height:1.9;overflow:hidden}
+textarea{min-height:160px;resize:vertical;line-height:1.9;overflow:hidden;padding-top:4px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hint{font-size:14px;color:var(--muted);margin-top:6px}
 .hint b{color:var(--accent2);font-weight:700}
@@ -159,13 +159,13 @@ body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,3
 html[data-theme="dark"],html[data-theme="dark"] body{background:#171310!important;color:#efe7da!important}
 html[data-theme="dark"] body::before{border-color:rgba(217,179,106,.5)!important}
 html[data-theme="dark"] body::after{border-color:rgba(217,179,106,.24)!important}
-html[data-theme="dark"] .top .hd2 h1{color:#d08a97!important}
+html[data-theme="dark"] .top .hd2 h1{color:#e6bf5e!important}
 html[data-theme="dark"] .top .hd2 p{color:#b3a69b!important}
 html[data-theme="dark"] .top .bk .bl{background:#241d17!important;color:#d08a97!important;border-color:#d9b36a!important;box-shadow:none!important}
 html[data-theme="dark"] .top .moon{background:#241d17!important;border-color:#d9b36a!important;color:#d08a97!important}
 html[data-theme="dark"] .card{background:#241d17!important;border-color:#3a2f24!important;box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
-html[data-theme="dark"] .card h2{color:#d08a97!important}
-html[data-theme="dark"] .card h2 svg{color:#d08a97!important}
+html[data-theme="dark"] .card h2{color:#e6bf5e!important}
+html[data-theme="dark"] .card h2 svg{color:#e6bf5e!important}
 html[data-theme="dark"] label,html[data-theme="dark"] .hint,html[data-theme="dark"] .sub,html[data-theme="dark"] .spins .sl,html[data-theme="dark"] .dlhelp,html[data-theme="dark"] p.credit,html[data-theme="dark"] footer.foot{color:#b3a69b!important}
 html[data-theme="dark"] .hint b{color:#d08a97!important}
 html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#2a2219!important;color:#efe7da!important;border-color:#3a2f24!important}
@@ -335,6 +335,12 @@ html[data-theme="dark"] .chip.on::before{border-color:#e6bf5e;box-shadow:0 0 0 3
 .chip>span:not(.dot){position:relative;z-index:2;font-size:11px;line-height:1}
 .chip.pal.editing::before{border-style:dashed!important;border-color:#7c2233!important}
 .palrow{display:flex;align-items:center;gap:4px;margin-top:5px}
+/* اللافتة جوّه الحقل على اليمين، في نص ارتفاعه */
+.fld{position:relative;display:block}
+.fld>label{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:12px;margin:0!important;padding:0 6px;
+  font-size:12.5px!important;line-height:1!important;color:#7c2233;background:#fffdf8;border-radius:6px;pointer-events:none;z-index:2}
+.fld>#phText,.fld>#phFont{padding-inline-start:74px!important;padding-inline-end:14px!important}
+html[data-theme="dark"] .fld>label{color:#e6bf5e;background:#2a2219}
 .palrow .chips{margin-top:0!important;flex:1 1 auto;min-width:0;gap:0!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .palbtn{flex:0 0 44px;width:44px;height:44px;border-radius:999px;border:1px solid #dcc9a2;background:#fffdf8;color:#7c2233;font-family:inherit;font-weight:700;font-size:11px;line-height:1.1;padding:0;cursor:pointer}
 .palbtn.on{background:#7c2233;color:#fff;border-color:#7c2233}
@@ -359,7 +365,7 @@ html body #phCard{margin-top:12px!important}
 html body .grid{gap:12px!important}
 </style>
 <link rel="stylesheet" href="/shared/datewheel.css">
-<style>.dw-spins .dw .whl{position:static!important;height:auto!important;overflow:visible!important;border:0!important;border-radius:0!important;background:none!important;padding:0!important}.dw-spins .dw .whl::before,.dw-spins .dw .whl::after{content:none!important;display:none!important}.dw-hidden{display:none!important}.dw-spins{display:flex!important;gap:8px!important;align-items:flex-end!important;flex-wrap:wrap!important}.dw-spins>#dwDate{display:flex!important;flex-direction:row!important;flex:1 1 100%!important;width:auto!important;min-width:0!important;gap:0!important;align-items:flex-start!important}.dw-spins>#dwDate .whf{flex:1 1 0%!important;min-width:0!important;width:auto!important}.dw-spins>#dwDate .whw,.dw-spins>#dwDate .wh{width:100%!important}.dw-spins .daybox{flex:0 0 auto!important;margin-inline:auto!important}</style>
+<style>.dw-spins .dw .whl{position:static!important;height:auto!important;overflow:visible!important;border:0!important;border-radius:0!important;background:none!important;padding:0!important}.dw-spins .dw .whl::before,.dw-spins .dw .whl::after{content:none!important;display:none!important}.dw-hidden{display:none!important}.dw-spins{display:flex!important;gap:8px!important;align-items:flex-end!important;flex-wrap:wrap!important}.dw-spins>#dwDate{display:flex!important;flex-direction:row!important;flex:1 1 100%!important;width:auto!important;min-width:0!important;gap:0!important;align-items:flex-start!important}.dw-spins>#dwDate .whf{flex:1 1 0%!important;min-width:0!important;width:auto!important}.dw-spins>#dwDate .whw,.dw-spins>#dwDate .wh{width:100%!important}.dw-spins .daybox{flex:0 0 auto!important;margin-inline-start:0!important;margin-inline-end:auto!important}</style>
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
@@ -430,15 +436,17 @@ html body .grid{gap:12px!important}
       </div>
 
       <div class="card" id="phCard" style="margin-top:18px">
-                <label>العبارة</label>
-        <input id="phText" placeholder="اكتب العبارة اللي عايز تغيّر لونها أو خطها">
+        <div class="fld"><label for="phText">العبارة</label>
+        <input id="phText" placeholder="">
+        </div>
         <div class="palrow">
           <div class="chips" id="phColors"></div>
           <button type="button" class="palbtn" id="palEdit">تعديل</button>
         </div>
         <div class="palhint" id="palHint">دوس على أي دايرة تغيّر لونها — بيتحفظ لوحده</div>
-        <label>الخط</label>
+        <div class="fld"><label for="phFont">الخط</label>
         <select id="phFont"></select>
+        </div>
         <div class="hint" id="phFontWait" style="display:none">بيجهّز الخط… الكبسولة هتترسم أول ما يوصل.</div>
         <div id="phList"></div>
         <div class="hint" id="phCount"></div>
@@ -1939,7 +1947,7 @@ html[data-theme="dark"] body .grid>div:first-child>.card,html[data-theme="dark"]
 .ed-ttl span{font-size:13px;color:#65594e}
 .ed-ico{grid-column:2;grid-row:1;justify-self:center;width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(18,36,58,.14)}
 html[data-theme="dark"] .ed-theme{background:#241d17;border-color:#d9b36a;color:#f2e8d4}
-html[data-theme="dark"] .ed-ttl b{color:#d08a97}
+html[data-theme="dark"] .ed-ttl b{color:#e6bf5e}
 html[data-theme="dark"] .ed-ttl span{color:#b3a69b}
 html[data-theme="dark"] .dw-spins .dw{--ink:#f2e8d4;--ink2:#ded0b6}
 html[data-theme="dark"] .dw-spins .dw .whi{opacity:.85}
