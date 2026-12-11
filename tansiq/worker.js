@@ -174,6 +174,8 @@ function verseSearch(q, limit) {
 function handle(e) {
   var m = e.data || {};
 
+  if (m.cmd === 'ping') { postMessage({ t: 'pong' }); return; }
+
   if (m.cmd === 'init') {
     if (loading || T) return;
     loading = true;

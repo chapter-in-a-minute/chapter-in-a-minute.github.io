@@ -14,6 +14,7 @@
   var KWRES = null, KWQ = '', KWNEED = false, KWTOT = 0, KWNM = false;            /* نتيجة صندوق «ابحث بكلمة» اللي جوّه كارت الاقتراحات */                       /* الأقوال وصلت؟ / اقتراح اتحسب قبلها */
   var FULL = false, FPROG = 0, FMSG = 'بجيب النص الكامل…', FERR = null, ERR = null;
   var PEND_SUG = false;   /* دُس على الاقتراح قبل ما النص يجهز — ننفّذه أول ما يجهز */
+  var PONG = false, SUG_MORE = false, SUG_START = 0, SUG_RESTARTS = 0;  /* مراقب العامل الخلفي */
   var PRESSED = false;    /* دُس على «اقترح» — لازم يفضل فيه رد ظاهر، مش توست بيختفي */
   var NEEDTXT = false;    /* دُس والكلام أقل من فقرة */
   var AUTODEMO = /[?&]demo=1/.test(location.search), AUTODONE = false;
@@ -58,10 +59,18 @@
     try { W = new Worker('worker.js'); } catch (e) { ERR = 'المتصفح ما قدرش يشغّل التطبيق. اقفله وافتحه تاني.'; return; }
     clearTimeout(startWorker._t);
     startWorker._t = setTimeout(onStall, 30000);
+    W.onerror = function (ev) {
+      try { console.error('[tansiq] worker', ev && ev.message); } catch (x) { }
+      if (BUSY && SUG_RESTARTS < 2) { SUG_RESTARTS++; restart(true); return; }
+      BUSY = false;
+      ERR = 'المتصفح وقف العامل الخلفي' + (ev && ev.message ? ': ' + ev.message : '') + '. جرّب تاني.';
+      render();
+    };
     W.onmessage = function (e) {
       var m = e.data || {};
       if (m.t === 'progress') { PROG = m.p; LOADMSG = m.msg || LOADMSG; petWorker(); renderSoft(); }
-      else if (m.t === 'ready') { clearTimeout(startWorker._t); READY = true; ERR = null; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); setTimeout(askWarmData, 25000); if (route() === 's') needFull(); if (PEND_SUG) { PEND_SUG = false; setTimeout(askSuggest, 80); } if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
+      else if (m.t === 'ready') { clearTimeout(startWorker._t); READY = true; ERR = null; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); setTimeout(askWarmData, 25000); if (route() === 's') needFull(); if (PEND_SUG) { PEND_SUG = false; setTimeout(askSuggest, 80); } if (BUSY && PRESSED) { setTimeout(sendSuggest, 120); } if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
+      else if (m.t === 'pong') { PONG = true; }
       else if (m.t === 'notready') { BUSY = false; PEND_SUG = true; render(); }
       else if (m.t === 'sayings') { SAY = true; clearTimeout(askWarmData._t); askWarmData._t = setTimeout(askWarmData, 3000); if (SUG && SUG_NOQ) { SUG_NOQ = false; askSuggest(); } else render(); }
       else if (m.t === 'qprogress') { QERR = false; var qe = document.getElementById('qmsg'); if (qe) qe.textContent = 'بجيب أقوال الآباء… ' + Math.round((m.p || 0) * 100) + '٪'; }
@@ -104,10 +113,12 @@
       '<p class="hint">اتأكد إن فيه نت وجرّب تاني. التطبيق محتاج النت مرة واحدة بس، وبعدها يشتغل أوفلاين.</p>' +
       '<div class="row"><button class="btn" data-a="' + action + '">حاول تاني</button></div></div>';
   }
-  function restart() {
+  function restart(keepBusy) {
     ERR = null; READY = false; PROG = 0; LOADMSG = 'بجيب نص الكتاب المقدس…';
     try { if (W) W.terminate(); } catch (e) { }
-    W = null; startWorker(); render();
+    W = null;
+    if (!keepBusy) { BUSY = false; SUG = null; }
+    startWorker(); render();
   }
   function needFull() {
     if (!FULL && !FERR && !ERR && W) { W.postMessage({ cmd: 'full' }); }
@@ -684,16 +695,42 @@
     var keyTxt = txt;
     (ST.blocks || []).forEach(function (bk) { if (bk) keyTxt = keyTxt.split(bk).join(''); });
     if (keyTxt !== SUG_TXT) { SUG_TXT = keyTxt; SHOWN_V = Object.create(null); SHOWN_Q = Object.create(null); more = false; }
-    BUSY = true; SUG_NOQ = !SAY; render();
+    BUSY = true; SUG_NOQ = !SAY; SUG_MORE = !!more; SUG_START = Date.now(); SUG_RESTARTS = 0; render();
+    sendSuggest();
+  }
+  /* بنبعت الطلب، وبعدها بنسأل العامل الخلفي «إنت شغّال؟» كل ٦ ثواني.
+     لو مردّش خالص يبقى المتصفح قتله (بيحصل على الآيفون لما التطبيق يروح للخلفية)،
+     فبنعيد إنشاءه ونبعت نفس الطلب تاني لوحده — بدل ما الزر يفضل يلف بلا نهاية. */
+  function sendSuggest() {
+    var txt = (ST.text || '').trim();
+    var ex = SUG_MORE ? { v: SHOWN_V, q: SHOWN_Q } : null;
+    try { W.postMessage({ cmd: 'suggest', text: txt, n: 10, more: SUG_MORE, exclude: ex, seed: Math.random() }); }
+    catch (e) { BUSY = false; ERR = 'حصل خطأ في الإرسال للعامل الخلفي: ' + ((e && e.message) || e) + '. جرّب تاني.'; render(); return; }
+    watchWorker();
+  }
+  function watchWorker() {
     clearTimeout(askSuggest._t);
     askSuggest._t = setTimeout(function () {
       if (!BUSY) return;
-      BUSY = false; SUG = null; ERR = 'الاقتراح خد وقت أطول من اللازم. جرّب تاني.';
-      render(); toast('الاقتراح ما وصلش — حاول تاني');
-    }, 25000);
-    var ex = more ? { v: SHOWN_V, q: SHOWN_Q } : null;
-    try { W.postMessage({ cmd: 'suggest', text: txt, n: 10, more: !!more, exclude: ex, seed: Math.random() }); }
-    catch (e) { BUSY = false; ERR = 'حصل خطأ. جرّب تاني.'; render(); }
+      if (Date.now() - SUG_START > 180000) {
+        BUSY = false; SUG = null;
+        ERR = 'الاقتراح خد أكتر من ٣ دقايق من غير نتيجة. جرّب تاني، ولو تكرر ابعتلي كده.';
+        render(); return;
+      }
+      PONG = false;
+      try { W.postMessage({ cmd: 'ping' }); } catch (e) { }
+      askSuggest._t = setTimeout(function () {
+        if (!BUSY) return;
+        if (PONG) { watchWorker(); return; }   /* عايش بس مشغول — نستنى ونعيد السؤال */
+        SUG_RESTARTS++;
+        if (SUG_RESTARTS > 2) {
+          BUSY = false; SUG = null;
+          ERR = 'المتصفح وقف العامل الخلفي أكتر من مرة ومش راضي يرجع. اقفل التطبيق وافتحه تاني.';
+          render(); return;
+        }
+        restart(true);   /* نعيد إنشاء العامل ونكرّر نفس الطلب */
+      }, 4000);
+    }, 6000);
   }
 
   var DEMO = 'المحبة هي الوصية العظمى التي أوصانا بها السيد المسيح. قال إن محبة الله من كل القلب ومحبة القريب كالنفس هي أعظم وصية في الناموس. والمحبة ليست شعوراً عابراً، بل بذل وعطاء وتأنٍّ ورفق. ومن لا يحب لم يعرف الله، لأن الله محبة. وبالمحبة يعرف العالم أننا تلاميذ المسيح، لأنها العلامة التي تميّز أولاده. فلتكن محبتنا بلا رياء، تخدم ولا تنتظر مقابل، وتغفر كما غفر لنا.';
