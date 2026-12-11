@@ -25,7 +25,7 @@
     'Cross-Origin-Opener-Policy': 'same-origin'
   };
 
-  var OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">جرّب تفتحه تاني بعد شوية. لو المشكلة فضلت، افتح التطبيق من النت مرة واحدة.</p></div></body></html>';
+  var OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">جرّب تفتحه تاني بعد شوية. لو المشكلة فضلت، افتح التطبيق من النت مرة واحدة.<div style="text-align:center"><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/tansiq/",P=["tansiq-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script></div></body></html>';
 
   function isOwn(name) {
     var n = String(name);
@@ -105,9 +105,8 @@
   if (_skip) {
     self.skipWaiting = function () {
       ready.then(function () {
-        /* «تنسيق» تطبيق مستقل من غير زرار تحديث في النسخ القديمة، فلو استنينا
-           إذن الصفحة التحديث ماكانش هيوصل أبدًا. بنفعّل النسخة الجديدة على طول
-           بعد ما التثبيت يخلص، والصفحة المفتوحة بتعمل reload لما الكنترول يتغيّر. */
+        /* التفعيل عبر زرار «حدّث الآن» زي باقي التطبيقات. */
+        if (!skipRequested && hadController) return; /* استنى دورك */
         try { _skip(); } catch (e) { }
       });
       return Promise.resolve();
@@ -151,7 +150,7 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'tansiq-20261211-1221';
+const BUILD = 'tansiq-20261211-1240';
 const SHELL = 'tansiq-shell-' + BUILD;
 const IMMC = 'tansiq-imm-' + BUILD;
 const DATA = 'tansiq-data-' + BUILD;
@@ -159,7 +158,8 @@ const SHELL_FILES = [
   'index.html', 'style.css', 'app.js', 'engine.js', 'worker.js', 'manifest.webmanifest',
   'icons/favicon.ico', 'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-48.png',
   'icons/icon-96.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
-  'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon-180.png'
+  'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon-180.png',
+  '/update-pill.js'
 ];
 const IMM_FILES = [
   'fonts/amiri-400.c35e08d6.woff2', 'fonts/amiri-700.eab4a738.woff2',
@@ -173,8 +173,10 @@ self.addEventListener('install', function (e) {
     await Promise.all(SHELL_FILES.map(function (p) {
       return c.add(new Request(p, { cache: 'no-cache' })).catch(function () { return 0; });
     }));
+    /* القشرة اتخزنت — اطلب التفعيل؛ طبقة الدرع تقرر: أول تثبيت يتفعّل،
+       والتحديث يستنى «حدّث الآن». */
+    self.skipWaiting();
   })());
-  self.skipWaiting();
 });
 
 async function warmImm() {
@@ -205,6 +207,26 @@ function offlinePage() {
   return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تنسيق</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,Tahoma,Arial;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fffdf7;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش</div><p style="margin:0;font-size:.9rem;line-height:1.7;color:#6b5d4d">افتحه من النت مرة واحدة وبعدها يشتغل أوفلاين.</p></div></body></html>', { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
+/* ===== الإصلاح الذاتي: القشرة ناقصة؟ نعيد تخزينها، مرة كل ٦ ساعات على الأكثر ===== */
+let healing = false;
+async function healShell() {
+  if (healing) return;
+  healing = true;
+  try {
+    const c = await caches.open(SHELL);
+    const has = await c.match('index.html', { ignoreSearch: true });
+    if (has) return;
+    const fc = await caches.open('sw-heal');
+    const prev = await fc.match('tansiq-heal');
+    const last = prev ? +(await prev.text() || 0) : 0;
+    if (last && Date.now() - last < 6 * 3600e3) return;
+    await fc.put('tansiq-heal', new Response(String(Date.now())));
+    await Promise.all(SHELL_FILES.map(function (x) {
+      return c.add(new Request(x, { cache: 'no-cache' })).catch(function () { return 0; });
+    }));
+  } catch (e) { } finally { healing = false; }
+}
+
 self.addEventListener('fetch', function (e) {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -214,6 +236,7 @@ self.addEventListener('fetch', function (e) {
   if (p.indexOf('/tansiq/') !== 0) return;
 
   if (req.mode === 'navigate') {
+    healShell();
     e.respondWith((async function () {
       try {
         const r = await fetch(req, { cache: 'no-cache' });
