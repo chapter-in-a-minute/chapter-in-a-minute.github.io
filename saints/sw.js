@@ -147,8 +147,8 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'saints-20261211-1300';
-const PREV = ['saints-20261211-1250', 'saints-20261211-1240', 'saints-20261211-1235', 'saints-20261211-1230', 'saints-20261211-1215', 'saints-20261211-1202', 'saints-20261211-0635', ]; /* النسخ القديمة للصفحات المفتوحة */
+const BUILD = 'saints-20261211-1310';
+const PREV = ['saints-20261211-1300', 'saints-20261211-1250', 'saints-20261211-1240', 'saints-20261211-1235', 'saints-20261211-1230', 'saints-20261211-1215', 'saints-20261211-1202', 'saints-20261211-0635', ]; /* النسخ القديمة للصفحات المفتوحة */
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#1c2a2f;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e4dbc7;border-radius:18px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#5b6b70">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/saints/",P=["saints-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
@@ -162,7 +162,8 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.o
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    if (!(await clientsOpen())) for (const k of await caches.keys()) if (k.startsWith('saints-shell-') && k !== SHELL && PREV.indexOf(k) < 0) await caches.delete(k);
+    /* (٢) مسح كل كاشات saints-shell- القديمة: الكاش الحالي بس اللي يفضل، عشان مفيش كاش قديم يسبق الجديد في البحث */
+    for (const k of await caches.keys()) if (k.startsWith('saints-shell-') && k !== SHELL) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -201,5 +202,6 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(n => { if (n && n.ok) c.put(req, n.clone()); return n; }))));
     return;
   }
-  e.respondWith(caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; }))));
+  /* الملفات المسماة بـ?v= تتطابق بالضبط: مفيش ignoreSearch عشان إصدار جديد مايتغطاش بكاش قديم */
+  e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; }))));
 });
