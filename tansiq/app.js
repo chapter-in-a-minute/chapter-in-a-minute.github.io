@@ -14,6 +14,8 @@
   var KWRES = null, KWQ = '', KWNEED = false, KWTOT = 0, KWNM = false;            /* نتيجة صندوق «ابحث بكلمة» اللي جوّه كارت الاقتراحات */                       /* الأقوال وصلت؟ / اقتراح اتحسب قبلها */
   var FULL = false, FPROG = 0, FMSG = 'بجيب النص الكامل…', FERR = null, ERR = null;
   var PEND_SUG = false;   /* دُس على الاقتراح قبل ما النص يجهز — ننفّذه أول ما يجهز */
+  var PRESSED = false;    /* دُس على «اقترح» — لازم يفضل فيه رد ظاهر، مش توست بيختفي */
+  var NEEDTXT = false;    /* دُس والكلام أقل من فقرة */
   var AUTODEMO = /[?&]demo=1/.test(location.search), AUTODONE = false;
 
   function load(k, d) { try { var v = localStorage.getItem(k); if (!v) return clone(d); var o = JSON.parse(v); return Object.assign(clone(d), o); } catch (e) { return clone(d); } }
@@ -55,16 +57,13 @@
   function startWorker() {
     try { W = new Worker('worker.js'); } catch (e) { ERR = 'المتصفح ما قدرش يشغّل التطبيق. اقفله وافتحه تاني.'; return; }
     clearTimeout(startWorker._t);
-    startWorker._t = setTimeout(function () {
-      if (READY || ERR) return;
-      ERR = 'التحميل خد وقت أطول من اللازم. اتأكد إن فيه نت وجرّب تاني.';
-      render();
-    }, 30000);
+    startWorker._t = setTimeout(onStall, 30000);
     W.onmessage = function (e) {
       var m = e.data || {};
-      if (m.t === 'progress') { PROG = m.p; LOADMSG = m.msg || LOADMSG; if (route() === '') renderSoft(); }
-      else if (m.t === 'ready') { clearTimeout(startWorker._t); READY = true; ERR = null; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); if (route() === 's') needFull(); if (PEND_SUG) { PEND_SUG = false; setTimeout(askSuggest, 80); } if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
-      else if (m.t === 'sayings') { SAY = true; if (SUG && SUG_NOQ) { SUG_NOQ = false; askSuggest(); } else render(); }
+      if (m.t === 'progress') { PROG = m.p; LOADMSG = m.msg || LOADMSG; petWorker(); renderSoft(); }
+      else if (m.t === 'ready') { clearTimeout(startWorker._t); READY = true; ERR = null; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); setTimeout(askWarmData, 25000); if (route() === 's') needFull(); if (PEND_SUG) { PEND_SUG = false; setTimeout(askSuggest, 80); } if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
+      else if (m.t === 'notready') { BUSY = false; PEND_SUG = true; render(); }
+      else if (m.t === 'sayings') { SAY = true; clearTimeout(askWarmData._t); askWarmData._t = setTimeout(askWarmData, 3000); if (SUG && SUG_NOQ) { SUG_NOQ = false; askSuggest(); } else render(); }
       else if (m.t === 'qprogress') { QERR = false; var qe = document.getElementById('qmsg'); if (qe) qe.textContent = 'بجيب أقوال الآباء… ' + Math.round((m.p || 0) * 100) + '٪'; }
       else if (m.t === 'qerr') { QERR = true; if (route() === 'e') render(); }
       else if (m.t === 'fprogress') { FPROG = m.p || 0; FMSG = m.msg || FMSG; if (route() === 's') render(); }
@@ -84,6 +83,18 @@
       else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
     };
     W.postMessage({ cmd: 'init' });
+  }
+  /* الحارس بيراقب «مفيش تقدّم» مش الوقت الكلي: نص الاقتراح ١.٥ ميجا على نت موبايل
+     ممكن ياخد دقيقة، والمهم إنه بيمشي. لو وقف خالص، المستخدم يشوف وقف عند كام. */
+  function onStall() {
+    if (READY || ERR) return;
+    ERR = 'التحميل وقف عند ' + ar(Math.round(PROG * 100)) + '٪. اتأكد من النت ودوس «حاول تاني».';
+    render();
+  }
+  function petWorker() {
+    if (READY || ERR) return;
+    clearTimeout(startWorker._t);
+    startWorker._t = setTimeout(onStall, 30000);
   }
 
   /* ===== شاشة الخطأ ===== */
@@ -320,6 +331,16 @@
   }
   function viewSuggestions() {
     if (BUSY) return '<div class="card"><p class="loading">بدوّر على آيات على قد كلامك…</p></div>';
+    if (!SUG && PRESSED && !READY && !ERR) {
+      var wp = Math.round(PROG * 100);
+      return '<div class="card"><h2><span class="dot"></span>بجهّز النص للاقتراح</h2>' +
+        '<p class="hint" id="sugwait">' + esc(LOADMSG) + ' — أول ما يخلص هجيب الاقتراح لوحده.</p>' +
+        '<div class="bar"><i id="sugbar" style="width:' + wp + '%"></i></div></div>';
+    }
+    if (!SUG && PRESSED && READY && NEEDTXT) {
+      return '<div class="card"><h2><span class="dot"></span>اكتب أو الصق المقال الأول</h2>' +
+        '<p class="hint">الاقتراح بيشتغل على كلامك: الصق فقرة على الأقل (جملتين تلاتة) وبعد كده دوس «اقترح آيات وأقوال».</p></div>';
+    }
     if (!SUG) return '';
     var h = '<div class="card"><h2><span class="dot"></span>آيات مقترحة على كلامك (' + esc(String((SUG.verses || []).length)) + ')</h2>';
     if (!SAY && QERR) h += '<p class="hint" id="qmsg">أقوال الآباء ما وصلتش. <button class="btn ghost small" data-a="retry-q">حاول تاني</button></p>';
@@ -511,8 +532,12 @@
     grow(document.getElementById('art'));
   }
   function renderSoft() { /* تحديث شريط التحميل بدون ما نفقد المؤشر */
-    var b = document.querySelector('.bar i'); if (b) b.style.width = Math.round(PROG * 100) + '%';
+    var pc = Math.round(PROG * 100);
+    var b = document.querySelector('.bar i'); if (b) b.style.width = pc + '%';
     var m = document.getElementById('loadmsg'); if (m) m.textContent = LOADMSG + ' — مرة واحدة بس، وبعد كده التطبيق يشتغل أوفلاين.';
+    var w = document.getElementById('sugwait');
+    if (w) w.textContent = LOADMSG + ' — أول ما يخلص هجيب الاقتراح لوحده.';
+    var sb = document.getElementById('sugbar'); if (sb) sb.style.width = pc + '%';
   }
   function scrollToSug() {
     var b = document.getElementById('sugbox');
@@ -530,6 +555,7 @@
         grow(ta);
         if (!(ST.blocks || []).length) ST.orig = ST.text; /* الأساس بيتثبت قبل أول إضافة، وبعدها مايتغيّرش */
         save(LS_ART, ST);
+        if (NEEDTXT && ST.text.trim().length >= 60) { NEEDTXT = false; var sbx = document.getElementById('sugbox'); if (sbx) sbx.innerHTML = viewSuggestions(); }
         var g = document.getElementById('guard'); if (g) g.innerHTML = guard();
         var m = ta.closest('.card').querySelector('.meta span'); if (m) { var w = (ST.text.trim().match(/\S+/g) || []).length; m.textContent = w ? (ar(w) + ' كلمة') : 'لسه فاضي'; }
       });
@@ -595,7 +621,7 @@
       (KWRES || []).forEach(function (r) { if (r.ref === rf) tx = r.text; });
       if (tx) { insertBlockEnd(verseLine({ ref: rf, text: tx })); render(); }
     }
-    else if (a === 'reset') { if (confirm('تبدأ مقال جديد؟ المقال المحفوظ هيتشال.')) { ST = { orig: '', text: '', blocks: [], undo: [] }; SUG = null; save(LS_ART, ST); render(); } }
+    else if (a === 'reset') { if (confirm('تبدأ مقال جديد؟ المقال المحفوظ هيتشال.')) { ST = { orig: '', text: '', blocks: [], undo: [] }; SUG = null; PRESSED = false; NEEDTXT = false; save(LS_ART, ST); render(); } }
     else if (a === 'demo') { demo(); }
     else if (a === 'add-v') { var v0 = SUG.verses[i]; if (v0) insertBlock(verseLine(v0), posOf('v', i, v0.text)); }
     else if (a === 'add-s') { var v1 = SUG.verses[i]; if (v1 && v1.saying) insertBlock(sayingLine(v1.saying), posOf('v', i, v1.text)); }
@@ -649,10 +675,12 @@
 
   var SHOWN_V = Object.create(null), SHOWN_Q = Object.create(null), SUG_TXT = '';
   function askSuggest(more) {
+    PRESSED = true;
     if (!READY) { PEND_SUG = true; toast('لسه بجهّز النص… ' + Math.round(PROG * 100) + '٪ — هيبدأ الاقتراح لوحده أول ما يخلص'); render(); return; }
-    if (ERR) { toast('النص ما اتحمّلش — دوس «حاول تاني»'); return; }
+    if (ERR) { toast('النص ما اتحمّلش — دوس «حاول تاني»'); render(); return; }
     var txt = (ST.text || '').trim();
-    if (txt.length < 60) { toast('اكتب فقرة على الأقل'); return; }
+    if (txt.length < 60) { NEEDTXT = true; toast('اكتب فقرة على الأقل'); render(); return; }
+    NEEDTXT = false;
     var keyTxt = txt;
     (ST.blocks || []).forEach(function (bk) { if (bk) keyTxt = keyTxt.split(bk).join(''); });
     if (keyTxt !== SUG_TXT) { SUG_TXT = keyTxt; SHOWN_V = Object.create(null); SHOWN_Q = Object.create(null); more = false; }
@@ -750,7 +778,6 @@
       }).catch(function () { });
     } catch (e) { }
   }
-  askWarmData();
   window.addEventListener('online', askWarmData);
 
   /* ===== البداية ===== */

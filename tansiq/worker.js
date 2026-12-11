@@ -30,6 +30,7 @@ function progFull(p, msg) { postMessage({ t: 'fprogress', p: p, msg: msg }); }
 function friendly(err) {
   try { console.error('[tansiq]', err && (err.stack || err.message || err)); } catch (e) { }
   var m = String((err && err.message) || err || '');
+  if (/abort/i.test(m)) return 'التحميل وقف — النت بطيء أو قطع. جرّب تاني.';
   if (/cache-miss/.test(m)) return 'ملف البحث مش متخزّن على الجهاز. افتح التطبيق من النت مرة واحدة وبعد كده يشتغل أوفلاين.';
   if (/http-|fetch|network|Failed|Load failed|timeout/i.test(m)) return 'النت قطع والملف ما وصلش. جرّب تاني.';
   if (/Unexpected|JSON\.parse|is not valid JSON|position/i.test(m)) return 'الملف ما وصلش كامل. جرّب تاني.';
@@ -61,25 +62,45 @@ function cacheJson(url) {
   });
 }
 
+/* التحميل بيسيب أثر: لو الشبكة سكتت ٢٠ ثانية من غير ولا بايت، بنلغي الطلب
+   بـAbortController. من غير كده الطلب بيفضل معلّق للأبد والواجهة تفضل بتلف. */
+var IDLE_MS = 45000;
 function netJson(url, onProgress) {
-  return fetch(url, { credentials: 'same-origin' }).then(function (r) {
+  var ac = null;
+  try { ac = new AbortController(); } catch (e) { ac = null; }
+  var idle = null, fin = false;
+  function stop() { fin = true; clearTimeout(idle); }
+  function bump() {
+    if (fin || !ac) return;
+    clearTimeout(idle);
+    idle = setTimeout(function () { try { ac.abort(); } catch (e) { } }, IDLE_MS);
+  }
+  var opt = { credentials: 'same-origin' };
+  if (ac) opt.signal = ac.signal;
+  bump();
+  return fetch(url, opt).then(function (r) {
+    bump();
     if (!r.ok) throw new Error('http-' + r.status + ' ' + url);
     var total = +(r.headers.get('Content-Length') || 0);
-    if (!r.body || !r.body.getReader || !total) return r.json();
+    if (!r.body || !r.body.getReader || !total) {
+      return r.json().then(function (j) { stop(); return j; }, function (e) { stop(); throw e; });
+    }
     var reader = r.body.getReader(), chunks = [], got = 0;
     return (function pump() {
       return reader.read().then(function (res) {
         if (res.done) {
+          stop();
           var buf = new Uint8Array(got), off = 0;
           chunks.forEach(function (c) { buf.set(c, off); off += c.length; });
           return JSON.parse(new TextDecoder('utf-8').decode(buf));
         }
+        bump();
         chunks.push(res.value); got += res.value.length;
         if (onProgress) onProgress(Math.min(1, got / total));
         return pump();
-      });
+      }, function (e) { stop(); throw e; });
     })();
-  });
+  }, function (e) { stop(); throw e; }).catch(function (e) { stop(); throw e; });
 }
 
 function fetchJson(url, onProgress) {
@@ -159,7 +180,7 @@ function handle(e) {
     prog(0.05, 'بجيب نص الكتاب المقدس…');
     withTimeout(fetchJson('data/sug-bible.json', function (f) {
       prog(0.05 + f * 0.85, 'بجيب نص الكتاب المقدس… ' + Math.round(f * 100) + '٪');
-    }), 25000, 'نص الاقتراح')
+    }), 120000, 'نص الاقتراح')
       .then(function (bible) {
         prog(0.93, 'بفهرس النص…');
         return new Promise(function (res) { setTimeout(res, 20); }).then(function () { return bible; });
@@ -187,7 +208,7 @@ function handle(e) {
     progFull(0.03, 'بجيب النص الكامل…');
     withTimeout(fetchJson('data/bible.json', function (f) {
       progFull(0.03 + f * 0.87, 'بجيب النص الكامل… ' + Math.round(f * 100) + '٪');
-    }), 60000, 'النص الكامل')
+    }), 300000, 'النص الكامل')
       .then(function (bible) {
         progFull(0.95, 'بفهرس البحث…');
         return new Promise(function (res) { setTimeout(res, 20); }).then(function () { return bible; });
@@ -205,6 +226,8 @@ function handle(e) {
       });
     return;
   }
+
+  if (m.cmd === 'suggest' && !T) { postMessage({ t: 'notready' }); return; }
 
   if (m.cmd === 'suggest' && T) {
     if (!QL && !qLoading) loadQuotes();

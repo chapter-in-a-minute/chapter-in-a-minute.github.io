@@ -146,7 +146,7 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'tansiq-20261211-2130';
+const BUILD = 'tansiq-20261211-2200';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -222,8 +222,8 @@ self.addEventListener('activate', function (e) {
       if (mine && k !== SHELL && k !== IMMC && k !== DATA && k !== keepOld) await caches.delete(k);
     }
     await self.clients.claim();
-    /* ملفات البحث بتتحمّل في الخلفية، من غير ما نمسك التفعيل */
-    warmData().catch(function () { });
+    /* ملفات البحث مابتنزلش لوحدها وقت التفعيل: كانت بتاكل نت التحميل الأول
+       وتخلّي الاقتراح يستنى دقيقة. التطبيق بيطلبها لما يبقى جاهز. */
   })());
 });
 
@@ -277,10 +277,33 @@ function dataFetch(url) {
   let job = dataJob.get(url);
   if (job) return job;
   job = (async function () {
-    const r = await fetch(url, { cache: 'no-cache' });
-    if (!r || !r.ok) throw new Error('http-' + (r ? r.status : 0) + ' ' + url);
-    try { const c = await caches.open(DATA); await c.put(url, r); } catch (e) { }
-    return true;
+    /* سكون الشبكة: لو ٣٠ ثانية عدّت من غير ولا بايت، بنلغي الطلب. من غير كده
+       الطلب بيفضل معلّق للأبد والمهمة تفضل في dataJob تمنع كل محاولة بعدها. */
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    let last = Date.now();
+    const idle = setInterval(function () {
+      if (Date.now() - last > 30000) { try { if (ctl) ctl.abort(); } catch (e) { } }
+    }, 2000);
+    try {
+      const opt = { cache: 'no-cache' };
+      if (ctl) opt.signal = ctl.signal;
+      const r = await fetch(url, opt);
+      if (!r || !r.ok) throw new Error('http-' + (r ? r.status : 0) + ' ' + url);
+      /* بنقرا الرد بايت بايت عشان نعرف الشبكة ساكنة ولا بتنزّل، وبعدين بنخزّنه.
+         التخزين لازم يخلص قبل ما نرد: ده اللي بيخلّي البحث شغال أوفلاين. */
+      const c = await caches.open(DATA);
+      if (!r.body || !r.body.getReader) { await c.put(url, r); return true; }
+      const reader = r.body.getReader(), chunks = [];
+      for (;;) {
+        const step = await reader.read();
+        if (step.done) break;
+        last = Date.now();
+        chunks.push(step.value);
+      }
+      const blob = new Blob(chunks, { type: r.headers.get('Content-Type') || 'application/json' });
+      await c.put(url, new Response(blob, { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+      return true;
+    } finally { clearInterval(idle); }
   })();
   dataJob.set(url, job);
   job.then(function () { dataJob.delete(url); }, function () { dataJob.delete(url); });
