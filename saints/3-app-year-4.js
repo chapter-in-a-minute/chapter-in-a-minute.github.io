@@ -18,10 +18,11 @@
     s = s.replace(/[^\u0600-\u06FF\w\s]/g, ' ').replace(/[\d_]/g, ' ').replace(/\s+/g, ' ').trim();
     return s;
   }
-  function firstLetter(n) {
-    var s = String(n || '');
-    var m = s.match(/[\u0621-\u064A]/);
-    return m ? m[0] : (s.trim()[0] || '؟');
+  function initials(n) {
+    var s = String(n || '').replace(DIA, '').replace(/[^\u0621-\u064A\s]/g, ' ').trim();
+    var m = s.match(/[\u0621-\u064A]/g) || [];
+    if (m.length > 2 && m[0] === '\u0627' && m[1] === '\u0644') m = m.slice(2);
+    return m.slice(0, 2).join('') || (s.trim()[0] || '؟');
   }
   function dayLabel(d) { var p = String(d || '').split('-'); var m = parseInt(p[0], 10), dd = parseInt(p[1], 10); return dd + ' ' + (MN[m - 1] || ''); }
   function dayNum(d) { return parseInt(String(d).split('-')[1], 10); }
@@ -112,7 +113,7 @@
     if (c.hasSyn) tags += '<span class="tag s">السنكسار</span>';
     if (c.k) tags += '<span class="tag">' + esc(c.k) + '</span>';
     if (c.days.length) tags += '<span class="tag d">' + esc(dayLabel(c.days[0])) + (c.days.length > 1 ? ' +' + (c.days.length - 1) : '') + '</span>';
-    var av = c.img ? '<span class="av"><img src="' + esc(IMG[c.img] || c.img) + '" alt="" loading="lazy"></span>' : '<span class="av">' + esc(firstLetter(c.name)) + '</span>';
+    var av = c.img ? '<span class="av"><img src="' + esc(IMG[c.img] || c.img) + '" alt="" loading="lazy"></span>' : '<span class="av">' + esc(initials(c.name)) + '</span>';
     return '<a class="card' + (c.hasBible ? '' : ' syn') + '" href="' + c.route + '">' + av +
       '<span class="nm">' + esc(c.name) + '</span>' +
       (c.era || c.sub ? '<span class="sub">' + esc(c.era || c.sub) + '</span>' : '') +
@@ -121,7 +122,7 @@
   function fcardHtml(c) {
     var d = c.days.map(dayLabel).join(' · ');
     return '<a class="fcard" href="' + c.route + '">' +
-      '<span class="fav">' + (c.img ? '<img src="' + esc(IMG[c.img] || c.img) + '" alt="" loading="lazy">' : esc(firstLetter(c.name))) + '</span>' +
+      '<span class="fav">' + (c.img ? '<img src="' + esc(IMG[c.img] || c.img) + '" alt="" loading="lazy">' : esc(initials(c.name))) + '</span>' +
       '<span class="fbody"><span class="fnm">' + esc(c.name) + '</span>' +
       (d ? '<span class="fday">' + esc(d) + '</span>' : '') +
       (c.era ? '<span class="fsub">' + esc(c.era) + '</span>' : '') +
@@ -155,7 +156,7 @@
     var counts = {};
     D.cards.forEach(function (c) { counts[c.letter] = (counts[c.letter] || 0) + 1; });
     var h = '<div class="rail" role="group" aria-label="حرف البداية">';
-    h += '<button class="railb" type="button" data-letter="" aria-pressed="' + (!state.letter ? 'true' : 'false') + '" aria-label="كل الحروف">كل الحروف</button>';
+    h += '<button class="railb" type="button" data-letter="" aria-pressed="' + (!state.letter ? 'true' : 'false') + '" aria-label="كل الحروف">كل الحروف<small>' + D.cards.length + '</small></button>';
     LETTERS.forEach(function (L) {
       if (!counts[L]) return; /* حرف بدون أي نتيجة ما يظهرش في الشريط */
       h += '<button class="railb" type="button" data-letter="' + L + '" aria-pressed="' + (state.letter === L ? 'true' : 'false') + '">' + L + '<small>' + counts[L] + '</small></button>';
@@ -190,7 +191,7 @@
       '</div>';
     h += railHtml();
     h += '<div id="feat"></div>';
-    h += '<p class="count" id="count"></p><div class="grid" id="grid"></div><button class="more" id="more" type="button">المزيد</button>';
+    h += '<p class="count" id="count" role="status" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="more" type="button">المزيد</button>';
     h += '<footer class="f">السنة الكاملة · المحتوى من تطبيق شخصيات الكتاب المقدس ومن سنكسار طبعة المجمع المقدس 2012</footer>';
     h += '</div>';
     return h;
@@ -271,7 +272,7 @@
     return '<div class="skelcard" aria-hidden="true"><span class="sklh"></span>' + h + '</div>';
   }
   function detailShell(heroHtml, tabsHtml) {
-    return topHtml(false, '#/') + '<div class="wrap">' + heroHtml + (tabsHtml || '') + '<div id="body">' + skelBody(8) + '</div></div>';
+    return topHtml(false, '#/') + '<div class="wrap">' + heroHtml + (tabsHtml || '') + '<div class="secnav" id="secnav"></div><div id="body">' + skelBody(8) + '</div></div>';
   }
   function synBlock(e, full, linked) {
     var h = '<article class="synitem"><div class="synhead"><span class="daybadge">' + esc(dayLabel(e.d)) + '</span><span class="tag">' + esc(e.k) + '</span>' +
@@ -315,7 +316,7 @@
     if (!c) { app.innerHTML = topHtml(false, '#/') + '<div class="empty">مفيش شخص بالرقم ده.</div>'; after(); return; }
     var hasSyn = (c.days || []).length > 0;
     if (!hasSyn) tab = 'bible';
-    var hero = '<div class="ch-hero"><span class="pic">' + (c.img ? '<img src="' + esc(IMG[c.id + '.jpg'] || '') + '" alt="">' : esc(firstLetter(c.name))) + '</span>' +
+    var hero = '<div class="ch-hero"><span class="pic">' + (c.img ? '<img src="' + esc(IMG[c.id + '.jpg'] || '') + '" alt="">' : esc(initials(c.name))) + '</span>' +
       '<div><h1>' + esc(c.name) + '</h1><div class="meta"><b>' + (c.t === 'nt' ? 'العهد الجديد' : 'العهد القديم') + '</b> · ' + esc(c.e || '') + '</div>' +
       (hasSyn ? '<div class="meta" style="margin-top:4px">في السنكسار: <b>' + c.days.map(dayLabel).join(' · ') + '</b></div>' : '') + '</div></div>';
     var tabs = '';
@@ -358,7 +359,7 @@
   function viewEntry(id) {
     var e = D.synById[id];
     if (!e) { app.innerHTML = topHtml(false, '#/') + '<div class="empty">مفيش ذكرى بالرقم ده.</div>'; after(); return; }
-    var hero = '<div class="ch-hero syn"><span class="pic">' + esc(firstLetter(e.n)) + '</span><div><h1>' + esc(e.n) + '</h1>' +
+    var hero = '<div class="ch-hero syn"><span class="pic">' + esc(initials(e.n)) + '</span><div><h1>' + esc(e.n) + '</h1>' +
       '<div class="meta"><b>' + esc(e.k) + '</b> · ' + esc(dayLabel(e.d)) + '</div></div></div>';
     app.innerHTML = detailShell(hero); after();
     var my = tok;
@@ -388,8 +389,48 @@
     setTheme(getTheme());
   }
 
+  /* فهرس أقسام السيرة: زرار بيفتح عناوين الأقسام وينط عليها، وكل قسم بيرجع لفوق */
+  function buildSecNav() {
+    var nav = document.getElementById('secnav');
+    if (!nav) return;
+    var secs = [].slice.call(document.querySelectorAll('#body > .sec')).filter(function (s) { return s.querySelector('h2'); });
+    if (secs.length < 3) { nav.innerHTML = ''; return; }
+    var h = '<button class="chip secbtn" id="secbtn" type="button" aria-expanded="false" aria-controls="secpanel">أقسام السيرة<span class="cnt">' + secs.length + '</button><div class="secpanel" id="secpanel">';
+    secs.forEach(function (s, i) {
+      s.id = 'sec' + i;
+      h += '<button class="fchip seclink" type="button" data-sec="sec' + i + '">' + esc(s.querySelector('h2').textContent) + '</button>';
+    });
+    nav.innerHTML = h + '</div>';
+    var btn = document.getElementById('secbtn'), panel = document.getElementById('secpanel');
+    if (!btn || !panel) return;
+    btn.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    panel.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== panel && !t.getAttribute('data-sec')) t = t.parentNode;
+      if (!t || t === panel) return;
+      var el = document.getElementById(t.getAttribute('data-sec'));
+      panel.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    secs.forEach(function (s) {
+      if (s.querySelector('.upbtn')) return;
+      var u = document.createElement('button');
+      u.className = 'upbtn'; u.type = 'button'; u.textContent = 'فوق ↑';
+      u.setAttribute('aria-label', 'رجوع لفوق');
+      u.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      s.appendChild(u);
+    });
+  }
+
   function after() {
     setTheme(getTheme());
+    var bd = document.getElementById('body');
+    if (bd && 'MutationObserver' in window) new MutationObserver(function () { buildSecNav(); }).observe(bd, { childList: true });
+    buildSecNav();
     var q = document.getElementById('q');
     if (q) {
       var tmr = null;
