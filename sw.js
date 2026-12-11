@@ -94,11 +94,8 @@ try { hadController = !!(self.registration && self.registration.active); } catch
   var ready = new Promise(function (r) { readyResolve = r; });
   setTimeout(function () { try { readyResolve(); } catch (e) { } }, 20000);
 
-  /* (٢) skipWaiting محكوم بقاعدتين:
-     - مايتنفذش قبل ما التثبيت (تخزين القشرة) يخلص.
-     - لو فيه نسخة قديمة شغالة (تحديث)، مايتنفّذش لوحده: بيستنى رسالة 'skip'
-       من الصفحة (زرار «حدّث الآن»). أول تثبيت أصلًا بيتفعّل عادي.
-     وبكده النسخة الجديدة تفضل «مستنية» والكاش القديم مايتمسحش، والزرار يضوي. */
+  /* (٢) skipWaiting بعد ما التثبيت يخلص على طول — التحديث مابيستناش دوسة.
+     مفيش reload للصفحة المفتوحة: أول تنقّل جديد بياخد الملفات الجديدة. */
   var skipRequested = false;
   _add('message', function (ev) {
     try {
@@ -109,7 +106,6 @@ try { hadController = !!(self.registration && self.registration.active); } catch
   if (_skip) {
     self.skipWaiting = function () {
       ready.then(function () {
-        if (!skipRequested && hadController) return; /* استنى دورك */
         try { _skip(); } catch (e) { }
       });
       return Promise.resolve();
@@ -151,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub20261211upd6';
+const BUILD = 'hub20261211upd7';
 const SHELL = 'hub-shell-' + BUILD;
 /* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
    لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ.
@@ -202,7 +198,7 @@ async function fromCaches(req) {
   for (const name of [SHELL].concat(PREV)) {
     try {
       const c = await caches.open(name);
-      const h = (await c.match(req, { ignoreSearch: true })) || (await c.match(req));
+      const h = (req.mode === 'navigate' ? await c.match(req, { ignoreSearch: true }) : null) || (await c.match(req));
       if (h) return h;
     } catch (e) { }
   }
@@ -270,7 +266,7 @@ self.addEventListener('install', e => {
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('hub-shell-') && k !== SHELL && PREV.indexOf(k) < 0) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('hub-shell-') && k !== SHELL) await caches.delete(k);
     await self.clients.claim();
     /* ده تحديث؟ يبقى الصفحة اللي فتحت بالنسخة القديمة لازم تتنقل للجديدة لوحدها. */
     if (hadController) {

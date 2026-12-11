@@ -88,11 +88,8 @@
   var ready = new Promise(function (r) { readyResolve = r; });
   setTimeout(function () { try { readyResolve(); } catch (e) { } }, 20000);
 
-  /* (٢) skipWaiting محكوم بقاعدتين:
-     - مايتنفذش قبل ما التثبيت (تخزين القشرة) يخلص.
-     - لو فيه نسخة قديمة شغالة (تحديث)، مايتنفّذش لوحده: بيستنى رسالة 'skip'
-       من الصفحة (زرار «حدّث الآن»). أول تثبيت أصلًا بيتفعّل عادي.
-     وبكده النسخة الجديدة تفضل «مستنية» والكاش القديم مايتمسحش، والزرار يضوي. */
+  /* (٢) skipWaiting بعد ما التثبيت يخلص على طول — التحديث مابيستناش دوسة.
+     مفيش reload للصفحة المفتوحة: أول تنقّل جديد بياخد الملفات الجديدة. */
   var skipRequested = false;
   var hadController = false;
   try { hadController = !!(self.registration && self.registration.active); } catch (e) { }
@@ -105,7 +102,6 @@
   if (_skip) {
     self.skipWaiting = function () {
       ready.then(function () {
-        if (!skipRequested && hadController) return; /* استنى دورك */
         try { _skip(); } catch (e) { }
       });
       return Promise.resolve();
@@ -147,7 +143,7 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'chapter-20261211-1221';
+const BUILD = 'chapter-20261211-1315';
 const PREV = ['ekhah-shell-chapter-20261211-1202', 'ekhah-shell-chapter-20261211-1021', 'ekhah-shell-chapter-20261211-0155', 'ekhah-shell-chapter-20261211-0152', 'ekhah-shell-f3a9d120', 'ekhah-shell-c658d419', 'ekhah-shell-a054b540', 'ekhah-shell-484cb474', 'ekhah-shell-400ae1f7', 'ekhah-shell-c4a8d03f', 'ekhah-shell-dcf0c7bd80', 'ekhah-shell-8e9c9d82cc', 'ekhah-shell-b72e8a9d61', 'ekhah-shell-0f03f25a68', 'ekhah-shell-00db468f60', 'ekhah-shell-15cfd9999c', 'ekhah-shell-33ad392764', 'ekhah-shell-58cf9b78', 'ekhah-shell-9f3c1e7b', 'ekhah-shell-4b848f95', 'ekhah-shell-5c7d1e02', 'ekhah-shell-5c7d1e03', 'ekhah-shell-b7d2e041', 'ekhah-shell-c41e8b07']; /* النسخة القديمة للصفحات المفتوحة */
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/chapter/",P=["ekhah-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
@@ -162,7 +158,7 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.o
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    if (!(await clientsOpen())) for (const k of await caches.keys()) if (k.startsWith('ekhah-shell-') && k !== SHELL && PREV.indexOf(k) < 0) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('ekhah-shell-') && k !== SHELL) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -200,8 +196,8 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') { healShell(); e.respondWith(fetch(req, { cache: 'reload' }).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put('index.html', cp)); return r; }).catch(() => caches.open(SHELL).then(c => c.match('index.html', { ignoreSearch: true }).then(h => h || offline())))); return; }
   // books.json: network first so updates are seen, fall back to cache
   if (/\/books(-index)?\.json$/.test(url.pathname)) {
-    e.respondWith(fetch(req).catch(() => caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }))));
+    e.respondWith(fetch(req).catch(() => caches.open(SHELL).then(c => c.match(req))));
     return;
   }
-  e.respondWith(caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; }))));
+  e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; }))));
 });

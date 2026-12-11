@@ -82,10 +82,13 @@ async function swChecks(root, a) {
   ok(`${tag}: skipWaiting بعد التخزين`, iSkip === -1 || lastAdd === -1 || iSkip > lastAdd,
      `add@${lastAdd} skip@${iSkip}`);
 
-  // تحديث: فيه نسخة قديمة شغالة → ممنوع التفعيل الذاتي
+  // تحديث: فيه نسخة قديمة شغالة → التفعيل الذاتي مطلوب (قرار ٥: التحديث مابيستناش دوسة)
   let rA = await runSW(src, ORIGIN, a.scope, { fetchImpl: fetchOk, hasActive: true });
-  const insA = fire(rA.env, 'install', {}); await Promise.all(insA.waits); await tick();
-  ok(`${tag}: التحديث مايتفعّلش لوحده`, !rA.env.log.includes('skipWaiting'), rA.env.log.slice(-3).join(','));
+  const insA = fire(rA.env, 'install', {}); await Promise.all(insA.waits); await sleep(10); await tick(); await tick();
+  ok(`${tag}: التحديث بيتفعّل لوحده`, rA.env.log.includes('skipWaiting'), rA.env.log.slice(-3).join(','));
+  // ممنوع أي إعادة تحميل تلقائية: الـreload الوحيد المسموح هو زرار صفحة الطوارئ
+  const reloadLines = src.split('\n').filter((l) => l.includes('location.reload'));
+  ok(`${tag}: مفيش reload تلقائي`, reloadLines.every((l) => l.includes('OFFLINE_HTML')), `reload@${reloadLines.length}`);
 
   // وبعد ما الصفحة تبعت 'skip' (زرار «حدّث الآن») → يتفعّل
   const msg = fire(rA.env, 'message', { data: 'skip' }); await tick();

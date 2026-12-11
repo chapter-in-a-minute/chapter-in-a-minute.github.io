@@ -88,11 +88,8 @@
   var ready = new Promise(function (r) { readyResolve = r; });
   setTimeout(function () { try { readyResolve(); } catch (e) { } }, 20000);
 
-  /* (٢) skipWaiting محكوم بقاعدتين:
-     - مايتنفذش قبل ما التثبيت (تخزين القشرة) يخلص.
-     - لو فيه نسخة قديمة شغالة (تحديث)، مايتنفّذش لوحده: بيستنى رسالة 'skip'
-       من الصفحة (زرار «حدّث الآن»). أول تثبيت أصلًا بيتفعّل عادي.
-     وبكده النسخة الجديدة تفضل «مستنية» والكاش القديم مايتمسحش، والزرار يضوي. */
+  /* (٢) skipWaiting بعد ما التثبيت يخلص على طول — التحديث مابيستناش دوسة.
+     مفيش reload للصفحة المفتوحة: أول تنقّل جديد بياخد الملفات الجديدة. */
   var skipRequested = false;
   var hadController = false;
   try { hadController = !!(self.registration && self.registration.active); } catch (e) { }
@@ -105,7 +102,6 @@
   if (_skip) {
     self.skipWaiting = function () {
       ready.then(function () {
-        if (!skipRequested && hadController) return; /* استنى دورك */
         try { _skip(); } catch (e) { }
       });
       return Promise.resolve();
@@ -146,7 +142,8 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const C='psy-235a85d9ea';
+const BUILD = 'psy-20261211-1315';
+const C = BUILD;
 const PREV = ['psy-5e8d0b7403', 'psy-e30d0a25f9', 'psy-6a751d5de8', 'psy-827491c638', 'psy-e3dcccce7c', 'psy-d1a843f89a', 'psy-f895234ff8', 'psy-14db1b940e', 'psy-c31dbf3e4c', 'psy-c41b7e9d02', 'psy-00c376955b', 'psy-b1e24ca59e', 'psy-b172941544']; /* النسخة القديمة للصفحات المفتوحة */const F=["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-16.png","favicon-32.png","favicon-48.png","photos/door-cover.png","ui.css","ui.js","assets/readex.woff2","/boot-guard.js","/update-pill.js","sec/intro.html","sec/brain.html","sec/personality.html","sec/psychopathy.html","sec/disorders.html","sec/why.html","sec/child.html","sec/treatment.html","sec/spiritual.html","sec/skills.html"];
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/p-oudq13o7z7f966dgwofy5pig/",P=["psy-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
@@ -155,7 +152,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(clientsOpen().then(open=>open?null:caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('psy-')&&x!==C&&PREV.indexOf(x)<0).map(x=>caches.delete(x))))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('psy-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 
 /* إصلاح ذاتي للقشرة: iOS بيمسح الكاش من غير ما يمسح الـSW. لو التنقل لقى القشرة ناقصة،
    بنعيد تعبئتها مرة واحدة. العلامة بتتحفظ في كاش منفصل (sw-heal) وبتتشال بعد النجاح،
@@ -185,4 +182,4 @@ self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
 if(u.pathname.indexOf('/p-oudq13o7z7f966dgwofy5pig/patterns/')===0)return;
 if(e.request.mode==='navigate'){healShell();const KEY=u.origin+u.pathname;e.respondWith(fetch(e.request,{cache:'reload'}).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(KEY,cp));return r}).catch(()=>caches.open(C).then(async c=>{const exact=await c.match(KEY,{ignoreSearch:true});if(exact)return exact;const shell=await c.match('./');return shell||offline()})));return}
-e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n}).catch(()=>caches.match('./'))))});
+e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n}).catch(()=>caches.match('./'))))});

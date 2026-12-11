@@ -88,11 +88,8 @@
   var ready = new Promise(function (r) { readyResolve = r; });
   setTimeout(function () { try { readyResolve(); } catch (e) { } }, 20000);
 
-  /* (٢) skipWaiting محكوم بقاعدتين:
-     - مايتنفذش قبل ما التثبيت (تخزين القشرة) يخلص.
-     - لو فيه نسخة قديمة شغالة (تحديث)، مايتنفّذش لوحده: بيستنى رسالة 'skip'
-       من الصفحة (زرار «حدّث الآن»). أول تثبيت أصلًا بيتفعّل عادي.
-     وبكده النسخة الجديدة تفضل «مستنية» والكاش القديم مايتمسحش، والزرار يضوي. */
+  /* (٢) skipWaiting بعد ما التثبيت يخلص على طول — التحديث مابيستناش دوسة.
+     مفيش reload للصفحة المفتوحة: أول تنقّل جديد بياخد الملفات الجديدة. */
   var skipRequested = false;
   var hadController = false;
   try { hadController = !!(self.registration && self.registration.active); } catch (e) { }
@@ -106,7 +103,6 @@
     self.skipWaiting = function () {
       ready.then(function () {
         /* التفعيل عبر زرار «حدّث الآن» زي باقي التطبيقات. */
-        if (!skipRequested && hadController) return; /* استنى دورك */
         try { _skip(); } catch (e) { }
       });
       return Promise.resolve();
@@ -150,7 +146,7 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'tansiq-20261211-1240';
+const BUILD = 'tansiq-20261211-1315';
 const SHELL = 'tansiq-shell-' + BUILD;
 const IMMC = 'tansiq-imm-' + BUILD;
 const DATA = 'tansiq-data-' + BUILD;
@@ -266,7 +262,7 @@ self.addEventListener('fetch', function (e) {
 
   e.respondWith((async function () {
     const c1 = await caches.open(IMMC), c2 = await caches.open(SHELL);
-    const hit = (await c1.match(req, { ignoreSearch: true })) || (await c2.match(req, { ignoreSearch: true }));
+    const hit = (await c1.match(req)) || (await c2.match(req));
     if (hit) return hit;
     try {
       const r = await fetch(req);

@@ -88,11 +88,8 @@
   var ready = new Promise(function (r) { readyResolve = r; });
   setTimeout(function () { try { readyResolve(); } catch (e) { } }, 20000);
 
-  /* (٢) skipWaiting محكوم بقاعدتين:
-     - مايتنفذش قبل ما التثبيت (تخزين القشرة) يخلص.
-     - لو فيه نسخة قديمة شغالة (تحديث)، مايتنفّذش لوحده: بيستنى رسالة 'skip'
-       من الصفحة (زرار «حدّث الآن»). أول تثبيت أصلًا بيتفعّل عادي.
-     وبكده النسخة الجديدة تفضل «مستنية» والكاش القديم مايتمسحش، والزرار يضوي. */
+  /* (٢) skipWaiting بعد ما التثبيت يخلص على طول — التحديث مابيستناش دوسة.
+     مفيش reload للصفحة المفتوحة: أول تنقّل جديد بياخد الملفات الجديدة. */
   var skipRequested = false;
   var hadController = false;
   try { hadController = !!(self.registration && self.registration.active); } catch (e) { }
@@ -105,7 +102,6 @@
   if (_skip) {
     self.skipWaiting = function () {
       ready.then(function () {
-        if (!skipRequested && hadController) return; /* استنى دورك */
         try { _skip(); } catch (e) { }
       });
       return Promise.resolve();
@@ -149,7 +145,7 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = 'd5103b15b7';
+const BUILD = 'c56a224f3b';
 const SHELL = 'kapsula-editor-shell-' + BUILD;
 const IMMC = 'kapsula-editor-imm-' + BUILD;
 const PREV = ['kapsula-editor-shell-c1ed140637', 'kapsula-editor-imm-c1ed140637', 'kapsula-editor-shell-d38d5ad921', 'kapsula-editor-imm-d38d5ad921', 'kapsula-editor-shell-a1c77d354c', 'kapsula-editor-imm-a1c77d354c', 'kapsula-editor-shell-b8a156e48c', 'kapsula-editor-imm-b8a156e48c', 'a4ebf5f6b5', 'c6573d043a', 'kapsula-editor-shell-88719b55c8', 'kapsula-editor-imm-88719b55c8', 'kapsula-editor-shell-a6e65668be', 'kapsula-editor-imm-a6e65668be', 'kapsula-editor-shell-b3393becea-rb1', 'kapsula-editor-imm-b3393becea-rb1', 'kapsula-editor-shell-4bbc1e27a3', 'kapsula-editor-imm-4bbc1e27a3', 'kapsula-editor-shell-b3393becea', 'kapsula-editor-imm-b3393becea', 'kapsula-editor-shell-1d08a08c90', 'kapsula-editor-imm-1d08a08c90', 'kapsula-editor-shell-302429fc47', 'kapsula-editor-imm-302429fc47', 'kapsula-editor-shell-97ab39007d', 'kapsula-editor-imm-97ab39007d', 'kapsula-editor-shell-2c0d6719bd', 'kapsula-editor-imm-2c0d6719bd', 'kapsula-editor-shell-3f3af1ce68', 'kapsula-editor-imm-3f3af1ce68', 'kapsula-editor-shell-437b019223', 'kapsula-editor-imm-437b019223', 'kapsula-editor-shell-2aa5c0f0ee', 'kapsula-editor-imm-2aa5c0f0ee', 'kapsula-editor-shell-cfe9d737fa', 'kapsula-editor-imm-cfe9d737fa', 'kapsula-editor-shell-7a7151116b', 'kapsula-editor-imm-7a7151116b']; /* النسخة القديمة تفضل للصفحات المفتوحة */
@@ -200,7 +196,7 @@ self.addEventListener('message', function(e){
 self.addEventListener('activate', function(e){
   e.waitUntil((async function(){
     for (const k of await caches.keys()) {
-      if ((k.indexOf('kapsula-editor-shell-') === 0 || k.indexOf('kapsula-editor-imm-') === 0) && k !== SHELL && k !== IMMC && PREV.indexOf(k) < 0) await caches.delete(k);
+      if ((k.indexOf('kapsula-editor-shell-') === 0 || k.indexOf('kapsula-editor-imm-') === 0) && k !== SHELL && k !== IMMC) await caches.delete(k);
     }
     await self.clients.claim();
   })());
@@ -258,7 +254,7 @@ self.addEventListener('fetch', function(e){
     return;
   }
   e.respondWith(caches.open(SHELL).then(function(c){
-    return c.match(req,{ignoreSearch:true}).then(function(r){
+    return c.match(req).then(function(r){
       return r || fetch(req).then(function(n){ if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; });
     });
   }));
