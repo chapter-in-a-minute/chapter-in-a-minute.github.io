@@ -11,7 +11,7 @@
   var W = null, READY = false, PROG = 0, BOOKS = null, LOADMSG = 'بجهّز النص…';
   var BUSY = false, SUG = null, RES = null, Q = '', CUR = null;
   var SAY = false, SUG_NOQ = false, QERR = false;
-  var KWRES = null, KWQ = '', KWNEED = false;            /* نتيجة صندوق «ابحث بكلمة» اللي جوّه كارت الاقتراحات */                       /* الأقوال وصلت؟ / اقتراح اتحسب قبلها */
+  var KWRES = null, KWQ = '', KWNEED = false, KWTOT = 0, KWNM = false;            /* نتيجة صندوق «ابحث بكلمة» اللي جوّه كارت الاقتراحات */                       /* الأقوال وصلت؟ / اقتراح اتحسب قبلها */
   var FULL = false, FPROG = 0, FMSG = 'بجيب النص الكامل…', FERR = null, ERR = null;
   var PEND_SUG = false;   /* دُس على الاقتراح قبل ما النص يجهز — ننفّذه أول ما يجهز */
   var AUTODEMO = /[?&]demo=1/.test(location.search), AUTODONE = false;
@@ -78,7 +78,7 @@
       else if (m.t === 'kw') {
         KWQ = m.q || '';
         if (m.need) { KWNEED = true; KWRES = null; needFull(); }
-        else { KWNEED = false; KWRES = m.data || []; }
+        else { KWNEED = false; KWRES = m.data || []; KWTOT = m.total || KWRES.length; KWNM = !!m.named; }
         render();
       }
       else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
@@ -418,6 +418,7 @@
         '<div class="bar"><i style="width:' + Math.round(FPROG * 100) + '%"></i></div>';
     }
     if (KWRES) {
+      if (KWRES.length) h += '<p class="hint">' + (KWNM ? 'المقطع كامل، ومعاه ' + ar(KWTOT) + ' آية فيها كلمات البحث' : ar(KWTOT || KWRES.length) + ' آية فيها «' + esc(KWQ.trim()) + '» بنص فان دايك' + (KWTOT > KWRES.length ? ' — دي أول ' + ar(KWRES.length) : '')) + '</p>';
       h += '<div class="res">' + (KWRES.length ? KWRES.map(function (r) {
         return '<div class="r"><span class="rr">' + esc(r.ref) + '</span><div class="rt">' + esc(r.text) + '</div>' +
           '<div class="acts"><button class="btn small" data-a="kw-add" data-r="' + esc(r.ref) + '">أضف الآية</button></div></div>';

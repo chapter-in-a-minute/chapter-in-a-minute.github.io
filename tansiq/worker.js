@@ -2,8 +2,22 @@
    تلات مراحل: (١) نص خفيف يكفي للاقتراح بسرعة، (٢) أقوال الآباء في الخلفية، (٣) النص الكامل للبحث. */
 'use strict';
 importScripts('engine.js');
+importScripts('search-core.js');               /* بحث «اكتب بكلمة»: كلمة → آيات بنص فان دايك */
 
 var T = null;                                  /* المحرّك الشغّال */
+var SIX = null, SBIBLE = null, SNAMES = [], NAMESREADY = false;   /* فهرس البحث + نص الكتاب + الأسماء المعروفة */
+var LASTQ = null;                                                  /* آخر بحث، عشان نعيده لو الأسماء وصلت بعده */
+
+fetch('data/search-names.json', { credentials: 'same-origin' })
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    SNAMES = d.names || []; NAMESREADY = true;
+    if (LASTQ) {
+      var again = verseSearch(LASTQ.q, LASTQ.limit);
+      if (again.named) postMessage({ t: LASTQ.cmd, data: again.list, q: LASTQ.q, total: again.total, named: true });
+    }
+  })
+  .catch(function () { NAMESREADY = true; });
 var QL = null;                                 /* أقوال الآباء */
 var loading = false, qLoading = false, loadingFull = false, FULL = false;
 
@@ -66,6 +80,46 @@ self.onmessage = function (e) {
   try { handle(e); } catch (err) { postMessage({ t: 'error', msg: String((err && err.message) || err) }); }
 };
 
+/* بحث «اكتب بكلمة»: كلمة أو عبارة → آيات بنص فان دايك.
+   لو اللي كتبه اسم معروف (الابن الضال، الجمرة…) بيبدأ بالمقطع الكامل، وبعده نتايج النص. */
+function verseSearch(q, limit) {
+  var query = String(q || '').trim();
+  if (query.length < 2) return { list: [], total: 0 };
+  var list = [], seen = {}, total = 0, named = false;
+
+  function push(ref, text) {
+    if (seen[ref]) return;
+    seen[ref] = 1;
+    list.push({ ref: ref, text: text });
+  }
+
+  if (SIX) {
+    try {
+      var hits = SC.names(SNAMES, query);
+      named = hits.length > 0;
+      for (var h = 0; h < hits.length && h < 2; h++) {
+        var e = hits[h];
+        for (var p = 0; p < e.e.passages.length; p++) {
+          var vs = SC.passage(SBIBLE, e.e.passages[p]);
+          for (var v = 0; v < vs.length; v++) push(vs[v].ref, vs[v].text);
+        }
+      }
+      var r = SC.search(SIX, query, { limit: limit, bible: SBIBLE });
+      total = r.total;
+      for (var i = 0; i < r.items.length; i++) push(r.items[i].ref, r.items[i].text);
+    } catch (err) { /* نكمل بالمحرّك القديم */ }
+  }
+
+  if (!list.length && T) {
+    try {
+      var old = T.search(query, limit) || [];
+      for (var j = 0; j < old.length; j++) push(old[j].ref, old[j].text);
+      total = old.length;
+    } catch (err2) { }
+  }
+  return { list: list.slice(0, limit), total: total || list.length, named: named };
+}
+
 function handle(e) {
   var m = e.data || {};
 
@@ -110,6 +164,7 @@ function handle(e) {
       })
       .then(function (bible) {
         T = new TansiqEngine.Tansiq(bible, QL);
+        try { SBIBLE = bible.books; SIX = SC.build(SBIBLE); } catch (err) { SIX = null; }
         FULL = true; loadingFull = false;
         progFull(1, 'جاهز');
         postMessage({ t: 'full' });
@@ -131,15 +186,17 @@ function handle(e) {
   if (m.cmd === 'kw') {
     /* البحث بالكلمة لازم النص الكامل؛ لو لسه، نطلب تحميله والتطبيق يستنى */
     if (!FULL || !T) { postMessage({ t: 'kw', data: null, q: m.q, need: true }); return; }
-    try { postMessage({ t: 'kw', data: T.search(m.q || '', 12), q: m.q }); }
-    catch (err) { postMessage({ t: 'kw', data: [], q: m.q }); }
+    LASTQ = { cmd: 'kw', q: m.q, limit: 12 };
+    var kw = verseSearch(m.q, 12);
+    postMessage({ t: 'kw', data: kw.list, q: m.q, total: kw.total, named: kw.named });
     return;
   }
 
   if (m.cmd === 'search') {
     if (!FULL || !T) { postMessage({ t: 'needfull' }); return; }
-    try { postMessage({ t: 'search', data: T.search(m.q || '', 60) }); }
-    catch (err) { postMessage({ t: 'search', data: [] }); }
+    LASTQ = { cmd: 'search', q: m.q, limit: 60 };
+    var sr = verseSearch(m.q, 60);
+    postMessage({ t: 'search', data: sr.list, total: sr.total, named: sr.named });
     return;
   }
 }
