@@ -146,7 +146,7 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'tansiq-20261211-1830';
+const BUILD = 'tansiq-20261211-1845';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -247,8 +247,15 @@ self.addEventListener('fetch', function (e) {
     healShell();
     e.respondWith((async function () {
       try {
-        const r = await fetch(bustReq(req));
-        if (r && r.ok) { const c = await caches.open(SHELL); c.put('index.html', r.clone()).catch(function () { }); return r; }
+        /* b17b: مهلة ١٢٠٠ مللي، والرد المتأخر بيكتب في الكاش لما يوصل. */
+        const r = await Promise.race([
+          fetch(bustReq(req)).then(async function (res) {
+            if (res && res.ok) { const c = await caches.open(SHELL); c.put('index.html', res.clone()).catch(function () { }); }
+            return res;
+          }),
+          new Promise(function (res2) { setTimeout(function () { res2(null); }, 1200); })
+        ]);
+        if (r && r.ok) return r;
       } catch (err) { }
       const c = await caches.open(SHELL);
       const hit = await c.match('index.html', { ignoreSearch: true });
@@ -278,7 +285,7 @@ self.addEventListener('fetch', function (e) {
       try {
         const r = await Promise.race([
           fetch(bustReq(req)),
-          new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 3000))
+          new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 1200))
         ]);
         if (r && r.ok) { const c2 = await caches.open(SHELL); c2.put(req, r.clone()).catch(function () { }); return r; }
       } catch (err) { }

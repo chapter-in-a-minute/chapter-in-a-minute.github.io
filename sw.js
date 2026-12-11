@@ -147,20 +147,30 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub20261211upd11';
+const BUILD = 'hub20261211upd12';
 const SHELL = 'hub-shell-' + BUILD;
 
-/* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد بيتحط في الاستعلام عشان النسخة
-   الجديدة توصل أول فتحة على النت، والكاش يفضل احتياطي أوفلاين. */
+/* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
+   توصل أول فتحة على النت، والكاش يفضل احتياطي أوفلاين. */
 function bustReq(req) {
   var u = req.url, sep = u.indexOf('?') < 0 ? '?' : '&';
   return new Request(u + sep + 'b=' + encodeURIComponent(BUILD), { cache: 'no-store' });
+}
+
+/* b17b: الشبكة الأول بمهلة ١٢٠٠ مللي. لو المهلة سبقت الرد، الرد المتأخر بيكمّل
+   ويكتب في الكاش لما يوصل، فالفتحة اللي بعدها بتلاقي النسخة الجديدة حتى على نت بطيء. */
+function navRace(req, put) {
+  var net = fetch(bustReq(req)).then(function (r) {
+    if (r && r.ok && r.type === 'basic') { try { put(r.clone()); } catch (e) { } }
+    return r;
+  }).catch(function () { return null; });
+  return Promise.race([net, new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })]);
 }
 /* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
    لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ.
    (كان فيهم اسمين ناقصين بادئة hub-shell- فكانوا بيشاوروا على كاش مش موجود،
    والنتيجة إن نسخة الأمس كانت بتتمسح بدل ما تفضل.) */
-const PREV = ['hub-shell-hub20261211upd10', 'hub-shell-hub20261211upd9', 'hub-shell-hub20261211upd8', 'hub-shell-hub20261211upd5', 'hub-shell-hub20261211upd4', 'hub-shell-hub20261211upd3', 'hub-shell-hub20261211upd2', 'hub-shell-hub20261211upd1', 'hub-shell-hub20261211ico1', 'hub-shell-hub20261211hdr1', 'hub-shell-hub20261211audit1', 'hub-shell-hub20261211offline3', 'hub-shell-hub20261211offline2', 'hub-shell-hub20261211offline1', 'hub-shell-hub20261211tansiq5', 'hub-shell-hub20261211tansiq4', 'hub-shell-hub20261211solo1', 'hub-shell-hub20261210v2', 'hub-shell-hub20261210ic', 'hub-shell-hubec281725fe', 'hub-shell-huba95ca7f367', 'hub-shell-hub64ba55ed47', 'hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
+const PREV = ['hub-shell-hub20261211upd11', 'hub-shell-hub20261211upd9', 'hub-shell-hub20261211upd8', 'hub-shell-hub20261211upd5', 'hub-shell-hub20261211upd4', 'hub-shell-hub20261211upd3', 'hub-shell-hub20261211upd2', 'hub-shell-hub20261211upd1', 'hub-shell-hub20261211ico1', 'hub-shell-hub20261211hdr1', 'hub-shell-hub20261211audit1', 'hub-shell-hub20261211offline3', 'hub-shell-hub20261211offline2', 'hub-shell-hub20261211offline1', 'hub-shell-hub20261211tansiq5', 'hub-shell-hub20261211tansiq4', 'hub-shell-hub20261211solo1', 'hub-shell-hub20261210v2', 'hub-shell-hub20261210ic', 'hub-shell-hubec281725fe', 'hub-shell-huba95ca7f367', 'hub-shell-hub64ba55ed47', 'hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
 /* القشرة: كل اللي البيت بيرسمه على أول شاشة.
    - today.json (٣٤٤ كيلو) اتشال: مش مستخدم في أي صفحة، وكان بيبطّي أول تثبيت.
    - books.json و search-index.json وصورة قديس اليوم: البيت نفسه بيطلبهم، وكانوا
@@ -230,16 +240,11 @@ function refresh(req, pth) {
    الأول كان بيستنى الشبكة ٣ ثواني الأول — وده اللي كان بيعمل شاشة فاضية أوفلاين. */
 async function navigation(req) {
   const pth = new URL(req.url).pathname;
-  /* b17: التنقّل بقى الشبكة الأول بمهلة ٣ ثواني، والكاش احتياطي.
-     قبل كده كان الكاش بيرد فورًا، فأي تعديل في الصفحة ماكانش بيوصل غير لما الكاش يتمسح. */
-  const winner = await Promise.race([
-    fetch(bustReq(req)).catch(() => null),
-    new Promise(r => setTimeout(() => r(null), 3000))
-  ]);
-  if (winner && winner.ok) {
-    caches.open(SHELL).then(c => c.put('index.html', winner.clone())).catch(() => { });
-    return winner;
-  }
+  /* b17b: الشبكة الأول بمهلة ١٢٠٠ مللي، والكاش احتياطي. */
+  const winner = await navRace(req, function (cp) {
+    caches.open(SHELL).then(c => c.put('index.html', cp)).catch(() => { });
+  });
+  if (winner && winner.ok) return winner;
   const cached = await anyShell(pth);
   if (cached) {
     if (!(await shellOk())) healShell();
@@ -332,12 +337,15 @@ self.addEventListener('fetch', e => {
       .catch(() => fromCaches(req).then(r => r || new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } }))));
     return;
   }
-  /* b17: الكود (CSS/JS) بقى الشبكة الأول، والكاش احتياطي أوفلاين. */
+  /* b17: الكود (CSS/JS) بقى الشبكة الأول بمهلة ١٢٠٠ مللي، والكاش احتياطي أوفلاين. */
   if (/\.(css|js)$/.test(url.pathname)) {
-    e.respondWith(fetch(bustReq(req)).then(n => {
-      if (n && n.ok && n.type === 'basic') caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { });
-      return n;
-    }).catch(() => fromCaches(req).then(r => r || offline())));
+    e.respondWith(Promise.race([
+      fetch(bustReq(req)).then(n => {
+        if (n && n.ok && n.type === 'basic') caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { });
+        return n;
+      }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 1200))
+    ]).then(n => n).catch(() => fromCaches(req).then(r => r || offline())));
     return;
   }
   e.respondWith(fromCaches(req).then(r => r || fetch(req).then(n => {

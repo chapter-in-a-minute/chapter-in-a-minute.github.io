@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'part4-v35';
+const BUILD = 'part4-v36';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -219,9 +219,12 @@ self.addEventListener('fetch', function (e) {
   if (isNav) { healShell(); }
   if (isNav || isSW || isCode) {
     e.respondWith(
-      fetch((isNav || isCode) ? bustReq(req) : req, { cache: (isNav || isSW) ? 'no-store' : 'no-cache' }).then(function (res) {
+      Promise.race([
+        fetch((isNav || isCode) ? bustReq(req) : req, { cache: (isNav || isSW) ? 'no-store' : 'no-cache' }),
+        new Promise(function (res2) { if (isNav) setTimeout(function () { res2(null); }, 1200); })
+      ]).then(function (res) {
         if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(isNav ? './index.html' : req, cp); }); }
-        return res;
+        return res || Promise.reject(new Error('nav-timeout'));
       }).catch(function () {
         return caches.match(isNav ? './index.html' : req).then(function (h) { return h || caches.match('./index.html'); }).then(function (h) { return h || offline(); });
       })

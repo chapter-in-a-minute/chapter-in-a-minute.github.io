@@ -1,5 +1,5 @@
 /* تطبيقاتي — service worker: يخزّن الصفحة وأيقونات التطبيقات للعمل بدون إنترنت */
-const BUILD = 'apps-20261211-b17';
+const BUILD = 'apps-20261211-b18';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -114,9 +114,15 @@ self.addEventListener('fetch', (e) => {
     e.respondWith((async () => {
       topUp();   /* فرصة لإكمال الكاش الناقص عند أول فتح بعد رجوع الشبكة */
       try {
-        const r = await fetch(bustReq(req));
-        if (r && r.ok) { const c = await caches.open(CACHE); c.put('/apps/', r.clone()).catch(() => { }); }
-        return r;
+        /* b17b: مهلة ١٢٠٠ مللي، والرد المتأخر بيكتب في الكاش لما يوصل. */
+        const r = await Promise.race([
+          fetch(bustReq(req)).then(async res => {
+            if (res && res.ok) { const c = await caches.open(CACHE); c.put('/apps/', res.clone()).catch(() => { }); }
+            return res;
+          }),
+          new Promise(res => setTimeout(() => res(null), 1200))
+        ]);
+        if (r && r.ok) return r;
       } catch (err) {
         return (await lookup(new Request('/apps/'))) || Response.error();
       }
@@ -127,7 +133,7 @@ self.addEventListener('fetch', (e) => {
   if (/\.(css|js)$/.test(url.pathname)) {
     e.respondWith(Promise.race([
       fetch(bustReq(req)),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 3000))
+      new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 1200))
     ]).then(r => { if (r && r.ok) { const c = caches.open(CACHE); c.then(cc => cc.put(req, r.clone())).catch(() => { }); } return r; })
       .catch(() => lookup(req).then(h => h || Response.error())));
     return;

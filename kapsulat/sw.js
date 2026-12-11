@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kaps-v53';
+const BUILD = 'kaps-v54';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -194,7 +194,7 @@ function navTO(req) {
       if (r && r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put('index.html', cp)).catch(() => { }); }
       return r;
     }),
-    new Promise(res => setTimeout(() => res(null), 3000))
+    new Promise(res => setTimeout(() => res(null), 1200))
   ]).then(r => r || cached()).catch(() => cached());
 }
 
@@ -208,7 +208,7 @@ self.addEventListener('fetch',e=>{
   if (/\.(css|js)$/.test(u.pathname)) {
     e.respondWith(Promise.race([
       fetch(bustReq(e.request)),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 3000))
+      new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 1200))
     ]).then(res => { if (res && res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(e.request, cp)).catch(() => { }); } return res; })
       .catch(() => caches.match(e.request).then(h => h || caches.match('index.html'))));
     return;
