@@ -155,7 +155,7 @@
     var counts = {};
     D.cards.forEach(function (c) { counts[c.letter] = (counts[c.letter] || 0) + 1; });
     var h = '<div class="rail" role="group" aria-label="حرف البداية">';
-    h += '<button class="railb" type="button" data-letter="" aria-pressed="' + (!state.letter ? 'true' : 'false') + '" aria-label="كل الحروف">الكل</button>';
+    h += '<button class="railb" type="button" data-letter="" aria-pressed="' + (!state.letter ? 'true' : 'false') + '" aria-label="كل الحروف">كل الحروف</button>';
     LETTERS.forEach(function (L) {
       if (!counts[L]) return; /* حرف بدون أي نتيجة ما يظهرش في الشريط */
       h += '<button class="railb" type="button" data-letter="' + L + '" aria-pressed="' + (state.letter === L ? 'true' : 'false') + '">' + L + '<small>' + counts[L] + '</small></button>';

@@ -230,3 +230,132 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(12.5px*var(--z));pad
 .sklh,.skl{background:linear-gradient(90deg,var(--chip) 0%,var(--surface) 45%,var(--chip) 90%);background-size:220% 100%;animation:sklp 1.25s ease-in-out infinite}
 @keyframes sklp{0%{background-position:120% 0}100%{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){.sklh,.skl{animation:none}}
+
+/* ===== سكين «لغة عظات يومية»: كريمي + نبيتي + ذهبي (شكل فقط) ===== */
+/* ===== سكين «روح عظات يومية» ===== */
+:root{--bg:#f7f4ee;--surface:#fffdf8;--line:#e7dcc4;--chip:#f7ecd6;--goldsoft:#f7ecd6;
+  --gold:#b08d3f;--brand:#7c2233;--brand2:#8f2b3d;--ink:#3b2b26;--ink2:#6b5d4d;
+  --shadow:0 1px 2px rgba(124,34,51,.05),0 6px 18px rgba(124,34,51,.06);--r:20px}
+/* الهيدر: كريمي، عنوان نبيتي، خط ذهبي رفيع */
+.top{background:var(--bg);color:var(--ink);box-shadow:none;border-bottom:1px solid #e3d5b3}
+.top .logo{color:#7c2233}
+.tbtn{background:var(--surface);border:1px solid #d3bc94;color:#7c2233}
+.tbtn:active{background:#f7ecd6}
+.tbtn.on{background:#7c2233;border-color:#7c2233;color:#fffdf8}
+/* الهيرو: كريمي بدل التيل */
+.hero{background:linear-gradient(165deg,#fffdf8,#f7ecd6);color:#7c2233;border:1px solid #e0cf9f;border-radius:0 0 26px 26px;box-shadow:none}
+.hero .kick{color:#7a5a15}
+.hero h1{color:#7c2233}
+.hero p{color:#6b5d4d}
+.hero .pill{background:#fffdf8;border:1px solid #d3bc94;color:#7c2233}
+/* الحبات */
+.pill{border-radius:999px;border:1px solid #d9c79b;background:var(--surface);color:#7c2233;padding:5px 16px}
+.chip{border-radius:999px;border:1.5px solid #d9c79b;background:var(--surface);color:#7c2233}
+.chip[aria-pressed=true]{background:#7c2233;border-color:#7c2233;color:#fffdf8}
+.fchip{border-radius:999px;border:1.5px solid #d9c79b;background:var(--surface);color:#7c2233}
+.fchip[aria-pressed=true]{background:#f7ecd6;border-color:#b08d3f;color:#7c2233}
+.railb{border-radius:999px;min-width:52px;height:44px;border:1.5px solid #d9c79b;background:var(--surface);color:#7c2233}
+.railb[aria-pressed=true]{background:#7c2233;border-color:#7c2233;color:#fffdf8}
+.railb small{color:inherit;opacity:.8;bottom:2px}
+/* الكروت */
+.card{background:var(--surface);border:1px solid #d9c79b;border-top:1px solid #d9c79b;border-radius:20px;box-shadow:0 1px 2px rgba(124,34,51,.04),0 6px 16px rgba(124,34,51,.05)}
+.card .av,.card.syn .av{background:linear-gradient(145deg,#f0e2c4,#b08d3f);color:#4a3208}
+.card .nm{color:#7c2233}
+.tag{background:#f7ecd6;color:#7c2233;border:1px solid #e3d2a8}
+.tag.b{background:#fffdf8;color:#7c2233;border:1px solid #d9c79b}
+.tag.s{background:#f7ecd6;color:#7c2233;border:1px solid #e3d2a8}
+/* هيرو شاشة القديس/الذكرى */
+.ch-hero,.ch-hero.syn{background:linear-gradient(165deg,#fffdf8,#f7ecd6);color:#7c2233;border:1px solid #e0cf9f;box-shadow:none}
+.ch-hero h1{color:#7c2233}
+.ch-hero .meta{color:#6b5d4d}
+.ch-hero .meta b{color:#8f2b3d}
+.ch-hero .pic{background:#f7ecd6;border:1px solid #d9c79b;color:#7c2233}
+/* التبويبات */
+.tab{border-radius:999px;border:1.5px solid #d9c79b;background:var(--surface);color:#7c2233}
+.tab[aria-selected=true]{background:#7c2233;border-color:#7c2233;color:#fffdf8}
+.tab .dot{background:#b08d3f}
+.tab[aria-selected=true] .dot{background:#f7ecd6}
+/* الصناديق والصفوف */
+.box,.synitem,.dlrow,.fcard,.skelcard{background:var(--surface);border:1px solid #e3d6b6;border-radius:20px}
+.fcard{background:var(--surface)}
+.fav{background:linear-gradient(145deg,#f0e2c4,#b08d3f);color:#4a3208}
+.fnm{color:#7c2233}
+.fday{color:#8f2b3d}
+.kv dt{color:#8f2b3d}
+.sec h2{color:#7c2233}
+.fstrip h2{color:#7c2233}
+.daybadge{background:#f7ecd6;color:#7c2233;border:1px solid #e3d2a8}
+.dayh b{background:#7c2233;color:#fffdf8}
+.dlrow .lnk{background:#f7ecd6;color:#7c2233;border:1px solid #e3d2a8}
+.lesson{background:linear-gradient(160deg,#7c2233,#5e1826);color:#fffdf8}
+.more{border:1.5px solid #d9c79b;background:var(--surface);color:#7c2233;border-radius:999px}
+.search input{background:var(--surface);border:1px solid #e0cf9f}
+.search input:focus{border-color:#b08d3f}
+.sec h2::before,.fstrip h2::before{background:#b08d3f}
+.back{border-radius:999px;background:var(--surface);border:1px solid #d9c79b;color:#7c2233}
+.p,.kv dd,.wv .p{color:#3b2b26}
+.count,.card .sub,.note,.dlrow .k,.fsub,.empty,.fstrip .fh p{color:#6b5d4d}
+/* الوضع الليلي: بنّي دافي بدل التيل */
+:root[data-theme=dark]{--bg:#151211;--surface:#211c1a;--line:#3a322b;--chip:#2a231f;--goldsoft:#2e2620;--gold:#e0b877;--brand:#7c2233;--brand2:#e8c68f;--ink:#f3ece0;--ink2:#c3b5a4}
+:root[data-theme=dark] .top{background:#1b1614;border-bottom-color:#3a322b}
+:root[data-theme=dark] .top .logo{color:#f3ece0}
+:root[data-theme=dark] .tbtn{background:#2a231f;border-color:#5a4a2c;color:#e8c68f}
+:root[data-theme=dark] .hero,:root[data-theme=dark] .ch-hero,:root[data-theme=dark] .ch-hero.syn{background:linear-gradient(165deg,#2a211d,#1c1614);border-color:#4a3d22;color:#f3ece0}
+:root[data-theme=dark] .hero h1,:root[data-theme=dark] .ch-hero h1,:root[data-theme=dark] .card .nm,:root[data-theme=dark] .fnm,:root[data-theme=dark] .sec h2{color:#f3ece0}
+:root[data-theme=dark] .hero .kick{color:#e0b877}
+:root[data-theme=dark] .hero p,:root[data-theme=dark] .ch-hero .meta,:root[data-theme=dark] .count,:root[data-theme=dark] .card .sub{color:#c3b5a4}
+:root[data-theme=dark] .hero .pill,:root[data-theme=dark] .chip,:root[data-theme=dark] .railb,:root[data-theme=dark] .tab,:root[data-theme=dark] .fchip{background:#241f1c;border-color:#4a3d22;color:#f3ece0}
+:root[data-theme=dark] .chip[aria-pressed=true],:root[data-theme=dark] .railb[aria-pressed=true],:root[data-theme=dark] .tab[aria-selected=true]{background:#7c2233;border-color:#a03a4e;color:#fff}
+:root[data-theme=dark] .card,:root[data-theme=dark] .box,:root[data-theme=dark] .synitem,:root[data-theme=dark] .dlrow,:root[data-theme=dark] .fcard,:root[data-theme=dark] .skelcard{border-color:#4a3d22}
+:root[data-theme=dark] .ch-hero .meta b,:root[data-theme=dark] .kv dt,:root[data-theme=dark] .fday{color:#e0b877}
+:root[data-theme=dark] .p,:root[data-theme=dark] .kv dd{color:#f3ece0}
+/* كل زرار حبة */
+.tbtn{border-radius:999px}
+.search input{border-radius:999px}
+.search .clr{border-radius:999px}
+
+/* ===== v2: أصغر — الأزرار 36px (بمنطقة ضغط 44) ومسافات أضيق ===== */
+.hero h1{font-size:calc(24px*var(--z));line-height:1.3;margin:0 0 4px}
+.hero p{font-size:calc(13px*var(--z))}
+.hero .stats{gap:6px;margin-top:10px}
+.search{margin:10px 0 0}
+.search input{height:44px;border-radius:999px;font-size:calc(15px*var(--z))}
+.grid{gap:8px;margin-top:12px}
+.card{padding:12px;gap:2px}
+.card .av{width:44px;height:44px;font-size:20px;margin-bottom:5px}
+.card .nm{font-size:calc(15.5px*var(--z))}
+.card .sub{font-size:calc(12.5px*var(--z))}
+.card .tags{padding-top:6px;gap:4px}
+.fgrid{gap:8px}
+.fcard{padding:10px 12px;gap:10px}
+.fav{width:48px;height:48px;font-size:21px}
+.filters{gap:6px;padding:12px 0 2px}
+.tabs{gap:6px;margin:12px 0 0}
+.sec{margin:16px 0 0}
+.fstrip{margin:12px 0 0}
+/* الحبات: شكل 36px + منطقة ضغط 44px شفافة */
+.tbtn,.chip,.fchip,.tab,.railb,.back,.pill,.saints-back,.more{position:relative;display:inline-flex;align-items:center;justify-content:center;height:36px;min-height:36px;padding:0 12px;font-size:calc(15px*var(--z))}
+.tbtn{width:36px;min-width:36px;padding:0}
+.top #thm{width:36px}
+.saints-back{width:72px}
+.top .row{grid-template-columns:72px minmax(0,1fr) 72px}
+.top .row .backslot{width:72px;height:36px}
+.chip .cnt{font-size:.78em}
+.railb{min-width:44px}
+.railb small{font-size:8px;bottom:1px}
+.fchip{font-size:calc(13.5px*var(--z))}
+.back{min-height:36px;margin:10px 0 0}
+.more{display:flex;width:100%;align-items:center;justify-content:center;height:36px;min-height:36px;margin:12px 0 2px;border-radius:999px}
+.hero .pill{height:28px;padding:0 10px;font-size:calc(12.5px*var(--z))}
+.tbtn::before,.chip::before,.fchip::before,.tab::before,.railb::before,.back::before,.more::before,.saints-back::before{content:"";position:absolute;inset:-6px;border-radius:inherit}
+/* شاشة القديس: هيرو أصغر ونصوص أضيق */
+.ch-hero{padding:16px;gap:12px;border-radius:20px}
+.ch-hero h1{font-size:calc(22px*var(--z))}
+.ch-hero .pic{width:64px;height:64px;font-size:26px}
+.box,.synitem{padding:12px}
+.p{font-size:calc(16px*var(--z));line-height:1.75}
+.rail{padding:8px 0 6px}
+
+/* ===== v3: حبات الأرقام ٢×٢ (مفيش حبة لوحدها في صف) ===== */
+.hero .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:340px}
+.hero .pill{width:100%;justify-content:center}
