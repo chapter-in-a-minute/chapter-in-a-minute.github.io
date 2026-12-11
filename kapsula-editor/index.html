@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="b19c4e8d06">
+<meta charset="utf-8"><meta name="app-build" content="b19d7a31f4">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -382,8 +382,11 @@ html body .grid{gap:12px!important}
 .wrap{padding-top:2px!important}
 .grid{margin-top:-10px!important}
 /* PATCH72: «نص الكبسولة» جوّه عمود «الجمعة» عشان يطلعوا كوحدة واحدة */
-.daybox{height:auto!important}
+.spins .daybox{height:auto!important;align-items:stretch!important}
+.daybox select[hidden]{display:none!important}
 .daybox select{height:50px!important;flex:0 0 auto!important;min-height:50px!important}
+.daybox .daychip{display:flex!important;min-width:66px!important;align-items:center!important;justify-content:center!important;height:50px!important;min-height:50px!important;padding:0 6px!important;border-radius:9px!important;border:1px solid #dcc9a2!important;background:#fffdf8!important;color:#7c2233!important;font-weight:700!important;font-size:20.4px!important;line-height:1!important;text-align:center!important;white-space:nowrap!important;box-sizing:border-box!important}
+html[data-theme="dark"] .daybox .daychip{background:#241d17!important;color:#e6bf5e!important;border-color:#3a2f24!important}
 .daybox .daylbl{display:block!important;text-align:right!important;margin:6px 0 0!important;font-size:12.5px!important;line-height:1.5!important}
 .dw-spins{align-items:flex-start!important}
 .dw-spins .daybox{order:-1!important;flex:0 0 auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:right!important;margin:0!important;width:auto!important}
@@ -446,7 +449,7 @@ html body .grid{gap:12px!important}
         <div class="spins dw-spins">
           <div class="dw" id="dwDate"></div>
           <div class="dw-hidden"><select id="d"></select><select id="m"></select><select id="y"></select></div>
-          <div class="daybox"><select id="day" disabled></select><label class="daylbl">نص الكبسولة</label></div>
+          <div class="daybox"><div class="daychip" id="dayName" aria-live="polite">—</div><select id="day" hidden tabindex="-1" aria-hidden="true" style="display:none!important"></select><label class="daylbl">نص الكبسولة</label></div>
         </div>
         <textarea id="text"></textarea>
       </div>
@@ -658,16 +661,20 @@ const weekday=(y,m,d)=>new Date(y,m-1,d).getDay();
 
 function buildDateUI(){
   const maxD=daysIn(D.y,D.m);
-  if(D.d>maxD) D.d=maxD;
+  /* PATCH73: مصدر واحد للحقيقة — D هو اللي منه بيتحسب اسم اليوم وكل الليبلات.
+     والحماية من 0/NaN/أكبر من أيام الشهر عشان مفيش حالة تاريخ فاضي. */
+  D.d=Math.min(Math.max(1,parseInt(D.d,10)||1),maxD);
+  D.m=Math.min(Math.max(1,parseInt(D.m,10)||1),12);
+  D.y=Math.min(Math.max(2020,parseInt(D.y,10)||NOW.getFullYear()),2035);
   const dy=$('#d'), mo=$('#m'), yr=$('#y');
   /* PATCH60 أرقام عجلات التاريخ لاتينية (2026 / 12 / 9) زي ما أبونا طلب */
   dy.innerHTML=''; for(let i=1;i<=maxD;i++) dy.add(new Option(String(i),i));
   mo.innerHTML=''; for(let i=1;i<=12;i++) mo.add(new Option(String(i),i));
   yr.innerHTML=''; for(let y=2020;y<=2035;y++) yr.add(new Option(String(y),y));
   dy.value=D.d; mo.value=D.m; yr.value=D.y;
-  const dsel=$('#day'); dsel.innerHTML='';
-  DAYNAMES.forEach(n=>dsel.add(new Option(n,n)));
-  dsel.value=DAYNAMES[weekday(D.y,D.m,D.d)];
+  const dn=DAYNAMES[weekday(D.y,D.m,D.d)];
+  const dsel=$('#day'); if(dsel){ dsel.innerHTML=''; DAYNAMES.forEach(n=>dsel.add(new Option(n,n))); dsel.value=dn; }
+  const chip=$('#dayName'); if(chip&&chip.textContent!==dn) chip.textContent=dn;
 }
 
 function buildVerseUI(){
@@ -1572,7 +1579,8 @@ var __dwT=0;
   new MutationObserver(function(){ clearTimeout(__dwT); __dwT=setTimeout(mountDateWheels,30); }).observe(s,{childList:true}); });
 ['#d','#m','#y'].forEach(function(sel){ try{ mountDateWheels(); }catch(e){} });
 ['#d','#m','#y'].forEach(sel=>$(sel).addEventListener('change',()=>{
-  D.d=+$('#d').value; D.m=+$('#m').value; D.y=+$('#y').value;
+  const vd=parseInt($('#d').value,10), vm=parseInt($('#m').value,10), vy=parseInt($('#y').value,10);
+  if(vd>0) D.d=vd; if(vm>0) D.m=vm; if(vy>0) D.y=vy;
   buildDateUI(); draw();
 }));
 $('#addv').addEventListener('click',()=>{
