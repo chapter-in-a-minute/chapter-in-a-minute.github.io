@@ -270,7 +270,8 @@
       '<p class="dlg-hint">اكتب هنا تعديلك أو إضافتك على القسم ده، وحدد الجزء لو عايز. أنا بنفّذ الملاحظة وأحدّث نص الدراسة في نفس المكان، فمفيش نسخة بتتوه.</p>' +
       '<select id="dlgPart" aria-label="على أي جزء؟">' + opts + '</select>' +
       '<textarea id="dlgText" placeholder="مثال: عايز هنا آية إضافية من ١ بط ٢: ٢٥، أو الشرح ده يتوسّع..."></textarea>' +
-      '<div class="dlg-actions"><button class="btn primary wide" id="dlgSave">حفظ الملاحظة</button>' +
+      '<div class="dlg-actions"><button class="btn primary wide" id="dlgSave">حفظ الملاحظة</button></div>' +
+      '<div class="dlg-actions"><button class="btn" id="dlgShare">ابعت الملاحظة</button>' +
       '<button class="btn" id="dlgCopy">نسخ</button></div>' +
       '<div class="notelist" id="dlgList">' + notesListHTML(k) + '</div></section>';
   }
@@ -386,7 +387,7 @@
 
   function sheetHTML() {
     return '<div class="sheet" id="sheet"><div class="panel">' +
-      '<h3>تصدير</h3><p>الملاحظات بتتحفظ على الجهاز ده. صدّرها وابعتها ليّ عشان أنفّذها وأحدّث النص.</p>' +
+      '<h3>تصدير</h3><p>الملاحظات محفوظة على <b>الجهاز ده بس</b>، ومش بتوصلني لوحدها. انسخها أو نزّلها وابعتها، وأنا أنفّذها وأحدّث النص.</p>' +
       '<button class="btn primary" id="shCopy">نسخ كل الملاحظات</button>' +
       '<button class="btn" id="shDl">تنزيل ملف الملاحظات (نص)</button>' +
       '<button class="btn" id="shPrint">طباعة الدراسة / PDF</button>' +
@@ -467,6 +468,23 @@
         var cnt = document.querySelector('.dlg-head .cnt');
         if (cnt) cnt.textContent = notesOf(key).length + ' ملاحظة';
         toast('اتحفظت الملاحظة');
+      });
+    }
+
+    var sh = document.getElementById('dlgShare');
+    if (sh && s) {
+      var secS = secById(s, parts[2]);
+      sh.addEventListener('click', function () {
+        var ta = document.getElementById('dlgText'), sel = document.getElementById('dlgPart');
+        var txt = (ta.value || '').trim();
+        if (!txt) { toast('اكتب الملاحظة الأول'); ta.focus(); return; }
+        var part = sel && sel.value ? ' — ' + sel.value : '';
+        var msg = 'ملاحظة على «' + s.title + '»\n' + secS.title + part + '\n\n' + txt;
+        if (navigator.share) {
+          navigator.share({ title: 'ملاحظة — ' + secS.title, text: msg }).catch(function () { });
+        } else {
+          copyText(msg, 'الجهاز ده مش بيدعم المشاركة المباشرة — الملاحظة اتنسخت، الصقها في رسالة');
+        }
       });
     }
 
