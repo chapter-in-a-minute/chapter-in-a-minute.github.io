@@ -151,13 +151,13 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub20261211upd4';
+const BUILD = 'hub20261211upd5';
 const SHELL = 'hub-shell-' + BUILD;
 /* نسخة واحدة لورا بتفضل موجودة: الصفحة القديمة اللي لسه مفتوحة عند المستخدم
    لازم تلاقي ملفاتها بعد التفعيل، وإلا تطلع شاشة بيضا أو خطأ.
    (كان فيهم اسمين ناقصين بادئة hub-shell- فكانوا بيشاوروا على كاش مش موجود،
    والنتيجة إن نسخة الأمس كانت بتتمسح بدل ما تفضل.) */
-const PREV = ['hub-shell-hub20261211upd3', 'hub-shell-hub20261211upd2', 'hub-shell-hub20261211upd1', 'hub-shell-hub20261211ico1', 'hub-shell-hub20261211hdr1', 'hub-shell-hub20261211audit1', 'hub-shell-hub20261211offline3', 'hub-shell-hub20261211offline2', 'hub-shell-hub20261211offline1', 'hub-shell-hub20261211tansiq5', 'hub-shell-hub20261211tansiq4', 'hub-shell-hub20261211solo1', 'hub-shell-hub20261210v2', 'hub-shell-hub20261210ic', 'hub-shell-hubec281725fe', 'hub-shell-huba95ca7f367', 'hub-shell-hub64ba55ed47', 'hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
+const PREV = ['hub-shell-hub20261211upd4', 'hub-shell-hub20261211upd3', 'hub-shell-hub20261211upd2', 'hub-shell-hub20261211upd1', 'hub-shell-hub20261211ico1', 'hub-shell-hub20261211hdr1', 'hub-shell-hub20261211audit1', 'hub-shell-hub20261211offline3', 'hub-shell-hub20261211offline2', 'hub-shell-hub20261211offline1', 'hub-shell-hub20261211tansiq5', 'hub-shell-hub20261211tansiq4', 'hub-shell-hub20261211solo1', 'hub-shell-hub20261210v2', 'hub-shell-hub20261210ic', 'hub-shell-hubec281725fe', 'hub-shell-huba95ca7f367', 'hub-shell-hub64ba55ed47', 'hub-shell-hubabb3dd849f', 'hub-shell-hub8be5659b7d', 'hub-shell-hub01703683a7', 'hub-shell-hub2b07ee3af3', 'hub-shell-hubadbaf0266a', 'hub-shell-hub693b54ce1a', 'hub-shell-hub748dc3765f', 'hub-shell-hubbb6700fe49', 'hub-shell-hub7c1e5a2d9c', 'hub-shell-hub7c1e5a2d9b', 'hub-shell-hub7c1e5a2d9a', 'hub-shell-hub7c1e5a2d99', 'hub-shell-hub7c1e5a2d98', 'hub-shell-hub7c1e5a2d97', 'hub-shell-hub7c1e5a2d96'];
 /* القشرة: كل اللي البيت بيرسمه على أول شاشة.
    - today.json (٣٤٤ كيلو) اتشال: مش مستخدم في أي صفحة، وكان بيبطّي أول تثبيت.
    - books.json و search-index.json وصورة قديس اليوم: البيت نفسه بيطلبهم، وكانوا

@@ -29,7 +29,9 @@
   }
   if (!pref.length) { var m = here.match(/^\/([a-z0-9-]+)\/$/); if (m) { pref = [m[1] + '-']; storePref = [m[1] + ':', m[1] + '.']; } }
 
-  function ownName(n) { n = String(n); for (var i = 0; i < pref.length; i++) if (n.indexOf(pref[i]) === 0) return true; return false; }
+  function ownName(n) { n = String(n);
+    if (n.indexOf('data') !== -1) return false;   /* كاش محتوى — مايتمسحش أبدًا */
+    for (var i = 0; i < pref.length; i++) if (n.indexOf(pref[i]) === 0) return true; return false; }
   function ownKey(k) { k = String(k); for (var i = 0; i < storePref.length; i++) if (k.indexOf(storePref[i]) === 0) return true; return false; }
 
   /* clear() في أي تطبيق مايمسحش بيانات تطبيق تاني */
@@ -98,14 +100,22 @@
       + '<div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div>'
       + '<p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">غالبًا نسخة قديمة عالقة على الجهاز. دوس «حدّث» وهيتنضّف كاش التطبيق ده لوحده ويتحمّل من جديد.</p>'
       + '<button id="bootguard-btn" type="button" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff;cursor:pointer">حدّث</button>'
+      + '<button id="bootguard-cancel" type="button" style="font:inherit;font-weight:700;padding:12px 20px;border:1px solid #cbbfa8;border-radius:12px;background:transparent;color:#6b5d4d;cursor:pointer;margin-inline-start:10px">إلغاء</button>'
       + '</div></div>';
     (document.body || document.documentElement).appendChild(wrap);
     var b = document.getElementById('bootguard-btn');
     if (b) b.addEventListener('click', function () { b.disabled = true; reload(); });
+    /* «إلغاء»: نشيل الكارت ونسيب التطبيق زي ما هو — من غير أي مسح */
+    var c = document.getElementById('bootguard-cancel');
+    if (c) c.addEventListener('click', function () {
+      try { wrap.parentNode ? wrap.parentNode.removeChild(wrap) : wrap.remove(); } catch (e) { }
+    });
   }
 
   function fail() {
     if (fired || hasContent()) return;
+    /* أونلاين ولسه بيحمّل؟ ده مش فشل — نستنى بدل ما نمسح ونعمل ريلود. */
+    try { if (navigator.onLine !== false && document.readyState !== 'complete') return; } catch (e) { }
     fired = true;
     /* أوفلاين: إعادة الضبط بتشيل الـSW والكاش ومبتجيبش حاجة من النت،
        فبتحوّل عطل لحظي لتطبيق مش بيفتح خالص. الكارت بس. */
@@ -121,7 +131,7 @@
     if (hasContent() || fired) return;
     var ready = document.readyState === 'complete';
     var waited = Date.now() - started;
-    if ((ready && waited > 10000) || waited > 25000) { fail(); return; }
+    if ((ready && waited > 15000) || waited > 35000) { fail(); return; }
     setTimeout(tick, 1500);
   }
   setTimeout(tick, 3000);
