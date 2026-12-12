@@ -385,3 +385,161 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 .plainlist li{position:relative;padding:8px 22px 8px 0;border-bottom:1px solid rgba(201,162,39,.28);line-height:1.6}
 .plainlist li:before{content:"◆";position:absolute;right:4px;top:8px;color:#c9a227;font-size:.7em}
 .plainlist li:last-child{border-bottom:0}
+
+/* ==========================================================================
+   مطابقة تنسيق «الجزء الرابع» — الجداول، العناوين، صناديق الآيات، المتن
+   (في آخر الملف عشان تتغلّب على القواعد القديمة بنفس الخصوصية)
+   ========================================================================== */
+:root{
+  --tbl-hi:#ffffff; --tbl-lo:rgba(96,62,16,.72); --tbl-edge:rgba(179,135,58,.46);
+  --tbl-in-lo:rgba(96,62,16,.18); --tbl-line:rgba(179,135,58,.34); --tbl-line2:rgba(179,135,58,.62);
+  --tbl-sh1:rgba(90,60,30,.24); --tbl-sh2:rgba(90,60,30,.17);
+}
+html[data-theme="night"]{
+  --tbl-hi:rgba(255,244,222,.34); --tbl-lo:rgba(0,0,0,.88); --tbl-edge:rgba(216,176,106,.34);
+  --tbl-in-lo:rgba(0,0,0,.62); --tbl-line:rgba(216,176,106,.30); --tbl-line2:rgba(216,176,106,.62);
+  --tbl-sh1:rgba(0,0,0,.72); --tbl-sh2:rgba(0,0,0,.52);
+}
+
+/* ---------- tables ---------- */
+.tblwrap{
+  overflow:hidden;margin:.35em 0 1.15em;border-radius:16px;background:var(--card);
+  border-width:1px 1px 2px 1px;border-style:solid;border-color:var(--tbl-edge);
+  border-top-color:var(--tbl-hi);border-left-color:var(--tbl-hi);
+  border-right-color:var(--tbl-lo);border-bottom-color:var(--tbl-lo);
+  box-shadow:inset 0 1px 0 var(--tbl-hi),inset 1px 0 0 var(--tbl-hi),inset 0 -1px 0 var(--tbl-in-lo),
+    0 3px 0 -1px var(--tbl-lo),0 12px 28px var(--tbl-sh1),0 3px 8px var(--tbl-sh2);
+}
+.tblbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 10px 6px;border-bottom:1px solid rgba(179,135,58,.16)}
+.tblfs-ttl{font-family:var(--font-ui);font-size:11px;letter-spacing:.06em;color:var(--muted);
+  padding-inline-start:4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tblfs{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;font-family:var(--font-ui);
+  font-size:11.5px;color:var(--maroon);background:transparent;border:1px solid rgba(179,135,58,.40);
+  border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
+.tblfs:active{background:var(--gold-soft)}
+.tblfs svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="night"] .tblfs,html[data-theme="night"] .tblfs-ttl{border-color:rgba(216,176,106,.34)}
+.tblscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+
+table.tbl{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0;
+  font-size:calc(var(--fs) * .76);line-height:1.62}
+table.tbl th,table.tbl td{border:0;border-bottom:1px solid var(--tbl-line);
+  padding:.62em .72em;vertical-align:middle;text-align:right;
+  overflow-wrap:break-word;word-break:normal;hyphens:none}
+table.tbl tr:last-child th,table.tbl tr:last-child td{border-bottom:0}
+table.tbl th + th,table.tbl td + td{border-right:1px solid var(--tbl-line)}
+table.tbl thead th{
+  background:linear-gradient(180deg,#8c2634 0%,#6d1a26 100%);color:#fdf4e2;
+  border-bottom-color:rgba(0,0,0,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(0,0,0,.22);
+  text-shadow:0 1px 0 rgba(0,0,0,.28);
+  font-family:'Scheherazade',serif;font-weight:700;font-size:1.02em;line-height:1.5;letter-spacing:0;
+}
+html[data-theme="night"] table.tbl thead th{
+  background:linear-gradient(180deg,rgba(226,139,152,.30) 0%,rgba(150,60,74,.22) 100%);
+  color:#f7dcae;border-bottom-color:rgba(216,176,106,.50);text-shadow:none;
+  box-shadow:inset 0 1px 0 rgba(255,244,222,.16),inset 0 -1px 0 rgba(0,0,0,.45);
+}
+table.tbl tbody tr:nth-child(even){background:rgba(179,135,58,.055)}
+html[data-theme="night"] table.tbl tbody tr:nth-child(even){background:rgba(216,176,106,.06)}
+table.tbl tbody th[scope="row"]{font-family:'Scheherazade',serif;font-size:1em;font-weight:700;
+  color:var(--maroon);line-height:1.4;text-align:right;vertical-align:middle;background:rgba(179,135,58,.075)}
+html[data-theme="night"] table.tbl tbody th[scope="row"]{background:rgba(216,176,106,.075)}
+table.tbl td[data-c]{position:relative;cursor:pointer;transition:background .14s}
+table.tbl td[data-c]::after{content:'';position:absolute;top:6px;inset-inline-end:6px;
+  width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.32}
+table.tbl td[data-c]:active{background:rgba(179,135,58,.20)}
+table.tbl td[data-c]:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+/* الأعمدة بتتوزّع من الحساب (colgroup)، فبنلغي العروض القديمة الثابتة */
+.tbl.tbl-2 th,.tbl.tbl-2 td,.tbl.tbl-3 th,.tbl.tbl-3 td{width:auto}
+.tbl-2,.tbl-3{table-layout:fixed;width:100%}
+/* الجدول على الشاشة كلها */
+body.tblfs-open,body.cell-open{overflow:hidden}
+.tblwrap.fs{position:fixed;inset:0;z-index:130;margin:0;border:0;border-radius:0;
+  background:var(--paper);display:flex;flex-direction:column;box-shadow:none}
+.tblwrap.fs .tblbar{padding:calc(9px + env(safe-area-inset-top)) 13px 9px;
+  border-bottom:1px solid var(--line);background:var(--paper)}
+.tblwrap.fs .tblscroll{flex:1 1 auto;overflow:auto;padding:10px 12px calc(22px + env(safe-area-inset-bottom))}
+.tblwrap.fs table.tbl{font-size:calc(var(--fs)*.86);min-width:0}
+.tblwrap.fs table.tbl thead th{position:sticky;top:0;z-index:2}
+@media(max-width:440px){.tblwrap.fs table.tbl{font-size:calc(var(--fs)*.78)}}
+
+/* لوحة الخلية: كل نص في الجدول يفتح لوحده */
+.cellov{position:fixed;inset:0;z-index:150;background:rgba(43,33,23,.44);
+  display:flex;align-items:flex-end;justify-content:center}
+.cellov[hidden]{display:none}
+.cellcard{width:100%;max-width:660px;max-height:84vh;background:var(--card);
+  display:flex;flex-direction:column;border:1px solid rgba(179,135,58,.42);
+  border-radius:20px 20px 0 0;padding:13px 17px calc(13px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 44px rgba(43,33,23,.26)}
+.celltop{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;flex:0 0 auto;
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:9px}
+.cellcol{font-family:var(--font-head);font-size:calc(var(--fs)*.80);color:var(--maroon);line-height:1.45}
+.cellrow{font-family:var(--font-ui);font-size:11px;color:var(--muted);line-height:1.5}
+.cellrow::before{content:'·';margin-inline-end:7px;opacity:.65}
+.cellbody{flex:0 1 auto;min-height:0;font-size:calc(var(--fs)*.92);line-height:1.8;
+  color:var(--ink);text-align:right;overflow-wrap:break-word}
+.cellbody.scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.cellfoot{display:flex;justify-content:flex-start;flex:0 0 auto;margin-top:11px}
+.cellclose{font-family:var(--font-ui);font-size:13px;color:var(--maroon);background:var(--gold-soft);
+  border:1px solid rgba(179,135,58,.45);border-radius:999px;padding:8px 20px;cursor:pointer}
+html[data-theme="night"] .cellcard,html[data-theme="night"] .cellclose{border-color:rgba(216,176,106,.34)}
+@media(min-width:640px){
+  .cellov{align-items:center;padding:26px}
+  .cellcard{border-radius:20px;padding:20px 22px}
+}
+
+/* ---------- المتن والعناوين: نفس مقاس وإيقاع الجزء الرابع ---------- */
+.sechead{font-weight:700;margin:0}
+.reader .lead,.reader #content{font-size:var(--fs);line-height:var(--lh);color:var(--ink)}
+.reader .lead{margin:0 0 14px}
+.reader .lead p,.reader #content p{font-size:var(--fs);line-height:var(--lh);color:var(--ink);
+  text-align:justify;margin:0 0 .62em;overflow-wrap:break-word}
+.sub h2{
+  font-family:var(--font-head);font-weight:400;font-size:calc(var(--fs) * 1.0);color:var(--maroon);
+  position:relative;display:flex;gap:.45em;align-items:baseline;line-height:1.5;
+  padding:5px 12px 5px 6px;margin:1.5em 0 .4em;border-right:0;
+  background:linear-gradient(to left,rgba(179,135,58,.11),transparent 74%);
+  border-radius:0 10px 10px 0;
+}
+.sub h2::before{content:'◆';font-size:.6em;color:var(--gold);transform:translateY(-.2em)}
+.sub h2::after{content:'';position:absolute;inset-inline-start:0;top:.26em;bottom:.26em;
+  width:3px;border-radius:3px;background:var(--gold);opacity:.55}
+html[data-theme="night"] .sub h2{background:linear-gradient(to left,rgba(216,176,106,.10),transparent 74%)}
+.sub:first-of-type h2{margin-top:.6em}
+
+/* صناديق الآيات */
+.vblock{margin:.15em 0 .95em;padding:.5em .8em;border-right:3px solid var(--gold);
+  background:rgba(179,135,58,.14);border-radius:0 12px 12px 0;color:var(--maroon)}
+html[data-theme="night"] .vblock{background:rgba(216,176,106,.13)}
+.vref{font-family:var(--font-ui);font-size:11.5px;font-weight:700;color:var(--maroon);
+  margin-bottom:2px;opacity:.9}
+.verse{margin:0;font-size:calc(var(--fs) * .95);line-height:calc(var(--lh) * .98);color:var(--maroon)}
+
+/* النقط في القوايم: نقطة ذهبية زي الجزء الرابع */
+.li{gap:.5em;margin:0 0 .42em;font-size:var(--fs);line-height:var(--lh)}
+.li i{flex:0 0 auto;width:7px;height:7px;margin-top:.6em;border-radius:50%;
+  background:var(--gold);color:transparent;font-size:0;line-height:0;overflow:hidden}
+.li span{flex:1 1 auto;min-width:0;text-align:justify;overflow-wrap:break-word}
+
+/* الحواشي والاقتباسات: نفس لغة كروت الجزء الرابع */
+.note{border:1px solid rgba(179,135,58,.30);background:var(--gold-soft);border-radius:16px;
+  padding:11px 13px;margin:14px 0;box-shadow:0 1px 8px rgba(90,60,30,.05)}
+.quote{border:1px solid rgba(179,135,58,.30);border-right:3px solid rgba(179,135,58,.8);
+  border-left:3px solid var(--gold);border-radius:16px;background:var(--card);
+  box-shadow:0 1px 8px rgba(90,60,30,.05)}
+.tcap{font-family:var(--font-ui);font-size:11px;letter-spacing:.04em;color:var(--muted);margin:12px 0 4px}
+
+/* ---------- الطباعة: الجدول يطلع على الورق من غير شريط ولا ظل ---------- */
+@media print{
+  .tblbar{display:none !important}
+  .tblwrap{box-shadow:none !important;border:1px solid #999 !important;border-radius:6px}
+  .tblscroll{overflow:visible !important}
+  table.tbl{font-size:9pt;min-width:0 !important}
+  table.tbl thead th{background:#eee !important;color:#000 !important;text-shadow:none !important;
+    box-shadow:none !important;border-bottom:1px solid #999 !important}
+  table.tbl tbody tr:nth-child(even){background:#f7f7f7 !important}
+  table.tbl td[data-c]::after{display:none}
+}

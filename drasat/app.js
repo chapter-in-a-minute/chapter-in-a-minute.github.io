@@ -85,10 +85,10 @@
   }
 
   /* ---------------- settings ---------------- */
-  var BASE = window.innerWidth >= 820 ? 23 : 21;
+  var BASE = window.innerWidth >= 820 ? 25 : 23;
   var st = load(K_SET, null) || {};
   if (typeof st.fs !== 'number' || !isFinite(st.fs)) st.fs = BASE;
-  if (typeof st.lh !== 'number' || !isFinite(st.lh)) st.lh = 1.75;
+  if (typeof st.lh !== 'number' || !isFinite(st.lh)) st.lh = 1.7;
   if (typeof st.night !== 'boolean') st.night = false;
   function applySettings() {
     document.documentElement.style.setProperty('--fs', st.fs + 'px');
@@ -172,6 +172,217 @@
       })
       .replace(RX_RANGE, function (m, a, b, c) { return '<span class="rng">' + a + b + c + '</span>'; });
   }
+  /* ---------------- tables: build, fit, cell panel, full screen ----------------
+     Same build and behaviour as the tables in «الجزء الرابع»: a framed card with
+     its own bar, the table scrolls inside that frame (never the page), the head
+     stays put in full screen, and every text cell opens a panel holding the whole
+     cell, so a narrow column can never hide a word. */
+  function tableHTML(head, rows) {
+    var cols = head.length, i, j;
+    for (i = 0; i < rows.length; i++) if (rows[i].length > cols) cols = rows[i].length;
+    var h = '<colgroup>';
+    for (j = 0; j < cols; j++) h += '<col>';
+    h += '</colgroup><thead><tr>';
+    for (j = 0; j < cols; j++) h += '<th>' + esc(head[j] || '') + '</th>';
+    h += '</tr></thead><tbody>';
+    for (i = 0; i < rows.length; i++) {
+      h += '<tr>';
+      for (j = 0; j < rows[i].length; j++) {
+        var cell = rows[i][j] || '';
+        if (j === 0) { h += '<th scope="row">' + bidiTxt(cell) + '</th>'; continue; }
+        h += '<td tabindex="0" role="button" data-c="' + esc(head[j] || '') +
+          '" data-r="' + esc(rows[i][0] || '') + '">' + bidiTxt(cell) + '</td>';
+      }
+      h += '</tr>';
+    }
+    return h + '</tbody>';
+  }
+  function tblHTML(b) {
+    var head = b[2] || [], rows = b[3] || [];
+    var cap = (b[1] && String(b[1]).trim()) ? esc(b[1]) : 'الجدول';
+    return '<div class="tblwrap">' +
+      '<div class="tblbar"><span class="tblfs-ttl">' + cap + '</span>' +
+      '<button class="tblfs" type="button" aria-label="عرض الجدول على الشاشة">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>' +
+      '<span>عرض على الشاشة</span></button></div>' +
+      '<div class="tblscroll"><table class="tbl">' + tableHTML(head, rows) + '</table></div></div>';
+  }
+  var _mc = null;
+  function measW(txt, font) {
+    if (!_mc) _mc = document.createElement('canvas').getContext('2d');
+    _mc.font = font;
+    return _mc.measureText(txt).width;
+  }
+  /* Column widths: each column's floor is its longest word + padding (so no word
+     is ever split), and the space left over is shared by how much text each
+     column holds. Row height then follows the tallest cell on its own. */
+  function fitTables() {
+    var v = document.getElementById('view');
+    if (!v) return;
+    var wraps = v.querySelectorAll('.tblwrap');
+    for (var k = 0; k < wraps.length; k++) {
+      var wrap = wraps[k], tbl = wrap.querySelector('table.tbl');
+      if (!tbl) continue;
+      var cw = (wrap.querySelector('.tblscroll') || wrap).clientWidth - 2;
+      if (!cw || cw < 60) continue;
+      var trs = tbl.querySelectorAll('tr');
+      if (!trs.length) continue;
+      var cols = 0, i, j;
+      for (i = 0; i < trs.length; i++) if (trs[i].children.length > cols) cols = trs[i].children.length;
+      var colsEl = tbl.querySelectorAll('colgroup col');
+      if (colsEl.length !== cols) continue;
+      var bodyCell = tbl.querySelector('tbody td') || trs[0].children[0];
+      var cs = window.getComputedStyle(bodyCell);
+      var font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2;
+      var vol = [], flo = [];
+      for (j = 0; j < cols; j++) { vol[j] = 0; flo[j] = 34; }
+      for (i = 0; i < trs.length; i++) {
+        var cells = trs[i].children;
+        for (j = 0; j < cells.length; j++) {
+          var txt = (cells[j].textContent || '').replace(/\s+/g, ' ').trim();
+          if (!txt) continue;
+          vol[j] += Math.pow(Math.max(6, txt.length), 0.75);
+          var ws = txt.split(' '), mw = 0, ww;
+          for (var q = 0; q < ws.length; q++) {
+            ww = measW(ws[q], font);
+            if (ww > mw) mw = ww;
+          }
+          if (mw + pad > flo[j]) flo[j] = Math.min(mw + pad, cw * (cols === 2 ? 0.4 : 0.3));
+        }
+      }
+      var sv = 0, sf = 0;
+      for (j = 0; j < cols; j++) { sv += vol[j]; sf += flo[j]; }
+      if (!sv) continue;
+      var px = [];
+      /* if the columns cannot be squeezed without cutting words, let the table
+         scroll sideways inside its frame instead of clipping the text */
+      if (sf > cw * 1.15) tbl.style.minWidth = Math.ceil(sf) + 'px';
+      else tbl.style.minWidth = '';
+      if (sf >= cw) {
+        for (j = 0; j < cols; j++) px[j] = flo[j] / sf * cw;
+      } else {
+        var rem = cw - sf;
+        for (j = 0; j < cols; j++) px[j] = flo[j] + rem * (vol[j] / sv);
+      }
+      /* on 3+ column tables no text column may swallow the others */
+      if (cols >= 3) {
+        var capPx = cw * 0.4;
+        for (var pass = 0; pass < 3; pass++) {
+          var over = 0, under = 0;
+          for (j = 0; j < cols; j++) {
+            if (px[j] > capPx + 0.5) { over += px[j] - capPx; px[j] = capPx; }
+            else under += px[j];
+          }
+          if (over < 0.5 || under <= 0) break;
+          for (j = 0; j < cols; j++) if (px[j] <= capPx + 0.5) px[j] += over * (px[j] / under);
+        }
+      }
+      /* columns that both carry a lot of text get the same width */
+      var maxVol = 0;
+      for (j = 0; j < cols; j++) if (vol[j] > maxVol) maxVol = vol[j];
+      var heavy = [], q2;
+      for (j = 0; j < cols; j++) if (maxVol > 0 && vol[j] >= maxVol * 0.55) heavy.push(j);
+      if (heavy.length >= 2) {
+        var hs = 0, ok = 1;
+        for (q2 = 0; q2 < heavy.length; q2++) hs += px[heavy[q2]];
+        var each = hs / heavy.length;
+        for (q2 = 0; q2 < heavy.length; q2++) if (each < flo[heavy[q2]] - 0.5) ok = 0;
+        if (ok) for (q2 = 0; q2 < heavy.length; q2++) px[heavy[q2]] = each;
+      }
+      var tot2 = 0;
+      for (j = 0; j < cols; j++) tot2 += px[j];
+      if (tot2 > 0) for (j = 0; j < cols; j++) px[j] = px[j] * cw / tot2;
+      for (j = 0; j < cols; j++) colsEl[j].style.width = (px[j] / cw * 100).toFixed(2) + '%';
+    }
+    if (document.fonts && document.fonts.ready && !fitTables._w) {
+      fitTables._w = 1;
+      document.fonts.ready.then(function () { fitTables(); });
+    }
+  }
+
+  /* ---------------- tables: cell panel + full screen ---------------- */
+  var SHEET = null;
+  function sheet() {
+    if (SHEET) return SHEET;
+    SHEET = document.createElement('div');
+    SHEET.className = 'cellov';
+    SHEET.hidden = true;
+    SHEET.innerHTML = '<div class="cellcard" role="dialog" aria-modal="true">' +
+      '<div class="celltop"><span class="cellcol"></span><span class="cellrow"></span></div>' +
+      '<div class="cellbody"></div>' +
+      '<div class="cellfoot"><button class="cellclose" type="button">إغلاق</button></div></div>';
+    SHEET.addEventListener('click', function (e) {
+      if (e.target === SHEET || (e.target.closest && e.target.closest('.cellclose'))) closeSheet();
+    });
+    document.body.appendChild(SHEET);
+    return SHEET;
+  }
+  function closeSheet() {
+    if (!SHEET || SHEET.hidden) return;
+    SHEET.hidden = true;
+    document.body.classList.remove('cell-open');
+  }
+  function openCell(td) {
+    var s = sheet();
+    s.querySelector('.cellcol').textContent = td.getAttribute('data-c') || '';
+    s.querySelector('.cellrow').textContent = td.getAttribute('data-r') || '';
+    var bd = s.querySelector('.cellbody');
+    bd.innerHTML = td.innerHTML;
+    s.hidden = false;
+    bd.scrollTop = 0;
+    bd.classList.remove('scroll');
+    if (bd.scrollHeight > bd.clientHeight + 8) bd.classList.add('scroll');
+    document.body.classList.add('cell-open');
+    s.querySelector('.cellclose').focus();
+  }
+  function closeFs() {
+    var f = document.querySelector('.tblwrap.fs');
+    if (!f) return;
+    f.classList.remove('fs');
+    var b = f.querySelector('.tblfs');
+    if (b) b.querySelector('span').textContent = 'عرض على الشاشة';
+    document.body.classList.remove('tblfs-open');
+    window.scrollTo(0, f.getBoundingClientRect().top + window.pageYOffset - 120);
+    fitTables();
+  }
+  function wireTables() {
+    var v = document.getElementById('view');
+    if (!v || v._tblWired) return;
+    v._tblWired = 1;
+    v.addEventListener('click', function (e) {
+      var fsb = e.target.closest ? e.target.closest('.tblfs') : null;
+      if (fsb) {
+        var w = fsb.closest('.tblwrap'), on = w.classList.contains('fs');
+        if (on) { closeFs(); return; }
+        w.classList.add('fs');
+        fsb.querySelector('span').textContent = 'إغلاق';
+        document.body.classList.add('tblfs-open');
+        fitTables();
+        return;
+      }
+      var td = e.target.closest ? e.target.closest('.tbl td[data-c]') : null;
+      if (td) { openCell(td); return; }
+    });
+    v.addEventListener('keydown', function (e) {
+      var td = e.target.closest ? e.target.closest('.tbl td[data-c]') : null;
+      if (!td) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCell(td); }
+    });
+    window.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (SHEET && !SHEET.hidden) { closeSheet(); return; }
+      closeFs();
+    });
+    window.addEventListener('hashchange', function () {
+      closeSheet();
+      var f = document.querySelector('.tblwrap.fs');
+      if (f) { f.classList.remove('fs'); document.body.classList.remove('tblfs-open'); }
+    });
+    window.addEventListener('resize', function () { fitTables(); });
+    window.addEventListener('orientationchange', function () { setTimeout(fitTables, 240); });
+  }
+
   function blockHTML(b, firstAdded) {
     var t = b[0], add = (t === 'table' || t === 'mind' || t === 'ul') ? (b[b.length - 1] === 1) : (b.length === 3 && b[2] === 1);
     var h = '';
@@ -186,18 +397,7 @@
       case 'url': h += '<a class="srclink" href="' + esc(b[1]) + '" target="_blank" rel="noopener noreferrer">' + esc((b.length === 3 && b[2] !== 1) ? b[2] : b[1]) + '</a>'; break;
       case 'ltr': h += '<p class="ltr" dir="ltr">' + esc(b[1]) + '</p>'; break;
       case 'label': h += '<div class="blabel">' + esc(b[1]) + '</div>'; break;
-      case 'table':
-        var bidi = bidiTxt;
-        h += '<div class="tcap">' + esc(b[1]) + '</div><table class="tbl tbl-' + ((b[2] || []).length) + '"><thead><tr>';
-        (b[2] || []).forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
-        h += '</tr></thead><tbody>';
-        (b[3] || []).forEach(function (r) {
-          h += '<tr>';
-          r.forEach(function (c, i) { h += (i === 0 ? '<th>' + bidi(c) + '</th>' : '<td>' + bidi(c) + '</td>'); });
-          h += '</tr>';
-        });
-        h += '</tbody></table>';
-        break;
+      case 'table': h += tblHTML(b); break;
       case 'ul':
         h += '<div class="tcap">' + esc(b[1]) + '</div><ul class="plainlist">' +
           (b[2] || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
@@ -618,6 +818,7 @@
     setHeader(kicker, title);
     window.scrollTo(0, 0);
     wire(parts);
+    try { wireTables(); fitTables(); } catch (e) { }
     if (!prefetched) {
       prefetched = true;
       /* تحميل باقي الأجزاء في الخلفية بعد ما الصفحة تهدى، وببطء، ومن غير ما نزعّج
