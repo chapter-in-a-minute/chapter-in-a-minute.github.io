@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kaps-v56">
+<meta name="app-build" content="kaps-v57">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -470,7 +470,11 @@ html[data-theme=dark] .thmico .i-moon{display:block}
   Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
                ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
- addEventListener('error',function(){setTimeout(fail,300)},true);
+ /* الدرع بيفصل الـSW ويمسح الكاش لما الصفحة ما ترسمش. لازم ما يتفعّلش على
+    فشل صورة أو خط خارجي (زي صور kapsulat-media المحجوبة بالـCSP) — ده مش عطل رسم.
+    بنفعّله بس لو سكربت أو ستايل أساسي فشل. */
+ addEventListener('error',function(ev){var t=ev&&ev.target;if(!t||t===window||!t.tagName)return;
+  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;setTimeout(fail,300)},true);
  setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
 }catch(e){}})();
 /* <<<end heal-scope>>> */
