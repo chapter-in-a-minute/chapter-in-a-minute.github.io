@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="day">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="part4-v40">
+<meta charset="utf-8"><meta name="app-build" content="part4-v41">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -31,6 +31,7 @@ de.setAttribute('data-theme', s0.night?'night':'day');
   <header class="appbar" id="appbar">
     <div class="bar">
       <button class="bkhub" id="btnBack" aria-label="رجوع" title="رجوع">رجوع</button>
+      <button class="tbtn modebtn" id="btnNight" aria-label="الوضع الليلي" title="الوضع"><span class="mico" aria-hidden="true">☾</span><span class="mword">الوضع</span></button>
       <button class="ico idx" id="btnIndex" aria-label="الفهرس" title="الفهرس">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3M4 12h3M4 17h3M10 7h10M10 12h10M10 17h10"/></svg>
         <span class="idxword">الفهرس</span>
@@ -39,8 +40,9 @@ de.setAttribute('data-theme', s0.night?'night':'day');
         <div class="kicker" id="barKicker">دراسات في العهد الجديد</div>
         <div class="ttl" id="barTitle">الجزء الرابع</div>
       </div>
+      <button class="tbtn" id="btnAa" aria-label="أدوات العرض" title="أدوات العرض" aria-expanded="false">⚙</button>
     </div>
-    <div class="tools">
+    <div class="tools" id="barTools">
       <div class="toolgroup" role="group" aria-label="حجم الخط">
         <button class="tbtn" id="fsMinus" aria-label="تصغير الخط">A−</button>
         <button class="tbtn pct" id="fsPct" title="إعادة الحجم">100%</button>
@@ -52,7 +54,6 @@ de.setAttribute('data-theme', s0.night?'night':'day');
       </div>
       <div class="toolgroup">
         <button class="tbtn" id="btnSearch" aria-label="بحث">بحث</button>
-        <button class="tbtn" id="btnNight" aria-label="الوضع الليلي">☾</button>
         <button class="tbtn snd" id="btnSnd" aria-label="الصوت" title="الصوت" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4.3 9.4h3L12 5.4v13.2l-4.7-4H4.3z"/><path class="wv" d="M15.1 9.5a4.1 4.1 0 0 1 0 5"/><path class="wv" d="M17.8 7.3a7.9 7.9 0 0 1 0 9.4"/><path class="sl" d="M5 19 19 5"/></svg></button>
         <button class="tbtn" id="btnTop" aria-label="أعلى الصفحة">↑</button>
       </div>
@@ -82,5 +83,46 @@ de.setAttribute('data-theme', s0.night?'night':'day');
 <script src="appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
+<style id="bar-single-row">
+/* ١٣ ديسمبر (قرار أبونا): [رجوع | الفهرس | الأدوات] في صف واحد فوق، وأدوات التكبير جوه قائمة بدل صف تحتها. */
+html .appbar .bar{gap:6px!important;padding:0 8px!important}
+html .appbar .bar .titles{padding:0 8px 0 156px!important}
+/* زر الأدوات (Aa) جنب زر الفهرس */
+html .appbar #btnAa{position:absolute!important;left:104px!important;top:7px!important;width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:14px!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;font-size:19px!important;font-weight:700!important;padding:0!important;z-index:60!important;
+  background:var(--gold-soft)!important;border:1px solid rgba(179,135,58,.45)!important;color:var(--maroon)!important;line-height:1!important}
+html[data-theme="dark"] .appbar #btnAa,html[data-theme="night"] .appbar #btnAa,html.night .appbar #btnAa{background:#241d17!important;border-color:rgba(229,189,106,.7)!important;color:#e5bd6a!important}
+html .appbar #btnAa[aria-expanded="true"]{background:var(--maroon)!important;color:#fff8ea!important;border-color:var(--maroon)!important}
+html[data-theme="dark"] .appbar #btnAa[aria-expanded="true"],html[data-theme="night"] .appbar #btnAa[aria-expanded="true"]{background:#e5bd6a!important;color:#241d17!important}
+/* زر الوضع: أيقونة ٤٤×٤٤ زي ما هو، من غير كلمة */
+html .appbar #btnNight{top:7px!important;padding:0!important;font-size:20px!important}
+html .appbar .bar .modebtn .mword{display:none!important}
+/* أدوات التكبير: قائمة منسدلة تحت الرأس */
+html .appbar .tools{position:absolute!important;top:100%!important;left:8px!important;inset-inline-end:auto!important;
+  display:none!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:14px!important;
+  padding:8px!important;box-shadow:0 12px 28px rgba(40,20,0,.22)!important;z-index:80!important;height:auto!important;
+  flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important;max-width:calc(100vw - 16px)!important}
+html .appbar.tools-open .tools{display:flex!important}
+</style>
+
+<script id="bar-single-row-js">
+(function(){function go(){var bar=document.getElementById('appbar'),aa=document.getElementById('btnAa');
+ if(!bar||!aa||aa.dataset.wired)return; aa.dataset.wired='1';
+ function place(){var idx=document.getElementById('btnIndex'),ti=bar.querySelector('.titles');
+   var br=bar.getBoundingClientRect(),ir=idx.getBoundingClientRect();
+   aa.style.setProperty('left',Math.round(ir.right-br.left+6)+'px','important');
+   var clear=Math.round(aa.getBoundingClientRect().right-br.left+8);
+   if(ti)ti.style.setProperty('padding-left',clear+'px','important');
+   var right=bar.querySelector('.bkhub'); if(right&&ti)ti.style.setProperty('padding-right',Math.round(br.right-right.getBoundingClientRect().left+8)+'px','important');
+ }
+ place(); window.addEventListener('resize',place); setTimeout(place,400); setTimeout(place,1200);
+ aa.onclick=function(e){e.preventDefault();e.stopPropagation();
+   var on=bar.classList.toggle('tools-open'); aa.setAttribute('aria-expanded',on?'true':'false');};
+ document.addEventListener('click',function(e){if(!bar.contains(e.target))bar.classList.remove('tools-open');},true);
+}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+setTimeout(go,600);setTimeout(go,1500);})();
+</script>
 </body>
 </html>
