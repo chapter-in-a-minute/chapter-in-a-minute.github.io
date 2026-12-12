@@ -43,6 +43,8 @@
     if (sb) sb.setAttribute('aria-pressed', st.snd ? 'true' : 'false');
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', st.night ? '#151210' : '#f6efe0');
+    var mb = document.querySelector('#btnNight .mico');       // الأيقونة بتشاور على الوضع اللي هتنتقل له: نهاري قمر، ليلي شمس
+    if (mb) mb.textContent = st.night ? '☀' : '☾';
     var pct = document.getElementById('fsPct');
     if (pct) pct.textContent = Math.round(st.fs / BASE * 100) + '٪';
     if (typeof fitTables === 'function') fitTables();

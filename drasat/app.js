@@ -96,6 +96,8 @@
     document.documentElement.setAttribute('data-theme', st.night ? 'night' : 'day');
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', st.night ? '#151210' : '#f6efe0');
+    var nb = document.getElementById('btnNight');             // الأيقونة بتشاور على الوضع اللي هتنتقل له
+    if (nb) nb.textContent = st.night ? '☀' : '☾';
     var p = document.getElementById('fsPct');
     if (p) p.textContent = Math.round(st.fs / BASE * 100) + '%';
   }
@@ -775,7 +777,6 @@
 
   function render() {
     var h = curHash().replace(/^\//, ''), parts = h ? h.split('/') : [];
-    document.documentElement.classList.toggle('dr-home', !parts.length || !parts[0]);
     var html = '', kicker = 'الدراسات', title = 'الدراسات';
     if (!parts.length || !parts[0]) {
       html = coverHTML();

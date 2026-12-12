@@ -419,9 +419,9 @@ html[data-theme=dark] #backPill .bkar,html.night #backPill .bkar{color:#d9b36a}
 
 /* أيقونة الوضع: SVG بدل الحرف النصي */
 .thmico{width:21px;height:21px;display:block}
-.thmico .i-moon{display:none}
-html[data-theme=dark] .thmico .i-sun{display:none}
-html[data-theme=dark] .thmico .i-moon{display:block}
+.thmico .i-sun{display:none}
+html[data-theme=dark] .thmico .i-moon{display:none}
+html[data-theme=dark] .thmico .i-sun{display:block}
 
 /* ═══════════════════════════════════════════════════════════════
    روح «عظات يومية» — أزرار وألوان ومدوّرات (شكل بس، مفيش محتوى)
