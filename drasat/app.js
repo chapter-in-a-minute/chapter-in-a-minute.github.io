@@ -34,6 +34,27 @@
   function ensureSection(s, secId) { var ch = chunkFor(s, secId); return ch ? loadChunk(s, ch) : Promise.reject(new Error('no chunk')); }
   function ensureStudy(s) { return Promise.all(chunksOf(s).map(function (ch) { return loadChunk(s, ch); })); }
   function allLoaded(s) { var cs = chunksOf(s); for (var i = 0; i < cs.length; i++) if (!CHUNKS[cs[i].id]) return false; return true; }
+  var IDX = {}, IDX_LOADING = {};
+  function normQ(t) {
+    return String(t || '').replace(/[\u064B-\u0652\u0640\u200e\u200f]/g, '')
+      .replace(/[«»"“”‹›()\[\]{}.,؛:!؟?\-–—\/\\|]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function decodePost(str) {
+    var out = [], prev = 0;
+    if (!str) return out;
+    str.split('.').forEach(function (x) { var d = parseInt(x, 36) || 0; prev += d; out.push(prev); });
+    return out;
+  }
+  function loadIndex(s) {
+    if (IDX[s.id]) return Promise.resolve(IDX[s.id]);
+    if (IDX_LOADING[s.id]) return IDX_LOADING[s.id];
+    IDX_LOADING[s.id] = fetch('search/' + s.id + '.json', { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { IDX[s.id] = j; delete IDX_LOADING[s.id]; return j; })
+      .catch(function (e) { delete IDX_LOADING[s.id]; throw e; });
+    return IDX_LOADING[s.id];
+  }
+
   function loadingHTML(msg) {
     return '<div class="wrap"><div class="empty" style="padding:42px 12px;text-align:center">' + esc(msg || 'بنجهّز القسم…') + '</div></div>';
   }
@@ -141,7 +162,7 @@
     return [t.slice(0, best), t.slice(best + 1)];
   }
   function blockHTML(b, firstAdded) {
-    var t = b[0], add = (t === 'table' || t === 'mind') ? (b[b.length - 1] === 1) : (b.length === 3 && b[2] === 1);
+    var t = b[0], add = (t === 'table' || t === 'mind' || t === 'ul') ? (b[b.length - 1] === 1) : (b.length === 3 && b[2] === 1);
     var h = '';
     if (add && firstAdded) h += '<span class="addtag">إضافة</span>';
     switch (t) {
@@ -167,6 +188,10 @@
           h += '</tr>';
         });
         h += '</tbody></table>';
+        break;
+      case 'ul':
+        h += '<div class="tcap">' + esc(b[1]) + '</div><ul class="plainlist">' +
+          (b[2] || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
         break;
       case 'mind': {
         var mt = b[1], mn = b[2] || [];
@@ -246,7 +271,7 @@
         out += '</figure>'; prevAdd = qadd; continue;
       }
       if (t === 'v') { out += '<div class="vblock"><p class="verse">' + esc(b[1]) + '</p></div>'; i++; prevAdd = false; continue; }
-      var add = (t === 'table' || t === 'mind') ? (b[b.length - 1] === 1) : (b.length === 3 && b[2] === 1);
+      var add = (t === 'table' || t === 'mind' || t === 'ul') ? (b[b.length - 1] === 1) : (b.length === 3 && b[2] === 1);
       out += blockHTML(b, add && !prevAdd);
       prevAdd = add; i++;
     }
@@ -405,22 +430,35 @@
   }
 
   function doSearch(s, q) {
-    q = String(q || '').trim();
     var box = document.getElementById('sres');
     if (!box) return;
-    if (q.length < 2) { box.innerHTML = '<div class="empty">اكتب حرفين على الأقل.</div>'; return; }
-    var out = '', n = 0;
-    s.sections.forEach(function (meta, i) {
-      var sec = SEC[meta.id] || meta;
-      var hay = sec.title + ' ' + (sec.subs || []).map(function (sb) { return sb.title + ' ' + plainBlocks(sb.blocks || []); }).join(' ') + ' ' + plainBlocks(sec.blocks || []);
-      var at = hay.indexOf(q);
-      if (at === -1) return;
-      n++;
-      var snip = hay.slice(Math.max(0, at - 40), at + 90);
-      out += '<a href="#/s/' + s.id + '/' + sec.id + '"><div class="rt">' + (i + 1) + '. ' + esc(sec.title) + '</div>' +
-        '<div class="rx">…' + esc(snip) + '…</div></a>';
+    var raw = String(q || '').trim();
+    if (raw.length < 2) { box.innerHTML = '<div class="empty">اكتب حرفين على الأقل.</div>'; return; }
+    var idx = IDX[s.id];
+    if (!idx) { box.innerHTML = '<div class="empty">بنجهّز الفهرس…</div>'; return; }
+    var tokens = normQ(raw).split(' ').filter(Boolean);
+    if (!tokens.length) { box.innerHTML = '<div class="empty">اكتب حرفين على الأقل.</div>'; return; }
+    var words = Object.keys(idx.w), acc = null;
+    tokens.forEach(function (tk) {
+      var hit = {};
+      for (var i = 0; i < words.length; i++) {
+        if (words[i].indexOf(tk) > -1) {
+          var ps = decodePost(idx.w[words[i]]);
+          for (var j = 0; j < ps.length; j++) hit[ps[j]] = 1;
+        }
+      }
+      if (acc === null) acc = hit;
+      else { var o = {}; for (var k in acc) if (hit[k]) o[k] = 1; acc = o; }
     });
-    box.innerHTML = n ? out : '<div class="empty">مفيش نتيجة للكلمة دي.</div>';
+    var keys = Object.keys(acc || {}).map(Number).sort(function (a, b) { return a - b; });
+    if (!keys.length) { box.innerHTML = '<div class="empty">مفيش نتيجة للكلمة دي.</div>'; return; }
+    var out = '<div class="empty" style="margin-bottom:8px">' + keys.length + ' نتيجة</div>';
+    keys.forEach(function (n) {
+      var meta = s.sections[n];
+      if (!meta) return;
+      out += '<a href="#/s/' + s.id + '/' + meta.id + '"><div class="rt">' + (n + 1) + '. ' + esc(meta.title) + '</div></a>';
+    });
+    box.innerHTML = out;
   }
 
   function exportText(studyId) {
@@ -536,8 +574,8 @@
       if (!parts[2]) { html = studyHTML(s); title = 'الفهرس'; }
       else if (parts[2] === 'search') {
         title = 'بحث';
-        if (allLoaded(s)) html = searchHTML(s);
-        else { html = loadingHTML('بنجهّز البحث…'); need = ensureStudy(s); }
+        if (IDX[s.id]) html = searchHTML(s);
+        else { html = loadingHTML('بنجهّز فهرس البحث…'); need = loadIndex(s); }
       }
       else if (parts[2] === 'print') {
         title = 'طباعة';

@@ -369,3 +369,9 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 
 /* verse ranges: force left-to-right so «١-٣» never displays as «٣-١» */
 .rng{direction:ltr;unicode-bidi:bidi-override}
+
+/* plain list (used instead of a one-column table) */
+.plainlist{margin:8px 0 16px;padding:0;list-style:none}
+.plainlist li{position:relative;padding:8px 22px 8px 0;border-bottom:1px solid rgba(201,162,39,.28);line-height:1.6}
+.plainlist li:before{content:"◆";position:absolute;right:4px;top:8px;color:#c9a227;font-size:.7em}
+.plainlist li:last-child{border-bottom:0}
