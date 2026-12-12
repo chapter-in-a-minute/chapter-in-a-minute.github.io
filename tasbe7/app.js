@@ -91,6 +91,7 @@
   /* ---------------- views ---------------- */
   function homeView() {
     var h = '<header class="top">' +
+      '<a class="ib home" href="/" aria-label="بيت أبويا">بيت أبويا</a>' +
       '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
       '<h1>تسبيح</h1>' +
       '<p>الأجبية · التسبحة · البصخة</p><span class="rule"></span>' +
@@ -165,6 +166,42 @@
     return h;
   }
 
+  function wrapLatin(raw) {
+    var parts = String(raw).split(/([A-Za-z][A-Za-z0-9 ''’\-;:,.\/]*[A-Za-z0-9.;:])/);
+    var out = '';
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i];
+      if (!seg) continue;
+      out += (i % 2 === 1) ? '<span class="lat" dir="ltr">' + esc(seg) + '</span>' : esc(seg);
+    }
+    return out;
+  }
+  function renderPara(p) {
+    var urlRe = /((?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s)]+)/i;
+    p = p.replace(/\(\s*((?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s)]+)\s*\)/gi, ' $1 ');
+    if (urlRe.test(p)) {
+      var parts = p.split(urlRe);
+      var out = '';
+      for (var i = 0; i < parts.length; i++) {
+        var seg = parts[i];
+        if (!seg) continue;
+        if (i > 0 && i < parts.length - 1) {
+          seg = seg.replace(/[\s(\[]+$/, ' ');
+        }
+        if (i > 0 && !/^https?:\/\//.test(seg)) {
+          seg = seg.replace(/^[)\]]+/, '');
+        }
+        if (/^(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}\//i.test(seg)) {
+          var href = /^https?:\/\//i.test(seg) ? seg : 'https://' + seg;
+          out += '<span class="srcwrap" dir="ltr"><a class="srclink" href="' + esc(href) + '">' + esc(href) + '</a></span>';
+        } else {
+          out += wrapLatin(seg);
+        }
+      }
+      return out;
+    }
+    return wrapLatin(p);
+  }
   function renderItem(item, meta) {
     var h = '';
     var secs = item.sections || [];
@@ -180,7 +217,7 @@
       if (s.t) h += '<h2 id="sec-' + i + '">' + esc(s.t) + '</h2>';
       (s.b || []).forEach(function (p) {
         var cls = /^[+٭]/.test(p) ? ' class="verse"' : '';
-        h += '<p' + cls + '>' + esc(p) + '</p>';
+        h += '<p' + cls + '>' + renderPara(p) + '</p>';
       });
     });
     return h;
@@ -193,7 +230,7 @@
     if (!found) return bar('…', '', backHref, '') + '<div class="empty">الصفحة غير موجودة.</div>';
     var item = found.item;
     var marked = isMarked(file, item.id);
-    var h = bar(item.title, found.sec.title, backHref, toolButtons(marked));
+    var h = bar(item.title, '', backHref, toolButtons(marked));
     h += '<div class="reading" id="reading"><div class="loading">بنجهّز النص…</div></div>';
     var prev = found.flat[found.index - 1], next = found.flat[found.index + 1];
     h += '<div class="pager">';
