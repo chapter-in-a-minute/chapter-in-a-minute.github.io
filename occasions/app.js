@@ -189,7 +189,10 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     var b=document.getElementById('tb');
     if(b){b.title=LBL[theme]||'';b.setAttribute('aria-label',LBL[theme]||'تغيير الوضع');}
   }
-  function cycle(){theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem(K,JSON.stringify(theme));}catch(e){}apply();}
+  /* أول ضغطة على الزر بتقلب الشكل فعلاً (كان auto→light فمابانش تغيير)،
+     وبعد كده الاختيار بيتحفظ ويفضل بعد reload. النظام بيتّبع قبل أول ضغطة بس. */
+  function cycle(){var cur=document.documentElement.dataset.theme==='dark'?'dark':'light';
+    theme=cur==='dark'?'light':'dark';try{localStorage.setItem(K,JSON.stringify(theme));}catch(e){}apply();}
   apply();
   try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){if(theme==='auto')apply();});}catch(e){}
   document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(t){e.preventDefault();cycle();}},true);
