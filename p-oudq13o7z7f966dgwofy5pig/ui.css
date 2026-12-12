@@ -485,3 +485,10 @@ html[data-theme="dark"] .card .ico{background:var(--surface2);border-color:var(-
 .tools .pillbtn{min-width:52px;min-height:44px;padding:0 14px}
 .tools .pillbtn.pct{min-width:70px}
 main>.tools+.searchbox{margin-top:12px}
+
+/* ٣٢٠: أزرار التكبير الخمسة في سطر واحد */
+@media (max-width:340px){
+  .tools{gap:5px}
+  .tools .pillbtn{min-width:0;flex:1 1 0;padding:0 5px}
+  .tools .pillbtn.pct{min-width:0}
+}
