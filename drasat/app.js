@@ -14,6 +14,41 @@
   function idOf(s, sec) { return s.id + '/' + sec.id; }
   function studyById(id) { for (var i = 0; i < DATA.studies.length; i++) if (DATA.studies[i].id === id) return DATA.studies[i]; return null; }
   function secById(s, id) { for (var i = 0; i < s.sections.length; i++) if (s.sections[i].id === id) return s.sections[i]; return null; }
+  /* ---------------- lazy content ---------------- */
+  var SEC = {}, CHUNKS = {}, LOADING = {}, prefetched = false;
+  function chunksOf(s) { return (DATA.chunks && DATA.chunks[s.id]) || []; }
+  function chunkFor(s, secId) {
+    var cs = chunksOf(s);
+    for (var i = 0; i < cs.length; i++) if (cs[i].secIds.indexOf(secId) > -1) return cs[i];
+    return null;
+  }
+  function loadChunk(s, ch) {
+    if (CHUNKS[ch.id]) return Promise.resolve();
+    if (LOADING[ch.id]) return LOADING[ch.id];
+    LOADING[ch.id] = fetch('content/' + s.id + '/' + ch.file, { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { (j.sections || []).forEach(function (x) { SEC[x.id] = x; }); CHUNKS[ch.id] = 1; delete LOADING[ch.id]; })
+      .catch(function (e) { delete LOADING[ch.id]; throw e; });
+    return LOADING[ch.id];
+  }
+  function ensureSection(s, secId) { var ch = chunkFor(s, secId); return ch ? loadChunk(s, ch) : Promise.reject(new Error('no chunk')); }
+  function ensureStudy(s) { return Promise.all(chunksOf(s).map(function (ch) { return loadChunk(s, ch); })); }
+  function allLoaded(s) { var cs = chunksOf(s); for (var i = 0; i < cs.length; i++) if (!CHUNKS[cs[i].id]) return false; return true; }
+  function loadingHTML(msg) {
+    return '<div class="wrap"><div class="empty" style="padding:42px 12px;text-align:center">' + esc(msg || 'بنجهّز القسم…') + '</div></div>';
+  }
+  function prefetchAll() {
+    var list = [];
+    DATA.studies.forEach(function (s) { chunksOf(s).forEach(function (ch) { list.push([s, ch]); }); });
+    var i = 0;
+    (function next() {
+      if (i >= list.length) return;
+      var it = list[i++];
+      var url = 'content/' + it[0].id + '/' + it[1].file;
+      fetch(url, { cache: 'force-cache' }).catch(function () { }).then(function () { setTimeout(next, 1200); });
+    })();
+  }
+
   function fmtDate(ts) {
     try {
       return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ts));
@@ -267,7 +302,7 @@
       h += '<a class="scard' + (dn ? ' sdone' : '') + '" href="#/s/' + s.id + '/' + sec.id + '">' +
         '<span class="medal">' + (i + 1) + '</span>' +
         '<span class="body"><span class="stitle">' + esc(sec.title) + '</span>' +
-        '<span class="smeta">' + pl(sec.subs.length, 'جزء واحد', 'جزءان', 'أجزاء', 'جزءًا') +
+        '<span class="smeta">' + pl(sec.nsubs || 0, 'جزء واحد', 'جزءان', 'أجزاء', 'جزءًا') +
         (sec.ep ? ' · ' + esc(sec.ep) : '') +
         (nn ? ' · ' + pl(nn, 'ملاحظة واحدة', 'ملاحظتان', 'ملاحظات', 'ملاحظة') : '') + '</span></span>' +
         '<span class="tick">' + (dn ? '✓' : '') + '</span></a>';
@@ -375,8 +410,9 @@
     if (!box) return;
     if (q.length < 2) { box.innerHTML = '<div class="empty">اكتب حرفين على الأقل.</div>'; return; }
     var out = '', n = 0;
-    s.sections.forEach(function (sec, i) {
-      var hay = sec.title + ' ' + sec.subs.map(function (sb) { return sb.title + ' ' + plainBlocks(sb.blocks); }).join(' ') + ' ' + plainBlocks(sec.blocks);
+    s.sections.forEach(function (meta, i) {
+      var sec = SEC[meta.id] || meta;
+      var hay = sec.title + ' ' + (sec.subs || []).map(function (sb) { return sb.title + ' ' + plainBlocks(sb.blocks || []); }).join(' ') + ' ' + plainBlocks(sec.blocks || []);
       var at = hay.indexOf(q);
       if (at === -1) return;
       n++;
@@ -471,10 +507,11 @@
   function printHTML(s) {
     var h = '<div class="printdoc"><h1>' + esc(s.title) + '</h1>' +
       '<div class="tcap">' + esc(s.sub) + ' — ' + esc(DATA.meta.author) + '</div>';
-    s.sections.forEach(function (sec, i) {
+    s.sections.forEach(function (meta, i) {
+      var sec = SEC[meta.id] || meta;
       h += '<section class="psec"><h2 class="sechead">' + (i + 1) + '. ' + esc(sec.title) + '</h2><div class="rule"></div>';
-      if (sec.blocks.length) h += blocksHTML(sec.blocks);
-      sec.subs.forEach(function (sb) {
+      if ((sec.blocks || []).length) h += blocksHTML(sec.blocks);
+      (sec.subs || []).forEach(function (sb) {
         h += '<section class="sub"><h2>' + esc(sb.title) + '</h2>' + blocksHTML(sb.blocks) + '</section>';
       });
       h += '</section>';
@@ -495,22 +532,51 @@
       var s = studyById(parts[1]);
       if (!s) { nav('/', true); return; }
       kicker = s.title;
+      var need = null;
       if (!parts[2]) { html = studyHTML(s); title = 'الفهرس'; }
-      else if (parts[2] === 'search') { html = searchHTML(s); title = 'بحث'; }
-      else if (parts[2] === 'print') { html = printHTML(s); title = 'طباعة'; }
+      else if (parts[2] === 'search') {
+        title = 'بحث';
+        if (allLoaded(s)) html = searchHTML(s);
+        else { html = loadingHTML('بنجهّز البحث…'); need = ensureStudy(s); }
+      }
+      else if (parts[2] === 'print') {
+        title = 'طباعة';
+        if (allLoaded(s)) html = printHTML(s);
+        else { html = loadingHTML('بنجهّز الطباعة…'); need = ensureStudy(s); }
+      }
       else {
         var si = -1;
         for (var i = 0; i < s.sections.length; i++) if (s.sections[i].id === parts[2]) { si = i; break; }
         if (si < 0) { nav('/s/' + s.id, true); return; }
-        html = sectionHTML(s, s.sections[si], si);
+        var full = SEC[s.sections[si].id];
+        if (full) html = sectionHTML(s, full, si);
+        else { html = loadingHTML(); need = ensureSection(s, s.sections[si].id); }
         title = s.sections[si].title;
         kicker = s.title + ' · ' + (si + 1) + ' من ' + s.sections.length;
+      }
+      if (need) {
+        view.innerHTML = html; setHeader(kicker, title);
+        need.then(function () { render(); }).catch(function () {
+          view.innerHTML = loadingHTML('مش قادر أحمّل القسم دلوقتي. اتأكد من النت وجرّب تاني.');
+        });
+        return;
       }
     } else { nav('/', true); return; }
     view.innerHTML = html;
     setHeader(kicker, title);
     window.scrollTo(0, 0);
     wire(parts);
+    if (!prefetched) {
+      prefetched = true;
+      /* تحميل باقي الأجزاء في الخلفية بعد ما الصفحة تهدى، وببطء، ومن غير ما نزعّج
+         مستخدمًا على نت ضعيف أو موفّر بيانات. */
+      try {
+        var cn = navigator.connection || {};
+        if (!cn.saveData && !/^(slow-2g|2g|3g)$/.test(cn.effectiveType || '')) {
+          setTimeout(function () { prefetchAll(); }, 8000);
+        }
+      } catch (e) { }
+    }
   }
 
   function wire(parts) {
