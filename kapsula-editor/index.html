@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="b19c40d7e2">
+<meta charset="utf-8"><meta name="app-build" content="39f5a44c14">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -1847,6 +1847,139 @@ if(PHOTO.complete&&PHOTO.naturalWidth) draw(); else PHOTO.addEventListener('load
     .catch(function(){ setTimeout(rest,400); });
 })();
 window.addEventListener('resize',draw);
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PATCH-DRAFT — حفظ تلقائي للمسودة واسترجاعها
+   (طلب أبونا ١٢ ديسمبر: «أطلع أجيب نص من مكان تاني، أرجع ألاقي الشغل اتمسح»)
+   بيتحفظ: النص · الآيات · العبارات المنسّقة · العبارة · الخط · اللون ·
+           تباعد الأسطر · حجم العنوان · التاريخ المختار
+   المفتاح: kapsula.draft.v1 — والحفظ بـdebounce ٥٠٠ms + flush فوري عند الخروج.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function(){
+  var KEY='kapsula.draft.v1', DEBOUNCE=500, MAXLEN=200000;
+  var timer=0, lastStr=null, bar=null;
+  function el(id){ return document.getElementById(id); }
+  function v(id){ var e=el(id); return e?e.value:''; }
+
+  function snap(){
+    var s={v:1,ts:Date.now(),text:v('text'),phrase:v('phText'),
+      font:(typeof phFont==='string'?phFont:''),color:(typeof phColor==='string'?phColor:''),
+      lh:(typeof lhPct==='number'?lhPct:null),tscale:(typeof TITLE_BAR_SCALE==='number'?TITLE_BAR_SCALE:null),
+      date:{d:v('d'),m:v('m'),y:v('y')},verses:[],rules:[]};
+    try{ s.verses=JSON.parse(JSON.stringify(verses||[])); }catch(e){ s.verses=[]; }
+    try{ s.rules=JSON.parse(JSON.stringify(rules||[])); }catch(e){ s.rules=[]; }
+    return s;
+  }
+  function hasWork(s){
+    if(!s) return false;
+    return !!((s.text&&s.text.trim())||(s.phrase&&s.phrase.trim())||
+      (s.verses&&s.verses.some(function(x){return x&&x.t&&x.t.trim();}))||
+      (s.rules&&s.rules.length));
+  }
+  function write(){
+    timer=0;
+    try{
+      var s=snap();
+      if(!hasWork(s)){ try{ localStorage.removeItem(KEY); }catch(e){} lastStr=''; return; }
+      var str=JSON.stringify(s);
+      if(str.length>MAXLEN) return;           /* حماية من مسودة ضخمة */
+      if(str===lastStr) return;
+      localStorage.setItem(KEY,str); lastStr=str;
+    }catch(e){ /* quota exceeded أو التخزين مقفول — نتجاهل بهدوء ومبنعطّلش التطبيق */ }
+  }
+  function arm(){ if(timer) return; timer=setTimeout(write,DEBOUNCE); }
+  function flush(){ if(timer){ clearTimeout(timer); timer=0; } write(); }
+
+  /* كل الأحداث اللي بتغيّر الشغل */
+  ['text','phText','lhRange','tScale','d','m','y'].forEach(function(id){
+    var e=el(id); if(!e) return;
+    e.addEventListener('input',arm,{passive:true}); e.addEventListener('change',arm,{passive:true});
+  });
+  ['verses','phColors','phList','phFont'].forEach(function(id){
+    var e=el(id); if(!e) return;
+    e.addEventListener('input',arm,{passive:true}); e.addEventListener('change',arm,{passive:true});
+    e.addEventListener('click',arm,{passive:true});
+  });
+  var addv=el('addv'); if(addv) addv.addEventListener('click',arm,{passive:true});
+  /* الخروج/التصغير: حفظ فوري (beforeunload لوحده مش موثوق على iOS) */
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) flush(); });
+  window.addEventListener('pagehide',flush);
+  document.addEventListener('freeze',flush);
+  window.addEventListener('blur',flush);
+  /* «امسح الكل» يمسح المسودة كمان — وإلا هترجع تاني */
+  var clr=el('clear');
+  if(clr) clr.addEventListener('click',function(){ try{ localStorage.removeItem(KEY); }catch(e){} lastStr=''; hideBar(); });
+
+  function chipFor(c){
+    var bs=[].slice.call(document.querySelectorAll('#phColors button'));
+    for(var i=0;i<bs.length;i++){ var cc=bs[i].getAttribute('data-c'); if(cc&&String(cc).toLowerCase()===String(c).toLowerCase()) return bs[i]; }
+    return null;
+  }
+  function hideBar(){ if(bar&&bar.parentNode) bar.parentNode.removeChild(bar); bar=null; }
+  function ensureCss(){
+    if(document.getElementById('draftBarCss')) return;
+    var st=document.createElement('style'); st.id='draftBarCss';
+    st.textContent='#draftBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;'+
+      'display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fffdf7;border:1px solid #b08d3f;'+
+      'border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.22);font-family:inherit;font-size:13px;color:#7c2233}'+
+      '#draftBar>span{font-weight:700}'+
+      '#draftBar button{border:1px solid #b08d3f;background:transparent;color:inherit;border-radius:999px;padding:9px 12px;'+
+      'font:inherit;font-weight:700;cursor:pointer;min-height:36px}'+
+      'html[data-theme="dark"] #draftBar{background:#241d17;border-color:#d9b36a;color:#f2e8d4}'+
+      'html[data-theme="dark"] #draftBar button{border-color:#d9b36a}';
+    (document.head||document.documentElement).appendChild(st);
+  }
+  function showBar(){
+    if(bar||!document.body) return;
+    ensureCss();
+    bar=document.createElement('div'); bar.id='draftBar'; bar.setAttribute('role','status');
+    var msg=document.createElement('span'); msg.textContent='تم استرجاع شغلك';
+    var btn=document.createElement('button'); btn.type='button'; btn.textContent='ابدأ من جديد';
+    var armed=false, at=0;
+    btn.addEventListener('click',function(){
+      if(!armed){ armed=true; btn.textContent='متأكد؟ اضغط تاني';
+        clearTimeout(at); at=setTimeout(function(){ armed=false; btn.textContent='ابدأ من جديد'; },4000); return; }
+      clearTimeout(at); try{ localStorage.removeItem(KEY); }catch(e){} lastStr=''; hideBar();
+      var c=document.getElementById('clear'); if(c) c.click();
+      var ph=document.getElementById('phText'); if(ph) ph.value='';
+    });
+    bar.appendChild(msg); bar.appendChild(btn); document.body.appendChild(bar);
+    setTimeout(function(){ if(bar&&!armed) hideBar(); },15000);
+  }
+
+  function restore(){
+    var raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){ return false; }
+    if(!raw) return false;
+    var s; try{ s=JSON.parse(raw); }catch(e){ return false; }
+    if(!s||s.v!==1||!hasWork(s)) return false;
+    if(s.ts && (Date.now()-s.ts) > 30*24*3600*1000) return false;   /* مسودة أقدم من ٣٠ يوم */
+    try{
+      var t=el('text'); if(t&&s.text) t.value=s.text;
+      var p=el('phText'); if(p&&s.phrase) p.value=s.phrase;
+      if(s.verses&&s.verses.length){ verses.length=0; s.verses.forEach(function(x){ verses.push({t:(x&&x.t)||'',r:(x&&x.r)||''}); }); }
+      if(s.rules&&s.rules.length){ rules.length=0; s.rules.forEach(function(x){ if(x&&x.t) rules.push({t:x.t,c:x.c||null,f:x.f||null}); }); }
+      var fsel=el('phFont');
+      if(s.font){ phFont=s.font; if(fsel&&[].some.call(fsel.options,function(o){return o.value===s.font;})) fsel.value=s.font; }
+      if(s.color){ phColor=s.color; var chip=chipFor(s.color); if(chip){ try{ chip.click(); }catch(e){} } }
+      if(typeof s.lh==='number'){ lhPct=s.lh; var lr=el('lhRange'); if(lr) lr.value=String(Math.max(0,Math.round((s.lh-85)/5)));
+        var lv=el('lhVal'); if(lv) lv.textContent=ar(lhPct)+'٪'; }
+      if(typeof s.tscale==='number'){ TITLE_BAR_SCALE=s.tscale; var ts=el('tScale'); if(ts) ts.value=String(Math.round(s.tscale*100));
+        var tv=el('tVal'); if(tv) tv.textContent=ar(Math.round(s.tscale*100))+'٪'; }
+      if(s.date){ if(+s.date.d>0) D.d=+s.date.d; if(+s.date.m>0) D.m=+s.date.m; if(+s.date.y>0) D.y=+s.date.y; }
+      try{ buildDateUI(); }catch(e){}
+      try{ buildVerseUI(); }catch(e){}
+      try{ buildRulesUI(); }catch(e){}
+      try{ growText(); }catch(e){}
+      try{ if(typeof phApply==='function') phApply(); }catch(e){}
+      try{ draw(); }catch(e){}
+      try{ syncWheels(); }catch(e){}
+      showBar();
+      return true;
+    }catch(e){ return false; }
+  }
+  window.__kapsDraft={flush:flush,save:write,restore:restore,key:KEY};
+  try{ restore(); }catch(e){}
+})();
 </script>
 <script>
 if('serviceWorker' in navigator){
