@@ -157,7 +157,7 @@ const ICONS = [
     [/برص|طهارة|طاهر|نجس|مرض/, '🧼'], [/احص|عد |محاسب|جيش|حرب|قتال|سيف/, '⚔️'], [/غنم|بقر|ثور|كبش|حيوان|بهائم|ضان/, '🐑'],
 ];
 const iconFor = t => { const n = norm(t); for (const [re, ic] of ICONS) if (re.test(n)) return ic; return '📖'; };
-const TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['apolo', 'دفاعيات'], ['apold', 'عقيدة'], ['app', 'التطبيق']];
+const TABS = [['text', 'النص'], ['readin', 'تُقرأ في'], ['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير'], ['fathers', 'الآباء'], ['apolo', 'دفاعيات'], ['apold', 'عقيدة'], ['app', 'التطبيق']];
 const SVGI = (p) => '<svg class="ti" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
 const TAB_ICON = {
   text: SVGI('<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5C9.5 18 6.5 18 4 19z"/><path d="M12 6v13.5"/>'),
@@ -186,7 +186,7 @@ const IC_EYE = SVGI('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2
 const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS.length) + '</span>';
 const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href="' + href + '"><i class="navi">' + (dir === 'nx' ? '‹' : '›') + '</i><span class="navt"><small>' + cap + '</small>الإصحاح ' + ar(n) + '</span></a>';
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
-const tabsFor = (ch, hasApO, hasApD) => TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
+const tabsFor = (ch, hasApO, hasApD, hasReadIn) => TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
 
 // ---------- verse references ----------
 const ABBR = {
@@ -1157,6 +1157,16 @@ function ytHTML(list) {
         list.map(v => `<a class="ytr" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytplay" aria-hidden="true"></span><span class="ytt"><span class="yttx">${esc(v.t)}</span><span class="ytd">${esc(v.d)}</span></span></a>`).join('') + '</div>';
 }
 
+let READIN = null;
+async function getReadIn() {
+    if (READIN) return READIN;
+    try { const r = await fetch('data/read-in.json'); if (r.ok) READIN = await r.json(); } catch (e) { }
+    if (!READIN) READIN = {};
+    return READIN;
+}
+const AR_MONTH = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const fmtDay = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? (+m[3]) + ' ' + AR_MONTH[+m[2] - 1] : ''; };
+
 async function viewChapter(b, kIn, keepTab) {
     await ensureCh(b);
     NOTES = [];
@@ -1173,12 +1183,14 @@ async function viewChapter(b, kIn, keepTab) {
     const i = data.findIndex(c => ck(c) === n); if (i < 0 || !ch0) { location.hash = '#/b/' + b.id; return; }
     const ch = ch0, rd = (read[b.id] || []).some(x => String(x) === n), pr = ptread[b.id] || [];
     await getSermons();
+    const rinAll = await getReadIn();
+    const rinRows = rinAll[b.id + ':' + n] || [];
     const ytB = ytHTML(ytList(b.id, cnum));
     let apCh = null, apO = 0, apD = 0;
     if (b.ap) { try { { const c = await getApoloCh(b, cnum); if (c && c.n) { apO = (c.objections || []).length; apD = (c.doctrines || []).length; if (apO || apD) apCh = c; } } } catch (e) { } }
     let ap2ForCh = [];
     if (ap2Has(b)) { try { const a2 = await getApolo2(b); const objs = (a2 && a2.book && a2.book.objections) || []; if (objs.length) ap2ForCh = objs.filter(o => ap2InCh(o.title, cnum, b.ch.length)); } catch (e) { } }
-    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0);
+    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0, rinRows.length > 0);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2>${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
@@ -1188,6 +1200,14 @@ async function viewChapter(b, kIn, keepTab) {
         const prevL = i > 0 ? data[i - 1].n : null, nextL = i < data.length - 1 ? data[i + 1].n : null;
         const sel = selVerses[b.id + '.' + n] || [];
         body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button></div></div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
+    } else if (curTab === 'readin') {
+        const byDay = rinRows.slice().sort((a, z) => String(a.d).localeCompare(String(z.d)));
+        body += '<div class="secs">' + byDay.map((r, j) => {
+                const head = (r.y ? esc(r.y) : 'يوم من أيام السنة') + ' · ' + esc(r.s) + ' · ' + esc(r.k);
+                const txt = '<p>' + esc(r.k) + ' — ' + esc(b.name) + ' ' + esc(r.r) + '</p>' + '<p class="cap">' + esc(fmtDay(r.d)) + '</p>';
+                return cardSection(j, head, txt, j === 0, head + ' ' + r.r);
+            }).join('') + '</div>'
+            + '<p class="cap">التواريخ لسنة 2027، والقراءات تتكرر كل سنة بنفس الترتيب. المصدر: قطمارس الكنيسة كما في تطبيق «عظات يومية».</p>';
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
