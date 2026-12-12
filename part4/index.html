@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="day">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="part4-v42">
+<meta charset="utf-8"><meta name="app-build" content="part4-v43">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -113,8 +113,19 @@ html .appbar.tools-open .tools{display:flex!important}
   html .appbar .bar .titles .ttl{font-size:17px!important}
   html .appbar .bar .titles .kicker{display:none!important}
 }
+/* الرئيسية بلا رجوع */
+html.at-home .appbar #btnBack.bkhub{visibility:hidden!important;pointer-events:none!important}
 </style>
 
+<script id="home-no-back-js">
+/* ١٣ ديسمبر (قرار أبونا): الجزء الرابع مش جوه بيت أبويا — مفيش «رجوع» في الرئيسية، ويظهر في الصفحات الداخلية بس.
+   الإخفاء بـ visibility عشان الأزرار التانية ما تتزحش من مكانها. */
+(function(){function sync(){var h=location.hash;var home=(!h||h==='#/'||h==='#');
+  document.documentElement.classList.toggle('at-home',home);
+  var b=document.getElementById('btnBack');
+  if(b){if(home){b.setAttribute('aria-hidden','true');b.setAttribute('tabindex','-1');}else{b.removeAttribute('aria-hidden');b.removeAttribute('tabindex');}}}
+ sync();addEventListener('hashchange',sync);setTimeout(sync,400);setTimeout(sync,1600);})();
+</script>
 <script id="bar-single-row-js">
 (function(){function go(){var bar=document.getElementById('appbar'),aa=document.getElementById('btnAa');
  if(!bar||!aa||aa.dataset.wired)return; aa.dataset.wired='1';
