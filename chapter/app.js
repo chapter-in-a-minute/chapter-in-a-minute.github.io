@@ -788,7 +788,7 @@ function route() {
 }
 addEventListener('hashchange', () => { if (BOOKS.length) route(); });
 let idxQ = '';
-let homeTab = 'OT';
+let openT = null;
 let heroV = null, heroKey = '';
 async function fillHeroVerse() {
     const lt = lastTarget();
@@ -851,6 +851,9 @@ const chByKey = (b, key) => ((b && b.ch) || []).find(c => ck(c) === String(key))
 /* لينكات قديمة كانت بتروح لسفر التتمة المستقل: تتحوّل للسفر الأصلي */
 const LEGACY = { daa: ['dan', { 3: '3b' }], esa: ['est', { 10: '10b' }] };
 const canon = t => BOOKS.filter(b => !t || b.test === t);
+function bookTile(b) {
+    return `<a class="bcard" href="#/b/${b.id}"><span class="bn">${esc(b.name)}</span><span class="bc">${ar(b.ch.length)} إصحاحًا</span></a>`;
+}
 function bookCard(b) {
     const r = (read[b.id] || []).length;
     return `<a class="card" href="#/b/${b.id}"><span class="nm">${esc(b.name)}</span><span class="dt">${ar(b.ch.length)} إصحاحًا${r ? ' · قرأتَ ' + ar(r) : ''}</span></a>`;
@@ -863,6 +866,10 @@ function viewIndex() {
     const lt = lastTarget(), rt = readTotals();
     const sumRead = t => BOOKS.filter(b => b.test === t).reduce((s, b) => s + (read[b.id] || []).length, 0);
     const otR = sumRead('OT'), ntR = sumRead('NT');
+    const sumAll = t => BOOKS.filter(b => b.test === t).reduce((s, b) => s + b.ch.length, 0);
+    const otT = sumAll('OT'), ntT = sumAll('NT');
+    const pctOf = (r, t) => (t ? Math.round(r / t * 100) : 0);
+    const tlistHTML = openT ? `<div class="tgrid">${canon(openT).map(bookTile).join('')}</div>` : '';
     const fl = [];
     BOOKS.forEach(b => (fav[b.id] || []).forEach(n => { const c = chByKey(b, n); if (c) fl.push({ b, c }); }));
     const shown = BOOKS.filter(list);
@@ -885,43 +892,61 @@ function viewIndex() {
       <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
     </div>
   </section>
+  <div class="ctarow">
   <a class="cdxcta" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
     <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${ar(rt.pct)}٪</b></span>
     <span class="t"><span class="k">${startLabel}</span><span class="n">${chapLabel}</span></span>
     <span class="go" aria-hidden="true">‹</span>
   </a>
+  <button class="cdxfind" id="deep" type="button" aria-label="ابحث داخل النصوص والنقاط في كل الأسفار" title="ابحث داخل النصوص والنقاط في كل الأسفار"><span class="qi" aria-hidden="true">⌕</span><span class="lb">بحث شامل</span></button>
+  </div>
   <div class="cdxq">
     <button class="cq" data-act="fav"><span class="qi">★</span><span>المفضلة</span></button>
     <button class="cq" data-act="search"><span class="qi">⌕</span><span>بحث</span></button>
     <button class="cq" data-act="upd"><span class="qi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v4.2h-4.2"/></svg></span><span>حدث الآن</span></button>
   </div>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
-    <span class="r"><span>تقدّمك في القراءة</span><b>${ar(rt.r)} / ${ar(rt.t)} إصحاحًا</b></span>
-    <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, rt.pct))}%"></i></span>
-    <span class="segcap"><span>العهد القديم ${ar(otR)}</span><span>العهد الجديد ${ar(ntR)}</span></span>
+    <span class="r"><span>تقدّمك في القراءة</span></span>
+    <span class="prow2"><span>العهد القديم</span><b dir="ltr">${ar(otR)} / ${ar(otT)}</b></span>
+    <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(otR, otT)))}%"></i></span>
+    <span class="prow2"><span>العهد الجديد</span><b dir="ltr">${ar(ntR)} / ${ar(ntT)}</b></span>
+    <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(ntR, ntT)))}%"></i></span>
   </button>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${ck(c)}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
-  <input type="search" id="q" placeholder="ابحث باسم سفر أو بعنوان إصحاح" value="${esc(idxQ)}" aria-label="بحث">
   ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
-    <a class="tbtn2 ot" href="#/t/OT"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا · قرأتَ ${ar(otR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
-    <a class="tbtn2 nt" href="#/t/NT"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا · قرأتَ ${ar(ntR)} إصحاحًا</span><span class="tgo" aria-hidden="true">‹</span></a>
-  </div>`}
+    <button class="tbtn2 ot" type="button" data-t="OT" aria-expanded="${openT === 'OT' ? 'true' : 'false'}" aria-controls="tlist"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا · قرأتَ ${ar(otR)} إصحاحًا</span><span class="tgo" aria-hidden="true">${openT === 'OT' ? '⌃' : '‹'}</span></button>
+    <button class="tbtn2 nt" type="button" data-t="NT" aria-expanded="${openT === 'NT' ? 'true' : 'false'}" aria-controls="tlist"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا · قرأتَ ${ar(ntR)} إصحاحًا</span><span class="tgo" aria-hidden="true">${openT === 'NT' ? '⌃' : '‹'}</span></button>
+  </div>
+  <div class="tlist" id="tlist"${openT ? '' : ' hidden'}>${tlistHTML}</div>`}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
-  <div class="actions"><button class="btn" id="deep">ابحث داخل النصوص والنقاط في كل الأسفار</button></div>
   <p class="cap">${ar(canon().length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
   <p class="cap">نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>
   <div class="actions"><button class="btn" id="aboutBtn" type="button">عن التطبيق</button></div>`, null, true);
-    const q = document.getElementById('q');
-    q.oninput = () => { idxQ = q.value; const p = q.selectionStart; viewIndex(); const n = document.getElementById('q'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) { } } };
-    document.getElementById('deep').onclick = () => { if (norm(idxQ.trim()).length < 2) { q.focus(); return; } location.hash = '#/s/' + encodeURIComponent(idxQ.trim()); };
+    const dp = document.getElementById('deep');
+    if (dp) dp.onclick = () => { location.hash = '#/s/'; };
+    const tl = document.getElementById('tlist');
+    $app.querySelectorAll('.tbtn2').forEach(b => b.onclick = () => {
+      const t = b.dataset.t;
+      openT = (openT === t) ? null : t;
+      $app.querySelectorAll('.tbtn2').forEach(x => {
+        const on = x.dataset.t === openT;
+        x.setAttribute('aria-expanded', on ? 'true' : 'false');
+        const g = x.querySelector('.tgo');
+        if (g) g.textContent = on ? '⌃' : '‹';
+      });
+      if (tl) {
+        tl.innerHTML = openT ? '<div class="tgrid">' + canon(openT).map(bookTile).join('') + '</div>' : '';
+        tl.hidden = !openT;
+      }
+    });
     const pc = document.getElementById('pcard'), pl = document.getElementById('plist');
     if (pc && pl) pc.onclick = () => { const open = pc.getAttribute('aria-expanded') === 'true'; pc.setAttribute('aria-expanded', open ? 'false' : 'true'); pl.hidden = open; };
     $app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
         const a = b.dataset.act;
         const go = (el, block) => { if (el) el.scrollIntoView({ behavior: 'smooth', block: block || 'center' }); };
         if (a === 'fav') { const f = document.getElementById('favsec'); if (f) go(f, 'start'); else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); } }
-        else if (a === 'search') { const i = document.getElementById('q'); if (i) { go(i); i.focus({ preventScroll: true }); } }
+        else if (a === 'search') { location.hash = '#/s/'; }
         else if (a === 'upd') { updateNow(b); }
         else if (a === 'dl') { const d = document.getElementById('dl'); if (d) { go(d); d.classList.add('hi'); setTimeout(() => d.classList.remove('hi'), 2200); } }
         else { const g = document.getElementById('bookgrid') || document.querySelector('.tchoice'); if (g) go(g, 'start'); }
@@ -1303,6 +1328,15 @@ async function viewChapter(b, kIn, keepTab) {
 let searchTok = 0;
 async function viewSearch(q) {
     NOTES = null;
+    if (!norm(q)) {
+        topSub = 'بحث في الكتاب المقدس';
+        shell(esc('بحث في الكتاب المقدس'), `<input class="find" id="sq" type="search" placeholder="ابحث في الآيات والنقاط في كل الأسفار" aria-label="بحث" autocomplete="off" enterkeyhint="search"><div class="actions"><button class="btn" id="sgo" type="button">ابحث</button></div><p class="cap">اكتب كلمتين على الأقل، والبحث بيدوّر في الآيات والنقاط في كل الأسفار.</p>`, '#/');
+        const sq = document.getElementById('sq'), sg = document.getElementById('sgo');
+        const fire = () => { const v = (sq && sq.value || '').trim(); if (norm(v).length >= 2) location.hash = '#/s/' + encodeURIComponent(v); };
+        if (sg) sg.onclick = fire;
+        if (sq) { sq.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); fire(); } }; sq.focus(); }
+        return;
+    }
     const tok = ++searchTok, k = norm(q);
     topSub = 'بحث في الكتاب المقدس';
     shell(esc('نتائج البحث'), `<p class="cap">البحث عن «${esc(q)}»</p><div class="prog"><i id="sp"></i></div><p class="cap" id="sst">جارٍ البحث…</p><div id="sres" class="pts"></div>`, '#/');
