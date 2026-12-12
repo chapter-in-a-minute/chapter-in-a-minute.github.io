@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="day">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="part4-v41">
+<meta charset="utf-8"><meta name="app-build" content="part4-v42">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -104,6 +104,15 @@ html .appbar .tools{position:absolute!important;top:100%!important;left:8px!impo
   padding:8px!important;box-shadow:0 12px 28px rgba(40,20,0,.22)!important;z-index:80!important;height:auto!important;
   flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important;max-width:calc(100vw - 16px)!important}
 html .appbar.tools-open .tools{display:flex!important}
+/* ٣٢٠: نضيّق الأزرار شوية عشان العنوان يبان كامل */
+@media (max-width:359px){
+  html .appbar .bar{gap:4px!important;padding:0 6px!important}
+  html .appbar .bar #btnBack.bkhub{width:66px!important;min-width:66px!important;max-width:66px!important;font-size:13px!important}
+  html .appbar #btnNight,html .appbar #btnAa{width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important}
+  html .appbar .bar #btnIndex{width:40px!important;min-width:40px!important;height:40px!important}
+  html .appbar .bar .titles .ttl{font-size:17px!important}
+  html .appbar .bar .titles .kicker{display:none!important}
+}
 </style>
 
 <script id="bar-single-row-js">
