@@ -128,6 +128,7 @@
   /* ===== الهيدر ===== */
   function header(title, sub) {
     return '<header class="top">' +
+      '<a class="back" href="/" aria-label="رجوع" title="رجوع">\u2039</a>' +
       '<button class="moon" id="tb" type="button" aria-label="تغيير الوضع">' + THM_SVG + '</button>' +
       '<h1' + (title.length > 14 ? ' class="lg"' : (title.indexOf(' ') < 0 && title.length >= 8 ? ' class="sm"' : '')) + '>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</header>';
   }
