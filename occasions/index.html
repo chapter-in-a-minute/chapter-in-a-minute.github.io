@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="occasions-20261212-2330">
+<meta name="app-build" content="occasions-20261212-2400">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -41,7 +41,8 @@
 <link rel="stylesheet" href="style.css">
 
 <link rel="stylesheet" href="appbar.css">
-<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style></head>
+<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style>
+</head>
 <body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع عظات مناسبات وبنمسح كاشه هو بس
@@ -142,5 +143,13 @@
     new MutationObserver(function(){ if(cur && grid() && !document.getElementById('inlBox')) { render(cur); mark(); } }).observe(app,{childList:true});
   });
 })();</script>
+<script id="align-occasions">/* قاعدة أبونا ١٢ ديسمبر: هيدر المناسبات على نفس عمود الكروت.
+   الهيدر صندوقه أصلاً على عمود .wrap، فكان بس محتاج يتشال الـpadding الداخلي اللي بيزحزح أبنائه ١٤px. */
+(function(){function f(){var t=document.querySelector('.wrap>header.top');if(!t)return;
+  t.style.setProperty('padding-left','0','important');
+  t.style.setProperty('padding-right','0','important');}
+  f(); document.addEventListener('DOMContentLoaded',f);
+  addEventListener('load',f); setTimeout(f,300); setTimeout(f,1200); setTimeout(f,2500);})();
+</script>
 </body>
 </html>
