@@ -182,7 +182,8 @@ footer .fnote{margin-top:6px}
   Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
                ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
- addEventListener('error',function(){setTimeout(fail,300)},true);
+ addEventListener('error',function(ev){var t=ev&&ev.target;if(!t||t===window||!t.tagName)return;
+  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;setTimeout(fail,300)},true);
  setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
 }catch(e){}})();
 /* <<<end heal-scope>>> */
