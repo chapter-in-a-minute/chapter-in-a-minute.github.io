@@ -214,6 +214,8 @@ html[data-theme="night"] .vblock{background:rgba(216,176,106,.07)}
 .quote .q-en{margin:0 0 8px;font-size:calc(var(--fs) - 6px);line-height:1.6;color:var(--ink2);direction:ltr;text-align:left;font-family:Georgia,'Times New Roman',serif}
 .quote .cite{font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--maroon)}
 .quote .qsrc{font-family:var(--font-ui);font-size:10.5px;color:var(--muted);margin-top:2px;direction:ltr;text-align:left}
+.cnw{white-space:nowrap}
+.qsep{text-align:center;color:var(--gold);font-size:13px;opacity:.85;margin:26px 0 0;letter-spacing:0}
 .blabel{font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--gold);margin:16px 0 7px}
 .srclink{display:block;font-family:var(--font-ui);font-size:11.5px;color:var(--maroon);word-break:break-all;margin:0 0 7px;text-decoration:underline;text-underline-offset:2px}
 .ltr{direction:ltr;text-align:left;font-family:Georgia,'Times New Roman',serif;font-size:calc(var(--fs) - 5px);line-height:1.6}

@@ -253,10 +253,15 @@
     return h;
   }
 
+  /* آخر قوس في سطر المصدر (الموضع: ٢ بط ٣: ٣-٤) مايتقسمش على سطرين */
+  function citeHTML(x) {
+    return esc(x).replace(/\s*\(([^()]*)\)\s*$/, function (m, inner) { return ' <span class="cnw">(' + inner + ')</span>'; });
+  }
   function blocksHTML(list) {
     var out = '', i = 0, prevAdd = false;
     while (i < list.length) {
       var b = list[i], t = b[0];
+      if (t === 'label' && out) out += '<div class="qsep" aria-hidden="true">❖</div>';
       if (t === 'ref') {
         out += '<div class="vblock"><div class="vref">' + bidiTxt(b[1]) + '</div>';
         if (list[i + 1] && list[i + 1][0] === 'v') { out += '<p class="verse">' + esc(list[i + 1][1]) + '</p>'; i++; }
@@ -271,7 +276,7 @@
           var q = list[i], qt = q[0];
           if (qt === 'q' || qt === 'v') out += '<div class="q-ar">' + esc(q[1]) + '</div>';
           else if (qt === 'qe') out += '<div class="q-en">' + esc(q[1]) + '</div>';
-          else if (qt === 'cite') out += '<div class="cite">' + esc(q[1]) + '</div>';
+          else if (qt === 'cite') out += '<div class="cite">' + citeHTML(q[1]) + '</div>';
           else if (qt === 'url') out += '<a class="qsrc" href="' + esc(q[1]) + '" target="_blank" rel="noopener noreferrer">' + esc((q.length === 3 && q[2] !== 1) ? q[2] : q[1]) + '</a>';
           else out += '<div class="qsrc">' + esc(q[1]) + '</div>';
           i++;
