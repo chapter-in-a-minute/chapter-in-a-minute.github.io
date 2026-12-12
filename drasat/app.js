@@ -161,24 +161,26 @@
     if (best < 0) return [t];
     return [t.slice(0, best), t.slice(best + 1)];
   }
+  var RX_RNG = /([\u0660-\u0669\u06F0-\u06F9\d]+)([ \u00a0]*[:\-\u2013\u2014][ \u00a0]*)([\u0660-\u0669\u06F0-\u06F9\d]+)/g;
+  function bidiTxt(x) {
+    return esc(x).replace(RX_RNG, function (m, a, b, c) { return '<span class="rng">' + a + b + c + '</span>'; });
+  }
   function blockHTML(b, firstAdded) {
     var t = b[0], add = (t === 'table' || t === 'mind' || t === 'ul') ? (b[b.length - 1] === 1) : (b.length === 3 && b[2] === 1);
     var h = '';
     if (add && firstAdded) h += '<span class="addtag">إضافة</span>';
     switch (t) {
-      case 'p': h += '<p>' + esc(b[1]) + '</p>'; break;
-      case 'li': h += '<div class="li"><i>◆</i><span>' + esc(b[1]) + '</span></div>'; break;
-      case 'h4': h += '<div class="b-h4">' + esc(b[1]) + '</div>'; break;
-      case 'kv': h += '<div class="kv"><div class="kv-k">' + esc(b[1]) + '</div><div class="kv-x">' + esc(b[2]) + '</div></div>'; break;
-      case 'note': h += '<div class="note"><div class="note-k">' + esc(b[1]) + '</div><div>' + esc(b[2]) + '</div></div>'; break;
-      case 'key': h += '<div class="keyverse"><span>الآية المفتاحية</span>' + esc(b[1]) + '</div>'; break;
+      case 'p': h += '<p>' + bidiTxt(b[1]) + '</p>'; break;
+      case 'li': h += '<div class="li"><i>◆</i><span>' + bidiTxt(b[1]) + '</span></div>'; break;
+      case 'h4': h += '<div class="b-h4">' + bidiTxt(b[1]) + '</div>'; break;
+      case 'kv': h += '<div class="kv"><div class="kv-k">' + bidiTxt(b[1]) + '</div><div class="kv-x">' + bidiTxt(b[2]) + '</div></div>'; break;
+      case 'note': h += '<div class="note"><div class="note-k">' + bidiTxt(b[1]) + '</div><div>' + bidiTxt(b[2]) + '</div></div>'; break;
+      case 'key': h += '<div class="keyverse"><span>الآية المفتاحية</span>' + bidiTxt(b[1]) + '</div>'; break;
       case 'url': h += '<a class="srclink" href="' + esc(b[1]) + '" target="_blank" rel="noopener noreferrer">' + esc((b.length === 3 && b[2] !== 1) ? b[2] : b[1]) + '</a>'; break;
       case 'ltr': h += '<p class="ltr" dir="ltr">' + esc(b[1]) + '</p>'; break;
       case 'label': h += '<div class="blabel">' + esc(b[1]) + '</div>'; break;
       case 'table':
-        var bidi = function (x) {
-          return esc(x).replace(/([\u0660-\u0669\u06F0-\u06F9\d]+)([-\u2013\u2014])([\u0660-\u0669\u06F0-\u06F9\d]+)/g, '<span class="rng">$1$2$3</span>');
-        };
+        var bidi = bidiTxt;
         h += '<div class="tcap">' + esc(b[1]) + '</div><table class="tbl tbl-' + ((b[2] || []).length) + '"><thead><tr>';
         (b[2] || []).forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
         h += '</tr></thead><tbody>';
