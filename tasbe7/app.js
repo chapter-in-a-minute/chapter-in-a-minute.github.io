@@ -125,6 +125,14 @@
     });
     h += '</div>';
 
+    h += '<p class="sec-h" style="margin-top:20px">من بيت أبويا</p><div class="hubrow">' +
+      '<a class="hcell" href="/chapter/"><img src="/icons/t-chapter.webp" alt=""><span>إصحاح X دقيقة</span></a>' +
+      '<a class="hcell" href="/katamares/"><img src="/icons/t-taamolat.webp" alt=""><span>عظات يومية</span></a>' +
+      '<a class="hcell" href="/saints/"><img src="/icons/characters.png" alt=""><span>كل القديسين</span></a>' +
+      '<a class="hcell" href="/occasions/"><img src="/icons/t-occasions.webp" alt=""><span>عظات مناسبات</span></a>' +
+      '<a class="hcell" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt=""><span>كبسولات روحية</span></a>' +
+      '</div>';
+
     var mk = marks(), keys = Object.keys(mk);
     if (keys.length) {
       h += '<p class="sec-h" style="margin-top:20px">المحفوظات</p>';
