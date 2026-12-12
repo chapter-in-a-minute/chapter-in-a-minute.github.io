@@ -12,7 +12,7 @@
   var APP = 'tasbe7';
   var PREFIXES = ["tasbe7-"];
   var SCOPE_PATH = '/tasbe7/';
-  var DEPS = ["/boot-guard.js", "/update-pill.js"];
+  var DEPS = ["/boot-guard.js"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data: https://api.web3forms.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'tasbe7-20261213-0310';
+const BUILD = 'tasbe7-20261213-0400';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -173,6 +173,7 @@ var ASSETS = [
   '/fonts/amiri-display-700.woff2',
   '/boot-guard.js',
   '/update-pill.js',
+  './data/agpeya-common.json',
   './data/agpeya.json',
   './data/index.json',
   './data/pascha/fri.json',
