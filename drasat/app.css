@@ -334,3 +334,35 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
   .quote{border:1px solid #bbb;background:#fff}
   a{color:#000;text-decoration:none}
 }
+
+/* ---- mind map (SVG) ---- */
+.mindwrap{margin:14px 0 18px;padding:6px 0}
+.mind{display:block;width:100%;height:auto}
+.mind .m-root{fill:#6b1f2a}
+.mind .m-roottx{fill:#f6efe0;font-family:inherit;font-size:15px;font-weight:700}
+.mind .m-node{fill:#fffaf0;stroke:#c9a227;stroke-width:1.5}
+.mind .m-tx{fill:#3a2a1c;font-family:inherit;font-size:13.5px}
+.mind .m-link{stroke:#c9a227;stroke-width:2}
+[data-theme="night"] .mind .m-node{fill:#241d18}
+[data-theme="night"] .mind .m-tx{fill:#efe4d2}
+
+/* ---- mind map: two layouts ---- */
+.mind-d{display:none}
+@media (min-width:820px){.mind-m{display:none}.mind-d{display:block}}
+.mind .m-link{fill:none;stroke:#c9a227;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mind .m-node{fill:#fffaf0;stroke:#c9a227;stroke-width:1.5}
+/* tighter, roomier table cells on phones */
+@media (max-width:430px){
+  .tbl th,.tbl td{padding:8px 7px}
+}
+
+.tbl td{white-space:pre-line}
+
+/* two-column tables: give the witnesses column the room */
+.tbl-2{table-layout:fixed;width:100%}
+.tbl-2 th:nth-child(1),.tbl-2 td:nth-child(1){width:40%}
+.tbl-2 th:nth-child(2),.tbl-2 td:nth-child(2){width:60%}
+@media (max-width:430px){
+  .tbl-2 th:nth-child(1),.tbl-2 td:nth-child(1){width:33%}
+  .tbl-2 th:nth-child(2),.tbl-2 td:nth-child(2){width:67%}
+}

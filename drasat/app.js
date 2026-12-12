@@ -96,9 +96,17 @@
 
   /* ---------------- blocks ---------------- */
   var QUOTE = { q: 1, qe: 1, cite: 1, src: 1 };
-  var QINNER = { q: 1, qe: 1, cite: 1, src: 1, url: 1 };
+  var QINNER = { q: 1, qe: 1, cite: 1, src: 1, url: 1, v: 1 };
+  function wrap2(t, per) {
+    t = String(t || '');
+    if (t.length <= per) return [t];
+    var mid = Math.floor(t.length / 2), best = -1;
+    for (var i = 0; i < t.length; i++) if (t.charAt(i) === ' ') { if (best < 0 || Math.abs(i - mid) < Math.abs(best - mid)) best = i; }
+    if (best < 0) return [t];
+    return [t.slice(0, best), t.slice(best + 1)];
+  }
   function blockHTML(b, firstAdded) {
-    var t = b[0], add = (b.length === 3 && b[2] === 1);
+    var t = b[0], add = (t === 'table' || t === 'mind') ? (b[b.length - 1] === 1) : (b.length === 3 && b[2] === 1);
     var h = '';
     if (add && firstAdded) h += '<span class="addtag">إضافة</span>';
     switch (t) {
@@ -112,7 +120,7 @@
       case 'ltr': h += '<p class="ltr" dir="ltr">' + esc(b[1]) + '</p>'; break;
       case 'label': h += '<div class="blabel">' + esc(b[1]) + '</div>'; break;
       case 'table':
-        h += '<div class="tcap">' + esc(b[1]) + '</div><table class="tbl"><thead><tr>';
+        h += '<div class="tcap">' + esc(b[1]) + '</div><table class="tbl tbl-' + ((b[2] || []).length) + '"><thead><tr>';
         (b[2] || []).forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
         h += '</tr></thead><tbody>';
         (b[3] || []).forEach(function (r) {
@@ -122,6 +130,51 @@
         });
         h += '</tbody></table>';
         break;
+      case 'mind': {
+        var mt = b[1], mn = b[2] || [];
+        var e = esc;
+        // ---- mobile: trunk on the right, branches off it ----
+        var mw = 340, mPad = 10, mRH = 46, mCH = 42, mGap = 12, mRow = 54;
+        var mH = mPad + mRH + mGap + mn.length * mRow + mPad;
+        var spine = mw - 14;
+        var m = '<svg class="mind mind-m" viewBox="0 0 ' + mw + ' ' + mH + '" role="img" aria-label="' + e(mt) + '">';
+        m += '<rect x="' + mPad + '" y="' + mPad + '" width="' + (mw - 2 * mPad) + '" height="' + mRH + '" rx="10" class="m-root"/>';
+        m += '<text x="' + (mw / 2) + '" y="' + (mPad + mRH / 2 + 6) + '" text-anchor="middle" class="m-roottx">' + e(mt) + '</text>';
+        var mTop = mPad + mRH, mLast = mTop;
+        mn.forEach(function (n, i) {
+          var y = mTop + mGap + i * mRow, cy = y + mCH / 2;
+          m += '<path d="M' + spine + ',' + mTop + ' V' + cy + ' H' + (mw - mPad - 26) + '" class="m-link"/>';
+          var ml = wrap2(n, 30), mx = mPad + (mw - 2 * mPad - 26) / 2;
+          m += '<rect x="' + mPad + '" y="' + y + '" width="' + (mw - 2 * mPad - 26) + '" height="' + mCH + '" rx="9" class="m-node"/>';
+          m += '<text x="' + mx + '" y="' + (cy + (ml.length > 1 ? -4 : 6)) + '" text-anchor="middle" class="m-tx">' + e(ml[0]) + (ml[1] ? '<tspan x="' + mx + '" dy="17">' + e(ml[1]) + '</tspan>' : '') + '</text>';
+          mLast = cy;
+        });
+        m += '<line x1="' + spine + '" y1="' + mTop + '" x2="' + spine + '" y2="' + mLast + '" class="m-link"/>';
+        m += '</svg>';
+        // ---- desktop: centre with two columns ----
+        var dw = 720, dRH = 64, dCH = 44, dRow = 70, dCW = 214;
+        var half = Math.ceil(mn.length / 2);
+        var dH = Math.max(300, half * dRow + 60), dcy = dH / 2;
+        var cx1 = dw / 2 - 110, cx2 = dw / 2 + 110;
+        var d = '<svg class="mind mind-d" viewBox="0 0 ' + dw + ' ' + dH + '" role="img" aria-label="' + e(mt) + '">';
+        var rows = [];
+        for (var r = 0; r < half; r++) rows.push(dcy + (r - (half - 1) / 2) * dRow);
+        mn.forEach(function (n, i) {
+          var right = i < half, k = right ? i : i - half;
+          var y = rows[k], x = right ? (dw - 10 - dCW) : 10;
+          var x0 = right ? cx2 : cx1, x1 = right ? x : (x + dCW);
+          var c1 = x0 + (right ? 14 : -14), c2 = x1 + (right ? -14 : 14);
+          d += '<path d="M' + x0 + ',' + dcy + ' C' + c1 + ',' + dcy + ' ' + c2 + ',' + y + ' ' + x1 + ',' + y + '" class="m-link"/>';
+          d += '<rect x="' + x + '" y="' + (y - dCH / 2) + '" width="' + dCW + '" height="' + dCH + '" rx="9" class="m-node"/>';
+          var dl = wrap2(n, 28), dx = x + dCW / 2;
+          d += '<text x="' + dx + '" y="' + (y + (dl.length > 1 ? -4 : 6)) + '" text-anchor="middle" class="m-tx">' + e(dl[0]) + (dl[1] ? '<tspan x="' + dx + '" dy="17">' + e(dl[1]) + '</tspan>' : '') + '</text>';
+        });
+        d += '<rect x="' + cx1 + '" y="' + (dcy - dRH / 2) + '" width="' + (cx2 - cx1) + '" height="' + dRH + '" rx="12" class="m-root"/>';
+        d += '<text x="' + (dw / 2) + '" y="' + (dcy + 7) + '" text-anchor="middle" class="m-roottx">' + e(mt) + '</text>';
+        d += '</svg>';
+        h += '<div class="mindwrap">' + m + d + '</div>';
+        break;
+      }
       default: h += '<p>' + esc(b[1]) + '</p>';
     }
     if (add) h = '<div class="add">' + h + '</div>';
@@ -141,6 +194,7 @@
         var qadd = (b.length === 3 && b[2] === 1);
         out += '<figure class="quote' + (qadd ? ' add' : '') + '">';
         if (qadd && !prevAdd) out += '<span class="addtag">إضافة</span>';
+        var guard = i;
         while (i < list.length && QINNER[list[i][0]]) {
           var q = list[i], qt = q[0];
           if (qt === 'q' || qt === 'v') out += '<div class="q-ar">' + esc(q[1]) + '</div>';
@@ -150,10 +204,11 @@
           else out += '<div class="qsrc">' + esc(q[1]) + '</div>';
           i++;
         }
+        if (i === guard) { out += '<div class="q-ar">' + esc(b[1] || '') + '</div>'; i++; }
         out += '</figure>'; prevAdd = qadd; continue;
       }
       if (t === 'v') { out += '<div class="vblock"><p class="verse">' + esc(b[1]) + '</p></div>'; i++; prevAdd = false; continue; }
-      var add = (b.length === 3 && b[2] === 1);
+      var add = (t === 'table' || t === 'mind') ? (b[b.length - 1] === 1) : (b.length === 3 && b[2] === 1);
       out += blockHTML(b, add && !prevAdd);
       prevAdd = add; i++;
     }
