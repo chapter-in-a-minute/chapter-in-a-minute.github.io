@@ -376,7 +376,7 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 }
 
 /* verse ranges: force left-to-right so «١-٣» never displays as «٣-١» */
-.rng{direction:ltr;unicode-bidi:bidi-override}
+.rng{unicode-bidi:isolate}
 .rfx{unicode-bidi:isolate}
 .rn{unicode-bidi:isolate}
 
