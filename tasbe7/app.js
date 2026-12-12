@@ -259,25 +259,45 @@
 
   /* ---------------- search ---------------- */
   function norm(s) {
-    return String(s || '').replace(/[\u064B-\u0652\u0640\u200e\u200f]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+    return String(s || '').replace(/[\u064B-\u0652\u0640\u200e\u200f\u061f\u060c]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\u0600-\u06FF0-9a-zA-Z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  var SEARCH_LOADING = null;
+  function ensureSearch() {
+    if (SEARCH && SEARCH.length) return Promise.resolve(SEARCH);
+    if (SEARCH_LOADING) return SEARCH_LOADING;
+    SEARCH_LOADING = getJSON('data/search.json').then(function (j) { SEARCH = j || []; SEARCH_LOADING = null; return SEARCH; })
+      .catch(function () { SEARCH_LOADING = null; return []; });
+    return SEARCH_LOADING;
+  }
+  function snippet(x, t) {
+    var i = x.indexOf(t);
+    if (i < 0) return '';
+    var a = Math.max(0, i - 40), b = Math.min(x.length, i + t.length + 70);
+    return (a > 0 ? '…' : '') + x.slice(a, b) + (b < x.length ? '…' : '');
   }
   function doSearch(q) {
     var box = document.getElementById('sres');
     if (!box) return;
     var t = norm(q);
     if (!t || t.length < 2) { box.innerHTML = ''; return; }
-    var out = [], i;
-    for (i = 0; i < SEARCH.length && out.length < 40; i++) {
-      if (norm(SEARCH[i].t).indexOf(t) > -1) out.push(SEARCH[i]);
-    }
-    if (!out.length) { box.innerHTML = '<div class="empty">مفيش نتائج.</div>'; return; }
-    var h = '<div class="sres">';
-    out.forEach(function (x) {
-      var sec = sectionOf(x.s);
-      h += '<a class="hit" href="#/i/' + x.f + '/' + x.i + '"><b>' + esc(x.t) + '</b><span>' + esc((sec ? sec.title : '') + (x.g ? ' · ' + x.g : '')) + '</span></a>';
+    box.innerHTML = '<div class="empty">بيدوّر…</div>';
+    ensureSearch().then(function (list) {
+      var out = [], i;
+      for (i = 0; i < list.length && out.length < 60; i++) {
+        var x = list[i];
+        if (norm(x.t).indexOf(t) > -1 || (x.x && x.x.indexOf(t) > -1)) out.push(x);
+      }
+      if (!out.length) { box.innerHTML = '<div class="empty">مفيش نتائج.</div>'; return; }
+      var h = '<div class="sres">';
+      out.forEach(function (x) {
+        var sec = sectionOf(x.s);
+        var sn = snippet(x.x || '', t);
+        h += '<a class="hit" href="#/i/' + x.f + '/' + x.i + '"><b>' + esc(x.t) + '</b><span>' +
+          esc((sec ? sec.title : '') + (x.g ? ' · ' + x.g : '')) + (sn ? '<br>' + esc(sn) : '') + '</span></a>';
+      });
+      h += '</div>';
+      box.innerHTML = h;
     });
-    h += '</div>';
-    box.innerHTML = h;
   }
 
   /* ---------------- global actions ---------------- */
@@ -306,10 +326,9 @@
     applySettings(settings());
     view.innerHTML = '<div class="loading">بنجهّز تسبيح…</div>';
     Promise.all([
-      getJSON('data/index.json'),
-      getJSON('data/search.json').catch(function () { return []; })
+      getJSON('data/index.json')
     ]).then(function (r) {
-      IDX = r[0]; SEARCH = r[1] || [];
+      IDX = r[0]; SEARCH = [];
       route();
     }).catch(function () {
       view.innerHTML = '<div class="empty">التطبيق ما قدرش يفتح. افتحه من النت مرة واحدة.</div>';
