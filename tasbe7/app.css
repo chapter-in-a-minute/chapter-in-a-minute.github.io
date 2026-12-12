@@ -101,6 +101,13 @@ a.card .go{margin-inline-start:auto;color:var(--gold);font-size:1.6rem;line-heig
 .row .tx span{display:block;color:var(--mut);font-size:.76rem;margin-top:2px}
 .row .star{color:var(--gold);font-size:1rem;flex:0 0 auto}
 
+/* ---------- in-page index ---------- */
+details.toc{font-family:"HubPlex",sans-serif;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 16px;box-shadow:var(--sh)}
+details.toc summary{cursor:pointer;font-weight:700;color:var(--acc);font-size:.9rem}
+details.toc .toclist{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:260px;overflow:auto}
+details.toc .toclist a{font-size:.85rem;color:var(--ink);padding:6px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.reading h2{scroll-margin-top:70px}
+
 /* ---------- reading ---------- */
 .reading{font-family:"TasbehNaskh","HubPlex",serif;font-size:calc(1.22rem * var(--fs) / 100);line-height:2.05;color:var(--ink);padding-bottom:8px}
 .reading h2{font-family:"HubPlex",sans-serif;font-size:calc(1rem * var(--fs) / 100);color:var(--acc);margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font-weight:700;line-height:1.6}
