@@ -12,7 +12,7 @@
   var APP = 'kapsulat';
   var PREFIXES = ["kaps-"];
   var SCOPE_PATH = '/kapsulat/';
-  var DEPS = ["/boot-guard.js"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/shared/datewheel.css", "/shared/datewheel.js"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kaps-v55';
+const BUILD = 'kaps-v56';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-const SHELL=['./','index.html','fonts/amiri-400.woff2','fonts/amiri-700.woff2','fonts/plex400.woff2','fonts/plex700.woff2','appbar.css','appbar.js','data.json','manifest.json','icon-192.png','/boot-guard.js', '/update-pill.js'];
+const SHELL=['./','index.html','fonts/amiri-400.woff2','fonts/amiri-700.woff2','fonts/plex400.woff2','fonts/plex700.woff2','appbar.css','appbar.js','data.json','manifest.json','icon-192.png','/boot-guard.js', '/update-pill.js', '/shared/datewheel.css', '/shared/datewheel.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0))))) });
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf('kaps-')===0&&k!==V).map(k=>caches.delete(k)))).then(()=>clients.claim()))});
