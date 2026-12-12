@@ -120,12 +120,15 @@
       case 'ltr': h += '<p class="ltr" dir="ltr">' + esc(b[1]) + '</p>'; break;
       case 'label': h += '<div class="blabel">' + esc(b[1]) + '</div>'; break;
       case 'table':
+        var bidi = function (x) {
+          return esc(x).replace(/([\u0660-\u0669\u06F0-\u06F9\d]+)([-\u2013\u2014])([\u0660-\u0669\u06F0-\u06F9\d]+)/g, '<span class="rng">$1$2$3</span>');
+        };
         h += '<div class="tcap">' + esc(b[1]) + '</div><table class="tbl tbl-' + ((b[2] || []).length) + '"><thead><tr>';
         (b[2] || []).forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
         h += '</tr></thead><tbody>';
         (b[3] || []).forEach(function (r) {
           h += '<tr>';
-          r.forEach(function (c, i) { h += (i === 0 ? '<th>' + esc(c) + '</th>' : '<td>' + esc(c) + '</td>'); });
+          r.forEach(function (c, i) { h += (i === 0 ? '<th>' + bidi(c) + '</th>' : '<td>' + bidi(c) + '</td>'); });
           h += '</tr>';
         });
         h += '</tbody></table>';
