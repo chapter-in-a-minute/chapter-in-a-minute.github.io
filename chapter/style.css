@@ -43,6 +43,7 @@ blockquote{margin:12px 0;padding-inline-start:12px;border-inline-start:3px solid
 .src{color:var(--ink2);font-size:.85em}
 .box{background:var(--tealbg);border-radius:14px;padding:12px 14px;margin:10px 0}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.actions .btn{flex:1 1 0;min-width:0}
 .bar{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:none;justify-content:center;gap:10px;align-items:center;z-index:6}
 .bar.show{display:flex}
 .prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--teal);width:0}
@@ -529,7 +530,7 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .cdxsheen{display:none}
 .cdxend>*,.cdxcta,.cdxq{animation:none;opacity:1}
 }
-.cdxq{grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 10px 0}
+.cdxq{grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 0}
 .cdxq .cq{border-radius:18px;padding:11px 4px 10px;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .cdxq .qi{width:36px;height:36px;font-size:16px}
 .cdxcta{margin:-30px 14px 0;border-radius:24px}
@@ -540,9 +541,9 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .cdxname{font-size:calc(52px*min(var(--z),1.5))}
   .cdxverse{font-size:calc(19px*min(var(--z),1.5));max-width:36ch}
   .cdxcta{margin:-34px 26px 0}
-  .cdxq{margin:16px 26px 0;gap:12px}
+  .cdxq{margin:16px auto 0;max-width:720px;gap:12px}
   .codex,.pbar,#q,.pcl{max-width:720px;margin-inline:auto}
-  .cdxcta,.cdxq{max-width:664px;margin-inline:auto}
+  .tchoice{max-width:720px;margin-inline:auto}
   .codex{border-radius:28px;margin-top:14px}
   .cdxname{font-size:calc(58px*min(var(--z),1.5))}
   .cdxverse{font-size:calc(21px*min(var(--z),1.5));max-width:42ch}
@@ -1092,7 +1093,7 @@ html[data-theme=dark] .find + .fstatus.none a{color:#f0cf87}
 .pbar .prow2 b{font-size:calc(13px*min(var(--z),1.5));font-weight:800;color:var(--ink);white-space:nowrap}
 .pbar .seg{margin-top:6px}
 
-.ctarow{display:flex;align-items:stretch;gap:10px;margin:10px 16px 0;position:relative;z-index:3}
+.ctarow{display:flex;align-items:stretch;gap:10px;margin:10px 0 0;position:relative;z-index:3}
 .ctarow .cdxcta{margin:0;flex:1 1 auto;min-width:0}
 .ctarow .cdxcta .n{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;line-height:1.32}
 .cdxfind{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px;border:1px solid var(--goldline);border-radius:22px;background:var(--card);color:var(--ink2);font:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -1134,3 +1135,5 @@ html[data-theme=dark] .find + .fstatus.none a{color:#f0cf87}
 @media(min-width:900px){
   .cdxfind{flex-basis:132px}
 }
+/* المحاذاة: كل الكتل على نفس العمود (ديسمبر ٢٠٢٦) */
+@media(min-width:700px){.tchoice{max-width:720px;margin-inline:auto}}
