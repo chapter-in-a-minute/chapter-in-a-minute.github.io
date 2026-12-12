@@ -353,7 +353,8 @@
     var k = idOf(s, sec), prev = si > 0 ? s.sections[si - 1] : null, next = si < s.sections.length - 1 ? s.sections[si + 1] : null;
     var h = '<article class="reader">' +
       '<div class="crumb">القسم ' + (si + 1) + ' من ' + s.sections.length + '</div>' +
-      '<h1 class="sechead">' + esc(sec.title) + '</h1><div class="rule"></div>';
+      '<h1 class="sechead">' + esc(sec.title) + '</h1><div class="rule"></div>' +
+      (sec.key ? '<div class="keyverse"><span>الآية المفتاحية</span>' + esc(sec.key) + '</div>' : '');
     if (sec.blocks.length) h += '<div class="lead">' + blocksHTML(sec.blocks) + '</div>';
     if (sec.subs.length > 2) {
       h += '<details class="secnav"><summary>محتويات القسم (' + sec.subs.length + ')</summary><div class="secnav-list">' +
@@ -365,7 +366,6 @@
       h += '<section class="sub" id="' + sb.id + '"><h2>' + esc(sb.title) + '</h2>' + blocksHTML(sb.blocks) + '</section>';
     });
     h += '</div>';
-    if (sec.key) h += '<div class="keyverse"><span>الآية المفتاحية</span>' + esc(sec.key) + '</div>';
     h += '<div class="markdone"><button class="donebtn' + (isDone(k) ? ' on' : '') + '" id="btnDone">' +
       (isDone(k) ? '✓ خلصنا من القسم ده' : 'علّم القسم: خلصنا') + '</button></div>';
     h += discussionHTML(s, sec, k);

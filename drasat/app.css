@@ -208,6 +208,8 @@ html[data-theme="night"] .vblock{background:rgba(216,176,106,.07)}
 .vref{font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--maroon);margin-bottom:3px}
 .verse{margin:0;font-size:calc(var(--fs) - 1px);line-height:1.85;color:var(--maroon)}
 .quote{margin:14px 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold)}
+.quote + .quote{margin-top:34px;position:relative}
+.quote + .quote::before{content:"❖";position:absolute;top:-26px;left:0;right:0;text-align:center;color:var(--gold);font-size:13px;opacity:.85}
 .quote .q-ar{margin:0 0 8px;font-size:calc(var(--fs) - 2px);line-height:1.8;color:var(--ink)}
 .quote .q-en{margin:0 0 8px;font-size:calc(var(--fs) - 6px);line-height:1.6;color:var(--ink2);direction:ltr;text-align:left;font-family:Georgia,'Times New Roman',serif}
 .quote .cite{font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--maroon)}
@@ -356,10 +358,14 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
   .tbl th,.tbl td{padding:8px 7px}
 }
 
-.tbl td{white-space:pre-line}
+.tbl td{white-space:normal}
 
 /* two-column tables: give the witnesses column the room */
 .tbl-2{table-layout:fixed;width:100%}
+.tbl-3{table-layout:fixed;width:100%}
+.tbl-3 th:nth-child(1),.tbl-3 td:nth-child(1){width:40%}
+.tbl-3 th:nth-child(2),.tbl-3 td:nth-child(2){width:30%}
+.tbl-3 th:nth-child(3),.tbl-3 td:nth-child(3){width:30%}
 .tbl-2 th:nth-child(1),.tbl-2 td:nth-child(1){width:40%}
 .tbl-2 th:nth-child(2),.tbl-2 td:nth-child(2){width:60%}
 @media (max-width:430px){
