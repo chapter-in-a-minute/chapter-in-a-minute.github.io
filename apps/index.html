@@ -66,8 +66,17 @@ html[data-theme="dark"] .brand{color:var(--gold)}
 .tools #tb .i-moon{display:none}
 html[data-theme="dark"] .tools #tb .i-sun{display:none}
 html[data-theme="dark"] .tools #tb .i-moon{display:block}
-.portal{font-weight:700;color:var(--maroon)}
+.portal{font-weight:700;color:var(--maroon);white-space:nowrap}
 html[data-theme="dark"] .portal{color:var(--gold)}
+/* شريط علوي في سطر واحد عند الشاشات الضيقة: الأزرار الثلاثة + بيت أبويا جنب بعض، مش تحت بعض */
+@media (max-width:400px){
+  .bar{gap:6px;padding:8px 10px;flex-wrap:nowrap}
+  .brand span{display:none}
+  .brand img{width:28px;height:28px}
+  .tools{gap:5px;flex-wrap:nowrap}
+  .tools button,.tools a{min-width:34px;height:34px;padding:0 7px;font-size:.84rem}
+  .tools svg{width:17px;height:17px}
+}
 
 /* ---------- hero ---------- */
 .hero{text-align:center;padding:26px 6px 6px}
