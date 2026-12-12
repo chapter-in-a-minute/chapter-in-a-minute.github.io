@@ -7,7 +7,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:calc(18px*var(--z));line-height:1.55;text-rendering:optimizeLegibility;padding-bottom:40px}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--brand2)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
 
 /* top */
