@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="39f5a44c14-0110">
+<meta charset="utf-8"><meta name="app-build" content="39f5a44c14-0130">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -408,7 +408,7 @@ html[data-theme="dark"] .daybox .daychip{background:#241d17!important;color:#e6b
 /* قاعدة أبونا ١٢ ديسمبر: سطر الحقوق على نفس عمود الكروت. */
 html .wrap>.credit{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
 </style>
-<style id="ed-hdr-flex">html body .ed-hdr{display:flex!important;align-items:center!important;gap:8px!important;padding:2px 2px 8px!important}html body .ed-hdr>html body .ed-hdr>.ed-ttl{order:2;flex:1 1 auto;min-width:0}html body .ed-hdr>.ed-ico{order:3;flex:0 0 auto;grid-column:auto!important;grid-row:auto!important}html body .ed-hdr>.ed-theme{order:4;flex:0 0 auto;grid-column:auto!important;grid-row:auto!important}</style>
+<style id="ed-hdr-flex">html body .ed-hdr{display:flex!important;align-items:center!important;gap:8px!important;padding:2px 2px 8px!important}html body .ed-hdr>.ed-ttl{order:2;flex:1 1 auto;min-width:0}html body .ed-hdr>.ed-ico{order:3;flex:0 0 auto;grid-column:auto!important;grid-row:auto!important}html body .ed-hdr>.ed-theme{order:4;flex:0 0 auto;grid-column:auto!important;grid-row:auto!important}</style>
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
@@ -2230,9 +2230,9 @@ if('serviceWorker' in navigator){
 /* PATCH68 أهداف لمس ٤٤px من غير تكبير الشكل */
 #tb{position:relative}
 #tb svg{display:block;width:20px;height:20px}
-#tb .i-sun{display:none}
-html[data-theme="dark"] #tb .i-moon{display:none}
-html[data-theme="dark"] #tb .i-sun{display:block}
+#tb .i-moon{display:none}
+html[data-theme="dark"] #tb .i-sun{display:none}
+html[data-theme="dark"] #tb .i-moon{display:block}
 #tb::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
 #lhRange,#tScale,input[type=range]{height:44px!important}
 p.credit a[href="/privacy/"]{display:inline-block;padding:11px 2px;line-height:22px}

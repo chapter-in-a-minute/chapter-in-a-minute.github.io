@@ -127,6 +127,10 @@ html[data-theme=night] #btnBack.bkhub::before,html[data-theme=dark] #btnBack.bkh
 /* زر الوضع الليلي: ٤٤×٤٤ في مكان زر الرجوع القديم (شمال الرأس) */
 .appbar #btnNight{position:absolute!important;left:6px!important;top:15px!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;line-height:1!important;z-index:60;background:var(--gold-soft);border:1px solid rgba(179,135,58,.45);color:var(--maroon);padding:0!important}
 html[data-theme=night] .appbar #btnNight,html[data-theme=dark] .appbar #btnNight,html.night .appbar #btnNight{background:#241d17!important;border-color:rgba(229,189,106,.7)!important;color:#e5bd6a!important}
+.appbar #btnNight svg{width:22px!important;height:22px!important;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.appbar #btnNight .i-moon{display:none}
+html[data-theme=night] .appbar #btnNight .i-sun,html[data-theme=dark] .appbar #btnNight .i-sun,html.night .appbar #btnNight .i-sun{display:none}
+html[data-theme=night] .appbar #btnNight .i-moon,html[data-theme=dark] .appbar #btnNight .i-moon,html.night .appbar #btnNight .i-moon{display:block}
 /* الأزرار تحت كارت الغلاف: سطر واحد وارتفاع واحد */
 @media(max-width:430px){
   .btnrow .btn{font-size:13px!important;padding:0 6px!important;white-space:nowrap!important;min-height:46px!important;height:46px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
