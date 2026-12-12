@@ -83,7 +83,7 @@
     return '<div class="tools">' +
       '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-      '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="الوضع الليلي">☾</button>' +
+      '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="الوضع الليلي">' + (s.night ? '☀' : '☾') + '</button>' +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
       '</div>';
   }
@@ -371,7 +371,7 @@
     var s = settings();
     if (act === 'fsp') { s.fs = Math.min(170, (s.fs || 100) + 10); setSettings(s); }
     else if (act === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 10); setSettings(s); }
-    else if (act === 'night') { s.night = !s.night; setSettings(s); b.classList.toggle('on', s.night); }
+    else if (act === 'night') { s.night = !s.night; setSettings(s); b.classList.toggle('on', s.night); b.textContent = s.night ? '☀' : '☾'; }
     else if (act === 'mark') {
       var parts = location.hash.replace(/^#/, '').split('/').filter(Boolean);
       if (parts[0] === 'i') {
