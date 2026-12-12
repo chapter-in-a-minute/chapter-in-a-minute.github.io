@@ -80,10 +80,12 @@
   }
   function toolButtons(marked) {
     var s = settings();
-    return '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
+    return '<div class="tools">' +
+      '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
       '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="الوضع الليلي">☾</button>' +
-      (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '');
+      (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
+      '</div>';
   }
 
   /* ---------------- views ---------------- */
@@ -92,7 +94,8 @@
       '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
       '<h1>تسبيح</h1>' +
       '<p>الأجبية · التسبحة · البصخة</p><span class="rule"></span>' +
-      '</header>';
+      '</header>' +
+      '<div class="homebar">' + toolButtons(null) + '</div>';
 
     var r = getResume();
     if (r) {
@@ -105,16 +108,20 @@
     h += '<div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الأجبية والتسبحة والبصخة" aria-label="بحث"></div>';
     h += '<div id="sres"></div>';
 
-    h += '<p class="sec-h">الأقسام</p><div class="cards">';
+    h += '<p class="sec-h">الأقسام</p><div class="tiles">';
     var ICON = { agpeya: 'icons/sec-agpeya.png', tasbeha: 'icons/sec-tasbeha.png', pascha: 'icons/sec-pascha.png' };
     IDX.sections.forEach(function (sec) {
-      var n = flatItems(sec).length;
-      h += '<a class="card" href="#/s/' + sec.id + '">' +
-        '<img src="' + (ICON[sec.id] || 'icons/icon-192.png') + '" alt="" width="66" height="66">' +
-        '<div><span class="nm">' + esc(sec.title) + '</span>' +
-        '<span class="sd">' + esc(sec.sub || '') + '</span>' +
-        '<span class="cn">' + n + ' صفحة</span></div>' +
-        '<span class="go">‹</span></a>';
+      var n = 0, seen = {};
+      (sec.groups || []).forEach(function (g) {
+        (g.items || []).forEach(function (it) {
+          var k = it.file + '/' + it.id;
+          if (!seen[k]) { seen[k] = 1; n++; }
+        });
+      });
+      h += '<a class="tile" href="#/s/' + sec.id + '">' +
+        '<img src="' + (ICON[sec.id] || 'icons/icon-192.png') + '" alt="" width="56" height="56">' +
+        '<span class="nm">' + esc(sec.title) + '</span>' +
+        '<span class="cn">' + n + ' صفحة</span></a>';
     });
     h += '</div>';
 
@@ -323,7 +330,11 @@
 
   /* ---------------- boot ---------------- */
   function boot() {
-    applySettings(settings());
+    var s0 = settings();
+    if (/[?&]night/.test(location.search)) { s0.night = true; save(K_SET, s0); }
+    var fm = location.search.match(/[?&]fs=(\d+)/);
+    if (fm) { s0.fs = Math.max(80, Math.min(170, parseInt(fm[1], 10) || 100)); save(K_SET, s0); }
+    applySettings(s0);
     view.innerHTML = '<div class="loading">بنجهّز تسبيح…</div>';
     Promise.all([
       getJSON('data/index.json')
