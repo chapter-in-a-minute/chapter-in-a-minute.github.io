@@ -369,6 +369,8 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 
 /* verse ranges: force left-to-right so «١-٣» never displays as «٣-١» */
 .rng{direction:ltr;unicode-bidi:bidi-override}
+.rfx{unicode-bidi:isolate}
+.rn{unicode-bidi:isolate}
 
 /* plain list (used instead of a one-column table) */
 .plainlist{margin:8px 0 16px;padding:0;list-style:none}

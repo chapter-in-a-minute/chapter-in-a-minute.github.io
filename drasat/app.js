@@ -161,9 +161,16 @@
     if (best < 0) return [t];
     return [t.slice(0, best), t.slice(best + 1)];
   }
-  var RX_RNG = /([\u0660-\u0669\u06F0-\u06F9\d]+)([ \u00a0]*[:\-\u2013\u2014][ \u00a0]*)([\u0660-\u0669\u06F0-\u06F9\d]+)/g;
+  /* Ranges (١-٣) keep the accepted LTR look. Chapter:verse refs (مت ١٤: ٣٠) must stay
+     plain so the chapter sits on the right, first in Arabic reading order. */
+  var RX_RANGE = /([\u0660-\u0669\u06F0-\u06F9\d]+)([ \u00a0]*[\-\u2013\u2014][ \u00a0]*)([\u0660-\u0669\u06F0-\u06F9\d]+)/g;
+  var RX_REF = /([\u0660-\u0669\u06F0-\u06F9\d]+)([ \u00a0]*:[ \u00a0]*)([\u0660-\u0669\u06F0-\u06F9\d]+)/g;
   function bidiTxt(x) {
-    return esc(x).replace(RX_RNG, function (m, a, b, c) { return '<span class="rng">' + a + b + c + '</span>'; });
+    return esc(x)
+      .replace(RX_REF, function (m, a, b, c) {
+        return '<span class="rfx"><span class="rn">' + a + '</span>' + b + '<span class="rn">' + c + '</span></span>';
+      })
+      .replace(RX_RANGE, function (m, a, b, c) { return '<span class="rng">' + a + b + c + '</span>'; });
   }
   function blockHTML(b, firstAdded) {
     var t = b[0], add = (t === 'table' || t === 'mind' || t === 'ul') ? (b[b.length - 1] === 1) : (b.length === 3 && b[2] === 1);
@@ -251,7 +258,7 @@
     while (i < list.length) {
       var b = list[i], t = b[0];
       if (t === 'ref') {
-        out += '<div class="vblock"><div class="vref">' + esc(b[1]) + '</div>';
+        out += '<div class="vblock"><div class="vref">' + bidiTxt(b[1]) + '</div>';
         if (list[i + 1] && list[i + 1][0] === 'v') { out += '<p class="verse">' + esc(list[i + 1][1]) + '</p>'; i++; }
         out += '</div>'; i++; prevAdd = false; continue;
       }
