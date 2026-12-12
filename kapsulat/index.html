@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kaps-v57">
+<meta name="app-build" content="kaps-v58">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -437,7 +437,23 @@ html[data-theme=dark] .ayr{background:#241d17!important;border-color:#5a4a2e!imp
 html[data-theme=dark] .ayr h2,html[data-theme=dark] .amn{color:#e5bd6a!important}
 html[data-theme=dark] .aday{background:#171310!important;color:#f2e8d4!important;border-color:#5a4a2e!important}
 html[data-theme=dark] .amrow{border-top-color:rgba(217,179,106,.28)!important}
-</style><style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><link rel="stylesheet" href="/shared/datewheel.css">
+</style><style id="kap-home-tweaks">
+/* طلب أبونا ١٢ ديسمبر: «رجوع» وزر الوضع ينزلوا شوية على نفس المستوى،
+   كارت كبسولة اليوم يبقى على قد الصورة والنص، وزرار «كل الكبسولات» جوه شريط العدد. */
+html body header.top #tb,html body header.top #backPill{align-self:end!important;margin-block-start:0!important}
+html .card.hero{width:fit-content!important;max-width:calc(100% - 28px)!important;
+  margin:2px auto 12px!important;gap:12px!important;padding:12px!important}
+html .card.hero .tx{flex:0 1 auto!important;min-width:0!important}
+html .card.hero .go{flex:0 0 auto!important}
+@media(max-width:359px){html .card.hero .ph{width:96px!important;height:96px!important}}
+html .kstat-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:3px}
+html .kallbtn{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 14px;
+  border-radius:999px;border:1.5px solid var(--gold);background:var(--c);color:var(--r);
+  font-family:var(--head);font-weight:700;font-size:calc(12.5px*var(--z,1));text-decoration:none;
+  box-shadow:0 2px 8px rgba(90,60,30,.14);white-space:nowrap}
+html[data-theme=dark] .kallbtn,html.dark .kallbtn{background:#241d17!important;color:#e5bd6a!important;border-color:rgba(229,189,106,.7)!important}
+</style>
+<style id="credit-name-fix">.credit-name{color:#7c2233}html[data-theme=dark] .credit-name{color:#d08a97}</style><link rel="stylesheet" href="/shared/datewheel.css">
 <style>.dpsheet .fields{width:100%}</style>
 <style>/* أيقونة الوضع: SVG بدل الحرف النصي */
 .thmico{width:21px;height:21px;display:block}
@@ -546,7 +562,7 @@ function home(y){
   const yrs=yearsList(),want=+y;
   if(want&&yrs.indexOf(want)>=0)return yearView(want);
   if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
-  m.innerHTML=coverHtml()+toolsHtml()+dateHtml()+heroCard()+yearsIdxHtml(yrs)+`<div class="kall"><a class="hbtn" href="#/all">كل الكبسولات</a></div>`;
+  m.innerHTML=coverHtml()+toolsHtml()+dateHtml()+heroCard()+yearsIdxHtml(yrs);
   scrollTo(0,0);
 }
 function withData(yrs){return yrs.filter(n=>D.some(x=>x.d&&x.d.startsWith(String(n))));}
@@ -554,7 +570,7 @@ function coverHtml(){
   const ys=withData(yearsList()),from=ys[0],to=ys[ys.length-1];
   return `<div class="kcover">`+
    `<h1>كبسولات روحية</h1><p class="ksub">نيافة الأنبا بنيامين مطران المنوفية</p>`+
-   `<div class="kstat" role="group" aria-label="عدد الكبسولات"><span class="kstat-main"><span class="kstat-num">${A(D.length)}</span><span class="kstat-lbl">كبسولة</span></span>${from?`<span class="kstat-rng" dir="rtl">من <bdi dir="ltr">${A(from)}</bdi> لـ <bdi dir="ltr">${A(to)}</bdi></span>`:''}</div></div>`;
+   `<div class="kstat" role="group" aria-label="عدد الكبسولات"><span class="kstat-main"><span class="kstat-num">${A(D.length)}</span><span class="kstat-lbl">كبسولة</span></span><span class="kstat-row">${from?`<span class="kstat-rng" dir="rtl">من <bdi dir="ltr">${A(from)}</bdi> لـ <bdi dir="ltr">${A(to)}</bdi></span>`:''}<a class="kallbtn" href="#/all">كل الكبسولات</a></span></div></div>`;
 }
 function toolsHtml(){
   return `<div class="ktools">`+
