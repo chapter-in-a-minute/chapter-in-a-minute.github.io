@@ -25,7 +25,7 @@ body::after{inset:11px;border:1px solid rgba(176,141,63,.26)}
 html[data-theme="dark"] body::before{border-color:rgba(217,179,106,.5)}
 html[data-theme="dark"] body::after{border-color:rgba(217,179,106,.24)}
 
-.wrap{max-width:1000px;margin:0 auto;padding:14px 16px 90px;position:relative;z-index:6}
+.wrap{max-width:1000px;margin:0 auto;padding:14px 14px 90px;position:relative;z-index:6}
 
 /* ===== الهيدر ===== */
 header.top{position:sticky;top:0;z-index:40;background:var(--bg);padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;border-bottom:1.5px solid var(--gold);transition:transform .24s cubic-bezier(.2,.7,.3,1)}
@@ -58,7 +58,7 @@ html[data-theme="dark"] .btn.ghost{color:var(--acc);background:var(--card)}
 .btn.small{min-height:42px;font-size:.92rem;padding:0 14px;width:auto;margin-top:0}
 .btn[disabled]{opacity:.5;pointer-events:none}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.row>.btn{width:auto;flex:1 1 auto;min-width:130px}
+.row>.btn{width:auto;flex:1 1 0;min-width:0}
 
 /* منطقة النص */
 textarea#art{width:100%;min-height:230px;resize:vertical;font-family:'NotoNaskh','Amiri',serif;font-size:calc(1.02rem * var(--fs));line-height:var(--lm);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;outline:none;transition:border-color .15s,box-shadow .15s}
