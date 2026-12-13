@@ -383,30 +383,75 @@
     var node = box.cloneNode(true);
     node.removeAttribute('id');
     node.style.background = bg;
-    OUT = { node: node, top: r.top + window.scrollY, left: r.left + window.scrollX, w: r.width, h: Math.max(320, Math.min(r.height, window.innerHeight)), fwd: fwd };
+    OUT = { node: node, top: r.top + window.scrollY, left: r.left + window.scrollX, sy: window.scrollY, w: r.width, h: Math.max(320, Math.min(r.height, window.innerHeight)), fwd: fwd };
   }
   function reducedMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 
+  /* ---- وضع التقليب: curl (حافة مدوّرة) أو flat (طيّة مستوية) ---- */
+  var FOLD_MODE = (function () {
+    try {
+      var m = location.search.match(/[?&]fold=(curl|flat)/);
+      if (m) return m[1];
+      var st = localStorage.getItem('tasbe7.fold');
+      if (st === 'curl' || st === 'flat') return st;
+    } catch (e) { }
+    return 'curl';
+  })();
+  function foldLite() {
+    return FOLD_MODE !== 'curl' || document.documentElement.classList.contains('fold-lite');
+  }
+  /* لو الإطار نزل تحت ~٤٥ في المتوسط على ٣ تقليبات، بنرجع للنسخة المستوية */
+  var PF = { n: 0, ms: 0 };
+  function samplePerf() {
+    if (foldLite()) return;
+    var t0 = 0, last = 0, frames = 0;
+    requestAnimationFrame(function tick(now) {
+      if (!t0) { t0 = now; last = now; frames = 1; requestAnimationFrame(tick); return; }
+      frames++; last = now;
+      if (now - t0 < 420) { requestAnimationFrame(tick); return; }
+      var fps = (frames - 1) / ((last - t0) / 1000);
+      if (!fps || !isFinite(fps)) return;
+      PF.n++; PF.ms = PF.ms ? (PF.ms * 0.5 + (1000 / fps) * 0.5) : (1000 / fps);
+      if (PF.n >= 3 && PF.ms > 22.2) {
+        document.documentElement.classList.add('fold-lite');
+        try { localStorage.setItem('tasbe7.fold', 'flat'); } catch (e) { }
+      }
+    });
+  }
+
   /* تشغيل الورقة اللي بتخرج — نفس الحركة في القارئ وفي الرجوع لصفحة الساعات */
-  function playGhost() {
-    var gh = OUT; OUT = null;
+  function playGhost(ghArg) {
+    var gh = ghArg || OUT; OUT = null;
     if (!gh || !gh.node || reducedMotion()) return;
+    var lite = foldLite();
+    var wrap = document.createElement('div');
+    wrap.className = 'foldwrap' + (lite ? ' lite' : '');
     var node = gh.node;
-    node.className = 'reading rdghost';
+    node.className = 'reading rdghost ' + (gh.fwd ? 'outL' : 'outR');
+    node.removeAttribute('style');
     node.style.position = 'absolute';
-    node.style.top = gh.top + 'px';
+    node.style.top = (gh.top - (gh.sy || 0)) + 'px';
     node.style.left = gh.left + 'px';
     node.style.width = gh.w + 'px';
     node.style.height = gh.h + 'px';
     node.style.overflow = 'hidden';
     node.style.margin = '0';
-    node.style.pointerEvents = 'none';
-    node.style.zIndex = '40';
-    document.body.appendChild(node);
-    node.classList.add(gh.fwd ? 'outL' : 'outR');
+    node.style.background = getComputedStyle(document.body).backgroundColor;
+    wrap.appendChild(node);
+    if (!lite) {
+      var roll = document.createElement('i');
+      roll.className = 'curlroll';
+      roll.style.top = (gh.top - (gh.sy || 0)) + 'px';
+      roll.style.height = gh.h + 'px';
+      roll.style.left = (gh.fwd ? (gh.left - 19) : (gh.left + gh.w - 19)) + 'px';
+      wrap.appendChild(roll);
+    }
+    document.body.appendChild(wrap);
+    wrap.classList.add(gh.fwd ? 'outF' : 'outB');
     document.documentElement.classList.add('turning');
+    samplePerf();
     setTimeout(function () {
-      if (node.parentNode) node.parentNode.removeChild(node);
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
       document.documentElement.classList.remove('turning');
     }, 470);
   }
@@ -693,24 +738,8 @@
       void box.offsetWidth;
       window.scrollTo(0, 0);
       if (gh && gh.node && !reducedMotion()) {
-        gh.node.className = 'reading rdghost';
-        gh.node.style.position = 'absolute';
-        gh.node.style.top = gh.top + 'px';
-        gh.node.style.left = gh.left + 'px';
-        gh.node.style.width = gh.w + 'px';
-        gh.node.style.height = gh.h + 'px';
-        gh.node.style.overflow = 'hidden';
-        gh.node.style.margin = '0';
-        gh.node.style.pointerEvents = 'none';
-        gh.node.style.zIndex = '40';
-        document.body.appendChild(gh.node);
-        gh.node.classList.add(back ? 'outR' : 'outL');
         box.classList.add(back ? 'turninL' : 'turninR');
-        document.documentElement.classList.add('turning');
-        setTimeout(function () {
-          if (gh.node.parentNode) gh.node.parentNode.removeChild(gh.node);
-          document.documentElement.classList.remove('turning');
-        }, 470);
+        playGhost(gh);
       }
       var st = document.querySelector('[data-act="mark"]');
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));

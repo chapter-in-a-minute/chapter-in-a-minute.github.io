@@ -206,20 +206,47 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
 .rdpager .rdbtn{flex:1 1 0;min-height:52px;background:var(--card);border:1.5px solid var(--gold);border-radius:16px;color:var(--acc);font-family:"HubPlex",sans-serif;font-weight:700;font-size:.9rem;box-shadow:var(--sh)}
 .rdpager .rdbtn:disabled{opacity:.4;border-color:var(--line);color:var(--mut)}
 /* ══════════════════════════════════════════════════════════════
-   v25 — تقليب الورق: الورقة تنطوي وتقلب على الصفحة اللي بعدها
+   v25/v26 — تقليب الورق: الورقة تنطوي وتقلب على الصفحة اللي بعدها
+   v25 = طيّة مستوية · v26 = حافة مدوّرة (rolled edge) + ظل بيتحرك مع الطيّة
    التقدّم: المفصلة على الحافة اليمين، الورقة ترفع من الشمال وتقلب لليمين.
-   الرجوع: بالعكس بالظبط، المفصلة على الشمال والورقة تقلب لليسار.
-   transform/opacity بس · --fold ٤٠٠ مللي · لو داس بسرعة الورقة القديمة
-   بتتشال فورًا والحركة الجديدة بتبدأ من مكانها — مفيش تكديس.
+   الرجوع: بالعكس بالظبط. transform/opacity بس · ٤٠٠ مللي · لو الجهاز بطيء
+   بترجع للنسخة المستوية لوحدها (fold-lite).
    ══════════════════════════════════════════════════════════════ */
 :root{--fold:400ms}
 .reading{backface-visibility:hidden}
-.reading.rdghost{animation:none!important;box-shadow:0 26px 54px rgba(60,40,20,.3);will-change:transform,opacity;transform-style:preserve-3d}
-.reading.rdghost.outL{transform-origin:100% 50%;animation:foldFwd var(--fold) cubic-bezier(.42,.06,.3,1) forwards!important}
-.reading.rdghost.outR{transform-origin:0% 50%;animation:foldBack var(--fold) cubic-bezier(.42,.06,.3,1) forwards!important}
-.reading.rdghost::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:foldShade var(--fold) ease-out forwards}
-.reading.rdghost.outL::after{background:linear-gradient(to left,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
-.reading.rdghost.outR::after{background:linear-gradient(to right,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
+.foldwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40;contain:layout paint}
+.foldwrap .rdghost{animation:none!important;box-shadow:0 26px 54px rgba(60,40,20,.3);will-change:transform,opacity;transform-style:preserve-3d;pointer-events:none}
+.foldwrap .rdghost::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:foldShade var(--fold) ease-out forwards}
+.foldwrap .rdghost.outL::after{background:linear-gradient(to left,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
+.foldwrap .rdghost.outR::after{background:linear-gradient(to right,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
+/* الحافة المدوّرة: أسطوانة رفيعة بتمشي مع حدّ الورقة */
+.curlroll{position:absolute;width:38px;border-radius:999px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(44,28,14,.52),rgba(126,98,64,.22) 16%,rgba(255,252,246,.90) 40%,rgba(196,172,138,.55) 63%,rgba(44,28,14,.56));
+  box-shadow:0 0 30px rgba(60,40,20,.34),inset -7px 0 15px rgba(90,64,36,.30),inset 7px 0 15px rgba(255,255,255,.45);
+  animation:rollRoll var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+@keyframes rollRoll{0%{opacity:0}12%{opacity:.96}74%{opacity:.9}100%{opacity:0}}
+/* الحركة على الغلاف: نسخة الحافة المدوّرة */
+.foldwrap.outF{transform-origin:100% 50%;animation:curlFwd var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+.foldwrap.outB{transform-origin:0% 50%;animation:curlBack var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+.foldwrap.lite.outF{animation:foldFwd var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+.foldwrap.lite.outB{animation:foldBack var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+.foldwrap.lite .curlroll{display:none}
+@keyframes curlFwd{
+  0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(13deg) translateZ(12px)}
+  38%{opacity:1;transform:perspective(1500px) rotateY(36deg) translateZ(26px)}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(64deg) translateZ(20px)}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(90deg) translateZ(10px)}
+  100%{opacity:0;transform:perspective(1500px) rotateY(116deg) translateZ(0)}
+}
+@keyframes curlBack{
+  0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(-13deg) translateZ(12px)}
+  38%{opacity:1;transform:perspective(1500px) rotateY(-36deg) translateZ(26px)}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(-64deg) translateZ(20px)}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(-90deg) translateZ(10px)}
+  100%{opacity:0;transform:perspective(1500px) rotateY(-116deg) translateZ(0)}
+}
 @keyframes foldFwd{
   0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
   32%{opacity:1;transform:perspective(1900px) rotateY(28deg) translateZ(12px)}
@@ -233,14 +260,15 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
   100%{opacity:0;transform:perspective(1900px) rotateY(-102deg) translateZ(0)}
 }
 @keyframes foldShade{0%{opacity:0}38%{opacity:.5}100%{opacity:1}}
-/* الصفحة الجديدة بتستقر من تحت الورقة المنطوية — نفس التوقيت */
+/* الصفحة الجديدة بتستقر من تحت الورقة */
 .reading.turninR{animation:unfoldInR var(--fold) cubic-bezier(.22,.72,.24,1) both}
 .reading.turninL{animation:unfoldInL var(--fold) cubic-bezier(.22,.72,.24,1) both}
 @keyframes unfoldInR{from{opacity:.55;transform:translateX(-1.6%) scale(.996)}to{opacity:1;transform:none}}
 @keyframes unfoldInL{from{opacity:.55;transform:translateX(1.6%) scale(.996)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
-  .reading.turninR,.reading.turninL,.reading.rdghost.outL,.reading.rdghost.outR{animation:none!important}
-  .reading.rdghost::after{animation:none!important;opacity:0!important}
+  .foldwrap{display:none!important}
+  .reading.turninR,.reading.turninL,.foldwrap.outF,.foldwrap.outB{animation:none!important}
+  .foldwrap .rdghost::after,.curlroll{animation:none!important;opacity:0!important}
 }
 
 /* التنقّل: أزرار تحت بعض بس — مفيش شرائط أفقية */
