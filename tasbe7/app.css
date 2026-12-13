@@ -10,7 +10,8 @@
   --dsh:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);
   --ish:0 10px 26px rgba(90,60,30,.32);--ring:rgba(176,141,63,.4);
   --sh:0 2px 10px rgba(90,60,30,.1);
-  --fs:100%;
+  --fs:100;
+  --lh:1.88;
 }
 [data-theme="night"]{
   --bg:#171310;--card:#241d17;--ink:#efe7da;--mut:#b3a693;--line:#3a2f24;
@@ -203,9 +204,20 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
 .rdtoc-a.on{background:var(--bg);color:var(--acc);font-weight:700}
 .rdpager .rdbtn{flex:1 1 0;min-height:52px;background:var(--card);border:1.5px solid var(--gold);border-radius:16px;color:var(--acc);font-family:"HubPlex",sans-serif;font-weight:700;font-size:.9rem;box-shadow:var(--sh)}
 .rdpager .rdbtn:disabled{opacity:.4;border-color:var(--line);color:var(--mut)}
-.reading.turn{animation:pageTurn .26s cubic-bezier(.2,.7,.3,1)}
-@keyframes pageTurn{from{opacity:.25;transform:translateX(14px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.reading.turn{animation:none}}
+.reading.turn,.reading.turnb{animation:pageTurn .55s cubic-bezier(.22,.72,.26,1) both;backface-visibility:hidden}
+.reading.turn{transform-origin:100% 50%}
+.reading.turnb{transform-origin:0% 50%;animation-name:pageTurnBack}
+@keyframes pageTurn{
+  0%{opacity:.35;transform:perspective(1500px) rotateY(-20deg) translateX(34px);filter:brightness(.86)}
+  45%{opacity:1}
+  100%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateX(0);filter:brightness(1)}
+}
+@keyframes pageTurnBack{
+  0%{opacity:.35;transform:perspective(1500px) rotateY(20deg) translateX(-34px);filter:brightness(.86)}
+  45%{opacity:1}
+  100%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateX(0);filter:brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){.reading.turn,.reading.turnb{animation:none}}
 
 /* التنقّل: أزرار تحت بعض بس — مفيش شرائط أفقية */
 .rdbar{flex-wrap:wrap}
@@ -518,3 +530,6 @@ html[data-theme="night"] .reading h1.rd-h1,html[data-theme="dark"] .reading h1.r
 .rdtoc-sub{font-family:var(--body);font-size:.9rem;font-weight:700;color:var(--acc);margin:14px 2px 8px;display:flex;align-items:center;gap:8px}
 .rdtoc-sub span{color:var(--mut);font-weight:400;font-size:.78rem}
 .rdtoc-sub:first-of-type{margin-top:6px}
+
+/* تباعد السطور: القيمة المحفوظة بتتطبق على نص الصلاة نفسه */
+.reading{line-height:var(--lh)}

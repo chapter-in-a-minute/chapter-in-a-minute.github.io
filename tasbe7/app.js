@@ -2,6 +2,9 @@
   'use strict';
 
   var K_SET = 'tasbe7.settings', K_RESUME = 'tasbe7.resume2', K_MARKS = 'tasbe7.marks';
+  /* تباعد السطور: تلات مستويات — القيمة بتتطبق على النص فعلاً عن طريق --lh */
+  var LH_LEVELS = [{ v: 1.62, n: 'ضيق' }, { v: 1.88, n: 'عادي' }, { v: 2.25, n: 'واسع' }];
+  function lhOf(s) { var k = (s && s.lh != null) ? s.lh : 1; return LH_LEVELS[k] || LH_LEVELS[1]; }
   var view = document.getElementById('view');
   var IDX = null, SEARCH = null;
   var pendingItem = null, pendingHour = null;
@@ -52,13 +55,15 @@
     var s = load(K_SET, null) || {};
     if (s.night == null) s.night = false;
     if (!s.fs) s.fs = 100;
-    if (s.snd == null) s.snd = true;      /* إعدادات قديمة محفوظة قبل ما الصوت يتولد: يبقى مفتوح */
+    if (s.snd == null) s.snd = true;
+    if (s.lh == null) s.lh = 1;      /* إعدادات قديمة محفوظة قبل ما الصوت يتولد: يبقى مفتوح */
     return s;
   }
   function setSettings(s) { save(K_SET, s); applySettings(s); }
   function applySettings(s) {
     document.documentElement.setAttribute('data-theme', s.night ? 'dark' : 'day');
-    document.documentElement.style.setProperty('--fs', (s.fs || 100) + '%');
+    document.documentElement.style.setProperty('--fs', String(s.fs || 100));   /* رقم مش نسبة: عشان calc() يبقى صالح */
+    document.documentElement.style.setProperty('--lh', String(lhOf(s).v));
   }
   function dataURL(file) { return 'data/' + String(file).replace(/\.json$/, '') + '.json'; }
 
@@ -566,6 +571,7 @@
       '<button class="rdidx" type="button" data-rd="toc">الفهرس</button>' +
       '<button class="rdidx" type="button" data-rd="find">بحث في الصفحة</button>' +
       '<button class="rdidx" type="button" data-rd="share">مشاركة</button>' +
+      '<button class="rdidx" type="button" data-rd="lh" id="rdlh">تباعد: ' + lhOf(settings()).n + '</button>' +
       '<button class="rdidx' + (settings().snd ? ' on' : '') + '" type="button" data-rd="snd" id="rdsnd">' + (settings().snd ? 'الصوت: مفتوح' : 'الصوت: مسكوت') + '</button></div>' +
       '<div class="rdfind" id="rdfind" hidden><input id="rdfq" type="search" placeholder="دوّر في الصفحة دي…" aria-label="بحث في الصفحة"><button type="button" class="rdidx" data-rd="findgo">دوّر</button><span id="rdfn"></span></div>';
     h += '<div class="rdsheet" id="rdsheet" hidden><div class="rdsheet-in"><div class="rdsheet-h"><b>الفهرس</b><button class="inl-x" type="button" data-rd="toc">إغلاق</button></div><div id="rdtoc"></div></div></div>';
@@ -623,10 +629,13 @@
     save(K_RESUME, { f: pg.file, i: pg.id, t: pg.t, s: RD.partTitle, sec: RD.sec, p: RD.part, n: i, tot: RD.pages.length, at: Date.now() });
     var paint = function (html) {
       var longT = String(pg.t || '').length > 28;
+      var back = (typeof RD._pi === 'number' && i < RD._pi);
+      RD._pi = i;
       box.innerHTML = (longT ? '<h1 class="rd-h1">' + escT(pg.t) + '</h1>' : '') + html;
-      box.classList.remove('turn');
+      box.classList.remove('turn', 'turnb');
       void box.offsetWidth;
-      box.classList.add('turn');
+      box.classList.add(back ? 'turnb' : 'turn');
+      window.scrollTo(0, 0);
       var st = document.querySelector('[data-act="mark"]');
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
     };
@@ -1087,6 +1096,12 @@
         if (fd) { fd.hidden = !fd.hidden; if (!fd.hidden) { var fq = document.getElementById('rdfq'); if (fq) fq.focus(); } }
       } else if (act2 === 'findgo') { findInPage(); }
       else if (act2 === 'share') { sharePage(); }
+      else if (act2 === 'lh') {
+        var sl = settings();
+        sl.lh = ((sl.lh == null ? 1 : sl.lh) + 1) % LH_LEVELS.length;
+        setSettings(sl);
+        rd.textContent = 'تباعد: ' + lhOf(sl).n;
+      }
       else if (act2 === 'snd') {
         var st2 = settings();
         st2.snd = !st2.snd;
