@@ -19,14 +19,13 @@ const APPS = [
   { app: 'bc-men',           sw: 'bible-characters/men/sw.js',   scope: '/bible-characters/men/',   prefixes: ['bcm-'] },
   { app: 'bc-women',         sw: 'bible-characters/women/sw.js', scope: '/bible-characters/women/', prefixes: ['bcw-'] },
   { app: 'saints',          sw: 'saints/sw.js',          scope: '/saints/',            prefixes: ['saints-'] },
-  { app: 'tansiq',          sw: 'tansiq/sw.js',          scope: '/tansiq/',            prefixes: ['tansiq-shell-', 'tansiq-imm-', 'tansiq-data-'] },
   { app: 'siyagha', sw: 'kapsula-editor/sw.js', scope: '/kapsula-editor/', prefixes: ['kapsula-editor-shell-', 'kapsula-editor-imm-'] },
   { app: 'drasat', sw: 'drasat/sw.js', scope: '/drasat/', prefixes: ['drasat-'] },
   { app: 'tasbe7', sw: 'tasbe7/sw.js', scope: '/tasbe7/', prefixes: ['tasbe7-'] }
 ];
 const PAGES = ['index.html', 'chapter/index.html',
   'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'p-oudq13o7z7f966dgwofy5pig/index.html',
-  'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'kapsula-editor/index.html', 'saints/index.html', 'tansiq/index.html', 'privacy/index.html', 'drasat/index.html', 'tasbe7/index.html'];
+  'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'kapsula-editor/index.html', 'saints/index.html', 'privacy/index.html', 'drasat/index.html', 'tasbe7/index.html'];
 
 const ORIGIN = 'https://site.test';
 const unhandled = [];
