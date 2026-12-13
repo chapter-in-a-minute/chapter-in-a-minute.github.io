@@ -59,7 +59,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
 
   function home() {
-    let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، لكل عظة خمسة عناصر', HUB_BACK);
+    let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، العناصر وشاهدها الآبائي', HUB_BACK);
     const lk = ls('occ-last.v1', null);
     let resume = '';
     if (lk) {
