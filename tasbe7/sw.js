@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'tasbe7-20261213-0410';
+const BUILD = 'tasbe7-20261213-0710';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -161,15 +161,17 @@ var ASSETS = [
   './app.css',
   './app.js',
   './manifest.webmanifest',
-  './fonts/scheherazade.woff2',
   './fonts/aref-ruqaa.woff2',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-512-maskable.png',
+  './fonts/scheherazade.woff2',
   './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512-maskable.png',
+  './icons/icon-512.png',
   './icons/sec-agpeya.png',
-  './icons/sec-tasbeha.png',
+  './icons/sec-pascha-96.png',
   './icons/sec-pascha.png',
+  './icons/sec-tasbeha-96.png',
+  './icons/sec-tasbeha.png',
   '/fonts/amiri-display-700.woff2',
   '/boot-guard.js',
   '/update-pill.js',

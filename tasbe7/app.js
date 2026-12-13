@@ -4,13 +4,21 @@
   var K_SET = 'tasbe7.settings', K_RESUME = 'tasbe7.resume', K_MARKS = 'tasbe7.marks';
   var view = document.getElementById('view');
   var IDX = null, SEARCH = null;
-  var pendingItem = null;
+  var pendingItem = null, pendingHour = null;
   var FILES = {}, LOADING = {};
 
   /* ---------------- helpers ---------------- */
-  function esc(s) {
+  function ea(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  // المراجع الرقمية (4: 1-5) تتلفّ عشان تظهر بترتيبها الصح جوه نص عربي
+  var RXR = /([0-9\u0660-\u0669]+(?:\s*[:\-\u2013\u2014\/\u061B\u060C,;]\s*[0-9\u0660-\u0669]+)+)/g;
+  function esc(s) {
+    return ea(s).replace(RXR, function (m) {
+      return '<bdi class="ref" dir="ltr">' +
+        m.replace(/([0-9\u0660-\u0669]+)/g, '<bdi dir="ltr">$1</bdi>') + '</bdi>';
+    });
   }
   function load(k, def) {
     try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; }
@@ -54,6 +62,33 @@
     return null;
   }
 
+  /* ---------------- parts ---------------- */
+  var I2P = {};
+  function buildMaps() {
+    I2P = {};
+    (IDX.sections || []).forEach(function (s) {
+      (s.parts || []).forEach(function (p) {
+        (p.groups || []).forEach(function (g) {
+          (g.items || []).forEach(function (it) {
+            var k = it.file + '/' + it.id;
+            if (!I2P[k]) I2P[k] = { sec: s.id, part: p.id };
+          });
+        });
+      });
+    });
+  }
+  function partOf(secId, partId) {
+    var sec = sectionOf(secId);
+    if (!sec) return null;
+    var ps = sec.parts || [];
+    for (var i = 0; i < ps.length; i++) if (ps[i].id === partId) return ps[i];
+    return null;
+  }
+  function itemHref(file, id, secId, partId) {
+    var m = I2P[file + '/' + id] || {};
+    return '#/i/' + (secId || m.sec || String(file).split('/')[0]) + '/' + (partId || m.part || 'x') + '/' + file + '/' + id;
+  }
+
   /* ---------------- marks ---------------- */
   function marks() { return load(K_MARKS, {}); }
   function isMarked(file, id) { return !!marks()[file + '/' + id]; }
@@ -64,8 +99,8 @@
   }
 
   /* ---------------- resume ---------------- */
-  function setResume(file, id, title, sub) {
-    save(K_RESUME, { f: file, i: id, t: title, s: sub || '', at: Date.now() });
+  function setResume(file, id, title, sub, sec, part) {
+    save(K_RESUME, { f: file, i: id, t: title, s: sub || '', sec: sec || '', p: part || '', at: Date.now() });
   }
   function getResume() { return load(K_RESUME, null); }
 
@@ -90,17 +125,17 @@
 
   /* ---------------- views ---------------- */
   function homeView() {
+    if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
     var h = '<header class="top">' +
-      '<a class="ib home" href="/" aria-label="بيت أبويا">بيت أبويا</a>' +
       '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
       '<h1>تسبيح</h1>' +
-      '<p>الأجبية · التسبحة · البصخة</p><span class="rule"></span>' +
+      '<p>' + (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') + '</p><span class="rule"></span>' +
       '</header>' +
       '<div class="homebar">' + toolButtons(null) + '</div>';
 
     var r = getResume();
     if (r) {
-      h += '<a class="resume" href="#/i/' + r.f + '/' + r.i + '">' +
+      h += '<a class="resume" href="' + (r.sec && r.p && r.n != null ? '#/r/' + r.sec + '/' + r.p + '/' + r.n : itemHref(r.f, r.i, r.sec, r.p)) + '">' +
         '<span class="rk">تابع من حيث توقفت</span>' +
         '<span class="rt">' + esc(r.t) + '</span>' +
         (r.s ? '<span class="rs">' + esc(r.s) + '</span>' : '') + '</a>';
@@ -109,22 +144,18 @@
     h += '<div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الأجبية والتسبحة والبصخة" aria-label="بحث"></div>';
     h += '<div id="sres"></div>';
 
-    h += '<p class="sec-h">الأقسام</p><div class="tiles">';
+    h += '<p class="sec-h">الأقسام</p><div class="tiles" id="tiles">';
     var ICON = { agpeya: 'icons/sec-agpeya.png', tasbeha: 'icons/sec-tasbeha.png', pascha: 'icons/sec-pascha.png' };
+    var UNIT = { agpeya: 'ساعات', tasbeha: 'أقسام', pascha: 'أيام' };
     IDX.sections.forEach(function (sec) {
-      var n = 0, seen = {};
-      (sec.groups || []).forEach(function (g) {
-        (g.items || []).forEach(function (it) {
-          var k = it.file + '/' + it.id;
-          if (!seen[k]) { seen[k] = 1; n++; }
-        });
-      });
-      h += '<a class="tile" href="#/s/' + sec.id + '">' +
+      var n = (sec.parts || []).length;
+      h += '<a class="tile" data-sec="' + sec.id + '" href="#/s/' + sec.id + '" aria-expanded="' + (openSec === sec.id ? 'true' : 'false') + '">' +
         '<img src="' + (ICON[sec.id] || 'icons/icon-192.png') + '" alt="" width="56" height="56">' +
         '<span class="nm">' + esc(sec.title) + '</span>' +
-        '<span class="cn">' + n + ' صفحة</span></a>';
+        '<span class="cn">' + n + ' ' + (UNIT[sec.id] || 'أقسام') + '</span>' +
+        '<span class="cv" aria-hidden="true">' + (openSec === sec.id ? '▲' : '▼') + '</span></a>';
     });
-    h += '</div>';
+    h += '</div><div id="inlBox" class="inl" hidden></div>';
 
     h += '<p class="sec-h" style="margin-top:20px">من بيت أبويا</p><div class="hubrow">' +
       '<a class="hcell" href="/chapter/"><img src="/icons/t-chapter.webp" alt=""><span>إصحاح X دقيقة</span></a>' +
@@ -139,7 +170,7 @@
       h += '<p class="sec-h" style="margin-top:20px">المحفوظات</p>';
       keys.sort(function (a, b) { return mk[b].at - mk[a].at; }).slice(0, 12).forEach(function (k) {
         var p = k.split('/'), f = p.slice(0, -1).join('/'), id = p[p.length - 1];
-        h += '<a class="row" href="#/i/' + f + '/' + id + '"><span class="star">★</span><span class="tx"><b>' + esc(mk[k].t) + '</b></span></a>';
+        h += '<a class="row" href="' + (I2P[f + '/' + id] ? itemHref(f, id) : '#/') + '"><span class="star">★</span><span class="tx"><b>' + esc(mk[k].t) + '</b></span></a>';
       });
     }
 
@@ -148,23 +179,218 @@
     return h;
   }
 
+  function doorsHTML(sec) {
+    var h = '<div class="doors">';
+    (sec.parts || []).forEach(function (p, i) {
+      var meta = p.kind === 'hour' ? (p.sub || '') : ((p.n || 0) + ' قطعة');
+      h += '<a class="door" href="#/r/' + sec.id + '/' + p.id + '/0">' +
+        '<span class="dn">' + (i + 1) + '</span>' +
+        '<span class="dt"><b>' + esc(p.title) + '</b><span>' + esc(meta) + '</span></span>' +
+        '<span class="go">›</span></a>';
+    });
+    return h + '</div>';
+  }
+
+  function singleHome(sec) {
+    var h = '<header class="top">' +
+      '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
+      '<h1>' + esc(sec.title) + '</h1>' +
+      '<p>' + esc(sec.sub || '') + '</p><span class="rule"></span>' +
+      '</header>' +
+      '<div class="homebar">' + toolButtons(null) + '</div>';
+    var r = getResume();
+    if (r) {
+      h += '<a class="resume" href="' + (r.sec && r.p && r.n != null ? '#/r/' + r.sec + '/' + r.p + '/' + r.n : itemHref(r.f, r.i, r.sec, r.p)) + '">' +
+        '<span class="rk">تابع من حيث توقفت</span>' +
+        '<span class="rt">' + esc(r.t) + '</span>' +
+        (r.s ? '<span class="rs">' + esc(r.s) + '</span>' : '') + '</a>';
+    }
+    h += '<div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في ' + esc(sec.title) + '" aria-label="بحث"></div>';
+    h += '<div id="sres"></div>';
+    h += '<p class="sec-h">' + (sec.id === 'agpeya' ? 'الساعات' : 'الأقسام') + '</p>';
+    h += doorsHTML(sec);
+    h += '<footer class="foot">' + esc(sec.title) + ' — إشراف <span>القس تاوضروس ربيع ويصا</span><br>' +
+      'النصوص من كتب الكنيسة القبطية الأرثوذكسية (موقع الأنبا تكلا هيمانوت) · <a href="#/about">عن التطبيق</a></footer>';
+    return h;
+  }
+
+  var openSec = null;
+  function inlMark() {
+    var tiles = document.getElementById('tiles');
+    if (!tiles) return;
+    [].forEach.call(tiles.querySelectorAll('a.tile'), function (a) {
+      var on = a.getAttribute('data-sec') === openSec;
+      a.setAttribute('aria-expanded', on ? 'true' : 'false');
+      var cv = a.querySelector('.cv');
+      if (cv) cv.textContent = on ? '▲' : '▼';
+      if (on) a.classList.add('on'); else a.classList.remove('on');
+    });
+  }
+  function inlClose() {
+    openSec = null;
+    var b = document.getElementById('inlBox');
+    if (b) { b.hidden = true; b.innerHTML = ''; }
+    inlMark();
+  }
+  function inlOpen(secId) {
+    var sec = sectionOf(secId), b = document.getElementById('inlBox');
+    if (!sec || !b) return;
+    openSec = secId;
+    b.innerHTML = '<div class="inl-head"><span>' + esc(sec.title) + '</span>' +
+      '<button class="inl-x" type="button" data-inl="close">إغلاق ✕</button></div>' + doorsHTML(sec);
+    b.hidden = false;
+    inlMark();
+  }
+
   function sectionView(secId) {
     var sec = sectionOf(secId);
     if (!sec) return '<div class="empty">القسم غير موجود.</div>';
     var h = bar(sec.title, sec.sub || '', '#/', toolButtons(null));
-    (sec.groups || []).forEach(function (g) {
-      if (g.title) h += '<div class="grp">' + esc(g.title) + ' <span class="cnt">' + g.items.length + '</span></div>';
-      g.items.forEach(function (it) {
-        var mk = isMarked(it.file, it.id);
-        h += '<a class="row" href="#/i/' + it.file + '/' + it.id + '">' +
-          '<span class="n">' + esc(it.sub || '') + '</span>' +
-          '<span class="tx"><b>' + esc(it.title) + '</b></span>' +
-          (mk ? '<span class="star">★</span>' : '') + '</a>';
-      });
-    });
+    h += doorsHTML(sec);
     h += '<footer class="foot"><a href="#/">بيت التطبيق</a></footer>';
     return h;
   }
+
+  /* ---------------- reader: صفحة لكل صلاة ---------------- */
+  var RD = null, pendingReader = null;
+
+  function renderBlocks(title, blocks, src) {
+    var h = '';
+    if (title) h += '<h2>' + esc(title) + '</h2>';
+    (blocks || []).forEach(function (p) {
+      var cls = /^[+٭]/.test(p) ? ' class="verse"' : '';
+      h += '<p' + cls + '>' + renderPara(p) + '</p>';
+    });
+    if (src) {
+      h += '<div class="srcbox"><b>المصدر</b><span>' + esc(src.t || '') + (src.p ? ' — ' + esc(src.p) : '') + '</span>' +
+        (src.u ? '<a class="srclink" dir="ltr" href="' + ea(src.u) + '">' + esc(src.u) + '</a>' : '') + '</div>';
+    }
+    return h;
+  }
+
+  function readerPages(secId, partId, cb) {
+    var p = partOf(secId, partId);
+    if (!p) return cb([]);
+    if (p.kind === 'hour') {
+      var first = ((p.groups || [])[0] || { items: [] }).items[0];
+      if (!first) return cb([]);
+      getJSON(dataURL(first.file)).then(function (j) {
+        var item = null;
+        (j.items || []).forEach(function (x) { if (x.id === first.id) item = x; });
+        if (!item) return cb([]);
+        cb((item.sections || []).map(function (s) {
+          return { t: s.t || item.title, b: s.b || [], src: item.src, file: first.file, id: first.id };
+        }));
+      }).catch(function () { cb([]); });
+      return;
+    }
+    var flat = [];
+    (p.groups || []).forEach(function (g) { (g.items || []).forEach(function (it) { flat.push(it); }); });
+    cb(flat.map(function (it) { return { t: it.title, item: it, file: it.file, id: it.id }; }));
+  }
+
+  function readerView(secId, partId, idx) {
+    var sec = sectionOf(secId), p = partOf(secId, partId);
+    if (!sec || !p) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
+    var h = bar(p.title, p.sub || '', '#/', toolButtons(null));
+    var navLbl = sec.id === 'agpeya' ? 'الساعات' : (sec.id === 'pascha' ? 'الأيام' : 'الأقسام');
+    h += '<div class="rdbar"><span class="rdpos" id="rdpos">…</span>' +
+      '<button class="rdidx" type="button" data-rd="toc">الفهرس</button></div>';
+    h += '<div class="reading" id="reading"><div class="loading">بنجهّز الصفحة…</div></div>';
+    h += '<div class="rdtoc" id="rdtoc" hidden></div>';
+    h += '<div class="pager rdpager">' +
+      '<button class="rdbtn" type="button" data-rd="prev">‹ السابق</button>' +
+      '<button class="rdbtn" type="button" data-rd="next">التالي ›</button></div>';
+    h += '<div class="rdtoc rdtoc-parts">' + partsList(sec, p.id, navLbl) + '</div>';
+    pendingReader = { sec: secId, part: partId, idx: idx || 0 };
+    return h;
+  }
+
+  function partsList(sec, curId, lbl) {
+    var h = '<div class="rdtoc-h">' + esc(lbl) + ' <span>' + (sec.parts || []).length + '</span></div>';
+    (sec.parts || []).forEach(function (p) {
+      h += '<a class="rdtoc-a' + (p.id === curId ? ' on' : '') + '" href="#/r/' + sec.id + '/' + p.id + '/0">' +
+        '<span class="t">' + esc(p.title) + '</span></a>';
+    });
+    return h;
+  }
+
+  function buildToc() {
+    var box = document.getElementById('rdtoc');
+    if (!box || !RD) return;
+    var h = '<div class="rdtoc-h">صفحات «' + esc(RD.partTitle) + '» <span>' + RD.pages.length + '</span></div>';
+    RD.pages.forEach(function (pg, i) {
+      h += '<a class="rdtoc-a' + (i === RD.i ? ' on' : '') + '" href="#/r/' + RD.sec + '/' + RD.part + '/' + i + '">' +
+        '<span class="n">' + (i + 1) + '</span><span class="t">' + esc(pg.t) + '</span></a>';
+    });
+    box.innerHTML = h;
+  }
+
+  function showPage(i) {
+    if (!RD || !RD.pages.length) return;
+    var box = document.getElementById('reading');
+    if (!box) return;
+    RD.i = i;
+    var pg = RD.pages[i];
+    var pos = document.getElementById('rdpos');
+    if (pos) pos.textContent = (i + 1) + ' من ' + RD.pages.length;
+    var tt = document.querySelector('.appbar .tt b');
+    if (tt) tt.textContent = pg.t;
+    var prev = document.querySelector('[data-rd="prev"]'), next = document.querySelector('[data-rd="next"]');
+    if (prev) prev.disabled = (i === 0);
+    if (next) {
+      var last = (i === RD.pages.length - 1);
+      next.disabled = last;
+      next.textContent = last ? 'آخر الصفحات' : 'التالي ›';
+    }
+    save(K_RESUME, { f: pg.file, i: pg.id, t: pg.t, s: RD.partTitle, sec: RD.sec, p: RD.part, n: i, at: Date.now() });
+    var paint = function (html) {
+      box.innerHTML = '<h1 class="rd-h1">' + esc(pg.t) + '</h1>' + html;
+      box.classList.remove('turn');
+      void box.offsetWidth;
+      box.classList.add('turn');
+      var st = document.querySelector('[data-act="mark"]');
+      if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
+    };
+    if (pg.b) {
+      var isLast = (i === RD.pages.length - 1);
+      paint(renderBlocks('', pg.b, isLast ? pg.src : null));
+      buildToc();
+      return;
+    }
+    box.innerHTML = '<div class="loading">بنجهّز الصفحة…</div>';
+    getJSON(dataURL(pg.file)).then(function (j) {
+      var item = null;
+      (j.items || []).forEach(function (x) { if (x.id === pg.item.id) item = x; });
+      if (!item) throw new Error('missing');
+      paint(renderItem(item));
+      buildToc();
+    }).catch(function () { box.innerHTML = '<div class="empty">النص ما اتحمّلش. جرّب تفتح الصفحة تاني.</div>'; });
+  }
+
+  function readerBoot(spec) {
+    var p = partOf(spec.sec, spec.part);
+    readerPages(spec.sec, spec.part, function (pages) {
+      if (!pages.length) {
+        var b = document.getElementById('reading');
+        if (b) b.innerHTML = '<div class="empty">مفيش صفحات في القسم ده.</div>';
+        return;
+      }
+      RD = { sec: spec.sec, part: spec.part, partTitle: p ? p.title : '', pages: pages,
+             i: Math.max(0, Math.min(spec.idx || 0, pages.length - 1)),
+             unit: p && p.kind === 'hour' ? 'صلاة في ' + (p.title || '') : 'صفحة' };
+      showPage(RD.i);
+    });
+  }
+
+  function readerGo(d) {
+    if (!RD) return;
+    var i = RD.i + d;
+    if (i < 0 || i >= RD.pages.length) return;
+    location.hash = '#/r/' + RD.sec + '/' + RD.part + '/' + i;
+  }
+
+
 
   function wrapLatin(raw) {
     var parts = String(raw).split(/([A-Za-z][A-Za-z0-9 ''’\-;:,.\/]*[A-Za-z0-9.;:])/);
@@ -193,7 +419,7 @@
         }
         if (/^(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}\//i.test(seg)) {
           var href = /^https?:\/\//i.test(seg) ? seg : 'https://' + seg;
-          out += '<span class="srcwrap" dir="ltr"><a class="srclink" href="' + esc(href) + '">' + esc(href) + '</a></span>';
+          out += '<span class="srcwrap" dir="ltr"><a class="srclink" href="' + ea(href) + '">' + esc(href) + '</a></span>';
         } else {
           out += wrapLatin(seg);
         }
@@ -205,8 +431,13 @@
   function renderItem(item, meta) {
     var h = '';
     var secs = item.sections || [];
+    if (secs.length && secs[0].b && secs[0].b.length && String(secs[0].b[0]).trim() === String(item.title).trim()) {
+      secs = secs.slice();
+      secs[0] = { t: secs[0].t, b: secs[0].b.slice(1) };
+      if (!secs[0].b.length) secs = secs.slice(1);
+    }
     if (secs.length > 5) {
-      h += '<details class="toc"><summary>فهرس الصفحة (' + secs.length + ')</summary><div class="toclist">';
+      h += '<details class="toc"><summary>محتوى الصفحة (' + secs.length + ')</summary><div class="toclist">';
       secs.forEach(function (s, i) {
         if (!s.t) return;
         h += '<a href="#sec-' + i + '">' + esc(s.t) + '</a>';
@@ -214,42 +445,59 @@
       h += '</div></details>';
     }
     secs.forEach(function (s, i) {
-      if (s.t) h += '<h2 id="sec-' + i + '">' + esc(s.t) + '</h2>';
+      if (s.t && s.t !== item.title) h += '<h2 id="sec-' + i + '">' + esc(s.t) + '</h2>';
       (s.b || []).forEach(function (p) {
         var cls = /^[+٭]/.test(p) ? ' class="verse"' : '';
         h += '<p' + cls + '>' + renderPara(p) + '</p>';
       });
     });
+    if (item.src) {
+      h += '<div class="srcbox"><b>المصدر</b>' +
+        '<span>' + esc(item.src.t || '') + (item.src.p ? ' — ' + esc(item.src.p) : '') + '</span>' +
+        (item.src.u ? '<a class="srclink" dir="ltr" href="' + ea(item.src.u) + '">' + esc(item.src.u) + '</a>' : '') +
+        '</div>';
+    }
     return h;
   }
 
-  function itemView(file, itemId) {
-    var secId = file.split('/')[0];
-    var found = findItem(secId, itemId);
-    var backHref = '#/s/' + secId;
-    if (!found) return bar('…', '', backHref, '') + '<div class="empty">الصفحة غير موجودة.</div>';
-    var item = found.item;
-    var marked = isMarked(file, item.id);
-    var h = bar(item.title, '', backHref, toolButtons(marked));
+  function itemView(secId, partId, file, itemId) {
+    var p = partOf(secId, partId);
+    var backHref = '#/p/' + secId + '/' + partId;
+    var flat = [];
+    if (p) (p.groups || []).forEach(function (g) { g.items.forEach(function (it) { flat.push(it); }); });
+    var pos = -1;
+    for (var i = 0; i < flat.length; i++) if (flat[i].id === itemId && flat[i].file === file) pos = i;
+    var title = pos >= 0 ? flat[pos].title : '…';
+    var marked = isMarked(file, itemId);
+    var h = bar(title, p ? p.title : '', backHref, toolButtons(marked));
+    if (pos < 0) return h + '<div class="empty">الصفحة غير موجودة.</div>';
     h += '<div class="reading" id="reading"><div class="loading">بنجهّز النص…</div></div>';
-    var prev = found.flat[found.index - 1], next = found.flat[found.index + 1];
+    var prev = flat[pos - 1], next = flat[pos + 1];
     h += '<div class="pager">';
-    h += prev ? '<a href="#/i/' + prev.it.file + '/' + prev.it.id + '"><span>السابق</span><b>' + esc(prev.it.title) + '</b></a>'
+    h += prev ? '<a href="' + itemHref(prev.file, prev.id, secId, partId) + '"><span>السابق</span><b>' + esc(prev.title) + '</b></a>'
       : '<a class="dis"><span>السابق</span><b>—</b></a>';
-    h += next ? '<a href="#/i/' + next.it.file + '/' + next.it.id + '"><span>التالي</span><b>' + esc(next.it.title) + '</b></a>'
+    h += next ? '<a href="' + itemHref(next.file, next.id, secId, partId) + '"><span>التالي</span><b>' + esc(next.title) + '</b></a>'
       : '<a class="dis"><span>التالي</span><b>—</b></a>';
     h += '</div>';
     return h;
   }
 
   function aboutView() {
-    var h = bar('عن التطبيق', 'تسبيح', '#/', '');
-    h += '<div class="reading"><h2>إيه اللي جوه تسبيح</h2>' +
-      '<p>الأجبية كاملة: باكر، الثالثة، السادسة، التاسعة، الغروب، النوم، نصف الليل، الستار — بكل الافتتاحيات والطلبات والمزامير والأناجيل والقطع.</p>' +
-      '<p>التسبحة: الإبصلمودية السنوية كاملة (الهوسات واللبش، الثيؤطوكيات، الذكصولوجيات، أرباع الناقوس، الإبصاليات) والإبصلمودية الكيهكية.</p>' +
-      '<p>البصخة: دلال أسبوع الآلام كامل من سبت لعازر إلى عيد القيامة — النبوات والعظات والبولس والأناجيل والطروحات.</p>' +
-      '<h2>المصادر</h2>' +
-      '<p>النصوص: موقع الأنبا تكلا هيمانوت (st-takla.org) — الأجبية، والإبصلمودية السنوية والكيهكية، ودلال أسبوع الآلام.</p>' +
+    var single = (IDX.sections || []).length === 1;
+    var h = bar('عن التطبيق', IDX.sections[0].title, '#/', '');
+    h += '<div class="reading">';
+    if (single) {
+      h += '<h2>إيه اللي جوه الأجبية</h2>' +
+        '<p>الصلوات السبع وصلاتا النوم والستار، كل ساعة بنصها الكامل: مقدمة الساعة، الصلاة الربانية، صلاة الشكر، المزمور الخمسون، مزامير الساعة بنصها، الإنجيل، القطع، الثلاث تقديسات، قانون الإيمان، التحليل، والطلبة.</p>' +
+        '<p>نصف الليل بخدماته الثلاث، وصلاة الستار بكل مزاميرها.</p>';
+    } else {
+      h += '<h2>إيه اللي جوه تسبيح</h2>' +
+        '<p>الأجبية: الصلوات السبع وصلاتا النوم والستار، كل ساعة بنصها الكامل — مقدمة الساعة، الصلاة الربانية، صلاة الشكر، المزمور الخمسون، مزامير الساعة، الإنجيل، القطع، الثلاث تقديسات، قانون الإيمان، التحليل، والطلبة.</p>' +
+        '<p>التسبحة: ترتيب نصف الليل وعشية وباكر، والإبصلمودية السنوية كاملة (الهوسات واللبش، الثيؤطوكيات، الذكصولوجيات، أرباع الناقوس، الإبصاليات)، والإبصلمودية الكيهكية.</p>' +
+        '<p>البصخة: دلال أسبوع الآلام كامل من سبت لعازر إلى عيد القيامة — النبوات والعظات والبولس والأناجيل والطروحات.</p>';
+    }
+    h += '<h2>المصادر</h2>' +
+      '<p>النصوص: موقع الأنبا تكلا هيمانوت (st-takla.org) — الأجبية، والإبصلمودية السنوية والكيهكية، ودلال أسبوع الآلام. وتحت كل صفحة سطر بالمصدر والموضع ورابطه.</p>' +
       '<p>ترتيب التسبحة (عشية، نصف الليل، باكر): tasbeha.org — «The Arrangement of the Holy Psalmody»، وكتاب «تسبحة عشية» للقمص تادرس يعقوب على الأنبا تكلا.</p>' +
       '<p>اللي لسه بلا سند: القطع والتحليل الثابتة لكل ساعة من ساعات البصخة، ولم تُضَف.</p>' +
       '<h2>ملاحظة</h2>' +
@@ -266,19 +514,56 @@
     window.scrollTo(0, 0);
     if (!parts.length) { h = homeView(); }
     else if (parts[0] === 's') { h = sectionView(parts[1]); }
+    else if (parts[0] === 'p') { location.replace('#/r/' + parts[1] + '/' + parts[2] + '/0'); return; }
+    else if (parts[0] === 'r') { h = readerView(parts[1], parts[2], parseInt(parts[3], 10) || 0); }
     else if (parts[0] === 'i') {
       var itemId = parts[parts.length - 1];
-      var file = parts.slice(1, -1).join('/');
-      h = itemView(file, itemId);
-      pendingItem = { file: file, id: itemId };
+      var file = parts.slice(3, -1).join('/');
+      var p0 = partOf(parts[1], parts[2]);
+      var idx0 = 0;
+      if (p0 && p0.kind !== 'hour') {
+        var fl = [];
+        (p0.groups || []).forEach(function (g) { (g.items || []).forEach(function (x) { fl.push(x); }); });
+        for (var q = 0; q < fl.length; q++) if (fl[q].id === itemId && fl[q].file === file) { idx0 = q; break; }
+      }
+      location.replace('#/r/' + parts[1] + '/' + parts[2] + '/' + idx0);
+      return;
     } else if (parts[0] === 'about') { h = aboutView(); }
     else { h = '<div class="empty">الصفحة غير موجودة. <a href="#/">ارجع للبيت</a></div>'; }
     view.innerHTML = h;
-    if (pendingItem) { var pi = pendingItem; pendingItem = null; loadItem(pi.file, pi.id); }
+    if (!parts.length && openSec) inlOpen(openSec);
+    if (pendingReader) { var pr = pendingReader; pendingReader = null; readerBoot(pr); }
+    if (pendingItem) { var pi = pendingItem; pendingItem = null; loadItem(pi.file, pi.id, pi.sec, pi.part); }
+    if (pendingHour) { var ph = pendingHour; pendingHour = null; loadItem(ph.file, ph.id, ph.sec, ph.part); }
     afterRender(parts);
   }
 
   function afterRender(parts) {
+    var rdBox = document.getElementById('reading');
+    if (parts[0] === 'r' && rdBox && !rdBox.dataset.sw) {
+      rdBox.dataset.sw = '1';
+      var sx = null, sy = null;
+      rdBox.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      rdBox.addEventListener('touchend', function (e) {
+        if (sx == null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        sx = null; sy = null;
+        if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+        if (dx < 0) readerGo(1); else readerGo(-1);
+      }, { passive: true });
+    }
+    if (parts[0] === 'r' && !document.body.dataset.rdkeys) {
+      document.body.dataset.rdkeys = '1';
+      document.addEventListener('keydown', function (e) {
+        if (!/^#\/r\//.test(location.hash)) return;
+        if (e.key === 'ArrowLeft') readerGo(1);
+        else if (e.key === 'ArrowRight') readerGo(-1);
+      });
+    }
     var q = document.getElementById('q');
     if (q) {
       q.addEventListener('input', function () { doSearch(q.value); });
@@ -297,7 +582,7 @@
   }
 
   /* ---------------- item loading ---------------- */
-  function loadItem(file, itemId) {
+  function loadItem(file, itemId, secId0, partId0) {
     var box = document.getElementById('reading');
     if (!box) return;
     getJSON(dataURL(file)).then(function (j) {
@@ -306,10 +591,9 @@
       else if (j.id === itemId || !j.id) item = j;
       if (!item) throw new Error('missing');
       box.innerHTML = renderItem(item);
-      var secId = file.split('/')[0];
+      var secId = secId0 || file.split('/')[0];
       var sec = sectionOf(secId);
-      var found = findItem(secId, itemId);
-      setResume(file, itemId, item.title, sec ? sec.title : '');
+      setResume(file, itemId, item.title, sec ? sec.title : '', secId, partId0 || '');
       var t = document.querySelector('.appbar .tt b');
       if (t && item.title) t.textContent = item.title;
       var st = document.querySelector('[data-act="mark"]');
@@ -355,7 +639,7 @@
       out.forEach(function (x) {
         var sec = sectionOf(x.s);
         var sn = snippet(x.x || '', t);
-        h += '<a class="hit" href="#/i/' + x.f + '/' + x.i + '"><b>' + esc(x.t) + '</b><span>' +
+        h += '<a class="hit" href="' + itemHref(x.f, x.i, x.s, x.p) + '"><b>' + esc(x.t) + '</b><span>' +
           esc((sec ? sec.title : '') + (x.g ? ' · ' + x.g : '')) + (sn ? '<br>' + esc(sn) : '') + '</span></a>';
       });
       h += '</div>';
@@ -365,6 +649,34 @@
 
   /* ---------------- global actions ---------------- */
   document.addEventListener('click', function (e) {
+    var tile = e.target.closest ? e.target.closest('#tiles a.tile') : null;
+    if (tile) {
+      e.preventDefault();
+      var sid = tile.getAttribute('data-sec');
+      if (openSec === sid) inlClose(); else inlOpen(sid);
+      return;
+    }
+    var x = e.target.closest ? e.target.closest('[data-inl="close"]') : null;
+    if (x) { e.preventDefault(); inlClose(); return; }
+    var rd = e.target.closest ? e.target.closest('[data-rd]') : null;
+    if (rd) {
+      e.preventDefault();
+      var act2 = rd.getAttribute('data-rd');
+      if (act2 === 'prev') readerGo(-1);
+      else if (act2 === 'next') readerGo(1);
+      else if (act2 === 'toc') {
+        var tb = document.getElementById('rdtoc');
+        var pb0 = document.getElementById('rdparts');
+        if (pb0) pb0.hidden = true;
+        if (tb) { tb.hidden = !tb.hidden; rd.classList.toggle('on', !tb.hidden); }
+      } else if (act2 === 'parts') {
+        var pb = document.getElementById('rdparts');
+        var tbx = document.getElementById('rdtoc');
+        if (tbx) tbx.hidden = true;
+        if (pb) { pb.hidden = !pb.hidden; rd.classList.toggle('on', !pb.hidden); }
+      }
+      return;
+    }
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b) return;
     var act = b.getAttribute('data-act');
@@ -396,6 +708,9 @@
       getJSON('data/index.json')
     ]).then(function (r) {
       IDX = r[0]; SEARCH = [];
+      buildMaps();
+      var om = location.search.match(/[?&]open=([a-z0-9]+)/i);
+      if (om && sectionOf(om[1])) openSec = om[1];
       route();
     }).catch(function () {
       view.innerHTML = '<div class="empty">التطبيق ما قدرش يفتح. افتحه من النت مرة واحدة.</div>';
