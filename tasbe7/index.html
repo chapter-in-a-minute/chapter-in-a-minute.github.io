@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تسبيح — الأجبية والتسبحة والبصخة</title>
 <meta name="description" content="تسبيح: الأجبية كاملة، والتسبحة (الإبصلمودية السنوية والكيهكية)، والبصخة كاملة — تعمل بدون إنترنت.">
-<meta name="app-build" content="tasbe7-20261213-0800">
+<meta name="app-build" content="tasbe7-20261213-1132">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5efe3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -20,9 +20,9 @@
 <script>
 try{
   var s=JSON.parse(localStorage.getItem('tasbe7.settings')||'{}');
-  document.documentElement.setAttribute('data-theme', s.night?'night':'day');
+  document.documentElement.setAttribute('data-theme', s.night?'dark':'day');
   if(s.fs) document.documentElement.style.setProperty('--fs', s.fs+'%');
-  if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','night');
+  if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','dark');
 }catch(e){}
 </script>
 <style id="b17-tasbe7-back">#b17Back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:10px;z-index:60;display:none;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;background:#fff;color:#7c2233;border:1px solid #e2d6c3;font:700 13px/1 system-ui,-apple-system,Tahoma,Arial,sans-serif;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
