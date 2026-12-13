@@ -27,9 +27,19 @@
       return out;
     });
   }
+  /* رقم القراءة قبل المرجع: «6: أي 29: 21-25» تبقى «القراءة 6: أي 29: 21-25» */
+  var RDG = null;
+  function rdNum(s) {
+    if (!RDG) RDG = new RegExp('\\s(\\d{1,2})\\s*:\\s*(?=(?:' + AR_BOOKS.join('|') + ')\\s*\\d)', 'g');
+    return String(s == null ? '' : s).replace(RDG, function (m, d, off, whole) {
+      var before = whole.slice(Math.max(0, off - 14), off + 1);
+      if (/الساعة\s*$/.test(before)) return m;
+      return ' القراءة ' + d + ': ';
+    });
+  }
   /* العنوان: مجموعة المراجع تفضل في سطر واحد لو مش طويلة */
   function escT(s) {
-    return esc(s).replace(/(<bdi class="ref" dir="ltr">[^<]*<\/bdi>(?:\s*[؛;،,]\s*<bdi class="ref" dir="ltr">[^<]*<\/bdi>)+)/g, function (m) {
+    return esc(rdNum(s)).replace(/(<bdi class="ref" dir="ltr">[^<]*<\/bdi>(?:\s*[؛;،,]\s*<bdi class="ref" dir="ltr">[^<]*<\/bdi>)+)/g, function (m) {
       var txt = m.replace(/<[^>]+>/g, '');
       return txt.length <= 42 ? '<span class="refgrp">' + m + '</span>' : m;
     });
@@ -738,7 +748,7 @@
     for (var i = 0; i < parts.length; i++) {
       var seg = parts[i];
       if (!seg) continue;
-      out += (i % 2 === 1) ? '<span class="lat" dir="ltr">' + esc(seg) + '</span>' : esc(seg);
+      out += (i % 2 === 1) ? '<span class="lat" dir="ltr">' + esc(seg) + '</span>' : escT(seg);
     }
     return out;
   }
