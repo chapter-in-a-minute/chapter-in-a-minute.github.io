@@ -13,7 +13,7 @@ const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const APP = 'إصحاح X دقيقة';
 const APPX = 'إصحاح <span class="x">X</span> دقيقة';
-const arsc = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const arsc = n => String(n);   // قرار أبونا (٤:٤٩): أرقام المراجع لاتينية — المحوّل اتلغى
 const cleanQ = s => String(s || '').replace(/^[\s"'“”«»﴿﴾]+/, '').replace(/[\s"'“”«»﴿﴾]+$/, '');
 
 // ---------- hero verse picker: a verse must stand on its own and carry hope ----------

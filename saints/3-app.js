@@ -18,7 +18,7 @@
     return s;
   }
   function firstLetter(n) { return (String(n || '؟').trim()[0] || '؟'); }
-  function n2(x) { return String(x).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); }
+  function n2(x) { return String(x); }   // قرار أبونا (٤:٤٩): أرقام المراجع لاتينية — المحوّل اتلغى
 
   function getZoom() { var v = parseFloat(localStorage.getItem('saints-z')); return isFinite(v) ? v : 1; }
   function setZoom(v) { localStorage.setItem('saints-z', String(v)); root.style.setProperty('--z', v); }
