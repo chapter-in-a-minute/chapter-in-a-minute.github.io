@@ -27,7 +27,7 @@
   }
   function plBadge(s) { return plLow(s) ? '<span class="tag warn">راجعها</span>' : ''; }
 
-  var PEND_SUG = false;   /* دُس على الاقتراح قبل ما النص يجهز — ننفّذه أول ما يجهز */
+  var AUTO_RETRY = 0, PEND_SUG = false;   /* دُس على الاقتراح قبل ما النص يجهز — ننفّذه أول ما يجهز */
   var PONG = false, SUG_MORE = false, SUG_START = 0, SUG_RESTARTS = 0;  /* مراقب العامل الخلفي */
   var PRESSED = false;    /* دُس على «اقترح» — لازم يفضل فيه رد ظاهر، مش توست بيختفي */
   var NEEDTXT = false;    /* دُس والكلام أقل من فقرة */
@@ -84,7 +84,7 @@
     W.onmessage = function (e) {
       var m = e.data || {};
       if (m.t === 'progress') { PROG = m.p; LOADMSG = m.msg || LOADMSG; petWorker(); renderSoft(); }
-      else if (m.t === 'ready') { clearTimeout(startWorker._t); READY = true; ERR = null; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); setTimeout(askWarmData, 25000); if (route() === 's') needFull(); if (PEND_SUG) { PEND_SUG = false; setTimeout(askSuggest, 80); } if (BUSY && PRESSED) { setTimeout(sendSuggest, 120); } if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
+      else if (m.t === 'ready') { clearTimeout(startWorker._t); READY = true; ERR = null; AUTO_RETRY = 0; BOOKS = m.books || []; window.__tansiq = { ready: true }; render(); setTimeout(askWarmData, 25000); if (route() === 's') needFull(); if (PEND_SUG) { PEND_SUG = false; setTimeout(askSuggest, 80); } if (BUSY && PRESSED) { setTimeout(sendSuggest, 120); } if (AUTODEMO && !AUTODONE) { AUTODONE = true; demo(); setTimeout(askSuggest, 120); } }
       else if (m.t === 'pong') { PONG = true; }
       else if (m.t === 'notready') { BUSY = false; PEND_SUG = true; render(); }
       else if (m.t === 'sayings') { SAY = true; clearTimeout(askWarmData._t); askWarmData._t = setTimeout(askWarmData, 3000); if (SUG && SUG_NOQ) { SUG_NOQ = false; askSuggest(); } else render(); }
@@ -144,7 +144,20 @@
       else if (m.t === 'planprogress') { PLMSG = m.msg || PLMSG; PLPCT = m.p || 0; if (route() === 'p') renderSoftPlan(); }
       else if (m.t === 'plan') { PLBUSY = false; PLERR = null; PL = { data: m.data, txt: m.q || '', ui: load(LS_PLUI, { chg: {}, rm: {}, add: [], appr: {} }) }; PL.ui.add = PL.ui.add || []; PL.ui.appr = PL.ui.appr || {}; window.__tansiq = window.__tansiq || {}; window.__tansiq.plan = (m.data.slots || []).length; render(); window.scrollTo(0, 0); }
       else if (m.t === 'planerr') { PLBUSY = false; PLERR = m.msg || 'حصل خطأ'; if (route() === 'p') render(); else toast('تعذّر تجهيز الإضافات'); }
-      else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
+      else if (m.t === 'error') {
+        /* أول فتحة بعد بناء جديد: بنحاول تاني لوحدنا مرة قبل ما نعلن فشل */
+        BUSY = false;
+        if (!AUTO_RETRY) {
+          AUTO_RETRY = 1; READY = false; ERR = null; PROG = 0;
+          LOADMSG = 'بيحاول تاني…';
+          toast('النت اتعثر — بحاول تاني');
+          render();
+          setTimeout(function () { restart(false); }, 1200);
+        } else {
+          READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0;
+          toast('تعذّر تحميل النص — دوس «حاول تاني»'); render();
+        }
+      }
     };
     W.postMessage({ cmd: 'init' });
   }
@@ -412,8 +425,8 @@
     var nV0 = (SUG.verses || []).length;
     var h = '<div class="card">' + (nV0 ? '<h2><span class="dot"></span>آيات مقترحة على كلامك (' + esc(String(nV0)) + ')</h2>' : '');
     if (SUG.via === 'words') h += '<p class="hint">مفيش موضوع من مواضيع التطبيق واضح في كلامك، فالآيات دي اللي نصها فيه كلمات من مقالك — راجعها قبل ما تضيفها.</p>';
-    if (!SAY && QERR) h += '<p class="hint" id="qmsg">أقوال الآباء ما وصلتش. <button class="btn ghost small" data-a="retry-q">حاول تاني</button></p>';
-    else if (!SAY) h += '<p class="hint" id="qmsg">بجيب أقوال الآباء…</p>';
+    if (SHOW_SAYINGS && !SAY && QERR) h += '<p class="hint" id="qmsg">أقوال الآباء ما وصلتش. <button class="btn ghost small" data-a="retry-q">حاول تاني</button></p>';
+    else if (SHOW_SAYINGS && !SAY) h += '<p class="hint" id="qmsg">بجيب أقوال الآباء…</p>';
     if (SUG.topics && SUG.topics.length) {
       var names = { love: 'المحبة', repent: 'التوبة', faith: 'الإيمان', hope: 'الرجاء', pray: 'الصلاة', humility: 'الاتضاع', service: 'الخدمة', peace: 'السلام', trial: 'الضيق', thanks: 'الشكر', joy: 'الفرح', patience: 'الصبر', salvation: 'الخلاص', sin: 'الخطية', heal: 'الشفاء', shepherd: 'الراعي', light: 'النور', mary: 'العذراء', cross: 'الصليب', resurrect: 'القيامة', grace: 'النعمة', giving: 'العطاء', feargod: 'مخافة الله', word: 'الكلمة', church: 'الكنيسة', family: 'الأسرة', death: 'الرحيل', nativity: 'الميلاد', youth: 'الشباب' };
       h += '<div class="chips">' + SUG.topics.map(function (x) { return '<span class="chip">' + esc(x.name || names[x.id] || x.id) + '</span>'; }).join('') + '</div>';

@@ -134,9 +134,19 @@ function netJson(url, onProgress) {
 function fetchJson(url, onProgress) {
   /* أوفلاين: الكاش الأول على طول، ومفيش داعي نستنى الشبكة */
   if (navigator.onLine === false) return cacheJson(url).catch(function () { return netJson(url, onProgress); });
-  return netJson(url, onProgress).catch(function (err) {
-    return cacheJson(url).catch(function () { throw err; });
-  });
+  /* أول فتحة بعد بناء جديد: الملف ممكن يبقى لسه بيوصل أو النت يقطع لحظة.
+     بنحاول تاني مرتين بهدوء قبل ما نعلن فشل. */
+  function attempt(n) {
+    return netJson(url, onProgress).catch(function (err) {
+      return cacheJson(url).catch(function () {
+        if (n < 2) {
+          return new Promise(function (res) { setTimeout(res, 700 * (n + 1)); }).then(function () { return attempt(n + 1); });
+        }
+        throw err;
+      });
+    });
+  }
+  return attempt(0);
 }
 
 /* الأقوال: مرحلة مستقلة، ولو فشلت الاقتراح بيكمّل من غيرها */
