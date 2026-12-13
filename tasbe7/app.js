@@ -383,9 +383,33 @@
     var node = box.cloneNode(true);
     node.removeAttribute('id');
     node.style.background = bg;
-    OUT = { node: node, top: r.top + window.scrollY, left: r.left + window.scrollX, w: r.width, h: Math.min(r.height, Math.max(320, window.innerHeight * 1.1)), fwd: fwd };
+    OUT = { node: node, top: r.top + window.scrollY, left: r.left + window.scrollX, w: r.width, h: Math.max(320, Math.min(r.height, window.innerHeight)), fwd: fwd };
   }
   function reducedMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+
+  /* تشغيل الورقة اللي بتخرج — نفس الحركة في القارئ وفي الرجوع لصفحة الساعات */
+  function playGhost() {
+    var gh = OUT; OUT = null;
+    if (!gh || !gh.node || reducedMotion()) return;
+    var node = gh.node;
+    node.className = 'reading rdghost';
+    node.style.position = 'absolute';
+    node.style.top = gh.top + 'px';
+    node.style.left = gh.left + 'px';
+    node.style.width = gh.w + 'px';
+    node.style.height = gh.h + 'px';
+    node.style.overflow = 'hidden';
+    node.style.margin = '0';
+    node.style.pointerEvents = 'none';
+    node.style.zIndex = '40';
+    document.body.appendChild(node);
+    node.classList.add(gh.fwd ? 'outL' : 'outR');
+    document.documentElement.classList.add('turning');
+    setTimeout(function () {
+      if (node.parentNode) node.parentNode.removeChild(node);
+      document.documentElement.classList.remove('turning');
+    }, 470);
+  }
 
   /* ---- سطر النسبة: الأب · العمل · الموضع · الشاهد · المصدر المنشور ---- */
   var AR_BOOKS = ['أر','مز','يو','مت','لو','مر','أع','رو','١كو','٢كو','كو','غل','أف','في','١تس','٢تس','١تي','٢تي','عب','يع','١بط','٢بط','١يو','٢يو','٣يو','يه','رؤ','دا','إش','أي','أم','جا','نش','صف','حج','زك','مل','حز','يون','ملا','١صم','٢صم','١مل','٢مل','عد','تث','خر','لا','يش','قض','را','عز','نح','أس','ها','عو','مي','حب','سي','بار','طو','١مك','٢مك','أش','حك','هو','يوئ','بط','تك','مرا','أشع','أشعيا','إشعياء','إرميا','أرميا','مزمور','مزامير','يوحنا','لوقا','متى','مرقس','أعمال','خروج','سيراخ','زكريا','أمثال','تكوين','عاموس','أيوب','هوشع','حكمة','حبقوق','مراثي','تثنية','عدد','لاويين','يشوع','قضاة','صموئيل','ملوك','أخبار','عزرا','نحميا','أستير','جامعة','نشيد','حزقيال','دانيال','يوئيل','عوبديا','يونان','ميخا','ناحوم','صفنيا','حجي','ملاخي','رومية','كورنثوس','غلاطية','أفسس','فيلبي','كولوسي','تسالونيكي','تيموثاوس','تيطس','فليمون','عبرانيين','يعقوب','بطرس','يهوذا','رؤيا'];
@@ -631,15 +655,29 @@
     var pg = RD.pages[i];
     var part = (RD.parts || [])[RD.pi] || { from: 0, to: RD.pages.length - 1 };
     var pos = document.getElementById('rdpos');
-    if (pos) pos.textContent = (i - part.from + 1) + ' من ' + (part.to - part.from + 1) + (i === part.to ? ' — آخر القسم' : '');
+    if (pos) {
+      if (RD.sec === 'agpeya') {
+        pos.textContent = (i + 1) + ' من ' + RD.pages.length + (i === RD.pages.length - 1 ? ' — آخر الساعة' : '');
+      } else {
+        pos.textContent = (i - part.from + 1) + ' من ' + (part.to - part.from + 1) + (i === part.to ? ' — آخر القسم' : '');
+      }
+    }
     renderParts();
-    var tt = document.querySelector('.appbar .tt b');
-    if (tt) tt.innerHTML = escT(pg.t);
+    var tt = document.querySelector('.appbar .tt b'), tti = document.querySelector('.appbar .tt i');
+    if (RD.sec === 'agpeya') {
+      var pt = (RD.parts || [])[RD.pi] || {};
+      if (tt) tt.innerHTML = escT(RD.partTitle || 'الأجبية');
+      if (tti) {
+        var subT = (pt.title && pg.t && pt.title !== pg.t) ? (pt.title + ' · ' + pg.t) : (pt.title || pg.t || '');
+        tti.innerHTML = escT(subT);
+      }
+    } else if (tt) tt.innerHTML = escT(pg.t);
     var prev = document.querySelector('[data-rd="prev"]'), next = document.querySelector('[data-rd="next"]');
-    if (prev) prev.disabled = (i <= part.from);
+    /* الأجبية: التقليب متواصل جوه الساعة، وآخر صفحة «التالي» بترجع لصفحة الساعات */
+    var hourFlow = (RD.sec === 'agpeya');
+    if (prev) prev.disabled = !hourFlow && (i <= part.from);
     if (next) {
-      var last = (i >= part.to);
-      next.disabled = last;
+      next.disabled = !hourFlow && (i >= part.to);
       next.textContent = 'التالي ›';
     }
     save(K_RESUME, { f: pg.file, i: pg.id, t: pg.t, s: RD.partTitle, sec: RD.sec, p: RD.part, n: i, tot: RD.pages.length, at: Date.now() });
@@ -672,7 +710,7 @@
         setTimeout(function () {
           if (gh.node.parentNode) gh.node.parentNode.removeChild(gh.node);
           document.documentElement.classList.remove('turning');
-        }, 560);
+        }, 470);
       }
       var st = document.querySelector('[data-act="mark"]');
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
@@ -701,12 +739,17 @@
         return;
       }
       var svcs = (spec.part === 'midnight') ? hourServices(pages) : [{ title: '', from: 0, to: pages.length - 1 }];
+      var startI = (spec.idx === -1) ? (pages.length - 1) : Math.max(0, Math.min(spec.idx || 0, pages.length - 1));
       RD = { sec: spec.sec, part: spec.part, partTitle: p ? p.title : '', pages: pages,
-             i: Math.max(0, Math.min(spec.idx || 0, pages.length - 1)),
+             i: startI,
              svc: 0, svcs: svcs,
              partsBySvc: svcs.map(function (s) { return partsOfRange(pages, s.from, s.to); }),
              unit: p && p.kind === 'hour' ? 'صلاة في ' + (p.title || '') : 'صفحة' };
-      RD.parts = RD.partsBySvc[0];
+      /* الخدمة الصح: نصف الليل ثلاث خدمات، فلازم نعرف إحنا في أنهي واحدة */
+      for (var sk = 0; sk < svcs.length; sk++) {
+        if (startI >= svcs[sk].from && startI <= svcs[sk].to) { RD.svc = sk; break; }
+      }
+      RD.parts = RD.partsBySvc[RD.svc] || RD.partsBySvc[0];
       RD.pi = partIndexOf(RD.i);
       showPage(RD.i);
     });
@@ -783,11 +826,14 @@
     if (!RD) return;
     var part = (RD.parts || [])[RD.pi] || { from: 0, to: RD.pages.length - 1 };
     var i = RD.i + d;
-    if (i < part.from || i > part.to) return;
-    readerJump(i);
+    var hour = (RD.sec === 'agpeya');     /* جوه الساعة: مفيش وقفة بين مقدمة/مزامير/إنجيل/قطع/ختام */
+    var lo = hour ? 0 : part.from, hi = hour ? RD.pages.length - 1 : part.to;
+    if (i >= lo && i <= hi) { readerJump(i); return; }
+    if (!hour) return;
+    /* خلصت الساعة (أو إحنا في أولها): نرجع لصفحة الساعات */
+    turnSound(); captureOut(d > 0);
+    location.hash = '#/s/' + RD.sec;
   }
-
-
 
   function wrapLatin(raw) {
     var parts = String(raw).split(/([A-Za-z][A-Za-z0-9 ''’\-;:,.\/]*[A-Za-z0-9.;:])/);
@@ -914,7 +960,7 @@
     if (!parts.length) { h = homeView(); }
     else if (parts[0] === 's') { h = sectionView(parts[1]); }
     else if (parts[0] === 'p') { location.replace('#/r/' + parts[1] + '/' + parts[2] + '/0'); return; }
-    else if (parts[0] === 'r') { h = readerView(parts[1], parts[2], parseInt(parts[3], 10) || 0); }
+    else if (parts[0] === 'r') { h = readerView(parts[1], parts[2], parts[3] === 'end' ? -1 : (parseInt(parts[3], 10) || 0)); }
     else if (parts[0] === 'i') {
       var itemId = parts[parts.length - 1];
       var file = parts.slice(3, -1).join('/');
@@ -935,6 +981,7 @@
     var hb = view.querySelector('.hback');
     if (hb) document.getElementById('app').appendChild(hb);
     if (!parts.length && openSec) inlOpen(openSec);
+    if (!pendingReader && OUT && !document.getElementById('reading')) playGhost();
     if (pendingReader) { var pr = pendingReader; pendingReader = null; readerBoot(pr); }
     if (pendingItem) { var pi = pendingItem; pendingItem = null; loadItem(pi.file, pi.id, pi.sec, pi.part); }
     if (pendingHour) { var ph = pendingHour; pendingHour = null; loadItem(ph.file, ph.id, ph.sec, ph.part); }

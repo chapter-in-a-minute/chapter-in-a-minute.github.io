@@ -205,25 +205,43 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
 .rdtoc-a.on{background:var(--bg);color:var(--acc);font-weight:700}
 .rdpager .rdbtn{flex:1 1 0;min-height:52px;background:var(--card);border:1.5px solid var(--gold);border-radius:16px;color:var(--acc);font-family:"HubPlex",sans-serif;font-weight:700;font-size:.9rem;box-shadow:var(--sh)}
 .rdpager .rdbtn:disabled{opacity:.4;border-color:var(--line);color:var(--mut)}
-/* تقليب ورق حقيقي: الصفحة القديمة تخرج من جنب والجديدة تدخل من الجنب التاني — الاتنين مع بعض */
-.reading.turninR{animation:pageInRight .5s cubic-bezier(.3,.7,.3,1) both}
-.reading.turninL{animation:pageInLeft .5s cubic-bezier(.3,.7,.3,1) both}
-@keyframes pageInRight{from{transform:translateX(34%)}to{transform:translateX(0)}}
-@keyframes pageInLeft{from{transform:translateX(-34%)}to{transform:translateX(0)}}
-.reading.rdghost{animation:none!important;box-shadow:0 18px 40px rgba(60,40,20,.22);will-change:transform,opacity}
-.reading.rdghost.outL{transform-origin:100% 50%;animation:pageOutLeft .5s cubic-bezier(.42,.05,.35,1) forwards!important}
-.reading.rdghost.outR{transform-origin:0% 50%;animation:pageOutRight .5s cubic-bezier(.42,.05,.35,1) forwards!important}
-@keyframes pageOutLeft{
-  0%{opacity:1;transform:perspective(1400px) rotateY(0) translateX(0)}
-  55%{opacity:1;transform:perspective(1400px) rotateY(-22deg) translateX(-58%)}
-  100%{opacity:.9;transform:perspective(1400px) rotateY(-34deg) translateX(-114%)}
+/* ══════════════════════════════════════════════════════════════
+   v25 — تقليب الورق: الورقة تنطوي وتقلب على الصفحة اللي بعدها
+   التقدّم: المفصلة على الحافة اليمين، الورقة ترفع من الشمال وتقلب لليمين.
+   الرجوع: بالعكس بالظبط، المفصلة على الشمال والورقة تقلب لليسار.
+   transform/opacity بس · --fold ٤٠٠ مللي · لو داس بسرعة الورقة القديمة
+   بتتشال فورًا والحركة الجديدة بتبدأ من مكانها — مفيش تكديس.
+   ══════════════════════════════════════════════════════════════ */
+:root{--fold:400ms}
+.reading{backface-visibility:hidden}
+.reading.rdghost{animation:none!important;box-shadow:0 26px 54px rgba(60,40,20,.3);will-change:transform,opacity;transform-style:preserve-3d}
+.reading.rdghost.outL{transform-origin:100% 50%;animation:foldFwd var(--fold) cubic-bezier(.42,.06,.3,1) forwards!important}
+.reading.rdghost.outR{transform-origin:0% 50%;animation:foldBack var(--fold) cubic-bezier(.42,.06,.3,1) forwards!important}
+.reading.rdghost::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:foldShade var(--fold) ease-out forwards}
+.reading.rdghost.outL::after{background:linear-gradient(to left,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
+.reading.rdghost.outR::after{background:linear-gradient(to right,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
+@keyframes foldFwd{
+  0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
+  32%{opacity:1;transform:perspective(1900px) rotateY(28deg) translateZ(12px)}
+  68%{opacity:.94;transform:perspective(1900px) rotateY(64deg) translateZ(6px)}
+  100%{opacity:0;transform:perspective(1900px) rotateY(102deg) translateZ(0)}
 }
-@keyframes pageOutRight{
-  0%{opacity:1;transform:perspective(1400px) rotateY(0) translateX(0)}
-  55%{opacity:1;transform:perspective(1400px) rotateY(22deg) translateX(58%)}
-  100%{opacity:.9;transform:perspective(1400px) rotateY(34deg) translateX(114%)}
+@keyframes foldBack{
+  0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
+  32%{opacity:1;transform:perspective(1900px) rotateY(-28deg) translateZ(12px)}
+  68%{opacity:.94;transform:perspective(1900px) rotateY(-64deg) translateZ(6px)}
+  100%{opacity:0;transform:perspective(1900px) rotateY(-102deg) translateZ(0)}
 }
-@media(prefers-reduced-motion:reduce){.reading.turninR,.reading.turninL,.reading.rdghost.outL,.reading.rdghost.outR{animation:none!important}}
+@keyframes foldShade{0%{opacity:0}38%{opacity:.5}100%{opacity:1}}
+/* الصفحة الجديدة بتستقر من تحت الورقة المنطوية — نفس التوقيت */
+.reading.turninR{animation:unfoldInR var(--fold) cubic-bezier(.22,.72,.24,1) both}
+.reading.turninL{animation:unfoldInL var(--fold) cubic-bezier(.22,.72,.24,1) both}
+@keyframes unfoldInR{from{opacity:.55;transform:translateX(-1.6%) scale(.996)}to{opacity:1;transform:none}}
+@keyframes unfoldInL{from{opacity:.55;transform:translateX(1.6%) scale(.996)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .reading.turninR,.reading.turninL,.reading.rdghost.outL,.reading.rdghost.outR{animation:none!important}
+  .reading.rdghost::after{animation:none!important;opacity:0!important}
+}
 
 /* التنقّل: أزرار تحت بعض بس — مفيش شرائط أفقية */
 .rdbar{flex-wrap:wrap}
