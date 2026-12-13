@@ -170,7 +170,9 @@
   /* ---------------- views ---------------- */
   function homeView() {
     if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
-    var h = '<header class="top">' +
+    var h = '<a class="bk hback" href="/" aria-label="رجوع إلى بيت أبويا">›</a>' +
+      '<div class="htop" aria-hidden="true"></div>' +
+      '<header class="top">' +
       '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
       '<h1>تسبيح</h1>' +
       '<p>' + (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') + '</p><span class="rule"></span>' +
@@ -927,7 +929,11 @@
       return;
     } else if (parts[0] === 'about') { h = aboutView(); }
     else { h = '<div class="empty">الصفحة غير موجودة. <a href="#/">ارجع للبيت</a></div>'; }
+    var ob = document.querySelector('#app > .hback');
+    if (ob) ob.parentNode.removeChild(ob);
     view.innerHTML = h;
+    var hb = view.querySelector('.hback');
+    if (hb) document.getElementById('app').appendChild(hb);
     if (!parts.length && openSec) inlOpen(openSec);
     if (pendingReader) { var pr = pendingReader; pendingReader = null; readerBoot(pr); }
     if (pendingItem) { var pi = pendingItem; pendingItem = null; loadItem(pi.file, pi.id, pi.sec, pi.part); }
