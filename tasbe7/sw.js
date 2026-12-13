@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'tasbe7-20261213-2020';
+const BUILD = 'tasbe7-20261213-2045';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -271,13 +271,13 @@ self.addEventListener('fetch', function (e) {
         if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(isNav ? './index.html' : req, cp); }); }
         return res || Promise.reject(new Error('nav-timeout'));
       }).catch(function () {
-        return caches.match(isNav ? './index.html' : req, { ignoreSearch: true }).then(function (h) { return h || caches.match('./index.html'); }).then(function (h) { return h || offline(); });
+        return caches.match(isNav ? './index.html' : req).then(function (h) { return h || caches.match('./index.html'); }).then(function (h) { return h || offline(); });
       })
     );
     return;
   }
   /* الأصول الثابتة: من الكاش الأول */
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {   /* ignoreSearch: الأصول بتتطلب بـ?v=<BUILD> والكاش مخزّن بالاسم */
+  e.respondWith(caches.match(req).then(function (hit) {
     if (hit) return hit;
     return fetch(req).then(function (res) {
       if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }

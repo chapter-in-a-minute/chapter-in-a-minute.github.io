@@ -22,7 +22,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-html,body{overflow-x:clip}
+html.turning,html.turning body{overflow-x:clip}
 body{font-family:"HubPlex",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -82,7 +82,7 @@ a.card .cn{display:inline-block;margin-top:6px;background:var(--bg);border:1px s
 a.card .go{margin-inline-start:auto;color:var(--gold);font-size:1.6rem;line-height:1}
 
 /* ---------- app bar ---------- */
-.appbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:8px 0;background:var(--bg);border-bottom:1.5px solid var(--gold);margin-bottom:14px;overflow:hidden}
+.appbar{position:sticky;top:0;z-index:60;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:14px 2px;min-height:74px;background:var(--bg);border-bottom:1px solid #b3873a;box-shadow:0 1px 0 rgba(176,141,63,.18);margin-bottom:14px;overflow:hidden}
 .appbar .bk{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:999px;background:var(--card);color:var(--acc);font-size:1.4rem;flex:0 0 auto}
 .appbar .tt{flex:1 1 auto;min-width:0;overflow:hidden}
 .appbar .tt b{display:block;font-size:.95rem;font-weight:700;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
@@ -333,7 +333,7 @@ a.door .dn{width:38px;height:38px;font-size:.95rem}
 .inl-x{border-radius:999px;padding:6px 14px;font-size:.8rem}
 
 /* ---------- الشريط العلوي في الصفحات الداخلية ---------- */
-.appbar{border-bottom:1.5px solid var(--gold);padding:10px 0;margin-bottom:16px;background:var(--bg)}
+.appbar{border-bottom:1px solid #b3873a;padding:14px 2px;margin-bottom:16px;background:var(--bg);box-shadow:0 1px 0 rgba(176,141,63,.18)}
 .appbar .bk{width:44px;height:44px;border:1.5px solid var(--gold-l);border-radius:999px;background:var(--card);font-size:1.35rem;box-shadow:var(--sh)}
 .appbar .tt b{font-family:var(--head);font-size:1.05rem;font-weight:700;line-height:1.4}
 .appbar .tt i{font-size:.78rem}
@@ -556,3 +556,6 @@ html[data-theme="night"].readpage .reading{color:#ecdfc8}
 html[data-theme="dark"].readpage{background:#151210}
 html[data-theme="dark"].readpage body{background:#151210;color:#ecdfc8}
 html[data-theme="dark"].readpage .reading{color:#ecdfc8}
+
+/* الشريط العلوي في الوضع الليلي: نفس عيلة الجزء الرابع */
+html[data-theme="night"] .appbar,html[data-theme="dark"] .appbar{border-bottom-color:rgba(217,179,106,.55);box-shadow:0 1px 0 rgba(217,179,106,.2)}

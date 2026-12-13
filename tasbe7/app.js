@@ -148,6 +148,15 @@
       '<div class="prog"><i id="progbar"></i></div>' +
       '</div>';
   }
+  /* شريط علوي واحد لكل الشاشات — نفس عيلة كاتامرس والجزء الرابع */
+  function homeBar() {
+    var titles = (IDX.sections || []).map(function (x) { return x.title; }).join(' · ');
+    return '<div class="appbar">' +
+      '<a class="bk" href="/" aria-label="رجوع إلى بيت أبويا">›</a>' +
+      '<div class="tt"><b>تسبيح</b>' + (titles ? '<i>' + esc(titles) + '</i>' : '') + '</div>' +
+      toolButtons(null) +
+      '</div>';
+  }
   function toolButtons(marked) {
     var s = settings();
     return '<div class="tools">' +
@@ -161,12 +170,11 @@
   /* ---------------- views ---------------- */
   function homeView() {
     if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
-    var h = '<header class="top">' +
+    var h = homeBar() + '<header class="top">' +
       '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
       '<h1>تسبيح</h1>' +
       '<p>' + (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') + '</p><span class="rule"></span>' +
-      '</header>' +
-      '<div class="homebar">' + toolButtons(null) + '</div>';
+      '</header>';
 
     h += dashHTML();
     h += '<div class="sbox" id="sbox">' +
@@ -307,12 +315,11 @@
   }
 
   function singleHome(sec) {
-    var h = '<header class="top">' +
+    var h = homeBar() + '<header class="top">' +
       '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
       '<h1>' + esc(sec.title) + '</h1>' +
       '<p>' + esc(sec.sub || '') + '</p><span class="rule"></span>' +
-      '</header>' +
-      '<div class="homebar">' + toolButtons(null) + '</div>';
+      '</header>';
     h += dashHTML();
     h += '<div class="sbox" id="sbox">' +
       '<svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>' +
@@ -662,7 +669,11 @@
         document.body.appendChild(gh.node);
         gh.node.classList.add(back ? 'outR' : 'outL');
         box.classList.add(back ? 'turninL' : 'turninR');
-        setTimeout(function () { if (gh.node.parentNode) gh.node.parentNode.removeChild(gh.node); }, 560);
+        document.documentElement.classList.add('turning');
+        setTimeout(function () {
+          if (gh.node.parentNode) gh.node.parentNode.removeChild(gh.node);
+          document.documentElement.classList.remove('turning');
+        }, 560);
       }
       var st = document.querySelector('[data-act="mark"]');
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
