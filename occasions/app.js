@@ -8,6 +8,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
 (async () => {
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const isoNums = t => String(t || '').replace(/\b(PG|PL)\s*[0-9]+(?:\s*:\s*[0-9]+(?:\s*[-–]\s*[0-9]+)?)?/g, m => '\u2066' + m + '\u2069').replace(/([0-9]+)\s*:\s*([0-9]+(?:\s*[-–]\s*[0-9]+)?)/g, m => '\u2066' + m + '\u2069');
   const ORN = '<svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>';
   const head = (title, sub, back) => `<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></g><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></g></svg></button><div class="bar"><a class="tbk plain" aria-hidden="true" style="pointer-events:none"><img src="/occasions/icons/icon-192.png" width="84" height="84" alt=""></a></div><div class="hd"><h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></div><a id="backPill" class="bkhub" href="${back || '/'}" aria-label="رجوع" data-back><svg class="bkar" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</a></header>`;
   const ar = n => String(n); /* أرقام إنجليزية */
@@ -77,7 +78,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   }
   function row(s, ti, i, x, sub) {
     const k = key(s.id, ti, i), done = read.includes(k);
-    return `<a class="row${done ? ' done' : ''}" href="#/d/${s.id}/${ti}/${i}"><span class="no">${done ? '✓' : ar(i + 1)}</span><span class="tx"><span class="tt">${esc(x.t)}</span><span class="sub">${esc(sub || x.ref)}</span></span>${fav.includes(k) ? '<span class="st">★</span>' : ''}</a>`;
+    return `<a class="row${done ? ' done' : ''}" href="#/d/${s.id}/${ti}/${i}"><span class="no">${done ? '✓' : ar(i + 1)}</span><span class="tx"><span class="tt">${esc(x.t)}</span><span class="sub">${esc(isoNums(sub || x.ref))}</span></span>${fav.includes(k) ? '<span class="st">★</span>' : ''}</a>`;
   }
   function section(sid) {
     const s = secs.find(x => x.id === sid); if (!s) return home();
@@ -109,10 +110,11 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     let h = head(t.n, s.name, '#/t/' + sid + '/' + ti);
     h += `<div class="sermon" style="--fs:${fs}rem;--lm:${LM[lh]}"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p><h2>${esc(x.t)}</h2>
     <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><span class="zb" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">أ−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">أ+</button></span><button class="ib lhb" data-a="lh" aria-label="تباعد الأسطر">↕ التباعد</button></div>`;
+    let elN = 0;
     x.items.forEach((it, n) => {
-      const cls = n === 0 ? 'verse' : (it.w ? 'fa' : '');
-      const pts = it.l ? `<ol class="pts">${it.l.map((z, pi) => { const dk = k + '.' + n + '.' + pi, on = done.includes(dk); return `<li class="pt${on ? ' on' : ''}" data-a="pt" data-e="${n}" data-p="${pi}" role="button" tabindex="0"><span class="ptck" aria-hidden="true">${on ? '✓' : ''}</span><span class="ptx">${esc(z)}</span></li>`; }).join('')}</ol>` : `<p class="ix">${esc(it.x)}</p>`;
-      h += `<div class="item ${cls}"><div class="ih"><span class="in">${ar(n + 1)}</span><span class="is">${esc(it.s)}</span></div>${pts}${it.r ? `<span class="rf">${esc(it.r)}</span>` : ''}${it.w ? `<span class="wh">${esc(it.w)}</span><span class="sr">${it.o ? esc(it.o) + ' · ' : ''}من تفسير القمص تادرس يعقوب ملطي، ${esc(it.c)}</span>` : ''}</div>`;
+      const cls = it.v ? 'verse' : (it.w ? 'fa' : (it.s === 'الهدف' ? 'aim' : (it.s === 'الاتجاه' ? 'dir' : '')));
+      const pts = it.l ? `<ol class="pts">${it.l.map((z, pi) => { const dk = k + '.' + n + '.' + pi, on = done.includes(dk); return `<li class="pt${on ? ' on' : ''}" data-a="pt" data-e="${n}" data-p="${pi}" role="button" tabindex="0"><span class="ptck" aria-hidden="true">${on ? '✓' : ''}</span><span class="ptx">${esc(z)}</span></li>`; }).join('')}</ol>` : (it.v ? `<p class="ix vv">${esc(it.v)}</p><p class="ix ex">${esc(it.x)}</p>` : `<p class="ix">${esc(it.x)}</p>`);
+      h += `<div class="item ${cls}"><div class="ih"><span class="in">${it.v ? ar(++elN) : ''}</span><span class="is">${esc(it.s)}</span>${it.k ? `<span class="ik">${esc(it.k)}</span>` : ''}</div>${pts}${it.r ? `<span class="rf">${esc(isoNums(it.r))}</span>` : ''}${it.w ? `<span class="wh">${esc(it.w)}</span><span class="sr">${esc(isoNums([it.o, it.c, it.src].filter(Boolean).join(' · ')))}</span>` : ''}</div>`;
     });
     const pv = i > 0 ? `<a class="ib" href="#/d/${sid}/${ti}/${i - 1}">› السابقة</a>` : '', nx = i < t.s.length - 1 ? `<a class="ib" href="#/d/${sid}/${ti}/${i + 1}">التالية ‹</a>` : '';
     h += `<div class="nav">${nx}${pv}</div></div>`;
@@ -120,7 +122,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   }
   function plain(sid, ti, i) {
     const s = secs.find(x => x.id === sid), t = s.titles[ti], x = t.s[i];
-    return [t.n + ' · ' + x.t, ''].concat(x.items.map((it, n) => ar(n + 1) + '. ' + it.s + ': ' + (it.l ? '\n' + it.l.map(z => '- ' + z).join('\n') : it.x) + (it.r ? ' (' + it.r + ')' : '') + (it.w ? ' (' + it.w + '، ' + it.c + ')' : ''))).join('\n');
+    return [t.n + ' · ' + x.t, ''].concat(x.items.map((it, n) => ar(n + 1) + '. ' + it.s + ': ' + (it.l ? '\n' + it.l.map(z => '- ' + z).join('\n') : it.x) + (it.r ? ' (' + isoNums(it.r) + ')' : '') + (it.w ? ' (' + it.w + '، ' + it.c + ')' : ''))).join('\n');
   }
   function route() {
     const p = location.hash.replace(/^#\/?/, '').split('/');
