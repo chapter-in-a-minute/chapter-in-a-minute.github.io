@@ -2,12 +2,40 @@
    تلات مراحل: (١) نص خفيف يكفي للاقتراح بسرعة، (٢) أقوال الآباء في الخلفية، (٣) النص الكامل للبحث. */
 'use strict';
 importScripts('engine.js');
+/* محرك التخطيط الجديد: جملة جملة، وكل إضافة لها دليل. */
+try { importScripts('plan.js'); } catch (e) { }
 /* بحث «اكتب بكلمة»: كلمة → آيات بنص فان دايك. لو الملف مش موجود (كاش قديم)، العامل بيكمّل
    بالاقتراحات والمحرّك القديم بدل ما يقف خالص. */
 var SC = null;
 try { importScripts('search-core.js'); SC = self.SC || null; } catch (e) { SC = null; }
 
 var T = null;                                  /* المحرّك الشغّال */
+var PLANNER = null, plLoading = false, plQ = [];   /* محرك التخطيط (plan.js) */
+
+function loadPlanner(cb) {
+  if (PLANNER) { cb(null, PLANNER); return; }
+  if (plLoading) { plQ.push(cb); return; }
+  if (!self.TansiqPlan) { cb(new Error('plan.js مش متحمّل')); return; }
+  plLoading = true;
+  postMessage({ t: 'planprogress', p: 0.1, msg: 'بجيب معجم الآيات والأقوال…' });
+  Promise.all([
+    fetchJson('data/themes.json'),
+    fetchJson('data/pairs.json'),
+    fetchJson('data/sayings.json')
+  ]).then(function (r) {
+    try { self.TansiqPlan.setBooks((r[1] && r[1].books) || []); } catch (e) { }
+    PLANNER = new self.TansiqPlan.Planner(r[0], r[2], r[1]);
+    plLoading = false;
+    var q = plQ; plQ = [];
+    q.forEach(function (f) { try { f(null, PLANNER); } catch (e) { } });
+    cb(null, PLANNER);
+  }).catch(function (e) {
+    plLoading = false;
+    var q2 = plQ; plQ = [];
+    q2.forEach(function (f) { try { f(e); } catch (e2) { } });
+    cb(e);
+  });
+}
 var SIX = null, SBIBLE = null, SNAMES = [], NAMESREADY = false;   /* فهرس البحث + نص الكتاب + الأسماء المعروفة */
 var LASTQ = null;                                                  /* آخر بحث، عشان نعيده لو الأسماء وصلت بعده */
 
@@ -230,6 +258,20 @@ function handle(e) {
   }
 
   if (m.cmd === 'suggest' && !T) { postMessage({ t: 'notready' }); return; }
+
+  if (m.cmd === 'plan') {
+    /* خطة الإضافة جوّه النص: معجم المواضيع + جمل عظات مربوطة بآياتها + الأقوال */
+    loadPlanner(function (err, P) {
+      if (err || !P) { postMessage({ t: 'planerr', msg: friendly(err || new Error('no planner')) }); return; }
+      try {
+        var pl = P.plan(String(m.text || ''), { verses: m.verses || 3, sayings: m.sayings == null ? 1 : m.sayings });
+        postMessage({ t: 'plan', data: pl, q: m.text });
+      } catch (e2) {
+        postMessage({ t: 'planerr', msg: 'حصل خطأ في تجهيز الإضافات. جرّب تاني.' });
+      }
+    });
+    return;
+  }
 
   if (m.cmd === 'suggest' && T) {
     if (!QL && !qLoading) loadQuotes();

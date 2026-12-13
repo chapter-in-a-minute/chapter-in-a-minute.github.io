@@ -9,15 +9,30 @@
   var DEF = { theme: 'light', fs: 1, lh: 3, fmt: 'siyagha', refs: true, gap: true, bookSay: true };
   var SET = load(LS_SET, DEF), ST = load(LS_ART, { orig: '', text: '', blocks: [], undo: [] });
   var W = null, READY = false, PROG = 0, BOOKS = null, LOADMSG = 'بجهّز النص…';
-  var BUSY = false, SUG = null, RES = null, Q = '', CUR = null;
+  var BUSY = false, SUG = null, RES = null, Q = '', CUR = null, SUG_WAIT = false;
+  /* الأقوال الآبائية مقفولة في الدفعة دي: البيانات متخزنة بس مش بتظهر للمستخدم
+     لحد ما يخلص فحص «عربي سليم» بالقراءة. */
+  var SHOW_SAYINGS = false;
   var SAY = false, SUG_NOQ = false, QERR = false;
   var KWRES = null, KWQ = '', KWNEED = false, KWTOT = 0, KWNM = false;            /* نتيجة صندوق «ابحث بكلمة» اللي جوّه كارت الاقتراحات */                       /* الأقوال وصلت؟ / اقتراح اتحسب قبلها */
   var FULL = false, FPROG = 0, FMSG = 'بجيب النص الكامل…', FERR = null, ERR = null;
+  /* ===== علامة الثقة: قاعدة واحدة لكل الاقتراحات (جوّه النص وفي السلة) =====
+     عتبة المحرك MIN_SCORE = 7.0؛ أي اقتراح أقل من 9 أو جاي من مطابقة كلمات
+     بيتعلّم «راجعها»، واللي جوّه النص بيفضل متعلّم لحد ما أبونا يدوس «موافق». */
+  var CONF_MIN = 7.0;
+  function plLow(s) {
+    if (!s) return true;
+    if (s.via === 'words') return true;
+    return typeof s.score !== 'number' || s.score < CONF_MIN + 2;
+  }
+  function plBadge(s) { return plLow(s) ? '<span class="tag warn">راجعها</span>' : ''; }
+
   var PEND_SUG = false;   /* دُس على الاقتراح قبل ما النص يجهز — ننفّذه أول ما يجهز */
   var PONG = false, SUG_MORE = false, SUG_START = 0, SUG_RESTARTS = 0;  /* مراقب العامل الخلفي */
   var PRESSED = false;    /* دُس على «اقترح» — لازم يفضل فيه رد ظاهر، مش توست بيختفي */
   var NEEDTXT = false;    /* دُس والكلام أقل من فقرة */
   var AUTODEMO = /[?&]demo=1/.test(location.search), AUTODONE = false;
+  var PLANDEMO = /[?&]demo=plan/.test(location.search);   /* مثال جاهز للمعاينة */
 
   function load(k, d) { try { var v = localStorage.getItem(k); if (!v) return clone(d); var o = JSON.parse(v); return Object.assign(clone(d), o); } catch (e) { return clone(d); } }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -79,16 +94,56 @@
       else if (m.t === 'full') { FULL = true; FERR = null; if (KWQ.trim().length >= 2 && KWNEED) doKw(); else if (route() === 's') render(); }
       else if (m.t === 'fullerr') { FERR = m.msg || 'حصل خطأ'; if (route() === 's') render(); }
       else if (m.t === 'needfull') { needFull(); }
+      else if (m.t === 'plan' && SUG_WAIT) {
+        SUG_WAIT = false;
+        /* نتيجة الاقتراح من محرك التخطيط: نحوّلها لنفس شكل كارت الاقتراحات */
+        clearTimeout(askSuggest._t); BUSY = false;
+        var bb2 = (m.data && m.data.basket) || [];
+        var sl2 = (m.data && m.data.slots) || [];
+        var seenRef = {}, list = [];
+        var weakN = 0;
+        var addItem = function (x, weakOnly) {
+          var ref = ((BOOKS && BOOKS[x.b - 1]) || '') + ' ' + x.c + ':' + x.v;
+          if (seenRef[ref] || list.length >= 5) return;
+          /* الآيات اللي ملهاش موضوع واضح وملهاش دليل قوي: اتنين بالكتير، ومعلَّمين «راجعها» */
+          var weak = !x.themeName && !(typeof x.score === 'number' && x.score >= 8);
+          if (weak) { if (weakOnly === false || weakN >= 2) return; weakN++; }
+          seenRef[ref] = 1;
+          list.push({
+            ref: ref, text: x.text, score: x.score,
+            why: x.themeName ? ('الموضوع: ' + x.themeName) : (x.saying ? 'عليها قول آبائي' : ''),
+            weak: weak || !!(x.saying && x.saying.weak),
+            saying: x.saying ? { father: x.saying.father, text: x.saying.text, ref: x.saying.source, link: x.saying.link || '', weak: !!x.saying.weak } : null
+          });
+        };
+        sl2.forEach(function (x) { addItem(x, false); });
+        bb2.filter(function (x) { return x.themeName || x.score >= 8; }).forEach(function (x) { addItem(x, false); });
+        /* بوابة ثقة: مفيش موضوع واضح = مفيش اقتراحات */
+        var strong = list.filter(function (x) { return !x.weak; });
+        if (!strong.length) {
+          SUG = { verses: [], sayings: [], topics: [], via: 'plan', reason: 'low-confidence' };
+        } else {
+          SUG = { verses: strong.slice(0, 5), sayings: [], topics: [], via: 'plan' };
+        }
+        if (!SHOW_SAYINGS) SUG.verses.forEach(function (v) { v.saying = null; });
+        POS = Object.create(null); SUG.hidden = {}; CUR = m.q;
+        if (!SUG.verses.length) { PRESSED = true; }
+        render();
+      }
+      else if (m.t === 'planerr') { clearTimeout(askSuggest._t); BUSY = false; toast(m.msg || 'تعذّر تجهيز الاقتراحات'); render(); }
       else if (m.t === 'suggest') { clearTimeout(askSuggest._t); BUSY = false; SUG = m.data; POS = Object.create(null); SUG.hidden = {}; CUR = m.q;
         (SUG.verses || []).forEach(function (v) { SHOWN_V[v.b + '.' + v.c + '.' + v.v] = 1; });
         (SUG.sayings || []).forEach(function (q) { if (q.qi != null) SHOWN_Q[q.qi] = 1; }); if (window.__tansiq) window.__tansiq.sug = (m.data.verses || []).length; render(); scrollToSug(); }
       else if (m.t === 'search') { RES = m.data; render(); }
       else if (m.t === 'kw') {
         KWQ = m.q || '';
-        if (m.need) { KWNEED = true; KWRES = null; needFull(); }
-        else { KWNEED = false; KWRES = m.data || []; KWTOT = m.total || KWRES.length; KWNM = !!m.named; }
+        if (m.need) { KWNEED = true; KWRES = null; if (route() === 'p') PLKWNEED = true; needFull(); }
+        else { KWNEED = false; KWRES = m.data || []; KWTOT = m.total || KWRES.length; KWNM = !!m.named; if (route() === 'p') { PLKWNEED = false; PLKWR = KWRES; } }
         render();
       }
+      else if (m.t === 'planprogress') { PLMSG = m.msg || PLMSG; PLPCT = m.p || 0; if (route() === 'p') renderSoftPlan(); }
+      else if (m.t === 'plan') { PLBUSY = false; PLERR = null; PL = { data: m.data, txt: m.q || '', ui: load(LS_PLUI, { chg: {}, rm: {}, add: [], appr: {} }) }; PL.ui.add = PL.ui.add || []; PL.ui.appr = PL.ui.appr || {}; window.__tansiq = window.__tansiq || {}; window.__tansiq.plan = (m.data.slots || []).length; render(); window.scrollTo(0, 0); }
+      else if (m.t === 'planerr') { PLBUSY = false; PLERR = m.msg || 'حصل خطأ'; if (route() === 'p') render(); else toast('تعذّر تجهيز الإضافات'); }
       else if (m.t === 'error') { BUSY = false; READY = false; ERR = m.msg || 'حصل خطأ في تحميل النص'; PROG = 0; toast('تعذّر تحميل النص'); render(); }
     };
     W.postMessage({ cmd: 'init' });
@@ -302,7 +357,8 @@
       '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(ST.text) + '</textarea>' +
       '<p class="hint">كلامك بيفضل زي ما هو حرف بحرف. التطبيق بيضيف سطور الآيات والأقوال <b>في سطر لوحدها</b>، وما بيلمسش سطر من سطورك.</p>' +
       '<div class="row">' + (ERR ? '<button class="btn" data-a="retry">حاول تاني</button>'
-        : '<button class="btn' + (READY ? '' : ' busy') + '" data-a="go-sug">' + (READY ? 'اقترح آيات وأقوال' : (PROG > 0.02 ? 'بيحمّل… ' + Math.round(PROG * 100) + '٪' : 'بيجهّز…')) + '</button>') +
+        : '<button class="btn" data-a="go-plan">جهّز المقال — آيات جوّه النص</button>') +
+      '<button class="btn ghost" data-a="go-sug">' + (READY ? 'اقترح آيات وأقوال (قايمة)' : 'اقترح آيات وأقوال') + '</button>' +
       '<button class="btn ghost" data-a="go-search">بحث في الكتاب المقدس</button></div>' +
       (has ? '<div class="row"><button class="btn ghost" data-a="go-edit">افتح المقال المحفوظ</button><button class="btn ghost" data-a="reset">ابدأ مقال جديد</button></div>' : '') +
       (READY ? '' : (ERR ? errCard('تجهيز النص', ERR, 'retry')
@@ -353,7 +409,8 @@
         '<p class="hint">الاقتراح بيشتغل على كلامك: الصق فقرة على الأقل (جملتين تلاتة) وبعد كده دوس «اقترح آيات وأقوال».</p></div>';
     }
     if (!SUG) return '';
-    var h = '<div class="card"><h2><span class="dot"></span>آيات مقترحة على كلامك (' + esc(String((SUG.verses || []).length)) + ')</h2>';
+    var nV0 = (SUG.verses || []).length;
+    var h = '<div class="card">' + (nV0 ? '<h2><span class="dot"></span>آيات مقترحة على كلامك (' + esc(String(nV0)) + ')</h2>' : '');
     if (SUG.via === 'words') h += '<p class="hint">مفيش موضوع من مواضيع التطبيق واضح في كلامك، فالآيات دي اللي نصها فيه كلمات من مقالك — راجعها قبل ما تضيفها.</p>';
     if (!SAY && QERR) h += '<p class="hint" id="qmsg">أقوال الآباء ما وصلتش. <button class="btn ghost small" data-a="retry-q">حاول تاني</button></p>';
     else if (!SAY) h += '<p class="hint" id="qmsg">بجيب أقوال الآباء…</p>';
@@ -363,21 +420,24 @@
     }
     if (!SUG.verses.length) {
       /* التطبيق بيقول السبب بنفسه بدل ما يسيب شاشة فاضية */
-      var why = SUG.reason === 'no-words'
-        ? 'مفيش كلام كفاية في المقال — اكتب جملتين تلاتة على الأقل وأنا أقترح.'
-        : (SUG.reason === 'topic-no-verses'
-          ? 'لقيت الموضوع في كلامك، بس مفيش آيات مكتوبة عليه في التطبيق.'
-          : 'مفيش آية نصها فيه كلماتك. اكتب كلمة وأنا أجيب من الكتاب.');
+      var why = SUG.reason === 'low-confidence'
+        ? 'مفيش اقتراحات واثق فيها للنص ده — مفيش موضوع واضح ولا دليل كفاية. ابحث في الكتاب المقدس بنفسك.'
+        : (SUG.reason === 'no-words'
+          ? 'مفيش كلام كفاية في المقال — اكتب جملتين تلاتة على الأقل وأنا أقترح.'
+          : (SUG.reason === 'topic-no-verses'
+            ? 'لقيت الموضوع في كلامك، بس مفيش آيات مكتوبة عليه في التطبيق.'
+            : 'مفيش آية نصها فيه كلماتك. اكتب كلمة وأنا أجيب من الكتاب.'));
       h += '<p class="hint">' + esc(why) + '</p>' +
         kwBox(true) + '</div>';
       return h;
     }
-    function whereRow(kind, i, text) {
+    function whereRow(kind, i, text, reason) {
       var ps = paras(), pi = posOf(kind, i, text), atEnd = pi < 0 || !ps[pi];
       var who = kind === 'q' ? 'الأقوال التلاتة هتتحط مع بعض بعد الفقرة' : 'هيتحط بعد الفقرة';
-      var label = !atEnd
-        ? who + ' <b>' + (pi + 1) + '</b> من ' + ps.length + ': «' + esc(paraFull(ps[pi])) + '»'
-        : (kind === 'q' ? 'الأقوال التلاتة هتتحط مع بعض في آخر المقال' : 'هيتحط في آخر المقال');
+      /* مفيش تكرار للفقرة تحت كل اقتراح: سطر قصير بمكان الإضافة وسببها */
+      var label = (kind === 'q' ? 'الأقوال التلاتة بعد ' : 'بعد ')
+        + (atEnd ? 'آخر المقال' : 'الفقرة <b>' + (pi + 1) + '</b> من ' + ps.length)
+        + (reason ? ' — ' + esc(reason) : '');
       var btns = (!atEnd && ps.length > 1)
         ? '<span class="mvp"><button class="mv" data-a="pos-up" data-k="' + kind + '" data-i="' + i + '" aria-label="فقرة أعلى">▲</button>' +
           '<button class="mv" data-a="pos-dn" data-k="' + kind + '" data-i="' + i + '" aria-label="فقرة أسفل">▼</button></span>'
@@ -397,7 +457,7 @@
         '<span class="num">' + shown + '</span>' +
         '<button class="x" data-a="dismiss" data-k="v" data-i="' + i + '" aria-label="إلغاء الاقتراح">×</button></span></div>' +
         '<p class="vt">' + (SET.bookSay === false ? '' : '<span class="lead">يقول الكتاب: </span>') + esc(v.text) + '</p>' +
-        (added ? '<div class="where done"><span class="wl">✓ ' + esc((ST.note && ST.note.key === lineOf('v', i)) ? ST.note.txt : 'مضافة في المقال') + '</span></div>' : whereRow('v', i, v.text)) +
+        (added ? '<div class="where done"><span class="wl">✓ ' + esc((ST.note && ST.note.key === lineOf('v', i)) ? ST.note.txt : 'مضافة في المقال') + '</span></div>' : whereRow('v', i, v.text, v.why)) +
         '<div class="acts">' + (added
           ? '<button class="btn ghost small" data-a="del-line" data-k="v" data-i="' + i + '">شيلها من المقال</button>'
           : '<button class="btn small" data-a="add-v" data-i="' + i + '">أضف الآية هنا</button>') +
@@ -408,7 +468,7 @@
           (v.saying.link ? ' · <a href="' + esc(v.saying.link) + '" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>' : '') + '</span></div>' : '') +
         '</div>';
     });
-    if (!SUG.sayings || !SUG.sayings.length) h += '<p class="hint">مفيش أقوال آبائية متاحة على آيات الموضوع ده.</p>';
+    if (SHOW_SAYINGS && (!SUG.sayings || !SUG.sayings.length)) h += '<p class="hint">مفيش أقوال آبائية متاحة على آيات الموضوع ده.</p>';
     if (SUG.sayings && SUG.sayings.length) {
       h += '<h2 style="margin-top:16px"><span class="dot"></span>أقوال الآباء (' + esc(String(SUG.sayings.length)) + ')</h2>';
       var shownQ = 0;
@@ -517,6 +577,314 @@
     return h;
   }
 
+  var LS_PLUI = 'tansiq-plui.v1';
+  var PL = null, PLBUSY = false, PLERR = null, PLPCT = 0, PLMSG = 'بجهّز الإضافات…';
+  var PLKWR = null, PLKWQ = '', PLKWNEED = false, PLSI = -1;   /* PL.ui.appr: الإضافات اللي أبونا وافق عليها */   /* بحث فان دايك اليدوي جوّه المعاينة */
+
+  /* ===== الإضافة جوّه النص: الخطة والمعاينة ===== */
+  function askPlan() {
+    var txt = (ST.text || '').trim();
+    if (txt.length < 60) { NEEDTXT = true; toast('اكتب أو الصق المقال الأول'); render(); return; }
+    if (!W) { toast('التطبيق لسه بيجهز — جرّب بعد لحظة'); return; }
+    PLBUSY = true; PLERR = null; PLPCT = 0; PLMSG = 'بجهّز الإضافات…'; PL = null;
+    W.postMessage({ cmd: 'plan', text: txt, verses: 3, sayings: 1 });
+    if (route() !== 'p') location.hash = '#/p';
+    render();
+  }
+  function plSlots() { return (PL && PL.data && PL.data.slots) || []; }
+  function plChanged(i) {
+    var s = plSlots()[i]; if (!s) return null;
+    var n = (PL.ui.chg || {})[i] || 0;
+    var alts = s.alts || [];
+    if (n > 0 && alts[(n - 1) % Math.max(alts.length, 1)]) {
+      var a = alts[(n - 1) % alts.length];
+      return { si: s.si, b: a.b, c: a.c, v: a.v, text: a.text, saying: a.saying || null, changed: true };
+    }
+    return s;
+  }
+  function plBook(b) { return (BOOKS && BOOKS[b - 1]) || String(b); }
+  function plRef(it) { return plBook(it.b) + ' ' + it.c + ':' + it.v; }
+  function plVerseLine(it) {
+    return 'كما يقول الكتاب: «' + innerSafe(it.text) + '» (' + plRef(it) + ')';
+  }
+  function plSayingLine(it) {
+    var y = it.saying; if (!y) return '';
+    var tail = y.source ? (' — تفسير القمص تادرس يعقوب ملطي على ' + y.source) : '';
+    return 'يقول ' + y.father + ': «' + innerSafe(y.text) + '»' + tail;
+  }
+  /* النص النهائي: كلام صاحبه زي ما هو + الإضافات في مكانها */
+  function plText() {
+    if (!PL || !PL.data) return '';
+    var d = PL.data, txt = PL.txt || '', out = '', last = 0, i;
+    var rm = PL.ui.rm || {}, add = PL.ui.add || [];
+    for (i = 0; i < d.sents.length; i++) {
+      out += txt.slice(last, d.sents[i].e);
+      last = d.sents[i].e;
+      var mine = [];
+      plSlots().forEach(function (s, si) {
+        if (s.si === i && !rm[si] && (PL.ui.appr || {})[si]) { var it = plChanged(si); if (it) mine.push(it); }
+      });
+      add.forEach(function (a) { if (a.si === i) mine.push(a); });
+      for (var m = 0; m < mine.length; m++) {
+        out = out.replace(/[ \t]+$/, '');
+        out += '\n\n' + plVerseLine(mine[m]);
+        if (mine[m].saying) out += '\n' + plSayingLine(mine[m]);
+        out += '\n';
+        var rest = txt.slice(last), sp = /^\s*/.exec(rest);
+        if (sp && sp[0].indexOf('\n') >= 0) last += sp[0].length;
+      }
+    }
+    return out + txt.slice(last);
+  }
+  function nOk() {
+    var n = 0, rm = (PL && PL.ui && PL.ui.rm) || {};
+    plSlots().forEach(function (s, i) { if (!rm[i] && (PL.ui.appr || {})[i]) n++; });
+    return n + ((PL.ui && PL.ui.add) || []).length;
+  }
+  /* أقوال الآباء على الإصحاح كله (من مكتبة الإصحاح) — قسم منفصل عن «أقوال على الآية» */
+  var CHSAY = null, PLCHQ = [];
+  function loadChSay() {
+    if (CHSAY || loadChSay.busy) return;
+    loadChSay.busy = true;
+    try {
+      fetch('data/chapter-sayings.json').then(function (r) { return r.json(); }).then(function (d) {
+        CHSAY = (d && d.ch) || {};
+        if (route() === 'p') render();
+      }).catch(function () { loadChSay.busy = false; });
+    } catch (e) { loadChSay.busy = false; }
+  }
+  function plChSayFor(r) {
+    if (!r || !r.ref || !CHSAY || !BOOKS) return null;
+    var m = /^(.*?)\s+(\d+)\s*:\s*(\d+)$/.exec(String(r.ref).trim());
+    if (!m) return null;
+    var bi = BOOKS.indexOf(m[1].trim()) + 1;
+    if (!bi) return null;
+    var key = bi + ':' + (+m[2]);
+    var list = CHSAY[key];
+    if (!list || !list.length) return null;
+    PLCHQ = list;
+    return { list: list, label: m[1].trim() + ' ' + m[2] };
+  }
+
+  function plSayingFor(id, si) {
+    var list = (PL && PL.data && PL.data.suggests) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id && list[i].saying) return list[i].saying;
+    return null;
+  }
+  function plAddVerse(b, c, v, text, saying, si) {
+    PL.ui.add = (PL.ui.add || []).concat([{ si: si, b: b, c: c, v: v, text: text, saying: saying || null }]);
+    save(LS_PLUI, PL.ui); render();
+  }
+  function plCount() {
+    var rm = PL.ui.rm || {}, n = 0;
+    plSlots().forEach(function (s, i) { if (!rm[i]) n++; });
+    return n + (PL.ui.add || []).length;
+  }
+  function plBlock(it, num, state) {
+    var cls = 'ins v' + (state === 'pend' ? ' pend' : '');
+    var h = '<div class="' + cls + '">';
+    if (state === 'pend') h += '<span class="pbadge">اقتراح</span>';
+    if (num) h += '<span class="inum">' + ar(num) + '</span>';
+    h += '<div class="ilbl">كما يقول الكتاب</div>' +
+      '<div class="itx">«' + esc(it.text) + '»</div>' +
+      '<div class="iref">' + esc(plRef(it)) + '</div></div>';
+    if (it.saying) {
+      var y = it.saying;
+      h += '<div class="ins q' + (state === 'pend' ? ' pend' : '') + '">' +
+        '<div class="ilbl">' + esc(y.father) + '</div>' +
+        '<div class="itx">«' + esc(y.text) + '»</div>' +
+        '<div class="iref">' + esc(y.source ? ('تفسير القمص تادرس يعقوب ملطي على ' + y.source) : 'من أقوال الآباء') + '</div></div>';
+    }
+    return h;
+  }
+  function renderSoftPlan() {
+    var b = document.querySelector('#plbar i'); if (b) b.style.width = Math.round(PLPCT * 100) + '%';
+    var t = document.getElementById('plmsg'); if (t) t.textContent = PLMSG;
+  }
+  function viewPlan() {
+    var h = header('المعاينة', PL && PL.data ? (ar(plCount()) + ' إضافة جوّه النص') : 'بنفهم الجمل ونحط الإضافة في مكانها');
+    h += navrow('<button class="btn ghost small" data-a="go-edit">عدّل المقال</button>');
+    if (PLBUSY) {
+      return h + '<div class="card"><h2><span class="dot"></span>بجهّز الإضافات</h2>' +
+        '<p class="hint" id="plmsg">' + esc(PLMSG) + '</p>' +
+        '<div class="bar" id="plbar"><i style="width:' + Math.round(PLPCT * 100) + '%"></i></div></div>';
+    }
+    if (PLERR) return h + '<div class="card"><h2><span class="dot"></span>الإضافات ما جاتش</h2><p class="hint">' + esc(PLERR) + '</p>' +
+      '<div class="row"><button class="btn" data-a="pl-retry">حاول تاني</button><button class="btn ghost" data-a="go-edit">عدّل المقال</button></div></div>';
+    if (!PL || !PL.data) {
+      return h + '<div class="card"><p class="hint">مفيش مقال محفوظ.</p>' +
+        '<div class="row"><button class="btn" data-a="go-edit">اكتب المقال</button></div></div>';
+    }
+    var d = PL.data, txt = PL.txt || '', rm = PL.ui.rm || {}, add = PL.ui.add || [], i, num = 0;
+    /* المقال زي ما هو + الإضافات بعد الجملة اللي تخصها */
+    var art = '', last = 0;
+    for (i = 0; i < d.sents.length; i++) {
+      art += esc(txt.slice(last, d.sents[i].e)).replace(/\n/g, '<br>');
+      last = d.sents[i].e;
+      var mine = [];
+      plSlots().forEach(function (s, si) {
+        if (s.si === i && !rm[si]) { var it = plChanged(si); if (it) { it._ok = !!(PL.ui.appr || {})[si]; it._si = si; mine.push(it); } }
+      });
+      add.forEach(function (a) { a._ok = true; mine.push(a); });
+      for (var m = 0; m < mine.length; m++) { num++; art += plBlock(mine[m], num, mine[m]._ok ? 'ok' : 'pend'); }
+    }
+    art += esc(txt.slice(last)).replace(/\n/g, '<br>');
+    h += '<div class="card artcard"><div class="artp">' + art + '</div></div>';
+
+    /* اللوحة بره النص: تغيير أو إلغاء أي إضافة */
+    var nV = 0, nQ = 0;
+    plSlots().forEach(function (s, si) { if (rm[si]) return; var it = plChanged(si); if (!it) return; nV++; if (it.saying) nQ++; });
+    add.forEach(function () { nV++; });
+    h += '<div class="card panel"><h2><span class="dot"></span>الإضافات (' + ar(plCount()) + ')</h2>' +
+      '<div class="counter"><span class="cv">آيات ' + ar(nV) + '/3</span>' +
+      (nQ ? '<span class="cq">قول آبائي (اختياري) ' + ar(nQ) + '</span>' : '<span class="cq opt">قول آبائي (اختياري) — مش موجود</span>') +
+      '<span class="ca">مؤكَّد ' + ar(nOk()) + '</span></div>' +
+      (nV >= 3 ? '<p class="hint ok">المقال مكتمل: ٣ آيات جوّه النص. القول الآبائي اختياري — لو موجود خده، ولو مش موجود المقال مش ناقص.</p>'
+        : '<p class="hint">ناقص ' + ar(Math.max(0, 3 - nV)) + ' آية عشان المقال يبقى مكتمل (٣ آيات). القول الآبائي اختياري مش شرط.</p>') +
+      '<p class="hint">الإضافات اللي فوق لسه <b>اقتراحات</b>: راجعها واضغط «موافق» على اللي تقبله، والباقي غيّره أو الغيه.</p>';
+    if (!plSlots().length && !add.length) {
+      h += '<p class="hint">مفيش آية متأكد منها لكلامك. شوف الاقتراحات اللي تحت، أو دوّر بكلمة في الكتاب المقدس.</p>';
+    }
+    plSlots().forEach(function (s, si) {
+      var it = plChanged(si), dead = !!rm[si];
+      h += '<div class="plrow' + (dead ? ' dead' : '') + '">' +
+        '<span class="pnum">' + ar(si + 1) + '</span>' +
+        '<div class="pbody">' +
+        '<div class="psent">بعد: «' + esc((d.sents[s.si] ? d.sents[s.si].t : '').trim().slice(0, 90)) + '…»</div>' +
+        '<div class="pitem">' + ((!(PL.ui.appr || {})[si] || plLow(s)) ? '<span class="tag warn">راجعها</span>' : '') +
+        esc(it ? ('«' + it.text.slice(0, 110) + '…» — ' + plRef(it)) : '') + '</div>' +
+        (it && it.saying ? '<div class="pq">' + esc(it.saying.father) + '</div>' : '') +
+        '<div class="pacts">' +
+        (dead ? '<button class="btn ghost small" data-a="pl-undel" data-i="' + si + '">رجّعها</button>'
+          : ((PL.ui.appr || {})[si]
+            ? '<button class="btn small" data-a="pl-unappr" data-i="' + si + '">مؤكَّدة ✓</button>'
+            : '<button class="btn small" data-a="pl-appr" data-i="' + si + '">موافق</button>') +
+          '<button class="btn ghost small" data-a="pl-chg" data-i="' + si + '">تغيير</button>' +
+          '<button class="btn ghost small" data-a="pl-del" data-i="' + si + '">إلغاء</button>') +
+        '</div></div></div>';
+    });
+    add.forEach(function (a, ai) {
+      var isQ = a.kind === 'q';
+      h += '<div class="plrow"><span class="pnum">+</span><div class="pbody">' +
+        '<div class="psent">أضفتها بنفسك بعد: «' + esc((d.sents[a.si] ? d.sents[a.si].t : '').trim().slice(0, 70)) + '…»</div>' +
+        (isQ
+          ? '<div class="pitem"><span class="tag q">قول</span> «' + esc((a.saying.text || '').slice(0, 110)) + '…» — ' + esc(a.saying.father || '') + '</div>'
+          : '<div class="pitem">«' + esc((a.text || '').slice(0, 110)) + '…» — ' + esc(plRef(a)) + '</div>') +
+        '<div class="pacts"><button class="btn ghost small" data-a="pl-deladd" data-i="' + ai + '">شيلها</button></div></div></div>';
+    });
+    /* مسار يدوي: آية من بحث فان دايك تتحط بعد الجملة اللي يختارها */
+    h += '<div class="kwp"><h3>آية من بحث الكتاب المقدس</h3>' +
+      '<div class="krow"><input id="plkw" type="text" placeholder="اكتب كلمة أو اسم…" value="' + esc(PLKWQ) + '">' +
+      '<button class="btn ghost small" data-a="pl-kw">ابحث</button></div>' +
+      '<div class="krow2"><label for="plsent">تتحط بعد:</label><select id="plsent">';
+    d.sents.forEach(function (sn, k) {
+      h += '<option value="' + k + '"' + (((PLSI >= 0 ? PLSI : d.sents.length - 1) === k) ? ' selected' : '') + '>جملة ' + ar(k + 1) + ': ' + esc(sn.t.trim().slice(0, 40)) + '…</option>';
+    });
+    h += '</select></div>';
+    if (PLKWNEED) h += '<p class="hint">بجيب نص الكتاب الكامل للبحث…</p>';
+    if (PLKWR && PLKWR.length) {
+      h += '<p class="hint">' + ar(PLKWR.length) + ' آية فيها «' + esc(PLKWQ) + '» — دوس «أضف» تتنزل بعد الجملة اللي اخترتها فوق.</p>';
+      h += '<h4 class="sect">آيات فيها كلمتك</h4>';
+      PLKWR.slice(0, 10).forEach(function (r, k) {
+        h += '<div class="srow"><div class="sbody"><div class="pitem"><span class="tag">آية</span> «' + esc(String(r.text).slice(0, 110)) + '…» — ' + esc(r.ref) + '</div></div>' +
+          '<button class="btn ghost small" data-a="pl-addkw" data-i="' + k + '">أضف</button></div>';
+      });
+      /* أقوال الآباء على الإصحاح كله — منفصلة عن «أقوال على الآية»، وأبونا هو اللي يقرر */
+      var chq = SHOW_SAYINGS ? plChSayFor(PLKWR[0]) : null;
+      if (chq && chq.list.length) {
+        h += '<h4 class="sect">أقوال على الإصحاح</h4>' +
+          '<p class="hint">أقوال آباء في تفسير ' + esc(chq.label) + ' — مش مربوطة بالآية بعينها، فشوفها واحكم بنفسك.</p>';
+        chq.list.slice(0, 6).forEach(function (q, k) {
+          h += '<div class="srow"><div class="sbody">' +
+            '<div class="pitem"><span class="tag q">قول</span> «' + esc(q[1].slice(0, 120)) + '…»</div>' +
+            '<div class="pq">' + esc(q[0]) + ' <span class="tag warn">راجعها</span></div></div>' +
+            '<button class="btn ghost small" data-a="pl-addq" data-i="' + k + '">أضف القول</button></div>';
+        });
+      }
+    } else if (PLKWQ && !PLKWNEED) h += '<p class="hint">مفيش نتيجة بالكلمة دي.</p>';
+    h += '</div>';
+    h += '<div class="row"><button class="btn" data-a="pl-copy">انسخ النص</button>' +
+      '<button class="btn ghost" data-a="pl-again">جهّز من جديد</button>' +
+      '<button class="btn ghost" data-a="go-edit">عدّل المقال</button></div></div>';
+
+    /* زر المربع السفلي: الإضافة والحذف والأقوال في مكان واحد */
+    h += '<div class="sheetbar"><button class="btn" data-a="pl-sheet">الإضافات (' + ar(plCount()) + ') — افتح المربع</button></div>';
+    h += plSheetHTML(d, add);
+
+    /* اقتراحات إضافية: مش بتنزل لوحدها */
+    var sug = ((d.basket && d.basket.length) ? d.basket : (d.suggests || [])).filter(function (s) {
+      var used = false;
+      plSlots().forEach(function (x, si) { if (x.id === s.id) used = true; });
+      add.forEach(function (x) { if (x.b === s.b && x.c === s.c && x.v === s.v) used = true; });
+      return !used;
+    });
+    if (sug.length) {
+      h += '<div class="card"><h2><span class="dot"></span>سلة المرشحين — ضيف اللي ناقص بضغطة</h2>' +
+        '<p class="hint">مرتبة بالأولوية. اللي دليله أقل عليه علامة «راجعها»، فشوفه قبل ما تضيفه.</p>';
+      sug.slice(0, 6).forEach(function (s, k) {
+        var say = SHOW_SAYINGS ? plSayingFor(s.id, s.si) : null;
+        h += '<div class="srow"><div class="sbody">' +
+          '<div class="psent">بعد: «' + esc((d.sents[s.si] ? d.sents[s.si].t : '').trim().slice(0, 70)) + '…»</div>' +
+          '<div class="pitem">' + (plBadge(s) || (say && say.weak ? '<span class="tag warn">راجعها</span>' : '')) +
+          '<span class="tag">آية</span> «' + esc(s.text.slice(0, 100)) + '…» — ' + esc(plRef(s)) + '</div>' +
+          (say ? '<div class="pq"><span class="tag q">قول</span> ' + esc(say.father) + (say.weak ? ' <span class="tag warn">راجعها</span>' : '') + '</div>' : '') +
+          '</div>' +
+          '<button class="btn ghost small" data-a="pl-add" data-i="' + k + '">أضف</button></div>';
+      });
+      h += '</div>';
+    }
+    return h;
+  }
+
+  /* ===== المربع الحواري السفلي: الإضافة والحذف والأقوال التلاتة في مكان واحد ===== */
+  var PLSAY = [];
+  function plSheetHTML(d, add) {
+    if (!PL.ui.sheet) return '';
+    var h = '<div class="sheetwrap"><div class="sheetmask" data-a="pl-sheet-close"></div><div class="sheet">' +
+      '<div class="sheeth"><b>الإضافات في مكان واحد</b><button class="sx" data-a="pl-sheet-close" aria-label="اقفل">×</button></div>' +
+      '<div class="sheetb">';
+    h += '<h4 class="sect">الآيات (' + ar(plCount()) + ')</h4>';
+    plSlots().forEach(function (s, si) {
+      var it = plChanged(si), dead = !!(PL.ui.rm || {})[si];
+      h += '<div class="sitem' + (dead ? ' off' : '') + '">' +
+        '<div class="sref">' + esc(it ? plRef(it) : '') + (dead ? ' — ملغية' : '') + '</div>' +
+        '<div class="stxt">«' + esc(it ? it.text.slice(0, 80) : '') + '…»</div>' +
+        '<div class="sacts">' +
+        (dead ? '<button class="btn ghost small" data-a="pl-undel" data-i="' + si + '">رجّعها</button>'
+          : ((PL.ui.appr || {})[si]
+            ? '<button class="btn small" data-a="pl-unappr" data-i="' + si + '">مؤكَّدة ✓</button>'
+            : '<button class="btn small" data-a="pl-appr" data-i="' + si + '">موافق</button>') +
+            '<button class="btn ghost small" data-a="pl-del" data-i="' + si + '">إلغاء</button>') +
+        '</div></div>';
+    });
+    add.forEach(function (a, ai) {
+      h += '<div class="sitem"><div class="sref">' + (a.kind === 'q' ? 'قول آبائي' : esc(plRef(a))) + '</div>' +
+        '<div class="stxt">«' + esc(((a.kind === 'q' ? (a.saying && a.saying.text) : a.text) || '').slice(0, 80)) + '…»</div>' +
+        '<div class="sacts"><button class="btn ghost small" data-a="pl-deladd" data-i="' + ai + '">شيلها من المقال</button></div></div>';
+    });
+    PLSAY = [];
+    var seenT = {};
+    var pushSay = function (father, text, src, si) {
+      var k = String(text || '').slice(0, 30);
+      if (!text || seenT[k] || PLSAY.length >= 3) return;
+      seenT[k] = 1; PLSAY.push({ father: father, text: text, src: src, si: si });
+    };
+    plSlots().forEach(function (s, si) { if ((PL.ui.rm || {})[si]) return; var it = plChanged(si); if (it && it.saying) pushSay(it.saying.father, it.saying.text, 'slot', si); });
+    add.forEach(function (a) { if (a.kind === 'q' && a.saying) pushSay(a.saying.father, a.saying.text, 'added', a.si); });
+    ((d.basket || []).slice(0, 6)).forEach(function (b) { var q = plSayingFor(b.id, b.si); if (q) pushSay(q.father, q.text, 'basket', b.si); });
+    if (SHOW_SAYINGS) h += '<h4 class="sect">الأقوال التلاتة في مكان واحد</h4>';
+    if (!PLSAY.length) h += '<p class="hint">مفيش أقوال متاحة على آيات المقال ده — القول اختياري، والمقال مكتمل بالآيات.</p>';
+    (SHOW_SAYINGS ? PLSAY : []).forEach(function (q, k) {
+      h += '<div class="sitem"><div class="sref">' + esc(q.father) + '</div>' +
+        '<div class="stxt">«' + esc(q.text.slice(0, 110)) + '…»</div>' +
+        '<div class="sacts">' + (q.src === 'added'
+          ? '<span class="tag ok">مضاف ✓</span>'
+          : '<button class="btn ghost small" data-a="sheet-addq" data-i="' + k + '">أضف القول</button>') + '</div></div>';
+    });
+    h += '</div><div class="sheetf"><button class="btn" data-a="pl-sheet-close">تم</button></div></div></div>';
+    return h;
+  }
+
   /* ===== الرسم ===== */
   function grow(ta) {
     if (!ta) return;
@@ -540,6 +908,7 @@
     var r = route(), h;
     if (r === '') h = viewHome();
     else if (r === 'e') h = viewEditor();
+    else if (r === 'p') h = viewPlan();
     else if (r === 's') h = viewSearch();
     else if (r === 'set') h = viewSet();
     else h = viewHome();
@@ -582,6 +951,8 @@
           ST.text = ta.value;
         grow(ta); ST.orig = ta.value; ST.blocks = []; ST.undo = [];
           save(LS_ART, ST); render();
+          /* المعاينة من أول مرة: أول ما يلزق مقاله، الإضافات تتنزل لوحدها */
+          if ((ST.text || '').trim().length >= 80) setTimeout(function () { if (route() !== 'p') askPlan(); }, 300);
         }, 30);
       });
     }
@@ -609,6 +980,14 @@
       });
     }
   }
+  /* إنتر في صندوق بحث الآية اليدوي = دوسة «ابحث» (البحث أسرع في الإدخال اليدوي) */
+  document.addEventListener('keydown', function (e) {
+    if (!e || e.key !== 'Enter' || !e.target || e.target.id !== 'plkw') return;
+    e.preventDefault();
+    var b = document.querySelector('[data-a="pl-kw"]');
+    if (b) b.click();
+  });
+
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-a]') : null;
     if (!t) return;
@@ -631,6 +1010,76 @@
     else if (a === 'go-search') location.hash = '#/s';
     else if (a === 'go-set') location.hash = '#/set';
     else if (a === 'go-sug') { location.hash = '#/e'; setTimeout(function () { askSuggest(); }, 60); }
+    else if (a === 'go-plan') askPlan();
+    else if (a === 'pl-retry') askPlan();
+    else if (a === 'pl-again') { if (PL) { PL.ui = { chg: {}, rm: {}, add: [], appr: {} }; save(LS_PLUI, PL.ui); } askPlan(); }
+    else if (a === 'pl-chg') {
+      var pci = +t.getAttribute('data-i');
+      PL.ui.chg = PL.ui.chg || {}; PL.ui.chg[pci] = (PL.ui.chg[pci] || 0) + 1;
+      var pal = (plSlots()[pci] || {}).alts || [];
+      if (pal.length) PL.ui.chg[pci] = PL.ui.chg[pci] % (pal.length + 1);
+      save(LS_PLUI, PL.ui); render(); toast('غيّرتها');
+    }
+    else if (a === 'pl-del') { var pdi = +t.getAttribute('data-i'); PL.ui.rm = PL.ui.rm || {}; PL.ui.rm[pdi] = 1; save(LS_PLUI, PL.ui); render(); toast('شلتها من النص'); }
+    else if (a === 'pl-undel') { var pui = +t.getAttribute('data-i'); PL.ui.rm = PL.ui.rm || {}; delete PL.ui.rm[pui]; save(LS_PLUI, PL.ui); render(); }
+    else if (a === 'pl-add') {
+      var pai = +t.getAttribute('data-i');
+      var sug2 = (PL.data.suggests || []).filter(function (s) {
+        var used = false;
+        plSlots().forEach(function (x) { if (x.id === s.id) used = true; });
+        (PL.ui.add || []).forEach(function (x) { if (x.b === s.b && x.c === s.c && x.v === s.v) used = true; });
+        return !used;
+      });
+      var pick = sug2[pai];
+      if (pick) { PL.ui.add = (PL.ui.add || []).concat([{ si: pick.si, b: pick.b, c: pick.c, v: pick.v, text: pick.text }]); save(LS_PLUI, PL.ui); render(); toast('نزلت في النص'); }
+    }
+    else if (a === 'pl-deladd') { var pzi = +t.getAttribute('data-i'); PL.ui.add = (PL.ui.add || []).filter(function (x, k) { return k !== pzi; }); save(LS_PLUI, PL.ui); render(); }
+    else if (a === 'pl-appr') { var api = +t.getAttribute('data-i'); PL.ui.appr = PL.ui.appr || {}; PL.ui.appr[api] = 1; save(LS_PLUI, PL.ui); render(); }
+    else if (a === 'pl-unappr') { var upi = +t.getAttribute('data-i'); PL.ui.appr = PL.ui.appr || {}; delete PL.ui.appr[upi]; save(LS_PLUI, PL.ui); render(); }
+    else if (a === 'pl-copy') { copyText(plText()); }
+    else if (a === 'pl-kw') {
+      var kwi = document.getElementById('plkw');
+      PLKWQ = kwi ? kwi.value.trim() : '';
+      var sl = document.getElementById('plsent');
+      PLSI = sl ? +sl.value : -1;
+      if (PLKWQ.length < 2) { toast('اكتب كلمة الأول'); return; }
+      PLKWR = null;
+      loadChSay();
+      if (!W) return;
+      W.postMessage({ cmd: 'kw', q: PLKWQ });
+      render();
+    }
+    else if (a === 'pl-sheet') { PL.ui.sheet = 1; save(LS_PLUI, PL.ui); render(); }
+    else if (a === 'pl-sheet-close') { PL.ui.sheet = 0; save(LS_PLUI, PL.ui); render(); }
+    else if (a === 'sheet-addq') {
+      var sq2 = PLSAY[+t.getAttribute('data-i')];
+      if (!sq2) return;
+      PL.ui.add = (PL.ui.add || []).concat([{ si: sq2.si, kind: 'q', saying: { text: sq2.text, father: sq2.father, source: 'تفسير القمص تادرس يعقوب ملطي', weak: true } }]);
+      save(LS_PLUI, PL.ui); render(); toast('نزل القول في النص — راجعه');
+    }
+    else if (a === 'pl-addq') {
+      var qq = PLCHQ[+t.getAttribute('data-i')];
+      if (!qq) return;
+      var sl3 = document.getElementById('plsent');
+      var si3 = sl3 ? +sl3.value : (PL.data.sents.length - 1);
+      PL.ui.add = (PL.ui.add || []).concat([{ si: si3, kind: 'q', saying: { text: qq[1], father: qq[0], source: 'تفسير القمص تادرس يعقوب ملطي', weak: true } }]);
+      save(LS_PLUI, PL.ui); render(); toast('نزل القول في النص — راجعه');
+    }
+    else if (a === 'pl-addkw') {
+      var kres = PLKWR || [], pickK = kres[+t.getAttribute('data-i')];
+      if (!pickK) return;
+      var mref = /^(.*?)\s*(\d+)\s*:\s*(\d+)$/.exec(pickK.ref || '');
+      var bb = BOOKS ? BOOKS.indexOf(mref ? mref[1].trim() : '') + 1 : 0;
+      var sl2 = document.getElementById('plsent');
+      var si2 = sl2 ? +sl2.value : (PL.data.sents.length - 1);
+      if (!bb && BOOKS) {
+        for (var bi2 = 0; bi2 < BOOKS.length; bi2++) if ((pickK.ref || '').indexOf(BOOKS[bi2]) === 0) { bb = bi2 + 1; break; }
+      }
+      if (!bb) { toast('ما قدرتش أقرا المرجع — جرّب تاني'); return; }
+      plAddVerse(bb, +mref[2], +mref[3], pickK.text, null, si2);
+      toast('نزلت في النص');
+    }
+    else if (a === 'pl-sent') { PLSI = +t.value; }
     else if (a === 'sug') askSuggest(false);
     else if (a === 'sug-more') askSuggest(true);
     else if (a === 'kw') { KWQ = t.getAttribute('data-w') || ''; doKw(); }
@@ -710,8 +1159,10 @@
      فبنعيد إنشاءه ونبعت نفس الطلب تاني لوحده — بدل ما الزر يفضل يلف بلا نهاية. */
   function sendSuggest() {
     var txt = (ST.text || '').trim();
-    var ex = SUG_MORE ? { v: SHOWN_V, q: SHOWN_Q } : null;
-    try { W.postMessage({ cmd: 'suggest', text: txt, n: 10, more: SUG_MORE, exclude: ex, seed: Math.random() }); }
+    /* الاقتراح بقى من محرك التخطيط نفسه (نفس اللي بيشتغل في المعاينة):
+       آيات مع أقوالها و«راجعها» على اللي دليله أقل. */
+    SUG_WAIT = true;
+    try { W.postMessage({ cmd: 'plan', text: txt, verses: 6, sayings: 3 }); }
     catch (e) { BUSY = false; ERR = 'حصل خطأ في الإرسال للعامل الخلفي: ' + ((e && e.message) || e) + '. جرّب تاني.'; render(); return; }
     watchWorker();
   }
@@ -826,5 +1277,9 @@
 
   /* ===== البداية ===== */
   applyLook(); render(); startWorker(); watchUpdate();
+  if (PLANDEMO && !(ST.text || '').trim()) {
+    ST = { orig: DEMO, text: DEMO, blocks: [], undo: [] }; save(LS_ART, ST);
+    setTimeout(function () { askPlan(); }, 120);
+  }
   if (route() === '' && (ST.text || '').trim()) { /* كمّل من حيث وقفت */ }
 })();

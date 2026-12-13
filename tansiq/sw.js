@@ -146,7 +146,7 @@
 /* كاش «تنسيق»: القشرة (html/css/js/خطوط/أيقونات) بتتخزن عند التثبيت،
    ونص الكتاب المقدس والأقوال بيتخزنوا أول ما يتفتحوا (مرة واحدة) وبعدها أوفلاين.
    الـhtml network-first، والباقي cache-first، والبيانات stale-while-revalidate. */
-const BUILD = 'tansiq-20261213-0110';
+const BUILD = 'tansiq-20261213-0815';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -172,7 +172,9 @@ const IMM_FILES = [
    لازم تكون في كاش البيانات (DATA)، وإلا البحث أوفلاين بيرجع صفر نتيجة:
    الطلب بياخد ٥٠٤ والـworker ما بيلاقيش حاجة يقراها. */
 const DATA_FILES = [
-  'data/search-names.json', 'data/bible.json', 'data/sug-bible.json', 'data/sug-quotes.json'
+  'data/search-names.json', 'data/bible.json', 'data/sug-bible.json', 'data/sug-quotes.json',
+  /* معجم التخطيط: مواضيع + جمل عظات مربوطة بآياتها + أقوال آبائية + أقوال الإصحاح */
+  'data/themes.json', 'data/pairs.json', 'data/sayings.json', 'data/chapter-sayings.json'
 ];
 const scopeURL = function (p) { return new URL(p, self.registration.scope).href; };
 
