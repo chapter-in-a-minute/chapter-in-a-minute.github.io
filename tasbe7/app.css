@@ -22,6 +22,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
 body{font-family:"HubPlex",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -204,20 +205,25 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
 .rdtoc-a.on{background:var(--bg);color:var(--acc);font-weight:700}
 .rdpager .rdbtn{flex:1 1 0;min-height:52px;background:var(--card);border:1.5px solid var(--gold);border-radius:16px;color:var(--acc);font-family:"HubPlex",sans-serif;font-weight:700;font-size:.9rem;box-shadow:var(--sh)}
 .rdpager .rdbtn:disabled{opacity:.4;border-color:var(--line);color:var(--mut)}
-.reading.turn,.reading.turnb{animation:pageTurn .55s cubic-bezier(.22,.72,.26,1) both;backface-visibility:hidden}
-.reading.turn{transform-origin:100% 50%}
-.reading.turnb{transform-origin:0% 50%;animation-name:pageTurnBack}
-@keyframes pageTurn{
-  0%{opacity:.35;transform:perspective(1500px) rotateY(-20deg) translateX(34px);filter:brightness(.86)}
-  45%{opacity:1}
-  100%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateX(0);filter:brightness(1)}
+/* تقليب ورق حقيقي: الصفحة القديمة تخرج من جنب والجديدة تدخل من الجنب التاني — الاتنين مع بعض */
+.reading.turninR{animation:pageInRight .5s cubic-bezier(.3,.7,.3,1) both}
+.reading.turninL{animation:pageInLeft .5s cubic-bezier(.3,.7,.3,1) both}
+@keyframes pageInRight{from{transform:translateX(34%)}to{transform:translateX(0)}}
+@keyframes pageInLeft{from{transform:translateX(-34%)}to{transform:translateX(0)}}
+.reading.rdghost{animation:none!important;box-shadow:0 18px 40px rgba(60,40,20,.22);will-change:transform,opacity}
+.reading.rdghost.outL{transform-origin:100% 50%;animation:pageOutLeft .5s cubic-bezier(.42,.05,.35,1) forwards!important}
+.reading.rdghost.outR{transform-origin:0% 50%;animation:pageOutRight .5s cubic-bezier(.42,.05,.35,1) forwards!important}
+@keyframes pageOutLeft{
+  0%{opacity:1;transform:perspective(1400px) rotateY(0) translateX(0)}
+  55%{opacity:1;transform:perspective(1400px) rotateY(-22deg) translateX(-58%)}
+  100%{opacity:.9;transform:perspective(1400px) rotateY(-34deg) translateX(-114%)}
 }
-@keyframes pageTurnBack{
-  0%{opacity:.35;transform:perspective(1500px) rotateY(20deg) translateX(-34px);filter:brightness(.86)}
-  45%{opacity:1}
-  100%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateX(0);filter:brightness(1)}
+@keyframes pageOutRight{
+  0%{opacity:1;transform:perspective(1400px) rotateY(0) translateX(0)}
+  55%{opacity:1;transform:perspective(1400px) rotateY(22deg) translateX(58%)}
+  100%{opacity:.9;transform:perspective(1400px) rotateY(34deg) translateX(114%)}
 }
-@media(prefers-reduced-motion:reduce){.reading.turn,.reading.turnb{animation:none}}
+@media(prefers-reduced-motion:reduce){.reading.turninR,.reading.turninL,.reading.rdghost.outL,.reading.rdghost.outR{animation:none!important}}
 
 /* التنقّل: أزرار تحت بعض بس — مفيش شرائط أفقية */
 .rdbar{flex-wrap:wrap}
@@ -533,3 +539,20 @@ html[data-theme="night"] .reading h1.rd-h1,html[data-theme="dark"] .reading h1.r
 
 /* تباعد السطور: القيمة المحفوظة بتتطبق على نص الصلاة نفسه */
 .reading{line-height:var(--lh)}
+/* الأقسام: صف واحد، تلات كبسولات بنفس شكل زرار «باكر» في عظات يومية — بحجم أصغر */
+.secrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+a.secbtn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;background-color:#d3bc94;background-image:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 58%);border:1px solid #b08d3f;border-radius:999px;box-shadow:0 4px 12px rgba(90,60,30,.16),inset 0 1px 0 rgba(255,255,255,.45);color:#7c2233;font-family:"HubPlex",sans-serif;font-size:1rem;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;white-space:nowrap}
+a.secbtn:active{filter:brightness(.96)}
+html[data-theme="night"] a.secbtn,html[data-theme="dark"] a.secbtn{background-color:#1a150e;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 58%);border-color:#d9b36a;color:#efe7da;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+@media(max-width:360px){a.secbtn{font-size:.95rem;padding:8px 6px;min-height:44px}}
+
+/* ورقة صفحة الصلاة: نفس قيم تطبيق الجزء الرابع بالحرف (getComputedStyle من اللايف) */
+html.readpage{background:#f6efe0}
+html.readpage body{background:#f6efe0;color:#2b2117}
+html.readpage .reading{color:#2b2117}
+html[data-theme="night"].readpage{background:#151210}
+html[data-theme="night"].readpage body{background:#151210;color:#ecdfc8}
+html[data-theme="night"].readpage .reading{color:#ecdfc8}
+html[data-theme="dark"].readpage{background:#151210}
+html[data-theme="dark"].readpage body{background:#151210;color:#ecdfc8}
+html[data-theme="dark"].readpage .reading{color:#ecdfc8}

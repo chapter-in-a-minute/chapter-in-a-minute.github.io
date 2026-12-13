@@ -175,7 +175,7 @@
       '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
     h += '<div id="sres"></div>';
 
-    h += '<p class="sec-h">الأقسام</p><div class="tiles" id="tiles">';
+    h += '<p class="sec-h">الأقسام</p><div class="secrow" id="secrow">';
     var ICON = { agpeya: 'icons/sec-agpeya.png', tasbeha: 'icons/sec-tasbeha.png', pascha: 'icons/sec-pascha.png' };
     var TUNIT = {
       agpeya: ['ساعة', 'ساعتين', 'ساعات', 'ساعة'],
@@ -184,13 +184,9 @@
     };
     IDX.sections.forEach(function (sec) {
       var n = (sec.parts || []).length;
-      h += '<a class="tile" data-sec="' + sec.id + '" href="#/s/' + sec.id + '" aria-expanded="' + (openSec === sec.id ? 'true' : 'false') + '">' +
-        '<img src="' + (ICON[sec.id] || 'icons/icon-192.png') + '" alt="" width="56" height="56">' +
-        '<span class="nm">' + esc(sec.title) + '</span>' +
-        '<span class="cn">' + arCount(n, TUNIT[sec.id] || ['قسم', 'قسمين', 'أقسام', 'قسم']) + '</span>' +
-        '<span class="cv" aria-hidden="true">' + (openSec === sec.id ? '▲' : '▼') + '</span></a>';
+      h += '<a class="secbtn" href="#/s/' + sec.id + '">' + esc(sec.title) + '</a>';
     });
-    h += '</div><div id="inlBox" class="inl" hidden></div>';
+    h += '</div>';
 
 
     var mk = marks(), keys = Object.keys(mk);
@@ -370,6 +366,20 @@
 
   /* ---------------- reader: صفحة لكل صلاة ---------------- */
   var RD = null, pendingReader = null;
+  var OUT = null;   /* صورة الصفحة اللي بتخرج، عشان التقليب يبان صفحتين مش اهتزاز */
+  function captureOut(fwd) {
+    var box = document.getElementById('reading');
+    OUT = null;
+    if (!box || !box.firstElementChild) return;
+    if (box.querySelector('.loading')) return;
+    var r = box.getBoundingClientRect();
+    var bg = getComputedStyle(document.body).backgroundColor;
+    var node = box.cloneNode(true);
+    node.removeAttribute('id');
+    node.style.background = bg;
+    OUT = { node: node, top: r.top + window.scrollY, left: r.left + window.scrollX, w: r.width, h: Math.min(r.height, Math.max(320, window.innerHeight * 1.1)), fwd: fwd };
+  }
+  function reducedMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 
   /* ---- سطر النسبة: الأب · العمل · الموضع · الشاهد · المصدر المنشور ---- */
   var AR_BOOKS = ['أر','مز','يو','مت','لو','مر','أع','رو','١كو','٢كو','كو','غل','أف','في','١تس','٢تس','١تي','٢تي','عب','يع','١بط','٢بط','١يو','٢يو','٣يو','يه','رؤ','دا','إش','أي','أم','جا','نش','صف','حج','زك','مل','حز','يون','ملا','١صم','٢صم','١مل','٢مل','عد','تث','خر','لا','يش','قض','را','عز','نح','أس','ها','عو','مي','حب','سي','بار','طو','١مك','٢مك','أش','حك','هو','يوئ','بط','تك','مرا','أشع','أشعيا','إشعياء','إرميا','أرميا','مزمور','مزامير','يوحنا','لوقا','متى','مرقس','أعمال','خروج','سيراخ','زكريا','أمثال','تكوين','عاموس','أيوب','هوشع','حكمة','حبقوق','مراثي','تثنية','عدد','لاويين','يشوع','قضاة','صموئيل','ملوك','أخبار','عزرا','نحميا','أستير','جامعة','نشيد','حزقيال','دانيال','يوئيل','عوبديا','يونان','ميخا','ناحوم','صفنيا','حجي','ملاخي','رومية','كورنثوس','غلاطية','أفسس','فيلبي','كولوسي','تسالونيكي','تيموثاوس','تيطس','فليمون','عبرانيين','يعقوب','بطرس','يهوذا','رؤيا'];
@@ -553,7 +563,7 @@
 
   function readerJump(i) {
     if (!RD) return;
-    if (i !== RD.i) turnSound();
+    if (i !== RD.i) { turnSound(); captureOut(i > RD.i); }
     var href = '#/r/' + RD.sec + '/' + RD.part + '/' + i;
     if (location.hash === href) { RD.i = i; RD.pi = partIndexOf(i); showPage(i); }
     else location.hash = href;
@@ -629,13 +639,31 @@
     save(K_RESUME, { f: pg.file, i: pg.id, t: pg.t, s: RD.partTitle, sec: RD.sec, p: RD.part, n: i, tot: RD.pages.length, at: Date.now() });
     var paint = function (html) {
       var longT = String(pg.t || '').length > 28;
-      var back = (typeof RD._pi === 'number' && i < RD._pi);
+      var gh = OUT; OUT = null;
+      var back = gh ? !gh.fwd : (typeof RD._pi === 'number' && i < RD._pi);
       RD._pi = i;
+      var old = document.querySelector('.rdghost');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
       box.innerHTML = (longT ? '<h1 class="rd-h1">' + escT(pg.t) + '</h1>' : '') + html;
-      box.classList.remove('turn', 'turnb');
+      box.classList.remove('turn', 'turnb', 'turninR', 'turninL');
       void box.offsetWidth;
-      box.classList.add(back ? 'turnb' : 'turn');
       window.scrollTo(0, 0);
+      if (gh && gh.node && !reducedMotion()) {
+        gh.node.className = 'reading rdghost';
+        gh.node.style.position = 'absolute';
+        gh.node.style.top = gh.top + 'px';
+        gh.node.style.left = gh.left + 'px';
+        gh.node.style.width = gh.w + 'px';
+        gh.node.style.height = gh.h + 'px';
+        gh.node.style.overflow = 'hidden';
+        gh.node.style.margin = '0';
+        gh.node.style.pointerEvents = 'none';
+        gh.node.style.zIndex = '40';
+        document.body.appendChild(gh.node);
+        gh.node.classList.add(back ? 'outR' : 'outL');
+        box.classList.add(back ? 'turninL' : 'turninR');
+        setTimeout(function () { if (gh.node.parentNode) gh.node.parentNode.removeChild(gh.node); }, 560);
+      }
       var st = document.querySelector('[data-act="mark"]');
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
     };
@@ -871,6 +899,7 @@
     var hash = location.hash.replace(/^#/, '');
     var parts = hash.split('/').filter(Boolean);
     var h = '';
+    document.documentElement.classList.toggle('readpage', parts[0] === 'r');
     window.scrollTo(0, 0);
     if (!parts.length) { h = homeView(); }
     else if (parts[0] === 's') { h = sectionView(parts[1]); }
@@ -1053,13 +1082,6 @@
 
   /* ---------------- global actions ---------------- */
   document.addEventListener('click', function (e) {
-    var tile = e.target.closest ? e.target.closest('#tiles a.tile') : null;
-    if (tile) {
-      e.preventDefault();
-      var sid = tile.getAttribute('data-sec');
-      if (openSec === sid) inlClose(); else inlOpen(sid);
-      return;
-    }
     var x = e.target.closest ? e.target.closest('[data-inl="close"]') : null;
     if (x) { e.preventDefault(); inlClose(); return; }
     var rd = e.target.closest ? e.target.closest('[data-rd]') : null;
