@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kaps-v59">
+<meta name="app-build" content="kaps-v60">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -571,7 +571,7 @@ function coverHtml(){
   const ys=withData(yearsList()),from=ys[0],to=ys[ys.length-1];
   return `<div class="kcover">`+
    `<h1>كبسولات روحية</h1><p class="ksub">نيافة الأنبا بنيامين مطران المنوفية</p>`+
-   `<div class="kstat" role="group" aria-label="عدد الكبسولات"><span class="kstat-main"><span class="kstat-num">${A(D.length)}</span><span class="kstat-lbl">كبسولة</span></span><span class="kstat-row">${from?`<span class="kstat-rng" dir="rtl">من <bdi dir="ltr">${A(from)}</bdi> لـ <bdi dir="ltr">${A(to)}</bdi></span>`:''}<a class="kallbtn" href="#/all">كل الكبسولات</a></span></div></div>`;
+   `<div class="kstat" role="group" aria-label="عدد الكبسولات"><span class="kstat-main"><span class="kstat-num">${A(D.length)}</span><span class="kstat-lbl">كبسولة</span></span><span class="kstat-row">${from?`<span class="kstat-rng" dir="rtl">من <bdi dir="ltr">${A(from)}</bdi> إلى <bdi dir="ltr">${A(to)}</bdi></span>`:''}<a class="kallbtn" href="#/all">كل الكبسولات</a></span></div></div>`;
 }
 function toolsHtml(){
   return `<div class="ktools">`+

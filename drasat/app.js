@@ -777,6 +777,7 @@
 
   function render() {
     var h = curHash().replace(/^\//, ''), parts = h ? h.split('/') : [];
+    document.documentElement.classList.toggle('dr-home', !parts.length || !parts[0]);
     var html = '', kicker = 'الدراسات', title = 'الدراسات';
     if (!parts.length || !parts[0]) {
       html = coverHTML();
