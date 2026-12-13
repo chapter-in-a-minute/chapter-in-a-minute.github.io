@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تسبيح — الأجبية والتسبحة والبصخة</title>
 <meta name="description" content="تسبيح: الأجبية كاملة، والتسبحة (الإبصلمودية السنوية والكيهكية)، والبصخة كاملة — تعمل بدون إنترنت.">
-<meta name="app-build" content="tasbe7-20261213-1132">
+<meta name="app-build" content="tasbe7-20261213-1210">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5efe3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -25,7 +25,7 @@ try{
   if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','dark');
 }catch(e){}
 </script>
-<style id="b17-tasbe7-back">#b17Back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:10px;z-index:60;display:none;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;background:#fff;color:#7c2233;border:1px solid #e2d6c3;font:700 13px/1 system-ui,-apple-system,Tahoma,Arial,sans-serif;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+<style id="b17-tasbe7-back">#b17Back{display:none;align-items:center;gap:5px;margin:calc(env(safe-area-inset-top,0px) + 10px) 12px 0;padding:8px 14px;border-radius:999px;background:#fff;color:#7c2233;border:1px solid #e2d6c3;font:700 13px/1 system-ui,-apple-system,Tahoma,Arial,sans-serif;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08);width:max-content}
 html[data-theme="night"] #b17Back,html[data-theme="dark"] #b17Back{background:#241d17;color:#d08a97;border-color:#3a2f26}
 html[data-home="1"] #b17Back{display:inline-flex}</style>
 <a id="b17Back" href="/" aria-label="رجوع" title="رجوع">رجوع ‹</a>
@@ -41,5 +41,10 @@ html[data-home="1"] #b17Back{display:inline-flex}</style>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});}</script>
+<audio id="sfxTurn" preload="auto" playsinline>
+  <source src="sfx/turn.mp3" type="audio/mpeg">
+  <source src="sfx/turn.webm" type="audio/webm;codecs=opus">
+  <source src="sfx/turn.ogg" type="audio/ogg;codecs=vorbis">
+</audio>
 </body>
 </html>

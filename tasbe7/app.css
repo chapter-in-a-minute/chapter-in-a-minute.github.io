@@ -458,3 +458,54 @@ html[data-theme="night"] .appbar .tbtn.on,html[data-theme="dark"] .appbar .tbtn.
 .snote b{display:block;font-family:var(--body);font-size:1rem;font-weight:700;color:var(--acc);margin-bottom:4px}
 .snote span{display:block;font-size:.85rem;color:var(--mut);line-height:1.7}
 .dash-prog .dp-k{text-decoration:none!important}
+
+/* شبكة أزرار الأقسام: ٤ في الصف على ٣٩٠ (الأجبية) و٣ على ٣٢٠ */
+.doors{display:grid;gap:9px;grid-template-columns:repeat(1,1fr)}
+.doors.c4{grid-template-columns:repeat(4,1fr)}
+.doors.c3{grid-template-columns:repeat(3,1fr)}
+.doors.c5{grid-template-columns:repeat(5,1fr)}
+a.door.g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding:12px 4px 11px;min-height:92px;border:1.5px solid var(--gold);border-radius:16px;background:var(--card);box-shadow:var(--sh)}
+a.door.g .dn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--lite);border:1.5px solid var(--gold);color:var(--acc);font-weight:700;font-size:.9rem;flex:0 0 auto}
+a.door.g .dt b{display:block;font-family:var(--body);font-weight:700;font-size:.86rem;line-height:1.35;color:var(--acc)}
+.doors.c5 a.door.g .dt b{font-size:.78rem}
+.doors.c5 a.door.g{min-height:86px;padding:10px 3px}
+@media (max-width:359px){
+  .doors.c4,.doors.c5{grid-template-columns:repeat(3,1fr)}
+  .doors.c5 a.door.g .dt b{font-size:.82rem}
+  a.door.g{min-height:84px}
+}
+
+/* الفهرس: شبكة أرقام متجاورة بدل صفوف بعرض الشاشة */
+.tocgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:8px}
+.tocn{display:flex;align-items:center;justify-content:center;min-height:42px;border:1.5px solid var(--gold);border-radius:12px;background:var(--card);color:var(--acc);font-weight:700;font-size:.9rem}
+.tocn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media (max-width:359px){.tocgrid{grid-template-columns:repeat(5,1fr);gap:6px}.tocn{min-height:40px;font-size:.85rem}}
+
+/* ---------- v15: صفحة الصلاة — خمسة أقسام فوق + شكل ورقة كتاب ---------- */
+.rdtop{margin:0 0 8px}
+.rdparts{margin:0 0 6px}
+.rdpartrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
+.rdpartrow:last-child{margin-bottom:0}
+button.rdpart{font-family:var(--body);font-size:.95rem;font-weight:700;color:var(--acc);background:var(--card);border:1.5px solid var(--gold);border-radius:14px;padding:11px 6px;min-height:46px;line-height:1.2;box-shadow:none}
+button.rdpart.on{background:#7c2233;color:#f7e6c2;border-color:#7c2233}
+.rdsvcrow button.rdpart{font-size:.84rem;font-weight:700;background:transparent;border-style:dashed;border-color:var(--line);color:var(--mut);min-height:40px;padding:8px 4px}
+.rdsvcrow button.rdpart.on{background:#7c2233;color:#f7e6c2;border-color:#7c2233;border-style:solid}
+.rdpos{display:block;text-align:center;font-family:var(--body);font-size:.86rem;font-weight:700;color:var(--mut);background:none;border:0;border-radius:0;padding:2px 0 4px}
+.reading{font-size:calc(24px * var(--fs) / 100);line-height:1.88;padding:6px 2px 16px;max-width:34em;margin:0 auto}
+.reading p{margin:0 0 18px}
+.reading h1.rd-h1{font-family:var(--head);font-size:1.1rem;color:var(--acc);text-align:center;font-weight:700;margin:4px 0 18px;line-height:1.5}
+.rdtools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 12px}
+.rdtools .rdidx{font-size:.82rem;padding:7px 16px;background:transparent;border:1.5px solid var(--line);color:var(--mut);box-shadow:none}
+html[data-theme="night"] button.rdpart,html[data-theme="dark"] button.rdpart{background:#2a1a12;color:#e8c07a;border-color:#8a6a3a}
+html[data-theme="night"] button.rdpart.on,html[data-theme="dark"] button.rdpart.on{background:#7c2233;color:#f7e6c2;border-color:#8a6a3a}
+html[data-theme="night"] .rdsvcrow button.rdpart,html[data-theme="dark"] .rdsvcrow button.rdpart{background:transparent;color:#c8a97a;border-color:#5a4530}
+html[data-theme="night"] .rdpos,html[data-theme="dark"] .rdpos{color:#c8a97a}
+html[data-theme="night"] .reading h1.rd-h1,html[data-theme="dark"] .reading h1.rd-h1{color:#e8c07a}
+@media(max-width:360px){
+  button.rdpart{font-size:.88rem;padding:10px 4px;min-height:44px}
+  .rdsvcrow button.rdpart{font-size:.78rem}
+  .reading{font-size:calc(23px * var(--fs) / 100);line-height:1.85}
+}
+.rdtoc-sub{font-family:var(--body);font-size:.9rem;font-weight:700;color:var(--acc);margin:14px 2px 8px;display:flex;align-items:center;gap:8px}
+.rdtoc-sub span{color:var(--mut);font-weight:400;font-size:.78rem}
+.rdtoc-sub:first-of-type{margin-top:6px}
