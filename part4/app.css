@@ -668,3 +668,63 @@ html[data-theme="night"] .grp:nth-of-type(3n+3){--acc:#8fb4d2;--accs:rgba(143,18
 html[data-theme="night"] .grp{--accs:rgba(216,176,106,.10)}
 .h3::after{background:var(--acc)}
 .h3::before{color:var(--acc)}
+
+/* ══════════════════════════════════════════════════════════════
+   v47 — حركة تقليب: الورقة تنطوي وتقلب عند الانتقال بين الشاشات
+   التقدّم: المفصلة على الحافة اليمين، الورقة ترفع من الشمال وتقلب لليمين.
+   الرجوع: بالعكس بالظبط (المفصلة على الشمال). transform/opacity بس · ٤٠٠ مللي.
+   ══════════════════════════════════════════════════════════════ */
+:root{--fold:400ms}
+html.folding,html.folding body{overflow-x:clip}
+.foldwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:55;contain:layout paint}
+.foldwrap>*{will-change:transform,opacity}
+.foldwrap.outF{transform-origin:100% 50%;animation:partCurlFwd var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+.foldwrap.outB{transform-origin:0% 50%;animation:partCurlBack var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+.foldwrap.lite.outF{animation:partFoldFwd var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+.foldwrap.lite.outB{animation:partFoldBack var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+.foldwrap.lite .curlroll{display:none}
+/* الحافة المدوّرة: أسطوانة رفيعة بتمشي مع حدّ الورقة */
+.curlroll{position:absolute;width:38px;border-radius:999px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(44,28,14,.52),rgba(126,98,64,.22) 16%,rgba(255,252,246,.90) 40%,rgba(196,172,138,.55) 63%,rgba(44,28,14,.56));
+  box-shadow:0 0 30px rgba(60,40,20,.34),inset -7px 0 15px rgba(90,64,36,.30),inset 7px 0 15px rgba(255,255,255,.45);
+  animation:rollRoll var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+@keyframes rollRoll{0%{opacity:0}12%{opacity:.96}74%{opacity:.9}100%{opacity:0}}
+@keyframes partCurlFwd{
+  0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(13deg) translateZ(12px)}
+  38%{opacity:1;transform:perspective(1500px) rotateY(36deg) translateZ(26px)}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(64deg) translateZ(20px)}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(90deg) translateZ(10px)}
+  100%{opacity:0;transform:perspective(1500px) rotateY(116deg) translateZ(0)}
+}
+@keyframes partCurlBack{
+  0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(-13deg) translateZ(12px)}
+  38%{opacity:1;transform:perspective(1500px) rotateY(-36deg) translateZ(26px)}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(-64deg) translateZ(20px)}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(-90deg) translateZ(10px)}
+  100%{opacity:0;transform:perspective(1500px) rotateY(-116deg) translateZ(0)}
+}
+.foldwrap::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:partFoldShade var(--fold) ease-out forwards}
+.foldwrap.outF::after{background:linear-gradient(to left,rgba(48,30,16,.45),rgba(48,30,16,.16) 40%,rgba(48,30,16,0) 76%)}
+.foldwrap.outB::after{background:linear-gradient(to right,rgba(48,30,16,.45),rgba(48,30,16,.16) 40%,rgba(48,30,16,0) 76%)}
+@keyframes partFoldFwd{
+  0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
+  32%{opacity:1;transform:perspective(1900px) rotateY(28deg) translateZ(12px)}
+  68%{opacity:.94;transform:perspective(1900px) rotateY(64deg) translateZ(6px)}
+  100%{opacity:0;transform:perspective(1900px) rotateY(102deg) translateZ(0)}
+}
+@keyframes partFoldBack{
+  0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
+  32%{opacity:1;transform:perspective(1900px) rotateY(-28deg) translateZ(12px)}
+  68%{opacity:.94;transform:perspective(1900px) rotateY(-64deg) translateZ(6px)}
+  100%{opacity:0;transform:perspective(1900px) rotateY(-102deg) translateZ(0)}
+}
+@keyframes partFoldShade{0%{opacity:0}38%{opacity:.5}100%{opacity:1}}
+#view.foldin{animation:partSettle var(--fold) cubic-bezier(.22,.72,.24,1) both}
+@keyframes partSettle{from{opacity:.55;transform:scale(.996)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .foldwrap{display:none!important}
+  .curlroll{animation:none!important;opacity:0!important}
+  .foldwrap.outF,.foldwrap.outB,#view.foldin{animation:none!important}
+}

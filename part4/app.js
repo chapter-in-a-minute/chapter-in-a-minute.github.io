@@ -800,10 +800,107 @@
     return false;
   }
 
+  /* ---------------- حركة التقليب بين الشاشات (v47) ---------------- */
+  var OUTV = null, OUTR = null, LASTH = null, LASTRANK = 0;
+  function reducedMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+
+  /* ---- وضع التقليب: curl (حافة مدوّرة) أو flat (طيّة مستوية) ---- */
+  var FOLD_MODE = (function () {
+    try {
+      var m = location.search.match(/[?&]fold=(curl|flat)/);
+      if (m) return m[1];
+      var st = localStorage.getItem('part4.fold');
+      if (st === 'curl' || st === 'flat') return st;
+    } catch (e) { }
+    return 'curl';
+  })();
+  function foldLite() {
+    return FOLD_MODE !== 'curl' || document.documentElement.classList.contains('fold-lite');
+  }
+  /* لو الإطار نزل تحت ~٤٥ في المتوسط على ٣ تقليبات، بنرجع للنسخة المستوية */
+  var PF = { n: 0, ms: 0 };
+  function samplePerf() {
+    if (foldLite()) return;
+    var t0 = 0, last = 0, frames = 0;
+    requestAnimationFrame(function tick(now) {
+      if (!t0) { t0 = now; last = now; frames = 1; requestAnimationFrame(tick); return; }
+      frames++; last = now;
+      if (now - t0 < 420) { requestAnimationFrame(tick); return; }
+      var fps = (frames - 1) / ((last - t0) / 1000);
+      if (!fps || !isFinite(fps)) return;
+      PF.n++; PF.ms = PF.ms ? (PF.ms * 0.5 + (1000 / fps) * 0.5) : (1000 / fps);
+      if (PF.n >= 3 && PF.ms > 22.2) {
+        document.documentElement.classList.add('fold-lite');
+        try { localStorage.setItem('part4.fold', 'flat'); } catch (e) { }
+      }
+    });
+  }
+  function routeRank(rt) {
+    if (rt.v === 'cover') return 0;
+    if (rt.v === 'index' || rt.v === 'search') return 1000;
+    if (rt.v === 'part') return 2000;
+    if (rt.v === 'section') {
+      var a = kbAll(), k = -1;
+      for (var i = 0; i < a.length; i++) if (a[i].p.id === rt.pid && a[i].s.id === rt.sid) { k = i; break; }
+      return 3000 + (k < 0 ? 0 : k);
+    }
+    return 0;
+  }
+  /* بناخد صورة من الشاشة اللي بتخرج قبل ما نغيّرها */
+  function captureView() {
+    if (OUTV) return;
+    var v = document.getElementById('view');
+    if (!v || !v.firstElementChild) return;
+    var r = v.getBoundingClientRect();
+    if (r.bottom < 40) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'foldwrap';
+    var cl = v.cloneNode(true);
+    cl.removeAttribute('id');
+    cl.style.position = 'absolute';
+    cl.style.top = r.top + 'px';
+    cl.style.left = r.left + 'px';
+    cl.style.width = r.width + 'px';
+    cl.style.margin = '0';
+    cl.style.minHeight = '100vh';
+    cl.style.background = getComputedStyle(document.body).backgroundColor;
+    wrap.appendChild(cl);
+    OUTV = wrap;
+    OUTR = { left: r.left, w: r.width, top: r.top, h: Math.min(r.height, window.innerHeight) };
+  }
+  function settleView(fwd) {
+    var wrap = OUTV, r = OUTR; OUTV = null; OUTR = null;
+    if (!wrap) return;
+    if (reducedMotion()) return;
+    if (!foldLite() && r) {
+      var roll = document.createElement('i');
+      roll.className = 'curlroll';
+      roll.style.top = Math.max(0, r.top) + 'px';
+      roll.style.height = Math.max(200, r.h) + 'px';
+      roll.style.left = (fwd ? (r.left - 19) : (r.left + r.w - 19)) + 'px';
+      wrap.appendChild(roll);
+    }
+    if (foldLite()) wrap.classList.add('lite');
+    document.body.appendChild(wrap);
+    wrap.classList.add(fwd ? 'outF' : 'outB');
+    samplePerf();
+    var v = document.getElementById('view');
+    if (v) { v.classList.remove('foldin'); void v.offsetWidth; v.classList.add('foldin'); }
+    document.documentElement.classList.add('folding');
+    setTimeout(function () {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      document.documentElement.classList.remove('folding');
+      if (v) v.classList.remove('foldin');
+    }, 470);
+  }
+
   /* ---------------- render ---------------- */
   var currentSec = null, io = null;
   function render() {
     var rt = parse(curHash());
+    var hNow = curHash(), rk = routeRank(rt), fwd = true;
+    if (LASTH && LASTH !== hNow) { fwd = rk >= LASTRANK; captureView(); }
+    LASTH = hNow; LASTRANK = rk;
     if (io) { io.disconnect(); io = null; }
     currentSec = null;
 
@@ -906,6 +1003,7 @@
       setupSection(pp, sc.s, sc.i);
     }
     updateProgress();
+    settleView(fwd);
   }
 
   function setupSection(p, s, si) {
