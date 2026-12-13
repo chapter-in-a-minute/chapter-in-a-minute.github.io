@@ -170,11 +170,14 @@
   /* ---------------- views ---------------- */
   function homeView() {
     if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
-    var h = homeBar() + '<header class="top">' +
+    var h = '<header class="top">' +
       '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
       '<h1>تسبيح</h1>' +
       '<p>' + (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') + '</p><span class="rule"></span>' +
       '</header>';
+
+    /* أزرار الأدوات تحت الستارة على الشمال */
+    h += '<div class="homebar htools">' + toolButtons(null) + '</div>';
 
     /* الكبسولات التلاتة تحت الستارة على طول */
     h += '<div class="secrow" id="secrow">';
