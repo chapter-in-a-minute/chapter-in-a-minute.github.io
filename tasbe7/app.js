@@ -24,7 +24,13 @@
     try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; }
   }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
-  function settings() { return load(K_SET, { night: false, fs: 100, snd: true }); }
+  function settings() {
+    var s = load(K_SET, null) || {};
+    if (s.night == null) s.night = false;
+    if (!s.fs) s.fs = 100;
+    if (s.snd == null) s.snd = true;      /* إعدادات قديمة محفوظة قبل ما الصوت يتولد: يبقى مفتوح */
+    return s;
+  }
   function setSettings(s) { save(K_SET, s); applySettings(s); }
   function applySettings(s) {
     document.documentElement.setAttribute('data-theme', s.night ? 'dark' : 'day');
@@ -142,13 +148,17 @@
 
     h += '<p class="sec-h">الأقسام</p><div class="tiles" id="tiles">';
     var ICON = { agpeya: 'icons/sec-agpeya.png', tasbeha: 'icons/sec-tasbeha.png', pascha: 'icons/sec-pascha.png' };
-    var UNIT = { agpeya: 'ساعات', tasbeha: 'أقسام', pascha: 'أيام' };
+    var TUNIT = {
+      agpeya: ['ساعة', 'ساعتين', 'ساعات', 'ساعة'],
+      tasbeha: ['قسم', 'قسمين', 'أقسام', 'قسم'],
+      pascha: ['يوم', 'يومين', 'أيام', 'يوم']
+    };
     IDX.sections.forEach(function (sec) {
       var n = (sec.parts || []).length;
       h += '<a class="tile" data-sec="' + sec.id + '" href="#/s/' + sec.id + '" aria-expanded="' + (openSec === sec.id ? 'true' : 'false') + '">' +
         '<img src="' + (ICON[sec.id] || 'icons/icon-192.png') + '" alt="" width="56" height="56">' +
         '<span class="nm">' + esc(sec.title) + '</span>' +
-        '<span class="cn">' + n + ' ' + (UNIT[sec.id] || 'أقسام') + '</span>' +
+        '<span class="cn">' + arCount(n, TUNIT[sec.id] || ['قسم', 'قسمين', 'أقسام', 'قسم']) + '</span>' +
         '<span class="cv" aria-hidden="true">' + (openSec === sec.id ? '▲' : '▼') + '</span></a>';
     });
     h += '</div><div id="inlBox" class="inl" hidden></div>';
@@ -174,6 +184,28 @@
       (s.parts || []).forEach(function (p) { n += (p.n || 0); });
     });
     return n;
+  }
+
+  /* جمع عربي: 1 مفرد · 2 مثنى · 3–10 جمع · 11+ مفرد منصوب */
+  function arNoun(n, f) {
+    n = Math.abs(Math.round(+n || 0));
+    if (n === 1) return f[0];
+    if (n === 2) return f[1];
+    if (n >= 3 && n <= 10) return f[2];
+    return f[3];
+  }
+  function arCount(n, f) {
+    n = Math.abs(Math.round(+n || 0));
+    if (n === 2) return f[1];
+    return n + ' ' + arNoun(n, f);
+  }
+  function arAfter(n, f) {
+    n = Math.abs(Math.round(+n || 0));
+    if (n <= 2) return arNoun(n, f);
+    return n + ' ' + arNoun(n, f);
+  }
+  function statCell(n, f, tail) {
+    return '<div class="dstat"><b>' + ((n === 2) ? '' : String(n)) + '</b><span>' + arNoun(n, f) + (tail ? ' ' + tail : '') + '</span></div>';
   }
 
   function nextHour() {
@@ -204,16 +236,16 @@
     h += '<a class="dash-next" href="#/r/agpeya/' + nx.id + '/0">' +
       '<span class="dn-k">الساعة الجاية</span>' +
       '<span class="dn-t">' + nx.title + '</span>' +
-      '<span class="dn-s">' + (nx.inH >= 1 ? ('بعد ' + Math.round(nx.inH) + ' ساعة') : 'بعد أقل من ساعة') + '</span>' +
+      '<span class="dn-s">' + (nx.inH >= 1 ? ('بعد ' + arAfter(nx.inH, ['ساعة', 'ساعتين', 'ساعات', 'ساعة'])) : 'بعد أقل من ساعة') + '</span>' +
       '<span class="go">›</span></a>';
     var hrs = ((IDX.sections || [])[0] || {}).parts || [];
     var tas = ((IDX.sections || [])[1] || {}).parts || [];
     var pas = ((IDX.sections || [])[2] || {}).parts || [];
     h += '<div class="dash-grid">' +
-      '<div class="dstat"><b>' + hrs.length + '</b><span>ساعة في الأجبية</span></div>' +
-      '<div class="dstat"><b>' + totalPieces() + '</b><span>قطعة في المحتوى</span></div>' +
-      '<div class="dstat"><b>' + tas.length + '</b><span>أقسام تسبحة</span></div>' +
-      '<div class="dstat"><b>' + pas.length + '</b><span>يوم بصخة</span></div>' +
+      statCell(hrs.length, ['ساعة', 'ساعتين', 'ساعات', 'ساعة'], 'في الأجبية') +
+      statCell(totalPieces(), ['قطعة', 'قطعتين', 'قطع', 'قطعة'], 'في المحتوى') +
+      statCell(tas.length, ['قسم', 'قسمين', 'أقسام', 'قسم'], 'تسبحة') +
+      statCell(pas.length, ['يوم', 'يومين', 'أيام', 'يوم'], 'بصخة') +
       '</div></div>';
     return h;
   }
@@ -605,7 +637,7 @@
       if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
       node.parentNode.replaceChild(frag, node);
     });
-    if (out) out.textContent = n ? (n + ' نتيجة') : 'مفيش';
+    if (out) out.textContent = n ? arCount(n, ['نتيجة', 'نتيجتين', 'نتائج', 'نتيجة']) : 'مفيش';
     if (first && first.scrollIntoView) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
