@@ -1137,3 +1137,7 @@ html[data-theme=dark] .find + .fstatus.none a{color:#f0cf87}
 }
 /* المحاذاة: كل الكتل على نفس العمود (ديسمبر ٢٠٢٦) */
 @media(min-width:700px){.tchoice{max-width:720px;margin-inline:auto}}
+
+.ptsrc{display:block;margin-top:7px;font-size:.88em;line-height:1.5;color:var(--ink2);font-weight:600}
+html[data-theme=dark] .ptsrc{color:var(--ink2)}
+.numref{white-space:nowrap;unicode-bidi:isolate}

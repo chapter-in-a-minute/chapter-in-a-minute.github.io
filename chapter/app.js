@@ -56,6 +56,10 @@ function hvPick(vs) {
 }
 const ar = n => String(n);
 const unar = s => String(s).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+// عزل الأرقام والمراجع اللاتينية داخل نص عربي (يمنع قلب المرجع)
+const iso = t => '\u2066' + String(t) + '\u2069';
+const isoNums = t => String(t).replace(/[0-9]+(?:\s*[:.\-–,]\s*[0-9]+)*/g, m => iso(m));
+const isoText = h => String(h).split(/(<[^>]*>)/).map(seg => seg.charAt(0) === '<' ? seg : seg.replace(/[0-9]+(?:\s*[:.\-–,]\s*[0-9]+)*/g, m => iso(m))).join('');
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي');
 // ---------- source-tag cleanup (render time) ----------
 // The delivered tafsir/fathers data still carries the source's own footnote and
@@ -233,7 +237,7 @@ function srcSup(num) {
 }
 
 function refBtn(bid, ch, v1, v2, label) {
-    return `<button class="ref" data-ref="${bid}:${ch}:${v1}${v2 ? '-' + v2 : ''}">${label}</button>`;
+    return `<button class="ref" data-ref="${bid}:${ch}:${v1}${v2 ? '-' + v2 : ''}">${isoNums(label)}</button>`;
 }
 function addNote(bid, ch, v1, v2, label) {
     const key = bid + ':' + ch + ':' + v1 + ':' + (v2 || v1);
@@ -251,11 +255,13 @@ function refsHTML(s) {
         t = t.replace(/@@S(\d{1,4})@@/g, (m, num) => SRC_TXT[num] ? srcSup(addSrcNote(SRC_TXT[num])) : '');
     }
     // the Bible witness stays in the text: a verse reference is written in place, never numbered
-    return t.replace(REF_RE, (m, ord, word, ch, v1, v2) => {
+    const out = t.replace(REF_RE, (m, ord, word, ch, v1, v2) => {
         const bid = resolveRef(ord, word);
         if (!bid) return '<span class="ref">' + m + '</span>';
         return refBtn(bid, unar(ch), unar(v1), v2 ? unar(v2) : '', m);
     });
+    // أي رقم أو مرجع فاضل في النص بيتعزل LTR عشان ما يتقلبش
+    return isoText(out);
 }
 
 function ltrRuns(t) {
@@ -1204,7 +1210,7 @@ async function viewChapter(b, kIn, keepTab) {
         const byDay = rinRows.slice().sort((a, z) => String(a.d).localeCompare(String(z.d)));
         body += '<div class="secs">' + byDay.map((r, j) => {
                 const head = (r.y ? esc(r.y) : 'يوم من أيام السنة') + ' · ' + esc(r.s) + ' · ' + esc(r.k);
-                const txt = '<p>' + esc(r.k) + ' — ' + esc(b.name) + ' ' + esc(r.r) + '</p>' + '<p class="cap">' + esc(fmtDay(r.d)) + '</p>';
+                const txt = '<p>' + esc(r.k) + ' — ' + esc(b.name) + ' <span class="numref">' + esc(r.r) + '</span></p>' + '<p class="cap">' + esc(fmtDay(r.d)) + '</p>';
                 return cardSection(j, head, txt, j === 0, head + ' ' + r.r);
             }).join('') + '</div>'
             + '<p class="cap">التواريخ لسنة 2027، والقراءات تتكرر كل سنة بنفس الترتيب. المصدر: قطمارس الكنيسة كما في تطبيق «عظات يومية».</p>';
@@ -1230,10 +1236,10 @@ async function viewChapter(b, kIn, keepTab) {
         const pct = total ? Math.round((ptIndex + 1) / total * 100) : 0;
         body += `<div class="ptbar"><span class="ptn" id="ptn">${ar(ptIndex + 1)} من ${ar(total)}</span><button class="btn small" id="ptmode">${ptMode === 'one' ? 'عرض الكل' : 'واحد واحد'}</button></div><div class="prog"><i id="ptprog" style="width:${pct}%"></i></div>
         <input class="find" data-find="pt" placeholder="ابحث في نقاط الإصحاح" aria-label="بحث في النقاط">
-        <div class="pts${ptMode === 'one' ? ' one' : ''}" id="ptbox">${ch.pts.map((p, j) => { const r = pr.includes(n + '.' + j); return `<div class="pt${r ? ' read' : ''}${j === ptIndex && ptMode === 'one' ? ' cur' : ''}" data-pt="${j}" role="button" tabindex="0" data-s="${esc(p.t)}"><span class="top"><span class="badge">${r ? '✓' : ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : '')}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${refsHTML(p.t)}</span></div>`; }).join('')}</div>
+        <div class="pts${ptMode === 'one' ? ' one' : ''}" id="ptbox">${ch.pts.map((p, j) => { const r = pr.includes(n + '.' + j); return `<div class="pt${r ? ' read' : ''}${j === ptIndex && ptMode === 'one' ? ' cur' : ''}" data-pt="${j}" role="button" tabindex="0" data-s="${esc(p.t)}"><span class="top"><span class="badge">${r ? '✓' : iso(ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : ''))}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${refsHTML(p.t)}</span>${p.src ? `<span class="ptsrc">${esc(p.src)}</span>` : ''}</div>`; }).join('')}</div>
         <div class="pgnav" id="pgnav"><button class="btn" id="ptprev">السابق</button><button class="btn" id="ptnext">التالي</button></div>`;
     } else if (curTab === 'tafsir') {
-        body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${ch.secs.map((s, j) => cardSection(j, `الآيات ${esc(ar(s.r))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
+        body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${ch.secs.map((s, j) => cardSection(j, `الآيات ${iso(esc(ar(s.r)))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
     } else if (curTab === 'fathers') {
         // one card per Father, his quotes inside it, in the order they appear
         const fg = [];
