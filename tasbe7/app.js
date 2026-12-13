@@ -157,6 +157,31 @@
       toolButtons(null) +
       '</div>';
   }
+  /* هيدر الرئيسية: كارت كبير فوق + شريط مضغوط ٩٦px بيلزق مع التمرير */
+  function homeHead() {
+    var titles = (IDX.sections || []).map(function (x) { return x.title; }).join(' · ');
+    return '<div class="homehead" id="homeHead"><div class="hh-slim">' +
+      '<img src="icons/icon-192.png" alt="">' +
+      '<span class="hh-stt"><b>تسبيح</b><i>' + esc(titles) + '</i></span>' +
+      '<div class="hh-tools">' + toolButtons(null) + '</div>' +
+      '</div></div>' +
+      '<div class="hh-big">' +
+      '<img src="icons/icon-192.png" alt="تسبيح" width="88" height="88">' +
+      '<b class="hh-name">تسبيح</b>' +
+      '<i class="hh-sub">' + esc(titles) + '</i>' +
+      '</div>' +
+      '<div class="hh-bar">' + toolButtons(null) + '</div>';
+  }
+  var HH_RAF = 0;
+  function homeScroll() {
+    var head = document.getElementById('homeHead');
+    var v = document.getElementById('view');
+    if (!head || !v) return;
+    var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    var t = Math.max(0, Math.min(1, (y - 4) / 40));
+    v.style.setProperty('--t', t.toFixed(3));
+    head.classList.toggle('on', y > 6);
+  }
   function toolButtons(marked) {
     var s = settings();
     return '<div class="tools">' +
@@ -170,11 +195,7 @@
   /* ---------------- views ---------------- */
   function homeView() {
     if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
-    var h = homeBar() + '<header class="top">' +
-      '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
-      '<h1>تسبيح</h1>' +
-      '<p>' + (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') + '</p><span class="rule"></span>' +
-      '</header>';
+    var h = homeHead();
 
     h += dashHTML();
     h += '<div class="sbox" id="sbox">' +
@@ -208,6 +229,7 @@
 
     h += '<footer class="foot">تسبيح — إشراف <span>القس تاوضروس ربيع ويصا</span><br>' +
       'النصوص من كتب الكنيسة القبطية الأرثوذكسية (موقع الأنبا تكلا هيمانوت) · <a href="#/about">عن التطبيق</a></footer>';
+    h += '<div class="hpad" aria-hidden="true"></div>';
     return h;
   }
 
@@ -931,6 +953,7 @@
     } else if (parts[0] === 'about') { h = aboutView(); }
     else { h = '<div class="empty">الصفحة غير موجودة. <a href="#/">ارجع للبيت</a></div>'; }
     view.innerHTML = h;
+    if (!parts.length) homeScroll();
     if (!parts.length && openSec) inlOpen(openSec);
     if (pendingReader) { var pr = pendingReader; pendingReader = null; readerBoot(pr); }
     if (pendingItem) { var pi = pendingItem; pendingItem = null; loadItem(pi.file, pi.id, pi.sec, pi.part); }
@@ -1151,7 +1174,11 @@
     var s = settings();
     if (act === 'fsp') { s.fs = Math.min(170, (s.fs || 100) + 10); setSettings(s); }
     else if (act === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 10); setSettings(s); }
-    else if (act === 'night') { s.night = !s.night; setSettings(s); b.classList.toggle('on', s.night); b.textContent = s.night ? '☀' : '☾'; }
+    else if (act === 'night') {
+      s.night = !s.night; setSettings(s);
+      var nb = document.querySelectorAll('[data-act="night"]');
+      for (var ni = 0; ni < nb.length; ni++) { nb[ni].classList.toggle('on', s.night); nb[ni].textContent = s.night ? '☀' : '☾'; }
+    }
     else if (act === 'mark') {
       var parts = location.hash.replace(/^#/, '').split('/').filter(Boolean);
       if (parts[0] === 'i') {
@@ -1184,6 +1211,11 @@
       view.innerHTML = '<div class="empty">التطبيق ما قدرش يفتح. افتحه من النت مرة واحدة.</div>';
     });
     window.addEventListener('hashchange', route);
+    window.addEventListener('scroll', function () {
+      if (HH_RAF) return;
+      HH_RAF = requestAnimationFrame(function () { HH_RAF = 0; homeScroll(); });
+    }, { passive: true });
+    window.addEventListener('resize', homeScroll);
   }
 
   boot();
