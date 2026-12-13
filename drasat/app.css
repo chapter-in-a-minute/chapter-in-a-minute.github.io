@@ -551,6 +551,8 @@ html[data-theme="night"] .vblock{background:rgba(216,176,106,.13)}
 html.dr-home .appbar .bar .ico.back{display:none}
 html.dr-home .appbar .bar .ico.night{left:14px}
 html.dr-home .titles{padding-left:50px}
+/* الرئيسية: سطر واحد بس — الكيكر الصغير بيتشال عشان ما يتكررش اسم التطبيق */
+html.dr-home .appbar .kicker{display:none}
 @media (max-width:400px){
   .appbar .bar .ico.idx{width:40px;padding:0}
   .appbar .bar .ico.idx .idxword{display:none}

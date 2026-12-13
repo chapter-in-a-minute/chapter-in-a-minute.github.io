@@ -382,3 +382,7 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(12.5px*var(--z));pad
 :root[data-theme=dark] .secpanel{background:#241f1c;border-color:#4a3d22}
 /* ٦) الهيرو على نفس عمود المحتوى فوق ١١٠٠ */
 @media(min-width:1100px){.hero{max-width:1080px;margin:0 auto;border-radius:22px;border:1px solid #e0cf9f}}
+
+/* الرئيسية: عنوان واحد بس — شعار البار بيتشال عشان ما يتكررش مع عنوان الصفحة، والوضع الليلي يرجع على الحرف */
+html.st-home .top .logo{display:none}
+html.st-home .top #thm{grid-column:3;grid-row:1;justify-self:end}

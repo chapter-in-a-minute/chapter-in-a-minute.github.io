@@ -379,6 +379,7 @@
     tok++;
     var hash = location.hash || '#/';
     var p = hash.replace(/^#\/?/, '').split('/');
+    document.documentElement.classList.toggle('st-home', !p[0]);
     state.shown = 0;
     if (p[0] === 'c' && p[1]) { viewChar(p[1], p[2] === 'syn' ? 'syn' : 'bible'); }
     else if (p[0] === 's' && p[1]) { viewEntry(p[1]); }
