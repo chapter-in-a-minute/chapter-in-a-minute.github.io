@@ -126,6 +126,8 @@ details.toc .toclist a{font-size:.85rem;color:var(--ink);padding:6px 10px;backgr
 
 .lat{unicode-bidi:isolate}
 .srcwrap{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;margin:6px 0 10px}
+bdi.ref{white-space:nowrap}
+.refgrp{white-space:nowrap}
 a.srclink{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;font-family:"HubPlex",sans-serif;font-size:.78rem;line-height:1.6;color:var(--gold);word-break:break-word;margin:4px 0 10px;text-decoration:underline}
 @media(max-width:360px){.appbar .tt b{font-size:.86rem}.appbar .tt i{font-size:.66rem}}
 
@@ -158,6 +160,13 @@ a.door .go{flex:0 0 auto;color:var(--gold);font-size:1.5rem;line-height:1}
 .srcbox b{display:block;color:var(--gold);font-size:.76rem;margin-bottom:2px}
 .srcbox span{display:block;color:var(--mut);font-size:.8rem}
 .srcbox a.srclink{margin:4px 0 0}
+.srcbox .srcv{display:block;color:var(--mut);font-size:.78rem;margin-top:3px;line-height:1.8}
+.srcbox .srcv .cw{display:inline-block;unicode-bidi:isolate;direction:ltr;margin:0 2px}
+.srcbox .srcv .csep{color:var(--line);margin:0 3px}
+.srcbox .srcv .cgrp{white-space:nowrap}
+.srcbox .srcv span{display:inline-block}
+.srcbox .srcv .svk{display:block;font-weight:700;font-size:.74rem;color:var(--gold)}
+.srcbox .srcv .cwrap{display:block;margin-top:1px}
 
 /* شبكة الحبات: ٣ في صف واحد دايمًا (قاعدة أبونا) */
 .tiles{grid-template-columns:repeat(3,1fr)!important;gap:8px}

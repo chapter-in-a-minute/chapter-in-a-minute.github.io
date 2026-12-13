@@ -16,8 +16,22 @@
   var RXR = /([0-9\u0660-\u0669]+(?:\s*[:\-\u2013\u2014\/\u061B\u060C,;]\s*[0-9\u0660-\u0669]+)+)/g;
   function esc(s) {
     return ea(s).replace(RXR, function (m) {
-      return '<bdi class="ref" dir="ltr">' +
-        m.replace(/([0-9\u0660-\u0669]+)/g, '<bdi dir="ltr">$1</bdi>') + '</bdi>';
+      var parts = m.split(/([؛;])/), out = '';
+      for (var i = 0; i < parts.length; i++) {
+        var seg = parts[i];
+        if (/^[؛;]$/.test(seg)) { out += seg; continue; }
+        var t = seg.replace(/^\s+|\s+$/g, '');
+        if (!t) { out += seg; continue; }
+        out += (/^\s/.test(seg) ? ' ' : '') + '<bdi class="ref" dir="ltr">' + t + '</bdi>' + (/\s$/.test(seg) ? ' ' : '');
+      }
+      return out;
+    });
+  }
+  /* العنوان: مجموعة المراجع تفضل في سطر واحد لو مش طويلة */
+  function escT(s) {
+    return esc(s).replace(/(<bdi class="ref" dir="ltr">[^<]*<\/bdi>(?:\s*[؛;،,]\s*<bdi class="ref" dir="ltr">[^<]*<\/bdi>)+)/g, function (m) {
+      var txt = m.replace(/<[^>]+>/g, '');
+      return txt.length <= 42 ? '<span class="refgrp">' + m + '</span>' : m;
     });
   }
   function load(k, def) {
@@ -342,17 +356,66 @@
   /* ---------------- reader: صفحة لكل صلاة ---------------- */
   var RD = null, pendingReader = null;
 
-  function renderBlocks(title, blocks, src) {
+  /* ---- سطر النسبة: الأب · العمل · الموضع · الشاهد · المصدر المنشور ---- */
+  var AR_BOOKS = ['أر','مز','يو','مت','لو','مر','أع','رو','١كو','٢كو','كو','غل','أف','في','١تس','٢تس','١تي','٢تي','عب','يع','١بط','٢بط','١يو','٢يو','٣يو','يه','رؤ','دا','إش','أي','أم','جا','نش','صف','حج','زك','مل','حز','يون','ملا','١صم','٢صم','١مل','٢مل','عد','تث','خر','لا','يش','قض','را','عز','نح','أس','ها','عو','مي','حب','سي','بار','طو','١مك','٢مك','أش','حك','هو','يوئ','بط','تك','مرا','أشع','أشعيا','إشعياء','إرميا','أرميا','مزمور','مزامير','يوحنا','لوقا','متى','مرقس','أعمال','خروج','سيراخ','زكريا','أمثال','تكوين','عاموس','أيوب','هوشع','حكمة','حبقوق','مراثي','تثنية','عدد','لاويين','يشوع','قضاة','صموئيل','ملوك','أخبار','عزرا','نحميا','أستير','جامعة','نشيد','حزقيال','دانيال','يوئيل','عوبديا','يونان','ميخا','ناحوم','صفنيا','حجي','ملاخي','رومية','كورنثوس','غلاطية','أفسس','فيلبي','كولوسي','تسالونيكي','تيموثاوس','تيطس','فليمون','عبرانيين','يعقوب','بطرس','يهوذا','رؤيا'];
+  function srcAuthor(title) {
+    var m = String(title || '').match(/عظة\s+(?:لأبينا\s+القديس\s+|لأبينا\s+|للقديس\s+|ل)([^:]+?)\s+(?:في|بعد)\s/);
+    if (!m) return '';
+    var a = m[1].replace(/\s+/g, ' ').trim().replace(/شنوده/g, 'شنودة').replace(/فم الذهب/g, 'ذهبي الفم');
+    if (/شنودة/.test(a) && !/رئيس المتوحدين/.test(a)) a += ' رئيس المتوحدين';
+    return a;
+  }
+  var AR_ALIAS = {'يوحنا':'يو','متى':'مت','لوقا':'لو','مرقس':'مر','مزمور':'مز','مزامير':'مز','كولوسي':'كو','إشعياء':'أش','أشعياء':'أش','أشع':'أش','إرميا':'أر','أرميا':'أر','تكوين':'تك','خروج':'خر','أيوب':'أي','أمثال':'أم','حكمة':'حك','سيراخ':'سي','زكريا':'زك','عاموس':'عا','هوشع':'هو','يونان':'يون','حبقوق':'حب','مراثي':'مرا','أعمال':'أع','رومية':'رو','غلاطية':'غل','أفسس':'أف','فيلبي':'في','عبرانيين':'عب','يعقوب':'يع','بطرس':'بط','رؤيا':'رؤ','تثنية':'تث','عدد':'عد','لاويين':'لا','يشوع':'يش','قضاة':'قض','صموئيل':'صم','ملوك':'مل','أخبار':'أخ','عزرا':'عز','نحميا':'نح','أستير':'أس','جامعة':'جا','نشيد':'نش','حزقيال':'حز','دانيال':'دا','يوئيل':'يوئ','عوبديا':'عو','ميخا':'مي','ناحوم':'نا','صفنيا':'صف','حجي':'حج','ملاخي':'ملا','كورنثوس':'كو','تسالونيكي':'تس','تيموثاوس':'تي','تيطس':'تي','فليمون':'في','يهوذا':'يه'};
+  function srcWitness(title, blocks) {
+    var books = AR_BOOKS.join('|');
+    var tail = '(?:\\s*[-–—]\\s*\\d+)?';
+    var cont = '(?:\\s*[،,؛;]\\s*(?:(?:' + books + ')\\s*)?\\d+(?:\\s*:\\s*\\d+)?' + tail + ')*';
+    var re = new RegExp('(?:^|[^\\u0621-\\u064A])((?:[١٢٣123]\\s*)?(?:' + books + ')\\s*\\d+\\s*:\\s*\\d+' + tail + cont + ')', 'g');
+    var out = [], seen = {}, m;
+    [String(title || '')].concat(blocks || []).slice(0, 25).forEach(function (p) {
+      var s2 = String(p);
+      re.lastIndex = 0;
+      while ((m = re.exec(s2))) {
+        var x = m[1].replace(/[–—]/g, '-').replace(/\s+/g, ' ')
+          .replace(/\s*([:،,؛;])\s*/g, '$1 ')
+          .replace(/\s*-\s*/g, '-')
+          .replace(/([\u0621-\u064A])(\d)/g, '$1 $2')
+          .trim();
+        var ch = parseInt(String(x).replace(/^[^0-9]*/, ''), 10);
+        if (ch > 150) continue;
+        var bk = x.replace(/[0-9:؛,،-].*$/, '').replace(/^[١٢٣123]/, '');
+        var key = (AR_ALIAS[bk] || bk) + '|' + x.replace(/[^0-9:؛,،-]/g, '');
+        if (!seen[key]) { seen[key] = 1; out.push(x); }
+      }
+    });
+    return out.slice(0, 6);
+  }
+  function srcBox(src, title, blocks) {
+    if (!src) return '';
+    var a = srcAuthor(title), w = srcWitness(title, blocks);
+    var head = (a ? a + ' — ' : '') + (src.t || '');
+    if (src.p) head += ' — ' + src.p;
+    var h = '<div class="srcbox"><b>المصدر</b><span>' + esc(head) + '</span>';
+    if (w.length) {
+      var cw = '';
+      w.forEach(function (x, k) {
+        var chip = '<span class="cw" dir="ltr">' + esc(x) + '</span>';
+        cw += (k ? '<span class="cgrp"><span class="csep">·</span>' + chip + '</span>' : '<span class="cgrp">' + chip + '</span>');
+      });
+      h += '<span class="srcv"><span class="svk">الشاهد</span><span class="cwrap">' + cw + '</span></span>';
+    }
+    if (src.u) h += '<a class="srclink" dir="ltr" href="' + ea(src.u) + '">' + esc(src.u) + '</a>';
+    return h + '</div>';
+  }
+
+  function renderBlocks(title, blocks, src, ctxTitle) {
     var h = '';
     if (title) h += '<h2>' + esc(title) + '</h2>';
     (blocks || []).forEach(function (p) {
       var cls = /^[+٭]/.test(p) ? ' class="verse"' : '';
       h += '<p' + cls + '>' + renderPara(p) + '</p>';
     });
-    if (src) {
-      h += '<div class="srcbox"><b>المصدر</b><span>' + esc(src.t || '') + (src.p ? ' — ' + esc(src.p) : '') + '</span>' +
-        (src.u ? '<a class="srclink" dir="ltr" href="' + ea(src.u) + '">' + esc(src.u) + '</a>' : '') + '</div>';
-    }
+    if (src) h += srcBox(src, ctxTitle || title, blocks);
     return h;
   }
 
@@ -539,7 +602,7 @@
     if (pos) pos.textContent = (i - part.from + 1) + ' من ' + (part.to - part.from + 1) + (i === part.to ? ' — آخر القسم' : '');
     renderParts();
     var tt = document.querySelector('.appbar .tt b');
-    if (tt) tt.textContent = pg.t;
+    if (tt) tt.innerHTML = escT(pg.t);
     var prev = document.querySelector('[data-rd="prev"]'), next = document.querySelector('[data-rd="next"]');
     if (prev) prev.disabled = (i <= part.from);
     if (next) {
@@ -550,7 +613,7 @@
     save(K_RESUME, { f: pg.file, i: pg.id, t: pg.t, s: RD.partTitle, sec: RD.sec, p: RD.part, n: i, tot: RD.pages.length, at: Date.now() });
     var paint = function (html) {
       var longT = String(pg.t || '').length > 28;
-      box.innerHTML = (longT ? '<h1 class="rd-h1">' + esc(pg.t) + '</h1>' : '') + html;
+      box.innerHTML = (longT ? '<h1 class="rd-h1">' + escT(pg.t) + '</h1>' : '') + html;
       box.classList.remove('turn');
       void box.offsetWidth;
       box.classList.add('turn');
@@ -558,8 +621,7 @@
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
     };
     if (pg.b) {
-      var isLast = (i === RD.pages.length - 1);
-      paint(renderBlocks('', pg.b, isLast ? pg.src : null));
+      paint(renderBlocks('', pg.b, pg.src, pg.t));
       buildToc();
       return;
     }
@@ -722,19 +784,16 @@
       });
       h += '</div></details>';
     }
+    var allB = [];
     secs.forEach(function (s, i) {
       if (s.t && s.t !== item.title) h += '<h2 id="sec-' + i + '">' + esc(s.t) + '</h2>';
       (s.b || []).forEach(function (p) {
+        allB.push(p);
         var cls = /^[+٭]/.test(p) ? ' class="verse"' : '';
         h += '<p' + cls + '>' + renderPara(p) + '</p>';
       });
     });
-    if (item.src) {
-      h += '<div class="srcbox"><b>المصدر</b>' +
-        '<span>' + esc(item.src.t || '') + (item.src.p ? ' — ' + esc(item.src.p) : '') + '</span>' +
-        (item.src.u ? '<a class="srclink" dir="ltr" href="' + ea(item.src.u) + '">' + esc(item.src.u) + '</a>' : '') +
-        '</div>';
-    }
+    if (item.src) h += srcBox(item.src, item.title, allB);
     return h;
   }
 
@@ -774,10 +833,14 @@
         '<p>التسبحة: ترتيب نصف الليل وعشية وباكر، والإبصلمودية السنوية كاملة (الهوسات واللبش، الثيؤطوكيات، الذكصولوجيات، أرباع الناقوس، الإبصاليات)، والإبصلمودية الكيهكية.</p>' +
         '<p>البصخة: دلال أسبوع الآلام كامل من سبت لعازر إلى عيد القيامة — النبوات والعظات والبولس والأناجيل والطروحات.</p>';
     }
-    h += '<h2>المصادر</h2>' +
-      '<p>النصوص: موقع الأنبا تكلا هيمانوت (st-takla.org) — الأجبية، والإبصلمودية السنوية والكيهكية، ودلال أسبوع الآلام. وتحت كل صفحة سطر بالمصدر والموضع ورابطه.</p>' +
-      '<p>ترتيب التسبحة (عشية، نصف الليل، باكر): tasbeha.org — «The Arrangement of the Holy Psalmody»، وكتاب «تسبحة عشية» للقمص تادرس يعقوب على الأنبا تكلا.</p>' +
-      '<p>اللي لسه بلا سند: القطع والتحليل الثابتة لكل ساعة من ساعات البصخة، ولم تُضَف.</p>' +
+    h += '<h2>المنهج</h2>' +
+      '<p>«تسبيح» بيتكلم بلسان الكنيسة القبطية الأرثوذكسية المصرية: نصوصها وطقوسها، وحكم آبائها وعلمائها وقديسيها ومدافعيها، من مار مرقس الرسول لحد البابا تواضروس الثاني.</p>' +
+      '<p>كل نص في التطبيق منسوب: الأب أو المؤلف، والعمل، والموضع، والشاهد (الفصل والعدد) لو كان قراءة، والمصدر المنشور اللي اتنقل منه. ومفيش نص بلا مصدر.</p>' +
+      '<h2>المصادر</h2>' +
+      '<p>النصوص: موقع الأنبا تكلا هيمانوت (st-takla.org) — الأجبية، والإبصلمودية السنوية والكيهكية، ودلال أسبوع الآلام. وتحت كل صفحة سطر بالنسبة كامل وموضعه ورابطه.</p>' +
+      '<p>ترتيب التسبحة (عشية، نصف الليل، باكر): كتاب «تسبحة عشية» للقمص تادرس يعقوب ملطي على الأنبا تكلا هو الأساس، وموقع tasbeha.org — «The Arrangement of the Holy Psalmody» — مراجعة تانية.</p>' +
+      '<h2>اللي لسه بلا سند</h2>' +
+      '<p>القطع والتحليل الثابتة لكل ساعة من ساعات البصخة — لم تُضَف لحد ما يبقى ليها مصدر منشور.</p>' +
       '<h2>ملاحظة</h2>' +
       '<p>لو فيه طبعة تانية أو رواية مختلفة لصلاة معينة، بلّغني وأنا أضيفها كاختيار منفصل من غير ما أدمجها في النص الأصلي.</p>' +
       '<p>التطبيق بيشتغل بدون إنترنت بعد أول فتح.</p></div>';
