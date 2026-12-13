@@ -13,6 +13,8 @@
   /* الأقوال الآبائية مقفولة في الدفعة دي: البيانات متخزنة بس مش بتظهر للمستخدم
      لحد ما يخلص فحص «عربي سليم» بالقراءة. */
   var SHOW_SAYINGS = false;
+  /* نص الزرار بيتغيّر مع المفتاح: مفيش وعد بأقوال وهي مقفولة */
+  var SUG_LABEL = SHOW_SAYINGS ? 'اقترح آيات وأقوال' : 'اقترح آيات';
   var SAY = false, SUG_NOQ = false, QERR = false;
   var KWRES = null, KWQ = '', KWNEED = false, KWTOT = 0, KWNM = false;            /* نتيجة صندوق «ابحث بكلمة» اللي جوّه كارت الاقتراحات */                       /* الأقوال وصلت؟ / اقتراح اتحسب قبلها */
   var FULL = false, FPROG = 0, FMSG = 'بجيب النص الكامل…', FERR = null, ERR = null;
@@ -364,23 +366,23 @@
   /* ===== الصفحة الرئيسية ===== */
   function viewHome() {
     var has = (ST.text || '').trim().length > 0;
-    var h = header('تنسيق', 'آيات بنص فان دايك وأقوال آبائية لمقالك');
+    var h = header('تنسيق', SHOW_SAYINGS ? 'آيات بنص فان دايك وأقوال آبائية لمقالك' : 'آيات بنص فان دايك لمقالك');
     h += '<div class="card">' +
       '<h2><span class="dot"></span>الصق مقالك هنا</h2>' +
       '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(ST.text) + '</textarea>' +
-      '<p class="hint">كلامك بيفضل زي ما هو حرف بحرف. التطبيق بيضيف سطور الآيات والأقوال <b>في سطر لوحدها</b>، وما بيلمسش سطر من سطورك.</p>' +
+      '<p class="hint">كلامك بيفضل زي ما هو حرف بحرف. التطبيق بيضيف سطور ' + (SHOW_SAYINGS ? 'الآيات والأقوال' : 'الآيات') + ' <b>في سطر لوحدها</b>، وما بيلمسش سطر من سطورك.</p>' +
       '<div class="row">' + (ERR ? '<button class="btn" data-a="retry">حاول تاني</button>'
         : '<button class="btn" data-a="go-plan">جهّز المقال — آيات جوّه النص</button>') +
-      '<button class="btn ghost" data-a="go-sug">' + (READY ? 'اقترح آيات وأقوال (قايمة)' : 'اقترح آيات وأقوال') + '</button>' +
+      '<button class="btn ghost" data-a="go-sug">' + SUG_LABEL + '</button>' +
       '<button class="btn ghost" data-a="go-search">بحث في الكتاب المقدس</button></div>' +
       (has ? '<div class="row"><button class="btn ghost" data-a="go-edit">افتح المقال المحفوظ</button><button class="btn ghost" data-a="reset">ابدأ مقال جديد</button></div>' : '') +
       (READY ? '' : (ERR ? errCard('تجهيز النص', ERR, 'retry')
         : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint" id="loadmsg">' + esc(LOADMSG) + ' — مرة واحدة بس، وبعد كده التطبيق يشتغل أوفلاين.</p>')) +
       '</div>';
     h += '<div class="card"><h2><span class="dot"></span>إزاي بيشتغل</h2>' +
-      '<p class="hint">1) تلزق المقال. 2) تدوس «اقترح آيات وأقوال» فيطلعلك ٤ آيات، ومعاها قول آبائي على كل آية. 3) تدوس «أضف» فينزل السطر جوه المقال في مكانه، بعلامة واضحة تفرّقه عن كلامك.</p>' +
-      '<p class="hint">النص اللي بيطلع جاهز للّزق في تطبيق <b>صياغة</b>: كل آية بين «» في سطر لوحدها، وكل قول آبائي في سطر لوحده — فيتلوّنوا هناك على طول.</p>' +
-      '<p class="hint">الأقوال من مكتبة أقوال الآباء (مأخوذة من تفسير القمص تادرس يعقوب ملطي)، وكل قول باسم الأب ومرجعه.</p>' +
+      '<p class="hint">1) تلزق المقال. 2) تدوس «' + SUG_LABEL + '» فيطلعلك ' + (SHOW_SAYINGS ? '٤ آيات، ومعاها قول آبائي على كل آية' : 'آيات مناسبة لكلامك') + '. 3) تدوس «أضف» فينزل السطر جوه المقال في مكانه، بعلامة واضحة تفرّقه عن كلامك.</p>' +
+      '<p class="hint">النص اللي بيطلع جاهز للّزق في تطبيق <b>صياغة</b>: ' + (SHOW_SAYINGS ? 'كل آية بين «» في سطر لوحدها، وكل قول آبائي في سطر لوحده — فيتلوّنوا هناك على طول.' : 'كل آية بين «» في سطر لوحدها — فتتلوّن هناك على طول.') + '</p>' +
+      (SHOW_SAYINGS ? '<p class="hint">الأقوال من مكتبة أقوال الآباء (مأخوذة من تفسير القمص تادرس يعقوب ملطي)، وكل قول باسم الأب ومرجعه.</p>' : '') +
       '<p class="hint"><button class="btn ghost small" data-a="demo">جرّب بمقال نموذجي</button> <button class="btn ghost small" data-a="go-set">الإعدادات</button></p>' +
       '</div>';
     return h;
@@ -395,7 +397,7 @@
       '<textarea id="art" placeholder="اكتب أو الصق المقال…" spellcheck="false">' + esc(t) + '</textarea>' +
       '<div class="meta"><span>' + (words ? (ar(words) + ' كلمة') : 'لسه فاضي') + '</span><span id="guard">' + guard() + '</span></div>' +
       '<div class="row">' + (ERR && !BUSY ? '<button class="btn" data-a="retry">حاول تاني</button>'
-        : '<button class="btn' + ((BUSY || !READY) ? ' busy' : '') + '" data-a="sug">' + (BUSY ? 'بجهّز الاقتراحات…' : (READY ? 'اقترح آيات وأقوال' : (PROG > 0.02 ? 'بيحمّل… ' + Math.round(PROG * 100) + '٪' : 'بيجهّز…'))) + '</button>') +
+        : '<button class="btn' + ((BUSY || !READY) ? ' busy' : '') + '" data-a="sug">' + (BUSY ? 'بجهّز الاقتراحات…' : (READY ? SUG_LABEL : (PROG > 0.02 ? 'بيحمّل… ' + Math.round(PROG * 100) + '٪' : 'بيجهّز…'))) + '</button>') +
       '<button class="btn ghost" data-a="go-search">بحث في الكتاب المقدس</button></div>' +
       (READY ? '' : (ERR ? errCard('تجهيز النص', ERR, 'retry')
         : '<div class="bar"><i style="width:' + Math.round(PROG * 100) + '%"></i></div><p class="hint">' + esc(LOADMSG) + '</p>')) +
@@ -419,7 +421,7 @@
     }
     if (!SUG && PRESSED && READY && NEEDTXT) {
       return '<div class="card"><h2><span class="dot"></span>اكتب أو الصق المقال الأول</h2>' +
-        '<p class="hint">الاقتراح بيشتغل على كلامك: الصق فقرة على الأقل (جملتين تلاتة) وبعد كده دوس «اقترح آيات وأقوال».</p></div>';
+        '<p class="hint">الاقتراح بيشتغل على كلامك: الصق فقرة على الأقل (جملتين تلاتة) وبعد كده دوس «' + SUG_LABEL + '».</p></div>';
     }
     if (!SUG) return '';
     var nV0 = (SUG.verses || []).length;
@@ -926,7 +928,7 @@
     else if (r === 'set') h = viewSet();
     else h = viewHome();
     $app.innerHTML = '<div class="wrap">' + h + '</div>' +
-      '<footer class="credit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span style="color:var(--acc)">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم<br>نص الكتاب المقدس: ترجمة فان دايك · الأقوال: مكتبة أقوال الآباء من تفسير القمص تادرس يعقوب ملطي</p></footer>';
+      '<footer class="credit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span style="color:var(--acc)">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم<br>نص الكتاب المقدس: ترجمة فان دايك' + (SHOW_SAYINGS ? ' · الأقوال: مكتبة أقوال الآباء من تفسير القمص تادرس يعقوب ملطي' : '') + '</p></footer>';
     applyLook();
     bind();
     grow(document.getElementById('art'));
