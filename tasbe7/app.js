@@ -176,25 +176,19 @@
       '<p>' + (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') + '</p><span class="rule"></span>' +
       '</header>';
 
+    /* الكبسولات التلاتة تحت الستارة على طول */
+    h += '<div class="secrow" id="secrow">';
+    IDX.sections.forEach(function (sec) {
+      h += '<a class="secbtn" href="#/s/' + sec.id + '">' + esc(sec.title) + '</a>';
+    });
+    h += '</div>';
+
     h += dashHTML();
     h += '<div class="sbox" id="sbox">' +
       '<svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>' +
       '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الأجبية والتسبحة والبصخة" aria-label="بحث">' +
       '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
     h += '<div id="sres"></div>';
-
-    h += '<p class="sec-h">الأقسام</p><div class="secrow" id="secrow">';
-    var ICON = { agpeya: 'icons/sec-agpeya.png', tasbeha: 'icons/sec-tasbeha.png', pascha: 'icons/sec-pascha.png' };
-    var TUNIT = {
-      agpeya: ['ساعة', 'ساعتين', 'ساعات', 'ساعة'],
-      tasbeha: ['قسم', 'قسمين', 'أقسام', 'قسم'],
-      pascha: ['يوم', 'يومين', 'أيام', 'يوم']
-    };
-    IDX.sections.forEach(function (sec) {
-      var n = (sec.parts || []).length;
-      h += '<a class="secbtn" href="#/s/' + sec.id + '">' + esc(sec.title) + '</a>';
-    });
-    h += '</div>';
 
 
     var mk = marks(), keys = Object.keys(mk);
