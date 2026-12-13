@@ -816,7 +816,19 @@
     afterRender(parts);
   }
 
+  function syncBarH() {
+    var ab = document.querySelector('.appbar');
+    var hh = (ab && ab.offsetHeight) ? ab.offsetHeight : 0;
+    document.documentElement.style.setProperty('--barh', hh + 'px');
+  }
+
   function afterRender(parts) {
+    syncBarH();
+    if (!document.body.dataset.barh) {
+      document.body.dataset.barh = '1';
+      window.addEventListener('resize', syncBarH);
+      window.addEventListener('orientationchange', function () { setTimeout(syncBarH, 180); });
+    }
     var rdBox = document.getElementById('reading');
     if (parts[0] === 'r' && rdBox && !rdBox.dataset.sw) {
       rdBox.dataset.sw = '1';
@@ -994,6 +1006,7 @@
         var on = document.body.classList.toggle('readmode');
         rd.classList.toggle('on', on);
         rd.textContent = on ? 'خروج من وضع القراءة' : 'وضع القراءة';
+        syncBarH();
         if (RD) showPage(RD.i);
         window.scrollTo(0, 0);
       } else if (act2 === 'find') {

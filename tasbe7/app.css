@@ -482,15 +482,15 @@ a.door.g .dt b{display:block;font-family:var(--body);font-weight:700;font-size:.
 @media (max-width:359px){.tocgrid{grid-template-columns:repeat(5,1fr);gap:6px}.tocn{min-height:40px;font-size:.85rem}}
 
 /* ---------- v15: صفحة الصلاة — خمسة أقسام فوق + شكل ورقة كتاب ---------- */
-.rdtop{margin:0 0 8px}
+.rdtop{position:sticky;top:var(--barh,60px);z-index:19;margin:0 0 8px;padding:6px 0 4px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 14px -12px rgba(60,30,10,.45)}
 .rdparts{margin:0 0 6px}
-.rdpartrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
+.rdpartrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 6px}
 .rdpartrow:last-child{margin-bottom:0}
-button.rdpart{font-family:var(--body);font-size:.95rem;font-weight:700;color:var(--acc);background:var(--card);border:1.5px solid var(--gold);border-radius:14px;padding:11px 6px;min-height:46px;line-height:1.2;box-shadow:none}
+button.rdpart{font-family:var(--body);font-size:.9rem;font-weight:700;color:var(--acc);background:var(--card);border:1.5px solid var(--gold);border-radius:13px;padding:9px 6px;min-height:42px;line-height:1.2;box-shadow:none}
 button.rdpart.on{background:#7c2233;color:#f7e6c2;border-color:#7c2233}
 .rdsvcrow button.rdpart{font-size:.84rem;font-weight:700;background:transparent;border-style:dashed;border-color:var(--line);color:var(--mut);min-height:40px;padding:8px 4px}
 .rdsvcrow button.rdpart.on{background:#7c2233;color:#f7e6c2;border-color:#7c2233;border-style:solid}
-.rdpos{display:block;text-align:center;font-family:var(--body);font-size:.86rem;font-weight:700;color:var(--mut);background:none;border:0;border-radius:0;padding:2px 0 4px}
+.rdpos{display:block;text-align:center;font-family:var(--body);font-size:.8rem;font-weight:700;color:var(--mut);background:none;border:0;border-radius:0;padding:1px 0 2px}
 .reading{font-size:calc(24px * var(--fs) / 100);line-height:1.88;padding:6px 2px 16px;max-width:34em;margin:0 auto}
 .reading p{margin:0 0 18px}
 .reading h1.rd-h1{font-family:var(--head);font-size:1.1rem;color:var(--acc);text-align:center;font-weight:700;margin:4px 0 18px;line-height:1.5}
