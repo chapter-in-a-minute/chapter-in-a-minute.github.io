@@ -639,7 +639,8 @@
       out.forEach(function (x) {
         var sec = sectionOf(x.s);
         var sn = snippet(x.x || '', t);
-        h += '<a class="hit" href="' + itemHref(x.f, x.i, x.s, x.p) + '"><b>' + esc(x.t) + '</b><span>' +
+        var hitHref = (x.n != null) ? '#/r/' + x.s + '/' + x.p + '/' + x.n : itemHref(x.f, x.i, x.s, x.p);
+        h += '<a class="hit" href="' + hitHref + '"><b>' + esc(x.t) + '</b><span>' +
           esc((sec ? sec.title : '') + (x.g ? ' · ' + x.g : '')) + (sn ? '<br>' + esc(sn) : '') + '</span></a>';
       });
       h += '</div>';
