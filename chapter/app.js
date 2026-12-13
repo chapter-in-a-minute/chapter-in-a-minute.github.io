@@ -921,7 +921,7 @@ function viewIndex() {
   <div class="tlist" id="tlist"${openT ? '' : ' hidden'}>${tlistHTML}</div>`}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <p class="cap">${ar(canon().length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
-  <p class="cap">نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>
+  <p class="cap">نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>
   <div class="actions"><button class="btn" id="aboutBtn" type="button">عن التطبيق</button></div>`, null, true);
     const dp = document.getElementById('deep');
     if (dp) dp.onclick = () => { location.hash = '#/s/'; };
@@ -1233,7 +1233,7 @@ async function viewChapter(b, kIn, keepTab) {
         <div class="pts${ptMode === 'one' ? ' one' : ''}" id="ptbox">${ch.pts.map((p, j) => { const r = pr.includes(n + '.' + j); return `<div class="pt${r ? ' read' : ''}${j === ptIndex && ptMode === 'one' ? ' cur' : ''}" data-pt="${j}" role="button" tabindex="0" data-s="${esc(p.t)}"><span class="top"><span class="badge">${r ? '✓' : ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : '')}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${refsHTML(p.t)}</span></div>`; }).join('')}</div>
         <div class="pgnav" id="pgnav"><button class="btn" id="ptprev">السابق</button><button class="btn" id="ptnext">التالي</button></div>`;
     } else if (curTab === 'tafsir') {
-        body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${ch.secs.map((s, j) => cardSection(j, `الآيات ${esc(ar(s.r))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا على كنوز قبطية</a></p>` : '');
+        body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${ch.secs.map((s, j) => cardSection(j, `الآيات ${esc(ar(s.r))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
     } else if (curTab === 'fathers') {
         // one card per Father, his quotes inside it, in the order they appear
         const fg = [];
@@ -1436,8 +1436,9 @@ window.addEventListener('hashchange', route);
   wrap.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">'
     + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2>عن التطبيق</h2></div>'
     + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
+    + '<p class="aboutrule">نعمل بروح الكنيسة القبطية الأرثوذكسية: فكر آبائها من مار مرقس حتى البابا تواضروس الثاني، وعلمائها وقديسيها ومدافعيها وطقوسها. وكل اقتباس منسوب لصاحبه: الأب، والعمل، والفصل أو العدد، والمصدر المنشور — ولا نسبة بلا مصدر.</p>'
     + '<h3>التطبيق</h3><p>تفسير الكتاب المقدس كله، سفرًا سفرًا، بنقاط مبسطة لكل إصحاح، مع الدفاعيات والعقائد وتطبيق عملي، ويعمل بدون إنترنت بعد التحميل.</p>'
-    + '<h3>المصادر</h3><p>نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي على كنوز قبطية، مختصرًا مع رابط للنص الكامل.</p>'
+    + '<h3>المصادر</h3><p>نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي، مختصرًا مع رابط للنص الكامل.</p>'
     + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">b56812aca0</p>'
     + '</div>';
   document.body.appendChild(wrap);
