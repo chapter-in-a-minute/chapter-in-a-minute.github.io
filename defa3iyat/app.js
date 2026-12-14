@@ -234,6 +234,11 @@
         });
         h += '</div>';
       }
+      if ((it.refs || []).length) {
+        h += '<div class="df-sec df-refsec"><div class="df-lbl">مصدر للاستزادة</div><ul class="df-refs">';
+        it.refs.forEach(function (r) { h += '<li>' + esc(r) + '</li>'; });
+        h += '</ul></div>';
+      }
       if (it.source && (it.source.quotes || []).length) {
         h += '<div class="df-sec"><div class="df-lbl">المصدر</div>' +
           '<p class="df-src-h">' + esc(it.source.author) + '، «' + esc(it.source.title) + '»، ' + esc(it.source.date) + ':</p>';

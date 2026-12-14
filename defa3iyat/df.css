@@ -91,3 +91,9 @@
 .df-axn-soon{min-width:0;padding:0 10px;border-color:var(--line);color:var(--mut);font-weight:600;font-size:.72rem}
 
 .df-vn{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--acc);font-size:.86rem;line-height:1.75}
+
+/* مصدر للاستزادة — قسم منفصل تمامًا عن شواهد الآباء */
+.df-refsec .df-lbl{opacity:.9}
+.df-refs{margin:.2rem 0 0;padding:0 1.1rem 0 0;list-style:disc}
+.df-refs li{font-size:.92rem;line-height:1.85;color:var(--df-ink2,#5c4a42);margin:.15rem 0}
+html[data-theme="dark"] .df-refs li{color:var(--df-ink2,#cdbfb6)}
