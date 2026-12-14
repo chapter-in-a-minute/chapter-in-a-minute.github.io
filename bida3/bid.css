@@ -291,3 +291,106 @@ html[data-theme="dark"] .bk.hback .bkar,html[data-theme="night"] .bk.hback .bkar
   .bd-t{min-height:104px}
   .bd-rb{min-height:70px}
 }
+
+/* ═══════════ الطبقة التانية: فخامة (14 ديسمبر 2026 — بيلد 1455) ═══════════
+   إطار ذهبي متدرّج (لمعة على الحافة)، حافة داخلية فاتحة، عمق بظلّين،
+   لمعة علوية خفيفة، وحالة ضغط واضحة. نفس النبيتي والذهبي، مفيش تغيير بنية. */
+:root{
+  --bd-fr-1:#f9eec9; --bd-fr-2:#d3ab5a; --bd-fr-3:#a97b22; --bd-fr-4:#f2dfa4;
+  --bd-frame:linear-gradient(148deg,var(--bd-fr-1) 0%,var(--bd-fr-2) 24%,var(--bd-fr-3) 48%,var(--bd-fr-4) 70%,var(--bd-fr-2) 100%);
+  --bd-frame-on:linear-gradient(148deg,#f7e9bd 0%,#dcb96f 26%,#b08d3f 52%,#f0dda6 76%,#d3ab5a 100%);
+  --bd-on-img:linear-gradient(163deg,#8f2637 0%,#74202f 52%,#5d1622 100%);
+  --bd-shine:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.16) 44%,rgba(255,255,255,0) 74%);
+  --sh-btn2:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(122,84,16,.12),0 2px 4px rgba(70,45,20,.10),0 11px 22px -10px rgba(70,45,20,.42);
+  --sh-btn2-on:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1.5px rgba(240,221,166,.34),0 3px 8px rgba(122,31,42,.28),0 14px 26px -12px rgba(122,31,42,.55);
+  --sh-btn2-press:inset 0 2px 8px rgba(70,45,20,.26),inset 0 -1px 0 rgba(255,255,255,.30),0 1px 2px rgba(70,45,20,.12);
+}
+html[data-theme="night"],html[data-theme="dark"]{
+  --bd-fr-1:#9a7a33; --bd-fr-2:#e2c078; --bd-fr-3:#b08d3f; --bd-fr-4:#f3e0ab;
+  --bd-shine:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 44%,rgba(255,255,255,0) 74%);
+  --sh-btn2:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.40),0 14px 28px -12px rgba(0,0,0,.75);
+  --sh-btn2-on:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1.5px rgba(240,221,166,.30),0 4px 10px rgba(0,0,0,.45),0 16px 30px -12px rgba(0,0,0,.8);
+  --sh-btn2-press:inset 0 2px 9px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.4);
+}
+
+/* الإطار الذهبي المتدرّج + العمق + الحركة الهادية */
+.bd-tab,.bd-btn,.bd-t,.bd-intro,.bd-chback{
+  position:relative;border-color:transparent;background-color:var(--card);
+  background-image:linear-gradient(var(--card),var(--card)),var(--bd-frame);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:var(--sh-btn2);
+  transition:transform .09s ease,box-shadow .18s ease,filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bd-rb,.bd-sech{
+  position:relative;border-color:transparent;background-color:var(--bd-goldbg);
+  background-image:linear-gradient(var(--bd-goldbg),var(--bd-goldbg)),var(--bd-frame);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:var(--sh-btn2);
+  transition:transform .09s ease,box-shadow .18s ease,filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+a.bcard,a.bd-row{
+  border-color:transparent;background-color:var(--card);
+  background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%),linear-gradient(var(--card),var(--card)),var(--bd-frame);
+  background-origin:border-box;background-clip:padding-box,padding-box,border-box;
+  box-shadow:var(--sh-btn2);
+  transition:transform .09s ease,box-shadow .18s ease,filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bd-chback{background-image:linear-gradient(rgba(122,31,42,.07),rgba(122,31,42,.07)),var(--bd-frame)}
+html[data-theme="night"] .bd-chback,html[data-theme="dark"] .bd-chback{
+  background-image:linear-gradient(rgba(208,138,151,.10),rgba(208,138,151,.10)),var(--bd-frame)}
+
+/* لمعة علوية رقيقة */
+.bd-tab::after,.bd-btn::after,.bd-t::after,.bd-rb::after,.bd-sech::after,
+.bd-intro::after,.bd-chback::after{
+  content:"";position:absolute;top:1px;right:1px;left:1px;height:46%;border-radius:inherit;
+  background:var(--bd-shine);pointer-events:none;opacity:.9}
+
+/* وزن بصري أكبر للأزرار الأساسية */
+.bd-tab{min-height:86px;padding:16px 10px 14px;border-radius:20px;font-size:calc(18px * var(--fs) / 100);
+  text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.bd-btn{min-height:80px;padding:17px 11px 14px;border-radius:18px}
+.bd-btn .bd-bt{font-size:calc(16px * var(--fs) / 100);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.bd-t{min-height:100px;border-radius:19px}
+.bd-k{text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.bd-rb{min-height:68px;border-radius:17px;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.bd-intro{min-height:82px;border-radius:19px}
+.bd-chback{min-height:58px;border-radius:17px}
+.bd-sech{min-height:46px;border-radius:14px}
+
+/* الحالة المختارة: نبيتي متدرّج بإطار ذهبي */
+.bd-tab.on,.bd-btn.on,.bd-rb.on{
+  background-image:var(--bd-on-img),var(--bd-frame-on);
+  box-shadow:var(--sh-btn2-on);text-shadow:0 1px 1px rgba(0,0,0,.28)}
+.bd-tab.on{color:#fff8ea}
+.bd-t.on{box-shadow:0 0 0 2px var(--gold),var(--sh-btn2-on)}
+
+/* حالة الضغط: الزر بينزل لجوّه */
+.bd-tab:active,.bd-btn:active,.bd-t:active,.bd-rb:active,.bd-intro:active,
+.bd-chback:active,a.bcard:active,a.bd-row:active,.bd-sech:active{
+  transform:translateY(1px) scale(.99);box-shadow:var(--sh-btn2-press);filter:brightness(.99)}
+.bd-tab.on:active,.bd-btn.on:active,.bd-rb.on:active{
+  box-shadow:inset 0 2px 9px rgba(0,0,0,.30),inset 0 0 0 1.5px rgba(240,221,166,.28),0 2px 6px rgba(122,31,42,.30)}
+
+/* الآيباد: نفس الفخامة بمساحة أوسع */
+@media(min-width:600px){
+  .bd-tab{min-height:96px}
+  .bd-btn{min-height:92px}
+  .bd-t{min-height:108px}
+  .bd-rb{min-height:74px}
+}
+@media(max-width:360px){
+  .bd-tab{min-height:82px;padding:14px 8px 12px;font-size:calc(17px * var(--fs) / 100)}
+  .bd-btn{min-height:78px;padding:15px 9px 12px}
+  .bd-t{min-height:94px;padding:13px 8px}
+}
+
+/* الليل: شيل لمعة النص الفاتحة وزوّد وضوح شارة الرقم */
+html[data-theme="night"] .bd-tab,html[data-theme="dark"] .bd-tab,
+html[data-theme="night"] .bd-btn .bd-bt,html[data-theme="dark"] .bd-btn .bd-bt,
+html[data-theme="night"] .bd-k,html[data-theme="dark"] .bd-k,
+html[data-theme="night"] .bd-rb,html[data-theme="dark"] .bd-rb{text-shadow:none}
+html[data-theme="night"] .bd-btn .bd-num,html[data-theme="dark"] .bd-btn .bd-num{
+  background:rgba(240,221,166,.16);color:#f0dda6}
