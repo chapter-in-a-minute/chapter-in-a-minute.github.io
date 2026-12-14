@@ -814,3 +814,10 @@ html body #app .grid.two a.card img.ph{width:52px!important;height:52px!importan
 html{font-size:calc(100% * var(--oz,1))}
 .zb.zrow{display:flex;justify-content:center;align-items:center;gap:6px;margin:2px 0 14px}
 .zb.zrow .ib{min-height:38px;padding:0 12px;font-size:.9rem}
+
+/* المصدر: بدل ما الرابط الخام يتعرض كنص، زرار صغير بحدود ذهبية رفيعة (طلب أبونا: الشكل نضيف) */
+.item.fa .sr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;line-height:1.7}
+.srcbtn{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;padding:2px 9px 2px 7px;border:1px solid var(--gold);border-radius:999px;color:var(--acc);background:var(--card);font-size:.72rem;font-weight:700;text-decoration:none;line-height:1.6;white-space:nowrap}
+.srcbtn svg{opacity:.85}
+.srcbtn:active{transform:scale(.97)}
+html[data-theme=dark] .srcbtn{background:#241d17;color:#e5bd6a;border-color:#d9b36a}
