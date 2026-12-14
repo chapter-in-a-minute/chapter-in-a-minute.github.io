@@ -150,7 +150,7 @@ html[data-theme=dark] a.secbtn,html[data-theme=night] a.secbtn,html[data-theme=d
 .df-tb,.df-ax,.df-book,.df-ch,.df-open,.df-bbtn,.df-bk,.df-src{
   background-color:transparent!important;background-image:none!important;
   border:1px solid var(--gb-edge)!important;
-  box-shadow:inset 0 0 0 3px var(--gb-edge2),0 0 14px -3px rgba(214,168,76,.45),0 1px 5px rgba(0,0,0,.10)!important;
+  box-shadow:0 0 12px -3px rgba(214,168,76,.5),0 1px 3px rgba(0,0,0,.06)!important;
   color:#8a6a1f!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
 }
 .df-tb{min-width:38px;height:36px;padding:0 10px;border-radius:13px;font-weight:800;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
@@ -172,7 +172,7 @@ html[data-theme="night"] .df-axn{border-color:var(--gb-edge)!important;color:var
 .df-ax.on,.df-tb.on,.df-ch:active,.df-bbtn:active,.df-book:active,.df-open:active{
   background-color:transparent!important;background-image:var(--gb-plate-on)!important;
   border:1px solid #a3731f!important;
-  box-shadow:inset 0 0 0 3px #f6e2a4,0 0 14px -2px rgba(240,200,110,.55),0 1px 5px rgba(0,0,0,.10)!important;
+  box-shadow:0 0 14px -2px rgba(240,200,110,.55),0 1px 3px rgba(0,0,0,.06)!important;
 }
 .df-ax.on .df-axt{background-image:none!important;color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important;text-shadow:none!important}
 .df-ax.on .df-axt,.df-ch:active b{font-weight:800}
