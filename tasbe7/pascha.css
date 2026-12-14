@@ -7,7 +7,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 :root{
   --p-goldbg:#f3e6c4;--p-goldline:rgba(169,123,34,.45);--p-goldink:#7a5410;
-  --p-okbg:#f7e9c8;--p-okink:#7c2233;--p-okline:#b08d3f;
+  --p-okbg:#f7e9c8;--p-okink:#800020;--p-okline:#b08d3f;
   --p-noline:#b9ab96;--p-quotebg:#f7f1e3;
 }
 html[data-theme="night"],html[data-theme="dark"]{

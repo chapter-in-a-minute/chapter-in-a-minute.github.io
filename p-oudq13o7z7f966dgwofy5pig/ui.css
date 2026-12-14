@@ -328,11 +328,11 @@ html[data-theme="dark"] .credit-name{color:#d98a97}
 .prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:61;background:var(--gold);transform:scaleX(0);transform-origin:right;
   z-index:40;pointer-events:none;transition:transform .08s linear}
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
 
-/* myths: closed by default */
+/* myths:closed by default */
 .myth[data-open="0"] .myth-body{display:none}
 .myth[data-open="1"] .myth-body{display:block}
 .q-why[hidden]{display:none}
@@ -360,7 +360,7 @@ html[data-theme="dark"] .hd-icon{background:#0d0b09}
 .blk-nav b{font-size:.8em;line-height:1.5;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
 .blk-nav a:hover{border-color:var(--gold)}
 
-/* pager: hide placeholder so it takes no grid cell */
+/* pager:hide placeholder so it takes no grid cell */
 .pager a.ghost-link{display:none!important}
 
 /* ============ الخبز: الاسم الطويل يلفّ بدل القطع (٣٩٠) ============ */
@@ -371,7 +371,7 @@ html[data-theme="dark"] .hd-icon{background:#0d0b09}
   .crumbs>span[aria-hidden]:nth-child(n+4){display:none}
 }
 
-/* ============ mobile: أربعة في الصف — أيقونة + اسم القسم ============ */
+/* ============ mobile:أربعة في الصف — أيقونة + اسم القسم ============ */
 @media (max-width:599px){
   .grid{gap:7px}
   .card{padding:10px 4px 11px;gap:6px;border-radius:14px;align-items:center;text-align:center;justify-content:flex-start}

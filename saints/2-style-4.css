@@ -243,7 +243,7 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(12.5px*var(--z));pad
 .top .logo{color:#800020}
 .tbtn{background:var(--surface);border:1px solid #d3bc94;color:#800020}
 .tbtn:active{background:#f7ecd6}
-.tbtn.on{background:#7c2233;border-color:#7c2233;color:#fffdf8}
+.tbtn.on{background:var(--bg);border-color:#b08d3f;color:#800020}
 /* الهيرو: كريمي بدل التيل */
 .hero{background:linear-gradient(165deg,#fffdf8,#f7ecd6);color:#800020;border:1px solid #e0cf9f;border-radius:0 0 26px 26px;box-shadow:none}
 .hero .kick{color:#7a5a15}
@@ -253,11 +253,11 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(12.5px*var(--z));pad
 /* الحبات */
 .pill{border-radius:999px;border:1px solid #d9c79b;background:var(--surface);color:#800020;padding:5px 16px}
 .chip{border-radius:999px;border:1.5px solid #d9c79b;background:var(--surface);color:#800020}
-.chip[aria-pressed=true]{background:#7c2233;border-color:#7c2233;color:#fffdf8}
+.chip[aria-pressed=true]{background:var(--bg);border-color:#b08d3f;color:#800020}
 .fchip{border-radius:999px;border:1.5px solid #d9c79b;background:var(--surface);color:#800020}
 .fchip[aria-pressed=true]{background:#f7ecd6;border-color:#b08d3f;color:#800020}
 .railb{border-radius:999px;min-width:52px;height:44px;border:1.5px solid #d9c79b;background:var(--surface);color:#800020}
-.railb[aria-pressed=true]{background:#7c2233;border-color:#7c2233;color:#fffdf8}
+.railb[aria-pressed=true]{background:var(--bg);border-color:#b08d3f;color:#800020}
 .railb small{color:inherit;opacity:.8;bottom:2px}
 /* الكروت */
 .card{background:var(--surface);border:1px solid #d9c79b;border-top:1px solid #d9c79b;border-radius:20px;box-shadow:0 1px 2px rgba(124,34,51,.04),0 6px 16px rgba(124,34,51,.05)}
@@ -274,7 +274,7 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(12.5px*var(--z));pad
 .ch-hero .pic{background:#f7ecd6;border:1px solid #d9c79b;color:#800020}
 /* التبويبات */
 .tab{border-radius:999px;border:1.5px solid #d9c79b;background:var(--surface);color:#800020}
-.tab[aria-selected=true]{background:#7c2233;border-color:#7c2233;color:#fffdf8}
+.tab[aria-selected=true]{background:var(--bg);border-color:#b08d3f;color:#800020}
 .tab .dot{background:#b08d3f}
 .tab[aria-selected=true] .dot{background:#f7ecd6}
 /* الصناديق والصفوف */
@@ -287,9 +287,9 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(12.5px*var(--z));pad
 .sec h2{color:#800020}
 .fstrip h2{color:#800020}
 .daybadge{background:#f7ecd6;color:#800020;border:1px solid #e3d2a8}
-.dayh b{background:#7c2233;color:#fffdf8}
+.dayh b{background:var(--bg);color:#800020}
 .dlrow .lnk{background:#f7ecd6;color:#800020;border:1px solid #e3d2a8}
-.lesson{background:linear-gradient(160deg,#7c2233,#5e1826);color:#fffdf8}
+.lesson{background:var(--card);border:1px solid rgba(176,141,63,.5);color:#800020}
 .more{border:1.5px solid #d9c79b;background:var(--surface);color:#800020;border-radius:999px}
 .search input{background:var(--surface);border:1px solid #e0cf9f}
 .search input:focus{border-color:#b08d3f}

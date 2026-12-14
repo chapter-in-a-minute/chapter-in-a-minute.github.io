@@ -63,7 +63,7 @@ html.appbar-hidden #root [data-subbar]{
   transform:translateY(calc(-1 * (var(--appbar-h) + 100%)))!important;
 }
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce){
   header[data-appbar],[data-subbar]{transition:none!important}
 }
 
@@ -99,7 +99,7 @@ html .appbar-chip .appbar-back{
 html .appbar-chip .appbar-back::before{content:"\2039";font-size:17px;line-height:1;color:var(--appbar-line)}
 html .appbar-chip.has-back .appbar-back{display:inline-flex}
 html .appbar-chip .appbar-back:active{transform:scale(.97)}
-@media (prefers-reduced-motion: reduce){html .appbar-chip{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html .appbar-chip{transition:none!important}}
 /* ===== GOLD-BTN v1 — كتلة مولّدة آليًا، متعدّلش بإيدك (المصدر: /tmp/gold/gen.py) ===== */
 :root{
   --gb-gold:linear-gradient(180deg,#c9a227 0%,#b08a1e 16%,#8a6a1f 34%,#6f5314 50%,#a5811f 66%,#c9a227 82%,#7d5f16 100%);
