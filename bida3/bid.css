@@ -499,3 +499,7 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 .bd-tier-fathers{color:var(--acc);border-color:var(--gold)}
 .bd-tier-coptic{color:var(--bd-goldink,#8a6b1f)}
 .bd-tier-more{opacity:.85}
+
+/* ===== BTN-FIX v1 — مسافة زر الرجوع 16px من الحرف ===== */
+html body .bk.hback,html body a.bk.hback{margin-inline-start:8px!important}
+/* ===== BTN-FIX v1 end ===== */

@@ -53,7 +53,7 @@ a{color:inherit}
 }
 .ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .ico:active{background:var(--gold-soft)}
-.appbar .bar .ico.back{position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:2}
+.appbar .bar .ico.back{position:absolute;left:16px;top:50%;transform:translateY(-50%);z-index:2}
 .appbar .bar .ico.idx{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:2;width:auto;padding:0 8px}
 .appbar .bar .ico.night{position:absolute;left:60px;top:50%;transform:translateY(-50%);z-index:2}
 .ico.night .i-moon{display:none}
