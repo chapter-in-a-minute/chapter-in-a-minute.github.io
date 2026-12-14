@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1790",
+ "build": "bida3-20261214-1810",
  "branches": [
   {
    "id": "aqida",
@@ -75,6 +75,16 @@
    "group": ""
   },
   {
+   "id": "inc-annunciation",
+   "branch": "aqida",
+   "topic": "t-incarnation",
+   "order": 1,
+   "title": "البشارة والميلاد من العذراء",
+   "short": "البشارة والميلاد",
+   "era": "",
+   "group": ""
+  },
+  {
    "id": "incarnation",
    "branch": "aqida",
    "topic": "t-incarnation",
@@ -135,6 +145,16 @@
    "group": ""
   },
   {
+   "id": "inc-two-natures",
+   "branch": "aqida",
+   "topic": "t-incarnation",
+   "order": 2,
+   "title": "اتحاد الطبيعتين: شخص واحد بلا اختلاط",
+   "short": "اتحاد الطبيعتين",
+   "era": "",
+   "group": ""
+  },
+  {
    "id": "tri-father",
    "branch": "aqida",
    "topic": "t-trinity",
@@ -151,6 +171,16 @@
    "order": 3,
    "title": "وحدانية الله: واحد لا شريك له",
    "short": "وحدانية الله",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "inc-sinless",
+   "branch": "aqida",
+   "topic": "t-incarnation",
+   "order": 3,
+   "title": "بلا خطية: قدوس في كل شيء",
+   "short": "بلا خطية",
    "era": "",
    "group": ""
   },
@@ -175,6 +205,16 @@
    "group": ""
   },
   {
+   "id": "inc-theotokos",
+   "branch": "aqida",
+   "topic": "t-incarnation",
+   "order": 4,
+   "title": "والدة الإله: لماذا هذا اللقب",
+   "short": "والدة الإله",
+   "era": "",
+   "group": ""
+  },
+  {
    "id": "tri-spirit",
    "branch": "aqida",
    "topic": "t-trinity",
@@ -191,6 +231,16 @@
    "order": 5,
    "title": "الله غير المدرك: ما لا يُحاط به",
    "short": "غير المدرك",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "inc-testimonies",
+   "branch": "aqida",
+   "topic": "t-incarnation",
+   "order": 5,
+   "title": "شهادات الإنجيل على لاهوته وناسوته",
+   "short": "شهادات الإنجيل",
    "era": "",
    "group": ""
   },
