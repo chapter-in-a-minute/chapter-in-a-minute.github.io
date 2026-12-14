@@ -313,7 +313,18 @@
     }
   }
 
-  /* ---------- غلاف الإصحاح + شريط التقدّم (بالمقاسات المتفق عليها) ---------- */
+  /* ---------- غلاف الإصحاح: لوحة كاملة بعرض الشاشة ---------- */
+  var P_ORN = "url(\"data:image/svg+xml;utf8," + encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'>" +
+    "<g fill='none' stroke='#a5811f' stroke-width='1'>" +
+    "<path d='M32 8v16M24 16h16'/>" +
+    "<path d='M32 40v16M24 48h16'/>" +
+    "<path d='M8 32h16M16 24v16'/>" +
+    "<path d='M40 32h16M48 24v16'/>" +
+    "<rect x='24' y='24' width='16' height='16' transform='rotate(45 32 32)'/>" +
+    "<path d='M0 0l8 8M64 0l-8 8M0 64l8-8M64 64l-8-8'/>" +
+    "</g></svg>") + "\")";
+
   function chapterHero() {
     var main = $('#app main');
     if (!main || main.querySelector('.p-hero')) return;
@@ -331,37 +342,29 @@
     el.className = 'p-hero';
     el.setAttribute('aria-label', book + (cur ? ' — الإصحاح ' + cur : ''));
     el.innerHTML =
+      '<span class="p-h-orn-l" aria-hidden="true"></span>' +
+      '<span class="p-h-halo" aria-hidden="true"></span>' +
       '<span class="p-h-k">' + escHTML(book) + '</span>' +
-      '<svg class="p-h-orn" viewBox="0 0 60 12" width="60" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">' +
-      '<path d="M1 6h18M41 6h18"/><circle cx="30" cy="6" r="2.6"/><circle cx="22.5" cy="6" r="1.2"/><circle cx="37.5" cy="6" r="1.2"/></svg>' +
       '<span class="p-h-n">' + escHTML(cur) + '</span>' +
       '<span class="p-h-of">' + (tot ? 'من ' + escHTML(tot) + ' إصحاحًا' : 'الإصحاح ' + escHTML(cur)) + '</span>' +
-      '<span class="p-h-t">' + escHTML(title) + '</span>';
-
-    var prog = doc.createElement('div');
-    prog.className = 'p-hprog';
-    prog.setAttribute('aria-hidden', 'true');
-    prog.innerHTML = '<i></i>';
+      '<span class="p-h-t">' + escHTML(title) + '</span>' +
+      '<span class="p-h-prog" aria-hidden="true"><i></i></span>';
+    var orn = el.querySelector('.p-h-orn-l');
+    if (orn) orn.style.backgroundImage = P_ORN;
 
     var anchorEl = main.querySelector('.pcard.chpc') || main.firstElementChild;
-    if (anchorEl && anchorEl.parentNode === main) {
-      main.insertBefore(el, anchorEl);
-      main.insertBefore(prog, anchorEl);
-    } else {
-      h2.parentNode.insertBefore(el, h2);
-      h2.parentNode.insertBefore(prog, h2);
-    }
+    if (anchorEl && anchorEl.parentNode === main) main.insertBefore(el, anchorEl);
+    else h2.parentNode.insertBefore(el, h2);
     h2.classList.add('p-h2-hidden');
     var appEl = doc.getElementById('app');
     if (appEl) appEl.classList.add('p-hero-page');
 
-    var bar = prog.querySelector('i');
+    var bar = el.querySelector('.p-h-prog i');
     var onScroll = function () {
       var y = window.scrollY || doc.documentElement.scrollTop || 0;
       el.classList.toggle('p-hero-min', y > 44);
       var max = Math.max(1, (doc.documentElement.scrollHeight || 1) - (window.innerHeight || 1));
-      var p = Math.min(1, Math.max(0, y / max));
-      if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+      if (bar) bar.style.width = (Math.min(1, Math.max(0, y / max)) * 100).toFixed(1) + '%';
     };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -423,4 +426,50 @@
   else { watch(); enter(); }
   setTimeout(schedule, 900);
   setTimeout(schedule, 2500);      /* شبكة أمان لو البحث خلّص متأخر */
+})();
+
+/* ── أسماء الأسفار بالأبيض في كل الشاشات (طلب أبونا — ١٤ ديسمبر) ── */
+(function () {
+  var NAMES = null, timer = 0;
+  function paint() {
+    if (!NAMES) return;
+    var root = document.getElementById('app') || document.body;
+    var els = root.querySelectorAll('span,a,h1,h2,h3,h4,b,strong,div,p,small,li,button,em');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.children.length || el.classList.contains('p-bkn')) continue;
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t && NAMES[t]) el.classList.add('p-bkn');
+    }
+  }
+  function run() { clearTimeout(timer); timer = setTimeout(paint, 40); }
+  fetch('books.json', { cache: 'force-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      NAMES = {};
+      (d.books || []).forEach(function (b) { NAMES[b.name] = 1; });
+      paint();
+      var app = document.getElementById('app');
+      if (app && window.MutationObserver) new MutationObserver(run).observe(app, { childList: true, subtree: true });
+      addEventListener('hashchange', function () { setTimeout(paint, 120); setTimeout(paint, 600); });
+      setTimeout(paint, 900); setTimeout(paint, 2400);
+    })
+    .catch(function () {});
+})();
+
+/* ── عدد أعمدة شبكة الإصحاحات: ٤ للسفر الأكبر من ٥٠ إصحاحًا، وإلا ٣ ── */
+(function () {
+  function cols() {
+    var g = document.querySelector('.grid');
+    if (!g) return;
+    var n = g.querySelectorAll(':scope > .card, :scope > a.card').length;
+    if (!n) return;
+    var want = n > 50 ? '4' : '3';
+    if (g.style.getPropertyValue('--p-cols') !== want) g.style.setProperty('--p-cols', want);
+  }
+  function run() { setTimeout(cols, 60); setTimeout(cols, 500); }
+  addEventListener('hashchange', run);
+  setTimeout(run, 1000); setTimeout(run, 2400);
+  var app = document.getElementById('app');
+  if (app && window.MutationObserver) new MutationObserver(function () { setTimeout(cols, 60); }).observe(app, { childList: true, subtree: true });
 })();
