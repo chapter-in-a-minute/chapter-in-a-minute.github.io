@@ -142,9 +142,17 @@
   function md(x) {
     return esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   }
+
+  var TIERS = { fathers: 'من الآباء', coptic: 'من كتّاب كنيستنا', more: 'للاستزادة' };
+  function tierChip(t) {
+    var k = t && t.tier ? String(t.tier) : 'fathers';
+    if (!TIERS[k]) return '';
+    return '<span class="bd-tier bd-tier-' + k + '">' + TIERS[k] + '</span>';
+  }
   function quoteCard(t) {
     var h = '<div class="bd-qcard"><div class="bd-qhead"><b>' + esc(t.k) + '</b>' +
       (t.ref ? '<span>' + esc(t.ref) + '</span>' : '') + '</div>';
+    h += tierChip(t);
     if (t.quote) h += '<div class="bd-quote"><p>«' + esc(t.quote) + '»</p></div>';
     if (t.father) h += '<p class="bd-attr">' + esc(t.father) + (t.work ? ' · ' + esc(t.work) : '') + (t.range ? ' · ' + esc(t.range) : '') + '</p>';
     if (t.orig) h += '<details class="bd-orig"><summary>النص الأصلي كما نُشر</summary><p>' + esc(t.orig) + '</p></details>';
@@ -524,6 +532,7 @@
       else h += '<p>' + esc(p) + '</p>';
     });
     if (t.verses) h += versesHtml(t.verses);
+    if (t.father || t.tier) h += tierChip(t);
     if (t.quote) h += '<div class="bd-quote"><p>«' + esc(t.quote) + '»</p></div>';
     if (t.father) {
       h += '<p class="bd-attr">' + esc(t.father) +
