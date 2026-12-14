@@ -7,7 +7,7 @@
   function lhOf(s) { var k = (s && s.lh != null) ? s.lh : 1; return LH_LEVELS[k] || LH_LEVELS[1]; }
   var view = document.getElementById('view');
   var IDX = null, SEARCH = null;
-  var pendingItem = null, pendingHour = null;
+  var pendingItem = null, pendingHour = null, pendingDay = null;
   var FILES = {}, LOADING = {};
 
   /* ---------------- helpers ---------------- */
@@ -306,9 +306,12 @@
     var cols = parts.length === 8 ? 4 : (parts.length === 10 ? 5 : 3);
     var h = '<div class="doors c' + cols + '">';
     parts.forEach(function (p, i) {
-      h += '<a class="door g" href="#/r/' + sec.id + '/' + p.id + '/0" title="' + esc(p.title) + '">' +
+      /* البصخة: كل يوم بيفتح صفحته الكاملة (ساعات + قراءات + تأمل + هدف + عظات) */
+      var href = p.kind === 'pday' ? '#/pd/' + p.id : '#/r/' + sec.id + '/' + p.id + '/0';
+      var sub = p.sub ? '<span>' + esc(p.sub) + '</span>' : '';
+      h += '<a class="door g" href="' + href + '" title="' + escQ(p.title) + '">' +
         '<span class="dn">' + (i + 1) + '</span>' +
-        '<span class="dt"><b>' + esc(shortName(p.title)) + '</b></span></a>';
+        '<span class="dt"><b>' + esc(shortName(p.title)) + '</b>' + sub + '</span></a>';
     });
     return h + '</div>';
   }
@@ -963,7 +966,7 @@
       h += '<h2>إيه اللي جوه تسبيح</h2>' +
         '<p>الأجبية: الصلوات السبع وصلاتا النوم والستار، كل ساعة بنصها الكامل — مقدمة الساعة، الصلاة الربانية، صلاة الشكر، المزمور الخمسون، مزامير الساعة، الإنجيل، القطع، الثلاث تقديسات، قانون الإيمان، التحليل، والطلبة.</p>' +
         '<p>التسبحة: ترتيب نصف الليل وعشية وباكر، والإبصلمودية السنوية كاملة (الهوسات واللبش، الثيؤطوكيات، الذكصولوجيات، أرباع الناقوس، الإبصاليات)، والإبصلمودية الكيهكية.</p>' +
-        '<p>البصخة: دلال أسبوع الآلام كامل من سبت لعازر إلى عيد القيامة — النبوات والعظات والبولس والأناجيل والطروحات.</p>';
+        '<p>البصخة: أسبوع الآلام كامل من سبت لعازر إلى سبت النور — الساعات وقراءاتها بنصها، والتأمل، وهدف اليوم، والعظات المختارة، وسند كل عنصر. النسخة دي منقولة بالكامل من «عظات يومية» (القطمارس) بنفس إخراجه.</p>';
     }
     h += '<h2>المنهج</h2>' +
       '<p>«تسبيح» بيتكلم بلسان الكنيسة القبطية الأرثوذكسية المصرية: نصوصها وطقوسها، وحكم آبائها وعلمائها وقديسيها ومدافعيها، من مار مرقس الرسول لحد البابا تواضروس الثاني.</p>' +
@@ -972,12 +975,305 @@
       '<p>النصوص: موقع الأنبا تكلا هيمانوت (st-takla.org) — الأجبية، والإبصلمودية السنوية والكيهكية، ودلال أسبوع الآلام. وتحت كل صفحة سطر بالنسبة كامل وموضعه ورابطه.</p>' +
       '<p>ترتيب التسبحة (عشية، نصف الليل، باكر): كتاب «تسبحة عشية» للقمص تادرس يعقوب ملطي على الأنبا تكلا هو الأساس، وموقع tasbeha.org — «The Arrangement of the Holy Psalmody» — مراجعة تانية.</p>' +
       '<h2>اللي لسه بلا سند</h2>' +
-      '<p>القطع والتحليل الثابتة لكل ساعة من ساعات البصخة — لم تُضَف لحد ما يبقى ليها مصدر منشور.</p>' +
+      '<p>عناصر هدف اليوم في أيام البصخة لسه بلا سند آبائي في المصدر نفسه، وبتظهر «بلا سند» زي ما هي في «عظات يومية».</p>' +
       '<h2>ملاحظة</h2>' +
       '<p>لو فيه طبعة تانية أو رواية مختلفة لصلاة معينة، بلّغني وأنا أضيفها كاختيار منفصل من غير ما أدمجها في النص الأصلي.</p>' +
       '<p>التطبيق بيشتغل بدون إنترنت بعد أول فتح.</p></div>';
     return h;
   }
+
+  /* ---------------- البصخة: أسبوع الآلام كامل من «عظات يومية» ----------------
+     النسخة دي منقولة بالكامل من داتا كاتامارس (الساعات وقراءاتها بنصها، والتأمل،
+     وهدف اليوم، والعظات المختارة وسند كل عنصر). الشكل نفس كاتامارس: شريط ذهبي،
+     كبسولات، ومربعات قراءات. الهوية هوية تسبيح: عمود واحد، تكبير الخط، RTL،
+     وأرقام إنجليزية إلا مراجع الآيات. مفيش أي طلب شبكة في مسار القراءة:
+     الملفات كلها في data/pascha-week ومحفوظة في الـSW. */
+  var PW = null, PW_DAYS = {}, PW_REQ = {};
+  var PW_IDS = ['lazarus', 'palm', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  function pwIndex() {
+    if (PW) return Promise.resolve(PW);
+    return getJSON('data/pascha-week/index.json').then(function (j) { PW = j; return PW; });
+  }
+  function pwDay(id) {
+    if (PW_DAYS[id]) return Promise.resolve(PW_DAYS[id]);
+    if (PW_REQ[id]) return PW_REQ[id];
+    PW_REQ[id] = getJSON('data/pascha-week/' + id + '.json')
+      .then(function (j) { PW_DAYS[id] = j; delete PW_REQ[id]; return j; })
+      .catch(function (e) { delete PW_REQ[id]; throw e; });
+    return PW_REQ[id];
+  }
+  function arN(n, f) { return arCount(n, f); }
+  var PW_DAY = ['قراءة', 'قراءتين', 'قراءات', 'قراءة'];
+  var PW_MED = ['نقطة تأمل', 'نقطتي تأمل', 'نقاط تأمل', 'نقطة تأمل'];
+  var PW_EL = ['عنصر', 'عنصرين', 'عناصر', 'عنصرًا'];
+  var PW_SER = ['عظة', 'عظتين', 'عظات', 'عظة'];
+
+  function pdayHead(d) {
+    var c = String(d.coptic || '').split(' ');
+    var g = String(d.gregorian || '').split(' ');
+    var copticDay = c.slice(0, 2).join(' '), copticYear = c.slice(2).join(' ');
+    var gregDay = g.slice(0, 2).join(' '), gregYear = g.slice(2).join(' ');
+    var tags = '<span class="p-pill">' + esc(d.weekday || '') + '</span>';
+    tags += '<span class="p-pill">' + (d.inWeek ? 'أسبوع الآلام' : 'سبت لعازر — خارج الأسبوع') + '</span>';
+    if (d.inWeek) tags += '<span class="p-pill">اليوم ' + (d.order - 1) + ' من 7</span>';
+    var n = d.counts || {};
+    var sum = [];
+    sum.push(arN(n.hours || 0, ['ساعة', 'ساعتين', 'ساعات', 'ساعة']));
+    sum.push(arN(n.readings || 0, PW_DAY));
+    sum.push(arN(n.withMed || 0, PW_MED));
+    sum.push(arN(n.goalElements || 0, PW_EL) + ' في هدف اليوم');
+    sum.push(arN(n.sermons || 0, PW_SER));
+    return '<div class="p-head">' +
+      '<div class="p-dates">' +
+      '<div class="p-dt"><b>' + esc(copticDay) + '</b><span>' + esc(copticYear) + ' ق</span></div>' +
+      '<div class="p-dt"><b>' + esc(gregDay) + '</b><span>' + esc(gregYear) + ' م</span></div>' +
+      '</div>' +
+      '<div class="p-tags">' + tags + '</div>' +
+      '<p class="p-sum">' + esc(sum.join(' · ')) + '</p>' +
+      '</div>';
+  }
+
+  function pdayTile(d, hi, ri, r) {
+    var refs = r.passages.map(function (p) { return '<span>' + esc(p.refText) + '</span>'; }).join('');
+    return '<button class="p-rd" type="button" data-p="rd" data-h="' + hi + '" data-i="' + ri + '">' +
+      '<span class="p-k">' + esc(r.label) + '</span>' +
+      '<span class="p-refs">' + refs + '</span></button>';
+  }
+
+  function pdayHours(d) {
+    var h = '';
+    (d.hours || []).forEach(function (hr, hi) {
+      var tiles = (hr.readings || []).map(function (r, ri) { return pdayTile(d, hi, ri, r); }).join('');
+      var n2 = (hr.readings || []).length;
+      h += '<section class="p-sec">' +
+        '<button class="p-sech" type="button" data-p="sec" aria-expanded="true">' +
+        '<span class="p-sh">' + esc(hr.name) + '</span>' +
+        '<span class="p-sc">' + esc(arN((hr.readings || []).length, PW_DAY)) + '</span>' +
+        '<span class="p-chev">▾</span></button>' +
+        '<div class="p-secb"><div class="p-tiles' + (n2 <= 2 ? ' p-t2' : '') + '">' + tiles + '</div>' +
+        '<div class="p-panel" hidden></div></div></section>';
+    });
+    return h;
+  }
+
+  function pdayReadingHtml(r) {
+    var h = '<div class="p-phead"><b>' + esc(r.label) + '</b><span>' + esc(r.ref) + '</span>' +
+      '<button class="p-x" type="button" data-p="close" aria-label="إغلاق">✕</button></div>';
+    if (r.intro) h += '<p class="p-intro">' + esc(r.intro) + '</p>';
+    (r.passages || []).forEach(function (p) {
+      h += '<div class="p-ps"><div class="p-ref">' + esc(p.refText) + '</div>';
+      if (!p.verses || !p.verses.length) {
+        h += '<p class="p-none">النص غير متوفر حاليًا لهذه القراءة.</p>';
+      } else {
+        p.verses.forEach(function (v) {
+          if (v.brk) h += '<div class="p-ref">الإصحاح ' + v.ch + '</div>';
+          h += '<p><sup>' + v.v + '</sup>' + esc(v.t) + '</p>';
+        });
+      }
+      h += '</div>';
+    });
+    if (r.outro) h += '<p class="p-outro">' + esc(r.outro) + '</p>';
+    return h;
+  }
+
+  function pdayMed(d) {
+    var rows = '', n = 0;
+    (d.hours || []).forEach(function (hr) {
+      var inner = '';
+      (hr.readings || []).forEach(function (r) {
+        if (!r.med || !r.med.length) return;
+        n++;
+        inner += '<div class="p-refl"><div class="p-rh"><b>' + esc(r.label) + '</b><span>' + esc(r.ref) + '</span></div>' +
+          r.med.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
+      });
+      if (inner) rows += '<h4 class="p-rsec">' + esc(hr.name) + '</h4>' + inner;
+    });
+    if (!n) return '';
+    return '<button class="p-btn" type="button" data-p="cap" data-cap="med" aria-expanded="false">' +
+      '<span class="p-sh">تأمل</span><span class="p-sc">' + esc(arN(n, PW_MED)) + '</span><span class="p-chev">▾</span></button>' +
+      '<div class="p-box" data-box="med">' + rows + '</div>';
+  }
+
+  function pdayGoal(d) {
+    var g = d.goal;
+    if (!g) return '';
+    var els = (g.elements || []).map(function (e) {
+      var ok = e.support && e.support.type === 'father';
+      var badge = ok ? '<span class="p-gb ok">سند آبائي</span>' : '<span class="p-gb no">بلا سند</span>';
+      var work = ok ? String(e.support.work || '').trim() : '';
+      var src = ok ? String(e.support.source || '').trim() : '';
+      var host = src ? src.replace(/^https?:\/\/([^\/]+).*$/, '$1') : '';
+      var q = ok ? '<div class="p-gq" hidden><p class="p-gqt">«' + esc(e.support.quote) + '»</p>' +
+        '<p class="p-gfa">' + esc(e.support.father) + (work ? ' · ' + esc(work) : '') +
+        (e.support.range ? ' · ' + esc(e.support.range) : '') + '</p>' +
+        (src ? '<p class="p-gsrc">المصدر: <a href="' + ea(src) + '" target="_blank" rel="noopener noreferrer">' + esc(host) + '</a></p>' : '') +
+        '</div>' : '';
+      var tog = ok ? '<button class="p-gtog" type="button" data-p="gq" aria-expanded="false">الاقتباس</button>' : '';
+      return '<li class="p-gel' + (ok ? '' : ' nq') + '">' +
+        '<div class="p-gehead"><span class="p-gslot">' + esc(e.slot) + '</span>' +
+        '<span class="p-gref">' + esc(e.ref) + '</span>' + badge + tog + '</div>' +
+        '<p class="p-getext">' + esc(e.text) + '</p>' + q + '</li>';
+    }).join('');
+    var n = (g.elements || []).length;
+    var h = '<button class="p-btn" type="button" data-p="cap" data-cap="goal" aria-expanded="false">' +
+      '<span class="p-sh">هدف اليوم</span><span class="p-sc">' + esc(arN(n, PW_EL)) + '</span><span class="p-chev">▾</span></button>' +
+      '<div class="p-box" data-box="goal">';
+    if (g.month && g.monthText) h += '<p class="p-month">هدف شهر ' + esc(g.month) + ': ' + esc(g.monthText) + '</p>';
+    h += '<p class="p-goal">' + esc(g.text) + '</p>' +
+      (g.direction ? '<p class="p-dir">' + esc(g.direction) + '</p>' : '') +
+      '<ul class="p-glist">' + els + '</ul></div>';
+    return h;
+  }
+
+  function pdaySerm(d) {
+    var ss = d.sermons || [];
+    if (!ss.length) return '';
+    var cards = ss.map(function (s, i) {
+      return '<button class="p-selcard" type="button" data-p="serm" data-i="' + i + '">' +
+        '<span class="p-sn">' + (i + 1) + '</span><span class="p-st">' + esc(s.t) + '</span></button>';
+    }).join('');
+    return '<button class="p-btn" type="button" data-p="cap" data-cap="serm" aria-expanded="false">' +
+      '<span class="p-sh">عظات</span><span class="p-sc">' + esc(arN(ss.length, PW_SER)) + '</span><span class="p-chev">▾</span></button>' +
+      '<div class="p-box" data-box="serm"><p class="p-line">' + esc(arN(ss.length, PW_SER)) + ' مختارة من قراءات اليوم، كل عظة تفتح عناصرها</p>' +
+      '<div class="p-selgrid">' + cards + '</div><div class="p-sermpanel" hidden></div></div>';
+  }
+
+  function pdaySermHtml(s) {
+    var body = (s.items || []).map(function (it) {
+      var q = it.q ? '<div class="p-sq"><p class="p-sqt">«' + esc(it.q) + '»</p>' + (it.fa ? '<p class="p-sfa">' + esc(it.fa) + '</p>' : '') + '</div>' : '';
+      return '<article class="p-sel">' +
+        '<div class="p-selhead"><p class="p-selk">' + esc(it.slot || '') + '</p>' +
+        (it.ref ? '<p class="p-sref">' + esc(it.ref) + '</p>' : '') + '</div>' +
+        (it.gl ? '<p class="p-sgl">' + esc(it.gl) + '</p>' : '') +
+        (it.verse ? '<p class="p-sv">' + esc(it.verse) + '</p>' : '') +
+        (it.x ? '<p class="p-sx">' + esc(it.x) + '</p>' : '') + q + '</article>';
+    }).join('');
+    return '<div class="p-shead"><button class="p-x" type="button" data-p="sclose" aria-label="إغلاق">✕</button></div>' +
+      '<h3 class="p-sermt">' + esc(s.t || '') + '</h3>' + (s.m ? '<p class="p-sermm">' + esc(s.m) + '</p>' : '') +
+      '<div class="p-sels">' + body + '</div>';
+  }
+
+  function pdayNote(d) {
+    return '<div class="p-note"><b>عن المحتوى</b>' +
+      '<p>القراءات ونصوصها من قاعدة بيانات القطمارس مفتوحة المصدر (katameros-api، رخصة MIT)، والنص من ترجمة فان دايك. ' +
+      'التأمل وهدف اليوم والعظات من شغل تطبيق «عظات يومية». النسخة دي محفوظة على جهازك وبتشتغل بدون إنترنت.</p>' +
+      '<p>سند كل عنصر مكتوب زي ما هو في المصدر: الأب، والعمل، والموضع، ورابط المصدر، والاقتباس. العناصر اللي في المصدر بلا سند بتظهر «بلا سند».</p>' +
+      '</div>';
+  }
+
+  function pdayNav(d, idx) {
+    var days = (PW && PW.days) || [];
+    var pos = -1;
+    for (var i = 0; i < days.length; i++) if (days[i].id === d.id) pos = i;
+    var prev = pos > 0 ? days[pos - 1] : null;
+    var next = pos > -1 && pos < days.length - 1 ? days[pos + 1] : null;
+    var h = '<div class="p-daynav">';
+    h += prev ? '<a href="#/pd/' + prev.id + '"><span>اليوم السابق</span><b>' + esc(prev.title) + '</b></a>' : '<a class="dis"><span>اليوم السابق</span><b>—</b></a>';
+    h += next ? '<a href="#/pd/' + next.id + '"><span>اليوم التالي</span><b>' + esc(next.title) + '</b></a>' : '<a class="dis"><span>اليوم التالي</span><b>—</b></a>';
+    return h + '</div>';
+  }
+
+  function paintDay(d) {
+    var box = document.getElementById('pday');
+    if (!box) return;
+    box.innerHTML = pdayHead(d) + pdayHours(d) + pdayMed(d) + pdayGoal(d) + pdaySerm(d) + pdayNote(d) + pdayNav(d);
+    box.dataset.id = d.id;
+    var tt = document.querySelector('.appbar .tt b'), tti = document.querySelector('.appbar .tt i');
+    if (tt) tt.textContent = d.title;
+    if (tti) tti.textContent = d.coptic + ' · ' + d.gregorian;
+    window.scrollTo(0, 0);
+  }
+
+  function paschaDayView(dayId) {
+    var h = bar('البصخة', 'أسبوع الآلام', '#/s/pascha', toolButtons(null));
+    h += '<div class="pday" id="pday"><div class="loading">بنجهّز اليوم…</div></div>';
+    pendingDay = dayId;
+    return h;
+  }
+
+  function pdayOpen(hi, ri) {
+    var box = document.getElementById('pday');
+    if (!box) return;
+    var d = PW_DAYS[box.dataset.id];
+    if (!d) return;
+    var sec = box.querySelectorAll('.p-sec')[hi];
+    if (!sec) return;
+    var panel = sec.querySelector('.p-panel');
+    var r = (d.hours[hi].readings || [])[ri];
+    if (!r || !panel) return;
+    var cur = sec.querySelector('.p-rd.on');
+    if (cur === sec.querySelectorAll('.p-rd')[ri] && !panel.hidden) { pdayClose(sec); return; }
+    if (cur) cur.classList.remove('on');
+    var tile = sec.querySelectorAll('.p-rd')[ri];
+    if (tile) tile.classList.add('on');
+    panel.innerHTML = pdayReadingHtml(r);
+    panel.hidden = false;
+  }
+  function pdayClose(sec) {
+    if (!sec) return;
+    var panel = sec.querySelector('.p-panel');
+    if (panel) { panel.hidden = true; panel.innerHTML = ''; }
+    var on = sec.querySelector('.p-rd.on');
+    if (on) on.classList.remove('on');
+  }
+
+  function pdaySermOpen(i) {
+    var box = document.getElementById('pday');
+    if (!box) return;
+    var d = PW_DAYS[box.dataset.id];
+    if (!d) return;
+    var panel = box.querySelector('.p-sermpanel');
+    var s = (d.sermons || [])[i];
+    if (!panel || !s) return;
+    var cur = box.querySelector('.p-selcard.on');
+    if (cur) cur.classList.remove('on');
+    var card = box.querySelectorAll('.p-selcard')[i];
+    if (card) card.classList.add('on');
+    panel.innerHTML = pdaySermHtml(s);
+    panel.hidden = false;
+    if (panel.scrollIntoView) panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  /* تفاعل صفحة البصخة: أقسام الساعات، مربعات القراءات، الكبسولات، الاقتباس، العظات */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var x = t.closest ? t.closest('#pday [data-p]') : null;
+    if (!x) return;
+    var act = x.getAttribute('data-p');
+    var box = document.getElementById('pday');
+    if (act === 'sec') {
+      var sec = x.closest('.p-sec');
+      var open = x.getAttribute('aria-expanded') !== 'true';
+      x.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (sec) sec.classList.toggle('closed', !open);
+    } else if (act === 'rd') {
+      e.preventDefault();
+      pdayOpen(+x.getAttribute('data-h'), +x.getAttribute('data-i'));
+    } else if (act === 'close') {
+      e.preventDefault();
+      pdayClose(x.closest('.p-sec'));
+    } else if (act === 'cap') {
+      var cap = x.getAttribute('data-cap');
+      var b = box.querySelector('.p-box[data-box="' + cap + '"]');
+      var on = x.getAttribute('aria-expanded') !== 'true';
+      x.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (b) b.classList.toggle('open', on);
+    } else if (act === 'gq') {
+      var gel = x.closest('.p-gel'), q = gel && gel.querySelector('.p-gq');
+      if (!q) return;
+      var op = q.hidden;
+      q.hidden = !op;
+      x.setAttribute('aria-expanded', op ? 'true' : 'false');
+      x.textContent = op ? 'إخفاء' : 'الاقتباس';
+    } else if (act === 'serm') {
+      pdaySermOpen(+x.getAttribute('data-i'));
+    } else if (act === 'sclose') {
+      var pn = box.querySelector('.p-sermpanel');
+      if (pn) { pn.hidden = true; pn.innerHTML = ''; }
+      var c = box.querySelector('.p-selcard.on');
+      if (c) c.classList.remove('on');
+    }
+  });
 
   /* ---------------- router ---------------- */
   function route() {
@@ -989,6 +1285,10 @@
     if (!parts.length) { h = homeView(); }
     else if (parts[0] === 's') { h = sectionView(parts[1]); }
     else if (parts[0] === 'p') { location.replace('#/r/' + parts[1] + '/' + parts[2] + '/0'); return; }
+    else if (parts[0] === 'r' && parts[1] === 'pascha') {
+      /* الروابط القديمة بتاعة البصخة (وقبلها «تابع من حيث توقفت») تودّي لصفحة اليوم الجديدة */
+      location.replace(PW_IDS.indexOf(parts[2]) > -1 ? '#/pd/' + parts[2] : '#/s/pascha'); return;
+    }
     else if (parts[0] === 'r') { h = readerView(parts[1], parts[2], parts[3] === 'end' ? -1 : (parseInt(parts[3], 10) || 0)); }
     else if (parts[0] === 'i') {
       var itemId = parts[parts.length - 1];
@@ -1002,7 +1302,8 @@
       }
       location.replace('#/r/' + parts[1] + '/' + parts[2] + '/' + idx0);
       return;
-    } else if (parts[0] === 'about') { h = aboutView(); }
+    } else if (parts[0] === 'pd') { h = paschaDayView(parts[1]); }
+    else if (parts[0] === 'about') { h = aboutView(); }
     else { h = '<div class="empty">الصفحة غير موجودة. <a href="#/">ارجع للبيت</a></div>'; }
     var ob = document.querySelector('#app > .hback');
     if (ob) ob.parentNode.removeChild(ob);
@@ -1014,6 +1315,13 @@
     if (pendingReader) { var pr = pendingReader; pendingReader = null; readerBoot(pr); }
     if (pendingItem) { var pi = pendingItem; pendingItem = null; loadItem(pi.file, pi.id, pi.sec, pi.part); }
     if (pendingHour) { var ph = pendingHour; pendingHour = null; loadItem(ph.file, ph.id, ph.sec, ph.part); }
+    if (pendingDay) {
+      var pdd = pendingDay; pendingDay = null;
+      pwDay(pdd).then(paintDay).catch(function () {
+        var b0 = document.getElementById('pday');
+        if (b0) b0.innerHTML = '<div class="empty">اليوم ما اتحمّلش. جرّب تفتحه تاني، ولو المشكلة فضلت افتح التطبيق من النت مرة واحدة.</div>';
+      });
+    }
     afterRender(parts);
   }
 
@@ -1161,7 +1469,7 @@
       out.forEach(function (x) {
         var sec = sectionOf(x.s);
         var sn = snippet(x.x || '', t);
-        var hitHref = (x.n != null) ? '#/r/' + x.s + '/' + x.p + '/' + x.n : itemHref(x.f, x.i, x.s, x.p);
+        var hitHref = x.pd ? '#/pd/' + x.pd : ((x.n != null) ? '#/r/' + x.s + '/' + x.p + '/' + x.n : itemHref(x.f, x.i, x.s, x.p));
         h += '<a class="hit" href="' + hitHref + '"><b>' + esc(x.t) + '</b><span>' +
           esc((sec ? sec.title : '') + (x.g ? ' · ' + x.g : '')) + (sn ? '<br>' + esc(sn) : '') + '</span></a>';
       });

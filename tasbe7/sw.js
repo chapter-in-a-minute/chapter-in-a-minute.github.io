@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'tasbe7-20261213-2355';
+const BUILD = 'tasbe7-20261214-1015';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -183,16 +183,16 @@ var ASSETS = [
   './data/agpeya-common.json',
   './data/agpeya.json',
   './data/index.json',
-  './data/pascha/fri.json',
-  './data/pascha/general.json',
-  './data/pascha/lazarus.json',
-  './data/pascha/mon.json',
-  './data/pascha/palm.json',
-  './data/pascha/res.json',
-  './data/pascha/sat.json',
-  './data/pascha/thu.json',
-  './data/pascha/tue.json',
-  './data/pascha/wed.json',
+  './pascha.css',
+  './data/pascha-week/index.json',
+  './data/pascha-week/lazarus.json',
+  './data/pascha-week/palm.json',
+  './data/pascha-week/mon.json',
+  './data/pascha-week/tue.json',
+  './data/pascha-week/wed.json',
+  './data/pascha-week/thu.json',
+  './data/pascha-week/fri.json',
+  './data/pascha-week/sat.json',
   './data/search.json',
   './data/tasbeha/annual-01.json',
   './data/tasbeha/annual-02.json',
