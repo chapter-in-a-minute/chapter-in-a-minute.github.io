@@ -171,7 +171,6 @@
   function homeView() {
     if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
     var h = '<a class="bk hback" href="/" aria-label="رجوع إلى بيت أبويا">›</a>' +
-      '<div class="htop" aria-hidden="true"></div>' +
       '<header class="top">' +
       '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
       '<h1>تسبيح</h1>' +
@@ -1274,6 +1273,9 @@
       if (c) c.classList.remove('on');
     }
   });
+
+  /* إعادة رسم ناعمة من غير reload — بتتنادى من سكربت التحديث */
+  window.__tasbe7Rerender = function () { try { route(); } catch (e) { } };
 
   /* ---------------- router ---------------- */
   function route() {

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تسبيح — الأجبية والتسبحة والبصخة</title>
 <meta name="description" content="تسبيح: الأجبية كاملة، والتسبحة (الإبصلمودية السنوية والكيهكية)، والبصخة كاملة — تعمل بدون إنترنت.">
-<meta name="app-build" content="tasbe7-20261214-1025">
+<meta name="app-build" content="tasbe7-20261214-1145">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5efe3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -25,18 +25,45 @@ try{
   if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','dark');
 }catch(e){}
 </script>
-<link rel="stylesheet" href="app.css?v=tasbe7-20261214-1025">
-<link rel="stylesheet" href="pascha.css?v=tasbe7-20261214-1025">
+<link rel="stylesheet" href="app.css?v=tasbe7-20261214-1145">
+<link rel="stylesheet" href="pascha.css?v=tasbe7-20261214-1145">
 </head>
 <body>
 <div id="app">
   <div id="view"></div>
 </div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
-<script src="app.js?v=tasbe7-20261214-1025"></script>
+<script src="app.js?v=tasbe7-20261214-1145"></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});}</script>
+<script>
+/* تحديث ذاتي: لو في نسخة أحدث على السيرفر، الصفحة بترجع تحمّل نفسها مرة واحدة
+   عشان الشكل الجديد يبان — من غير ما المستخدم يعمل حاجة.
+   وكمان بنمنع المتصفح من استرجاع مكان السكرول القديم، فأول شاشة تفتح دايمًا من فوق. */
+(function(){
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  if(!('serviceWorker' in navigator)) return;
+  var sw = navigator.serviceWorker, hadCtl = !!sw.controller;
+  /* مفيش reload خالص: بنعمل إعادة رسم ناعمة للشاشة الحالية */
+  sw.addEventListener('controllerchange', function(){
+    if(!hadCtl) return;                                  /* أول تثبيت */
+    if(window.__tasbe7Rerender) window.__tasbe7Rerender();
+  });
+  function check(){
+    sw.getRegistration().then(function(r){ if(r && r.update) r.update().catch(function(){}); }).catch(function(){});
+  }
+  window.addEventListener('load', function(){
+    sw.register('sw.js',{updateViaCache:'none'}).then(function(r){
+      if(r && r.update) r.update().catch(function(){});
+      setInterval(check, 15*60*1000);
+    }).catch(function(){});
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState!=='visible') return;
+    check();
+  });
+})();
+</script>
 <audio id="sfxTurn" preload="auto" playsinline>
   <source src="sfx/turn.mp3" type="audio/mpeg">
   <source src="sfx/turn.webm" type="audio/webm;codecs=opus">
