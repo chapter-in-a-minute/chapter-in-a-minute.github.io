@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'v31-20261214';
+  var VERSION = 'v32-20261214';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = [
@@ -87,12 +87,12 @@ async function __shellGuard() {
 
     if (isStatic) {
       e.respondWith(
-        caches.match(req).then(function (hit) {
+        caches.match(req, { ignoreSearch: true }).then(function (hit) {
           return hit || fetch(req).then(function (r) {
             var cp = r.clone();
             caches.open(CACHE).then(function (c) { c.put(req, cp); }).catch(function () { });
             return r;
-          }).catch(function () { return caches.match(req).then(function (x) { return x || Response.error(); }); });
+          }).catch(function () { return caches.match(req, { ignoreSearch: true }).then(function (x) { return x || Response.error(); }); });
         })
       );
       return;
@@ -105,7 +105,7 @@ async function __shellGuard() {
           caches.open(CACHE).then(function (c) { c.put(req, cp); }).catch(function () { });
           return r;
         }).catch(function () {
-          return caches.match(req).then(function (hit) {
+          return caches.match(req, { ignoreSearch: true }).then(function (hit) {
             if (hit) return hit;
             return isDoc ? offlinePage() : Response.error();
           });
@@ -115,7 +115,7 @@ async function __shellGuard() {
     }
 
     e.respondWith(
-      caches.match(req).then(function (hit) {
+      caches.match(req, { ignoreSearch: true }).then(function (hit) {
         return hit || fetch(req).catch(function () { return Response.error(); });
       })
     );
