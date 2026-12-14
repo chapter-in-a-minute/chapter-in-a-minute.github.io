@@ -635,3 +635,129 @@ html[data-theme="dark"] header.top .hthm .i-sun{display:block}
 .bk.hback .bkar{width:14px;height:14px;flex:none;color:#a97b22}
 html[data-theme="dark"] .bk.hback{background:#241d17;border-color:rgba(217,179,106,.75);color:#d08a97}
 html[data-theme="dark"] .bk.hback .bkar{color:#d9b36a}
+
+/* ══════════════════════════════════════════════════════════════════
+   pass 3 — روح «بدع وهرطقات» (bida3-20261214-1395) جوه «تسبيح»
+   اللي اتاخد: تابات الأقسام في صف واحد، شبكة أزرار مرقّمة، رأس الصفحة
+   بصندوقين، شريط ذهبي لكل قسم بيتفتح ويتقفل، وصف الأزرار في الآخر.
+   اللي فضل من تسبيح زي ما هو: تقليب الورق والتنقل بين أقسام الصفحة.
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --bd-goldbg:#f3e6c4;--bd-goldline:rgba(169,123,34,.45);--bd-goldink:#7a5410;
+  --bd-quotebg:#f7f1e3;--bd-vbg:#fbf6ea;
+}
+html[data-theme="night"],html[data-theme="dark"]{
+  --bd-goldbg:#2a2615;--bd-goldline:rgba(229,189,106,.4);--bd-goldink:#ecc875;
+  --bd-quotebg:#2a2318;--bd-vbg:#211b15;
+}
+
+/* ---------- تابات الأقسام: ٣ في صف واحد ---------- */
+.bd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}
+.bd-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:66px;padding:10px 6px;
+  border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--acc);
+  font-family:var(--head);font-weight:700;font-size:calc(16px * var(--fs) / 100);line-height:1.3;box-shadow:var(--sh)}
+.bd-tab small{font-family:var(--body);font-weight:400;font-size:calc(11px * var(--fs) / 100);color:var(--mut)}
+.bd-tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bd-tab.on small{color:rgba(255,255,255,.85)}
+.bd-tab:active{transform:scale(.985)}
+.bd-bpanel{margin-top:12px}
+.bd-bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}
+.bd-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:58px;padding:12px 8px 9px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
+  color:var(--acc);text-align:center;box-shadow:var(--sh)}
+.bd-btn .bd-bt{font-family:var(--head);font-weight:700;font-size:calc(14px * var(--fs) / 100);line-height:1.35;overflow-wrap:anywhere}
+.bd-btn small{font-weight:400;font-size:calc(11px * var(--fs) / 100);color:var(--mut)}
+.bd-btn .bd-num{position:absolute;top:5px;inset-inline-start:9px;font-size:calc(10px * var(--fs) / 100);font-weight:700;color:var(--mut)}
+.bd-btn:active{transform:scale(.98)}
+@media(max-width:359px){
+  .bd-tab{font-size:calc(14px * var(--fs) / 100);min-height:60px;padding:8px 4px}
+  .bd-btn .bd-bt{font-size:calc(13px * var(--fs) / 100)}
+}
+
+/* ---------- رأس الصفحة: صندوقين زي صفحة العنصر في بدع وهرطقات ---------- */
+.bd-head{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:13px 14px;box-shadow:var(--sh);margin:0 0 14px}
+.bd-dates{display:flex;gap:9px}
+.bd-dt{flex:1 1 0;min-width:0;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 6px}
+.bd-dt b{display:block;font-family:var(--head);font-size:calc(14px * var(--fs) / 100);font-weight:700;color:var(--acc);line-height:1.4}
+.bd-dt span{display:block;font-size:calc(11.5px * var(--fs) / 100);color:var(--mut);margin-top:2px;line-height:1.5}
+.bd-sum{margin:9px 0 0;text-align:center;color:var(--mut);font-size:calc(12px * var(--fs) / 100);line-height:1.8}
+html[data-theme="night"] .bd-dt b,html[data-theme="dark"] .bd-dt b{color:#e8c07a}
+.bd-title{font-family:var(--head);font-size:calc(1.45rem * var(--fs) / 100);color:var(--acc);line-height:1.45;margin:2px 4px 10px;font-weight:700}
+html[data-theme="night"] .bd-title,html[data-theme="dark"] .bd-title{color:#e8c07a}
+
+/* ---------- الشريط الذهبي للقسم ---------- */
+.bd-sec{margin:0 0 14px}
+.bd-sech{position:relative;display:flex;width:100%;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  background:var(--bd-goldbg);border:1px solid var(--bd-goldline);border-radius:12px;
+  min-height:42px;padding:7px 40px;margin:0 0 10px;box-shadow:none}
+.bd-sech:active{filter:brightness(.96)}
+.bd-sh{display:flex;align-items:center;gap:7px;font-family:var(--head);font-weight:700;color:var(--bd-goldink);
+  font-size:calc(17px * var(--fs) / 100);line-height:1.35;text-align:center}
+.bd-sh::before{content:"";width:5px;height:16px;border-radius:3px;background:var(--bd-goldink);opacity:.8;flex:none}
+.bd-sc{color:var(--bd-goldink);opacity:.8;font-size:calc(12.5px * var(--fs) / 100);line-height:1.5}
+.bd-chev{position:absolute;inset-inline-end:14px;top:50%;margin-top:-.6em;color:var(--bd-goldink);font-size:.9rem;line-height:1;transition:transform .25s}
+.bd-sech[aria-expanded="true"] .bd-chev{transform:rotate(180deg)}
+.bd-sec.closed .bd-secb{display:none}
+.bd-secb{padding:0 2px}
+.bd-plain{padding:0 2px}
+
+/* ---------- ملاحظة أسفل الصفحة ---------- */
+.bd-note{margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.bd-note b{display:block;color:var(--acc);font-size:calc(13px * var(--fs) / 100);margin-bottom:5px}
+.bd-note p{color:var(--mut);font-size:calc(12px * var(--fs) / 100);line-height:1.9;margin:0}
+html[data-theme="night"] .bd-note b,html[data-theme="dark"] .bd-note b{color:#e8c07a}
+
+/* ---------- قارئ الصفحة: نفس إيقاع بدع وهرطقات ---------- */
+.reading{font-size:calc(22px * var(--fs) / 100);line-height:1.75}
+.reading p{margin:0 0 14px;text-align:justify;text-justify:inter-word}
+.reading .bd-sec:last-of-type{margin-bottom:6px}
+
+/* التنقل بين الأقسام: تلات في صف واحد — نفس شكل التابات */
+.rdtop{position:sticky;top:var(--barh,60px);z-index:19;margin:0 0 10px;padding:8px 0 6px;background:var(--bg);border-bottom:1px solid var(--gold);box-shadow:0 8px 14px -12px rgba(60,30,10,.45)}
+.rdparts{margin:0}
+.rdpartrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 6px}
+.rdpartrow:last-child{margin-bottom:0}
+button.rdpart{font-family:var(--head);font-size:calc(13px * var(--fs) / 100);font-weight:700;color:var(--acc);
+  background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:9px 6px;min-height:44px;line-height:1.25;box-shadow:var(--sh)}
+button.rdpart.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.rdsvcrow button.rdpart{background:transparent;border-style:dashed;border-color:var(--line);color:var(--mut)}
+.rdsvcrow button.rdpart.on{background:var(--acc);color:#fff;border-color:var(--acc);border-style:solid}
+html[data-theme="night"] button.rdpart,html[data-theme="dark"] button.rdpart{background:var(--card);color:#e8c07a;border-color:var(--line)}
+html[data-theme="night"] button.rdpart.on,html[data-theme="dark"] button.rdpart.on{background:#7c2233;color:#f7e6c2;border-color:#8a6a3a}
+html[data-theme="night"] .rdsvcrow button.rdpart,html[data-theme="dark"] .rdsvcrow button.rdpart{background:transparent;color:#c8a97a;border-color:#5a4530}
+
+/* أدوات القارئ: أزرار الشريط الذهبي — تلات في الصف */
+.rdtools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;justify-content:stretch;margin:18px 0 12px}
+.rdtools .rdidx{min-height:48px;padding:8px 6px;border:1px solid var(--bd-goldline);border-radius:14px;background:var(--bd-goldbg);
+  color:var(--bd-goldink);font-family:var(--body);font-size:calc(13px * var(--fs) / 100);font-weight:700;line-height:1.3;box-shadow:none}
+.rdtools .rdidx.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* أزرار السابق/التالي: كروت بإطار ذهبي زي نهاية صفحة العنصر */
+.rdpager{margin:14px 0 6px}
+.rdpager .rdbtn{font-family:var(--head);font-size:calc(15px * var(--fs) / 100);min-height:54px;border:1.5px solid var(--gold);border-radius:999px;color:var(--acc)}
+html[data-theme="night"] .rdpager .rdbtn,html[data-theme="dark"] .rdpager .rdbtn{color:#e8c07a}
+
+/* صفحة البصخة اليومية: نفس الشريط الذهبي */
+html[data-theme="night"] .p-sech,html[data-theme="dark"] .p-sech{color:#ecc875}
+
+/* الحبات في الشاشات الكبيرة: ٢ في الصف مش عمود واحد */
+@media(min-width:560px){
+  .bd-bgrid{grid-template-columns:repeat(2,1fr)}
+  .bd-tabs{max-width:560px;margin-inline:auto}
+}
+
+/* رأس الصفحة في القارئ: كارت مشدود مش بياخد نص الشاشة */
+.reading .bd-head{padding:10px 12px;margin:0 0 12px;border-radius:16px}
+.reading .bd-dt{padding:6px 5px;border-radius:12px}
+
+/* الوضع الليلي: نصوص التابات والحبات بالذهبي زي باقي العيلة (تباين أوضح) */
+html[data-theme="night"] .bd-tab,html[data-theme="dark"] .bd-tab{background:var(--card);color:#e8c07a}
+html[data-theme="night"] .bd-tab.on,html[data-theme="dark"] .bd-tab.on{background:#7c2233;border-color:#8a6a3a;color:#f4e3c0}
+html[data-theme="night"] .bd-tab small,html[data-theme="dark"] .bd-tab small{color:#c8b79c}
+html[data-theme="night"] .bd-tab.on small,html[data-theme="dark"] .bd-tab.on small{color:rgba(255,255,255,.85)}
+html[data-theme="night"] .bd-btn,html[data-theme="dark"] .bd-btn{background:var(--card)}
+html[data-theme="night"] .bd-btn .bd-bt,html[data-theme="dark"] .bd-btn .bd-bt{color:#e8c07a}
+html[data-theme="night"] .bd-btn small,html[data-theme="dark"] .bd-btn small{color:#c8b79c}
+html[data-theme="night"] .bd-btn .bd-num,html[data-theme="dark"] .bd-btn .bd-num{color:#c8a97a}
+html[data-theme="night"] .bd-head,html[data-theme="dark"] .bd-head{background:var(--card)}
+html[data-theme="night"] .bd-dt,html[data-theme="dark"] .bd-dt{background:var(--bg)}

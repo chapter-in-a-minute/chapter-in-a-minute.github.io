@@ -167,36 +167,95 @@
       '</div>';
   }
 
+  /* ---------------- الستارة العلوية: نفس «بدع وهرطقات» بالحرف ---------------- */
+  var I_BKAR = '<svg class="bkar" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>';
+  var I_SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"></path></svg>';
+  var I_MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"></path></svg>';
+
+  function curtain(title, sub, backHref) {
+    return '<a class="bk hback" href="' + (backHref || '#/') + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' +
+      '<header class="top">' +
+      '<button class="tbtn hthm" type="button" data-act="night" aria-label="الوضع الليلي">' + I_SUN + I_MOON + '</button>' +
+      '<img src="icons/icon-192.png" alt="" width="84" height="84">' +
+      '<h1>' + esc(title) + '</h1>' +
+      (sub ? '<p>' + esc(sub) + '</p>' : '') +
+      '</header>' +
+      '<div class="homebar htools">' +
+      '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
+      '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
+      '</div>';
+  }
+
+  /* أقسام الرئيسية: ٣ تابات في صف واحد، واللي يتفتح بيبان تحتها في نفس الصفحة */
+  var OPENB = null;
+  function partUnit(sec) {
+    var n = (sec.parts || []).length;
+    if (sec.id === 'pascha') return n + (n === 2 ? ' يومين' : ' أيام');
+    if (sec.id === 'agpeya') return n + (n === 2 ? ' ساعتين' : ' ساعات');
+    return n + (n === 2 ? ' قسمين' : ' أقسام');
+  }
+  function tabsHTML() {
+    var h = '<div class="bd-tabs" id="btabs">';
+    (IDX.sections || []).forEach(function (sec) {
+      var on = OPENB === sec.id;
+      h += '<button class="bd-tab' + (on ? ' on' : '') + '" type="button" data-b="' + sec.id + '" aria-expanded="' + (on ? 'true' : 'false') + '">' +
+        '<span>' + esc(sec.title) + '</span><small>' + partUnit(sec) + '</small></button>';
+    });
+    return h + '</div><div class="bd-bpanel" id="bpanel"' + (OPENB ? '' : ' hidden') + '></div>';
+  }
+  function panelName(t) {
+    var x = String(t || '').replace(/^صلاة\s+/, '').replace(/^تسبحة\s+/, '');
+    return x.length > 20 ? shortName(t) : x;
+  }
+  function panelHTML(sec) {
+    if (!sec) return '';
+    var h = '<div class="bd-bgrid">';
+    (sec.parts || []).forEach(function (p, i) {
+      var href = p.kind === 'pday' ? '#/pd/' + p.id : '#/r/' + sec.id + '/' + p.id + '/0';
+      var sub = p.kind === 'pday' ? (p.sub || '') : (p.kind === 'hour' ? '' : ((p.n || 0) + ' صفحة'));
+      h += '<a class="bd-btn" href="' + href + '" data-id="' + esc(p.id) + '">' +
+        '<span class="bd-num">' + (i + 1) + '</span>' +
+        '<span class="bd-bt">' + esc(panelName(p.title)) + '</span>' +
+        (sub ? '<small>' + esc(sub) + '</small>' : '') + '</a>';
+    });
+    return h + '</div>';
+  }
+  function openTab(id) {
+    var tabs = document.getElementById('btabs'), panel = document.getElementById('bpanel');
+    if (!tabs || !panel) return;
+    OPENB = id || null;
+    [].forEach.call(tabs.querySelectorAll('.bd-tab'), function (x) {
+      var on = x.getAttribute('data-b') === OPENB;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    if (OPENB) { panel.innerHTML = panelHTML(sectionOf(OPENB)); panel.hidden = false; }
+    else { panel.innerHTML = ''; panel.hidden = true; }
+  }
+  function bindTabs() {
+    var tabs = document.getElementById('btabs');
+    if (!tabs) return;
+    tabs.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.bd-tab') : null;
+      if (!b) return;
+      var id = b.getAttribute('data-b');
+      openTab(OPENB === id ? null : id);
+    });
+    if (OPENB) openTab(OPENB);
+  }
+
   /* ---------------- views ---------------- */
   function homeView() {
     if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
-    var h = '<a class="bk hback" href="/" aria-label="رجوع إلى بيت أبويا"><svg class="bkar" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>رجوع</a>' +
-      '<header class="top">' +
-      '<button class="tbtn hthm" type="button" data-act="night" aria-label="الوضع الليلي">' +
-      '<svg class="i-sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"></path></svg>' +
-      '<svg class="i-moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"></path></svg></button>' +
-      '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
-      '<h1>تسبيح</h1>' +
-      '<p>' + (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') + '</p><span class="rule"></span>' +
-      '</header>';
-
-    /* أزرار الأدوات تحت الستارة على الشمال */
-    h += '<div class="homebar htools">' + toolButtons(null, true) + '</div>';
-
-    /* الكبسولات التلاتة تحت الستارة على طول */
-    h += '<div class="secrow" id="secrow">';
-    IDX.sections.forEach(function (sec) {
-      h += '<a class="secbtn" href="#/s/' + sec.id + '">' + esc(sec.title) + '</a>';
-    });
-    h += '</div>';
-
+    var h = curtain('تسبيح', (IDX.sections || []).map(function (x) { return x.title; }).join(' · '));
     h += dashHTML();
     h += '<div class="sbox" id="sbox">' +
       '<svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>' +
       '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الأجبية والتسبحة والبصخة" aria-label="بحث">' +
       '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
     h += '<div id="sres"></div>';
-
+    h += '<p class="sec-h">أقسام التطبيق</p>';
+    h += tabsHTML();
 
     var mk = marks(), keys = Object.keys(mk);
     if (keys.length) {
@@ -272,15 +331,7 @@
       '<span class="dn-t">' + nx.title + '</span>' +
       '<span class="dn-s">' + (nx.inH >= 1 ? ('بعد ' + arAfter(nx.inH, ['ساعة', 'ساعتين', 'ساعات', 'ساعة'])) : 'بعد أقل من ساعة') + '</span>' +
       '<span class="go">›</span></a>';
-    var hrs = ((IDX.sections || [])[0] || {}).parts || [];
-    var tas = ((IDX.sections || [])[1] || {}).parts || [];
-    var pas = ((IDX.sections || [])[2] || {}).parts || [];
-    h += '<div class="dash-grid">' +
-      statCell(hrs.length, ['ساعة', 'ساعتين', 'ساعات', 'ساعة'], 'في الأجبية') +
-      statCell(totalPieces(), ['قطعة', 'قطعتين', 'قطع', 'قطعة'], 'في المحتوى') +
-      statCell(tas.length, ['قسم', 'قسمين', 'أقسام', 'قسم'], 'تسبحة') +
-      statCell(pas.length, ['يوم', 'يومين', 'أيام', 'يوم'], 'بصخة') +
-      '</div></div>';
+    h += '</div>';
     return h;
   }
 
@@ -366,11 +417,18 @@
 
   function sectionView(secId) {
     var sec = sectionOf(secId);
-    if (!sec) return '<div class="empty">القسم غير موجود.</div>';
-    var h = bar(sec.title, sec.sub || '', '#/', toolButtons(null));
-    h += doorsHTML(sec);
-    h += dashHTML();
-    h += '<div class="snote"><b>كل المحتوى محفوظ على جهازك</b><span>الأجبية والتسبحة والبصخة تعمل بدون إنترنت، وتقدمك محفوظ تلقائيًا.</span></div>';
+    if (!sec) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
+    var n = (sec.parts || []).length;
+    var unit = sec.id === 'pascha' ? 'أيام' : (sec.id === 'agpeya' ? 'ساعات' : 'أقسام');
+    var lbl = sec.id === 'pascha' ? 'أيام الأسبوع' : (sec.id === 'agpeya' ? 'الساعات' : 'الأقسام');
+    var h = curtain(sec.title, sec.sub || '');
+    h += '<div class="bd-head"><div class="bd-dates">' +
+      '<div class="bd-dt"><b>' + n + ' ' + unit + '</b><span>في ' + esc(sec.title) + '</span></div>' +
+      '<div class="bd-dt"><b>بدون إنترنت</b><span>كل المحتوى على جهازك</span></div>' +
+      '</div></div>';
+    h += '<p class="sec-h">' + lbl + '</p>';
+    h += panelHTML(sec);
+    h += '<div class="bd-note"><b>كل المحتوى محفوظ على جهازك</b><p>الأجبية والتسبحة والبصخة تعمل بدون إنترنت، وتقدمك محفوظ تلقائيًا.</p></div>';
     h += '<footer class="foot"><a href="#/">بيت التطبيق</a></footer>';
     return h;
   }
@@ -513,13 +571,25 @@
     return h + '</div>';
   }
 
-  function renderBlocks(title, blocks, src, ctxTitle) {
+  function secBar(title, n, body) {
+    return '<section class="bd-sec"><button class="bd-sech" type="button" data-bdsec aria-expanded="true">' +
+      '<span class="bd-sh">' + escT(title) + '</span>' +
+      (n ? '<span class="bd-sc">' + arCount(n, ['فقرة', 'فقرتين', 'فقرات', 'فقرة']) + '</span>' : '') +
+      '<span class="bd-chev">▾</span></button>' +
+      '<div class="bd-secb">' + body + '</div></section>';
+  }
+  function parasHTML(blocks) {
     var h = '';
-    if (title) h += '<h2>' + esc(title) + '</h2>';
     (blocks || []).forEach(function (p) {
       var cls = /^[+٭]/.test(p) ? ' class="verse"' : '';
       h += '<p' + cls + '>' + renderPara(p) + '</p>';
     });
+    return h;
+  }
+  function renderBlocks(title, blocks, src, ctxTitle) {
+    var h = '';
+    if (title) h += secBar(title, (blocks || []).length, parasHTML(blocks));
+    else h += '<div class="bd-plain">' + parasHTML(blocks) + '</div>';
     if (src) h += srcBox(src, ctxTitle || title, blocks);
     return h;
   }
@@ -654,8 +724,7 @@
     if (!sec || !p) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
     var h = bar(p.title, p.sub || '', '#/', toolButtons(null));
     var navLbl = sec.id === 'agpeya' ? 'الساعات' : (sec.id === 'pascha' ? 'الأيام' : 'الأقسام');
-    h += '<div class="rdtop"><div class="rdparts" id="rdparts"></div>' +
-      '<div class="rdpos" id="rdpos">…</div></div>';
+    h += '<div class="rdtop"><div class="rdparts" id="rdparts"></div></div>';
     h += '<div class="reading" id="reading"><div class="loading">بنجهّز الصفحة…</div></div>';
     h += '<div class="rdtools">' +
       '<button class="rdidx" type="button" data-rd="toc">الفهرس</button>' +
@@ -695,6 +764,19 @@
       h += '</div>';
     });
     box.innerHTML = h;
+  }
+
+  function pageHead(pg, i) {
+    if (!RD) return '';
+    var part = (RD.parts || [])[RD.pi] || { from: 0, to: RD.pages.length - 1 };
+    var pos = RD.sec === 'agpeya'
+      ? ((i + 1) + ' من ' + RD.pages.length)
+      : ((i - part.from + 1) + ' من ' + (part.to - part.from + 1));
+    var sub = (part.title && part.title !== pg.t) ? part.title : '';
+    return '<div class="bd-head"><div class="bd-dates">' +
+      '<div class="bd-dt"><b>' + escT(RD.partTitle || '') + '</b>' + (sub ? '<span>' + escT(sub) + '</span>' : '') + '</div>' +
+      '<div class="bd-dt"><b>' + esc(pos) + '</b><span>الصفحة</span></div>' +
+      '</div></div>';
   }
 
   function showPage(i) {
@@ -738,7 +820,7 @@
       RD._pi = i;
       var old = document.querySelector('.rdghost');
       if (old && old.parentNode) old.parentNode.removeChild(old);
-      box.innerHTML = (longT ? '<h1 class="rd-h1">' + escT(pg.t) + '</h1>' : '') + html;
+      box.innerHTML = pageHead(pg, i) + html;
       box.classList.remove('turn', 'turnb', 'turninR', 'turninL');
       void box.offsetWidth;
       window.scrollTo(0, 0);
@@ -750,7 +832,7 @@
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
     };
     if (pg.b) {
-      paint(renderBlocks('', pg.b, pg.src, pg.t));
+      paint(renderBlocks(pg.t, pg.b, pg.src, pg.t));
       buildToc();
       return;
     }
@@ -906,29 +988,28 @@
     return wrapLatin(p);
   }
   function renderItem(item, meta) {
-    var h = '';
-    var secs = item.sections || [];
+    var secs = (item.sections || []).slice();
     if (secs.length && secs[0].b && secs[0].b.length && String(secs[0].b[0]).trim() === String(item.title).trim()) {
-      secs = secs.slice();
       secs[0] = { t: secs[0].t, b: secs[0].b.slice(1) };
       if (!secs[0].b.length) secs = secs.slice(1);
     }
+    var multi = secs.length > 1;
+    var h = '';
+    if (multi) h += '<h2 class="bd-title">' + escT(item.title) + '</h2>';
     if (secs.length > 5) {
       h += '<details class="toc"><summary>محتوى الصفحة (' + secs.length + ')</summary><div class="toclist">';
       secs.forEach(function (s, i) {
         if (!s.t) return;
-        h += '<a href="#sec-' + i + '">' + esc(s.t) + '</a>';
+        h += '<a href="#bdsec-' + i + '">' + esc(s.t) + '</a>';
       });
       h += '</div></details>';
     }
     var allB = [];
-    secs.forEach(function (s, i) {
-      if (s.t && s.t !== item.title) h += '<h2 id="sec-' + i + '">' + esc(s.t) + '</h2>';
-      (s.b || []).forEach(function (p) {
-        allB.push(p);
-        var cls = /^[+٭]/.test(p) ? ' class="verse"' : '';
-        h += '<p' + cls + '>' + renderPara(p) + '</p>';
-      });
+    secs.forEach(function (s) {
+      (s.b || []).forEach(function (p) { allB.push(p); });
+      var t = (s.t && s.t !== item.title) ? s.t : (multi ? '' : (s.t || item.title));
+      if (t) h += secBar(t, (s.b || []).length, parasHTML(s.b));
+      else h += '<div class="bd-plain">' + parasHTML(s.b) + '</div>';
     });
     if (item.src) h += srcBox(item.src, item.title, allB);
     return h;
@@ -1282,6 +1363,16 @@
     }
   });
 
+  /* شريط القسم في القارئ: يتفتح ويتقفل زي صفحة العنصر في «بدع وهرطقات» */
+  document.addEventListener('click', function (e) {
+    var x = e.target.closest ? e.target.closest('#reading [data-bdsec]') : null;
+    if (!x) return;
+    var sec = x.closest('.bd-sec');
+    var open = x.getAttribute('aria-expanded') !== 'true';
+    x.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (sec) sec.classList.toggle('closed', !open);
+  });
+
   /* إعادة رسم ناعمة من غير reload — بتتنادى من سكربت التحديث */
   window.__tasbe7Rerender = function () { try { route(); } catch (e) { } };
 
@@ -1320,7 +1411,7 @@
     view.innerHTML = h;
     var hb = view.querySelector('.hback');
     if (hb) document.getElementById('app').appendChild(hb);
-    if (!parts.length && openSec) inlOpen(openSec);
+    if (!parts.length) bindTabs();
     if (!pendingReader && OUT && !document.getElementById('reading')) playGhost();
     if (pendingReader) { var pr = pendingReader; pendingReader = null; readerBoot(pr); }
     if (pendingItem) { var pi = pendingItem; pendingItem = null; loadItem(pi.file, pi.id, pi.sec, pi.part); }
@@ -1584,7 +1675,7 @@
       IDX = r[0]; SEARCH = [];
       buildMaps();
       var om = location.search.match(/[?&]open=([a-z0-9]+)/i);
-      if (om && sectionOf(om[1])) openSec = om[1];
+      if (om && sectionOf(om[1])) { openSec = om[1]; OPENB = om[1]; }
       route();
     }).catch(function () {
       view.innerHTML = '<div class="empty">التطبيق ما قدرش يفتح. افتحه من النت مرة واحدة.</div>';
