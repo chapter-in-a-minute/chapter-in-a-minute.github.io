@@ -57,9 +57,18 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
   const secRead = s => s.titles.reduce((n, t, ti) => n + t.s.filter((x, i) => read.includes(key(s.id, ti, i))).length, 0);
   const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
+  /* شريط التكبير على كل شاشة (طلب أبونا: التكبير في كل صفحة) — نفس شكل شريط العظة */
+  const zbar = () => `<div class="zb zrow" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">أ−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">أ+</button></div>`;
+  const applyZoom = () => {
+    const sc = document.querySelector('.sermon');
+    if (sc) { sc.style.setProperty('--fs', fs + 'rem'); document.documentElement.style.removeProperty('--oz'); }
+    else document.documentElement.style.setProperty('--oz', (fs / 1.05).toFixed(3));
+    document.querySelectorAll('.zv').forEach(z => { z.textContent = pc(fs); });
+  };
 
   function home() {
     let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، العناصر وشاهدها الآبائي', HUB_BACK);
+    h += zbar();
     const lk = ls('occ-last.v1', null);
     let resume = '';
     if (lk) {
@@ -83,6 +92,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   function section(sid) {
     const s = secs.find(x => x.id === sid); if (!s) return home();
     let h = head(s.name, s.titles.length ? tcnt(s.titles.length) : 'قيد الإعداد', '#/');
+    h += zbar();
     const mixed = s.titles.some(t => !t.s.length) && s.titles.some(t => t.s.length);
     h += s.titles.length ? `<div class="grid${mixed ? ' counted' : ''}">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? scnt(t.s.length) : 'قيد الإعداد'}</span></span></a>`).join('')}</div>` : `<p class="empty">عظات هذا القسم قيد الإعداد.<br>هنضيفها هنا قريبًا.</p>`;
     return h;
@@ -90,6 +100,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   function title(sid, ti) {
     const s = secs.find(x => x.id === sid), t = s && s.titles[ti]; if (!t) return home();
     let h = head(t.n, s.name, '#/s/' + sid);
+    h += zbar();
     h += ytBlock(s.id, t.n);
     h += t.s.length ? `<div class="grid">${t.s.map((x, i) => row(s, ti, i, x, x.ref)).join('')}</div>` : '<p class="empty">عظات هذا العنوان قيد الإعداد.</p>';
     return h;
@@ -132,6 +143,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     else if (p[0] === 'd') h = sermon(p[1], +p[2], +p[3]);
     else h = home();
     $app.innerHTML = `<div class="wrap">${h}</div>`;
+    applyZoom();
     window.scrollTo(0, 0);
     document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       const a = b.dataset.a, k = key(p[1], p[2], p[3]);
@@ -147,7 +159,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
       if (a === 'fav') { fav = fav.includes(k) ? fav.filter(z => z !== k) : fav.concat(k); sv('occ-fav.v1', fav); const on = fav.includes(k); b.classList.toggle('on', on); b.textContent = on ? '★ في المفضلة' : '☆ أضف للمفضلة'; }
       else if (a === 'copy') { const t = plain(p[1], +p[2], +p[3]); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ')); }
       else if (a === 'lh') { lh = (lh + 1) % LM.length; sv('occ-lh.v1', lh); document.querySelector('.sermon').style.setProperty('--lm', LM[lh]); toast('تباعد الأسطر: ' + (lh + 1) + ' من ' + LM.length + (lh === LD ? ' (الأصلي)' : '')); }
-      else { fs = a === 'zreset' ? 1.05 : Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); document.querySelector('.sermon').style.setProperty('--fs', fs + 'rem'); const zv = document.querySelector('.zv'); if (zv) zv.textContent = pc(fs); }
+      else { fs = a === 'zreset' ? 1.05 : Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); applyZoom(); toast('حجم الخط: ' + pc(fs)); }
     });
   }
   const pg = document.createElement('div'); pg.className = 'pgbar'; pg.setAttribute('aria-hidden', 'true'); document.body.appendChild(pg);

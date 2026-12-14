@@ -809,3 +809,8 @@ html body #app .grid.two a.card img.ph{width:52px!important;height:52px!importan
 /* كلمة «القس تاوضروس ربيع ويصا» بالنبيتي في كل موضع */
 .credit-name{color:#7a1f2b!important;font-weight:700}
 :root[data-theme=dark] .credit-name,html[data-theme=dark] .credit-name{color:#d98a97!important}
+
+/* التكبير في كل صفحة (طلب أبونا): شريط أ− / ٪ / أ+ تحت الهيدر، والصفحة كلها بتكبر معاه */
+html{font-size:calc(100% * var(--oz,1))}
+.zb.zrow{display:flex;justify-content:center;align-items:center;gap:6px;margin:2px 0 14px}
+.zb.zrow .ib{min-height:38px;padding:0 12px;font-size:.9rem}

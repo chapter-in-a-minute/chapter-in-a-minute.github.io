@@ -437,7 +437,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var n = (sec.parts || []).length;
     var unit = sec.id === 'pascha' ? 'أيام' : (sec.id === 'agpeya' ? 'ساعات' : 'أقسام');
     var lbl = sec.id === 'pascha' ? 'أيام الأسبوع' : (sec.id === 'agpeya' ? 'الساعات' : 'الأقسام');
-    var h = curtain(sec.title, sec.sub || '');
+    var h = curtain(sec.title, sec.sub || '', null, true);
     h += '<div class="bd-head"><div class="bd-dates">' +
       '<div class="bd-dt"><b>' + n + ' ' + unit + '</b><span>في ' + esc(sec.title) + '</span></div>' +
       '<div class="bd-dt"><b>بدون إنترنت</b><span>كل المحتوى على جهازك</span></div>' +
