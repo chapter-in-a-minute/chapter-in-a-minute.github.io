@@ -3,7 +3,7 @@
 /* ============ tokens ============ */
 :root{
   --bg:#f5efe3; --surface:#fffdf7; --surface2:#fbf5e8; --ink:#2b2118; --muted:#7b6a54;
-  --gold:#b08d3f; --gold-soft:#e6d3a3; --maroon:#7c2233; --maroon-ink:#7c2233;
+  --gold:#b08d3f; --gold-soft:#e6d3a3; --maroon:#800020; --maroon-ink:#800020;
   --teal:#0f766e; --warn:#a35a00;
   --line:#e6d9bf; --shadow:0 8px 20px rgba(90,60,30,.14); --shadow-sm:0 4px 12px rgba(90,60,30,.10);
   --r:20px; --r-sm:14px; --z:1; --lh:1.85; --fs:17px;
@@ -12,7 +12,7 @@
 }
 html[data-theme="dark"]{
   --bg:#171310; --surface:#231d17; --surface2:#2b231b; --ink:#f2e8d8; --muted:#bda98b;
-  --gold:#e0b56a; --gold-soft:#4a3a22; --maroon:#8d2b3d; --maroon-ink:#f0c39c;
+  --gold:#e0b56a; --gold-soft:#4a3a22; --maroon:#800020; --maroon-ink:#f0c39c;
   --teal:#5fbfae; --warn:#e7b06a;
   --line:#3a2f23; --shadow:0 10px 24px rgba(0,0,0,.5); --shadow-sm:0 4px 12px rgba(0,0,0,.4);
   color-scheme:dark;
@@ -316,7 +316,7 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 /* footer */
 .foot{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.78em;line-height:1.9}
 .appcredit{margin:0;padding:18px var(--pad-x) 26px;text-align:center;color:var(--muted);font-size:.78em;line-height:1.9}
-.credit-name{color:#7a1f2b;font-weight:700}
+.credit-name{color:#800020;font-weight:700}
 html[data-theme="dark"] .credit-name{color:#d98a97}
 
 /* floating */

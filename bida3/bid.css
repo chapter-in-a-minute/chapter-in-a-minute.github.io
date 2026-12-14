@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 :root{
   --bd-goldbg:#f3e6c4;--bd-goldline:rgba(169,123,34,.45);--bd-goldink:#7a5410;
-  --bd-okbg:#f7e9c8;--bd-okink:#7c2233;--bd-okline:#b08d3f;
+  --bd-okbg:#f7e9c8;--bd-okink:#800020;--bd-okline:#b08d3f;
   --bd-noline:#b9ab96;--bd-quotebg:#f7f1e3;--bd-vbg:#fbf6ea;
 }
 html[data-theme="night"],html[data-theme="dark"]{
@@ -181,7 +181,7 @@ html[data-theme="dark"] header.top .hthm .i-sun,html[data-theme="night"] header.
 
 .bk.hback{position:fixed;top:calc(59px + env(safe-area-inset-top,0px));right:12px;left:auto;
   width:88px;height:36px;min-width:88px;min-height:36px;max-width:88px;max-height:36px;box-sizing:border-box;
-  border-radius:18px;border:1px solid #a97b22;background:#fffdf8;color:#7c2233;
+  border-radius:18px;border:1px solid #a97b22;background:#fffdf8;color:#800020;
   font:800 16.85px/1 "HubPlex",system-ui,-apple-system,"Segoe UI",sans-serif;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;z-index:61;padding:0;box-shadow:none}
 .bk.hback .bkar{width:14px;height:14px;flex:none;color:#a97b22}

@@ -11,7 +11,7 @@
 
 :root{
   --paper:#f5efe2; --card:#fffdf7; --ink:#2b2117; --ink2:#4b3a29;
-  --muted:#8a7660; --line:#e2d3b6; --maroon:#7b1f2c; --gold:#b3873a;
+  --muted:#8a7660; --line:#e2d3b6; --maroon:#800020; --gold:#b3873a;
   --gold-soft:rgba(179,135,58,.13); --ok:#2e7d4f; --ok-soft:rgba(46,125,79,.10);
   --warn:#a4621a;
   --font-body:'Scheherazade','Noto Naskh Arabic','Traditional Arabic',serif;
@@ -84,7 +84,7 @@ main{flex:1 1 auto}
   padding:22px 14px calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
   margin-top:24px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;
 }
-.credit-name{color:#7a1f2b;font-weight:700}
+.credit-name{color:#800020;font-weight:700}
 html[data-theme="night"] .credit-name{color:#d98a97}
 .dot{opacity:.5}
 
@@ -346,7 +346,7 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 /* ---- mind map (SVG) ---- */
 .mindwrap{margin:14px 0 18px;padding:6px 0}
 .mind{display:block;width:100%;height:auto}
-.mind .m-root{fill:#6b1f2a}
+.mind .m-root{fill:#800020}
 .mind .m-roottx{fill:#f6efe0;font-family:inherit;font-size:15px;font-weight:700}
 .mind .m-node{fill:#fffaf0;stroke:#c9a227;stroke-width:1.5}
 .mind .m-tx{fill:#3a2a1c;font-family:inherit;font-size:13.5px}
