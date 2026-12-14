@@ -2,7 +2,7 @@
  "id": "judaizing",
  "branch": "bida3",
  "order": 2,
- "era": "ج. 50 م",
+ "era": "ج. 49–50 م",
  "group": "عصر الرسل",
  "title": "التهويد: الختان والناموس شرطًا للخلاص",
  "short": "التهويد",
@@ -10,7 +10,7 @@
   "boxes": [
    {
     "k": "الفترة",
-    "v": "ج. 50 م"
+    "v": "ج. 49–50 م"
    },
    {
     "k": "المبتدع",
@@ -220,7 +220,7 @@
      "father": "إغناطيوس الأنطاكي",
      "work": "الرسالة إلى المغانسيين",
      "range": "الفصل 10",
-     "orig": "It is absurd to profess Christ Jesus, and to Judaize. For Christianity did not embrace Judaism, but Judaism Christianity, that so every tongue which believes might be gathered together to God.",
+     "orig": "Let us not, therefore, be insensible to His kindness. For were He to reward us according to our works, we should cease to be. Therefore, having become His disciples, let us learn to live according to the principles of Christianity... It is absurd to profess Christ Jesus, and to Judaize. For Christianity did not embrace Judaism, but Judaism Christianity, that so every tongue which believes might be gathered together to God.",
      "src": "https://www.newadvent.org/fathers/0105.htm",
      "srcName": "New Advent — Ante-Nicene Fathers, Vol. 1"
     }

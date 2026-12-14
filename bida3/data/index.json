@@ -61,7 +61,7 @@
    "id": "arianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 2,
+   "order": 3,
    "title": "الأريوسية: الابن مخلوق",
    "short": "الأريوسية",
    "era": "318 م",
@@ -94,24 +94,24 @@
    "order": 2,
    "title": "التهويد: الختان والناموس شرطًا للخلاص",
    "short": "التهويد",
-   "era": "ج. 50 م",
+   "era": "ج. 49–50 م",
    "group": "عصر الرسل"
   },
   {
    "id": "montanism",
-   "branch": "bida3",
+   "branch": "haraqat",
    "topic": null,
-   "order": 3,
+   "order": 2,
    "title": "المونتانية: النبوة الجديدة والتشدد النسكي",
    "short": "المونتانية",
-   "era": "156 م",
+   "era": "ج. 156 م",
    "group": "القرن الثاني"
   },
   {
    "id": "nestorianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 3,
+   "order": 4,
    "title": "النسطورية: المسيح شخصان",
    "short": "النسطورية",
    "era": "428 م",
@@ -134,7 +134,7 @@
    "order": 1,
    "title": "السيمونية: شراء موهبة الروح القدس",
    "short": "السيمونية",
-   "era": "ج. 35 م",
+   "era": "عصر الرسل",
    "group": "عصر الرسل"
   },
   {
