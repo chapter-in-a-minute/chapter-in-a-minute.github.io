@@ -69,7 +69,7 @@ html[data-theme="night"],html[data-theme="dark"]{
 .p-box{display:none;margin:8px 0 0}
 /* صف التلات أزرار: تأمل · الهدف · العظة — متجاورين في صف واحد (RTL) */
 .p-trio{display:flex;gap:8px;margin:16px 0 0}
-.p-trio .p-btn{flex:1 1 0;min-width:0;border-radius:14px}
+.p-trio .p-btn{flex:1 1 0;min-width:0}
 .p-trio .p-btn{margin:0;min-height:58px;padding:8px 4px;flex-direction:column;gap:2px;border-radius:14px}
 .p-trio .p-sh{font-size:calc(15px * var(--fs) / 100);justify-content:center;gap:0;white-space:nowrap;line-height:1.25}
 .p-trio .p-sh::before{display:none}
@@ -164,10 +164,10 @@ html[data-theme=dark],:root[data-theme=dark],html[data-theme=night]{
 }
 
 #app#app .btn,#app#app .tbtn,#app#app .tbtn2,#app#app .tab,#app#app .chip,#app#app .fchip,#app#app .bd-btn,#app#app .bd-tab,#app#app .bd-t,#app#app .bd-rb,#app#app .cq,#app#app .bkhub,#app#app .cdxcta,#app#app .ib,#app#app .pillbtn,#app#app .secbtn,#app#app .p-btn,#app#app .rdbtn,#app#app .rdpart,#app#app .top-btn,#app#app .upbtn,#app#app .railb,#app#app .back,#app#app .more,#app#app .donebtn,#app#app .srcbtn,#app#app .hback,#app#app .myth-btn,#app#app .markdone button,#app#app .scale button,#app#app .tabs a,#app#app .tabt,#app#app .appbar-back,#app#app .appbar-chip,#app#app .snd{
-  background-color:transparent!important;background-image:var(--gb-gold)!important;
+  background-color:transparent!important;background-image:none!important;
   border:1px solid var(--gb-edge-hair)!important;
   box-shadow:none!important;
-  color:#8a6a1f!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
 }
 @supports (-webkit-background-clip:text){
 #app#app .btn,#app#app .tbtn,#app#app .tbtn2,#app#app .tab,#app#app .chip,#app#app .fchip,#app#app .bd-btn,#app#app .bd-tab,#app#app .bd-t,#app#app .bd-rb,#app#app .cq,#app#app .bkhub,#app#app .cdxcta,#app#app .ib,#app#app .pillbtn,#app#app .secbtn,#app#app .p-btn,#app#app .rdbtn,#app#app .rdpart,#app#app .top-btn,#app#app .upbtn,#app#app .railb,#app#app .back,#app#app .more,#app#app .donebtn,#app#app .srcbtn,#app#app .hback,#app#app .myth-btn,#app#app .markdone button,#app#app .scale button,#app#app .tabs a,#app#app .tabt,#app#app .appbar-back,#app#app .appbar-chip,#app#app .snd{background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
@@ -215,3 +215,10 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 /* ===== BTN-FIX v1 — زر الرجوع 16px من الحرف ===== */
 html body .bk.hback,html body a.bk.hback{margin-inline-start:8px!important}
 /* ===== BTN-FIX v1 end ===== */
+
+/* ==== reference button colours (katamares 84cfa46 / kat-metabuild-0956) — colours only ==== */
+html body .btn,html body .tbtn,html body .tab,html body .chip,html body .fchip,html body .bkhub,html body .kbtn,html body .kchip,html body .kallbtn,html body .railb,html body .pillbtn,html body .daybtn,html body .daychip,html body #backPill,html body .bk,html body .qc,html body .appbar-back,html body .saints-back,html body .df-tb,html body .df-bk,html body .df-ax,html body .ib{
+  background-color:#FFFDF8!important;background-image:none!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+html[data-theme=dark] body .btn,html[data-theme=dark] body .tbtn,html[data-theme=dark] body .chip,html[data-theme=dark] body .fchip,html[data-theme=dark] body .bkhub,html[data-theme=dark] body .kbtn,html[data-theme=dark] body .pillbtn,html[data-theme=dark] body .daybtn,html[data-theme=dark] body .bk,html[data-theme=dark] body .qc,html[data-theme=dark] body .appbar-back,html[data-theme=dark] body .saints-back,html[data-theme=dark] body .df-tb,html[data-theme=dark] body .df-bk,html[data-theme=dark] body .df-ax,
+html[data-theme=night] body .btn,html[data-theme=night] body .tbtn,html[data-theme=night] body .chip,html[data-theme=night] body .fchip,html[data-theme=night] body .bkhub,html[data-theme=night] body .kbtn,html[data-theme=night] body .pillbtn,html[data-theme=night] body .daybtn,html[data-theme=night] body .bk,html[data-theme=night] body .qc,html[data-theme=night] body .appbar-back,html[data-theme=night] body .saints-back,html[data-theme=night] body .df-tb,html[data-theme=night] body .df-bk,html[data-theme=night] body .df-ax{
+  background-color:#241d17!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
