@@ -85,13 +85,13 @@ html .appbar-chip{
 html.appbar-hidden .appbar-chip{transform:none!important;pointer-events:auto}
 html .appbar-chip .appbar-chip-t{
   flex:1 1 auto;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  font-weight:700;font-size:15px;color:var(--acc,var(--gold,#7c2233));
+  font-weight:700;font-size:15px;color:var(--acc,var(--gold,#800020));
 }
 html .appbar-chip .appbar-back{
   display:none;align-items:center;justify-content:center;gap:4px;
   min-height:44px;min-width:44px;padding:0 14px 0 12px;
   border:1.5px solid var(--appbar-line);border-radius:999px;
-  background:var(--card,var(--surface,#fffdf8));color:var(--acc,#7c2233);
+  background:var(--card,var(--surface,#fffdf8));color:var(--acc,#800020);
   font-family:inherit;font-weight:700;font-size:14px;line-height:1;text-decoration:none;
   box-shadow:0 2px 8px -4px rgba(60,35,10,.4);
   -webkit-tap-highlight-color:transparent;cursor:pointer;
@@ -112,7 +112,7 @@ html[data-theme="dark"] body .pcard,html[data-theme="dark"] body .scard,html[dat
 html body *:has(>.pcard),html body *:has(>.scard){gap:12px!important;row-gap:12px!important}
 
 /* ===== ١٠ ديسمبر: حبة «رجوع» موحّدة زي القطمارس (٧٨×٤٤ · ٩٩٩px · شيفرون + «رجوع») ===== */
-#btnBack.bkhub{position:absolute!important;left:6px!important;top:50%!important;transform:translateY(-50%)!important;width:78px!important;min-width:78px!important;max-width:78px!important;height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;color:#7c2233!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none;z-index:60;padding:0!important;cursor:pointer}
+#btnBack.bkhub{position:absolute!important;left:6px!important;top:50%!important;transform:translateY(-50%)!important;width:78px!important;min-width:78px!important;max-width:78px!important;height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;color:#800020!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none;z-index:60;padding:0!important;cursor:pointer}
 #btnBack.bkhub::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}
 #btnBack.bkhub[disabled]{opacity:1}
 html[data-theme=night] #btnBack.bkhub,html[data-theme=dark] #btnBack.bkhub,html.night #btnBack.bkhub{background:#241d17!important;border-color:rgba(217,179,106,.75)!important;color:#d08a97!important}
