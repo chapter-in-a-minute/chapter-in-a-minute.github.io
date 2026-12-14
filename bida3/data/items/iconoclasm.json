@@ -17,7 +17,7 @@
     "v": "لاوون الثالث الإيساوري وخلفاؤه"
    }
   ],
-  "summary": "حرومة مسكونية · 6 آيات · شاهد آبائي · مجمع نيقية الثاني 787",
+  "summary": "حرومة مسكونية · 6 آيات · شاهدان آبائيان · مجمع نيقية الثاني 787",
   "tags": [
    "هرطقة",
    "القرن الثامن",
@@ -206,6 +206,17 @@
    "id": "fathers",
    "title": "شواهد الآباء",
    "tiles": [
+    {
+     "k": "القديس غريغوريوس الكبير",
+     "ref": "الكتاب 11، الرسالة 13، إلى سرينوس أسقف مرسيليا",
+     "quote": "فشيء أن تُسجد للصورة، وشيء آخر أن تتعلّم من قصة الصورة ما ينبغي أن يُسجد له. فما تقدّمه الكتابة للقارئين تقدّمه الصورة للجُهّال الناظرين، لأن الجاهل يرى فيها ما ينبغي أن يتبعه، والأُمّي يقرأ فيها. وفي منعك السجود لها نمدحك كل المدح، ولكننا نلومك لأنك كسرتها.",
+     "father": "غريغوريوس الكبير",
+     "work": "رسائل (Registrum Epistolarum)",
+     "range": "الكتاب 11، الرسالة 13",
+     "orig": "For to adore a picture is one thing, but to learn through the story of a picture what is to be adored is another. For what writing presents to readers, this a picture presents to the unlearned who behold, since in it even the ignorant see what they ought to follow; in it the illiterate read. ... And indeed in that you forbade them to be adored, we altogether praise you; but we blame you for having broken them.",
+     "src": "https://www.newadvent.org/fathers/360211013.htm",
+     "srcName": "New Advent — NPNF Ser. II, Vol. 12"
+    },
     {
      "k": "القديس يوحنا الدمشقي",
      "ref": "في الأيقونات المقدسة، المقالة الأولى",

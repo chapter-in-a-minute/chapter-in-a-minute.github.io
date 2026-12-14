@@ -17,7 +17,7 @@
     "v": "القسطنطينية 381"
    }
   ],
-  "summary": "أقنوم إلهي كامل · 6 آيات · شاهد آبائي · مجمع واحد",
+  "summary": "أقنوم إلهي كامل · 6 آيات · شاهدان آبائيان · مجمع واحد",
   "tags": [
    "عقيدة",
    "أقنوم",
@@ -190,6 +190,17 @@
    "id": "fathers",
    "title": "شواهد الآباء",
    "tiles": [
+    {
+     "k": "القديس أثناسيوس الرسولي",
+     "ref": "الرسالة الأولى، الفقرة 32",
+     "quote": "إذًا فالكتب الإلهية تُظهر بثبات أن الروح القدس ليس مخلوقًا، بل هو خاص بالكلمة وبألوهة الآب.",
+     "father": "أثناسيوس الإسكندري",
+     "work": "الرسائل إلى سرابيون عن الروح القدس (Epistulae ad Serapionem)",
+     "range": "الرسالة الأولى، الفقرة 32",
+     "orig": "The divine Scriptures, then, consistently show that the Holy Spirit is not a creature, but is proper to the Word and to the Godhead of the Father.",
+     "src": "https://catholiclibrary.org/library/view?docId=%2FSynchronized-EN%2Fnpnf.Athanasius.EpistlestoSerapion.en.html",
+     "srcName": "catholiclibrary.org — Letters to Serapion"
+    },
     {
      "k": "القديس غريغوريوس النزينزي",
      "ref": "الخطبة اللاهوتية الخامسة (31)، 6",

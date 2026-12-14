@@ -17,7 +17,7 @@
     "v": "مونتانوس الفريجي"
    }
   ],
-  "summary": "نبوة جديدة وتشدد مفتعل · 5 آيات · شاهد آبائي · قانون مسكوني",
+  "summary": "نبوة جديدة وتشدد مفتعل · 5 آيات · شاهدان آبائيان · قانون مسكوني",
   "tags": [
    "بدعة",
    "القرن الثاني",
@@ -187,6 +187,17 @@
    "id": "fathers",
    "title": "شواهد الآباء",
    "tiles": [
+    {
+     "k": "أبولونيوس (نقله يوسابيوس)",
+     "ref": "التاريخ الكنسي 5: 18، فقرة 2",
+     "quote": "أعماله وتعليمه يُظهران مَن هو هذا المعلّم الجديد. هذا هو الذي علّم بحلّ الزواج، وسنّ قوانين للصوم، وسمّى بيبوزا وتيميون، وهما بلدتان صغيرتان في فريجية، «أورشليم»، راغبًا في جمع الناس إليهما من كل جهة.",
+     "father": "أبولونيوس الكنسي",
+     "work": "ضد الفريجيين (نقلًا عن يوسابيوس، التاريخ الكنسي)",
+     "range": "الكتاب 5، الفصل 18، فقرة 2",
+     "orig": "His actions and his teaching show who this new teacher is. This is he who taught the dissolution of marriage; who made laws for fasting; who named Pepuza and Tymion, small towns in Phrygia, Jerusalem, wishing to gather people to them from all directions.",
+     "src": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_I/Church_History_of_Eusebius/Book_V/Chapter_18",
+     "srcName": "Wikisource — NPNF Ser. II, Vol. 1"
+    },
     {
      "k": "يوسابيوس القيصري",
      "ref": "التاريخ الكنسي 5: 16",
