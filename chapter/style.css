@@ -1538,3 +1538,27 @@ main.leafin{animation:leafIn var(--leaf) cubic-bezier(.22,.72,.24,1) both;transf
   100%{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){main.leafin{animation:none!important;transform:none!important}}
+
+/* ===== تبويبات الإصحاح: شبكة ٣×٣ على الموبايل والتابلت الصغير (≤٦٩٩) =====
+   بيحل حاجتين: الشريط بين ٦٠١ و٦٩٩ كان لسه صفّ بيتسحب، والاسم كان بيتقصّر بثلاث نقط.
+   الأيقونة راجعة، والاسم بياخد سطرين لو احتاج. مفيش أي لمس لـaq.css. */
+@media(max-width:699px){
+  html body #app#app#app .tabs:not(.booktabs){
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;overflow:visible!important;overflow-x:visible!important;
+    padding:0!important;margin:8px 0 4px!important;
+    -webkit-mask-image:none!important;mask-image:none!important;scroll-snap-type:none!important;
+  }
+  html body #app#app#app .tabs:not(.booktabs) .btn.tabt{
+    width:100%!important;min-width:0!important;max-width:none!important;
+    height:auto!important;min-height:46px!important;
+    flex-direction:column!important;gap:2px!important;padding:6px 4px!important;
+    border-radius:12px!important;font-size:calc(11.5px*var(--z))!important;
+    justify-content:center!important;align-items:center!important;
+  }
+  html body #app#app#app .tabs:not(.booktabs) .btn.tabt .ti{display:block!important;width:17px!important;height:17px!important;flex:none!important}
+  html body #app#app#app .tabs:not(.booktabs) .btn.tabt span{
+    white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+    max-width:100%!important;line-height:1.15!important;text-align:center!important;
+  }
+}
