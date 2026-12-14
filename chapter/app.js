@@ -1207,7 +1207,15 @@ function ytHTML(list) {
 let READIN = null;
 async function getReadIn() {
     if (READIN) return READIN;
-    try { const r = await fetch('data/read-in.json'); if (r.ok) READIN = await r.json(); } catch (e) { }
+    /* سقف زمني: لو الملف علّق (أول فتحة على شبكة بطيئة) منقعدش نستناه — الشاشة كانت بتفضل هيكل فاضي */
+    try {
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), 2500);
+        const r = await fetch('data/read-in.json', { signal: ctl.signal });
+        clearTimeout(to);
+        if (r.ok) READIN = await r.json();
+    } catch (e) { }
+    if (!READIN) { try { const c = await caches.match('data/read-in.json'); if (c) READIN = await c.json(); } catch (e) { } }
     if (!READIN) READIN = {};
     return READIN;
 }
@@ -1229,8 +1237,8 @@ async function viewChapter(b, kIn, keepTab) {
     try { ch0 = await getChapter(b, n); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
     const i = data.findIndex(c => ck(c) === n); if (i < 0 || !ch0) { location.hash = '#/b/' + b.id; return; }
     const ch = ch0, rd = (read[b.id] || []).some(x => String(x) === n), pr = ptread[b.id] || [];
-    await getSermons();
-    const rinAll = await getReadIn();
+    await Promise.race([getSermons(), new Promise(r => setTimeout(r, 2500))]);
+    const rinAll = (await Promise.race([getReadIn(), new Promise(r => setTimeout(() => r({}), 2500))])) || {};
     const rinRows = rinAll[b.id + ':' + n] || [];
     const ytB = ytHTML(ytList(b.id, cnum));
     let apCh = null, apO = 0, apD = 0;
