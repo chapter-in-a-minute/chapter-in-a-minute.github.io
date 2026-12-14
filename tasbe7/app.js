@@ -264,7 +264,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ---------------- views ---------------- */
   function homeView() {
     if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
-    var h = curtain('تسبيح', (IDX.sections || []).map(function (x) { return x.title; }).join(' · '), null, true);
+    var h = curtain('تسبيح', (IDX.sections || []).map(function (x) { return x.title; }).join(' · '), '/', true);
     h += tabsHTML();      /* الأيقونات التلاتة تحت الستارة على طول (طلب أبونا ١٤ ديسمبر) */
     h += dashHTML();
     h += '<div class="sbox" id="sbox">' +
