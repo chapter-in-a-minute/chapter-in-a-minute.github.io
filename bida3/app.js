@@ -91,6 +91,8 @@
 
   /* ---------------- home ---------------- */
   var OPENB = null, LASTITEM = null;
+  function saveLast(b, i) { try { sessionStorage.setItem('bdLast', JSON.stringify({ b: b, i: i })); } catch (e) { } }
+  function readLast() { try { return JSON.parse(sessionStorage.getItem('bdLast') || 'null'); } catch (e) { return null; } }
   function btnHtml(href, num, title, sub, id) {
     return '<a class="bd-btn' + (LASTITEM === id ? ' on' : '') + '" href="' + href + '" data-id="' + esc(id) + '">' +
       '<span class="bd-num">' + num + '</span>' +
@@ -166,6 +168,10 @@
       var a = e.target && e.target.closest ? e.target.closest('.bd-btn') : null;
       if (a) LASTITEM = a.getAttribute('data-id');
     });
+    if (!OPENB) {
+      var L = readLast();
+      if (L && branchOf(L.b)) { OPENB = L.b; LASTITEM = L.i || null; }
+    }
     if (OPENB) {
       var cur = tabs.querySelector('.bd-tab[data-b="' + OPENB + '"]');
       if (cur) {
@@ -197,56 +203,14 @@
       '<div id="sres"></div>';
   }
 
-  function branchView(bid) {
-    var b = branchOf(bid);
-    if (!b) return '<div class="empty">الفرع غير موجود.</div>';
-    var h = bar(b.title, b.sub || '', '#/');
-    h += searchBox('ابحث في ' + b.title);
-    if (b.mode === 'topical') {
-      var tp = topicsOf(bid);
-      h += '<p class="sec-h">أبواب ' + esc(b.title) + '</p>';
-      h += '<div class="bd-home">';
-      tp.forEach(function (t, i) {
-        var n = (IDX.items || []).filter(function (x) { return x.topic === t.id; }).length;
-        h += '<a class="bcard" href="#/t/' + t.id + '">' +
-          '<span class="bg-badge">' + (i + 1) + '</span>' +
-          '<span class="bg-tx"><b>' + esc(t.title) + '</b><span>' + esc(t.desc || '') + '</span>' +
-          '<span class="bg-n">' + n + (n === 1 ? ' عنصر' : ' عناصر') + '</span></span>' +
-          '<span class="bg-go">›</span></a>';
-      });
-      h += '</div>';
-    } else {
-      var list = itemsOf(bid);
-      h += '<p class="sec-h">الفهرس الزمني — من عصر الرسل</p>';
-      var cur = null;
-      h += '<div class="bd-list">';
-      list.forEach(function (it, i) {
-        var g = it.group || '';
-        if (g !== cur) {
-          if (cur !== null) h += '</div>';
-          h += '</div><div class="bd-era-h">' + esc(g) + '</div><div class="bd-list">';
-          cur = g;
-        }
-        h += '<a class="bd-row" href="#/h/' + it.id + '">' +
-          '<span class="n">' + (i + 1) + '</span>' +
-          '<span class="tx"><b>' + esc(it.short || it.title) + '</b><span>' + esc(it.era || '') + '</span></span>' +
-          '<span class="go">›</span></a>';
-      });
-      h += '</div>';
-      h += '<div class="snote" style="margin-top:16px"><b>كل عنصر صفحة كاملة</b><span>التعريف، والتاريخ ومين قاله، والرد الأرثوذكسي، وآيات فان دايك، وشواهد الآباء بمراجعها، والمجامع، وتأمل والهدف والعظة.</span></div>';
-    }
-    h += '<footer class="foot"><a href="#/">الشاشة الأولى</a></footer>';
-    return h;
-  }
-
-  /* ---------------- topic page (العقيدة) ---------------- */
   function topicView(tid) {
     var t = topicOf(tid);
     if (!t) return '<div class="empty">الباب غير موجود.</div>';
     var b = branchOf(t.branch) || {};
     var list = (IDX.items || []).filter(function (x) { return x.topic === tid; })
       .sort(function (a, b2) { return (a.order || 0) - (b2.order || 0); });
-    var h = bar(t.title, b.title || '', '#/b/' + t.branch);
+    OPENB = t.branch; LASTITEM = t.id; saveLast(t.branch, t.id);
+    var h = bar(t.title, b.title || '', '#/');
     if (t.desc) h += '<div class="bd-head"><p class="bd-lead" style="border:0;padding:0;margin:0">' + esc(t.desc) + '</p></div>';
     h += '<p class="sec-h">عناصر الباب</p>';
     h += '<div class="bd-list">';
@@ -257,7 +221,7 @@
         '<span class="go">›</span></a>';
     });
     h += '</div>';
-    h += '<footer class="foot"><a href="#/b/' + t.branch + '">أبواب ' + esc(b.title || '') + '</a></footer>';
+    h += '<footer class="foot"><a href="#/">أبواب ' + esc(b.title || '') + '</a></footer>';
     return h;
   }
 
@@ -399,7 +363,8 @@
   function itemView(id) {
     var it = itemOf(id);
     var b = it ? branchOf(it.branch) : null;
-    var h = bar(it ? (it.short || it.title) : '…', b ? b.title : '', it ? '#/b/' + it.branch : '#/');
+    if (it) { OPENB = it.branch; LASTITEM = it.id; saveLast(it.branch, it.id); }
+    var h = bar(it ? (it.short || it.title) : '…', b ? b.title : '', '#/');
     h += '<div class="bd" id="bd"><div class="loading">بنجهّز العنصر…</div></div>';
     ITEM_ID = id;
     return h;
@@ -552,7 +517,11 @@
     ITEM = null;
     window.scrollTo(0, 0);
     if (!parts.length) { h = homeView(); }
-    else if (parts[0] === 'b') { h = branchView(parts[1]); }
+    else if (parts[0] === 'b') {
+      if (branchOf(parts[1])) { OPENB = parts[1]; LASTITEM = null; saveLast(parts[1], null); }
+      h = homeView();
+      try { history.replaceState(null, '', location.pathname + location.search + '#/'); } catch (e) { }
+    }
     else if (parts[0] === 't') { h = topicView(parts[1]); }
     else if (parts[0] === 'h') { h = itemView(parts[1]); }
     else { h = homeView(); }
