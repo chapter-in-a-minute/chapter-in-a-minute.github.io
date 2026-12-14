@@ -485,7 +485,10 @@ html[data-theme="night"] .rdsheet-h b,html[data-theme="dark"] .rdsheet-h b{color
 mark.hl{background:var(--gold);color:#2b2118;border-radius:4px;padding:0 2px}
 
 body.readmode .appbar,body.readmode .rdbar,body.readmode .rdfind,body.readmode .rdpager,
-body.readmode footer.foot,body.readmode .srcbox,body.readmode .rdsheet{display:none!important}
+body.readmode footer.foot,body.readmode .srcbox{display:none!important}
+/* الفهرس لازم يفتح جوّه القارئ كمان — كان مخفي في readmode فكان الزرار ميّت (١٤ ديسمبر) */
+body.readmode .rdsheet{display:flex!important}
+body.readmode .rdsheet[hidden]{display:none!important}
 body.readmode #view{padding-top:10px}
 body.readmode .reading{font-size:calc(23px * var(--fs) / 100);line-height:1.8}
 .rdex{position:fixed;inset-inline-end:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:none;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;border:1.5px solid var(--gold);font-weight:700;box-shadow:var(--dsh)}

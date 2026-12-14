@@ -670,12 +670,35 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
   /* ---------------- صوت تقليب الورق: نفس ملف الجزء الرابع ونفس طريقة تشغيله ---------------- */
   var sfxEl = null, sfxLast = 0;
+  /* قاعدة أبونا (١٤ ديسمبر ٢٠٢٦): مدة الصوت = مدة حركة تقليب الورقة.
+     بنمدّ/بنقصّ الصوت بـ playbackRate مع الحفاظ على الطبقة (preservesPitch) عشان يخلص مع الحركة بالظبط. */
+  function fitSfx(a) {
+    try {
+      var want = FLIP_DURATION / 1000;
+      var d = a.duration;
+      if (!d || !isFinite(d) || d <= 0 || !want) return;
+      var r = d / want;
+      if (!isFinite(r) || r <= 0) return;
+      r = Math.max(0.25, Math.min(4, r));
+      a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+      a.playbackRate = r;
+    } catch (e) { }
+  }
+  /* الفهرس كان جوّه #view، و#view عليها animation/transform فبتكسر position:fixed
+     فيطلع الشيت بره الشاشة. بننقله لـbody مرة واحدة. */
+  function hoistSheet() {
+    try {
+      var sh = document.getElementById('rdsheet');
+      if (sh && sh.parentNode && sh.parentNode !== document.body) document.body.appendChild(sh);
+    } catch (e) { }
+  }
   function sfxGet() { if (!sfxEl) sfxEl = document.getElementById('sfxTurn'); return sfxEl; }
   function turnSound() {
     if (!settings().snd) return;
     var a = sfxGet();
     if (!a) return;
     a.volume = FLIP_VOLUME;                           /* صوت التقليب — الرقم في FLIP_VOLUME فوق، من غير أي مساس بباقي الأصوات */
+    fitSfx(a);                                        /* مدة الصوت = مدة حركة التقليب (أبونا ١٤ ديسمبر) */
     var now = Date.now();
     if (now - sfxLast < 170) return;          /* صوت واحد في المرة */
     sfxLast = now;
@@ -821,6 +844,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
   function showPage(i) {
     if (!RD || !RD.pages.length) return;
+    hoistSheet();
     var box = document.getElementById('reading');
     if (!box) return;
     RD.i = i;
