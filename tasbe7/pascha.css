@@ -69,7 +69,7 @@ html[data-theme="night"],html[data-theme="dark"]{
 .p-box{display:none;margin:8px 0 0}
 /* صف التلات أزرار: تأمل · الهدف · العظة — متجاورين في صف واحد (RTL) */
 .p-trio{display:flex;gap:8px;margin:16px 0 0}
-.p-trio .p-btn{flex:1 1 0;min-width:0}
+.p-trio .p-btn{flex:1 1 0;min-width:0;border-radius:14px}
 .p-trio .p-btn{margin:0;min-height:58px;padding:8px 4px;flex-direction:column;gap:2px;border-radius:14px}
 .p-trio .p-sh{font-size:calc(15px * var(--fs) / 100);justify-content:center;gap:0;white-space:nowrap;line-height:1.25}
 .p-trio .p-sh::before{display:none}
@@ -164,10 +164,10 @@ html[data-theme=dark],:root[data-theme=dark],html[data-theme=night]{
 }
 
 #app#app .btn,#app#app .tbtn,#app#app .tbtn2,#app#app .tab,#app#app .chip,#app#app .fchip,#app#app .bd-btn,#app#app .bd-tab,#app#app .bd-t,#app#app .bd-rb,#app#app .cq,#app#app .bkhub,#app#app .cdxcta,#app#app .ib,#app#app .pillbtn,#app#app .secbtn,#app#app .p-btn,#app#app .rdbtn,#app#app .rdpart,#app#app .top-btn,#app#app .upbtn,#app#app .railb,#app#app .back,#app#app .more,#app#app .donebtn,#app#app .srcbtn,#app#app .hback,#app#app .myth-btn,#app#app .markdone button,#app#app .scale button,#app#app .tabs a,#app#app .tabt,#app#app .appbar-back,#app#app .appbar-chip,#app#app .snd{
-  background-color:transparent!important;background-image:none!important;
+  background-color:transparent!important;background-image:var(--gb-gold)!important;
   border:1px solid var(--gb-edge-hair)!important;
   box-shadow:none!important;
-  color:#8a6a1f!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;
 }
 @supports (-webkit-background-clip:text){
 #app#app .btn,#app#app .tbtn,#app#app .tbtn2,#app#app .tab,#app#app .chip,#app#app .fchip,#app#app .bd-btn,#app#app .bd-tab,#app#app .bd-t,#app#app .bd-rb,#app#app .cq,#app#app .bkhub,#app#app .cdxcta,#app#app .ib,#app#app .pillbtn,#app#app .secbtn,#app#app .p-btn,#app#app .rdbtn,#app#app .rdpart,#app#app .top-btn,#app#app .upbtn,#app#app .railb,#app#app .back,#app#app .more,#app#app .donebtn,#app#app .srcbtn,#app#app .hback,#app#app .myth-btn,#app#app .markdone button,#app#app .scale button,#app#app .tabs a,#app#app .tabt,#app#app .appbar-back,#app#app .appbar-chip,#app#app .snd{background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
