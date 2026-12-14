@@ -3,7 +3,7 @@
 
 /* ثوابت التقليب — أي تعديل جاي في سطر واحد (أبونا ١٤ ديسمبر ٢٠٢٦):
    المدة ١٢٠٠ms · الصوت ٥٥٪ من صوت الجهاز */
-const FLIP_DURATION = 1200;
+const FLIP_DURATION = 984;
 const FLIP_VOLUME = 0.55;
 try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms'); } catch (e) { }
 
@@ -670,20 +670,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
   /* ---------------- صوت تقليب الورق: نفس ملف الجزء الرابع ونفس طريقة تشغيله ---------------- */
   var sfxEl = null, sfxLast = 0;
-  /* قاعدة أبونا (١٤ ديسمبر ٢٠٢٦): مدة الصوت = مدة حركة تقليب الورقة.
-     بنمدّ/بنقصّ الصوت بـ playbackRate مع الحفاظ على الطبقة (preservesPitch) عشان يخلص مع الحركة بالظبط. */
-  function fitSfx(a) {
-    try {
-      var want = FLIP_DURATION / 1000;
-      var d = a.duration;
-      if (!d || !isFinite(d) || d <= 0 || !want) return;
-      var r = d / want;
-      if (!isFinite(r) || r <= 0) return;
-      r = Math.max(0.25, Math.min(4, r));
-      a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
-      a.playbackRate = r;
-    } catch (e) { }
-  }
+  /* أبونا (١٤ ديسمبر ٢٠٢٦، بعد الاستماع): الصوت يتشغّل بطوله الأصلي كما نزل من المصدر —
+     مفيش تمديد ولا قصّ بالـplaybackRate. بنشغّل الملف زي ما هو وبنسيبه يكمل لآخره. */
   /* الفهرس كان جوّه #view، و#view عليها animation/transform فبتكسر position:fixed
      فيطلع الشيت بره الشاشة. بننقله لـbody مرة واحدة. */
   function hoistSheet() {
@@ -698,7 +686,6 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var a = sfxGet();
     if (!a) return;
     a.volume = FLIP_VOLUME;                           /* صوت التقليب — الرقم في FLIP_VOLUME فوق، من غير أي مساس بباقي الأصوات */
-    fitSfx(a);                                        /* مدة الصوت = مدة حركة التقليب (أبونا ١٤ ديسمبر) */
     var now = Date.now();
     if (now - sfxLast < 170) return;          /* صوت واحد في المرة */
     sfxLast = now;

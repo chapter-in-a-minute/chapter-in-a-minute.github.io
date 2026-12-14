@@ -1530,7 +1530,7 @@ main > *{animation:p2fade .18s ease both}
 @media (prefers-reduced-motion:reduce){.cdxverse-wrap{animation:none!important}}
 
 /* ===== المرحلة ٢: تقليب الورق — الحركة مصمّمة على ٠.٦٣٣ ثانية، نفس مدة الصوت بالظبط ===== */
-:root{--leaf:633ms}
+:root{--leaf:984ms}
 main.leafin{animation:leafIn var(--leaf) cubic-bezier(.22,.72,.24,1) both;transform-origin:50% 0}
 @keyframes leafIn{
   0%{opacity:.35;transform:perspective(1400px) rotateX(2.2deg) translate3d(0,-14px,0) scale(.994)}

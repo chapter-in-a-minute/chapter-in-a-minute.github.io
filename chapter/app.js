@@ -1170,7 +1170,7 @@ if (lhIdx === null) { const o = store.get('ekhah-lh.v1', 1); lhIdx = Math.min(3,
 lhIdx = Math.min(LHS.length - 1, Math.max(0, lhIdx));
 let rmode = !!store.get('ekhah-rmode.v1', false);
 let sndOn = !!store.get('ekhah-snd.v1', false);   /* صوت تقليب الورق — مقفول افتراضيًا */
-const LEAF_MS = 633;                              /* = مدة sfx/turn.mp3 بالظبط (0.633 ثانية) */
+const LEAF_MS = 984;                              /* = مدة sfx/turn.mp3 الأصلية بالظبط (0.984 ثانية) */
 let selVerses = {};
 function applyRead() {
     document.documentElement.style.setProperty('--lh', LHS[lhIdx]);
