@@ -394,3 +394,29 @@ html[data-theme="night"] .bd-k,html[data-theme="dark"] .bd-k,
 html[data-theme="night"] .bd-rb,html[data-theme="dark"] .bd-rb{text-shadow:none}
 html[data-theme="night"] .bd-btn .bd-num,html[data-theme="dark"] .bd-btn .bd-num{
   background:rgba(240,221,166,.16);color:#f0dda6}
+
+/* ═══════════ دليل البدع والهرطقات (بيلد 1475) ═══════════ */
+.bd-guidecard{margin-top:8px}
+.bd-gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin:0 0 9px;box-shadow:var(--sh-btn)}
+.bd-gh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.bd-gh b{color:var(--acc);font-size:calc(15.5px * var(--fs) / 100);font-weight:800;line-height:1.5}
+.bd-gh span{color:var(--mut);font-size:calc(11.5px * var(--fs) / 100);white-space:nowrap;flex:none}
+.bd-gd{margin:0}
+.bd-gd dt{color:var(--gold);font-weight:800;font-size:calc(12.5px * var(--fs) / 100);margin:7px 0 2px}
+.bd-gd dt:first-child{margin-top:2px}
+.bd-gd dd{margin:0;font-size:calc(14.5px * var(--fs) / 100);line-height:1.85;color:var(--ink);text-align:start}
+.bd-gd dd.bd-gsrc{color:var(--mut);font-size:calc(12px * var(--fs) / 100);line-height:1.7;
+  border-inline-start:2px solid var(--gold);padding-inline-start:8px;margin-top:8px}
+.bd-glink{display:inline-block;margin-top:9px;color:var(--acc);font-weight:800;
+  font-size:calc(13px * var(--fs) / 100);text-decoration:none;border-bottom:1px dashed var(--gold);padding-bottom:2px}
+.bd-gintro{font-size:calc(14px * var(--fs) / 100);line-height:1.85;color:var(--mut);margin:0 0 10px}
+.bd-gwarn{background:rgba(122,31,42,.06);border:1px solid var(--goldline);border-radius:12px;
+  padding:10px 12px;margin:0 0 10px;font-size:calc(13.5px * var(--fs) / 100);line-height:1.85;color:var(--ink)}
+.bd-gwarn b{color:var(--acc);display:block;margin-bottom:4px}
+.bd-glist{display:flex;flex-direction:column;gap:8px}
+.bd-gsrcitem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.bd-gsrcitem b{display:block;color:var(--acc);font-size:calc(14px * var(--fs) / 100);margin-bottom:3px;line-height:1.6}
+.bd-gsrcitem span{display:block;color:var(--mut);font-size:calc(13px * var(--fs) / 100);line-height:1.75}
+.bd-gsrcitem a{display:inline-block;margin-top:6px;color:var(--gold);font-size:calc(12px * var(--fs) / 100);
+  text-decoration:underline;direction:ltr;word-break:break-all}
+html[data-theme="night"] .bd-gwarn,html[data-theme="dark"] .bd-gwarn{background:rgba(208,138,151,.10)}

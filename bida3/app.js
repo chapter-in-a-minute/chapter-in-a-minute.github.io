@@ -126,7 +126,7 @@
     return h;
   }
 
-  var INTRO = null, OPENI = null;
+  var INTRO = null, OPENI = null, GUIDE = null, OPENG = null;
   function md(x) {
     return esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   }
@@ -208,6 +208,92 @@
     });
   }
 
+  /* ---------------- guide: التصنيف والمصادر ---------------- */
+  function guideEntryHtml(e) {
+    var h = '<div class="bd-gcard">';
+    h += '<div class="bd-gh"><b>' + esc(e.n + '. ' + e.name) + '</b>' +
+      (e.era ? '<span>' + esc(e.era) + '</span>' : '') + '</div>';
+    h += '<dl class="bd-gd">';
+    if (e.founder) h += '<dt>المؤسس</dt><dd>' + esc(e.founder) + '</dd>';
+    if (e.content) h += '<dt>المضمون</dt><dd>' + esc(e.content) + '</dd>';
+    if (e.why) h += '<dt>سبب الرفض</dt><dd>' + esc(e.why) + '</dd>';
+    if (e.src) h += '<dt>السند</dt><dd class="bd-gsrc">' + esc(e.src) + '</dd>';
+    h += '</dl>';
+    if (e.item) h += '<a class="bd-glink" href="#/h/' + esc(e.item) + '">الباب الكامل في التطبيق ›</a>';
+    return h + '</div>';
+  }
+  function guideSection(s) {
+    var h = '';
+    (s.body || []).forEach(function (p) { h += '<p>' + md(p) + '</p>'; });
+    if (s.intro) h += '<p class="bd-gintro">' + esc(s.intro) + '</p>';
+    if (s.warn) h += '<div class="bd-gwarn">' + esc(s.warn) + '</div>';
+    if (s.entries) { s.entries.forEach(function (e) { h += guideEntryHtml(e); }); }
+    if (s.table) {
+      h += '<table class="bd-tbl"><thead><tr>';
+      s.table[0].forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
+      h += '</tr></thead><tbody>';
+      s.table.slice(1).forEach(function (r) {
+        h += '<tr>';
+        r.forEach(function (c) { h += '<td>' + esc(c) + '</td>'; });
+        h += '</tr>';
+      });
+      h += '</tbody></table>';
+    }
+    if (s.sources) {
+      h += '<div class="bd-glist">';
+      s.sources.forEach(function (r) {
+        h += '<div class="bd-gsrcitem"><b>' + esc(r.k) + '</b><span>' + esc(r.d) + '</span>' +
+          (r.src ? '<a href="' + ea(r.src) + '" target="_blank" rel="noopener noreferrer">المصدر المنشور</a>' : '') + '</div>';
+      });
+      h += '</div>';
+    }
+    if (s.refs) {
+      h += '<ul class="bd-reflist">';
+      s.refs.forEach(function (r) {
+        h += '<li><b>' + esc(r.k) + '</b> — ' + esc(r.d) +
+          (r.src ? ' <a href="' + ea(r.src) + '" target="_blank" rel="noopener noreferrer">المصدر</a>' : '') + '</li>';
+      });
+      h += '</ul>';
+    }
+    (s.notes || []).forEach(function (n) {
+      h += '<div class="bd-lvl" style="margin:0 0 8px"><b>' + esc(n.h) + '</b><span>' + esc(n.p) + '</span></div>';
+    });
+    (s.alerts || []).forEach(function (n) {
+      h += '<div class="bd-gwarn"><b>' + esc(n.h) + '</b><br>' + esc(n.p) + '</div>';
+    });
+    return h;
+  }
+  function guideView() {
+    if (!GUIDE) return '<div class="empty">بيتم تحميل الدليل… جرّب تفتحه تاني.</div>';
+    var h = bar(GUIDE.title, GUIDE.sub || '', '#/');
+    if (GUIDE.lead) h += '<div class="bd-head"><p class="bd-lead" style="border:0;padding:0;margin:0">' + esc(GUIDE.lead) + '</p></div>';
+    h += '<div class="bd-bgrid" id="ggrid">';
+    (GUIDE.sections || []).forEach(function (s, i) {
+      h += '<button class="bd-btn" type="button" data-gs="' + s.id + '">' +
+        '<span class="bd-num">' + (i + 1) + '</span><span class="bd-bt">' + esc(s.k) + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="bd-bpanel" id="gpanel" hidden></div>';
+    return h;
+  }
+  function bindGuide() {
+    var grid = document.getElementById('ggrid'), panel = document.getElementById('gpanel');
+    if (!grid || !panel || !GUIDE) return;
+    [].forEach.call(grid.querySelectorAll('.bd-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var sid = btn.getAttribute('data-gs');
+        OPENG = (OPENG !== sid) ? sid : null;
+        [].forEach.call(grid.querySelectorAll('.bd-btn'), function (x) {
+          x.classList.toggle('on', x.getAttribute('data-gs') === OPENG);
+        });
+        if (!OPENG) { panel.innerHTML = ''; panel.hidden = true; return; }
+        var sec = (GUIDE.sections || []).filter(function (s) { return s.id === OPENG; })[0];
+        panel.innerHTML = sec ? '<div class="bd-isec"><h3>' + esc(sec.k) + '</h3>' + guideSection(sec) + '</div>' : '';
+        panel.hidden = false;
+      });
+    });
+  }
+
   function homeView() {
     var h = bar('بدع وهرطقات', '', '/');
     h += '<div class="sbox" id="sbox">' +
@@ -226,6 +312,8 @@
     h += '<div class="bd-bpanel" id="bpanel" hidden></div>';
     h += '<a class="bd-intro" href="#/intro"><span class="bd-ib"><b>مقدمة · البدعة والهرطقة والانشقاق</b>' +
       '<small>أساس التصنيف: إيه الفرق، وإزاي نفحص تعليم قبل ما نحكم</small></span><span class="bg-go">›</span></a>';
+    h += '<a class="bd-intro bd-guidecard" href="#/guide"><span class="bd-ib"><b>دليل البدع والهرطقات</b>' +
+      '<small>القائمتين · الحقول الأربعة · التصنيف · المصادر الآبائية · الملاحظات المنهجية</small></span><span class="bg-go">›</span></a>';
     h += '<footer class="foot">بدع وهرطقات — إشراف <span>القس تاوضروس ربيع ويصا</span><br>' +
       'الآيات بنص فان دايك · شواهد الآباء بمراجعها ومصادرها · التطبيق يعمل بدون إنترنت</footer>';
     return h;
@@ -636,6 +724,7 @@
       } else { h = topicView(parts[1]); }
     }
     else if (parts[0] === 'intro') { h = introView(); }
+    else if (parts[0] === 'guide') { h = guideView(); }
     else if (parts[0] === 'h') { h = itemView(parts[1]); }
     else { h = homeView(); }
     view.innerHTML = h;
@@ -643,6 +732,7 @@
     bindSearch();
     bindTabs();
     bindIntro();
+    bindGuide();
     if (parts[0] === 'h') {
       getJSON('data/items/' + parts[1] + '.json').then(function (d) {
         ITEM = d; paintItem(d);
@@ -662,6 +752,9 @@
     return getJSON('data/intro.json').catch(function () { return null; });
   }).then(function (inr) {
     INTRO = inr;
+    return getJSON('data/guide.json').catch(function () { return null; });
+  }).then(function (gd) {
+    GUIDE = gd;
     return getJSON('data/search.json').catch(function () { return []; });
   }).then(function (s) {
     SEARCH = s || [];
