@@ -192,11 +192,28 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "لا شاهد مباشر",
-     "ref": "إقرار صريح",
-     "body": [
-      "لم نجد لهذا المعنى شاهدًا أبويًّا مباشرًا بالنص الذي تحققنا منه في هذه الجولة. وتركنا الآيات تشيل الحِمل، بدل أن ننسب لآبٍ ما لم نتحقق منه."
-     ]
+     "k": "القديس قبرصيان أسقف قرطاجنة",
+     "ref": "وحدانية الكنيسة، الفصل 6",
+     "father": "قبرصيان",
+     "work": "وحدانية الكنيسة الكاثوليكية (De Catholicae Ecclesiae Unitate)",
+     "range": "الفصل 6",
+     "quote": "«لا يمكن أن تكون عروس المسيح زانية؛ إنها غير فاسدة وطاهرة. تعرف بيتًا واحدًا، وتحفظ بعفة قداسة مضجع واحد.»",
+     "orig": "The spouse of Christ cannot be adulterous; she is uncorrupted and pure. She knows one home; she guards with chaste modesty the sanctity of one couch.",
+     "src": "https://www.newadvent.org/fathers/050701.htm",
+     "srcName": "ANF Vol. 5 — Cyprian, On the Unity of the Church",
+     "tier": "fathers"
+    },
+    {
+     "k": "البابا شنودة الثالث",
+     "ref": "كنيسة مقدسة",
+     "father": "البابا شنودة الثالث",
+     "work": "قانون الإيمان",
+     "range": "كنيسة مقدسة",
+     "quote": "«إنها كنيسة مقدسة بدم المسيح… والكنيسة مقدسة في المعمودية.»",
+     "orig": "",
+     "src": "",
+     "srcName": "قداسة البابا شنودة الثالث — كتاب «قانون الإيمان»",
+     "tier": "coptic"
     }
    ]
   },

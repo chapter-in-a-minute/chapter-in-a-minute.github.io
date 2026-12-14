@@ -206,13 +206,14 @@
     {
      "k": "القديس إيرينيوس",
      "ref": "يوحنا يردّ على الضلال",
-     "father": "إيرينيوس أسقف ليون",
-     "work": "ضد الهرطقات (Adversus Haereses)",
+     "father": "إيرينيئوس",
+     "work": "ضد الهرطقات",
      "range": "الكتاب الثالث، الفصل 11، فقرة 1",
      "quote": "«يوحنا تلميذ الرب، إذ يكرز بهذا الإيمان، سعى بإعلان الإنجيل إلى إزالة ذلك الضلال الذي نشره كيرنثوس بين الناس، والذي نشره قبله بزمن طويل من يُسمّون نيقولاويين... ليقنعهم بأنه إله واحد خلق كل شيء بكلمته.»",
      "orig": "John, the disciple of the Lord, preaches this faith, and seeks, by the proclamation of the Gospel, to remove that error which by Cerinthus had been disseminated among men, and a long time previously by those termed Nicolaitans... and persuade them that there is but one God, who made all things by His Word.",
      "src": "https://www.newadvent.org/fathers/0103311.htm",
-     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies III.11.1"
+     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies III.11.1",
+     "tier": "fathers"
     }
    ]
   },

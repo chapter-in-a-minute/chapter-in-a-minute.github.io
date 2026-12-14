@@ -75,8 +75,8 @@
     {
      "k": "الرد: المصلوب هو المسيح",
      "body": [
-      "«لأنه لو عرفوا لما صلبوا رب المجد» (1 كورنثوس 2: 8).",
-      "و«قد صُلب المسيح» (غلاطية 3: 1) — لا إنسان فقط."
+      "«لأنه لو عرفوا لما صلبوا رب المجد» (1 كورنثوس 2: 8)، و«قد صُلب المسيح» (غلاطية 3: 1).",
+      "ولو كان المصلوب إنسانًا فقط لما كان في صلبهم مفارقة، لكن الرسول يضع الصلب في مواجهة مجد الرب نفسه، فالمصلوب هو المسيح لا إنسانًا حلّ عليه غيره."
      ]
     }
    ]
@@ -190,24 +190,26 @@
     {
      "k": "القديس إيرينيوس",
      "ref": "المسيح فارق يسوع",
-     "father": "إيرينيوس أسقف ليون",
-     "work": "ضد الهرطقات (Adversus Haereses)",
+     "father": "إيرينيئوس",
+     "work": "ضد الهرطقات",
      "range": "الكتاب الأول، الفصل 26، فقرة 1",
      "quote": "«كيرنثوس، وقد تعلّم حكمة المصريين، علّم أن العالم لم يُخلق من الله الأول، بل من قوة بعيدة عنه جدًا... ومثّل يسوع بأنه لم يُولد من عذراء بل من يوسف ومريم بحسب مجرى التوالد البشري العادي، لكنه كان أبرّ وأحكم من سائر الناس. ثم بعد معموديته نزل عليه المسيح من المتسلط الأعلى في صورة حمامة... وأخيرًا فارق المسيح يسوع، فكان يسوع هو الذي تألم وقام، أما المسيح فبقي غير متألم، لأنه كان كائنًا روحيًا.»",
      "orig": "Cerinthus, again, a man who was educated in the wisdom of the Egyptians, taught that the world was not made by the primary God, but by a certain Power far separated from him... He represented Jesus as having not been born of a virgin, but as being the son of Joseph and Mary... after his baptism, Christ descended upon him in the form of a dove... But at last Christ departed from Jesus, and that then Jesus suffered and rose again, while Christ remained impassible, inasmuch as he was a spiritual being.",
      "src": "https://www.newadvent.org/fathers/0103126.htm",
-     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.26.1"
+     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.26.1",
+     "tier": "fathers"
     },
     {
      "k": "القديس إيرينيوس (عن إنجيل يوحنا)",
      "ref": "كتب ليردّ على كيرنثوس",
-     "father": "إيرينيوس أسقف ليون",
-     "work": "ضد الهرطقات (Adversus Haereses)",
+     "father": "إيرينيئوس",
+     "work": "ضد الهرطقات",
      "range": "الكتاب الثالث، الفصل 11، فقرة 1",
      "quote": "«يوحنا تلميذ الرب، إذ يكرز بهذا الإيمان، سعى بإعلان الإنجيل إلى إزالة ذلك الضلال الذي نشره كيرنثوس بين الناس... ليقنعهم بأنه إله واحد خلق كل شيء بكلمته.»",
      "orig": "John, the disciple of the Lord, preaches this faith, and seeks, by the proclamation of the Gospel, to remove that error which by Cerinthus had been disseminated among men... and persuade them that there is but one God, who made all things by His Word.",
      "src": "https://www.newadvent.org/fathers/0103311.htm",
-     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies III.11.1"
+     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies III.11.1",
+     "tier": "fathers"
     }
    ]
   },

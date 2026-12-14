@@ -194,13 +194,14 @@
     {
      "k": "القديس إيرينيوس",
      "ref": "معموديته خلود",
-     "father": "إيرينيوس أسقف ليون",
-     "work": "ضد الهرطقات (Adversus Haereses)",
+     "father": "إيرينيئوس",
+     "work": "ضد الهرطقات",
      "range": "الكتاب الأول، الفصل 23، فقرة 5",
      "quote": "«أما ميناندروس، الذي خلف سيمون، فقد تفوّق عليه في السحر، وبلغ به الأمر أن قال إنه هو نفسه المخلّص المُرسَل من القوى غير المنظورة لخلاص الناس، وعلّم أن من يقبل معموديته يصير خالدًا ولا يذوق الموت بعدها.»",
      "orig": "But Menander, succeeding Simon, perfected the heresy, and said that he himself was sent from the invisible powers as a saviour for the salvation of men; and taught that those who received baptism from him should be immortal, and never die.",
      "src": "https://www.newadvent.org/fathers/0103123.htm",
-     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.23.5"
+     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.23.5",
+     "tier": "fathers"
     }
    ]
   },

@@ -195,13 +195,14 @@
     {
      "k": "القديس أغسطينوس",
      "ref": "لا بأعمالهم",
-     "father": "أغسطينوس",
-     "work": "الإرشاد (Enchiridion)",
+     "father": "أوغسطينوس",
+     "work": "الإرشاد (الإنخيريديون)",
      "range": "الفصل 30",
      "quote": "«فهل يستطيعون أن يُردّوا إلى الحياة بمزايا أعمالهم؟ حاشا لله... فهل يستطيعون أن يفعلوا شيئًا بتصميم إرادتهم الحرة؟ أقول أيضًا: حاشا لله. لأنه بالإساءة إلى استخدام إرادته الحرة أهلك الإنسان نفسه وإرادته.»",
      "orig": "But this part of the human race... can they be restored through the merit of their own works? God forbid... Can they do anything by the free determination of their own will? Again I say, God forbid. For it was by the evil use of his free-will that man destroyed both it and himself.",
      "src": "https://www.newadvent.org/fathers/1302.htm",
-     "srcName": "NPNF Ser. I, Vol. 3 — Enchiridion, ch. 30"
+     "srcName": "NPNF Ser. I, Vol. 3 — Enchiridion, ch. 30",
+     "tier": "fathers"
     }
    ]
   },

@@ -203,13 +203,14 @@
     {
      "k": "القديس أغسطينوس",
      "ref": "الديّان يأتي",
-     "father": "أغسطينوس أسقف هيبو",
-     "work": "مدينة الله (De Civitate Dei)",
+     "father": "أوغسطينوس",
+     "work": "مدينة الله",
      "range": "الكتاب العشرون، الفصل 20",
      "quote": "«هذه الكلمات تُعلن بوضوح شديد قيامة الأموات الآتية، حين يأتي الرب المسيح ليدين الأحياء والأموات.»",
      "orig": "These words of the apostle most distinctly proclaim the future resurrection of the dead, when the Lord Christ shall come to judge the quick and the dead.",
      "src": "https://www.newadvent.org/fathers/120120.htm",
-     "srcName": "NPNF Ser. I, Vol. 2 — Augustine, City of God XX.20"
+     "srcName": "NPNF Ser. I, Vol. 2 — Augustine, City of God XX.20",
+     "tier": "fathers"
     }
    ]
   },

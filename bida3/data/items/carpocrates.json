@@ -190,13 +190,14 @@
     {
      "k": "القديس إيرينيوس",
      "ref": "نفس نقية وقوة تنزل",
-     "father": "إيرينيوس أسقف ليون",
-     "work": "ضد الهرطقات (Adversus Haereses)",
+     "father": "إيرينيئوس",
+     "work": "ضد الهرطقات",
      "range": "الكتاب الأول، الفصل 25، فقرة 1",
      "quote": "«كاربوكراتس وأتباعه يقولون إن العالم وما فيه خلقه ملائكة أدنى بكثير من الآب غير المولود. ويقولون إن يسوع كان ابن يوسف، وكان مثل سائر الناس، إلا أنه تميّز عنهم في هذا: أن نفسه كانت ثابتة نقية، فكان يتذكّر تمامًا ما رآه في دائرة الآب غير المولود. ولهذا نزلت عليه قوة من الآب يقدر بها أن يفلت من خالقِي العالم.»",
      "orig": "Carpocrates, again, and his followers maintain that the world and the things which are therein were created by angels greatly inferior to the unbegotten Father. They also hold that Jesus was the son of Joseph, and was just like other men, with the exception that he differed from them in this respect, that inasmuch as his soul was steadfast and pure, he perfectly remembered those things which he had witnessed within the sphere of the unbegotten God.",
      "src": "https://www.newadvent.org/fathers/0103125.htm",
-     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.25.1"
+     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.25.1",
+     "tier": "fathers"
     }
    ]
   },

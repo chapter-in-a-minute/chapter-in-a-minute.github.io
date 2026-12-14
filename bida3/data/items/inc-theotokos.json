@@ -191,13 +191,14 @@
     {
      "k": "لاوون الكبير أسقف روما",
      "ref": "أم الرب",
-     "father": "لاوون الكبير",
+     "father": "لاون الكبير",
      "work": "الطومس إلى فلافيانوس (الرسالة 28)",
      "range": "الفصل 3",
      "quote": "«من أم الرب أُخذت الطبيعة لا العيب.»",
      "orig": "From the mother of the Lord was received nature, not faultiness.",
      "src": "https://www.newadvent.org/fathers/3604028.htm",
-     "srcName": "NPNF Ser. II, Vol. 12 — Letter 28 (Tome), ch. 3"
+     "srcName": "NPNF Ser. II, Vol. 12 — Letter 28 (Tome), ch. 3",
+     "tier": "fathers"
     }
    ]
   },

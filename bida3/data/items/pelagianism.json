@@ -206,23 +206,25 @@
      "k": "القديس أوغسطينوس",
      "ref": "الطبيعة محتاجة إلى الطبيب",
      "father": "أوغسطينوس",
-     "work": "في الطبيعة والنعمة",
+     "work": "عن الطبيعة والنعمة",
      "range": "الفصل 3 [III]",
      "quote": "«طبيعة الإنسان، في الحقيقة، خُلقت في البدء بلا عيب وبلا أي خطية؛ لكن طبيعة الإنسان التي يُولد بها كل واحد من آدم، هي الآن محتاجة إلى الطبيب، لأنها ليست سليمة. وكل الخصال الصالحة التي ما زالت فيها — في بنيتها وحياتها وحواسها وعقلها — فهي من الله العليّ، خالقها وصانعها. وأما العيب الذي يُظلم كل تلك الخيرات الطبيعية ويُضعفها حتى تحتاج إلى استنارة وشفاء، فلم تكتسبه من خالقها الذي لا عيب فيه، بل من تلك الخطية الأصلية التي ارتكبتها بإرادتها الحرة.»",
      "orig": "Man's nature, indeed, was created at first faultless and without any sin; but that nature of man in which every one is born from Adam, now wants the Physician, because it is not sound. All good qualities, no doubt, which it still possesses in its make, life, senses, intellect, it has of the Most High God, its Creator and Maker. But the flaw, which darkens and weakens all those natural goods, so that it has need of illumination and healing, it has not contracted from its blameless Creator — but from that original sin, which it committed by free will.",
      "src": "https://www.newadvent.org/fathers/1503.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 5"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 5",
+     "tier": "fathers"
     },
     {
      "k": "القديس أوغسطينوس",
      "ref": "أين يضع بيلاجيوس النعمة",
      "father": "أوغسطينوس",
-     "work": "في نعمة المسيح والخطية الأصلية",
+     "work": "عن نعمة المسيح والخطية الأصلية",
      "range": "المقالة الأولى، الفصل 3 [III]",
      "quote": "«لأن تلك النعمة والمعونة الإلهية التي بها نُعان على تجنّب الخطية، هو يضعها إما في الطبيعة والإرادة الحرة، وإما في عطية الناموس والتعليم؛ ونتيجة ذلك أنه كلما أعان الله إنسانًا، وجب أن يُفترض أنه يعينه على أن ينصرف عن الشر ويفعل الخير بأن يكشف له ويعلّمه ما ينبغي أن يفعله، لكن دون معونة إضافية من تعاونه وفيض محبته، حتى يُتمّم ما أدرك أنه واجبه.»",
      "orig": "For that grace and help of God, by which we are assisted in avoiding sin, he places either in nature and free will, or else in the gift of the law and teaching; the result of which of course is this, that whenever God helps a man, He must be supposed to help him to turn away from evil and do good, by revealing to him and teaching him what he ought to do, but not with the additional assistance of His co-operation and inspiration of love, that he may accomplish that which he had discovered it to be his duty to do.",
      "src": "https://www.newadvent.org/fathers/15061.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 5"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 5",
+     "tier": "fathers"
     },
     {
      "k": "القديس جيروم",
@@ -233,7 +235,8 @@
      "quote": "«ألم تقرأ: «فليس لمن يشاء ولا لمن يسعى، بل لله الذي يرحم»؟ من هذا نفهم أن الإرادة والسعي لنا، وأما إتمام ما نريده ونسعى إليه فمرجعه إلى رحمة الله؛ ويحدث ذلك على وجهٍ تُحفظ فيه الإرادة الحرة في أن نريد ونسعى، ويُترك في إتمام ما نريده ونسعى كل شيء لقدرة الله.»",
      "orig": "Have you not read, pray, that it is not of him that willeth, nor of him that runneth, but of God that showeth mercy! From this we understand that to will and to run is ours, but the carrying into effect our willing and running pertains to the mercy of God, and is so effected that on the one hand in willing and running free will is preserved; and on the other, in consummating our willing and running, everything is left to the power of God.",
      "src": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_VI/Treatises/Against_the_Pelagians/Book_I",
-     "srcName": "Wikisource — Nicene and Post-Nicene Fathers, Ser. II, Vol. 6"
+     "srcName": "Wikisource — Nicene and Post-Nicene Fathers, Ser. II, Vol. 6",
+     "tier": "fathers"
     }
    ]
   },

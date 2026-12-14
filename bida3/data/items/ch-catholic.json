@@ -70,7 +70,7 @@
      "k": "واحد للجميع",
      "body": [
       "«لأنه ليس فرق بين اليهودي واليوناني، لأن الرب نفسه رب الجميع» (رومية 10: 12).",
-      "الفرق سقط بالصليب."
+      "وسقوط الفرق هنا ليس تسامحًا بين أديان، بل لأنه لا فرق في الحاجة إلى الرب نفسه ولا في استجابته لكل من يدعوه: الغني والفقير واليهودي واليوناني يقفون في طابور واحد أمام رحمة واحدة."
      ]
     },
     {
@@ -192,12 +192,13 @@
      "k": "القديس كيرلس الأورشليمي",
      "ref": "لماذا تُسمى جامعة",
      "father": "كيرلس الأورشليمي",
-     "work": "العظات التعليمية (Catecheses)",
+     "work": "العظات التعليمية (الكاتيكيزم)",
      "range": "العظة 18، الفقرة 23",
      "quote": "«تُسمى جامعة لأنها تمتد على العالم كله من أقصى الأرض إلى أقصاها؛ ولأنها تعلّم تعليمًا شاملًا كاملًا كل العقائد التي يجب أن تصل إلى معرفة الناس، عن الأشياء المنظورة وغير المنظورة، السماوية والأرضية.»",
      "orig": "It is called Catholic then because it extends over all the world, from one end of the earth to the other; and because it teaches universally and completely one and all the doctrines which ought to come to men's knowledge, concerning things both visible and invisible, heavenly and earthly.",
      "src": "https://www.newadvent.org/fathers/310118.htm",
-     "srcName": "NPNF Ser. II, Vol. 7 — Cyril of Jerusalem, Catechetical Lecture 18, §23"
+     "srcName": "NPNF Ser. II, Vol. 7 — Cyril of Jerusalem, Catechetical Lecture 18, §23",
+     "tier": "fathers"
     }
    ]
   },

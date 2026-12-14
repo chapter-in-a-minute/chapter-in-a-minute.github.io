@@ -194,13 +194,14 @@
     {
      "k": "القديس إيرينيوس",
      "ref": "قلب القصة",
-     "father": "إيرينيوس أسقف ليون",
-     "work": "ضد الهرطقات (Adversus Haereses)",
+     "father": "إيرينيئوس",
+     "work": "ضد الهرطقات",
      "range": "الكتاب الأول، الفصل 30، فقرة 1",
      "quote": "«آخرون يزعمون أنه في قوة العمق يوجد نور أولي مبارك غير فاسد لا نهائي، هو أبو الكل ويُسمّى الإنسان الأول. ويقولون إن فكرته خرجت منه فأولدت ابنًا هو ابن الإنسان... ثم يزعمون أن الإنسان الأول وابنه، إذ أُعجبا بجمال الروح — أي المرأة — وأشرقا عليها، وُلد منها نور غير فاسد، هو الثالث الذكر، ويسمّونه المسيح.»",
      "orig": "Others, again, portentously declare that there exists, in the power of Bythus, a certain primary light... this is the Father of all, and is styled the first man... they maintain, the first man, with his son, delighting over the beauty of the Spirit — that is, of the woman — and shedding light upon her, begot by her an incorruptible light, the third male, whom they call Christ.",
      "src": "https://www.newadvent.org/fathers/0103130.htm",
-     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.30.1"
+     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.30.1",
+     "tier": "fathers"
     }
    ]
   },

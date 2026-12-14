@@ -75,8 +75,8 @@
     {
      "k": "راعٍ واحد",
      "body": [
-      "«ويكون رعية واحدة وراعٍ واحد» (يوحنا 10: 16).",
-      "رجاء معلن، لا شعار."
+      "«ويكون رعية واحدة وراعٍ واحد» (يوحنا 10: 16). ليست الوحدة هنا تنظيمًا إداريًا، بل حياة واحدة تخرج من راعٍ واحد: الخراف تسمع صوته فتصير رعية واحدة، لا لأنها اتفقت على نظام، بل لأنها تبعته.",
+      "ولهذا لم تُحفظ الوحدة بالانضباط وحده، بل بالثبات في الراعي. والانقسامات إنما جاءت حين صار أحد يتبع صوتًا آخر غير صوته، فخرج عن الرعية قبل أن تخرج الرعية عنه."
      ]
     }
    ]
@@ -194,13 +194,14 @@
     {
      "k": "القديس قبرصيان",
      "ref": "الوحدة تبدأ من واحد",
-     "father": "قبرصيان أسقف قرطاجنة",
+     "father": "قبرصيان",
      "work": "في وحدة الكنيسة (De unitate Ecclesiae)",
      "range": "الفصل 4",
      "quote": "«لكي يُظهر الوحدة، رتّب بسلطانه أصل تلك الوحدة، مبتدئًا من واحد... وهذه الكنيسة الواحدة هي التي أشار إليها الروح القدس في سفر النشيد، قائلًا: حمامتي، الوحيدة لي، هي واحدة.»",
      "orig": "yet, that He might set forth unity, He arranged by His authority the origin of that unity, as beginning from one... Which one Church, also, the Holy Spirit in the Song of Songs designated in the person of our Lord, and says, My dove, my spotless one, is but one.",
      "src": "https://www.newadvent.org/fathers/050701.htm",
-     "srcName": "ANF Vol. 5 — Cyprian, On the Unity of the Church, ch. 4"
+     "srcName": "ANF Vol. 5 — Cyprian, On the Unity of the Church, ch. 4",
+     "tier": "fathers"
     }
    ]
   },

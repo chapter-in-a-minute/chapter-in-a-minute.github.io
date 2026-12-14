@@ -196,12 +196,13 @@
      "k": "القديس غريغوريوس النزينزي",
      "ref": "شيء أن تقتنع بوجوده",
      "father": "غريغوريوس النزينزي",
-     "work": "العظات اللاهوتية",
+     "work": "الخطب اللاهوتية الخمس",
      "range": "العظة 28، الفقرة 5",
      "quote": "«لأنه شيء أن تقتنع بوجود شيء، وشيء آخر تمامًا أن تعرف ما هو.»",
      "orig": "For it is one thing to be persuaded of the existence of a thing, and quite another to know what it is.",
      "src": "https://www.newadvent.org/fathers/310228.htm",
-     "srcName": "NPNF Ser. II, Vol. 7 — Oration 28, V"
+     "srcName": "NPNF Ser. II, Vol. 7 — Oration 28, V",
+     "tier": "fathers"
     },
     {
      "k": "القديس يوحنا الدمشقي",
@@ -212,7 +213,8 @@
      "quote": "«ولسنا نعلم ولا نستطيع أن نقول ما هو جوهر الله... فليس في وسعنا إذًا أن نقول شيئًا عن الله، ولا أن نفكر فيه، فوق ما أُعلن لنا إلهيًّا، سواء بالكلمة أو بالظهور، من الأقوال الإلهية في العهد القديم والجديد.»",
      "orig": "But neither do we know, nor can we tell, what the essence of God is... It is not within our capacity, therefore, to say anything about God or even to think of Him, beyond the things which have been divinely revealed to us, whether by word or by manifestation, by the divine oracles at once of the Old Testament and of the New.",
      "src": "https://www.newadvent.org/fathers/33041.htm",
-     "srcName": "NPNF Ser. II, Vol. 9 — Exposition I.2"
+     "srcName": "NPNF Ser. II, Vol. 9 — Exposition I.2",
+     "tier": "fathers"
     }
    ]
   },

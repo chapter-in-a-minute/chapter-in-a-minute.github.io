@@ -204,12 +204,13 @@
      "k": "ترتليان",
      "ref": "الكنيسة تعقده",
      "father": "ترتليان",
-     "work": "إلى زوجته (Ad Uxorem)",
+     "work": "إلى زوجته",
      "range": "الكتاب الثاني، الفصل 8",
      "quote": "«ومن أين لنا بكلمات تكفي لتُخبر عن سعادة ذلك الزواج الذي تعقده الكنيسة، ويُثبّته القربان، وتُختمه البركة؛ الذي تحمل الملائكة خبره إلى السماء، ويحفظه الآب مُصادَقًا عليه؟»",
      "orig": "Whence are we to find (words) enough fully to tell the happiness of that marriage which the Church cements, and the oblation confirms, and the benediction signs and seals; (which) angels carry back the news of (to heaven), (which) the Father holds for ratified?",
      "src": "https://www.newadvent.org/fathers/0404.htm",
-     "srcName": "ANF Vol. 4 — Tertullian, To His Wife, Book II, ch. 8"
+     "srcName": "ANF Vol. 4 — Tertullian, To His Wife, Book II, ch. 8",
+     "tier": "fathers"
     }
    ]
   },

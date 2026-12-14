@@ -191,13 +191,14 @@
     {
      "k": "القديس أغسطينوس",
      "ref": "بلا مزايا أعمالنا",
-     "father": "أغسطينوس",
-     "work": "الإرشاد (Enchiridion)",
+     "father": "أوغسطينوس",
+     "work": "الإرشاد (الإنخيريديون)",
      "range": "الفصل 30",
      "quote": "«فهل يُردّون إلى الحياة بمزايا أعمالهم؟ حاشا لله. لأنه بالإساءة إلى استخدام إرادته الحرة أهلك الإنسان نفسه وإرادته.»",
      "orig": "can they be restored through the merit of their own works? God forbid... it was by the evil use of his free-will that man destroyed both it and himself.",
      "src": "https://www.newadvent.org/fathers/1302.htm",
-     "srcName": "NPNF Ser. I, Vol. 3 — Enchiridion, ch. 30"
+     "srcName": "NPNF Ser. I, Vol. 3 — Enchiridion, ch. 30",
+     "tier": "fathers"
     }
    ]
   },

@@ -241,7 +241,8 @@
      "quote": "«فإن التعليم الذي علّمه كان هذا: أن ملكوت المسيح سيكون ملكوتًا أرضيًّا. ولأنه هو نفسه كان مكرّسًا للذّات الجسد وشهوانيًّا في طبيعته، حلم أن ذلك الملكوت سيكون في تلك الأشياء التي اشتهاها، أي في لذّات البطن والشهوة الجسدية؛ أي في الأكل والشرب والزواج، وفي الأعياد والذبائح وقتل الحيوانات.»",
      "orig": "For the doctrine which he taught was this: that the kingdom of Christ will be an earthly one. And as he was himself devoted to the pleasures of the body and altogether sensual in his nature, he dreamed that that kingdom would consist in those things which he desired, namely, in the delights of the belly and of sexual passion; that is to say, in eating and drinking and marrying, and in festivals and sacrifices and the slaying of victims, under the guise of which he thought he could indulge his appetites with a better grace.",
      "src": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_I/Church_History_of_Eusebius/Book_III/Chapter_28",
-     "srcName": "NPNF Ser. II, Vol. 1 — Church History III.28 §4-5"
+     "srcName": "NPNF Ser. II, Vol. 1 — Church History III.28 §4-5",
+     "tier": "fathers"
     },
     {
      "k": "القديس ديونيسيوس الإسكندري",
@@ -252,7 +253,8 @@
      "quote": "«...ولا يسمحون لإخوتنا الأبسطاء بأن تكون لهم أفكار سامية ورفيعة عن الظهور المجيد والإلهي حقًّا لربنا، وعن قيامتنا من الأموات، واجتماعنا إليه، وصيرورتنا مثله؛ بل على العكس يقودونهم إلى أن يرجوا أشياء صغيرة وفانية في ملكوت الله، وأشياء كالتي توجد الآن.»",
      "orig": "...and do not permit our simpler brethren to have any sublime and lofty thoughts concerning the glorious and truly divine appearing of our Lord, and our resurrection from the dead, and our being gathered together unto him, and made like him, but on the contrary lead them to hope for small and mortal things in the kingdom of God, and for things such as exist now.",
      "src": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_I/Church_History_of_Eusebius/Book_VII/Chapter_24",
-     "srcName": "NPNF Ser. II, Vol. 1 — Church History VII.24 §5"
+     "srcName": "NPNF Ser. II, Vol. 1 — Church History VII.24 §5",
+     "tier": "fathers"
     },
     {
      "k": "يوسابيوس القيصري",
@@ -263,29 +265,32 @@
      "quote": "«نِيبوس، أسقف في مصر، علّم أن المواعيد للرجال القديسين في الكتب الإلهية يجب أن تُفهم بطريقة أقرب إلى اليهودية، وأنه سيكون هناك ألف سنة من الترف الجسدي على هذه الأرض.»",
      "orig": "Nepos, a bishop in Egypt, who taught that the promises to the holy men in the Divine Scriptures should be understood in a more Jewish manner, and that there would be a certain millennium of bodily luxury upon this earth.",
      "src": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_I/Church_History_of_Eusebius/Book_VII/Chapter_24",
-     "srcName": "NPNF Ser. II, Vol. 1 — Church History VII.24 §1"
+     "srcName": "NPNF Ser. II, Vol. 1 — Church History VII.24 §1",
+     "tier": "fathers"
     },
     {
      "k": "القديس أغسطينوس",
      "ref": "الألف عدد كمال",
-     "father": "أغسطينوس",
+     "father": "أوغسطينوس",
      "work": "مدينة الله",
      "range": "الكتاب العشرون، الفصل 7",
      "quote": "«أو أنه استخدم الألف سنة كمعادل لمدة هذا العالم كلها، مستخدمًا عدد الكمال ليدل على ملء الزمان. لأن الألف هو مكعب العشرة.»",
      "orig": "or he used the thousand years as an equivalent for the whole duration of this world, employing the number of perfection to mark the fullness of time. For a thousand is the cube of ten.",
      "src": "https://www.newadvent.org/fathers/120120.htm",
-     "srcName": "NPNF Ser. I, Vol. 2 — City of God XX.7"
+     "srcName": "NPNF Ser. I, Vol. 2 — City of God XX.7",
+     "tier": "fathers"
     },
     {
      "k": "القديس أغسطينوس",
      "ref": "الكنيسة الآن هي الملكوت",
-     "father": "أغسطينوس",
+     "father": "أوغسطينوس",
      "work": "مدينة الله",
      "range": "الكتاب العشرون، الفصل 9",
      "quote": "«فالكنيسة الآن هي ملكوت المسيح وملكوت السماوات. ولذلك فسدّيسوه الآن أيضًا يملكون معه، لكن على وجه آخر غير ما سيملكون به فيما بعد.»",
      "orig": "Therefore the Church even now is the kingdom of Christ, and the kingdom of heaven. Accordingly, even now His saints reign with Him, though otherwise than as they shall reign hereafter.",
      "src": "https://www.newadvent.org/fathers/120120.htm",
-     "srcName": "NPNF Ser. I, Vol. 2 — City of God XX.9"
+     "srcName": "NPNF Ser. I, Vol. 2 — City of God XX.9",
+     "tier": "fathers"
     }
    ]
   },

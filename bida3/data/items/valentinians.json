@@ -194,13 +194,14 @@
     {
      "k": "القديس إيرينيوس",
      "ref": "الإيونات",
-     "father": "إيرينيوس أسقف ليون",
-     "work": "ضد الهرطقات (Adversus Haereses)",
+     "father": "إيرينيئوس",
+     "work": "ضد الهرطقات",
      "range": "الكتاب الأول، الفصل 1، فقرة 1",
      "quote": "«يزعمون أنه في الأعالي غير المنظورة وغير الموصوفة يوجد إيون كامل سابق للوجود، يسمّونه البدء الأول والآب الأول والعمق، ويصفونه بأنه غير منظور وغير مُدرك. هذا الأزلي غير المولود بقي في سكون عميق عبر عصور لا تُحصى... ثم عزم على أن يُصدر من ذاته بدء كل الأشياء.»",
      "orig": "They maintain, then, that in the invisible and ineffable heights above there exists a certain perfect, pre-existent Æon, whom they call Proarche, Propator, and Bythus, and describe as being invisible and incomprehensible... At last this Bythus determined to send forth from himself the beginning of all things.",
      "src": "https://www.newadvent.org/fathers/0103101.htm",
-     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.1.1"
+     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.1.1",
+     "tier": "fathers"
     }
    ]
   },

@@ -228,12 +228,13 @@
      "k": "القديس إيريناوس",
      "ref": "ضد الهرطقات 1: 23: 1",
      "quote": "هذا سيمون، إذ تظاهر بالإيمان، وظن أن الرسل أنفسهم يصنعون شفاءاتهم بفن السحر لا بقوة الله؛ وبخصوص ملء المؤمنين بالروح القدس بوضع الأيدي، شكّ في أن هذا أيضًا يُصنع بنوع من معرفة سحرية أعظم، فقدم مالًا للرسل، ظانًّا أنه يستطيع أن يشتري بهذه الطريقة سلطان منح الروح القدس لمن يشاء.",
-     "father": "إيريناوس، أسقف ليون",
+     "father": "إيرينيئوس",
      "work": "ضد الهرطقات (Adversus Haereses)",
      "range": "الكتاب 1، الفصل 23، فقرة 1",
      "orig": "This Simon, then—who feigned faith, supposing that the apostles themselves performed their cures by the art of magic, and not by the power of God; and with respect to their filling with the Holy Ghost, through the imposition of hands, those that believed in God through Him who was preached by them, namely, Christ Jesus—suspecting that even this was done through a kind of greater knowledge of magic, and offering money to the apostles, thought he, too, might receive this power of bestowing the Holy Spirit on whomsoever he would.",
      "src": "https://www.newadvent.org/fathers/0103123.htm",
-     "srcName": "New Advent — Ante-Nicene Fathers, Vol. 1"
+     "srcName": "New Advent — Ante-Nicene Fathers, Vol. 1",
+     "tier": "fathers"
     },
     {
      "k": "القديس يوحنا الذهبي الفم",
@@ -244,7 +245,8 @@
      "range": "العظة 18",
      "orig": "Have you so mean conceptions of the gift of God, that you have imagined it to be altogether a thing of man? It is not this. ... Do you observe how on all occasions they are clean from money?",
      "src": "https://www.newadvent.org/fathers/210118.htm",
-     "srcName": "New Advent — NPNF Ser. I, Vol. 11"
+     "srcName": "New Advent — NPNF Ser. I, Vol. 11",
+     "tier": "fathers"
     }
    ]
   },

@@ -189,12 +189,16 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "لا شاهد مباشر",
-     "ref": "إقرار صريح",
-     "body": [
-      "لم نجد لهذا المعنى شاهدًا أبويًّا مباشرًا بالنص الذي تحققنا منه في هذه الجولة.",
-      "وتركنا الآيات تشيل الحِمل، بدل أن ننسب لآبٍ ما لم يقله."
-     ]
+     "k": "القديس غريغوريوس النزينزي",
+     "ref": "الخطبة اللاهوتية الخامسة (31) في الروح القدس",
+     "father": "غريغوريوس النزينزي",
+     "work": "الخطبة اللاهوتية الخامسة (31) في الروح القدس",
+     "range": "في أسماء الروح القدس",
+     "quote": "«…صالح، مستقيم، رئيس، بالطبيعة لا بالتبني؛ يُقدِّس ولا يُقدَّس؛ يقيس ولا يُقاس؛ يُشارَك ولا يشارك؛ يملأ ولا يُملأ؛ يحوي ولا يُحوى… الروح الخالق، الذي بالمعمودية وبالقيامة يخلق من جديد.»",
+     "orig": "…good, upright, princely, by nature not by adoption; sanctifying, not sanctified; measuring, not measured; shared, not sharing; filling, not filled; containing, not contained… the Creator-Spirit, Who by Baptism and by Resurrection creates anew",
+     "src": "https://www.newadvent.org/fathers/310231.htm",
+     "srcName": "NPNF Ser. II, Vol. 7 — Gregory Nazianzen, Orations",
+     "tier": "fathers"
     }
    ]
   },

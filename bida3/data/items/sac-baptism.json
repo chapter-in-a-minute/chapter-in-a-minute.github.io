@@ -197,18 +197,20 @@
      "quote": "«فإن كل من يقتنع ويؤمن بأن ما نعلّمه ويقوله حق، ويعد بأن يستطيع أن يحيا على حسب ذلك، يُعلَّمون أن يصلّوا ويطلبوا من الله بالصوم غفران خطاياهم السابقة، ونحن نصلّي ونصوم معهم. ثم يُؤتى بهم إلى حيث يوجد ماء، ويُولدون من جديد بنفس الطريقة التي وُلدنا بها نحن: باسم الله الآب رب الكل، ويسوع المسيح مخلّصنا، والروح القدس، فيقبلون الغسل بالماء.»",
      "orig": "As many as are persuaded and believe that what we teach and say is true... are instructed to pray and to entreat God with fasting, for the remission of their sins that are past... Then they are brought by us where there is water, and are regenerated in the same manner in which we were ourselves regenerated. For, in the name of God, the Father and Lord of the universe, and of our Saviour Jesus Christ, and of the Holy Spirit, they then receive the washing with water.",
      "src": "https://www.newadvent.org/fathers/0126.htm",
-     "srcName": "ANF Vol. 1 — Justin Martyr, First Apology, ch. 61"
+     "srcName": "ANF Vol. 1 — Justin Martyr, First Apology, ch. 61",
+     "tier": "fathers"
     },
     {
      "k": "التعليم (الديداخي)",
      "ref": "هكذا عمّدوا",
-     "father": "التعليم (الديداخي)",
+     "father": "الديداخي",
      "work": "تعليم الرب للأمم",
      "range": "الفصل 7",
      "quote": "«أما بخصوص المعمودية فعمّدوا هكذا: بعد أن تقولوا كل ما سبق، عمّدوا باسم الآب والابن والروح القدس في ماء حيّ. وإن لم يكن لديكم ماء حيّ، فعمّدوا في ماء آخر؛ وإن لم تستطيعوا في بارد ففي حارّ. وإن لم يكن لديكم أحدهما، فاسكبوا ماءً ثلاث مرات على الرأس باسم الآب والابن والروح القدس.»",
      "orig": "And concerning baptism, baptize this way: Having first said all these things, baptize into the name of the Father, and of the Son, and of the Holy Spirit, in living water. But if you have not living water, baptize into other water; and if you can not in cold, in warm. But if you have not either, pour out water thrice upon the head into the name of Father and Son and Holy Spirit.",
      "src": "https://www.newadvent.org/fathers/0714.htm",
-     "srcName": "ANF Vol. 7 — The Didache, ch. 7"
+     "srcName": "ANF Vol. 7 — The Didache, ch. 7",
+     "tier": "fathers"
     }
    ]
   },

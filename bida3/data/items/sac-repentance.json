@@ -195,13 +195,14 @@
     {
      "k": "التعليم (الديداخي)",
      "ref": "اعترفوا بخطاياكم",
-     "father": "التعليم (الديداخي)",
+     "father": "الديداخي",
      "work": "تعليم الرب للأمم",
      "range": "الفصل 14",
      "quote": "«وفي كل يوم ربّ اجتمعوا واكسروا خبزًا واشكروا، بعد أن تعترفوا بخطاياكم، حتى يكون ذبيحتكم نقيّة. ولا يدخلنّ أحد معكم وهو على خلاف مع رفيقه، حتى يتصالحا، لئلا يتدنّس ذبيحتكم.»",
      "orig": "But every Lord's day gather yourselves together, and break bread, and give thanksgiving after having confessed your transgressions, that your sacrifice may be pure. But let no one that is at variance with his fellow come together with you, until they be reconciled, that your sacrifice may not be profaned.",
      "src": "https://www.newadvent.org/fathers/0714.htm",
-     "srcName": "ANF Vol. 7 — The Didache, ch. 14"
+     "srcName": "ANF Vol. 7 — The Didache, ch. 14",
+     "tier": "fathers"
     }
    ]
   },

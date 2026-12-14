@@ -202,22 +202,24 @@
      "ref": "في التجسد 8",
      "quote": "الكلمة غير الجسدي وغير الفاسد وغير المادي يأتي إلى عالمنا، وهو لم يكن بعيدًا عنا قبل ذلك؛ لأنه لم يترك أي جزء من الخليقة فارغًا منه، بل كان يملأ كل الأشياء وهو باقٍ مع أبيه. لكنه يأتي بالتنازل ليُظهر لطفه علينا ويفتقدنا.",
      "father": "أثناسيوس الرسولي",
-     "work": "في تجسد الكلمة (De Incarnatione)",
+     "work": "تجسد الكلمة",
      "range": "الفصل 8",
      "orig": "the incorporeal and incorruptible and immaterial Word of God comes to our realm, howbeit he was not far from us before. For no part of Creation is left void of Him: He has filled all things everywhere, remaining present with His own Father. But He comes in condescension to show loving-kindness upon us, and to visit us.",
      "src": "https://www.newadvent.org/fathers/2802.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 4"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 4",
+     "tier": "fathers"
     },
     {
      "k": "القديس لاوون الكبير",
      "ref": "الطومس (الرسالة 28) 3",
      "quote": "لأنه هو الإله الحق وهو الإنسان الحق أيضًا: وفي هذا الاتحاد لا كذب، لأن اتضاع البشرية وعلو اللاهوت يلتقيان هناك. فكما أن الله لا يتغير بإظهاره الرحمة، كذلك الإنسان لا يُبتلع بالكرامة.",
-     "father": "لاوون الكبير، أسقف روما",
+     "father": "لاون الكبير",
      "work": "الطومس إلى فلافيانوس (الرسالة 28)",
      "range": "الفصل 3",
      "orig": "For He who is true God is also true man: and in this union there is no lie, since the humility of manhood and the loftiness of the Godhead both meet there. For as God is not changed by the showing of pity, so man is not swallowed up by the dignity.",
      "src": "https://www.newadvent.org/fathers/3604028.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 12"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 12",
+     "tier": "fathers"
     }
    ]
   },

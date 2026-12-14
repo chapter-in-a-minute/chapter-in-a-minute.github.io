@@ -221,26 +221,28 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "أوسابيوس القيصري",
+     "k": "يوسابيوس القيصري",
      "ref": "زعيم هرطقة «الأطهار»",
-     "father": "أوسابيوس القيصري",
+     "father": "يوسابيوس القيصري",
      "work": "تاريخ الكنيسة",
      "range": "الكتاب السادس، الفصل 43، §1",
      "quote": "«وبعد هذا، نوفاتوس، وهو قسّ في كنيسة روما، انتفخ بالتكبّر على هؤلاء الأشخاص، كما لو لم يبقَ لهم رجاء خلاص، ولا لو فعلوا كل ما يخصّ توبة حقيقية ونقية، فصار زعيم هرطقة الذين يسمّون أنفسهم، في كبرياء خيالهم، «الأطهار».»",
      "orig": "After this, Novatus, a presbyter of the church at Rome, being lifted up with arrogance against these persons, as if there was no longer for them a hope of salvation, not even if they should do all things pertaining to a genuine and pure conversion, became leader of the heresy of those who, in the pride of their imagination, call themselves Cathari.",
      "src": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_I/Church_History_of_Eusebius/Book_VI/Chapter_43",
-     "srcName": "Wikisource — Nicene and Post-Nicene Fathers, Ser. II, Vol. 1"
+     "srcName": "Wikisource — Nicene and Post-Nicene Fathers, Ser. II, Vol. 1",
+     "tier": "fathers"
     },
     {
-     "k": "أوسابيوس القيصري",
+     "k": "يوسابيوس القيصري",
      "ref": "قرار مجمع روما: أدوية التوبة",
-     "father": "أوسابيوس القيصري",
+     "father": "يوسابيوس القيصري",
      "work": "تاريخ الكنيسة",
      "range": "الكتاب السادس، الفصل 43، §2",
      "quote": "«حينئذ اجتمع مجمع كبير جدًّا في روما، من ستين أسقفًا وعددٍ كبير من القسوس والشمامسة... وتقرّر بقرار من الجميع أن نوفاتوس ومن انضم إليه ومن تبنّى رأيه المبغض لإخوته وغير الإنساني، يُعتبرون عند الكنيسة غرباء؛ أما الذين سقطوا في سوء الحظ من الإخوة فيجب أن يُشفَوا، وأن يُخدَموا بأدوية التوبة.»",
      "orig": "There upon a very large synod assembled at Rome, of bishops in number sixty, and a great many more presbyters and deacons; while the pastors of the remaining provinces deliberated in their places privately concerning what ought to be done. A decree was confirmed by all, that Novatus and those who joined with him, and those who adopted his brother-hating and inhuman opinion, should be considered by the church as strangers; but that they should heal such of the brethren as had fallen into misfortune, and should minister to them with the medicines of repentance.",
      "src": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_I/Church_History_of_Eusebius/Book_VI/Chapter_43",
-     "srcName": "Wikisource — Nicene and Post-Nicene Fathers, Ser. II, Vol. 1"
+     "srcName": "Wikisource — Nicene and Post-Nicene Fathers, Ser. II, Vol. 1",
+     "tier": "fathers"
     }
    ]
   },

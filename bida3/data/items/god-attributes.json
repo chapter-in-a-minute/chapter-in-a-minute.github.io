@@ -197,13 +197,14 @@
     {
      "k": "القديس أغسطينوس",
      "ref": "ما أنت يا إلهي",
-     "father": "أغسطينوس",
+     "father": "أوغسطينوس",
      "work": "الاعترافات",
      "range": "الكتاب الأول، الفصل 4",
      "quote": "«فما أنت إذًا يا إلهي؟ أنت العليّ الأعظم، الأقدر، القادر على كل شيء؛ الأرحم والأعدل؛ الأخفى والأقرب؛ الأجمل والأقوى؛ الثابت وأنت غير محصور؛ غير المتغيّر وأنت تغيّر كل شيء؛ لا جديد ولا عتيق، وأنت تجدّد كل شيء.»",
      "orig": "What, then, are You, O my God — what, I ask, but the Lord God? ... Most high, most excellent, most potent, most omnipotent; most piteous and most just; most hidden and most near; most beauteous and most strong, stable, yet contained of none; unchangeable, yet changing all things; never new, never old; making all things new...",
      "src": "https://www.newadvent.org/fathers/110101.htm",
-     "srcName": "NPNF Ser. I, Vol. 1 — Confessions I.4"
+     "srcName": "NPNF Ser. I, Vol. 1 — Confessions I.4",
+     "tier": "fathers"
     },
     {
      "k": "القديس يوحنا الدمشقي",
@@ -214,7 +215,8 @@
      "quote": "«فالله إذًا غير محدود وغير مدرك، وكل ما يُدرك منه هو أنه غير محدود وغير مدرك. وكل ما نُثبته لله لا يُظهر طبيعة الله، بل صفات طبيعته فقط. فحين تقول عنه إنه صالح وبار وحكيم، فأنت لا تخبر عن طبيعته بل عن صفات طبيعته.»",
      "orig": "God then is infinite and incomprehensible and all that is comprehensible about Him is His infinity and incomprehensibility. But all that we can affirm concerning God does not show forth God's nature, but only the qualities of His nature. For when you speak of Him as good, and just, and wise, and so forth, you do not tell God's nature but only the qualities of His nature.",
      "src": "https://www.newadvent.org/fathers/33041.htm",
-     "srcName": "NPNF Ser. II, Vol. 9 — Exposition I.4"
+     "srcName": "NPNF Ser. II, Vol. 9 — Exposition I.4",
+     "tier": "fathers"
     }
    ]
   },

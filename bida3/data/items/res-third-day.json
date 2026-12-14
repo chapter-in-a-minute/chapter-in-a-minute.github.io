@@ -196,12 +196,13 @@
      "k": "القديس كيرلس الأورشليمي",
      "ref": "الإيمان بالقيامة عقيدة الكنيسة",
      "father": "كيرلس الأورشليمي",
-     "work": "العظات التعليمية (Catecheses)",
+     "work": "العظات التعليمية (الكاتيكيزم)",
      "range": "العظة 18، الفقرة 1",
      "quote": "«فالإيمان بقيامة الأموات وصية عظيمة وتعليم عظيم للكنيسة المقدسة الجامعة؛ عظيم وضروري جدًا، يُنكر عليه كثيرون، لكنه مضمون بالحق.»",
      "orig": "Faith therefore in the Resurrection of the dead, is a great commandment and doctrine of the Holy Catholic Church; great and most necessary, though gainsaid by many, yet surely warranted by the truth.",
      "src": "https://www.newadvent.org/fathers/310118.htm",
-     "srcName": "NPNF Ser. II, Vol. 7 — Catechetical Lecture 18, §1"
+     "srcName": "NPNF Ser. II, Vol. 7 — Catechetical Lecture 18, §1",
+     "tier": "fathers"
     }
    ]
   },

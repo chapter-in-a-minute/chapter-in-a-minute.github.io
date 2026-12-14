@@ -229,24 +229,26 @@
     {
      "k": "القديس أغسطينوس",
      "ref": "من الذي يعطي الإيمان",
-     "father": "أغسطينوس",
+     "father": "أوغسطينوس",
      "work": "الرد على بيتيليان الدوناتي",
      "range": "المقالة الأولى، الفصل 5، §6",
      "quote": "«فأين هو الأصل الذي منه ينبت؟ وأين هو الجذر الذي هو فرعه؟ وأين الرأس الذي هو مبتدؤه؟ أيمكن أن يكون — حين لا يكون المعمَّد عالمًا بعدم أمانة معمِّده — أن المسيح هو الذي يعطي الإيمان، والمسيح هو الأصل والجذر والرأس؟ ويل لجرأة البشر وغرورهم! لماذا لا تسمحون بأن المسيح هو دائمًا الذي يعطي الإيمان، ليصنع الإنسان مسيحيًّا بإعطائه إياه؟ لماذا لا تسمحون بأن المسيح هو دائمًا أصل المسيحي، وأن المسيحي يضرب جذره في المسيح دائمًا، وأن المسيح هو رأس المسيحي؟»",
      "orig": "Where is the origin from which he springs? Where is the root of which he is a shoot? Where the head which is his starting-point? Can it be, that when he who is baptized is unaware of the faithlessness of his baptizer, it is then Christ who gives faith, it is then Christ who is the origin and root and head? Alas for human rashness and conceit! Why do you not allow that it is always Christ who gives faith, for the purpose of making a man a Christian by giving it? Why do you not allow that Christ is always the origin of the Christian, that the Christian always plants his root in Christ, that Christ is the head of the Christian?",
      "src": "https://www.newadvent.org/fathers/14091.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 4"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 4",
+     "tier": "fathers"
     },
     {
      "k": "القديس أغسطينوس",
      "ref": "كلام بيتيليان وحكمه عليه",
-     "father": "أغسطينوس",
+     "father": "أوغسطينوس",
      "work": "الرد على بيتيليان الدوناتي",
      "range": "المقالة الأولى، الفصل 2، §3",
      "quote": "«فمن أين يتطهّر الإنسان الذي يقبل المعمودية، إذا كان ضمير المعطي نجسًا دون علم من يقبلها؟ وخصوصًا وهو يقول: «فالذي يأخذ إيمانًا من غير أمين، لا يأخذ إيمانًا بل دينونة». فها هو غير الأمين واقف ليعمّد، والذي يجب أن يُعمَّد جاهل بغدره: ماذا تظن أنه يأخذ؟ إيمانًا أم دينونة؟ فإن قلت إيمانًا، فقد سلّمت بأنه يمكن أن يأخذ الإنسان إيمانًا لا دينونة من غير أمين... وذلك القول الأول يكون باطلًا.»",
      "orig": "Whence, then, is a man to be cleansed who receives baptism, when the conscience of the giver is polluted without the knowledge of him who is to receive it? Especially when he goes on to say, For he who receives faith from the faithless receives not faith, but guilt. There stands before us one that is faithless ready to baptize, and he who should be baptized is ignorant of his faithlessness: what think you that he will receive? Faith, or guilt? If you answer faith, then you will grant that it is possible that a man should receive not guilt, but faith, from him that is faithless... and the former saying will be false.",
      "src": "https://www.newadvent.org/fathers/14091.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 4"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 4",
+     "tier": "fathers"
     }
    ]
   },

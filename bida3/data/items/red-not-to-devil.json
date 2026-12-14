@@ -191,24 +191,26 @@
     {
      "k": "لاوون الكبير أسقف روما",
      "ref": "لماذا أخذ طبيعتنا",
-     "father": "لاوون الكبير",
+     "father": "لاون الكبير",
      "work": "الطومس إلى فلافيانوس (الرسالة 28)",
      "range": "الفصل 3",
      "quote": "«لأننا ما كنا نقدر أن نغلب رئيس الخطية والموت، إن لم يأخذ طبيعتنا ويجعلها له، هو الذي لم تُدنّسه خطية ولم يُمسكه موت.»",
      "orig": "For we should not now be able to overcome the author of sin and death unless He took our nature on Him and made it His own, whom neither sin could pollute nor death retain.",
      "src": "https://www.newadvent.org/fathers/3604028.htm",
-     "srcName": "NPNF Ser. II, Vol. 12 — Letter 28 (Tome), ch. 3"
+     "srcName": "NPNF Ser. II, Vol. 12 — Letter 28 (Tome), ch. 3",
+     "tier": "fathers"
     },
     {
      "k": "القديس أثناسيوس الرسولي",
      "ref": "الموت أوقف الوباء",
      "father": "أثناسيوس الرسولي",
-     "work": "في تجسد الكلمة",
+     "work": "تجسد الكلمة",
      "range": "الفصل 9",
      "quote": "«الكلمة، إذ كان الموت وحده هو الذي يوقف الوباء، أخذ جسدًا قابلًا للموت، حتى إذا اتحد به صار صالحًا للجميع.»",
      "orig": "The Word, since death alone could stay the plague, took a mortal body which, united with Him, should avail for all.",
      "src": "https://www.newadvent.org/fathers/2802.htm",
-     "srcName": "NPNF Ser. II, Vol. 4 — On the Incarnation, ch. 9"
+     "srcName": "NPNF Ser. II, Vol. 4 — On the Incarnation, ch. 9",
+     "tier": "fathers"
     }
    ]
   },

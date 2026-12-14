@@ -189,12 +189,16 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "لا شاهد مباشر",
-     "ref": "إقرار صريح",
-     "body": [
-      "لم نجد لهذا المعنى شاهدًا أبويًّا مباشرًا بالنص الذي تحققنا منه في هذه الجولة.",
-      "وتركنا الآيات تشيل الحِمل، بدل أن ننسب لآبٍ ما لم يقله."
-     ]
+     "k": "القديس أمبروسيوس أسقف ميلانو",
+     "ref": "في التوبة، الكتاب 1، الفصل 1",
+     "father": "أمبروسيوس أسقف ميلانو",
+     "work": "في التوبة (De Paenitentia)",
+     "range": "الكتاب 1، الفصل 1",
+     "quote": "«…فهي وحدها الفضيلة التي أدت إلى نمو الكنيسة التي طلبها الرب بثمن دمه، مقتديةً بلطف السماء، وقاصدةً فداء الجميع… لأنه مكتوب أن الراعي في الإنجيل حمل الخروف المتعب ولم يطرحه.»",
+     "orig": "Moreover, it is the only virtue which has led to the increase of the Church which the Lord sought at the price of His own Blood, imitating the lovingkindness of heaven, and aiming at the redemption of all… For we read that the Shepherd in the Gospel carried the weary sheep, and did not cast it off.",
+     "src": "https://www.newadvent.org/fathers/34061.htm",
+     "srcName": "NPNF Ser. II, Vol. 10 — Ambrose, Concerning Repentance",
+     "tier": "fathers"
     }
    ]
   },

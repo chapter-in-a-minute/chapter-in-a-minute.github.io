@@ -196,12 +196,13 @@
      "k": "القديس كليمنت الروماني",
      "ref": "القيامة في الطبيعة",
      "father": "كليمنت الروماني",
-     "work": "الرسالة إلى كورنثوس (1 Clement)",
+     "work": "الرسالة الأولى إلى أهل كورنثوس",
      "range": "الفصل 24",
      "quote": "«لنعتبر، أيها الأحباء، كيف يُظهر لنا الرب دائمًا أن هناك قيامة آتية، وقد جعل الرب يسوع المسيح باكورتها بإقامته من الأموات. لنتأمل القيامة التي تحدث في كل حين: الليل ينام والنهار يقوم.»",
      "orig": "Let us consider, beloved, how the Lord continually proves to us that there shall be a future resurrection, of which He has rendered the Lord Jesus Christ the first-fruits by raising Him from the dead. Let us contemplate, beloved, the resurrection which is at all times taking place. Day and night declare to us a resurrection.",
      "src": "https://www.newadvent.org/fathers/1010.htm",
-     "srcName": "ANF Vol. 1 — First Epistle of Clement, ch. 24"
+     "srcName": "ANF Vol. 1 — First Epistle of Clement, ch. 24",
+     "tier": "fathers"
     }
    ]
   },

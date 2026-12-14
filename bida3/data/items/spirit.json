@@ -200,23 +200,25 @@
      "k": "القديس أثناسيوس الرسولي",
      "ref": "الرسالة الأولى، الفقرة 32",
      "quote": "إذًا فالكتب الإلهية تُظهر بثبات أن الروح القدس ليس مخلوقًا، بل هو خاص بالكلمة وبألوهة الآب.",
-     "father": "أثناسيوس الإسكندري",
+     "father": "أثناسيوس الرسولي",
      "work": "الرسائل إلى سرابيون عن الروح القدس (Epistulae ad Serapionem)",
      "range": "الرسالة الأولى، الفقرة 32",
      "orig": "The divine Scriptures, then, consistently show that the Holy Spirit is not a creature, but is proper to the Word and to the Godhead of the Father.",
      "src": "https://catholiclibrary.org/library/view?docId=%2FSynchronized-EN%2Fnpnf.Athanasius.EpistlestoSerapion.en.html",
-     "srcName": "catholiclibrary.org — Letters to Serapion"
+     "srcName": "catholiclibrary.org — Letters to Serapion",
+     "tier": "fathers"
     },
     {
      "k": "القديس غريغوريوس النزينزي",
      "ref": "الخطبة اللاهوتية الخامسة (31)، 6",
      "quote": "لكن إن كان الروح جوهرًا لا صفةً لجوهر، فسيُتصوَّر إما مخلوقًا لله وإما إلهًا؛ فليس بين هذين شيء، ولا حتى الذين اخترعوا «عنز الأيل» تخيّلوه. فإن كان مخلوقًا، فكيف نؤمن به؟ وكيف نُكمَّل فيه؟ لأن الإيمان بشيء والإيمان عنه ليسا شيئًا واحدًا؛ الأول للاهوت، والآخر لأي شيء. وإن كان إلهًا، فهو ليس مخلوقًا ولا مصنوعًا ولا عبدًا زميلًا، ولا شيئًا من هذه الألقاب الوضيعة.",
      "father": "غريغوريوس النزينزي",
-     "work": "الخطبة اللاهوتية الخامسة، عن الروح القدس",
+     "work": "الخطب اللاهوتية الخمس",
      "range": "الفصل 6",
      "orig": "But if He is a Substance and not an attribute of Substance, He will be conceived of either as a Creature of God, or as God. For anything between these two, whether having nothing in common with either, or a compound of both, not even they who invented the goat-stag could imagine. Now, if He is a creature, how do we believe in Him, how are we made perfect in Him? For it is not the same thing to believe IN a thing and to believe About it. The one belongs to Deity, the other to—anything. But if He is God, then He is neither a creature, nor a thing made, nor a fellow servant, nor any of these lowly appellations.",
      "src": "https://www.newadvent.org/fathers/310231.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 7"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 7",
+     "tier": "fathers"
     }
    ]
   },

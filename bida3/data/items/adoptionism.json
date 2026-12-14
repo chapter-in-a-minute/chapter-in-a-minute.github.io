@@ -202,22 +202,24 @@
      "ref": "تفنيد كل الهرطقات، الكتاب 10، الفصل 19",
      "quote": "أدخل ثيودوتس البيزنطي هرطقة هذا وصفها: أنه قال إن يسوع لم يأخذ جسدًا في بطن العذراء، بل إن المسيح نزل على يسوع بعد ذلك عند معموديته في صورة حمامة… أما ثيودوتس فيعمد إلى إنكار لاهوت المسيح.",
      "father": "هيبوليتوس",
-     "work": "تفنيد كل الهرطقات (Refutatio Omnium Haeresium)",
+     "work": "الرد على كل الهرطقات",
      "range": "الكتاب 10، الفصل 19",
      "orig": "But Theodotus of Byzantium introduced a heresy of the following description ... he maintained that Jesus had not assumed flesh in the womb of the Virgin, but that afterwards Christ descended upon Jesus at His baptism in form of a dove. ... Theodotus, however, determines to deny the divinity of Christ.",
      "src": "https://www.newadvent.org/fathers/050110.htm",
-     "srcName": "New Advent — ANF Vol. 5"
+     "srcName": "New Advent — ANF Vol. 5",
+     "tier": "fathers"
     },
     {
      "k": "يوسابيوس القيصري",
      "ref": "التاريخ الكنسي 5: 28، فقرة 6",
      "quote": "وكيف لا يخجلون إذ يتكلمون هكذا زورًا عن فيكتور، وهم يعلمون جيدًا أنه قطع من الشركة ثيودوتس الإسكافي، زعيم هذه الردة المنكرة لله وأباها، وأول من أعلن أن المسيح مجرد إنسان؟",
-     "father": "يوسابيوس القيصري (نقلًا عن كاتب قديم)",
+     "father": "يوسابيوس القيصري",
      "work": "التاريخ الكنسي (Historia Ecclesiastica)",
      "range": "الكتاب 5، الفصل 28، فقرة 6",
      "orig": "And how is it that they are not ashamed to speak thus falsely of Victor, knowing well that he cut off from communion Theodotus, the cobbler, the leader and father of this God-denying apostasy, and the first to declare that Christ is mere man?",
      "src": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_I/Church_History_of_Eusebius/Book_V/Chapter_28",
-     "srcName": "Wikisource — NPNF Ser. II, Vol. 1"
+     "srcName": "Wikisource — NPNF Ser. II, Vol. 1",
+     "tier": "fathers"
     }
    ]
   },

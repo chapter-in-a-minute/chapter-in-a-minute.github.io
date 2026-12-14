@@ -76,8 +76,8 @@
     {
      "k": "قيامتنا على مثاله",
      "body": [
-      "«الذي سيغيّر شكل جسد تواضعنا ليكون على صورة جسد مجده» (فيلبي 3: 21).",
-      "و«إن كان روح الذي أقام يسوع من الأموات ساكنًا فيكم، فالذي أقام المسيح من الأموات سيحيي أجسادكم المائتة أيضًا» (رومية 8: 11)."
+      "«الذي سيغيّر شكل جسد تواضعنا ليكون على صورة جسد مجده» (فيلبي 3: 21)، و«الذي أقام المسيح من الأموات سيحيي أجسادكم المائتة أيضًا» (رومية 8: 11).",
+      "والدلالة أن القيامة ليست نجاة النفس من الجسد، بل تغيير شكل الجسد نفسه: الجسد الذي يموت هو الذي يُقام، لكن على صورة جسد المسيح الممجد. ولهذا كان القبر الفارغ جزءًا من البشارة لا زينة لها."
      ]
     }
    ]
@@ -200,12 +200,13 @@
      "k": "القديس كيرلس الأورشليمي",
      "ref": "جمع الجسد المتفرق",
      "father": "كيرلس الأورشليمي",
-     "work": "العظات التعليمية (Catecheses)",
+     "work": "العظات التعليمية (الكاتيكيزم)",
      "range": "العظة 18، الفقرة 3",
      "quote": "«الهند بعيدة عن أرض القوط، وإسبانيا بعيدة عن فارس — بالنسبة إليك أيها الإنسان الضعيف الصغير؛ أما عند الله الذي يمسك كل الأرض في راحته، فكل شيء قريب. فأنت تفصل ما في يدك، ولا يقدر الله أن يفصل ما في يده ويُعيده إلى موضعه؟»",
      "orig": "To you, poor little feeble man, India is far from the land of the Goths, and Spain from Persia; but to God, who holds the whole earth in the hollow of His hand, all things are near at hand... Can you then separate the things in your hand, and cannot God separate the things contained in His hand, and restore them to their proper place?",
      "src": "https://www.newadvent.org/fathers/310118.htm",
-     "srcName": "NPNF Ser. II, Vol. 7 — Catechetical Lecture 18, §3"
+     "srcName": "NPNF Ser. II, Vol. 7 — Catechetical Lecture 18, §3",
+     "tier": "fathers"
     }
    ]
   },

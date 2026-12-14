@@ -198,13 +198,14 @@
     {
      "k": "القديس إيرينيوس",
      "ref": "حياة بلا ضابط",
-     "father": "إيرينيوس أسقف ليون",
-     "work": "ضد الهرطقات (Adversus Haereses)",
+     "father": "إيرينيئوس",
+     "work": "ضد الهرطقات",
      "range": "الكتاب الأول، الفصل 26، فقرة 3",
      "quote": "«النيقولاويون هم أتباع ذلك نقولا الذي كان واحدًا من السبعة الذين أقامهم الرسل أولًا للشماسية. وهم يعيشون حياة انحلال بلا ضابط. وقد أشار إليهم سفر رؤيا يوحنا بوضوح، إذ يمثّلهم وهم يعلّمون أنه لا فرق بين أن يُزنى وأن تُؤكل ذبائح الأصنام.»",
      "orig": "The Nicolaitanes are the followers of that Nicolas who was one of the seven first ordained to the diaconate by the apostles. They lead lives of unrestrained indulgence... [they are represented] as teaching that it is a matter of indifference to practise adultery, and to eat things sacrificed to idols.",
      "src": "https://www.newadvent.org/fathers/0103126.htm",
-     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.26.3"
+     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies I.26.3",
+     "tier": "fathers"
     }
    ]
   },

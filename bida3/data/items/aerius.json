@@ -243,7 +243,8 @@
      "quote": "«الأيريون: أيريوس كان من البُنطس... وكان قسًّا للأسقف أوسطاثيوس الذي اتُّهم ظلمًا بالأريوسية. ولأن أيريوس لم يُصبَح أسقفًا هو نفسه، علّم تعاليم كثيرة مضادة للكنيسة، وكان أريوسيًّا كاملًا في الإيمان لكنه زاد عليها. يقول إنه لا يجب أن نقدّم تقدمات عن الذين رقدوا، ويمنع الصوم يوم الأربعاء والجمعة وفي الصوم وفي زمن الفصح.»",
      "orig": "Aerians. Aerius was from Pontus; he still survives as a trial to the world. He was a presbyter of the bishop Eustathius who was slanderously accused of Arianism. And because Aerius was not made bishop himself he taught many doctrines contrary to those of the church and was a complete Arian in faith but carried it further. He says we must not make offerings for those who have fallen asleep before us, and forbids fasting on Wednesday and Friday, and in Lent and Paschal time.",
      "src": "",
-     "srcName": "الباناريون 75 — ترجمة إنجليزية منشورة"
+     "srcName": "الباناريون 75 — ترجمة إنجليزية منشورة",
+     "tier": "fathers"
     },
     {
      "k": "القديس أبيفانيوس القبرصي",
@@ -254,18 +255,20 @@
      "quote": "«وكان أريوسيًّا كاملًا في الإيمان لكنه زاد عليها» — أي إن بدعته الخاصة ليست الآريوسية، بل ما زادها به: إنكار التقدمة عن الراقدين، وتحريم الأصوام، وإنكار الفرق بين الأسقف والقس.",
      "orig": "",
      "src": "",
-     "srcName": "الباناريون 75"
+     "srcName": "الباناريون 75",
+     "tier": "fathers"
     },
     {
      "k": "التعليم الرباني (الديداخي)",
      "ref": "أيام الصوم",
-     "father": "الديداخي (تعليم الرسل)",
+     "father": "الديداخي",
      "work": "التعليم الرباني",
      "range": "الفصل 8",
      "quote": "«ولا تكن أصوامكم مع المرائين، لأنهم يصومون الثاني والخامس من الأسبوع؛ وأما أنتم فصوموا الرابع (الأربعاء) ويوم الاستعداد (الجمعة).»",
      "orig": "But let not your fasts be with the hypocrites; for they fast on the second and fifth day of the week; but fast on the fourth day and the Preparation (Friday).",
      "src": "https://www.newadvent.org/fathers/0714.htm",
-     "srcName": "Didache 8 (ANF Vol. 7)"
+     "srcName": "Didache 8 (ANF Vol. 7)",
+     "tier": "fathers"
     }
    ]
   },

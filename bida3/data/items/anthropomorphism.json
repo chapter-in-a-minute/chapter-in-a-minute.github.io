@@ -201,29 +201,32 @@
      "quote": "«...حتى إنه قد نشأت، بسبب هذا التفسير البغيض، هرطقة تُسمّى هرطقة الأنثروبومورفيت، وهي تُصرّ بعناد على أن جوهر اللاهوت اللانهائي البسيط مصوغ على خطوطنا وهيئتنا البشرية. وهذا ما يمقته كل من تعلّم تعليم الكنيسة الجامعة بوصفه تجديفًا وثنيًّا.»",
      "orig": "...so that actually there has arisen owing to this hateful interpretation a heresy called that of the Anthropomorphites, which maintains with obstinate perverseness that the infinite and simple substance of the Godhead is fashioned in our lineaments and human configuration. Which however any one who has been taught the Catholic doctrine will abhor as heathenish blasphemy.",
      "src": "https://www.newadvent.org/fathers/350810.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 11"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 11",
+     "tier": "fathers"
     },
     {
      "k": "القديس أغسطينوس",
      "ref": "كنت أتصور الله جسدًا",
-     "father": "أغسطينوس",
+     "father": "أوغسطينوس",
      "work": "الاعترافات",
      "range": "الكتاب الخامس، الفصل 7",
      "quote": "«ولأني، حين أردت أن أتأمل إلهي، لم أكن أعرف ما أفكر فيه إلا كتلةً من الأجساد (لأن ما ليس كذلك لم يكن يبدو لي شيئًا)، كان هذا أعظم أسباب ضلالي الذي لا مفرّ منه وأكاد أقول السبب الوحيد.»",
      "orig": "And because, when I desired to meditate on my God, I knew not what to think of but a mass of bodies (for what was not such did not seem to me to be), this was the greatest and almost sole cause of my inevitable error.",
      "src": "https://www.newadvent.org/fathers/110105.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 1"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. I, Vol. 1",
+     "tier": "fathers"
     },
     {
      "k": "القديس أغسطينوس",
      "ref": "الصورة في النفس العاقلة",
-     "father": "أغسطينوس",
-     "work": "في الثالوث",
+     "father": "أوغسطينوس",
+     "work": "عن الثالوث القدوس",
      "range": "الكتاب الرابع عشر، الفصل 4",
      "quote": "«يجب أن نطلب في نفس الإنسان، أي في النفس العاقلة أو الذهنية، صورة الخالق المغروسة في خلودها... فإنها على صورة الله من هذه الجهة: أنها قادرة أن تستخدم العقل والذهن لتفهم الله وتنظر إليه.»",
      "orig": "we must find in the soul of man, i.e., the rational or intellectual soul, that image of the Creator which is immortally implanted in its immortality... if it is made after the image of God in respect to this, that it is able to use reason and intellect in order to understand and behold God.",
      "src": "https://www.newadvent.org/fathers/130114.htm",
-     "srcName": "NPNF Ser. I, Vol. 3 — On the Trinity XIV.4"
+     "srcName": "NPNF Ser. I, Vol. 3 — On the Trinity XIV.4",
+     "tier": "fathers"
     }
    ]
   },

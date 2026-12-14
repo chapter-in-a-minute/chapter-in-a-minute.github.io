@@ -192,11 +192,28 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "لا شاهد مباشر",
-     "ref": "إقرار صريح",
-     "body": [
-      "لم نجد لهذا المعنى شاهدًا أبويًّا مباشرًا بالنص الذي تحققنا منه في هذه الجولة. وتركنا الآيات تشيل الحِمل، بدل أن ننسب لآبٍ ما لم نتحقق منه."
-     ]
+     "k": "القديس قبرصيان أسقف قرطاجنة",
+     "ref": "وحدانية الكنيسة، الفصل 5",
+     "father": "قبرصيان",
+     "work": "وحدانية الكنيسة الكاثوليكية (De Catholicae Ecclesiae Unitate)",
+     "range": "الفصل 5",
+     "quote": "«…تنشر أشعتها على كل العالم، ومع ذلك فهو نور واحد منتشر في كل مكان، ووحدانية الجسد لا تنفصل. وثمرها الفائض يبسط أغصانه على كل المسكونة. وتوسّع أنهارها بفيض، لكن رأسها واحد وينبوعها واحد؛ وهي أم واحدة كثيرة الثمر: من أحشائها نُولَد، ومن لبنها نُغذَّى، وبروحها نحيا.»",
+     "orig": "…spreads forth her rays over the whole world, yet it is one light which is everywhere diffused, nor is the unity of the body separated. Her fruitful abundance spreads her branches over the whole world. She broadly expands her rivers, liberally flowing, yet her head is one, her source one; and she is one mother, plentiful in the results of fruitfulness: from her womb we are born, by her milk we are nourished, by her spirit we are animated.",
+     "src": "https://www.newadvent.org/fathers/050701.htm",
+     "srcName": "ANF Vol. 5 — Cyprian, On the Unity of the Church",
+     "tier": "fathers"
+    },
+    {
+     "k": "الأب أنطونيوس فكري",
+     "ref": "الأسرار السبعة: الكنيسة جسد المسيح",
+     "father": "أنطونيوس فكري",
+     "work": "الأسرار السبعة",
+     "range": "الكنيسة جسد المسيح",
+     "quote": "«بالمعمودية نتحد بجسد المسيح ونصبح أعضاء فيه… وباتحادنا به كأعضاء في جسده نصير كلنا جسدًا واحدًا هو الكنيسة، وهو رأس الجسد.»",
+     "orig": "",
+     "src": "",
+     "srcName": "الأب أنطونيوس فكري — كتاب «الأسرار السبعة»",
+     "tier": "coptic"
     }
    ]
   },

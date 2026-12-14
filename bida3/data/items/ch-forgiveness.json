@@ -195,24 +195,26 @@
     {
      "k": "التعليم (الديداخي)",
      "ref": "اعترفوا بخطاياكم",
-     "father": "التعليم (الديداخي)",
+     "father": "الديداخي",
      "work": "تعليم الرب للأمم",
      "range": "الفصل 14",
      "quote": "«وفي كل يوم ربّ اجتمعوا واكسروا خبزًا واشكروا، بعد أن تعترفوا بخطاياكم، حتى يكون ذبيحتكم نقيّة.»",
      "orig": "But every Lord's day gather yourselves together, and break bread, and give thanksgiving after having confessed your transgressions, that your sacrifice may be pure.",
      "src": "https://www.newadvent.org/fathers/0714.htm",
-     "srcName": "ANF Vol. 7 — The Didache, ch. 14"
+     "srcName": "ANF Vol. 7 — The Didache, ch. 14",
+     "tier": "fathers"
     },
     {
      "k": "القديس قبرصيان",
      "ref": "أعطى الرسل السلطان",
-     "father": "قبرصيان أسقف قرطاجنة",
+     "father": "قبرصيان",
      "work": "في وحدة الكنيسة (De unitate Ecclesiae)",
      "range": "الفصل 4",
      "quote": "«وقال: كما أرسلني الآب أرسلكم أيضًا. اقبلوا الروح القدس. من غفرتم خطاياه تُغفر له، ومن أمسكتم خطاياه تُمسك... لكي يُظهر الوحدة، رتّب بسلطانه أصل تلك الوحدة مبتدئًا من واحد.»",
      "orig": "As the Father has sent me, even so send I you: Receive the Holy Ghost: Whose soever sins you remit, they shall be remitted unto him; and whose soever sins you retain, they shall be retained; yet, that He might set forth unity, He arranged by His authority the origin of that unity, as beginning from one.",
      "src": "https://www.newadvent.org/fathers/050701.htm",
-     "srcName": "ANF Vol. 5 — Cyprian, On the Unity of the Church, ch. 4"
+     "srcName": "ANF Vol. 5 — Cyprian, On the Unity of the Church, ch. 4",
+     "tier": "fathers"
     }
    ]
   },

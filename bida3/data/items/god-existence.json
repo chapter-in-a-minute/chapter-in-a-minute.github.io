@@ -226,12 +226,13 @@
      "k": "القديس غريغوريوس النزينزي",
      "ref": "العين والناموس الطبيعي",
      "father": "غريغوريوس النزينزي",
-     "work": "العظات اللاهوتية",
+     "work": "الخطب اللاهوتية الخمس",
      "range": "العظة 28، الفقرة 6",
      "quote": "«إن أعيننا نفسها وناموس الطبيعة يُعلّماننا أن الله موجود، وأنه العلة الفاعلة والحافظة لكل الأشياء: أعيننا، لأنها تقع على الأشياء المنظورة فتراها في ثبات وتقدّم جميلين؛ وناموس الطبيعة، لأنه من خلال هذه الأشياء المنظورة ونظامها يستدل على صانعها. فكيف كان لهذا الكون أن يوجد أو أن يُركَّب، إن لم يكن الله قد دعاه إلى الوجود وحفظه؟»",
      "orig": "Now our very eyes and the Law of Nature teach us that God exists and that He is the Efficient and Maintaining Cause of all things: our eyes, because they fall on visible objects, and see them in beautiful stability and progress, immovably moving and revolving if I may so say; natural Law, because through these visible things and their order, it reasons back to their Author. For how could this Universe have come into being or been put together, unless God had called it into existence, and held it together?",
      "src": "https://www.newadvent.org/fathers/310228.htm",
-     "srcName": "NPNF Ser. II, Vol. 7 — Oration 28, VI"
+     "srcName": "NPNF Ser. II, Vol. 7 — Oration 28, VI",
+     "tier": "fathers"
     },
     {
      "k": "القديس يوحنا الدمشقي",
@@ -242,7 +243,8 @@
      "quote": "«فظاهر إذًا أن هناك إلهًا. وأما ما هو في جوهره وطبيعته فغير مدرك ولا معلوم البتة.»",
      "orig": "It is plain, then, that there is a God. But what He is in His essence and nature is absolutely incomprehensible and unknowable.",
      "src": "https://www.newadvent.org/fathers/33041.htm",
-     "srcName": "NPNF Ser. II, Vol. 9 — Exposition of the Orthodox Faith I.3"
+     "srcName": "NPNF Ser. II, Vol. 9 — Exposition of the Orthodox Faith I.3",
+     "tier": "fathers"
     }
    ]
   },

@@ -205,11 +205,12 @@
      "ref": "رسالة خلع أريوس",
      "quote": "ومن سمع في الإنجيل «الابن الوحيد»، و«به كان كل شيء»، ألا يمقت قولهم إنه واحد من المصنوعات؟ لأنه كيف يكون واحدًا من الأشياء التي بها كون؟ أو كيف يكون الابن الوحيد، وهو عندهم محسوب واحدًا من الباقين، إذ هو نفسه مخلوق وعمل؟ أو كيف يكون من العدم، والآب يقول: «قلبي أنطق بالكلمة الصالحة»، و«من البطن ولدتك قبل الصبح»؟",
      "father": "أثناسيوس الرسولي",
-     "work": "رسالة خلع أريوس (Depositio Arii)",
+     "work": "خلع أريوس",
      "range": "الرسالة (بلا تقسيم فصول في المصدر)",
      "orig": "Or who that has heard in the Gospel, the Only-begotten Son, and by Him were all things made, will not detest their declaration that He is one of the things that were made. For how can He be one of those things which were made by Himself? Or how can He be the Only-begotten, when, according to them, He is counted as one among the rest, since He is Himself a creature and a work? And how can He be made of things that were not, when the Father says, My heart has uttered a good Word, and Out of the womb I have begotten You before the morning star?",
      "src": "https://www.newadvent.org/fathers/2803.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 4"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 4",
+     "tier": "fathers"
     },
     {
      "k": "القديس أثناسيوس الرسولي",
@@ -220,7 +221,8 @@
      "range": "§1",
      "orig": "And from not perceiving this they of the sect of Arius, Eusebius and his fellows, indulge impiety against the Lord. For they say, if all things were delivered (meaning by 'all' the Lordship of Creation), there was once...",
      "src": "https://www.newadvent.org/fathers/2805.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 4"
+     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 4",
+     "tier": "fathers"
     }
    ]
   },
