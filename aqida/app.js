@@ -54,7 +54,7 @@
   function curtain(sub) {
     var s = settings();
     return '<div class="df-toprow">' +
-      '<a class="df-bk" href="/" aria-label="رجوع إلى بيت أبويا">' + I_BACK + '</a>' +
+      '<a class="df-bk" href="' + (OPEN_BAB ? '#/' : '/') + '" aria-label="' + (OPEN_BAB ? 'رجوع إلى فهرس الأبواب' : 'رجوع إلى بيت أبويا') + '">' + I_BACK + '</a>' +
       '<div class="df-tools">' +
       '<button class="tbtn df-tb" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn df-tb" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
