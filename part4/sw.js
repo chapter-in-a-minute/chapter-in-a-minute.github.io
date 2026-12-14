@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'part4-v64';
+const BUILD = 'part4-v65';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -158,7 +158,7 @@ async function clientsOpen() { try { const cs = await self.clients.matchAll({ ty
 var ASSETS = ['./', './index.html', './app.css', './app.js', './appbar.css', './appbar.js', './data.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './sfx/turn.webm', './sfx/turn.ogg', './sfx/turn.mp3', '/boot-guard.js', '/update-pill.js'];
+  './sfx/turn12.webm', './sfx/turn12.ogg', './sfx/turn12.mp3', '/boot-guard.js', '/update-pill.js'];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
