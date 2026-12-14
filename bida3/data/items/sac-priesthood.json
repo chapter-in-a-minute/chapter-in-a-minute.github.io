@@ -210,14 +210,14 @@
    "tiles": [
     {
      "k": "القديس إغناطيوس الأنطاكي",
-     "ref": "اتبعوا الأسقف",
+     "ref": "لا شيء بدون الأسقف والقسوس",
      "father": "إغناطيوس الأنطاكي",
-     "work": "الرسالة إلى أهل سميرنا",
-     "range": "الفصل 8",
-     "quote": "«انظروا أن تتبعوا جميعًا الأسقف، كما تبع يسوع المسيح الآب، والقسيسية كما تتبع الرسل، ووقّروا الشمامسة كوصية الله. لا يفعل أحد شيئًا مما يخصّ الكنيسة بدون الأسقف.»",
-     "orig": "See that you all follow the bishop, even as Jesus Christ does the Father, and the presbytery as you would the apostles; and reverence the deacons, as being the institution of God. Let no man do anything connected with the Church without the bishop.",
-     "src": "https://www.newadvent.org/fathers/0109.htm",
-     "srcName": "ANF Vol. 1 — Ignatius, Epistle to the Smyrnaeans, ch. 8",
+     "work": "الرسالة إلى أهل مغنيسيا",
+     "range": "الفصل 7",
+     "quote": "«فكما أن الرب لم يفعل شيئًا بدون الآب، إذ هو متحد به، لا من نفسه ولا بالرسل، كذلك لا تفعلوا شيئًا بدون الأسقف والقسوس… واجتمعوا في مكان واحد، فلتكن صلاة واحدة وطلبة واحدة وفكر واحد ورجاء واحد، في محبة وفرح بلا دنس.»",
+     "orig": "As therefore the Lord did nothing without the Father, being united to Him, neither by Himself nor by the apostles, so neither do anything without the bishop and presbyters. Neither endeavour that anything appear reasonable and proper to yourselves apart; but being come together into the same place, let there be one prayer, one supplication, one mind, one hope, in love and in joy undefiled.",
+     "src": "https://www.newadvent.org/fathers/0105.htm",
+     "srcName": "ANF Vol. 1 — Ignatius, Epistle to the Magnesians",
      "tier": "fathers"
     }
    ]

@@ -189,14 +189,14 @@
    "tiles": [
     {
      "k": "القديس أغسطينوس",
-     "ref": "يأتي ليدين الأحياء والأموات",
+     "ref": "يوم الدينونة آتٍ",
      "father": "أوغسطينوس",
      "work": "مدينة الله",
-     "range": "الكتاب العشرون، الفصل 20",
-     "quote": "«هذه الكلمات تُعلن بوضوح شديد قيامة الأموات الآتية، حين يأتي الرب المسيح ليدين الأحياء والأموات.»",
-     "orig": "These words of the apostle most distinctly proclaim the future resurrection of the dead, when the Lord Christ shall come to judge the quick and the dead.",
+     "range": "الكتاب 20، الفصل 5",
+     "quote": "«المخلص نفسه، وهو يوبّخ المدن التي صنع فيها أعمالًا عظيمة ولم تؤمن، ويقارنها بمدن غريبة عنها، يقول: «وأقول لكم إن صور وصيدا يكون لهما في يوم الدينونة حالة أخف مما لكم»… بهذا يتنبأ بأوضح بيان أن يوم دينونة سيأتي.»",
+     "orig": "The Saviour Himself, while reproving the cities in which He had done great works, but which had not believed, and while setting them in unfavorable comparison with foreign cities, says, But I say unto you, It shall be more tolerable for Tyre and Sidon at the day of judgment than for you… Here He most plainly predicts that a day of judgment is to come.",
      "src": "https://www.newadvent.org/fathers/120120.htm",
-     "srcName": "NPNF Ser. I, Vol. 2 — Augustine, City of God XX.20",
+     "srcName": "NPNF Ser. I, Vol. 2 — Augustine, City of God, Book XX",
      "tier": "fathers"
     }
    ]

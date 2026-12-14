@@ -190,14 +190,14 @@
    "tiles": [
     {
      "k": "القديس إغناطيوس الأنطاكي",
-     "ref": "لا شيء بدون الأسقف",
+     "ref": "لا خلاص خارج المذبح",
      "father": "إغناطيوس الأنطاكي",
-     "work": "الرسالة إلى أهل سميرنا",
-     "range": "الفصل 8",
-     "quote": "«لا يحلّ بدون الأسقف أن يعمّد أحد أو أن يُقيم محبة (إفخارستيا)؛ ولكن ما يُرضيه فهو مُرضٍ لله، حتى يكون كل ما يُفعل آمنًا وثابتًا.»",
-     "orig": "It is not lawful without the bishop either to baptize or to celebrate a love-feast; but whatsoever he shall approve of, that is also pleasing to God, so that everything that is done may be secure and valid.",
-     "src": "https://www.newadvent.org/fathers/0109.htm",
-     "srcName": "ANF Vol. 1 — Ignatius, Epistle to the Smyrnaeans, ch. 8",
+     "work": "الرسالة إلى أهل أفسس",
+     "range": "الفصل 5",
+     "quote": "«لا يخدعنّ أحد نفسه: من لم يكن داخل المذبح فقد حُرم من خبز الله. فإن كانت صلاة واحد أو اثنين لها هذا القدر من القوة، فكم بالأولى صلاة الأسقف والكنيسة كلها! فمن لا يجتمع مع الكنيسة فقد أظهر بكبريائه أنه حكم على نفسه.»",
+     "orig": "Let no man deceive himself: if any one be not within the altar, he is deprived of the bread of God. For if the prayer of one or two possesses such power, how much more that of the bishop and the whole Church! He, therefore, that does not assemble with the Church, has even by this manifested his pride, and condemned himself.",
+     "src": "https://www.newadvent.org/fathers/0104.htm",
+     "srcName": "ANF Vol. 1 — Ignatius, Epistle to the Ephesians",
      "tier": "fathers"
     }
    ]

@@ -191,26 +191,14 @@
    "tiles": [
     {
      "k": "القديس أثناسيوس الرسولي",
-     "ref": "لماذا أخذ جسدًا قابلًا للموت",
+     "ref": "هو وحده يرد الفساد",
      "father": "أثناسيوس الرسولي",
-     "work": "تجسد الكلمة",
-     "range": "الفصل 9",
-     "quote": "«الكلمة، إذ كان الموت وحده هو الذي يوقف الوباء، أخذ جسدًا قابلًا للموت، حتى إذا اتحد به صار صالحًا للجميع، وبمشاركته عدم فساده أوقف فساد الجنس البشري.»",
-     "orig": "The Word, since death alone could stay the plague, took a mortal body which, united with Him, should avail for all, and by partaking of His immortality might stay the corruption of the human race.",
+     "work": "في التجسد (De Incarnatione)",
+     "range": "الفصل 20",
+     "quote": "«لا أحد إذًا يقدر أن يمنح عدم الفساد إلا الذي خلق، ولا أحد يعيد صورة الله إلا صورته هو، ولا أحد يحيي إلا الحياة، ولا أحد يعلّم إلا الكلمة. وهو، لكي يوفي دين موتنا، كان لا بد أن يموت عنا، ويقوم باكورةً من القبر.»",
+     "orig": "None, then, could bestow incorruption, but He Who had made, none restore the likeness of God, save His Own Image, none quicken, but the Life, none teach, but the Word. And He, to pay our debt of death, must also die for us, and rise again as our first-fruits from the grave.",
      "src": "https://www.newadvent.org/fathers/2802.htm",
-     "srcName": "NPNF Ser. II, Vol. 4 — On the Incarnation, ch. 9",
-     "tier": "fathers"
-    },
-    {
-     "k": "لاوون الكبير أسقف روما",
-     "ref": "لكي يبيد الموت",
-     "father": "لاون الكبير",
-     "work": "الطومس إلى فلافيانوس (الرسالة 28)",
-     "range": "الفصل 3",
-     "quote": "«لأننا ما كنا نقدر أن نغلب رئيس الخطية والموت، إن لم يأخذ طبيعتنا ويجعلها له، هو الذي لم تُدنّسه خطية ولم يُمسكه موت.»",
-     "orig": "For we should not now be able to overcome the author of sin and death unless He took our nature on Him and made it His own, whom neither sin could pollute nor death retain.",
-     "src": "https://www.newadvent.org/fathers/3604028.htm",
-     "srcName": "NPNF Ser. II, Vol. 12 — Letter 28 (Tome), ch. 3",
+     "srcName": "NPNF Ser. II, Vol. 4 — Athanasius, On the Incarnation",
      "tier": "fathers"
     }
    ]

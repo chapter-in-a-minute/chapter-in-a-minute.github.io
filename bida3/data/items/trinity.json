@@ -201,14 +201,14 @@
    "tiles": [
     {
      "k": "القديس ترتليان",
-     "ref": "ضد براكسياس 2",
-     "quote": "…سرّ التدبير محفوظ، وهو يوزّع الوحدة على ثالوث، ويضع الثلاثة في ترتيبهم: الآب والابن والروح القدس؛ ثلاثة مع ذلك، لا في الحال بل في الدرجة، ولا في الجوهر بل في الصورة، ولا في القدرة بل في المنظر؛ لكنهم من جوهر واحد، وحال واحدة، وقدرة واحدة، لأنهم إله واحد، الذي منه هذه الدرجات والصور والمناظر تُحسب، باسم الآب والابن والروح القدس.",
+     "ref": "الآب واحد والابن واحد والروح واحد وهم متميزون",
+     "quote": "«تذكّر دائمًا أن الآب والابن والروح غير منفصلين بعضهم عن بعض… فقولي هو أن الآب واحد، والابن واحد، والروح واحد، وأنهم متميزون بعضهم عن بعض.»",
      "father": "ترتليان",
      "work": "ضد براكسياس",
-     "range": "الفصل 2",
-     "orig": "the mystery of the dispensation is still guarded, which distributes the Unity into a Trinity, placing in their order the three Persons—the Father, the Son, and the Holy Ghost: three, however, not in condition, but in degree; not in substance, but in form; not in power, but in aspect; yet of one substance, and of one condition, and of one power, inasmuch as He is one God, from whom these degrees and forms and aspects are reckoned, under the name of the Father, and of the Son, and of the Holy Ghost.",
+     "range": "الفصل 9",
+     "orig": "Bear always in mind that this is the rule of faith which I profess; by it I testify that the Father, and the Son, and the Spirit are inseparable from each other, and so will you know in what sense this is said. Now, observe, my assertion is that the Father is one, and the Son one, and the Spirit one, and that They are distinct from Each Other.",
      "src": "https://www.newadvent.org/fathers/0317.htm",
-     "srcName": "New Advent — Ante-Nicene Fathers, Vol. 3",
+     "srcName": "ANF Vol. 3 — Tertullian, Against Praxeas",
      "tier": "fathers"
     },
     {

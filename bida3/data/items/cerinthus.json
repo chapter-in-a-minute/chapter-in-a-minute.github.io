@@ -200,15 +200,15 @@
      "tier": "fathers"
     },
     {
-     "k": "القديس إيرينيوس (عن إنجيل يوحنا)",
-     "ref": "كتب ليردّ على كيرنثوس",
-     "father": "إيرينيئوس",
-     "work": "ضد الهرطقات",
-     "range": "الكتاب الثالث، الفصل 11، فقرة 1",
-     "quote": "«يوحنا تلميذ الرب، إذ يكرز بهذا الإيمان، سعى بإعلان الإنجيل إلى إزالة ذلك الضلال الذي نشره كيرنثوس بين الناس... ليقنعهم بأنه إله واحد خلق كل شيء بكلمته.»",
-     "orig": "John, the disciple of the Lord, preaches this faith, and seeks, by the proclamation of the Gospel, to remove that error which by Cerinthus had been disseminated among men... and persuade them that there is but one God, who made all things by His Word.",
-     "src": "https://www.newadvent.org/fathers/0103311.htm",
-     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies III.11.1",
+     "k": "يوسابيوس القيصري",
+     "ref": "كيرنثوس والملكوت الأرضي",
+     "father": "يوسابيوس القيصري",
+     "work": "التاريخ الكنسي (Historia Ecclesiastica)",
+     "range": "الكتاب 3، الفصل 28، فقرة 2",
+     "quote": "«وأما كيرنثوس أيضًا، فبواسطة إعلانات يزعم أنها كُتبت بواسطة رسول عظيم، يقدّم لنا أمورًا عجيبة يدّعي كذبًا أنها أُظهرت له بواسطة ملائكة؛ ويقول إن الملكوت بعد القيامة سيقام على الأرض، وإن الجسد الساكن في أورشليم سيعود خاضعًا للشهوات والملذات.»",
+     "orig": "But Cerinthus also, by means of revelations which he pretends were written by a great apostle, brings before us marvelous things which he falsely claims were shown him by angels; and he says that after the resurrection the kingdom of Christ will be set up on earth, and that the flesh dwelling in Jerusalem will again be subject to desires and pleasures.",
+     "src": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_I/Church_History_of_Eusebius/Book_III/Chapter_28",
+     "srcName": "NPNF Ser. II, Vol. 1 — Eusebius, Church History III.28",
      "tier": "fathers"
     }
    ]
