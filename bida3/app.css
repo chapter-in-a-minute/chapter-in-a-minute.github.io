@@ -618,3 +618,7 @@ html[data-theme="night"] .appbar,html[data-theme="dark"] .appbar{border-bottom-c
 /* قاعدة أبونا (١٤ ديسمبر ٢٠٢٦): اسم «القس تاوضروس ربيع ويصا» بالنبيتي في أي نص ظاهر */
 .credit-name{color:#7a1f2b;font-weight:700}
 html[data-theme="night"] .credit-name,html[data-theme="dark"] .credit-name{color:#d98a97}
+
+/* التكبير في كل شاشة (١٤ ديسمبر ٢٠٢٦): --fs كان بيأثر على .reading اللي مش موجود في الصفحات،
+   فزرار أ+/أ− كان مالهوش أثر. دلوقتي --fs بيحكم حجم نص التطبيق كله من الجذر. */
+html{font-size:calc(100% * var(--fs,100) / 100)}
