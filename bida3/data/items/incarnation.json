@@ -199,14 +199,26 @@
    "tiles": [
     {
      "k": "القديس أثناسيوس الرسولي",
-     "ref": "في التجسد 8",
-     "quote": "الكلمة غير الجسدي وغير الفاسد وغير المادي يأتي إلى عالمنا، وهو لم يكن بعيدًا عنا قبل ذلك؛ لأنه لم يترك أي جزء من الخليقة فارغًا منه، بل كان يملأ كل الأشياء وهو باقٍ مع أبيه. لكنه يأتي بالتنازل ليُظهر لطفه علينا ويفتقدنا.",
+     "ref": "الصورة الممحاة تُجدَّد بأصلها",
+     "quote": "«فكما أن الصورة المرسومة على لوح إذا مُحيت ببقع من الخارج، فلا بد أن يأتي صاحب تلك الصورة مرة أخرى ليمكن تجديد الصورة على الخشب نفسه… هكذا أيضًا ابن الآب القدوس، إذ هو صورة الآب، جاء إلى منطقتنا ليجدّد الإنسان.»",
      "father": "أثناسيوس الرسولي",
      "work": "تجسد الكلمة",
-     "range": "الفصل 8",
-     "orig": "the incorporeal and incorruptible and immaterial Word of God comes to our realm, howbeit he was not far from us before. For no part of Creation is left void of Him: He has filled all things everywhere, remaining present with His own Father. But He comes in condescension to show loving-kindness upon us, and to visit us.",
+     "range": "الفصل 14",
+     "orig": "For as, when the likeness painted on a panel has been effaced by stains from without, he whose likeness it is must needs come once more to enable the portrait to be renewed on the same wood... in the same way also the most holy Son of the Father, being the Image of the Father, came to our region to renew man.",
      "src": "https://www.newadvent.org/fathers/2802.htm",
      "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 4",
+     "tier": "fathers"
+    },
+    {
+     "k": "القديس إيرينيئوس",
+     "ref": "إله حقيقي وإنسان حقيقي",
+     "father": "إيرينيئوس",
+     "work": "ضد الهرطقات",
+     "range": "الكتاب 3، الفصل 19، فقرة 1",
+     "quote": "«يسوع المسيح لم يكن مجرد إنسان وُلد من يوسف بالمسار الطبيعي، بل كان الله حقًا، مولودًا من الآب العلي، وإنسانًا حقًا، مولودًا من العذراء.»",
+     "orig": "Jesus Christ was not a mere man, begotten from Joseph in the ordinary course of nature, but was very God, begotten of the Father most high, and very man, born of the Virgin.",
+     "src": "https://www.newadvent.org/fathers/0103319.htm",
+     "srcName": "ANF Vol. 1 — Irenaeus, Against Heresies III.19",
      "tier": "fathers"
     }
    ]
