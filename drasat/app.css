@@ -614,3 +614,14 @@ html[data-theme=dark],html[data-theme=night],:root[data-theme=dark],:root[data-t
 .credit-name{color:var(--wine)!important}
 html[data-theme=dark] .credit-name,html[data-theme=night] .credit-name{color:var(--wine-d)!important}
 /* ===== GOLD-BTN v1 end ===== */
+
+/* ===== مربع الحوار: أفرع «على أي جزء» أزرار متجاورة ٣ أعمدة، مش قائمة منسدلة (قاعدة أبونا ٣) ===== */
+.partpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.partpick .pchip{min-width:0;min-height:44px;padding:6px 8px;border-radius:14px;font-family:var(--font-ui);font-size:12px;font-weight:700;line-height:1.25;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center}
+.partpick .pchip.on{font-weight:800}
+
+/* ===== حالة «مختار»: بلاطة ذهبية + نص نبيتي (تباين) ===== */
+#app#app#app#app .btn.on,#app#app#app#app .chip[aria-pressed="true"],#app#app#app#app .fchip[aria-pressed="true"],#app#app#app#app .tab[aria-selected="true"],#app#app#app#app .railb[aria-pressed="true"],#app#app#app#app .rdpart.on,#app#app#app#app .pchip.on,#app#app#app#app .tbtn.on,#app#app#app#app .ib.on,:root:root:root:root:root:root:root:root .btn.on,:root:root:root:root:root:root:root:root .chip[aria-pressed="true"],:root:root:root:root:root:root:root:root .fchip[aria-pressed="true"],:root:root:root:root:root:root:root:root .tab[aria-selected="true"],:root:root:root:root:root:root:root:root .railb[aria-pressed="true"],:root:root:root:root:root:root:root:root .rdpart.on,:root:root:root:root:root:root:root:root .pchip.on,:root:root:root:root:root:root:root:root .tbtn.on,:root:root:root:root:root:root:root:root .ib.on{
+  background-image:var(--gb-plate-on)!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
+  color:#800020!important;-webkit-text-fill-color:#800020!important;text-shadow:none!important;
+}

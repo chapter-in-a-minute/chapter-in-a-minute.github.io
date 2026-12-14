@@ -595,14 +595,19 @@
     }).join('');
   }
 
+  function dlgPartValue() {
+    var b = document.querySelector('#dlgPart .pchip.on');
+    return b ? (b.getAttribute('data-v') || '') : '';
+  }
+
   function discussionHTML(s, sec, k) {
-    var opts = ['<option value="">القسم كله</option>'].concat(sec.subs.map(function (sb) {
-      return '<option value="' + esc(sb.title) + '">' + esc(sb.title) + '</option>';
+    var opts = ['<button class="btn pchip on" type="button" data-v="" aria-pressed="true">القسم كله</button>'].concat(sec.subs.map(function (sb) {
+      return '<button class="btn pchip" type="button" data-v="' + esc(sb.title) + '" aria-pressed="false">' + esc(sb.title) + '</button>';
     })).join('');
     return '<section class="dlg" id="dlg">' +
       '<div class="dlg-head"><h3>مربع الحوار</h3><span class="cnt">' + notesOf(k).length + ' ملاحظة</span></div>' +
       '<p class="dlg-hint">اكتب هنا تعديلك أو إضافتك على القسم ده، وحدد الجزء لو عايز. أنا بنفّذ الملاحظة وأحدّث نص الدراسة في نفس المكان، فمفيش نسخة بتتوه.</p>' +
-      '<select id="dlgPart" aria-label="على أي جزء؟">' + opts + '</select>' +
+      '<div class="partpick" id="dlgPart" role="group" aria-label="على أي جزء؟">' + opts + '</div>' +
       '<textarea id="dlgText" placeholder="مثال: عايز هنا آية إضافية من ١ بط ٢: ٢٥، أو الشرح ده يتوسّع..."></textarea>' +
       '<div class="dlg-actions"><button class="btn primary wide" id="dlgSave">حفظ الملاحظة</button></div>' +
       '<div class="dlg-actions"><button class="btn" id="dlgShare">ابعت الملاحظة</button>' +
@@ -850,14 +855,23 @@
       });
     }
 
+    var pick = document.getElementById('dlgPart');
+    if (pick) {
+      pick.addEventListener('click', function (e) {
+        var b = e.target.closest('.pchip'); if (!b || !pick.contains(b)) return;
+        [].forEach.call(pick.querySelectorAll('.pchip'), function (x) {
+          var on = (x === b); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    }
     var sv = document.getElementById('dlgSave');
     if (sv && s) {
       var key = idOf(s, secById(s, parts[2]));
       sv.addEventListener('click', function () {
-        var ta = document.getElementById('dlgText'), sel = document.getElementById('dlgPart');
+        var ta = document.getElementById('dlgText');
         var txt = (ta.value || '').trim();
         if (!txt) { toast('اكتب الملاحظة الأول'); ta.focus(); return; }
-        addNote(key, sel.value, txt);
+        addNote(key, dlgPartValue(), txt);
         ta.value = '';
         var list = document.getElementById('dlgList');
         if (list) list.innerHTML = notesListHTML(key);
@@ -872,10 +886,10 @@
       var secS = secById(s, parts[2]);
       var keyS = idOf(s, secS);
       sh.addEventListener('click', function () {
-        var ta = document.getElementById('dlgText'), sel = document.getElementById('dlgPart');
+        var ta = document.getElementById('dlgText');
         var txt = (ta.value || '').trim();
         if (!txt) { toast('اكتب الملاحظة الأول'); ta.focus(); return; }
-        var part = sel && sel.value ? sel.value : '';
+        var part = dlgPartValue();
         /* تتحفظ محليًا الأول — لو الإرسال فشل ما تضيعش */
         addNote(keyS, part, txt);
         var list = document.getElementById('dlgList');

@@ -178,3 +178,7 @@ html[data-theme=dark],html[data-theme=night],:root[data-theme=dark],:root[data-t
 .tbtn.portal,#btnBack.bkhub{color:var(--wine)!important}
 html[data-theme=dark] .tbtn.portal,html[data-theme=night] .tbtn.portal,html[data-theme=dark] #btnBack.bkhub,html[data-theme=night] #btnBack.bkhub{color:var(--wine-d)!important}
 /* ===== GOLD-BTN v1 end ===== */
+
+/* زر ⚙: الأيقونة تفضل ظاهرة بنص نبيتي (كانت شفافة فبيبان فاضي) */
+html body .appbar #btnAa,html body #btnAa{color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important}
+html[data-theme="dark"] .appbar #btnAa,html[data-theme="night"] .appbar #btnAa{color:#e39bb0!important;-webkit-text-fill-color:#e39bb0!important}

@@ -16,24 +16,57 @@
     background:#f5efe3;color:#2b2118;
     font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
   .card{max-width:360px;width:100%;text-align:center;background:#fffdf8;border:1px solid #e2d6c3;
-    border-radius:20px;padding:26px 20px;box-shadow:0 10px 26px rgba(124,34,51,.08)}
+    border-radius:20px;padding:26px 20px;box-shadow:0 10px 26px rgba(128,0,32,.08)}
   .logo{width:78px;height:78px;margin:0 auto 12px;display:block}
-  .name{font-size:22px;font-weight:800;color:#7c2233;letter-spacing:.5px}
+  .name{font-size:22px;font-weight:800;color:#800020;letter-spacing:.5px}
   .msg{margin:8px 0 18px;font-size:15px;line-height:1.8;color:#6b5d4d}
   .go{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;
-    padding:12px 30px;border-radius:14px;background:#7c2233;color:#fff;border:1px solid #7c2233}
+    padding:12px 30px;border-radius:14px;background:#800020;color:#fff;border:1px solid #800020}
   .go:active{transform:translateY(1px)}
   .bar{width:118px;height:3px;border-radius:99px;background:rgba(169,123,34,.22);overflow:hidden;margin:18px auto 0}
-  .bar i{display:block;width:42%;height:100%;border-radius:99px;background:#7c2233;animation:go 1.15s ease-in-out infinite}
+  .bar i{display:block;width:42%;height:100%;border-radius:99px;background:#800020;animation:go 1.15s ease-in-out infinite}
   @keyframes go{0%{transform:translateX(-115%)}100%{transform:translateX(330%)}}
   @media (prefers-reduced-motion:reduce){.bar i{animation:none;width:100%}}
+</style>
+<style id="gold-btn-v2">
+/* ===== GOLD-BTN v2 — أزرار ذهبية + نبيتي #800020 (قاعدة أبونا 2026-12-14) ===== */
+:root{
+  --wine:#800020; --wine-d:#e39bb0;
+  --gb-gold:linear-gradient(180deg,#c9a227 0%,#b08a1e 16%,#8a6a1f 34%,#6f5314 50%,#a5811f 66%,#c9a227 82%,#7d5f16 100%);
+  --gb-gold-on:linear-gradient(180deg,#fff6d2 0%,#f3dc9c 30%,#dfbc6a 62%,#c39a45 100%);
+  --gb-plate-on:radial-gradient(135% 165% at 50% -12%,#f6e2a4 0%,#e6c87c 45%,#cba452 78%,#b68c3d 100%);
+  --gb-edge:#a5811f; --gb-edge2:#c9a227;
+}
+html[data-theme=dark],html[data-theme=night],html.night,:root[data-theme=dark],:root[data-theme=night]{
+  --gb-gold:linear-gradient(180deg,#f8e6b0 0%,#f2d68f 12%,#e8c877 26%,#d3a548 42%,#a87b2c 55%,#8a6420 62%,#d7b45e 74%,#fbefc2 88%,#e6cd8a 100%);
+  --gb-edge:#efd79a; --gb-edge2:#c69c46;
+}
+:root:root:root:root:root .btn,:root:root:root:root:root .go,:root:root:root:root:root .bar{
+  background-color:transparent!important;background-image:none!important;
+  border:1px solid var(--gb-edge)!important;
+  box-shadow:inset 0 0 0 3px var(--gb-edge2),0 0 14px -3px rgba(214,168,76,.45),0 1px 5px rgba(0,0,0,.10)!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+}
+@supports (-webkit-background-clip:text){
+:root:root:root:root:root .btn,:root:root:root:root:root .go,:root:root:root:root:root .bar{background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:transparent!important;}
+}
+:root:root:root:root:root .btn.on,:root:root:root:root:root .go.on,:root:root:root:root:root .bar.on,:root:root:root:root:root .btn[aria-pressed=true],:root:root:root:root:root .go[aria-pressed=true],:root:root:root:root:root .bar[aria-pressed=true],:root:root:root:root:root .btn[aria-pressed="true"],:root:root:root:root:root .go[aria-pressed="true"],:root:root:root:root:root .bar[aria-pressed="true"],:root:root:root:root:root .btn[aria-expanded=true],:root:root:root:root:root .go[aria-expanded=true],:root:root:root:root:root .bar[aria-expanded=true],:root:root:root:root:root .btn[aria-expanded="true"],:root:root:root:root:root .go[aria-expanded="true"],:root:root:root:root:root .bar[aria-expanded="true"],:root:root:root:root:root .btn[aria-selected=true],:root:root:root:root:root .go[aria-selected=true],:root:root:root:root:root .bar[aria-selected=true],:root:root:root:root:root .btn[aria-selected="true"],:root:root:root:root:root .go[aria-selected="true"],:root:root:root:root:root .bar[aria-selected="true"]{
+  background-color:transparent!important;background-image:var(--gb-plate-on)!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
+  border:1px solid #a3731f!important;
+  box-shadow:inset 0 0 0 3px #f6e2a4,0 0 14px -2px rgba(240,200,110,.55),0 1px 5px rgba(0,0,0,.10)!important;
+  color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important;text-shadow:none!important;
+}
+:root:root:root:root:root .btn svg,:root:root:root:root:root .go svg,:root:root:root:root:root .bar svg{color:#f2d894!important;-webkit-text-fill-color:#f2d894!important}
+:root:root:root:root:root .btn:active,:root:root:root:root:root .go:active,:root:root:root:root:root .bar:active{filter:brightness(.94)!important}
+:root:root:root:root:root .btn:focus-visible,:root:root:root:root:root .go:focus-visible,:root:root:root:root:root .bar:focus-visible{outline:2px solid var(--gb-edge)!important;outline-offset:2px}
 </style>
 </head>
 <body>
   <main class="card">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
       <rect x="7" y="5" width="50" height="54" rx="11" fill="#fffdf8" stroke="#a97b22" stroke-width="2"/>
-      <path d="M32 15v34" stroke="#7c2233" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M32 15v34" stroke="#800020" stroke-width="2.2" stroke-linecap="round"/>
       <path d="M21 23c3.4-1.8 7.2-1.8 10.4 0M21 32.5c3.4-1.8 7.2-1.8 10.4 0M21 42c3.4-1.8 7.2-1.8 10.4 0" stroke="#c9a45c" stroke-width="1.9" fill="none" stroke-linecap="round"/>
       <path d="M43 23c-3.4-1.8-7.2-1.8-10.4 0M43 32.5c-3.4-1.8-7.2-1.8-10.4 0M43 42c-3.4-1.8-7.2-1.8-10.4 0" stroke="#c9a45c" stroke-width="1.9" fill="none" stroke-linecap="round"/>
     </svg>
