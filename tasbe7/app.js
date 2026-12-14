@@ -951,13 +951,18 @@
     location.hash = '#/s/' + RD.sec;
   }
 
+  /* النص القبطي بيتعزل في بلوك لوحده (dir=ltr) عشان ما يتلخبطش جوّه السطر العربي */
+  var RXC = /([\u2C80-\u2CFF\u03E2-\u03EF]+(?:[ \u00A0]+[\u2C80-\u2CFF\u03E2-\u03EF]+)*|[A-Za-z][A-Za-z0-9 ''’\-;:,.\/]*[A-Za-z0-9.;:])/;
   function wrapLatin(raw) {
-    var parts = String(raw).split(/([A-Za-z][A-Za-z0-9 ''’\-;:,.\/]*[A-Za-z0-9.;:])/);
+    var parts = String(raw).split(RXC);
     var out = '';
     for (var i = 0; i < parts.length; i++) {
       var seg = parts[i];
       if (!seg) continue;
-      out += (i % 2 === 1) ? '<span class="lat" dir="ltr">' + esc(seg) + '</span>' : escT(seg);
+      if (i % 2 === 0) { out += escT(seg); continue; }
+      out += /^[\u2C80-\u2CFF\u03E2-\u03EF]/.test(seg)
+        ? '<span class="cop" dir="ltr">' + esc(seg) + '</span>'
+        : '<span class="lat" dir="ltr">' + esc(seg) + '</span>';
     }
     return out;
   }
