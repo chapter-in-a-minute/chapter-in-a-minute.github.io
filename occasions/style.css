@@ -600,3 +600,150 @@ html body .wrap:has(> .grid.two){display:block!important;min-height:auto!importa
 
 /* سطر «صور الأقسام» مش صحيح بعد ما الصور اتشالت */
 html body .wrap:has(> .grid.two) > p.credit:not(:has(.credit-name)){display:none!important}
+
+/* ═══════════════════════════════════════════════════════════════════
+   طبقة الفخامة — نفس لغة عرض «بدع وهرطقات» (بيلد ١٤٥٥) بهوية المناسبات:
+   إطار ذهبي متدرّج على الحدود، حافة داخلية فاتحة، عمق بظلّين، لمعة علوية،
+   حالة مختارة بفيروزي متدرّج وحلقة ذهبية، وحركة لمس ٩٠ms.
+   مفيش تغيير في البنية ولا في الترتيب — شكل بس.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --oc-fr-1:#f7e8bd; --oc-fr-2:#d3ab5a; --oc-fr-3:#a97b22; --oc-fr-4:#f0dda6;
+  --oc-frame:linear-gradient(148deg,var(--oc-fr-1) 0%,var(--oc-fr-2) 24%,var(--oc-fr-3) 48%,var(--oc-fr-4) 70%,var(--oc-fr-2) 100%);
+  --oc-frame-on:linear-gradient(148deg,#f7e9bd 0%,#dcb96f 26%,#b08d3f 52%,#f0dda6 76%,#d3ab5a 100%);
+  --oc-on-img:linear-gradient(163deg,#1a6a80 0%,#0e3440 52%,#08222b 100%);
+  --oc-shine:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.15) 44%,rgba(255,255,255,0) 74%);
+  --oc-sh2:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(122,84,16,.10),0 2px 4px rgba(40,30,15,.07),0 11px 22px -10px rgba(40,30,15,.30);
+  --oc-sh2-on:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1.5px rgba(240,221,166,.36),0 3px 8px rgba(10,37,48,.28),0 14px 26px -12px rgba(10,37,48,.55);
+  --oc-sh2-press:inset 0 2px 8px rgba(40,30,15,.24),inset 0 -1px 0 rgba(255,255,255,.32),0 1px 2px rgba(40,30,15,.12);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --oc-fr-1:#9a7a33; --oc-fr-2:#e2c078; --oc-fr-3:#b08d3f; --oc-fr-4:#f3e0ab;
+    --oc-shine:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 44%,rgba(255,255,255,0) 74%);
+    --oc-sh2:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.40),0 14px 28px -12px rgba(0,0,0,.75);
+    --oc-sh2-on:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1.5px rgba(240,221,166,.30),0 4px 10px rgba(0,0,0,.45),0 16px 30px -12px rgba(0,0,0,.8);
+    --oc-sh2-press:inset 0 2px 9px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="dark"]{
+  --oc-fr-1:#9a7a33; --oc-fr-2:#e2c078; --oc-fr-3:#b08d3f; --oc-fr-4:#f3e0ab;
+  --oc-shine:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 44%,rgba(255,255,255,0) 74%);
+  --oc-sh2:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.40),0 14px 28px -12px rgba(0,0,0,.75);
+  --oc-sh2-on:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1.5px rgba(240,221,166,.30),0 4px 10px rgba(0,0,0,.45),0 16px 30px -12px rgba(0,0,0,.8);
+  --oc-sh2-press:inset 0 2px 9px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.4);
+}
+
+/* الإطار الذهبي المتدرّج + العمق + الحركة الهادية */
+a.card,a.row,a.cont,.item,.nav .ib,.ib:not(header.top .ib),.empty{
+  position:relative;border-color:transparent;
+  background-color:var(--card);
+  background-image:linear-gradient(var(--card),var(--card)),var(--oc-frame);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:var(--oc-sh2);
+  transition:transform .09s ease,box-shadow .18s ease,filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+a.card{
+  background-image:linear-gradient(180deg,var(--soft),var(--card) 62%),linear-gradient(var(--card),var(--card)),var(--oc-frame);
+  background-origin:border-box;background-clip:padding-box,padding-box,border-box;
+  border-width:2px;border-radius:20px;padding:16px 15px;min-height:150px;
+}
+a.card::before{display:none}
+a.row{border-width:2px;border-radius:17px;min-height:68px;padding:12px 15px}
+a.cont{border-width:2px;border-radius:19px;min-height:70px;padding:13px 17px}
+.item{border-width:2px;border-radius:19px;padding:15px 16px}
+.empty{border-width:2px;border-radius:18px;border-style:solid}
+.ib:not(header.top .ib){border-width:2px;border-radius:15px;min-height:46px}
+.nav .ib{min-height:56px;border-radius:16px}
+
+/* لمعة علوية رقيقة */
+a.card::after,a.row::after,a.cont::after,.item::after,.nav .ib::after,.ib:not(header.top .ib)::after{
+  content:"";position:absolute;top:1px;right:1px;left:1px;height:44%;border-radius:inherit;
+  background:var(--oc-shine);pointer-events:none;opacity:.85}
+a.card>.nm,a.row>.tx,.item>.ih{position:relative;z-index:1}
+
+/* شارات الأرقام الدائرية: تدرّج ذهبي + حلقة */
+a.row .no,.item .in{
+  background-image:linear-gradient(145deg,#d9b46a,#a97b22 62%,#7a5714);
+  box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--gold),inset 0 1px 0 rgba(255,255,255,.55);
+  color:#fffdf5;font-weight:800;text-shadow:0 1px 1px rgba(90,60,10,.45)}
+a.row.done .no{background-image:linear-gradient(145deg,#2f8f84,#0e3440 65%)}
+a.card .nm::before{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--gold),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* وسوم التصنيف */
+.item .ik{background-image:linear-gradient(180deg,var(--soft),var(--card));border:1.5px solid var(--gold);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;color:var(--acc);box-shadow:0 1px 2px rgba(40,30,15,.08)}
+
+/* عناصر العظة (chips) */
+.pts li.pt{border-radius:12px;min-height:44px;padding:7px 9px;margin-inline-start:-9px}
+.pts li.pt.on{background-image:linear-gradient(163deg,rgba(26,106,128,.16),rgba(14,52,64,.10));box-shadow:inset 0 0 0 1.5px rgba(169,123,34,.45),0 1px 2px rgba(40,30,15,.08)}
+.pts li.pt:active{transform:translateY(1px) scale(.99);background-color:var(--soft)}
+.pts li.pt .ptck{background:#fffdf7;border-color:rgba(169,123,34,.55);color:transparent}
+
+/* الحالة المختارة: فيروزي متدرّج بإطار ذهبي داخلي */
+.ib.on{background-image:var(--oc-on-img),var(--oc-frame-on);background-origin:border-box;background-clip:padding-box,border-box;border-color:transparent;box-shadow:var(--oc-sh2-on);color:#fff8ea}
+header.top .ib.on{background:rgba(255,255,255,.18);box-shadow:none}
+
+/* حالة الضغط: بينزل لجوّه */
+a.card:active,a.row:active,a.cont:active,.nav .ib:active,.ib:active,.pts li.pt:active{
+  transform:translateY(1px) scale(.99);box-shadow:var(--oc-sh2-press);filter:brightness(.99)}
+.ib.on:active{box-shadow:inset 0 2px 9px rgba(0,0,0,.28),inset 0 0 0 1.5px rgba(240,221,166,.28),0 2px 6px rgba(10,37,48,.30)}
+
+/* الآيباد: نفس الفخامة بمساحة أوسع */
+@media(min-width:600px){
+  a.card{min-height:168px;padding:20px 18px}
+  a.row{min-height:76px}
+  a.cont{min-height:78px}
+  .ib:not(header.top .ib){min-height:50px}
+  .nav .ib{min-height:62px}
+}
+@media(max-width:360px){
+  a.card{min-height:140px;padding:14px 13px}
+  a.row{min-height:64px;padding:11px 13px}
+  .item{padding:13px 14px}
+}
+
+/* الليل: شيل لمعة النص الفاتحة */
+@media(prefers-color-scheme:dark){
+  a.card .nm,a.row .tt,.item .is,.ib{text-shadow:none}
+  a.card::after,a.row::after,a.cont::after,.item::after,.ib::after{opacity:.35}
+}
+html[data-theme="dark"] a.card .nm,html[data-theme="dark"] a.row .tt,html[data-theme="dark"] .item .is,html[data-theme="dark"] .ib{text-shadow:none}
+html[data-theme="dark"] a.card::after,html[data-theme="dark"] a.row::after,html[data-theme="dark"] a.cont::after,html[data-theme="dark"] .item::after,html[data-theme="dark"] .ib::after{opacity:.35}
+
+/* ═══ فرض طبقة الفخامة فوق القواعد المثبَّتة بـ!important (نفس الهوية) ═══ */
+html body #app .grid:not(.two) a.row,
+html body #app .grid.two a.card.card,
+html body #app .sermon .item,
+html body #app .item,
+html body #app a.cont,
+html body #app .empty{
+  position:relative;border:2px solid transparent!important;border-radius:19px!important;
+  background-color:var(--card)!important;
+  background-image:linear-gradient(var(--card),var(--card)),var(--oc-frame)!important;
+  background-origin:border-box!important;background-clip:padding-box,border-box!important;
+  box-shadow:var(--oc-sh2)!important;
+  transition:transform .09s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+html body #app .grid.two a.card.card{
+  border-radius:20px!important;
+  background-image:linear-gradient(180deg,var(--soft),var(--card) 62%),linear-gradient(var(--card),var(--card)),var(--oc-frame)!important;
+  background-origin:border-box!important;background-clip:padding-box,padding-box,border-box!important;
+}
+html body #app .grid:not(.two) a.row{min-height:74px!important;padding:12px 14px!important;border-radius:17px!important}
+html body #app .grid:not(.two) a.row .tt{font-size:1.04rem!important;font-weight:800!important}
+html body #app .sermon .item{padding:15px 17px!important;border-radius:19px!important}
+html body #app .sermon .item .in,
+html body #app .grid:not(.two) a.row .no{
+  background:linear-gradient(145deg,#d9b46a,#a97b22 62%,#7a5714)!important;
+  box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--gold),inset 0 1px 0 rgba(255,255,255,.55)!important;
+  color:#fffdf5!important;text-shadow:0 1px 1px rgba(90,60,10,.45)}
+html body #app .grid:not(.two) a.row.done .no{background:linear-gradient(145deg,#2f8f84,#0e3440 65%)!important}
+html body #app .grid:not(.two) a.row:active,
+html body #app .grid.two a.card.card:active,
+html body #app .sermon .item:active,
+html body #app a.cont:active{transform:translateY(1px) scale(.99)!important;box-shadow:var(--oc-sh2-press)!important;filter:brightness(.99)}
+@media(min-width:600px){
+  html body #app .grid:not(.two) a.row{min-height:80px!important}
+  html body #app .grid.two a.card.card{min-height:168px!important;padding:20px 18px!important}
+}
