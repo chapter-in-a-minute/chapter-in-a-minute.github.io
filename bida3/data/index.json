@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1810",
+ "build": "bida3-20261214-1830",
  "branches": [
   {
    "id": "aqida",
@@ -523,6 +523,66 @@
    "short": "محاربة الأيقونات",
    "era": "726–843 م",
    "group": "القرن الثامن"
+  },
+  {
+   "id": "red-grace-faith",
+   "branch": "aqida",
+   "topic": "t-redemption",
+   "order": 3,
+   "title": "النعمة والإيمان: الخلاص عطية",
+   "short": "النعمة والإيمان",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "red-justification",
+   "branch": "aqida",
+   "topic": "t-redemption",
+   "order": 5,
+   "title": "التبرير: برّ الله المعطى لنا",
+   "short": "التبرير",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "red-not-to-devil",
+   "branch": "aqida",
+   "topic": "t-redemption",
+   "order": 2,
+   "title": "لمن دُفع الفداء: ليس للشيطان",
+   "short": "لمن دُفع الفداء",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "red-repentance",
+   "branch": "aqida",
+   "topic": "t-redemption",
+   "order": 4,
+   "title": "التوبة: باب الفداء المفتوح",
+   "short": "التوبة",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "red-sanctification",
+   "branch": "aqida",
+   "topic": "t-redemption",
+   "order": 6,
+   "title": "التقديس: ثمر الفداء في القلب",
+   "short": "التقديس",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "red-why-cross",
+   "branch": "aqida",
+   "topic": "t-redemption",
+   "order": 1,
+   "title": "لماذا الصليب: العدل والرحمة",
+   "short": "لماذا الصليب",
+   "era": "",
+   "group": ""
   }
  ],
  "intro": {
