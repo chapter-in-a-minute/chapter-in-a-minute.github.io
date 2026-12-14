@@ -388,7 +388,7 @@
         for (var i = 0; i < list.length; i++) {
           if (String(list[i].id || '').indexOf(pre) === 0) { location.replace('#/s/' + list[i].id); return; }
         }
-        if (!list.length && todayTries++ < 8) { setTimeout(route, 250); return; }   /* البيانات لسه بتتحمّل */
+        if (!list.length && todayTries++ < 40) { setTimeout(route, 250); return; }   /* البيانات لسه بتتحمّل */
       }
     } catch (e) { }
     location.replace('#/');
