@@ -929,7 +929,7 @@ function viewIndex() {
   <div class="tlist" id="tlist"${openT ? '' : ' hidden'}>${tlistHTML}</div>`}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <p class="cap">${ar(canon().length)} سفرًا، ${ar(totalCh())} إصحاحًا، ${ar(totalPts())} نقطة بنص فان دايك، مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتطبيق عملي لكل إصحاح.</p>
-  <p class="cap">نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>
+  <p class="cap">نص الآيات: ترجمة فان دايك (المصدر)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي، مختصرًا مع رابط للنص الكامل. تقدّمك في القراءة محفوظ على هذا الجهاز فقط.</p>
   <div class="actions"><button class="btn" id="aboutBtn" type="button">عن التطبيق</button></div>`, null, true);
     const dp = document.getElementById('deep');
     if (dp) dp.onclick = () => { location.hash = '#/s/'; };
@@ -1122,6 +1122,19 @@ function bindInteractions(b, key) {
 }
 
 // ---------- chapter ----------
+/* التبويب المفتوح يفضل ظاهر في شريطه (RTL) — ١٤ ديسمبر ٢٠٢٦ */
+function centerTabs() {
+    try {
+        const strip = $app.querySelector('.tabs:not(.booktabs)') || $app.querySelector('.tabs');
+        const on = strip && strip.querySelector('.tabt.on');
+        if (!strip || !on || strip.scrollWidth <= strip.clientWidth + 4) return;
+        try { on.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' }); return; } catch (e) { }
+        const sr = strip.getBoundingClientRect(), ar2 = on.getBoundingClientRect();
+        if (ar2.left < sr.left - 1 || ar2.right > sr.right + 1) {
+            strip.scrollLeft += (ar2.left - sr.left) - (sr.width - ar2.width) / 2;
+        }
+    } catch (e) { }
+}
 let curTab = 'text';
 let ptIndex = 0;
 let pending = null;
@@ -1201,7 +1214,7 @@ async function viewChapter(b, kIn, keepTab) {
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, true, rinRows.length > 0);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
-    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2>${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
+    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
 
     if (curTab === 'text') {
         const prevN = i > 0 ? ck(data[i - 1]) : null, nextN = i < data.length - 1 ? ck(data[i + 1]) : null;
@@ -1286,6 +1299,10 @@ async function viewChapter(b, kIn, keepTab) {
     if (curTab === 'apold' && window.aqMountTab) aqMountTab(b, n);
 
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
+    /* الشريط بيتسحب لآخر تبويب مفتوح من غير ما الصفحة تتحرك (١٤ ديسمبر) */
+    centerTabs();
+    requestAnimationFrame(centerTabs);
+    setTimeout(centerTabs, 260);
     const cardTab = curTab === 'tafsir' || curTab === 'fathers' || curTab === 'bg' || curTab === 'apolo' || curTab === 'apold';
     bindInteractions(b, cardTab ? key : null);
     if (cardTab) {
@@ -1383,7 +1400,12 @@ async function viewSearch(q) {
         for (const c of data) {
             const pt = c.pts.find(p => norm(p.t).includes(k));
             const v = pt ? null : c.v.find(x => norm(x.t).includes(k));
-            if (pt || v) out.push(`<a class="pt" href="#/b/${b.id}/${ck(c)}"><span class="top"><span class="badge">${esc(b.name)} ${ar(c.n)}</span><span>${pt ? 'نقطة' : 'آية ' + ar(v.n)}</span></span>${esc(pt ? pt.t : v.t)}</a>`);
+            if (pt || v) {
+                /* الشاهد المقتبس بخط أتقل، والشرح أخف — أسهل في القراءة (١٤ ديسمبر) */
+                const raw = String(pt ? pt.t : v.t);
+                const body = esc(raw).replace(/^(&laquo;|«)([^«»]{2,300})((&raquo;)|»)/, (m, a, mid, b2, c) => '<b class="q">«' + mid + '»</b>');
+                out.push(`<a class="pt" href="#/b/${b.id}/${ck(c)}"><span class="top"><span class="badge">${esc(b.name)} ${ar(c.n)}</span><span>${pt ? 'نقطة' : 'آية ' + ar(v.n)}</span></span>${body}</a>`);
+            }
             if (out.length >= 80) break;
         }
         document.getElementById('sres').innerHTML = out.join('');
@@ -1499,7 +1521,7 @@ async function warmBooks() {
     + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
     + '<p class="aboutrule">نعمل بروح الكنيسة القبطية الأرثوذكسية: فكر آبائها من مار مرقس حتى البابا تواضروس الثاني، وعلمائها وقديسيها ومدافعيها وطقوسها. وكل اقتباس منسوب لصاحبه: الأب، والعمل، والفصل أو العدد، والمصدر المنشور — ولا نسبة بلا مصدر.</p>'
     + '<h3>التطبيق</h3><p>تفسير الكتاب المقدس كله، سفرًا سفرًا، بنقاط مبسطة لكل إصحاح، مع الدفاعيات والعقائد وتطبيق عملي، ويعمل بدون إنترنت بعد التحميل.</p>'
-    + '<h3>المصادر</h3><p>نص الآيات: ترجمة فان دايك (ebible.org)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي، مختصرًا مع رابط للنص الكامل.</p>'
+    + '<h3>المصادر</h3><p>نص الآيات: ترجمة فان دايك (المصدر)، وبعض الأسفار القانونية الثانية من ترجمات أخرى كما في المصدر. التفسير من تفسير القمص تادرس يعقوب ملطي، مختصرًا مع رابط للنص الكامل.</p>'
     + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">b56812aca0</p>'
     + '</div>';
   document.body.appendChild(wrap);
