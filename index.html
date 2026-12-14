@@ -241,5 +241,22 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
 <footer style="text-align:center;padding:16px 12px 28px;font-size:.8rem;line-height:1.8"><a href="/privacy/" style="color:#8a7a66;text-decoration:none">الخصوصية</a></footer>
+<style id="b23-3cols">
+@media (max-width: 819px){
+  html body #app #home .grid{grid-template-columns:repeat(3,1fr)!important;gap:10px!important;align-items:stretch!important}
+  html body #app #home .grid > a.card{width:100%!important;height:100%!important;min-height:88px!important;padding:12px 6px 10px!important;gap:6px!important;border-radius:16px!important;box-sizing:border-box!important}
+  html body #app #home .grid > a.card::before{inset:4px!important;border-radius:12px!important}
+  html body #app #home .grid > a.card img{width:52px!important;height:52px!important;border-radius:12px!important}
+  html body #app #home .grid > a.card .nm{font-size:12px!important;line-height:1.25!important;min-height:2.5em!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;overflow-wrap:anywhere!important}
+  html body #app #home .grid > a.card .sd{display:none!important}
+  html body #app .quick{display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;gap:8px!important;padding:0 0 6px!important;max-width:none!important;width:100%!important;grid-template-columns:none!important}
+  html body #app .quick > .qbtn{flex:0 0 96px!important;width:96px!important;min-width:96px!important;scroll-snap-align:start!important}
+  html body #app .quick::-webkit-scrollbar{height:0!important}
+}
+@media (min-width: 820px){
+  html body #app #home .grid{grid-template-columns:repeat(3,1fr)!important;align-items:stretch!important}
+  html body #app #home .grid > a.card{width:100%!important;height:100%!important}
+}
+</style>
 </body>
 </html>

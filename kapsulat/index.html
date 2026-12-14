@@ -1084,4 +1084,16 @@ html[data-theme=dark] .kall .hbtn{background:#241d17;color:#f2e8d4;border-color:
     }).observe(document.documentElement, { childList: true, subtree: true });
   } catch(e){}
 })();</script>
+<style id="b23-3cols">
+@media (max-width:819px){
+  html body.khome #m .yidx{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
+  html body.khome #m .yidx>a.ycard{width:100%!important;height:100%!important;min-height:86px!important;padding:9px 5px 8px!important;gap:3px!important;box-sizing:border-box!important}
+  html body.khome #m .yidx>a.ycard .ring{width:38px!important;height:38px!important;font-size:14px!important}
+  html body.khome #m .yidx>a.ycard .cnt{font-size:12px!important;line-height:1.2!important}
+}
+@media (min-width:820px){
+  html body.khome #m .yidx{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important}
+  html body.khome #m .yidx>a.ycard{height:100%!important}
+}
+</style>
 </body></html>
