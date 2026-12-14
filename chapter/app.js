@@ -697,6 +697,7 @@ function skeletonHTML() {
         ws.map(w => '<i class="skl" style="width:' + w + '%"></i>').join('') + '</div>';
 }
 function shell(title, body, back, home) {
+    document.body.classList.remove('p2');
     const ttlHref = back || (HOME === location.pathname ? '/' : HOME);   /* في الجذر: رجوع للمدخل */
     const sub = topSub; topSub = '';
     const hd = `<header class="top" data-appbar><div class="wrap">
@@ -1277,9 +1278,16 @@ async function viewChapter(b, kIn, keepTab) {
         }).join('')}</div>` : '<div class="box"><b>لا أقوال لهذا الإصحاح</b><br>لا يورد التفسير المنشور لهذا الإصحاح أقوالًا منسوبة للآباء، ولم نضف أي قول من عندنا.</div>');
     } else if (curTab === 'apolo' || curTab === 'apold') {
         const isO = curTab === 'apolo';
-        const list = (isO && ap2ForCh.length) ? ap2ForCh : (apCh ? (isO ? (apCh.objections || []) : (apCh.doctrines || [])) : []);
+        const ownList = apCh ? (isO ? (apCh.objections || []) : (apCh.doctrines || [])) : [];
+        const newList = (isO && ap2ForCh.length) ? ap2ForCh : [];
+        const list = ownList;
+        const openIdx = st.ap == null ? -1 : st.ap;
         if (isO) {
-            body += (list.length ? `<input class="find" data-find="ap" placeholder="ابحث في الشبهات والردود" aria-label="بحث في الدفاعيات">` : '') + (list.length ? apoloBody(list, [], st.ap == null ? -1 : st.ap) : `<div class="box">لا يوجد محتوى دفاعي لهذا الإصحاح بعد.</div>`);
+            /* الطبقتين مع بعض: شبهات apolo2 الجديدة فوق، وشبهات الإصحاح من التفسير تحتها */
+            if (newList.length || ownList.length) body += `<input class="find" data-find="ap" placeholder="ابحث في الشبهات والردود" aria-label="بحث في الدفاعيات">`;
+            if (newList.length) body += `<h3 class="aph">شبهات وردود <span class="aqhn">${ar(newList.length)}</span></h3><div class="secs">${apoloBoxes(newList, 'o', openIdx, 0)}</div>`;
+            if (ownList.length) body += `<h3 class="aph">${newList.length ? 'من تفسير الإصحاح' : 'شبهات وردود'} <span class="aqhn">${ar(ownList.length)}</span></h3><div class="secs">${apoloBoxes(ownList, 'o', openIdx, newList.length ? 1000 : 0)}</div>`;
+            if (!newList.length && !ownList.length) body += `<div class="box">لا يوجد محتوى دفاعي لهذا الإصحاح بعد.</div>`;
         } else {
             /* قسم العقيدة: المادة من تطبيق «بدع وهرطقات» — نفس الأبواب والعناصر والشواهد، بتتحدّث لوحدها */
             if (window.aqTabShell) body += aqTabShell(b, n);
@@ -1348,6 +1356,7 @@ async function viewChapter(b, kIn, keepTab) {
     if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
     $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => openVerse(b, n, +v.dataset.vn));
     updateRProg();
+    p2Mount();
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
     const fb = document.getElementById('fv'); if (fb) fb.onclick = () => { const a = fav[b.id] || []; fav[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-fav.v1', fav); viewChapter(b, n, true); };
     const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);
@@ -1537,3 +1546,32 @@ async function warmBooks() {
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wrap.hidden) close(); });
   fetch('sw.js').then(function (r) { return r.text(); }).then(function (t) { var m = t.match(/BUILD\s*=\s*'([^']+)'/); var v = document.getElementById('aboutVer'); if (m && v) v.textContent = m[1]; }).catch(function () {});
 })();
+
+/* ---------- المرحلة ٢: شريط تقدّم القراءة وزر أعلى الصفحة ---------- */
+function p2Mount() {
+    let bar = document.getElementById('p2bar'), top = document.getElementById('p2top');
+    if (!bar) {
+        bar = document.createElement('div'); bar.id = 'p2bar'; bar.setAttribute('aria-hidden', 'true');
+        bar.innerHTML = '<i></i>'; document.body.appendChild(bar);
+    }
+    if (!top) {
+        top = document.createElement('button'); top.id = 'p2top'; top.type = 'button'; top.setAttribute('aria-label', 'أعلى الصفحة');
+        top.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+        top.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.body.appendChild(top);
+    }
+    document.body.classList.add('p2');
+    if (!window.__p2scroll) {
+        window.__p2scroll = true;
+        addEventListener('scroll', () => {
+            const f = document.getElementById('p2bar'); const t = document.getElementById('p2top');
+            const h = document.documentElement.scrollHeight - innerHeight;
+            const p = h > 0 ? Math.min(100, Math.max(0, (scrollY / h) * 100)) : 0;
+            if (f) f.firstChild.style.width = p.toFixed(1) + '%';
+            if (t) t.classList.toggle('on', scrollY > 420);
+        }, { passive: true });
+    }
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.firstChild.style.width = (h > 0 ? Math.min(100, Math.max(0, (scrollY / h) * 100)) : 0).toFixed(1) + '%';
+    top.classList.toggle('on', scrollY > 420);
+}
