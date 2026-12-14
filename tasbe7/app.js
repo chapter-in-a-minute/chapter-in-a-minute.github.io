@@ -513,10 +513,18 @@
     wrap.classList.add(gh.fwd ? 'outF' : 'outB');
     document.documentElement.classList.add('turning');
     samplePerf();
+    /* مهلة إزالة الورقة = مدة الحركة الفعلية (من computed style) + ٦٠ms هامش،
+       بدل الرقم الثابت ٤٧٠ — كده لو --fold اتغيّر الورقة ما تتشالش قبل ما الحركة تخلص */
+    var foldMs = 470;
+    try {
+      var ad = getComputedStyle(wrap).animationDuration || '';
+      var sec = parseFloat(ad);
+      if (!isNaN(sec) && sec > 0) foldMs = Math.round(sec * 1000) + 60;
+    } catch (e) { }
     setTimeout(function () {
       if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
       document.documentElement.classList.remove('turning');
-    }, 470);
+    }, foldMs);
   }
 
   /* ---- سطر النسبة: الأب · العمل · الموضع · الشاهد · المصدر المنشور ---- */

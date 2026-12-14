@@ -888,11 +888,19 @@
     var v = document.getElementById('view');
     if (v) { v.classList.remove('foldin'); void v.offsetWidth; v.classList.add('foldin'); }
     document.documentElement.classList.add('folding');
+    /* مهلة إزالة الورقة = مدة الحركة الفعلية (من computed style) + ٦٠ms هامش،
+       بدل الرقم الثابت ٤٧٠ — كده لو --fold اتغيّر الورقة ما تتشالش قبل ما الحركة تخلص */
+    var foldMs = 470;
+    try {
+      var ad = getComputedStyle(wrap).animationDuration || '';
+      var sec = parseFloat(ad);
+      if (!isNaN(sec) && sec > 0) foldMs = Math.round(sec * 1000) + 60;
+    } catch (e) { }
     setTimeout(function () {
       if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
       document.documentElement.classList.remove('folding');
       if (v) v.classList.remove('foldin');
-    }, 470);
+    }, foldMs);
   }
 
   /* ---------------- render ---------------- */
