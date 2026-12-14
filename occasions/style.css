@@ -748,32 +748,33 @@ html body #app a.cont:active{transform:translateY(1px) scale(.99)!important;box-
   html body #app .grid.two a.card.card{min-height:168px!important;padding:20px 18px!important}
 }
 
-/* ═══ مطابقة مقاسات وتوزيع «بدع وهرطقات» (٣٩٠ و٨٢٠) ═══ */
-html body #app .grid.two.two{grid-template-columns:1fr!important;gap:12px!important}
+/* ═══ مطابقة مقاسات وتوزيع «بدع وهرطقات» — ٣ أعمدة على ٣٩٠ و٨٢٠ ═══ */
+html body #app .grid.two.two{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 html body #app .grid.two.two a.card.card{
-  min-height:96px!important;height:auto!important;
-  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
-  gap:14px!important;padding:16px!important;border-radius:24px!important;text-align:start!important;
+  min-height:100px!important;height:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:6px!important;padding:9px 5px 10px!important;border-radius:19px!important;text-align:center!important;
   background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--soft),transparent 65%),linear-gradient(var(--card),var(--card)),var(--oc-frame)!important;
   background-origin:border-box!important;background-clip:padding-box,padding-box,border-box!important;
   border:2px solid transparent!important;box-shadow:var(--oc-sh2)!important}
 html body #app .grid.two a.card img.ph{
-  display:block!important;flex:none!important;width:58px!important;height:58px!important;min-width:58px!important;
-  border-radius:18px!important;object-fit:cover!important;aspect-ratio:auto!important;
+  display:block!important;flex:none!important;width:44px!important;height:44px!important;min-width:44px!important;
+  border-radius:14px!important;object-fit:cover!important;aspect-ratio:auto!important;
   box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--gold)!important}
 html body #app .grid.two.two a.card.card .nm{
-  display:block!important;flex:1 1 auto!important;height:auto!important;width:auto!important;
-  margin:0!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;
-  font-family:"OccAmiri",serif!important;font-size:1.28rem!important;font-weight:800!important;line-height:1.4!important;
-  color:var(--acc)!important;text-align:right!important;white-space:normal!important;overflow:visible!important}
+  display:block!important;flex:0 0 auto!important;height:auto!important;width:100%!important;
+  margin:0!important;padding:0 2px!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;
+  font-family:"OccAmiri",serif!important;font-size:calc(14px * var(--fs,1))!important;font-weight:800!important;line-height:1.35!important;
+  color:var(--acc)!important;text-align:center!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important}
 html body #app .grid.two.two a.card.card .nm::before{content:none!important;display:none!important}
 html body #app .grid.two a.card[href$="/other"] .nm{display:block!important}
 html body #app .grid.two a.card[href$="/other"]::after{content:none!important;display:none!important}
 html body #app .grid.two.two a.card.card .bar{display:none!important}
-@media(min-width:700px){
+@media(min-width:600px){
   html body #app .grid.two.two{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
-  html body #app .grid.two.two a.card.card{min-height:104px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;text-align:center!important}
-  html body #app .grid.two.two a.card.card .nm{text-align:center!important;flex:0 0 auto!important}
+  html body #app .grid.two.two a.card.card{min-height:108px!important}
+  html body #app .grid.two a.card img.ph{width:52px!important;height:52px!important;min-width:52px!important}
+  html body #app .grid.two.two a.card.card .nm{font-size:calc(16px * var(--fs,1))!important}
 }
 /* صفحة القسم والعنوان: مربّعات بمقاس bd-t */
 html body #app .grid:not(.two){gap:8px!important}
@@ -781,20 +782,19 @@ html body #app .grid:not(.two) a.row{min-height:100px!important;border-radius:19
 html body #app .grid:not(.two) a.row .no{width:30px!important;height:30px!important;font-size:.82rem!important;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--gold)!important}
 html body #app .grid:not(.two) a.row .tt{font-size:.9rem!important;line-height:1.35!important;font-weight:800!important}
 html body #app .grid:not(.two) a.row .sub{font-size:.72rem!important}
-@media(min-width:600px){
-  html body #app .grid:not(.two) a.row{min-height:108px!important}
-}
+@media(min-width:600px){html body #app .grid:not(.two) a.row{min-height:108px!important}}
 /* صفحة العظة: كروت العناصر + صف الأزرار بمقاس bd-card / bd-rb */
 html body #app .sermon .item{border-radius:16px!important;padding:11px 14px!important}
 html body #app .sermon .tools{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
-html body #app .sermon .tools .ib,html body #app .sermon .tools .zb{
+html body #app .sermon .tools .ib{
   min-height:68px!important;border-radius:17px!important;font-size:.94rem!important;font-weight:800!important;
   background-color:var(--soft)!important;
   background-image:linear-gradient(var(--soft),var(--soft)),var(--oc-frame)!important;
   background-origin:border-box!important;background-clip:padding-box,border-box!important;
   border:2px solid transparent!important;box-shadow:var(--oc-sh2)!important;
   display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:8px 6px!important}
-html body #app .sermon .tools .zb{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important;padding:0!important}
+html body #app .sermon .tools .zb{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important;padding:0!important}
+html body #app .sermon .tools .zb .ib{min-height:68px!important}
 html body #app .sermon .nav{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:8px!important}
 html body #app .sermon .nav .ib{min-height:52px!important;border-radius:16px!important}
 @media(min-width:600px){html body #app .sermon .tools .ib{min-height:74px!important}}
