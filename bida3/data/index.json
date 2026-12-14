@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1870",
+ "build": "bida3-20261214-1880",
  "branches": [
   {
    "id": "aqida",
@@ -824,6 +824,66 @@
    "short": "واحدة",
    "era": "",
    "group": ""
+  },
+  {
+   "id": "alogi",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 15,
+   "title": "الألوجي: رفض إنجيل يوحنا والرؤيا",
+   "short": "الألوجي",
+   "era": "القرن الثاني",
+   "group": "القرن الثاني"
+  },
+  {
+   "id": "basilides",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 18,
+   "title": "الباسيليديون: المسيح ظهر كإنسان",
+   "short": "الباسيليديون",
+   "era": "القرن الثاني",
+   "group": "القرن الثاني"
+  },
+  {
+   "id": "carpocrates",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 17,
+   "title": "الكاربوكراتيون: النفس تنجو بالمعرفة",
+   "short": "الكاربوكراتيون",
+   "era": "القرن الثاني",
+   "group": "القرن الثاني"
+  },
+  {
+   "id": "cerinthus",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 12,
+   "title": "كيرنثوس: إله أدنى خلق العالم",
+   "short": "كيرنثوس",
+   "era": "القرن الأول",
+   "group": "القرن الأول"
+  },
+  {
+   "id": "menander",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 8,
+   "title": "الميناندريون: خلاص بالمعمودية فيه",
+   "short": "الميناندريون",
+   "era": "القرن الأول",
+   "group": "القرن الأول"
+  },
+  {
+   "id": "nicolaitans",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 3,
+   "title": "النيقوالويون: إباحة الزنى وما ذُبح للأصنام",
+   "short": "النيقوالويون",
+   "era": "عصر الرسل",
+   "group": "عصر الرسل"
   }
  ],
  "intro": {
