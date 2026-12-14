@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1830",
+ "build": "bida3-20261214-1850",
  "branches": [
   {
    "id": "aqida",
@@ -61,6 +61,20 @@
    "order": 5,
    "title": "الروح القدس",
    "desc": "الروح القدس هو الله، أقنوم ثالث كامل، مسجود له وممجّد مع الآب والابن، وهو الذي يقدّس الكنيسة ويمنح المواهب."
+  },
+  {
+   "id": "t-resurrection",
+   "branch": "aqida",
+   "order": 6,
+   "title": "القيامة",
+   "desc": "قام المسيح في اليوم الثالث بالجسد، وصار باكورة الراقدين — قيامة جسدية حقيقية، ورجاء الكنيسة في القيامة العامة."
+  },
+  {
+   "id": "t-sacraments",
+   "branch": "aqida",
+   "order": 7,
+   "title": "الأسرار",
+   "desc": "الأسرار السبعة: أبواب نعمة أعطاها المسيح لكنيسته — لكل سرّ أصله الكتابي، وشاهده الآبائي، وقاعدته الكنسية."
   }
  ],
  "items": [
@@ -581,6 +595,166 @@
    "order": 1,
    "title": "لماذا الصليب: العدل والرحمة",
    "short": "لماذا الصليب",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "res-body",
+   "branch": "aqida",
+   "topic": "t-resurrection",
+   "order": 2,
+   "title": "قيامة الجسد: القبر الفارغ والجسد الممجد",
+   "short": "قيامة الجسد",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "res-ours",
+   "branch": "aqida",
+   "topic": "t-resurrection",
+   "order": 3,
+   "title": "باكورة الراقدين: رجاؤنا في القيامة",
+   "short": "باكورة الراقدين",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "res-third-day",
+   "branch": "aqida",
+   "topic": "t-resurrection",
+   "order": 1,
+   "title": "قام في اليوم الثالث كما في الكتب",
+   "short": "اليوم الثالث",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "sac-baptism",
+   "branch": "aqida",
+   "topic": "t-sacraments",
+   "order": 2,
+   "title": "المعمودية: الميلاد من الماء والروح",
+   "short": "المعمودية",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "sac-chrismation",
+   "branch": "aqida",
+   "topic": "t-sacraments",
+   "order": 3,
+   "title": "الميرون: مسحة الروح بعد الماء",
+   "short": "الميرون",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "sac-eucharist",
+   "branch": "aqida",
+   "topic": "t-sacraments",
+   "order": 4,
+   "title": "الإفخارستيا: جسده ودمه",
+   "short": "الإفخارستيا",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "sac-intro",
+   "branch": "aqida",
+   "topic": "t-sacraments",
+   "order": 1,
+   "title": "الأسرار: أبواب النعمة في الكنيسة",
+   "short": "الأسرار",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "sac-marriage",
+   "branch": "aqida",
+   "topic": "t-sacraments",
+   "order": 7,
+   "title": "الزواج: سرّ واحد في جسدين",
+   "short": "الزواج",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "sac-priesthood",
+   "branch": "aqida",
+   "topic": "t-sacraments",
+   "order": 8,
+   "title": "الكهنوت: خدمة تُعطى بوضع اليد",
+   "short": "الكهنوت",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "sac-repentance",
+   "branch": "aqida",
+   "topic": "t-sacraments",
+   "order": 5,
+   "title": "سرّ التوبة والاعتراف: باب يُفتح بعد العماد",
+   "short": "التوبة والاعتراف",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "sac-unction",
+   "branch": "aqida",
+   "topic": "t-sacraments",
+   "order": 6,
+   "title": "مسحة المرضى: صلاة الكنيسة وشفاء الجسد",
+   "short": "مسحة المرضى",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "spirit-god",
+   "branch": "aqida",
+   "topic": "t-spirit",
+   "order": 2,
+   "title": "الروح القدس هو الله",
+   "short": "الروح هو الله",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "spirit-person",
+   "branch": "aqida",
+   "topic": "t-spirit",
+   "order": 3,
+   "title": "أقنوم لا قوة: لماذا نقول «شخص»",
+   "short": "أقنوم",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "spirit-procession",
+   "branch": "aqida",
+   "topic": "t-spirit",
+   "order": 4,
+   "title": "الانبثاق: من الآب",
+   "short": "الانبثاق",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "spirit-witness",
+   "branch": "aqida",
+   "topic": "t-spirit",
+   "order": 6,
+   "title": "الروح في الكنيسة: الأسرار والعبادة",
+   "short": "الروح في الكنيسة",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "spirit-works",
+   "branch": "aqida",
+   "topic": "t-spirit",
+   "order": 5,
+   "title": "أعمال الروح: يقدّس ويمنح المواهب",
+   "short": "أعمال الروح",
    "era": "",
    "group": ""
   }
