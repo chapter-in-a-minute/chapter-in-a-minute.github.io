@@ -204,7 +204,8 @@
         h += '<div class="df-sec"><div class="df-lbl">الآيات</div><div class="df-vs">';
         it.verses.forEach(function (v) {
           var ref2 = v.ref || '';
-          h += '<div class="df-v"><span class="df-vref">' + esc(ref2) + '</span><span class="df-vt">' + esc(v.text || '') + '</span></div>';
+          h += '<div class="df-v"><span class="df-vref">' + esc(ref2) + '</span><span class="df-vt">' + esc(v.text || '') + '</span>' +
+            (v.note ? '<span class="df-vn">' + esc(v.note) + '</span>' : '') + '</div>';
         });
         h += '</div>';
         if (it.chapter) {
