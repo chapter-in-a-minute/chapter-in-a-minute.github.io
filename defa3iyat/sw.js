@@ -1,7 +1,7 @@
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-var V = 'dfa-20261215-0216';
+var V = 'dfa-20261215-0226';
 var CORE = [
-  './', 'index.html', 'app.css?v=v0212', 'pascha.css?v=v0212', 'df.css?v=v0212', 'app.js?v=v0212',
+  './', 'index.html', 'app.css?v=v0226', 'pascha.css?v=v0226', 'df.css?v=v0226', 'app.js?v=v0226',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
   'data/axes.json', 'data/books.json', 'data/verses.json', 'data/build.json'
