@@ -753,3 +753,11 @@ html body #app#app#app#app .pcard.chpc .pcn{
 html body .appbar-chip .appbar-chip-t{color:#800020!important;-webkit-text-fill-color:#800020!important}
 :root[data-theme=dark] .appbar-chip .appbar-chip-t{color:#fff!important;-webkit-text-fill-color:#fff!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .appbar-chip .appbar-chip-t{color:#fff!important;-webkit-text-fill-color:#fff!important}}
+
+/* ── شبكة اختيار الإصحاحات: ٣ في الصف، و٤ للأسفار الأكبر من ٥٠ إصحاحًا (المزامير · إشعياء · إرميا) ── */
+html body #app#app#app#app .chpl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+html body #app#app#app#app .chpl:has(>a.chchip[href^="#/b/psa/"]),
+html body #app#app#app#app .chpl:has(>a.chchip[href^="#/b/isa/"]),
+html body #app#app#app#app .chpl:has(>a.chchip[href^="#/b/jer/"]){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body #app#app#app#app .chpl[hidden]{display:none!important}
+html body #app#app#app#app .chpl>a.chchip{min-width:0!important;width:auto!important;box-sizing:border-box;padding:14px 6px!important;font-size:16.5px!important;display:flex;align-items:center;justify-content:center;gap:3px}
