@@ -507,3 +507,7 @@ html[data-theme=dark] body header.top h1,html[data-theme=night] body header.top 
 html[data-theme=dark] body header.top p,html[data-theme=night] body header.top p{color:#c9b697!important;-webkit-text-fill-color:#c9b697!important}
 html[data-theme=dark] body header.top p span,html[data-theme=night] body header.top p span{color:#e39bb0!important;-webkit-text-fill-color:#e39bb0!important}
 /* ===== HERO v1 end ===== */
+
+/* ===== BTN-FIX v1 — مسافة زر الرجوع 16px من الحرف ===== */
+html body .bk.hback,html body a.bk.hback{margin-inline-start:8px!important}
+/* ===== BTN-FIX v1 end ===== */
