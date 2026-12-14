@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1535",
+ "build": "bida3-20261214-1545",
  "branches": [
   {
    "id": "aqida",
@@ -88,6 +88,16 @@
    "group": "القرن الرابع"
   },
   {
+   "id": "docetism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 5,
+   "title": "الدوسيتية: المسيح بدا كأنه إنسان",
+   "short": "الدوسيتية",
+   "era": "القرن الأول",
+   "group": "القرن الأول"
+  },
+  {
    "id": "donatism",
    "branch": "bida3",
    "topic": null,
@@ -96,6 +106,26 @@
    "short": "الدوناتية",
    "era": "311 م",
    "group": "القرن الرابع"
+  },
+  {
+   "id": "ebionism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 7,
+   "title": "الإبيونية: المسيح إنسان فقط",
+   "short": "الإبيونية",
+   "era": "القرن الأول",
+   "group": "القرن الأول"
+  },
+  {
+   "id": "encratism",
+   "branch": "bida3",
+   "topic": null,
+   "order": 22,
+   "title": "الإنكراتية: تحريم ما أحلّه الله",
+   "short": "الإنكراتية",
+   "era": "القرن الثاني",
+   "group": "القرن الثاني"
   },
   {
    "id": "eutychianism",
