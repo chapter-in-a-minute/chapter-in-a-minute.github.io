@@ -119,3 +119,4 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 /* ===== BTN-FIX v1 — زر الرجوع 16px من الحرف ===== */
 html body #app#app#app .bkhub,html body #app#app .bkhub,html body a.bkhub.bkhub{margin-inline-start:4px!important;transform:translateX(-4px)!important}
 /* ===== BTN-FIX v1 end ===== */
+html[data-theme=dark] .appbar-chip .appbar-chip-t,html[data-theme=night] .appbar-chip .appbar-chip-t{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}

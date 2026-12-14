@@ -180,3 +180,4 @@ html[data-theme=dark] body header.aerf-hdr.top h1,html[data-theme=night] body he
 html[data-theme=dark] body header.aerf-hdr.top #subline,html[data-theme=night] body header.aerf-hdr.top #subline{color:#c9b697!important;-webkit-text-fill-color:#c9b697!important}
 html[data-theme=dark] body header.aerf-hdr.top #subline span,html[data-theme=night] body header.aerf-hdr.top #subline span{color:#e39bb0!important;-webkit-text-fill-color:#e39bb0!important}
 /* ===== HERO v1 end ===== */
+html[data-theme=dark] .appbar-chip .appbar-chip-t,html[data-theme=night] .appbar-chip .appbar-chip-t{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
