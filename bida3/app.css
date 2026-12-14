@@ -212,7 +212,7 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
    الرجوع: بالعكس بالظبط. transform/opacity بس · ٤٠٠ مللي · لو الجهاز بطيء
    بترجع للنسخة المستوية لوحدها (fold-lite).
    ══════════════════════════════════════════════════════════════ */
-:root{--fold:400ms}
+:root{--turnk-dur:1.5;--turnk-ang:1;--fold:calc(400ms*var(--turnk-dur))}
 .reading{backface-visibility:hidden}
 .foldwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40;contain:layout paint}
 .foldwrap .rdghost{animation:none!important;box-shadow:0 26px 54px rgba(60,40,20,.3);will-change:transform,opacity;transform-style:preserve-3d;pointer-events:none}
@@ -233,31 +233,31 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
 .foldwrap.lite .curlroll{display:none}
 @keyframes curlFwd{
   0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
-  16%{opacity:1;transform:perspective(1500px) rotateY(13deg) translateZ(12px)}
-  38%{opacity:1;transform:perspective(1500px) rotateY(36deg) translateZ(26px)}
-  60%{opacity:.98;transform:perspective(1500px) rotateY(64deg) translateZ(20px)}
-  80%{opacity:.9;transform:perspective(1500px) rotateY(90deg) translateZ(10px)}
-  100%{opacity:0;transform:perspective(1500px) rotateY(116deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(calc(13deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
+  38%{opacity:1;transform:perspective(1500px) rotateY(calc(36deg*var(--turnk-ang))) translateZ(calc(26px*var(--turnk-ang)))}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(calc(64deg*var(--turnk-ang))) translateZ(calc(20px*var(--turnk-ang)))}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(calc(90deg*var(--turnk-ang))) translateZ(calc(10px*var(--turnk-ang)))}
+  100%{opacity:0;transform:perspective(1500px) rotateY(calc(116deg*var(--turnk-ang))) translateZ(0)}
 }
 @keyframes curlBack{
   0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
-  16%{opacity:1;transform:perspective(1500px) rotateY(-13deg) translateZ(12px)}
-  38%{opacity:1;transform:perspective(1500px) rotateY(-36deg) translateZ(26px)}
-  60%{opacity:.98;transform:perspective(1500px) rotateY(-64deg) translateZ(20px)}
-  80%{opacity:.9;transform:perspective(1500px) rotateY(-90deg) translateZ(10px)}
-  100%{opacity:0;transform:perspective(1500px) rotateY(-116deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(calc(-13deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
+  38%{opacity:1;transform:perspective(1500px) rotateY(calc(-36deg*var(--turnk-ang))) translateZ(calc(26px*var(--turnk-ang)))}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(calc(-64deg*var(--turnk-ang))) translateZ(calc(20px*var(--turnk-ang)))}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(calc(-90deg*var(--turnk-ang))) translateZ(calc(10px*var(--turnk-ang)))}
+  100%{opacity:0;transform:perspective(1500px) rotateY(calc(-116deg*var(--turnk-ang))) translateZ(0)}
 }
 @keyframes foldFwd{
   0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
-  32%{opacity:1;transform:perspective(1900px) rotateY(28deg) translateZ(12px)}
-  68%{opacity:.94;transform:perspective(1900px) rotateY(64deg) translateZ(6px)}
-  100%{opacity:0;transform:perspective(1900px) rotateY(102deg) translateZ(0)}
+  32%{opacity:1;transform:perspective(1900px) rotateY(calc(28deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
+  68%{opacity:.94;transform:perspective(1900px) rotateY(calc(64deg*var(--turnk-ang))) translateZ(calc(6px*var(--turnk-ang)))}
+  100%{opacity:0;transform:perspective(1900px) rotateY(calc(102deg*var(--turnk-ang))) translateZ(0)}
 }
 @keyframes foldBack{
   0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
-  32%{opacity:1;transform:perspective(1900px) rotateY(-28deg) translateZ(12px)}
-  68%{opacity:.94;transform:perspective(1900px) rotateY(-64deg) translateZ(6px)}
-  100%{opacity:0;transform:perspective(1900px) rotateY(-102deg) translateZ(0)}
+  32%{opacity:1;transform:perspective(1900px) rotateY(calc(-28deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
+  68%{opacity:.94;transform:perspective(1900px) rotateY(calc(-64deg*var(--turnk-ang))) translateZ(calc(6px*var(--turnk-ang)))}
+  100%{opacity:0;transform:perspective(1900px) rotateY(calc(-102deg*var(--turnk-ang))) translateZ(0)}
 }
 @keyframes foldShade{0%{opacity:0}38%{opacity:.5}100%{opacity:1}}
 /* الصفحة الجديدة بتستقر من تحت الورقة */

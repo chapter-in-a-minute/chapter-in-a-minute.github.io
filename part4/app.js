@@ -66,6 +66,7 @@
     if (now - sfxLast < 170) return;          /* صوت واحد في المرة */
     sfxLast = now;
     try { a.pause(); a.currentTime = 0; } catch (e) { }
+    a.volume = 0.7;                            /* ٧٠٪ من صوت الجهاز — نفس نسبة تسبيح */
     var p = a.play();
     if (p && p.catch) p.catch(function () { });   /* iOS بيمنع قبل أول لمسة: نسكت وخلاص */
   }

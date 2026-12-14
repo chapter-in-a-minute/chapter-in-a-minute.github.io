@@ -674,7 +674,7 @@ html[data-theme="night"] .grp{--accs:rgba(216,176,106,.10)}
    التقدّم: المفصلة على الحافة اليمين، الورقة ترفع من الشمال وتقلب لليمين.
    الرجوع: بالعكس بالظبط (المفصلة على الشمال). transform/opacity بس · ٤٠٠ مللي.
    ══════════════════════════════════════════════════════════════ */
-:root{--fold:400ms}
+:root{--turnk-dur:1.5;--turnk-ang:1;--fold:calc(400ms*var(--turnk-dur))}
 html.folding,html.folding body{overflow-x:clip}
 .foldwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:55;contain:layout paint}
 .foldwrap>*{will-change:transform,opacity}
@@ -691,34 +691,34 @@ html.folding,html.folding body{overflow-x:clip}
 @keyframes rollRoll{0%{opacity:0}12%{opacity:.96}74%{opacity:.9}100%{opacity:0}}
 @keyframes partCurlFwd{
   0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
-  16%{opacity:1;transform:perspective(1500px) rotateY(13deg) translateZ(12px)}
-  38%{opacity:1;transform:perspective(1500px) rotateY(36deg) translateZ(26px)}
-  60%{opacity:.98;transform:perspective(1500px) rotateY(64deg) translateZ(20px)}
-  80%{opacity:.9;transform:perspective(1500px) rotateY(90deg) translateZ(10px)}
-  100%{opacity:0;transform:perspective(1500px) rotateY(116deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(calc(13deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
+  38%{opacity:1;transform:perspective(1500px) rotateY(calc(36deg*var(--turnk-ang))) translateZ(calc(26px*var(--turnk-ang)))}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(calc(64deg*var(--turnk-ang))) translateZ(calc(20px*var(--turnk-ang)))}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(calc(90deg*var(--turnk-ang))) translateZ(calc(10px*var(--turnk-ang)))}
+  100%{opacity:0;transform:perspective(1500px) rotateY(calc(116deg*var(--turnk-ang))) translateZ(0)}
 }
 @keyframes partCurlBack{
   0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
-  16%{opacity:1;transform:perspective(1500px) rotateY(-13deg) translateZ(12px)}
-  38%{opacity:1;transform:perspective(1500px) rotateY(-36deg) translateZ(26px)}
-  60%{opacity:.98;transform:perspective(1500px) rotateY(-64deg) translateZ(20px)}
-  80%{opacity:.9;transform:perspective(1500px) rotateY(-90deg) translateZ(10px)}
-  100%{opacity:0;transform:perspective(1500px) rotateY(-116deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(calc(-13deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
+  38%{opacity:1;transform:perspective(1500px) rotateY(calc(-36deg*var(--turnk-ang))) translateZ(calc(26px*var(--turnk-ang)))}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(calc(-64deg*var(--turnk-ang))) translateZ(calc(20px*var(--turnk-ang)))}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(calc(-90deg*var(--turnk-ang))) translateZ(calc(10px*var(--turnk-ang)))}
+  100%{opacity:0;transform:perspective(1500px) rotateY(calc(-116deg*var(--turnk-ang))) translateZ(0)}
 }
 .foldwrap::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:partFoldShade var(--fold) ease-out forwards}
 .foldwrap.outF::after{background:linear-gradient(to left,rgba(48,30,16,.45),rgba(48,30,16,.16) 40%,rgba(48,30,16,0) 76%)}
 .foldwrap.outB::after{background:linear-gradient(to right,rgba(48,30,16,.45),rgba(48,30,16,.16) 40%,rgba(48,30,16,0) 76%)}
 @keyframes partFoldFwd{
   0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
-  32%{opacity:1;transform:perspective(1900px) rotateY(28deg) translateZ(12px)}
-  68%{opacity:.94;transform:perspective(1900px) rotateY(64deg) translateZ(6px)}
-  100%{opacity:0;transform:perspective(1900px) rotateY(102deg) translateZ(0)}
+  32%{opacity:1;transform:perspective(1900px) rotateY(calc(28deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
+  68%{opacity:.94;transform:perspective(1900px) rotateY(calc(64deg*var(--turnk-ang))) translateZ(calc(6px*var(--turnk-ang)))}
+  100%{opacity:0;transform:perspective(1900px) rotateY(calc(102deg*var(--turnk-ang))) translateZ(0)}
 }
 @keyframes partFoldBack{
   0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
-  32%{opacity:1;transform:perspective(1900px) rotateY(-28deg) translateZ(12px)}
-  68%{opacity:.94;transform:perspective(1900px) rotateY(-64deg) translateZ(6px)}
-  100%{opacity:0;transform:perspective(1900px) rotateY(-102deg) translateZ(0)}
+  32%{opacity:1;transform:perspective(1900px) rotateY(calc(-28deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
+  68%{opacity:.94;transform:perspective(1900px) rotateY(calc(-64deg*var(--turnk-ang))) translateZ(calc(6px*var(--turnk-ang)))}
+  100%{opacity:0;transform:perspective(1900px) rotateY(calc(-102deg*var(--turnk-ang))) translateZ(0)}
 }
 @keyframes partFoldShade{0%{opacity:0}38%{opacity:.5}100%{opacity:1}}
 #view.foldin{animation:partSettle var(--fold) cubic-bezier(.22,.72,.24,1) both}
