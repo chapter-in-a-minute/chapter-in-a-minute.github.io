@@ -90,37 +90,36 @@
   }
 
   /* ---------------- home ---------------- */
-  var OPENB = null;
+  var OPENB = null, LASTITEM = null;
+  function btnHtml(href, num, title, sub, id) {
+    return '<a class="bd-btn' + (LASTITEM === id ? ' on' : '') + '" href="' + href + '" data-id="' + esc(id) + '">' +
+      '<span class="bd-num">' + num + '</span>' +
+      '<span class="bd-bt">' + esc(title) + '</span>' +
+      (sub ? '<small>' + esc(sub) + '</small>' : '') + '</a>';
+  }
   function branchPanel(bid) {
     var b = branchOf(bid);
     if (!b) return '';
     var h = '';
     if (b.mode === 'topical') {
-      h += '<div class="bd-list">';
+      h += '<div class="bd-bgrid">';
       topicsOf(bid).forEach(function (t, i) {
         var n = (IDX.items || []).filter(function (x) { return x.topic === t.id; }).length;
-        h += '<a class="bd-row" href="#/t/' + t.id + '">' +
-          '<span class="n">' + (i + 1) + '</span>' +
-          '<span class="tx"><b>' + esc(t.title) + '</b><span>' + n + (n === 1 ? ' عنصر' : ' عناصر') + '</span></span>' +
-          '<span class="go">›</span></a>';
+        h += btnHtml('#/t/' + t.id, i + 1, t.title, n + (n === 1 ? ' عنصر' : ' عناصر'), t.id);
       });
       h += '</div>';
     } else {
-      var list = itemsOf(bid), cur = null;
-      h += '<div class="bd-list">';
+      var list = itemsOf(bid), cur = null, open = false;
       list.forEach(function (it, i) {
         var g = it.group || '';
         if (g !== cur) {
-          if (cur !== null) h += '</div>';
-          h += '</div><div class="bd-era-h">' + esc(g) + '</div><div class="bd-list">';
-          cur = g;
+          if (open) h += '</div>';
+          h += '<div class="bd-era-h">' + esc(g) + '</div><div class="bd-bgrid">';
+          cur = g; open = true;
         }
-        h += '<a class="bd-row" href="#/h/' + it.id + '">' +
-          '<span class="n">' + (i + 1) + '</span>' +
-          '<span class="tx"><b>' + esc(it.short || it.title) + '</b><span>' + esc(it.era || '') + '</span></span>' +
-          '<span class="go">›</span></a>';
+        h += btnHtml('#/h/' + it.id, i + 1, it.short || it.title, it.era || '', it.id);
       });
-      h += '</div>';
+      if (open) h += '</div>';
     }
     return h;
   }
@@ -162,6 +161,10 @@
         if (OPENB) { panel.innerHTML = branchPanel(OPENB); panel.hidden = false; }
         else { panel.innerHTML = ''; panel.hidden = true; }
       });
+    });
+    tabs.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('.bd-btn') : null;
+      if (a) LASTITEM = a.getAttribute('data-id');
     });
     if (OPENB) {
       var cur = tabs.querySelector('.bd-tab[data-b="' + OPENB + '"]');

@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1345",
+ "build": "bida3-20261214-1355",
  "branches": [
   {
    "id": "aqida",
@@ -58,6 +58,26 @@
  ],
  "items": [
   {
+   "id": "adoptionism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 45,
+   "title": "التبنّي: المسيح إنسان تبنّاه الله",
+   "short": "التبنّي",
+   "era": "ج. 190 م",
+   "group": "القرن الثاني"
+  },
+  {
+   "id": "apollinarianism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 57,
+   "title": "الأبولينارية: المسيح بلا عقل بشري",
+   "short": "الأبولينارية",
+   "era": "ج. 360–381 م",
+   "group": "القرن الرابع"
+  },
+  {
    "id": "arianism",
    "branch": "haraqat",
    "topic": null,
@@ -66,6 +86,16 @@
    "short": "الأريوسية",
    "era": "318 م",
    "group": "القرن الرابع"
+  },
+  {
+   "id": "eutychianism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 65,
+   "title": "الأوطاخية: طبيعة واحدة بعد الاتحاد",
+   "short": "الأوطاخية",
+   "era": "448–451 م",
+   "group": "القرن الخامس"
   },
   {
    "id": "gnosticism",
@@ -106,6 +136,16 @@
    "short": "التهويد",
    "era": "ج. 49–50 م",
    "group": "عصر الرسل"
+  },
+  {
+   "id": "macedonianism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 55,
+   "title": "المقدونية (محاربو الروح): الروح القدس مخلوق",
+   "short": "المقدونية",
+   "era": "ج. 360–381 م",
+   "group": "القرن الرابع"
   },
   {
    "id": "marcionism",

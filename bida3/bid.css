@@ -199,3 +199,15 @@ html[data-theme="dark"] .bk.hback .bkar,html[data-theme="night"] .bk.hback .bkar
 .bd-tab.on small{color:rgba(255,255,255,.85)}
 .bd-tab:active{transform:scale(.985)}
 .bd-bpanel{margin-top:12px}
+
+/* ---------- أزرار أفرع الفرع المفتوح ---------- */
+.bd-bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}
+.bd-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:58px;padding:12px 8px 9px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
+  color:var(--acc);text-align:center;box-shadow:var(--sh)}
+.bd-btn .bd-bt{font-weight:800;font-size:calc(14px * var(--fs) / 100);line-height:1.35;overflow-wrap:anywhere}
+.bd-btn small{font-weight:400;font-size:calc(11px * var(--fs) / 100);color:var(--mut)}
+.bd-btn .bd-num{position:absolute;top:5px;inset-inline-start:9px;font-size:calc(10px * var(--fs) / 100);font-weight:700;color:var(--mut)}
+.bd-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bd-btn.on small,.bd-btn.on .bd-num{color:rgba(255,255,255,.85)}
+.bd-btn:active{transform:scale(.98)}
