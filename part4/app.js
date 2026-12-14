@@ -1,6 +1,12 @@
 (function () {
   'use strict';
 
+/* ثوابت التقليب — أي تعديل جاي في سطر واحد (أبونا ١٤ ديسمبر ٢٠٢٦):
+   المدة ١٢٠٠ms · الصوت ٥٥٪ من صوت الجهاز */
+const FLIP_DURATION = 1200;
+const FLIP_VOLUME = 0.55;
+try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms'); } catch (e) { }
+
   var BOOK = window.BOOK;
   var D = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
   var K_SET = 'part4.v1.settings', K_READ = 'part4.v1.read', K_POS = 'part4.v1.pos';
@@ -66,7 +72,7 @@
     if (now - sfxLast < 170) return;          /* صوت واحد في المرة */
     sfxLast = now;
     try { a.pause(); a.currentTime = 0; } catch (e) { }
-    a.volume = 0.7;                            /* ٧٠٪ من صوت الجهاز — نفس نسبة تسبيح */
+    a.volume = FLIP_VOLUME;                            /* صوت التقليب — الرقم في FLIP_VOLUME فوق */
     var p = a.play();
     if (p && p.catch) p.catch(function () { });   /* iOS بيمنع قبل أول لمسة: نسكت وخلاص */
   }

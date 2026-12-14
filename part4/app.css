@@ -674,7 +674,7 @@ html[data-theme="night"] .grp{--accs:rgba(216,176,106,.10)}
    التقدّم: المفصلة على الحافة اليمين، الورقة ترفع من الشمال وتقلب لليمين.
    الرجوع: بالعكس بالظبط (المفصلة على الشمال). transform/opacity بس · ٤٠٠ مللي.
    ══════════════════════════════════════════════════════════════ */
-:root{--turnk-dur:1.5;--turnk-ang:1;--fold:calc(400ms*var(--turnk-dur))}
+:root{--turnk-dur:3;--turnk-ang:1;--fold:calc(400ms*var(--turnk-dur))}
 html.folding,html.folding body{overflow-x:clip}
 .foldwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:55;contain:layout paint}
 .foldwrap>*{will-change:transform,opacity}

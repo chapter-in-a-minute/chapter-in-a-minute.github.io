@@ -1,6 +1,12 @@
 (function () {
   'use strict';
 
+/* ثوابت التقليب — أي تعديل جاي في سطر واحد (أبونا ١٤ ديسمبر ٢٠٢٦):
+   المدة ١٢٠٠ms · الصوت ٥٥٪ من صوت الجهاز */
+const FLIP_DURATION = 1200;
+const FLIP_VOLUME = 0.55;
+try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms'); } catch (e) { }
+
   var K_SET = 'tasbe7.settings', K_RESUME = 'tasbe7.resume2', K_MARKS = 'tasbe7.marks';
   /* تباعد السطور: تلات مستويات — القيمة بتتطبق على النص فعلاً عن طريق --lh */
   var LH_LEVELS = [{ v: 1.62, n: 'ضيق' }, { v: 1.88, n: 'عادي' }, { v: 2.25, n: 'واسع' }];
@@ -654,7 +660,7 @@
     if (!settings().snd) return;
     var a = sfxGet();
     if (!a) return;
-    a.volume = 0.7;                           /* قرار أبونا: صوت التقليب ٧٠٪ من صوت الجهاز، من غير أي مساس بباقي الأصوات */
+    a.volume = FLIP_VOLUME;                           /* صوت التقليب — الرقم في FLIP_VOLUME فوق، من غير أي مساس بباقي الأصوات */
     var now = Date.now();
     if (now - sfxLast < 170) return;          /* صوت واحد في المرة */
     sfxLast = now;

@@ -212,7 +212,7 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
    الرجوع: بالعكس بالظبط. transform/opacity بس · ٤٠٠ مللي · لو الجهاز بطيء
    بترجع للنسخة المستوية لوحدها (fold-lite).
    ══════════════════════════════════════════════════════════════ */
-:root{--turnk-dur:1.5;--turnk-ang:1;--fold:calc(400ms*var(--turnk-dur))}
+:root{--turnk-dur:3;--turnk-ang:1;--fold:calc(400ms*var(--turnk-dur))}
 .reading{backface-visibility:hidden}
 .foldwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40;contain:layout paint}
 .foldwrap .rdghost{animation:none!important;box-shadow:0 26px 54px rgba(60,40,20,.3);will-change:transform,opacity;transform-style:preserve-3d;pointer-events:none}
