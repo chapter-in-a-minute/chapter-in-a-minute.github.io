@@ -31,10 +31,8 @@
 3. **المرساة من نص الآية مش من رقم مكتوب** (أرقام ملطي المطبوعة طلعت غلط ٣/٣ في العينة).
 4. الترميز: صفحات التفاسير windows-1256 · صفحات الكتاب المقدس UTF-8.
 
-## مكان النسخة الكاملة (خاصة بالمالك)
-- الملف الخاص: «لقطة مكتبة آبائية ١٤ ديسمبر» — `file-01M9SJ579B5AWSXJZ3Z6NNT5E1`، الريفيجن `filerevision-01M9SJ9QKXCMXD5ACV9TD3GZ40`. **خاص، مفيش وصول إلا لصاحبه.**
-- أرشيف: `snapshot-2026-12-14.tar.gz` — `sha256 f67e6f39…0471` · ٨٩ ملفًا ببصماتها في `SHA256SUMS.txt`.
-- نسخة عمل محلية: `/downloads/patristic-sources/snapshot-2026-12-14/` (`files/` · `sources/` · `older/`).
+## النسخة الكاملة
+النسخة الكاملة محفوظة عند المالك في ملف خاص.
 
 ## المصادر
 - فهرس ملطي: `https://st-takla.org/pub_Bible-Interpretations/Tafseer-Al-Keta-Al-Mokadas-index-1-Father-Tadros-Yaacoub-Malaty.html`
