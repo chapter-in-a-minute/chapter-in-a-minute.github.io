@@ -1428,6 +1428,49 @@ function setupSW() {
 /* ملاحظة (١٤ ديسمبر): كان فيه مستمع hashchange تاني فوق بيعمل route() كمان،
    فكل تنقّل كان بيترسم مرتين وpending (تعليم الآية) بيتاكل في الرسمة التانية.
    المستمع الواحد اللي فوق كفاية. */
+/* تنزيل كل الأسفار في الخلفية للأوفلاين (طلب أبونا ١٤ ديسمبر: «كل العظات تنزل مش الرقم
+   الصغير ده» — ونفس المنطق على الأسفار). بيشتغل بعد أول رسم، ملف كل ٦٠ms، بيتخطى الموجود،
+   وبيقف لو النت قطع. كل ملف بيتحفظ في كاش البيانات ekhah-data اللي بيفضل بين البيلدات. */
+let warmBusy = false;
+async function warmBooks() {
+  try {
+    if (warmBusy || navigator.onLine === false || !window.caches) return;
+    const cn = navigator.connection || {};
+    if (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || '')) return;
+    warmBusy = true;
+    const dc = await caches.open(DATA_CACHE);
+    const put = async u => {
+      try {
+        if (await dc.match(u)) return;
+        const r = await fetch(u);
+        if (r && r.ok) await dc.put(u, r.clone());
+      } catch (e) { }
+    };
+    for (const b of BOOKS) {
+      if (navigator.onLine === false) break;
+      const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
+      if (b.meta) await put(DU('data/' + b.meta));
+      if (b.ap) await put(DU('data/' + b.ap));
+      let keys = (b.ch || []).map(c => (c && c.n !== undefined) ? c.n : c);
+      if (h) {
+        const cu = DU('data/c/' + h + '/ch.json');
+        let cj = null;
+        try { if (await dc.match(cu)) cj = await (await dc.match(cu)).json(); } catch (e) { }
+        if (!cj) { try { const r = await fetch(cu); if (r && r.ok) { cj = await r.clone().json(); await dc.put(cu, r); } } catch (e) { } }
+        if (Array.isArray(cj) && cj.length) keys = cj.map(c => (c && c.n !== undefined) ? c.n : c);
+        for (const n of keys) {
+          if (navigator.onLine === false) break;
+          await put(DU('data/c/' + h + '/' + n + '.json'));
+          await new Promise(z => setTimeout(z, 60));
+        }
+      } else if (b.file) {
+        await put(DU('data/' + b.file));
+        await new Promise(z => setTimeout(z, 60));
+      }
+    }
+  } catch (e) { } finally { warmBusy = false; }
+}
+
 (async function init() {
     setupSW();
     /* هيكل تحميل فوري: أول فتحة على نت ضعيف كانت شاشة فاضية لحد ما الفهرس يوصل (١١ ديسمبر ٢٠٢٦) */
@@ -1442,6 +1485,7 @@ function setupSW() {
     } catch (e) { $app.innerHTML = '<p style="padding:20px">تعذر تحميل الفهرس. افتح التطبيق مرة واحدة مع اتصال بالإنترنت.</p>'; return; }
     route();
     if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
+    setTimeout(warmBooks, 3000);   /* تنزيل كل الأسفار أوفلاين في الخلفية */
     checkUpd();
 })();
 
