@@ -431,6 +431,7 @@
     return aqIndexView();
   }
 
+  window.aqRefs = aqRefs;
   window.aqRoute = aqRoute;
   window.aqTabShell = aqTabShell;
   window.aqMountTab = aqMountTab;
