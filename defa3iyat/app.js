@@ -63,7 +63,7 @@
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="الوضع الليلي">' + (s.night ? I_SUN : I_MOON) + '</button>' +
       '</div></div>' +
       '<header class="top df-top">' +
-      '<img class="df-flaticon" src="icons/icon-192-flat.png" alt="" width="84" height="84">' +
+      '<img src="icons/icon-192.png" alt="" width="84" height="84">' +
       '<h1>الدفاعيات</h1>' +
       (sub ? '<p>' + esc(sub) + '</p>' : '') +
       '</header>';
