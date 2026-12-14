@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1850",
+ "build": "bida3-20261214-1870",
  "branches": [
   {
    "id": "aqida",
@@ -75,6 +75,13 @@
    "order": 7,
    "title": "الأسرار",
    "desc": "الأسرار السبعة: أبواب نعمة أعطاها المسيح لكنيسته — لكل سرّ أصله الكتابي، وشاهده الآبائي، وقاعدته الكنسية."
+  },
+  {
+   "id": "t-church",
+   "branch": "aqida",
+   "order": 8,
+   "title": "الكنيسة",
+   "desc": "الكنيسة جسد المسيح: واحدة، مقدسة، جامعة، رسولية — ولمغفرة الخطايا. أربع علامات ذكرها قانون الإيمان، ولكل واحدة أصلها في الكتاب."
   }
  ],
  "items": [
@@ -755,6 +762,66 @@
    "order": 5,
    "title": "أعمال الروح: يقدّس ويمنح المواهب",
    "short": "أعمال الروح",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "ch-apostolic",
+   "branch": "aqida",
+   "topic": "t-church",
+   "order": 5,
+   "title": "رسولية: أساسها الرسل",
+   "short": "رسولية",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "ch-body",
+   "branch": "aqida",
+   "topic": "t-church",
+   "order": 1,
+   "title": "الكنيسة جسد المسيح",
+   "short": "جسد المسيح",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "ch-catholic",
+   "branch": "aqida",
+   "topic": "t-church",
+   "order": 4,
+   "title": "جامعة: كنيسة للعالم كله",
+   "short": "جامعة",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "ch-forgiveness",
+   "branch": "aqida",
+   "topic": "t-church",
+   "order": 6,
+   "title": "لمغفرة الخطايا: سلطان في الكنيسة",
+   "short": "لمغفرة الخطايا",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "ch-holy",
+   "branch": "aqida",
+   "topic": "t-church",
+   "order": 3,
+   "title": "مقدسة: قداسة الكنيسة",
+   "short": "مقدسة",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "ch-one",
+   "branch": "aqida",
+   "topic": "t-church",
+   "order": 2,
+   "title": "واحدة: وحدة الكنيسة",
+   "short": "واحدة",
    "era": "",
    "group": ""
   }
