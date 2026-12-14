@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1215",
+ "build": "bida3-20261214-1335",
  "branches": [
   {
    "id": "aqida",
@@ -61,7 +61,7 @@
    "id": "arianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 3,
+   "order": 50,
    "title": "الأريوسية: الابن مخلوق",
    "short": "الأريوسية",
    "era": "318 م",
@@ -71,11 +71,21 @@
    "id": "gnosticism",
    "branch": "haraqat",
    "topic": null,
-   "order": 1,
+   "order": 10,
    "title": "الغنوسية: الخلاص بالمعرفة السرية",
    "short": "الغنوسية",
    "era": "ج. 135 م",
    "group": "القرن الثاني"
+  },
+  {
+   "id": "iconoclasm",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 70,
+   "title": "محاربة الأيقونات (الأيقونوكلاسم)",
+   "short": "محاربة الأيقونات",
+   "era": "726–843 م",
+   "group": "القرن الثامن"
   },
   {
    "id": "incarnation",
@@ -91,17 +101,37 @@
    "id": "judaizing",
    "branch": "bida3",
    "topic": null,
-   "order": 2,
+   "order": 20,
    "title": "التهويد: الختان والناموس شرطًا للخلاص",
    "short": "التهويد",
    "era": "ج. 49–50 م",
    "group": "عصر الرسل"
   },
   {
+   "id": "marcionism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 20,
+   "title": "الماركيونية: إلهان وكتاب مقطوع",
+   "short": "الماركيونية",
+   "era": "144 م",
+   "group": "القرن الثاني"
+  },
+  {
+   "id": "modalism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 40,
+   "title": "السابيلية (المودالية): أقنوم واحد بثلاثة أوجه",
+   "short": "السابيلية",
+   "era": "ج. 190–220 م",
+   "group": "القرن الثاني"
+  },
+  {
    "id": "montanism",
    "branch": "haraqat",
    "topic": null,
-   "order": 2,
+   "order": 30,
    "title": "المونتانية: النبوة الجديدة والتشدد النسكي",
    "short": "المونتانية",
    "era": "ج. 156 م",
@@ -111,7 +141,7 @@
    "id": "nestorianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 4,
+   "order": 60,
    "title": "النسطورية: المسيح شخصان",
    "short": "النسطورية",
    "era": "428 م",
@@ -131,7 +161,7 @@
    "id": "simony",
    "branch": "bida3",
    "topic": null,
-   "order": 1,
+   "order": 10,
    "title": "السيمونية: شراء موهبة الروح القدس",
    "short": "السيمونية",
    "era": "عصر الرسل",

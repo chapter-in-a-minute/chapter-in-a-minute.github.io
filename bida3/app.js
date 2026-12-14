@@ -90,6 +90,41 @@
   }
 
   /* ---------------- home ---------------- */
+  var OPENB = null;
+  function branchPanel(bid) {
+    var b = branchOf(bid);
+    if (!b) return '';
+    var h = '';
+    if (b.mode === 'topical') {
+      h += '<div class="bd-list">';
+      topicsOf(bid).forEach(function (t, i) {
+        var n = (IDX.items || []).filter(function (x) { return x.topic === t.id; }).length;
+        h += '<a class="bd-row" href="#/t/' + t.id + '">' +
+          '<span class="n">' + (i + 1) + '</span>' +
+          '<span class="tx"><b>' + esc(t.title) + '</b><span>' + n + (n === 1 ? ' عنصر' : ' عناصر') + '</span></span>' +
+          '<span class="go">›</span></a>';
+      });
+      h += '</div>';
+    } else {
+      var list = itemsOf(bid), cur = null;
+      h += '<div class="bd-list">';
+      list.forEach(function (it, i) {
+        var g = it.group || '';
+        if (g !== cur) {
+          if (cur !== null) h += '</div>';
+          h += '</div><div class="bd-era-h">' + esc(g) + '</div><div class="bd-list">';
+          cur = g;
+        }
+        h += '<a class="bd-row" href="#/h/' + it.id + '">' +
+          '<span class="n">' + (i + 1) + '</span>' +
+          '<span class="tx"><b>' + esc(it.short || it.title) + '</b><span>' + esc(it.era || '') + '</span></span>' +
+          '<span class="go">›</span></a>';
+      });
+      h += '</div>';
+    }
+    return h;
+  }
+
   function homeView() {
     var h = bar('بدع وهرطقات', '', '/');
     h += '<div class="sbox" id="sbox">' +
@@ -97,20 +132,46 @@
       '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في العقيدة والبدع والهرطقات" aria-label="بحث">' +
       '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
     h += '<div id="sres"></div>';
-    h += '<p class="sec-h">التلات أفرع</p>';
-    h += '<div class="bd-home">';
+    h += '<div class="bd-tabs" id="btabs">';
     (IDX.branches || []).forEach(function (b) {
       var n = b.mode === 'topical' ? topicsOf(b.id).length : countItems(b.id);
-      h += '<a class="bcard" href="#/b/' + b.id + '">' +
-        '<span class="bg-badge">' + esc(b.letter || '') + '</span>' +
-        '<span class="bg-tx"><b>' + esc(b.title) + '</b><span>' + esc(b.desc || '') + '</span>' +
-        '<span class="bg-n">' + n + (b.mode === 'topical' ? (n === 1 ? ' باب' : ' أبواب') : (n === 1 ? ' عنصر' : ' عناصر')) + (b.mode === 'topical' ? '' : ' · مرتبة زمنيًا') + '</span></span>' +
-        '<span class="bg-go">›</span></a>';
+      h += '<button class="bd-tab" type="button" data-b="' + b.id + '" aria-expanded="false">' +
+        '<span>' + esc(b.title) + '</span>' +
+        '<small>' + n + (b.mode === 'topical' ? ' أبواب' : ' عناصر') + '</small></button>';
     });
     h += '</div>';
+    h += '<div class="bd-bpanel" id="bpanel" hidden></div>';
     h += '<footer class="foot">بدع وهرطقات — إشراف <span>القس تاوضروس ربيع ويصا</span><br>' +
       'الآيات بنص فان دايك · شواهد الآباء بمراجعها ومصادرها · التطبيق يعمل بدون إنترنت</footer>';
     return h;
+  }
+
+  function bindTabs() {
+    var tabs = document.getElementById('btabs'), panel = document.getElementById('bpanel');
+    if (!tabs || !panel) return;
+    [].forEach.call(tabs.querySelectorAll('.bd-tab'), function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-b');
+        var willOpen = (OPENB !== id);
+        OPENB = willOpen ? id : null;
+        [].forEach.call(tabs.querySelectorAll('.bd-tab'), function (x) {
+          var on = x.getAttribute('data-b') === OPENB;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-expanded', on ? 'true' : 'false');
+        });
+        if (OPENB) { panel.innerHTML = branchPanel(OPENB); panel.hidden = false; }
+        else { panel.innerHTML = ''; panel.hidden = true; }
+      });
+    });
+    if (OPENB) {
+      var cur = tabs.querySelector('.bd-tab[data-b="' + OPENB + '"]');
+      if (cur) {
+        cur.classList.add('on');
+        cur.setAttribute('aria-expanded', 'true');
+        panel.innerHTML = branchPanel(OPENB);
+        panel.hidden = false;
+      } else { OPENB = null; }
+    }
   }
 
   /* ---------------- branch index ---------------- */
@@ -495,6 +556,7 @@
     view.innerHTML = h;
     ensureTop();
     bindSearch();
+    bindTabs();
     if (parts[0] === 'h') {
       getJSON('data/items/' + parts[1] + '.json').then(function (d) {
         ITEM = d; paintItem(d);
