@@ -765,3 +765,7 @@ html body #app#app#app#app .chpl>a.chchip{min-width:0!important;width:auto!impor
 /* ── إزالة شريط الغلاف من صفحة الإصحاح (قرار أبونا ١٤ ديسمبر ٢٠٢٦): الصفحة تبدأ باختيار الإصحاح ── */
 html body #app#app#app#app h2.ch-title{display:none!important}
 html body #app#app#app#app .p-hero{display:none!important}
+
+/* ===== زر الرجوع في قارئ الإصحاح: ١٦px من حرف الشاشة (كان ١٤) ===== */
+html body #app #backPill{right:16px!important;left:auto!important}
+/* ===== end ===== */

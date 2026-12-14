@@ -717,7 +717,7 @@ function shell(title, body, back, home) {
   <span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.png" alt="" width="84" height="84"></span>
   <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg></button>
   <button class="tbtn zsb" id="zsb" type="button" aria-label="ضبط الكتابة" title="ضبط الكتابة"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 18 7.4 7.2 11.2 18"/><path d="M5.1 14.6h4.6"/><path d="M13.9 18l2.3-6.4L18.5 18"/><path d="M14.7 15.8h3"/></svg></button>
-  <a id="backPill" class="bkhub" href="${ttlHref || '/'}" aria-label="رجوع" data-back>رجوع</a>
+  <a id="backPill" class="bkhub" href="${ttlHref || '#/'}" aria-label="رجوع" data-back>رجوع</a>
   <div class="ttlwrap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
   </div></header>`;
     $app.classList.toggle('home', !!home);
