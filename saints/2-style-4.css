@@ -480,3 +480,14 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 /* ===== BTN-FIX v1 — زر الرجوع 16px من الحرف ===== */
 html body .saints-back,html body a.saints-back{margin-inline-start:4px!important}
 /* ===== BTN-FIX v1 end ===== */
+/* ==== dark readability (added): selected chips become light with dark ink ==== */
+html[data-theme=dark] #app#app#app#app#app .chip[aria-pressed="true"],html[data-theme=dark] #app#app#app#app#app .btn.on,html[data-theme=dark] #app#app#app#app#app .tab[aria-selected="true"],html[data-theme=dark] #app#app#app#app#app .railb.on{background-color:#EDE6DC!important;background-image:none!important;color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;border-color:#EDE6DC!important}
+html[data-theme=dark] #app#app#app#app#app .chip[aria-pressed="true"] *,html[data-theme=dark] #app#app#app#app#app .tab[aria-selected="true"] *{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+html[data-theme=dark] #app#app#app#app#app .chip:not([aria-pressed="true"]),html[data-theme=dark] #app#app#app#app#app .railb{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] #app#app#app#app#app small{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] #app#app#app#app#app .about-app{background-color:#241d17!important;border-color:#3A332C!important}
+html[data-theme=dark] #app#app#app#app#app .about-app h2,html[data-theme=dark] #app#app#app#app#app .about-app p{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] #app#app#app#app#app p,html[data-theme=dark] #app#app#app#app#app .sub{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] section.about-app,html[data-theme=dark] .about-app{background-color:#241d17!important;border-color:#3A332C!important;color:#EDE6DC!important}
+html[data-theme=dark] section.about-app h2,html[data-theme=dark] .about-app h2{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] section.about-app p,html[data-theme=dark] .about-app p{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
