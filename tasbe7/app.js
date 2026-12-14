@@ -636,6 +636,7 @@
     if (!settings().snd) return;
     var a = sfxGet();
     if (!a) return;
+    a.volume = 0.7;                           /* قرار أبونا: صوت التقليب ٧٠٪ من صوت الجهاز، من غير أي مساس بباقي الأصوات */
     var now = Date.now();
     if (now - sfxLast < 170) return;          /* صوت واحد في المرة */
     sfxLast = now;
