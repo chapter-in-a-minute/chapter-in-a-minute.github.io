@@ -91,6 +91,13 @@
 .df-axn-soon{min-width:0;padding:0 10px;border-color:var(--line);color:var(--mut);font-weight:600;font-size:.72rem}
 
 .df-vn{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--acc);font-size:.86rem;line-height:1.75}
+
+/* مصدر للاستزادة — قسم منفصل تمامًا عن شواهد الآباء */
+.df-refsec .df-lbl{opacity:.9}
+.df-refs{margin:.2rem 0 0;padding:0 1.1rem 0 0;list-style:disc}
+.df-refs li{font-size:.92rem;line-height:1.85;color:var(--df-ink2,#5c4a42);margin:.15rem 0}
+html[data-theme="dark"] .df-refs li{color:var(--df-ink2,#cdbfb6)}
+
 /* ===== GOLD-BTN v1 — كتلة مولّدة آليًا، متعدّلش بإيدك (المصدر: /tmp/gold/gen.py) ===== */
 :root{
   --gb-gold:linear-gradient(180deg,#c9a227 0%,#b08a1e 16%,#8a6a1f 34%,#6f5314 50%,#a5811f 66%,#c9a227 82%,#7d5f16 100%);
@@ -135,3 +142,77 @@ html[data-theme=dark],html[data-theme=night],:root[data-theme=dark],:root[data-t
 .credit-name{color:var(--gb-wine)!important}
 html[data-theme=dark] .credit-name,html[data-theme=night] .credit-name{color:var(--gb-wine-d)!important}
 /* ===== GOLD-BTN v1 end ===== */
+
+/* ===== DF-BTNS — توسيع GOLD-BTN على أزرار «الدفاعيات» (الكتلة المولّدة أعلاه لم تُمَس) ===== */
+/* الأزرار: خلفية الصفحة + إطار ذهبي مزدوج + توهّج، والنص ذهبي معدني متدرّج */
+.df-tb,.df-ax,.df-book,.df-ch,.df-open,.df-bbtn,.df-bk,.df-src{
+  background-color:transparent!important;background-image:none!important;
+  border:1px solid var(--gb-edge)!important;
+  box-shadow:0 0 12px -3px rgba(214,168,76,.5),0 1px 3px rgba(0,0,0,.06)!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+}
+.df-tb{min-width:38px;height:36px;padding:0 10px;border-radius:13px;font-weight:800;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
+.df-tb svg{stroke:var(--gb-edge2)}
+.df-bk{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
+.df-bk svg{stroke:var(--gb-edge2);transform:scaleX(-1)}
+.df-mk{margin:0}
+
+/* النص الذهبي المعدني: يُطبَّق على النص نفسه حتى لا يفسد شارات الأرقام */
+.df-axt,.df-bbtn-t,.df-bn,.df-grp-t,.df-src-n,.df-open,.df-ch b,.df-lead b{
+  background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;
+}
+.df-axn{background:transparent!important;border:1.5px solid var(--gb-edge2)!important;color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important}
+html[data-theme="night"] .df-axn{border-color:var(--gb-edge)!important;color:var(--wine-d)!important;-webkit-text-fill-color:var(--wine-d)!important}
+.df-bbtn-m,.df-bc,.df-ch span{color:var(--mut)!important;-webkit-text-fill-color:currentColor!important;background-image:none!important}
+
+/* الحالة المختارة: لوح ذهبي بدل أي تعبئة عنابية */
+.df-ax.on,.df-tb.on,.df-ch:active,.df-bbtn:active,.df-book:active,.df-open:active{
+  background-color:transparent!important;background-image:var(--gb-plate-on)!important;
+  border:1px solid #a3731f!important;
+  box-shadow:0 0 14px -2px rgba(240,200,110,.55),0 1px 3px rgba(0,0,0,.06)!important;
+}
+.df-ax.on .df-axt{background-image:none!important;color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important;text-shadow:none!important}
+.df-ax.on .df-axt,.df-ch:active b{font-weight:800}
+.df-tb.on svg{stroke:var(--wine)!important}
+.df-ax.on .df-axn{background:transparent!important;border-color:#a3731f!important;color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important}
+
+/* أفرع الزر: أزرار متجاورة في شبكة — لا قوائم نصية ولا dropdown */
+.df-axes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}
+@media(min-width:520px){.df-axes{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:760px){.df-axes{grid-template-columns:repeat(6,1fr)}}
+.df-ax{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:10px 8px;border-radius:16px;font-family:inherit;font-size:.86rem;font-weight:800;line-height:1.35;text-align:center;cursor:pointer}
+.df-axn{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;font-size:.8rem;font-weight:800}
+.df-axt{display:block}
+.df-ax-v{border-style:dashed!important}
+.df-axn-soon{border-color:var(--line)!important;color:var(--mut)!important;-webkit-text-fill-color:var(--mut)!important;font-weight:600;font-size:.72rem;min-width:0;padding:0 10px}
+
+.df-panel{margin-top:14px}
+.df-panel-h{display:flex;align-items:center;gap:6px;margin:0 2px 10px;color:var(--mut);font-size:.86rem;font-weight:700}
+.df-btn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(min-width:560px){.df-btn-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.df-btn-grid{grid-template-columns:repeat(4,1fr)}}
+.df-bbtn{display:flex;flex-direction:column;gap:5px;min-height:78px;padding:11px 10px;border-radius:15px;text-decoration:none;justify-content:center}
+.df-bbtn-t{font-weight:800;font-size:.86rem;line-height:1.45;display:block}
+.df-bbtn-m{font-size:.72rem;font-weight:600;display:block}
+.df-chap{margin-top:12px}
+
+/* فهرس الآيات */
+.df-books{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+@media(min-width:620px){.df-books{grid-template-columns:repeat(3,1fr)}}
+.df-book{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:14px;text-decoration:none;justify-content:center;min-height:70px}
+.df-bn{font-weight:800;font-size:.92rem;line-height:1.4}
+.df-chs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+@media(min-width:620px){.df-chs{grid-template-columns:repeat(8,1fr)}}
+.df-ch{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:12px;text-decoration:none;font-weight:800}
+.df-ch-off{opacity:.55;border-style:dashed!important;cursor:default;box-shadow:none!important}
+.df-ch-off span{color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important}
+html[data-theme="night"] .df-ch-off span{color:var(--wine-d)!important;-webkit-text-fill-color:var(--wine-d)!important}
+
+/* أقسام صفحة البند */
+.df-lbl{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:transparent;border:1px solid var(--gb-edge);box-shadow:inset 0 0 0 2px var(--gb-edge2),0 0 10px -4px rgba(214,168,76,.45);color:var(--wine);font-size:.78rem;font-weight:800;letter-spacing:.2px}
+html[data-theme="night"] .df-lbl{color:var(--wine-d)}
+.df-open{display:block;margin-top:10px;padding:11px 14px;border-radius:13px;font-weight:800;text-align:center;text-decoration:none}
+.df-srcs{display:flex;flex-direction:column;gap:7px}
+.df-src{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;text-decoration:none;font-weight:800;font-size:.9rem}
+.df-src-t{margin-inline-start:auto;font-size:.75rem;font-weight:600;color:var(--mut);-webkit-text-fill-color:currentColor}
