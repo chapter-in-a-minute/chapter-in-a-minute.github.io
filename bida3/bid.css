@@ -211,3 +211,35 @@ html[data-theme="dark"] .bk.hback .bkar,html[data-theme="night"] .bk.hback .bkar
 .bd-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .bd-btn.on small,.bd-btn.on .bd-num{color:rgba(255,255,255,.85)}
 .bd-btn:active{transform:scale(.98)}
+
+/* ---------- زر المقدمة في الشاشة الأولى ---------- */
+.bd-intro{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:12px 14px;border:1.5px solid var(--acc);
+  border-radius:16px;background:var(--card);color:var(--acc);box-shadow:var(--sh);text-decoration:none}
+.bd-intro .bd-ib{display:flex;flex-direction:column;gap:3px;flex:1}
+.bd-intro b{font-size:calc(15px * var(--fs) / 100);font-weight:800;line-height:1.35}
+.bd-intro small{font-size:calc(11.5px * var(--fs) / 100);color:var(--mut);line-height:1.4}
+.bd-intro .bg-go{font-size:22px;color:var(--gold2,#b08a3e);line-height:1}
+/* ---------- قسم المقدمة ---------- */
+.bd-isec{padding:2px 0 6px}
+.bd-isec h3{font-size:calc(16px * var(--fs) / 100);color:var(--acc);margin:6px 0 10px;font-weight:800}
+.bd-isec p{font-size:calc(14.5px * var(--fs) / 100);line-height:1.9;margin:0 0 10px}
+.bd-tbl{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:calc(13px * var(--fs) / 100)}
+.bd-tbl th,.bd-tbl td{border:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top;line-height:1.6}
+.bd-tbl th{background:rgba(176,138,62,.14);color:var(--acc);font-weight:800}
+.bd-levels{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
+.bd-lvl{border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--card);box-shadow:var(--sh)}
+.bd-lvl b{display:block;color:var(--acc);font-size:calc(14px * var(--fs) / 100);margin-bottom:4px}
+.bd-lvl span{font-size:calc(13.5px * var(--fs) / 100);line-height:1.8;color:var(--ink,#2b2118)}
+.bd-reflist{margin:6px 0 12px;padding-inline-start:18px}
+.bd-reflist li{font-size:calc(13.5px * var(--fs) / 100);line-height:1.9;margin-bottom:6px}
+.bd-reflist a{color:var(--acc)}
+.bd-qcard{border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;margin:10px 0;background:var(--card)}
+.bd-qhead{display:flex;justify-content:space-between;gap:8px;font-size:calc(13px * var(--fs) / 100);color:var(--acc);margin-bottom:6px}
+.bd-qhead span{color:var(--mut)}
+
+/* ---------- زر الرجوع لإصحاح ---------- */
+.bd-chback{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:10px 12px;border:1.5px solid var(--acc);
+  border-radius:14px;background:rgba(122,31,42,.06);color:var(--acc);text-decoration:none;box-shadow:var(--sh)}
+.bd-chback .ic{font-size:17px;line-height:1}
+.bd-chback span{font-weight:800;font-size:calc(13.5px * var(--fs) / 100)}
+.bd-chback small{margin-inline-start:auto;color:var(--mut);font-size:calc(11px * var(--fs) / 100)}

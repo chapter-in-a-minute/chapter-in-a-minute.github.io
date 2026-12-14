@@ -126,6 +126,88 @@
     return h;
   }
 
+  var INTRO = null, OPENI = null;
+  function md(x) {
+    return esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  }
+  function quoteCard(t) {
+    var h = '<div class="bd-qcard"><div class="bd-qhead"><b>' + esc(t.k) + '</b>' +
+      (t.ref ? '<span>' + esc(t.ref) + '</span>' : '') + '</div>';
+    if (t.quote) h += '<div class="bd-quote"><p>«' + esc(t.quote) + '»</p></div>';
+    if (t.father) h += '<p class="bd-attr">' + esc(t.father) + (t.work ? ' · ' + esc(t.work) : '') + (t.range ? ' · ' + esc(t.range) : '') + '</p>';
+    if (t.orig) h += '<details class="bd-orig"><summary>النص الأصلي كما نُشر</summary><p>' + esc(t.orig) + '</p></details>';
+    if (t.src) h += '<p class="bd-src">المصدر: <a href="' + ea(t.src) + '" target="_blank" rel="noopener noreferrer">' + esc(t.srcName || t.src) + '</a></p>';
+    return h + '</div>';
+  }
+  function introSection(s) {
+    var h = '';
+    (s.body || []).forEach(function (p) { h += '<p>' + md(p) + '</p>'; });
+    if (s.table) {
+      h += '<table class="bd-tbl"><thead><tr>';
+      s.table[0].forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
+      h += '</tr></thead><tbody>';
+      s.table.slice(1).forEach(function (r) {
+        h += '<tr>';
+        r.forEach(function (c) { h += '<td>' + esc(c) + '</td>'; });
+        h += '</tr>';
+      });
+      h += '</tbody></table>';
+    }
+    (s.verses || []).forEach(function (v) {
+      h += '<div class="bd-v"><span class="vr">' + esc(v.k) + '</span><p>' +
+        (v.lines || []).map(function (l) { return '<sup>' + esc(l.n) + '</sup>' + esc(l.t); }).join(' ') + '</p></div>';
+    });
+    (s.after || []).forEach(function (p) { h += '<p>' + md(p) + '</p>'; });
+    (s.quotes || []).forEach(function (t) { h += quoteCard(t); });
+    if (s.levels) {
+      h += '<div class="bd-levels">';
+      s.levels.forEach(function (l) { h += '<div class="bd-lvl"><b>' + esc(l.k) + '</b><span>' + esc(l.d) + '</span></div>'; });
+      h += '</div>';
+    }
+    if (s.refs) {
+      h += '<ul class="bd-reflist">';
+      s.refs.forEach(function (r) {
+        h += '<li><b>' + esc(r.k) + '</b> — ' + esc(r.d) +
+          (r.src ? ' <a href="' + ea(r.src) + '" target="_blank" rel="noopener noreferrer">المصدر</a>' : '') + '</li>';
+      });
+      h += '</ul>';
+    }
+    return h;
+  }
+  function introView() {
+    if (!INTRO) return '<div class="empty">بيتم تحميل المقدمة… جرّب تفتحها تاني.</div>';
+    var h = bar(INTRO.title, INTRO.sub || '', '#/');
+    if (INTRO.lead) h += '<div class="bd-head"><p class="bd-lead" style="border:0;padding:0;margin:0">' + esc(INTRO.lead) + '</p></div>';
+    h += '<div class="bd-bgrid" id="igrid">';
+    (INTRO.sections || []).forEach(function (s, i) {
+      h += '<button class="bd-btn" type="button" data-is="' + s.id + '">' +
+        '<span class="bd-num">' + (i + 1) + '</span><span class="bd-bt">' + esc(s.k) + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="bd-bpanel" id="ipanel" hidden></div>';
+    if (INTRO.closing) h += '<div class="bd-quote" style="margin-top:14px"><p>' + md(INTRO.closing) + '</p></div>';
+    if (INTRO.note) h += '<p class="bd-small">' + esc(INTRO.note) + '</p>';
+    return h;
+  }
+  function bindIntro() {
+    var grid = document.getElementById('igrid'), panel = document.getElementById('ipanel');
+    if (!grid || !panel || !INTRO) return;
+    [].forEach.call(grid.querySelectorAll('.bd-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var sid = btn.getAttribute('data-is');
+        var willOpen = (OPENI !== sid);
+        OPENI = willOpen ? sid : null;
+        [].forEach.call(grid.querySelectorAll('.bd-btn'), function (x) {
+          x.classList.toggle('on', x.getAttribute('data-is') === OPENI);
+        });
+        if (!OPENI) { panel.innerHTML = ''; panel.hidden = true; return; }
+        var sec = (INTRO.sections || []).filter(function (s) { return s.id === OPENI; })[0];
+        panel.innerHTML = sec ? '<div class="bd-isec"><h3>' + esc(sec.k) + '</h3>' + introSection(sec) + '</div>' : '';
+        panel.hidden = false;
+      });
+    });
+  }
+
   function homeView() {
     var h = bar('بدع وهرطقات', '', '/');
     h += '<div class="sbox" id="sbox">' +
@@ -142,6 +224,8 @@
     });
     h += '</div>';
     h += '<div class="bd-bpanel" id="bpanel" hidden></div>';
+    h += '<a class="bd-intro" href="#/intro"><span class="bd-ib"><b>مقدمة · البدعة والهرطقة والانشقاق</b>' +
+      '<small>أساس التصنيف: إيه الفرق، وإزاي نفحص تعليم قبل ما نحكم</small></span><span class="bg-go">›</span></a>';
     h += '<footer class="foot">بدع وهرطقات — إشراف <span>القس تاوضروس ربيع ويصا</span><br>' +
       'الآيات بنص فان دايك · شواهد الآباء بمراجعها ومصادرها · التطبيق يعمل بدون إنترنت</footer>';
     return h;
@@ -356,9 +440,28 @@
     var prev = pos > 0 ? list[pos - 1] : null;
     var next = pos > -1 && pos < list.length - 1 ? list[pos + 1] : null;
     var h = '<div class="bd-nav">';
-    h += prev ? '<a href="#/h/' + prev.id + '"><span>السابق</span><b>' + esc(prev.short || prev.title) + '</b></a>' : '<a class="dis"><span>السابق</span><b>—</b></a>';
-    h += next ? '<a href="#/h/' + next.id + '"><span>التالي</span><b>' + esc(next.short || next.title) + '</b></a>' : '<a class="dis"><span>التالي</span><b>—</b></a>';
+    h += prev ? '<a href="' + qp + '#/h/' + prev.id + '"><span>السابق</span><b>' + esc(prev.short || prev.title) + '</b></a>' : '<a class="dis"><span>السابق</span><b>—</b></a>';
+    var qp = chapterCtx() ? location.search : '';
+    h += next ? '<a href="' + qp + '#/h/' + next.id + '"><span>التالي</span><b>' + esc(next.short || next.title) + '</b></a>' : '<a class="dis"><span>التالي</span><b>—</b></a>';
     return h + '</div>';
+  }
+
+  function chapterCtx() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('from') !== 'chapter') return null;
+      var b = q.get('b'), c = q.get('c');
+      if (!b || !c) return null;
+      return { b: b, c: c, search: location.search };
+    } catch (e) { return null; }
+  }
+  function chapterBackHtml() {
+    var ctx = chapterCtx();
+    if (!ctx) return '';
+    var href = '/chapter/#/b/' + encodeURIComponent(ctx.b) + '/' + encodeURIComponent(ctx.c);
+    return '<a class="bd-chback" href="' + ea(href) + '">' +
+      '<span class="ic">↩</span><span>رجوع لإصحاح</span>' +
+      '<small>الإصحاح ' + esc(String(ctx.c).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; })) + '</small></a>';
   }
 
   function itemView(id) {
@@ -366,6 +469,7 @@
     var b = it ? branchOf(it.branch) : null;
     if (it) { OPENB = it.branch; LASTITEM = it.id; saveLast(it.branch, it.id); }
     var h = bar(it ? (it.short || it.title) : '…', b ? b.title : '', '#/');
+    h += chapterBackHtml();
     h += '<div class="bd" id="bd"><div class="loading">بنجهّز العنصر…</div></div>';
     ITEM_ID = id;
     return h;
@@ -531,12 +635,14 @@
         h = itemView(tl[0].id);
       } else { h = topicView(parts[1]); }
     }
+    else if (parts[0] === 'intro') { h = introView(); }
     else if (parts[0] === 'h') { h = itemView(parts[1]); }
     else { h = homeView(); }
     view.innerHTML = h;
     ensureTop();
     bindSearch();
     bindTabs();
+    bindIntro();
     if (parts[0] === 'h') {
       getJSON('data/items/' + parts[1] + '.json').then(function (d) {
         ITEM = d; paintItem(d);
@@ -553,6 +659,9 @@
   applySettings(settings());
   getJSON('data/index.json').then(function (j) {
     IDX = j;
+    return getJSON('data/intro.json').catch(function () { return null; });
+  }).then(function (inr) {
+    INTRO = inr;
     return getJSON('data/search.json').catch(function () { return []; });
   }).then(function (s) {
     SEARCH = s || [];
