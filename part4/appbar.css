@@ -63,7 +63,7 @@ html.appbar-hidden #root [data-subbar]{
   transform:translateY(calc(-1 * (var(--appbar-h) + 100%)))!important;
 }
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce){
   header[data-appbar],[data-subbar]{transition:none!important}
 }
 
@@ -99,14 +99,14 @@ html .appbar-chip .appbar-back{
 html .appbar-chip .appbar-back::before{content:"\2039";font-size:17px;line-height:1;color:var(--appbar-line)}
 html .appbar-chip.has-back .appbar-back{display:inline-flex}
 html .appbar-chip .appbar-back:active{transform:scale(.97)}
-@media (prefers-reduced-motion: reduce){html .appbar-chip{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html .appbar-chip{transition:none!important}}
 
 
 /* ===== توحيد الكروت والأزرار مع يومية: حد ذهبي 1.5، radius 20، ظل 0 6px 16px، تدرج خفيف، فراغات 12، أزرار 46 ===== */
 html body .pcard,html body .scard,html body .plate,html body .btn:not(.primary),html body .chip{border:1.5px solid #b08d3f!important;box-shadow:0 6px 16px rgba(90,60,30,.14)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 60%)!important}
 html body .pcard,html body .scard,html body .plate{border-radius:20px!important}
 html body .btn{min-height:46px!important;border-width:1.5px!important}
-html body .btn.primary{box-shadow:0 6px 16px rgba(90,60,30,.22)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(180deg,#8a2434,#6a1a26)!important}
+html body .btn.primary{box-shadow:0 6px 16px rgba(90,60,30,.22)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(180deg,var(--bg),var(--bg))!important}
 html body .chip{min-height:44px!important;border-radius:14px!important;display:inline-flex!important;align-items:center!important}
 html[data-theme="dark"] body .pcard,html[data-theme="dark"] body .scard,html[data-theme="dark"] body .plate,html[data-theme="dark"] body .btn:not(.primary),html[data-theme="dark"] body .chip,html[data-theme="night"] body .pcard,html[data-theme="night"] body .scard,html[data-theme="night"] body .plate,html[data-theme="night"] body .btn:not(.primary),html[data-theme="night"] body .chip{border-color:#d9b36a!important;box-shadow:0 6px 16px rgba(0,0,0,.5)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)!important}
 html body *:has(>.pcard),html body *:has(>.scard){gap:12px!important;row-gap:12px!important}
@@ -118,7 +118,7 @@ html body *:has(>.pcard),html body *:has(>.scard){gap:12px!important;row-gap:12p
 html[data-theme=night] #btnBack.bkhub,html[data-theme=dark] #btnBack.bkhub,html.night #btnBack.bkhub{background:#241d17!important;border-color:rgba(217,179,106,.75)!important;color:#d08a97!important}
 html[data-theme=night] #btnBack.bkhub::before,html[data-theme=dark] #btnBack.bkhub::before,html.night #btnBack.bkhub::before{color:#d9b36a}
 @media(max-width:359px){#btnBack.bkhub{width:70px!important;min-width:70px!important;font-size:13px!important}}
-/* الحبة ٧٨px: زرار الفهرس يبعد عنها على الشاشات الضيقة */
+/* الحبة ٧٨px:زرار الفهرس يبعد عنها على الشاشات الضيقة */
 @media(max-width:559px){.appbar .bar .ico.idx{left:90px!important}}
 /* ===== ١٠ ديسمبر (قرار Main): الحبة يمين زي القطمارس · الوضع الليلي ٤٤×٤٤ · أزرار تحت سطر واحد ===== */
 #btnBack.bkhub{left:auto!important;right:6px!important}

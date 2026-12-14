@@ -3,7 +3,7 @@
 /* ============ tokens ============ */
 :root{
   --bg:#f5efe3; --surface:#fffdf7; --surface2:#fbf5e8; --ink:#2b2118; --muted:#7b6a54;
-  --gold:#b08d3f; --gold-soft:#e6d3a3; --maroon:#7c2233; --maroon-ink:#7c2233;
+  --gold:#b08d3f; --gold-soft:#e6d3a3; --maroon:#800020; --maroon-ink:#800020;
   --teal:#0f766e; --warn:#a35a00;
   --line:#e6d9bf; --shadow:0 8px 20px rgba(90,60,30,.14); --shadow-sm:0 4px 12px rgba(90,60,30,.10);
   --r:20px; --r-sm:14px; --z:1; --lh:1.85; --fs:17px;
@@ -12,7 +12,7 @@
 }
 html[data-theme="dark"]{
   --bg:#171310; --surface:#231d17; --surface2:#2b231b; --ink:#f2e8d8; --muted:#bda98b;
-  --gold:#e0b56a; --gold-soft:#4a3a22; --maroon:#8d2b3d; --maroon-ink:#f0c39c;
+  --gold:#e0b56a; --gold-soft:#4a3a22; --maroon:#800020; --maroon-ink:#f0c39c;
   --teal:#5fbfae; --warn:#e7b06a;
   --line:#3a2f23; --shadow:0 10px 24px rgba(0,0,0,.5); --shadow-sm:0 4px 12px rgba(0,0,0,.4);
   color-scheme:dark;
@@ -316,7 +316,7 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 /* footer */
 .foot{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.78em;line-height:1.9}
 .appcredit{margin:0;padding:18px var(--pad-x) 26px;text-align:center;color:var(--muted);font-size:.78em;line-height:1.9}
-.credit-name{color:#7a1f2b;font-weight:700}
+.credit-name{color:#800020;font-weight:700}
 html[data-theme="dark"] .credit-name{color:#d98a97}
 
 /* floating */
@@ -328,11 +328,11 @@ html[data-theme="dark"] .credit-name{color:#d98a97}
 .prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:61;background:var(--gold);transform:scaleX(0);transform-origin:right;
   z-index:40;pointer-events:none;transition:transform .08s linear}
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
 
-/* myths: closed by default */
+/* myths:closed by default */
 .myth[data-open="0"] .myth-body{display:none}
 .myth[data-open="1"] .myth-body{display:block}
 .q-why[hidden]{display:none}
@@ -360,7 +360,7 @@ html[data-theme="dark"] .hd-icon{background:#0d0b09}
 .blk-nav b{font-size:.8em;line-height:1.5;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
 .blk-nav a:hover{border-color:var(--gold)}
 
-/* pager: hide placeholder so it takes no grid cell */
+/* pager:hide placeholder so it takes no grid cell */
 .pager a.ghost-link{display:none!important}
 
 /* ============ الخبز: الاسم الطويل يلفّ بدل القطع (٣٩٠) ============ */
@@ -371,7 +371,7 @@ html[data-theme="dark"] .hd-icon{background:#0d0b09}
   .crumbs>span[aria-hidden]:nth-child(n+4){display:none}
 }
 
-/* ============ mobile: أربعة في الصف — أيقونة + اسم القسم ============ */
+/* ============ mobile:أربعة في الصف — أيقونة + اسم القسم ============ */
 @media (max-width:599px){
   .grid{gap:7px}
   .card{padding:10px 4px 11px;gap:6px;border-radius:14px;align-items:center;text-align:center;justify-content:flex-start}

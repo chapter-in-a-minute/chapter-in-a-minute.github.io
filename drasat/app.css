@@ -11,7 +11,7 @@
 
 :root{
   --paper:#f5efe2; --card:#fffdf7; --ink:#2b2117; --ink2:#4b3a29;
-  --muted:#8a7660; --line:#e2d3b6; --maroon:#7b1f2c; --gold:#b3873a;
+  --muted:#8a7660; --line:#e2d3b6; --maroon:#800020; --gold:#b3873a;
   --gold-soft:rgba(179,135,58,.13); --ok:#2e7d4f; --ok-soft:rgba(46,125,79,.10);
   --warn:#a4621a;
   --font-body:'Scheherazade','Noto Naskh Arabic','Traditional Arabic',serif;
@@ -84,7 +84,7 @@ main{flex:1 1 auto}
   padding:22px 14px calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
   margin-top:24px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;
 }
-.credit-name{color:#7a1f2b;font-weight:700}
+.credit-name{color:#800020;font-weight:700}
 html[data-theme="night"] .credit-name{color:#d98a97}
 .dot{opacity:.5}
 
@@ -259,7 +259,7 @@ table.tbl th{background:var(--gold-soft);font-family:var(--font-ui);font-size:12
   font-family:var(--font-ui);font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;
 }
 .btn:active{transform:scale(.99)}
-.btn.primary{background:linear-gradient(180deg,#8a2434,#6a1a26);border-color:transparent;color:#fff6e6;box-shadow:0 6px 16px rgba(123,31,44,.22)}
+.btn.primary{background:var(--bg);border-color:rgba(176,141,63,.55);color:#800020;box-shadow:0 6px 16px rgba(123,31,44,.22)}
 .btn.wide{flex:1 1 0}
 .notelist{display:flex;flex-direction:column;gap:9px;margin-top:13px}
 .noteitem{border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:var(--paper)}
@@ -278,7 +278,7 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 .fab{
   position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
   display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border-radius:999px;
-  background:linear-gradient(180deg,#8a2434,#6a1a26);color:#fff6e6;border:1px solid rgba(179,135,58,.5);
+  background:var(--bg);color:#800020;border:1px solid rgba(179,135,58,.5);
   font-family:var(--font-ui);font-size:12.5px;font-weight:700;cursor:pointer;
   box-shadow:0 8px 22px rgba(90,60,30,.28);
 }
@@ -346,7 +346,7 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 /* ---- mind map (SVG) ---- */
 .mindwrap{margin:14px 0 18px;padding:6px 0}
 .mind{display:block;width:100%;height:auto}
-.mind .m-root{fill:#6b1f2a}
+.mind .m-root{fill:#800020}
 .mind .m-roottx{fill:#f6efe0;font-family:inherit;font-size:15px;font-weight:700}
 .mind .m-node{fill:#fffaf0;stroke:#c9a227;stroke-width:1.5}
 .mind .m-tx{fill:#3a2a1c;font-family:inherit;font-size:13.5px}
@@ -354,7 +354,7 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 [data-theme="night"] .mind .m-node{fill:#241d18}
 [data-theme="night"] .mind .m-tx{fill:#efe4d2}
 
-/* ---- mind map: two layouts ---- */
+/* ---- mind map:two layouts ---- */
 .mind-d{display:none}
 @media (min-width:820px){.mind-m{display:none}.mind-d{display:block}}
 .mind .m-link{fill:none;stroke:#c9a227;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -366,7 +366,7 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 
 .tbl td{white-space:normal}
 
-/* two-column tables: give the witnesses column the room */
+/* two-column tables:give the witnesses column the room */
 .tbl-2{table-layout:fixed;width:100%}
 .tbl-3{table-layout:fixed;width:100%}
 .tbl-3 th:nth-child(1),.tbl-3 td:nth-child(1){width:40%}
@@ -379,7 +379,7 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
   .tbl-2 th:nth-child(2),.tbl-2 td:nth-child(2){width:67%}
 }
 
-/* verse ranges: force left-to-right so «١-٣» never displays as «٣-١» */
+/* verse ranges:force left-to-right so «١-٣» never displays as «٣-١» */
 .rng{unicode-bidi:isolate}
 .rfx{unicode-bidi:isolate}
 .rn{unicode-bidi:isolate}
@@ -435,7 +435,7 @@ table.tbl th,table.tbl td{border:0;border-bottom:1px solid var(--tbl-line);
 table.tbl tr:last-child th,table.tbl tr:last-child td{border-bottom:0}
 table.tbl th + th,table.tbl td + td{border-right:1px solid var(--tbl-line)}
 table.tbl thead th{
-  background:linear-gradient(180deg,#8c2634 0%,#6d1a26 100%);color:#fdf4e2;
+  background:var(--bg);color:#800020;
   border-bottom-color:rgba(0,0,0,.34);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(0,0,0,.22);
   text-shadow:0 1px 0 rgba(0,0,0,.28);

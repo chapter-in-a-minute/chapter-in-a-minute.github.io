@@ -65,7 +65,7 @@ a.row .st{color:var(--gold);font-size:1.2rem}
 .pts li.pt:active{background:rgba(15,118,110,.2)}
 
 
-/* ---- polish pass: entrance, continue card, search clear, progress bar ---- */
+/* ---- polish pass:entrance, continue card, search clear, progress bar ---- */
 @keyframes occRise{from{opacity:0;transform:translateY(12px)}}
 .grid .row,.grid .card{animation:occRise .45s cubic-bezier(.2,.7,.2,1) backwards}
 .grid .row:nth-child(2),.grid .card:nth-child(2){animation-delay:.05s}
@@ -89,7 +89,7 @@ a.cont:active{transform:scale(.99)}
 @keyframes skShine{0%{background-position:100% 0}100%{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.sk-l{animation:none}}
 
-/* touch: no 300ms delay, instant pressed feedback, comfortable targets */
+/* touch:no 300ms delay, instant pressed feedback, comfortable targets */
 a,button,summary,label,input,select,textarea,[role=button],.card,.tbtn,.ib,[data-go]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08)}
 a:active,button:active,[role=button]:active,.card:active,.tbtn:active,.ib:active{opacity:.82;transform:scale(.97);transition:transform .06s,opacity .06s}
 button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
@@ -97,7 +97,7 @@ button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 
 .zb{display:inline-flex;gap:4px;align-items:center}.ib.zv{min-width:58px;font-size:.85rem}.ib.lhb{font-size:.85rem}
 
-/* livelier layer: icons, press feedback, progress grow, check pop */
+/* livelier layer:icons, press feedback, progress grow, check pop */
 a.card .nm::before{content:"";display:inline-block;width:2.1rem;height:2.1rem;margin-inline-end:.5rem;border-radius:50%;background:var(--soft);border:1.5px solid var(--gold);vertical-align:middle;transition:transform .25s;
   -webkit-mask:var(--ic) center/60% no-repeat;mask:var(--ic) center/60% no-repeat;background-image:none;background-color:var(--gold)}
 a.card:hover .nm::before{transform:scale(1.06)}
@@ -121,7 +121,7 @@ a.card .bar i{transform-origin:right;animation:occGrow .8s cubic-bezier(.2,.7,.2
 .ib:active{background:var(--soft)}
 @media(prefers-reduced-motion:reduce){a.card .bar i,.pts li.pt.on .ptck,.ib.on{animation:none}}
 
-/* ===== تأملات visual language: teal bar, gold accents, rounded cards with top accent and number badges ===== */
+/* ===== تأملات visual language:teal bar, gold accents, rounded cards with top accent and number badges ===== */
 @font-face{font-family:"OccAmiri";src:url(fonts/elmessiri.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--bg:#f5efe3;--card:#fffdf8;--ink:#1c2a2f;--mut:#5b686c;--line:#e4dbc7;--acc:#14566a;--gold:#a97b22;--soft:#f3e6c4;--brand:#0e3440;--sh:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.06);--dsh:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.08)}
 
@@ -207,11 +207,11 @@ header.top a[aria-label="رجوع"]{display:inline-flex;align-items:center;justi
 #app .grid:not(.two) a.row .sub{display:none!important}
 @media (min-width:700px){#app .grid:not(.two) a.row .tt{font-size:.98rem}}
 
-@media (prefers-reduced-motion: no-preference){
+@media (prefers-reduced-motion:no-preference){
   a.card,a.row{transition:transform .18s cubic-bezier(.2,.75,.3,1),box-shadow .18s}
   a.card:hover,a.row:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(90,60,30,.18)}
 }
-@media (prefers-reduced-motion: reduce){a.card,a.row,.item{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){a.card,a.row,.item{animation:none;transition:none}}
 
 /* ===== الشاشات اللي جوّه العظات: نفس الروح ===== */
 /* هيدر فاتح في النص على شاشة قايمة العناوين وشاشة العظة */
@@ -414,7 +414,7 @@ header.top{position:relative}
 html[data-theme=dark] #backPill,html.night #backPill{background:#241d17!important;border-color:rgba(217,179,106,.75)!important;color:#d08a97!important}
 html[data-theme=dark] #backPill .bkar,html.night #backPill .bkar{color:#d9b36a}
 #app .wrap header.top a.tbk .bl{display:none!important}
-/* قرار Main: الوضع الليلي شمال فوق، والحبة يمين على نفس الصف */
+/* قرار Main:الوضع الليلي شمال فوق، والحبة يمين على نفس الصف */
 #app .wrap header.top .tbtn.thm{inset-inline-start:auto!important;left:14px!important;right:auto!important}
 
 /* أيقونة الوضع: SVG بدل الحرف النصي */
@@ -807,7 +807,7 @@ html body #app .grid.two a.card img.ph{width:52px!important;height:52px!importan
 @media(min-width:600px){html body #app .grid.two a.card img.ph{width:60px!important;height:60px!important;min-width:60px!important;border-radius:17px!important}}
 
 /* كلمة «القس تاوضروس ربيع ويصا» بالنبيتي في كل موضع */
-.credit-name{color:#7a1f2b!important;font-weight:700}
+.credit-name{color:#800020!important;font-weight:700}
 :root[data-theme=dark] .credit-name,html[data-theme=dark] .credit-name{color:#d98a97!important}
 
 /* التكبير في كل صفحة (طلب أبونا): شريط أ− / ٪ / أ+ تحت الهيدر، والصفحة كلها بتكبر معاه */

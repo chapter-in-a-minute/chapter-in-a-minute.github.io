@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 :root{
   --bd-goldbg:#f3e6c4;--bd-goldline:rgba(169,123,34,.45);--bd-goldink:#7a5410;
-  --bd-okbg:#f7e9c8;--bd-okink:#7c2233;--bd-okline:#b08d3f;
+  --bd-okbg:#f7e9c8;--bd-okink:#800020;--bd-okline:#b08d3f;
   --bd-noline:#b9ab96;--bd-quotebg:#f7f1e3;--bd-vbg:#fbf6ea;
 }
 html[data-theme="night"],html[data-theme="dark"]{
@@ -181,7 +181,7 @@ html[data-theme="dark"] header.top .hthm .i-sun,html[data-theme="night"] header.
 
 .bk.hback{position:fixed;top:calc(59px + env(safe-area-inset-top,0px));right:12px;left:auto;
   width:88px;height:36px;min-width:88px;min-height:36px;max-width:88px;max-height:36px;box-sizing:border-box;
-  border-radius:18px;border:1px solid #a97b22;background:#fffdf8;color:#7c2233;
+  border-radius:18px;border:1px solid #a97b22;background:#fffdf8;color:#800020;
   font:800 16.85px/1 "HubPlex",system-ui,-apple-system,"Segoe UI",sans-serif;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;z-index:61;padding:0;box-shadow:none}
 .bk.hback .bkar{width:14px;height:14px;flex:none;color:#a97b22}
@@ -298,7 +298,7 @@ html[data-theme="dark"] .bk.hback .bkar,html[data-theme="night"] .bk.hback .bkar
   --bd-fr-1:#f9eec9; --bd-fr-2:#d3ab5a; --bd-fr-3:#a97b22; --bd-fr-4:#f2dfa4;
   --bd-frame:linear-gradient(148deg,var(--bd-fr-1) 0%,var(--bd-fr-2) 24%,var(--bd-fr-3) 48%,var(--bd-fr-4) 70%,var(--bd-fr-2) 100%);
   --bd-frame-on:linear-gradient(148deg,#f7e9bd 0%,#dcb96f 26%,#b08d3f 52%,#f0dda6 76%,#d3ab5a 100%);
-  --bd-on-img:linear-gradient(163deg,#8f2637 0%,#74202f 52%,#5d1622 100%);
+  --bd-on-img:linear-gradient(163deg,var(--bg) 0%,var(--bg) 100%);
   --bd-shine:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.16) 44%,rgba(255,255,255,0) 74%);
   --sh-btn2:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(122,84,16,.12),0 2px 4px rgba(70,45,20,.10),0 11px 22px -10px rgba(70,45,20,.42);
   --sh-btn2-on:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1.5px rgba(240,221,166,.34),0 3px 8px rgba(122,31,42,.28),0 14px 26px -12px rgba(122,31,42,.55);
@@ -363,7 +363,7 @@ html[data-theme="night"] .bd-chback,html[data-theme="dark"] .bd-chback{
 .bd-tab.on,.bd-btn.on,.bd-rb.on{
   background-image:var(--bd-on-img),var(--bd-frame-on);
   box-shadow:var(--sh-btn2-on);text-shadow:0 1px 1px rgba(0,0,0,.28)}
-.bd-tab.on{color:#fff8ea}
+.bd-tab.on{color:#800020}
 .bd-t.on{box-shadow:0 0 0 2px var(--gold),var(--sh-btn2-on)}
 
 /* حالة الضغط: الزر بينزل لجوّه */
