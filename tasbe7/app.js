@@ -966,6 +966,17 @@
     }
     return out;
   }
+  /* القبطي فوق والنطق العربي تحته — زي كتب الكنيسة (قرار أبونا ١٤/١٢) */
+  var RCOP = /<span class="cop" dir="ltr">[\s\S]*?<\/span>/g;
+  function copticFirst(html) {
+    if (html.indexOf('class="cop"') < 0) return html;
+    var spans = [], m;
+    RCOP.lastIndex = 0;
+    while ((m = RCOP.exec(html))) spans.push(m[0]);
+    if (!spans.length) return html;
+    var rest = html.replace(RCOP, '').replace(/[\s\u00A0]+$/, '');
+    return spans.join('') + rest;
+  }
   function renderPara(p) {
     var urlRe = /((?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s)]+)/i;
     p = p.replace(/\(\s*((?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s)]+)\s*\)/gi, ' $1 ');
@@ -988,9 +999,9 @@
           out += wrapLatin(seg);
         }
       }
-      return out;
+      return copticFirst(out);
     }
-    return wrapLatin(p);
+    return copticFirst(wrapLatin(p));
   }
   function renderItem(item, meta) {
     var secs = (item.sections || []).slice();
