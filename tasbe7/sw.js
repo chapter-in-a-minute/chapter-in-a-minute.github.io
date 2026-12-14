@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'tasbe7-20261214-1750';
+const BUILD = 'tasbe7-20261214-1755';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -289,7 +289,15 @@ self.addEventListener('fetch', function (e) {
         if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(isNav ? './index.html' : req, cp); }); }
         return res || Promise.reject(new Error('nav-timeout'));
       }).catch(function () {
-        return caches.match(isNav ? './index.html' : req).then(function (h) { return h || caches.match('./index.html'); }).then(function (h) { return h || offline(); });
+        /* مهم (١٤ ديسمبر): الطلبات بتيجي متبوعة بـ?v=BUILD، فالبحث لازم يتجاهل الـquery،
+           وإلا app.js/app.css ما يتلاقوش في الكاش وقت الأوفلاين — وأسوأ من كده كان بيرجع
+           index.html مكانهم، فالملف يترفض بسبب الـMIME والصفحة تفضل فاضية. */
+        return caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
+          .then(function (h) { return h || (isNav ? caches.match('./index.html') : null); })
+          .then(function (h) {
+            if (h) return h;
+            return isNav ? offline() : new Response('', { status: 504, statusText: 'offline' });
+          });
       }));
     return;
   }
