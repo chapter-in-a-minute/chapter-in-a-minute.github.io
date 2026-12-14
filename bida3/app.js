@@ -205,23 +205,24 @@
 
   function topicView(tid) {
     var t = topicOf(tid);
-    if (!t) return '<div class="empty">الباب غير موجود.</div>';
-    var b = branchOf(t.branch) || {};
     var list = (IDX.items || []).filter(function (x) { return x.topic === tid; })
       .sort(function (a, b2) { return (a.order || 0) - (b2.order || 0); });
+    if (!t) {
+      if (!list.length) {
+        return '<div class="empty">الباب غير موجود.<br><button class="bd-x" type="button" onclick="location.hash=\'#/\'">ارجع للرئيسية</button></div>';
+      }
+      t = { id: tid, branch: list[0].branch || 'aqida', title: list[0].short || list[0].title, desc: '' };
+    }
+    var b = branchOf(t.branch) || {};
     OPENB = t.branch; LASTITEM = t.id; saveLast(t.branch, t.id);
     var h = bar(t.title, b.title || '', '#/');
     if (t.desc) h += '<div class="bd-head"><p class="bd-lead" style="border:0;padding:0;margin:0">' + esc(t.desc) + '</p></div>';
     h += '<p class="sec-h">عناصر الباب</p>';
-    h += '<div class="bd-list">';
+    h += '<div class="bd-bgrid">';
     list.forEach(function (it, i) {
-      h += '<a class="bd-row" href="#/h/' + it.id + '">' +
-        '<span class="n">' + (i + 1) + '</span>' +
-        '<span class="tx"><b>' + esc(it.short || it.title) + '</b><span>' + esc(it.era || '') + '</span></span>' +
-        '<span class="go">›</span></a>';
+      h += btnHtml('#/h/' + it.id, i + 1, it.short || it.title, it.era || '', it.id);
     });
     h += '</div>';
-    h += '<footer class="foot"><a href="#/">أبواب ' + esc(b.title || '') + '</a></footer>';
     return h;
   }
 
@@ -522,7 +523,14 @@
       h = homeView();
       try { history.replaceState(null, '', location.pathname + location.search + '#/'); } catch (e) { }
     }
-    else if (parts[0] === 't') { h = topicView(parts[1]); }
+    else if (parts[0] === 't') {
+      var tl = (IDX.items || []).filter(function (x) { return x.topic === parts[1]; });
+      if (tl.length === 1) {
+        parts = ['h', tl[0].id];
+        try { history.replaceState(null, '', location.pathname + location.search + '#/h/' + tl[0].id); } catch (e) { }
+        h = itemView(tl[0].id);
+      } else { h = topicView(parts[1]); }
+    }
     else if (parts[0] === 'h') { h = itemView(parts[1]); }
     else { h = homeView(); }
     view.innerHTML = h;

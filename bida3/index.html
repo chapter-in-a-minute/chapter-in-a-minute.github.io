@@ -7,7 +7,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بدع وهرطقات — العقيدة والبدع والهرطقات والرد الأرثوذكسي</title>
 <meta name="description" content="بدع وهرطقات: العقيدة الأرثوذكسية، والبدع، والهرطقات في كل القرون — التعريف والتاريخ، والرد من الكتاب والآباء، وآيات فان دايك، وشواهد الآباء بمراجعها، والمجامع. تعمل بدون إنترنت.">
-<meta name="app-build" content="bida3-20261214-1375">
+<meta name="app-build" content="bida3-20261214-1395">
+<script>
+(function(){try{
+  var m=document.querySelector('meta[name="app-build"]');
+  var b=m?m.getAttribute('content'):'';
+  if(!b) return;
+  var k='bdBuild', old=null;
+  try{old=localStorage.getItem(k);}catch(e){}
+  if(old&&old!==b&&'caches' in window){
+    try{localStorage.setItem(k,b);}catch(e){}
+    caches.keys().then(function(ks){return Promise.all(ks.map(function(n){return n.indexOf('bida3-')===0?caches.delete(n):null;}))})
+      .then(function(){return (navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)?navigator.serviceWorker.getRegistrations():[];})
+      .then(function(rs){(rs||[]).forEach(function(r){try{r.unregister();}catch(e){}});})
+      .then(function(){var done=false;try{done=!!sessionStorage.getItem('bdReload');}catch(e){}
+        if(!done){try{sessionStorage.setItem('bdReload','1');}catch(e){} location.reload();}});
+    return;
+  }
+  try{localStorage.setItem(k,b);}catch(e){}
+}catch(e){}})();
+</script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5efe3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -26,15 +45,15 @@ try{
   if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','night');
 }catch(e){}
 </script>
-<link rel="stylesheet" href="app.css?v=bida3-20261214-1375">
-<link rel="stylesheet" href="bid.css?v=bida3-20261214-1375">
+<link rel="stylesheet" href="app.css?v=bida3-20261214-1395">
+<link rel="stylesheet" href="bid.css?v=bida3-20261214-1395">
 </head>
 <body>
 <div id="app">
   <div id="view"></div>
 </div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
-<script src="app.js?v=bida3-20261214-1375"></script>
+<script src="app.js?v=bida3-20261214-1395"></script>
 <script src="/boot-guard.js" defer></script>
 <script>
 /* تحديث ذاتي: لو في نسخة أحدث على السيرفر، الصفحة بترجع تحمّل نفسها مرة واحدة
