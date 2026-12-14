@@ -1,5 +1,5 @@
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-var V = 'dfa-20261214-2130';
+var V = 'dfa-20261214-2140';
 var CORE = [
   './', 'index.html', 'app.css?v=v2042', 'pascha.css?v=v2042', 'df.css?v=v2042', 'app.js?v=v2042',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
