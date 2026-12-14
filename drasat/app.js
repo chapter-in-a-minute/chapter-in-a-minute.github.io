@@ -502,7 +502,7 @@
       '<h1>الدراسات</h1>' +
       '<div class="sub">دراسات آبائية وكتابية، تُقرأ وتُراجع قسمًا قسمًا</div>' +
       '<div class="orn"><i></i><b>❖</b><i></i></div>' +
-      '<div class="author"><small>إعداد</small><strong>' + esc(DATA.meta.author) + '</strong></div>' +
+      '<div class="author"><small>إعداد</small><strong><span class="credit-name">' + esc(DATA.meta.author) + '</span></strong></div>' +
       '</div></div><div class="slist">';
     DATA.studies.forEach(function (s, i) {
       var stt = studyStats(s), pct = Math.round(stt.done / stt.total * 100);
@@ -760,7 +760,7 @@
 
   function printHTML(s) {
     var h = '<div class="printdoc"><h1>' + esc(s.title) + '</h1>' +
-      '<div class="tcap">' + esc(s.sub) + ' — ' + esc(DATA.meta.author) + '</div>';
+      '<div class="tcap">' + esc(s.sub) + ' — <span class="credit-name">' + esc(DATA.meta.author) + '</span></div>';
     s.sections.forEach(function (meta, i) {
       var sec = SEC[meta.id] || meta;
       h += '<section class="psec"><h2 class="sechead">' + (i + 1) + '. ' + esc(sec.title) + '</h2><div class="rule"></div>';

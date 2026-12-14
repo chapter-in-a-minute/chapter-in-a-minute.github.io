@@ -597,7 +597,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
           '<h1>' + esc(BOOK.meta.title) + '</h1>' +
           '<div class="sub">' + esc(BOOK.meta.sub) + '</div>' +
           '<div class="orn"><i></i><b>❖</b><i></i></div>' +
-          '<div class="author"><small>ساهم في إعدادها</small><strong>' + esc(BOOK.meta.author) + '</strong></div>' +
+          '<div class="author"><small>ساهم في إعدادها</small><strong><span class="credit-name">' + esc(BOOK.meta.author) + '</span></strong></div>' +
         '</div></div>' +
         '<div class="cta">' +
           '<a class="btn primary" href="#' + resumeRoute + '"><span class="stack">' + resumeTxt +

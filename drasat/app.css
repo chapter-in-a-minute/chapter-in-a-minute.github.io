@@ -84,8 +84,8 @@ main{flex:1 1 auto}
   padding:22px 14px calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
   margin-top:24px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;
 }
-.credit-name{color:#7c2233;font-weight:700}
-html[data-theme="night"] .credit-name{color:#d08a97}
+.credit-name{color:#7a1f2b;font-weight:700}
+html[data-theme="night"] .credit-name{color:#d98a97}
 .dot{opacity:.5}
 
 /* ---------- cover ---------- */

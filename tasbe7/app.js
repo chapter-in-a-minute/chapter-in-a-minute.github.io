@@ -282,7 +282,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       });
     }
 
-    h += '<footer class="foot">تسبيح — إشراف <span>القس تاوضروس ربيع ويصا</span><br>' +
+    h += '<footer class="foot">تسبيح — إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span><br>' +
       'النصوص من كتب الكنيسة القبطية الأرثوذكسية (المصدر) · <a href="#/about">عن التطبيق</a></footer>';
     return h;
   }
@@ -399,7 +399,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     h += '<div id="sres"></div>';
     h += '<p class="sec-h">' + (sec.id === 'agpeya' ? 'الساعات' : 'الأقسام') + '</p>';
     h += doorsHTML(sec);
-    h += '<footer class="foot">' + esc(sec.title) + ' — إشراف <span>القس تاوضروس ربيع ويصا</span><br>' +
+    h += '<footer class="foot">' + esc(sec.title) + ' — إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span><br>' +
       'النصوص من كتب الكنيسة القبطية الأرثوذكسية (المصدر) · <a href="#/about">عن التطبيق</a></footer>';
     return h;
   }
