@@ -344,3 +344,201 @@ html body #app#app#app#app .skbar{height:26px!important;width:52%!important;marg
 /* ---------- ١٩) الطباعة/القراءة الممتدة ---------- */
 html.reading #app .tabs,html.reading #app .rnav,html.reading #app .rhelp{display:none!important}
 html.reading #app #vlist{max-width:74ch}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢٠) البحث بقى شيت من تحت + أيقونة في الستارة (١٤ ديسمبر ٢٠٢٦)
+   ═══════════════════════════════════════════════════════════════════ */
+html body #app#app#app#app main > input.find[data-find="v"],
+html body #app#app#app#app main > .rhelp{display:none!important}
+
+/* زرار البحث في صف العنوان على شمال الستارة: الصف الأول مليان، والعنوان
+   بياخد حشو من الجناب فما يتلخبطش مع الزرار مهما طال اسم السفر. */
+html body header.top .tbtn.p-srch{
+  position:absolute!important;top:78px!important;inset-inline-start:10px!important;
+  width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;
+  min-height:38px!important;padding:0!important;border-radius:999px!important;z-index:5!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important
+}
+html body header.top .tbtn.p-srch svg{width:19px;height:19px;display:block;pointer-events:none}
+html body header.top .ttlwrap{padding-inline:46px!important}
+
+.pshw{position:fixed;inset:0;z-index:78;display:none}
+.pshw.open{display:block}
+.pshb{position:absolute;inset:0;background:rgba(24,16,8,.5);opacity:0;transition:opacity .2s ease}
+.pshw.open .pshb{opacity:1}
+.psh{
+  position:absolute;inset-inline:0;bottom:0;max-height:84vh;display:flex;flex-direction:column;
+  background:var(--card);border-radius:22px 22px 0 0;border-top:1.5px solid var(--p-hair);
+  box-shadow:0 -14px 40px -12px rgba(0,0,0,.45);
+  animation:shUp .3s var(--p-ease-out) both
+}
+@media (min-width:900px){
+  .psh{inset-inline:auto;left:50%;transform:translateX(-50%);width:min(600px,94vw);bottom:20px;border-radius:22px;border:1.5px solid var(--p-hair)}
+}
+@media (prefers-reduced-motion: reduce){.psh{animation:none}.pshb{transition:none}}
+.psh-h{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px 10px;border-bottom:1px solid var(--p-hair-soft)
+}
+.psh-h::before{
+  content:"";position:absolute;top:6px;inset-inline:0;margin:auto;width:40px;height:4px;border-radius:99px;background:var(--p-hair)
+}
+.psh-t{font-size:var(--p-fs-sm);font-weight:700}
+.psh-x{
+  width:38px;height:38px;min-width:38px;border-radius:999px;border:1.5px solid var(--p-hair);
+  background:var(--card);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center
+}
+.psh-x:active{transform:scale(.95)}
+.psh-b{overflow-y:auto;overscroll-behavior:contain;padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+.psh-q{
+  width:100%;min-height:48px;padding:10px 16px;border-radius:var(--p-r-sm);
+  border:1.5px solid var(--p-hair);background:var(--bg);color:var(--ink);
+  font:inherit;font-size:var(--p-fs-base);font-weight:600;box-shadow:inset 0 1px 2px rgba(90,60,30,.06)
+}
+.psh-q:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+.psh-q::placeholder{color:var(--ink2);opacity:.8}
+.psh-c{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.psh-c .p-chip{padding:7px 13px;font-size:var(--p-fs-cap)}
+.psh-st{margin:12px 2px 6px;font-size:var(--p-fs-tiny);color:var(--ink2);line-height:1.6;text-align:start}
+.psh-r{display:grid;gap:8px}
+.psh-row{
+  display:block;text-decoration:none;color:var(--ink);
+  border:1.5px solid var(--p-hair);border-radius:var(--p-r-sm);
+  padding:10px 12px;background:var(--bg);box-shadow:var(--p-sh-sm)
+}
+.psh-row:active{transform:scale(.985)}
+.psh-b2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.psh-ref{font-size:var(--p-fs-cap);font-weight:700;color:var(--teal)}
+.psh-k{font-style:normal;font-size:var(--p-fs-micro);font-weight:700;color:var(--ink2);
+  border:1px solid var(--p-hair-soft);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.psh-tx{display:block;font-size:var(--p-fs-sm);line-height:1.65;color:var(--ink);opacity:.95}
+/* شيل علامة المسح اللي المتصفح بيحطها في خانة البحث — مش من ألوان التطبيق */
+.psh-q::-webkit-search-cancel-button,.psh-q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+/* حالة «لا نتائج» في شيت البحث: الكارت لوحده بيحمل الرسالة والاقتراحات،
+   فبنخبّي صف الشرائح المستقل وسطر الحالة وقتها (من غير ما نتلمس حالة النتائج) */
+.psh.nores .psh-c,.psh.nores .psh-st{display:none!important}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢١) شاشة النقاط: ٤ ألوان وظيفية (طلب أبونا ١٤ ديسمبر ٢٠٢٦)
+   كل لون لوظيفة واحدة ثابتة، مش ألوان عشوائية:
+   ١) نبيتي     → الاقتباس: صوت الآية/القول جوه النقطة
+   ٢) حبر دافئ  → الشرح: أغلب النص، أعلى تباين وأريح للقراءة الطويلة
+   ٣) ذهبي غامق → مراجع الآيات والشاهد + مدى الآيات في الوسم
+   ٤) تركواز    → المصدر (تفسير/أقوال الآباء) — آخر سطر، أقل وزن بصري
+   التباين على #f5efe3 (والكارت #fffdf7):
+     نبيتي 8.91 (10.03) · حبر 11.45 (12.89) · ذهبي 5.22 (5.87) · تركواز 7.59 (8.54)
+   كله فوق ٤.٥:١. مفيش أحمر هنا — الأحمر محجوز للآيات. الليلي بنفس المنطق وفوق ٧:١.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --p-pt-quote:#7a1f2b;
+  --p-pt-body:#34302a;
+  --p-pt-ref:#7d5f0e;
+  --p-pt-src:#17544f;
+}
+:root[data-theme=dark]{
+  --p-pt-quote:#e8a3ac;
+  --p-pt-body:#ece3d2;
+  --p-pt-ref:#e3b45c;
+  --p-pt-src:#7fc7bd;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --p-pt-quote:#e8a3ac;
+    --p-pt-body:#ece3d2;
+    --p-pt-ref:#e3b45c;
+    --p-pt-src:#7fc7bd;
+  }
+}
+html body #app#app#app#app #ptbox .pt .ptx{color:var(--p-pt-body)!important}
+html body #app#app#app#app #ptbox .pt .ptx .p-q{color:var(--p-pt-quote)!important;font-weight:700}
+html body #app#app#app#app #ptbox .pt .ptx .ref{
+  color:var(--p-pt-ref)!important;text-decoration-color:currentColor!important;font-weight:700!important
+}
+html body #app#app#app#app #ptbox .pt .top .badge{
+  color:var(--p-pt-ref)!important;background:transparent!important;
+  border:1px solid var(--p-pt-ref)!important;font-weight:700!important
+}
+html body #app#app#app#app #ptbox .pt .ptsrc{color:var(--p-pt-src)!important;opacity:1!important;font-weight:600!important}
+html body #app#app#app#app #ptbox .pt.read .top .badge{
+  background:transparent!important;color:var(--p-pt-src)!important;border-color:var(--p-pt-src)!important
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢٢) كل الأزرار سطحها أبيض (قاعدة أبونا ١٤ ديسمبر ٢٠٢٦، ٨:٠٢ م)
+   نهاري: #ffffff + مفيش تدرّج + hairline ذهبي + نص نبيتي
+   ليلي:  #2a2119 + ذهبي #d9b36a + نفس الـhairline بشفافية أعلى
+   الحالات المختارة (.on / aria-pressed=true / التبويب النشط) ما تتغيّرش.
+   كل القيم من متغيرات بتتبدّل مع الثيم، فمستحيل يطلع سطح أبيض على خلفية غامقة.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --p-btn-bg:#ffffff;
+  --p-btn-line:rgba(165,129,31,.35);
+  --p-btn-ink:#800020;
+  --p-btn-sh:0 2px 8px rgba(90,60,30,.10);
+}
+:root[data-theme=dark]{
+  --p-btn-bg:#2a2119;
+  --p-btn-line:rgba(217,179,106,.42);
+  --p-btn-ink:#d9b36a;
+  --p-btn-sh:0 2px 10px rgba(0,0,0,.45);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --p-btn-bg:#2a2119;
+    --p-btn-line:rgba(217,179,106,.42);
+    --p-btn-ink:#d9b36a;
+    --p-btn-sh:0 2px 10px rgba(0,0,0,.45);
+  }
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme=dark]){
+    --p-btn-bg:#ffffff;
+    --p-btn-line:rgba(165,129,31,.35);
+    --p-btn-ink:#800020;
+    --p-btn-sh:0 2px 8px rgba(90,60,30,.10);
+  }
+}
+html body #app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app .btn.tabt:not(.on),
+html body #app#app#app#app .tabs .btn.tabt:not(.on),
+html body #app#app#app#app .tbtn:not(.on),
+html body #app#app#app#app .cq:not(.on),
+html body #app#app#app#app .pcard:not(.on),
+html body #app#app#app#app .tbtn2:not(.on),
+html body #app#app#app#app .chchip:not(.r),
+html body #app#app#app#app .p-chip,
+html body #app#app#app#app .psh-x,
+html body #app#app#app#app .shx,
+html body #app#app#app#app #backPill{
+  background:var(--p-btn-bg)!important;
+  background-image:none!important;
+  border:1px solid var(--p-btn-line)!important;
+  color:var(--p-btn-ink)!important;
+  box-shadow:var(--p-btn-sh)!important;
+  /* نص الزرار كان بيتلوّن بتدرّج عبر background-clip:text — ولما شيلنا
+     التدرّج النص بقى شفاف. فبنرجّع تعبئة النص من اللون نفسه. */
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:var(--p-btn-ink)!important
+}
+html body #app#app#app#app .btn:not(.on):not([aria-pressed="true"]) *,
+html body #app#app#app#app .tabt:not(.on) *,
+html body #app#app#app#app .tbtn:not(.on) *,
+html body #app#app#app#app .cq:not(.on) *,
+html body #app#app#app#app .tbtn2:not(.on) *,
+html body #app#app#app#app .p-chip *{
+  -webkit-text-fill-color:inherit!important;
+  color:inherit!important;
+  background-image:none!important
+}
+/* الشيتات بره #app — نفس السطح */
+.shf .btn:not(.on):not([aria-pressed="true"]),
+.psh .psh-x,
+.zsh .btn:not(.on){
+  background:var(--p-btn-bg)!important;background-image:none!important;
+  border:1px solid var(--p-btn-line)!important;color:var(--p-btn-ink)!important;
+  -webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:var(--p-btn-ink)!important
+}
+.shf .btn:not(.on) *,.psh .psh-x *{-webkit-text-fill-color:inherit!important;color:inherit!important;background-image:none!important}

@@ -25,7 +25,7 @@
   var NUM_SEL = '#app .cap,#app .card .dt,#app .bcard .bc,#app .pcn,#app .prv,#app .tc,#app .ptn,' +
     '#app .numref,#app .prow2 b,#app .pt .badge,#app #sst,#app .ptbar .ptn,#app .pcard .pcn,#app .chchip';
   function latinDigits(el) {
-    if (!el) return;
+    if (!el || el.children.length) return;
     var t = el.textContent || '';
     if (!t) return;
     var has = false;
@@ -42,6 +42,7 @@
   /* ---------- قفل الشيتات عند تغيير الشاشة ---------- */
   function closeSheets() {
     $$('.shw.open').forEach(function (w) { w.classList.remove('open'); });
+    $$('.pshw.open').forEach(function (w) { w.classList.remove('open'); });
     $$('.zsh.open').forEach(function (w) { w.classList.remove('open'); });
     try { doc.documentElement.style.overflow = ''; doc.body.style.overflow = ''; } catch (e) { }
   }
@@ -120,6 +121,7 @@
     box.appendChild(chips(SUGG, function (w) {
       try { location.hash = '#/s/' + encodeURIComponent(w); } catch (e) { }
     }));
+    st.style.display = 'none';   /* الكارت بيقول الرسالة، مش محتاجين سطر مكرر */
     if (res && res.parentNode) res.parentNode.insertBefore(box, res);
     else st.parentNode.appendChild(box);
   }
@@ -135,53 +137,235 @@
   }, true);
 
   /* ---------- بعد كل رسم شاشة ---------- */
-  var lastHash = location.hash, busy = false;
-  function decorate(isRoute) {
-    if (busy) return;
-    busy = true;
-    try {
-      var main = $('#app main');
-      if (main) {
-        main.classList.remove('p-enter', 'p-tab');
-        if (!reduce) { void main.offsetWidth; main.classList.add(isRoute ? 'p-enter' : 'p-tab'); }
-        setTimeout(function () { try { main.classList.remove('p-enter', 'p-tab'); } catch (e) { } }, 900);
-      }
-      fixNumbers(doc);
-      decorateSearchEmpty();
-      decorateNoResults();
-    } catch (e) { }
-    busy = false;
+  /* ملاحظة (١٤ ديسمبر ٢٠٢٦): المراقب القديم كان بيتمسّك بعقد #sst و#sres وقت التحميل،
+     وشاشة البحث بتتبني بعد كده بـ innerHTML، فالمراقب كان بيفضل معلّق في عقدة ميتة
+     وحالة «لا نتائج» ما كانتش بتظهر. الحل: مراقب واحد على #app نفسه (subtree + نص)،
+     فبيشوف أي تغيير في أي شاشة مهما كان طريق الوصول: كتابة من الشاشة، لينك مباشر،
+     أو رجوع/تقدّم في المتصفح. */
+  var raf = 0;
+  function refresh() {
+    try { ensureSearchBtn(); } catch (e) { }
+    try { fixNumbers(doc); } catch (e) { }
+    try { markQuotes(doc); } catch (e) { }
+    try { decorateSearchEmpty(); } catch (e) { }
+    try { decorateNoResults(); } catch (e) { }
+  }
+  function schedule() {
+    if (raf) return;
+    raf = (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () {
+      raf = 0;
+      refresh();
+    });
+  }
+  function enter() {
+    var main = $('#app main');
+    if (!main || reduce) return;
+    main.classList.remove('p-enter');
+    void main.offsetWidth;
+    main.classList.add('p-enter');
+    setTimeout(function () { try { main.classList.remove('p-enter'); } catch (e) { } }, 900);
   }
 
-  /* الشاشة بتتبني بـ innerHTML جوه #app — بنراقب ده بدل ما نلمس app.js */
+  var lastHash = location.hash;
+  function routeChanged() {
+    if (location.hash === lastHash) return;
+    lastHash = location.hash;
+    closeSheets();                 /* أي شيت مفتوح يتقفل مع الانتقال */
+    enter();
+    schedule();
+    setTimeout(schedule, 150);
+    setTimeout(schedule, 700);
+  }
+
   function watch() {
     var app = doc.getElementById('app');
     if (!app) return setTimeout(watch, 120);
-    var mo = new MutationObserver(function (muts) {
+    new MutationObserver(function (muts) {
+      var shellChanged = false;
       for (var i = 0; i < muts.length; i++) {
-        if (muts[i].addedNodes && muts[i].addedNodes.length) { decorate(true); break; }
+        var m = muts[i];
+        if (m.type === 'childList' && m.target === app) shellChanged = true;
       }
-    });
-    mo.observe(app, { childList: true });
-    var sres = doc.getElementById('sres');
-    if (sres) {
-      new MutationObserver(function () { decorateNoResults(); }).observe(sres, { childList: true });
-    }
-    /* #sst بيتغيّر نصه أثناء البحث — بنراقبه لوحده */
-    var st = doc.getElementById('sst');
-    if (st) new MutationObserver(function () { decorateNoResults(); }).observe(st, { childList: true, characterData: true, subtree: true });
+      if (shellChanged) enter();
+      schedule();
+    }).observe(app, { childList: true, subtree: true, characterData: true });
+    schedule();
   }
 
-  addEventListener('hashchange', function () {
-    if (location.hash === lastHash) return;
-    lastHash = location.hash;
-    closeSheets();          /* أي شيت مفتوح يتقفل مع الانتقال */
-    setTimeout(function () { decorate(true); }, 30);
-    setTimeout(function () { decorate(false); }, 600);
-  });
-  addEventListener('popstate', closeSheets);
 
-  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { watch(); decorate(true); });
-  else { watch(); decorate(true); }
-  setTimeout(function () { decorate(false); }, 1200);
+  /* ---------- بحث في شيت من تحت + أيقونة في الهيدر ---------- */
+  var S = { w: null, q: null, st: null, res: null, tok: 0 };
+  function escHTML(t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function searchSheet() {
+    if (S.w) return S.w;
+    var w = doc.createElement('div');
+    w.className = 'pshw';
+    w.setAttribute('role', 'dialog');
+    w.setAttribute('aria-modal', 'true');
+    w.setAttribute('aria-label', 'بحث في الكتاب المقدس');
+    w.innerHTML =
+      '<div class="pshb"></div>' +
+      '<div class="psh">' +
+        '<div class="psh-h"><span class="psh-t">بحث في الكتاب المقدس</span>' +
+        '<button class="psh-x" type="button" aria-label="إغلاق">✕</button></div>' +
+        '<div class="psh-b">' +
+          '<input class="psh-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث في الآيات والنقاط في كل الأسفار" aria-label="بحث">' +
+          '<div class="psh-c"></div>' +
+          '<p class="psh-st">اكتب كلمتين على الأقل.</p>' +
+          '<div class="psh-r"></div>' +
+        '</div>' +
+      '</div>';
+    doc.body.appendChild(w);
+    S.w = w;
+    S.q = $('.psh-q', w);
+    S.st = $('.psh-st', w);
+    S.res = $('.psh-r', w);
+    S.panel = $('.psh', w);
+    $('.pshb', w).addEventListener('click', closeSearch);
+    $('.psh-x', w).addEventListener('click', closeSearch);
+    $('.psh-c', w).appendChild(chips(SUGG, function (word) {
+      S.q.value = word;
+      runSearch(word);
+    }));
+    S.q.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); runSearch(S.q.value); }
+    });
+    S.q.addEventListener('input', function () {
+      if (!norm(S.q.value).trim()) {
+        if (S.panel) S.panel.classList.remove('nores');
+        S.res.innerHTML = '';
+        S.st.textContent = 'اكتب كلمتين على الأقل.';
+      }
+    });
+    S.res.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.psh-row')) closeSearch();
+    });
+    return w;
+  }
+  function openSearch() {
+    searchSheet();
+    S.w.classList.add('open');
+    try { doc.documentElement.style.overflow = 'hidden'; } catch (e) { }
+    setTimeout(function () { try { S.q.focus(); } catch (e) { } }, 80);
+  }
+  function closeSearch() {
+    if (!S.w) return;
+    S.w.classList.remove('open');
+    try { doc.documentElement.style.overflow = ''; } catch (e) { }
+  }
+
+  function runSearch(qRaw) {
+    var q = String(qRaw || '').trim();
+    var k = '';
+    try { k = norm(q).trim(); } catch (e) { k = q; }
+    S.res.innerHTML = '';
+    if (k.length < 2) { S.st.textContent = 'اكتب كلمتين على الأقل.'; return; }
+    if (typeof BOOKS === 'undefined' || !BOOKS.length || typeof getBook !== 'function') {
+      closeSearch();
+      location.hash = '#/s/' + encodeURIComponent(q);
+      return;
+    }
+    var tok = ++S.tok, out = [], i = 0;
+    if (S.panel) S.panel.classList.remove('nores');
+    S.st.textContent = 'بيدوّر…';
+    (function step() {
+      if (tok !== S.tok) return;
+      if (i >= BOOKS.length || out.length >= 20) return finish();
+      var b = BOOKS[i++];
+      S.st.textContent = 'بيدوّر في ' + b.name + '…';
+      getBook(b).then(function (data) {
+        if (tok !== S.tok) return;
+        for (var j = 0; j < data.length && out.length < 20; j++) {
+          var c = data[j];
+          var pt = c.pts && c.pts.find(function (p) { return norm(p.t).indexOf(k) >= 0; });
+          var v = pt ? null : (c.v || []).find(function (x) { return norm(x.t).indexOf(k) >= 0; });
+          if (pt || v) {
+            var body = String(pt ? pt.t : v.t).replace(/<[^>]*>/g, '');
+            out.push('<a class="psh-row" href="#/b/' + b.id + '/' + (c.k != null ? c.k : c.n) + '">' +
+              '<span class="psh-b2"><b class="psh-ref">' + escHTML(b.name) + ' ' + c.n + '</b>' +
+              '<i class="psh-k">' + (pt ? 'نقطة' : 'آية ' + v.n) + '</i></span>' +
+              '<span class="psh-tx">' + escHTML(body.slice(0, 160)) + (body.length > 160 ? '…' : '') + '</span></a>');
+          }
+        }
+        S.res.innerHTML = out.join('');
+        step();
+      }).catch(function () { if (tok === S.tok) step(); });
+    })();
+    function finish() {
+      if (tok !== S.tok) return;
+      if (!out.length) {
+        /* الكارت نفسه بيحمل الرسالة والاقتراحات — فبنخبّي صف الشرائح وسطر الحالة
+           عشان المعلومة ما تتكررش ٣ مرات في نفس الشاشة (ملاحظة الناشر، ١٤ ديسمبر) */
+        if (S.panel) S.panel.classList.add('nores');
+        var box = emptyState('⌕', 'مفيش نتائج لـ «' + q + '»',
+          'جرّب كلمة أقصر، أو كلمة من غير «ال» التعريف. البحث بيدوّر في الآيات والنقاط في كل الأسفار.');
+        box.appendChild(chips(SUGG, function (word) { S.q.value = word; runSearch(word); }));
+        S.res.appendChild(box);
+      } else {
+        S.st.textContent = out.length >= 20 ? 'أول 20 نتيجة' : out.length + ' نتيجة';
+      }
+    }
+  }
+
+  /* ---------- النقاط: تلوين الاقتباس لوحده (لون من الأربعة) ---------- */
+  /* النقطة بتبدأ غالبًا باقتباس بين «...» وبعده الشرح. بنلفّ الاقتباس في span
+     عشان ياخد لون النبيتي لوحده، والشرح يفضل بالحبر. مش بنلمس أي عنصر جوه
+     النص (مراجع الآيات أزرار .ref) — النص بس. */
+  function markQuotes(root) {
+    var box = (root || doc).querySelector ? (root || doc).querySelector('#ptbox') : null;
+    if (!box) return;
+    var ps = box.querySelectorAll('.pt .ptx');
+    for (var i = 0; i < ps.length; i++) {
+      var el = ps[i];
+      if (el.querySelector('.p-q')) continue;
+      var nodes = el.childNodes;
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j];
+        if (n.nodeType !== 3) continue;
+        var t = n.nodeValue || '';
+        var a = t.indexOf('«'), b = t.indexOf('»', a + 1);
+        if (a < 0 || b < 0) continue;
+        try {
+          var range = doc.createRange();
+          range.setStart(n, a);
+          range.setEnd(n, b + 1);
+          var span = doc.createElement('span');
+          span.className = 'p-q';
+          span.appendChild(range.extractContents());
+          range.insertNode(span);
+        } catch (e) { }
+        break;
+      }
+    }
+  }
+
+  /* أيقونة البحث في الستارة — نفس مقاس وشكل أيقونات الهيدر */
+  function ensureSearchBtn() {
+    var wrap = $('#app header.top .wrap');
+    if (!wrap || $('#pSrch', wrap)) return;
+    var b = doc.createElement('button');
+    b.className = 'tbtn p-srch';
+    b.id = 'pSrch';
+    b.type = 'button';
+    b.setAttribute('aria-label', 'بحث في الكتاب المقدس');
+    b.title = 'بحث في الكتاب المقدس';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="m16.1 16.1 4.2 4.2"/></svg>';
+    b.addEventListener('click', openSearch);
+    var zsb = $('#zsb', wrap);
+    if (zsb && zsb.parentNode) zsb.parentNode.insertBefore(b, zsb.nextSibling);
+    else wrap.appendChild(b);
+  }
+
+  addEventListener('hashchange', routeChanged);
+  addEventListener('popstate', function () { closeSheets(); routeChanged(); schedule(); });
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { watch(); enter(); });
+  else { watch(); enter(); }
+  setTimeout(schedule, 900);
+  setTimeout(schedule, 2500);      /* شبكة أمان لو البحث خلّص متأخر */
 })();
