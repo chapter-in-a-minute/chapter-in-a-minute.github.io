@@ -78,7 +78,7 @@
   --gb-gold:linear-gradient(180deg,#c9a227 0%,#b08a1e 16%,#8a6a1f 34%,#6f5314 50%,#a5811f 66%,#c9a227 82%,#7d5f16 100%);
   --gb-gold-on:linear-gradient(180deg,#fff6d2 0%,#f3dc9c 30%,#dfbc6a 62%,#c39a45 100%);
   --gb-plate-on:radial-gradient(135% 165% at 50% -12%,#f6e2a4 0%,#e6c87c 45%,#cba452 78%,#b68c3d 100%);
-  --gb-edge:#a5811f; --gb-edge2:#c9a227; --gb-edge-hair:rgba(165,129,31,.35); --wine:#800020; --wine-d:#e39bb0; --gb-wine:#800020; --gb-wine-d:#e39bb0;
+  --gb-edge:#a5811f; --gb-edge2:#c9a227; --gb-edge-hair:rgba(165,129,31,.35); --wine:#7C2233; --wine-d:#e39bb0; --gb-wine:#7C2233; --gb-wine-d:#e39bb0;
 }
 html[data-theme=dark],:root[data-theme=dark],html[data-theme=night]{
   --gb-gold:linear-gradient(180deg,#f8e6b0 0%,#f2d68f 12%,#e8c877 26%,#d3a548 42%,#a87b2c 55%,#8a6420 62%,#d7b45e 74%,#fbefc2 88%,#e6cd8a 100%);
