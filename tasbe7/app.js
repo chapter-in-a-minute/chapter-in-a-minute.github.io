@@ -157,12 +157,12 @@
       toolButtons(null) +
       '</div>';
   }
-  function toolButtons(marked) {
+  function toolButtons(marked, skipNight) {
     var s = settings();
     return '<div class="tools">' +
       '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-      '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="الوضع الليلي">' + (s.night ? '☀' : '☾') + '</button>' +
+      (skipNight ? '' : '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="الوضع الليلي">' + (s.night ? '☀' : '☾') + '</button>') +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
       '</div>';
   }
@@ -170,15 +170,18 @@
   /* ---------------- views ---------------- */
   function homeView() {
     if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
-    var h = '<a class="bk hback" href="/" aria-label="رجوع إلى بيت أبويا">›</a>' +
+    var h = '<a class="bk hback" href="/" aria-label="رجوع إلى بيت أبويا"><svg class="bkar" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>رجوع</a>' +
       '<header class="top">' +
+      '<button class="tbtn hthm" type="button" data-act="night" aria-label="الوضع الليلي">' +
+      '<svg class="i-sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"></path></svg>' +
+      '<svg class="i-moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"></path></svg></button>' +
       '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
       '<h1>تسبيح</h1>' +
       '<p>' + (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') + '</p><span class="rule"></span>' +
       '</header>';
 
     /* أزرار الأدوات تحت الستارة على الشمال */
-    h += '<div class="homebar htools">' + toolButtons(null) + '</div>';
+    h += '<div class="homebar htools">' + toolButtons(null, true) + '</div>';
 
     /* الكبسولات التلاتة تحت الستارة على طول */
     h += '<div class="secrow" id="secrow">';
@@ -1087,15 +1090,15 @@
       });
       if (inner) rows += '<h4 class="p-rsec">' + esc(hr.name) + '</h4>' + inner;
     });
-    if (!n) return '';
-    return '<button class="p-btn" type="button" data-p="cap" data-cap="med" aria-expanded="false">' +
-      '<span class="p-sh">تأمل</span><span class="p-sc">' + esc(arN(n, PW_MED)) + '</span><span class="p-chev">▾</span></button>' +
-      '<div class="p-box" data-box="med">' + rows + '</div>';
+    if (!n) return null;
+    return { b: '<button class="p-btn" type="button" data-p="cap" data-cap="med" aria-expanded="false">' +
+      '<span class="p-sh">تأمل</span><span class="p-sc">' + esc(arN(n, PW_MED)) + '</span><span class="p-chev">▾</span></button>',
+      x: '<div class="p-box" data-box="med">' + rows + '</div>' };
   }
 
   function pdayGoal(d) {
     var g = d.goal;
-    if (!g) return '';
+    if (!g) return null;
     var els = (g.elements || []).map(function (e) {
       var ok = e.support && e.support.type === 'father';
       var badge = ok ? '<span class="p-gb ok">سند آبائي</span>' : '<span class="p-gb no">بلا سند</span>';
@@ -1114,27 +1117,27 @@
         '<p class="p-getext">' + esc(e.text) + '</p>' + q + '</li>';
     }).join('');
     var n = (g.elements || []).length;
-    var h = '<button class="p-btn" type="button" data-p="cap" data-cap="goal" aria-expanded="false">' +
-      '<span class="p-sh">هدف اليوم</span><span class="p-sc">' + esc(arN(n, PW_EL)) + '</span><span class="p-chev">▾</span></button>' +
-      '<div class="p-box" data-box="goal">';
+    var hb = '<button class="p-btn" type="button" data-p="cap" data-cap="goal" aria-expanded="false">' +
+      '<span class="p-sh">الهدف</span><span class="p-sc">' + esc(arN(n, PW_EL)) + '</span><span class="p-chev">▾</span></button>';
+    var h = '<div class="p-box" data-box="goal">';
     if (g.month && g.monthText) h += '<p class="p-month">هدف شهر ' + esc(g.month) + ': ' + esc(g.monthText) + '</p>';
     h += '<p class="p-goal">' + esc(g.text) + '</p>' +
       (g.direction ? '<p class="p-dir">' + esc(g.direction) + '</p>' : '') +
       '<ul class="p-glist">' + els + '</ul></div>';
-    return h;
+    return { b: hb, x: h };
   }
 
   function pdaySerm(d) {
     var ss = d.sermons || [];
-    if (!ss.length) return '';
+    if (!ss.length) return null;
     var cards = ss.map(function (s, i) {
       return '<button class="p-selcard" type="button" data-p="serm" data-i="' + i + '">' +
         '<span class="p-sn">' + (i + 1) + '</span><span class="p-st">' + esc(s.t) + '</span></button>';
     }).join('');
-    return '<button class="p-btn" type="button" data-p="cap" data-cap="serm" aria-expanded="false">' +
-      '<span class="p-sh">عظات</span><span class="p-sc">' + esc(arN(ss.length, PW_SER)) + '</span><span class="p-chev">▾</span></button>' +
-      '<div class="p-box" data-box="serm"><p class="p-line">' + esc(arN(ss.length, PW_SER)) + ' مختارة من قراءات اليوم، كل عظة تفتح عناصرها</p>' +
-      '<div class="p-selgrid">' + cards + '</div><div class="p-sermpanel" hidden></div></div>';
+    return { b: '<button class="p-btn" type="button" data-p="cap" data-cap="serm" aria-expanded="false">' +
+      '<span class="p-sh">العظة</span><span class="p-sc">' + esc(arN(ss.length, PW_SER)) + '</span><span class="p-chev">▾</span></button>',
+      x: '<div class="p-box" data-box="serm"><p class="p-line">' + esc(arN(ss.length, PW_SER)) + ' مختارة من قراءات اليوم، كل عظة تفتح عناصرها</p>' +
+      '<div class="p-selgrid">' + cards + '</div><div class="p-sermpanel" hidden></div></div>' };
   }
 
   function pdaySermHtml(s) {
@@ -1175,7 +1178,12 @@
   function paintDay(d) {
     var box = document.getElementById('pday');
     if (!box) return;
-    box.innerHTML = pdayHead(d) + pdayHours(d) + pdayMed(d) + pdayGoal(d) + pdaySerm(d) + pdayNote(d) + pdayNav(d);
+    var tri = [pdayMed(d), pdayGoal(d), pdaySerm(d)].filter(Boolean);
+    var trio = tri.length
+      ? '<div class="p-trio">' + tri.map(function (t) { return t.b; }).join('') + '</div>' +
+        tri.map(function (t) { return t.x; }).join('')
+      : '';
+    box.innerHTML = pdayHead(d) + pdayHours(d) + trio + pdayNote(d) + pdayNav(d);
     box.dataset.id = d.id;
     var tt = document.querySelector('.appbar .tt b'), tti = document.querySelector('.appbar .tt i');
     if (tt) tt.textContent = d.title;
@@ -1541,7 +1549,15 @@
     var s = settings();
     if (act === 'fsp') { s.fs = Math.min(170, (s.fs || 100) + 10); setSettings(s); }
     else if (act === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 10); setSettings(s); }
-    else if (act === 'night') { s.night = !s.night; setSettings(s); b.classList.toggle('on', s.night); b.textContent = s.night ? '☀' : '☾'; }
+    else if (act === 'night') {
+      s.night = !s.night; setSettings(s);
+      var ns = document.querySelectorAll('[data-act="night"]');
+      for (var ni = 0; ni < ns.length; ni++) {
+        ns[ni].classList.toggle('on', s.night);
+        ns[ni].setAttribute('aria-pressed', s.night ? 'true' : 'false');
+        if (!ns[ni].classList.contains('hthm')) ns[ni].textContent = s.night ? '☀' : '☾';
+      }
+    }
     else if (act === 'mark') {
       var parts = location.hash.replace(/^#/, '').split('/').filter(Boolean);
       if (parts[0] === 'i') {

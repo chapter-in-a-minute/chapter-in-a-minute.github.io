@@ -614,3 +614,24 @@ html[data-theme="night"] .appbar,html[data-theme="dark"] .appbar{border-bottom-c
 .homebar.htools{justify-content:flex-end;padding:2px 2px 10px;margin-bottom:0}
 .homebar.htools .tbtn{min-width:38px;height:38px;padding:0 8px;font-size:.9rem}
 .htop{height:56px}
+/* زر الوضع الليلي وزر الرجوع في الستارة — نفس مقاسات «عظات يومية» (katamares) بالحرف:
+   الليلي 36×36 · دائري 50% · حد 1px ذهبي · top 17 · 38px من اليمين · z-index 2
+   الرجوع 88×36 · radius 18px · حد 1px #a97b22 · top 59 · 12px من اليمين · z-index 60 */
+header.top .hthm{position:absolute;top:17px;right:38px;left:auto;width:36px;height:36px;min-width:36px;min-height:36px;
+  border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--acc);
+  display:inline-flex;align-items:center;justify-content:center;z-index:2;
+  box-shadow:0 3px 10px rgba(90,60,30,.16);padding:0;cursor:pointer}
+header.top .hthm svg{width:21px;height:21px;flex:none}
+header.top .hthm .i-moon{display:block}
+header.top .hthm .i-sun{display:none}
+html[data-theme="dark"] header.top .hthm{background:#241d17;border-color:rgba(229,189,106,.7);color:#e5bd6a}
+html[data-theme="dark"] header.top .hthm .i-moon{display:none}
+html[data-theme="dark"] header.top .hthm .i-sun{display:block}
+.bk.hback{position:fixed;top:calc(59px + env(safe-area-inset-top,0px));right:12px;left:auto;
+  width:88px;height:36px;min-width:88px;min-height:36px;max-width:88px;max-height:36px;box-sizing:border-box;
+  border-radius:18px;border:1px solid #a97b22;background:#fffdf8;color:#7c2233;
+  font:800 16.85px/1 "HubPlex",system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;z-index:60;padding:0;box-shadow:none}
+.bk.hback .bkar{width:14px;height:14px;flex:none;color:#a97b22}
+html[data-theme="dark"] .bk.hback{background:#241d17;border-color:rgba(217,179,106,.75);color:#d08a97}
+html[data-theme="dark"] .bk.hback .bkar{color:#d9b36a}
