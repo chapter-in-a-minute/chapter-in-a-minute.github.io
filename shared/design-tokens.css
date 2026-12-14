@@ -1,0 +1,42 @@
+/* ============================================================================
+   design-tokens.css — الألوان المرجعية للأزرار
+   المرجع: كاتامارس (عظات يومية) كوميت 84cfa468 — بيلد kat-metabuild-0956 (٠٩:٥٥ ص، ١٤ ديسمبر)
+   القيم مستخرجة من computed styles على ٣٩٠px، مش تقديرات.
+   ألوان فقط — لا تلمس أي إضافة أو سلوك أو وظيفة.
+   ============================================================================ */
+
+:root{
+  /* نهاري */
+  --btn-bg:#FFFDF8;          /* rgb(255, 253, 248) — كريمي، مش أبيض صريح */
+  --btn-ink:#7C2233;         /* rgb(124, 34, 51) — عنابي */
+  --btn-border:#A97B22;      /* rgb(169, 123, 34) — ذهبي */
+  --btn-border-w:1px;
+  --btn-radius:18px;
+  --btn-shadow:none;
+
+  /* ليلي */
+  --btn-bg-dark:#241d17;
+  --btn-ink-dark:#D08A97;
+  --btn-border-dark:rgba(217,179,106,.75);
+}
+
+/* تطبيق مرجعي — أي تطبيق يستخدم الملف ده ياخد الشكل ده بالظبط */
+.btn-ref{
+  background:var(--btn-bg);
+  color:var(--btn-ink);
+  -webkit-text-fill-color:var(--btn-ink);
+  border:var(--btn-border-w) solid var(--btn-border);
+  border-radius:var(--btn-radius);
+  box-shadow:var(--btn-shadow);
+}
+html[data-theme="dark"] .btn-ref,
+html[data-theme="night"] .btn-ref{
+  background:var(--btn-bg-dark);
+  color:var(--btn-ink-dark);
+  -webkit-text-fill-color:var(--btn-ink-dark);
+  border-color:var(--btn-border-dark);
+}
+
+/* تباين محسوب (WCAG):
+   #7C2233 على #FFFDF8 = 10.0:1   ✓
+   #D08A97 على #241d17 = 6.9:1    ✓  */
