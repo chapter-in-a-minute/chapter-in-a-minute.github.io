@@ -172,18 +172,22 @@
   var I_SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"></path></svg>';
   var I_MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"></path></svg>';
 
-  function curtain(title, sub, backHref) {
+  function curtain(title, sub, backHref, withZoom) {
+    /* طلب أبونا ١٤ ديسمبر: التكبير/التصغير جوّه الشريط العلوي تحت الستارة — مفيش صف فاضي لوحده */
+    var zoom = withZoom
+      ? '<div class="hzoom">' +
+        '<button class="tbtn" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
+        '<button class="tbtn" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
+        '</div>'
+      : '';
     return '<a class="bk hback" href="' + (backHref || '#/') + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' +
       '<header class="top">' +
       '<button class="tbtn hthm" type="button" data-act="night" aria-label="الوضع الليلي">' + I_SUN + I_MOON + '</button>' +
+      zoom +
       '<img src="icons/icon-192.png" alt="" width="84" height="84">' +
       '<h1>' + esc(title) + '</h1>' +
       (sub ? '<p>' + esc(sub) + '</p>' : '') +
-      '</header>' +
-      '<div class="homebar htools">' +
-      '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
-      '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-      '</div>';
+      '</header>';
   }
 
   /* أقسام الرئيسية: ٣ تابات في صف واحد، واللي يتفتح بيبان تحتها في نفس الصفحة */
@@ -194,11 +198,18 @@
     if (sec.id === 'agpeya') return n + (n === 2 ? ' ساعتين' : ' ساعات');
     return n + (n === 2 ? ' قسمين' : ' أقسام');
   }
+  /* أيقونة واضحة لكل قسم — طلب أبونا «تفخيم الأيقونات» ١٤ ديسمبر */
+  var SEC_ICON = {
+    agpeya: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2.1"/></svg>',
+    tasbeha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 17.9V6.3l8.2-1.9v11.4"/><circle cx="7.1" cy="18.1" r="2.5"/><circle cx="15.3" cy="15.8" r="2.5"/></svg>',
+    pascha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3.4v17.2M7.3 8.7h9.4"/></svg>'
+  };
   function tabsHTML() {
     var h = '<div class="bd-tabs" id="btabs">';
     (IDX.sections || []).forEach(function (sec) {
       var on = OPENB === sec.id;
       h += '<button class="bd-tab' + (on ? ' on' : '') + '" type="button" data-b="' + sec.id + '" aria-expanded="' + (on ? 'true' : 'false') + '">' +
+        '<span class="bd-ic">' + (SEC_ICON[sec.id] || SEC_ICON.agpeya) + '</span>' +
         '<span>' + esc(sec.title) + '</span><small>' + partUnit(sec) + '</small></button>';
     });
     return h + '</div><div class="bd-bpanel" id="bpanel"' + (OPENB ? '' : ' hidden') + '></div>';
@@ -247,15 +258,14 @@
   /* ---------------- views ---------------- */
   function homeView() {
     if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
-    var h = curtain('تسبيح', (IDX.sections || []).map(function (x) { return x.title; }).join(' · '));
+    var h = curtain('تسبيح', (IDX.sections || []).map(function (x) { return x.title; }).join(' · '), null, true);
+    h += tabsHTML();      /* الأيقونات التلاتة تحت الستارة على طول (طلب أبونا ١٤ ديسمبر) */
     h += dashHTML();
     h += '<div class="sbox" id="sbox">' +
       '<svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>' +
       '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الأجبية والتسبحة والبصخة" aria-label="بحث">' +
       '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
     h += '<div id="sres"></div>';
-    h += '<p class="sec-h">أقسام التطبيق</p>';
-    h += tabsHTML();
 
     var mk = marks(), keys = Object.keys(mk);
     if (keys.length) {
@@ -267,7 +277,7 @@
     }
 
     h += '<footer class="foot">تسبيح — إشراف <span>القس تاوضروس ربيع ويصا</span><br>' +
-      'النصوص من كتب الكنيسة القبطية الأرثوذكسية (موقع الأنبا تكلا هيمانوت) · <a href="#/about">عن التطبيق</a></footer>';
+      'النصوص من كتب الكنيسة القبطية الأرثوذكسية (الموقع المنشور) · <a href="#/about">عن التطبيق</a></footer>';
     return h;
   }
 
@@ -384,7 +394,7 @@
     h += '<p class="sec-h">' + (sec.id === 'agpeya' ? 'الساعات' : 'الأقسام') + '</p>';
     h += doorsHTML(sec);
     h += '<footer class="foot">' + esc(sec.title) + ' — إشراف <span>القس تاوضروس ربيع ويصا</span><br>' +
-      'النصوص من كتب الكنيسة القبطية الأرثوذكسية (موقع الأنبا تكلا هيمانوت) · <a href="#/about">عن التطبيق</a></footer>';
+      'النصوص من كتب الكنيسة القبطية الأرثوذكسية (الموقع المنشور) · <a href="#/about">عن التطبيق</a></footer>';
     return h;
   }
 
@@ -1080,8 +1090,8 @@
       '<p>«تسبيح» بيتكلم بلسان الكنيسة القبطية الأرثوذكسية المصرية: نصوصها وطقوسها، وحكم آبائها وعلمائها وقديسيها ومدافعيها، من مار مرقس الرسول لحد البابا تواضروس الثاني.</p>' +
       '<p>كل نص في التطبيق منسوب: الأب أو المؤلف، والعمل، والموضع، والشاهد (الفصل والعدد) لو كان قراءة، والمصدر المنشور اللي اتنقل منه. ومفيش نص بلا مصدر.</p>' +
       '<h2>المصادر</h2>' +
-      '<p>النصوص: موقع الأنبا تكلا هيمانوت (st-takla.org) — الأجبية، والإبصلمودية السنوية والكيهكية، ودلال أسبوع الآلام. وتحت كل صفحة سطر بالنسبة كامل وموضعه ورابطه.</p>' +
-      '<p>ترتيب التسبحة (عشية، نصف الليل، باكر): كتاب «تسبحة عشية» للقمص تادرس يعقوب ملطي على الأنبا تكلا هو الأساس، وموقع tasbeha.org — «The Arrangement of the Holy Psalmody» — مراجعة تانية.</p>' +
+      '<p>النصوص: الموقع المنشور (st-takla.org) — الأجبية، والإبصلمودية السنوية والكيهكية، ودلال أسبوع الآلام. وتحت كل صفحة سطر بالنسبة كامل وموضعه ورابطه.</p>' +
+      '<p>ترتيب التسبحة (عشية، نصف الليل، باكر): كتاب «تسبحة عشية» للقمص تادرس يعقوب ملطي على الموقع المنشور هو الأساس، وموقع tasbeha.org — «The Arrangement of the Holy Psalmody» — مراجعة تانية.</p>' +
       '<h2>اللي لسه بلا سند</h2>' +
       '<p>عناصر هدف اليوم في أيام البصخة لسه بلا سند آبائي في المصدر نفسه، وبتظهر «بلا سند» زي ما هي في «عظات يومية».</p>' +
       '<h2>ملاحظة</h2>' +
