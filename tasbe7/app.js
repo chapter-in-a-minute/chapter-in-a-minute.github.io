@@ -57,9 +57,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; }
   }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  function sysDark() { try { return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; } }
+  function nightChosen() { var r = load(K_SET, null) || {}; return r.night != null; }
   function settings() {
     var s = load(K_SET, null) || {};
-    if (s.night == null) s.night = false;
+    if (s.night == null) s.night = sysDark();   /* تلقائي: يتبع النظام لحد ما المستخدم يختار */
     if (!s.fs) s.fs = 100;
     if (s.snd == null) s.snd = true;
     if (s.lh == null) s.lh = 1;      /* إعدادات قديمة محفوظة قبل ما الصوت يتولد: يبقى مفتوح */
@@ -71,6 +73,19 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     document.documentElement.style.setProperty('--fs', String(s.fs || 100));   /* رقم مش نسبة: عشان calc() يبقى صالح */
     document.documentElement.style.setProperty('--lh', String(lhOf(s).v));
   }
+  /* تغيّر وضع النظام وأثناء الاستخدام: بنتبع النظام لو المستخدم ما اختارش بنفسه */
+  try {
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      if (nightChosen()) return;
+      var s = settings(); s.night = !!e.matches; applySettings(s);
+      var ns = document.querySelectorAll('[data-act="night"]');
+      for (var i = 0; i < ns.length; i++) {
+        ns[i].classList.toggle('on', s.night);
+        ns[i].setAttribute('aria-pressed', s.night ? 'true' : 'false');
+        if (!ns[i].classList.contains('hthm')) ns[i].textContent = s.night ? '☀' : '☾';
+      }
+    });
+  } catch (e) { }
   function dataURL(file) { return 'data/' + String(file).replace(/\.json$/, '') + '.json'; }
 
   function getJSON(url) {
@@ -1682,7 +1697,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (act === 'fsp') { s.fs = Math.min(170, (s.fs || 100) + 10); setSettings(s); }
     else if (act === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 10); setSettings(s); }
     else if (act === 'night') {
-      s.night = !s.night; setSettings(s);
+      s.night = !s.night; setSettings(s);   /* اختيار صريح: من هنا بنبطل نتبع النظام */
       var ns = document.querySelectorAll('[data-act="night"]');
       for (var ni = 0; ni < ns.length; ni++) {
         ns[ni].classList.toggle('on', s.night);
