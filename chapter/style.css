@@ -1562,3 +1562,10 @@ main.leafin{animation:leafIn var(--leaf) cubic-bezier(.22,.72,.24,1) both;transf
     max-width:100%!important;line-height:1.15!important;text-align:center!important;
   }
 }
+
+/* ===== الأصل الآبائي داخل كارت النقطة (كلاس جديد، لا يمسّ أي ستايل قائم) ===== */
+.pt .pt-origin{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);
+  font-size:.78em;line-height:1.7;font-weight:400;color:var(--ink2);text-align:start}
+.pt .pt-origin b{font-weight:700;color:var(--ink)}
+html[data-theme=dark] .pt .pt-origin{border-top-color:rgba(255,255,255,.15);color:var(--ink2)}
+html[data-theme=dark] .pt .pt-origin b{color:var(--ink)}
