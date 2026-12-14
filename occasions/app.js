@@ -26,14 +26,28 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
      الأول وبعده النص (كان بيضاعف زمن أول رسم للنص على الموبايل). */
   const EARLY_M = (function () { try { return String(location.hash || '').match(/^#\/d\/([A-Za-z0-9_-]+)\/(\d+)\//); } catch (e) { return null; } })();
   const EARLY_KEY = EARLY_M ? EARLY_M[1] + ':' + EARLY_M[2] : null;
-  const EARLY_BODY = EARLY_M ? getJ(DB + 'data/occ-body-' + EARLY_M[1] + '-' + EARLY_M[2] + '.json', 2) : null;
+  const EARLY_URL = EARLY_M ? DB + 'data/occ-body-' + EARLY_M[1] + '-' + EARLY_M[2] + '.json' : null;
+  /* لو الهيد بدأ التحميل قبلنا (سكربت أول الصفحة) بناخد نفس الوعد بدل ما نطلب الملف تاني */
+  const EARLY_BODY = EARLY_URL
+    ? ((window.__occBodyEarly && window.__occBodyEarly.url === EARLY_URL)
+        ? window.__occBodyEarly.p.then(function (j) { if (!j) throw 0; return j; })
+        : getJ(EARLY_URL, 2))
+    : null;
   if (EARLY_BODY) EARLY_BODY.catch(function () { });
   try { D = await getJ(DB + 'data/occ-lite.json', 4); }
   catch (e2) { $app.innerHTML = '<p class="loading">تعذّر تحميل العظات. الاتصال ضعيف.<br><button class="ib" onclick="location.reload()">إعادة المحاولة</button></p>'; return; }
   const secs = D.sections;
   /* «اسمع العظة»: عظات القناة المرتبطة بعنوان المناسبة نفسه (data/occ-sermons.json) */
   let YT = { map: {} };
-  try { YT = await getJ(DB + 'data/occ-sermons.json', 2); } catch (e) { YT = { map: {} }; }
+  /* «اسمع العظة» ملف صغير (٢KB) بس كان بيوقف رسم أي شاشة لحد ما يوصل.
+     بقى بيتحمّل في الخلفية، وأول ما يوصل بنعيد رسم الشاشة الحالية لو المستخدم لسه فوق. */
+  const YTP = getJ(DB + 'data/occ-sermons.json', 2).then(function (j) {
+    YT = j || { map: {} };
+    try {
+      const ae = document.activeElement || {};
+      if ((window.scrollY || 0) < 50 && !/^(INPUT|TEXTAREA)$/.test(ae.tagName || '')) route();
+    } catch (e) { }
+  }).catch(function () { });
   const ytURL = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
   function ytBlock(sid, name) {
     const list = (YT.map && YT.map[sid + '|' + name]) || [];
