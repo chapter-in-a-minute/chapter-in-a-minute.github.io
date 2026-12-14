@@ -477,3 +477,14 @@ html[data-theme=dark] .credit-name,html[data-theme=night] .credit-name{color:var
 /* ===== GOLD-HAIR v1 — hairline ===== */
 html body #app #view header.top>img{border-width:1px!important;box-shadow:0 0 0 1px rgba(176,141,63,.4),0 8px 20px rgba(90,60,30,.14)!important}
 /* ===== GOLD-HAIR v1 end ===== */
+
+/* ===== WHITE-BTN v1 — أسطح بيضاء نهاري / داكن أفتح ليلي (bida3/bid.css) ===== */
+html body #app#app#app .bd-tab:not(.on),html body #app#app#app .bd-btn:not(.on),html body #app#app#app .tbtn:not(.on),html body #app#app#app .tbtn.hthm:not(.on),html body #app#app .bd-tab:not(.on),html body #app#app .bd-btn:not(.on),html body #app#app .tbtn:not(.on),html body #app#app .tbtn.hthm:not(.on),:root:root:root:root:root:root .bd-tab:not(.on),:root:root:root:root:root:root .bd-btn:not(.on),:root:root:root:root:root:root .tbtn:not(.on),:root:root:root:root:root:root .tbtn.hthm:not(.on){
+  background-color:#ffffff!important;background-image:none!important;
+  border:1px solid rgba(165,129,31,.35)!important;
+  color:#800020!important;-webkit-text-fill-color:#800020!important;text-shadow:none!important}
+html[data-theme=dark] body #app#app#app .bd-tab:not(.on),html[data-theme=dark] body #app#app#app .bd-btn:not(.on),html[data-theme=dark] body #app#app#app .tbtn:not(.on),html[data-theme=dark] body #app#app#app .tbtn.hthm:not(.on),html[data-theme=night] body #app#app#app .bd-tab:not(.on),html[data-theme=night] body #app#app#app .bd-btn:not(.on),html[data-theme=night] body #app#app#app .tbtn:not(.on),html[data-theme=night] body #app#app#app .tbtn.hthm:not(.on),html[data-theme=dark] body #app#app .bd-tab:not(.on),html[data-theme=dark] body #app#app .bd-btn:not(.on),html[data-theme=dark] body #app#app .tbtn:not(.on),html[data-theme=dark] body #app#app .tbtn.hthm:not(.on),html[data-theme=night] body #app#app .bd-tab:not(.on),html[data-theme=night] body #app#app .bd-btn:not(.on),html[data-theme=night] body #app#app .tbtn:not(.on),html[data-theme=night] body #app#app .tbtn.hthm:not(.on){
+  background-color:#2a2119!important;background-image:none!important;
+  border:1px solid rgba(239,215,154,.42)!important;
+  color:#d9b36a!important;-webkit-text-fill-color:#d9b36a!important;text-shadow:none!important}
+/* ===== WHITE-BTN v1 end ===== */
