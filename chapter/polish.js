@@ -146,7 +146,7 @@
   function refresh() {
     try { ensureSearchBtn(); } catch (e) { }
     try { fixNumbers(doc); } catch (e) { }
-    try { chapterHero(); } catch (e) { }
+    /* شريط الغلاف اتشال بقرار أبونا (١٤ ديسمبر ٢٠٢٦): الصفحة تبدأ باختيار الإصحاح والشبكة */
     try { markQuotes(doc); } catch (e) { }
     try { decorateSearchEmpty(); } catch (e) { }
     try { decorateNoResults(); } catch (e) { }

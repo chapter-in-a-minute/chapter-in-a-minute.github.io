@@ -761,3 +761,7 @@ html body #app#app#app#app .chpl:has(>a.chchip[href^="#/b/isa/"]),
 html body #app#app#app#app .chpl:has(>a.chchip[href^="#/b/jer/"]){grid-template-columns:repeat(4,minmax(0,1fr))!important}
 html body #app#app#app#app .chpl[hidden]{display:none!important}
 html body #app#app#app#app .chpl>a.chchip{min-width:0!important;width:auto!important;box-sizing:border-box;padding:14px 6px!important;font-size:16.5px!important;display:flex;align-items:center;justify-content:center;gap:3px}
+
+/* ── إزالة شريط الغلاف من صفحة الإصحاح (قرار أبونا ١٤ ديسمبر ٢٠٢٦): الصفحة تبدأ باختيار الإصحاح ── */
+html body #app#app#app#app h2.ch-title{display:none!important}
+html body #app#app#app#app .p-hero{display:none!important}
