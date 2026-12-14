@@ -1512,4 +1512,29 @@ main > *{animation:p2fade .18s ease both}
 @keyframes p2fade{from{opacity:0}to{opacity:1}}
 .secs .cd.open{animation:p2in .22s ease both}
 @keyframes p2in{from{opacity:.4;transform:translateY(-3px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#p2bar i,#p2top,main>*, .secs .cd.open{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){#p2bar i,#p2top,main>*, .secs .cd.open,.tabs .tabt,#vlist .v,.vacts .btn{animation:none!important;transition:none!important;transform:none!important}}
+
+/* ===== المرحلة ٢: تفاعل التبويبات والأزرار ===== */
+.tabs .tabt{transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+.tabs .tabt:active{transform:scale(.97)}
+#vlist .v{transition:background-color .18s ease,box-shadow .18s ease,transform .12s ease}
+#vlist .v:active{transform:scale(.995)}
+.vacts .btn{transition:transform .12s ease,box-shadow .18s ease}
+.vacts .btn:active{transform:scale(.97)}
+
+/* ===== المرحلة ٢: الغلاف الحيّ ===== */
+.cdxverse-wrap{animation:p2hero 1s ease both}
+@keyframes p2hero{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cdxverse-wrap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cdxverse-wrap:active{opacity:.86;transition:opacity .12s}
+@media (prefers-reduced-motion:reduce){.cdxverse-wrap{animation:none!important}}
+
+/* ===== المرحلة ٢: تقليب الورق — الحركة مصمّمة على ٠.٦٣٣ ثانية، نفس مدة الصوت بالظبط ===== */
+:root{--leaf:633ms}
+main.leafin{animation:leafIn var(--leaf) cubic-bezier(.22,.72,.24,1) both;transform-origin:50% 0}
+@keyframes leafIn{
+  0%{opacity:.35;transform:perspective(1400px) rotateX(2.2deg) translate3d(0,-14px,0) scale(.994)}
+  55%{opacity:.94;transform:perspective(1400px) rotateX(.6deg) translate3d(0,-4px,0) scale(1.001)}
+  100%{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){main.leafin{animation:none!important;transform:none!important}}

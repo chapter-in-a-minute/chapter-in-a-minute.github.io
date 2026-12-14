@@ -182,11 +182,14 @@ const BTAB_ICON = {
 const ACT_ICON = {
   copy: SVGI('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
   hl: SVGI('<path d="m4 20 4-1 10-10-3-3L5 16z"/><path d="m14 7 3 3"/>'),
+  share: SVGI('<path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
   pt: SVGI('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>'),
   tf: TAB_ICON.tafsir
 };
 const IC_LH = SVGI('<path d="M4 6h16M4 12h16M4 18h16"/>');
 const IC_EYE = SVGI('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>');
+const IC_SND = SVGI('<path d="M4 9v6h3l4 3.5V5.5L7 9z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/>');
+const IC_SNDOFF = SVGI('<path d="M4 9v6h3l4 3.5V5.5L7 9z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/>');
 const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS.length) + '</span>';
 const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href="' + href + '"><i class="navi">' + (dir === 'nx' ? '‹' : '›') + '</i><span class="navt"><small>' + cap + '</small>الإصحاح ' + ar(n) + '</span></a>';
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
@@ -325,6 +328,7 @@ function openVerse(b, n, vn) {
         el.querySelector('.shc').innerHTML = '<p class="v shv"><b>' + arsc(v.n) + '</b>' + esc(v.t) + '</p>' +
             '<div class="vacts"><button class="btn t-teal" data-act="copy">' + ACT_ICON.copy + '<span>نسخ الآية</span></button>' +
             '<button class="btn t-gold" data-act="hl">' + ACT_ICON.hl + '<span>' + (sel.includes(+vn) ? 'إزالة التظليل' : 'تظليل الآية') + '</span></button>' +
+            '<button class="btn" data-act="sh">' + ACT_ICON.share + '<span>مشاركة الآية</span></button>' +
             (ptIdx >= 0 ? '<button class="btn" data-act="pt">' + ACT_ICON.pt + '<span>النقطة التي تشرحها</span></button>' : '') +
             (tfIdx >= 0 ? '<button class="btn" data-act="tf">' + ACT_ICON.tf + '<span>التفسير</span></button>' : '') + '</div>';
         const hlb = el.querySelector('[data-act="hl"]');
@@ -341,6 +345,15 @@ function openVerse(b, n, vn) {
             const txt = '(' + b.name + ' ' + arsc(n) + ': ' + arsc(vn) + ') ' + v.t;
             try { await navigator.clipboard.writeText(txt); cb.querySelector('span').textContent = 'تم النسخ ✓'; }
             catch (e) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); cb.querySelector('span').textContent = 'تم النسخ ✓'; } catch (_) { } t.remove(); }
+        };
+        const shb = el.querySelector('[data-act="sh"]');
+        if (shb) shb.onclick = async () => {
+            const txt = '(' + b.name + ' ' + arsc(n) + ': ' + arsc(vn) + ') ' + v.t;
+            if (navigator.share) {
+                try { await navigator.share({ text: txt }); shb.querySelector('span').textContent = 'تمت المشاركة ✓'; return; } catch (e) { if (e && e.name === 'AbortError') return; }
+            }
+            try { await navigator.clipboard.writeText(txt); shb.querySelector('span').textContent = 'تم النسخ ✓'; }
+            catch (e) { const t2 = document.createElement('textarea'); t2.value = txt; document.body.appendChild(t2); t2.select(); try { document.execCommand('copy'); shb.querySelector('span').textContent = 'تم النسخ ✓'; } catch (_) { } t2.remove(); }
         };
         const pb = el.querySelector('[data-act="pt"]');
         if (pb) pb.onclick = () => { closeSheet(); curTab = 'pts'; ptIndex = ptIdx; savePos(key, { tab: 'pts', pt: ptIdx }); viewChapter(b, n, true); window.scrollTo(0, 0); };
@@ -818,6 +831,16 @@ async function fillHeroVerse() {
     if (t.length > 190) t = t.slice(0, 190).replace(/\s+\S*$/, '') + '…';
     el.textContent = t;
     vr.textContent = lt.b.name + ' ' + arsc(lt.n) + ': ' + arsc(heroV.n);
+    /* الغلاف الحيّ: اضغط الآية تفتحها بورقة الآية — قراءة ونسخ وتظليل ومشاركة */
+    const wrap = el.closest('.cdxverse-wrap');
+    if (wrap && heroV) {
+        wrap.setAttribute('role', 'button');
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('aria-label', 'افتح الآية: ' + vr.textContent);
+        const open = () => openVerse(lt.b, lt.n, heroV.n);
+        wrap.onclick = open;
+        wrap.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } };
+    }
 }
 function updateNow(btn) {
     const lab = btn.querySelector('span:last-child');
@@ -1146,6 +1169,8 @@ let lhIdx = store.get('ekhah-lh.v2', null);
 if (lhIdx === null) { const o = store.get('ekhah-lh.v1', 1); lhIdx = Math.min(3, Math.max(0, o)) + 3; }
 lhIdx = Math.min(LHS.length - 1, Math.max(0, lhIdx));
 let rmode = !!store.get('ekhah-rmode.v1', false);
+let sndOn = !!store.get('ekhah-snd.v1', false);   /* صوت تقليب الورق — مقفول افتراضيًا */
+const LEAF_MS = 633;                              /* = مدة sfx/turn.mp3 بالظبط (0.633 ثانية) */
 let selVerses = {};
 function applyRead() {
     document.documentElement.style.setProperty('--lh', LHS[lhIdx]);
@@ -1223,7 +1248,7 @@ async function viewChapter(b, kIn, keepTab) {
         const prevN = i > 0 ? ck(data[i - 1]) : null, nextN = i < data.length - 1 ? ck(data[i + 1]) : null;
         const prevL = i > 0 ? data[i - 1].n : null, nextL = i < data.length - 1 ? data[i + 1].n : null;
         const sel = selVerses[b.id + '.' + n] || [];
-        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button></div></div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
+        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button><button class="btn${sndOn ? ' on' : ''}" id="sndbtn" aria-pressed="${sndOn}" aria-label="صوت تقليب الورق">${sndOn ? IC_SND : IC_SNDOFF}<span>صوت التقليب</span></button></div></div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير الذين يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
     } else if (curTab === 'readin') {
         const byDay = rinRows.slice().sort((a, z) => String(a.d).localeCompare(String(z.d)));
         body += '<div class="secs">' + byDay.map((r, j) => {
@@ -1352,9 +1377,19 @@ async function viewChapter(b, kIn, keepTab) {
     applyRead();
     const lhb = document.getElementById('lhbtn');
     if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v2', lhIdx); applyRead(); lhb.innerHTML = lhLabel(); };
+    const sndb = document.getElementById('sndbtn');
+    if (sndb) sndb.onclick = () => {
+        sndOn = !sndOn; store.set('ekhah-snd.v1', sndOn);
+        sndb.classList.toggle('on', sndOn); sndb.setAttribute('aria-pressed', String(sndOn));
+        sndb.innerHTML = (sndOn ? IC_SND : IC_SNDOFF) + '<span>صوت التقليب</span>';
+        if (sndOn) leafSound(true);
+    };
+    const kk = b.id + '.' + n;
+    if (!keepTab && leafKey && leafKey !== kk) { leafSound(); leafIn(); }
+    leafKey = kk;
     const rmb = document.getElementById('rmbtn');
     if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
-    $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => openVerse(b, n, +v.dataset.vn));
+    $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { } openVerse(b, n, +v.dataset.vn); });
     updateRProg();
     p2Mount();
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
@@ -1574,4 +1609,28 @@ function p2Mount() {
     const h = document.documentElement.scrollHeight - innerHeight;
     bar.firstChild.style.width = (h > 0 ? Math.min(100, Math.max(0, (scrollY / h) * 100)) : 0).toFixed(1) + '%';
     top.classList.toggle('on', scrollY > 420);
+}
+
+/* ---------- صوت تقليب الورق (المرحلة ٢) ----------
+   الصوت ملف واحد بنفس مدة الحركة بالظبط (0.633 ثانية) — من غير أي تمديد أو تغيير سرعة.
+   الحركة (leafIn) مصمّمة على LEAF_MS، فالاتنين بيبدأوا ويخلصوا مع بعض. */
+let leafKey = '', leafLast = 0;
+function leafSound(sample) {
+    if (!sndOn) return;
+    if (!sample && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const now = Date.now();
+    if (!sample && now - leafLast < 260) return;
+    leafLast = now;
+    const a = document.getElementById('sfxTurn');
+    if (!a) return;
+    try { a.pause(); a.currentTime = 0; a.volume = 0.55; const pr = a.play(); if (pr && pr.catch) pr.catch(() => { }); } catch (e) { }
+}
+function leafIn() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const m = $app.querySelector('main');
+    if (!m) return;
+    m.classList.remove('leafin');
+    void m.offsetWidth;
+    m.classList.add('leafin');
+    setTimeout(() => m.classList.remove('leafin'), LEAF_MS + 60);
 }
