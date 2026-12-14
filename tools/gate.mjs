@@ -14,18 +14,25 @@ const APPS = [
   { app: 'psychopathy',      sw: 'p-oudq13o7z7f966dgwofy5pig/sw.js',      scope: '/p-oudq13o7z7f966dgwofy5pig/',        prefixes: ['psy-'] },
   { app: 'part4',            sw: 'part4/sw.js',            scope: '/part4/',              prefixes: ['part4-'] },
   { app: 'kapsulat',         sw: 'kapsulat/sw.js',         scope: '/kapsulat/',           prefixes: ['kaps-'] },
-  { app: 'katamares',        sw: 'katamares/sw.js',        scope: '/katamares/',          prefixes: ['kat-'] },
-  { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/',   prefixes: ['bcx-', 'bcm-', 'bcw-', 'bc-'] },
-  { app: 'bc-men',           sw: 'bible-characters/men/sw.js',   scope: '/bible-characters/men/',   prefixes: ['bcm-'] },
-  { app: 'bc-women',         sw: 'bible-characters/women/sw.js', scope: '/bible-characters/women/', prefixes: ['bcw-'] },
   { app: 'saints',          sw: 'saints/sw.js',          scope: '/saints/',            prefixes: ['saints-'] },
   { app: 'siyagha', sw: 'kapsula-editor/sw.js', scope: '/kapsula-editor/', prefixes: ['kapsula-editor-shell-', 'kapsula-editor-imm-'] },
   { app: 'drasat', sw: 'drasat/sw.js', scope: '/drasat/', prefixes: ['drasat-'] },
   { app: 'tasbe7', sw: 'tasbe7/sw.js', scope: '/tasbe7/', prefixes: ['tasbe7-'] }
 ];
+
+// تطبيقات بتتنشر من مكان تاني: ملفاتها مش في الشجرة (git log --all على مساراتها فاضي)،
+// وصفحاتها شغالة على اللايف. فحصها هنا كان بيدّي فشل دائم بيغرق أي فشل حقيقي جديد،
+// فشلناها من لستة البوابة وبنطبعها تحت كمعلومة — مش فحص ومش فشل.
+const EXTERNAL = [
+  { app: 'katamares',        reason: 'بتتنشر من مكان تاني — sw.js مش في الشجرة' },
+  { app: 'bible-characters', reason: 'بتتنشر من مكان تاني — sw.js وصفحاتها مش في الشجرة' },
+  { app: 'bc-men',           reason: 'بتتنشر من مكان تاني — sw.js مش في الشجرة' },
+  { app: 'bc-women',         reason: 'بتتنشر من مكان تاني — sw.js مش في الشجرة' }
+];
+
 const PAGES = ['index.html', 'chapter/index.html',
   'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'p-oudq13o7z7f966dgwofy5pig/index.html',
-  'bible-characters/index.html', 'bible-characters/men/index.html', 'bible-characters/women/index.html', 'kapsula-editor/index.html', 'saints/index.html', 'privacy/index.html', 'drasat/index.html', 'tasbe7/index.html'];
+  'kapsula-editor/index.html', 'saints/index.html', 'privacy/index.html', 'drasat/index.html', 'tasbe7/index.html'];
 
 const ORIGIN = 'https://site.test';
 const unhandled = [];
@@ -317,5 +324,7 @@ if (urlIdx >= 0) {
 console.log('\n— لكل تطبيق —');
 for (const r of perApp) console.log(`  ${r.app}: ${r.pass} نجح · ${r.fail} فشل`);
 console.log(`\n${pass} نجح · ${fail} فشل`);
+console.log('\n— مش مغطاة بالبوابة (بتتنشر من مكان تاني) —');
+for (const e of EXTERNAL) console.log(`  ${e.app}: ${e.reason}`);
 if (fail) { console.log('\nاللي فشل:'); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }
 console.log('البوابة مفتوحة ✅');
