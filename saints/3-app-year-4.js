@@ -374,6 +374,26 @@
     }).catch(function () { var b = document.getElementById('body'); if (b) b.innerHTML = '<div class="empty">تعذّر تحميل النص.</div>'; });
   }
 
+  /* ---------- #/today: قديس النهارده ---------- */
+  /* بيحوّل تاريخ الجهاز لتاريخ قبطي (0-coptic.js) ويفتح ذكرى السنكسار المطابقة.
+     لو اليوم مش موجود في البيانات أو التاريخ خارج المدى → يرجّع للصفحة الرئيسية، مش شاشة فاضية. */
+  var todayTries = 0;
+  function todayRoute() {
+    try {
+      var n = new Date();
+      var c = (window.Copt && Copt.gregorianToCoptic) ? Copt.gregorianToCoptic(n.getFullYear(), n.getMonth() + 1, n.getDate()) : null;
+      if (c) {
+        var pre = 'm' + c.m + '_' + c.d + '_';
+        var list = D.syn || [];
+        for (var i = 0; i < list.length; i++) {
+          if (String(list[i].id || '').indexOf(pre) === 0) { location.replace('#/s/' + list[i].id); return; }
+        }
+        if (!list.length && todayTries++ < 8) { setTimeout(route, 250); return; }   /* البيانات لسه بتتحمّل */
+      }
+    } catch (e) { }
+    location.replace('#/');
+  }
+
   /* ---------- router ---------- */
   function route() {
     tok++;
@@ -381,7 +401,8 @@
     var p = hash.replace(/^#\/?/, '').split('/');
     document.documentElement.classList.toggle('st-home', !p[0]);
     state.shown = 0;
-    if (p[0] === 'c' && p[1]) { viewChar(p[1], p[2] === 'syn' ? 'syn' : 'bible'); }
+    if (p[0] === 'today') { todayRoute(); }
+    else if (p[0] === 'c' && p[1]) { viewChar(p[1], p[2] === 'syn' ? 'syn' : 'bible'); }
     else if (p[0] === 's' && p[1]) { viewEntry(p[1]); }
     else if (p[0] === 'm' && p[1]) { viewMonth(parseInt(p[1], 10)); }
     else if (p[0] === 'months') { app.innerHTML = viewMonths(); after(); }

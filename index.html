@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta name="app-build" content="hub-20261214-1221">
+<meta name="app-build" content="hub-20261214-1535">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1320x2868.png">
@@ -221,6 +221,8 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
 <script>/* تجربة: الملفات النسبية تُقرأ من الجذر لأن الصفحة على مسار تجريبي */
 (function(){var f=window.fetch;window.fetch=function(u,o){try{if(typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u))u='/'+u;}catch(e){}return f.call(this,u,o)}})();
 </script>
+<script src="/katamares/coptic.js"></script>
+<script src="/katamares/seasons.js"></script>
 <script src="/entry.js"></script>
 <script>
 (function(){
@@ -234,6 +236,31 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
   /* لينك «إصحاح اليوم» ياخده من الكارت اللي entry.js بيرسمه في #reading (مخفي) */
   function sync(){ var t=document.querySelector('#reading .today'); var b=document.getElementById('q-chap');
     if(t&&b&&t.getAttribute('href')) b.setAttribute('href',t.getAttribute('href')); }
+  /* «تأمل اليوم»: نفس تاريخ جهاز المستخدم بصيغة ?d=YYYY-MM-DD (كاتامارس بيقراها) */
+  function todayLink(){
+    var a=document.querySelector('.quick a[href="/katamares/"]');
+    if(!a) return;
+    var t=new Date(), p=function(n){return (n<10?'0':'')+n;};
+    a.setAttribute('href','/katamares/?d='+t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()));
+  }
+  setTimeout(todayLink,0); setTimeout(todayLink,1200); setTimeout(todayLink,3000);
+  /* «عظة مناسبة»: من تقويم seasons.js بتاع كاتامارس — تفتح عظة مناسبة بعينها، مش الصفحة العامة.
+     لو مفيش موسم بالاسم النهارده، بنمشي لورا يوم بيوم (٦٠ يوم) لأقرب موسم سابق/حالي. */
+  var OCC={kiahk:['eyad',1],nativity:['eyad',1],lent:['other',4],holy:['eyad',14],easter:['eyad',4],pent:['eyad',6],apostles:['eyad',6],jonah:['other',4]};
+  function occFor(d){
+    if(!(window.Seasons&&Seasons.season)) return null;
+    var ss=Seasons.season(d.getFullYear(),d.getMonth()+1,d.getDate())||[];
+    for(var i=0;i<ss.length;i++){ var m=OCC[ss[i].key]; if(m) return m; }
+    return null;
+  }
+  function occasionLink(){
+    var a=document.querySelector('.quick a[href="/occasions/"]');
+    if(!a) return;
+    var t=new Date(), pick=occFor(t);
+    for(var k=1;k<=60&&!pick;k++){ pick=occFor(new Date(t.getTime()-k*86400000)); }
+    if(pick) a.setAttribute('href','/occasions/#/d/'+pick[0]+'/'+pick[1]+'/0');
+  }
+  setTimeout(occasionLink,0); setTimeout(occasionLink,1200); setTimeout(occasionLink,3000);
   setTimeout(sync,1200); setTimeout(sync,2600); setTimeout(sync,4500);
 })();
 </script>
@@ -249,9 +276,11 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
   html body #app #home .grid > a.card img{width:52px!important;height:52px!important;border-radius:12px!important}
   html body #app #home .grid > a.card .nm{font-size:12px!important;line-height:1.25!important;min-height:2.5em!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;overflow-wrap:anywhere!important}
   html body #app #home .grid > a.card .sd{display:none!important}
-  html body #app .quick{display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;gap:8px!important;padding:0 0 6px!important;max-width:none!important;width:100%!important;grid-template-columns:none!important}
-  html body #app .quick > .qbtn{flex:0 0 96px!important;width:96px!important;min-width:96px!important;scroll-snap-align:start!important}
-  html body #app .quick::-webkit-scrollbar{height:0!important}
+  /* قاعدة أبونا: الخمسة كروت كلهم جوه عرض الموبايل — grid ٥ أعمدة، بدون سكرول أفقي */
+  html body #app .quick{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;overflow:visible!important;gap:6px!important;padding:0!important;width:100%!important;max-width:none!important}
+  html body #app .quick > .qbtn{flex:none!important;width:auto!important;min-width:0!important;height:auto!important;min-height:74px!important;padding:8px 3px!important;gap:5px!important;border-radius:13px!important}
+  html body #app .quick > .qbtn img{width:30px!important;height:30px!important;border-radius:8px!important;object-fit:cover!important}
+  html body #app .quick > .qbtn .ql{font-size:10.5px!important;line-height:1.25!important;text-align:center!important}
 }
 @media (min-width: 820px){
   html body #app #home .grid{grid-template-columns:repeat(3,1fr)!important;align-items:stretch!important}
