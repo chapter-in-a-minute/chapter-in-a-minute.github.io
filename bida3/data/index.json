@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1545",
+ "build": "bida3-20261214-1555",
  "branches": [
   {
    "id": "aqida",
@@ -66,6 +66,16 @@
    "short": "التبنّي",
    "era": "ج. 190 م",
    "group": "القرن الثاني"
+  },
+  {
+   "id": "anomoeanism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 52,
+   "title": "الأونوميوسية: الابن غير مشابه للآب",
+   "short": "الأونوميوسية",
+   "era": "القرن الرابع",
+   "group": "القرن الرابع"
   },
   {
    "id": "apollinarianism",
@@ -188,6 +198,16 @@
    "group": "القرن الرابع"
   },
   {
+   "id": "manichaeism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 25,
+   "title": "المانوية: مبدأَان أزليان",
+   "short": "المانوية",
+   "era": "القرن الثالث",
+   "group": "القرن الثالث"
+  },
+  {
    "id": "marcionism",
    "branch": "haraqat",
    "topic": null,
@@ -206,6 +226,16 @@
    "short": "السابيلية",
    "era": "ج. 190–220 م",
    "group": "القرن الثاني"
+  },
+  {
+   "id": "monothelitism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 68,
+   "title": "المونوثيلية: مشيئة واحدة فقط",
+   "short": "المونوثيلية",
+   "era": "القرن السابع",
+   "group": "القرن السابع"
   },
   {
    "id": "montanism",
