@@ -798,3 +798,14 @@ html body #app .sermon .tools .zb .ib{min-height:68px!important}
 html body #app .sermon .nav{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:8px!important}
 html body #app .sermon .nav .ib{min-height:52px!important;border-radius:16px!important}
 @media(min-width:600px){html body #app .sermon .tools .ib{min-height:74px!important}}
+
+/* لوجوهات مرسومة بدل الصور: مربّع عاجي بحلقة ذهبية متدرّجة، والرسم في النص بحجم متوازن */
+html body #app .grid.two a.card img.ph{width:52px!important;height:52px!important;min-width:52px!important;border-radius:15px!important;
+  padding:5px!important;box-sizing:border-box!important;object-fit:contain!important;aspect-ratio:1/1!important;
+  background:linear-gradient(160deg,#fffdf8 0%,#f8efdb 55%,#f1e3c4 100%)!important;
+  box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--gold),0 6px 14px rgba(122,31,43,.14)!important}
+@media(min-width:600px){html body #app .grid.two a.card img.ph{width:60px!important;height:60px!important;min-width:60px!important;border-radius:17px!important}}
+
+/* كلمة «القس تاوضروس ربيع ويصا» بالنبيتي في كل موضع */
+.credit-name{color:#7a1f2b!important;font-weight:700}
+:root[data-theme=dark] .credit-name,html[data-theme=dark] .credit-name{color:#d98a97!important}

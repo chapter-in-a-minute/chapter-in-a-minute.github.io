@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="الجنازات">
+  <defs><linearGradient id="gn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b3871d"/><stop offset="1" stop-color="#e9cd74"/></linearGradient></defs>
+  <path d="M42 18v62M26 36h32" fill="none" stroke="#7a1f2b" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M68 82c8-9 11-20 9-32" fill="none" stroke="url(#gn)" stroke-width="5" stroke-linecap="round"/>
+  <g fill="none" stroke="url(#gn)" stroke-width="3.6" stroke-linecap="round">
+    <path d="M69 74c-5-1-9-4-11-8M72 64c-5-1-9-4-11-8M74 54c-5-1-8-4-10-7M75 45c-4-1-7-3-9-6"/>
+    <path d="M72 73c4-3 6-7 7-11M75 63c4-3 6-7 6-11M76 53c3-3 5-6 5-9"/>
+  </g>
+</svg>
