@@ -19,7 +19,10 @@ const AR = 'الأنبا\\s+تكلاهيمانو[تث]|الانبا\\s+تكلا�
 const EN = 'St-Takla\\.org|st-takla\\.org';
 const EXTS = new Set(['.html', '.js', '.mjs', '.json', '.css', '.md', '.webmanifest', '.txt']);
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'bida3']);        /* bida3 عليه شغل تاني */
-const SKIP_FILES = new Set([path.join('tools', 'strip-takla.mjs'), path.join('katamares', 'index.html')]);
+/* قرار أبونا ١٤ ديسمبر ٢٠٢٦: أي ملف كود فيه قايمة regex للتصنيف مايتلمسش —
+   5-app.js وapp.js عندهم SRC_RE فيها الاسم كبديل للتصنيف، فتغييرها بيغيّر سلوك الفلترة. */
+const SKIP_FILES = new Set([path.join('tools', 'strip-takla.mjs'), path.join('katamares', 'index.html'),
+  '5-app.js', 'app.js']);
 
 let files = 0, nParen = 0, nAdj = 0, nEn = 0, nQuoted = 0, nLib = 0, nOn = 0;
 const perApp = new Map(), samples = [];
