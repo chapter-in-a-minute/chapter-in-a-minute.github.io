@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="39f5a44c14-1730">
+<meta charset="utf-8"><meta name="app-build" content="39f5a44c14-1740">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="fonts/amiri-400.c35e08d6.woff2" as="font" type="font/woff2" crossorigin>
@@ -1821,9 +1821,9 @@ function buildRulesUI(){
       });
       cb.appendChild(b);
     }
-    const rz=document.createElement('button'); rz.type='button'; rz.className='chip';
+    const rz=document.createElement('button'); rz.type='button'; rz.className='palbtn';
     rz.title='زي النص'; rz.setAttribute('aria-label','زي النص'); rz.setAttribute('data-hex','');
-    rz.innerHTML='<span>نص</span>';
+    rz.textContent='نص';
     rz.addEventListener('click',()=>{ phColor=null; phApply(); });
     cb.appendChild(rz);
     const ed=document.getElementById('palEdit');
@@ -2312,5 +2312,13 @@ html body .ed-ttl{grid-column:2!important;grid-row:1!important;flex-direction:ro
 html body .ed-theme{grid-column:3!important;grid-row:1!important}
 </style>
 
+<style id="chips-3col">/* شبكة الشرائح: ٤ أعمدة × صفين، كلهم بنفس المقاس — النصوص الأول والألوان بعدها */
+.palrow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;align-items:center!important;justify-items:center!important;height:auto!important;margin-top:10px}
+#phColors{display:contents!important}
+#palEdit{order:1}
+#phColors > .palbtn{order:2}
+#phColors > .chip{order:3}
+#palEdit,#phColors > .palbtn,#phColors > .chip{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;flex:0 0 auto!important;border-radius:999px!important;font-size:11px!important;line-height:1!important;display:grid!important;place-items:center!important;text-align:center!important;white-space:nowrap!important}
+</style>
 </body>
 </html>
