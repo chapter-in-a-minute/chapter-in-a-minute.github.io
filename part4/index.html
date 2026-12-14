@@ -217,5 +217,13 @@ setTimeout(go,600);setTimeout(go,1500);})();
   html body #view .plist>a.pcard{height:100%!important}
 }
 </style>
+<style id="contrast-day-fix">/* day-mode text contrast >= 4.5:1 */
+html:not([data-theme="dark"]):not([data-theme="night"]) body .kicker,html:not([data-theme="dark"]):not([data-theme="night"]) body .sub,html:not([data-theme="dark"]):not([data-theme="night"]) body .stats{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+</style>
+<style id="contrast-vars">html:not([data-theme="dark"]):not([data-theme="night"]){--gold:#75560f!important;--mut:#6b5d4d!important}
+html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot a{color:#75560f!important;-webkit-text-fill-color:#75560f!important}
+</style>
+<style id="contrast-small">html:not([data-theme="dark"]):not([data-theme="night"]) small,html:not([data-theme="dark"]):not([data-theme="night"]) .author small{color:#6b5d4d!important;-webkit-text-fill-color:#6b5d4d!important}</style>
+<style id="contrast-foot">html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot,html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot span,html:not([data-theme="dark"]):not([data-theme="night"]) .kicker,html:not([data-theme="dark"]):not([data-theme="night"]) .kick{color:#6b5d4d!important;-webkit-text-fill-color:#6b5d4d!important}</style>
 </body>
 </html>

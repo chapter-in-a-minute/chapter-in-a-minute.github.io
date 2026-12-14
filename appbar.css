@@ -181,3 +181,7 @@ html[data-theme=dark] body header.aerf-hdr.top h1,html[data-theme=night] body he
 html[data-theme=dark] body header.aerf-hdr.top #subline,html[data-theme=night] body header.aerf-hdr.top #subline{color:#c9b697!important;-webkit-text-fill-color:#c9b697!important}
 html[data-theme=dark] body header.aerf-hdr.top #subline span,html[data-theme=night] body header.aerf-hdr.top #subline span{color:#e39bb0!important;-webkit-text-fill-color:#e39bb0!important}
 /* ===== HERO v1 end ===== */
+
+/* appbar chip title: readable ink */
+html .appbar-chip .appbar-chip-t{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+html[data-theme=dark] .appbar-chip .appbar-chip-t,html[data-theme=night] .appbar-chip .appbar-chip-t{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
