@@ -33,9 +33,11 @@
   }
   function load(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  function sysDark() { try { return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; } }
+  function nightChosen() { var r = load(K_SET, null) || {}; return r.night != null; }
   function settings() {
     var s = load(K_SET, null) || {};
-    if (s.night == null) s.night = false;
+    if (s.night == null) s.night = sysDark();   /* تلقائي: يتبع النظام لحد ما المستخدم يختار */
     if (!s.fs) s.fs = 100;
     if (s.lh == null) s.lh = 1;
     return s;
@@ -47,6 +49,16 @@
     document.documentElement.style.setProperty('--fs', String(s.fs || 100));
     document.documentElement.style.setProperty('--lh', String(lhOf(s).v));
   }
+  /* تغيّر وضع النظام أثناء الاستخدام: بنتبع النظام لو المستخدم ما اختارش بنفسه */
+  try {
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      if (nightChosen()) return;
+      var s = settings(); s.night = !!e.matches; applySettings(s);
+      document.querySelectorAll('[data-act="night"],[data-theme-toggle]').forEach(function (b) {
+        b.classList.toggle('on', s.night); b.setAttribute('aria-pressed', s.night ? 'true' : 'false');
+      });
+    });
+  } catch (e) { }
   function getJSON(url) {
     if (FILES[url]) return Promise.resolve(FILES[url]);
     if (LOADING[url]) return LOADING[url];
