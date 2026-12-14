@@ -29,7 +29,7 @@ a.bcard .bg-n{display:inline-block;margin-top:7px;background:var(--bg);border:1p
 a.bcard .bg-go{flex:0 0 auto;color:var(--gold);font-size:1.7rem;line-height:1}
 
 /* ---------- فهرس الفرع: كروت مرقّمة زي أبواب البصخة ---------- */
-.bd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.bd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 a.bd-door{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-align:center;
   background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 5px 10px;min-height:104px;box-shadow:var(--sh)}
 a.bd-door:active{transform:scale(.97)}
@@ -66,8 +66,7 @@ a.bd-door .e{color:var(--mut);font-size:calc(11px * var(--fs) / 100);line-height
 
 /* ---------- الكروت ---------- */
 .bd-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.bd-tiles.bd-t2{grid-template-columns:repeat(2,1fr)}
-.bd-tiles.bd-t1{grid-template-columns:1fr}
+.bd-tiles.bd-t2,.bd-tiles.bd-t1{grid-template-columns:repeat(3,1fr)}
 .bd-t{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;
   min-height:82px;padding:10px 7px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
 .bd-t:active{transform:scale(.985)}
@@ -125,14 +124,14 @@ a.bd-door .e{color:var(--mut);font-size:calc(11px * var(--fs) / 100);line-height
 .bd-nav a.dis{opacity:.4;pointer-events:none}
 
 @media(min-width:560px){
-  .bd-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .bd-grid{grid-template-columns:repeat(3,1fr)}
   .bd-row{max-width:520px;margin-inline:auto}
 }
 @media(max-width:360px){
   .bd-tiles{grid-template-columns:repeat(2,1fr);gap:7px}
-  .bd-tiles.bd-t2,.bd-tiles.bd-t1{grid-template-columns:1fr}
+  .bd-tiles.bd-t2,.bd-tiles.bd-t1{grid-template-columns:repeat(3,1fr)}
   .bd-t{min-height:76px;padding:9px 5px}
-  .bd-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+  .bd-grid{grid-template-columns:repeat(3,1fr)}
 }
 
 /* ---------- عنوان العنصر ---------- */
@@ -201,7 +200,7 @@ html[data-theme="dark"] .bk.hback .bkar,html[data-theme="night"] .bk.hback .bkar
 .bd-bpanel{margin-top:12px}
 
 /* ---------- أزرار أفرع الفرع المفتوح ---------- */
-.bd-bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}
+.bd-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 8px}
 .bd-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   min-height:58px;padding:12px 8px 9px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
   color:var(--acc);text-align:center;box-shadow:var(--sh)}
@@ -226,7 +225,7 @@ html[data-theme="dark"] .bk.hback .bkar,html[data-theme="night"] .bk.hback .bkar
 .bd-tbl{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:calc(13px * var(--fs) / 100)}
 .bd-tbl th,.bd-tbl td{border:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top;line-height:1.6}
 .bd-tbl th{background:rgba(176,138,62,.14);color:var(--acc);font-weight:800}
-.bd-levels{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
+.bd-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
 .bd-lvl{border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--card);box-shadow:var(--sh)}
 .bd-lvl b{display:block;color:var(--acc);font-size:calc(14px * var(--fs) / 100);margin-bottom:4px}
 .bd-lvl span{font-size:calc(13.5px * var(--fs) / 100);line-height:1.8;color:var(--ink,#2b2118)}
@@ -420,3 +419,13 @@ html[data-theme="night"] .bd-btn .bd-num,html[data-theme="dark"] .bd-btn .bd-num
 .bd-gsrcitem a{display:inline-block;margin-top:6px;color:var(--gold);font-size:calc(12px * var(--fs) / 100);
   text-decoration:underline;direction:ltr;word-break:break-all}
 html[data-theme="night"] .bd-gwarn,html[data-theme="dark"] .bd-gwarn{background:rgba(208,138,151,.10)}
+
+/* ═══════════ قاعدة الثلاثة أعمدة + صندوق تفاصيل البند (بيلد 1485) ═══════════ */
+.bd-egrid .bd-btn{min-height:74px;padding:22px 7px 12px;justify-content:flex-start}
+.bd-egrid .bd-btn .bd-bt{font-size:calc(13.5px * var(--fs) / 100);line-height:1.35;text-align:center;padding-inline:2px}
+.bd-egrid .bd-btn small{font-size:calc(10.5px * var(--fs) / 100)}
+.bd-ebox{margin:10px 0 2px}
+.bd-ebox .bd-gcard{margin:0}
+.bd-gcard p{margin:8px 0 0;font-size:calc(14.5px * var(--fs) / 100);line-height:1.85;color:var(--ink)}
+.bd-gcard-warn{background:rgba(122,31,42,.06)}
+html[data-theme="night"] .bd-gcard-warn,html[data-theme="dark"] .bd-gcard-warn{background:rgba(208,138,151,.10)}

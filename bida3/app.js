@@ -222,12 +222,24 @@
     if (e.item) h += '<a class="bd-glink" href="#/h/' + esc(e.item) + '">الباب الكامل في التطبيق ›</a>';
     return h + '</div>';
   }
+  var GSEC = null;
+  function gGrid(list, attr, labelKey, subKey) {
+    var h = '<div class="bd-bgrid bd-egrid">';
+    list.forEach(function (e, i) {
+      h += '<button class="bd-btn" type="button" ' + attr + '="' + i + '">' +
+        '<span class="bd-num">' + (e.n || (i + 1)) + '</span>' +
+        '<span class="bd-bt">' + esc(e[labelKey]) + '</span>' +
+        (e[subKey] ? '<small>' + esc(e[subKey]) + '</small>' : '') + '</button>';
+    });
+    return h + '</div><div class="bd-ebox" id="ebox" hidden></div>';
+  }
   function guideSection(s) {
+    GSEC = s;
     var h = '';
     (s.body || []).forEach(function (p) { h += '<p>' + md(p) + '</p>'; });
     if (s.intro) h += '<p class="bd-gintro">' + esc(s.intro) + '</p>';
     if (s.warn) h += '<div class="bd-gwarn">' + esc(s.warn) + '</div>';
-    if (s.entries) { s.entries.forEach(function (e) { h += guideEntryHtml(e); }); }
+    if (s.entries) h += gGrid(s.entries, 'data-ei', 'name', 'era');
     if (s.table) {
       h += '<table class="bd-tbl"><thead><tr>';
       s.table[0].forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
@@ -239,14 +251,7 @@
       });
       h += '</tbody></table>';
     }
-    if (s.sources) {
-      h += '<div class="bd-glist">';
-      s.sources.forEach(function (r) {
-        h += '<div class="bd-gsrcitem"><b>' + esc(r.k) + '</b><span>' + esc(r.d) + '</span>' +
-          (r.src ? '<a href="' + ea(r.src) + '" target="_blank" rel="noopener noreferrer">المصدر المنشور</a>' : '') + '</div>';
-      });
-      h += '</div>';
-    }
+    if (s.sources) h += gGrid(s.sources, 'data-si', 'k', '');
     if (s.refs) {
       h += '<ul class="bd-reflist">';
       s.refs.forEach(function (r) {
@@ -255,13 +260,51 @@
       });
       h += '</ul>';
     }
-    (s.notes || []).forEach(function (n) {
-      h += '<div class="bd-lvl" style="margin:0 0 8px"><b>' + esc(n.h) + '</b><span>' + esc(n.p) + '</span></div>';
-    });
-    (s.alerts || []).forEach(function (n) {
-      h += '<div class="bd-gwarn"><b>' + esc(n.h) + '</b><br>' + esc(n.p) + '</div>';
-    });
+    if (s.notes) h += gGrid(s.notes, 'data-ni', 'h', '');
+    if (s.alerts) h += gGrid(s.alerts, 'data-ai', 'h', '');
     return h;
+  }
+  function gOpen(attr, idx, bodyHtml) {
+    var box = document.getElementById('ebox');
+    if (!box) return;
+    var key = attr + idx;
+    if (box.getAttribute('data-open') === key) {
+      box.innerHTML = ''; box.hidden = true; box.setAttribute('data-open', '');
+      return;
+    }
+    box.innerHTML = bodyHtml;
+    box.hidden = false;
+    box.setAttribute('data-open', key);
+  }
+  function gBindPanel() {
+    var box = document.getElementById('gpanel');
+    if (!box) return;
+    box.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-ei],[data-si],[data-ni],[data-ai]') : null;
+      if (!b || !GSEC) return;
+      var i, html;
+      if (b.hasAttribute('data-ei')) {
+        i = +b.getAttribute('data-ei');
+        html = guideEntryHtml(GSEC.entries[i]);
+        gOpen('e', i, html);
+      } else if (b.hasAttribute('data-si')) {
+        i = +b.getAttribute('data-si');
+        var r = GSEC.sources[i];
+        html = '<div class="bd-gcard"><div class="bd-gh"><b>' + esc(r.k) + '</b></div>' +
+          '<p>' + esc(r.d) + '</p>' +
+          (r.src ? '<a class="bd-glink" href="' + ea(r.src) + '" target="_blank" rel="noopener noreferrer">المصدر المنشور ›</a>' : '') +
+          '</div>';
+        gOpen('s', i, html);
+      } else if (b.hasAttribute('data-ni')) {
+        i = +b.getAttribute('data-ni');
+        var n = GSEC.notes[i];
+        gOpen('n', i, '<div class="bd-gcard"><div class="bd-gh"><b>' + esc(n.h) + '</b></div><p>' + esc(n.p) + '</p></div>');
+      } else {
+        i = +b.getAttribute('data-ai');
+        var a = GSEC.alerts[i];
+        gOpen('a', i, '<div class="bd-gcard bd-gcard-warn"><div class="bd-gh"><b>' + esc(a.h) + '</b></div><p>' + esc(a.p) + '</p></div>');
+      }
+    });
   }
   function guideView() {
     if (!GUIDE) return '<div class="empty">بيتم تحميل الدليل… جرّب تفتحه تاني.</div>';
@@ -290,6 +333,7 @@
         var sec = (GUIDE.sections || []).filter(function (s) { return s.id === OPENG; })[0];
         panel.innerHTML = sec ? '<div class="bd-isec"><h3>' + esc(sec.k) + '</h3>' + guideSection(sec) + '</div>' : '';
         panel.hidden = false;
+        gBindPanel();
       });
     });
   }
