@@ -226,4 +226,8 @@ html[data-theme=dark] body #view#view#view .df-ax:not(.on),html[data-theme=dark]
   background-color:#2a2119!important;background-image:none!important;
   border:1px solid rgba(239,215,154,.42)!important;
   color:#d9b36a!important;-webkit-text-fill-color:#d9b36a!important;text-shadow:none!important}
+
+/* GOLD-TXT fix: نص الكارت الأبيض نبيتي مش ذهبي */
+html body #view#view#view .df-ax .df-axt,html body #app#app#app .df-ax .df-axt,:root:root:root:root:root:root .df-ax .df-axt{background-image:none!important;color:#800020!important;-webkit-text-fill-color:#800020!important}
+html[data-theme=dark] body #view#view#view .df-ax .df-axt,html[data-theme=night] body #view#view#view .df-ax .df-axt,html[data-theme=dark] body #app#app#app .df-ax .df-axt,html[data-theme=night] body #app#app#app .df-ax .df-axt{background-image:none!important;color:#d9b36a!important;-webkit-text-fill-color:#d9b36a!important}
 /* ===== WHITE-BTN v1 end ===== */

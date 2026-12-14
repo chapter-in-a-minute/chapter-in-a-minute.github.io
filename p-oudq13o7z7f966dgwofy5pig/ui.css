@@ -542,3 +542,8 @@ html[data-theme=dark] .credit-name,html[data-theme=night] .credit-name{color:var
 /* ===== GOLD-HAIR v1 — hairline ===== */
 html body a.hd-icon.hd-icon.hd-icon{border-width:1px!important;box-shadow:0 0 0 1px rgba(176,141,63,.35),0 4px 12px rgba(90,60,30,.1)!important}
 /* ===== GOLD-HAIR v1 end ===== */
+
+/* ===== WHITE-BTN v1 — أسطح بيضاء نهاري / داكن أفتح ليلي (p-oudq13o7z7f966dgwofy5pig/ui.css) ===== */
+html body #app#app#app .pillbtn:not(.on),html body #view#view#view .pillbtn:not(.on),html body #appbar#appbar#appbar .pillbtn:not(.on),:root:root:root:root:root:root .pillbtn:not(.on){background-color:#ffffff!important;background-image:none!important;border:1px solid rgba(165,129,31,.35)!important;color:#800020!important;-webkit-text-fill-color:#800020!important;text-shadow:none!important}
+html[data-theme=dark] body #app#app#app .pillbtn:not(.on),html[data-theme=night] body #app#app#app .pillbtn:not(.on),html[data-theme=dark] body #view#view#view .pillbtn:not(.on),html[data-theme=night] body #view#view#view .pillbtn:not(.on),html[data-theme=dark] body #appbar#appbar#appbar .pillbtn:not(.on),html[data-theme=night] body #appbar#appbar#appbar .pillbtn:not(.on){background-color:#2a2119!important;background-image:none!important;border:1px solid rgba(239,215,154,.42)!important;color:#d9b36a!important;-webkit-text-fill-color:#d9b36a!important;text-shadow:none!important}
+/* ===== WHITE-BTN v1 end ===== */
