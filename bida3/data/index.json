@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1635",
+ "build": "bida3-20261214-1790",
  "branches": [
   {
    "id": "aqida",
@@ -28,164 +28,51 @@
  ],
  "topics": [
   {
-   "id": "t-trinity",
+   "id": "t-god",
    "branch": "aqida",
    "order": 1,
+   "title": "الله",
+   "desc": "من هو الله: وجوده، وصفاته، ووحدانيته، وأسماؤه، وأنه غير مدرك — الأساس الذي يقوم عليه كل ما بعده."
+  },
+  {
+   "id": "t-trinity",
+   "branch": "aqida",
+   "order": 2,
    "title": "الثالوث القدوس",
    "desc": "الله واحد في جوهره، ثلاثة أقانيم: الآب والابن والروح القدس — إله واحد لا ثلاثة آلهة، ولا أقنوم واحد بثلاثة أوجه."
   },
   {
    "id": "t-incarnation",
    "branch": "aqida",
-   "order": 2,
+   "order": 3,
    "title": "التجسد",
    "desc": "الكلمة صار جسدًا: الابن الأزلي أخذ طبيعتنا البشرية كاملة بلا خطية، فصار إنسانًا حقيقيًا وإلهًا حقيقيًا في شخص واحد."
   },
   {
    "id": "t-redemption",
    "branch": "aqida",
-   "order": 3,
+   "order": 4,
    "title": "الفداء والخلاص",
    "desc": "الخلاص بالصليب: المسيح حمل خطايانا ومات عنا وقام، ففتح لنا الحياة — لا بأعمالنا ولا بثمنٍ دفعه الشيطان، بل بدمه هو."
   },
   {
    "id": "t-spirit",
    "branch": "aqida",
-   "order": 4,
+   "order": 5,
    "title": "الروح القدس",
    "desc": "الروح القدس هو الله، أقنوم ثالث كامل، مسجود له وممجّد مع الآب والابن، وهو الذي يقدّس الكنيسة ويمنح المواهب."
   }
  ],
  "items": [
   {
-   "id": "adoptionism",
-   "branch": "haraqat",
-   "topic": null,
-   "order": 45,
-   "title": "التبنّي: المسيح إنسان تبنّاه الله",
-   "short": "التبنّي",
-   "era": "ج. 190 م",
-   "group": "القرن الثاني"
-  },
-  {
-   "id": "aerius",
-   "branch": "bida3",
-   "topic": null,
-   "order": 45,
-   "title": "الأيريونية: رفض الرتبة والتقدمة",
-   "short": "الأيريونية",
-   "era": "القرن الرابع",
-   "group": "القرن الرابع"
-  },
-  {
-   "id": "anomoeanism",
-   "branch": "haraqat",
-   "topic": null,
-   "order": 52,
-   "title": "الأونوميوسية: الابن غير مشابه للآب",
-   "short": "الأونوميوسية",
-   "era": "القرن الرابع",
-   "group": "القرن الرابع"
-  },
-  {
-   "id": "anthropomorphism",
-   "branch": "bida3",
-   "topic": null,
-   "order": 48,
-   "title": "التجسيم الإلهي: الله كأنه إنسان",
-   "short": "التجسيم الإلهي",
-   "era": "القرن الرابع",
-   "group": "القرن الرابع"
-  },
-  {
-   "id": "apollinarianism",
-   "branch": "haraqat",
-   "topic": null,
-   "order": 57,
-   "title": "الأبولينارية: المسيح بلا عقل بشري",
-   "short": "الأبولينارية",
-   "era": "ج. 360–381 م",
-   "group": "القرن الرابع"
-  },
-  {
-   "id": "arianism",
-   "branch": "haraqat",
-   "topic": null,
-   "order": 50,
-   "title": "الأريوسية: الابن مخلوق",
-   "short": "الأريوسية",
-   "era": "318 م",
-   "group": "القرن الرابع"
-  },
-  {
-   "id": "docetism",
-   "branch": "haraqat",
-   "topic": null,
-   "order": 5,
-   "title": "الدوسيتية: المسيح بدا كأنه إنسان",
-   "short": "الدوسيتية",
-   "era": "القرن الأول",
-   "group": "القرن الأول"
-  },
-  {
-   "id": "donatism",
-   "branch": "bida3",
-   "topic": null,
-   "order": 40,
-   "title": "الدوناتية: السرّ مربوط بالخادم",
-   "short": "الدوناتية",
-   "era": "311 م",
-   "group": "القرن الرابع"
-  },
-  {
-   "id": "ebionism",
-   "branch": "haraqat",
-   "topic": null,
-   "order": 7,
-   "title": "الإبيونية: المسيح إنسان فقط",
-   "short": "الإبيونية",
-   "era": "القرن الأول",
-   "group": "القرن الأول"
-  },
-  {
-   "id": "encratism",
-   "branch": "bida3",
-   "topic": null,
-   "order": 22,
-   "title": "الإنكراتية: تحريم ما أحلّه الله",
-   "short": "الإنكراتية",
-   "era": "القرن الثاني",
-   "group": "القرن الثاني"
-  },
-  {
-   "id": "eutychianism",
-   "branch": "haraqat",
-   "topic": null,
-   "order": 65,
-   "title": "الأوطاخية: طبيعة واحدة بعد الاتحاد",
-   "short": "الأوطاخية",
-   "era": "448–451 م",
-   "group": "القرن الخامس"
-  },
-  {
-   "id": "gnosticism",
-   "branch": "haraqat",
-   "topic": null,
-   "order": 10,
-   "title": "الغنوسية: الخلاص بالمعرفة السرية",
-   "short": "الغنوسية",
-   "era": "ج. 135 م",
-   "group": "القرن الثاني"
-  },
-  {
-   "id": "iconoclasm",
-   "branch": "haraqat",
-   "topic": null,
-   "order": 70,
-   "title": "محاربة الأيقونات (الأيقونوكلاسم)",
-   "short": "محاربة الأيقونات",
-   "era": "726–843 م",
-   "group": "القرن الثامن"
+   "id": "god-existence",
+   "branch": "aqida",
+   "topic": "t-god",
+   "order": 1,
+   "title": "وجود الله: من الخليقة إلى الإيمان",
+   "short": "وجود الله",
+   "era": "",
+   "group": ""
   },
   {
    "id": "incarnation",
@@ -198,6 +85,136 @@
    "group": ""
   },
   {
+   "id": "redemption",
+   "branch": "aqida",
+   "topic": "t-redemption",
+   "order": 1,
+   "title": "الفداء والخلاص",
+   "short": "الفداء",
+   "era": "325–381 م",
+   "group": ""
+  },
+  {
+   "id": "spirit",
+   "branch": "aqida",
+   "topic": "t-spirit",
+   "order": 1,
+   "title": "الروح القدس",
+   "short": "الروح القدس",
+   "era": "381 م",
+   "group": ""
+  },
+  {
+   "id": "tri-unity",
+   "branch": "aqida",
+   "topic": "t-trinity",
+   "order": 1,
+   "title": "الواحد والثلاثة: كيف يكون الله واحدًا وثالوثًا",
+   "short": "الواحد والثلاثة",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "trinity",
+   "branch": "aqida",
+   "topic": "t-trinity",
+   "order": 1,
+   "title": "الثالوث القدوس",
+   "short": "الثالوث",
+   "era": "325 م",
+   "group": ""
+  },
+  {
+   "id": "god-attributes",
+   "branch": "aqida",
+   "topic": "t-god",
+   "order": 2,
+   "title": "صفات الله: كامل بلا نقص",
+   "short": "صفات الله",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "tri-father",
+   "branch": "aqida",
+   "topic": "t-trinity",
+   "order": 2,
+   "title": "الآب: البدء الذي لا بدء له",
+   "short": "الآب",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "god-unity",
+   "branch": "aqida",
+   "topic": "t-god",
+   "order": 3,
+   "title": "وحدانية الله: واحد لا شريك له",
+   "short": "وحدانية الله",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "tri-son",
+   "branch": "aqida",
+   "topic": "t-trinity",
+   "order": 3,
+   "title": "الابن: مولود غير مخلوق",
+   "short": "الابن",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "god-names",
+   "branch": "aqida",
+   "topic": "t-god",
+   "order": 4,
+   "title": "أسماء الله: «الكائن» وما أعلنه",
+   "short": "أسماء الله",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "tri-spirit",
+   "branch": "aqida",
+   "topic": "t-trinity",
+   "order": 4,
+   "title": "الروح القدس: منبثق ومسجود له",
+   "short": "الروح القدس",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "god-incomprehensible",
+   "branch": "aqida",
+   "topic": "t-god",
+   "order": 5,
+   "title": "الله غير المدرك: ما لا يُحاط به",
+   "short": "غير المدرك",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "tri-creed",
+   "branch": "aqida",
+   "topic": "t-trinity",
+   "order": 5,
+   "title": "قانون الإيمان: بندًا بندًا",
+   "short": "قانون الإيمان",
+   "era": "",
+   "group": ""
+  },
+  {
+   "id": "simony",
+   "branch": "bida3",
+   "topic": null,
+   "order": 10,
+   "title": "السيمونية: شراء موهبة الروح القدس",
+   "short": "السيمونية",
+   "era": "عصر الرسل",
+   "group": "عصر الرسل"
+  },
+  {
    "id": "judaizing",
    "branch": "bida3",
    "topic": null,
@@ -208,34 +225,54 @@
    "group": "عصر الرسل"
   },
   {
-   "id": "macedonianism",
-   "branch": "haraqat",
+   "id": "encratism",
+   "branch": "bida3",
    "topic": null,
-   "order": 55,
-   "title": "المقدونية (محاربو الروح): الروح القدس مخلوق",
-   "short": "المقدونية",
-   "era": "ج. 360–381 م",
-   "group": "القرن الرابع"
+   "order": 22,
+   "title": "الإنكراتية: تحريم ما أحلّه الله",
+   "short": "الإنكراتية",
+   "era": "القرن الثاني",
+   "group": "القرن الثاني"
   },
   {
-   "id": "manichaeism",
-   "branch": "haraqat",
+   "id": "montanism",
+   "branch": "bida3",
    "topic": null,
    "order": 25,
-   "title": "المانوية: مبدأَان أزليان",
-   "short": "المانوية",
-   "era": "القرن الثالث",
+   "title": "المونتانية: النبوة الجديدة والتشدد النسكي",
+   "short": "المونتانية",
+   "era": "ج. 156 م",
+   "group": "القرن الثاني"
+  },
+  {
+   "id": "novatianism",
+   "branch": "bida3",
+   "topic": null,
+   "order": 30,
+   "title": "النوفاتية: لا رجوع بعد السقوط",
+   "short": "النوفاتية",
+   "era": "250 م",
    "group": "القرن الثالث"
   },
   {
-   "id": "marcionism",
-   "branch": "haraqat",
+   "id": "donatism",
+   "branch": "bida3",
    "topic": null,
-   "order": 20,
-   "title": "الماركيونية: إلهان وكتاب مقطوع",
-   "short": "الماركيونية",
-   "era": "144 م",
-   "group": "القرن الثاني"
+   "order": 40,
+   "title": "الدوناتية: السرّ مربوط بالخادم",
+   "short": "الدوناتية",
+   "era": "311 م",
+   "group": "القرن الرابع"
+  },
+  {
+   "id": "aerius",
+   "branch": "bida3",
+   "topic": null,
+   "order": 45,
+   "title": "الأيريونية: رفض الرتبة والتقدمة",
+   "short": "الأيريونية",
+   "era": "القرن الرابع",
+   "group": "القرن الرابع"
   },
   {
    "id": "messalianism",
@@ -258,6 +295,66 @@
    "group": "القرن الثاني"
   },
   {
+   "id": "anthropomorphism",
+   "branch": "bida3",
+   "topic": null,
+   "order": 48,
+   "title": "التجسيم الإلهي: الله كأنه إنسان",
+   "short": "التجسيم الإلهي",
+   "era": "القرن الرابع",
+   "group": "القرن الرابع"
+  },
+  {
+   "id": "docetism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 5,
+   "title": "الدوسيتية: المسيح بدا كأنه إنسان",
+   "short": "الدوسيتية",
+   "era": "القرن الأول",
+   "group": "القرن الأول"
+  },
+  {
+   "id": "ebionism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 7,
+   "title": "الإبيونية: المسيح إنسان فقط",
+   "short": "الإبيونية",
+   "era": "القرن الأول",
+   "group": "القرن الأول"
+  },
+  {
+   "id": "gnosticism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 10,
+   "title": "الغنوسية: الخلاص بالمعرفة السرية",
+   "short": "الغنوسية",
+   "era": "ج. 135 م",
+   "group": "القرن الثاني"
+  },
+  {
+   "id": "marcionism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 20,
+   "title": "الماركيونية: إلهان وكتاب مقطوع",
+   "short": "الماركيونية",
+   "era": "144 م",
+   "group": "القرن الثاني"
+  },
+  {
+   "id": "manichaeism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 25,
+   "title": "المانوية: مبدأَان أزليان",
+   "short": "المانوية",
+   "era": "القرن الثالث",
+   "group": "القرن الثالث"
+  },
+  {
    "id": "modalism",
    "branch": "haraqat",
    "topic": null,
@@ -268,54 +365,54 @@
    "group": "القرن الثاني"
   },
   {
-   "id": "monothelitism",
+   "id": "adoptionism",
    "branch": "haraqat",
    "topic": null,
-   "order": 68,
-   "title": "المونوثيلية: مشيئة واحدة فقط",
-   "short": "المونوثيلية",
-   "era": "القرن السابع",
-   "group": "القرن السابع"
-  },
-  {
-   "id": "montanism",
-   "branch": "bida3",
-   "topic": null,
-   "order": 25,
-   "title": "المونتانية: النبوة الجديدة والتشدد النسكي",
-   "short": "المونتانية",
-   "era": "ج. 156 م",
+   "order": 45,
+   "title": "التبنّي: المسيح إنسان تبنّاه الله",
+   "short": "التبنّي",
+   "era": "ج. 190 م",
    "group": "القرن الثاني"
   },
   {
-   "id": "nestorianism",
+   "id": "arianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 60,
-   "title": "النسطورية: المسيح شخصان",
-   "short": "النسطورية",
-   "era": "428 م",
-   "group": "القرن الخامس"
+   "order": 50,
+   "title": "الأريوسية: الابن مخلوق",
+   "short": "الأريوسية",
+   "era": "318 م",
+   "group": "القرن الرابع"
   },
   {
-   "id": "novatianism",
-   "branch": "bida3",
-   "topic": null,
-   "order": 30,
-   "title": "النوفاتية: لا رجوع بعد السقوط",
-   "short": "النوفاتية",
-   "era": "250 م",
-   "group": "القرن الثالث"
-  },
-  {
-   "id": "origenism",
+   "id": "anomoeanism",
    "branch": "haraqat",
    "topic": null,
-   "order": 67,
-   "title": "الأوريجانية: النفس قبل الجسد والرجوع الكلي",
-   "short": "الأوريجانية",
-   "era": "553 م",
-   "group": "القرن السادس"
+   "order": 52,
+   "title": "الأونوميوسية: الابن غير مشابه للآب",
+   "short": "الأونوميوسية",
+   "era": "القرن الرابع",
+   "group": "القرن الرابع"
+  },
+  {
+   "id": "macedonianism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 55,
+   "title": "المقدونية (محاربو الروح): الروح القدس مخلوق",
+   "short": "المقدونية",
+   "era": "ج. 360–381 م",
+   "group": "القرن الرابع"
+  },
+  {
+   "id": "apollinarianism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 57,
+   "title": "الأبولينارية: المسيح بلا عقل بشري",
+   "short": "الأبولينارية",
+   "era": "ج. 360–381 م",
+   "group": "القرن الرابع"
   },
   {
    "id": "pelagianism",
@@ -328,44 +425,54 @@
    "group": "القرن الخامس"
   },
   {
-   "id": "redemption",
-   "branch": "aqida",
-   "topic": "t-redemption",
-   "order": 1,
-   "title": "الفداء والخلاص",
-   "short": "الفداء",
-   "era": "325–381 م",
-   "group": ""
-  },
-  {
-   "id": "simony",
-   "branch": "bida3",
+   "id": "nestorianism",
+   "branch": "haraqat",
    "topic": null,
-   "order": 10,
-   "title": "السيمونية: شراء موهبة الروح القدس",
-   "short": "السيمونية",
-   "era": "عصر الرسل",
-   "group": "عصر الرسل"
+   "order": 60,
+   "title": "النسطورية: المسيح شخصان",
+   "short": "النسطورية",
+   "era": "428 م",
+   "group": "القرن الخامس"
   },
   {
-   "id": "spirit",
-   "branch": "aqida",
-   "topic": "t-spirit",
-   "order": 1,
-   "title": "الروح القدس",
-   "short": "الروح القدس",
-   "era": "381 م",
-   "group": ""
+   "id": "eutychianism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 65,
+   "title": "الأوطاخية: طبيعة واحدة بعد الاتحاد",
+   "short": "الأوطاخية",
+   "era": "448–451 م",
+   "group": "القرن الخامس"
   },
   {
-   "id": "trinity",
-   "branch": "aqida",
-   "topic": "t-trinity",
-   "order": 1,
-   "title": "الثالوث القدوس",
-   "short": "الثالوث",
-   "era": "325 م",
-   "group": ""
+   "id": "origenism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 67,
+   "title": "الأوريجانية: النفس قبل الجسد والرجوع الكلي",
+   "short": "الأوريجانية",
+   "era": "553 م",
+   "group": "القرن السادس"
+  },
+  {
+   "id": "monothelitism",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 68,
+   "title": "المونوثيلية: مشيئة واحدة فقط",
+   "short": "المونوثيلية",
+   "era": "القرن السابع",
+   "group": "القرن السابع"
+  },
+  {
+   "id": "iconoclasm",
+   "branch": "haraqat",
+   "topic": null,
+   "order": 70,
+   "title": "محاربة الأيقونات (الأيقونوكلاسم)",
+   "short": "محاربة الأيقونات",
+   "era": "726–843 م",
+   "group": "القرن الثامن"
   }
  ],
  "intro": {
