@@ -3,10 +3,10 @@
 .df-top{padding-top:6px}
 .df-toprow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 0}
 .df-bk{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--gold);border-radius:999px;background:var(--card);color:var(--acc);text-decoration:none;box-shadow:var(--sh)}
-.df-bk svg{transform:scaleX(-1);stroke:var(--gb-edge2)}
+.df-bk svg{transform:scaleX(-1)}
 .df-tools{display:flex;gap:6px;justify-content:flex-end}
 .df-tools-in{justify-content:flex-start;margin:8px 0 2px}
-.df-tb{min-width:36px;height:34px;padding:0 8px;border:1.5px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
+.df-tb{min-width:36px;height:34px;padding:0 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
 .df-tb.on{border-color:var(--gold);color:var(--acc)}
 .df-mk{margin:0}
 
@@ -17,7 +17,7 @@
 @media(min-width:760px){.df-axes{grid-template-columns:repeat(6,1fr)}}
 .df-ax{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:88px;padding:10px 8px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-family:inherit;font-size:.86rem;font-weight:700;line-height:1.35;text-align:center;box-shadow:var(--sh);cursor:pointer}
 .df-ax.on{border-color:var(--acc);background:var(--acc);color:#fff}
-.df-ax.on .df-axn{background:transparent!important;color:var(--wine)!important;border-color:#a3731f!important;-webkit-text-fill-color:var(--wine)!important}
+.df-ax.on .df-axn{background:rgba(255,255,255,.18);color:#fff;border-color:transparent}
 .df-axn{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;border:1.5px solid var(--gold);color:var(--acc);font-size:.8rem;font-weight:800}
 .df-axt{display:block}
 .df-ax-v{border-style:dashed}
@@ -80,15 +80,15 @@
 .df-who{margin:0 0 6px;color:var(--mut);font-size:.85rem}
 .df-srcs{display:flex;flex-direction:column;gap:7px}
 .df-src{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--acc);text-decoration:none;font-weight:700;font-size:.9rem}
-.df-src-t{margin-inline-start:auto;font-size:.75rem;font-weight:600;color:var(--mut);-webkit-text-fill-color:currentColor}
+.df-src-t{margin-inline-start:auto;font-size:.75rem;font-weight:600;color:var(--mut)}
 .df-note{margin-top:4px;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line);color:var(--mut);font-size:.85rem;line-height:1.8}
 
-.df-ch-off{opacity:.55;border-style:dashed;cursor:default;box-shadow:none!important}
-.df-ch-off span{font-size:.62rem;color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important}
+.df-ch-off{opacity:.55;border-style:dashed;cursor:default}
+.df-ch-off span{font-size:.62rem;color:var(--acc)}
 .df-miss{margin-top:12px;text-align:start;line-height:1.8}
 
 .df-lead{margin:-6px 0 10px;text-align:center;color:var(--mut);font-size:.85rem}
-.df-axn-soon{min-width:0;padding:0 10px;border-color:var(--line)!important;color:var(--mut)!important;font-weight:600;font-size:.72rem;-webkit-text-fill-color:var(--mut)!important}
+.df-axn-soon{min-width:0;padding:0 10px;border-color:var(--line);color:var(--mut);font-weight:600;font-size:.72rem}
 
 .df-vn{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--acc);font-size:.86rem;line-height:1.75}
 
@@ -111,10 +111,10 @@ html[data-theme=dark],:root[data-theme=dark],html[data-theme=night]{
 }
 
 #view#view#view .btn,#app#app#app .btn,:root:root:root:root:root .btn,#view#view#view .tbtn,#app#app#app .tbtn,:root:root:root:root:root .tbtn,#view#view#view .tbtn2,#app#app#app .tbtn2,:root:root:root:root:root .tbtn2,#view#view#view .tab,#app#app#app .tab,:root:root:root:root:root .tab,#view#view#view .chip,#app#app#app .chip,:root:root:root:root:root .chip,#view#view#view .fchip,#app#app#app .fchip,:root:root:root:root:root .fchip,#view#view#view .bd-btn,#app#app#app .bd-btn,:root:root:root:root:root .bd-btn,#view#view#view .bd-tab,#app#app#app .bd-tab,:root:root:root:root:root .bd-tab,#view#view#view .bd-t,#app#app#app .bd-t,:root:root:root:root:root .bd-t,#view#view#view .bd-rb,#app#app#app .bd-rb,:root:root:root:root:root .bd-rb,#view#view#view .cq,#app#app#app .cq,:root:root:root:root:root .cq,#view#view#view .bkhub,#app#app#app .bkhub,:root:root:root:root:root .bkhub,#view#view#view .cdxcta,#app#app#app .cdxcta,:root:root:root:root:root .cdxcta,#view#view#view .ib,#app#app#app .ib,:root:root:root:root:root .ib,#view#view#view .pillbtn,#app#app#app .pillbtn,:root:root:root:root:root .pillbtn,#view#view#view .secbtn,#app#app#app .secbtn,:root:root:root:root:root .secbtn,#view#view#view .p-btn,#app#app#app .p-btn,:root:root:root:root:root .p-btn,#view#view#view .rdbtn,#app#app#app .rdbtn,:root:root:root:root:root .rdbtn,#view#view#view .rdpart,#app#app#app .rdpart,:root:root:root:root:root .rdpart,#view#view#view .top-btn,#app#app#app .top-btn,:root:root:root:root:root .top-btn,#view#view#view .upbtn,#app#app#app .upbtn,:root:root:root:root:root .upbtn,#view#view#view .railb,#app#app#app .railb,:root:root:root:root:root .railb,#view#view#view .back,#app#app#app .back,:root:root:root:root:root .back,#view#view#view .more,#app#app#app .more,:root:root:root:root:root .more,#view#view#view .donebtn,#app#app#app .donebtn,:root:root:root:root:root .donebtn,#view#view#view .srcbtn,#app#app#app .srcbtn,:root:root:root:root:root .srcbtn,#view#view#view .hback,#app#app#app .hback,:root:root:root:root:root .hback,#view#view#view .myth-btn,#app#app#app .myth-btn,:root:root:root:root:root .myth-btn,#view#view#view .markdone button,#app#app#app .markdone button,:root:root:root:root:root .markdone button,#view#view#view .scale button,#app#app#app .scale button,:root:root:root:root:root .scale button,#view#view#view .tabs a,#app#app#app .tabs a,:root:root:root:root:root .tabs a,#view#view#view .tabt,#app#app#app .tabt,:root:root:root:root:root .tabt,#view#view#view .appbar-back,#app#app#app .appbar-back,:root:root:root:root:root .appbar-back,#view#view#view .appbar-chip,#app#app#app .appbar-chip,:root:root:root:root:root .appbar-chip,#view#view#view .snd,#app#app#app .snd,:root:root:root:root:root .snd,#view#view#view .df-ax,#app#app#app .df-ax,:root:root:root:root:root .df-ax,#view#view#view .df-bk,#app#app#app .df-bk,:root:root:root:root:root .df-bk,#view#view#view .df-tb,#app#app#app .df-tb,:root:root:root:root:root .df-tb,#view#view#view .df-open,#app#app#app .df-open,:root:root:root:root:root .df-open,#view#view#view .df-ch,#app#app#app .df-ch,:root:root:root:root:root .df-ch,#view#view#view .df-sec,#app#app#app .df-sec,:root:root:root:root:root .df-sec,#view#view#view .df-chev,#app#app#app .df-chev,:root:root:root:root:root .df-chev,#view#view#view .df-item-card,#app#app#app .df-item-card,:root:root:root:root:root .df-item-card{
-  background-color:transparent!important;background-image:var(--gb-gold)!important;
+  background-color:transparent!important;background-image:none!important;
   border:1px solid var(--gb-edge-hair)!important;
   box-shadow:none!important;
-  color:#8a6a1f!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
 }
 @supports (-webkit-background-clip:text){
 #view#view#view .btn,#app#app#app .btn,:root:root:root:root:root .btn,#view#view#view .tbtn,#app#app#app .tbtn,:root:root:root:root:root .tbtn,#view#view#view .tbtn2,#app#app#app .tbtn2,:root:root:root:root:root .tbtn2,#view#view#view .tab,#app#app#app .tab,:root:root:root:root:root .tab,#view#view#view .chip,#app#app#app .chip,:root:root:root:root:root .chip,#view#view#view .fchip,#app#app#app .fchip,:root:root:root:root:root .fchip,#view#view#view .bd-btn,#app#app#app .bd-btn,:root:root:root:root:root .bd-btn,#view#view#view .bd-tab,#app#app#app .bd-tab,:root:root:root:root:root .bd-tab,#view#view#view .bd-t,#app#app#app .bd-t,:root:root:root:root:root .bd-t,#view#view#view .bd-rb,#app#app#app .bd-rb,:root:root:root:root:root .bd-rb,#view#view#view .cq,#app#app#app .cq,:root:root:root:root:root .cq,#view#view#view .bkhub,#app#app#app .bkhub,:root:root:root:root:root .bkhub,#view#view#view .cdxcta,#app#app#app .cdxcta,:root:root:root:root:root .cdxcta,#view#view#view .ib,#app#app#app .ib,:root:root:root:root:root .ib,#view#view#view .pillbtn,#app#app#app .pillbtn,:root:root:root:root:root .pillbtn,#view#view#view .secbtn,#app#app#app .secbtn,:root:root:root:root:root .secbtn,#view#view#view .p-btn,#app#app#app .p-btn,:root:root:root:root:root .p-btn,#view#view#view .rdbtn,#app#app#app .rdbtn,:root:root:root:root:root .rdbtn,#view#view#view .rdpart,#app#app#app .rdpart,:root:root:root:root:root .rdpart,#view#view#view .top-btn,#app#app#app .top-btn,:root:root:root:root:root .top-btn,#view#view#view .upbtn,#app#app#app .upbtn,:root:root:root:root:root .upbtn,#view#view#view .railb,#app#app#app .railb,:root:root:root:root:root .railb,#view#view#view .back,#app#app#app .back,:root:root:root:root:root .back,#view#view#view .more,#app#app#app .more,:root:root:root:root:root .more,#view#view#view .donebtn,#app#app#app .donebtn,:root:root:root:root:root .donebtn,#view#view#view .srcbtn,#app#app#app .srcbtn,:root:root:root:root:root .srcbtn,#view#view#view .hback,#app#app#app .hback,:root:root:root:root:root .hback,#view#view#view .myth-btn,#app#app#app .myth-btn,:root:root:root:root:root .myth-btn,#view#view#view .markdone button,#app#app#app .markdone button,:root:root:root:root:root .markdone button,#view#view#view .scale button,#app#app#app .scale button,:root:root:root:root:root .scale button,#view#view#view .tabs a,#app#app#app .tabs a,:root:root:root:root:root .tabs a,#view#view#view .tabt,#app#app#app .tabt,:root:root:root:root:root .tabt,#view#view#view .appbar-back,#app#app#app .appbar-back,:root:root:root:root:root .appbar-back,#view#view#view .appbar-chip,#app#app#app .appbar-chip,:root:root:root:root:root .appbar-chip,#view#view#view .snd,#app#app#app .snd,:root:root:root:root:root .snd,#view#view#view .df-ax,#app#app#app .df-ax,:root:root:root:root:root .df-ax,#view#view#view .df-bk,#app#app#app .df-bk,:root:root:root:root:root .df-bk,#view#view#view .df-tb,#app#app#app .df-tb,:root:root:root:root:root .df-tb,#view#view#view .df-open,#app#app#app .df-open,:root:root:root:root:root .df-open,#view#view#view .df-ch,#app#app#app .df-ch,:root:root:root:root:root .df-ch,#view#view#view .df-sec,#app#app#app .df-sec,:root:root:root:root:root .df-sec,#view#view#view .df-chev,#app#app#app .df-chev,:root:root:root:root:root .df-chev,#view#view#view .df-item-card,#app#app#app .df-item-card,:root:root:root:root:root .df-item-card{background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
@@ -162,7 +162,7 @@ html[data-theme=dark] .credit-name,html[data-theme=night] .credit-name{color:var
   background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
   color:#8a6a1f!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;
 }
-.df-axn{background:transparent!important;border:1.5px solid var(--gb-edge2)!important;color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important;border-radius:999px}
+.df-axn{background:transparent!important;border:1.5px solid var(--gb-edge2)!important;color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important}
 html[data-theme="night"] .df-axn{border-color:var(--gb-edge)!important;color:var(--wine-d)!important;-webkit-text-fill-color:var(--wine-d)!important}
 .df-bbtn-m,.df-bc,.df-ch span{color:var(--mut)!important;-webkit-text-fill-color:currentColor!important;background-image:none!important}
 /* verses and their text must never inherit the transparent metallic fill */
@@ -250,10 +250,10 @@ html body #view#view header.top.df-top::after{content:"";position:absolute;inset
 html body #view#view header.top.df-top::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%, rgba(165,129,31,.13), transparent 62%);pointer-events:none;z-index:0}
 html body #view#view header.top.df-top>*{position:relative;z-index:1}
 html body #view#view header.top.df-top h1{font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,Tahoma,sans-serif!important;font-weight:700!important;font-size:34px!important;line-height:1.25!important;color:#800020!important;-webkit-text-fill-color:#800020!important;letter-spacing:0!important;white-space:normal!important}
-html body #view#view header.top.df-top p{font-size:12px!important;line-height:1.6!important;color:#3A332C!important;-webkit-text-fill-color:#3A332C!important;max-width:300px!important;text-align:center!important}
+html body #view#view header.top.df-top p{font-size:12px!important;line-height:1.6!important;color:#6b5d4d!important;-webkit-text-fill-color:#6b5d4d!important;max-width:300px!important;text-align:center!important}
 html[data-theme=dark] body #view#view header.top.df-top,html[data-theme=night] body #view#view header.top.df-top{background:linear-gradient(160deg,#2f261c,#241c15)!important}
-html[data-theme=dark] body #view#view header.top.df-top h1,html[data-theme=night] body #view#view header.top.df-top h1{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
-html[data-theme=dark] body #view#view header.top.df-top p,html[data-theme=night] body #view#view header.top.df-top p{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] body #view#view header.top.df-top h1,html[data-theme=night] body #view#view header.top.df-top h1{color:#f0dcc0!important;-webkit-text-fill-color:#f0dcc0!important}
+html[data-theme=dark] body #view#view header.top.df-top p,html[data-theme=night] body #view#view header.top.df-top p{color:#c9b697!important;-webkit-text-fill-color:#c9b697!important}
 /* ===== HERO v1 end ===== */
 
 /* ===== HERO v1 — كروت الإحصاء والمحتوى بنفس لغة إصحاح ===== */
@@ -306,3 +306,10 @@ html[data-theme=dark] body #view#view#view#view#view .df-open,html[data-theme=ni
 /* last maroon: object/quote card border */
 html body #view#view#view#view#view .df-obj{border-color:#E5DED2!important;background-color:#ffffff!important}
 html[data-theme=dark] body #view#view#view#view#view .df-obj,html[data-theme=night] body #view#view#view#view#view .df-obj{border-color:#3A332C!important;background-color:#241d17!important}
+
+/* ==== reference button colours (katamares 84cfa46 / kat-metabuild-0956) — colours only ==== */
+html body .btn,html body .tbtn,html body .tab,html body .chip,html body .fchip,html body .bkhub,html body .kbtn,html body .kchip,html body .kallbtn,html body .railb,html body .pillbtn,html body .daybtn,html body .daychip,html body #backPill,html body .bk,html body .qc,html body .appbar-back,html body .saints-back,html body .df-tb,html body .df-bk,html body .df-ax,html body .ib{
+  background-color:#FFFDF8!important;background-image:none!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+html[data-theme=dark] body .btn,html[data-theme=dark] body .tbtn,html[data-theme=dark] body .chip,html[data-theme=dark] body .fchip,html[data-theme=dark] body .bkhub,html[data-theme=dark] body .kbtn,html[data-theme=dark] body .pillbtn,html[data-theme=dark] body .daybtn,html[data-theme=dark] body .bk,html[data-theme=dark] body .qc,html[data-theme=dark] body .appbar-back,html[data-theme=dark] body .saints-back,html[data-theme=dark] body .df-tb,html[data-theme=dark] body .df-bk,html[data-theme=dark] body .df-ax,
+html[data-theme=night] body .btn,html[data-theme=night] body .tbtn,html[data-theme=night] body .chip,html[data-theme=night] body .fchip,html[data-theme=night] body .bkhub,html[data-theme=night] body .kbtn,html[data-theme=night] body .pillbtn,html[data-theme=night] body .daybtn,html[data-theme=night] body .bk,html[data-theme=night] body .qc,html[data-theme=night] body .appbar-back,html[data-theme=night] body .saints-back,html[data-theme=night] body .df-tb,html[data-theme=night] body .df-bk,html[data-theme=night] body .df-ax{
+  background-color:#241d17!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
