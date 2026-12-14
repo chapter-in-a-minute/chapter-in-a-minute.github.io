@@ -85,13 +85,13 @@ html .appbar-chip{
 html.appbar-hidden .appbar-chip{transform:none!important;pointer-events:auto}
 html .appbar-chip .appbar-chip-t{
   flex:1 1 auto;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  font-weight:700;font-size:15px;color:var(--acc,var(--gold,#7c2233));
+  font-weight:700;font-size:15px;color:var(--acc,var(--gold,#800020));
 }
 html .appbar-chip .appbar-back{
   display:none;align-items:center;justify-content:center;gap:4px;
   min-height:44px;min-width:44px;padding:0 14px 0 12px;
   border:1.5px solid var(--appbar-line);border-radius:999px;
-  background:var(--card,var(--surface,#fffdf8));color:var(--acc,#7c2233);
+  background:var(--card,var(--surface,#fffdf8));color:var(--acc,#800020);
   font-family:inherit;font-weight:700;font-size:14px;line-height:1;text-decoration:none;
   box-shadow:0 2px 8px -4px rgba(60,35,10,.4);
   -webkit-tap-highlight-color:transparent;cursor:pointer;
@@ -100,3 +100,20 @@ html .appbar-chip .appbar-back::before{content:"\2039";font-size:17px;line-heigh
 html .appbar-chip.has-back .appbar-back{display:inline-flex}
 html .appbar-chip .appbar-back:active{transform:scale(.97)}
 @media (prefers-reduced-motion: reduce){html .appbar-chip{transition:none!important}}
+
+/* ═══════════════════════════════════════════════════════════════════
+   قواعد أبونا ١٤ ديسمبر ٢٠٢٦ (نفس قواعد عظات يومية):
+   ١) مفيش خلفية عنابية جوّه أي زر — الزر بخلفية الصفحة + إطار ذهبي مزدوج + توهّج + نص ذهبي.
+   ٢) العنابي بقى نبيتي #800020 في كل نص.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{--brand:#800020;--gold-1:#f3d98b;--gold-2:#c9a24d;--gold-3:#8a6a22;--gold-4:#e8c977;--gold-ring:#d9b36a}
+button[aria-pressed="true"],button[aria-expanded="true"],.btn-gold,.gbtn{
+  background:transparent!important;background-image:none!important;
+  border:2px solid var(--gold-2)!important;
+  color:var(--gold-3)!important;
+  box-shadow:0 0 0 2px rgba(255,253,247,.85),0 0 0 3.5px var(--gold-ring),0 0 12px rgba(176,141,63,.45)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(120,90,30,.22);
+}
+[data-theme="dark"] button[aria-pressed="true"],[data-theme="dark"] button[aria-expanded="true"],html.dark button[aria-pressed="true"],html.dark button[aria-expanded="true"]{
+  color:var(--gold-4)!important;box-shadow:0 0 0 2px rgba(20,16,12,.9),0 0 0 3.5px var(--gold-ring),0 0 14px rgba(217,179,106,.5)!important;
+}
