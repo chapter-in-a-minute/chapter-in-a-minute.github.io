@@ -165,6 +165,8 @@ html[data-theme=dark] .credit-name,html[data-theme=night] .credit-name{color:var
 .df-axn{background:transparent!important;border:1.5px solid var(--gb-edge2)!important;color:var(--wine)!important;-webkit-text-fill-color:var(--wine)!important}
 html[data-theme="night"] .df-axn{border-color:var(--gb-edge)!important;color:var(--wine-d)!important;-webkit-text-fill-color:var(--wine-d)!important}
 .df-bbtn-m,.df-bc,.df-ch span{color:var(--mut)!important;-webkit-text-fill-color:currentColor!important;background-image:none!important}
+/* verses and their text must never inherit the transparent metallic fill */
+.df-v,.df-v *,.df-vt,.df-sec p,.df-sec b,.df-sec span{background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important}
 
 /* الحالة المختارة: لوح ذهبي بدل أي تعبئة عنابية */
 .df-ax.on,.df-tb.on,.df-ch:active,.df-bbtn:active,.df-book:active,.df-open:active{
