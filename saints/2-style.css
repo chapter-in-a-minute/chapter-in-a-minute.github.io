@@ -26,7 +26,7 @@ a{color:var(--brand2)}
 .top .tools{justify-content:center;margin-top:6px}
 .saints-back{display:inline-flex;align-items:center;justify-content:center;gap:4px;
   width:78px;height:44px;padding:0;border:1px solid #a97b22;border-radius:999px;
-  background:#fffdf8;color:#7c2233;text-decoration:none;font-family:var(--head);font-size:16px;font-weight:800;line-height:1}
+  background:#fffdf8;color:#1F1B18;text-decoration:none;font-family:var(--head);font-size:16px;font-weight:800;line-height:1}
 .saints-back::before{content:"\2039";color:#a97b22;font-size:17px}
 .saints-back:active{transform:scale(.97)}
 :root[data-theme=dark] .saints-back{background:#241d17;border-color:#d9b36a;color:#f2e8d4}
