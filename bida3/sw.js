@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'v30-20261214';
+  var VERSION = 'v31-20261214';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = [
@@ -43,9 +43,27 @@
     );
   });
 
+/* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
+   لو الجديد فاضي (تثبيت والجهاز أوفلاين أو النت ضعيف) بينقل القشرة من أحدث كاش قديم الأول،
+   عشان التنقّل ما يقعش على صفحة «التطبيق ما فتحش صح» زي ما حصل فعلًا على أجهزة المستخدمين. */
+async function __shellGuard() {
+  try {
+    const cur = await caches.open(CACHE);
+    if ((await cur.match('index.html', { ignoreSearch: true })) || (await cur.match('./', { ignoreSearch: true }))) return true;
+    const olds = (await caches.keys()).filter(k => k.indexOf('bida3-') === 0 && k !== CACHE);
+    for (const k of olds) {
+      try {
+        const oc = await caches.open(k);
+        for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v) await cur.put(rq, v); } catch (e) { } }
+      } catch (e) { }
+      if (await cur.match('index.html', { ignoreSearch: true })) return true;
+    }
+    return false;
+  } catch (e) { return false; }
+}
   self.addEventListener('activate', function (e) {
     e.waitUntil(
-      caches.keys().then(function (keys) {
+      __shellGuard().then(function () { return caches.keys(); }).then(function (keys) {
         return Promise.all(keys.map(function (k) {
           if (k.indexOf(APP + '-') === 0 && k !== CACHE) return caches.delete(k);
           return Promise.resolve();

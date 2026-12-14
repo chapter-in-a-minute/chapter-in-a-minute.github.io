@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub-20261214-1720';
+const BUILD = 'hub-20261214-1750';
 const SHELL = 'hub-shell-' + BUILD;
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -287,8 +287,27 @@ self.addEventListener('install', e => {
   })());
 });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
+/* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
+   لو الجديد فاضي (تثبيت والجهاز أوفلاين أو النت ضعيف) بينقل القشرة من أحدث كاش قديم الأول،
+   عشان التنقّل ما يقعش على صفحة «التطبيق ما فتحش صح» زي ما حصل فعلًا على أجهزة المستخدمين. */
+async function __shellGuard() {
+  try {
+    const cur = await caches.open(SHELL);
+    if ((await cur.match('index.html', { ignoreSearch: true })) || (await cur.match('./', { ignoreSearch: true }))) return true;
+    const olds = (await caches.keys()).filter(k => k.indexOf('hub-shell-') === 0 && k !== SHELL);
+    for (const k of olds) {
+      try {
+        const oc = await caches.open(k);
+        for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v) await cur.put(rq, v); } catch (e) { } }
+      } catch (e) { }
+      if (await cur.match('index.html', { ignoreSearch: true })) return true;
+    }
+    return false;
+  } catch (e) { return false; }
+}
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
+    await __shellGuard();
     for (const k of await caches.keys()) if (k.startsWith('hub-shell-') && k !== SHELL) await caches.delete(k);
     await self.clients.claim();
   })());

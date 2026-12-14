@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kaps-v67';
+const BUILD = 'kaps-v68';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -158,7 +158,25 @@ async function clientsOpen() { try { const cs = await self.clients.matchAll({ ty
 const SHELL=['./','index.html','fonts/amiri-400.woff2','fonts/amiri-700.woff2','fonts/plex400.woff2','fonts/plex700.woff2','appbar.css','appbar.js','data.json','manifest.json','icon-192.png','/boot-guard.js', '/update-pill.js', '/shared/datewheel.css', '/shared/datewheel.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0))))) });
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf('kaps-')===0&&k!==V).map(k=>caches.delete(k)))).then(()=>clients.claim()))});
+/* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
+   لو الجديد فاضي (تثبيت والجهاز أوفلاين أو النت ضعيف) بينقل القشرة من أحدث كاش قديم الأول،
+   عشان التنقّل ما يقعش على صفحة «التطبيق ما فتحش صح» زي ما حصل فعلًا على أجهزة المستخدمين. */
+async function __shellGuard() {
+  try {
+    const cur = await caches.open(V);
+    if ((await cur.match('index.html', { ignoreSearch: true })) || (await cur.match('./', { ignoreSearch: true }))) return true;
+    const olds = (await caches.keys()).filter(k => k.indexOf('kaps-') === 0 && k !== V);
+    for (const k of olds) {
+      try {
+        const oc = await caches.open(k);
+        for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v) await cur.put(rq, v); } catch (e) { } }
+      } catch (e) { }
+      if (await cur.match('index.html', { ignoreSearch: true })) return true;
+    }
+    return false;
+  } catch (e) { return false; }
+}
+self.addEventListener('activate',e=>{e.waitUntil(__shellGuard().then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k.indexOf('kaps-')===0&&k!==V).map(k=>caches.delete(k)))).then(()=>clients.claim()))});
 
 /* إصلاح ذاتي للقشرة: iOS بيمسح الكاش من غير ما يمسح الـSW. لو التنقل لقى القشرة ناقصة،
    بنعيد تعبئتها مرة واحدة. العلامة بتتحفظ في كاش منفصل (sw-heal) وبتتشال بعد النجاح،

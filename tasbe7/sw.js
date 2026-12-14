@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'tasbe7-20261214-1720';
+const BUILD = 'tasbe7-20261214-1750';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -219,9 +219,27 @@ self.addEventListener('install', function (e) {
 /* لو الصفحة طلبت التفعيل الفوري */
 self.addEventListener('message', function (e) { if (e.data === 'skip') self.skipWaiting(); });
 
+/* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
+   لو الجديد فاضي (تثبيت والجهاز أوفلاين أو النت ضعيف) بينقل القشرة من أحدث كاش قديم الأول،
+   عشان التنقّل ما يقعش على صفحة «التطبيق ما فتحش صح» زي ما حصل فعلًا على أجهزة المستخدمين. */
+async function __shellGuard() {
+  try {
+    const cur = await caches.open(CACHE);
+    if ((await cur.match('index.html', { ignoreSearch: true })) || (await cur.match('./', { ignoreSearch: true }))) return true;
+    const olds = (await caches.keys()).filter(k => k.indexOf('tasbe7-') === 0 && k !== CACHE);
+    for (const k of olds) {
+      try {
+        const oc = await caches.open(k);
+        for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v) await cur.put(rq, v); } catch (e) { } }
+      } catch (e) { }
+      if (await cur.match('index.html', { ignoreSearch: true })) return true;
+    }
+    return false;
+  } catch (e) { return false; }
+}
 self.addEventListener('activate', function (e) {
   /* يمسح كاشات «tasbe7-» القديمة بس. كاشات التطبيقات التانية على نفس الأصل محدش يمسحها من هنا. */
-  e.waitUntil(caches.keys().then(function (ks) {
+  e.waitUntil(__shellGuard().then(function () { return caches.keys(); }).then(function (ks) {
     return Promise.all(ks.filter(function (k) { return k.indexOf('tasbe7-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
