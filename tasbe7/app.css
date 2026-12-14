@@ -784,3 +784,62 @@ html[data-theme="night"] .bd-dt,html[data-theme="dark"] .bd-dt{background:var(--
 /* قاعدة أبونا (١٤ ديسمبر ٢٠٢٦): اسم «القس تاوضروس ربيع ويصا» بالنبيتي في أي نص ظاهر */
 .credit-name{color:#7a1f2b;font-weight:700}
 html[data-theme="night"] .credit-name,html[data-theme="dark"] .credit-name{color:#d98a97}
+
+/* ══════════════════════════════════════════════════════════════════
+   TASBE7-GOLD v2 (١٤ ديسمبر ٢٠٢٦) — زراير تسبيح اللي كتلة GOLD-BTN العامة
+   ماشملتهاش + قرص أيقونة القسم + فروع الزر كأزرار.
+   في app.css مش pascha.css عن قصد: كتلة GOLD-BTN بتتولّد آليًا وبتتبدّل،
+   والملف ده مش بيتولّد فالتعديل بيفضل.
+   ══════════════════════════════════════════════════════════════════ */
+/* (١) أدوات القارئ · أرقام الفهرس · شيبس المحتوى · شرايط الأقسام:
+       نص ذهبي متدرّج + إطار ذهبي مزدوج + توهّج، بخلفية الصفحة (بلا عنابي) */
+#app#app .rdidx,#app#app .tocn,html body .tocn,#app#app .toclist a,html body .toclist a,#app#app .bd-sech{
+  background-color:transparent!important;background-image:none!important;
+  border:1px solid var(--gb-edge,#a5811f)!important;
+  box-shadow:inset 0 0 0 3px var(--gb-edge2,#c9a227),0 0 14px -3px rgba(214,168,76,.45),0 1px 5px rgba(0,0,0,.10)!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:#8a6a1f!important;text-shadow:none!important;
+}
+@supports (-webkit-background-clip:text){
+#app#app .rdidx,#app#app .tocn,html body .tocn,#app#app .toclist a,html body .toclist a,#app#app .bd-sech{
+  background-image:var(--gb-gold)!important;
+  background-clip:text!important;-webkit-background-clip:text!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:transparent!important;
+}
+}
+/* المختار منهم: لوحة ذهبية ونص نبيتي — برضه مفيش خلفية عنابية */
+#app#app .rdidx.on,#app#app .tocn.on,html body .tocn.on{
+  background-image:var(--gb-plate-on)!important;
+  background-clip:border-box!important;-webkit-background-clip:border-box!important;
+  border:1px solid #a3731f!important;
+  box-shadow:inset 0 0 0 3px #f6e2a4,0 0 14px -2px rgba(240,200,110,.55),0 1px 5px rgba(0,0,0,.10)!important;
+  color:#800020!important;-webkit-text-fill-color:#800020!important;font-weight:800!important;
+}
+/* أيقونات الأدوات ونصوص شرايط الأقسام: ذهبي غامق في النهاري */
+#app#app .rdidx svg,#app#app .bd-sech .bd-sh,#app#app .bd-sech .bd-sc,#app#app .bd-sech .bd-chev{
+  color:#8a6a1f!important;-webkit-text-fill-color:#8a6a1f!important;
+}
+html[data-theme="night"] #app#app .rdidx svg,html[data-theme="dark"] #app#app .rdidx svg,
+html[data-theme="night"] #app#app .bd-sech .bd-sh,html[data-theme="dark"] #app#app .bd-sech .bd-sh,
+html[data-theme="night"] #app#app .bd-sech .bd-sc,html[data-theme="dark"] #app#app .bd-sech .bd-sc,
+html[data-theme="night"] #app#app .bd-sech .bd-chev,html[data-theme="dark"] #app#app .bd-sech .bd-chev{
+  color:#e8c07a!important;-webkit-text-fill-color:#e8c07a!important;
+}
+
+/* (٢) قرص أيقونة القسم جوّه الكارت: كان خلفية عنابية → إطار ذهبي بخلفية الصفحة */
+#app#app .bd-tab .bd-ic{
+  background:transparent!important;background-image:none!important;
+  border:1px solid var(--gb-edge,#a5811f)!important;
+  box-shadow:inset 0 0 0 2px var(--gb-edge2,#c9a227),0 0 10px -3px rgba(214,168,76,.5)!important;
+}
+#app#app .bd-tab .bd-ic svg{color:#8a6a1f!important;-webkit-text-fill-color:#8a6a1f!important}
+html[data-theme="night"] #app#app .bd-tab .bd-ic svg,html[data-theme="dark"] #app#app .bd-tab .bd-ic svg{
+  color:#f2d894!important;-webkit-text-fill-color:#f2d894!important;
+}
+
+/* (٣) فروع الزر أزرار متجاورة: «محتوى الصفحة» شبكة أزرار ٣ أعمدة بدل قائمة نصية */
+details.toc .toclist{display:grid!important;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px;max-height:none!important;overflow:visible!important}
+details.toc .toclist a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;
+  background:var(--bg)!important;border-radius:12px;font-family:var(--body);
+  font-size:calc(12.5px * var(--fs) / 100);font-weight:700;line-height:1.35;text-align:center}
+@media(max-width:359px){details.toc .toclist{grid-template-columns:repeat(2,1fr)}}
+/* ===== TASBE7-GOLD v2 end ===== */
