@@ -1,0 +1,150 @@
+/* ═══════════════════════════════════════════════════════════════════
+   «بدع وهرطقات» — نفس محرّك عرض «البصخة» في «تسبيح»:
+   رأس اليوم، شريط ذهبي لكل قسم، كروت بتتفتح، كبسولات، ونفس الهوية:
+   عمود واحد، تكبير الخط بـ A+ (var(--fs))، أرقام إنجليزية إلا مراجع الآيات.
+   كل الأسماء هنا ببادئة bd- عشان متتعارضش مع كلاسات التطبيق.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --bd-goldbg:#f3e6c4;--bd-goldline:rgba(169,123,34,.45);--bd-goldink:#7a5410;
+  --bd-okbg:#f7e9c8;--bd-okink:#7c2233;--bd-okline:#b08d3f;
+  --bd-noline:#b9ab96;--bd-quotebg:#f7f1e3;--bd-vbg:#fbf6ea;
+}
+html[data-theme="night"],html[data-theme="dark"]{
+  --bd-goldbg:#2a2615;--bd-goldline:rgba(229,189,106,.4);--bd-goldink:#ecc875;
+  --bd-okbg:#2f2a18;--bd-okink:#e5bd6a;--bd-okline:#d9b36a;
+  --bd-noline:#4a3f33;--bd-quotebg:#2a2318;--bd-vbg:#211b15;
+}
+
+/* ---------- الشاشة الأولى: تلات مداخل ---------- */
+.bd-home{display:flex;flex-direction:column;gap:12px;margin:2px 0 8px}
+a.bcard{position:relative;display:flex;align-items:center;gap:14px;background:var(--card);background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%);border:2px solid var(--gold);border-radius:24px;padding:16px 16px;box-shadow:var(--sh)}
+a.bcard::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);opacity:.45;border-radius:18px;pointer-events:none}
+a.bcard:active{transform:scale(.985)}
+a.bcard .bg-badge{flex:0 0 auto;width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);border:1.5px solid var(--gold);color:var(--acc);font-family:"TasbehDisplay","HubPlex",serif;font-size:1.9rem;font-weight:700;line-height:1;box-shadow:var(--sh)}
+a.bcard .bg-tx{flex:1 1 auto;min-width:0}
+a.bcard .bg-tx b{display:block;font-size:1.28rem;font-weight:700;color:var(--acc);line-height:1.4}
+a.bcard .bg-tx span{display:block;color:var(--mut);font-size:.82rem;margin-top:3px;line-height:1.55}
+a.bcard .bg-n{display:inline-block;margin-top:7px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 10px;font-size:.72rem;color:var(--mut);line-height:1.8}
+a.bcard .bg-go{flex:0 0 auto;color:var(--gold);font-size:1.7rem;line-height:1}
+
+/* ---------- فهرس الفرع: كروت مرقّمة زي أبواب البصخة ---------- */
+.bd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+a.bd-door{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-align:center;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 5px 10px;min-height:104px;box-shadow:var(--sh)}
+a.bd-door:active{transform:scale(.97)}
+a.bd-door .n{width:26px;height:26px;border-radius:999px;background:var(--bg);border:1.5px solid var(--gold);color:var(--acc);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+a.bd-door .t{font-weight:700;color:var(--acc);font-size:calc(13.5px * var(--fs) / 100);line-height:1.35;overflow-wrap:anywhere}
+a.bd-door .e{color:var(--mut);font-size:calc(11px * var(--fs) / 100);line-height:1.4}
+.bd-era-h{display:flex;align-items:center;gap:8px;margin:16px 4px 8px;color:var(--acc);font-size:calc(14px * var(--fs) / 100);font-weight:700}
+.bd-era-h::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
+
+/* ---------- رأس العنصر ---------- */
+.bd{max-width:100%}
+.bd-head{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:13px 14px;box-shadow:var(--sh);margin:0 0 14px}
+.bd-dates{display:flex;gap:9px}
+.bd-dt{flex:1 1 0;min-width:0;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 6px}
+.bd-dt b{display:block;font-size:calc(14px * var(--fs) / 100);font-weight:800;color:var(--acc);line-height:1.4}
+.bd-dt span{display:block;font-size:calc(11.5px * var(--fs) / 100);color:var(--mut);margin-top:2px;line-height:1.5}
+.bd-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.bd-pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:calc(12px * var(--fs) / 100);color:var(--mut);line-height:1.7}
+.bd-sum{margin:9px 0 0;text-align:center;color:var(--mut);font-size:calc(12px * var(--fs) / 100);line-height:1.8}
+.bd-lead{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:calc(14.5px * var(--fs) / 100);line-height:1.85;color:var(--ink)}
+
+/* ---------- الشريط الذهبي للقسم ---------- */
+.bd-sec{margin:0 0 14px}
+.bd-sech{position:relative;display:flex;width:100%;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  background:var(--bd-goldbg);border:1px solid var(--bd-goldline);border-radius:12px;
+  min-height:42px;padding:7px 40px;margin:0 0 10px;box-shadow:none}
+.bd-sech:active{filter:brightness(.96)}
+.bd-sh{display:flex;align-items:center;gap:7px;font-weight:800;color:var(--bd-goldink);font-size:calc(17px * var(--fs) / 100);line-height:1.35;text-align:center}
+.bd-sh::before{content:"";width:5px;height:16px;border-radius:3px;background:var(--bd-goldink);opacity:.8;flex:none}
+.bd-sc{color:var(--bd-goldink);opacity:.8;font-size:calc(12.5px * var(--fs) / 100);line-height:1.5}
+.bd-chev{position:absolute;inset-inline-end:14px;top:50%;margin-top:-.6em;color:var(--bd-goldink);font-size:.9rem;line-height:1;transition:transform .25s}
+.bd-sech[aria-expanded="true"] .bd-chev{transform:rotate(180deg)}
+.bd-sec.closed .bd-secb{display:none}
+
+/* ---------- الكروت ---------- */
+.bd-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bd-tiles.bd-t2{grid-template-columns:repeat(2,1fr)}
+.bd-tiles.bd-t1{grid-template-columns:1fr}
+.bd-t{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;
+  min-height:82px;padding:10px 7px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.bd-t:active{transform:scale(.985)}
+.bd-k{font-weight:800;color:var(--acc);font-size:calc(14.5px * var(--fs) / 100);line-height:1.35;overflow-wrap:anywhere}
+.bd-refs{display:flex;flex-direction:column;gap:2px;font-size:calc(12px * var(--fs) / 100);color:var(--mut);line-height:1.45;overflow-wrap:anywhere}
+.bd-t.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),var(--sh)}
+
+/* ---------- لوحة المحتوى ---------- */
+.bd-panel{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 14px 14px;box-shadow:var(--sh)}
+.bd-phead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;padding:11px 0 9px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.bd-phead b{color:var(--gold);font-weight:800;font-size:calc(15px * var(--fs) / 100)}
+.bd-phead span{color:var(--mut);font-size:calc(13px * var(--fs) / 100)}
+.bd-x{margin-inline-start:auto;width:34px;height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--mut);font-size:.9rem;line-height:1}
+.bd-panel p{font-size:calc(16px * var(--fs) / 100);line-height:var(--lh);margin:9px 0 0;text-align:justify}
+.bd-panel p.bd-sub{font-weight:800;color:var(--acc);text-align:start}
+.bd-panel p.bd-small{font-size:calc(13px * var(--fs) / 100);color:var(--mut);text-align:start}
+.bd-panel .bd-v{background:var(--bd-vbg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:9px 0 0}
+.bd-panel .bd-v .vr{display:block;font-weight:800;color:var(--gold);font-size:calc(13px * var(--fs) / 100);margin-bottom:3px}
+.bd-panel .bd-v p{margin:0;font-size:calc(16.5px * var(--fs) / 100);line-height:1.85}
+.bd-panel .bd-v sup{color:var(--gold);font-size:.62em;font-weight:800;margin-inline-end:3px}
+.bd-quote{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bd-quotebg);border:1px solid var(--line)}
+.bd-quote p{margin:0;font-size:calc(16px * var(--fs) / 100);line-height:1.95}
+.bd-attr{margin:7px 0 0;font-size:calc(12.5px * var(--fs) / 100);color:var(--acc);font-weight:700;line-height:1.7}
+.bd-src{margin:4px 0 0;font-size:calc(11.5px * var(--fs) / 100);color:var(--mut);line-height:1.7}
+.bd-src a{color:var(--gold);text-decoration:underline;direction:ltr;unicode-bidi:isolate;display:inline-block;word-break:break-all}
+.bd-orig{margin:8px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
+.bd-orig summary{cursor:pointer;color:var(--mut);font-size:calc(11.5px * var(--fs) / 100);font-weight:700}
+.bd-orig p{margin:6px 0 0;direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:calc(13px * var(--fs) / 100);line-height:1.7;color:var(--mut)}
+
+/* ---------- صف الأزرار: تأمل · الهدف · العظة ---------- */
+.bd-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}
+.bd-rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:8px 6px;
+  background:var(--bd-goldbg);border:1px solid var(--bd-goldline);border-radius:14px;color:var(--bd-goldink);font-weight:800;
+  font-size:calc(15px * var(--fs) / 100);line-height:1.3}
+.bd-rb small{font-weight:400;font-size:calc(11px * var(--fs) / 100);opacity:.85}
+.bd-rb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bd-box{display:none;margin:10px 0 0}
+.bd-box.open{display:block}
+.bd-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:var(--sh);margin:0 0 9px}
+.bd-card h4{margin:0 0 6px;color:var(--acc);font-size:calc(15.5px * var(--fs) / 100);font-weight:800;line-height:1.5}
+.bd-card p{margin:5px 0 0;font-size:calc(16px * var(--fs) / 100);line-height:var(--lh)}
+.bd-goal{font-size:calc(16.5px * var(--fs) / 100);line-height:1.85;font-weight:700;color:var(--ink);margin:0 0 6px}
+.bd-dir{font-size:calc(13.5px * var(--fs) / 100);line-height:1.8;color:var(--mut);margin:0;padding-inline-start:10px;border-inline-start:2px solid var(--gold)}
+.bd-line{color:var(--mut);font-size:calc(13px * var(--fs) / 100);line-height:1.7;margin:0 0 9px}
+
+/* ---------- ذيل العنصر والتنقل ---------- */
+.bd-note{margin:18px 0 0;padding:11px 14px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.bd-note b{display:block;color:var(--acc);font-size:calc(13px * var(--fs) / 100);margin-bottom:5px}
+.bd-note p{color:var(--mut);font-size:calc(12px * var(--fs) / 100);line-height:1.9;margin:0 0 6px}
+.bd-note p:last-child{margin:0}
+.bd-nav{display:flex;gap:10px;margin:22px 0 8px}
+.bd-nav a{flex:1 1 0;min-width:0;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:var(--sh);min-height:52px;display:flex;flex-direction:column;justify-content:center}
+.bd-nav a span{display:block;color:var(--mut);font-size:calc(11.5px * var(--fs) / 100)}
+.bd-nav a b{display:block;color:var(--acc);font-weight:700;font-size:calc(13.5px * var(--fs) / 100);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-nav a.dis{opacity:.4;pointer-events:none}
+
+@media(min-width:560px){
+  .bd-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .bd-row{max-width:520px;margin-inline:auto}
+}
+@media(max-width:360px){
+  .bd-tiles{grid-template-columns:repeat(2,1fr);gap:7px}
+  .bd-tiles.bd-t2,.bd-tiles.bd-t1{grid-template-columns:1fr}
+  .bd-t{min-height:76px;padding:9px 5px}
+  .bd-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+}
+
+/* ---------- عنوان العنصر ---------- */
+.bd-title{font-family:"TasbehDisplay","HubPlex",serif;font-size:calc(1.45rem * var(--fs) / 100);color:var(--acc);line-height:1.45;margin:2px 4px 10px;font-weight:700}
+
+/* ---------- صفوف بعرض الشاشة (الفهرس الزمني وأبواب العقيدة) ---------- */
+.bd-list{display:flex;flex-direction:column;gap:9px}
+a.bd-row{display:flex;align-items:center;gap:12px;background:var(--card);background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%);
+  border:1.5px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:18px;padding:13px 14px;box-shadow:var(--sh)}
+a.bd-row:active{transform:scale(.985)}
+a.bd-row .n{flex:0 0 auto;width:34px;height:34px;border-radius:999px;background:var(--bg);border:1.5px solid var(--gold);color:var(--acc);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+a.bd-row .tx{flex:1 1 auto;min-width:0}
+a.bd-row .tx b{display:block;font-size:calc(16.5px * var(--fs) / 100);font-weight:700;color:var(--acc);line-height:1.45}
+a.bd-row .tx span{display:block;color:var(--mut);font-size:calc(12.5px * var(--fs) / 100);margin-top:2px}
+a.bd-row .go{flex:0 0 auto;color:var(--gold);font-size:1.5rem;line-height:1}

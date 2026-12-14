@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بدع وهرطقات — العقيدة والبدع والهرطقات والرد الأرثوذكسي</title>
+<meta name="description" content="بدع وهرطقات: العقيدة الأرثوذكسية، والبدع، والهرطقات في كل القرون — التعريف والتاريخ، والرد من الكتاب والآباء، وآيات فان دايك، وشواهد الآباء بمراجعها، والمجامع. تعمل بدون إنترنت.">
+<meta name="app-build" content="bida3-20261214-1215">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5efe3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="بدع وهرطقات">
+<script>
+try{
+  var s=JSON.parse(localStorage.getItem('bida3.settings')||'{}');
+  document.documentElement.setAttribute('data-theme', s.night?'night':'day');
+  if(s.fs) document.documentElement.style.setProperty('--fs', s.fs+'%');
+  if(s.lh!=null){var L=[1.62,1.88,2.25];document.documentElement.style.setProperty('--lh', String(L[s.lh]||1.88));}
+  if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','night');
+}catch(e){}
+</script>
+<link rel="stylesheet" href="app.css?v=bida3-20261214-1215">
+<link rel="stylesheet" href="bid.css?v=bida3-20261214-1215">
+</head>
+<body>
+<div id="app">
+  <div id="view"></div>
+</div>
+<noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script src="app.js?v=bida3-20261214-1215"></script>
+<script src="/boot-guard.js" defer></script>
+<script>
+/* تحديث ذاتي: لو في نسخة أحدث على السيرفر، الصفحة بترجع تحمّل نفسها مرة واحدة
+   عشان الشكل الجديد يبان — من غير ما المستخدم يعمل حاجة. */
+(function(){
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  if(!('serviceWorker' in navigator)) return;
+  var sw = navigator.serviceWorker, hadCtl = !!sw.controller;
+  sw.addEventListener('controllerchange', function(){
+    if(!hadCtl) return;
+    if(window.__bida3Rerender) window.__bida3Rerender();
+  });
+  function check(){
+    sw.getRegistration().then(function(r){ if(r && r.update) r.update().catch(function(){}); }).catch(function(){});
+  }
+  window.addEventListener('load', function(){
+    sw.register('sw.js',{updateViaCache:'none'}).then(function(r){
+      if(r && r.update) r.update().catch(function(){});
+      setInterval(check, 15*60*1000);
+    }).catch(function(){});
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState!=='visible') return;
+    check();
+  });
+})();
+</script>
+</body>
+</html>
