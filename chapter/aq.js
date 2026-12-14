@@ -71,8 +71,19 @@
       var changed = bnum(live.build) !== bnum(IDX && IDX.build);
       IDX = live;
       lsSet(K_IDX, { at: Date.now(), data: live });
+      if (changed) aqRepaint();   /* التحديث يبان في نفس الفتحة، مش الفتحة اللي بعدها */
       return changed;
     }).catch(function () { syncing = false; return false; });
+  }
+
+  /* إعادة رسم الصفحة المفتوحة بعد ما نلقط بيلد أحدث من الحيّ */
+  function aqRepaint() {
+    var h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (h[0] !== 'aq') return;
+    if (!h[1]) { aqPaintHome(IDX); return; }
+    var id = decodeURIComponent(h[1]);
+    delete MEM[id];
+    aqItem(id).then(function (it) { if (it && location.hash.indexOf('#/aq/' + id) === 0) aqPaintItem(it); });
   }
 
   /* ---------- عنصر واحد ---------- */
