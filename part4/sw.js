@@ -227,8 +227,7 @@ self.addEventListener('fetch', function (e) {
         return res || Promise.reject(new Error('nav-timeout'));
       }).catch(function () {
         return caches.match(isNav ? './index.html' : req).then(function (h) { return h || caches.match('./index.html'); }).then(function (h) { return h || offline(); });
-      })
-    );
+      }));
     return;
   }
   /* الأصول الثابتة: من الكاش الأول */

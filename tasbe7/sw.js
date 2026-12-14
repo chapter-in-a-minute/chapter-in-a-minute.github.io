@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'tasbe7-20261214-1640';
+const BUILD = 'tasbe7-20261214-1650';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -272,8 +272,7 @@ self.addEventListener('fetch', function (e) {
         return res || Promise.reject(new Error('nav-timeout'));
       }).catch(function () {
         return caches.match(isNav ? './index.html' : req).then(function (h) { return h || caches.match('./index.html'); }).then(function (h) { return h || offline(); });
-      })
-    );
+      }));
     return;
   }
   /* الأصول الثابتة: من الكاش الأول */

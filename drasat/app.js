@@ -396,7 +396,7 @@
       case 'kv': h += '<div class="kv"><div class="kv-k">' + bidiTxt(b[1]) + '</div><div class="kv-x">' + bidiTxt(b[2]) + '</div></div>'; break;
       case 'note': h += '<div class="note"><div class="note-k">' + bidiTxt(b[1]) + '</div><div>' + bidiTxt(b[2]) + '</div></div>'; break;
       case 'key': h += '<div class="keyverse"><span>الآية المفتاحية</span>' + bidiTxt(b[1]) + '</div>'; break;
-      case 'url': h += '<a class="srclink" href="' + esc(b[1]) + '" target="_blank" rel="noopener noreferrer">' + esc((b.length === 3 && b[2] !== 1) ? b[2] : b[1]) + '</a>'; break;
+      case 'url': h += '<a class="srclink" href="' + esc(b[1]) + '" target="_blank" rel="noopener noreferrer">' + esc((b.length === 3 && b[2] !== 1) ? b[2] : 'المصدر') + '</a>'; break;
       case 'ltr': h += '<p class="ltr" dir="ltr">' + esc(b[1]) + '</p>'; break;
       case 'label': h += '<div class="blabel">' + esc(b[1]) + '</div>'; break;
       case 'table': h += tblHTML(b); break;
@@ -479,7 +479,7 @@
           if (qt === 'q' || qt === 'v') out += '<div class="q-ar">' + esc(q[1]) + '</div>';
           else if (qt === 'qe') out += '<div class="q-en">' + esc(q[1]) + '</div>';
           else if (qt === 'cite') out += '<div class="cite">' + citeHTML(q[1]) + '</div>';
-          else if (qt === 'url') out += '<a class="qsrc" href="' + esc(q[1]) + '" target="_blank" rel="noopener noreferrer">' + esc((q.length === 3 && q[2] !== 1) ? q[2] : q[1]) + '</a>';
+          else if (qt === 'url') out += '<a class="qsrc" href="' + esc(q[1]) + '" target="_blank" rel="noopener noreferrer">' + esc((q.length === 3 && q[2] !== 1) ? q[2] : 'المصدر') + '</a>';
           else out += '<div class="qsrc">' + esc(q[1]) + '</div>';
           i++;
         }
