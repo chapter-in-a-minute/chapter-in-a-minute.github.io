@@ -243,3 +243,51 @@ html[data-theme="dark"] .bk.hback .bkar,html[data-theme="night"] .bk.hback .bkar
 .bd-chback .ic{font-size:17px;line-height:1}
 .bd-chback span{font-weight:800;font-size:calc(13.5px * var(--fs) / 100)}
 .bd-chback small{margin-inline-start:auto;color:var(--mut);font-size:calc(11px * var(--fs) / 100)}
+
+/* ═══════════ تفخيم الأزرار (14 ديسمبر 2026) ═══════════ */
+:root{--sh-btn:0 2px 7px rgba(70,45,20,.10), 0 1px 2px rgba(70,45,20,.06);
+      --sh-btn-on:0 3px 10px rgba(122,31,42,.22), 0 1px 3px rgba(70,45,20,.10)}
+
+/* الأزرار التلاتة الكبار: عقيدة · بدع · هرطقات */
+.bd-tab{min-height:82px;padding:15px 9px 13px;border-radius:19px;border-width:1.75px;
+  font-size:calc(17.5px * var(--fs) / 100);box-shadow:var(--sh-btn);gap:4px}
+.bd-tab small{font-size:calc(12px * var(--fs) / 100);font-weight:600}
+.bd-tab.on{box-shadow:var(--sh-btn-on)}
+
+/* أزرار الأفرع والأبواب والمستويات */
+.bd-btn{min-height:76px;padding:16px 11px 13px;border-radius:17px;border-width:1.75px;
+  box-shadow:var(--sh-btn);gap:4px}
+.bd-btn .bd-bt{font-size:calc(15.5px * var(--fs) / 100);line-height:1.4}
+.bd-btn small{font-size:calc(12px * var(--fs) / 100);font-weight:600}
+.bd-btn .bd-num{top:7px;inset-inline-start:9px;font-size:calc(10.5px * var(--fs) / 100);
+  background:rgba(122,31,42,.10);border-radius:999px;padding:1px 7px;color:var(--acc)}
+.bd-btn.on{box-shadow:var(--sh-btn-on)}
+.bd-btn.on .bd-num{background:rgba(255,255,255,.20);color:#fff}
+
+/* أزرار أقسام العنصر (التعريف · الرد · الآيات · الشواهد · المجامع) */
+.bd-t{min-height:96px;padding:15px 10px;border-radius:18px;border-width:1.25px;box-shadow:var(--sh-btn)}
+.bd-k{font-size:calc(15.5px * var(--fs) / 100)}
+.bd-t.on{box-shadow:0 0 0 2px var(--gold),var(--sh-btn-on)}
+
+/* صف تأمل · الهدف · العظة */
+.bd-rb{min-height:64px;padding:11px 8px;border-radius:16px;font-size:calc(16px * var(--fs) / 100);
+  box-shadow:var(--sh-btn);gap:4px}
+.bd-rb small{font-size:calc(11.5px * var(--fs) / 100);font-weight:600}
+.bd-rb.on{box-shadow:var(--sh-btn-on)}
+
+/* زر المقدمة وزر الرجوع لإصحاح */
+.bd-intro{min-height:78px;padding:15px 16px;border-radius:18px;border-width:1.75px;box-shadow:var(--sh-btn)}
+.bd-intro b{font-size:calc(16px * var(--fs) / 100)}
+.bd-intro small{font-size:calc(12px * var(--fs) / 100)}
+.bd-chback{min-height:56px;padding:13px 14px;border-radius:16px;border-width:1.75px;box-shadow:var(--sh-btn)}
+.bd-chback span{font-size:calc(14.5px * var(--fs) / 100)}
+
+/* الآيباد والأجهزة العريضة: مساحة أوسع و٣ أعمدة */
+@media(min-width:600px){
+  .bd-bgrid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .bd-btn{min-height:88px}
+  .bd-tab{min-height:92px}
+  .bd-tiles{grid-template-columns:repeat(3,1fr);gap:10px}
+  .bd-t{min-height:104px}
+  .bd-rb{min-height:70px}
+}
