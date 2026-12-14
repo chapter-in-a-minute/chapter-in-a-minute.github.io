@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>العقيدة — العقيدة القبطية الأرثوذكسية في عشرة أبواب</title>
+<meta name="description" content="العقيدة: العقيدة القبطية الأرثوذكسية في عشرة أبواب، لكل بند سؤاله أو اعتراضه، والرد، وآياته، وشاهد حرفي من الآباء ومن كتّاب كنيستنا — تعمل بدون إنترنت.">
+<script src="/build-watch.js" defer></script>
+<meta name="app-build" content="aqida-20261214-001">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5efe3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="العقيدة">
+<script>
+try{
+  var s=JSON.parse(localStorage.getItem('aq.settings')||'{}');
+  var n=(s.night==null)?false:!!s.night;
+  document.documentElement.setAttribute('data-theme', n?'night':'day');
+  if(s.fs) document.documentElement.style.setProperty('--fs', s.fs+'%');
+  if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','night');
+}catch(e){}
+</script>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="pascha.css">
+<link rel="stylesheet" href="df.css">
+<link rel="stylesheet" href="aq.css">
+</head>
+<body>
+<div id="view" class="df-wrap"></div>
+<noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script src="app.js"></script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){ if(r&&r.update) r.update().catch(function(){}); }).catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════════════════════════════
+   «العقيدة» — إضافات صغيرة فوق أنماط العائلة نفسها (app.css + pascha.css + df.css).
+   مفيش شكل جديد: نفس الكارت، نفس الليبل، نفس النبيتي #800020 على الكريمي/الأبيض،
+   وأبيض على الغامق، والوضع الليلي بألوانه المستقلة.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ---------- كروت الأبواب العشرة: عنوان + وصف تحته ---------- */
+.aq-axes{grid-template-columns:repeat(2,1fr)}
+@media(min-width:520px){.aq-axes{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.aq-axes{grid-template-columns:repeat(4,1fr)}}
+.aq-ax{align-items:stretch;justify-content:flex-start;gap:8px;min-height:118px;padding:12px 12px 14px;text-align:start}
+.aq-ax .df-axt{font-size:.95rem;line-height:1.4}
+.aq-axd{display:block;font-size:.76rem;font-weight:600;line-height:1.6;color:var(--mut);-webkit-text-fill-color:currentColor;background:none!important}
+.aq-ax.on .df-axt{background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.aq-ax.on .aq-axd{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:.9}
+
+/* ---------- وصف الباب داخل اللوحة ---------- */
+.aq-panel-desc{margin:2px 2px 12px;font-size:.9rem;line-height:1.85;color:var(--mut)}
+
+/* ---------- اسم الدرجة جوه الليبل ---------- */
+.aq-deg{font-weight:800}
+
+/* ---------- بلوك الشاهد الحرفي ---------- */
+.aq-wit .df-fq{border-inline-start-color:var(--gold)}
+.aq-wit cite{display:block;margin-top:2px}
+.aq-srclink{display:inline-block;margin:2px 0 10px;font-size:.82rem;font-weight:700;color:#800020;text-decoration:underline;text-underline-offset:3px}
+html[data-theme="night"] .aq-srclink{color:#fff}
+
+/* ---------- البند المعلَّم بلا سند ---------- */
+.aq-none{text-align:start;border-color:var(--gold);color:#800020;line-height:1.85;font-size:.92rem}
+html[data-theme="night"] .aq-none{color:#fff}
+
+/* ---------- النص المقروء: حبر على الكريمي/الأبيض، وأبيض على الغامق ---------- */
+html body #view#view#view .df-art p,
+html body #view#view#view .df-art .df-sec p,
+html body #view#view#view .df-art .df-obj p,
+html body #view#view#view .df-art .df-vt,
+html body #view#view#view .df-art .df-fq p,
+html body #view#view#view .df-art .df-note,
+html body #view#view#view .df-art .df-refs li,
+html body #view#view#view .df-art.aq-art-x p{
+  color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;background-image:none!important;
+}
+html body #view#view#view .df-art .df-vref,
+html body #view#view#view .df-bar .tt b,
+html body #view#view#view .df-panel-h span,
+html body #view#view#view .df-bbtn-t{
+  background-image:none!important;color:#800020!important;-webkit-text-fill-color:#800020!important;
+}
+html body #view#view#view .df-art .df-fq cite,
+html body #view#view#view .df-art .df-who{
+  color:var(--mut)!important;-webkit-text-fill-color:currentColor!important;background-image:none!important;
+}
+html[data-theme="night"] body #view#view#view .df-art .df-vref,
+html[data-theme="night"] body #view#view#view .df-bar .tt b,
+html[data-theme="night"] body #view#view#view .df-panel-h span,
+html[data-theme="night"] body #view#view#view .df-bbtn-t{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+
+/* ---------- سطر التمهيد: نبيتي على الكريمي، وأبيض على الغامق ---------- */
+html body #view#view#view .df-lead{background-image:none!important;color:#800020!important;-webkit-text-fill-color:#800020!important}
+html[data-theme="night"] body #view#view#view .df-lead{color:#fff!important;-webkit-text-fill-color:#fff!important}
