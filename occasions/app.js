@@ -22,6 +22,12 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const DB = (LITE && LITE.base) || '';
   let D;
   const getJ = async (url, tries) => { for (let k = 0; k < tries; k++) { try { const r = await fetch(url); if (r.ok) return await r.json(); } catch (e) { } await new Promise(z => setTimeout(z, 800 * (k + 1))); } throw 0; };
+  /* أداء: لو الرابط مباشر على عظة، نحمّل نص عظتها بالتوازي مع الفهرس بدل ما نستنى الفهرس
+     الأول وبعده النص (كان بيضاعف زمن أول رسم للنص على الموبايل). */
+  const EARLY_M = (function () { try { return String(location.hash || '').match(/^#\/d\/([A-Za-z0-9_-]+)\/(\d+)\//); } catch (e) { return null; } })();
+  const EARLY_KEY = EARLY_M ? EARLY_M[1] + ':' + EARLY_M[2] : null;
+  const EARLY_BODY = EARLY_M ? getJ(DB + 'data/occ-body-' + EARLY_M[1] + '-' + EARLY_M[2] + '.json', 2) : null;
+  if (EARLY_BODY) EARLY_BODY.catch(function () { });
   try { D = await getJ(DB + 'data/occ-lite.json', 4); }
   catch (e2) { $app.innerHTML = '<p class="loading">تعذّر تحميل العظات. الاتصال ضعيف.<br><button class="ib" onclick="location.reload()">إعادة المحاولة</button></p>'; return; }
   const secs = D.sections;
@@ -106,12 +112,31 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     return h;
   }
   const bodyP = {};
-  const ensure = sid => bodyP[sid] || (bodyP[sid] = getJ(DB + 'data/occ-body-' + sid + '.json', 4).then(b => { const s = secs.find(z => z.id === sid); s.titles.forEach((t, ti) => t.s.forEach((x, i) => { x.items = (b[ti] || [])[i] || []; if (LITE && LITE.maxItems > 0) { x.items = x.items.slice(0, LITE.maxItems); x.items.forEach(it => { if (Array.isArray(it.l) && it.l.length > LITE.maxItems) it.l = it.l.slice(0, LITE.maxItems); }); } })); }).catch(e => { delete bodyP[sid]; throw e; }));
+  /* نص العظة: ملف لكل عنوان (occ-body-<قسم>-<عنوان>.json) بدل ملف القسم كله —
+     كان أي عظة بتحمّل نصوص ١٠ عناوين (~١٢٠KB مضغوطة) عشان تعرض عظة واحدة.
+     ولو الملف الصغير مش موجود (نسخة قديمة أو أوفلاين) بنرجع لملف القسم كامل. */
+  const fillTitle = (sid, ti) => items => {
+    const s = secs.find(z => z.id === sid), t = s && s.titles[ti];
+    if (!t) return;
+    t.s.forEach((x, i) => {
+      x.items = (items || [])[i] || [];
+      if (LITE && LITE.maxItems > 0) { x.items = x.items.slice(0, LITE.maxItems); x.items.forEach(it => { if (Array.isArray(it.l) && it.l.length > LITE.maxItems) it.l = it.l.slice(0, LITE.maxItems); }); }
+    });
+  };
+  const ensure = (sid, ti) => {
+    const bk = sid + ':' + ti;
+    if (bodyP[bk]) return bodyP[bk];
+    const split = (EARLY_KEY === bk && EARLY_BODY) ? EARLY_BODY : getJ(DB + 'data/occ-body-' + sid + '-' + ti + '.json', 2);
+    bodyP[bk] = split.then(fillTitle(sid, ti))
+      .catch(() => getJ(DB + 'data/occ-body-' + sid + '.json', 4).then(b => fillTitle(sid, ti)(b[ti] || [])))
+      .catch(e => { delete bodyP[bk]; throw e; });
+    return bodyP[bk];
+  };
   function sermon(sid, ti, i) {
     const s = secs.find(x => x.id === sid), t = s && s.titles[ti], x = t && t.s[i]; if (!x) return home();
     if (!x.items) {
       const hh = location.hash;
-      ensure(sid).then(() => { if (location.hash === hh) route(); }, () => { if (location.hash === hh) { const w = document.querySelector('.wrap .loading'); if (w) w.innerHTML = 'تعذّر تحميل العظة.<br><button class="ib" id="rt">إعادة المحاولة</button>'; const b = document.getElementById('rt'); if (b) b.onclick = () => route(); } });
+      ensure(sid, ti).then(() => { if (location.hash === hh) route(); }, () => { if (location.hash === hh) { const w = document.querySelector('.wrap .loading'); if (w) w.innerHTML = 'تعذّر تحميل العظة.<br><button class="ib" id="rt">إعادة المحاولة</button>'; const b = document.getElementById('rt'); if (b) b.onclick = () => route(); } });
       return head(t.n, s.name, '#/t/' + sid + '/' + ti) + '<p class="loading">جارٍ تحميل العظة…</p>';
     }
     const k = key(sid, ti, i);
