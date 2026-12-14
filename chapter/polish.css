@@ -522,16 +522,6 @@ html body #app#app#app#app #backPill{
   background-clip:border-box!important;
   -webkit-text-fill-color:var(--p-btn-ink)!important
 }
-html body #app#app#app#app .btn:not(.on):not([aria-pressed="true"]) *,
-html body #app#app#app#app .tabt:not(.on) *,
-html body #app#app#app#app .tbtn:not(.on) *,
-html body #app#app#app#app .cq:not(.on) *,
-html body #app#app#app#app .tbtn2:not(.on) *,
-html body #app#app#app#app .p-chip *{
-  -webkit-text-fill-color:inherit!important;
-  color:inherit!important;
-  background-image:none!important
-}
 /* الشيتات بره #app — نفس السطح */
 .shf .btn:not(.on):not([aria-pressed="true"]),
 .psh .psh-x,
@@ -768,4 +758,80 @@ html body #app#app#app#app .p-hero{display:none!important}
 
 /* ===== زر الرجوع في قارئ الإصحاح: ١٦px من حرف الشاشة (كان ١٤) ===== */
 html body #app #backPill{right:16px!important;left:auto!important}
-/* ===== end ===== */
+
+/* ==== ألوان المرجع (katamares 84cfa46) — أزرار فقط ==== */
+html body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .bk:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .bkhub:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .cdxfind:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .chip:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .cq:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .fchip:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .ib:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .more:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .qc:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .tab:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .tbtn:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .tbtn2:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .totop:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body #aboutBtn:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body #backPill:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
+  background-color:#FFFDF8!important;background-image:none!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+
+html[data-theme="dark"] body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .bk:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .cdxfind:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .chip:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .cq:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .fchip:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .ib:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .qc:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .tab:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .tbtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .tbtn2:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .totop:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body #aboutBtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .bk:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .cdxfind:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .chip:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .cq:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .fchip:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .ib:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .qc:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .tab:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .tbtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .tbtn2:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .totop:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body #aboutBtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
+  background-color:#241d17!important;background-image:none!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
