@@ -542,3 +542,109 @@ html body #app#app#app#app .p-chip *{
   -webkit-text-fill-color:var(--p-btn-ink)!important
 }
 .shf .btn:not(.on) *,.psh .psh-x *{-webkit-text-fill-color:inherit!important;color:inherit!important;background-image:none!important}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢٣) غلاف الإصحاح + إيقاع النقاط — بالمقاسات المتفق عليها (١٤ ديسمبر ٢٠٢٦)
+   ═══════════════════════════════════════════════════════════════════ */
+.p-hero{
+  position:sticky;top:var(--appbar-h,56px);z-index:4;
+  background:linear-gradient(180deg,#fffdf8 0%,#fbf3e3 100%);
+  border:1px solid rgba(165,129,31,.35);border-radius:22px;
+  box-shadow:0 1px 0 rgba(165,129,31,.18);padding:18px 18px 20px;text-align:center;
+  margin:4px 0 0;transition:padding .18s ease, box-shadow .18s ease
+}
+.p-hero .p-h-k{display:block;font-size:11px;letter-spacing:.18em;font-weight:600;color:#7d5f0e;margin:0;line-height:1.4}
+.p-hero .p-h-orn{display:block;margin:10px auto 6px;color:#a5811f}
+.p-hero .p-h-n{display:block;font-family:"Noto Kufi Arabic","Aref Ruqaa",var(--font-head);font-weight:700;font-size:54px;line-height:1;color:#800020;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.p-hero .p-h-of{display:block;font-size:12px;color:#8a7a5c;margin-top:8px;line-height:1.5}
+.p-hero .p-h-t{display:block;margin:12px 0 0!important;font-size:15px;font-weight:600;color:#800020!important;line-height:1.6!important;text-wrap:balance}
+.p-hero .p-h-t::before,.p-hero .p-h-t::after{content:none!important}
+#app#app#app#app h2.ch-title.p-h2-hidden{display:none!important}
+.p-hero.p-hero-min{padding:10px 16px 12px;box-shadow:0 6px 16px -10px rgba(60,35,10,.5)}
+.p-hero.p-hero-min .p-h-k{display:none}
+.p-hero.p-hero-min .p-h-orn{margin:2px auto 4px}
+.p-hero.p-hero-min .p-h-n{font-size:34px}
+.p-hero.p-hero-min .p-h-of{margin-top:4px}
+.p-hero.p-hero-min .p-h-t{margin-top:6px!important;font-size:13.5px}
+:root[data-theme=dark] .p-hero{background:linear-gradient(180deg,#2a2119 0%,#241c15 100%);border-color:rgba(239,215,154,.42);box-shadow:0 1px 0 rgba(239,215,154,.18)}
+:root[data-theme=dark] .p-hero .p-h-k{color:#d9b36a}
+:root[data-theme=dark] .p-hero .p-h-orn{color:#d9b36a}
+:root[data-theme=dark] .p-hero .p-h-n{color:#e0a0a8}
+:root[data-theme=dark] .p-hero .p-h-of{color:#b9a985}
+:root[data-theme=dark] .p-hero .p-h-t{color:#e0a0a8!important}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .p-hero{background:linear-gradient(180deg,#2a2119 0%,#241c15 100%);border-color:rgba(239,215,154,.42);box-shadow:0 1px 0 rgba(239,215,154,.18)}
+  :root:not([data-theme=light]) .p-hero .p-h-k{color:#d9b36a}
+  :root:not([data-theme=light]) .p-hero .p-h-orn{color:#d9b36a}
+  :root:not([data-theme=light]) .p-hero .p-h-n{color:#e0a0a8}
+  :root:not([data-theme=light]) .p-hero .p-h-of{color:#b9a985}
+  :root:not([data-theme=light]) .p-hero .p-h-t{color:#e0a0a8!important}
+}
+.p-hprog{height:3px;border-radius:2px;background:rgba(165,129,31,.15);margin:12px 2px 0;overflow:hidden}
+.p-hprog i{display:block;height:100%;background:#a5811f;width:0;border-radius:2px;transition:width .12s linear}
+:root[data-theme=dark] .p-hprog{background:rgba(239,215,154,.15)}
+:root[data-theme=dark] .p-hprog i{background:#d9b36a}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .p-hprog{background:rgba(239,215,154,.15)}
+  :root:not([data-theme=light]) .p-hprog i{background:#d9b36a}
+}
+html body #app#app#app#app #ptbox{gap:0!important}
+html body #app#app#app#app #ptbox .pt{background:#fffdf8!important;border:1px solid rgba(165,129,31,.35)!important;border-radius:18px!important;padding:16px!important;margin-top:14px!important;box-shadow:0 1px 0 rgba(165,129,31,.18)!important}
+html body #app#app#app#app #ptbox .pt::before{content:none!important}
+html body #app#app#app#app #ptbox .pt .top{display:flex!important;gap:10px!important;align-items:center!important;margin-bottom:10px!important}
+html body #app#app#app#app #ptbox .pt .top .badge{order:-1;width:26px!important;height:26px!important;min-width:26px!important;border:1px solid rgba(165,129,31,.35)!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:12px!important;color:#7d5f0e!important;background:transparent!important;font-weight:600!important;padding:0!important;line-height:1!important}
+html body #app#app#app#app #ptbox .pt .top .badge + span{display:none!important}
+html body #app#app#app#app #ptbox .pt .ptx{font-family:"Noto Naskh Arabic",var(--font-pt)!important;font-size:16px!important;line-height:1.95!important;color:#34302a!important}
+html body #app#app#app#app #ptbox .pt .ptx .p-q{color:#800020!important;font-size:17px!important;line-height:1.95!important;font-weight:400!important}
+html body #app#app#app#app #ptbox .pt .ptx .p-q::first-letter{font-size:26px;color:rgba(165,129,31,.35);font-weight:700}
+html body #app#app#app#app #ptbox .pt .ptsrc{display:block!important;border-top:1px solid rgba(165,129,31,.15);margin-top:10px!important;padding-top:10px!important;font-size:12px!important;color:#17544f!important;font-weight:600!important}
+:root[data-theme=dark] #app#app#app#app #ptbox .pt{background:#2a2119!important;border-color:rgba(239,215,154,.42)!important;box-shadow:0 1px 0 rgba(239,215,154,.18)!important}
+:root[data-theme=dark] #app#app#app#app #ptbox .pt .top .badge{color:#d9b36a!important;border-color:rgba(239,215,154,.42)!important}
+:root[data-theme=dark] #app#app#app#app #ptbox .pt .ptx{color:#efe3cf!important}
+:root[data-theme=dark] #app#app#app#app #ptbox .pt .ptx .p-q{color:#e0a0a8!important}
+:root[data-theme=dark] #app#app#app#app #ptbox .pt .ptsrc{color:#7fc3ba!important;border-top-color:rgba(239,215,154,.18)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) #app#app#app#app #ptbox .pt{background:#2a2119!important;border-color:rgba(239,215,154,.42)!important;box-shadow:0 1px 0 rgba(239,215,154,.18)!important}
+  :root:not([data-theme=light]) #app#app#app#app #ptbox .pt .top .badge{color:#d9b36a!important;border-color:rgba(239,215,154,.42)!important}
+  :root:not([data-theme=light]) #app#app#app#app #ptbox .pt .ptx{color:#efe3cf!important}
+  :root:not([data-theme=light]) #app#app#app#app #ptbox .pt .ptx .p-q{color:#e0a0a8!important}
+  :root:not([data-theme=light]) #app#app#app#app #ptbox .pt .ptsrc{color:#7fc3ba!important;border-top-color:rgba(239,215,154,.18)}
+}
+@keyframes pPtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  html body #app#app#app#app #ptbox .pt{animation:pPtIn .26s var(--p-ease-out) both}
+  html body #app#app#app#app #ptbox .pt:nth-child(2){animation-delay:.06s}
+  html body #app#app#app#app #ptbox .pt:nth-child(3){animation-delay:.12s}
+  html body #app#app#app#app #ptbox .pt:nth-child(4){animation-delay:.18s}
+  html body #app#app#app#app #ptbox .pt:nth-child(n+5){animation-delay:.24s}
+}
+@media (prefers-reduced-motion: reduce){
+  html body #app#app#app#app #ptbox .pt{animation:none!important}
+  .p-hero{transition:none}
+}
+
+/* ═══ تظبيطات ما بعد مراجعة الغلاف (١٤ ديسمبر، ٨:٣٠ م) ═══ */
+/* ١) الهيدر ما يقولش نفس الكلام اللي الغلاف بيقوله */
+#app#app#app#app.p-hero-page header.top .ttlwrap h1,
+#app#app#app#app.p-hero-page header.top .ttlwrap p{display:none!important}
+/* ٣) سطر العدد في الغلاف أهدى */
+.p-hero .p-h-of{font-size:11px!important;color:#8a7a5c!important}
+:root[data-theme=dark] .p-hero .p-h-of{color:#b9a985!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p-hero .p-h-of{color:#b9a985!important}}
+/* ٤) خانة البحث في الليلي: نفس لون الكروت، مش أخضر مزرق */
+:root[data-theme=dark] #app#app#app#app input.find,
+:root[data-theme=dark] #app#app#app#app input[type=search],
+:root[data-theme=dark] .psh-q{
+  background:#2a2119!important;border-color:rgba(239,215,154,.42)!important;color:#efe3cf!important
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) #app#app#app#app input.find,
+  :root:not([data-theme=light]) #app#app#app#app input[type=search],
+  :root:not([data-theme=light]) .psh-q{
+    background:#2a2119!important;border-color:rgba(239,215,154,.42)!important;color:#efe3cf!important
+  }
+}
+/* الستارة على شاشة فيها غلاف: العنوان اتشال، فنشيل الفراغ اللي كان مكانه */
+#app#app#app#app.p-hero-page header.top .ttlwrap{padding-top:0!important;min-height:0!important;height:auto!important}
+#app#app#app#app.p-hero-page header.top .wrap{padding-bottom:2px!important}
+#app#app#app#app.p-hero-page header.top .tbtn.p-srch{top:92px!important;inset-inline-start:14px!important}

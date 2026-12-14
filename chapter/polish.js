@@ -146,6 +146,7 @@
   function refresh() {
     try { ensureSearchBtn(); } catch (e) { }
     try { fixNumbers(doc); } catch (e) { }
+    try { chapterHero(); } catch (e) { }
     try { markQuotes(doc); } catch (e) { }
     try { decorateSearchEmpty(); } catch (e) { }
     try { decorateNoResults(); } catch (e) { }
@@ -310,6 +311,60 @@
         S.st.textContent = out.length >= 20 ? 'أول 20 نتيجة' : out.length + ' نتيجة';
       }
     }
+  }
+
+  /* ---------- غلاف الإصحاح + شريط التقدّم (بالمقاسات المتفق عليها) ---------- */
+  function chapterHero() {
+    var main = $('#app main');
+    if (!main || main.querySelector('.p-hero')) return;
+    var h2 = main.querySelector('h2.ch-title');
+    if (!h2) return;
+    var pcn = main.querySelector('.pcard .pcn');
+    var pcnTxt = pcn ? pcn.textContent.replace(/\s+/g, ' ').trim() : '';
+    var mm = pcnTxt.match(/([0-9\u0660-\u0669]+)\s*من\s*([0-9\u0660-\u0669]+)/);
+    var bookEl = $('#app header.top .ttlwrap h1');
+    var book = bookEl ? bookEl.textContent.trim() : '';
+    var cur = mm ? mm[1] : '', tot = mm ? mm[2] : '';
+    var title = h2.textContent.trim();
+
+    var el = doc.createElement('section');
+    el.className = 'p-hero';
+    el.setAttribute('aria-label', book + (cur ? ' — الإصحاح ' + cur : ''));
+    el.innerHTML =
+      '<span class="p-h-k">' + escHTML(book) + '</span>' +
+      '<svg class="p-h-orn" viewBox="0 0 60 12" width="60" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">' +
+      '<path d="M1 6h18M41 6h18"/><circle cx="30" cy="6" r="2.6"/><circle cx="22.5" cy="6" r="1.2"/><circle cx="37.5" cy="6" r="1.2"/></svg>' +
+      '<span class="p-h-n">' + escHTML(cur) + '</span>' +
+      '<span class="p-h-of">' + (tot ? 'من ' + escHTML(tot) + ' إصحاحًا' : 'الإصحاح ' + escHTML(cur)) + '</span>' +
+      '<span class="p-h-t">' + escHTML(title) + '</span>';
+
+    var prog = doc.createElement('div');
+    prog.className = 'p-hprog';
+    prog.setAttribute('aria-hidden', 'true');
+    prog.innerHTML = '<i></i>';
+
+    var anchorEl = main.querySelector('.pcard.chpc') || main.firstElementChild;
+    if (anchorEl && anchorEl.parentNode === main) {
+      main.insertBefore(el, anchorEl);
+      main.insertBefore(prog, anchorEl);
+    } else {
+      h2.parentNode.insertBefore(el, h2);
+      h2.parentNode.insertBefore(prog, h2);
+    }
+    h2.classList.add('p-h2-hidden');
+    var appEl = doc.getElementById('app');
+    if (appEl) appEl.classList.add('p-hero-page');
+
+    var bar = prog.querySelector('i');
+    var onScroll = function () {
+      var y = window.scrollY || doc.documentElement.scrollTop || 0;
+      el.classList.toggle('p-hero-min', y > 44);
+      var max = Math.max(1, (doc.documentElement.scrollHeight || 1) - (window.innerHeight || 1));
+      var p = Math.min(1, Math.max(0, y / max));
+      if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   /* ---------- النقاط: تلوين الاقتباس لوحده (لون من الأربعة) ---------- */
