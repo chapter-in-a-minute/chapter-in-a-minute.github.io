@@ -259,5 +259,50 @@ html[data-theme=dark] body #view#view header.top.df-top p,html[data-theme=night]
 /* ===== HERO v1 — كروت الإحصاء والمحتوى بنفس لغة إصحاح ===== */
 html body #view#view .df-ax,html body #app#app .df-ax{border:1px solid rgba(165,129,31,.4)!important;border-radius:18px!important;padding:16px!important;background-color:#ffffff!important}
 html body #view#view .card,html body #app#app .card{border:1px solid rgba(165,129,31,.4)!important;border-radius:18px!important;padding:16px!important;background-color:#ffffff!important;box-shadow:0 2px 10px rgba(90,60,30,.06)!important}
-html[data-theme=dark] body #view#view .df-ax,html[data-theme=night] body #view#view .df-ax,html[data-theme=dark] body #view#view .card,html[data-theme=night] body #view#view .card{border:1px solid rgba(239,215,154,.42)!important;background-color:#2a2119!important}
+html[data-theme=dark] body #view#view#view#view#view .df-ax,html[data-theme=night] body #view#view .df-ax,html[data-theme=dark] body #view#view .card,html[data-theme=night] body #view#view .card{border:1px solid rgba(239,215,154,.42)!important;background-color:#2a2119!important}
 /* ===== HERO v1 cards end ===== */
+
+/* ===== NO-MAROON v1 (day: white cards, charcoal ink; night: dark surface, light ink) ===== */
+html body #view#view header.top.df-top h1{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+html body #view#view header.top.df-top p{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+html body #view#view#view#view#view .df-ax{background-color:#ffffff!important;background-image:none!important;color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;border-color:#E5DED2!important}
+html body #view#view#view#view#view .df-ax *{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+html body #view#view#view#view#view .df-axn{background-color:#F4F1EA!important;border-color:#E5DED2!important;color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+img.df-flaticon{background:transparent!important;border-radius:18px}
+html[data-theme=dark] body #view#view header.top.df-top h1,html[data-theme=night] body #view#view header.top.df-top h1{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] body #view#view header.top.df-top p,html[data-theme=night] body #view#view header.top.df-top p{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] body #view#view#view#view#view .df-ax,html[data-theme=night] body #view#view#view#view#view .df-ax{background-color:#241d17!important;color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important;border-color:#3A332C!important}
+html[data-theme=dark] body #view#view#view#view#view .df-ax *,html[data-theme=night] body #view#view#view#view#view .df-ax *{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] body #view#view#view#view#view .df-axn,html[data-theme=night] body #view#view#view#view#view .df-axn{background-color:#3A332C!important;border-color:#3A332C!important;color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+
+/* top-row controls + credit: white surface, charcoal ink (day) */
+html body #view#view#view#view#view .df-bk,html body #view#view#view#view#view .tbtn.df-tb{background-color:#ffffff!important;background-image:none!important;color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;border:1px solid #E5DED2!important;box-shadow:none!important}
+html body #view#view#view#view#view .df-bk svg,html body #view#view#view#view#view .tbtn.df-tb svg{stroke:#1F1B18!important;color:#1F1B18!important}
+html body #view#view#view#view#view .credit-name{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+html[data-theme=dark] body #view#view#view#view#view .df-bk,html[data-theme=night] body #view#view#view#view#view .df-bk,html[data-theme=dark] body #view#view#view#view#view .tbtn.df-tb,html[data-theme=night] body #view#view#view#view#view .tbtn.df-tb{background-color:#241d17!important;color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important;border-color:#3A332C!important}
+html[data-theme=dark] body #view#view#view#view#view .credit-name,html[data-theme=night] body #view#view#view#view#view .credit-name{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+
+/* item screen: labels, verse refs, back control — no maroon */
+html body #view#view#view#view#view .df-lbl{background-color:#ffffff!important;color:#3A332C!important;-webkit-text-fill-color:#3A332C!important;border-color:#E5DED2!important}
+html body #view#view#view#view#view .df-vref,html body #view#view#view#view#view .df-vn{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+html body #view#view#view#view#view .bk{background-color:#ffffff!important;background-image:none!important;color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;border:1px solid #E5DED2!important}
+html body #view#view#view#view#view .bk svg{stroke:#1F1B18!important}
+html body #view#view#view#view#view .df-bar b,html body #view#view#view#view#view .df-bar .tt b{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+html[data-theme=dark] body #view#view#view#view#view .df-lbl,html[data-theme=night] body #view#view#view#view#view .df-lbl{background-color:#241d17!important;color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important;border-color:#3A332C!important}
+html[data-theme=dark] body #view#view#view#view#view .df-vref,html[data-theme=night] body #view#view#view#view#view .df-vref,html[data-theme=dark] body #view#view#view#view#view .df-vn,html[data-theme=night] body #view#view#view#view#view .df-vn{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] body #view#view#view#view#view .bk,html[data-theme=night] body #view#view#view#view#view .bk{background-color:#241d17!important;color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important;border-color:#3A332C!important}
+html[data-theme=dark] body #view#view#view#view#view .df-bar b,html[data-theme=night] body #view#view#view#view#view .df-bar b{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+
+/* body copy in item screen: charcoal instead of muted brown (4.41 -> 11+) */
+html body #view#view#view#view#view .df-sec p,html body #view#view#view#view#view .df-sec li,html body #view#view#view#view#view .df-sec b{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+html[data-theme=dark] body #view#view#view#view#view .df-sec p,html[data-theme=night] body #view#view#view#view#view .df-sec p,html[data-theme=dark] body #view#view#view#view#view .df-sec li,html[data-theme=night] body #view#view#view#view#view .df-sec li{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+
+/* verse text + "open chapter" link: readable in both themes */
+html body #view#view#view#view#view .df-vt,html body #view#view#view#view#view .df-v b{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+html body #view#view#view#view#view .df-open{background-color:#ffffff!important;background-image:none!important;color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;border:1px solid #E5DED2!important}
+html[data-theme=dark] body #view#view#view#view#view .df-vt,html[data-theme=night] body #view#view#view#view#view .df-vt,html[data-theme=dark] body #view#view#view#view#view .df-v b,html[data-theme=night] body #view#view#view#view#view .df-v b{color:#e6bf5e!important;-webkit-text-fill-color:#e6bf5e!important}
+html[data-theme=dark] body #view#view#view#view#view .df-open,html[data-theme=night] body #view#view#view#view#view .df-open{background-color:#241d17!important;color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important;border-color:#3A332C!important}
+
+/* last maroon: object/quote card border */
+html body #view#view#view#view#view .df-obj{border-color:#E5DED2!important;background-color:#ffffff!important}
+html[data-theme=dark] body #view#view#view#view#view .df-obj,html[data-theme=night] body #view#view#view#view#view .df-obj{border-color:#3A332C!important;background-color:#241d17!important}
