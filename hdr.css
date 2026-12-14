@@ -1,6 +1,6 @@
 /* ===== بيت أبويا — الهيدر الموحد (مكوّن واحد لكل الصفحات) ===== */
-:root{--hdr-gold:#b08d3f;--hdr-wine:#7c2233;--hdr-mut:#6b5d4d;--hdr-bg:#f7f4ee;--hdr-card:#fffdf7}
-html[data-theme="dark"]{--hdr-gold:#d9b36a;--hdr-wine:#d08a97;--hdr-mut:#b3a69b;--hdr-bg:#171310;--hdr-card:#241d17}
+:root{--hdr-gold:#b08d3f;--hdr-wine:#1F1B18;--hdr-mut:#6b5d4d;--hdr-bg:#f7f4ee;--hdr-card:#fffdf7}
+html[data-theme="dark"]{--hdr-gold:#d9b36a;--hdr-wine:#1F1B18;--hdr-mut:#b3a69b;--hdr-bg:#171310;--hdr-card:#241d17}
 header.aerf-hdr{position:sticky;top:0;z-index:40;display:flex;flex-direction:column;align-items:center;
   gap:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;background:var(--hdr-bg);
   border:0;box-shadow:0 1px 0 rgba(176,141,63,.25)}
@@ -44,10 +44,10 @@ header.aerf-hdr .hwrap>.ib .bl{font-size:12px;padding:2px 10px 2px 8px}
 header[data-appbar]{transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .2s ease;will-change:transform}
 html.appbar-hidden header[data-appbar]{transform:translateY(-100%)}
 .appbar-chip{position:fixed;top:0;inset-inline:0;z-index:19;height:38px;display:flex;align-items:center;justify-content:center;
-  padding:0 14px;background:var(--bg);color:#7c2233;font-family:'Almarai700',var(--font-head);font-weight:700;font-size:15px;
+  padding:0 14px;background:var(--bg);color:#1F1B18;font-family:'Almarai700',var(--font-head);font-weight:700;font-size:15px;
   border-bottom:1px solid rgba(176,141,63,.45);transform:translateY(-102%);transition:transform .28s cubic-bezier(.2,.7,.3,1);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-theme=dark] .appbar-chip{background:#171310;color:#d08a97;border-bottom-color:rgba(217,179,106,.45)}
+html[data-theme=dark] .appbar-chip{background:#171310;color:#EDE6DC;border-bottom-color:rgba(217,179,106,.45)}
 html.appbar-hidden .appbar-chip{transform:none}
 @media(prefers-reduced-motion:reduce){header[data-appbar],.appbar-chip{transition:none}}
 

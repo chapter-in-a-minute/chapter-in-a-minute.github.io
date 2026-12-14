@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta name="app-build" content="hub-20261214-1950">
+<meta name="app-build" content="hub-20261214-1960">
 <script src="/build-watch.js" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -183,6 +183,10 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
 
 </style>
 <style id="align-about">#app #aboutBtn{display:block;box-sizing:border-box;--cw:320px;--g:10px;width:min(calc(100% - 28px),calc(2*var(--cw) + var(--g)));margin:24px auto 6px!important}@media(min-width:700px){#app #aboutBtn{--g:12px}}@media(min-width:1000px){#app #aboutBtn{--cw:280px}}</style>
+<style id="no-maroon-vars">/* one variable kills the maroon: charcoal in day, light ink at night */
+:root{--wine:#1F1B18!important;--gb-wine:#1F1B18!important;--maroon:#1F1B18!important}
+html[data-theme="dark"]{--wine:#EDE6DC!important;--gb-wine:#EDE6DC!important;--maroon:#EDE6DC!important;--wine-d:#EDE6DC!important;--gb-wine-d:#EDE6DC!important}
+</style>
 </head>
 <body>
 <div id="app"><div class="wrap" data-lvl="home">
@@ -288,6 +292,24 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
   html body #app #home .grid{grid-template-columns:repeat(3,1fr)!important;align-items:stretch!important}
   html body #app #home .grid > a.card{width:100%!important;height:100%!important}
 }
+</style>
+<style id="no-maroon-hub">/* no-maroon: hub (day white controls + charcoal ink, night readable) */
+:root:root:root:root:root:root:root:root body header.aerf-hdr h1,:root:root:root:root:root:root:root:root body header.aerf-hdr .h1,:root:root:root:root:root:root:root:root body .hero h1{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+:root:root:root:root:root:root:root:root body .credit-name,:root:root:root:root:root:root:root:root body header.aerf-hdr p{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+:root:root:root:root:root:root:root:root body header.aerf-hdr .thm{background-color:#ffffff!important;background-image:none!important;color:#1F1B18!important;border:1px solid #E5DED2!important}
+:root:root:root:root:root:root:root:root body header.aerf-hdr .thm svg,:root:root:root:root:root:root:root:root body header.aerf-hdr .thm svg *{stroke:#1F1B18!important;color:#1F1B18!important}
+:root:root:root:root:root:root:root:root body .qc{background-color:#ffffff!important;color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;border:1px solid #E5DED2!important}
+:root:root:root:root:root:root:root:root body .tk{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+:root:root:root:root:root:root:root:root body a.card,:root:root:root:root:root:root:root:root body a.row{background-color:#ffffff!important;color:#1F1B18!important}
+:root:root:root:root:root:root:root:root body a.card *,:root:root:root:root:root:root:root:root body a.row *{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body header.aerf-hdr h1,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .hero h1{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .credit-name,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body header.aerf-hdr p{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body header.aerf-hdr .thm{background-color:#241d17!important;color:#EDE6DC!important;border-color:#3A332C!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body header.aerf-hdr .thm svg,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body header.aerf-hdr .thm svg *{stroke:#EDE6DC!important;color:#EDE6DC!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .qc{background-color:#241d17!important;color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important;border-color:#3A332C!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .tk{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body a.card,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body a.row{background-color:#241d17!important;color:#EDE6DC!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body a.card *,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body a.row *{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
 </style>
 </body>
 </html>
