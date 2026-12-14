@@ -1317,7 +1317,8 @@
     if (pendingHour) { var ph = pendingHour; pendingHour = null; loadItem(ph.file, ph.id, ph.sec, ph.part); }
     if (pendingDay) {
       var pdd = pendingDay; pendingDay = null;
-      pwDay(pdd).then(paintDay).catch(function () {
+      /* اليوم والفهرس مع بعض: أزرار «اليوم السابق/التالي» بتتظبط من فهرس الأسبوع */
+      Promise.all([pwDay(pdd), pwIndex()]).then(function (r) { paintDay(r[0]); }).catch(function () {
         var b0 = document.getElementById('pday');
         if (b0) b0.innerHTML = '<div class="empty">اليوم ما اتحمّلش. جرّب تفتحه تاني، ولو المشكلة فضلت افتح التطبيق من النت مرة واحدة.</div>';
       });
