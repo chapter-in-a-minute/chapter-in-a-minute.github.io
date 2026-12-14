@@ -83,5 +83,48 @@ try{
   });
 })();
 </script>
+<style id="no-maroon">
+/* ===== no-maroon palette (v1) — append as <style id="no-maroon"> before </body> =====
+   day:   surfaces white, ink #1F1B18, secondary #3A332C, hairline #E5DED2
+          selected: filled #1F1B18 with #FFFFFF ink
+   dark:  ink #EDE6DC, selected surface #3A332C with #FFFFFF ink
+   no maroon anywhere. */
+html body #app#app#app .btn,html body #app#app#app .tbtn,html body #app#app#app .tab,
+html body #app#app#app .chip,html body #app#app#app .fchip,html body #app#app#app button,
+html body #app#app#app a.btn,html body #app#app#app .bkhub,html body #app#app#app .kbtn,
+html body #app#app#app .kchip,html body #app#app#app .kallbtn,html body #app#app#app .railb,
+html body #app#app#app .pillbtn,html body #app#app#app .ib{
+  background-color:#ffffff!important;background-image:none!important;
+  color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;
+  border:1px solid #E5DED2!important;text-shadow:none!important;box-shadow:none!important}
+html body #app#app#app .btn:not(.on):not([aria-pressed="true"]):not(.sel) svg,
+html body #app#app#app .tbtn svg,html body #app#app#app .chip svg{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+/* selected = filled, inverted, no colour change */
+html body #app#app#app .btn.on,html body #app#app#app .tbtn.on,html body #app#app#app .chip.on,
+html body #app#app#app [aria-pressed="true"],html body #app#app#app [aria-selected="true"],
+html body #app#app#app [aria-current],html body #app#app#app .sel,html body #app#app#app .active{
+  background-color:#1F1B18!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;border-color:#1F1B18!important}
+/* headings + body ink */
+html body #app#app#app h1,html body #app#app#app h2,html body #app#app#app h3,
+html body #app#app#app .tt,html body #app#app#app .nm,html body #app#app#app .ttl{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+html body #app#app#app p,html body #app#app#app small,html body #app#app#app .sub,
+html body #app#app#app .ct,html body #app#app#app .lead,html body #app#app#app .credit-name{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+/* dark: same rules, dark surfaces */
+html[data-theme="dark"] body #app#app#app .btn,html[data-theme="dark"] body #app#app#app .tbtn,
+html[data-theme="dark"] body #app#app#app .tab,html[data-theme="dark"] body #app#app#app .chip,
+html[data-theme="dark"] body #app#app#app button,html[data-theme="dark"] body #app#app#app .bkhub,
+html[data-theme="dark"] body #app#app#app .kbtn,html[data-theme="dark"] body #app#app#app .kchip,
+html[data-theme="dark"] body #app#app#app .kallbtn,html[data-theme="dark"] body #app#app#app .railb,
+html[data-theme="dark"] body #app#app#app .pillbtn,html[data-theme="dark"] body #app#app#app .ib{
+  background-color:#241d17!important;color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important;border-color:#3A332C!important}
+html[data-theme="dark"] body #app#app#app .btn.on,html[data-theme="dark"] body #app#app#app .chip.on,
+html[data-theme="dark"] body #app#app#app [aria-pressed="true"],html[data-theme="dark"] body #app#app#app [aria-selected="true"],
+html[data-theme="dark"] body #app#app#app .sel,html[data-theme="dark"] body #app#app#app .active{
+  background-color:#3A332C!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
+html[data-theme="dark"] body #app#app#app h1,html[data-theme="dark"] body #app#app#app h2,
+html[data-theme="dark"] body #app#app#app h3,html[data-theme="dark"] body #app#app#app p,
+html[data-theme="dark"] body #app#app#app small{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+
+</style>
 </body>
 </html>
