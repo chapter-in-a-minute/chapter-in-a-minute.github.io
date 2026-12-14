@@ -122,3 +122,10 @@ html body #app#app#app .bkhub,html body #app#app .bkhub,html body a.bkhub.bkhub{
 
 html .appbar-chip .appbar-chip-t{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
 html[data-theme=dark] .appbar-chip .appbar-chip-t,html[data-theme=night] .appbar-chip .appbar-chip-t{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+
+/* ==== stage1: button colours from katamares 84cfa46 (colours only) ==== */
+html body .btn,html body .tbtn,html body .tab,html body .chip,html body .fchip,html body .bkhub,html body .kbtn,html body .kchip,html body .kallbtn,html body .railb,html body .pillbtn,html body .daybtn,html body .daychip,html body #backPill,html body .bk,html body .qc,html body .appbar-back,html body .saints-back{
+  background-color:#FFFDF8!important;background-image:none!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+html[data-theme=dark] body .btn,html[data-theme=dark] body .tbtn,html[data-theme=dark] body .chip,html[data-theme=dark] body .bkhub,html[data-theme=dark] body .kbtn,html[data-theme=dark] body .pillbtn,html[data-theme=dark] body .daybtn,html[data-theme=dark] body .bk,html[data-theme=dark] body .qc,html[data-theme=dark] body .appbar-back,html[data-theme=dark] body .saints-back,
+html[data-theme=night] body .btn,html[data-theme=night] body .tbtn,html[data-theme=night] body .chip,html[data-theme=night] body .bkhub,html[data-theme=night] body .pillbtn,html[data-theme=night] body .daybtn,html[data-theme=night] body .bk,html[data-theme=night] body .qc,html[data-theme=night] body .appbar-back,html[data-theme=night] body .saints-back{
+  background-color:#241d17!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
