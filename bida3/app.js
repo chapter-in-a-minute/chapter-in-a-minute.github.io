@@ -70,26 +70,28 @@
     return it[0] || null;
   }
 
-  /* ---------------- app bar ---------------- */
-  function bar(title, sub, backHref, opts) {
-    var s = settings();
-    return '<div class="appbar">' +
-      (backHref ? '<a class="bk" href="' + backHref + '" aria-label="رجوع">›</a>' : '') +
-      '<div class="tt"><b>' + esc(title) + '</b>' + (sub ? '<i>' + esc(sub) + '</i>' : '') + '</div>' +
-      '<div class="tools">' +
+  /* ---------------- الستارة العلوية (نفس تسبيح / عظات المناسبات / إصحاح) ---------------- */
+  var I_BKAR = '<svg class="bkar" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>';
+  var I_SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"></path></svg>';
+  var I_MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"></path></svg>';
+
+  function bar(title, sub, backHref) {
+    return '<a class="bk hback" href="' + (backHref || '/') + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' +
+      '<header class="top">' +
+      '<button class="tbtn hthm" type="button" data-act="night" aria-label="الوضع الليلي">' + I_SUN + I_MOON + '</button>' +
+      '<img src="icons/icon-192.png" alt="" width="84" height="84">' +
+      '<h1>بدع وهرطقات</h1>' +
+      '<p>العقيدة والبدع والهرطقات والرد الأرثوذكسي</p><span class="rule"></span>' +
+      '</header>' +
+      '<div class="homebar htools">' +
       '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-      '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="الوضع الليلي">' + (s.night ? '☀' : '☾') + '</button>' +
-      '</div></div>';
+      '</div>';
   }
 
   /* ---------------- home ---------------- */
   function homeView() {
     var h = bar('بدع وهرطقات', '', '/');
-    h += '<header class="top">' +
-      '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
-      '<h1>بدع وهرطقات</h1>' +
-      '<p>العقيدة والبدع والهرطقات والرد الأرثوذكسي</p><span class="rule"></span></header>';
     h += '<div class="sbox" id="sbox">' +
       '<svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>' +
       '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في العقيدة والبدع والهرطقات" aria-label="بحث">' +
@@ -418,7 +420,7 @@
     else if (act === 'night') {
       s.night = !s.night; setSettings(s);
       [].forEach.call(document.querySelectorAll('[data-act="night"]'), function (x) {
-        x.textContent = s.night ? '☀' : '☾';
+        if (!x.querySelector('svg')) x.textContent = s.night ? '☀' : '☾';
         x.classList.toggle('on', s.night);
       });
       var m = document.querySelector('meta[name="theme-color"]');
