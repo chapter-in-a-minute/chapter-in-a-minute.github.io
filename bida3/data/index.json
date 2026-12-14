@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261214-1485",
+ "build": "bida3-20261214-1535",
  "branches": [
   {
    "id": "aqida",
@@ -88,6 +88,16 @@
    "group": "القرن الرابع"
   },
   {
+   "id": "donatism",
+   "branch": "bida3",
+   "topic": null,
+   "order": 40,
+   "title": "الدوناتية: السرّ مربوط بالخادم",
+   "short": "الدوناتية",
+   "era": "311 م",
+   "group": "القرن الرابع"
+  },
+  {
    "id": "eutychianism",
    "branch": "haraqat",
    "topic": null,
@@ -169,9 +179,9 @@
   },
   {
    "id": "montanism",
-   "branch": "haraqat",
+   "branch": "bida3",
    "topic": null,
-   "order": 30,
+   "order": 25,
    "title": "المونتانية: النبوة الجديدة والتشدد النسكي",
    "short": "المونتانية",
    "era": "ج. 156 م",
@@ -186,6 +196,16 @@
    "short": "النسطورية",
    "era": "428 م",
    "group": "القرن الخامس"
+  },
+  {
+   "id": "novatianism",
+   "branch": "bida3",
+   "topic": null,
+   "order": 30,
+   "title": "النوفاتية: لا رجوع بعد السقوط",
+   "short": "النوفاتية",
+   "era": "250 م",
+   "group": "القرن الثالث"
   },
   {
    "id": "origenism",
