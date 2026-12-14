@@ -169,9 +169,10 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(12.5px*var(--z));pad
 .fstrip h2{font-family:var(--head);font-size:calc(17px*var(--z));margin:0;font-weight:800;display:flex;align-items:center;gap:8px}
 .fstrip h2::before{content:"";width:4px;height:18px;border-radius:3px;background:var(--gold)}
 .fstrip .fh p{margin:0;font-size:calc(13px*var(--z));color:var(--ink2)}
-.fgrid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:700px){.fgrid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.fgrid{grid-template-columns:repeat(3,1fr)}}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fgrid>*{min-width:0}
+@media(min-width:700px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fcard{display:flex;gap:12px;align-items:center;background:linear-gradient(140deg,#fffdf8,#f7efdd);border:1px solid var(--gold);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);text-decoration:none;color:inherit}
 :root[data-theme=dark] .fcard{background:linear-gradient(140deg,#1a262c,#15201f);border-color:#5b4a20}
 .fav{width:58px;height:58px;flex:none;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:24px;color:#fff;background:linear-gradient(145deg,#a97b22,#7a5612)}
