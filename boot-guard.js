@@ -22,6 +22,7 @@
     ['/part4/', ['part4-'], ['part4:', 'part4.']],
     ['/drasat/', ['drasat-'], ['drasat:', 'drasat.']],
     ['/kapsulat/', ['kaps-'], ['kaps:', 'kaps.']],
+    ['/defa3iyat/', ['dfa-'], ['dfa:', 'dfa.']],
     ['/privacy/', ['hub-shell-'], ['hub:', 'hub.']]
   ];
   var pref = [], storePref = [];

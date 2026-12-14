@@ -16,7 +16,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
   var PREFIXES = ["hub-shell-"];
   var SCOPE_PATH = '/';
   var DEPS = [];
-  var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/", "/saints/", "/drasat/"];
+  var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/", "/saints/", "/drasat/", "/defa3iyat/"];
   /* ملفات البيت نفسه اللي بتعيش جوه مسار تطبيق تاني: مستثناة من الاستثناء */
   var ALLOW = ["/chapter/books.json", "/saints/7-c014.jpg", "/search-index.json"];
 
@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub-20261214-1750';
+const BUILD = 'hub-20261214-1815';
 const SHELL = 'hub-shell-' + BUILD;
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -346,7 +346,7 @@ self.addEventListener('fetch', e => {
   // kapsula-editor و kapsula و part4 و privacy، فلما عامل تطبيق لسه
   // ما اشتغلش (أول زيارة) أو فشل تسجيله، الجذر كان بياخد المسار ويرجّع صفحته.
   if (CROSS.indexOf(url.pathname) >= 0) { e.respondWith(cross(req)); return; }
-  if (/^\/(katamares|bible-characters|p-oudq13o7z7f966dgwofy5pig|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|part4|privacy)(\/|$)/.test(url.pathname)) return;
+  if (/^\/(katamares|bible-characters|p-oudq13o7z7f966dgwofy5pig|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|part4|privacy|defa3iyat)(\/|$)/.test(url.pathname)) return;
   if (req.mode === 'navigate') { e.respondWith(navigation(req)); return; }
   // apps.json: network first so new apps appear, fall back to cache
   if (url.pathname.endsWith('/apps.json')) {
