@@ -788,6 +788,7 @@ function route() {
         const b = BOOKS.find(x => x.id === h[1]);
         if (b) return h[2] ? viewChapter(b, String(h[2])) : viewBook(b);
     }
+    if (h[0] === 'aq') { if (typeof aqRoute === 'function') return aqRoute(h); }
     if (h[0] === 's') return viewSearch(decodeURIComponent(h[1] || ''));
     if (h[0] === 't' && h[1]) return viewTestament(String(h[1]).toUpperCase() === 'NT' ? 'NT' : 'OT');
     viewIndex();
@@ -911,6 +912,7 @@ function viewIndex() {
     <button class="cq" data-act="search"><span class="qi">⌕</span><span>بحث</span></button>
     <button class="cq" data-act="upd"><span class="qi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v4.2h-4.2"/></svg></span><span>حدث الآن</span></button>
   </div>
+  <a class="aqentry" href="#/aq"><span class="aqe-i" aria-hidden="true">✝</span><span class="t"><span class="k">العقيدة والبدع</span><span class="n">أبواب العقيدة والهرطقات بشواهد الآباء ومجامعها — نفس مادة تطبيق «بدع وهرطقات»</span></span><span class="go" aria-hidden="true">‹</span></a>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
     <span class="r"><span>تقدّمك في القراءة</span></span>
     <span class="prow2"><span>العهد القديم</span><b dir="ltr">${ar(otR)} / ${ar(otT)}</b></span>
@@ -1196,7 +1198,7 @@ async function viewChapter(b, kIn, keepTab) {
     if (b.ap) { try { { const c = await getApoloCh(b, cnum); if (c && c.n) { apO = (c.objections || []).length; apD = (c.doctrines || []).length; if (apO || apD) apCh = c; } } } catch (e) { } }
     let ap2ForCh = [];
     if (ap2Has(b)) { try { const a2 = await getApolo2(b); const objs = (a2 && a2.book && a2.book.objections) || []; if (objs.length) ap2ForCh = objs.filter(o => ap2InCh(o.title, cnum, b.ch.length)); } catch (e) { } }
-    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0, rinRows.length > 0);
+    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, true, rinRows.length > 0);
     if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2>${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
@@ -1261,7 +1263,13 @@ async function viewChapter(b, kIn, keepTab) {
     } else if (curTab === 'apolo' || curTab === 'apold') {
         const isO = curTab === 'apolo';
         const list = (isO && ap2ForCh.length) ? ap2ForCh : (apCh ? (isO ? (apCh.objections || []) : (apCh.doctrines || [])) : []);
-        body += (list.length ? `<input class="find" data-find="ap" placeholder="${isO ? 'ابحث في الشبهات والردود' : 'ابحث في العقائد'}" aria-label="${isO ? 'بحث في الدفاعيات' : 'بحث في العقيدة'}">` : '') + (list.length ? apoloBody(isO ? list : [], isO ? [] : list, st.ap == null ? -1 : st.ap) : `<div class="box">${isO ? 'لا يوجد محتوى دفاعي لهذا الإصحاح بعد.' : 'لا يوجد محتوى عقائدي لهذا الإصحاح بعد.'}</div>`);
+        if (isO) {
+            body += (list.length ? `<input class="find" data-find="ap" placeholder="ابحث في الشبهات والردود" aria-label="بحث في الدفاعيات">` : '') + (list.length ? apoloBody(list, [], st.ap == null ? -1 : st.ap) : `<div class="box">لا يوجد محتوى دفاعي لهذا الإصحاح بعد.</div>`);
+        } else {
+            /* قسم العقيدة: المادة من تطبيق «بدع وهرطقات» — نفس الأبواب والعناصر والشواهد، بتتحدّث لوحدها */
+            if (window.aqTabShell) body += aqTabShell(b, n);
+            if (list.length) body += `<h3 class="aph">عقائد من تفسير الإصحاح</h3><input class="find" data-find="ap" placeholder="ابحث في العقائد" aria-label="بحث في العقيدة"><div class="secs">${apoloBoxes(list, 'd', st.ap == null ? -1 : st.ap, 0)}</div>`;
+        }
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }
@@ -1275,6 +1283,7 @@ async function viewChapter(b, kIn, keepTab) {
     body += `<div class="actions"><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i - 1])}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i + 1])}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
     $app.querySelector('main').innerHTML = body;
     placeYt();
+    if (curTab === 'apold' && window.aqMountTab) aqMountTab(b, n);
 
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
     const cardTab = curTab === 'tafsir' || curTab === 'fathers' || curTab === 'bg' || curTab === 'apolo' || curTab === 'apold';
@@ -1416,7 +1425,9 @@ function setupSW() {
     let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { reloaded = true; });
 }
-window.addEventListener('hashchange', route);
+/* ملاحظة (١٤ ديسمبر): كان فيه مستمع hashchange تاني فوق بيعمل route() كمان،
+   فكل تنقّل كان بيترسم مرتين وpending (تعليم الآية) بيتاكل في الرسمة التانية.
+   المستمع الواحد اللي فوق كفاية. */
 (async function init() {
     setupSW();
     /* هيكل تحميل فوري: أول فتحة على نت ضعيف كانت شاشة فاضية لحد ما الفهرس يوصل (١١ ديسمبر ٢٠٢٦) */
