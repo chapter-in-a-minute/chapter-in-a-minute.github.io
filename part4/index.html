@@ -207,5 +207,15 @@ setTimeout(go,600);setTimeout(go,1500);})();
     }).observe(document.documentElement, { childList: true, subtree: true });
   } catch(e){}
 })();</script>
+<style id="b23-3cols">
+@media (max-width:819px){
+  html body #view .plist{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;grid-auto-rows:1fr!important}
+  html body #view .plist>a.pcard{height:100%!important;box-sizing:border-box!important}
+}
+@media (min-width:820px){
+  html body #view .plist{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;grid-auto-rows:1fr!important}
+  html body #view .plist>a.pcard{height:100%!important}
+}
+</style>
 </body>
 </html>
