@@ -16,7 +16,7 @@
   function settings() { return load(K_SET, { night: false, fs: 100 }); }
   function applySettings() {
     var s = settings();
-    document.documentElement.setAttribute('data-theme', s.night ? 'dark' : 'day');
+    document.documentElement.setAttribute('data-theme', s.night ? 'night' : 'day');
     document.documentElement.style.setProperty('--fs', s.fs + '%');
   }
   function setSettings(s) { save(K_SET, s); applySettings(); }
@@ -130,53 +130,17 @@
         panel.innerHTML = '<div class="df-box">بنود هذا المحور قيد الكتابة. البنود التفسيرية الموجودة في الإصحاحات موصولة من مدخل «آيات».</div>';
         return;
       }
-      var groups = {}, order = [];
+      var ax = AX[OPEN_AXIS] || {};
+      var h = '<div class="df-panel-h"><span>' + esc(ax.title || '') + '</span> · <span>' + items.length + ' بندًا</span></div>';
+      h += '<div class="df-btn-grid">';
       items.forEach(function (it) {
-        if (!groups[it.b]) { groups[it.b] = { name: it.bn, items: [] }; order.push(it.b); }
-        groups[it.b].items.push(it);
-      });
-      var h = '<div class="df-groups">';
-      var cur = items.filter(function (it) { return it.cur; });
-      if (cur.length) {
-        h += '<div class="df-grp open df-cur"><div class="df-grp-h df-grp-static">' +
-          '<span class="df-grp-n">' + cur.length + '</span>' +
-          '<span class="df-grp-t">بنود المحور</span></div><div class="df-items">';
-        cur.forEach(function (it) {
-          h += '<a class="df-item-card df-card-cur" href="#/i/' + it.b + '/' + it.id + '">' +
-            '<span class="df-ic-t">' + esc(it.t) + '</span>' +
-            '<span class="df-ic-m">' + esc(it.bn) + (it.c ? ' · الإصحاح ' + it.c : '') + '</span></a>';
-        });
-        h += '</div></div>';
-      }
-      order.forEach(function (bid) {
-        var g = groups[bid], open = OPEN_BOOK === bid;
-        h += '<div class="df-grp' + (open ? ' open' : '') + '">' +
-          '<button class="df-grp-h" type="button" data-book="' + bid + '" aria-expanded="' + open + '">' +
-          '<span class="df-grp-n">' + g.items.length + '</span>' +
-          '<span class="df-grp-t">' + esc(g.name) + '</span><span class="df-chev">›</span></button>';
-        if (open) {
-          h += '<div class="df-items">';
-          g.items.forEach(function (it) {
-            h += '<a class="df-item-card" href="#/i/' + it.b + '/' + it.id + '">' +
-              '<span class="df-ic-t">' + esc(it.t) + '</span>' +
-              '<span class="df-ic-m">' + esc(g.name) + (it.c ? ' · الإصحاح ' + it.c : '') + '</span></a>';
-          });
-          h += '</div>';
-        }
-        h += '</div>';
+        h += '<a class="df-bbtn" href="#/i/' + it.b + '/' + it.id + '">' +
+          '<span class="df-bbtn-t">' + esc(it.t) + '</span>' +
+          '<span class="df-bbtn-m">' + esc(it.bn) + (it.c ? ' · الإصحاح ' + it.c : '') + '</span></a>';
       });
       h += '</div>';
       panel.innerHTML = h;
-      panel.querySelectorAll('[data-book]').forEach(function (b) {
-        b.onclick = function () {
-          var id = b.getAttribute('data-book');
-          OPEN_BOOK = (OPEN_BOOK === id) ? null : id;
-          openAxisPanel();
-          var g = panel.querySelector('.df-grp.open');
-          if (g && g.scrollIntoView) g.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        };
-      });
-    }).catch(function (e) {
+    }).catch(function () {
       panel.innerHTML = '<div class="df-box">تعذّر تحميل البنود. تأكد من الاتصال في أول فتح.</div>';
     });
   }
@@ -315,14 +279,14 @@
       VERSES = r[1];
       var ids = (VERSES[bid] || {})[ch] || [];
       var h = appbar(b.name, 'الإصحاح ' + ch, '#/v/' + bid, toolsRow());
-      h += '<div class="df-chap">';
+      h += '<div class="df-chap"><div class="df-btn-grid">';
       ids.forEach(function (id) {
         var it = b._items[id];
         if (!it) return;
-        h += '<a class="df-item-card" href="#/i/' + bid + '/' + id + '"><span class="df-ic-t">' + esc(it.title) + '</span></a>';
+        h += '<a class="df-bbtn" href="#/i/' + bid + '/' + id + '"><span class="df-bbtn-t">' + esc(it.title) + '</span></a>';
       });
       if (!ids.length) h += '<div class="df-box">لا شبهات مسجّلة في هذا الإصحاح.</div>';
-      h += '</div>';
+      h += '</div></div>';
       h += '<a class="df-open" target="_blank" rel="noopener" href="' + CHAP + bid + '/' + ch + '">افتح الإصحاح في «إصحاح × دقيقة»</a>';
       VIEW.innerHTML = h;
       bindChrome();
