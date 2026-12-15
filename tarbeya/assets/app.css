@@ -467,3 +467,91 @@ html[data-theme="dark"] .ansbox.missing{background:#2a1c22;border-color:#5c3542}
 }
 .vloose{margin:10px 0 4px}
 @media (prefers-reduced-motion:reduce){.vbox .verse{animation:none}}
+
+/* ===== رسمتان تفاعليتان (الصليب · دايرة الأسماء) — من figures-embed ===== */
+.tfig{
+  --tfig-bg:var(--bg,#f5efe3);--tfig-surface:var(--surface,#fff);--tfig-wine:var(--wine,#7c2233);
+  --tfig-gold:var(--gold,#b08d3f);--tfig-ink:var(--ink,#1f1b18);--tfig-ink2:var(--ink2,#6b5d4d);
+  --tfig-line:var(--line,#e0d5c0);--tfig-chip:var(--chip,#f3ece0);
+  --tfig-sh:0 1px 2px rgba(124,34,51,.06),0 10px 24px rgba(124,34,51,.08);
+  background:var(--tfig-bg);color:var(--tfig-ink);direction:rtl;line-height:1.6;
+  font-family:"HubPlex","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:14px 12px 16px;border-radius:22px;margin:0 auto 18px;max-width:520px;
+}
+.tfig *{box-sizing:border-box}
+.tfig-h{text-align:center;margin:0 0 8px}
+.tfig-h .kick{display:inline-block;font-size:11.5px;font-weight:700;color:var(--tfig-wine);
+  background:rgba(176,141,63,.14);border:1px solid rgba(176,141,63,.35);border-radius:999px;padding:2px 10px}
+.tfig-h h2{margin:8px 0 0;font-size:17px;line-height:1.45;font-weight:700}
+.tfig-h .sub{margin:4px 0 0;font-size:12px;color:var(--tfig-ink2)}
+.tfig-hint{font-size:11.5px;color:var(--tfig-ink2);text-align:center;margin:7px 0 0}
+/* ===== الصليب ===== */
+.tfig-stage{position:relative;height:clamp(248px,70vw,318px);max-width:420px;margin:10px auto 2px}
+.tfig-col{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between}
+.tfig-col-r{right:0}.tfig-col-l{left:0}
+.tfig-crosssvg{position:absolute;left:50%;top:0;height:100%;width:auto;transform:translateX(-50%);
+  filter:drop-shadow(0 10px 16px rgba(124,34,51,.16))}
+.tfig-num{width:40px;height:40px;padding:0;border-radius:50%;background:var(--tfig-surface);
+  border:1.5px solid var(--tfig-gold);color:var(--tfig-wine);font:700 15px/1 "HubPlex","Cairo",system-ui,sans-serif;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 1px 2px rgba(124,34,51,.08),0 6px 14px rgba(124,34,51,.10);
+  transition:transform .22s cubic-bezier(.2,.8,.25,1),background .2s,color .2s,box-shadow .22s}
+.tfig-num:active{transform:scale(.94)}
+.tfig-num[aria-expanded="true"]{background:var(--tfig-wine);color:#fff;border-color:var(--tfig-wine);
+  transform:scale(1.16);box-shadow:0 8px 20px rgba(124,34,51,.34)}
+/* ===== دايرة الأسماء ===== */
+.tfig-ring{position:relative;width:100%;max-width:396px;margin:8px auto 2px;aspect-ratio:1/1;
+  --r:clamp(104px,31vw,140px)}
+.tfig-core{position:absolute;left:50%;top:50%;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#fffaf0,#f2e2c0 72%);border:2.5px solid var(--tfig-gold);
+  box-shadow:0 1px 2px rgba(124,34,51,.06),0 12px 26px rgba(124,34,51,.13),inset 0 0 0 6px rgba(255,255,255,.5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-weight:700;font-size:13px;line-height:1.35;color:var(--tfig-wine);padding:8px}
+.tfig-name{position:absolute;left:50%;top:50%;width:86px;height:86px;margin:-43px 0 0 -43px;padding:4px;border-radius:50%;
+  background:var(--tfig-surface);border:1.5px solid var(--tfig-gold);color:var(--tfig-ink);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;
+  box-shadow:0 1px 2px rgba(124,34,51,.07),0 8px 18px rgba(124,34,51,.09);
+  transform:rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
+  transition:transform .28s cubic-bezier(.2,.8,.25,1),background .2s,color .2s,box-shadow .22s,border-color .2s}
+.tfig-name b{font-weight:700;font-size:11px;line-height:1.25}
+.tfig-name i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--tfig-gold);line-height:1.2}
+.tfig-name[aria-expanded="true"]{background:var(--tfig-wine);color:#fff;border-color:var(--tfig-wine);
+  box-shadow:0 12px 26px rgba(124,34,51,.32);
+  transform:rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a))) scale(1.1)}
+.tfig-name[aria-expanded="true"] i{color:#f4dcae}
+/* ===== الكارت اللي بيفتح ===== */
+.tfig-panel{display:grid;grid-template-rows:0fr;margin:0;transition:grid-template-rows .34s cubic-bezier(.22,.8,.25,1),margin .3s ease}
+.tfig-panel.open{grid-template-rows:1fr;margin:10px 0 0}
+.tfig-panel-in{overflow:hidden;min-height:0}
+.tfig-card{background:var(--tfig-surface);border:1.5px solid var(--tfig-line);border-radius:18px;padding:11px 12px 12px;
+  box-shadow:var(--tfig-sh);opacity:0;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease}
+.tfig-panel.open .tfig-card{opacity:1;transform:none}
+.tfig-head{display:flex;align-items:center;gap:8px;margin:0 0 7px}
+.tfig-badge{flex:none;width:27px;height:27px;border-radius:50%;background:var(--tfig-wine);color:#fff;
+  font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center}
+.tfig-t{flex:1;font-weight:700;font-size:15px;line-height:1.4;color:var(--tfig-wine)}
+.tfig-x{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tfig-chip);color:var(--tfig-ink2);
+  border:1px solid var(--tfig-line);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tfig-d{margin:0;font-size:13.5px;line-height:1.78;color:var(--tfig-ink)}
+.tfig-v{margin:9px 0 0;background:rgba(176,141,63,.08);border:1px solid var(--tfig-line);
+  border-inline-start:3px solid var(--tfig-gold);border-radius:12px;padding:8px 10px}
+.tfig-v + .tfig-v{margin-top:7px}
+.tfig-vr{display:block;font-size:11.5px;font-weight:700;color:var(--tfig-gold);margin-bottom:2px}
+.tfig-vt{margin:0;font-family:"AmiriRef","Noto Naskh Arabic",serif;font-size:14.5px;line-height:1.95;color:var(--tfig-ink)}
+.tfig-gloss{margin:9px 0 0;font-size:12.5px;line-height:1.7;color:var(--tfig-ink2);
+  background:var(--tfig-chip);border-radius:11px;padding:7px 10px}
+.tfig :focus-visible{outline:3px solid var(--tfig-gold);outline-offset:2px}
+@keyframes tfigIn{from{opacity:0}to{opacity:1}}
+@keyframes tfigPulse{0%{box-shadow:0 0 0 0 rgba(124,34,51,.34)}70%{box-shadow:0 0 0 13px rgba(124,34,51,0)}100%{box-shadow:0 0 0 0 rgba(124,34,51,0)}}
+.tfig-stage,.tfig-ring{animation:tfigIn .5s ease both}
+.tfig-num[aria-expanded="true"]{animation:tfigPulse .62s ease-out}
+.tfig-name[aria-expanded="true"]{animation:tfigPulse .62s ease-out}
+@media (prefers-reduced-motion:reduce){.tfig *{transition:none!important}}
+html[data-theme="dark"] .tfig-core{background:radial-gradient(circle at 32% 26%,#3a2f24,#2a2219 72%);
+  box-shadow:0 12px 26px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,255,255,.04)}
+html[data-theme="dark"] .tfig-v{background:rgba(217,179,106,.10)}
+html[data-theme="dark"] .tfig-num[aria-expanded="true"],
+html[data-theme="dark"] .tfig-name[aria-expanded="true"]{background:var(--tfig-wine);border-color:var(--tfig-wine);color:#241d17}
+html[data-theme="dark"] .tfig-num[aria-expanded="true"]{color:#241d17}
+html[data-theme="dark"] .tfig-name[aria-expanded="true"] i{color:#5a3b12}
+html[data-theme="dark"] .tfig-badge{background:var(--tfig-wine);color:#241d17}

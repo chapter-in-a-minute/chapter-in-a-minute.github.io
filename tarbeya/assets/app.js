@@ -304,6 +304,10 @@
     if(D.demo) h += '<div class="demo">نسخة تجريبية — النصوص مؤقتة</div>';
     if(window.QA3UI){ var _qb = window.QA3UI.lessonBtn(u.n, l.n); if(_qb) h += _qb; }
 
+    var FIG = {'u1l2':'cross','u1l3':'names'};
+    var figKind = FIG[key] || '';
+    if(figKind === 'cross') h += '<div class="tfig" data-tfig="cross"></div>';
+
     var lx = looseHTML(key);
     h += '<h2 class="sech">محتوى الدرس <span class="cnt">'+((l.elements||[]).length)+' عناصر</span></h2>';
     if(lx) h += '<div class="vbox vloose">'+lx+'</div>';
@@ -316,6 +320,7 @@
         h += '<p>'+ph+'</p>';
         var ex = extrasHTML(key, i, pi);
         if(ex || ph.indexOf('class="vref"') > -1) h += '<div class="vbox" data-el="'+i+'" data-p="'+pi+'">'+ex+'</div>';
+        if(figKind === 'names' && i === 0 && pi === 0) h += '<div class="tfig" data-tfig="names"></div>';
       });
       h += '</article>';
     });
@@ -327,6 +332,7 @@
     h += '</div>';
 
     main.innerHTML = h;
+    if(figKind && window.TFIG){ window.TFIG.boot(); }
 
     Array.prototype.forEach.call(main.querySelectorAll('.el'), function(node){
       function toggle(){
