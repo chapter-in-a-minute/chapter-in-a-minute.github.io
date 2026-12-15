@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة نص كتاب الدين</title>
+<style>
+:root{--bg:#faf6ec;--card:#fff;--ink:#2b2118;--mut:#6b5d4d;--line:#e6dcc6;--gold:#b08d3f;--maroon:#7c2233;--blue:#2f5d7c;--green:#2f6b4f;--fs:17px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;font-size:var(--fs);line-height:1.85;padding-bottom:110px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:10;background:rgba(250,246,236,.97);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between;backdrop-filter:blur(6px)}
+.top h1{font-size:1rem;margin:0;font-weight:700}
+.zoom{display:flex;gap:6px;align-items:center}
+.zoom button{border:1px solid var(--line);background:#fff;color:var(--maroon);font-weight:700;border-radius:999px;width:40px;height:34px;font-size:15px}
+.zoom .val{min-width:56px;height:34px;border-radius:999px;border:1px solid var(--gold);background:#fff;color:var(--maroon);font-weight:700;display:grid;place-items:center;font-size:13px}
+.hero{margin:16px 0 6px;padding:18px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.hero h2{margin:0 0 8px;font-size:1.25rem;color:var(--maroon)}
+.hero p{margin:5px 0;color:var(--mut);font-size:.92rem}
+.sec{margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.sec h3{margin:0;font-size:1.05rem;color:var(--maroon);white-space:nowrap}
+.sec .rule{flex:1;height:2px;background:linear-gradient(to left,var(--gold),transparent);border-radius:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 6px rgba(0,0,0,.03);transition:border-color .2s}
+.card.maybe{border-right:5px solid var(--blue)}
+.card.ref{border-right:5px solid var(--gold)}
+.card.done-ok{border-color:var(--green);border-right-color:var(--green)}
+.card.done-edit{border-color:var(--gold);border-right-color:var(--maroon)}
+.card header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--maroon);color:#fff;font-weight:700;font-size:.85rem;flex:none}
+.lesson{font-weight:700;font-size:.95rem}
+.tag{margin-inline-start:auto;font-size:.72rem;padding:3px 9px;border-radius:999px;background:#f1e9d6;color:var(--mut);border:1px solid var(--line)}
+.sent{margin:0 0 10px}
+.sent b{color:var(--maroon)}
+.susp,.prop{margin:6px 0 0;font-size:.93rem;color:var(--mut)}
+.prop{color:var(--ink)}
+.k{color:var(--ink);font-weight:700}
+.pick{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.opt{flex:1 1 46%;border-radius:12px;padding:11px 8px;font-size:.9rem;font-weight:700;border:1.5px solid var(--line);background:#fdfbf5;color:var(--mut);font-family:inherit}
+.opt.ok.on{background:#e8f2ec;border-color:var(--green);color:var(--green)}
+.opt.edit.on{background:#f6ecda;border-color:var(--maroon);color:var(--maroon)}
+.note{width:100%;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-family:inherit;font-size:.95rem;line-height:1.7;background:#fdfbf5;color:var(--ink);resize:vertical;min-height:64px}
+ol.done{margin:10px 0 0;padding-inline-start:20px;color:var(--mut);font-size:.93rem}
+ol.done li{margin:6px 0}
+.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(250,246,236,.98);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.bar button{border:none;border-radius:14px;padding:13px 18px;font-size:1rem;font-weight:800;font-family:inherit;color:#fff;background:var(--maroon);flex:1;max-width:340px}
+.bar .cnt{font-size:.85rem;color:var(--mut);white-space:nowrap}
+.toast{position:fixed;bottom:92px;inset-inline:0;text-align:center;font-size:.85rem;color:var(--green);font-weight:700;opacity:0;transition:opacity .25s}
+.toast.on{opacity:1}
+footer{margin-top:28px;text-align:center;color:var(--mut);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>مراجعة نص كتاب الدين</h1>
+  <div class="zoom"><button onclick="z(-1)">−A</button><div class="val" id="zv">100%</div><button onclick="z(1)">+A</button></div>
+</div>
+<div class="wrap">
+  <section class="hero">
+    <h2>١٥ حالة محتاجة رأيك</h2>
+    <p>دوس «موافق» أو «عايز صيغة تانية» في كل بند. اللي عايز تغيّره اكتب الصيغة اللي تفضّلها.</p>
+    <p>وفي الآخر دوس <b>«انسخ الإجابات»</b> وابعتلي النص.</p>
+  </section>
+
+  <div class="sec"><h3>محتاجة نظرك</h3><div class="rule"></div></div>
+  <article class="card maybe" data-n="9">
+  <header><span class="num">9</span><span class="lesson">٣.١ الإلحاد</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent">تُقدَّر المسافة بين الأرض والقمر بنحو ٢٣٩ ألف ميل، ولو أن القمر <b>اقترب إلى ٥٠٠ ألف ميل</b> لغمرت المياه…</p>
+  <p class="susp"><span class="k">المشكلة:</span> الرقم معاكس للمعنى — ٥٠٠ ألف أبعد من ٢٣٩ ألف، فمش ممكن «يقترب»</p>
+  <p class="prop"><span class="k">المقترح:</span> غالبًا «ولو أن المسافة قلّت» أو رقم أقل</p>
+  <div class="pick">
+    <button class="opt ok" data-n="9" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="9" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="9" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="10">
+  <header><span class="num">10</span><span class="lesson">٣.٢ الإدمان</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent">بعد أن خسر المدمن نفسه… <b>يحكم على</b> علاقاته وأقاربه ومجتمعه</p>
+  <p class="susp"><span class="k">المشكلة:</span> «يحكم على» مش مناسبة للسياق</p>
+  <p class="prop"><span class="k">المقترح:</span> «يهدم / يحطّم علاقاته»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="10" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="10" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="10" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="11">
+  <header><span class="num">11</span><span class="lesson">٤.١ الكنائس الأثرية</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent">إن مصر بلد عظيمة <b>ومحبوبية</b></p>
+  <p class="susp"><span class="k">المشكلة:</span> «محبوبية» مش صحيحة هنا</p>
+  <p class="prop"><span class="k">المقترح:</span> «محبوبة»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="11" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="11" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="11" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="12">
+  <header><span class="num">12</span><span class="lesson">٥.١ العفة</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent">تعلّم أن <b>تقل في اجتهاد «لا»</b> لكل ما لا يليق بك</p>
+  <p class="susp"><span class="k">المشكلة:</span> تركيب مكسور</p>
+  <p class="prop"><span class="k">المقترح:</span> «تعلّم أن تقول باجتهاد «لا»»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="12" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="12" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="12" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="13">
+  <header><span class="num">13</span><span class="lesson">٢.٣ المحبة</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent"><b>(٤- ٧)-</b> ويسجل القديس بولس <b>(في الأعداد من ٤-٧)</b> خمسة عشر صفة</p>
+  <p class="susp"><span class="k">المشكلة:</span> نفس المدى مكتوب مرتين</p>
+  <p class="prop"><span class="k">المقترح:</span> «(٤-٧) ويسجل القديس بولس خمسة عشر صفة»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="13" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="13" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="13" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="14">
+  <header><span class="num">14</span><span class="lesson">٣.٢ الإدمان</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent">ولكن لا يرتبط <b>معه</b> باعتماد جسمي</p>
+  <p class="susp"><span class="k">المشكلة:</span> ضمير غلط</p>
+  <p class="prop"><span class="k">المقترح:</span> «به»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="14" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="14" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="14" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="15">
+  <header><span class="num">15</span><span class="lesson">٤.١ الكنائس الأثرية</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent"><b>وأنشأ</b> الدير في الربع الأخير من القرن العشرين</p>
+  <p class="susp"><span class="k">المشكلة:</span> الدير بيتأسّس مش بيُنشئ</p>
+  <p class="prop"><span class="k">المقترح:</span> «وأُنشئ»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="15" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="15" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="15" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="16">
+  <header><span class="num">16</span><span class="lesson">٤.١ الكنائس الأثرية</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent">وقد <b>زادها</b> قداسة البابا شنودة قوة وصلابة</p>
+  <p class="susp"><span class="k">المشكلة:</span> التركيب</p>
+  <p class="prop"><span class="k">المقترح:</span> «زادتها قداسة البابا…»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="16" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="16" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="16" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="17">
+  <header><span class="num">17</span><span class="lesson">٢.٣ المحبة</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent">لذلك <b>بالكمال</b> بمنطق مقبول أن يُقال…</p>
+  <p class="susp"><span class="k">المشكلة:</span> ناقصة حرف</p>
+  <p class="prop"><span class="k">المقترح:</span> «فبالكمال»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="17" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="17" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="17" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="18">
+  <header><span class="num">18</span><span class="lesson">٥.١ العفة</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent">٧. تجنّب <b>المناظر</b> غير الطاهرة</p>
+  <p class="susp"><span class="k">المشكلة:</span> الأقرب للسياق</p>
+  <p class="prop"><span class="k">المقترح:</span> «المشاهد»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="18" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="18" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="18" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card maybe" data-n="19">
+  <header><span class="num">19</span><span class="lesson">٢.٢ الخلوة</span><span class="tag">محتاجة نظرك</span></header>
+  <p class="sent">قائمة على فكرة الاختلاء بالله أكبر فترة <b>تمكنه</b></p>
+  <p class="susp"><span class="k">المشكلة:</span> الضمير مش متسق</p>
+  <p class="prop"><span class="k">المقترح:</span> «تمكّنه» أو «تتيحها له»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="19" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="19" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="19" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+
+  <div class="sec"><h3>مراجع للتأكيد</h3><div class="rule"></div></div>
+  <article class="card ref" data-n="20">
+  <header><span class="num">20</span><span class="lesson">٥.٣ الزواج</span><span class="tag">مرجع للتأكيد</span></header>
+  <p class="sent">عرس قانا الجليل <b>(يو ٢)</b></p>
+  <p class="susp"><span class="k">المشكلة:</span> مرجع ناقص</p>
+  <p class="prop"><span class="k">المقترح:</span> «يو ٢: ١-١١»</p>
+  <div class="pick">
+    <button class="opt ok" data-n="20" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="20" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="20" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card ref" data-n="21">
+  <header><span class="num">21</span><span class="lesson">١.٣ المجيء الثاني</span><span class="tag">مرجع للتأكيد</span></header>
+  <p class="sent">يوم الرب <b>(١تس ٥: ٢)</b></p>
+  <p class="susp"><span class="k">المشكلة:</span> الكتاب بيقول أع ٢: ٢٠ — سايبينها على بياناتنا</p>
+  <p class="prop"><span class="k">المقترح:</span> قرارك</p>
+  <div class="pick">
+    <button class="opt ok" data-n="21" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="21" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="21" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card ref" data-n="22">
+  <header><span class="num">22</span><span class="lesson">٥.١ العفة</span><span class="tag">مرجع للتأكيد</span></header>
+  <p class="sent">أباد الله العالم القديم بالطوفان <b>(تك ٦-٨)</b></p>
+  <p class="susp"><span class="k">المشكلة:</span> إصحاحات من غير أعداد — أسلوب مقبول</p>
+  <p class="prop"><span class="k">المقترح:</span> للتأكيد بس</p>
+  <div class="pick">
+    <button class="opt ok" data-n="22" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="22" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="22" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+<article class="card ref" data-n="23">
+  <header><span class="num">23</span><span class="lesson">٢.٣ المحبة</span><span class="tag">مرجع للتأكيد</span></header>
+  <p class="sent"><b>فَنَفْعُ الإِحْكَامِ حِكْمَةٌ</b> (جا ١٠: ١٠)</p>
+  <p class="susp"><span class="k">المشكلة:</span> الصياغة مش مألوفة</p>
+  <p class="prop"><span class="k">المقترح:</span> مطابقة مع الترجمة المعتمدة</p>
+  <div class="pick">
+    <button class="opt ok" data-n="23" data-v="موافق">✔ موافق على المقترح</button>
+    <button class="opt edit" data-n="23" data-v="تعديل">✎ عايز صيغة تانية</button>
+  </div>
+  <textarea class="note" data-n="23" placeholder="اكتب الصيغة اللي تفضّلها…"></textarea>
+</article>
+
+  <div class="sec"><h3>اتصلح واتنشر</h3><div class="rule"></div></div>
+  <section class="card"><ol class="done"><li>«صنبًا» ← «صنجًا» — ٢.٣ المحبة</li>
+<li>«وقدرًا» ← «وقتًا» — ٣.٢ الإدمان</li>
+<li>«أضف إلى معلوماتك» مكررة ← مرة واحدة — ٤.٢ المسكونية</li>
+<li>«وفقلعوا» ← «فقلعوا» — ٥.١ العفة</li>
+<li>«لا تتناءل» ← «لا تتنازل» — ٥.٢ النجاح</li>
+<li>«أفوح عيون البابا تواضروس» ← «البابا تواضروس» — ٤.١ الكنائس</li>
+<li>«فبك يرى» ← «فمن خلال يرى» — ٢.١ الكتاب المقدس</li>
+<li>الرقم الدخيل «(٦٢)» اتشال — ٤.١ الكنائس</li></ol></section>
+  <footer>كل بند برقمه — الإجابات بتتحفظ لوحدها على الجهاز.</footer>
+</div>
+
+<div class="toast" id="toast">تم النسخ ✔</div>
+<div class="bar">
+  <span class="cnt" id="cnt">اتجاوب ٠ من ١٥</span>
+  <button onclick="exportAns()">انسخ الإجابات</button>
+</div>
+
+<script>
+var KEY='tarbeya-review-v1';
+var state=JSON.parse(localStorage.getItem(KEY)||'{}');
+function save(){localStorage.setItem(KEY,JSON.stringify(state));count();}
+function count(){
+  var n=0; for(var k in state){ if(state[k]&&(state[k].v||(state[k].t&&state[k].t.trim()))) n++; }
+  document.getElementById('cnt').textContent = 'اتجاوب ' + n.toString().replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}) + ' من ١٥';
+}
+document.querySelectorAll('.opt').forEach(function(b){
+  b.addEventListener('click',function(){
+    var n=b.dataset.n, v=b.dataset.v, card=b.closest('.card');
+    state[n]=state[n]||{};
+    if(state[n].v===v){ delete state[n].v; }
+    else { state[n].v=v; }
+    card.querySelectorAll('.opt').forEach(function(x){x.classList.remove('on');});
+    var note=card.querySelector('.note');
+    if(state[n].v==='موافق'){ card.querySelector('.ok').classList.add('on'); card.classList.add('done-ok'); card.classList.remove('done-edit'); note.hidden=false; }
+    else if(state[n].v==='تعديل'){ card.querySelector('.edit').classList.add('on'); card.classList.add('done-edit'); card.classList.remove('done-ok'); note.hidden=false; }
+    else { card.classList.remove('done-ok','done-edit'); note.hidden=false; }
+    save();
+  });
+});
+document.querySelectorAll('.note').forEach(function(t){
+  var n=t.dataset.n;
+  if(state[n]&&state[n].t){ t.value=state[n].t; t.hidden=false; }
+  t.addEventListener('input',function(){
+    state[n]=state[n]||{}; state[n].t=t.value;
+    var card=t.closest('.card');
+    if(t.value.trim() && state[n].v!=='موافق'){ state[n].v='تعديل';
+      card.querySelectorAll('.opt').forEach(function(x){x.classList.remove('on');});
+      var eb=card.querySelector('.edit'); if(eb) eb.classList.add('on');
+      card.classList.add('done-edit'); card.classList.remove('done-ok');
+    }
+    save();
+  });
+});
+document.querySelectorAll('.card').forEach(function(c){
+  var n=c.dataset.n; if(state[n]&&state[n].v){ c.classList.add(state[n].v==='موافق'?'done-ok':'done-edit'); var b=c.querySelector(state[n].v==='موافق'?'.ok':'.edit'); if(b)b.classList.add('on'); }
+});
+function exportAns(){
+  var lines=['إجابات مراجعة نص كتاب الدين:'];
+  document.querySelectorAll('.card[data-n]').forEach(function(c){
+    var n=c.dataset.n, s=state[n]||{}, lesson=c.querySelector('.lesson').textContent;
+    if(!s.v && !(s.t&&s.t.trim())){ return; }
+    var line=n+' · '+lesson+' — '+(s.v||'تعديل');
+    if(s.t&&s.t.trim()) line+=' → '+s.t.trim();
+    lines.push(line);
+  });
+  if(lines.length===1){ alert('لسه مفيش إجابات.'); return; }
+  lines.push(''); lines.push('اللي مش مكتوب فيها حاجة = سايبها زي ما هي.');
+  var txt=lines.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,fb); } else { fb(); }
+  function ok(){ var t=document.getElementById('toast'); t.classList.add('on'); setTimeout(function(){t.classList.remove('on');},1800); }
+  function fb(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok(); }
+}
+var zs=[85,100,115,130,150], zi=1;
+function z(d){zi=Math.min(zs.length-1,Math.max(0,zi+d));document.documentElement.style.setProperty('--fs',zs[zi]+'%');document.getElementById('zv').textContent=zs[zi]+'%';}
+count();
+</script>
+</body>
+</html>
