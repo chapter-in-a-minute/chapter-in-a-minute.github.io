@@ -6,6 +6,8 @@ ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 B = json.load(open(os.path.join(ROOT, 'books.json'), encoding='utf-8'))['books']
 out = os.path.join(ROOT, 'data', 'c')
 keep = set()
+n_write = 0
+n_skip = 0
 idx = {'build': None, 'books': []}
 ck = lambda c: str(c.get('k') if c.get('k') is not None else c['n'])
 def chentry(c):
@@ -34,15 +36,22 @@ for b in B:
                 for c in b['ch']:
                     dump('a%s.json' % ck(c), have.get(c['n']) or {})
     d = os.path.join(out, h)
-    if os.path.exists(os.path.join(d, '1.json')): continue
     for c in json.load(open(os.path.join(ROOT, 'data', b['file']), encoding='utf-8')):
-        json.dump(c, open(os.path.join(d, '%s.json' % ck(c)), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        p = os.path.join(d, '%s.json' % ck(c))
+        new = json.dumps(c, ensure_ascii=False, separators=(',', ':'))
+        old = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+        if old == new:
+            n_skip += 1
+            continue
+        open(p, 'w', encoding='utf-8').write(new)
+        n_write += 1
 idx['build'] = json.load(open(os.path.join(ROOT, 'books.json'), encoding='utf-8')).get('build')
 json.dump(idx, open(os.path.join(ROOT, 'books-index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 if os.path.isdir(out):
     for h in os.listdir(out):
         if h not in keep: shutil.rmtree(os.path.join(out, h))
 print('books', len(keep), 'files', sum(len(f) for _, _, f in os.walk(out)))
+print('اتكتب %d ملف · اتخطّى %d ملف مطابق' % (n_write, n_skip))
 
 # كل بناء لازم يعدّي فحص الفهرس (٧٣ سفر / ١٣٣٧ إصحاح / مفيش سفر «تتمة»)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
