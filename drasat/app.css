@@ -10,14 +10,14 @@
 }
 
 :root{
-  --paper:#f5efe2; --card:#fffdf7; --ink:#2b2117; --ink2:#4b3a29;
+  --paper:#f5efe2; --card:#FFFFFF; --ink:#2b2117; --ink2:#4b3a29;
   --muted:#8a7660; --line:#e2d3b6; --maroon:#1F1B18; --gold:#b3873a;
   --gold-soft:rgba(179,135,58,.13); --ok:#2e7d4f; --ok-soft:rgba(46,125,79,.10);
   --warn:#a4621a;
   --font-body:'Scheherazade','Noto Naskh Arabic','Traditional Arabic',serif;
   --font-head:'Ruqaa','Scheherazade',serif;
   --font-ui:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --fs:22px; --lh:1.75;
+  --fs:26.4px; --lh:1.75;
   --bar:56px; --tools:46px;
 }
 html[data-theme="night"]{
@@ -335,7 +335,7 @@ html[data-theme="night"] .noteitem .part{background:rgba(226,139,152,.1)}
 @media print{
   .appbar,.foot,.endnav,.dlg,.markdone,.secnav,.sheet,.toast,#btnTop{display:none !important}
   html,body{background:#fff !important;color:#000 !important}
-  :root{--fs:13pt;--lh:1.6}
+  :root{--fs:15.6pt;--lh:1.6}
   .printdoc{max-width:none;padding:0}
   .printdoc .psec{page-break-before:always}
   .vblock{background:#fff !important;border-right:2px solid #000}
@@ -623,3 +623,7 @@ html body #view#view#view#view#view .appbar-back:not(.on):not([aria-pressed="tru
 
 html[data-theme="dark"] body #view#view#view#view#view .appbar-back:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .bkhub:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .btn:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .chip:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .ico:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .tbtn:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .totop:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .appbar-back:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .bkhub:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .btn:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .chip:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .ico:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .tbtn:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .totop:not(.on):not([aria-pressed="true"]),html[data-theme="dark"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),html[data-theme="dark"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),html[data-theme="dark"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]),html[data-theme="night"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+
+/* ==== الدراسات: خطوط +٢٠٪ على الأساس ==== */
+html{font-size:120%!important}
