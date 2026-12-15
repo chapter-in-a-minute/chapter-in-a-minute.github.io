@@ -1,8 +1,8 @@
 /* service worker — أوفلاين كامل. الشبكة أولًا للصفحة، والكاش لما الشبكة تغيب. */
-var V = 'td3-20261215-1240';
+var V = 'td3-20261215-1400';
 var CORE = [
   './', './index.html',
-  './assets/app.css', './assets/app.js', './assets/data.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js',
+  './assets/app.css', './assets/app.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js',
   './manifest.webmanifest',
   './fonts/plex400.woff2', './fonts/plex700.woff2',
   './fonts/amiri700-ar.woff2',

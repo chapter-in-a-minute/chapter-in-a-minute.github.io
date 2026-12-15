@@ -434,3 +434,35 @@ html[data-theme="dark"] .ansbox.missing{background:#2a1c22;border-color:#5c3542}
   border:1px solid var(--cardline);color:var(--ink);font-weight:800;
   font-size:calc(14px*var(--z));box-shadow:var(--sh);
 }
+
+/* ===== الشواهد جوه الدرس ===== */
+.vref{
+  font-family:"AmiriRef","HubPlex",serif;
+  font-size:calc(15.5px*var(--z));font-weight:700;line-height:1.15;
+  color:var(--wine);background:transparent;border:0;padding:0 2px;margin:0;
+  border-bottom:1.6px dotted var(--gold);border-radius:5px;cursor:pointer;
+  unicode-bidi:isolate;display:inline-block;vertical-align:baseline;
+  -webkit-tap-highlight-color:transparent;
+}
+.vref:hover,.vref:focus-visible{background:var(--mark)}
+.vref.on{background:var(--mark);border-bottom-color:transparent}
+.vcit{white-space:nowrap;display:inline-block}
+.vbox{margin:0}
+.vbox:not(:empty){margin:2px 0 12px}
+.vbox .verse{margin-top:8px;animation:vin .18s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.verse.vgrp .vi{font-size:calc(15.5px*var(--z));line-height:var(--lh);color:var(--ink)}
+.verse.vgrp .vi+.vi{margin-top:5px}
+.verse.vgrp .vn{
+  color:var(--wine);font-weight:700;font-family:"AmiriRef","HubPlex",serif;
+  font-size:calc(12.5px*var(--z));margin-inline-end:6px;unicode-bidi:isolate;
+  vertical-align:.12em;
+}
+.vgrp .vghead{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.vgrp .vghead .vr{margin:0}
+.vtag{
+  font-size:calc(11.5px*var(--z));font-weight:700;color:var(--wine);
+  background:var(--chip);border-radius:999px;padding:2px 8px;
+}
+.vloose{margin:10px 0 4px}
+@media (prefers-reduced-motion:reduce){.vbox .verse{animation:none}}

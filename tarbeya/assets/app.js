@@ -19,6 +19,71 @@
   function el(tag, cls, html){ var n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n; }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function ilg(x){ return esc(x).replace(/\[كلمة غير مقروءة في المطبوع\]/g, '<span class="ilg">[كلمة غير مقروءة في المطبوع]</span>'); }
+  /* ---------- الشواهد جوه الدرس: كل شاهد بنصّه مكانه ---------- */
+  var VV = window.TD3V || {};          /* نص الشاهد من الشاهد نفسه */
+  var XS = window.TD3X || {};          /* شواهد المطبوع اللي نص الدرس ما ذكرها */
+  var REFRX = /\(([^()]{2,60}?)\)/g;
+  function refKey(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+  function paraHTML(p, ei, pi){
+    var out='', last=0, m, n=0; REFRX.lastIndex=0;
+    while((m=REFRX.exec(p))){
+      var inner = m[1];
+      if(!/[\u0660-\u0669]/.test(inner) || inner.indexOf(':')<0) continue;
+      var k = refKey(inner);
+      if(!VV[k]) continue;
+      out += ilg(p.slice(last, m.index));
+      out += '<span class="vcit">(<button type="button" class="vref" data-r="'+esc(k)+'" data-i="'+(n++)+'" aria-expanded="false" aria-label="آية '+esc(k)+'">'+esc(inner)+'</button>)</span>';
+      last = m.index + m[0].length;
+    }
+    out += ilg(p.slice(last));
+    return out;
+  }
+  function verseCard(c){
+    var s = '<div class="verse vgrp"><div class="vghead"><span class="vtag">من المطبوع</span><span class="vr">'+esc(c.t)+'</span></div>';
+    for(var i=0;i<c.v.length;i++){
+      s += '<div class="vi"><span class="vn">'+esc(c.v[i].n)+'</span><span class="vt">'+ilg(c.v[i].x)+'</span></div>';
+    }
+    return s+'</div>';
+  }
+  function extrasHTML(key, ei, pi){
+    var a = XS[key] || [], s = '';
+    for(var i=0;i<a.length;i++) if(a[i].e===ei && a[i].p===pi) s += verseCard(a[i]);
+    return s;
+  }
+  function looseHTML(key){
+    var a = XS[key] || [], s = '';
+    for(var i=0;i<a.length;i++) if(a[i].e===-1) s += verseCard(a[i]);
+    return s;
+  }
+  function toggleRef(btn){
+    var r = btn.getAttribute('data-r'), i = parseInt(btn.getAttribute('data-i')||'0',10);
+    if(!btn._card){
+      var box = btn.closest ? btn.closest('.vbox') : null;
+      if(!box){
+        var par = btn.closest('p');
+        var nx = par && par.nextElementSibling;
+        if(nx && nx.classList.contains('vbox')) box = nx;
+      }
+      if(!box || !VV[r]) return;
+      var d = document.createElement('div');
+      d.className = 'verse vcard';
+      d.setAttribute('data-i', i);
+      d.innerHTML = '<div class="vt">'+ilg(VV[r])+'</div><span class="vr">'+esc(r)+'</span>';
+      d.addEventListener('click', function(ev){ ev.stopPropagation(); });
+      btn._card = d;
+      var placed = false;
+      for(var n = box.firstChild; n; n = n.nextSibling){
+        if(n.nodeType===1 && n.classList.contains('vcard') && (parseInt(n.getAttribute('data-i'),10)||0) > i){ box.insertBefore(d,n); placed = true; break; }
+      }
+      if(!placed) box.appendChild(d);
+      btn.setAttribute('aria-expanded','true'); btn.classList.add('on');
+      return;
+    }
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn._card.style.display = open ? 'none' : '';
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    btn.classList.toggle('on', !open);
+  }
   var AR = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
   function toAr(s){ return String(s||'').replace(/[0-9]/g, function(d){ return AR[d]; }); }
   function norm(s){
@@ -234,22 +299,21 @@
     if(D.demo) h += '<div class="demo">نسخة تجريبية — النصوص مؤقتة</div>';
     if(window.QA3UI){ var _qb = window.QA3UI.lessonBtn(u.n, l.n); if(_qb) h += _qb; }
 
+    var lx = looseHTML(key);
     h += '<h2 class="sech">محتوى الدرس <span class="cnt">'+((l.elements||[]).length)+' عناصر</span></h2>';
+    if(lx) h += '<div class="vbox vloose">'+lx+'</div>';
     (l.elements||[]).forEach(function(e, i){
       var on = !!read[i];
       h += '<article class="el'+(on?' read':'')+'" data-el="'+i+'" role="button" tabindex="0" aria-pressed="'+(on?'true':'false')+'">'
-        +  '<h3>'+ilg(e.h)+'<span class="tick" aria-hidden="true">✓</span></h3>'
-        +  (e.p||[]).map(function(p){ return '<p>'+ilg(p)+'</p>'; }).join('')
-        +  '</article>';
-    });
-
-    if((l.verses||[]).length){
-      h += '<h2 class="sech">آيات الدرس <span class="cnt">'+(l.verses||[]).length+'</span></h2><div class="vrow">';
-      (l.verses||[]).forEach(function(v){
-        h += '<div class="verse"><div class="vt">'+ilg(v.text)+'</div><span class="vr">'+esc(toAr(v.ref))+'</span></div>';
+        +  '<h3>'+ilg(e.h)+'<span class="tick" aria-hidden="true">✓</span></h3>';
+      (e.p||[]).forEach(function(p, pi){
+        var ph = paraHTML(p, i, pi);
+        h += '<p>'+ph+'</p>';
+        var ex = extrasHTML(key, i, pi);
+        if(ex || ph.indexOf('class="vref"') > -1) h += '<div class="vbox" data-el="'+i+'" data-p="'+pi+'">'+ex+'</div>';
       });
-      h += '</div>';
-    }
+      h += '</article>';
+    });
 
     var ls = u.lessons||[], i = ls.findIndex(function(x){ return x.n===l.n; });
     h += '<div class="pnav">';
@@ -268,8 +332,19 @@
         node.classList.toggle('read');
         node.setAttribute('aria-pressed', node.classList.contains('read') ? 'true' : 'false');
       }
-      node.addEventListener('click', toggle);
-      node.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); toggle(); } });
+      function inside(ev){
+        var t = ev.target;
+        return !!(t && t.closest && t.closest('.vref,.vbox'));
+      }
+      node.addEventListener('click', function(ev){ if(inside(ev)) return; toggle(); });
+      node.addEventListener('keydown', function(ev){ if(inside(ev)) return; if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); toggle(); } });
+    });
+    Array.prototype.forEach.call(main.querySelectorAll('.vref'), function(btn){
+      btn.addEventListener('click', function(ev){ ev.stopPropagation(); toggleRef(btn); });
+      btn.addEventListener('keydown', function(ev){ ev.stopPropagation(); });
+    });
+    Array.prototype.forEach.call(main.querySelectorAll('.vbox'), function(b){
+      b.addEventListener('click', function(ev){ ev.stopPropagation(); });
     });
     renderFoot();
   }
