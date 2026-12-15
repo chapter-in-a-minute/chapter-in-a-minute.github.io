@@ -1140,6 +1140,7 @@ html[data-theme=dark] .find + .fstatus.none a{color:#f0cf87}
 
 .ptsrc{display:block;margin-top:7px;font-size:.88em;line-height:1.5;color:var(--ink2);font-weight:600}
 .pt-vlevel{display:block;margin-top:5px;font-size:.78em;line-height:1.45;color:var(--ink2);opacity:.75;font-weight:600;letter-spacing:.01em}
+.pt-writer{display:block;margin-top:5px;font-size:.78em;line-height:1.45;color:var(--teal);opacity:.62;font-weight:600;letter-spacing:.01em}
 html[data-theme=dark] .ptsrc{color:var(--ink2)}
 .numref{white-space:nowrap;unicode-bidi:isolate}
 
