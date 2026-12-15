@@ -1647,3 +1647,17 @@ html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not(
 
 /* ==== إصحاح × دقيقة: خطوط +٢٠٪ على الأساس ==== */
 html{font-size:120%!important}
+
+/* ==== بلاطة «ابدأ القراءة»: أبيض صريح نهاري (كانت شفافة بتورّي خلفية الصفحة) ==== */
+html:not([data-theme=dark]):not([data-theme=night]) #app .cdxcta{
+  background:#FFFFFF!important;background-image:none!important;
+  background-clip:border-box!important;-webkit-background-clip:border-box!important;
+  color:#7C2233!important}
+html:not([data-theme=dark]):not([data-theme=night]) #app .cdxcta *{
+  color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+html:not([data-theme=dark]):not([data-theme=night]) body #app#app .cdxcta.cdxcta{
+  background:#FFFFFF!important;background-image:none!important;
+  background-clip:border-box!important;-webkit-background-clip:border-box!important;
+  color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+html:not([data-theme=dark]):not([data-theme=night]) body #app#app .cdxcta.cdxcta *{
+  color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
