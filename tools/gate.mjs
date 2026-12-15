@@ -326,5 +326,49 @@ for (const r of perApp) console.log(`  ${r.app}: ${r.pass} نجح · ${r.fail} �
 console.log(`\n${pass} نجح · ${fail} فشل`);
 console.log('\n— مش مغطاة بالبوابة (بتتنشر من مكان تاني) —');
 for (const e of EXTERNAL) console.log(`  ${e.app}: ${e.reason}`);
+// ---------- بوابة: اتساق السندات بين المصدر والمقسّم ----------
+{
+  try {
+    const di = process.argv.indexOf('--dir');
+    const gateRoot = di >= 0 ? process.argv[di + 1] : '.';
+    const chDir = path.join(gateRoot, 'chapter');
+    const idxP = path.join(chDir, 'books-index.json');
+    if (fs.existsSync(idxP)) {
+      const idx = JSON.parse(fs.readFileSync(idxP, 'utf8'));
+      const books = [];
+      (function walk(o) {
+        if (Array.isArray(o)) { o.forEach(walk); return; }
+        if (o && typeof o === 'object') {
+          if (o.id && o.file && o.ch) books.push(o);
+          Object.values(o).forEach(walk);
+        }
+      })(idx);
+      const diffs = [];
+      for (const b of books) {
+        const h = b.file.split('.')[1];
+        const sp = path.join(chDir, 'data', b.file);
+        if (!fs.existsSync(sp)) continue;
+        let src;
+        try { src = JSON.parse(fs.readFileSync(sp, 'utf8')); } catch (_) { continue; }
+        const chs = Array.isArray(src) ? src : (src.chapters || []);
+        for (const c of chs) {
+          const fp = path.join(chDir, 'data', 'c', h, c.n + '.json');
+          if (!fs.existsSync(fp)) continue;
+          let j;
+          try { j = JSON.parse(fs.readFileSync(fp, 'utf8')); } catch (_) { continue; }
+          const pts = Array.isArray(j) ? j : (j.points || j.pts || []);
+          const spts = c.pts || [];
+          if (pts.length !== spts.length) continue;
+          const cnt = (arr) => arr.filter((x) => x && x.f && typeof x.f === 'object' && x.f.who).length;
+          const a = cnt(spts), b2 = cnt(pts);
+          if (a !== b2) diffs.push((b.name || b.id) + ' ' + c.n + ': مصدر ' + a + ' / مقسّم ' + b2);
+        }
+      }
+      ok('chapter: السندات متساوية بين المصدر والمقسّم', diffs.length === 0, diffs.slice(0, 3).join(' · '));
+    }
+  } catch (e) {
+    ok('chapter: فحص اتساق السندات اشتغل', false, String(e && e.message));
+  }
+}
 if (fail) { console.log('\nاللي فشل:'); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }
 console.log('البوابة مفتوحة ✅');
