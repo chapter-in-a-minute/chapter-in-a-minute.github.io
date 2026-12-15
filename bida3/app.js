@@ -579,13 +579,6 @@
     return h;
   }
 
-  function noteHtml(d) {
-    return '<div class="bd-note"><b>عن المحتوى</b>' +
-      '<p>الآيات بنص ترجمة فان دايك بأرقامها. وشواهد الآباء منقولة بالنص من الطبعة المنشورة، وتحتها اسم الأب والعمل والموضع ورابط المصدر، ومعاها النص الأصلي اللي اترجم عنه.</p>' +
-      '<p>' + esc(d.sourceNote || 'كل نص في التطبيق منسوب لصاحبه. اللي مش متأكدين منه مكتوب صريح إنه غير متحقق، أو مش موجود خالص.') + '</p>' +
-      '<p>العنصر ده محفوظ على جهازك ويفتح بدون إنترنت.</p></div>';
-  }
-
   function navHtml(d) {
     var list = itemsOf(d.branch);
     var pos = -1;
@@ -631,7 +624,7 @@
   function paintItem(d) {
     var box = document.getElementById('bd');
     if (!box) return;
-    box.innerHTML = '<h2 class="bd-title">' + esc(d.title) + '</h2>' + itemHead(d) + sectionsHtml(d) + capsHtml(d) + noteHtml(d) + navHtml(d);
+    box.innerHTML = '<h2 class="bd-title">' + esc(d.title) + '</h2>' + itemHead(d) + sectionsHtml(d) + capsHtml(d) + navHtml(d);
     box.dataset.id = d.id;
     var tt = document.querySelector('.appbar .tt b'), tti = document.querySelector('.appbar .tt i');
     if (tt) tt.textContent = d.short || d.title;

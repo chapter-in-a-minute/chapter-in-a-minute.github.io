@@ -1303,14 +1303,6 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '<div class="p-sels">' + body + '</div>';
   }
 
-  function pdayNote(d) {
-    return '<div class="p-note"><b>عن المحتوى</b>' +
-      '<p>القراءات ونصوصها من قاعدة بيانات القطمارس مفتوحة المصدر (katameros-api، رخصة MIT)، والنص من ترجمة فان دايك. ' +
-      'التأمل وهدف اليوم والعظات من شغل تطبيق «عظات يومية». النسخة دي محفوظة على جهازك وبتشتغل بدون إنترنت.</p>' +
-      '<p>سند كل عنصر مكتوب زي ما هو في المصدر: الأب، والعمل، والموضع، ورابط المصدر، والاقتباس. العناصر اللي في المصدر بلا سند بتظهر «بلا سند».</p>' +
-      '</div>';
-  }
-
   function pdayNav(d, idx) {
     var days = (PW && PW.days) || [];
     var pos = -1;
@@ -1331,7 +1323,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       ? '<div class="p-trio">' + tri.map(function (t) { return t.b; }).join('') + '</div>' +
         tri.map(function (t) { return t.x; }).join('')
       : '';
-    box.innerHTML = pdayHead(d) + pdayHours(d) + trio + pdayNote(d) + pdayNav(d);
+    box.innerHTML = pdayHead(d) + pdayHours(d) + trio + pdayNav(d);
     box.dataset.id = d.id;
     var tt = document.querySelector('.appbar .tt b'), tti = document.querySelector('.appbar .tt i');
     if (tt) tt.textContent = d.title;
