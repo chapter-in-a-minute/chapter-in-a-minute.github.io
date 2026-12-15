@@ -68,3 +68,139 @@ html body #view#view#view#view#view .appbar-back:not(.on):not([aria-pressed="tru
 
 html[data-theme="dark"] body #view#view#view#view#view .appbar-back:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .bk:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .bkhub:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .chip:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .df-ax:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .df-tb:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .tbtn:not(.on):not([aria-pressed="true"]),html[data-theme="dark"] body #view#view#view#view#view .totop:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .appbar-back:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .bk:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .bkhub:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .chip:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .df-ax:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .df-tb:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .tbtn:not(.on):not([aria-pressed="true"]),html[data-theme="night"] body #view#view#view#view#view .totop:not(.on):not([aria-pressed="true"]),html[data-theme="dark"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),html[data-theme="dark"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),html[data-theme="dark"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]),html[data-theme="night"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+/* ═══════════════════════════════════════════════════════════════════
+   دمج الأبواب الستة (4 · 6 · 7 · 8 · 9 · 10) — المجموعات والبطاقات
+   والحقول الجديدة: notice · origin · origins · notesources · other ·
+   verses.url · verses.edition · edition · draft.
+   نفس العيلة: كارت أبيض #FFFFFF على خلفية كريمي، نبيتي #800020،
+   ذهبي #A97B22، ووضع ليلي بألوانه المستقلة.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ---------- شارة المسودة ---------- */
+.aq-draft{display:inline-block;padding:2px 9px;border-radius:999px;border:1.5px solid #A97B22;background:#FFFFFF;color:#7C2233;font-size:.72rem;font-weight:800;white-space:nowrap}
+html[data-theme="night"] .aq-draft,html[data-theme="dark"] .aq-draft{background:#241d17;color:#D08A97;border-color:rgba(217,179,106,.75)}
+.aq-draftbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;border:1.5px dashed #A97B22;background:#FFFFFF;color:#7C2233;font-size:.85rem;font-weight:700;line-height:1.7}
+html[data-theme="night"] .aq-draftbar,html[data-theme="dark"] .aq-draftbar{background:#241d17;color:#D08A97;border-color:rgba(217,179,106,.6)}
+.aq-draftbar .aq-draft{margin:0}
+
+/* ---------- عدّاد الباب ---------- */
+.aq-count{margin:0 2px 12px;font-size:.85rem;font-weight:700;color:var(--mut)}
+
+/* ---------- مجموعات الباب ---------- */
+.aq-groups{display:flex;flex-direction:column;gap:18px}
+.aq-grp{display:block}
+.aq-grp-h{display:flex;align-items:center;gap:9px;width:100%;padding:8px 2px;background:none;border:0;border-bottom:1.5px solid rgba(165,129,31,.4);color:var(--ink);font-family:inherit;font-weight:800;font-size:.95rem;text-align:start;cursor:pointer;line-height:1.5}
+.aq-grp-h.aq-grp-static{cursor:default}
+.aq-grp-n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 8px;border-radius:999px;border:1.5px solid #A97B22;background:#FFFFFF;color:#7C2233;font-size:.8rem;font-weight:800;flex:0 0 auto}
+html[data-theme="night"] .aq-grp-n,html[data-theme="dark"] .aq-grp-n{background:#241d17;color:#D08A97;border-color:rgba(217,179,106,.75)}
+.aq-grp-t{flex:1 1 auto;min-width:0;color:#800020}
+html[data-theme="night"] .aq-grp-t,html[data-theme="dark"] .aq-grp-t{color:#fff}
+.aq-grp-c{flex:0 0 auto;font-size:.72rem;font-weight:800;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.aq-chev{flex:0 0 auto;color:#A97B22;font-size:1.05rem;line-height:1;transition:transform .2s;display:inline-block}
+.aq-grp.open .aq-chev{transform:rotate(-90deg)}
+.aq-cards{display:none;grid-template-columns:repeat(2,1fr);gap:9px;padding-top:11px}
+.aq-grp.open .aq-cards{display:grid}
+@media(min-width:560px){.aq-cards{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.aq-cards{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- كارت البند ---------- */
+.aq-card{display:flex;flex-direction:column;gap:6px;justify-content:flex-start;min-height:86px;padding:11px 11px 12px;border:1.5px solid #A97B22;border-radius:15px;background:#FFFFFF;color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(90,60,30,.07)}
+.aq-card:active{transform:scale(.99)}
+html[data-theme="night"] .aq-card,html[data-theme="dark"] .aq-card{background:#241d17;border-color:rgba(217,179,106,.75);color:#efe7da}
+.aq-card-t{font-weight:800;font-size:.88rem;line-height:1.55;color:#800020}
+html[data-theme="night"] .aq-card-t,html[data-theme="dark"] .aq-card-t{color:#fff}
+.aq-card-m{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.aq-k{font-size:.7rem;font-weight:700;color:var(--mut)}
+.aq-flag{font-size:.7rem;font-weight:800;color:#8a6a1f;background:#FFF8E8;border:1px solid rgba(165,129,31,.45);border-radius:999px;padding:1px 7px}
+html[data-theme="night"] .aq-flag,html[data-theme="dark"] .aq-flag{background:#2f261c;color:#d9b36a;border-color:rgba(217,179,106,.5)}
+
+/* ---------- بانر الملاحظة ---------- */
+.aq-notice{display:block;padding:10px 12px;border-radius:14px;border:1.5px solid #A97B22;background:#FFF8E8;color:#7C2233;font-size:.88rem;font-weight:700;line-height:1.85}
+.aq-notice b{display:block;font-size:.78rem;font-weight:800;color:#8a6a1f;margin-bottom:2px}
+html[data-theme="night"] .aq-notice,html[data-theme="dark"] .aq-notice{background:#2f261c;color:#f0d9c0;border-color:rgba(217,179,106,.6)}
+html[data-theme="night"] .aq-notice b,html[data-theme="dark"] .aq-notice b{color:#d9b36a}
+
+/* ---------- الآيات: الطبعة والرابط ---------- */
+.aq-vfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)}
+.aq-ed{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid rgba(165,129,31,.5);background:#FFFFFF;color:#7C2233;font-size:.72rem;font-weight:700}
+html[data-theme="night"] .aq-ed,html[data-theme="dark"] .aq-ed{background:#241d17;color:#D08A97;border-color:rgba(217,179,106,.6)}
+.aq-vlink{font-size:.78rem;font-weight:800;color:#800020;text-decoration:underline;text-underline-offset:3px}
+html[data-theme="night"] .aq-vlink,html[data-theme="dark"] .aq-vlink{color:#fff}
+.aq-edline{font-size:.8rem;font-weight:700;color:var(--mut);margin:-2px 0 8px}
+
+/* ---------- المصادر ---------- */
+.aq-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.aq-links li{font-size:.88rem;line-height:1.8}
+.aq-slink{color:#800020;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+html[data-theme="night"] .aq-slink,html[data-theme="dark"] .aq-slink{color:#fff}
+.aq-origin{font-size:.85rem;color:var(--mut);line-height:1.8}
+.aq-oh{font-weight:800;font-size:.9rem;color:#800020;margin:6px 0 2px}
+html[data-theme="night"] .aq-oh,html[data-theme="dark"] .aq-oh{color:#fff}
+
+/* ---------- التكبير (A+ / A−) في كل صفحة: df.css بيحط المقاسات بالـrem ---------- */
+.aq-ax .df-axt{font-size:calc(.95rem * var(--fs) / 100)}
+.aq-axd{font-size:calc(.76rem * var(--fs) / 100)}
+.aq-panel-desc{font-size:calc(.9rem * var(--fs) / 100)}
+.aq-count{font-size:calc(.85rem * var(--fs) / 100)}
+.aq-grp-h{font-size:calc(.95rem * var(--fs) / 100)}
+.aq-grp-n{font-size:calc(.8rem * var(--fs) / 100)}
+.aq-grp-c{font-size:calc(.72rem * var(--fs) / 100)}
+.aq-card-t{font-size:calc(.88rem * var(--fs) / 100)}
+.aq-k,.aq-flag{font-size:calc(.7rem * var(--fs) / 100)}
+.aq-draft{font-size:calc(.72rem * var(--fs) / 100)}
+.aq-draftbar{font-size:calc(.85rem * var(--fs) / 100)}
+.aq-notice{font-size:calc(.88rem * var(--fs) / 100)}
+.aq-notice b{font-size:calc(.78rem * var(--fs) / 100)}
+.aq-ed,.aq-vlink{font-size:calc(.76rem * var(--fs) / 100)}
+.aq-edline{font-size:calc(.8rem * var(--fs) / 100)}
+.aq-links li{font-size:calc(.88rem * var(--fs) / 100)}
+.aq-origin{font-size:calc(.85rem * var(--fs) / 100)}
+.aq-oh{font-size:calc(.9rem * var(--fs) / 100)}
+.df-panel-h{font-size:calc(.86rem * var(--fs) / 100)}
+.df-bbtn-t{font-size:calc(.86rem * var(--fs) / 100)}
+.df-bbtn-m{font-size:calc(.72rem * var(--fs) / 100)}
+.df-who{font-size:calc(.85rem * var(--fs) / 100)}
+.df-lead{font-size:calc(.85rem * var(--fs) / 100)}
+.df-sec p{font-size:calc(1.02rem * var(--fs) / 100)}
+.df-obj p{font-size:calc(1.02rem * var(--fs) / 100)}
+.df-vt{font-size:calc(1rem * var(--fs) / 100)}
+.df-vref{font-size:calc(.9rem * var(--fs) / 100)}
+.df-vn{font-size:calc(.86rem * var(--fs) / 100)}
+.df-fq p{font-size:calc(1rem * var(--fs) / 100)}
+.df-fq cite{font-size:calc(.85rem * var(--fs) / 100)}
+.df-note{font-size:calc(.85rem * var(--fs) / 100)}
+.df-refs li{font-size:calc(.92rem * var(--fs) / 100)}
+.df-bar .tt b{font-size:calc(1.05rem * var(--fs) / 100)}
+.df-bar .tt i{font-size:calc(.78rem * var(--fs) / 100)}
+.df-foot{font-size:calc(.85rem * var(--fs) / 100)}
+
+/* ---------- إصلاح: كتلة @supports (background-clip:text) في df.css بتخلّي
+   النص شفاف على عناصر جوه .df-art؛ هنا بنرجّع اللون الحقيقي لعناصرنا الجديدة ---------- */
+html body #view#view#view .df-art .aq-ed,
+html body #view#view#view .df-art .aq-vlink,
+html body #view#view#view .df-art .aq-links li,
+html body #view#view#view .df-art .aq-slink,
+html body #view#view#view .df-art .aq-oh,
+html body #view#view#view .df-art .aq-origin,
+html body #view#view#view .df-art .aq-notice,
+html body #view#view#view .df-art .aq-notice b,
+html body #view#view#view .df-art .aq-k,
+html body #view#view#view .df-art .aq-flag,
+html body #view#view#view .df-art .aq-draft,
+html body #view#view#view .df-art .aq-draftbar{
+  -webkit-text-fill-color:currentColor!important;background-image:none!important;
+}
+html[data-theme="night"] body #view#view#view .df-art .aq-ed{color:#D08A97!important}
+html[data-theme="night"] body #view#view#view .df-art .aq-vlink,
+html[data-theme="night"] body #view#view#view .df-art .aq-slink,
+html[data-theme="night"] body #view#view#view .df-art .aq-oh{color:#fff!important}
+html[data-theme="night"] body #view#view#view .df-art .aq-notice{color:#f0d9c0!important}
+html[data-theme="night"] body #view#view#view .df-art .aq-notice b{color:#d9b36a!important}
+html[data-theme="night"] body #view#view#view .df-art .aq-flag{color:#d9b36a!important}
+html[data-theme="night"] body #view#view#view .df-art .aq-k,
+html[data-theme="night"] body #view#view#view .df-art .aq-origin{color:var(--mut)!important}
+.aq-links li{color:var(--ink)}
+html[data-theme="night"] .aq-links li{color:#efe7da}
+html body #view#view#view .df-art .aq-slink{color:#800020!important}
+html[data-theme="night"] body #view#view#view .df-art .aq-slink{color:#fff!important}

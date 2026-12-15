@@ -2,5 +2,813 @@
  "id": 6,
  "title": "الكنيسة",
  "desc": "طبيعتها ووحدتها والتقليد الرسولي.",
- "items": {}
+ "draft": true,
+ "groups": [
+  "الكنيسة جسد المسيح",
+  "واحدة",
+  "مقدسة",
+  "جامعة",
+  "رسولية",
+  "غفران الخطايا والحياة المشتركة"
+ ],
+ "items": {
+  "aq6-01-01": {
+   "t": "جسد المسيح ورأسه",
+   "k": "إضافة",
+   "group": 1,
+   "reply": [
+    "المسيح رأس الجسد، فلا تقوم الكنيسة مستقلة عنه ولا تُختزل في مبنى. يتحدث بولس عن جماعة متحدة برأسها الحي. واجتماع المؤمنين له معناه من هذا الاتحاد، لا من تقاربهم الاجتماعي وحده."
+   ],
+   "verses": [
+    {
+     "ref": "كو ١:١٨",
+     "text": "وهو رأس ٱلجسد: ٱلكنيسة. ٱلذي هو ٱلبداءة، بكر من ٱلأموات، لكي يكون هو متقدما في كل شيء.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/col/1",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أف ١:٢٢",
+     "text": "وأخضع كل شيء تحت قدميه، وإياه جعل رأسا فوق كل شيء للكنيسة،",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/1",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أف ١:٢٣",
+     "text": "ٱلتي هي جسده، ملء ٱلذي يملأ ٱلكل في ٱلكل.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/1",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: الكنيسة جسد المسيح",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-body.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس يوحنا ذهبي الفم",
+    "book": "عظات على أفسس",
+    "loc": "العظة الثالثة، على أف ١:٢٢–٢٣",
+    "quote": "حيث الرأس، هناك الجسد أيضًا.",
+    "src": "https://www.newadvent.org/fathers/230103.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "where the Head is, there is the body also"
+   },
+   "coptic": {
+    "who": "القمص أنطونيوس فكري",
+    "book": "الأسرار السبعة",
+    "loc": "قسم «الكنيسة جسد المسيح»",
+    "quote": "في جسد المسيح تحقق قصد الله الذي قصده منذ البدء.",
+    "src": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/13-HolySacraments__Fr-Antonios-Fekry/church-body-of-christ.html",
+    "note": "نقل عربي من الصفحة المحددة.",
+    "tier": "coptic"
+   },
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-01-02": {
+   "t": "أعضاء متنوعة في الجسد الواحد",
+   "k": "إضافة",
+   "group": 1,
+   "reply": [
+    "ليس تنوع الأعضاء سببًا للانقسام، ولا الوحدة تكرارًا لوظيفة واحدة. علامة الشركة أن حياة العضو مرتبطة بالجسد؛ لذلك لا يتحول اختلاف الخدمة إلى تفاوت في العضوية أو ذريعة للاستغناء عن الآخر."
+   ],
+   "verses": [
+    {
+     "ref": "١ كو ١٢:١٢",
+     "text": "لأنه كما أن الجسد هو واحد وله أعضاء كثيرة، وكل أعضاء الجسد الواحد إذا كانت كثيرة هي جسد واحد، كذلك المسيح أيضا.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/co1/12",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "١ كو ١٢:٢٧",
+     "text": "وأما أنتم فجسد المسيح، وأعضاؤه أفرادا.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/co1/12",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: الكنيسة جسد المسيح",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-body.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس كبريانوس القرطاجي",
+    "book": "وحدة الكنيسة",
+    "loc": "فقرة ٥",
+    "quote": "نور واحد منتشر في كل مكان.",
+    "src": "https://www.newadvent.org/fathers/050701.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "one light which is everywhere diffused"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-01-03": {
+   "t": "لماذا نجتمع في الكنيسة والله في كل مكان؟",
+   "k": "إضافة",
+   "group": 1,
+   "reply": [
+    "الحضور الإلهي لا يحصره بناء. ومع ذلك يدعو الإنجيل إلى اجتماع له اسم ومقصد، ويصف سفر الأعمال الشركة وصلواتها وكسر الخبز. نميز بين الكنيسة الجماعة وبيت اجتماعها من غير أن نجعل أحدهما بديلًا عن الآخر."
+   ],
+   "verses": [
+    {
+     "ref": "مت ١٨:٢٠",
+     "text": "لأنه حيثما ٱجتمع ٱثنان أو ثلاثة بٱسمي فهناك أكون في وسطهم».",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/mat/18",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أع ٢:٤٢",
+     "text": "وكانوا يواظبون على تعليم ٱلرسل، وٱلشركة، وكسر ٱلخبز، وٱلصلوات.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/act/2",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "الدفاعيات: لماذا نصلّي في كنيسة والله في كل مكان؟",
+     "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/psa/df-psa-122-house"
+    },
+    {
+     "name": "بدع وهرطقات: جامعة: كنيسة للعالم كله",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-catholic.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس كيرلس الأورشليمي",
+    "book": "العظات التعليمية",
+    "loc": "العظة ١٨، فقرة ٢٤",
+    "quote": "تدعو جميع الناس وتجمعهم معًا.",
+    "src": "https://www.newadvent.org/fathers/310118.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "it calls forth and assembles together all men"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-02-01": {
+   "t": "وحدة الروح ورباط السلام",
+   "k": "إضافة",
+   "group": 2,
+   "reply": [
+    "الوحدة عطية يُطلب من المؤمنين حفظها، وهي مرتبطة بالرب الواحد والإيمان الواحد. لذلك لا تُصان بإسكات الخلاف وحده، بل بالرجوع إلى الإيمان وممارسة رباط السلام."
+   ],
+   "verses": [
+    {
+     "ref": "أف ٤:٣",
+     "text": "مجتهدين أن تحفظوا وحدانية ٱلروح برباط ٱلسلام.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/4",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أف ٤:٥",
+     "text": "رب واحد، إيمان واحد، معمودية واحدة،",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/4",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: واحدة: وحدة الكنيسة",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-one.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس كبريانوس القرطاجي",
+    "book": "وحدة الكنيسة",
+    "loc": "فقرة ٥",
+    "quote": "الأسقفية نفسها واحدة لا تنقسم.",
+    "src": "https://www.newadvent.org/fathers/050701.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "the episcopate itself to be one and undivided"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-02-02": {
+   "t": "«على هذه الصخرة»: لمن الكنيسة؟",
+   "k": "إضافة",
+   "group": 2,
+   "reply": [
+    "في سياق متى comes الاعتراف بيسوع المسيح أولًا، ثم الوعد ببناء الكنيسة. صاحب الوعد يقول «كنيستي». نقرأ دور بطرس والاعتراف معًا، ولا نحول شاهد كبريانوس على الوحدة إلى حسم آلي لكل خلاف لاحق على السلطة الكنسية."
+   ],
+   "verses": [
+    {
+     "ref": "مت ١٦:١٦",
+     "text": "فأجاب سمعان بطرس وقال: «أنت هو ٱلمسيح ٱبن ٱلله ٱلحي!».",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/mat/16",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "مت ١٦:١٨",
+     "text": "وأنا أقول لك أيضا: أنت بطرس، وعلى هذه ٱلصخرة أبني كنيستي، وأبواب ٱلجحيم لن تقوى عليها.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/mat/16",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "الدفاعيات: «على هذه الصخرة»: ما الكنيسة التي وعد بها المسيح؟",
+     "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/mat/df-mat-16-rock"
+    }
+   ],
+   "fathers": {
+    "who": "القديس كبريانوس القرطاجي",
+    "book": "وحدة الكنيسة",
+    "loc": "فقرة ٤، بعد استشهاده بمت ١٦:١٨ ويو ٢٠:٢١–٢٣",
+    "quote": "ولكي يبيّن الوحدة، رتّب بسلطانه أصل هذه الوحدة مبدوءًا من واحد.",
+    "src": "https://www.newadvent.org/fathers/050701.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "that He might set forth unity, He arranged by His authority the origin of that unity, as beginning from one"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-02-03": {
+   "t": "الوحدة لا تعني إلغاء الاختلاف في الخدمة",
+   "k": "إضافة",
+   "group": 2,
+   "reply": [
+    "يذكر بولس خدمات مختلفة، والغاية واحدة: بنيان جسد المسيح. التقسيم إداري أو رعوي بقدر ما يخدم الجسد، وليس ترخيصًا بأن تصير كل جماعة رأسًا لنفسها."
+   ],
+   "verses": [
+    {
+     "ref": "أف ٤:١١",
+     "text": "وهو أعطى ٱلبعض أن يكونوا رسلا، وٱلبعض أنبياء، وٱلبعض مبشرين، وٱلبعض رعاة ومعلمين،",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/4",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أف ٤:١٢",
+     "text": "لأجل تكميل ٱلقديسين لعمل ٱلخدمة، لبنيان جسد ٱلمسيح،",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/4",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: واحدة: وحدة الكنيسة",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-one.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس كبريانوس القرطاجي",
+    "book": "وحدة الكنيسة",
+    "loc": "فقرة ٥",
+    "quote": "نور واحد منتشر في كل مكان.",
+    "src": "https://www.newadvent.org/fathers/050701.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "one light which is everywhere diffused"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-03-01": {
+   "t": "قداسة الكنيسة من عمل المسيح",
+   "k": "إضافة",
+   "group": 3,
+   "reply": [
+    "المسيح يبذل نفسه من أجل الكنيسة لكي يقدسها. فالقداسة ليست امتيازًا يتولد من اسم الجماعة أو من صلاح بشري مستقل، بل تُستقبل من المسيح وتظهر في تعليم الكنيسة وأسرارها وحياتها."
+   ],
+   "verses": [
+    {
+     "ref": "أف ٥:٢٥",
+     "text": "أيها ٱلرجال، أحبوا نساءكم كما أحب ٱلمسيح أيضا ٱلكنيسة وأسلم نفسه لأجلها،",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/5",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أف ٥:٢٦",
+     "text": "لكي يقدسها، مطهرا إياها بغسل ٱلماء بٱلكلمة،",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/5",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: مقدسة: قداسة الكنيسة",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-holy.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس كبريانوس القرطاجي",
+    "book": "وحدة الكنيسة",
+    "loc": "فقرة ٦",
+    "quote": "عروس المسيح لا يمكن أن تزني؛ فهي نقية غير فاسدة.",
+    "src": "https://www.newadvent.org/fathers/050701.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "The spouse of Christ cannot be adulterous; she is uncorrupted and pure."
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-03-02": {
+   "t": "كنيسة مقدسة وأعضاء يحتاجون إلى التوبة",
+   "k": "إضافة",
+   "group": 3,
+   "reply": [
+    "يسمي بولس المخاطَبين مقدسين ومدعوين قديسين، ولا يعني ذلك أنهم لا يحتاجون إلى تصحيح. وإنكار الخطية الشخصية يناقض وصية يوحنا. لذلك لا تختلط قداسة الدعوة مع الزعم بعصمة كل تصرف لأحد الأعضاء."
+   ],
+   "verses": [
+    {
+     "ref": "١ كو ١:٢",
+     "text": "إلى كنيسة الله التي في كورنثوس، المقدسين في المسيح يسوع، المدعوين قديسين مع جميع الذين يدعون باسم ربنا يسوع المسيح في كل مكان، لهم ولنا:",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/co1/1",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "١ يو ١:٨",
+     "text": "إن قلنا: إنه ليس لنا خطية نضل أنفسنا وليس ٱلحق فينا.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/jn1/1",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: مقدسة: قداسة الكنيسة",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-holy.json"
+    }
+   ],
+   "fathers": null,
+   "coptic": {
+    "who": "البابا شنودة الثالث",
+    "book": "قانون الإيمان",
+    "loc": "قسم «كنيسة مقدسة»",
+    "quote": "أن الكنيسة مقدسة في حياتها وروحياتها، ومقدسة في تعاليمها وفي أسرارها، ومقدسة في قيادتها وشعبها.",
+    "src": "https://st-takla.org/Full-Free-Coptic-Books/His-Holiness-Pope-Shenouda-III-Books-Online/35-Kanoun-El-Iman/Christian-Faith__42-Church-Holy.html",
+    "note": "نقل عربي من الصفحة المحددة.",
+    "tier": "coptic"
+   },
+   "other": null,
+   "notesources": [],
+   "notice": "مفيش سند آبائي — محتاج مراجعة"
+  },
+  "aq6-03-03": {
+   "t": "المصالحة قبل كسر الخبز",
+   "k": "إضافة",
+   "group": 3,
+   "reply": [
+    "يفرز الإنجيل المصالحة من كونها مجاملة ويجعلها مطلبًا أمام الله. ويضع تعليم الرسل الاعتراف في سياق اجتماع يوم الرب. هذه الإحالة تكشف علاقة البيت الروحي بالحياة اليومية، ولا تسرد وحدها جميع تفاصيل ممارسة سر الاعتراف."
+   ],
+   "verses": [
+    {
+     "ref": "مت ٥:٢٣",
+     "text": "فإن قدمت قربانك إلى ٱلمذبح، وهناك تذكرت أن لأخيك شيئا عليك،",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/mat/5",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "مت ٥:٢٤",
+     "text": "فٱترك هناك قربانك قدام ٱلمذبح، وٱذهب أولا ٱصطلح مع أخيك، وحينئذ تعال وقدم قربانك.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/mat/5",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: لمغفرة الخطايا: سلطان في الكنيسة",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-forgiveness.json"
+    }
+   ],
+   "fathers": {
+    "who": "الديداخي",
+    "book": "تعليم الرب للأمم بالرسل الاثني عشر",
+    "loc": "ف١٤",
+    "quote": "وفي كل يوم ربّ اجتمعوا واكسروا خبزًا واشكروا، بعد أن تعترفوا بخطاياكم، حتى يكون ذبيحتكم نقيّة.",
+    "src": "https://www.newadvent.org/fathers/0714.htm",
+    "note": "نُقلت الترجمة العربية من المادة المرتبطة، ويُعرض تحتها النص الإنجليزي الذي طابقته الصفحة.",
+    "tier": "fathers",
+    "orig": "But every Lord's day gather yourselves together, and break bread, and give thanksgiving after having confessed your transgressions, that your sacrifice may be pure."
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-04-01": {
+   "t": "الكنيسة جامعة عبر البلاد والشعوب",
+   "k": "إضافة",
+   "group": 4,
+   "reply": [
+    "الرسالة موجّهة إلى جميع الأمم، فلا تقصر الكنيسة دعوتها على جنس أو لغة. جامعيتها مرتبطة باتساع الإرسالية، لا بفرض عادة محلية على كل شعب."
+   ],
+   "verses": [
+    {
+     "ref": "مت ٢٨:١٩",
+     "text": "فٱذهبوا وتلمذوا جميع ٱلأمم وعمدوهم بٱسم ٱلآب وٱلٱبن وٱلروح ٱلقدس.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/mat/28",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أع ١:٨",
+     "text": "لكنكم ستنالون قوة متى حل ٱلروح ٱلقدس عليكم، وتكونون لي شهودا في أورشليم وفي كل ٱليهودية وٱلسامرة وإلى أقصى ٱلأرض».",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/act/1",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: جامعة: كنيسة للعالم كله",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-catholic.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس كيرلس الأورشليمي",
+    "book": "العظات التعليمية",
+    "loc": "العظة ١٨، فقرة ٢٣",
+    "quote": "تمتد على العالم كله، من أقصى الأرض إلى أقصاها.",
+    "src": "https://www.newadvent.org/fathers/310118.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "it extends over all the world, from one end of the earth to the other"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-04-02": {
+   "t": "الجامعية أيضًا كمال التعليم",
+   "k": "إضافة",
+   "group": 4,
+   "reply": [
+    "يربط كيرلس اسم الجامعة باتساعها وبكمال تعليمها. انتشار الجماعة ليس بديلًا عن حفظ التعليم كله، وحفظ التعليم لا يتحول إلى انغلاق ينسى دعوة البشر."
+   ],
+   "verses": [
+    {
+     "ref": "أع ٢٠:٢٧",
+     "text": "لأني لم أؤخر أن أخبركم بكل مشورة ٱلله.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/act/20",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: جامعة: كنيسة للعالم كله",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-catholic.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس كيرلس الأورشليمي",
+    "book": "العظات التعليمية",
+    "loc": "العظة ١٨، فقرة ٢٣",
+    "quote": "تعلّم تعليمًا جامعًا كاملًا كل التعاليم التي ينبغي أن يعرفها الناس.",
+    "src": "https://www.newadvent.org/fathers/310118.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "it teaches universally and completely one and all the doctrines which ought to come to men's knowledge"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-04-03": {
+   "t": "الاجتماع المفتوح بالدعوة لا بالهوية العرقية",
+   "k": "إضافة",
+   "group": 4,
+   "reply": [
+    "الشركة في المسيح لا تمحو اختلافات التاريخ واللغة، لكنها تنفي جعلها شرطًا للكرامة أو العضوية. معيار الانتماء لا يُستمد من النسب البشري وحده."
+   ],
+   "verses": [
+    {
+     "ref": "غل ٣:٢٨",
+     "text": "ليس يهودي ولا يوناني. ليس عبد ولا حر. ليس ذكر وأنثى، لأنكم جميعا واحد في المسيح يسوع.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/gal/3",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: جامعة: كنيسة للعالم كله",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-catholic.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس كيرلس الأورشليمي",
+    "book": "العظات التعليمية",
+    "loc": "العظة ١٨، فقرة ٢٤",
+    "quote": "تدعو جميع الناس وتجمعهم معًا.",
+    "src": "https://www.newadvent.org/fathers/310118.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "it calls forth and assembles together all men"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-05-01": {
+   "t": "رسولية الأساس: المسيح حجر الزاوية",
+   "k": "إضافة",
+   "group": 5,
+   "reply": [
+    "يتكلم الرسول عن بناء قائم على أساس الرسل والأنبياء والمسيح حجر الزاوية. وإيرينيؤس يقدم مثال بوليكربوس لتاريخ استمرارية الخدمة؛ لا يصبح أي خادم حجر الزاوية بدلًا من المسيح."
+   ],
+   "verses": [
+    {
+     "ref": "أف ٢:٢٠",
+     "text": "مبنيين على أساس ٱلرسل وٱلأنبياء، ويسوع ٱلمسيح نفسه حجر ٱلزاوية،",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/2",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أف ٢:٢١",
+     "text": "ٱلذي فيه كل ٱلبناء مركبا معا، ينمو هيكلا مقدسا في ٱلرب.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/eph/2",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: رسولية: أساسها الرسل",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-apostolic.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس إيرينيؤس أسقف ليون",
+    "book": "ضد الهرطقات",
+    "loc": "الكتاب الثالث، ف٣، فقرة ٤، عن بوليكربوس",
+    "quote": "وعيّنه أيضًا رسل آسيا أسقفًا على الكنيسة في سميرنا.",
+    "src": "https://www.newadvent.org/fathers/0103303.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "was also, by apostles in Asia, appointed bishop of the Church in Smyrna"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-05-02": {
+   "t": "التسليم الرسولي: أمانة التعليم عبر الأجيال",
+   "k": "إضافة",
+   "group": 5,
+   "reply": [
+    "يتسلم الإنسان تعليمًا ليعلّمه بدوره، لا لكي يبدأ إيمانًا جديدًا. ويعرض إكليمندس قصد استمرار الخدمة بعد جيل الرسل. بذلك نميز بقاء الإيمان من مجرد تداول الألقاب."
+   ],
+   "verses": [
+    {
+     "ref": "٢ تي ٢:٢",
+     "text": "وما سمعته مني بشهود كثيرين، أودعه أناسا أمناء، يكونون أكفاء أن يعلموا آخرين أيضا.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/ti2/2",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أع ٢:٤٢",
+     "text": "وكانوا يواظبون على تعليم ٱلرسل، وٱلشركة، وكسر ٱلخبز، وٱلصلوات.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/act/2",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "الدفاعيات: الخلافة الرسولية: هل انقطعت الخدمة بانتهاء الرسل؟",
+     "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/tit/df-tit-1-succession"
+    }
+   ],
+   "fathers": {
+    "who": "القديس إكليمندس الروماني",
+    "book": "الرسالة الأولى إلى كورنثوس",
+    "loc": "ف٤٤",
+    "quote": "يخلفهم في خدمتهم رجال آخرون مختبرون.",
+    "src": "https://www.newadvent.org/fathers/1010.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "other approved men should succeed them in their ministry"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-05-03": {
+   "t": "دور الأسقف والقسوس في وحدة الاجتماع",
+   "k": "إضافة",
+   "group": 5,
+   "reply": [
+    "عهد الرعاية في أعمال الرسل يربط الخدمة بالسهر على الرعية. ويعالج إغناطيوس خطر اجتماع يُقام بمعزل عن الشركة الكنسية؛ شاهد على انتظام الخدمة لا على امتلاك الخادم للجماعة."
+   ],
+   "verses": [
+    {
+     "ref": "أع ٢٠:٢٨",
+     "text": "احترزوا إذا لأنفسكم ولجميع ٱلرعية ٱلتي أقامكم ٱلروح ٱلقدس فيها أساقفة، لترعوا كنيسة ٱلله ٱلتي ٱقتناها بدمه.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/act/20",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "بدع وهرطقات: رسولية: أساسها الرسل",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-apostolic.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس إغناطيوس الأنطاكي",
+    "book": "الرسالة إلى أهل سميرنا",
+    "loc": "ف٨",
+    "quote": "انظروا أن تتبعوا جميعًا الأسقف كما تبع يسوع المسيح الآب، والقسيسية كما تتبع الرسل... لا يفعل أحد شيئًا مما يخصّ الكنيسة بدون الأسقف.",
+    "src": "https://www.newadvent.org/fathers/0109.htm",
+    "note": "نُقلت الترجمة العربية من المادة المرتبطة، ويُعرض تحتها النص الإنجليزي الذي طابقته الصفحة.",
+    "tier": "fathers",
+    "orig": "See that you all follow the bishop, even as Jesus Christ does the Father, and the presbytery as you would the apostles... Let no man do anything connected with the Church without the bishop."
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-05-04": {
+   "t": "الطاعة الكنسية والمساءلة الرعوية",
+   "k": "إضافة",
+   "group": 5,
+   "reply": [
+    "الطاعة في سياق السهر على النفوس وتقديم الحساب. ليست إذنًا للخادم للسيطرة على الناس، ولا تعفيه من المحاسبة أمام الله. ويظل ترتيب الاجتماع في خدمة وحدته."
+   ],
+   "verses": [
+    {
+     "ref": "عب ١٣:١٧",
+     "text": "أطيعوا مرشديكم وٱخضعوا، لأنهم يسهرون لأجل نفوسكم كأنهم سوف يعطون حسابا، لكي يفعلوا ذلك بفرح، لا آنين، لأن هذا غير نافع لكم.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/heb/13",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "الدفاعيات: «اسمعوا لرؤسائكم»: لماذا الطاعة الكنسية؟",
+     "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/heb/df-heb-13-obey"
+    }
+   ],
+   "fathers": {
+    "who": "القديس إغناطيوس الأنطاكي",
+    "book": "الرسالة إلى أهل سميرنا",
+    "loc": "ف٨",
+    "quote": "انظروا أن تتبعوا جميعًا الأسقف كما تبع يسوع المسيح الآب، والقسيسية كما تتبع الرسل... لا يفعل أحد شيئًا مما يخصّ الكنيسة بدون الأسقف.",
+    "src": "https://www.newadvent.org/fathers/0109.htm",
+    "note": "نُقلت الترجمة العربية من المادة المرتبطة، ويُعرض تحتها النص الإنجليزي الذي طابقته الصفحة.",
+    "tier": "fathers",
+    "orig": "See that you all follow the bishop, even as Jesus Christ does the Father, and the presbytery as you would the apostles... Let no man do anything connected with the Church without the bishop."
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-06-01": {
+   "t": "«قل للكنيسة»: الإصلاح قبل الحكم",
+   "k": "إضافة",
+   "group": 6,
+   "reply": [
+    "يبدأ مسار متى بالكلام على انفراد، ثم الشهود، ثم الجماعة. الغرض ربح الأخ وإصلاح الخلل لا التشهير به. والنص يضع سلطان الحل والربط في هذا السياق لا في خصومة شخصية."
+   ],
+   "verses": [
+    {
+     "ref": "مت ١٨:١٥",
+     "text": "«وإن أخطأ إليك أخوك فٱذهب وعاتبه بينك وبينه وحدكما. إن سمع منك فقد ربحت أخاك.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/mat/18",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "مت ١٨:١٧",
+     "text": "وإن لم يسمع منهم فقل للكنيسة. وإن لم يسمع من ٱلكنيسة فليكن عندك كٱلوثني وٱلعشار.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/mat/18",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "مت ١٨:١٨",
+     "text": "الحق أقول لكم: كل ما تربطونه على ٱلأرض يكون مربوطا في ٱلسماء، وكل ما تحلونه على ٱلأرض يكون محلولا في ٱلسماء.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/mat/18",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "الدفاعيات: «قل للكنيسة»: سلطان الحل والربط",
+     "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/mat/df-mat-18-tell"
+    }
+   ],
+   "fathers": null,
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": "مفيش سند آبائي — محتاج مراجعة"
+  },
+  "aq6-06-02": {
+   "t": "سلطان الغفران من المسيح بالروح القدس",
+   "k": "إضافة",
+   "group": 6,
+   "reply": [
+    "تسبق الإرسالية وعطية الروح قول المسيح عن الغفران والإمساك. لذلك لا يُجعل السلطان حقًا ذاتيًا منفصلًا عن الإرسالية. ننقل تفاصيل ممارسة سر التوبة إلى باب الأسرار."
+   ],
+   "verses": [
+    {
+     "ref": "يو ٢٠:٢١",
+     "text": "فقال لهم يسوع أيضا: «سلام لكم! كما أرسلني ٱلآب أرسلكم أنا».",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/joh/20",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "يو ٢٠:٢٢",
+     "text": "ولما قال هذا نفخ وقال لهم: «ٱقبلوا ٱلروح ٱلقدس.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/joh/20",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "يو ٢٠:٢٣",
+     "text": "من غفرتم خطاياه تغفر له، ومن أمسكتم خطاياه أمسكت».",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/joh/20",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "الدفاعيات: الاعتراف أمام كاهن: من أعطى هذا السلطان؟",
+     "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/joh/df-joh-20-forgive"
+    },
+    {
+     "name": "بدع وهرطقات: لمغفرة الخطايا: سلطان في الكنيسة",
+     "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-forgiveness.json"
+    }
+   ],
+   "fathers": {
+    "who": "القديس يوحنا ذهبي الفم",
+    "book": "في الكهنوت",
+    "loc": "الكتاب الثالث، ف٥",
+    "quote": "ما يعمله الكهنة هنا في الأسفل يثبّته الله في العلاء.",
+    "src": "https://www.newadvent.org/fathers/19223.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه.",
+    "tier": "fathers",
+    "orig": "what priests do here below God ratifies above"
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  },
+  "aq6-06-03": {
+   "t": "تعليم وشركة وصلاة وكسر خبز",
+   "k": "إضافة",
+   "group": 6,
+   "reply": [
+    "لا يختزل سفر الأعمال الاجتماع في التعليم وحده أو في الوجبة وحدها. اجتماع هذه الأفعال يرسم حياة الكنيسة، والديداخي شاهد مبكر على صلة كسر الخبز بالاعتراف والمصالحة."
+   ],
+   "verses": [
+    {
+     "ref": "أع ٢:٤٢",
+     "text": "وكانوا يواظبون على تعليم ٱلرسل، وٱلشركة، وكسر ٱلخبز، وٱلصلوات.",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/act/2",
+     "edition": "فان دايك"
+    },
+    {
+     "ref": "أع ٢:٤٦",
+     "text": "وكانوا كل يوم يواظبون في ٱلهيكل بنفس واحدة. وإذ هم يكسرون ٱلخبز في ٱلبيوت، كانوا يتناولون ٱلطعام بٱبتهاج وبساطة قلب،",
+     "url": "https://chapter-in-a-minute.github.io/chapter/#/b/act/2",
+     "edition": "فان دايك"
+    }
+   ],
+   "origins": [
+    {
+     "name": "الدفاعيات: «واظبوا على كسر الخبز»: عبادة الكنيسة الأولى",
+     "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/act/df-act-2-devoted"
+    }
+   ],
+   "fathers": {
+    "who": "الديداخي",
+    "book": "تعليم الرب للأمم بالرسل الاثني عشر",
+    "loc": "ف١٤",
+    "quote": "وفي كل يوم ربّ اجتمعوا واكسروا خبزًا واشكروا، بعد أن تعترفوا بخطاياكم، حتى يكون ذبيحتكم نقيّة.",
+    "src": "https://www.newadvent.org/fathers/0714.htm",
+    "note": "نُقلت الترجمة العربية من المادة المرتبطة، ويُعرض تحتها النص الإنجليزي الذي طابقته الصفحة.",
+    "tier": "fathers",
+    "orig": "But every Lord's day gather yourselves together, and break bread, and give thanksgiving after having confessed your transgressions, that your sacrifice may be pure."
+   },
+   "coptic": null,
+   "other": null,
+   "notesources": [],
+   "notice": ""
+  }
+ }
 }

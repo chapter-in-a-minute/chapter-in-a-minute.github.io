@@ -16,7 +16,7 @@
     var s = settings();
     var forced = /[?&]night/.test(location.search);
     document.documentElement.setAttribute('data-theme', (forced || s.night) ? 'night' : 'day');
-    document.documentElement.style.setProperty('--fs', s.fs + '%');
+    document.documentElement.style.setProperty('--fs', String(s.fs));
   }
   function setSettings(s) { save(K_SET, s); applySettings(); }
   function marks() { return load(K_MARK, {}); }
@@ -40,10 +40,47 @@
     if (AX[id] && AX[id]._items) return Promise.resolve(AX[id]._items);
     return getJSON('data/bab/' + id + '.json').then(function (j) {
       AX[id]._items = j.items || {};
+      AX[id]._groups = Array.isArray(j.groups) && j.groups.length ? j.groups : null;
+      AX[id]._draft = j.draft === true;
       if (j.title) AX[id].title = j.title;
       if (j.desc) AX[id].desc = j.desc;
       return AX[id]._items;
     });
+  }
+
+  /* ---------- جديد: شارة المسودة والمصادر والبلوك الحر ---------- */
+  function draftBadge() { return '<span class="aq-draft">مسودة للمراجعة</span>'; }
+  function srcLink(s) {
+    if (s == null) return '';
+    if (typeof s === 'string') return esc(s);
+    var name = s.name || s.title || s.label || s.url || '';
+    if (!s.url) return esc(name);
+    return '<a class="aq-slink" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(name) + '</a>';
+  }
+  function linkList(list) {
+    var out = '';
+    (list || []).forEach(function (s) { var t = srcLink(s); if (t) out += '<li>' + t + '</li>'; });
+    return out ? '<ul class="aq-links">' + out + '</ul>' : '';
+  }
+  function otherBlock(o) {
+    if (o == null) return '';
+    var parts = [];
+    function push(x) {
+      if (x == null) return;
+      if (typeof x === 'string') { if (x.trim()) parts.push('<p>' + esc(x) + '</p>'); return; }
+      if (Array.isArray(x)) { x.forEach(push); return; }
+      if (typeof x === 'object') {
+        var head = x.title || x.name || x.who || '';
+        var body = x.text || x.body || x.quote || x.content || '';
+        if (head) parts.push('<div class="aq-oh">' + esc(head) + '</div>');
+        if (body) parts.push('<p>' + esc(body) + '</p>');
+        if (x.url) parts.push('<a class="aq-slink" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.src || x.name || 'المصدر') + '</a>');
+        if (x.items) push(x.items);
+      }
+    }
+    push(o);
+    if (!parts.length) return '';
+    return '<div class="df-sec aq-other"><div class="df-lbl">' + degreeChip('من جهات أخرى') + '</div>' + parts.join('') + '</div>';
   }
 
   /* ---------- chrome ---------- */
@@ -110,6 +147,16 @@
     if (OPEN_BAB) openBabPanel();
   }
 
+  function cardHTML(bid, key, it) {
+    var meta = '';
+    if (it.k) meta += '<span class="aq-k">' + esc(it.k) + '</span>';
+    if (it.notice) meta += '<span class="aq-flag">' + esc(it.notice) + '</span>';
+    return '<a class="aq-card" href="#/i/' + bid + '/' + key + '">' +
+      '<span class="aq-card-t">' + esc(it.t) + '</span>' +
+      (meta ? '<span class="aq-card-m">' + meta + '</span>' : '') +
+      '</a>';
+  }
+
   function openBabPanel() {
     var panel = document.getElementById('aqpanel');
     if (!panel) return;
@@ -122,17 +169,58 @@
         panel.innerHTML = '<div class="df-box">بنود هذا الباب قيد الكتابة. سيراجعها أبونا بابًا بابًا.</div>';
         return;
       }
-      var h = '<div class="df-panel-h"><span>' + esc(ax.title || '') + '</span></div>';
+      var groups = ax._groups;
+      var h = '<div class="df-panel-h"><span>' + esc(ax.title || '') + '</span>' + (ax._draft ? draftBadge() : '') + '</div>';
       if (ax.desc) h += '<p class="aq-panel-desc">' + esc(ax.desc) + '</p>';
-      h += '<div class="df-btn-grid">';
-      keys.forEach(function (k) {
-        var it = items[k];
-        h += '<a class="df-bbtn" href="#/i/' + OPEN_BAB + '/' + k + '">' +
-          '<span class="df-bbtn-t">' + esc(it.t) + '</span>' +
-          (it.k ? '<span class="df-bbtn-m">' + esc(it.k) + '</span>' : '') + '</a>';
-      });
-      h += '</div>';
+      h += '<p class="aq-count">' + keys.length + (groups ? ' بندًا في ' + groups.length + ' مجموعة' : ' بندًا') + '</p>';
+      if (groups) {
+        var buckets = {}, loose = [];
+        groups.forEach(function (g, i) { buckets[i + 1] = []; });
+        keys.forEach(function (k) {
+          var g = +items[k].group || 0;
+          if (buckets[g]) buckets[g].push(k); else loose.push(k);
+        });
+        h += '<div class="aq-groups">';
+        groups.forEach(function (name, i) {
+          var n = i + 1, list = buckets[n];
+          if (!list.length) return;
+          h += '<section class="aq-grp open">' +
+            '<button class="aq-grp-h" type="button" aria-expanded="true">' +
+            '<span class="aq-grp-n">' + n + '</span>' +
+            '<span class="aq-grp-t">' + esc(name) + '</span>' +
+            '<span class="aq-grp-c">' + list.length + '</span>' +
+            '<span class="aq-chev">›</span></button>' +
+            '<div class="aq-cards">';
+          list.forEach(function (k) { h += cardHTML(OPEN_BAB, k, items[k]); });
+          h += '</div></section>';
+        });
+        if (loose.length) {
+          h += '<section class="aq-grp open"><div class="aq-grp-h aq-grp-static">' +
+            '<span class="aq-grp-t">بنود أخرى</span><span class="aq-grp-c">' + loose.length + '</span></div><div class="aq-cards">';
+          loose.forEach(function (k) { h += cardHTML(OPEN_BAB, k, items[k]); });
+          h += '</div></section>';
+        }
+        h += '</div>';
+      } else {
+        h += '<div class="df-btn-grid">';
+        keys.forEach(function (k) {
+          var it = items[k];
+          h += '<a class="df-bbtn" href="#/i/' + OPEN_BAB + '/' + k + '">' +
+            '<span class="df-bbtn-t">' + esc(it.t) + '</span>' +
+            (it.k ? '<span class="df-bbtn-m">' + esc(it.k) + '</span>' : '') + '</a>';
+        });
+        h += '</div>';
+      }
       panel.innerHTML = h;
+      if (/^#\/a\//.test(location.hash) && panel.scrollIntoView) panel.scrollIntoView({ block: 'start' });
+      panel.querySelectorAll('.aq-grp-h').forEach(function (b) {
+        if (b.classList.contains('aq-grp-static')) return;
+        b.addEventListener('click', function () {
+          var sec = b.parentNode;
+          var open = sec.classList.toggle('open');
+          b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
     }).catch(function () {
       panel.innerHTML = '<div class="df-box">تعذّر تحميل البنود. تأكد من الاتصال في أول فتح.</div>';
     });
@@ -161,9 +249,15 @@
       var it = items[id];
       if (!it) throw new Error('missing');
       var ax = AX[bid] || {};
-      var h = appbar(it.t, ax.title || '', '#/a/' + bid, '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>');
+      var keys = Object.keys(items);
+      var pos = keys.indexOf(id) + 1;
+      var sub = (ax.title || '') + (pos ? ' · ' + pos + ' / ' + keys.length : '');
+      var h = appbar(it.t, sub, '#/a/' + bid, '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>');
       h += '<article class="df-art">';
+      if (ax._draft) h += '<div class="aq-draftbar">' + draftBadge() + '<span>محتاج مراجعة أبونا قبل ما يُعتمد.</span></div>';
       if (it.k) h += '<div class="df-who">' + esc(it.k) + '</div>';
+      if (it.notice) h += '<div class="aq-notice"><b>ملاحظة المراجعة</b>' + esc(it.notice) + '</div>';
+      if (it.origin) h += '<div class="aq-origin">' + (typeof it.origin === 'string' ? esc(it.origin) : srcLink(it.origin)) + '</div>';
       if (it.objection) {
         h += '<div class="df-obj"><div class="df-lbl">' + (it.q ? 'السؤال' : 'الاعتراض') + '</div><p>' + esc(it.objection) + '</p></div>';
       }
@@ -173,19 +267,33 @@
         h += '</div>';
       }
       if ((it.verses || []).length) {
-        h += '<div class="df-sec"><div class="df-lbl">الآيات</div><div class="df-vs">';
+        h += '<div class="df-sec"><div class="df-lbl">الآيات</div>';
+        if (it.edition) h += '<div class="aq-edline">الطبعة: ' + esc(it.edition) + '</div>';
+        h += '<div class="df-vs">';
         it.verses.forEach(function (v) {
           h += '<div class="df-v"><span class="df-vref">' + esc(v.ref || '') + '</span><span class="df-vt">' + esc(v.text || '') + '</span>' +
-            (v.note ? '<span class="df-vn">' + esc(v.note) + '</span>' : '') + '</div>';
+            (v.note ? '<span class="df-vn">' + esc(v.note) + '</span>' : '') +
+            ((v.edition || v.url) ? '<span class="aq-vfoot">' +
+              (v.edition ? '<span class="aq-ed">' + esc(v.edition) + '</span>' : '') +
+              (v.url ? '<a class="aq-vlink" href="' + esc(v.url) + '" target="_blank" rel="noopener">افتح في إصحاح ›</a>' : '') +
+              '</span>' : '') +
+            '</div>';
         });
         h += '</div></div>';
       }
+      if ((it.origins || []).length) {
+        h += '<div class="df-sec aq-srcs"><div class="df-lbl">' + degreeChip('مأخوذ من') + '</div>' + linkList(it.origins) + '</div>';
+      }
       h += witnessBlock('من الآباء', it.fathers);
       h += witnessBlock('من كتّاب كنيستنا', it.coptic);
+      h += otherBlock(it.other);
       if ((it.more || []).length) {
         h += '<div class="df-sec df-refsec"><div class="df-lbl">' + degreeChip('للاستزادة') + '</div><ul class="df-refs">';
         it.more.forEach(function (m) { h += '<li>' + esc(m) + '</li>'; });
         h += '</ul></div>';
+      }
+      if ((it.notesources || []).length) {
+        h += '<div class="df-sec aq-srcs"><div class="df-lbl">' + degreeChip('مصادر الملاحظة') + '</div>' + linkList(it.notesources) + '</div>';
       }
       if (!(it.fathers && it.fathers.quote) && !(it.coptic && it.coptic.quote)) {
         h += '<div class="df-box aq-none">هذا البند معلَّم: لم يُعثر له بعد على نص آبائي أو قبطي محقَّق يُنقل حرفيًا، فلم يُسند بأي اقتباس.</div>';
@@ -223,8 +331,6 @@
       if (p[0] === 'a' && p[1]) {
         OPEN_BAB = +p[1];
         homeView();
-        var pn = document.getElementById('aqpanel');
-        if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'start' });
         return;
       }
       if (p[0] === 'i' && p[1] && p[2]) { itemView(p[1], p[2]); return; }
