@@ -570,12 +570,12 @@ html body #app .grid.two a.card[href$="/other"][aria-expanded="true"]::after{bac
 #app .inl .inl-x{appearance:none;border:0;background:transparent;color:var(--occ-gold);font:700 12px/1 inherit;
   min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 #app .inl a.inl-row{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-  gap:1px!important;min-height:44px!important;height:auto!important;padding:6px 5px!important;
-  border:1px solid var(--occ-gold)!important;border-radius:16px!important;background:var(--occ-ivory)!important;
+  gap:1px!important;min-height:44px!important;height:auto!important;padding:0 18px!important;
+  border:1px solid var(--occ-gold)!important;border-radius:18px!important;background:var(--occ-ivory)!important;
   box-shadow:0 2px 6px rgba(90,60,30,.08)!important;text-decoration:none!important;text-align:center!important;overflow:visible!important}
-#app .inl a.inl-row .inl-n{color:var(--occ-maroon);font-size:13px;font-weight:700;line-height:1.3;
+#app .inl a.inl-row .inl-n{color:var(--occ-maroon);font-size:.8125rem;font-weight:700;line-height:1.3;
   white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-#app .inl a.inl-row .inl-c{color:var(--occ-ink2);font-size:11px;font-weight:400;line-height:1.2;white-space:nowrap}
+#app .inl a.inl-row .inl-c{color:var(--occ-ink2);font-size:.6875rem;font-weight:400;line-height:1.2;white-space:nowrap}
 :root[data-theme=dark] #app .inl a.inl-row{background:#181310!important;border-color:rgba(217,179,106,.55)!important}
 :root[data-theme=dark] #app .inl a.inl-row .inl-n{color:#e5bd6a!important}
 :root[data-theme=dark] #app .inl a.inl-row .inl-c{color:#9fb1b6!important}
@@ -962,9 +962,3 @@ html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not(
 html{font-size:calc(120% * var(--oz,1))!important}
 body{font-size:1.125rem!important}
 
-/* ==== أزرار المنبثقات (الأعياد/المناسبات) بمقاس أزرار بيت أبويا: 44px · 0 18px · 18px · 14px ==== */
-.inl-row,.inl-row *{box-sizing:border-box}
-.inl-row{min-height:44px!important;padding:0 18px!important;border-radius:18px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
-.inl-row *{font-size:14px!important;line-height:1.2!important}
-.inl-x{min-height:44px!important;min-width:44px!important;padding:0 18px!important;border-radius:18px!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
-.inl-row.inl-row.inl-row{min-height:44px!important;padding:0 18px!important;border-radius:18px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
