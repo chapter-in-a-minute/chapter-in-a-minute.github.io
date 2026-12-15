@@ -962,3 +962,10 @@ html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not(
 html{font-size:calc(120% * var(--oz,1))!important}
 body{font-size:1.125rem!important}
 
+
+/* ==== كروت مناسبات: أبيض صريح نهاري (الليلي زي ما هو، ومربّع الأيقونة متلمسش) ==== */
+html:not([data-theme="dark"]):not([data-theme="night"]) #app .grid .card,
+html:not([data-theme="dark"]):not([data-theme="night"]) #app a.card,
+html:not([data-theme="dark"]):not([data-theme="night"]) #app .card{
+  background-color:#FFFFFF!important;background-image:none!important;
+  border:1px solid #A97B22!important;border-radius:18px!important}
