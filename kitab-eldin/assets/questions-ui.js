@@ -72,7 +72,7 @@
   var AYAH_REF = /\([^()]{1,42}?[\u0660-\u0669\d]{1,3}\s*:\s*[\u0660-\u0669\d]{1,3}[^()]{0,12}\)/g;
   var AYAH_Q = /«([^«»]{2,4000})([«»])/g;
   function ayahHTML(s){
-    s = String(s).replace(AYAH_REF, '<span class="ayah">$&</span>');
+    s = String(s).replace(AYAH_REF, '<span class="ayahref">$&</span>');
     s = s.replace(AYAH_Q, '<span class="ayah">«$1$2</span>');
     return s;
   }
