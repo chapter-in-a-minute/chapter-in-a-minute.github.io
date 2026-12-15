@@ -59,7 +59,7 @@
   var SUPPRESS = false;
   function curRoute(){ var h = location.hash || '#/'; return h; }
   function nav(h){
-    if(location.hash === h){ render(); return; }
+    if(location.hash === h){ route(); return; }
     location.hash = h;
   }
   function backStep(){
@@ -172,7 +172,9 @@
       +  '</div><img class="bicon" src="icons/icon-192.png" alt="" width="78" height="78"></section>';
     h += '<h2 class="sech" id="resH" hidden>نتيجة البحث <span class="cnt" id="resCnt"></span></h2>';
     h += '<div class="res" id="res" hidden></div>';
-    h += '<div id="homeGrid"><h2 class="sech">الوحدات <span class="cnt">'+UNITS.length+' وحدات</span></h2><div class="grid">';
+    h += '<div id="homeGrid">';
+    if(window.QA3UI){ h += window.QA3UI.homeCard(); }
+    h += '<h2 class="sech">الوحدات <span class="cnt">'+UNITS.length+' وحدات</span></h2><div class="grid">';
     UNITS.forEach(function(u){
       h += '<a class="card u-card" href="#/u/'+u.n+'">'
         +  '<span class="badge">'+u.n+'</span>'
@@ -230,6 +232,7 @@
     h += '</div><img class="bicon" src="icons/icon-192.png" alt="" width="78" height="78"></section>';
 
     if(D.demo) h += '<div class="demo">نسخة تجريبية — النصوص مؤقتة</div>';
+    if(window.QA3UI){ var _qb = window.QA3UI.lessonBtn(u.n, l.n); if(_qb) h += _qb; }
 
     h += '<h2 class="sech">محتوى الدرس <span class="cnt">'+((l.elements||[]).length)+' عناصر</span></h2>';
     (l.elements||[]).forEach(function(e, i){
@@ -368,6 +371,7 @@
     if((m = h.match(/^#\/u\/(\d+)/))){ renderUnit(parseInt(m[1],10)); }
     else if((m = h.match(/^#\/l\/(\d+)\/(\d+)/))){ renderLesson(parseInt(m[1],10), parseInt(m[2],10)); }
     else if(h === '#/about'){ renderAbout(); }
+    else if(h.indexOf('#/q') === 0 && window.QA3UI){ window.QA3UI.route(h); }
     else { renderHome(''); }
     window.scrollTo(0,0);
     measureBar();
@@ -438,6 +442,8 @@
       });
     });
   }
+
+  window.TD3HOST = {render:route, renderBar:renderBar, renderFoot:renderFoot, main:main, nav:nav, esc:esc, toAr:toAr, norm:norm, ilg:ilg, UNITS:UNITS, LESSONS:LESSONS, BOOK:BOOK, measureBar:measureBar};
 
   /* ---------- البداية ---------- */
   pushHist(curRoute());
