@@ -69,6 +69,14 @@
   var NREV = LIST.filter(function(x){ return x.rev || !x.hasA || x.inc; }).length;
 
   /* ---------- أدوات ---------- */
+  var AYAH_REF = /\([^()]{1,42}?[\u0660-\u0669\d]{1,3}\s*:\s*[\u0660-\u0669\d]{1,3}[^()]{0,12}\)/g;
+  var AYAH_Q = /«([^«»]{2,4000})([«»])/g;
+  function ayahHTML(s){
+    s = String(s).replace(AYAH_REF, '<span class="ayah">$&</span>');
+    s = s.replace(AYAH_Q, '<span class="ayah">«$1$2</span>');
+    return s;
+  }
+
   function ytUrl(v, t){
     if(!v) return '';
     return 'https://www.youtube.com/watch?v=' + encodeURIComponent(v) + '&t=' + (parseInt(t,10)||0);
@@ -84,15 +92,15 @@
     return o;
   }
   function qText(x){
-    var t = esc(x.q);
+    var t = ayahHTML(esc(x.q));
     if(!x.mem) return t;
     var parts = String(x.q).split(/\.{3,}/);
     if(parts.length < 2) return t;
     var words = String(x.a||'').split('/').map(function(w){ return w.trim(); }).filter(Boolean);
-    var out = esc(parts[0]);
+    var out = ayahHTML(esc(parts[0]));
     for(var i=1;i<parts.length;i++){
       var w = words[i-1];
-      out += '<span class="blank'+(w?' filled':'')+'">' + (w ? esc(w) : '..........') + '</span>' + esc(parts[i]);
+      out += '<span class="blank'+(w?' filled':'')+'">' + (w ? esc(w) : '..........') + '</span>' + ayahHTML(esc(parts[i]));
     }
     return out;
   }
@@ -219,7 +227,7 @@
     if(x.choices.length){
       h += '<ul class="choices">';
       x.choices.forEach(function(c, i){
-        h += '<li class="choice"><span class="ltr">'+esc(LETTERS[i]||String(i+1))+'</span><span>'+esc(c)+'</span></li>';
+        h += '<li class="choice"><span class="ltr">'+esc(LETTERS[i]||String(i+1))+'</span><span>'+ayahHTML(esc(c))+'</span></li>';
       });
       h += '</ul>';
     }

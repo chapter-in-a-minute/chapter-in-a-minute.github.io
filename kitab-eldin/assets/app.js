@@ -29,6 +29,10 @@
   var XS = window.TD3X || {};
   var REFRX = /\(([^()]{2,60}?)\)/g;
   function refKey(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+  var AYAH_Q = /«([^«»]{2,4000})([«»])/g;
+  function ayahHTML(t){
+    return String(t).replace(AYAH_Q, '<span class="ayah">«$1$2</span>');
+  }
   function paraHTML(p){
     var out='', last=0, m, n=0; REFRX.lastIndex=0;
     while((m=REFRX.exec(p))){
@@ -36,11 +40,11 @@
       if(!/[\u0660-\u0669]/.test(inner) || inner.indexOf(':')<0) continue;
       var k = refKey(inner);
       if(!VV[k]) continue;
-      out += ilg(p.slice(last, m.index));
+      out += ayahHTML(ilg(p.slice(last, m.index)));
       out += '<span class="vcit">(<button type="button" class="vref" data-r="'+esc(k)+'" data-i="'+(n++)+'" aria-expanded="false" aria-label="آية '+esc(k)+'">'+esc(inner)+'</button>)</span>';
       last = m.index + m[0].length;
     }
-    out += ilg(p.slice(last));
+    out += ayahHTML(ilg(p.slice(last)));
     return out;
   }
   function verseCard(c){
