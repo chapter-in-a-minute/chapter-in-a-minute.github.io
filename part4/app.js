@@ -860,50 +860,81 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (!v || !v.firstElementChild) return;
     var r = v.getBoundingClientRect();
     if (r.bottom < 40) return;
-    var wrap = document.createElement('div');
-    wrap.className = 'foldwrap';
     var cl = v.cloneNode(true);
     cl.removeAttribute('id');
-    cl.style.position = 'absolute';
-    cl.style.top = r.top + 'px';
-    cl.style.left = r.left + 'px';
-    cl.style.width = r.width + 'px';
-    cl.style.margin = '0';
-    cl.style.minHeight = '100vh';
-    cl.style.background = getComputedStyle(document.body).backgroundColor;
-    wrap.appendChild(cl);
-    OUTV = wrap;
-    OUTR = { left: r.left, w: r.width, top: r.top, h: Math.min(r.height, window.innerHeight) };
+    OUTV = { node: cl, top: r.top, left: r.left, w: r.width,
+      h: Math.max(200, Math.min(r.height, window.innerHeight - r.top)) };
   }
+  /* لون الورقة: خلفية الصفحة على body مش على الصندوق اللي بيتنسخ */
+  function pageBG() {
+    var c = '';
+    try { c = getComputedStyle(document.body).backgroundColor; } catch (e) { }
+    if (!c || /rgba\(0, 0, 0, 0\)|transparent/.test(c)) { try { c = getComputedStyle(document.documentElement).backgroundColor; } catch (e) { } }
+    return c || '#f6efe2';
+  }
+
+  /* تركيب الورقة: صفحة قديمة على مفصلة واحدة، حرفها الحر بيتقوّس،
+     وظلّها بيقع على الصفحة اللي تحتها. */
+  function buildLeaf(gh, DIR, lite) {
+    var wrap = document.createElement('div');
+    wrap.className = 'foldwrap ' + (DIR ? 'outF' : 'outB') + (lite ? ' lite' : '');
+    var sheet = document.createElement('div');
+    sheet.className = 'turnsheet';
+    wrap.style.top = gh.top + 'px';
+    wrap.style.height = gh.h + 'px';
+    sheet.style.top = '0';
+    sheet.style.left = gh.left + 'px';
+    sheet.style.width = gh.w + 'px';
+    sheet.style.height = gh.h + 'px';
+    sheet.style.setProperty('--turn-back', pageBG());
+    var shade = document.createElement('i');
+    shade.className = 'turnshade';
+    var leaf = document.createElement('div');
+    leaf.className = 'turnleaf';
+    var clip = document.createElement('div');
+    clip.className = 'turnclip';
+    var page = document.createElement('div');
+    page.className = 'turnpage';
+    var node = gh.node;
+    node.style.position = 'absolute';
+    node.style.top = '0';
+    node.style.left = '0';
+    node.style.width = '100%';
+    node.style.height = '100%';
+    node.style.margin = '0';
+    node.style.overflow = 'hidden';
+    node.style.background = pageBG();
+    page.appendChild(node);
+    clip.appendChild(page);
+    leaf.appendChild(clip);
+    var bk = document.createElement('div');
+    bk.className = 'turnback';
+    leaf.appendChild(bk);
+    sheet.appendChild(shade);
+    sheet.appendChild(leaf);
+    wrap.appendChild(sheet);
+    return { wrap: wrap, leaf: leaf };
+  }
+
   function settleView(fwd) {
-    var wrap = OUTV, r = OUTR; OUTV = null; OUTR = null;
-    if (!wrap) return;
+    var gh = OUTV; OUTV = null; OUTR = null;
+    if (!gh || !gh.node) return;
     if (reducedMotion()) return;
-    if (!foldLite() && r) {
-      var roll = document.createElement('i');
-      roll.className = 'curlroll';
-      roll.style.top = Math.max(0, r.top) + 'px';
-      roll.style.height = Math.max(200, r.h) + 'px';
-      roll.style.left = (fwd ? (r.left - 19) : (r.left + r.w - 19)) + 'px';
-      wrap.appendChild(roll);
-    }
-    if (foldLite()) wrap.classList.add('lite');
-    document.body.appendChild(wrap);
-    wrap.classList.add(fwd ? 'outF' : 'outB');
+    var made = buildLeaf(gh, fwd, foldLite());
+    document.body.appendChild(made.wrap);
     samplePerf();
     var v = document.getElementById('view');
     if (v) { v.classList.remove('foldin'); void v.offsetWidth; v.classList.add('foldin'); }
     document.documentElement.classList.add('folding');
-    /* مهلة إزالة الورقة = مدة الحركة الفعلية (من computed style) + ٦٠ms هامش،
-       بدل الرقم الثابت ٤٧٠ — كده لو --fold اتغيّر الورقة ما تتشالش قبل ما الحركة تخلص */
-    var foldMs = 470;
+    /* مهلة إزالة الورقة = مدة الحركة الفعلية (من computed style) + ٦٠ms هامش */
+    var foldMs = 1044;
     try {
-      var ad = getComputedStyle(wrap).animationDuration || '';
+      var ad = getComputedStyle(made.leaf).animationDuration || '';
       var sec = parseFloat(ad);
       if (!isNaN(sec) && sec > 0) foldMs = Math.round(sec * 1000) + 60;
     } catch (e) { }
     setTimeout(function () {
-      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      if (made.wrap.parentNode) made.wrap.parentNode.removeChild(made.wrap);
       document.documentElement.classList.remove('folding');
       if (v) v.classList.remove('foldin');
     }, foldMs);
