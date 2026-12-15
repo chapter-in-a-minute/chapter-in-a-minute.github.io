@@ -200,7 +200,7 @@
           sel.forEach(function (f) {
             h += '<blockquote class="df-fq' + (g[0] === 'other' ? ' df-fq-other' : '') + '"><p>' + esc(f.q || f.quote || '') + '</p><cite>' + esc(f.who || '') + (f.ref ? ' — ' + esc(f.ref) : '') + '</cite>'
               + (f.note ? '<p class="df-fnote">' + esc(f.note) + '</p>' : '')
-              + (f.url ? '<a class="df-fsrc" target="_blank" rel="noopener" href="' + esc(f.url) + '">النص في مصدره</a>' : '')
+              + (f.url ? '<a class="df-fsrc" target="_blank" rel="noopener" href="' + esc(f.url) + '">النص في مصدره</a>' : (f.ref ? '<p class="df-fnote">مرجع كامل — النص غير منشور على الإنترنت</p>' : ''))
               + '</blockquote>';
           });
           h += '</div>';
