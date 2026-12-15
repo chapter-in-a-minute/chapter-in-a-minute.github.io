@@ -1232,6 +1232,11 @@ async function viewChapter(b, kIn, keepTab) {
     if (!keepTab) { curTab = st.tab || 'text'; ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
     topSub = 'الإصحاح ' + arsc(cnum) + (ent && ent.add ? ' (تتمة)' : '');
+    /* قبل ما الهيكل يتغيّر: قيس منطقة القراءة عشان الورقة تعدي عليها */
+    if (!keepTab && leafKey && leafKey !== b.id + '.' + n) {
+        const oldN = +String(leafKey).split('.')[1];
+        measurePage(!(b.id === String(leafKey).split('.')[0] && +n < oldN));
+    }
     shell(esc(b.name), skeletonHTML(), '#/b/' + b.id);
     let data = b.ch, ch0 = null;
     try { ch0 = await getChapter(b, n); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
@@ -1622,7 +1627,7 @@ function p2Mount() {
 /* ---------- صوت تقليب الورق (المرحلة ٢) ----------
    الصوت ملف واحد بنفس مدة الحركة بالظبط (0.633 ثانية) — من غير أي تمديد أو تغيير سرعة.
    الحركة (leafIn) مصمّمة على LEAF_MS، فالاتنين بيبدأوا ويخلصوا مع بعض. */
-let leafKey = '', leafLast = 0;
+let leafKey = '', leafLast = 0, LEAF_OUT = null;
 function leafSound(sample) {
     if (!sndOn) return;
     if (!sample && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1633,12 +1638,86 @@ function leafSound(sample) {
     if (!a) return;
     try { a.pause(); a.currentTime = 0; a.volume = 0.55; const pr = a.play(); if (pr && pr.catch) pr.catch(() => { }); } catch (e) { }
 }
-function leafIn() {
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+/* لون الورقة: خلفية الصفحة على body مش على main */
+function pageBG() {
+    let c = '';
+    try { c = getComputedStyle(document.body).backgroundColor; } catch (e) { }
+    if (!c || /rgba\(0, 0, 0, 0\)|transparent/.test(c)) { try { c = getComputedStyle(document.documentElement).backgroundColor; } catch (e) { } }
+    return c || '#f6efe2';
+}
+
+/* بنقيس منطقة القراءة بس — مفيش نسخ DOM خالص */
+function measurePage(fwd) {
+    LEAF_OUT = null;
     const m = $app.querySelector('main');
-    if (!m) return;
+    if (!m || !m.firstElementChild) return;
+    const r = m.getBoundingClientRect();
+    if (r.bottom < 40) return;
+    const hd = $app.querySelector('header.top');
+    const top = Math.max(r.top, hd ? hd.getBoundingClientRect().bottom : 0, 0);
+    LEAF_OUT = { top: top, left: r.left, w: r.width,
+        h: Math.max(200, Math.min(r.bottom, innerHeight) - top), fwd: fwd };
+}
+
+/* لون الورقة */
+function pageBG() {
+    let c = '';
+    try { c = getComputedStyle(document.documentElement).backgroundColor; } catch (e) { }
+    if (!c || /rgba\(0, 0, 0, 0\)|transparent/.test(c)) {
+        try { c = getComputedStyle(document.body).backgroundColor; } catch (e) { }
+    }
+    return c && !/rgba\(0, 0, 0, 0\)/.test(c) ? c : '#f5efe3';
+}
+
+/* ورقة اصطناعية: مفيش أي محتوى جواها — ورق بلون الصفحة، حرفها الحر مقوّس،
+   ظل ناعم عند الحرف، وظل تاني منفصل تحتها على الصفحة الجديدة. */
+function buildLeaf(gh) {
+    const wrap = document.createElement('div');
+    wrap.className = 'foldwrap ' + (gh.fwd ? 'outF' : 'outB');
+    wrap.style.top = gh.top + 'px';
+    wrap.style.height = gh.h + 'px';
+    const sheet = document.createElement('div');
+    sheet.className = 'turnsheet';
+    sheet.style.top = '0';
+    sheet.style.left = gh.left + 'px';
+    sheet.style.width = gh.w + 'px';
+    sheet.style.height = gh.h + 'px';
+    sheet.style.setProperty('--turn-back', pageBG());
+    const shade = document.createElement('i');
+    shade.className = 'turnshade';
+    const leaf = document.createElement('div');
+    leaf.className = 'turnleaf';
+    const clip = document.createElement('div');
+    clip.className = 'turnclip';
+    const paper = document.createElement('div');
+    paper.className = 'turnpaper';
+    clip.appendChild(paper);
+    leaf.appendChild(clip);
+    sheet.appendChild(shade);
+    sheet.appendChild(leaf);
+    wrap.appendChild(sheet);
+    return { wrap, leaf };
+}
+
+function leafIn() {
+    const gh = LEAF_OUT; LEAF_OUT = null;
+    const m = $app.querySelector('main');
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (gh && !still && m) {
+        const made = buildLeaf(gh);
+        document.body.appendChild(made.wrap);
+        let foldMs = LEAF_MS + 60;
+        try {
+            const ad = getComputedStyle(made.leaf).animationDuration || '';
+            const sec = parseFloat(ad);
+            if (!isNaN(sec) && sec > 0) foldMs = Math.round(sec * 1000) + 60;
+        } catch (e) { }
+        setTimeout(() => { if (made.wrap.parentNode) made.wrap.parentNode.removeChild(made.wrap); }, foldMs);
+    }
+    if (!m || still) return;
     m.classList.remove('leafin');
     void m.offsetWidth;
     m.classList.add('leafin');
     setTimeout(() => m.classList.remove('leafin'), LEAF_MS + 60);
 }
+
