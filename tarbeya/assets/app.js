@@ -145,19 +145,16 @@
 
   function renderBar(opts){
     var isHome = !!opts.home;
-    var backHref = isHome ? PORTAL : '#/';
-    var backLabel = isHome ? 'بيت أبويا' : 'رجوع';
     var h = '';
     h += '<div class="brow">';
-    h += '<a class="bkpill" id="backBtn" href="'+backHref+'">'+backLabel+'<span class="arr">›</span></a>';
-    if(!isHome){ h += '<a class="ico" href="'+PORTAL+'" aria-label="بيت أبويا" title="بيت أبويا">'+HOME_ICO+'</a>'; }
+    if(!isHome){ h += '<a class="bkpill" id="backBtn" href="#/">رجوع<span class="arr">›</span></a>'; }
     h += '<button class="ico" id="searchBtn" type="button" aria-label="بحث في الكتاب" title="بحث">'+MAG+'</button>';
     h += '<span class="sp"></span>';
     h += '<button class="ico" id="themeBtn" type="button" aria-label="الوضع الليلي">'+SUN+'</button>';
     h += '</div>';
     h += '<div class="trow">';
     h += '<button class="tbtn" id="zOut" type="button" aria-label="تصغير النص">A−</button>';
-    h += '<button class="tbtn pct" id="zPct" type="button" aria-label="حجم النص، اضغط للإرجاع إلى 100%">100%</button>';
+    h += '<button class="tbtn pct" id="zPct" type="button" aria-label="حجم النص، اضغط للإرجاع إلى الحجم الافتراضي 130%">130%</button>';
     h += '<button class="tbtn" id="zIn" type="button" aria-label="تكبير النص">A+</button>';
     h += '<button class="tbtn" id="lhBtn" type="button" dir="ltr" aria-label="تباعد السطور">↕ 1.7</button>';
     h += '</div>';
@@ -175,7 +172,7 @@
     var zIn=document.getElementById('zIn'), zOut=document.getElementById('zOut'), zPct=document.getElementById('zPct'), lhB=document.getElementById('lhBtn');
     zIn.addEventListener('click', function(){ setZoom(zoom()+0.1); });
     zOut.addEventListener('click', function(){ setZoom(zoom()-0.1); });
-    zPct.addEventListener('click', function(){ setZoom(1); });
+    zPct.addEventListener('click', function(){ setZoom(1.3); });
     lhB.addEventListener('click', cycleLH);
     syncTools();
     var q = document.getElementById('q');
@@ -195,7 +192,7 @@
   }
 
   /* ---------- تكبير النص ---------- */
-  function zoom(){ var v = parseFloat(getComputedStyle(root).getPropertyValue('--z')); return (v && v>0.5 && v<2.5) ? v : 1; }
+  function zoom(){ var v = parseFloat(getComputedStyle(root).getPropertyValue('--z')); return (v && v>0.5 && v<2.5) ? v : 1.3; }
   function setZoom(z){
     z = Math.round(Math.min(1.8, Math.max(0.85, z))*100)/100;
     root.style.setProperty('--z', z);
@@ -238,7 +235,6 @@
     h += '<h2 class="sech" id="resH" hidden>نتيجة البحث <span class="cnt" id="resCnt"></span></h2>';
     h += '<div class="res" id="res" hidden></div>';
     h += '<div id="homeGrid">';
-    if(window.QA3UI){ h += window.QA3UI.homeCard(); }
     h += '<h2 class="sech">الوحدات <span class="cnt">'+UNITS.length+' وحدات</span></h2><div class="grid">';
     UNITS.forEach(function(u){
       h += '<a class="card u-card" href="#/u/'+u.n+'">'
@@ -248,6 +244,15 @@
         +  '<span class="arw">افتح الوحدة ‹</span>'
         +  '</a>';
     });
+    if(window.QA3UI && window.QA3UI.counts){
+      var QC = window.QA3UI.counts;
+      h += '<a class="card u-card" href="#/q">'
+        +  '<span class="badge">؟</span>'
+        +  '<span class="nm">بنك الأسئلة</span>'
+        +  '<span class="sd">'+QC.n+' سؤال · '+QC.a+' بإجابة</span>'
+        +  '<span class="arw">افتح بنك الأسئلة ‹</span>'
+        +  '</a>';
+    }
     h += '</div></div>';
     main.innerHTML = h;
     onSearch(q || '');
