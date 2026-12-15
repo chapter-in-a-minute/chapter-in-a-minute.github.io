@@ -800,7 +800,7 @@ html:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([
 html:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
 html:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
-  background-color:#FFFFFF!important;background-image:none!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
 
 html[data-theme="dark"] body #view#view#view#view#view#view .appbar-back:not(.on):not([aria-pressed="true"]),
 html[data-theme="dark"] body #view#view#view#view#view#view .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
@@ -836,4 +836,4 @@ html[data-theme="night"]:root:root:root:root:root:root body .appbar-chip .appbar
 html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
 html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
-  background-color:#241d17!important;background-image:none!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+  background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
