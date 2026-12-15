@@ -150,6 +150,7 @@
     var h = '';
     h += '<div class="brow">';
     if(!isHome){ h += '<a class="bkpill" id="backBtn" href="#/">رجوع<span class="arr">›</span></a>'; }
+    else { h += '<a class="bkpill" id="backBtn" href="/" aria-label="رجوع إلى بيت أبويا">بيت أبويا<span class="arr">›</span></a>'; }
     h += '<button class="ico" id="searchBtn" type="button" aria-label="بحث في الكتاب" title="بحث">'+MAG+'</button>';
     h += '<span class="sp"></span>';
     h += '<button class="ico" id="themeBtn" type="button" aria-label="الوضع الليلي">'+SUN+'</button>';
