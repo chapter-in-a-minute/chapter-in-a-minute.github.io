@@ -548,7 +548,7 @@ html[data-theme="night"] .vblock{background:rgba(216,176,106,.13)}
   table.tbl td[data-c]::after{display:none}
 }
 
-html.dr-home .appbar .bar .ico.back{display:none}
+html.dr-home .appbar .bar .ico.back{display:inline-flex}   /* في الرئيسية الزر يرجّع لبيت أبويا */
 html.dr-home .appbar .bar .ico.night{left:14px}
 html.dr-home .titles{padding-left:50px}
 /* الرئيسية: سطر واحد بس — الكيكر الصغير بيتشال عشان ما يتكررش اسم التطبيق */

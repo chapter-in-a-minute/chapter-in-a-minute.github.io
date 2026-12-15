@@ -142,6 +142,7 @@
   }
   function back() {
     if (pushed > 0) { pushed--; history.back(); }
+    else if (!curHash() || curHash() === '/') { location.href = '/'; }   /* في الرئيسية: رجوع لبيت أبويا */
     else nav('/', true);
   }
   window.addEventListener('hashchange', render);
