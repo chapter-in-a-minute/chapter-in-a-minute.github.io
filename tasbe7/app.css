@@ -206,70 +206,72 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
 .rdpager .rdbtn{flex:1 1 0;min-height:52px;background:var(--card);border:1.5px solid var(--gold);border-radius:16px;color:var(--acc);font-family:"HubPlex",sans-serif;font-weight:700;font-size:.9rem;box-shadow:var(--sh)}
 .rdpager .rdbtn:disabled{opacity:.4;border-color:var(--line);color:var(--mut)}
 /* ══════════════════════════════════════════════════════════════
-   v25/v26 — تقليب الورق: الورقة تنطوي وتقلب على الصفحة اللي بعدها
-   v25 = طيّة مستوية · v26 = حافة مدوّرة (rolled edge) + ظل بيتحرك مع الطيّة
-   التقدّم: المفصلة على الحافة اليمين، الورقة ترفع من الشمال وتقلب لليمين.
-   الرجوع: بالعكس بالظبط. transform/opacity بس · ٤٠٠ مللي · لو الجهاز بطيء
-   بترجع للنسخة المستوية لوحدها (fold-lite).
+   v27 — تقليب ورق حقيقي (١٥ ديسمبر ٢٠٢٦)
+   الورقة بتاخد سرعة الأول وتهدى في الآخر (مش خطية)، حرفها الحر بيتقوّس
+   وبيتلوى مش قطع مستقيم، لمعة الطيّة بتمشي على السطح، وظلّها بيمشي مع
+   الحرف على الصفحة اللي تحتها وبيخف في الآخر. المدة ٩٨٤ مللي زي الصوت.
+   transform/opacity/clip-path بس · مفيش أي لمس للنص ولا للاتجاه.
    ══════════════════════════════════════════════════════════════ */
-:root{--turnk-dur:3;--turnk-ang:1;--fold:calc(400ms*var(--turnk-dur))}
-.reading{backface-visibility:hidden}
-.foldwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40;contain:layout paint}
-.foldwrap .rdghost{animation:none!important;box-shadow:0 26px 54px rgba(60,40,20,.3);will-change:transform,opacity;transform-style:preserve-3d;pointer-events:none}
-.foldwrap .rdghost::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:foldShade var(--fold) ease-out forwards}
-.foldwrap .rdghost.outL::after{background:linear-gradient(to left,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
-.foldwrap .rdghost.outR::after{background:linear-gradient(to right,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
-/* الحافة المدوّرة: أسطوانة رفيعة بتمشي مع حدّ الورقة */
-.curlroll{position:absolute;width:38px;border-radius:999px;pointer-events:none;opacity:0;
-  background:linear-gradient(90deg,rgba(44,28,14,.52),rgba(126,98,64,.22) 16%,rgba(255,252,246,.90) 40%,rgba(196,172,138,.55) 63%,rgba(44,28,14,.56));
-  box-shadow:0 0 30px rgba(60,40,20,.34),inset -7px 0 15px rgba(90,64,36,.30),inset 7px 0 15px rgba(255,255,255,.45);
-  animation:rollRoll var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
-@keyframes rollRoll{0%{opacity:0}12%{opacity:.96}74%{opacity:.9}100%{opacity:0}}
-/* الحركة على الغلاف: نسخة الحافة المدوّرة */
-.foldwrap.outF{transform-origin:100% 50%;animation:curlFwd var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
-.foldwrap.outB{transform-origin:0% 50%;animation:curlBack var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
-.foldwrap.lite.outF{animation:foldFwd var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
-.foldwrap.lite.outB{animation:foldBack var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
-.foldwrap.lite .curlroll{display:none}
-@keyframes curlFwd{
-  0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
-  16%{opacity:1;transform:perspective(1500px) rotateY(calc(13deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
-  38%{opacity:1;transform:perspective(1500px) rotateY(calc(36deg*var(--turnk-ang))) translateZ(calc(26px*var(--turnk-ang)))}
-  60%{opacity:.98;transform:perspective(1500px) rotateY(calc(64deg*var(--turnk-ang))) translateZ(calc(20px*var(--turnk-ang)))}
-  80%{opacity:.9;transform:perspective(1500px) rotateY(calc(90deg*var(--turnk-ang))) translateZ(calc(10px*var(--turnk-ang)))}
-  100%{opacity:0;transform:perspective(1500px) rotateY(calc(116deg*var(--turnk-ang))) translateZ(0)}
-}
-@keyframes curlBack{
-  0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
-  16%{opacity:1;transform:perspective(1500px) rotateY(calc(-13deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
-  38%{opacity:1;transform:perspective(1500px) rotateY(calc(-36deg*var(--turnk-ang))) translateZ(calc(26px*var(--turnk-ang)))}
-  60%{opacity:.98;transform:perspective(1500px) rotateY(calc(-64deg*var(--turnk-ang))) translateZ(calc(20px*var(--turnk-ang)))}
-  80%{opacity:.9;transform:perspective(1500px) rotateY(calc(-90deg*var(--turnk-ang))) translateZ(calc(10px*var(--turnk-ang)))}
-  100%{opacity:0;transform:perspective(1500px) rotateY(calc(-116deg*var(--turnk-ang))) translateZ(0)}
-}
-@keyframes foldFwd{
-  0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
-  32%{opacity:1;transform:perspective(1900px) rotateY(calc(28deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
-  68%{opacity:.94;transform:perspective(1900px) rotateY(calc(64deg*var(--turnk-ang))) translateZ(calc(6px*var(--turnk-ang)))}
-  100%{opacity:0;transform:perspective(1900px) rotateY(calc(102deg*var(--turnk-ang))) translateZ(0)}
-}
-@keyframes foldBack{
-  0%{opacity:1;transform:perspective(1900px) rotateY(0deg) translateZ(0)}
-  32%{opacity:1;transform:perspective(1900px) rotateY(calc(-28deg*var(--turnk-ang))) translateZ(calc(12px*var(--turnk-ang)))}
-  68%{opacity:.94;transform:perspective(1900px) rotateY(calc(-64deg*var(--turnk-ang))) translateZ(calc(6px*var(--turnk-ang)))}
-  100%{opacity:0;transform:perspective(1900px) rotateY(calc(-102deg*var(--turnk-ang))) translateZ(0)}
-}
-@keyframes foldShade{0%{opacity:0}38%{opacity:.5}100%{opacity:1}}
-/* الصفحة الجديدة بتستقر من تحت الورقة */
-.reading.turninR{animation:unfoldInR var(--fold) cubic-bezier(.22,.72,.24,1) both}
-.reading.turninL{animation:unfoldInL var(--fold) cubic-bezier(.22,.72,.24,1) both}
-@keyframes unfoldInR{from{opacity:.55;transform:translateX(-1.6%) scale(.996)}to{opacity:1;transform:none}}
-@keyframes unfoldInL{from{opacity:.55;transform:translateX(1.6%) scale(.996)}to{opacity:1;transform:none}}
+:root{--fold:984ms}
+.foldwrap{position:fixed;left:0;right:0;top:0;height:100%;overflow:hidden;pointer-events:none;z-index:40;contain:layout paint}
+.turnsheet{position:absolute;perspective:2400px;perspective-origin:50% 50%;transform-style:preserve-3d}
+/* ظلّ الورقة على الصفحة اللي تحتها — شريط بيمشي مع الحرف الحر وبيخف في الآخر */
+.turnshade{position:absolute;inset:0;pointer-events:none}
+.turnshade::after{content:"";position:absolute;top:0;bottom:0;width:34%;opacity:0;
+  animation:turnShade var(--fold) linear forwards}
+.foldwrap.outF .turnshade::after{left:0;
+  background:linear-gradient(to right,rgba(56,38,20,0),rgba(56,38,20,.20) 26%,rgba(56,38,20,.52) 50%,rgba(56,38,20,.20) 74%,rgba(56,38,20,0))}
+.foldwrap.outB .turnshade::after{right:0;
+  background:linear-gradient(to left,rgba(56,38,20,0),rgba(56,38,20,.20) 26%,rgba(56,38,20,.52) 50%,rgba(56,38,20,.20) 74%,rgba(56,38,20,0))}
+/* الورقة: المفصلة على حرف الكتاب · رفعة + لويّة بسيطة عشان الحرف ما يبقاش موازي للمفصلة */
+.turnleaf{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.foldwrap.outF .turnleaf{transform-origin:100% 50%;animation:turnFwd var(--fold) linear forwards}
+.foldwrap.outB .turnleaf{transform-origin:0% 50%;animation:turnBack var(--fold) linear forwards}
+/* القصّ المقوّس: الحرف الحر بيتقوّس مع الرفعة — مش خط مستقيم */
+.turnclip{position:absolute;inset:0;backface-visibility:hidden;will-change:clip-path}
+.foldwrap.outF .turnclip{animation:turnEdgeFwd var(--fold) linear forwards}
+.foldwrap.outB .turnclip{animation:turnEdgeBack var(--fold) linear forwards}
+.turnpage{position:absolute;inset:0;overflow:hidden}
+.turnpage,.turnpage *{animation:none!important;transition:none!important}
+/* ظلّ السطح نفسه (الورقة بتبعد عن النور وهي طالعة) */
+.turnclip::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  animation:turnVeil var(--fold) linear forwards}
+.foldwrap.outF .turnclip::before{background:linear-gradient(to left,rgba(46,30,14,.30),rgba(46,30,14,.10) 44%,rgba(46,30,14,0) 78%)}
+.foldwrap.outB .turnclip::before{background:linear-gradient(to right,rgba(46,30,14,.30),rgba(46,30,14,.10) 44%,rgba(46,30,14,0) 78%)}
+/* لمعة الطيّة: شريط بيتحرك من الحرف الحر ناحية المفصلة وهو بيلف */
+.turnclip::after{content:"";position:absolute;top:0;bottom:0;width:58px;pointer-events:none;opacity:0;
+  animation:turnCurlFwd var(--fold) linear forwards}
+.foldwrap.outF .turnclip::after{left:0;
+  background:linear-gradient(to right,rgba(70,48,24,.34),rgba(70,48,24,.10) 3px,rgba(255,253,246,.80) 11px,rgba(255,252,243,.34) 34%,rgba(128,96,58,.12) 64%,rgba(90,64,36,0))}
+.foldwrap.outB .turnclip::after{right:0;
+  background:linear-gradient(to left,rgba(70,48,24,.34),rgba(70,48,24,.10) 3px,rgba(255,253,246,.80) 11px,rgba(255,252,243,.34) 34%,rgba(128,96,58,.12) 64%,rgba(90,64,36,0));
+  animation-name:turnCurlBack}
+/* ضهر الورقة: ورق ساده بعد ٩٠ درجة */
+.turnback{position:absolute;inset:0;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden;
+  background:var(--turn-back,#f6efe2);
+  box-shadow:inset -18px 0 26px -18px rgba(56,38,20,.35)}
+.foldwrap.outB .turnback{box-shadow:inset 18px 0 26px -18px rgba(56,38,20,.35)}
+/* الصفحة الجديدة بتستقر من غير ما النص يتحرك */
+.reading.turninR,.reading.turninL{animation:turnSettle var(--fold) ease-out both}
+@keyframes turnSettle{0%{opacity:.62}26%{opacity:.94}100%{opacity:1}}
+
+@keyframes turnFwd{0%{transform:rotateY(0deg) translateZ(0px) skewY(0deg) rotateZ(0deg)}6%{transform:rotateY(8deg) translateZ(7px) skewY(-0.9deg) rotateZ(-0.5deg)}14%{transform:rotateY(19deg) translateZ(11px) skewY(-1.5deg) rotateZ(-0.9deg)}24%{transform:rotateY(33deg) translateZ(14px) skewY(-2.1deg) rotateZ(-1.3deg)}36%{transform:rotateY(47deg) translateZ(15px) skewY(-2.4deg) rotateZ(-1.6deg)}48%{transform:rotateY(60deg) translateZ(13px) skewY(-2.2deg) rotateZ(-1.5deg)}60%{transform:rotateY(70deg) translateZ(9px) skewY(-1.7deg) rotateZ(-1.2deg)}72%{transform:rotateY(79deg) translateZ(5px) skewY(-1.1deg) rotateZ(-0.8deg)}82%{transform:rotateY(85deg) translateZ(2px) skewY(-0.7deg) rotateZ(-0.5deg)}90%{transform:rotateY(88deg) translateZ(1px) skewY(-0.4deg) rotateZ(-0.3deg)}100%{transform:rotateY(91deg) translateZ(0px) skewY(0deg) rotateZ(0deg)}}
+@keyframes turnBack{0%{transform:rotateY(0deg) translateZ(0px) skewY(0deg) rotateZ(0deg)}6%{transform:rotateY(-8deg) translateZ(7px) skewY(0.9deg) rotateZ(0.5deg)}14%{transform:rotateY(-19deg) translateZ(11px) skewY(1.5deg) rotateZ(0.9deg)}24%{transform:rotateY(-33deg) translateZ(14px) skewY(2.1deg) rotateZ(1.3deg)}36%{transform:rotateY(-47deg) translateZ(15px) skewY(2.4deg) rotateZ(1.6deg)}48%{transform:rotateY(-60deg) translateZ(13px) skewY(2.2deg) rotateZ(1.5deg)}60%{transform:rotateY(-70deg) translateZ(9px) skewY(1.7deg) rotateZ(1.2deg)}72%{transform:rotateY(-79deg) translateZ(5px) skewY(1.1deg) rotateZ(0.8deg)}82%{transform:rotateY(-85deg) translateZ(2px) skewY(0.7deg) rotateZ(0.5deg)}90%{transform:rotateY(-88deg) translateZ(1px) skewY(0.4deg) rotateZ(0.3deg)}100%{transform:rotateY(-91deg) translateZ(0px) skewY(0deg) rotateZ(0deg)}}
+@keyframes turnEdgeFwd{0%{clip-path:polygon(0% 0%,0px 12%,0px 50%,0px 88%,0% 100%,100% 100%,100% 0%)}12%{clip-path:polygon(0% 0%,10px 12%,14px 50%,10px 88%,0% 100%,100% 100%,100% 0%)}26%{clip-path:polygon(0% 0%,20px 12%,28px 50%,20px 88%,0% 100%,100% 100%,100% 0%)}42%{clip-path:polygon(0% 0%,26px 12%,36.4px 50%,26px 88%,0% 100%,100% 100%,100% 0%)}58%{clip-path:polygon(0% 0%,26px 12%,36.4px 50%,26px 88%,0% 100%,100% 100%,100% 0%)}72%{clip-path:polygon(0% 0%,20px 12%,28px 50%,20px 88%,0% 100%,100% 100%,100% 0%)}84%{clip-path:polygon(0% 0%,10px 12%,14px 50%,10px 88%,0% 100%,100% 100%,100% 0%)}100%{clip-path:polygon(0% 0%,0px 12%,0px 50%,0px 88%,0% 100%,100% 100%,100% 0%)}}
+@keyframes turnEdgeBack{0%{clip-path:polygon(100% 0%,calc(100% - 0px) 12%,calc(100% - 0px) 50%,calc(100% - 0px) 88%,100% 100%,0% 100%,0% 0%)}12%{clip-path:polygon(100% 0%,calc(100% - 10px) 12%,calc(100% - 14px) 50%,calc(100% - 10px) 88%,100% 100%,0% 100%,0% 0%)}26%{clip-path:polygon(100% 0%,calc(100% - 20px) 12%,calc(100% - 28px) 50%,calc(100% - 20px) 88%,100% 100%,0% 100%,0% 0%)}42%{clip-path:polygon(100% 0%,calc(100% - 26px) 12%,calc(100% - 36.4px) 50%,calc(100% - 26px) 88%,100% 100%,0% 100%,0% 0%)}58%{clip-path:polygon(100% 0%,calc(100% - 26px) 12%,calc(100% - 36.4px) 50%,calc(100% - 26px) 88%,100% 100%,0% 100%,0% 0%)}72%{clip-path:polygon(100% 0%,calc(100% - 20px) 12%,calc(100% - 28px) 50%,calc(100% - 20px) 88%,100% 100%,0% 100%,0% 0%)}84%{clip-path:polygon(100% 0%,calc(100% - 10px) 12%,calc(100% - 14px) 50%,calc(100% - 10px) 88%,100% 100%,0% 100%,0% 0%)}100%{clip-path:polygon(100% 0%,calc(100% - 0px) 12%,calc(100% - 0px) 50%,calc(100% - 0px) 88%,100% 100%,0% 100%,0% 0%)}}
+@keyframes turnShade{0%{opacity:0;transform:translateX(-50%)}6%{opacity:0.34;transform:translateX(-47.14%)}14%{opacity:0.58;transform:translateX(-33.98%)}24%{opacity:0.8;transform:translateX(-2.55%)}36%{opacity:0.9;transform:translateX(43.53%)}48%{opacity:0.9;transform:translateX(97.06%)}60%{opacity:0.84;transform:translateX(143.52%)}72%{opacity:0.68;transform:translateX(188%)}82%{opacity:0.48;transform:translateX(218.48%)}90%{opacity:0.26;transform:translateX(233.85%)}100%{opacity:0;transform:translateX(249.25%)}}
+@keyframes turnVeil{0%{opacity:0}20%{opacity:0.1}45%{opacity:0.22}70%{opacity:0.3}90%{opacity:0.28}100%{opacity:0.18}}
+@keyframes turnCurlFwd{0%{opacity:0;transform:translateX(0%)}12%{opacity:0.5;transform:translateX(20%)}30%{opacity:0.85;transform:translateX(58%)}50%{opacity:0.8;transform:translateX(96%)}70%{opacity:0.5;transform:translateX(124%)}88%{opacity:0.22;transform:translateX(143%)}100%{opacity:0;transform:translateX(154%)}}
+@keyframes turnCurlBack{0%{opacity:0;transform:translateX(0%)}12%{opacity:0.5;transform:translateX(-20%)}30%{opacity:0.85;transform:translateX(-58%)}50%{opacity:0.8;transform:translateX(-96%)}70%{opacity:0.5;transform:translateX(-124%)}88%{opacity:0.22;transform:translateX(-143%)}100%{opacity:0;transform:translateX(-154%)}}
+
 @media(prefers-reduced-motion:reduce){
   .foldwrap{display:none!important}
-  .reading.turninR,.reading.turninL,.foldwrap.outF,.foldwrap.outB{animation:none!important}
-  .foldwrap .rdghost::after,.curlroll{animation:none!important;opacity:0!important}
+  .turnleaf,.turnclip,.turnshade::after,.turnclip::before,.turnclip::after,.reading.turninR,.reading.turninL{animation:none!important}
 }
+
+/* نسخة الجهاز البطيء (fold-lite): نفس الورقة من غير قوس الحرف والظل واللمعة */
+.foldwrap.lite .turnclip{animation:none!important;clip-path:none!important}
+.foldwrap.lite .turnclip::before,.foldwrap.lite .turnclip::after,.foldwrap.lite .turnshade::after{display:none}
 
 /* التنقّل: أزرار تحت بعض بس — مفيش شرائط أفقية */
 .rdbar{flex-wrap:wrap}

@@ -473,11 +473,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (!box || !box.firstElementChild) return;
     if (box.querySelector('.loading')) return;
     var r = box.getBoundingClientRect();
-    var bg = getComputedStyle(document.body).backgroundColor;
     var node = box.cloneNode(true);
     node.removeAttribute('id');
-    node.style.background = bg;
-    OUT = { node: node, top: r.top + window.scrollY, left: r.left + window.scrollX, sy: window.scrollY, w: r.width, h: Math.max(320, Math.min(r.height, window.innerHeight)), fwd: fwd };
+    node.className = 'reading rdghost';
+    OUT = { node: node, top: r.top, left: r.left, w: r.width,
+      h: Math.max(200, Math.min(r.height, window.innerHeight - r.top)), fwd: fwd };
   }
   function reducedMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 
@@ -514,46 +514,74 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
 
   /* تشغيل الورقة اللي بتخرج — نفس الحركة في القارئ وفي الرجوع لصفحة الساعات */
+  /* لون الورقة: خلفية الصفحة على body مش على الصندوق اللي بيتنسخ */
+  function pageBG() {
+    var c = '';
+    try { c = getComputedStyle(document.body).backgroundColor; } catch (e) { }
+    if (!c || /rgba\(0, 0, 0, 0\)|transparent/.test(c)) { try { c = getComputedStyle(document.documentElement).backgroundColor; } catch (e) { } }
+    return c || '#f6efe2';
+  }
+
+  /* تركيب الورقة: صفحة قديمة على مفصلة واحدة، حرفها الحر بيتقوّس،
+     وظلّها بيقع على الصفحة اللي تحتها. */
+  function buildLeaf(gh, DIR, lite) {
+    var wrap = document.createElement('div');
+    wrap.className = 'foldwrap ' + (DIR ? 'outF' : 'outB') + (lite ? ' lite' : '');
+    var sheet = document.createElement('div');
+    sheet.className = 'turnsheet';
+    wrap.style.top = gh.top + 'px';
+    wrap.style.height = gh.h + 'px';
+    sheet.style.top = '0';
+    sheet.style.left = gh.left + 'px';
+    sheet.style.width = gh.w + 'px';
+    sheet.style.height = gh.h + 'px';
+    sheet.style.setProperty('--turn-back', pageBG());
+    var shade = document.createElement('i');
+    shade.className = 'turnshade';
+    var leaf = document.createElement('div');
+    leaf.className = 'turnleaf';
+    var clip = document.createElement('div');
+    clip.className = 'turnclip';
+    var page = document.createElement('div');
+    page.className = 'turnpage';
+    var node = gh.node;
+    node.style.position = 'absolute';
+    node.style.top = '0';
+    node.style.left = '0';
+    node.style.width = '100%';
+    node.style.height = '100%';
+    node.style.margin = '0';
+    node.style.overflow = 'hidden';
+    node.style.background = pageBG();
+    page.appendChild(node);
+    clip.appendChild(page);
+    leaf.appendChild(clip);
+    var bk = document.createElement('div');
+    bk.className = 'turnback';
+    leaf.appendChild(bk);
+    sheet.appendChild(shade);
+    sheet.appendChild(leaf);
+    wrap.appendChild(sheet);
+    return { wrap: wrap, leaf: leaf };
+  }
+
+  /* تشغيل الورقة اللي بتخرج — نفس الحركة في القارئ وفي الرجوع لصفحة الساعات */
   function playGhost(ghArg) {
     var gh = ghArg || OUT; OUT = null;
     if (!gh || !gh.node || reducedMotion()) return;
-    var lite = foldLite();
-    var wrap = document.createElement('div');
-    wrap.className = 'foldwrap' + (lite ? ' lite' : '');
-    var node = gh.node;
-    node.className = 'reading rdghost ' + (gh.fwd ? 'outL' : 'outR');
-    node.removeAttribute('style');
-    node.style.position = 'absolute';
-    node.style.top = (gh.top - (gh.sy || 0)) + 'px';
-    node.style.left = gh.left + 'px';
-    node.style.width = gh.w + 'px';
-    node.style.height = gh.h + 'px';
-    node.style.overflow = 'hidden';
-    node.style.margin = '0';
-    node.style.background = getComputedStyle(document.body).backgroundColor;
-    wrap.appendChild(node);
-    if (!lite) {
-      var roll = document.createElement('i');
-      roll.className = 'curlroll';
-      roll.style.top = (gh.top - (gh.sy || 0)) + 'px';
-      roll.style.height = gh.h + 'px';
-      roll.style.left = (gh.fwd ? (gh.left - 19) : (gh.left + gh.w - 19)) + 'px';
-      wrap.appendChild(roll);
-    }
-    document.body.appendChild(wrap);
-    wrap.classList.add(gh.fwd ? 'outF' : 'outB');
+    var made = buildLeaf(gh, gh.fwd, foldLite());
+    document.body.appendChild(made.wrap);
     document.documentElement.classList.add('turning');
     samplePerf();
-    /* مهلة إزالة الورقة = مدة الحركة الفعلية (من computed style) + ٦٠ms هامش،
-       بدل الرقم الثابت ٤٧٠ — كده لو --fold اتغيّر الورقة ما تتشالش قبل ما الحركة تخلص */
-    var foldMs = 470;
+    /* مهلة إزالة الورقة = مدة الحركة الفعلية (من computed style) + ٦٠ms هامش */
+    var foldMs = 1044;
     try {
-      var ad = getComputedStyle(wrap).animationDuration || '';
+      var ad = getComputedStyle(made.leaf).animationDuration || '';
       var sec = parseFloat(ad);
       if (!isNaN(sec) && sec > 0) foldMs = Math.round(sec * 1000) + 60;
     } catch (e) { }
     setTimeout(function () {
-      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      if (made.wrap.parentNode) made.wrap.parentNode.removeChild(made.wrap);
       document.documentElement.classList.remove('turning');
     }, foldMs);
   }
