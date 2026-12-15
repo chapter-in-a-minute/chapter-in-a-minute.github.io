@@ -716,7 +716,9 @@ html[data-theme="dark"] .vref{border-bottom-color:rgba(255,154,164,.55)}
 /* تعديل أبونا ٣:٠٥ م — النص أسود، والمرجع بس أحمر */
 .ayah{color:inherit}
 .ayahref{color:var(--ayah)}
-.verse .vt,.verse.vgrp .vi{color:var(--ink)}
+.verse .vt,.verse.vgrp .vi{color:var(--ayah)}
+.verse .vt.vlong,.verse.vgrp .vi.vlong{color:var(--ink)}
 .verse .vr,.verse.vgrp .vn{color:var(--ayah)}
-.tfig-vt{color:var(--ink)}
+.tfig-vt{color:var(--ayah)}
+.tfig-vt.vlong{color:var(--ink)}
 .tfig-vr{color:var(--ayah)}

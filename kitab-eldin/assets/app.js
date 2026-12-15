@@ -739,3 +739,31 @@
   setTimeout(measureBar, 300);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) applySettings(); });
 })();
+
+
+/* ===== قاعدة أبونا: آية ٥ سطور أو أقل نصها أحمر، وأكتر من ٥ أسود. المرجع أحمر دايمًا ===== */
+(function(){
+  var SEL = '.verse .vt, .verse.vgrp .vi, .tfig .tfig-vt';
+  function measure(){
+    var els = document.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++){
+      var e = els[i];
+      var cs = getComputedStyle(e);
+      var lh = parseFloat(cs.lineHeight);
+      if(!lh || isNaN(lh)) lh = (parseFloat(cs.fontSize)||16) * 1.4;
+      var h = e.getBoundingClientRect().height;
+      if(!h) continue;
+      e.classList.toggle('vlong', (h / lh) > 5);
+    }
+  }
+  var t = null;
+  function schedule(){ if(t) clearTimeout(t); t = setTimeout(measure, 80); }
+  window.addEventListener('load', schedule);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('orientationchange', schedule);
+  if(document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(schedule);
+  try{ new MutationObserver(schedule).observe(document.documentElement, {attributes:true, attributeFilter:['style','data-theme']}); }catch(e){}
+  try{ new MutationObserver(schedule).observe(document.body, {childList:true, subtree:true}); }catch(e){}
+  window.measureVerses = schedule;
+  schedule();
+})();

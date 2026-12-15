@@ -1,5 +1,5 @@
 /* service worker — أوفلاين كامل. الشبكة أولًا للصفحة، والكاش لما الشبكة تغيب. */
-var V = 'kd-20261215-1730';
+var V = 'kd-20261215-1740';
 var CORE = [
   './', './index.html',
   './assets/app.css', './assets/app.js', './assets/tfig.js', './assets/data.js',
