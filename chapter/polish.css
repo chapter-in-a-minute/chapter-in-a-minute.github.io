@@ -23,14 +23,14 @@
   --p-sh-md:0 8px 20px rgba(90,60,30,.14);
   --p-sh-lg:0 14px 34px -12px rgba(90,60,30,.35);
   /* مقاسات الخط: كلها بتتحرك مع --z بتاع تكبير الخط */
-  --p-fs-micro:calc(10.5px*var(--z));
-  --p-fs-tiny:calc(11.5px*var(--z));
-  --p-fs-cap:calc(12.5px*var(--z));
-  --p-fs-sm:calc(13.5px*var(--z));
-  --p-fs-base:calc(15px*var(--z));
-  --p-fs-read:calc(17px*var(--z));
-  --p-fs-h3:calc(18px*var(--z));
-  --p-fs-h2:calc(22px*var(--z));
+  --p-fs-micro:calc(12.6px*var(--z));
+  --p-fs-tiny:calc(13.8px*var(--z));
+  --p-fs-cap:calc(15px*var(--z));
+  --p-fs-sm:calc(16.2px*var(--z));
+  --p-fs-base:calc(18px*var(--z));
+  --p-fs-read:calc(20.4px*var(--z));
+  --p-fs-h3:calc(21.6px*var(--z));
+  --p-fs-h2:calc(26.4px*var(--z));
 }
 :root[data-theme=dark]{
   --p-hair:rgba(227,180,92,.5);
@@ -90,8 +90,8 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible,input:focus-vis
 }
 
 /* ---------- ٤) الستارة: نفس الشكل، بس أنضف ---------- */
-header.top .ttlwrap h1{letter-spacing:0;line-height:1.25;font-size:calc(21px*var(--z))!important}
-header.top .ttlwrap p{margin:1px 0 0;font-size:calc(12.5px*var(--z));color:var(--ink2);letter-spacing:.02em}
+header.top .ttlwrap h1{letter-spacing:0;line-height:1.25;font-size:calc(25.2px*var(--z))!important}
+header.top .ttlwrap p{margin:1px 0 0;font-size:calc(15px*var(--z));color:var(--ink2);letter-spacing:.02em}
 header.top .wrap{gap:6px!important}
 header.top .ib.bk img{box-shadow:0 6px 18px -8px rgba(60,35,10,.55),0 0 0 1.5px var(--p-hair)}
 header.top .tbtn{border:1.5px solid var(--p-hair)!important;border-radius:999px!important;background:var(--card)!important;box-shadow:var(--p-sh-sm)!important}
@@ -106,7 +106,7 @@ html body #app#app#app#app .pcard.chpc{
   min-height:50px!important;gap:8px!important
 }
 html body #app#app#app#app .pcard.chpc .pck{font-size:var(--p-fs-tiny)!important;letter-spacing:.04em!important;opacity:.85}
-html body #app#app#app#app .pcard.chpc .pcn{font-size:calc(15.5px*var(--z))!important;font-variant-numeric:tabular-nums}
+html body #app#app#app#app .pcard.chpc .pcn{font-size:calc(18.6px*var(--z))!important;font-variant-numeric:tabular-nums}
 html body #app#app#app#app .pcard.chpc .pcgo{font-size:var(--p-fs-cap)!important;font-weight:700!important;opacity:.9;display:inline-flex;align-items:center;gap:4px}
 
 /* ---------- ٦) عنوان الإصحاح ---------- */
@@ -171,7 +171,7 @@ html body #app#app#app#app .btn.nav.navc{
   font-size:var(--p-fs-sm)!important;font-weight:700!important;gap:8px!important;
   border:1.5px solid var(--p-hair)!important;box-shadow:var(--p-sh-sm)!important
 }
-html body #app#app#app#app .btn.nav.navc .navi{font-size:17px!important;opacity:.85}
+html body #app#app#app#app .btn.nav.navc .navi{font-size:20.4px!important;opacity:.85}
 html body #app#app#app#app .btn.nav.navc .navt small{display:block;font-size:var(--p-fs-micro)!important;font-weight:600!important;opacity:.7;margin-bottom:1px}
 html body #app#app#app#app .rprog{height:3px!important;margin:2px 0 8px!important;border-radius:99px;background:var(--p-hair-soft)!important}
 html body #app#app#app#app .rprog i{background:linear-gradient(90deg,var(--gold),var(--teal))!important}
@@ -235,7 +235,7 @@ html body #app#app#app#app .pt::before{
   content:"";position:absolute;inset-inline-start:8px;top:20px;
   width:5px;height:5px;border-radius:1px;background:var(--gold);opacity:.55;transform:rotate(45deg)
 }
-html body #app#app#app#app .pt .ptx{display:block;font-size:calc(15.5px*var(--z))!important;line-height:1.6!important}
+html body #app#app#app#app .pt .ptx{display:block;font-size:calc(18.6px*var(--z))!important;line-height:1.6!important}
 html body #app#app#app#app .pt .ptsrc{display:block;margin-top:6px;font-size:var(--p-fs-tiny)!important;color:var(--ink2);opacity:.85}
 html body #app#app#app#app .pt.read{border-color:var(--p-hair)!important}
 html body #app#app#app#app .pt.read .top .badge{background:rgba(201,162,39,.16)!important;color:var(--gold)!important}
@@ -246,11 +246,11 @@ html body #app#app#app#app .pgnav{gap:8px!important;margin-top:14px!important}
 html body #app#app#app#app .grid{align-items:stretch!important}
 html body #app#app#app#app .grid > .card,html body #app#app#app#app .grid > a.card{height:100%}
 html body #app#app#app#app .card{padding:12px 13px!important;border-radius:var(--p-r-md)!important;gap:5px!important}
-html body #app#app#app#app .card .nm{line-height:1.4!important;font-size:calc(14.5px*var(--z))!important}
+html body #app#app#app#app .card .nm{line-height:1.4!important;font-size:calc(17.4px*var(--z))!important}
 html body #app#app#app#app .card .dt{line-height:1.5!important;font-size:var(--p-fs-tiny)!important;opacity:.92}
 html body #app#app#app#app .card .num{font-variant-numeric:tabular-nums}
 html body #app#app#app#app .bcard{padding:12px 10px!important;border-radius:var(--p-r-sm)!important;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center}
-html body #app#app#app#app .bcard .bn{font-size:calc(14px*var(--z))!important;font-weight:700;line-height:1.35}
+html body #app#app#app#app .bcard .bn{font-size:calc(16.8px*var(--z))!important;font-weight:700;line-height:1.35}
 html body #app#app#app#app .bcard .bc{font-size:var(--p-fs-micro)!important;color:var(--ink2);font-variant-numeric:tabular-nums}
 
 /* ---------- ١٣) العناوين والأقسام ---------- */
@@ -278,7 +278,7 @@ html body #app#app#app#app [id^="v"],html body #app#app#app#app .pt,html body #a
   background:var(--p-hair)
 }
 .shh .sht{font-size:var(--p-fs-sm)!important;font-weight:700!important;letter-spacing:0}
-.shx{min-width:40px;min-height:40px;border-radius:999px;font-size:16px}
+.shx{min-width:40px;min-height:40px;border-radius:999px;font-size:19.2px}
 .shc{overscroll-behavior:contain;padding:12px 14px!important}
 .shc .v{font-size:var(--p-fs-read)!important;line-height:1.75!important;padding:6px 0!important}
 .shf{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))!important;gap:8px!important;border-top:1px solid var(--p-hair-soft)!important}
@@ -303,7 +303,7 @@ html body #app#app#app#app .skbar{height:26px!important;width:52%!important;marg
   padding:22px 18px;margin:14px 0;text-align:center;background:var(--card);
   box-shadow:var(--p-sh-sm)
 }
-.p-empty .p-ei{font-size:26px;line-height:1;display:block;margin-bottom:10px;opacity:.85}
+.p-empty .p-ei{font-size:31.2px;line-height:1;display:block;margin-bottom:10px;opacity:.85}
 .p-empty .p-et{font-size:var(--p-fs-base);font-weight:700;margin:0 0 6px;line-height:1.5}
 .p-empty .p-eb{font-size:var(--p-fs-tiny);line-height:1.75;color:var(--ink2);margin:0}
 .p-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
@@ -333,9 +333,9 @@ html body #app#app#app#app .skbar{height:26px!important;width:52%!important;marg
 /* ---------- ١٨) الشاشات الكبيرة: نفس الشكل بمقاس أوسع ---------- */
 @media(min-width:700px){
   html body #app#app#app#app #vlist{max-width:72ch}
-  html body #app#app#app#app#app .v{font-size:calc(18px*var(--z))!important;padding:8px 14px!important}
+  html body #app#app#app#app#app .v{font-size:calc(21.6px*var(--z))!important;padding:8px 14px!important}
   html body #app#app#app#app .rhelp{font-size:var(--p-fs-cap)!important}
-  html body #app#app#app#app#app h2.ch-title{font-size:calc(26px*var(--z))!important;margin:18px 0 12px!important}
+  html body #app#app#app#app#app h2.ch-title{font-size:calc(31.2px*var(--z))!important;margin:18px 0 12px!important}
 }
 @media(min-width:1024px){
   html body #app#app#app#app .tabs:not(.booktabs){gap:10px!important}
@@ -386,7 +386,7 @@ html body header.top .ttlwrap{padding-inline:46px!important}
 .psh-t{font-size:var(--p-fs-sm);font-weight:700}
 .psh-x{
   width:38px;height:38px;min-width:38px;border-radius:999px;border:1.5px solid var(--p-hair);
-  background:var(--card);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;
+  background:var(--card);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center
 }
 .psh-x:active{transform:scale(.95)}
@@ -561,7 +561,7 @@ html body #app#app#app#app #backPill{
 .p-hero .p-h-k{
   position:relative;display:inline-block;padding:5px 14px;margin-top:2px;
   border:1px solid rgba(165,129,31,.4);border-radius:999px;
-  font-size:10.5px;letter-spacing:.2em;font-weight:600;color:#7d5f0e;
+  font-size:12.6px;letter-spacing:.2em;font-weight:600;color:#7d5f0e;
   background:rgba(255,253,248,.55);
   transition:opacity .18s ease,max-height .18s ease,margin .18s ease,padding .18s ease;
   max-height:40px;overflow:hidden
@@ -569,17 +569,17 @@ html body #app#app#app#app #backPill{
 .p-hero .p-h-n{
   position:relative;display:block;margin-top:4px;
   font-family:"Noto Kufi Arabic","Aref Ruqaa",var(--font-head);
-  font-weight:700;font-size:76px;line-height:.95;color:#800020;letter-spacing:-1px;
+  font-weight:700;font-size:91.2px;line-height:.95;color:#800020;letter-spacing:-1px;
   text-shadow:0 2px 0 rgba(165,129,31,.12);font-variant-numeric:tabular-nums;
   transition:font-size .18s ease
 }
 .p-hero .p-h-of{
-  position:relative;display:block;font-size:11px;color:#8a7a5c;margin-top:4px;line-height:1.5;
+  position:relative;display:block;font-size:13.2px;color:#8a7a5c;margin-top:4px;line-height:1.5;
   transition:opacity .18s ease,max-height .18s ease
 }
 .p-hero .p-h-t{
   position:relative;display:block;margin:10px 0 0!important;
-  font-family:"Noto Naskh Arabic",var(--font-pt);font-size:19px;font-weight:600;
+  font-family:"Noto Naskh Arabic",var(--font-pt);font-size:22.8px;font-weight:600;
   color:#800020!important;line-height:1.5!important;text-wrap:balance
 }
 .p-hero .p-h-t::before,.p-hero .p-h-t::after{content:none!important}
@@ -590,7 +590,7 @@ html body #app#app#app#app #backPill{
 .p-hero.p-hero-min{height:150px}
 .p-hero.p-hero-min .p-h-k{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin:0;border-width:0}
 .p-hero.p-hero-min .p-h-of{opacity:0;max-height:0;margin:0;overflow:hidden}
-.p-hero.p-hero-min .p-h-n{font-size:62px}
+.p-hero.p-hero-min .p-h-n{font-size:74.4px}
 #app#app#app#app h2.ch-title.p-h2-hidden{display:none!important}
 /* الليلي */
 :root[data-theme=dark] .p-hero{
@@ -627,12 +627,12 @@ html body #app#app#app#app #ptbox{gap:0!important}
 html body #app#app#app#app #ptbox .pt{background:#fffdf8!important;border:1px solid rgba(165,129,31,.35)!important;border-radius:18px!important;padding:16px!important;margin-top:14px!important;box-shadow:0 1px 0 rgba(165,129,31,.18)!important}
 html body #app#app#app#app #ptbox .pt::before{content:none!important}
 html body #app#app#app#app #ptbox .pt .top{display:flex!important;gap:10px!important;align-items:center!important;margin-bottom:10px!important}
-html body #app#app#app#app #ptbox .pt .top .badge{order:-1;width:26px!important;height:26px!important;min-width:26px!important;border:1px solid rgba(165,129,31,.35)!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:12px!important;color:#7d5f0e!important;background:transparent!important;font-weight:600!important;padding:0!important;line-height:1!important}
+html body #app#app#app#app #ptbox .pt .top .badge{order:-1;width:26px!important;height:26px!important;min-width:26px!important;border:1px solid rgba(165,129,31,.35)!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:14.4px!important;color:#7d5f0e!important;background:transparent!important;font-weight:600!important;padding:0!important;line-height:1!important}
 html body #app#app#app#app #ptbox .pt .top .badge + span{display:none!important}
-html body #app#app#app#app #ptbox .pt .ptx{font-family:"Noto Naskh Arabic",var(--font-pt)!important;font-size:16px!important;line-height:1.95!important;color:#34302a!important}
-html body #app#app#app#app #ptbox .pt .ptx .p-q{color:#800020!important;font-size:17px!important;line-height:1.95!important;font-weight:400!important}
-html body #app#app#app#app #ptbox .pt .ptx .p-q::first-letter{font-size:26px;color:rgba(165,129,31,.35);font-weight:700}
-html body #app#app#app#app #ptbox .pt .ptsrc{display:block!important;border-top:1px solid rgba(165,129,31,.15);margin-top:10px!important;padding-top:10px!important;font-size:12px!important;color:#17544f!important;font-weight:600!important}
+html body #app#app#app#app #ptbox .pt .ptx{font-family:"Noto Naskh Arabic",var(--font-pt)!important;font-size:19.2px!important;line-height:1.95!important;color:#34302a!important}
+html body #app#app#app#app #ptbox .pt .ptx .p-q{color:#800020!important;font-size:20.4px!important;line-height:1.95!important;font-weight:400!important}
+html body #app#app#app#app #ptbox .pt .ptx .p-q::first-letter{font-size:31.2px;color:rgba(165,129,31,.35);font-weight:700}
+html body #app#app#app#app #ptbox .pt .ptsrc{display:block!important;border-top:1px solid rgba(165,129,31,.15);margin-top:10px!important;padding-top:10px!important;font-size:14.4px!important;color:#17544f!important;font-weight:600!important}
 :root[data-theme=dark] #app#app#app#app #ptbox .pt{background:#2a2119!important;border-color:rgba(239,215,154,.42)!important;box-shadow:0 1px 0 rgba(239,215,154,.18)!important}
 :root[data-theme=dark] #app#app#app#app #ptbox .pt .top .badge{color:#d9b36a!important;border-color:rgba(239,215,154,.42)!important}
 :root[data-theme=dark] #app#app#app#app #ptbox .pt .ptx{color:#efe3cf!important}
@@ -663,7 +663,7 @@ html body #app#app#app#app #ptbox .pt .ptsrc{display:block!important;border-top:
 #app#app#app#app.p-hero-page header.top .ttlwrap h1,
 #app#app#app#app.p-hero-page header.top .ttlwrap p{display:none!important}
 /* ٣) سطر العدد في الغلاف أهدى */
-.p-hero .p-h-of{font-size:11px!important;color:#8a7a5c!important}
+.p-hero .p-h-of{font-size:13.2px!important;color:#8a7a5c!important}
 :root[data-theme=dark] .p-hero .p-h-of{color:#b9a985!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p-hero .p-h-of{color:#b9a985!important}}
 /* ٤) خانة البحث في الليلي: نفس لون الكروت، مش أخضر مزرق */
@@ -697,11 +697,11 @@ html body #app#app#app#app .grid{grid-template-columns:repeat(var(--p-cols,3),1f
 html body #app#app#app#app .grid>.card,
 html body #app#app#app#app .grid>a.card{padding:10px 7px!important}
 html body #app#app#app#app .grid>.card .num,
-html body #app#app#app#app .grid>a.card .num{font-size:15px!important}
+html body #app#app#app#app .grid>a.card .num{font-size:18px!important}
 html body #app#app#app#app .grid>.card .nm,
-html body #app#app#app#app .grid>a.card .nm{font-size:11.5px!important;line-height:1.8!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html body #app#app#app#app .grid>a.card .nm{font-size:13.8px!important;line-height:1.8!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
 html body #app#app#app#app .grid>.card .dt,
-html body #app#app#app#app .grid>a.card .dt{font-size:9.5px!important;line-height:1.6!important;-webkit-line-clamp:2!important}
+html body #app#app#app#app .grid>a.card .dt{font-size:11.4px!important;line-height:1.6!important;-webkit-line-clamp:2!important}
 
 
 /* الغلاف كامل العرض: main بيعمل clip-x فبيقطع اللوحة — نلغيه على شاشة الإصحاح */
@@ -750,7 +750,7 @@ html body #app#app#app#app .chpl:has(>a.chchip[href^="#/b/psa/"]),
 html body #app#app#app#app .chpl:has(>a.chchip[href^="#/b/isa/"]),
 html body #app#app#app#app .chpl:has(>a.chchip[href^="#/b/jer/"]){grid-template-columns:repeat(4,minmax(0,1fr))!important}
 html body #app#app#app#app .chpl[hidden]{display:none!important}
-html body #app#app#app#app .chpl>a.chchip{min-width:0!important;width:auto!important;box-sizing:border-box;padding:14px 6px!important;font-size:16.5px!important;display:flex;align-items:center;justify-content:center;gap:3px}
+html body #app#app#app#app .chpl>a.chchip{min-width:0!important;width:auto!important;box-sizing:border-box;padding:14px 6px!important;font-size:19.8px!important;display:flex;align-items:center;justify-content:center;gap:3px}
 
 /* ── إزالة شريط الغلاف من صفحة الإصحاح (قرار أبونا ١٤ ديسمبر ٢٠٢٦): الصفحة تبدأ باختيار الإصحاح ── */
 html body #app#app#app#app h2.ch-title{display:none!important}
