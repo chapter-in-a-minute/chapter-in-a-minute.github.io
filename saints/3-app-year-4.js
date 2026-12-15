@@ -280,8 +280,13 @@
   function synBlock(e, full, linked) {
     var h = '<article class="synitem"><div class="synhead"><span class="daybadge">' + esc(dayLabel(e.d)) + '</span><span class="tag">' + esc(e.k) + '</span>' +
       (linked ? '<span class="tag b">ربط مؤكد بالتاريخ</span>' : '') + '<span class="ttl">' + esc(e.n || e.title) + '</span></div>';
-    (full && full.paras || []).forEach(function (p) { h += '<p class="p">' + esc(p) + '</p>'; });
-    h += '<p class="src">المصدر: سنكسار طبعة المجمع المقدس (اللجنة الطقسية، 2012)</p></article>';
+    var ps = (full && full.paras) || [];
+    ps.forEach(function (p) { h += '<p class="p">' + esc(p) + '</p>'; });
+    if (!ps.length && full) h += '<p class="p">لا يوجد نص لهذه الذكرى في طبعة المجمع المقدس.</p>';
+    h += '<p class="src">المصدر: سنكسار طبعة المجمع المقدس (اللجنة الطقسية، 2012)</p>';
+    if (linked && e.id) h += '<p class="src"><a href="#/s/' + esc(e.id) + '">فتح صفحة الذكرى ←</a></p>';
+    if (!linked && e.c) h += '<p class="src"><a href="/bible-characters/#/c/' + esc(e.c) + '">صفحة هذه الشخصية في تطبيق شخصيات الكتاب ←</a></p>';
+    h += '</article>';
     return h;
   }
   function bibleBody(c) {
@@ -336,7 +341,7 @@
         if (!hits.length) return Promise.resolve([]);
         return getMonth(monNum(d)).then(function (arr) {
           var by = {}; arr.forEach(function (x) { by[x.id] = x; });
-          return hits.map(function (h) { var f = by[h.id] || {}; return { d: h.d, k: h.k, n: h.n, title: h.n, paras: f.paras || [] }; });
+          return hits.map(function (h) { var f = by[h.id] || {}; return { id: h.id, d: h.d, k: h.k, n: h.n, title: h.n, paras: f.paras || [] }; });
         }).catch(function () { return hits; });
       });
       Promise.all(jobs).then(function (groups) {
@@ -372,8 +377,8 @@
       for (var i = 0; i < arr.length; i++) if (arr[i].id === e.id) { full = arr[i]; break; }
       var b = document.getElementById('body');
       if (!b) return;
-      b.innerHTML = '<section class="sec"><h2>في السنكسار</h2>' + synBlock(e, full, false) + '</section>' +
-        '<section class="sec"><h2>ملاحظة</h2><div class="box"><p class="p">الذكرى دي مش مربوطة بشخصية في الكتاب المقدس. لو اتأكد الربط بعد المراجعة، هتظهر جوه كارت الشخصية بدل ما تكون كارت لوحدها.</p></div></section>';
+      b.innerHTML = '<section class="sec"><h2>في السنكسار</h2>' + synBlock(e, full, false) + '</section>' + (e.c ? '' :
+        '<section class="sec"><h2>ملاحظة</h2><div class="box"><p class="p">الذكرى دي مش مربوطة بشخصية في الكتاب المقدس. لو اتأكد الربط بعد المراجعة، هتظهر جوه كارت الشخصية بدل ما تكون كارت لوحدها.</p></div></section>');
     }).catch(function () { var b = document.getElementById('body'); if (b) b.innerHTML = '<div class="empty">تعذّر تحميل النص.</div>'; });
   }
 

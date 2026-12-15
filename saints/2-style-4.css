@@ -1,5 +1,5 @@
 @font-face{font-family:"SaintsMarkazi";src:url(6-markazi.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:120%}
-:root{--z:1;--bg:#f5efe3;--surface:#FFFFFF;--ink:#1c2a2f;--ink2:#5b686c;--line:#e4dbc7;--brand:#0e3440;--brand2:#14566a;--gold:#a97b22;--goldsoft:#f3e6c4;--chip:#ece3cf;--shadow:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.06);--r:18px;
+:root{--z:1;--bg:#f5efe3;--surface:#FFFFFF;--card:var(--surface);--ink:#1c2a2f;--ink2:#5b686c;--line:#e4dbc7;--brand:#0e3440;--brand2:#14566a;--gold:#a97b22;--goldsoft:#f3e6c4;--chip:#ece3cf;--shadow:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.06);--r:18px;
 --body:"SaintsMarkazi","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;--head:"SaintsMarkazi","Geeza Pro","Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=dark]{--bg:#0c171c;--surface:#13242b;--ink:#f4f0e4;--ink2:#9fb1b6;--line:#243e48;--brand:#0a2530;--brand2:#7fc1d3;--gold:#e5bd6a;--goldsoft:#2f2a18;--chip:#1d343d;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.25)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
