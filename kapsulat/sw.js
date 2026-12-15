@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kaps-v88';
+const BUILD = 'kaps-v89';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -190,7 +190,7 @@ async function healShell() {
     const has = (await c.match('index.html', { ignoreSearch: true })) || (await c.match('./', { ignoreSearch: true }));
     if (has) return;
     const fc = await caches.open('sw-heal');
-    const flag = 'kaps-kaps-v88';
+    const flag = 'kaps-kaps-v89';
     const prev = await fc.match(flag);
     const last = prev ? +(await prev.text() || 0) : 0;
     if (last && Date.now() - last < 6 * 3600e3) return;
