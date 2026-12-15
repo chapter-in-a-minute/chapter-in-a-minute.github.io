@@ -806,7 +806,7 @@ header.top .ib.bk::before,header.top .ib.bk::after{content:none!important;displa
 .cdxbody{display:none!important}
 /* ===== ١٦: كروت المحتوى على نموذج عظات ===== */
 #app .grid,#bookgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:18px!important}
-#app .card{position:relative!important;display:flex!important;flex-direction:column!important;gap:4px!important;background:#fffdf7!important;border:2px solid #b08d3f!important;border-top:2px solid #b08d3f!important;border-radius:22px!important;padding:12px 10px!important;min-height:0!important;box-shadow:0 8px 20px rgba(90,60,30,.28)!important;background-image:none!important;overflow:hidden!important;text-align:start!important}
+#app .card{position:relative!important;display:flex!important;flex-direction:column!important;gap:4px!important;background:#FFFFFF!important;border:2px solid #b08d3f!important;border-top:2px solid #b08d3f!important;border-radius:22px!important;padding:12px 10px!important;min-height:0!important;box-shadow:0 8px 20px rgba(90,60,30,.28)!important;background-image:none!important;overflow:hidden!important;text-align:start!important}
 #app .card::before,#app .card::after{content:none!important}
 #app .card .nm{font-family:var(--font-head)!important;font-weight:700!important;font-size:calc(15.2px*min(var(--z),1.35))!important;line-height:1.45!important;color:#7c2233!important}
 #app .card .dt{font-size:calc(11.5px*min(var(--z),1.35))!important;color:#6b5d4d!important;line-height:1.45!important;-webkit-line-clamp:3!important}
@@ -816,7 +816,7 @@ header.top .ib.bk::before,header.top .ib.bk::after{content:none!important;displa
 /* بطاقة «متابعة القراءة»: السطر يلتف بدل ما يتقطع */
 .cdxcta .n{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.35!important}
 /* كروت النقاط ونتائج البحث */
-#app .pt{background:#fffdf7!important;border:2px solid #b08d3f!important;border-inline-start:2px solid #b08d3f!important;border-radius:20px!important;box-shadow:0 6px 16px rgba(90,60,30,.20)!important;padding:11px 13px 12px!important}
+#app .pt{background:#FFFFFF!important;border:2px solid #b08d3f!important;border-inline-start:2px solid #b08d3f!important;border-radius:20px!important;box-shadow:0 6px 16px rgba(90,60,30,.20)!important;padding:11px 13px 12px!important}
 #app .pt .badge{background:#f7ecd6!important;color:#7c2233!important;border:1px solid #b08d3f!important}
 #app .pt.read{border-color:#2f6b4f!important}
 #app .pt.cur{border-color:#7c2233!important;box-shadow:0 8px 20px rgba(124,34,51,.22)!important}
@@ -1148,7 +1148,7 @@ html[data-theme=dark] .ptsrc{color:var(--ink2)}
    نفس الشاشات ونفس الأزرار، الشكل بس بقى أهدى وأدق.
    ═══════════════════════════════════════════════════════════════════════ */
 :root{
-  --bg:#f5efe3;--paper:#fdfaf3;--paper2:#f6efe0;--card:#fdfaf3;
+  --bg:#f5efe3;--paper:#fdfaf3;--paper2:#f6efe0;--card:#FFFFFF;
   --ink:#241a16;--ink2:#6d5c4b;
   --hair:#e4d6ba;--hair2:#f0e7d5;
   --wine:#7a1f2b;--wine2:#8f2c39;--goldd:#a98436;--goldl:#d9b76a;
@@ -1643,3 +1643,7 @@ html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not(
 html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+
+/* ==== إصحاح × دقيقة: خطوط +٢٠٪ على الأساس ==== */
+html{font-size:120%!important}
