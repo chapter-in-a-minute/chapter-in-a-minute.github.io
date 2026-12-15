@@ -564,3 +564,7 @@ html[data-theme="dark"] .tfig-name[aria-expanded="true"]{background:var(--tfig-w
 html[data-theme="dark"] .tfig-num[aria-expanded="true"]{color:#241d17}
 html[data-theme="dark"] .tfig-name[aria-expanded="true"] i{color:#5a3b12}
 html[data-theme="dark"] .tfig-badge{background:var(--tfig-wine);color:#241d17}
+
+/* الآية المقتبسة جوه الفقرة: أحمر لحد ٥ سطور، وبعدها لون النص العادي */
+.aq{color:var(--verse)}
+.aq.aq-long{color:inherit}

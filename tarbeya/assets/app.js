@@ -24,6 +24,8 @@
   var XS = window.TD3X || {};          /* شواهد المطبوع اللي نص الدرس ما ذكرها */
   var REFRX = /\(([^()]{2,60}?)\)/g;
   function refKey(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+  var AQ_RE = /«([^«»]{2,4000})([«»])/g;
+  function aqWrap(t){ return String(t).replace(AQ_RE, '<span class="aq">«$1$2</span>'); }
   function paraHTML(p, ei, pi){
     var out='', last=0, m, n=0; REFRX.lastIndex=0;
     while((m=REFRX.exec(p))){
@@ -31,11 +33,11 @@
       if(!/[\u0660-\u0669]/.test(inner) || inner.indexOf(':')<0) continue;
       var k = refKey(inner);
       if(!VV[k]) continue;
-      out += ilg(p.slice(last, m.index));
+      out += aqWrap(ilg(p.slice(last, m.index)));
       out += '<span class="vcit">(<button type="button" class="vref" data-r="'+esc(k)+'" data-i="'+(n++)+'" aria-expanded="false" aria-label="آية '+esc(k)+'">'+esc(inner)+'</button>)</span>';
       last = m.index + m[0].length;
     }
-    out += ilg(p.slice(last));
+    out += aqWrap(ilg(p.slice(last)));
     return out;
   }
   function verseCard(c){
@@ -542,18 +544,33 @@
 
 /* ===== قاعدة أبونا: آية ٥ سطور أو أقل نصها أحمر، وأكتر من ٥ أسود. المرجع أحمر دايمًا ===== */
 (function(){
-  var SEL = '.verse .vt, .verse.vgrp .vi, .tfig .tfig-vt';
+  var BLOCK  = '.verse .vt, .verse.vgrp .vi, .tfig .tfig-vt';
+  var INLINE = '.aq, .ayah';
+  function blockLines(e){
+    var cs = getComputedStyle(e);
+    var lh = parseFloat(cs.lineHeight);
+    if(!lh || isNaN(lh)) lh = (parseFloat(cs.fontSize)||16) * 1.4;
+    var h = e.getBoundingClientRect().height;
+    return h ? h / lh : 0;
+  }
+  function inlineLines(e){
+    try{
+      var r = document.createRange();
+      r.selectNodeContents(e);
+      var rects = r.getClientRects(), tops = {}, n = 0;
+      for(var i=0;i<rects.length;i++){
+        if(!rects[i].height) continue;
+        var t = Math.round(rects[i].top);
+        if(!tops[t]){ tops[t] = 1; n++; }
+      }
+      return n;
+    }catch(x){ return 0; }
+  }
   function measure(){
-    var els = document.querySelectorAll(SEL);
-    for(var i=0;i<els.length;i++){
-      var e = els[i];
-      var cs = getComputedStyle(e);
-      var lh = parseFloat(cs.lineHeight);
-      if(!lh || isNaN(lh)) lh = (parseFloat(cs.fontSize)||16) * 1.4;
-      var h = e.getBoundingClientRect().height;
-      if(!h) continue;
-      e.classList.toggle('vlong', (h / lh) > 5);
-    }
+    var b = document.querySelectorAll(BLOCK), i, e, n;
+    for(i=0;i<b.length;i++){ e=b[i]; n=blockLines(e); if(n) e.classList.toggle('vlong', n>5); }
+    var s = document.querySelectorAll(INLINE);
+    for(i=0;i<s.length;i++){ e=s[i]; n=inlineLines(e); if(n) e.classList.toggle('aq-long', n>5); }
   }
   var t = null;
   function schedule(){ if(t) clearTimeout(t); t = setTimeout(measure, 80); }

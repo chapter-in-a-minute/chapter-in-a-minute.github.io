@@ -722,3 +722,7 @@ html[data-theme="dark"] .vref{border-bottom-color:rgba(255,154,164,.55)}
 .tfig-vt{color:var(--ayah)}
 .tfig-vt.vlong{color:var(--ink)}
 .tfig-vr{color:var(--ayah)}
+
+/* الآية المقتبسة: أحمر لحد ٥ سطور، وبعدها لون النص العادي */
+.ayah{color:var(--ayah)}
+.ayah.aq-long{color:inherit}
