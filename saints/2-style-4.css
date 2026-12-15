@@ -349,7 +349,7 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(15px*var(--z));paddi
 .back{min-height:36px;margin:10px 0 0}
 .more{display:flex;width:100%;align-items:center;justify-content:center;height:36px;min-height:36px;margin:12px 0 2px;border-radius:999px}
 .hero .pill{height:28px;padding:0 10px;font-size:calc(15px*var(--z))}
-.tbtn::before,.chip::before,.fchip::before,.tab::before,.railb::before,.back::before,.more::before,.saints-back::before{content:"";position:absolute;inset:-6px;border-radius:inherit}
+.tbtn::before,.chip::before,.fchip::before,.tab::before,.railb::before,.back::before,.more::before,.saints-back::before{content:"";position:absolute;inset:0;border-radius:inherit}
 /* شاشة القديس: هيرو أصغر ونصوص أضيق */
 .ch-hero{padding:16px;gap:12px;border-radius:20px}
 .ch-hero h1{font-size:calc(26.4px*var(--z))}
