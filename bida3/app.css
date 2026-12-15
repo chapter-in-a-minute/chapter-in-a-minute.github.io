@@ -5,7 +5,7 @@
 @font-face{font-family:"HubPlex";src:url(/fonts/plex700.woff2) format("woff2");font-weight:600 800;font-display:swap}
 
 :root{
-  --bg:#f5efe3;--card:#FFFFFF;--ink:#2b2118;--mut:#6b5d4d;--line:#e0d5c0;
+  --bg:#f5efe3;--card:#fffdf7;--ink:#2b2118;--mut:#6b5d4d;--line:#e0d5c0;
   --acc:#1F1B18;--gold:#b08d3f;--lite:rgba(255,255,255,.6);
   --dsh:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);
   --ish:0 10px 26px rgba(90,60,30,.32);--ring:rgba(176,141,63,.4);
@@ -301,7 +301,7 @@ html[data-theme="dark"],html[data-theme="night"]{
   --dsh:0 2px 4px rgba(0,0,0,.45),0 14px 30px rgba(0,0,0,.45);
 }
 
-body{font-family:var(--body);font-size:21.6px;line-height:1.7}
+body{font-family:var(--body);font-size:18px;line-height:1.7}
 #view{max-width:760px;padding:0 16px 96px}
 
 /* ---------- الهيدر: كارت بعنوان كبير زي التطبيقات التانية ---------- */
@@ -451,7 +451,7 @@ html[data-theme="night"] body,html[data-theme="dark"] body{background:var(--bg);
 footer.foot{font-size:.8rem;line-height:1.9}
 
 /* ================= pass 2: قراءة + هوية ليلية + لوحة الرئيسية ================= */
-.reading{font-size:calc(26.4px * var(--fs) / 100);line-height:1.75}
+.reading{font-size:calc(22px * var(--fs) / 100);line-height:1.75}
 .reading p{margin:0 0 14px}
 .rd-h1{font-size:calc(1.05rem * var(--fs) / 100)}
 a.tile .cv{display:none!important}
@@ -487,7 +487,7 @@ mark.hl{background:var(--gold);color:#2b2118;border-radius:4px;padding:0 2px}
 body.readmode .appbar,body.readmode .rdbar,body.readmode .rdfind,body.readmode .rdpager,
 body.readmode footer.foot,body.readmode .srcbox,body.readmode .rdsheet{display:none!important}
 body.readmode #view{padding-top:10px}
-body.readmode .reading{font-size:calc(27.6px * var(--fs) / 100);line-height:1.8}
+body.readmode .reading{font-size:calc(23px * var(--fs) / 100);line-height:1.8}
 .rdex{position:fixed;inset-inline-end:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:none;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;border:1.5px solid var(--gold);font-weight:700;box-shadow:var(--dsh)}
 body.readmode .rdex{display:inline-flex}
 
@@ -569,7 +569,7 @@ button.rdpart.on{background:#1F1B18;color:#f7e6c2;border-color:#E5DED2}
 .rdsvcrow button.rdpart{font-size:.84rem;font-weight:700;background:transparent;border-style:dashed;border-color:var(--line);color:var(--mut);min-height:40px;padding:8px 4px}
 .rdsvcrow button.rdpart.on{background:#1F1B18;color:#f7e6c2;border-color:#E5DED2;border-style:solid}
 .rdpos{display:block;text-align:center;font-family:var(--body);font-size:.8rem;font-weight:700;color:var(--mut);background:none;border:0;border-radius:0;padding:1px 0 2px}
-.reading{font-size:calc(28.8px * var(--fs) / 100);line-height:1.88;padding:6px 2px 16px;max-width:34em;margin:0 auto}
+.reading{font-size:calc(24px * var(--fs) / 100);line-height:1.88;padding:6px 2px 16px;max-width:34em;margin:0 auto}
 .reading p{margin:0 0 18px}
 .reading h1.rd-h1{font-family:var(--head);font-size:1.1rem;color:var(--acc);text-align:center;font-weight:700;margin:4px 0 18px;line-height:1.5}
 .rdtools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 12px}
@@ -582,7 +582,7 @@ html[data-theme="night"] .reading h1.rd-h1,html[data-theme="dark"] .reading h1.r
 @media(max-width:360px){
   button.rdpart{font-size:.88rem;padding:10px 4px;min-height:44px}
   .rdsvcrow button.rdpart{font-size:.78rem}
-  .reading{font-size:calc(27.6px * var(--fs) / 100);line-height:1.85}
+  .reading{font-size:calc(23px * var(--fs) / 100);line-height:1.85}
 }
 .rdtoc-sub{font-family:var(--body);font-size:.9rem;font-weight:700;color:var(--acc);margin:14px 2px 8px;display:flex;align-items:center;gap:8px}
 .rdtoc-sub span{color:var(--mut);font-weight:400;font-size:.78rem}
@@ -697,6 +697,3 @@ html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not(
 html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
-
-/* ==== بدع وهرطقات: خطوط +٢٠٪ على الأساس ==== */
-html{font-size:120%!important}

@@ -192,11 +192,19 @@
       }
       if (it.note) h += '<div class="df-note">ملاحظة التحرير: ' + esc(it.note) + '</div>';
       if ((it.fathers || []).length) {
-        h += '<div class="df-sec"><div class="df-lbl">من الآباء</div>';
-        it.fathers.forEach(function (f) {
-          h += '<blockquote class="df-fq"><p>' + esc(f.q || f.quote || '') + '</p><cite>' + esc(f.who || '') + (f.ref ? ' — ' + esc(f.ref) : '') + '</cite></blockquote>';
+        var fgroups = [['fathers', 'من الآباء'], ['coptic', 'من كتّاب كنيستنا'], ['other', 'من كنائس أخرى — للاستئناس']];
+        fgroups.forEach(function (g) {
+          var sel = it.fathers.filter(function (f) { return (f.tier || 'fathers') === g[0]; });
+          if (!sel.length) return;
+          h += '<div class="df-sec"><div class="df-lbl">' + g[1] + '</div>';
+          sel.forEach(function (f) {
+            h += '<blockquote class="df-fq' + (g[0] === 'other' ? ' df-fq-other' : '') + '"><p>' + esc(f.q || f.quote || '') + '</p><cite>' + esc(f.who || '') + (f.ref ? ' — ' + esc(f.ref) : '') + '</cite>'
+              + (f.note ? '<p class="df-fnote">' + esc(f.note) + '</p>' : '')
+              + (f.url ? '<a class="df-fsrc" target="_blank" rel="noopener" href="' + esc(f.url) + '">النص في مصدره</a>' : '')
+              + '</blockquote>';
+          });
+          h += '</div>';
         });
-        h += '</div>';
       }
       if ((it.refs || []).length) {
         h += '<div class="df-sec df-refsec"><div class="df-lbl">مصدر للاستزادة</div><ul class="df-refs">';

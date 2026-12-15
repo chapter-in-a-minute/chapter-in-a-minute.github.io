@@ -143,7 +143,7 @@
     return esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   }
 
-  var TIERS = { fathers: 'من الآباء', coptic: 'من كتّاب كنيستنا', more: 'للاستزادة' };
+  var TIERS = { fathers: 'من الآباء', coptic: 'من كتّاب كنيستنا', other: 'من كنائس أخرى — للاستئناس', more: 'للاستزادة' };
   function tierChip(t) {
     var k = t && t.tier ? String(t.tier) : 'fathers';
     if (!TIERS[k]) return '';
