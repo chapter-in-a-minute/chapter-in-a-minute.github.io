@@ -156,7 +156,7 @@
     h += '<button class="tbtn" id="zOut" type="button" aria-label="تصغير النص">A−</button>';
     h += '<button class="tbtn pct" id="zPct" type="button" aria-label="حجم النص، اضغط للإرجاع إلى الحجم الافتراضي 130%">130%</button>';
     h += '<button class="tbtn" id="zIn" type="button" aria-label="تكبير النص">A+</button>';
-    h += '<button class="tbtn" id="lhBtn" type="button" dir="ltr" aria-label="تباعد السطور">↕ 1.7</button>';
+    h += '<button class="tbtn" id="lhBtn" type="button" dir="ltr" aria-label="تباعد السطور">↕ 1.4</button>';
     h += '</div>';
     if(opts.search){
       h += '<div class="srow"><span class="mag">'+MAG+'</span>'
@@ -199,8 +199,8 @@
     store('td3-z', String(z));
     syncTools();
   }
-  function lh(){ var v = parseFloat(getComputedStyle(root).getPropertyValue('--lh')); return (v && v>1 && v<3) ? v : 1.7; }
-  var LHS = [1.7, 1.95, 2.25];
+  function lh(){ var v = parseFloat(getComputedStyle(root).getPropertyValue('--lh')); return (v && v>1 && v<3) ? v : 1.4; }
+  var LHS = [1.4, 1.7, 2.0];
   function cycleLH(){
     var i = LHS.indexOf(lh()); var n = LHS[(i+1) % LHS.length];
     root.style.setProperty('--lh', n);
