@@ -64,9 +64,9 @@ de.setAttribute('data-theme', s0.night?'night':'day');
 
   <main id="view" tabindex="-1"></main>
 
-  <section class="about-app" style="margin:18px 14px 8px;padding:14px 16px;border:1px solid rgba(179,135,58,.35);border-radius:14px;background:var(--card,#fffdf8);color:inherit">
-    <h2 style="margin:0 0 6px;font-size:15px">عن التطبيق</h2>
-    <p style="margin:0;font-size:13.5px;line-height:1.85">نعمل بروح الكنيسة القبطية الأرثوذكسية: فكر آبائها من مار مرقس حتى البابا تواضروس الثاني، وعلمائها وقديسيها ومدافعيها وطقوسها. وكل اقتباس منسوب لصاحبه: الأب، والعمل، والفصل أو العدد، والمصدر المنشور — ولا نسبة بلا مصدر.</p>
+  <section class="about-app" style="margin:18px 14px 8px;padding:14px 16px;border:1px solid rgba(179,135,58,.35);border-radius:14px;background:var(--card,#FFFFFF);color:inherit">
+    <h2 style="margin:0 0 6px;font-size:18px">عن التطبيق</h2>
+    <p style="margin:0;font-size:16.2px;line-height:1.85">نعمل بروح الكنيسة القبطية الأرثوذكسية: فكر آبائها من مار مرقس حتى البابا تواضروس الثاني، وعلمائها وقديسيها ومدافعيها وطقوسها. وكل اقتباس منسوب لصاحبه: الأب، والعمل، والفصل أو العدد، والمصدر المنشور — ولا نسبة بلا مصدر.</p>
   </section>
   <footer class="foot">
     <span>دراسات في العهد الجديد — الجزء الرابع</span>
@@ -95,13 +95,13 @@ html .appbar .bar .titles{padding:0 8px 0 156px!important}
 /* زر الأدوات (Aa) جنب زر الفهرس */
 html .appbar #btnAa{position:absolute!important;left:104px!important;top:7px!important;width:44px!important;min-width:44px!important;max-width:44px!important;
   height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:14px!important;display:inline-flex!important;
-  align-items:center!important;justify-content:center!important;font-size:19px!important;font-weight:700!important;padding:0!important;z-index:60!important;
+  align-items:center!important;justify-content:center!important;font-size:22.8px!important;font-weight:700!important;padding:0!important;z-index:60!important;
   background:var(--gold-soft)!important;border:1px solid rgba(179,135,58,.45)!important;color:var(--maroon)!important;line-height:1!important}
 html[data-theme="dark"] .appbar #btnAa,html[data-theme="night"] .appbar #btnAa,html.night .appbar #btnAa{background:#241d17!important;border-color:rgba(229,189,106,.7)!important;color:#e5bd6a!important}
 html .appbar #btnAa[aria-expanded="true"]{background:var(--maroon)!important;color:#fff8ea!important;border-color:var(--maroon)!important}
 html[data-theme="dark"] .appbar #btnAa[aria-expanded="true"],html[data-theme="night"] .appbar #btnAa[aria-expanded="true"]{background:#e5bd6a!important;color:#241d17!important}
 /* زر الوضع: أيقونة ٤٤×٤٤ زي ما هو، من غير كلمة */
-html .appbar #btnNight{top:7px!important;padding:0!important;font-size:20px!important}
+html .appbar #btnNight{top:7px!important;padding:0!important;font-size:24px!important}
 html .appbar .bar .modebtn .mword{display:none!important}
 /* أدوات التكبير: قائمة منسدلة تحت الرأس */
 html .appbar .tools{position:absolute!important;top:100%!important;left:8px!important;inset-inline-end:auto!important;
@@ -112,10 +112,10 @@ html .appbar.tools-open .tools{display:flex!important}
 /* ٣٢٠: نضيّق الأزرار شوية عشان العنوان يبان كامل */
 @media (max-width:359px){
   html .appbar .bar{gap:4px!important;padding:0 6px!important}
-  html .appbar .bar #btnBack.bkhub{width:66px!important;min-width:66px!important;max-width:66px!important;font-size:13px!important}
+  html .appbar .bar #btnBack.bkhub{width:66px!important;min-width:66px!important;max-width:66px!important;font-size:15.6px!important}
   html .appbar #btnNight,html .appbar #btnAa{width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important}
   html .appbar .bar #btnIndex{width:40px!important;min-width:40px!important;height:40px!important}
-  html .appbar .bar .titles .ttl{font-size:17px!important}
+  html .appbar .bar .titles .ttl{font-size:20.4px!important}
   html .appbar .bar .titles .kicker{display:none!important}
 }
 /* الرئيسية بلا رجوع */
@@ -225,6 +225,9 @@ html:not([data-theme="dark"]):not([data-theme="night"]) body .kicker,html:not([d
 html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot a{color:#75560f!important;-webkit-text-fill-color:#75560f!important}
 </style>
 <style id="contrast-small">html:not([data-theme="dark"]):not([data-theme="night"]) small,html:not([data-theme="dark"]):not([data-theme="night"]) .author small{color:#6b5d4d!important;-webkit-text-fill-color:#6b5d4d!important}</style>
-<style id="contrast-foot">html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot,html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot span,html:not([data-theme="dark"]):not([data-theme="night"]) .kicker,html:not([data-theme="dark"]):not([data-theme="night"]) .kick{color:#6b5d4d!important;-webkit-text-fill-color:#6b5d4d!important}</style>
+<style id="contrast-foot">html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot,html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot span,html:not([data-theme="dark"]):not([data-theme="night"]) .kicker,html:not([data-theme="dark"]):not([data-theme="night"]) .kick{color:#6b5d4d!important;-webkit-text-fill-color:#6b5d4d!important}
+/* منع فيض «kicker» بعد تكبير الخط: يلتف بدل ما يتقطع */
+.kicker{white-space:normal!important}
+</style>
 </body>
 </html>

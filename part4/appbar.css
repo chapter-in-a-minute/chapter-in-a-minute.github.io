@@ -85,18 +85,18 @@ html .appbar-chip{
 html.appbar-hidden .appbar-chip{transform:none!important;pointer-events:auto}
 html .appbar-chip .appbar-chip-t{
   flex:1 1 auto;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  font-weight:700;font-size:15px;color:var(--acc,var(--gold,#1F1B18));
+  font-weight:700;font-size:18px;color:var(--acc,var(--gold,#1F1B18));
 }
 html .appbar-chip .appbar-back{
   display:none;align-items:center;justify-content:center;gap:4px;
   min-height:44px;min-width:44px;padding:0 14px 0 12px;
   border:1.5px solid var(--appbar-line);border-radius:999px;
-  background:var(--card,var(--surface,#fffdf8));color:var(--acc,#1F1B18);
-  font-family:inherit;font-weight:700;font-size:14px;line-height:1;text-decoration:none;
+  background:var(--card,var(--surface,#FFFFFF));color:var(--acc,#1F1B18);
+  font-family:inherit;font-weight:700;font-size:16.8px;line-height:1;text-decoration:none;
   box-shadow:0 2px 8px -4px rgba(60,35,10,.4);
   -webkit-tap-highlight-color:transparent;cursor:pointer;
 }
-html .appbar-chip .appbar-back::before{content:"\2039";font-size:17px;line-height:1;color:var(--appbar-line)}
+html .appbar-chip .appbar-back::before{content:"\2039";font-size:20.4px;line-height:1;color:var(--appbar-line)}
 html .appbar-chip.has-back .appbar-back{display:inline-flex}
 html .appbar-chip .appbar-back:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){html .appbar-chip{transition:none!important}}
@@ -112,12 +112,12 @@ html[data-theme="dark"] body .pcard,html[data-theme="dark"] body .scard,html[dat
 html body *:has(>.pcard),html body *:has(>.scard){gap:12px!important;row-gap:12px!important}
 
 /* ===== ١٠ ديسمبر: حبة «رجوع» موحّدة زي القطمارس (٧٨×٤٤ · ٩٩٩px · شيفرون + «رجوع») ===== */
-#btnBack.bkhub{position:absolute!important;left:6px!important;top:50%!important;transform:translateY(-50%)!important;width:78px!important;min-width:78px!important;max-width:78px!important;height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box;border-radius:999px!important;border:1px solid #a97b22!important;background:#fffdf8!important;color:#1F1B18!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none;z-index:60;padding:0!important;cursor:pointer}
-#btnBack.bkhub::before{content:"\2039";font-size:17px;line-height:1;color:#a97b22}
+#btnBack.bkhub{position:absolute!important;left:6px!important;top:50%!important;transform:translateY(-50%)!important;width:78px!important;min-width:78px!important;max-width:78px!important;height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box;border-radius:999px!important;border:1px solid #a97b22!important;background:#FFFFFF!important;color:#1F1B18!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none;z-index:60;padding:0!important;cursor:pointer}
+#btnBack.bkhub::before{content:"\2039";font-size:20.4px;line-height:1;color:#a97b22}
 #btnBack.bkhub[disabled]{opacity:1}
 html[data-theme=night] #btnBack.bkhub,html[data-theme=dark] #btnBack.bkhub,html.night #btnBack.bkhub{background:#241d17!important;border-color:rgba(217,179,106,.75)!important;color:#d08a97!important}
 html[data-theme=night] #btnBack.bkhub::before,html[data-theme=dark] #btnBack.bkhub::before,html.night #btnBack.bkhub::before{color:#d9b36a}
-@media(max-width:359px){#btnBack.bkhub{width:70px!important;min-width:70px!important;font-size:13px!important}}
+@media(max-width:359px){#btnBack.bkhub{width:70px!important;min-width:70px!important;font-size:15.6px!important}}
 /* الحبة ٧٨px:زرار الفهرس يبعد عنها على الشاشات الضيقة */
 @media(max-width:559px){.appbar .bar .ico.idx{left:90px!important}}
 /* ===== ١٠ ديسمبر (قرار Main): الحبة يمين زي القطمارس · الوضع الليلي ٤٤×٤٤ · أزرار تحت سطر واحد ===== */
@@ -125,7 +125,7 @@ html[data-theme=night] #btnBack.bkhub::before,html[data-theme=dark] #btnBack.bkh
 @media(max-width:559px){.appbar .bar .ico.idx{left:56px!important}}
 .appbar .bar .ico.idx{left:56px!important}
 /* زر الوضع الليلي: ٤٤×٤٤ في مكان زر الرجوع القديم (شمال الرأس) */
-.appbar #btnNight{position:absolute!important;left:6px!important;top:15px!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;line-height:1!important;z-index:60;background:var(--gold-soft);border:1px solid rgba(179,135,58,.45);color:var(--maroon);padding:0!important}
+.appbar #btnNight{position:absolute!important;left:6px!important;top:15px!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:24px!important;line-height:1!important;z-index:60;background:var(--gold-soft);border:1px solid rgba(179,135,58,.45);color:var(--maroon);padding:0!important}
 html[data-theme=night] .appbar #btnNight,html[data-theme=dark] .appbar #btnNight,html.night .appbar #btnNight{background:#241d17!important;border-color:rgba(229,189,106,.7)!important;color:#e5bd6a!important}
 .appbar #btnNight svg{width:22px!important;height:22px!important;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .appbar #btnNight .i-moon{display:none}
@@ -133,7 +133,7 @@ html[data-theme=night] .appbar #btnNight .i-sun,html[data-theme=dark] .appbar #b
 html[data-theme=night] .appbar #btnNight .i-moon,html[data-theme=dark] .appbar #btnNight .i-moon,html.night .appbar #btnNight .i-moon{display:block}
 /* الأزرار تحت كارت الغلاف: سطر واحد وارتفاع واحد */
 @media(max-width:430px){
-  .btnrow .btn{font-size:13px!important;padding:0 6px!important;white-space:nowrap!important;min-height:46px!important;height:46px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  .btnrow .btn{font-size:15.6px!important;padding:0 6px!important;white-space:nowrap!important;min-height:46px!important;height:46px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
   .cta a.btn.primary{min-height:46px!important;height:46px!important}
 }
 /* ===== GOLD-BTN v1 — كتلة مولّدة آليًا، متعدّلش بإيدك (المصدر: /tmp/gold/gen.py) ===== */
@@ -210,3 +210,6 @@ html body #appbar#appbar#appbar#appbar#appbar#appbar .ico,html body #appbar#appb
   background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
 html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar .ico,html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar .ico.idx,html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar .tbtn,html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar .modebtn,html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar .bkhub,html[data-theme="night"] body #appbar#appbar#appbar#appbar#appbar#appbar .ico,html[data-theme="night"] body #appbar#appbar#appbar#appbar#appbar#appbar .ico.idx,html[data-theme="night"] body #appbar#appbar#appbar#appbar#appbar#appbar .tbtn,html[data-theme="night"] body #appbar#appbar#appbar#appbar#appbar#appbar .modebtn,html[data-theme="night"] body #appbar#appbar#appbar#appbar#appbar#appbar .bkhub{
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+/* ابيض صريح للاسطح + خطوط +20% على الاساس - الليلي متلمسش */
+html{font-size:120%!important}
