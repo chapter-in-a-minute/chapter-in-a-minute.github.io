@@ -730,3 +730,63 @@ html[data-theme="dark"] .vref{border-bottom-color:rgba(255,154,164,.55)}
 :root{--ayah-long:#1b2a4a}
 html[data-theme="dark"]{--ayah-long:#a9c2f0}
 .verse .vt.long,.verse.vgrp .vi.long,.tfig-vt.long,.ayah.long{color:var(--ayah-long)}
+
+/* ============ تقليب الورق — نفس حركة «تسبيح/الأجبية» بالحرف ============
+   الورقة الحالية بتتقلب على حافة المفصلة (يمين للتقليب لقدام، شمال للرجوع)
+   مع حافة مدوّرة وظل بيتحرك مع الطيّة، والصفحة الجديدة بتستقر من تحت الورقة.
+   المدة = --fold (٩٨٤ms) = مدة صوت التقليب. transform/opacity بس. */
+:root{--fold:984ms}
+.reader{backface-visibility:hidden}
+.foldwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90;contain:layout paint}
+.foldwrap .rdghost{animation:none!important;box-shadow:0 26px 54px rgba(60,40,20,.3);will-change:transform,opacity;transform-style:preserve-3d;pointer-events:none}
+.foldwrap .rdghost::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:foldShade var(--fold) ease-out forwards}
+.foldwrap .rdghost.outL::after{background:linear-gradient(to left,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
+.foldwrap .rdghost.outR::after{background:linear-gradient(to right,rgba(48,30,16,.5),rgba(48,30,16,.2) 38%,rgba(48,30,16,0) 74%)}
+html[data-theme="dark"] .foldwrap .rdghost::after{opacity:0}
+.curlroll{position:absolute;width:38px;border-radius:999px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(44,28,14,.52),rgba(126,98,64,.22) 16%,rgba(255,252,246,.90) 40%,rgba(196,172,138,.55) 63%,rgba(44,28,14,.56));
+  box-shadow:0 0 30px rgba(60,40,20,.34),inset -7px 0 15px rgba(90,64,36,.30),inset 7px 0 15px rgba(255,255,255,.45);
+  animation:rollRoll var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+@keyframes rollRoll{0%{opacity:0}12%{opacity:.96}74%{opacity:.9}100%{opacity:0}}
+.foldwrap.outF{transform-origin:100% 50%;animation:curlFwd var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+.foldwrap.outB{transform-origin:0% 50%;animation:curlBack var(--fold) cubic-bezier(.42,.06,.3,1) forwards}
+@keyframes curlFwd{
+  0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(13deg) translateZ(12px)}
+  38%{opacity:1;transform:perspective(1500px) rotateY(36deg) translateZ(26px)}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(64deg) translateZ(20px)}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(90deg) translateZ(10px)}
+  100%{opacity:0;transform:perspective(1500px) rotateY(116deg) translateZ(0)}
+}
+@keyframes curlBack{
+  0%{opacity:1;transform:perspective(1500px) rotateY(0deg) translateZ(0)}
+  16%{opacity:1;transform:perspective(1500px) rotateY(-13deg) translateZ(12px)}
+  38%{opacity:1;transform:perspective(1500px) rotateY(-36deg) translateZ(26px)}
+  60%{opacity:.98;transform:perspective(1500px) rotateY(-64deg) translateZ(20px)}
+  80%{opacity:.9;transform:perspective(1500px) rotateY(-90deg) translateZ(10px)}
+  100%{opacity:0;transform:perspective(1500px) rotateY(-116deg) translateZ(0)}
+}
+@keyframes foldShade{0%{opacity:0}38%{opacity:.5}100%{opacity:1}}
+.reader.turninR{animation:unfoldInR var(--fold) cubic-bezier(.22,.72,.24,1) both}
+.reader.turninL{animation:unfoldInL var(--fold) cubic-bezier(.22,.72,.24,1) both}
+@keyframes unfoldInR{from{opacity:.55;transform:translateX(-1.6%) scale(.996)}to{opacity:1;transform:none}}
+@keyframes unfoldInL{from{opacity:.55;transform:translateX(1.6%) scale(.996)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .foldwrap{display:none!important}
+  .reader.turninR,.reader.turninL{animation:none!important}
+}
+
+.pgzone{
+  position:fixed;top:var(--hdr,58px);bottom:0;width:26px;z-index:38;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:26px;color:var(--wine);opacity:.30;
+  transition:opacity .18s ease,background .18s ease;
+}
+.pgzone.pz-next{left:0;background:linear-gradient(90deg,rgba(179,135,58,.10),transparent)}
+.pgzone.pz-prev{right:0;background:linear-gradient(270deg,rgba(179,135,58,.10),transparent)}
+.pgzone.hit{opacity:.9;background:linear-gradient(90deg,rgba(179,135,58,.30),transparent)}
+.pgzone.pz-prev.hit{background:linear-gradient(270deg,rgba(179,135,58,.30),transparent)}
+@media (max-width:430px){.pgzone{width:18px;font-size:22px}}
+@media (prefers-reduced-motion:reduce){
+  main.flip-next .reader,main.flip-prev .reader{animation:none!important}
+}
