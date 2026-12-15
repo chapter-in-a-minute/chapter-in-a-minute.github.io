@@ -4,7 +4,7 @@
   'use strict';
   var D = window.TD3 || {units:[]};
   var BOOK = D.book || {title:'التربية الدينية المسيحية',grade:'',sub:''};
-  var BUILD = (BOOK.build || 'td3');
+  var BUILD = (((document.querySelector('meta[name="app-build"]')||{}).content) || BOOK.build || 'td3');
   var root = document.documentElement;
   var main = document.getElementById('main');
   var bar  = document.getElementById('bar');
@@ -361,10 +361,11 @@
     var h = '<section class="banner"><div class="btx"><p class="kick">'+esc(BOOK.sub||'')+'</p><h1>'+esc(BOOK.title)+'</h1><p>'+esc(BOOK.grade||'')+'</p>'+statsBar()+'</div><img class="bicon" src="icons/icon-192.png" alt="" width="78" height="78"></section>';
     h += '<div class="about-card">'
       + '<h2>عن التطبيق</h2>'
+      + '<img class="about-logo" src="assets/logo.png" alt="شعار التربية الدينية المسيحية" width="240" height="240">'
       + '<p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
       + '<p>محتوى الكتاب كما ورد في المنهج، بدون مقدمة الكتاب أو أهداف الوحدة أو أهداف الدرس أو الأسئلة.</p>'
       + '<p>الشرح الصوتي لكل درس من قناة «إصحاح في دقيقة» على يوتيوب، ويفتح على الدقيقة الخاصة بالدرس.</p>'
-      + '<p>أيقونة التطبيق: صورة مخطوط قبطي من مجموعة متحف المتروبوليتان (CC0).</p>'
+      + '<p>أيقونة التطبيق: شعار التربية الدينية المسيحية — نسر ذهبي يحمل درعًا بصليب قبطي.</p>'
       + '<p class="meta">'+UNITS.length+' وحدات · '+LESSONS.length+' درس · '+TOTAL_EL+' عنصر · '+TOTAL_V+' آية<br>إصدار البناء: '+esc(BUILD)+'</p>'
       + '</div>';
     main.innerHTML = h;

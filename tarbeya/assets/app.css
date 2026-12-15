@@ -299,6 +299,7 @@ html[data-theme="dark"] .el.read h3 .tick{color:#241d17}
 .about-card{background:var(--surface);border:1px solid var(--cardline);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-top:12px}
 .about-card h2{font-size:calc(16px*var(--z));font-weight:800;margin:0 0 8px;color:var(--ink)}
 .about-card p{font-size:calc(14.5px*var(--z));line-height:1.85;color:var(--ink);margin:0 0 10px}
+.about-logo{display:block;width:min(240px,64%);height:auto;margin:2px auto 12px;border-radius:18px;box-shadow:var(--sh)}
 .about-card .meta{font-size:calc(12.5px*var(--z));color:var(--ink2);margin-top:10px}
 
 /* ===== أزرار عائمة ===== */
