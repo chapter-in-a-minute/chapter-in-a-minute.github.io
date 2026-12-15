@@ -179,7 +179,7 @@
     if(q){ q.addEventListener('input', function(){ onSearch(q.value); }); }
     chipT.textContent = opts.chip || '';
     chipBack.setAttribute('href', '#/');
-    chip.classList.toggle('has-back', true);
+    chip.classList.toggle('has-back', !isHome);
   }
 
   /* ---------- الوضع الليلي ---------- */
