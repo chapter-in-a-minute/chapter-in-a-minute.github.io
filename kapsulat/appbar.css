@@ -85,18 +85,18 @@ html .appbar-chip{
 html.appbar-hidden .appbar-chip{transform:none!important;pointer-events:auto}
 html .appbar-chip .appbar-chip-t{
   flex:1 1 auto;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  font-weight:700;font-size:15px;color:var(--acc,var(--gold,#1F1B18));
+  font-weight:700;font-size:18px;color:var(--acc,var(--gold,#1F1B18));
 }
 html .appbar-chip .appbar-back{
   display:none;align-items:center;justify-content:center;gap:4px;
   min-height:44px;min-width:44px;padding:0 14px 0 12px;
   border:1.5px solid var(--appbar-line);border-radius:999px;
-  background:var(--card,var(--surface,#fffdf8));color:var(--acc,#1F1B18);
-  font-family:inherit;font-weight:700;font-size:14px;line-height:1;text-decoration:none;
+  background:var(--card,var(--surface,#FFFFFF));color:var(--acc,#1F1B18);
+  font-family:inherit;font-weight:700;font-size:16.8px;line-height:1;text-decoration:none;
   box-shadow:0 2px 8px -4px rgba(60,35,10,.4);
   -webkit-tap-highlight-color:transparent;cursor:pointer;
 }
-html .appbar-chip .appbar-back::before{content:"\2039";font-size:17px;line-height:1;color:var(--appbar-line)}
+html .appbar-chip .appbar-back::before{content:"\2039";font-size:20.4px;line-height:1;color:var(--appbar-line)}
 html .appbar-chip.has-back .appbar-back{display:inline-flex}
 html .appbar-chip .appbar-back:active{transform:scale(.97)}
 @media (prefers-reduced-motion: reduce){html .appbar-chip{transition:none!important}}
@@ -171,3 +171,6 @@ html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not(
 html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+/* ابيض صريح للاسطح + خطوط +20% على الاساس - الليلي متلمسش */
+html{font-size:120%!important}
