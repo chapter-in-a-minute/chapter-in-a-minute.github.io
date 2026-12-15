@@ -126,7 +126,7 @@ html body #app#app#app#app .tabs:not(.booktabs){
   flex-wrap:wrap!important;overflow:visible!important;
   gap:6px!important;margin:10px 0 8px!important;padding:0!important;
   scroll-snap-type:none!important;justify-content:stretch!important;
-  background:transparent!important
+  background:var(--bg)!important
 }
 html body #app#app#app#app .tabs .btn.tabt{
   width:100%!important;min-width:0!important;height:auto!important;min-height:46px!important;
