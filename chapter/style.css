@@ -377,9 +377,9 @@ header.top.home h1{flex:0 1 auto;min-width:0;font-size:calc(22.8px*min(var(--z),
 .cdxcta .t{flex:1;min-width:0;text-align:start}
 .cdxcta .k{display:block;font-family:var(--font-pt);font-weight:700;font-size:calc(13.2px*min(var(--z),1.5));letter-spacing:.12em;opacity:.85}
 .cdxcta .n{display:block;font-family:var(--font-head);font-size:calc(22.8px*min(var(--z),1.5));line-height:1.5;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cdxcta .ring{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center}
+.cdxcta .ring{position:relative;width:44px;height:44px;min-width:44px;flex:none;display:grid;place-items:center}
 .cdxcta .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.cdxcta .ring b{font-family:var(--font-pt);font-size:calc(13.8px*min(var(--z),1.5));font-weight:800}
+.cdxcta .ring b{font-family:var(--font-pt);font-size:calc(12.8px*min(var(--z),1.5));font-weight:800}
 .cdxcta .go{font-size:24px;opacity:.9}
 
 .cdxq{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:14px 0 0}
