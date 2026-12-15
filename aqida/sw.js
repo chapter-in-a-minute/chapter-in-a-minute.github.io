@@ -1,5 +1,5 @@
 /* العقيدة — عامل الخدمة: أوفلاين كامل بعد أول فتح، وكاش مستقل باسمه هو فقط */
-var V = 'aqida-20261215-2220';
+var V = 'aqida-20261215-2230';
 var CORE = [
   './', 'index.html', 'app.css', 'pascha.css', 'df.css', 'aq.css', 'app.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
