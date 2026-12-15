@@ -329,3 +329,7 @@ html[data-theme=dark] .df-tb svg,html[data-theme=dark] .df-tb svg *{
   color:#D08A97!important;stroke:#D08A97!important}
 html[data-theme=night] .df-bk,html[data-theme=dark] .df-bk,
 html[data-theme=night] .df-tb,html[data-theme=dark] .df-tb{color:#D08A97!important}
+
+/* إصلاح: رابط مصدر الاقتباس كان نصه شفافًا فيظهر خط منقّط بلا كلمة «النص في مصدره» */
+.df-fsrc,html[data-theme=dark] .df-fsrc,html[data-theme=night] .df-fsrc{-webkit-text-fill-color:currentColor!important;background:none!important;color:var(--acc,#7C2233)!important;display:block!important;width:fit-content;margin-top:4px}
+html[data-theme=dark] .df-fsrc,html[data-theme=night] .df-fsrc{color:#e39bb0!important}
