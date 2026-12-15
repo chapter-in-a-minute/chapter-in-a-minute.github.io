@@ -345,7 +345,7 @@
       }
       function inside(ev){
         var t = ev.target;
-        return !!(t && t.closest && t.closest('.vref,.vbox'));
+        return !!(t && t.closest && t.closest('.vref,.vbox,.tfig'));
       }
       node.addEventListener('click', function(ev){ if(inside(ev)) return; toggle(); });
       node.addEventListener('keydown', function(ev){ if(inside(ev)) return; if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); toggle(); } });
