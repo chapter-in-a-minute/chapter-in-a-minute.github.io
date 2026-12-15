@@ -29,22 +29,82 @@
   var XS = window.TD3X || {};
   var REFRX = /\(([^()]{2,60}?)\)/g;
   function refKey(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+  /* الآية الحمرا = نص آية كتابية أو مرجعها. الاقتباس اللي مش آية يفضل بلون النص. */
   var AYAH_Q = /«([^«»]{2,4000})([«»])/g;
+  var REF_NEAR = /\([^()]{1,42}?[\u0660-\u0669\d]{1,3}\s*:\s*[\u0660-\u0669\d]{1,3}[^()]{0,12}\)/;
+  var VSET = null;
+  function buildVSET(){
+    VSET = [];
+    var seen = {};
+    function add(t){
+      var n = norm(t);
+      if(!n || n.length < 12) return;
+      var k = n.slice(0, 36);
+      if(seen[k]) return;
+      seen[k] = 1; VSET.push(k);
+    }
+    try{ Object.keys(VV).forEach(function(k){ add(VV[k]); }); }catch(e){}
+    try{
+      UNITS.forEach(function(u){
+        (u.lessons||[]).forEach(function(c){
+          (c.verses||[]).forEach(function(v){ add(v.text || ''); });
+        });
+      });
+    }catch(e){}
+  }
+  function isVerseText(t){
+    if(!VSET) buildVSET();
+    var n = norm(t);
+    if(!n || n.length < 12) return false;
+    var head = n.slice(0, 36);
+    for(var i = 0; i < VSET.length; i++){
+      if(VSET[i] === head || n.indexOf(VSET[i]) === 0 || VSET[i].indexOf(head) === 0) return true;
+    }
+    return false;
+  }
+  function isVerseQuote(inner, before, after){
+    if(REF_NEAR.test(after) || REF_NEAR.test(before)) return true;
+    return isVerseText(inner);
+  }
   function ayahHTML(t){
-    return String(t).replace(AYAH_Q, '<span class="ayah">«$1$2</span>');
+    return String(t).replace(AYAH_Q, function(m, inner, close, off, full){
+      var after = full.slice(off + m.length, off + m.length + 70);
+      var before = full.slice(Math.max(0, off - 70), off);
+      return isVerseQuote(inner, before, after) ? '<span class="ayah">«' + inner + close + '</span>' : m;
+    });
   }
   function paraHTML(p){
-    var out='', last=0, m, n=0; REFRX.lastIndex=0;
-    while((m=REFRX.exec(p))){
+    var toks = [], m, n = 0;
+    var re = /\(([^()]{2,60}?)\)/g;
+    while((m = re.exec(p))){
       var inner = m[1];
-      if(!/[\u0660-\u0669]/.test(inner) || inner.indexOf(':')<0) continue;
+      if(!/[\u0660-\u0669]/.test(inner) || inner.indexOf(':') < 0) continue;
       var k = refKey(inner);
       if(!VV[k]) continue;
-      out += ayahHTML(ilg(p.slice(last, m.index)));
-      out += '<span class="vcit">(<button type="button" class="vref" data-r="'+esc(k)+'" data-i="'+(n++)+'" aria-expanded="false" aria-label="آية '+esc(k)+'">'+esc(inner)+'</button>)</span>';
-      last = m.index + m[0].length;
+      toks.push({s:m.index, e:m.index + m[0].length, type:'ref', key:k, text:inner, i:n++});
     }
-    out += ayahHTML(ilg(p.slice(last)));
+    var rq = new RegExp(AYAH_Q.source, 'g');
+    while((m = rq.exec(p))){
+      var s0 = m.index, e0 = m.index + m[0].length;
+      var clash = false;
+      for(var j = 0; j < toks.length; j++){ if(s0 < toks[j].e && e0 > toks[j].s){ clash = true; break; } }
+      if(clash) continue;
+      var after = p.slice(e0, e0 + 70), before = p.slice(Math.max(0, s0 - 70), s0);
+      if(!isVerseQuote(m[1], before, after)) continue;
+      toks.push({s:s0, e:e0, type:'quote'});
+    }
+    toks.sort(function(a, b){ return a.s - b.s; });
+    var out = '', last = 0;
+    toks.forEach(function(t){
+      out += ilg(p.slice(last, t.s));
+      if(t.type === 'ref'){
+        out += '<span class="vcit">(<button type="button" class="vref" data-r="' + esc(t.key) + '" data-i="' + t.i + '" aria-expanded="false" aria-label="آية ' + esc(t.key) + '">' + esc(t.text) + '</button>)</span>';
+      } else {
+        out += '<span class="ayah">' + ilg(p.slice(t.s, t.e)) + '</span>';
+      }
+      last = t.e;
+    });
+    out += ilg(p.slice(last));
     return out;
   }
   function verseCard(c){
@@ -170,9 +230,56 @@
     if(s2) s2.setAttribute('aria-pressed', st.snd ? 'true' : 'false');
     var mb = document.getElementById('themeBtn');
     if(mb) mb.setAttribute('aria-label', st.night ? 'الوضع النهاري' : 'الوضع الليلي');
+    scheduleAyahFit();
   }
   function setZ(v){ st.z = Math.round(Math.min(1.95, Math.max(0.9, v))*100)/100; saveSt(); applySettings(); }
   function setLH(v){ st.lh = Math.round(Math.min(2.4, Math.max(1.35, v))*100)/100; saveSt(); applySettings(); }
+
+  /* ---------- قاعدة أبونا: الآية ≤ ٥ سطور حمرا، وأكتر من ٥ سطور سودة ---------- */
+  function ayahLines(el){
+    try{
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var rects = r.getClientRects();
+      var tops = {}, n = 0, i;
+      for(i = 0; i < rects.length; i++){
+        if(rects[i].height < 1 || rects[i].width < 1) continue;
+        var t = Math.round(rects[i].top);
+        if(!tops[t]){ tops[t] = 1; n++; }
+      }
+      if(n) return n;
+    }catch(e){}
+    var cs = getComputedStyle(el);
+    var lh = parseFloat(cs.lineHeight);
+    if(!lh || isNaN(lh)) lh = parseFloat(cs.fontSize) * 1.6 || 1;
+    return el.getBoundingClientRect().height / lh;
+  }
+  function applyAyahFit(root){
+    var box = root || document;
+    var els = box.querySelectorAll('.ayah, .verse .vt, .verse.vgrp .vi, .tfig-vt');
+    for(var i = 0; i < els.length; i++){
+      var el = els[i];
+      if(!el.getClientRects().length) continue;
+      var n = ayahLines(el);
+      el.classList.toggle('long', n > 5.05);
+    }
+  }
+  var ayahTimer = null;
+  function scheduleAyahFit(){
+    if(ayahTimer) clearTimeout(ayahTimer);
+    ayahTimer = setTimeout(function(){ ayahTimer = null; applyAyahFit(document); }, 70);
+  }
+  function watchAyahs(){
+    if(window.ResizeObserver){
+      try{ new ResizeObserver(scheduleAyahFit).observe(main); }catch(e){}
+    }
+    if(window.MutationObserver){
+      try{ new MutationObserver(scheduleAyahFit).observe(main, {childList:true, subtree:true}); }catch(e){}
+    }
+    window.addEventListener('resize', scheduleAyahFit);
+    window.addEventListener('orientationchange', scheduleAyahFit);
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(scheduleAyahFit); }
+  }
 
   /* ---------- صوت تقليب الورق ---------- */
   var sfxEl = null, sfxLast = 0;
@@ -663,6 +770,7 @@
     var aa = document.getElementById('aaBtn'); if(aa) aa.setAttribute('aria-expanded','false');
     measureBar();
     onScroll();
+    scheduleAyahFit();
   }
   window.addEventListener('hashchange', function(){
     var h = curRoute();
@@ -729,56 +837,14 @@
 
   window.TD3HOST = {
     render:route, renderBar:renderBar, renderFoot:renderFoot, main:main, nav:nav,
-    esc:esc, toAr:toAr, norm:norm, ilg:ilg, UNITS:UNITS, LESSONS:LESSONS, BOOK:BOOK,
+    esc:esc, toAr:toAr, norm:norm, ilg:ilg, UNITS:UNITS, LESSONS:LESSONS, BOOK:BOOK, isVerse:isVerseText,
     measureBar:measureBar, turnSound:turnSound
   };
 
   /* ---------- البداية ---------- */
+  watchAyahs();
   pushHist(curRoute());
   route();
   setTimeout(measureBar, 300);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) applySettings(); });
-})();
-
-
-/* ===== قاعدة أبونا: آية ٥ سطور أو أقل نصها أحمر، وأكتر من ٥ أسود. المرجع أحمر دايمًا ===== */
-(function(){
-  var BLOCK  = '.verse .vt, .verse.vgrp .vi, .tfig .tfig-vt';
-  var INLINE = '.aq, .ayah';
-  function blockLines(e){
-    var cs = getComputedStyle(e);
-    var lh = parseFloat(cs.lineHeight);
-    if(!lh || isNaN(lh)) lh = (parseFloat(cs.fontSize)||16) * 1.4;
-    var h = e.getBoundingClientRect().height;
-    return h ? h / lh : 0;
-  }
-  function inlineLines(e){
-    try{
-      var r = document.createRange();
-      r.selectNodeContents(e);
-      var rects = r.getClientRects(), tops = {}, n = 0;
-      for(var i=0;i<rects.length;i++){
-        if(!rects[i].height) continue;
-        var t = Math.round(rects[i].top);
-        if(!tops[t]){ tops[t] = 1; n++; }
-      }
-      return n;
-    }catch(x){ return 0; }
-  }
-  function measure(){
-    var b = document.querySelectorAll(BLOCK), i, e, n;
-    for(i=0;i<b.length;i++){ e=b[i]; n=blockLines(e); if(n) e.classList.toggle('vlong', n>5); }
-    var s = document.querySelectorAll(INLINE);
-    for(i=0;i<s.length;i++){ e=s[i]; n=inlineLines(e); if(n) e.classList.toggle('aq-long', n>5); }
-  }
-  var t = null;
-  function schedule(){ if(t) clearTimeout(t); t = setTimeout(measure, 80); }
-  window.addEventListener('load', schedule);
-  window.addEventListener('resize', schedule);
-  window.addEventListener('orientationchange', schedule);
-  if(document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(schedule);
-  try{ new MutationObserver(schedule).observe(document.documentElement, {attributes:true, attributeFilter:['style','data-theme']}); }catch(e){}
-  try{ new MutationObserver(schedule).observe(document.body, {childList:true, subtree:true}); }catch(e){}
-  window.measureVerses = schedule;
-  schedule();
 })();

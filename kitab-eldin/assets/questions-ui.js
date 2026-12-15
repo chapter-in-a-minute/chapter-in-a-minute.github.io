@@ -71,9 +71,15 @@
   /* ---------- أدوات ---------- */
   var AYAH_REF = /\([^()]{1,42}?[\u0660-\u0669\d]{1,3}\s*:\s*[\u0660-\u0669\d]{1,3}[^()]{0,12}\)/g;
   var AYAH_Q = /«([^«»]{2,4000})([«»])/g;
+  var REF_TEST = /\([^()]{1,42}?[\u0660-\u0669\d]{1,3}\s*:\s*[\u0660-\u0669\d]{1,3}[^()]{0,12}\)/;
   function ayahHTML(s){
     s = String(s).replace(AYAH_REF, '<span class="ayahref">$&</span>');
-    s = s.replace(AYAH_Q, '<span class="ayah">«$1$2</span>');
+    s = s.replace(AYAH_Q, function(m, inner, close, off, full){
+      var after = full.slice(off + m.length, off + m.length + 70);
+      var before = full.slice(Math.max(0, off - 70), off);
+      var isV = REF_TEST.test(after) || REF_TEST.test(before) || (H.isVerse && H.isVerse(inner));
+      return isV ? '<span class="ayah">«' + inner + close + '</span>' : m;
+    });
     return s;
   }
 

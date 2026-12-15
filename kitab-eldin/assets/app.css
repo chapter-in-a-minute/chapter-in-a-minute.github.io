@@ -716,13 +716,17 @@ html[data-theme="dark"] .vref{border-bottom-color:rgba(255,154,164,.55)}
 /* تعديل أبونا ٣:٠٥ م — النص أسود، والمرجع بس أحمر */
 .ayah{color:inherit}
 .ayahref{color:var(--ayah)}
-.verse .vt,.verse.vgrp .vi{color:var(--ayah)}
-.verse .vt.vlong,.verse.vgrp .vi.vlong{color:var(--ink)}
+.verse .vt,.verse.vgrp .vi{color:var(--ink)}
 .verse .vr,.verse.vgrp .vn{color:var(--ayah)}
-.tfig-vt{color:var(--ayah)}
-.tfig-vt.vlong{color:var(--ink)}
+.tfig-vt{color:var(--ink)}
 .tfig-vr{color:var(--ayah)}
 
-/* الآية المقتبسة: أحمر لحد ٥ سطور، وبعدها لون النص العادي */
-.ayah{color:var(--ayah)}
-.ayah.aq-long{color:inherit}
+/* قاعدة أبونا ٣:٠٩ م — الآية ≤ ٥ سطور نصها أحمر، وأكتر من ٥ سطور نصها أسود؛ المرجع أحمر دايمًا */
+.verse .vt,.verse.vgrp .vi,.tfig-vt,.ayah{color:var(--ayah)}
+.verse .vt.long,.verse.vgrp .vi.long,.tfig-vt.long,.ayah.long{color:var(--ink)}
+.verse .vr,.verse.vgrp .vn,.tfig-vr,.vref,.ayahref{color:var(--ayah)}
+
+/* قاعدة أبونا النهائية: آية طويلة (> ٥ سطور) نصها كحلي، والقصيرة حمرا، والمرجع أحمر دايمًا */
+:root{--ayah-long:#1b2a4a}
+html[data-theme="dark"]{--ayah-long:#a9c2f0}
+.verse .vt.long,.verse.vgrp .vi.long,.tfig-vt.long,.ayah.long{color:var(--ayah-long)}
