@@ -2,7 +2,7 @@
 
 /* ============ tokens ============ */
 :root{
-  --bg:#f5efe3; --surface:#fffdf7; --surface2:#fbf5e8; --ink:#2b2118; --muted:#7b6a54;
+  --bg:#f5efe3; --surface:#FFFFFF; --surface2:#fbf5e8; --ink:#2b2118; --muted:#7b6a54;
   --gold:#b08d3f; --gold-soft:#e6d3a3; --maroon:#1F1B18; --maroon-ink:#1F1B18;
   --teal:#0f766e; --warn:#a35a00;
   --line:#e6d9bf; --shadow:0 8px 20px rgba(90,60,30,.14); --shadow-sm:0 4px 12px rgba(90,60,30,.10);
@@ -550,3 +550,6 @@ html:root:root:root:root:root:root body .ico:not(.on):not([aria-pressed="true"])
   background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
 html[data-theme="dark"]:root:root:root:root:root:root body .ico:not(.on):not([aria-pressed="true"]),html[data-theme="night"]:root:root:root:root:root:root body .ico:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+/* ابيض صريح للاسطح + خطوط +20% على الاساس - الليلي متلمسش */
+html{font-size:120%!important}
