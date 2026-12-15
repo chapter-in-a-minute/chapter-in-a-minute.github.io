@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kaps-v89">
+<meta name="app-build" content="kaps-v90">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -428,6 +428,12 @@ main{padding-top:6px!important}
 .amrow:nth-of-type(1){border-top:0}
 .amn{flex:0 0 56px;text-align:center;padding-top:5px;font-family:'KapsPlex',sans-serif;font-size:.72rem;font-weight:700;color:var(--r)}
 .adays{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:4px}
+/* شريط تكبير نص «كل الكبسولات» */
+#m.tzon{zoom:var(--tz,1)}
+.tzrow{display:flex;justify-content:center;align-items:center;gap:7px;margin:0 0 12px}
+.tzbtn{min-height:38px;min-width:48px;padding:0 12px;border:1.5px solid var(--gold);border-radius:999px;background:var(--c);color:var(--r);font:inherit;font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--sh)}
+.tzbtn:active{transform:scale(.97)}
+html[data-theme=dark] .tzbtn{background:#241d17;color:#e5bd6a;border-color:#d9b36a}
 .aday{position:relative;min-width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;
   border:1px solid var(--gold2);border-radius:9px;background:var(--bg);color:var(--t);
   font-family:'KapsPlex',sans-serif;font-size:13.8px;font-weight:700;text-decoration:none}
@@ -761,7 +767,8 @@ function allCaps(){
   const by={};D.forEach(x=>{(by[x.d]=by[x.d]||[]).push(x)});
   const f=D[0],l=D[D.length-1];
   let out=`<div class="topbar"><div class="crumb"><a href="#/">الفهرس</a> › كل الكبسولات</div></div>`+
-    `<p class="allsum">${A(D.length)} كبسولة · من ${mName(f.d)} ${A(f.d.slice(0,4))} لـ ${mName(l.d)} ${A(l.d.slice(0,4))}</p>`;
+    `<p class="allsum">${A(D.length)} كبسولة · من ${mName(f.d)} ${A(f.d.slice(0,4))} لـ ${mName(l.d)} ${A(l.d.slice(0,4))}</p>`+
+    `<div class="tzrow" role="group" aria-label="حجم الخط"><button class="tzbtn" type="button" onclick="tzStep(-5)" aria-label="تصغير الخط">أ−</button><button class="tzbtn tzv" type="button" onclick="tzReset()" aria-label="إعادة الحجم الأصلي">${tz}%</button><button class="tzbtn" type="button" onclick="tzStep(5)" aria-label="تكبير الخط">أ+</button></div>`;
   out+=yrs.map(y=>{
     const keys=Object.keys(by).filter(k=>k.slice(0,4)===A(y)).sort();
     const total=keys.reduce((s,k)=>s+by[k].length,0),months={};
@@ -806,15 +813,22 @@ async function share(id){
   try{await navigator.clipboard.writeText(url);alert('اتنسخ لينك الصورة')}catch(e){alert(url)}
 }
 async function saveAll(){
-  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v89');let n=0;
+  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v90');let n=0;
   for(const x of D){for(const u of [MB+'img/'+x.id+'.webp',MB+'th/'+x.id+'.webp']){if(!(await c.match(u)))try{await c.add(new Request(u,{mode:'cors'}))}catch(e){}}
     if(++n%25==0)p.textContent='تم حفظ '+A(n)+' من '+A(D.length)}
   p.textContent='تم حفظ الكل. التطبيق شغال بدون إنترنت.';
 }
+/* تكبير نص «كل الكبسولات» (طلب أبونا ١٥ ديسمبر): مقاس محفوظ، نهاري وليلي، من غير سكرول أفقي */
+let tz=parseInt(localStorage.kapsTxt||'100',10); if(!(tz>=80&&tz<=160))tz=100;
+function applyTz(){document.documentElement.style.setProperty('--tz',tz/100);document.querySelectorAll('.tzv').forEach(function(e){e.textContent=tz+'%'})}
+function tzStep(d){tz=Math.max(80,Math.min(160,tz+d));try{localStorage.kapsTxt=tz}catch(e){}applyTz()}
+function tzReset(){tz=100;try{localStorage.kapsTxt=tz}catch(e){}applyTz()}
+try{applyTz()}catch(e){}
 function route(){
   document.body.classList.remove('full');
   const h=location.hash.slice(2).split('/');
   document.body.classList.toggle('khome',h[0]===''||h[0]==='y');
+  m.classList.toggle('tzon',h[0]==='all');
   if(h[0]=='today'){const t=todayStr();if(!D.length)return;   /* البيانات لسه بتتحمّل: نستنى applyData ينادي route تاني */
     const x=D.find(y=>y.d===t);location.hash=x?('#/c/'+x.id):'#/';return;}
   if(h[0]=='y')home(h[1]);else if(h[0]=='m')month(h[1]);else if(h[0]=='c')cap(h[1]);
