@@ -196,6 +196,28 @@ const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['
 /* الوضع الجديد (قرار أبونا ١٦ ديسمبر ٢٠٢٦): الإصحاح اللي فيه p و bg بيعرض ٣ تابات بس
    بالترتيب: الخلفية ← النقاط ← التفسير. باقي التابات بتتشال. */
 const isNewMode = ch => !!(ch && ch.p && ch.bg);
+/* التفسير الكامل (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/tafsir-<bookId>.json بيتحمّل مرة واحدة
+   أول ما المستخدم يفتح تبويب التفسير في السفر، وبيفضل في الذاكرة. لو الملف مش موجود بنرجع
+   للمداخل المختارة زي الأول. */
+const TAFSIR_FULL = {}, TAFSIR_STATE = {};
+async function getTafsirFull(b) {
+  if (TAFSIR_STATE[b.id] === 'ok' || TAFSIR_STATE[b.id] === 'missing') return TAFSIR_FULL[b.id];
+  if (TAFSIR_STATE[b.id] === 'loading') return undefined;
+  TAFSIR_STATE[b.id] = 'loading';
+  try {
+    const r = await fetch('data/tafsir-' + b.id + '.json');
+    if (r.status === 404) { TAFSIR_STATE[b.id] = 'missing'; return undefined; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!Array.isArray(j)) throw new Error('bad shape');
+    TAFSIR_FULL[b.id] = j;
+    TAFSIR_STATE[b.id] = 'ok';
+    return j;
+  } catch (e) {
+    TAFSIR_STATE[b.id] = 'error';
+    return undefined;
+  }
+}
 const NEW_TABS = [['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير']];
 const tabsFor = (ch, hasApO, hasApD, hasReadIn) => {
   const base = isNewMode(ch) ? NEW_TABS
@@ -1307,6 +1329,31 @@ async function viewChapter(b, kIn, keepTab) {
         <input class="find" data-find="pt" placeholder="ابحث في نقاط الإصحاح" aria-label="بحث في النقاط">
         <div class="pts${ptMode === 'one' ? ' one' : ''}" id="ptbox">${PTS.map((p, j) => { const r = pr.includes(n + '.' + j); return `<div class="pt${r ? ' read' : ''}${j === ptIndex && ptMode === 'one' ? ' cur' : ''}" data-pt="${j}" role="button" tabindex="0" data-s="${esc(p.t)}"><span class="top"><span class="badge">${r ? '✓' : iso(ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : ''))}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${refsHTML(p.t)}</span>${p.f && p.f.ar ? `<span class="pt-origin"><b>الأصل:</b> ${esc(p.f.ar)}${(() => { const _o = [p.f.who, p.f.work, p.f.loc].filter(x => x && String(x).trim()); return _o.length ? " — " + _o.map(esc).join(" · ") : ""; })()}</span>` : ''}${p.f && p.f.via === 'verse-level' ? (p.f.kind === 'coptic_writer' ? '<span class="pt-writer">تعليق مفسِّر</span>' : '<span class="pt-vlevel">سند على مستوى الآية</span>') : ''}${p.src ? `<span class="ptsrc">${esc(p.src)}</span>` : ''}</div>`; }).join('')}</div>
         <div class="pgnav" id="pgnav"><button class="btn" id="ptprev">السابق</button><button class="btn" id="ptnext">التالي</button></div>`;
+    } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(TAFSIR_FULL[b.id])) {
+        const fullCh = TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum));
+        const SEC = (fullCh && fullCh.sections) || [];
+        if (!SEC.length) {
+            body += '<div class="box">لا يوجد تفسير كامل منشور لهذا الإصحاح بعد.</div>';
+        } else {
+            body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل"><div class="tfs">`
+                + SEC.map((sc, j) => {
+                    const paras = String(sc.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('');
+                    const f = String(sc.father || '').trim();
+                    const fLine = (f && f !== 'القمص تادرس يعقوب ملطي') ? `<p class="tff">— ${esc(f)}</p>` : '';
+                    return `<section class="tfsec">${sc.h ? `<h3 class="tfh">${esc(sc.h)}</h3>` : ''}${paras}${fLine}</section>`;
+                }).join('')
+                + `</div>`;
+        }
+    } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_STATE[b.id] === 'loading' || TAFSIR_STATE[b.id] === undefined || TAFSIR_STATE[b.id] === 'error')) {
+        if (TAFSIR_STATE[b.id] === undefined) { getTafsirFull(b).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
+        if (TAFSIR_STATE[b.id] === 'error') {
+            window.__tfRetry = () => { TAFSIR_STATE[b.id] = undefined; viewChapter(b, n, true); };
+            body += `<div class="box"><b>مش قادر أحمّل التفسير الكامل</b><br>حاول تاني — أو اقرأ المداخل المختارة تحت.<br><button class="btn" onclick="window.__tfRetry&&window.__tfRetry()">إعادة المحاولة</button></div>`;
+            const TFx = ch.tafseer || [];
+            body += `<div class="secs">` + TFx.map((x, j) => cardSection(j, esc(x.father || 'التفسير'), `<p>${refsHTML(String(x.text || '').trim().replace(/^["«]\s*/, '').replace(/\s*["»]$/, ''))}</p>`, j === (st.open == null ? 0 : st.open), (x.father || '') + ' ' + (x.text || ''), 't-indigo')).join('') + `</div>`;
+        } else {
+            body += `<div class="box tfload"><b>بنحمّل التفسير الكامل…</b><br>أول مرة بس لكل سفر، بعدها بيفضل محفوظ.</div>`;
+        }
     } else if (curTab === 'tafsir' && isNewMode(ch)) {
         /* الوضع الجديد: [{father, text, ref, source_url}] — العنوان اسم الأب، والنص من غير التنصيص الحوليه */
         const stripQ = x => String(x || '').trim().replace(/^["«]\s*/, '').replace(/\s*["»]$/, '');

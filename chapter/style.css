@@ -1727,3 +1727,11 @@ html:not([data-theme=dark]):not([data-theme=night]) body #app#app .cdxcta.cdxcta
   color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
 html:not([data-theme=dark]):not([data-theme=night]) body #app#app .cdxcta.cdxcta *{
   color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+
+/* التفسير الكامل — قراءة طويلة مريحة */
+.tfs{display:block}
+.tfsec{margin:0 0 18px;padding:0 2px}
+.tfh{font-size:1.05rem;line-height:1.7;margin:18px 0 8px;color:var(--c-maroon,#7C2233);font-weight:700;border-inline-start:3px solid var(--c-gold,#c8a24a);padding-inline-start:10px}
+.tfs p{font-size:1rem;line-height:2.05;margin:0 0 12px;text-align:justify}
+.tff{margin:6px 0 0;font-size:.86rem;opacity:.75;font-style:normal}
+.tfload{padding:18px;text-align:center;line-height:1.9}
