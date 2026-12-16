@@ -168,6 +168,7 @@ const TAB_ICON = {
   bg: SVGI('<path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'),
   pts: SVGI('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>'),
   tafsir: SVGI('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
+  sum: SVGI('<path d="M5 6h14M5 11h14M5 16h9"/>'),
   fathers: SVGI('<path d="M12 3v18M6 9h12"/>'),
   apolo: SVGI('<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>'),
   apold: SVGI('<path d="M7 4h9a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M9.5 9h5M9.5 13h5"/>'),
@@ -218,10 +219,31 @@ async function getTafsirFull(b) {
     return undefined;
   }
 }
+/* الملخص التفسيري (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/sum-<bookId>.json بيتحمّل مرة واحدة lazy،
+   والتاب بيظهر بس لو الملف موجود فعلًا — مفيش تاب فاضي ولا رسالة «قريبًا». */
+const SUM_FULL = {}, SUM_STATE = {};
+async function getSum(b) {
+  if (SUM_STATE[b.id] === 'ok' || SUM_STATE[b.id] === 'missing') return SUM_FULL[b.id];
+  if (SUM_STATE[b.id] === 'loading') return undefined;
+  SUM_STATE[b.id] = 'loading';
+  try {
+    const r = await fetch('data/sum-' + b.id + '.json');
+    if (r.status === 404) { SUM_STATE[b.id] = 'missing'; return undefined; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!Array.isArray(j)) throw new Error('bad shape');
+    SUM_FULL[b.id] = j; SUM_STATE[b.id] = 'ok'; return j;
+  } catch (e) { SUM_STATE[b.id] = 'missing'; return undefined; }
+}
 const NEW_TABS = [['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير']];
-const tabsFor = (ch, hasApO, hasApD, hasReadIn) => {
-  const base = isNewMode(ch) ? NEW_TABS
+const tabsFor = (ch, hasApO, hasApD, hasReadIn, bid) => {
+  let base = isNewMode(ch) ? NEW_TABS.slice()
     : TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
+  if (bid && SUM_STATE[bid] === 'ok') {
+    const at = base.findIndex(t => t[0] === 'tafsir');
+    base = base.slice();
+    base.splice(at < 0 ? base.length : at, 0, ['sum', 'ملخص']);
+  }
   return base.concat(hasApO ? [['apolo', 'دفاعيات']] : [], hasApD ? [['apold', 'عقيدة']] : []);
 };
 
@@ -1282,7 +1304,8 @@ async function viewChapter(b, kIn, keepTab) {
     if (ap2Has(b)) { try { const a2 = await getApolo2(b); const objs = (a2 && a2.book && a2.book.objections) || []; if (objs.length) ap2ForCh = objs.filter(o => ap2InCh(o.title, cnum, b.ch.length)); } catch (e) { } }
     let aqForCh = 0;
     if (window.aqRefs) { try { const rr = await window.aqRefs(); aqForCh = (((rr && rr.byChapter) || {})[b.id + '.' + cnum] || []).length; } catch (e) { } }
-    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0);
+    if (SUM_STATE[b.id] === undefined) { getSum(b).then(j => { if (j && curTab !== 'sum') viewChapter(b, n, true); }); }
+    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id);
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs[0][0];   /* الوضع الجديد: أول تاب = الخلفية */
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
@@ -1329,6 +1352,25 @@ async function viewChapter(b, kIn, keepTab) {
         <input class="find" data-find="pt" placeholder="ابحث في نقاط الإصحاح" aria-label="بحث في النقاط">
         <div class="pts${ptMode === 'one' ? ' one' : ''}" id="ptbox">${PTS.map((p, j) => { const r = pr.includes(n + '.' + j); return `<div class="pt${r ? ' read' : ''}${j === ptIndex && ptMode === 'one' ? ' cur' : ''}" data-pt="${j}" role="button" tabindex="0" data-s="${esc(p.t)}"><span class="top"><span class="badge">${r ? '✓' : iso(ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : ''))}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${refsHTML(p.t)}</span>${p.f && p.f.ar ? `<span class="pt-origin"><b>الأصل:</b> ${esc(p.f.ar)}${(() => { const _o = [p.f.who, p.f.work, p.f.loc].filter(x => x && String(x).trim()); return _o.length ? " — " + _o.map(esc).join(" · ") : ""; })()}</span>` : ''}${p.f && p.f.via === 'verse-level' ? (p.f.kind === 'coptic_writer' ? '<span class="pt-writer">تعليق مفسِّر</span>' : '<span class="pt-vlevel">سند على مستوى الآية</span>') : ''}${p.src ? `<span class="ptsrc">${esc(p.src)}</span>` : ''}</div>`; }).join('')}</div>
         <div class="pgnav" id="pgnav"><button class="btn" id="ptprev">السابق</button><button class="btn" id="ptnext">التالي</button></div>`;
+    } else if (curTab === 'sum' && isNewMode(ch) && Array.isArray(SUM_FULL[b.id])) {
+        const sumCh = SUM_FULL[b.id].find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || SUM_FULL[b.id].find(x => String(x.n) === String(cnum));
+        const SM = (sumCh && sumCh.points) || [];
+        const mins = sumCh && sumCh.minutes;
+        if (!SM.length) {
+            body += '<div class="box">لا يوجد ملخص منشور لهذا الإصحاح بعد.</div>';
+        } else {
+            body += `<div class="tfs sumw">` + (mins ? `<p class="sumtot">${ar(mins)} دقائق قراءة للإصحاح</p>` : '') + SM.map((pt, pi) => {
+                const hh = String(pt.h || '').trim();
+                const vs = String(pt.verses || '').trim();
+                const ff = Array.isArray(pt.fathers) ? pt.fathers.filter(Boolean) : [];
+                const meta = [`<span class="sumnum">${ar(pi + 1)}</span>`, vs ? `<span class="sumvs">${esc(vs)}</span>` : ''].filter(Boolean).join(' · ');
+                return `<section class="tfsec">${meta ? `<p class="summeta">${meta}</p>` : ''}`
+                    + (hh ? `<h3 class="tfh" dir="auto">${esc(hh)}</h3>` : '')
+                    + String(pt.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('')
+                    + (ff.length ? `<p class="tff">— ${ff.map(esc).join(' · ')}</p>` : '')
+                    + `</section>`;
+            }).join('') + `</div>`;
+        }
     } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(TAFSIR_FULL[b.id])) {
         const fullCh = TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum));
         const SEC = (fullCh && fullCh.sections) || [];

@@ -868,3 +868,11 @@ html body #app#app#app#app .jb .cd-h{ color:var(--tf-head)!important }
 html{ scroll-padding-top:calc(var(--appbar-h,0px) + 76px) }
 .tfs,.jb,#ptbox{ padding-top:10px }
 .tfs .tfsec,.jb .secs .cd{ scroll-margin-top:calc(var(--appbar-h,0px) + 76px) }
+
+/* ---- تاب «ملخص»: سطر النطاق والدقائق، وسطر الآباء ---- */
+html body #app#app#app#app .tfs .tfsec p.summeta{ color:#6b5d4d!important; font-size:calc(15px*var(--z))!important; margin:0 0 6px!important; letter-spacing:0 }
+html body #app#app#app#app .tfs .tfsec p.summeta .sumvs{ color:var(--tf-verse)!important; font-weight:700 }
+html body #app#app#app#app .tfs .sumw .tfsec{ border-top:1px solid rgba(165,129,31,.18); padding-top:12px }
+html body #app#app#app#app .tfs .sumw .tfsec:first-child{ border-top:0; padding-top:0 }
+html body #app#app#app#app .tfs .sumtot{ color:#6b5d4d!important; font-size:calc(15px*var(--z))!important; margin:2px 0 10px!important; letter-spacing:0 }
+html body #app#app#app#app .tfs .tfsec p.summeta .sumnum{ color:var(--tf-head)!important; font-weight:700 }
