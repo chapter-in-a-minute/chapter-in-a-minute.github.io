@@ -26,6 +26,10 @@ const numOf = x => { const n = Number(String(x).replace(/[٠-٩]/g, d => '٠١٢
 function checkChapter(ch) {
   const errs = [];
   const pts = ch.p || [];
+  if (!Array.isArray(pts)) { errs.push(`p مش مصفوفة (${typeof pts})`); return errs; }
+  if (!pts.every(p => p && typeof p === 'object' && 'a' in p && 'b' in p && 't' in p)) {
+    errs.push('p عناصرها مش a/b/t'); return errs;
+  }
   const nv0 = Array.isArray(ch.v) ? ch.v.length : 0;
   const minPts = nv0 ? Math.min(POINTS, 3 * nv0) : POINTS;
   if (pts.length < minPts) errs.push(`عدد النقاط ${pts.length} أقل من ${minPts}`);

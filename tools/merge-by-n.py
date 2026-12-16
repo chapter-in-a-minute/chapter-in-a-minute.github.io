@@ -52,13 +52,14 @@ def items(d):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--root',required=True); ap.add_argument('--file',required=True)
-    ap.add_argument('--book'); ap.add_argument('--dry-run',action='store_true')
+    ap.add_argument('--book'); ap.add_argument('--only'); ap.add_argument('--dry-run',action='store_true')
     a=ap.parse_args()
     data=json.load(open(a.file,encoding='utf-8'))
     base=os.path.basename(a.file).split('-')[0].split('.')[0]
     bi=json.load(open(os.path.join(a.root,'chapter','books-index.json'),encoding='utf-8'))
     books=bi if isinstance(bi,list) else bi.get('books',[])
     byid={b['id'].lower():b for b in books}
+    only=set(x.strip() for x in a.only.split(',')) if a.only else None
     cache={}; done={}; skipped=[]
     for hint,c in items(data):
         b=resolve(hint or base,byid,a.book)
@@ -76,6 +77,7 @@ def main():
         changed=[]
         for k,v in c.items():
             if k in ('n','chapter','book_id','book','book_name') or v is None: continue
+            if only and k not in only: continue
             if k in ('p','pts','v') and not isinstance(v,list):
                 print('  ⚠️ تجاهلت %s: %s مش مصفوفة' % (k,type(v).__name__)); continue
             if k=='p' and not all(isinstance(x,dict) and {'a','b','t'}<=set(x) for x in v):
