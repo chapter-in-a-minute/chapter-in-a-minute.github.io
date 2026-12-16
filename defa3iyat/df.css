@@ -333,3 +333,7 @@ html[data-theme=night] .df-tb,html[data-theme=dark] .df-tb{color:#D08A97!importa
 /* إصلاح: رابط مصدر الاقتباس كان نصه شفافًا فيظهر خط منقّط بلا كلمة «النص في مصدره» */
 .df-fsrc,html[data-theme=dark] .df-fsrc,html[data-theme=night] .df-fsrc{-webkit-text-fill-color:currentColor!important;background:none!important;color:var(--acc,#7C2233)!important;display:block!important;width:fit-content;margin-top:4px}
 html[data-theme=dark] .df-fsrc,html[data-theme=night] .df-fsrc{color:#e39bb0!important}
+
+/* شارة «درس» على بنود العقيدة في قائمة الإصحاح */
+.df-bbtn-k{display:inline-block;margin-inline-start:6px;font-size:.62rem;font-weight:800;line-height:1;padding:3px 7px;border:1px solid var(--gold);border-radius:999px;color:var(--acc);background:transparent;vertical-align:middle}
+.df-bbtn-doc{border-color:var(--gold)}

@@ -291,9 +291,10 @@
       ids.forEach(function (id) {
         var it = b._items[id];
         if (!it) return;
-        h += '<a class="df-bbtn" href="#/i/' + bid + '/' + id + '"><span class="df-bbtn-t">' + esc(it.title) + '</span></a>';
+        h += '<a class="df-bbtn' + (it.doctrine ? ' df-bbtn-doc' : '') + '" href="#/i/' + bid + '/' + id + '">' +
+          '<span class="df-bbtn-t">' + esc(it.title) + (it.doctrine ? '<span class="df-bbtn-k">درس</span>' : '') + '</span></a>';
       });
-      if (!ids.length) h += '<div class="df-box">لا شبهات مسجّلة في هذا الإصحاح.</div>';
+      if (!ids.length) h += '<div class="df-box">لا بنود مسجّلة في هذا الإصحاح.</div>';
       h += '</div></div>';
       h += '<a class="df-open" target="_blank" rel="noopener" href="' + CHAP + bid + '/' + ch + '">افتح الإصحاح في «إصحاح × دقيقة»</a>';
       VIEW.innerHTML = h;
