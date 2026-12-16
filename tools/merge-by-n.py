@@ -31,6 +31,8 @@ def resolve(hint, byid, override):
     if not hint: return None
     h=str(hint).strip().lower().replace(' ','').replace('_','').replace('-','')
     if h in byid: return byid[h]
+    ALIAS={'wis':'wisdom','sir':'sir','wisdom':'wisdom','jdt':'jdt','tob':'tob','bar':'bar','mac1':'mac1','mac2':'mac2'}
+    if h in ALIAS and ALIAS[h] in byid: return byid[ALIAS[h]]
     if h in EN2ID and EN2ID[h] in byid: return byid[EN2ID[h]]
     return None
 
