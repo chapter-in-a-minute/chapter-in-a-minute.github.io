@@ -62,6 +62,20 @@ def die(msg):
     sys.exit(1)
 
 
+def find_chapter(book, chv):
+    """يلاقي الإصحاح في المصدر. بيفرّق بين الإصحاح العادي والإضافة اللي بمفتاح k (زي «3ب»)."""
+    sv = str(chv).strip()
+    if re.fullmatch(r'[0-9\u0660-\u0669]+', sv):
+        n = num(sv)
+        return next((c for c in book if num(c['n']) == n and not c.get('k')), None)
+    key = sv.lower().replace('\u0628', 'b').replace('\u0623', 'a').replace('\u0627', 'a')
+    for c in book:
+        k = str(c.get('k') or '').lower()
+        if k and (k == key or k.replace('b', '\u0628') == sv):
+            return c
+    return None
+
+
 def check_chapter(root, d):
     """كل الفحوص. بترجع (errors, stats)."""
     errs = []
@@ -86,10 +100,19 @@ def check_chapter(root, d):
 
     chn = num(d['chapter'])
     if chn is None:
-        return errs + ['رقم الإصحاح مش رقم: %r' % d['chapter']], {}
+        # إضافة بمفتاح (زي «3ب») — بتتحل من المصدر، وbooks.json بيحسبها على إصحاحها الأم
+        srcp0 = os.path.join(root, 'chapter', 'data', bk['file'])
+        try:
+            sbook0 = json.load(open(srcp0, encoding='utf-8'))
+            t0 = find_chapter(sbook0, d['chapter'])
+            chn = num(t0['n']) if t0 else None
+        except Exception:
+            chn = None
+        if chn is None:
+            return errs + ['إصحاح مش معروف: %r' % d['chapter']], {}
     chent = next((c for c in bk['ch'] if num(c['n']) == chn), None)
     if not chent:
-        return errs + ['الإصحاح %d مش في books.json للسفر %s' % (chn, d['book_id'])], {}
+        return errs + ['الإصحاح %s مش في books.json للسفر %s' % (d['chapter'], d['book_id'])], {}
 
     # الآيات: ملف الباني بيسلّم العدد (int)، وممكن كمان قائمة {n,t}
     vv = d.get('verses')
@@ -181,11 +204,11 @@ def apply_one(root, d, dry_run):
         print('وقفت: ملف المصدر مش موجود: %s' % src, file=sys.stderr)
         return False
     book = json.load(open(src, encoding='utf-8'))
-    chn = num(d['chapter'])
-    target = next((c for c in book if num(c['n']) == chn), None)
+    target = find_chapter(book, d['chapter'])
     if target is None:
-        print('وقفت: الإصحاح %d مش موجود في المصدر %s' % (chn, bk['file']), file=sys.stderr)
+        print('وقفت: الإصحاح %s مش موجود في المصدر %s' % (d['chapter'], bk['file']), file=sys.stderr)
         return False
+    chn = num(target['n'])
 
     before = {'آيات': len(target.get('v') or []), 'نقاط': len(target.get('p') or target.get('pts') or []),
               'عنوان': target.get('t')}
@@ -200,7 +223,7 @@ def apply_one(root, d, dry_run):
 
     after = {'آيات': len(target.get('v') or []), 'نقاط': len(target.get('p') or []),
              'عنوان': target.get('t')}
-    print('✅ %s %d — %s' % (bk['name'], chn, d.get('chapter_title') or ''))
+    print('✅ %s %s — %s' % (bk['name'], d['chapter'], d.get('chapter_title') or ''))
     print('   قبل: آيات %(آيات)d · نقاط %(نقاط)d · عنوان %(عنوان)s' % before)
     print('   بعد: آيات %(آيات)d · نقاط %(نقاط)d · عنوان %(عنوان)s' % after)
     print('   النقاط: %s' % ' · '.join('%s-%s' % (x['a'], x['b']) for x in target['p']))
