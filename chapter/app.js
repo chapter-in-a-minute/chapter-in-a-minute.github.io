@@ -219,6 +219,79 @@ async function getTafsirFull(b) {
     return undefined;
   }
 }
+/* الموسوعة الكنسية (قرار أبونا ١٦ ديسمبر ٢٠٢٦): تاب فرعي جوه «التفسير».
+   البيانات: data/enc-map.json (فهرس) + data/enc-<code>-<part>.json لكل جزء. */
+let encSub = 'tf';
+const ENC_MAP = { state: undefined, data: null };
+const ENC_PARTS = {}, ENC_PSTATE = {};
+async function getEncMap() {
+  if (ENC_MAP.state === 'ok' || ENC_MAP.state === 'missing') return ENC_MAP.data;
+  if (ENC_MAP.state === 'loading') return undefined;
+  ENC_MAP.state = 'loading';
+  try {
+    const r = await fetch('data/enc-map.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    ENC_MAP.data = j; ENC_MAP.state = 'ok'; return j;
+  } catch (e) { ENC_MAP.state = 'missing'; return undefined; }
+}
+async function getEncPart(code, part) {
+  const key = code + '-' + part;
+  if (ENC_PSTATE[key] === 'ok' || ENC_PSTATE[key] === 'missing') return ENC_PARTS[key];
+  if (ENC_PSTATE[key] === 'loading') return undefined;
+  ENC_PSTATE[key] = 'loading';
+  try {
+    const r = await fetch('data/enc-' + key + '.json');
+    if (r.status === 404) { ENC_PSTATE[key] = 'missing'; return undefined; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!Array.isArray(j)) throw new Error('bad shape');
+    ENC_PARTS[key] = j; ENC_PSTATE[key] = 'ok'; return j;
+  } catch (e) { ENC_PSTATE[key] = 'missing'; return undefined; }
+}
+const subTabBar = () => '<div class="subtabs" role="tablist">'
+  + `<button class="sbtn${encSub === 'tf' ? ' on' : ''}" data-subtab="tf" role="tab">تفسير القمص تادرس</button>`
+  + `<button class="sbtn${encSub === 'enc' ? ' on' : ''}" data-subtab="enc" role="tab">الموسوعة الكنسية</button></div>`;
+function encBody(b, ch, cnum) {
+  const mp = ENC_MAP.data;
+  if (ENC_MAP.state !== 'ok') {
+    if (ENC_MAP.state === undefined) {
+      getEncMap().then(() => { if (curTab === 'tafsir' && encSub === 'enc') viewChapter(b, cnum, true); });
+      return '<div class="box tfload"><b>بنحمّل الموسوعة الكنسية…</b></div>';
+    }
+    return '<div class="box">مش قادر أحمّل فهرس الموسوعة الكنسية. جرّب تاني بعد شوية.</div>';
+  }
+  const miss = Array.isArray(mp.missing_from_source) ? mp.missing_from_source : [];
+  const info = (mp.books || {})[b.id];
+  if (miss.indexOf(b.id) >= 0 || !info) return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
+  const rng = (info.ranges || []).find(r => cnum >= r.from && cnum <= r.to) || (info.ranges || [])[0];
+  if (!rng) return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
+  const key = b.id + '-' + rng.part;
+  if (ENC_PSTATE[key] !== 'ok') {
+    if (ENC_PSTATE[key] === undefined) getEncPart(b.id, rng.part).then(() => { if (curTab === 'tafsir' && encSub === 'enc') viewChapter(b, cnum, true); });
+    if (ENC_PSTATE[key] === 'missing') return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
+    return '<div class="box tfload"><b>بنحمّل الموسوعة الكنسية…</b></div>';
+  }
+  const part = ENC_PARTS[key] || [];
+  const entry = part.find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || part.find(x => String(x.n) === String(cnum));
+  const SEC = (entry && entry.sections) || [];
+  if (!SEC.length) return '<div class="box">لا يوجد مدخل للموسوعة في هذا الإصحاح.</div>';
+  return '<div class="encwrap"><input class="find" data-find="enc" placeholder="ابحث في الموسوعة الكنسية" aria-label="بحث في الموسوعة الكنسية"><div class="tfs">'
+    + SEC.map(sc => {
+      const h = String(sc.h || '').trim();
+      const vs = String(sc.verses || '').trim();
+      const paras = String(sc.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('');
+      const src = String(sc.src || '').trim();
+      const ds = esc([h, vs, String(sc.t || '')].join(' '));
+      return `<section class="tfsec" data-s="${ds}">`
+        + (h ? `<h3 class="tfh" dir="auto">${esc(h)}</h3>` : '')
+        + (vs ? `<p class="summeta"><span class="sumvs">الآيات ${esc(vs)}</span></p>` : '')
+        + paras
+        + (src ? `<p class="encsrc">${esc(src)}</p>` : '')
+        + '</section>';
+    }).join('')
+    + '</div></div>';
+}
 /* الملخص التفسيري (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/sum-<bookId>.json بيتحمّل مرة واحدة lazy،
    والتاب بيظهر بس لو الملف موجود فعلًا — مفيش تاب فاضي ولا رسالة «قريبًا». */
 const SUM_FULL = {}, SUM_STATE = {};
@@ -1427,8 +1500,11 @@ async function viewChapter(b, kIn, keepTab) {
                     + `</section>`;
             }).join('') + `</div>`;
         }
+    } else if (curTab === 'tafsir' && encSub === 'enc') {
+        body += subTabBar() + encBody(b, ch, cnum);
     } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(TAFSIR_FULL[b.id])) {
         const fullCh = TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum));
+        body += subTabBar();
         const SEC = (fullCh && fullCh.sections) || [];
         if (!SEC.length) {
             body += '<div class="box">لا يوجد تفسير كامل منشور لهذا الإصحاح بعد.</div>';
@@ -1444,6 +1520,7 @@ async function viewChapter(b, kIn, keepTab) {
                 + `</div>`;
         }
     } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_STATE[b.id] === 'loading' || TAFSIR_STATE[b.id] === undefined || TAFSIR_STATE[b.id] === 'error')) {
+        body += subTabBar();
         if (TAFSIR_STATE[b.id] === undefined) { getTafsirFull(b).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
         if (TAFSIR_STATE[b.id] === 'error') {
             window.__tfRetry = () => { TAFSIR_STATE[b.id] = undefined; viewChapter(b, n, true); };
@@ -1456,6 +1533,7 @@ async function viewChapter(b, kIn, keepTab) {
     } else if (curTab === 'tafsir' && isNewMode(ch)) {
         /* الوضع الجديد: [{father, text, ref, source_url}] — العنوان اسم الأب، والنص من غير التنصيص الحوليه */
         const stripQ = x => String(x || '').trim().replace(/^["«]\s*/, '').replace(/\s*["»]$/, '');
+        body += subTabBar();
         const TF = ch.tafseer || [];
         const openT = st.open == null ? 0 : st.open;
         body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">`
@@ -1464,6 +1542,7 @@ async function viewChapter(b, kIn, keepTab) {
             + (() => { const us = [...new Set(TF.map(x => x.source_url).filter(Boolean))]; return us.length ? `<p class="cap">المصادر: ${us.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${us.length > 1 ? 'المصدر ' + ar(i + 1) : 'النص الكامل'}</a>`).join(' · ')}</p>` : ''; })()
             + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
     } else if (curTab === 'tafsir') {
+        body += subTabBar();
         const TAF = ch.secs;
         body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${TAF.map((s, j) => cardSection(j, `الآيات ${iso(esc(ar(s.r)))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
     } else if (curTab === 'fathers') {
@@ -1520,6 +1599,7 @@ async function viewChapter(b, kIn, keepTab) {
     if (curTab === 'apold' && window.aqMountTab) aqMountTab(b, n);
 
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
+    $app.querySelectorAll('[data-subtab]').forEach(t => t.onclick = () => { encSub = t.dataset.subtab; viewChapter(b, n, true); window.scrollTo(0, 0); });
     /* الشريط بيتسحب لآخر تبويب مفتوح من غير ما الصفحة تتحرك (١٤ ديسمبر) */
     centerTabs();
     requestAnimationFrame(centerTabs);
