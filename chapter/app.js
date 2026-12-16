@@ -255,12 +255,11 @@ const encHasBook = b => !!(ENC_MAP.state === 'ok' && ENC_MAP.data && ENC_MAP.dat
 const subTabBar = (b, cnum) => {
   if (ENC_MAP.state === undefined) getEncMap().then(() => { if (curTab === 'tafsir') viewChapter(b, cnum, true); });
   if (KH_MAP.state === undefined) getKhMap().then(() => { if (curTab === 'tafsir') viewChapter(b, cnum, true); });
-  const hasEnc = encHasBook(b), hasKh = khHasBook(b);
+  const hasEnc = encHasBook(b);
   if (!hasEnc && encSub === 'enc') encSub = 'tf';
-  if (!hasKh && encSub === 'kh') encSub = 'tf';
+  if (encSub === 'kh') encSub = 'tf';
   return '<div class="subtabs" role="tablist">'
     + `<button class="sbtn${encSub === 'tf' ? ' on' : ''}" data-subtab="tf" role="tab">شروح الآباء</button>`
-    + (hasKh ? `<button class="sbtn${encSub === 'kh' ? ' on' : ''}" data-subtab="kh" role="tab">خلفيات</button>` : '')
     + (hasEnc ? `<button class="sbtn${encSub === 'enc' ? ' on' : ''}" data-subtab="enc" role="tab">الموسوعة الكنسية</button>` : '')
     + '</div>';
 };
@@ -332,39 +331,6 @@ async function getKhelfa(b) {
     if (!Array.isArray(j)) throw new Error('bad shape');
     KH_FULL[b.id] = j; KH_STATE[b.id] = 'ok'; return j;
   } catch (e) { KH_STATE[b.id] = 'missing'; return undefined; }
-}
-const khHasBook = b => !!(KH_MAP.state === 'ok' && KH_MAP.data && KH_MAP.data.books && KH_MAP.data.books[b.id]);
-function khelfaBody(b, cnum) {
-  if (KH_STATE[b.id] === undefined) {
-    getKhelfa(b).then(() => { if (curTab === 'tafsir' && encSub === 'kh') viewChapter(b, cnum, true); });
-    return '<div class="box tfload"><b>بنحمّل الخلفيات…</b></div>';
-  }
-  if (KH_STATE[b.id] !== 'ok') return '<div class="box">مفيش خلفيات منشورة للسفر ده.</div>';
-  const arr = KH_FULL[b.id] || [];
-  const entry = arr.find(x => String(x.n) === String(cnum));
-  const SEC = (entry && entry.sections) || [];
-  if (!SEC.length) return '<div class="box">لا توجد خلفيات لهذا الإصحاح بعد.</div>';
-  const counts = {}; SEC.forEach(x => { counts[x.cat] = (counts[x.cat] || 0) + 1; });
-  const chips = ['all'].concat(KH_CATS).map(c => {
-    const n = c === 'all' ? SEC.length : (counts[c] || 0);
-    const on = khCat === c;
-    return `<button class="kfc${on ? ' on' : ''}" data-khcat="${c}" aria-pressed="${on ? 'true' : 'false'}">${c === 'all' ? 'الكل' : esc(c)}${n ? ` <span class="kfn">${ar(n)}</span>` : ''}</button>`;
-  }).join('');
-  const shown = SEC.filter(x => khCat === 'all' || x.cat === khCat);
-  const cards = shown.length ? shown.map(x => {
-    const h = String(x.h || '').trim(), vs = String(x.verses || '').trim();
-    const paras = String(x.t || '').split(/\n+/).map(z => z.trim()).filter(Boolean).map(z => `<p>${refsHTML(z)}</p>`).join('');
-    const src = String(x.src || '').trim();
-    const ds = esc([h, vs, x.cat, String(x.t || '')].join(' '));
-    return `<section class="tfsec kf" data-s="${ds}">`
-      + `<p class="kfmeta"><span class="kfcat">${esc(x.cat || '')}</span>${vs ? `<span class="sumvs">الآيات ${esc(vs)}</span>` : ''}</p>`
-      + (h ? `<h3 class="tfh" dir="auto">${esc(h)}</h3>` : '')
-      + paras
-      + (src ? `<p class="kfsrc">المصدر: <bdi dir="auto">${esc(src)}</bdi></p>` : '')
-      + '</section>';
-  }).join('') : `<div class="box">مفيش خلفيات من نوع «${esc(khCat)}» في الإصحاح ده.</div>`;
-  return `<div class="khwrap"><input class="find" data-find="kh" placeholder="ابحث في الخلفيات" aria-label="بحث في الخلفيات">`
-    + `<div class="khchips" role="group" aria-label="نوع الخلفية">${chips}</div><div class="tfs khlist">${cards}</div></div>`;
 }
 /* الملخص التفسيري (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/sum-<bookId>.json بيتحمّل مرة واحدة lazy،
    والتاب بيظهر بس لو الملف موجود فعلًا — مفيش تاب فاضي ولا رسالة «قريبًا». */
@@ -1528,41 +1494,47 @@ async function viewChapter(b, kIn, keepTab) {
             }).join('') + '</div>'
             + '<p class="cap">التواريخ لسنة 2027، والقراءات تتكرر كل سنة بنفس الترتيب. المصدر: قطمارس الكنيسة كما في تطبيق «عظات يومية».</p>';
     } else if (curTab === 'bg' && isNewMode(ch)) {
-        /* الخلفيات الموسّعة (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/bg-<bookId>.json فيه خلفية لغوية (عبري/يوناني) وجغرافية.
-           لو الملف موجود، الفقرة القديمة (القاموس المحشور) بتتشال خالص والكروت الجديدة بتحل مكانها.
-           الإصحاحات اللي مالهاش ملف bg تفضل بالفقرة القديمة لحد ما نعمل ملفاتها. */
+        /* تاب «الخلفية» الموحّد (قرار أبونا ١٧ ديسمبر ٢٠٢٦): كل الخلفيات في تاب واحد —
+           دراسات الكلمة العبرية/اليونانية والجغرافيا من data/bg-<bookId>.json كنوع «لغوية» و«جغرافية»،
+           وخلفيات المشروع من data/khelfa-<bookId>.json بأنواعها التسعة. فلتر واحد وبحث واحد. */
         const BGF = Array.isArray(BG_FULL[b.id]) ? BG_FULL[b.id] : null;
         const bgCh = BGF ? (BGF.find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || BGF.find(x => String(x.n) === String(cnum))) : null;
-        /* أنواع كروت الخلفية: كل نوع = اسم + دالة بتجيب عناصره من ملف bg + دالة رسم.
-           عشان نضيف نوع تالت بعدين (تاريخية · طقسية ...) نضيف سطر واحد هنا وبيترتّب زي ما هو. */
-        const BG_SPECS = [
-            {
-                lbl: 'خلفية لغوية',
-                get: c => [].concat(Array.isArray(c.hebrew) ? c.hebrew : [], Array.isArray(c.greek) ? c.greek : []),
-                fmt: w => `<div class="bgword"><span class="bgw" dir="auto">${esc(w.word || '')}</span>`
-                    + (w.translit ? `<span class="bgtr" dir="ltr">${esc(w.translit)}</span>` : '')
-                    + `<p>${refsHTML(String(w.t || ''))}</p>`
-                    + (w.src ? `<p class="bgsc" dir="ltr">${esc(w.src)}</p>` : '') + `</div>`,
-                key: x => (x.word || '') + ' ' + (x.t || '')
-            },
-            {
-                lbl: 'خلفية جغرافية',
-                get: c => Array.isArray(c.geography) ? c.geography : [],
-                fmt: g => `<div class="bggeo"><h4 class="bgph">${esc(g.place || '')}</h4><p>${refsHTML(String(g.t || ''))}</p></div>`,
-                key: x => (x.place || '') + ' ' + (x.t || '')
-            }
-        ];
-        const extra = [];
+        if (KH_STATE[b.id] === undefined) getKhelfa(b).then(() => { if (curTab === 'bg') viewChapter(b, cnum, true); });
+        const kfCh = (KH_STATE[b.id] === 'ok') ? (KH_FULL[b.id] || []).find(x => String(x.n) === String(cnum)) : null;
+        const items = [];
         if (bgCh) {
-            BG_SPECS.forEach(spec => {
-                const arr = spec.get(bgCh).filter(x => x && (x.word || x.place || x.t));
-                if (!arr.length) return;
-                extra.push([spec.lbl, arr.map(spec.fmt).join(''), arr.map(spec.key).join(' ')]);
+            const put = (arr, cat) => (arr || []).forEach(x => {
+                if (!x || !(x.word || x.place || x.t)) return;
+                items.push({ cat, h: String(x.word || x.place || ''), tr: String(x.translit || ''), verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || '') });
             });
+            put([].concat(Array.isArray(bgCh.hebrew) ? bgCh.hebrew : [], Array.isArray(bgCh.greek) ? bgCh.greek : []), 'لغوية');
+            put(Array.isArray(bgCh.geography) ? bgCh.geography : [], 'جغرافية');
         }
-        /* مفيش رجوع للفقرة القديمة: الإصحاح اللي مالوش مدخل bg مش بيظهر له تاب خلفية أصلاً */
-        const all = extra.slice();
-        if (all.length) body += `<div class="jb"><div class="secs">${all.map((c, i) => cardSection(i, c[0], c[1], i === (st.bg == null ? 0 : st.bg), c[2], i === 0 ? 't-teal' : 't-gold')).join('')}</div></div>`;
+        if (kfCh) (kfCh.sections || []).forEach(x => {
+            items.push({ cat: String(x.cat || ''), h: String(x.h || ''), tr: '', verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || '') });
+        });
+        const vstart = it => { const m = arDigit(it.verses).match(/\d+/); return m ? +m[0] : 9999; };
+        items.sort((a, b) => vstart(a) - vstart(b));
+        const counts = {}; items.forEach(x => { if (x.cat) counts[x.cat] = (counts[x.cat] || 0) + 1; });
+        const shown = items.filter(x => khCat === 'all' || x.cat === khCat);
+        const chips = ['all'].concat(KH_CATS).map(c => {
+            const n = c === 'all' ? items.length : (counts[c] || 0);
+            const on = khCat === c;
+            return `<button class="kfc${on ? ' on' : ''}" data-khcat="${c}" aria-pressed="${on ? 'true' : 'false'}">${c === 'all' ? 'الكل' : esc(c)}${n ? ` <span class="kfn">${ar(n)}</span>` : ''}</button>`;
+        }).join('');
+        const cards = shown.map(x => {
+            const ds = esc([x.h, x.verses, x.cat, x.t].join(' '));
+            const paras = x.t.split(/\n+/).map(z => z.trim()).filter(Boolean).map(z => `<p>${refsHTML(z)}</p>`).join('');
+            return `<section class="tfsec kf" data-s="${ds}">`
+                + `<p class="kfmeta">${x.cat ? `<span class="kfcat">${esc(x.cat)}</span>` : ''}${x.verses ? `<span class="sumvs">الآيات ${esc(x.verses)}</span>` : ''}</p>`
+                + (x.h ? `<h3 class="tfh" dir="auto">${esc(x.h)}${x.tr ? ` <span class="bgtr" dir="ltr">${esc(x.tr)}</span>` : ''}</h3>` : '')
+                + paras
+                + (x.src ? `<p class="kfsrc">المصدر: <bdi dir="auto">${esc(x.src)}</bdi></p>` : '')
+                + '</section>';
+        }).join('');
+        body += `<div class="khwrap"><input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">`
+            + `<div class="khchips" role="group" aria-label="نوع الخلفية">${chips}</div>`
+            + `<div class="tfs khlist">${cards || `<div class="box">${khCat === 'all' ? 'لا توجد خلفية لهذا الإصحاح بعد.' : `مفيش خلفيات من نوع «${esc(khCat)}» في الإصحاح ده.`}</div>`}</div></div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
@@ -1611,8 +1583,6 @@ async function viewChapter(b, kIn, keepTab) {
                     + `</section>`;
             }).join('') + `</div>`;
         }
-    } else if (curTab === 'tafsir' && encSub === 'kh' && khHasBook(b)) {
-        body += subTabBar(b, cnum) + khelfaBody(b, cnum);
     } else if (curTab === 'tafsir' && encSub === 'enc' && encHasBook(b)) {
         body += subTabBar(b, cnum) + encBody(b, ch, cnum);
     } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(TAFSIR_FULL[b.id])) {
