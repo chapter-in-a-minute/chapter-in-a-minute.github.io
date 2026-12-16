@@ -1340,7 +1340,8 @@ async function viewChapter(b, kIn, keepTab) {
                     const paras = String(sc.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('');
                     const f = String(sc.father || '').trim();
                     const fLine = (f && f !== 'القمص تادرس يعقوب ملطي') ? `<p class="tff">— ${esc(f)}</p>` : '';
-                    return `<section class="tfsec">${sc.h ? `<h3 class="tfh">${esc(sc.h)}</h3>` : ''}${paras}${fLine}</section>`;
+                    const hTxt = String(sc.h || '').replace(/^\s*[.\-–]?\s*\d+\s*[.\-–)]\s*/, '').replace(/^\s*[)\]]\s*/, '').trim();
+                    return `<section class="tfsec">${hTxt ? `<h3 class="tfh" dir="auto">${esc(hTxt)}</h3>` : ''}${paras}${fLine}</section>`;
                 }).join('')
                 + `</div>`;
         }
