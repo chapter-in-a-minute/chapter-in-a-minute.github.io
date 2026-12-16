@@ -82,7 +82,11 @@ def main():
         if isinstance(chs,dict): chs=list(chs.values())
         n=num(c.get('n') if c.get('n') is not None else c.get('chapter'))
         if allow and n not in allow: continue
-        tgt=next((x for x in chs if isinstance(x,dict) and num(x.get('n'))==n),None)
+        wantk=c.get('k')
+        if wantk is not None:
+            tgt=next((x for x in chs if isinstance(x,dict) and str(x.get('k'))==str(wantk)),None)
+        else:
+            tgt=next((x for x in chs if isinstance(x,dict) and num(x.get('n'))==n and not x.get('k')),None) or next((x for x in chs if isinstance(x,dict) and num(x.get('n'))==n),None)
         if tgt is None: skipped.append((fid,n)); continue
         add=c.get('add')
         if isinstance(add,list) and add:
