@@ -545,6 +545,25 @@ let ptMode = store.get('ekhah-ptmode.v1', 'one');
 /* مستوى تفصيل النقاط (قرار أبونا ١٦ ديسمبر ٢٠٢٦): «مختصر» = p زي الأول (الافتراضي)،
    «مفصّل» = pts بكل السند الآبائي. الإضافة مش استبدال: الافتراضي متغيّرش. */
 let ptSrc = store.get('ekhah-ptsrc.v1', 'p');
+/* المفسّر في تاب التفسير (قرار أبونا ١٦ ديسمبر ٢٠٢٦): أكتر من مفسر، كل واحد في قسم باسمه.
+   المفتاح interp في كل section، والافتراضي malaty عشان الملفات القديمة متتغيرش. */
+let tfInterp = store.get('ekhah-tfinterp.v1', 'malaty');
+const TF_MALATY = 'القمص تادرس يعقوب ملطي';
+const tfKeyOf = sc => (String((sc && sc.interp) || '').trim() || 'malaty');
+function tfInterpList(arr) {
+  const map = new Map();
+  (arr || []).forEach(c => (c.sections || []).forEach(sc => {
+    const k = tfKeyOf(sc);
+    if (!map.has(k)) map.set(k, { key: k, work: '', who: '' });
+    const e = map.get(k);
+    if (!e.work && String(sc.work || '').trim()) e.work = String(sc.work).trim();
+    if (!e.who && String(sc.father || '').trim()) e.who = String(sc.father).trim();
+  }));
+  return [...map.values()];
+}
+const tfLabel = it => it.key === 'malaty'
+  ? (it.work ? it.work : 'تفسير ' + TF_MALATY)
+  : (it.work || it.who || it.key);
 let last = store.get('ekhah-last.v1', null);
 function lastTarget() {
     if (last && BOOKS.some(b => b.id === last.b)) { const b = BOOKS.find(x => x.id === last.b); const c = chByKey(b, last.n) || b.ch[0]; return { b, n: ck(c), c }; }
@@ -1518,15 +1537,31 @@ async function viewChapter(b, kIn, keepTab) {
         if (!SEC.length) {
             body += '<div class="box">لا يوجد تفسير كامل منشور لهذا الإصحاح بعد.</div>';
         } else {
-            body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل"><div class="tfs">`
-                + SEC.map((sc, j) => {
-                    const paras = String(sc.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('');
-                    const f = String(sc.father || '').trim();
-                    const fLine = (f && f !== 'القمص تادرس يعقوب ملطي') ? `<p class="tff">— ${esc(f)}</p>` : '';
-                    const hTxt = String(sc.h || '').replace(/^\s*[.\-–]?\s*\d+\s*[.\-–)]\s*/, '').replace(/^\s*[)\]]\s*/, '').trim();
-                    return `<section class="tfsec">${hTxt ? `<h3 class="tfh" dir="auto">${esc(hTxt)}</h3>` : ''}${paras}${fLine}</section>`;
-                }).join('')
-                + `</div>`;
+            const INTERPS = tfInterpList(TAFSIR_FULL[b.id]);
+            const multi = INTERPS.length > 1;
+            const sel = multi ? (INTERPS.some(x => x.key === tfInterp) || tfInterp === 'all' ? tfInterp : INTERPS[0].key) : tfKeyOf(SEC[0]);
+            const shown = multi && sel !== 'all' ? SEC.filter(sc => tfKeyOf(sc) === sel) : SEC;
+            const picker = multi ? `<div class="tfwho" role="group" aria-label="اختيار المفسّر">`
+                + INTERPS.map(it => `<button class="who${sel === it.key ? ' on' : ''}" data-tfinterp="${esc(it.key)}" aria-pressed="${sel === it.key ? 'true' : 'false'}">${esc(tfLabel(it))}</button>`).join('')
+                + `<button class="who${sel === 'all' ? ' on' : ''}" data-tfinterp="all" aria-pressed="${sel === 'all' ? 'true' : 'false'}">الكل</button></div>` : '';
+            let lastKey = null;
+            const secHTML = shown.map(sc => {
+                const paras = String(sc.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('');
+                const f = String(sc.father || '').trim();
+                const fLine = (f && f !== TF_MALATY) ? `<p class="tff">— ${esc(f)}</p>` : '';
+                const hTxt = String(sc.h || '').replace(/^\s*[.\-–]?\s*\d+\s*[.\-–)]\s*/, '').replace(/^\s*[)\]]\s*/, '').trim();
+                let head = '';
+                if (multi) {
+                    const k = tfKeyOf(sc);
+                    if (k !== lastKey) {
+                        const it = INTERPS.find(x => x.key === k) || { key: k };
+                        head = `<h2 class="tfinterp" dir="auto">${esc(tfLabel(it))}</h2>`;
+                        lastKey = k;
+                    }
+                }
+                return head + `<section class="tfsec">${hTxt ? `<h3 class="tfh" dir="auto">${esc(hTxt)}</h3>` : ''}${paras}${fLine}</section>`;
+            }).join('');
+            body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل">${picker}<div class="tfs">${secHTML}</div>`;
         }
     } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_STATE[b.id] === 'loading' || TAFSIR_STATE[b.id] === undefined || TAFSIR_STATE[b.id] === 'error')) {
         body += subTabBar();
@@ -1609,6 +1644,7 @@ async function viewChapter(b, kIn, keepTab) {
 
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
     $app.querySelectorAll('[data-subtab]').forEach(t => t.onclick = () => { encSub = t.dataset.subtab; viewChapter(b, n, true); window.scrollTo(0, 0); });
+    $app.querySelectorAll('[data-tfinterp]').forEach(t => t.onclick = () => { tfInterp = t.dataset.tfinterp; store.set('ekhah-tfinterp.v1', tfInterp); viewChapter(b, n, true); window.scrollTo(0, 0); });
     /* الشريط بيتسحب لآخر تبويب مفتوح من غير ما الصفحة تتحرك (١٤ ديسمبر) */
     centerTabs();
     requestAnimationFrame(centerTabs);
