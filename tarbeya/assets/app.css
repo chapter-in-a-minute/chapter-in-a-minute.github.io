@@ -251,7 +251,6 @@ html[data-theme="dark"] .badge{background:linear-gradient(180deg,#d9b36a,#a9812f
   font-size:calc(13px*var(--z));color:transparent;
 }
 .el p{font-size:calc(15.5px*var(--z));line-height:var(--lh);color:var(--ink);margin:0 0 10px}
-.ilg{font-size:.84em;font-weight:400;color:var(--ink2);opacity:.9;white-space:nowrap}
 .el p:last-child{margin-bottom:0}
 .el.read{background:var(--mark)}
 .el.read h3 .tick{background:var(--gold);border-color:var(--gold);color:#fff}

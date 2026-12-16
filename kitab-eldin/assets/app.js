@@ -22,7 +22,6 @@
 
   /* ---------- أدوات ---------- */
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function ilg(x){ return esc(x).replace(/\[كلمة غير مقروءة في المطبوع\]/g, '<span class="ilg">[كلمة غير مقروءة في المطبوع]</span>'); }
   function jget(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?d:v; }catch(e){ return d; } }
   function jset(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 
@@ -98,21 +97,21 @@
     toks.sort(function(a, b){ return a.s - b.s; });
     var out = '', last = 0;
     toks.forEach(function(t){
-      out += ilg(p.slice(last, t.s));
+      out += esc(p.slice(last, t.s));
       if(t.type === 'ref'){
         out += '<span class="vcit">(<button type="button" class="vref" data-r="' + esc(t.key) + '" data-i="' + t.i + '" aria-expanded="false" aria-label="آية ' + esc(t.key) + '">' + esc(t.text) + '</button>)</span>';
       } else {
-        out += '<span class="ayah">' + ilg(p.slice(t.s, t.e)) + '</span>';
+        out += '<span class="ayah">' + esc(p.slice(t.s, t.e)) + '</span>';
       }
       last = t.e;
     });
-    out += ilg(p.slice(last));
+    out += esc(p.slice(last));
     return out;
   }
   function verseCard(c){
     var s = '<div class="verse vgrp"><div class="vghead"><span class="vtag">من المطبوع</span><span class="vr">'+esc(c.t)+'</span></div>';
     for(var i=0;i<c.v.length;i++){
-      s += '<div class="vi"><span class="vn">'+esc(c.v[i].n)+'</span><span class="vt">'+ilg(c.v[i].x)+'</span></div>';
+      s += '<div class="vi"><span class="vn">'+esc(c.v[i].n)+'</span><span class="vt">'+esc(c.v[i].x)+'</span></div>';
     }
     return s+'</div>';
   }
@@ -139,7 +138,7 @@
       var d = document.createElement('div');
       d.className = 'verse vcard';
       d.setAttribute('data-i', i);
-      d.innerHTML = '<div class="vt">'+ilg(VV[r])+'</div><span class="vr">'+esc(r)+'</span>';
+      d.innerHTML = '<div class="vt">'+esc(VV[r])+'</div><span class="vr">'+esc(r)+'</span>';
       d.addEventListener('click', function(ev){ ev.stopPropagation(); });
       btn._card = d;
       var placed = false;
@@ -938,7 +937,7 @@
 
   window.TD3HOST = {
     render:route, renderBar:renderBar, renderFoot:renderFoot, main:main, nav:nav,
-    esc:esc, toAr:toAr, norm:norm, ilg:ilg, UNITS:UNITS, LESSONS:LESSONS, BOOK:BOOK, isVerse:isVerseText,
+    esc:esc, toAr:toAr, norm:norm, UNITS:UNITS, LESSONS:LESSONS, BOOK:BOOK, isVerse:isVerseText,
     measureBar:measureBar, turnSound:turnSound
   };
 

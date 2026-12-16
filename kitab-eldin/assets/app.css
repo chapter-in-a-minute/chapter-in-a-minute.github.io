@@ -275,7 +275,6 @@ html[data-theme="dark"] .plate{background:radial-gradient(120% 90% at 50% 0%,rgb
 }
 .el.read .tick{background:var(--gold);border-color:var(--gold);color:#fff}
 html[data-theme="dark"] .el.read .tick{color:#241d17}
-.ilg{font-size:.86em;color:var(--muted);white-space:nowrap}
 
 /* ============ الشواهد ============ */
 .vbox{margin:0}

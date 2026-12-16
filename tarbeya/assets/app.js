@@ -18,7 +18,6 @@
   /* ---------- أدوات ---------- */
   function el(tag, cls, html){ var n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n; }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function ilg(x){ return esc(x).replace(/\[كلمة غير مقروءة في المطبوع\]/g, '<span class="ilg">[كلمة غير مقروءة في المطبوع]</span>'); }
   /* ---------- الشواهد جوه الدرس: كل شاهد بنصّه مكانه ---------- */
   var VV = window.TD3V || {};          /* نص الشاهد من الشاهد نفسه */
   var XS = window.TD3X || {};          /* شواهد المطبوع اللي نص الدرس ما ذكرها */
@@ -33,17 +32,17 @@
       if(!/[\u0660-\u0669]/.test(inner) || inner.indexOf(':')<0) continue;
       var k = refKey(inner);
       if(!VV[k]) continue;
-      out += aqWrap(ilg(p.slice(last, m.index)));
+      out += aqWrap(esc(p.slice(last, m.index)));
       out += '<span class="vcit">(<button type="button" class="vref" data-r="'+esc(k)+'" data-i="'+(n++)+'" aria-expanded="false" aria-label="آية '+esc(k)+'">'+esc(inner)+'</button>)</span>';
       last = m.index + m[0].length;
     }
-    out += aqWrap(ilg(p.slice(last)));
+    out += aqWrap(esc(p.slice(last)));
     return out;
   }
   function verseCard(c){
     var s = '<div class="verse vgrp"><div class="vghead"><span class="vtag">من المطبوع</span><span class="vr">'+esc(c.t)+'</span></div>';
     for(var i=0;i<c.v.length;i++){
-      s += '<div class="vi"><span class="vn">'+esc(c.v[i].n)+'</span><span class="vt">'+ilg(c.v[i].x)+'</span></div>';
+      s += '<div class="vi"><span class="vn">'+esc(c.v[i].n)+'</span><span class="vt">'+esc(c.v[i].x)+'</span></div>';
     }
     return s+'</div>';
   }
@@ -70,7 +69,7 @@
       var d = document.createElement('div');
       d.className = 'verse vcard';
       d.setAttribute('data-i', i);
-      d.innerHTML = '<div class="vt">'+ilg(VV[r])+'</div><span class="vr">'+esc(r)+'</span>';
+      d.innerHTML = '<div class="vt">'+esc(VV[r])+'</div><span class="vr">'+esc(r)+'</span>';
       d.addEventListener('click', function(ev){ ev.stopPropagation(); });
       btn._card = d;
       var placed = false;
@@ -317,7 +316,7 @@
     (l.elements||[]).forEach(function(e, i){
       var on = !!read[i];
       h += '<article class="el'+(on?' read':'')+'" data-el="'+i+'" role="button" tabindex="0" aria-pressed="'+(on?'true':'false')+'">'
-        +  '<h3>'+ilg(e.h)+'<span class="tick" aria-hidden="true">✓</span></h3>';
+        +  '<h3>'+esc(e.h)+'<span class="tick" aria-hidden="true">✓</span></h3>';
       (e.p||[]).forEach(function(p, pi){
         var ph = paraHTML(p, i, pi);
         h += '<p>'+ph+'</p>';
@@ -531,7 +530,7 @@
     });
   }
 
-  window.TD3HOST = {render:route, renderBar:renderBar, renderFoot:renderFoot, main:main, nav:nav, esc:esc, toAr:toAr, norm:norm, ilg:ilg, UNITS:UNITS, LESSONS:LESSONS, BOOK:BOOK, measureBar:measureBar};
+  window.TD3HOST = {render:route, renderBar:renderBar, renderFoot:renderFoot, main:main, nav:nav, esc:esc, toAr:toAr, norm:norm, UNITS:UNITS, LESSONS:LESSONS, BOOK:BOOK, measureBar:measureBar};
 
   /* ---------- البداية ---------- */
   pushHist(curRoute());
