@@ -196,7 +196,7 @@ const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
 /* الوضع الجديد (قرار أبونا ١٦ ديسمبر ٢٠٢٦): الإصحاح اللي فيه p و bg بيعرض ٣ تابات بس
    بالترتيب: الخلفية ← النقاط ← التفسير. باقي التابات بتتشال. */
-const isNewMode = ch => !!(ch && ch.p && ch.bg);
+const isNewMode = ch => !!(ch && ch.p);
 /* التفسير الكامل (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/tafsir-<bookId>.json بيتحمّل مرة واحدة
    أول ما المستخدم يفتح تبويب التفسير في السفر، وبيفضل في الذاكرة. لو الملف مش موجود بنرجع
    للمداخل المختارة زي الأول. */
@@ -252,8 +252,15 @@ async function getBgFull(b) {
     BG_FULL[b.id] = j; BG_STATE[b.id] = 'ok'; return j;
   } catch (e) { BG_STATE[b.id] = 'missing'; return undefined; }
 }
+const bgEntry = (bid, ch) => {
+  const arr = bid && Array.isArray(BG_FULL[bid]) ? BG_FULL[bid] : null;
+  if (!arr || !ch) return null;
+  return arr.find(x => String(x.n) === String(ch.n) && (x.k || null) === (ch.k || null))
+      || arr.find(x => String(x.n) === String(ch.n)) || null;
+};
 const tabsFor = (ch, hasApO, hasApD, hasReadIn, bid) => {
-  let base = isNewMode(ch) ? NEW_TABS.slice()
+  /* تاب الخلفية بيظهر بس للإصحاح اللي عنده مدخل bg فعلاً (قرار أبونا ١٦ ديسمبر) */
+  let base = isNewMode(ch) ? NEW_TABS.filter(([v]) => v !== 'bg' || !!bgEntry(bid, ch))
     : TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
   if (bid && SUM_STATE[bid] === 'ok') {
     const at = base.findIndex(t => t[0] === 'tafsir');
@@ -1321,7 +1328,7 @@ async function viewChapter(b, kIn, keepTab) {
     let aqForCh = 0;
     if (window.aqRefs) { try { const rr = await window.aqRefs(); aqForCh = (((rr && rr.byChapter) || {})[b.id + '.' + cnum] || []).length; } catch (e) { } }
     if (SUM_STATE[b.id] === undefined) { getSum(b).then(j => { if (j && curTab !== 'sum') viewChapter(b, n, true); }); }
-    if (BG_STATE[b.id] === undefined) { getBgFull(b).then(j => { if (j && curTab !== 'bg') viewChapter(b, n, true); }); }
+    if (BG_STATE[b.id] === undefined) { getBgFull(b).then(j => { if (j) viewChapter(b, n, true); }); }
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id);
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs[0][0];   /* الوضع الجديد: أول تاب = الخلفية */
     SRC_TXT = ch._src || {};
@@ -1373,13 +1380,9 @@ async function viewChapter(b, kIn, keepTab) {
                 extra.push([spec.lbl, arr.map(spec.fmt).join(''), arr.map(spec.key).join(' ')]);
             });
         }
-        if (BG_STATE[b.id] !== 'ok' && BG_STATE[b.id] !== 'missing') {
-            getBgFull(b).then(() => { if (curTab === 'bg') viewChapter(b, n, true); });
-        } else {
-            const all = extra.length ? extra.slice() : [['الخلفية', `<p>${refsHTML(ch.bg)}</p>`, ch.bg]];
-            if (ch.bsrc) all.push(['المصادر', `<p class="cap">${esc(ch.bsrc)}</p>`, ch.bsrc]);
-            body += `<div class="jb"><div class="secs">${all.map((c, i) => cardSection(i, c[0], c[1], i === (st.bg == null ? 0 : st.bg), c[2], (ch.bsrc && i === all.length - 1) ? 't-grey' : (i === 0 ? 't-teal' : 't-gold'))).join('')}</div></div>`;
-        }
+        /* مفيش رجوع للفقرة القديمة: الإصحاح اللي مالوش مدخل bg مش بيظهر له تاب خلفية أصلاً */
+        const all = extra.slice();
+        if (all.length) body += `<div class="jb"><div class="secs">${all.map((c, i) => cardSection(i, c[0], c[1], i === (st.bg == null ? 0 : st.bg), c[2], i === 0 ? 't-teal' : 't-gold')).join('')}</div></div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
