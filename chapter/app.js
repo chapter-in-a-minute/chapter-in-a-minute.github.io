@@ -235,7 +235,7 @@ async function getSum(b) {
     SUM_FULL[b.id] = j; SUM_STATE[b.id] = 'ok'; return j;
   } catch (e) { SUM_STATE[b.id] = 'missing'; return undefined; }
 }
-const NEW_TABS = [['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير']];
+const NEW_TABS = [['bg', 'الخلفية'], ['tafsir', 'التفسير']];   /* زر «النقاط» اتشال بقرار أبونا ١٦ ديسمبر ٢٠٢٦ */
 /* الخلفيات الموسّعة (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/bg-<bookId>.json فيه خلفية يهودية/يونانية/جغرافية.
    بيتحمّل lazy، ولو الملف 404 أو الأقسام فاضية التاب بيفضل زي ما هو. */
 const BG_FULL = {}, BG_STATE = {};
@@ -397,7 +397,7 @@ function openVerse(b, n, vn) {
             '<div class="vacts"><button class="btn t-teal" data-act="copy">' + ACT_ICON.copy + '<span>نسخ الآية</span></button>' +
             '<button class="btn t-gold" data-act="hl">' + ACT_ICON.hl + '<span>' + (sel.includes(+vn) ? 'إزالة التظليل' : 'تظليل الآية') + '</span></button>' +
             '<button class="btn" data-act="sh">' + ACT_ICON.share + '<span>مشاركة الآية</span></button>' +
-            (ptIdx >= 0 ? '<button class="btn" data-act="pt">' + ACT_ICON.pt + '<span>النقطة التي تشرحها</span></button>' : '') +
+            (ptIdx >= 0 && !isNewMode(c) ? '<button class="btn" data-act="pt">' + ACT_ICON.pt + '<span>النقطة التي تشرحها</span></button>' : '') +
             (tfIdx >= 0 ? '<button class="btn" data-act="tf">' + ACT_ICON.tf + '<span>التفسير</span></button>' : '') + '</div>';
         const hlb = el.querySelector('[data-act="hl"]');
         if (hlb) hlb.onclick = () => {
