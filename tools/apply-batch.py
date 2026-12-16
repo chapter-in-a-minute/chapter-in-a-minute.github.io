@@ -150,8 +150,10 @@ def check_chapter(root, d):
 
     # النقاط: العدد والتغطية والطول والافتتاح والتنصيص
     pts = d['p'] or []
-    if len(pts) < POINTS_MIN:
-        errs.append('عدد النقاط %d أقل من %d' % (len(pts), POINTS_MIN))
+    # ١٠ نقاط على الأقل، إلا لو الإصحاح قصير لدرجة إن حد ٣ نقاط للآية يمنعها
+    _min_pts = min(POINTS_MIN, 3 * len(ns)) if ns else POINTS_MIN
+    if len(pts) < _min_pts:
+        errs.append('عدد النقاط %d أقل من %d' % (len(pts), _min_pts))
     spans = []
     for i, p in enumerate(pts, 1):
         a, b = num(p.get('a')), num(p.get('b'))
@@ -277,8 +279,10 @@ def check_chapter(root, d):
 
     # النقاط: العدد والتغطية والطول والافتتاح والتنصيص
     pts = d['p'] or []
-    if len(pts) < POINTS_MIN:
-        errs.append('عدد النقاط %d أقل من %d' % (len(pts), POINTS_MIN))
+    # ١٠ نقاط على الأقل، إلا لو الإصحاح قصير لدرجة إن حد ٣ نقاط للآية يمنعها
+    _min_pts = min(POINTS_MIN, 3 * len(ns)) if ns else POINTS_MIN
+    if len(pts) < _min_pts:
+        errs.append('عدد النقاط %d أقل من %d' % (len(pts), _min_pts))
     spans = []
     for i, p in enumerate(pts, 1):
         a, b = num(p.get('a')), num(p.get('b'))

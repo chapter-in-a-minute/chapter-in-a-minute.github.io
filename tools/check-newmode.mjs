@@ -26,7 +26,9 @@ const numOf = x => { const n = Number(String(x).replace(/[٠-٩]/g, d => '٠١٢
 function checkChapter(ch) {
   const errs = [];
   const pts = ch.p || [];
-  if (pts.length < POINTS) errs.push(`عدد النقاط ${pts.length} أقل من ${POINTS}`);
+  const nv0 = Array.isArray(ch.v) ? ch.v.length : 0;
+  const minPts = nv0 ? Math.min(POINTS, 3 * nv0) : POINTS;
+  if (pts.length < minPts) errs.push(`عدد النقاط ${pts.length} أقل من ${minPts}`);
   const spans = [];
   pts.forEach((p, i) => {
     const a = numOf(p.a), b = numOf(p.b), t = String(p.t || '').trim();
