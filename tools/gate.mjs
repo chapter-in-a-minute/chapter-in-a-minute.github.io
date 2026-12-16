@@ -386,5 +386,32 @@ for (const e of EXTERNAL) console.log(`  ${e.app}: ${e.reason}`);
     ok('chapter: فحص الوضع الجديد اشتغل', false, String(e && e.message));
   }
 }
+// ---------- بوابة: نسب الاقتباسات ----------
+{
+  try {
+    const di2 = process.argv.indexOf('--dir');
+    const gateRoot = di2 >= 0 ? process.argv[di2 + 1] : '.';
+    // فحص النسب: بيشتغل بس لو فيه نصوص صفحات في chapter/_pages/<book>.json
+    const pagesDir = path.join(gateRoot, 'chapter', '_pages');
+    const auditPy = path.join(gateRoot, 'tools', 'attribution-audit.py');
+    if (fs.existsSync(pagesDir) && fs.existsSync(auditPy)) {
+      const booksJson = path.join(gateRoot, 'chapter', 'books.json');
+      let bl = [];
+      try { bl = JSON.parse(fs.readFileSync(booksJson, 'utf8')).books || []; } catch (e) { bl = []; }
+      let bad = 0, checked = 0, out = [];
+      for (const b of bl) {
+        const pg = path.join(pagesDir, (b.id || '') + '.json');
+        const tp = path.join(gateRoot, 'chapter', 'data', b.file || '');
+        if (!b.id || !b.file || !fs.existsSync(pg) || !fs.existsSync(tp)) continue;
+        checked++;
+        const r2 = spawnSync('python3', [auditPy, '--pages', pg, '--tafseer', tp], { encoding: 'utf8' });
+        if (r2.status !== 0) { bad++; out.push((b.id + ': ' + ((r2.stdout || '') + (r2.stderr || '')).split('\n').slice(0, 3).join(' · ')).slice(0, 200)); }
+      }
+      ok('chapter: نسب الاقتباسات (' + checked + ' سفر بنصوص صفحات)', bad === 0, bad ? out.slice(0, 3).join(' | ') : 'مفيش اقتباس منسوب غلط');
+    }
+  } catch (e) {
+    ok('chapter: فحص النسب اشتغل', false, String(e && e.message));
+  }
+}
 if (fail) { console.log('\nاللي فشل:'); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }
 console.log('البوابة مفتوحة ✅');

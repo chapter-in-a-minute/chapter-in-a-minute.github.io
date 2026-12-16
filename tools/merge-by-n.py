@@ -76,6 +76,18 @@ def main():
         n=num(c.get('n') if c.get('n') is not None else c.get('chapter'))
         tgt=next((x for x in chs if isinstance(x,dict) and num(x.get('n'))==n),None)
         if tgt is None: skipped.append((fid,n)); continue
+        add=c.get('add')
+        if isinstance(add,list) and add:
+            cur=tgt.get('tafseer') or []
+            seen={ (x.get('text') or '') for x in cur if isinstance(x,dict) }
+            added=0
+            for x in add:
+                if isinstance(x,dict) and (x.get('text') or '') not in seen:
+                    cur.append(x); added+=1
+            tgt['tafseer']=cur
+            done[fid]=done.get(fid,0)+1
+            print('✅ %s %s — tafseer +%d (إضافة)' % (fid,n,added))
+            continue
         changed=[]
         for k,v in c.items():
             if k in ('n','chapter','book_id','book','book_name') or v is None: continue
