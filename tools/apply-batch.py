@@ -63,6 +63,10 @@ def die(msg):
     sys.exit(1)
 
 
+BOOK_ALIAS = {'1co':'co1','2co':'co2','1th':'th1','2th':'th2','1ti':'ti1','2ti':'ti2',
+              '1pe':'pe1','2pe':'pe2','1jn':'jn1','2jn':'jn2','3jn':'jn3','1sa':'sa1','2sa':'sa2',
+              '1ki':'ki1','2ki':'ki2','1ch':'chr1','2ch':'chr2','1cor':'co1','2cor':'co2'}
+
 def find_chapter(book, chv):
     """يلاقي الإصحاح في المصدر. بيفرّق بين الإصحاح العادي والإضافة اللي بمفتاح k (زي «3ب»)."""
     sv = str(chv).strip()
@@ -92,6 +96,7 @@ def check_chapter(root, d):
         return ['مفيش chapter/books.json في %s' % root], {}
     books = json.load(open(bp, encoding='utf-8'))['books']
     bid = str(d['book_id']).strip().lower()
+    bid = BOOK_ALIAS.get(bid, bid)
     bk = next((b for b in books if str(b.get('id')).lower() == bid), None)
     if not bk:   # مطابقة بالاسم لو الكود مختلف
         names = {str(d.get(k) or '').strip() for k in ('book', 'book_index')}
