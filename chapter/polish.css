@@ -835,3 +835,36 @@ html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not(
 html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢٤) هرم ألوان القراءة في تاب التفسير والنقاط والخلفية — ١٦ ديسمبر ٢٠٢٦
+   قرار أبونا: لون واحد بيصعّب القراءة. التدرّج:
+     نص الشرح  → أسود محايد عالي التباين (#222)
+     الآية وشاهدها → نبيتي (#8E1B3A)
+     عنوان القسم → نبيتي أغمق (#5E1226)
+   الخلفية الكريمية زي ما هي. ومفيش لون تاني اتغيّر.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{ --tf-ink:#222222; --tf-verse:#8E1B3A; --tf-head:#5E1226; }
+
+/* ---- تاب التفسير ---- */
+html body #app#app#app#app .tfs .tfsec p{ color:var(--tf-ink)!important }
+.tfs .tfsec p.tff{ color:#7C2233!important }          /* سطر اسم الأب زي ما هو */
+.tfs .ref,.tfs .ref *{ color:var(--tf-verse)!important }
+html body #app#app#app#app .tfs .tfh{ color:var(--tf-head)!important }
+
+/* ---- تاب النقاط ---- */
+html body #app#app#app#app #ptbox .pt .ptx{ color:var(--tf-ink)!important }
+html body #app#app#app#app #ptbox .pt .ptx .p-q{ color:var(--tf-verse)!important }
+html body #app#app#app#app #ptbox .pt .ptx .ref,
+html body #app#app#app#app #ptbox .pt .ptx .ref *{ color:var(--tf-verse)!important }
+
+/* ---- تاب الخلفية ---- */
+html body #app#app#app#app .jb .cd-b p{ color:var(--tf-ink)!important }
+.jb .cd-b p.cap{ color:var(--ink2)!important }
+.jb .cd-b .ref,.jb .cd-b .ref *{ color:var(--tf-verse)!important }
+html body #app#app#app#app .jb .cd-h{ color:var(--tf-head)!important }
+
+/* ---- مسافة أمان تحت الشريط اللاصق: أول سطر ما يتغطاش ---- */
+html{ scroll-padding-top:calc(var(--appbar-h,0px) + 76px) }
+.tfs,.jb,#ptbox{ padding-top:10px }
+.tfs .tfsec,.jb .secs .cd{ scroll-margin-top:calc(var(--appbar-h,0px) + 76px) }
