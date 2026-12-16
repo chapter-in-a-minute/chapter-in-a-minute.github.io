@@ -250,7 +250,7 @@ async function getEncPart(code, part) {
   } catch (e) { ENC_PSTATE[key] = 'missing'; return undefined; }
 }
 const subTabBar = () => '<div class="subtabs" role="tablist">'
-  + `<button class="sbtn${encSub === 'tf' ? ' on' : ''}" data-subtab="tf" role="tab">تفسير القمص تادرس</button>`
+  + `<button class="sbtn${encSub === 'tf' ? ' on' : ''}" data-subtab="tf" role="tab">شروح الآباء</button>`
   + `<button class="sbtn${encSub === 'enc' ? ' on' : ''}" data-subtab="enc" role="tab">الموسوعة الكنسية</button></div>`;
 function encBody(b, ch, cnum) {
   const mp = ENC_MAP.data;
@@ -561,9 +561,13 @@ function tfInterpList(arr) {
   }));
   return [...map.values()];
 }
-const tfLabel = it => it.key === 'malaty'
-  ? (it.work ? it.work : 'تفسير ' + TF_MALATY)
-  : (it.work || it.who || it.key);
+const tfLabel = it => {
+  if (it.key === 'malaty') return 'تفسير ' + TF_MALATY;
+  const nm = String(it.who || '').trim();
+  if (nm) return /^تفسير/.test(nm) ? nm : 'تفسير ' + nm;
+  if (String(it.work || '').trim()) return String(it.work).trim();
+  return it.key;
+};
 let last = store.get('ekhah-last.v1', null);
 function lastTarget() {
     if (last && BOOKS.some(b => b.id === last.b)) { const b = BOOKS.find(x => x.id === last.b); const c = chByKey(b, last.n) || b.ch[0]; return { b, n: ck(c), c }; }
@@ -1542,8 +1546,9 @@ async function viewChapter(b, kIn, keepTab) {
             const sel = multi ? (INTERPS.some(x => x.key === tfInterp) || tfInterp === 'all' ? tfInterp : INTERPS[0].key) : tfKeyOf(SEC[0]);
             const shown = multi && sel !== 'all' ? SEC.filter(sc => tfKeyOf(sc) === sel) : SEC;
             const picker = multi ? `<div class="tfwho" role="group" aria-label="اختيار المفسّر">`
+                + `<button class="who${sel === 'all' ? ' on' : ''}" data-tfinterp="all" aria-pressed="${sel === 'all' ? 'true' : 'false'}">الكل</button>`
                 + INTERPS.map(it => `<button class="who${sel === it.key ? ' on' : ''}" data-tfinterp="${esc(it.key)}" aria-pressed="${sel === it.key ? 'true' : 'false'}">${esc(tfLabel(it))}</button>`).join('')
-                + `<button class="who${sel === 'all' ? ' on' : ''}" data-tfinterp="all" aria-pressed="${sel === 'all' ? 'true' : 'false'}">الكل</button></div>` : '';
+                + `</div>` : '';
             let lastKey = null;
             const secHTML = shown.map(sc => {
                 const paras = String(sc.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('');
@@ -1551,7 +1556,7 @@ async function viewChapter(b, kIn, keepTab) {
                 const fLine = (f && f !== TF_MALATY) ? `<p class="tff">— ${esc(f)}</p>` : '';
                 const hTxt = String(sc.h || '').replace(/^\s*[.\-–]?\s*\d+\s*[.\-–)]\s*/, '').replace(/^\s*[)\]]\s*/, '').trim();
                 let head = '';
-                if (multi) {
+                if (multi && sel === 'all') {
                     const k = tfKeyOf(sc);
                     if (k !== lastKey) {
                         const it = INTERPS.find(x => x.key === k) || { key: k };
@@ -1561,7 +1566,7 @@ async function viewChapter(b, kIn, keepTab) {
                 }
                 return head + `<section class="tfsec">${hTxt ? `<h3 class="tfh" dir="auto">${esc(hTxt)}</h3>` : ''}${paras}${fLine}</section>`;
             }).join('');
-            body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل">${picker}<div class="tfs">${secHTML}</div>`;
+            body += `<div class="tfwrap"><input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل">${picker}<div class="tfs">${secHTML}</div></div>`;
         }
     } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_STATE[b.id] === 'loading' || TAFSIR_STATE[b.id] === undefined || TAFSIR_STATE[b.id] === 'error')) {
         body += subTabBar();

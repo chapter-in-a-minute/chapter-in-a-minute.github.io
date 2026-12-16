@@ -1004,3 +1004,7 @@ html body #app#app#app#app .tfs h2.tfinterp{
   border-bottom:1.5px solid rgba(165,129,31,.45)!important;line-height:1.35!important
 }
 html body #app#app#app#app .tfs h2.tfinterp:first-child{margin-top:0!important}
+
+/* عمود قراءة لتفسير الآباء (طلب أبونا ١٦ ديسمبر ٢٠٢٦) */
+.tfwrap{ display:block; width:100%; max-width:820px; margin:0 auto }
+.tfwrap .find{ margin-bottom:8px!important }
