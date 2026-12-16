@@ -913,3 +913,21 @@ html body #app#app#app#app header.top[data-appbar] .ttlwrap h1{
   }
   html body #app#app#app#app header.top[data-appbar] .ttlwrap{padding-inline:10px!important}
 }
+
+/* ═══ تابا «العقيدة» و«الدفاعيات»: نفس هرم ألوان ومسافات تاب التفسير (طلب أبونا ١٦ ديسمبر) ═══ */
+.apw{padding-top:10px}
+.apw .secs .cd{ scroll-margin-top:calc(var(--appbar-h,0px) + 76px) }
+html body #app#app#app#app .apw .cd-b p{ color:var(--tf-ink)!important }
+html body #app#app#app#app .apw .cd-b .ref,
+html body #app#app#app#app .apw .cd-b .ref *{ color:var(--tf-verse)!important }
+html body #app#app#app#app .apw .cd-h,
+html body #app#app#app#app .apw .cd-h .cd-tl{ color:var(--tf-head)!important }
+html body #app#app#app#app .apw .aph{ color:var(--tf-head)!important }
+html body #app#app#app#app .apw .apq-l{ color:var(--tf-head)!important }
+html body #app#app#app#app .apw .apq p{ color:var(--tf-ink)!important }
+html body #app#app#app#app .apw .apvs .v,
+html body #app#app#app#app .apw .apvs .v b{ color:var(--tf-verse)!important }
+html body #app#app#app#app .apw .cd-b blockquote,
+html body #app#app#app#app .apw .cd-b blockquote *{ color:var(--tf-ink)!important }
+html body #app#app#app#app .apw .apnote b,
+html body #app#app#app#app .apw .apnote p{ color:var(--tf-ink)!important }

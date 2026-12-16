@@ -1486,19 +1486,21 @@ async function viewChapter(b, kIn, keepTab) {
         const ownList = apCh ? (isO ? (apCh.objections || []) : (apCh.doctrines || [])) : [];
         const newList = (isO && ap2ForCh.length) ? ap2ForCh : [];
         const list = ownList;
+        let apOut = '';
         const openIdx = st.ap == null ? -1 : st.ap;
         if (isO) {
             /* الطبقتين مع بعض: شبهات apolo2 الجديدة فوق، وشبهات الإصحاح من التفسير تحتها */
-            if (newList.length || ownList.length) body += `<input class="find" data-find="ap" placeholder="ابحث في الشبهات والردود" aria-label="بحث في الدفاعيات">`;
-            if (newList.length) body += `<h3 class="aph">شبهات وردود <span class="aqhn">${ar(newList.length)}</span></h3><div class="secs">${apoloBoxes(newList, 'o', openIdx, 0)}</div>`;
-            if (ownList.length) body += `<h3 class="aph">${newList.length ? 'من تفسير الإصحاح' : 'شبهات وردود'} <span class="aqhn">${ar(ownList.length)}</span></h3><div class="secs">${apoloBoxes(ownList, 'o', openIdx, newList.length ? 1000 : 0)}</div>`;
-            if (!newList.length && !ownList.length) body += `<div class="box">لا يوجد محتوى دفاعي لهذا الإصحاح بعد.</div>`;
+            if (newList.length || ownList.length) apOut += `<input class="find" data-find="ap" placeholder="ابحث في الشبهات والردود" aria-label="بحث في الدفاعيات">`;
+            if (newList.length) apOut += `<h3 class="aph">شبهات وردود <span class="aqhn">${ar(newList.length)}</span></h3><div class="secs">${apoloBoxes(newList, 'o', openIdx, 0)}</div>`;
+            if (ownList.length) apOut += `<h3 class="aph">${newList.length ? 'من تفسير الإصحاح' : 'شبهات وردود'} <span class="aqhn">${ar(ownList.length)}</span></h3><div class="secs">${apoloBoxes(ownList, 'o', openIdx, newList.length ? 1000 : 0)}</div>`;
+            if (!newList.length && !ownList.length) apOut += `<div class="box">لا يوجد محتوى دفاعي لهذا الإصحاح بعد.</div>`;
         } else {
             /* قسم العقيدة داخل الإصحاح: العقائد المستخرجة من تفسير الإصحاح نفسه بس.
                البحث في كل العقائد مكانه تطبيق «بدع وهرطقات». */
-            if (list.length) body += `<h3 class="aph">عقائد من تفسير الإصحاح</h3><input class="find" data-find="ap" placeholder="ابحث في العقائد" aria-label="بحث في العقيدة"><div class="secs">${apoloBoxes(list, 'd', st.ap == null ? -1 : st.ap, 0)}</div>`;
-            else body += `<div class="box"><b>لا عقائد مستخرجة من تفسير هذا الإصحاح</b><br>زر «عقيدة» هنا بيعرض العقائد اللي جوه تفسير الإصحاح بس. للبحث في كل العقائد، افتح تطبيق «بدع وهرطقات».</div>`;
+            if (list.length) apOut += `<h3 class="aph">عقائد من تفسير الإصحاح</h3><input class="find" data-find="ap" placeholder="ابحث في العقائد" aria-label="بحث في العقيدة"><div class="secs">${apoloBoxes(list, 'd', st.ap == null ? -1 : st.ap, 0)}</div>`;
+            else apOut += `<div class="box"><b>لا عقائد مستخرجة من تفسير هذا الإصحاح</b><br>زر «عقيدة» هنا بيعرض العقائد اللي جوه تفسير الإصحاح بس. للبحث في كل العقائد، افتح تطبيق «بدع وهرطقات».</div>`;
         }
+        body += `<div class="apw">${apOut}</div>`;
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }
