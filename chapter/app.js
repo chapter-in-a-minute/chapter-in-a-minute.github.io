@@ -58,8 +58,8 @@ const ar = n => String(n);
 const unar = s => String(s).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 // عزل الأرقام والمراجع اللاتينية داخل نص عربي (يمنع قلب المرجع)
 const iso = t => '\u2066' + String(t) + '\u2069';
-const isoNums = t => String(t).replace(/[0-9]+(?:\s*[:.\-–,]\s*[0-9]+)*/g, m => iso(m));
-const isoText = h => String(h).split(/(<[^>]*>)/).map(seg => seg.charAt(0) === '<' ? seg : seg.replace(/[0-9]+(?:\s*[:.\-–,]\s*[0-9]+)*/g, m => iso(m))).join('');
+const isoNums = t => String(t).replace(/[0-9\u0660-\u0669\u06F0-\u06F9]+(?:\s*[:.\-–,\u060C\u061B]\s*[0-9\u0660-\u0669\u06F0-\u06F9]+)*/g, m => iso(m));
+const isoText = h => String(h).split(/(<[^>]*>)/).map(seg => seg.charAt(0) === '<' ? seg : seg.replace(/[0-9\u0660-\u0669\u06F0-\u06F9]+(?:\s*[:.\-–,\u060C\u061B]\s*[0-9\u0660-\u0669\u06F0-\u06F9]+)*/g, m => iso(m))).join('');
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي');
 // ---------- source-tag cleanup (render time) ----------
 // The delivered tafsir/fathers data still carries the source's own footnote and
@@ -236,6 +236,22 @@ async function getSum(b) {
   } catch (e) { SUM_STATE[b.id] = 'missing'; return undefined; }
 }
 const NEW_TABS = [['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير']];
+/* الخلفيات الموسّعة (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/bg-<bookId>.json فيه خلفية يهودية/يونانية/جغرافية.
+   بيتحمّل lazy، ولو الملف 404 أو الأقسام فاضية التاب بيفضل زي ما هو. */
+const BG_FULL = {}, BG_STATE = {};
+async function getBgFull(b) {
+  if (BG_STATE[b.id] === 'ok' || BG_STATE[b.id] === 'missing') return BG_FULL[b.id];
+  if (BG_STATE[b.id] === 'loading') return undefined;
+  BG_STATE[b.id] = 'loading';
+  try {
+    const r = await fetch('data/bg-' + b.id + '.json');
+    if (r.status === 404) { BG_STATE[b.id] = 'missing'; return undefined; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!Array.isArray(j)) throw new Error('bad shape');
+    BG_FULL[b.id] = j; BG_STATE[b.id] = 'ok'; return j;
+  } catch (e) { BG_STATE[b.id] = 'missing'; return undefined; }
+}
 const tabsFor = (ch, hasApO, hasApD, hasReadIn, bid) => {
   let base = isNewMode(ch) ? NEW_TABS.slice()
     : TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
@@ -1305,6 +1321,7 @@ async function viewChapter(b, kIn, keepTab) {
     let aqForCh = 0;
     if (window.aqRefs) { try { const rr = await window.aqRefs(); aqForCh = (((rr && rr.byChapter) || {})[b.id + '.' + cnum] || []).length; } catch (e) { } }
     if (SUM_STATE[b.id] === undefined) { getSum(b).then(j => { if (j && curTab !== 'sum') viewChapter(b, n, true); }); }
+    if (BG_STATE[b.id] === undefined) { getBgFull(b).then(j => { if (j && curTab !== 'bg') viewChapter(b, n, true); }); }
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id);
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs[0][0];   /* الوضع الجديد: أول تاب = الخلفية */
     SRC_TXT = ch._src || {};
@@ -1324,9 +1341,45 @@ async function viewChapter(b, kIn, keepTab) {
             }).join('') + '</div>'
             + '<p class="cap">التواريخ لسنة 2027، والقراءات تتكرر كل سنة بنفس الترتيب. المصدر: قطمارس الكنيسة كما في تطبيق «عظات يومية».</p>';
     } else if (curTab === 'bg' && isNewMode(ch)) {
-        const cards = [['الخلفية', `<p>${refsHTML(ch.bg)}</p>`, ch.bg]];
-        if (ch.bsrc) cards.push(['المصادر', `<p class="cap">${esc(ch.bsrc)}</p>`, ch.bsrc]);
-        body += `<div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === (st.bg == null ? 0 : st.bg), c[2], ['t-teal', 't-grey'][i % 2])).join('')}</div></div>`;
+        /* الخلفيات الموسّعة (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/bg-<bookId>.json فيه خلفية لغوية (عبري/يوناني) وجغرافية.
+           لو الملف موجود، الفقرة القديمة (القاموس المحشور) بتتشال خالص والكروت الجديدة بتحل مكانها.
+           الإصحاحات اللي مالهاش ملف bg تفضل بالفقرة القديمة لحد ما نعمل ملفاتها. */
+        const BGF = Array.isArray(BG_FULL[b.id]) ? BG_FULL[b.id] : null;
+        const bgCh = BGF ? (BGF.find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || BGF.find(x => String(x.n) === String(cnum))) : null;
+        /* أنواع كروت الخلفية: كل نوع = اسم + دالة بتجيب عناصره من ملف bg + دالة رسم.
+           عشان نضيف نوع تالت بعدين (تاريخية · طقسية ...) نضيف سطر واحد هنا وبيترتّب زي ما هو. */
+        const BG_SPECS = [
+            {
+                lbl: 'خلفية لغوية',
+                get: c => [].concat(Array.isArray(c.hebrew) ? c.hebrew : [], Array.isArray(c.greek) ? c.greek : []),
+                fmt: w => `<div class="bgword"><span class="bgw" dir="auto">${esc(w.word || '')}</span>`
+                    + (w.translit ? `<span class="bgtr" dir="ltr">${esc(w.translit)}</span>` : '')
+                    + `<p>${refsHTML(String(w.t || ''))}</p>`
+                    + (w.src ? `<p class="bgsc" dir="ltr">${esc(w.src)}</p>` : '') + `</div>`,
+                key: x => (x.word || '') + ' ' + (x.t || '')
+            },
+            {
+                lbl: 'خلفية جغرافية',
+                get: c => Array.isArray(c.geography) ? c.geography : [],
+                fmt: g => `<div class="bggeo"><h4 class="bgph">${esc(g.place || '')}</h4><p>${refsHTML(String(g.t || ''))}</p></div>`,
+                key: x => (x.place || '') + ' ' + (x.t || '')
+            }
+        ];
+        const extra = [];
+        if (bgCh) {
+            BG_SPECS.forEach(spec => {
+                const arr = spec.get(bgCh).filter(x => x && (x.word || x.place || x.t));
+                if (!arr.length) return;
+                extra.push([spec.lbl, arr.map(spec.fmt).join(''), arr.map(spec.key).join(' ')]);
+            });
+        }
+        if (BG_STATE[b.id] !== 'ok' && BG_STATE[b.id] !== 'missing') {
+            getBgFull(b).then(() => { if (curTab === 'bg') viewChapter(b, n, true); });
+        } else {
+            const all = extra.length ? extra.slice() : [['الخلفية', `<p>${refsHTML(ch.bg)}</p>`, ch.bg]];
+            if (ch.bsrc) all.push(['المصادر', `<p class="cap">${esc(ch.bsrc)}</p>`, ch.bsrc]);
+            body += `<div class="jb"><div class="secs">${all.map((c, i) => cardSection(i, c[0], c[1], i === (st.bg == null ? 0 : st.bg), c[2], (ch.bsrc && i === all.length - 1) ? 't-grey' : (i === 0 ? 't-teal' : 't-gold'))).join('')}</div></div>`;
+        }
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';

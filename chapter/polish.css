@@ -876,3 +876,40 @@ html body #app#app#app#app .tfs .sumw .tfsec{ border-top:1px solid rgba(165,129,
 html body #app#app#app#app .tfs .sumw .tfsec:first-child{ border-top:0; padding-top:0 }
 html body #app#app#app#app .tfs .sumtot{ color:#6b5d4d!important; font-size:calc(15px*var(--z))!important; margin:2px 0 10px!important; letter-spacing:0 }
 html body #app#app#app#app .tfs .tfsec p.summeta .sumnum{ color:var(--tf-head)!important; font-weight:700 }
+
+/* ---- الخلفيات الموسّعة: يهودية · يونانية · جغرافية ---- */
+html body #app#app#app#app .jb .bgword{ padding:12px 0; border-bottom:1px solid rgba(165,129,31,.18) }
+html body #app#app#app#app .jb .bgword:first-child{ padding-top:2px }
+html body #app#app#app#app .jb .bgword:last-child{ border-bottom:0; padding-bottom:2px }
+html body #app#app#app#app .jb .bgw{
+  display:block; font-size:calc(26px*var(--z)); line-height:1.6; font-weight:700;
+  color:var(--tf-head,#5E1226); font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,sans-serif;
+  unicode-bidi:plaintext; overflow-wrap:anywhere; word-break:normal; max-width:100%
+}
+html body #app#app#app#app .jb .bgtr{
+  display:block; font-size:calc(15px*var(--z)); line-height:1.5; color:#6B5D4D;
+  font-style:italic; margin:2px 0 6px; unicode-bidi:embed
+}
+html body #app#app#app#app .jb .bgword p{ color:var(--tf-ink,#222)!important; margin:.25em 0 .5em }
+html body #app#app#app#app .jb .bgword p.bgsc{ color:#6B5D4D!important; font-size:calc(14px*var(--z))!important; margin:0 }
+html body #app#app#app#app .jb .bggeo{ padding:10px 0; border-bottom:1px solid rgba(165,129,31,.18) }
+html body #app#app#app#app .jb .bggeo:last-child{ border-bottom:0 }
+html body #app#app#app#app .jb .bgph{
+  color:var(--tf-head,#5E1226)!important; font-size:calc(19px*var(--z))!important; font-weight:700!important;
+  margin:0 0 4px!important; font-family:var(--font-head)
+}
+
+/* ═══ اسم السفر الطويل: يلفّ على سطرين بدل ما يتقطع ورا زرار البحث ═══ */
+html body #app#app#app#app header.top[data-appbar]{height:auto!important;min-height:var(--bar-h,150px)!important;max-height:none!important}
+html body #app#app#app#app header.top[data-appbar] .ttlwrap{max-width:100%!important;box-sizing:border-box!important}
+html body #app#app#app#app header.top[data-appbar] .ttlwrap h1{
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere!important;line-height:1.28!important;max-width:100%!important
+}
+/* على الموبايل زرار البحث بينتقل للصف الأول جنب زرار ضبط الكتابة، والعنوان بياخد العرض كله */
+@media (max-width:599px){
+  html body #app#app#app#app header.top .tbtn.p-srch{
+    top:20px!important;inset-inline-start:auto!important;left:auto!important;right:96px!important
+  }
+  html body #app#app#app#app header.top[data-appbar] .ttlwrap{padding-inline:10px!important}
+}
