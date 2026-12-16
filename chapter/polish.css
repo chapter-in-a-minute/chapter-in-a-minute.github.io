@@ -1030,3 +1030,9 @@ html body #app#app#app#app .kf .kfsrc{
   font-size:calc(11.5px*var(--z))!important;color:#8a7a66!important;margin:6px 0 0!important;line-height:1.5!important
 }
 html body #app#app#app#app .khlist .kf{margin:0 0 14px!important}
+
+/* سطر المصدر: منع قلب المراجع والأرقام في RTL (١٧ ديسمبر ٢٠٢٦) */
+html body #app#app#app#app .kfsrc,
+html body #app#app#app#app .encsrc{unicode-bidi:plaintext!important;text-align:right!important}
+html body #app#app#app#app .kfsrc bdi,
+html body #app#app#app#app .encsrc bdi{unicode-bidi:isolate!important}

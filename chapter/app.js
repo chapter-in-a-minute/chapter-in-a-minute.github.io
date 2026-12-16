@@ -299,7 +299,7 @@ function encBody(b, ch, cnum) {
         + (h ? `<h3 class="tfh" dir="auto">${esc(h)}</h3>` : '')
         + (vs ? `<p class="summeta"><span class="sumvs">الآيات ${esc(vs)}</span></p>` : '')
         + paras
-        + (src ? `<p class="encsrc">${esc(src)}</p>` : '')
+        + (src ? `<p class="encsrc"><bdi dir="auto">${esc(src)}</bdi></p>` : '')
         + '</section>';
     }).join('')
     + '</div></div>';
@@ -360,7 +360,7 @@ function khelfaBody(b, cnum) {
       + `<p class="kfmeta"><span class="kfcat">${esc(x.cat || '')}</span>${vs ? `<span class="sumvs">الآيات ${esc(vs)}</span>` : ''}</p>`
       + (h ? `<h3 class="tfh" dir="auto">${esc(h)}</h3>` : '')
       + paras
-      + (src ? `<p class="kfsrc">المصدر: ${esc(src)}</p>` : '')
+      + (src ? `<p class="kfsrc">المصدر: <bdi dir="auto">${esc(src)}</bdi></p>` : '')
       + '</section>';
   }).join('') : `<div class="box">مفيش خلفيات من نوع «${esc(khCat)}» في الإصحاح ده.</div>`;
   return `<div class="khwrap"><input class="find" data-find="kh" placeholder="ابحث في الخلفيات" aria-label="بحث في الخلفيات">`
