@@ -4,6 +4,7 @@
 //   node tools/gate.mjs --dir .            # قبل الكوميت، على شجرة الملفات
 //   node tools/gate.mjs --url https://...  # بعد النشر، على اللايف
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { runSW, fire, tick, FakeResponse as R } from './sw-test.mjs';
 
@@ -368,6 +369,21 @@ for (const e of EXTERNAL) console.log(`  ${e.app}: ${e.reason}`);
     }
   } catch (e) {
     ok('chapter: فحص اتساق السندات اشتغل', false, String(e && e.message));
+  }
+}
+// ---------- بوابة: الوضع الجديد لإصحاح × دقيقة ----------
+{
+  try {
+    const di = process.argv.indexOf('--dir');
+    const gateRoot = di >= 0 ? process.argv[di + 1] : '.';
+    const nm = path.join(gateRoot, 'tools', 'check-newmode.mjs');
+    if (fs.existsSync(nm)) {
+      const r = spawnSync(process.execPath, [nm, '--dir', gateRoot], { encoding: 'utf8' });
+      const out = ((r.stdout || '') + (r.stderr || '')).trim();
+      ok('chapter: الوضع الجديد (١٠ نقاط · تغطية متصلة · ٢٠–٣٢ كلمة · مفيش افتتاح سردي)', r.status === 0, out.split('\n').slice(0, 3).join(' · ').slice(0, 300));
+    }
+  } catch (e) {
+    ok('chapter: فحص الوضع الجديد اشتغل', false, String(e && e.message));
   }
 }
 if (fail) { console.log('\nاللي فشل:'); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }

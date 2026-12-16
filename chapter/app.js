@@ -193,7 +193,12 @@ const IC_SNDOFF = SVGI('<path d="M4 9v6h3l4 3.5V5.5L7 9z"/><path d="m16 9 5 6"/>
 const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS.length) + '</span>';
 const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href="' + href + '"><i class="navi">' + (dir === 'nx' ? '‹' : '›') + '</i><span class="navt"><small>' + cap + '</small>الإصحاح ' + ar(n) + '</span></a>';
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
-const tabsFor = (ch, hasApO, hasApD, hasReadIn) => TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
+/* الوضع الجديد (قرار أبونا ١٦ ديسمبر ٢٠٢٦): الإصحاح اللي فيه p و bg بيعرض ٣ تابات بس
+   بالترتيب: الخلفية ← النقاط ← التفسير. باقي التابات بتتشال. */
+const isNewMode = ch => !!(ch && ch.p && ch.bg);
+const NEW_TABS = [['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير']];
+const tabsFor = (ch, hasApO, hasApD, hasReadIn) => isNewMode(ch) ? NEW_TABS
+  : TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
 
 // ---------- verse references ----------
 const ABBR = {
@@ -1253,7 +1258,7 @@ async function viewChapter(b, kIn, keepTab) {
     let aqForCh = 0;
     if (window.aqRefs) { try { const rr = await window.aqRefs(); aqForCh = (((rr && rr.byChapter) || {})[b.id + '.' + cnum] || []).length; } catch (e) { } }
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0);
-    if (!tabs.some(t => t[0] === curTab)) curTab = 'text';
+    if (!tabs.some(t => t[0] === curTab)) curTab = tabs[0][0];   /* الوضع الجديد: أول تاب = الخلفية */
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
 
@@ -1270,6 +1275,10 @@ async function viewChapter(b, kIn, keepTab) {
                 return cardSection(j, head, txt, j === 0, head + ' ' + r.r);
             }).join('') + '</div>'
             + '<p class="cap">التواريخ لسنة 2027، والقراءات تتكرر كل سنة بنفس الترتيب. المصدر: قطمارس الكنيسة كما في تطبيق «عظات يومية».</p>';
+    } else if (curTab === 'bg' && isNewMode(ch)) {
+        const cards = [['الخلفية', `<p>${refsHTML(ch.bg)}</p>`, ch.bg]];
+        if (ch.bsrc) cards.push(['المصادر', `<p class="cap">${esc(ch.bsrc)}</p>`, ch.bsrc]);
+        body += `<div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === (st.bg == null ? 0 : st.bg), c[2], ['t-teal', 't-grey'][i % 2])).join('')}</div></div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
@@ -1287,15 +1296,27 @@ async function viewChapter(b, kIn, keepTab) {
             body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">${noteHTML}<div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === openIdx, c[2], ['t-teal', 't-gold', 't-indigo', 't-grey', 't-teal'][i % 5])).join('')}</div></div>`;
         }
     } else if (curTab === 'pts') {
-        const total = ch.pts.length;
+        const PTS = isNewMode(ch) ? ch.p : ch.pts;
+        const total = PTS.length;
         if (ptIndex >= total) ptIndex = total - 1; if (ptIndex < 0) ptIndex = 0;
         const pct = total ? Math.round((ptIndex + 1) / total * 100) : 0;
         body += `<div class="ptbar"><span class="ptn" id="ptn">${ar(ptIndex + 1)} من ${ar(total)}</span><button class="btn small" id="ptmode">${ptMode === 'one' ? 'عرض الكل' : 'واحد واحد'}</button></div><div class="prog"><i id="ptprog" style="width:${pct}%"></i></div>
         <input class="find" data-find="pt" placeholder="ابحث في نقاط الإصحاح" aria-label="بحث في النقاط">
-        <div class="pts${ptMode === 'one' ? ' one' : ''}" id="ptbox">${ch.pts.map((p, j) => { const r = pr.includes(n + '.' + j); return `<div class="pt${r ? ' read' : ''}${j === ptIndex && ptMode === 'one' ? ' cur' : ''}" data-pt="${j}" role="button" tabindex="0" data-s="${esc(p.t)}"><span class="top"><span class="badge">${r ? '✓' : iso(ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : ''))}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${refsHTML(p.t)}</span>${p.f && p.f.ar ? `<span class="pt-origin"><b>الأصل:</b> ${esc(p.f.ar)}${(() => { const _o = [p.f.who, p.f.work, p.f.loc].filter(x => x && String(x).trim()); return _o.length ? " — " + _o.map(esc).join(" · ") : ""; })()}</span>` : ''}${p.f && p.f.via === 'verse-level' ? (p.f.kind === 'coptic_writer' ? '<span class="pt-writer">تعليق مفسِّر</span>' : '<span class="pt-vlevel">سند على مستوى الآية</span>') : ''}${p.src ? `<span class="ptsrc">${esc(p.src)}</span>` : ''}</div>`; }).join('')}</div>
+        <div class="pts${ptMode === 'one' ? ' one' : ''}" id="ptbox">${PTS.map((p, j) => { const r = pr.includes(n + '.' + j); return `<div class="pt${r ? ' read' : ''}${j === ptIndex && ptMode === 'one' ? ' cur' : ''}" data-pt="${j}" role="button" tabindex="0" data-s="${esc(p.t)}"><span class="top"><span class="badge">${r ? '✓' : iso(ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : ''))}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${refsHTML(p.t)}</span>${p.f && p.f.ar ? `<span class="pt-origin"><b>الأصل:</b> ${esc(p.f.ar)}${(() => { const _o = [p.f.who, p.f.work, p.f.loc].filter(x => x && String(x).trim()); return _o.length ? " — " + _o.map(esc).join(" · ") : ""; })()}</span>` : ''}${p.f && p.f.via === 'verse-level' ? (p.f.kind === 'coptic_writer' ? '<span class="pt-writer">تعليق مفسِّر</span>' : '<span class="pt-vlevel">سند على مستوى الآية</span>') : ''}${p.src ? `<span class="ptsrc">${esc(p.src)}</span>` : ''}</div>`; }).join('')}</div>
         <div class="pgnav" id="pgnav"><button class="btn" id="ptprev">السابق</button><button class="btn" id="ptnext">التالي</button></div>`;
+    } else if (curTab === 'tafsir' && isNewMode(ch)) {
+        /* الوضع الجديد: [{father, text, ref, source_url}] — العنوان اسم الأب، والنص من غير التنصيص الحوليه */
+        const stripQ = x => String(x || '').trim().replace(/^["«]\s*/, '').replace(/\s*["»]$/, '');
+        const TF = ch.tafseer || [];
+        const openT = st.open == null ? 0 : st.open;
+        body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">`
+            + TF.map((x, j) => cardSection(j, esc(x.father || 'التفسير') + (TF.filter(y => (y.father || '') === (x.father || '')).length > 1 ? ' <span class="ptn">' + ar(j + 1) + '/' + ar(TF.length) + '</span>' : ''), `<p>${refsHTML(stripQ(x.text))}</p>`, j === openT, (x.father || '') + ' ' + (x.text || ''), 't-indigo')).join('')
+            + `</div>`
+            + (() => { const us = [...new Set(TF.map(x => x.source_url).filter(Boolean))]; return us.length ? `<p class="cap">المصادر: ${us.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${us.length > 1 ? 'المصدر ' + ar(i + 1) : 'النص الكامل'}</a>`).join(' · ')}</p>` : ''; })()
+            + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
     } else if (curTab === 'tafsir') {
-        body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${ch.secs.map((s, j) => cardSection(j, `الآيات ${iso(esc(ar(s.r)))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
+        const TAF = ch.secs;
+        body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${TAF.map((s, j) => cardSection(j, `الآيات ${iso(esc(ar(s.r)))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
     } else if (curTab === 'fathers') {
         // one card per Father, his quotes inside it, in the order they appear
         const fg = [];

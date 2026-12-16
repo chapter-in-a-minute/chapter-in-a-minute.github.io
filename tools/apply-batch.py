@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""apply-batch.py — يحطّ إصحاحًا كاملًا وصل من الباني على مصدر التطبيق.
+
+شكل الملف الوارد (إصحاح كامل):
+  book_id · book · book_index · chapter · chapter_title · verses · order · bg · bsrc
+  p[{a,b,t}] · tafseer
+
+الاستخدام:
+  python3 tools/apply-batch.py --root <worktree> --file <chapter.json> --dry-run
+  python3 tools/apply-batch.py --root <worktree> --file <chapter.json>
+
+القواعد:
+- بيوقف بصوت عالي لو أي فحص فشل. مفيش تخمين ومفيش كتابة نص من عنده.
+- بيرفض الإصحاح لو: السفر مش في books.json · رقم الإصحاح مش موجود · عدد الآيات
+  مختلف عن books.json · فيه فجوة أو تراكب في تغطية النقاط · نقطة أقل/أكثر من
+  الحد · كلمة أقل/أكثر من الحد · افتتاح مش تنصيص · التنصيص مش حرفي من الآيات.
+- التعديل بيحصل على الإصحاح ده بس، والباقي مايتلمسش.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+# ===== الحدود (من مواصفة أبونا ١٦ ديسمبر ٢٠٢٦) =====
+POINTS_MIN, POINTS_MAX = 10, 10     # ١٠ نقاط للإصحاح
+WORDS_MIN, WORDS_MAX = 20, 32       # ٢٠–٣٢ كلمة لنص النقطة
+REQUIRED = ('book_id', 'chapter', 'p', 'bg')
+# الافتتاح السردي (تعريف أبونا ١٦ ديسمبر ٢٠٢٦): النقطة تبدأ بكلمة من دول = مرفوضة
+NARRATIVE = {'يعلن','يصف','يذكر','ثم','يقول','المزمور','اللازمة','يفتح','يبدأ','يختم',
+             'يجيب','يعدد','يضيف','وينتقل','يشهد','يدعو','يطلب'}
+
+AR = '٠١٢٣٤٥٦٧٨٩'
+DIAC = re.compile(r'[\u064B-\u0652\u0670\u0640]')
+
+
+def to_en(x):
+    return ''.join(str(AR.index(c)) if c in AR else c for c in str(x))
+
+
+def norm(t):
+    """تطبيع للمقارنة الحرفية: تشكيل · همزات · ة/ه · ى/ي · مسافات · علامات"""
+    t = DIAC.sub('', str(t))
+    t = t.replace('ٱ', 'ا').replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
+    t = t.replace('ة', 'ه').replace('ى', 'ي')
+    t = re.sub(r'[«»"\'،؛:؟!.,()\[\]…\-–—]', ' ', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def words(t):
+    return [w for w in norm(t).split() if w]
+
+
+def num(x):
+    """رقم من نص عربي/لاتيني — None لو مش رقم"""
+    s = to_en(str(x)).strip()
+    return int(s) if re.fullmatch(r'[0-9]+', s) else None
+
+
+def die(msg):
+    print('وقفت: ' + msg, file=sys.stderr)
+    sys.exit(1)
+
+
+def check_chapter(root, d):
+    """كل الفحوص. بترجع (errors, stats)."""
+    errs = []
+    for k in REQUIRED:
+        if k not in d:
+            errs.append('مفتاح ناقص: %s' % k)
+    if errs:
+        return errs, {}
+
+    # السفر في books.json؟
+    bp = os.path.join(root, 'chapter', 'books.json')
+    if not os.path.exists(bp):
+        return ['مفيش chapter/books.json في %s' % root], {}
+    books = json.load(open(bp, encoding='utf-8'))['books']
+    bid = str(d['book_id']).strip().lower()
+    bk = next((b for b in books if str(b.get('id')).lower() == bid), None)
+    if not bk:   # مطابقة بالاسم لو الكود مختلف
+        names = {str(d.get(k) or '').strip() for k in ('book', 'book_index')}
+        bk = next((b for b in books if str(b.get('name')).strip() in names), None)
+    if not bk:
+        return ['السفر %r مش في books.json (ولا %r/%r)' % (d['book_id'], d.get('book'), d.get('book_index'))], {}
+
+    chn = num(d['chapter'])
+    if chn is None:
+        return errs + ['رقم الإصحاح مش رقم: %r' % d['chapter']], {}
+    chent = next((c for c in bk['ch'] if num(c['n']) == chn), None)
+    if not chent:
+        return errs + ['الإصحاح %d مش في books.json للسفر %s' % (chn, d['book_id'])], {}
+
+    # الآيات: ملف الباني بيسلّم العدد (int)، وممكن كمان قائمة {n,t}
+    vv = d.get('verses')
+    if isinstance(vv, int) or (isinstance(vv, str) and num(vv) is not None):
+        nverses = num(vv)
+        ns = list(range(1, nverses + 1)) if nverses else []
+    else:
+        verses = vv or []
+        ns = [num(v.get('n')) for v in verses]
+        if None in ns:
+            errs.append('فيه آية رقمها مش رقم')
+        elif ns != list(range(1, len(ns) + 1)):
+            errs.append('أرقام الآيات مش متسلسلة من ١ لـ%d: %s…' % (len(ns), ns[:6]))
+        nverses = len(ns)
+        # عدد الآيات لازم يطابق قاعدة الآيات في المصدر (c في books.json = عدد النقاط، مش الآيات)
+        srcp = os.path.join(root, 'chapter', 'data', bk['file'])
+        if os.path.exists(srcp):
+            try:
+                sbook = json.load(open(srcp, encoding='utf-8'))
+                sch = next((c for c in sbook if num(c.get('n')) == chn), None)
+                if sch is not None and sch.get('v') and len(sch['v']) != len(ns):
+                    errs.append('عدد الآيات %d، والمصدر عنده %d — قاعدة الآيات مختلفة' % (len(ns), len(sch['v'])))
+            except Exception as e:
+                errs.append('مش قادر أقرا المصدر %s (%s)' % (bk['file'], e))
+        for v in (vv if isinstance(vv, list) else []):
+            if not (v.get('t') or '').strip():
+                errs.append('آية %s نصها فاضي' % v.get('n'))
+                break
+
+    # النقاط: العدد والتغطية والطول والافتتاح والتنصيص
+    pts = d['p'] or []
+    if not (POINTS_MIN <= len(pts) <= POINTS_MAX):
+        errs.append('عدد النقاط %d، والمطلوب %d' % (len(pts), POINTS_MIN))
+    spans = []
+    for i, p in enumerate(pts, 1):
+        a, b = num(p.get('a')), num(p.get('b'))
+        t = (p.get('t') or '').strip()
+        if a is None or b is None:
+            errs.append('نقطة %d: a/b مش أرقام' % i)
+            continue
+        if a > b:
+            errs.append('نقطة %d: البداية %d بعد النهاية %d' % (i, a, b))
+        if ns and (a < 1 or b > len(ns)):
+            errs.append('نقطة %d: المدى %d-%d برّه الآيات ١-%d' % (i, a, b, len(ns)))
+        w = len(words(t))
+        if not (WORDS_MIN <= w <= WORDS_MAX):
+            errs.append('نقطة %d (%d-%d): %d كلمة، والحد %d-%d' % (i, a, b, w, WORDS_MIN, WORDS_MAX))
+        first = norm(t).split()[0] if norm(t) else ''
+        if first in NARRATIVE:
+            errs.append('نقطة %d (%d-%d): افتتاح سردي — بتبدأ بـ«%s»' % (i, a, b, first))
+        # التنصيص الحرفي: أي «…» أو "…" في النقطة لازم يكون موجود في آيات مداها
+        qs = re.findall(r'«(.+?)»', t) + re.findall(r'"(.+?)"', t)
+        if qs and isinstance(vv, list) and a <= b <= len(vv):
+            hay = norm(' '.join((vv[k - 1].get('t') or '') for k in range(a, b + 1)))
+            for q in qs:
+                if len(norm(q).split()) >= 3 and norm(q) not in hay:
+                    errs.append('نقطة %d (%d-%d): تنصيص مش حرفي من الآيات — «%s»' % (i, a, b, q[:40]))
+        spans.append((a, b))
+
+    # تغطية متصلة: من ١ لآخر آية بلا فجوة ولا تراكب
+    spans.sort()
+    if spans:
+        if spans[0][0] != 1:
+            errs.append('التغطية بتبدأ من %d مش من ١' % spans[0][0])
+        prev = 0
+        for a, b in spans:
+            if a == prev:
+                errs.append('تراكب/تكرار عند الآية %d' % a)
+            elif a != prev + 1:
+                errs.append('فجوة: من %d لـ%d' % (prev, a))
+            prev = max(prev, b)
+        if ns and prev != len(ns):
+            errs.append('التغطية بتخلص عند %d مش %d' % (prev, len(ns)))
+
+    return errs, {'book': bk, 'chapter': chent, 'verses': len(ns), 'points': len(pts)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', required=True, help='جذر الشجرة (worktree من origin/main)')
+    ap.add_argument('--file', required=True, help='ملف الإصحاح الوارد')
+    ap.add_argument('--dry-run', action='store_true', help='يفحص ويطبع الفرق، ومش بيكتب')
+    a = ap.parse_args()
+
+    d = json.load(open(a.file, encoding='utf-8'))
+    errs, st = check_chapter(a.root, d)
+    if errs:
+        print('❌ الإصحاح مرفوض — %d مخالفة:' % len(errs))
+        for e in errs:
+            print('  - ' + e)
+        sys.exit(1)
+
+    bk, chent = st['book'], st['chapter']
+    src = os.path.join(a.root, 'chapter', 'data', bk['file'])
+    if not os.path.exists(src):
+        die('ملف المصدر مش موجود: %s' % src)
+    book = json.load(open(src, encoding='utf-8'))
+    chn = num(d['chapter'])
+    target = next((c for c in book if num(c['n']) == chn), None)
+    if target is None:
+        die('الإصحاح %d مش موجود في المصدر %s' % (chn, bk['file']))
+
+    before = {'آيات': len(target.get('v') or []), 'نقاط': len(target.get('pts') or []),
+              'عنوان': target.get('t')}
+    # الحقول الجديدة بتتكتب باسمها زي ما وصلت — pts القديمة ماتتلمسش
+    # (العرض في ٣ تابات شغل واجهة مع وكيل التطبيق: bg ← p ← tafseer)
+    if isinstance(d.get('verses'), list):
+        target['v'] = d['verses']
+    if d.get('chapter_title') is not None:
+        target['t'] = d['chapter_title']
+    target['p'] = [{'a': num(p['a']), 'b': num(p['b']), 't': p['t'].strip()} for p in d['p']]
+    for k in ('bg', 'order', 'bsrc', 'tafseer'):
+        if d.get(k) is not None:
+            target[k] = d[k]
+
+    after = {'آيات': len(target.get('v') or []), 'نقاط': len(target.get('p') or []),
+             'عنوان': target.get('t')}
+    print('✅ الإصحاح عدّى كل الفحوص: %s %d — %s' % (bk['name'], chn, d.get('chapter_title') or ''))
+    print('   قبل: آيات %(آيات)d · نقاط %(نقاط)d · عنوان %(عنوان)s' % before)
+    print('   بعد: آيات %(آيات)d · نقاط %(نقاط)d · عنوان %(عنوان)s' % after)
+    print('   النقاط الجديدة: %s' % ' · '.join('%s-%s' % (p['a'], p['b']) for p in target['p']))
+    print('   تابات: %s' % ' ← '.join(d.get('order') or []))
+
+    if a.dry_run:
+        print('dry-run خلص — مفيش كتابة.')
+        return
+
+    json.dump(book, open(src, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('اتكتب: %s' % src)
+    print('الخطوة اللي بعدها: python3 tools/split_chapters.py ثم node tools/stamp.mjs --dir . ثم node tools/gate.mjs --dir .')
+
+
+if __name__ == '__main__':
+    main()
