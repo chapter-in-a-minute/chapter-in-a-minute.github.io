@@ -2,25 +2,6 @@
  "version": 1,
  "source": "الموسوعة الكنسية — كنيسة مارمرقس بمصر الجديدة",
  "books": {
-  "act": {
-   "parts": 2,
-   "ranges": [
-    {
-     "part": 1,
-     "from": 1,
-     "to": 20,
-     "chapters": 20,
-     "file": "enc-act-1.json"
-    },
-    {
-     "part": 2,
-     "from": 21,
-     "to": 28,
-     "chapters": 8,
-     "file": "enc-act-2.json"
-    }
-   ]
-  },
   "bar": {
    "parts": 1,
    "ranges": [
@@ -250,25 +231,6 @@
     }
    ]
   },
-  "joh": {
-   "parts": 2,
-   "ranges": [
-    {
-     "part": 1,
-     "from": 1,
-     "to": 14,
-     "chapters": 14,
-     "file": "enc-joh-1.json"
-    },
-    {
-     "part": 2,
-     "from": 15,
-     "to": 21,
-     "chapters": 7,
-     "file": "enc-joh-2.json"
-    }
-   ]
-  },
   "ki1": {
    "parts": 2,
    "ranges": [
@@ -456,18 +418,6 @@
     }
    ]
   },
-  "rom": {
-   "parts": 1,
-   "ranges": [
-    {
-     "part": 1,
-     "from": 1,
-     "to": 16,
-     "chapters": 16,
-     "file": "enc-rom-1.json"
-    }
-   ]
-  },
   "rut": {
    "parts": 1,
    "ranges": [
@@ -567,18 +517,6 @@
      "to": 8,
      "chapters": 2,
      "file": "enc-sng-2.json"
-    }
-   ]
-  },
-  "th1": {
-   "parts": 1,
-   "ranges": [
-    {
-     "part": 1,
-     "from": 1,
-     "to": 5,
-     "chapters": 5,
-     "file": "enc-th1-1.json"
     }
    ]
   },

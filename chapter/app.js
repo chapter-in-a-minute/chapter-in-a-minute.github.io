@@ -254,10 +254,13 @@ async function getEncPart(code, part) {
 const encHasBook = b => !!(ENC_MAP.state === 'ok' && ENC_MAP.data && ENC_MAP.data.books && ENC_MAP.data.books[b.id]);
 const subTabBar = (b, cnum) => {
   if (ENC_MAP.state === undefined) getEncMap().then(() => { if (curTab === 'tafsir') viewChapter(b, cnum, true); });
-  const hasEnc = encHasBook(b);
-  if (!hasEnc) encSub = 'tf';
+  if (KH_MAP.state === undefined) getKhMap().then(() => { if (curTab === 'tafsir') viewChapter(b, cnum, true); });
+  const hasEnc = encHasBook(b), hasKh = khHasBook(b);
+  if (!hasEnc && encSub === 'enc') encSub = 'tf';
+  if (!hasKh && encSub === 'kh') encSub = 'tf';
   return '<div class="subtabs" role="tablist">'
     + `<button class="sbtn${encSub === 'tf' ? ' on' : ''}" data-subtab="tf" role="tab">شروح الآباء</button>`
+    + (hasKh ? `<button class="sbtn${encSub === 'kh' ? ' on' : ''}" data-subtab="kh" role="tab">خلفيات</button>` : '')
     + (hasEnc ? `<button class="sbtn${encSub === 'enc' ? ' on' : ''}" data-subtab="enc" role="tab">الموسوعة الكنسية</button>` : '')
     + '</div>';
 };
@@ -300,6 +303,68 @@ function encBody(b, ch, cnum) {
         + '</section>';
     }).join('')
     + '</div></div>';
+}
+/* خلفيات الكتاب المقدس (قرار أبونا ١٧ ديسمبر ٢٠٢٦): تاب فرعي جوه «التفسير».
+   البيانات: data/khelfa-map.json (فهرس) + data/khelfa-<bookId>.json لكل سفر.
+   الأنواع التسعة بالحرف زي ما أبونا سمّاها، والفلتر بيفلتر الكروت. */
+const KH_MAP = { state: undefined, data: null };
+const KH_FULL = {}, KH_STATE = {};
+let khCat = 'all';
+const KH_CATS = ['لغوية', 'تاريخية', 'جغرافية', 'بيئية', 'قانونية', 'دينية', 'اجتماعية', 'سياسية', 'تجارية'];
+async function getKhMap() {
+  if (KH_MAP.state === 'ok' || KH_MAP.state === 'missing') return KH_MAP.data;
+  if (KH_MAP.state === 'loading') return undefined;
+  KH_MAP.state = 'loading';
+  try {
+    const r = await fetch('data/khelfa-map.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    KH_MAP.data = await r.json(); KH_MAP.state = 'ok'; return KH_MAP.data;
+  } catch (e) { KH_MAP.state = 'missing'; return undefined; }
+}
+async function getKhelfa(b) {
+  if (KH_STATE[b.id] === 'ok' || KH_STATE[b.id] === 'missing') return KH_FULL[b.id];
+  if (KH_STATE[b.id] === 'loading') return undefined;
+  KH_STATE[b.id] = 'loading';
+  try {
+    const r = await fetch('data/khelfa-' + b.id + '.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!Array.isArray(j)) throw new Error('bad shape');
+    KH_FULL[b.id] = j; KH_STATE[b.id] = 'ok'; return j;
+  } catch (e) { KH_STATE[b.id] = 'missing'; return undefined; }
+}
+const khHasBook = b => !!(KH_MAP.state === 'ok' && KH_MAP.data && KH_MAP.data.books && KH_MAP.data.books[b.id]);
+function khelfaBody(b, cnum) {
+  if (KH_STATE[b.id] === undefined) {
+    getKhelfa(b).then(() => { if (curTab === 'tafsir' && encSub === 'kh') viewChapter(b, cnum, true); });
+    return '<div class="box tfload"><b>بنحمّل الخلفيات…</b></div>';
+  }
+  if (KH_STATE[b.id] !== 'ok') return '<div class="box">مفيش خلفيات منشورة للسفر ده.</div>';
+  const arr = KH_FULL[b.id] || [];
+  const entry = arr.find(x => String(x.n) === String(cnum));
+  const SEC = (entry && entry.sections) || [];
+  if (!SEC.length) return '<div class="box">لا توجد خلفيات لهذا الإصحاح بعد.</div>';
+  const counts = {}; SEC.forEach(x => { counts[x.cat] = (counts[x.cat] || 0) + 1; });
+  const chips = ['all'].concat(KH_CATS).map(c => {
+    const n = c === 'all' ? SEC.length : (counts[c] || 0);
+    const on = khCat === c;
+    return `<button class="kfc${on ? ' on' : ''}" data-khcat="${c}" aria-pressed="${on ? 'true' : 'false'}">${c === 'all' ? 'الكل' : esc(c)}${n ? ` <span class="kfn">${ar(n)}</span>` : ''}</button>`;
+  }).join('');
+  const shown = SEC.filter(x => khCat === 'all' || x.cat === khCat);
+  const cards = shown.length ? shown.map(x => {
+    const h = String(x.h || '').trim(), vs = String(x.verses || '').trim();
+    const paras = String(x.t || '').split(/\n+/).map(z => z.trim()).filter(Boolean).map(z => `<p>${refsHTML(z)}</p>`).join('');
+    const src = String(x.src || '').trim();
+    const ds = esc([h, vs, x.cat, String(x.t || '')].join(' '));
+    return `<section class="tfsec kf" data-s="${ds}">`
+      + `<p class="kfmeta"><span class="kfcat">${esc(x.cat || '')}</span>${vs ? `<span class="sumvs">الآيات ${esc(vs)}</span>` : ''}</p>`
+      + (h ? `<h3 class="tfh" dir="auto">${esc(h)}</h3>` : '')
+      + paras
+      + (src ? `<p class="kfsrc">المصدر: ${esc(src)}</p>` : '')
+      + '</section>';
+  }).join('') : `<div class="box">مفيش خلفيات من نوع «${esc(khCat)}» في الإصحاح ده.</div>`;
+  return `<div class="khwrap"><input class="find" data-find="kh" placeholder="ابحث في الخلفيات" aria-label="بحث في الخلفيات">`
+    + `<div class="khchips" role="group" aria-label="نوع الخلفية">${chips}</div><div class="tfs khlist">${cards}</div></div>`;
 }
 /* الملخص التفسيري (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/sum-<bookId>.json بيتحمّل مرة واحدة lazy،
    والتاب بيظهر بس لو الملف موجود فعلًا — مفيش تاب فاضي ولا رسالة «قريبًا». */
@@ -1546,6 +1611,8 @@ async function viewChapter(b, kIn, keepTab) {
                     + `</section>`;
             }).join('') + `</div>`;
         }
+    } else if (curTab === 'tafsir' && encSub === 'kh' && khHasBook(b)) {
+        body += subTabBar(b, cnum) + khelfaBody(b, cnum);
     } else if (curTab === 'tafsir' && encSub === 'enc' && encHasBook(b)) {
         body += subTabBar(b, cnum) + encBody(b, ch, cnum);
     } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(TAFSIR_FULL[b.id])) {
@@ -1665,6 +1732,7 @@ async function viewChapter(b, kIn, keepTab) {
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
     $app.querySelectorAll('[data-subtab]').forEach(t => t.onclick = () => { encSub = t.dataset.subtab; viewChapter(b, n, true); window.scrollTo(0, 0); });
     $app.querySelectorAll('[data-tfinterp]').forEach(t => t.onclick = () => { tfInterp = t.dataset.tfinterp; store.set('ekhah-tfinterp.v1', tfInterp); viewChapter(b, n, true); window.scrollTo(0, 0); });
+    $app.querySelectorAll('[data-khcat]').forEach(t => t.onclick = () => { khCat = t.dataset.khcat; viewChapter(b, n, true); window.scrollTo(0, 0); });
     /* الشريط بيتسحب لآخر تبويب مفتوح من غير ما الصفحة تتحرك (١٤ ديسمبر) */
     centerTabs();
     requestAnimationFrame(centerTabs);
