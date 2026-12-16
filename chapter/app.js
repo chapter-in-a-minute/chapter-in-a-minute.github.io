@@ -197,8 +197,11 @@ const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['
    بالترتيب: الخلفية ← النقاط ← التفسير. باقي التابات بتتشال. */
 const isNewMode = ch => !!(ch && ch.p && ch.bg);
 const NEW_TABS = [['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير']];
-const tabsFor = (ch, hasApO, hasApD, hasReadIn) => isNewMode(ch) ? NEW_TABS
-  : TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
+const tabsFor = (ch, hasApO, hasApD, hasReadIn) => {
+  const base = isNewMode(ch) ? NEW_TABS
+    : TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
+  return base.concat(hasApO ? [['apolo', 'دفاعيات']] : [], hasApD ? [['apold', 'عقيدة']] : []);
+};
 
 // ---------- verse references ----------
 const ABBR = {
