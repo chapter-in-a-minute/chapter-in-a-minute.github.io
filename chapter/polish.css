@@ -966,3 +966,20 @@ html body #app#app#app#app .tfs .tfsec p.encsrc{
 .encwrap .tfs .tfsec:first-child p.summeta:first-child{ margin-top:0!important }
 .encwrap .tfs .tfsec:first-child h3.tfh:first-child{ margin-top:0!important }
 .encwrap .tfs .tfsec:first-child > *:first-child{ margin-top:0!important }
+
+/* سويتش النقاط: مختصر ⇄ مفصّل (قرار أبونا ١٦ ديسمبر ٢٠٢٦) */
+html body #app#app#app#app .ptbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important}
+html body #app#app#app#app .ptseg{
+  display:inline-flex!important;align-items:stretch!important;flex:0 0 auto!important;
+  border:1px solid rgba(165,129,31,.55)!important;border-radius:999px!important;
+  overflow:hidden!important;background:#fff!important
+}
+html body #app#app#app#app .ptseg .seg{
+  border:0!important;background:transparent!important;color:#8a7b6a!important;
+  font-family:inherit!important;font-size:calc(13px*var(--z))!important;font-weight:700!important;
+  padding:0 14px!important;min-height:38px!important;line-height:1!important;cursor:pointer!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  letter-spacing:0!important;box-shadow:none!important
+}
+html body #app#app#app#app .ptseg .seg + .seg{border-inline-start:1px solid rgba(165,129,31,.35)!important}
+html body #app#app#app#app .ptseg .seg.on{color:#800020!important;background:rgba(165,129,31,.14)!important}

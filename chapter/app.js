@@ -308,7 +308,9 @@ async function getSum(b) {
     SUM_FULL[b.id] = j; SUM_STATE[b.id] = 'ok'; return j;
   } catch (e) { SUM_STATE[b.id] = 'missing'; return undefined; }
 }
-const NEW_TABS = [['bg', 'الخلفية'], ['tafsir', 'التفسير']];   /* زر «النقاط» اتشال بقرار أبونا ١٦ ديسمبر ٢٠٢٦ */
+/* تاب النقاط رجع بقرار أبونا ١٦ ديسمبر ٢٠٢٦ (طلب سويتش مختصر ⇄ مفصّل)، ومكانه زي الأول:
+   الخلفية ← النقاط ← التفسير. الافتراضي «مختصر» (p) وبس لما المستخدم يغيّره بيشوف pts. */
+const NEW_TABS = [['bg', 'الخلفية'], ['pts', 'النقاط'], ['tafsir', 'التفسير']];
 /* الخلفيات الموسّعة (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/bg-<bookId>.json فيه خلفية يهودية/يونانية/جغرافية.
    بيتحمّل lazy، ولو الملف 404 أو الأقسام فاضية التاب بيفضل زي ما هو. */
 const BG_FULL = {}, BG_STATE = {};
@@ -540,6 +542,9 @@ let ptread = store.get('ekhah-ptread.v2', {});
 let zoom = store.get('ekhah-zoom.v1', 100);
 let pos = store.get('ekhah-pos.v2', {});
 let ptMode = store.get('ekhah-ptmode.v1', 'one');
+/* مستوى تفصيل النقاط (قرار أبونا ١٦ ديسمبر ٢٠٢٦): «مختصر» = p زي الأول (الافتراضي)،
+   «مفصّل» = pts بكل السند الآبائي. الإضافة مش استبدال: الافتراضي متغيّرش. */
+let ptSrc = store.get('ekhah-ptsrc.v1', 'p');
 let last = store.get('ekhah-last.v1', null);
 function lastTarget() {
     if (last && BOOKS.some(b => b.id === last.b)) { const b = BOOKS.find(x => x.id === last.b); const c = chByKey(b, last.n) || b.ch[0]; return { b, n: ck(c), c }; }
@@ -1473,11 +1478,15 @@ async function viewChapter(b, kIn, keepTab) {
             body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">${noteHTML}<div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === openIdx, c[2], ['t-teal', 't-gold', 't-indigo', 't-grey', 't-teal'][i % 5])).join('')}</div></div>`;
         }
     } else if (curTab === 'pts') {
-        const PTS = isNewMode(ch) ? ch.p : ch.pts;
+        const fullPts = Array.isArray(ch.pts) ? ch.pts : null;
+        const hasFull = !!(isNewMode(ch) && fullPts && fullPts.length);
+        const useFull = ptSrc === 'pts' && hasFull;
+        const PTS = useFull ? fullPts : (isNewMode(ch) ? ch.p : ch.pts);
         const total = PTS.length;
         if (ptIndex >= total) ptIndex = total - 1; if (ptIndex < 0) ptIndex = 0;
         const pct = total ? Math.round((ptIndex + 1) / total * 100) : 0;
-        body += `<div class="ptbar"><span class="ptn" id="ptn">${ar(ptIndex + 1)} من ${ar(total)}</span><button class="btn small" id="ptmode">${ptMode === 'one' ? 'عرض الكل' : 'واحد واحد'}</button></div><div class="prog"><i id="ptprog" style="width:${pct}%"></i></div>
+        const seg = hasFull ? `<div class="ptseg" role="group" aria-label="مستوى تفصيل النقاط"><button class="seg${useFull ? '' : ' on'}" data-ptsrc="p" aria-pressed="${useFull ? 'false' : 'true'}">مختصر</button><button class="seg${useFull ? ' on' : ''}" data-ptsrc="pts" aria-pressed="${useFull ? 'true' : 'false'}">مفصّل</button></div>` : '';
+        body += `<div class="ptbar"><span class="ptn" id="ptn">${ar(ptIndex + 1)} من ${ar(total)}</span>${seg}<button class="btn small" id="ptmode">${ptMode === 'one' ? 'عرض الكل' : 'واحد واحد'}</button></div><div class="prog"><i id="ptprog" style="width:${pct}%"></i></div>
         <input class="find" data-find="pt" placeholder="ابحث في نقاط الإصحاح" aria-label="بحث في النقاط">
         <div class="pts${ptMode === 'one' ? ' one' : ''}" id="ptbox">${PTS.map((p, j) => { const r = pr.includes(n + '.' + j); return `<div class="pt${r ? ' read' : ''}${j === ptIndex && ptMode === 'one' ? ' cur' : ''}" data-pt="${j}" role="button" tabindex="0" data-s="${esc(p.t)}"><span class="top"><span class="badge">${r ? '✓' : iso(ar(p.a) + (p.b !== p.a ? '–' + ar(p.b) : ''))}</span><span>${iconFor(p.t)}</span></span><span class="ptx">${refsHTML(p.t)}</span>${p.f && p.f.ar ? `<span class="pt-origin"><b>الأصل:</b> ${esc(p.f.ar)}${(() => { const _o = [p.f.who, p.f.work, p.f.loc].filter(x => x && String(x).trim()); return _o.length ? " — " + _o.map(esc).join(" · ") : ""; })()}</span>` : ''}${p.f && p.f.via === 'verse-level' ? (p.f.kind === 'coptic_writer' ? '<span class="pt-writer">تعليق مفسِّر</span>' : '<span class="pt-vlevel">سند على مستوى الآية</span>') : ''}${p.src ? `<span class="ptsrc">${esc(p.src)}</span>` : ''}</div>`; }).join('')}</div>
         <div class="pgnav" id="pgnav"><button class="btn" id="ptprev">السابق</button><button class="btn" id="ptnext">التالي</button></div>`;
@@ -1613,12 +1622,14 @@ async function viewChapter(b, kIn, keepTab) {
         });
     }
     if (curTab === 'pts') {
-        const total = ch.pts.length;
+        const ptList = (ptSrc === 'pts' && isNewMode(ch) && Array.isArray(ch.pts) && ch.pts.length) ? ch.pts : (isNewMode(ch) ? ch.p : ch.pts);
+        const total = ptList.length;
         const setPt = j => { ptIndex = Math.max(0, Math.min(total - 1, j)); savePos(key, { pt: ptIndex }); viewChapter(b, n, true); };
         const nx = document.getElementById('ptnext'), pv = document.getElementById('ptprev'), md = document.getElementById('ptmode');
         if (nx) nx.onclick = () => setPt(ptIndex + 1);
         if (pv) pv.onclick = () => setPt(ptIndex - 1);
         if (md) md.onclick = () => { ptMode = ptMode === 'one' ? 'all' : 'one'; store.set('ekhah-ptmode.v1', ptMode); viewChapter(b, n, true); };
+        document.querySelectorAll('[data-ptsrc]').forEach(t => t.onclick = () => { ptSrc = t.dataset.ptsrc; store.set('ekhah-ptsrc.v1', ptSrc); ptIndex = 0; savePos(key, { pt: 0 }); viewChapter(b, n, true); window.scrollTo(0, 0); });
         if (ptMode === 'one') {
             const cur = document.querySelector('.pt.cur');
             if (cur && st.pt != null) cur.scrollIntoView({ block: 'nearest' });
