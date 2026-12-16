@@ -13,7 +13,12 @@ BAD_H = ['تفسير سفر', 'الأنبا تكلا', 'st-takla', 'St-Takla', '
 import re
 # أثر الموقع أو سطر تنقّل — سطر سطر، والسطر لازم يكون كله تنقّل مش جملة شرح فيها الكلمة
 NAV_LINE = re.compile(r'^\s*(?:[\[<(\-–—•*]\s*)?(?:السابق|التالي|الصفحة السابقة|الصفحة التالية|الفهرس|فهرس|رجوع|عودة|أعلى الصفحة|الرئيسية|اضغط هنا|next|prev|previous|back|home|index)[\s:：\]>)•\-–—]*$', re.I)
-SITE_MARK = ['st-takla', 'الأنبا تكلا', 'انبا تكلا', 'takla.org']
+SITE_MARK = ['st-takla', 'takla.org', 'القراءات اليومية', 'تقصير الرابط',
+             'tak.la', 'تفاسير أصحاحات', 'Copy Copied']
+# سطر فاصل: ٣ رموز أو أكتر من _ - — = ~ * · ومفيهوش أي حرف أو رقم
+SEP_LINE = re.compile(r'^\s*[_\-\u2014=~*\u00b7]{3,}\s*$')
+# فوتر الموقع: سطر فيه قائمة من ٤ عناصر أو أكتر مفصولة بـ |
+PIPE_FOOTER = re.compile(r'^\s*[^|]+(?:\|[^|]+){3,}\s*$')
 
 def check_file(path):
     try:
@@ -32,7 +37,7 @@ def check_file(path):
             for ln in t.split('\n'):
                 l = ln.strip()
                 if not l: continue
-                if any(k.lower() in l.lower() for k in SITE_MARK) or NAV_LINE.match(l):
+                if any(k.lower() in l.lower() for k in SITE_MARK) or NAV_LINE.match(l) or PIPE_FOOTER.match(l) or SEP_LINE.match(l):
                     bad_t += 1; samples.append('t: ' + l[:50]); break
     if empty_t: errs.append('أقسام فاضية: %d' % empty_t)
     if bad_h: errs.append('عناوين breadcrumb: %d' % bad_h)
