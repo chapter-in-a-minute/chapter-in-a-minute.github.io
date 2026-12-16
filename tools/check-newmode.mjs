@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const NARRATIVE = new Set(['يعلن', 'يصف', 'يذكر', 'ثم', 'يقول', 'المزمور', 'اللازمة', 'يفتح', 'يبدأ',
   'يختم', 'يجيب', 'يعدد', 'يضيف', 'وينتقل', 'يشهد', 'يدعو', 'يطلب']);
-const POINTS = 10, WMIN = 20, WMAX = 32;
+const POINTS = 10, WMIN = 20, WMAX = 36, MAX_SPAN = 9;
 
 const args = process.argv.slice(2);
 const dirIdx = args.indexOf('--dir');
@@ -26,7 +26,7 @@ const numOf = x => { const n = Number(String(x).replace(/[٠-٩]/g, d => '٠١٢
 function checkChapter(ch) {
   const errs = [];
   const pts = ch.p || [];
-  if (pts.length !== POINTS) errs.push(`عدد النقاط ${pts.length} مش ${POINTS}`);
+  if (pts.length < POINTS) errs.push(`عدد النقاط ${pts.length} أقل من ${POINTS}`);
   const spans = [];
   pts.forEach((p, i) => {
     const a = numOf(p.a), b = numOf(p.b), t = String(p.t || '').trim();
@@ -41,9 +41,14 @@ function checkChapter(ch) {
   spans.sort((x, y) => x[0] - y[0]);
   let prev = 0;
   for (const [a, b] of spans) {
-    if (a !== prev + 1) errs.push(a === prev ? `تراكب عند الآية ${a}` : `فجوة من ${prev} إلى ${a}`);
+    if (a > prev + 1) errs.push(`فجوة من ${prev} إلى ${a}`);
+    else if (a < prev) errs.push(`تراكب أوسع من آية مشتركة عند الآية ${a}`);
     prev = Math.max(prev, b);
   }
+  const use = {};
+  for (const [a, b] of spans) for (let v = a; v <= b; v++) use[v] = (use[v] || 0) + 1;
+  const heavy = Object.keys(use).filter(v => use[v] > 3);
+  if (heavy.length) errs.push(`آيات داخلة في أكتر من ٣ نقاط: ${heavy.slice(0, 5).join(', ')}`);
   const nv = Array.isArray(ch.v) ? ch.v.length : null;
   if (nv && prev !== nv) errs.push(`التغطية بتخلص عند ${prev} مش ${nv}`);
   return errs;

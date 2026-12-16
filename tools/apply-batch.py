@@ -23,8 +23,9 @@ import re
 import sys
 
 # ===== الحدود (من مواصفة أبونا ١٦ ديسمبر ٢٠٢٦) =====
-POINTS_MIN, POINTS_MAX = 10, 10     # ١٠ نقاط للإصحاح
-WORDS_MIN, WORDS_MAX = 20, 32       # ٢٠–٣٢ كلمة لنص النقطة
+POINTS_MIN = 10        # ١٠ نقاط على الأقل (أكتر مسموح لو الإصحاح طويل)
+MAX_SPAN = 9           # حد ٩ آيات للنقطة الواحدة
+WORDS_MIN, WORDS_MAX = 20, 36       # ٢٠–٣٦ كلمة لنص النقطة (قرار أبونا ١٦ ديسمبر)
 REQUIRED = ('book_id', 'chapter', 'p', 'bg')
 # الافتتاح السردي (تعريف أبونا ١٦ ديسمبر ٢٠٢٦): النقطة تبدأ بكلمة من دول = مرفوضة
 NARRATIVE = {'يعلن','يصف','يذكر','ثم','يقول','المزمور','اللازمة','يفتح','يبدأ','يختم',
@@ -144,8 +145,8 @@ def check_chapter(root, d):
 
     # النقاط: العدد والتغطية والطول والافتتاح والتنصيص
     pts = d['p'] or []
-    if not (POINTS_MIN <= len(pts) <= POINTS_MAX):
-        errs.append('عدد النقاط %d، والمطلوب %d' % (len(pts), POINTS_MIN))
+    if len(pts) < POINTS_MIN:
+        errs.append('عدد النقاط %d أقل من %d' % (len(pts), POINTS_MIN))
     spans = []
     for i, p in enumerate(pts, 1):
         a, b = num(p.get('a')), num(p.get('b'))
@@ -155,6 +156,7 @@ def check_chapter(root, d):
             continue
         if a > b:
             errs.append('نقطة %d: البداية %d بعد النهاية %d' % (i, a, b))
+
         if ns and (a < 1 or b > len(ns)):
             errs.append('نقطة %d: المدى %d-%d برّه الآيات ١-%d' % (i, a, b, len(ns)))
         w = len(words(t))
@@ -171,6 +173,145 @@ def check_chapter(root, d):
                 if len(norm(q).split()) >= 3 and norm(q) not in hay:
                     errs.append('نقطة %d (%d-%d): تنصيص مش حرفي من الآيات — «%s»' % (i, a, b, q[:40]))
         spans.append((a, b))
+
+    # المدى لازم يقف عند عدد آيات المصدر نفسه — مش عند الرقم اللي في الملف
+    srcp2 = os.path.join(root, 'chapter', 'data', bk['file'])
+    if os.path.exists(srcp2) and spans:
+        try:
+            sb = json.load(open(srcp2, encoding='utf-8'))
+            sch2 = find_chapter(sb, d['chapter'])
+            nv2 = len(sch2.get('v') or []) if sch2 else 0
+            if nv2 and max(b for _, b in spans) > nv2:
+                errs.append('آخر نقطة بتوصل %d والمصدر عنده %d آية' % (max(b for _, b in spans), nv2))
+        except Exception:
+            pass
+
+    # التغطية (قرار أبونا ١٦ ديسمبر): من ١ لآخر آية بلا فجوة · التراكب المسموح: a = b السابق فقط
+    # · ممنوع تراكب أوسع · ممنوع آية في أكتر من ٣ نقاط
+    spans.sort()
+    if spans:
+        if spans[0][0] != 1:
+            errs.append('التغطية بتبدأ من %d مش من ١' % spans[0][0])
+        prev = 0
+        for a, b in spans:
+            if a > prev + 1:
+                errs.append('فجوة: من %d لـ%d' % (prev, a))
+            elif a < prev:
+                errs.append('تراكب أوسع من آية مشتركة عند الآية %d' % a)
+            prev = max(prev, b)
+        if ns and prev != len(ns):
+            errs.append('التغطية بتخلص عند %d مش %d' % (prev, len(ns)))
+        use = {}
+        for a, b in spans:
+            for v in range(a, b + 1):
+                use[v] = use.get(v, 0) + 1
+        heavy = [v for v, n in use.items() if n > 3]
+        if heavy:
+            errs.append('آيات داخلة في أكتر من ٣ نقاط: %s' % ', '.join(map(str, heavy[:5])))
+
+    return errs, {'book': bk, 'chapter': chent, 'verses': len(ns), 'points': len(pts)}
+
+    return errs, {}
+
+    # السفر في books.json؟
+    bp = os.path.join(root, 'chapter', 'books.json')
+    if not os.path.exists(bp):
+        return ['مفيش chapter/books.json في %s' % root], {}
+    books = json.load(open(bp, encoding='utf-8'))['books']
+    bid = str(d['book_id']).strip().lower()
+    bk = next((b for b in books if str(b.get('id')).lower() == bid), None)
+    if not bk:   # مطابقة بالاسم لو الكود مختلف
+        names = {str(d.get(k) or '').strip() for k in ('book', 'book_index')}
+        bk = next((b for b in books if str(b.get('name')).strip() in names), None)
+    if not bk:
+        return ['السفر %r مش في books.json (ولا %r/%r)' % (d['book_id'], d.get('book'), d.get('book_index'))], {}
+
+    chn = num(d['chapter'])
+    if chn is None:
+        # إضافة بمفتاح (زي «3ب») — بتتحل من المصدر، وbooks.json بيحسبها على إصحاحها الأم
+        srcp0 = os.path.join(root, 'chapter', 'data', bk['file'])
+        try:
+            sbook0 = json.load(open(srcp0, encoding='utf-8'))
+            t0 = find_chapter(sbook0, d['chapter'])
+            chn = num(t0['n']) if t0 else None
+        except Exception:
+            chn = None
+        if chn is None:
+            return errs + ['إصحاح مش معروف: %r' % d['chapter']], {}
+    chent = next((c for c in bk['ch'] if num(c['n']) == chn), None)
+    if not chent:
+        return errs + ['الإصحاح %s مش في books.json للسفر %s' % (d['chapter'], d['book_id'])], {}
+
+    # الآيات: ملف الباني بيسلّم العدد (int)، وممكن كمان قائمة {n,t}
+    vv = d.get('verses')
+    if isinstance(vv, int) or (isinstance(vv, str) and num(vv) is not None):
+        nverses = num(vv)
+        ns = list(range(1, nverses + 1)) if nverses else []
+    else:
+        verses = vv or []
+        ns = [num(v.get('n')) for v in verses]
+        if None in ns:
+            errs.append('فيه آية رقمها مش رقم')
+        elif ns != list(range(1, len(ns) + 1)):
+            errs.append('أرقام الآيات مش متسلسلة من ١ لـ%d: %s…' % (len(ns), ns[:6]))
+        nverses = len(ns)
+        # عدد الآيات لازم يطابق قاعدة الآيات في المصدر (c في books.json = عدد النقاط، مش الآيات)
+        srcp = os.path.join(root, 'chapter', 'data', bk['file'])
+        if os.path.exists(srcp):
+            try:
+                sbook = json.load(open(srcp, encoding='utf-8'))
+                sch = next((c for c in sbook if num(c.get('n')) == chn), None)
+                if sch is not None and sch.get('v') and len(sch['v']) != len(ns):
+                    errs.append('عدد الآيات %d، والمصدر عنده %d — قاعدة الآيات مختلفة' % (len(ns), len(sch['v'])))
+            except Exception as e:
+                errs.append('مش قادر أقرا المصدر %s (%s)' % (bk['file'], e))
+        for v in (vv if isinstance(vv, list) else []):
+            if not (v.get('t') or '').strip():
+                errs.append('آية %s نصها فاضي' % v.get('n'))
+                break
+
+    # النقاط: العدد والتغطية والطول والافتتاح والتنصيص
+    pts = d['p'] or []
+    if len(pts) < POINTS_MIN:
+        errs.append('عدد النقاط %d أقل من %d' % (len(pts), POINTS_MIN))
+    spans = []
+    for i, p in enumerate(pts, 1):
+        a, b = num(p.get('a')), num(p.get('b'))
+        t = (p.get('t') or '').strip()
+        if a is None or b is None:
+            errs.append('نقطة %d: a/b مش أرقام' % i)
+            continue
+        if a > b:
+            errs.append('نقطة %d: البداية %d بعد النهاية %d' % (i, a, b))
+
+        if ns and (a < 1 or b > len(ns)):
+            errs.append('نقطة %d: المدى %d-%d برّه الآيات ١-%d' % (i, a, b, len(ns)))
+        w = len(words(t))
+        if not (WORDS_MIN <= w <= WORDS_MAX):
+            errs.append('نقطة %d (%d-%d): %d كلمة، والحد %d-%d' % (i, a, b, w, WORDS_MIN, WORDS_MAX))
+        first = norm(t).split()[0] if norm(t) else ''
+        if first in NARRATIVE:
+            errs.append('نقطة %d (%d-%d): افتتاح سردي — بتبدأ بـ«%s»' % (i, a, b, first))
+        # التنصيص الحرفي: أي «…» أو "…" في النقطة لازم يكون موجود في آيات مداها
+        qs = re.findall(r'«(.+?)»', t) + re.findall(r'"(.+?)"', t)
+        if qs and isinstance(vv, list) and a <= b <= len(vv):
+            hay = norm(' '.join((vv[k - 1].get('t') or '') for k in range(a, b + 1)))
+            for q in qs:
+                if len(norm(q).split()) >= 3 and norm(q) not in hay:
+                    errs.append('نقطة %d (%d-%d): تنصيص مش حرفي من الآيات — «%s»' % (i, a, b, q[:40]))
+        spans.append((a, b))
+
+    # المدى لازم يقف عند عدد آيات المصدر نفسه — مش عند الرقم اللي في الملف
+    srcp2 = os.path.join(root, 'chapter', 'data', bk['file'])
+    if os.path.exists(srcp2) and spans:
+        try:
+            sb = json.load(open(srcp2, encoding='utf-8'))
+            sch2 = find_chapter(sb, d['chapter'])
+            nv2 = len(sch2.get('v') or []) if sch2 else 0
+            if nv2 and max(b for _, b in spans) > nv2:
+                errs.append('آخر نقطة بتوصل %d والمصدر عنده %d آية' % (max(b for _, b in spans), nv2))
+        except Exception:
+            pass
 
     # تغطية متصلة: من ١ لآخر آية بلا فجوة ولا تراكب
     spans.sort()
