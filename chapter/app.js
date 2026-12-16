@@ -1399,9 +1399,10 @@ async function viewChapter(b, kIn, keepTab) {
             if (ownList.length) body += `<h3 class="aph">${newList.length ? 'من تفسير الإصحاح' : 'شبهات وردود'} <span class="aqhn">${ar(ownList.length)}</span></h3><div class="secs">${apoloBoxes(ownList, 'o', openIdx, newList.length ? 1000 : 0)}</div>`;
             if (!newList.length && !ownList.length) body += `<div class="box">لا يوجد محتوى دفاعي لهذا الإصحاح بعد.</div>`;
         } else {
-            /* قسم العقيدة: المادة من تطبيق «بدع وهرطقات» — نفس الأبواب والعناصر والشواهد، بتتحدّث لوحدها */
-            if (window.aqTabShell) body += aqTabShell(b, n);
+            /* قسم العقيدة داخل الإصحاح: العقائد المستخرجة من تفسير الإصحاح نفسه بس.
+               البحث في كل العقائد مكانه تطبيق «بدع وهرطقات». */
             if (list.length) body += `<h3 class="aph">عقائد من تفسير الإصحاح</h3><input class="find" data-find="ap" placeholder="ابحث في العقائد" aria-label="بحث في العقيدة"><div class="secs">${apoloBoxes(list, 'd', st.ap == null ? -1 : st.ap, 0)}</div>`;
+            else body += `<div class="box"><b>لا عقائد مستخرجة من تفسير هذا الإصحاح</b><br>زر «عقيدة» هنا بيعرض العقائد اللي جوه تفسير الإصحاح بس. للبحث في كل العقائد، افتح تطبيق «بدع وهرطقات».</div>`;
         }
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
