@@ -167,59 +167,82 @@ def check_chapter(root, d):
     return errs, {'book': bk, 'chapter': chent, 'verses': len(ns), 'points': len(pts)}
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--root', required=True, help='جذر الشجرة (worktree من origin/main)')
-    ap.add_argument('--file', required=True, help='ملف الإصحاح الوارد')
-    ap.add_argument('--dry-run', action='store_true', help='يفحص ويطبع الفرق، ومش بيكتب')
-    a = ap.parse_args()
-
-    d = json.load(open(a.file, encoding='utf-8'))
-    errs, st = check_chapter(a.root, d)
+def apply_one(root, d, dry_run):
+    """يطبّق إصحاحًا واحدًا. بيرجع True لو نجح."""
+    errs, st = check_chapter(root, d)
     if errs:
         print('❌ الإصحاح مرفوض — %d مخالفة:' % len(errs))
         for e in errs:
             print('  - ' + e)
-        sys.exit(1)
-
-    bk, chent = st['book'], st['chapter']
-    src = os.path.join(a.root, 'chapter', 'data', bk['file'])
+        return False
+    bk = st['book']
+    src = os.path.join(root, 'chapter', 'data', bk['file'])
     if not os.path.exists(src):
-        die('ملف المصدر مش موجود: %s' % src)
+        print('وقفت: ملف المصدر مش موجود: %s' % src, file=sys.stderr)
+        return False
     book = json.load(open(src, encoding='utf-8'))
     chn = num(d['chapter'])
     target = next((c for c in book if num(c['n']) == chn), None)
     if target is None:
-        die('الإصحاح %d مش موجود في المصدر %s' % (chn, bk['file']))
+        print('وقفت: الإصحاح %d مش موجود في المصدر %s' % (chn, bk['file']), file=sys.stderr)
+        return False
 
-    before = {'آيات': len(target.get('v') or []), 'نقاط': len(target.get('pts') or []),
+    before = {'آيات': len(target.get('v') or []), 'نقاط': len(target.get('p') or target.get('pts') or []),
               'عنوان': target.get('t')}
-    # الحقول الجديدة بتتكتب باسمها زي ما وصلت — pts القديمة ماتتلمسش
-    # (العرض في ٣ تابات شغل واجهة مع وكيل التطبيق: bg ← p ← tafseer)
     if isinstance(d.get('verses'), list):
         target['v'] = d['verses']
     if d.get('chapter_title') is not None:
         target['t'] = d['chapter_title']
-    target['p'] = [{'a': num(p['a']), 'b': num(p['b']), 't': p['t'].strip()} for p in d['p']]
+    target['p'] = [{'a': num(x['a']), 'b': num(x['b']), 't': x['t'].strip()} for x in d['p']]
     for k in ('bg', 'order', 'bsrc', 'tafseer'):
         if d.get(k) is not None:
             target[k] = d[k]
 
     after = {'آيات': len(target.get('v') or []), 'نقاط': len(target.get('p') or []),
              'عنوان': target.get('t')}
-    print('✅ الإصحاح عدّى كل الفحوص: %s %d — %s' % (bk['name'], chn, d.get('chapter_title') or ''))
+    print('✅ %s %d — %s' % (bk['name'], chn, d.get('chapter_title') or ''))
     print('   قبل: آيات %(آيات)d · نقاط %(نقاط)d · عنوان %(عنوان)s' % before)
     print('   بعد: آيات %(آيات)d · نقاط %(نقاط)d · عنوان %(عنوان)s' % after)
-    print('   النقاط الجديدة: %s' % ' · '.join('%s-%s' % (p['a'], p['b']) for p in target['p']))
-    print('   تابات: %s' % ' ← '.join(d.get('order') or []))
+    print('   النقاط: %s' % ' · '.join('%s-%s' % (x['a'], x['b']) for x in target['p']))
 
+    if dry_run:
+        return True
+    json.dump(book, open(src, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('   اتكتب: %s' % src)
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', required=True, help='جذر الشجرة (worktree من origin/main)')
+    ap.add_argument('--file', required=True, help='ملف إصحاح واحد أو ملف مجمّع (مصفوفة إصحاحات)')
+    ap.add_argument('--dry-run', action='store_true', help='يفحص ويطبع، ومش بيكتب')
+    a = ap.parse_args()
+
+    d = json.load(open(a.file, encoding='utf-8'))
+    # البناة بيسلّموا ساعات إصحاح واحد، وساعات ملف مجمّع لكل سفر (مصفوفة)
+    items = d if isinstance(d, list) else [d]
+    if isinstance(d, dict) and isinstance(d.get('chapters'), list):
+        items = d['chapters']
+    print('الملف: %s · %d إصحاح' % (os.path.basename(a.file), len(items)))
+
+    ok = 0
+    for it in items:
+        if not isinstance(it, dict):
+            print('❌ عنصر مش كائن: %r' % type(it).__name__)
+            continue
+        if apply_one(a.root, it, a.dry_run):
+            ok += 1
+        else:
+            print('   ↑ وقفت على %s %s' % (it.get('book_id'), it.get('chapter')))
+
+    print('— النتيجة: %d من %d عدّوا' % (ok, len(items)))
     if a.dry_run:
         print('dry-run خلص — مفيش كتابة.')
-        return
-
-    json.dump(book, open(src, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('اتكتب: %s' % src)
-    print('الخطوة اللي بعدها: python3 tools/split_chapters.py ثم node tools/stamp.mjs --dir . ثم node tools/gate.mjs --dir .')
+    else:
+        print('الخطوة اللي بعدها: python3 tools/split_chapters.py ثم node tools/stamp.mjs --dir . ثم node tools/gate.mjs --dir .')
+    if ok != len(items):
+        sys.exit(1)
 
 
 if __name__ == '__main__':
