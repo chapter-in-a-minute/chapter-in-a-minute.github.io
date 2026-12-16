@@ -54,7 +54,7 @@ def items(d):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--root',required=True); ap.add_argument('--file',required=True)
-    ap.add_argument('--book'); ap.add_argument('--only'); ap.add_argument('--dry-run',action='store_true')
+    ap.add_argument('--book'); ap.add_argument('--only'); ap.add_argument('--chapters'); ap.add_argument('--dry-run',action='store_true')
     a=ap.parse_args()
     data=json.load(open(a.file,encoding='utf-8'))
     base=os.path.basename(a.file).split('-')[0].split('.')[0]
@@ -62,6 +62,13 @@ def main():
     books=bi if isinstance(bi,list) else bi.get('books',[])
     byid={b['id'].lower():b for b in books}
     only=set(x.strip() for x in a.only.split(',')) if a.only else None
+    allow=set()
+    if a.chapters:
+        for part in a.chapters.split(','):
+            part=part.strip()
+            if '-' in part:
+                lo,hi=part.split('-'); allow.update(range(int(lo),int(hi)+1))
+            elif part: allow.add(int(part))
     cache={}; done={}; skipped=[]
     for hint,c in items(data):
         b=resolve(hint or base,byid,a.book)
@@ -74,6 +81,7 @@ def main():
         chs=book['chapters'] if isinstance(book,dict) and 'chapters' in book else book
         if isinstance(chs,dict): chs=list(chs.values())
         n=num(c.get('n') if c.get('n') is not None else c.get('chapter'))
+        if allow and n not in allow: continue
         tgt=next((x for x in chs if isinstance(x,dict) and num(x.get('n'))==n),None)
         if tgt is None: skipped.append((fid,n)); continue
         add=c.get('add')
