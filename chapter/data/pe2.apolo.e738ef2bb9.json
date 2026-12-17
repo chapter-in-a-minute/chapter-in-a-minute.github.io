@@ -31,7 +31,8 @@
       "url": "https://drghaly.com/articles/12859",
       "date": "17 سبتمبر 2015"
      }
-    ]
+    ],
+    "origin": "ghaly"
    },
    {
     "title": "هل تكتب رسالة بطرس الثانية بلغة لا تناسب صيادًا جليليًا؟",
@@ -53,7 +54,8 @@
       "url": "https://drghaly.com/articles/14020",
       "date": "9 مايو 2018"
      }
-    ]
+    ],
+    "origin": "ghaly"
    }
   ],
   "doctrines": [
@@ -82,7 +84,8 @@
      "url": "",
      "date": ""
     },
-    "note": "نص عربي منقول حرفيًا من صفحة التفسير على st-takla (نقلها القمص تادرس عن الأب)."
+    "note": "نص عربي منقول حرفيًا من صفحة التفسير على st-takla (نقلها القمص تادرس عن الأب).",
+    "origin": "tadros"
    }
   ]
  },
@@ -106,7 +109,8 @@
        "url": "https://drghaly.com/articles/14563",
        "date": "22 فبراير 2019"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "هل تعبير «النبوية» يشير إلى العهد الجديد؟",
@@ -128,7 +132,8 @@
        "url": "https://drghaly.com/articles/12133",
        "date": "12 فبراير 2013"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "كيف يعصم الله النبي في الوحي ولا يعصم تصرفاته؟",
@@ -146,7 +151,8 @@
        "url": "https://drghaly.com/articles/11813",
        "date": "10 يوليو 2012"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "هل ملكوت المسيح أبدي أم له نهاية؟",
@@ -164,7 +170,8 @@
        "url": "https://drghaly.com/articles/11558",
        "date": "5 أبريل 2012"
       }
-     ]
+     ],
+     "origin": "ghaly"
     }
    ],
    "doctrines": []
@@ -188,7 +195,8 @@
        "url": "https://drghaly.com/articles/15343",
        "date": "22 يناير 2021"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "هل الشياطين مقيدة في الهاوية أم تجول في الأرض؟",
@@ -215,7 +223,8 @@
        "url": "https://drghaly.com/articles/15344",
        "date": "23 يناير 2021"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "هل أخطأ بطرس في اسم «بلعام»؟ وهل قصته حقيقية؟",
@@ -238,7 +247,8 @@
        "url": "https://drghaly.com/articles/12141",
        "date": "15 مارس 2013"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "هل «أبناء الله» في الكتاب ملائكة ساقطون؟",
@@ -256,7 +266,8 @@
        "url": "https://drghaly.com/articles/12415",
        "date": "23 يونيو 2014"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "هل ذكر الكتاب «الثقوب السوداء»؟",
@@ -274,7 +285,8 @@
        "url": "https://drghaly.com/articles/11685",
        "date": "8 مايو 2012"
       }
-     ]
+     ],
+     "origin": "ghaly"
     }
    ],
    "doctrines": []
@@ -307,7 +319,8 @@
        "url": "https://drghaly.com/articles/11045",
        "date": "27 يوليو 2011"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "هل يوجد نصوص في الكتاب تشهد على أنه تم تحريفه؟",
@@ -325,7 +338,8 @@
        "url": "https://drghaly.com/articles/11794",
        "date": "30 يونيو 2012"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "هل قال العهد الجديد إن المجيء الثاني في زمن التلاميذ؟",
@@ -347,7 +361,8 @@
        "url": "https://drghaly.com/articles/14439",
        "date": "21 يناير 2019"
       }
-     ]
+     ],
+     "origin": "ghaly"
     },
     {
      "title": "هل عدم حصول عيسو على التوبة يناقض أن الرب يقبل الجميع؟",
@@ -365,7 +380,8 @@
        "url": "https://drghaly.com/articles/11650",
        "date": "20 أبريل 2012"
       }
-     ]
+     ],
+     "origin": "ghaly"
     }
    ],
    "doctrines": []
