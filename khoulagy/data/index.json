@@ -393,71 +393,202 @@
     {
      "id": "gregory",
      "title": "القداس الغريغوري",
-     "sub": "للقديس غريغوريوس الناطق بالإلهيات",
+     "sub": "للقديس غريغوريوس الناطق بالإلهيات — النص الكامل",
      "kind": "liturgy",
-     "n": 6,
+     "n": 4,
      "groups": [
       {
-       "title": "تقديم الحمل",
+       "title": "صلاة الحجاب والصلح",
        "items": [
         {
-         "id": "gregory-offertory",
-         "title": "تقديم الحمل",
+         "id": "g01",
+         "title": "صلاة الحجاب",
+         "file": "gregory"
+        },
+        {
+         "id": "g02",
+         "title": "صلاة الصلح",
+         "file": "gregory"
+        },
+        {
+         "id": "g03",
+         "title": "قبلوا بعضكم بعضا",
+         "file": "gregory"
+        },
+        {
+         "id": "g04",
+         "title": "صلاه صلح اخرى",
          "file": "gregory"
         }
        ]
       },
       {
-       "title": "قداس الموعوظين",
+       "title": "الأنافورا والتقديس",
        "items": [
         {
-         "id": "gregory-catechumens",
-         "title": "قداس الموعوظين",
+         "id": "g05",
+         "title": "مستحق و عادل",
+         "file": "gregory"
+        },
+        {
+         "id": "g06",
+         "title": "ايها الكائن السيد الرب",
+         "file": "gregory"
+        },
+        {
+         "id": "g07",
+         "title": "انت هو القيام حولك / قدوس قدوس",
+         "file": "gregory"
+        },
+        {
+         "id": "g08",
+         "title": "حولت لى العقوبه خلاص",
+         "file": "gregory"
+        },
+        {
+         "id": "g09",
+         "title": "اتيت الى الذبح مثل حمل",
+         "file": "gregory"
+        },
+        {
+         "id": "g10",
+         "title": "اقدم لك مشورات حريتى",
+         "file": "gregory"
+        },
+        {
+         "id": "g11",
+         "title": "لانك فى الليله / اخذت حبز / الرشومات",
+         "file": "gregory"
+        },
+        {
+         "id": "g12",
+         "title": "اخذت كاسا ومزجتها",
+         "file": "gregory"
+        },
+        {
+         "id": "g13",
+         "title": "فى كل مره تاكلون / فيما نحن نصنع",
+         "file": "gregory"
+        },
+        {
+         "id": "g14",
+         "title": "صلوات التقديس",
+         "file": "gregory"
+        },
+        {
+         "id": "g15",
+         "title": "الطلبه: ثبت اساس الكنيسه",
          "file": "gregory"
         }
        ]
       },
       {
-       "title": "الأنافورا",
+       "title": "الأواشي والطلبات",
        "items": [
         {
-         "id": "gregory-anaphora",
-         "title": "الأنافورا",
+         "id": "g16",
+         "title": "اوشية السلام",
+         "file": "gregory"
+        },
+        {
+         "id": "g17",
+         "title": "أوشية الآباء",
+         "file": "gregory"
+        },
+        {
+         "id": "g18",
+         "title": "إوشية الملوك والحكام",
+         "file": "gregory"
+        },
+        {
+         "id": "g19",
+         "title": "آوشية القرابين و الذين فى السبى",
+         "file": "gregory"
+        },
+        {
+         "id": "g20",
+         "title": "لحن جيه ناى نان / ارحمنا يا الله",
+         "file": "gregory"
+        },
+        {
+         "id": "g21",
+         "title": "وحدانيه القب / شفاءا للمرضي",
+         "file": "gregory"
+        },
+        {
+         "id": "g22",
+         "title": "خلاص هذا الموضع",
+         "file": "gregory"
+        },
+        {
+         "id": "g23",
+         "title": "مجمع القديسين",
+         "file": "gregory"
+        },
+        {
+         "id": "g24",
+         "title": "القارئون فليقولوا (ترحيم)",
+         "file": "gregory"
+        },
+        {
+         "id": "g25",
+         "title": "بصلوات و شفاعات / لحن افتشى كى",
+         "file": "gregory"
+        },
+        {
+         "id": "g26",
+         "title": "إذكر يا رب / رى افمفئى",
+         "file": "gregory"
+        },
+        {
+         "id": "g27",
+         "title": "حل واغفر / فول أيفول",
+         "file": "gregory"
+        },
+        {
+         "id": "g28",
+         "title": "لكى بهذا / هينا نيم خين",
          "file": "gregory"
         }
        ]
       },
       {
-       "title": "القسمة",
+       "title": "القسمة والتناول والختام",
        "items": [
         {
-         "id": "gregory-fraction",
-         "title": "القسمة",
+         "id": "g29",
+         "title": "مقدمه القسمه المقدسة",
          "file": "gregory"
-        }
-       ]
-      },
-      {
-       "title": "التناول",
-       "items": [
+        },
         {
-         "id": "gregory-communion",
-         "title": "التناول",
+         "id": "g30",
+         "title": "يا من بارك في ذلك الزمان / فيئيطاف",
          "file": "gregory"
-        }
-       ]
-      },
-      {
-       "title": "الختام",
-       "items": [
+        },
         {
-         "id": "gregory-dismissal",
-         "title": "الختام",
+         "id": "g31",
+         "title": "قسمه للابن",
+         "file": "gregory"
+        },
+        {
+         "id": "g32",
+         "title": "خلصت حقا",
+         "file": "gregory"
+        },
+        {
+         "id": "g33",
+         "title": "الإعتراف (آمين آمين آمين)",
+         "file": "gregory"
+        },
+        {
+         "id": "g34",
+         "title": "بعد التناول و الانصراف",
          "file": "gregory"
         }
        ]
       }
-     ]
+     ],
+     "ready": true
     },
     {
      "id": "cyril",
