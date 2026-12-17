@@ -477,6 +477,11 @@ function addNote(bid, ch, v1, v2, label) {
 function sup(bid, ch, v1, v2, label) {
     return `<sup class="rn">${refBtn(bid, ch, v1, v2, ar(addNote(bid, ch, v1, v2, label)))}</sup>`;
 }
+/* كلمة عبرية/يونانية/قبطية بلون مختلف (طلب أبونا ١٧ ديسمبر ٢٠٢٦ · لون مقترح ومحسوب: #0B5F7A نهاري 7.16:1 · #9BDCF0 ليلي 11.33:1) */
+function ancWrap(html) {
+    const RE = /[\u0590-\u05FF\u0370-\u03FF\u2C80-\u2CFF][\u0590-\u05FF\u0370-\u03FF\u2C80-\u2CFF\u0300-\u036F\u05B0-\u05C7 \u05F3\u05F4\u2019]*/g;
+    return String(html).split(/(<[^>]*>)/).map(seg => seg.charAt(0) === '<' ? seg : seg.replace(RE, m => '<span class="anc">' + m + '</span>')).join('');
+}
 function refsHTML(s) {
     let t = esc(s);
     if (NOTES) {
@@ -490,7 +495,7 @@ function refsHTML(s) {
         return refBtn(bid, unar(ch), unar(v1), v2 ? unar(v2) : '', m);
     });
     // أي رقم أو مرجع فاضل في النص بيتعزل LTR عشان ما يتقلبش
-    return isoText(out);
+    return isoText(ancWrap(out));
 }
 
 function ltrRuns(t) {

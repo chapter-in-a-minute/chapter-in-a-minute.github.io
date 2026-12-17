@@ -1080,3 +1080,9 @@ html[data-theme=dark] body #app#app #vlist .v,html[data-theme=night] body #app#a
 html[data-theme=dark] body #app#app .apvs .v,html[data-theme=night] body #app#app .apvs .v{color:#F2AFC0!important}
 html[data-theme=dark] body #app#app .tabt.on,html[data-theme=night] body #app#app .tabt.on,
 html[data-theme=dark] body #app#app .tabt[aria-selected="true"],html[data-theme=night] body #app#app .tabt[aria-selected="true"]{color:#F6DFAE!important}
+
+/* تمييز الكلمات بالعبرية/اليونانية/القبطية (موافقة أبونا ١٧ ديسمبر ٢٠٢٦) — لون واحد ثابت في كل الشاشات */
+html body #app .anc,html body #app .anc b,html body #app .anc bdi{color:#0B5F7A!important;font-weight:600}
+html[data-theme=dark] body #app .anc,html[data-theme=night] body #app .anc,
+html[data-theme=dark] body #app .anc b,html[data-theme=night] body #app .anc b,
+html[data-theme=dark] body #app .anc bdi,html[data-theme=night] body #app .anc bdi{color:#9BDCF0!important}
