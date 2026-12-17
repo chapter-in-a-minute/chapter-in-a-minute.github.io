@@ -904,7 +904,8 @@ function apoloBoxes(list, kind, openIdx, offset) {
         if ((b.more || []).length) inner += '<div class="apfs"><p class="cap aplab">مصادر أخرى</p>' + b.more.map(m => '<p class="cap"><a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.name) + (m.type ? ' · ' + esc(m.type) : '') + '</a></p>').join('') + '</div>';
         if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote>${f.url ? `<p class="cap"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source || 'المصدر')}</a></p>` : ''}</details>`).join('')}</div>`;
         const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('') + (b.origin && ORIGIN_LBL[b.origin] ? `<span class="aporg">${esc(ORIGIN_LBL[b.origin])}</span>` : '');
-        const srch = b.title + ' ' + (b.objection || (b.body || []).join(' ')) + ' ' + (b.tags || []).join(' ') + ' ' + (b.who || '') + ' ' + (b.quote || '') + ' ' + (b.note || '') + ' ' + (b.srcs || []).concat(b.more || []).map(s => s.name).join(' ') + ' ' + (b.src || []).map(s => (s.title || '') + ' ' + (s.date || '')).join(' ');
+        const bodyTxt = Array.isArray(b.body) ? b.body.join(' ') : (typeof b.body === 'string' ? b.body : '');
+        const srch = b.title + ' ' + (b.objection || bodyTxt) + ' ' + (b.tags || []).join(' ') + ' ' + (b.who || '') + ' ' + (b.quote || '') + ' ' + (b.note || '') + ' ' + (b.srcs || []).concat(b.more || []).map(s => s.name).join(' ') + ' ' + (b.src || []).map(s => (s.title || '') + ' ' + (s.date || '')).join(' ');
         return cardSection(offset + i, `<span class="cd-tl">${esc(b.title)}</span>${tags ? `<span class="aptags">${tags}</span>` : ''}`, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
     }).join('');
 }
