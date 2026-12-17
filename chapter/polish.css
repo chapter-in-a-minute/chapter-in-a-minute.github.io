@@ -730,6 +730,13 @@ html body #app#app#app#app .pcard.chpc .pcn{
 :root[data-theme=dark] #app#app#app#app .chchip,
 :root[data-theme=dark] #app#app#app#app .pcard.chpc .pcn{
   color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-theme=night] body #app#app#app#app .cdxcta{
+  background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
+  -webkit-text-fill-color:currentColor!important}
+html[data-theme=night] body #app#app#app#app .cdxcta .k,
+html[data-theme=night] body #app#app#app#app .cdxcta .ring b{
+  background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#8a6a1f!important}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme=light]) #app#app#app#app .p-bkn,
   :root:not([data-theme=light]) #app#app#app#app .p-h-k,
@@ -1124,3 +1131,28 @@ html[data-theme=dark] body #app .aporig,html[data-theme=night] body #app .aporig
 #syncbar .sbbar i{display:block;height:100%;width:0;background:#fff;transition:width .25s}
 .syncoffer{position:fixed;inset-inline:12px;bottom:12px;z-index:9998;padding:12px 14px;border-radius:14px;border:1px solid #0f766e;background:#fff;color:#0f766e;font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.12);cursor:pointer}
 html[data-theme=dark] .syncoffer{background:#12201f;color:#7dd3c8;border-color:#2c4a48}
+
+/* ── كارت «ابدأ القراءة» في الوضع الليلي (١٧ ديسمبر ٢٠٢٦) ─────────────────────────
+   في aq.css كتلة GOLD-BTN بتحط على .cdxcta نفسه background-clip:text مع تدرّج ذهبي.
+   فالعنوان الطويل كان بيتدهن مرتين: مرة أبيض جوه .n (مقطوع بـellipsis) ومرة تدرّج
+   من الأب بطوله الكامل، فيطلع ذهب فوق النص الأبيض وتحت حلقة النسبة (تداخل واضح
+   على ٣٩٠ و٤٢٨ في الوضع الليلي).
+   الحل: الأب ما يرسمش نص خالص، والتدرّج يفضل على «ابدأ القراءة» وعلى النسبة بس.
+   الوضع النهاري ما اتغيّرش: .cdxcta عنده هناك background-image:none وborder-box
+   أصلًا (مقاس على اللايف) — القواعد دي مقيّدة بالوضع الليلي فقط. */
+html[data-theme=dark] body #app#app#app#app .cdxcta{
+  background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
+  -webkit-text-fill-color:currentColor!important}
+html[data-theme=dark] body #app#app#app#app .cdxcta .k,
+html[data-theme=dark] body #app#app#app#app .cdxcta .ring b{
+  background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#8a6a1f!important}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme=light]) body #app#app#app#app .cdxcta{
+    background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
+    -webkit-text-fill-color:currentColor!important}
+  html:not([data-theme=light]) body #app#app#app#app .cdxcta .k,
+  html:not([data-theme=light]) body #app#app#app#app .cdxcta .ring b{
+    background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;color:#8a6a1f!important}
+}
