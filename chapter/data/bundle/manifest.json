@@ -1,6 +1,6 @@
 {
- "version": "289a3a284b5d",
- "generated": "2026-12-17T09:59:47.165Z",
+ "version": "db82718676ab75bc",
+ "generated": "2026-12-17T10:09:44.947Z",
  "bundles": [
   {
    "id": "apolo-1",
@@ -28,9 +28,9 @@
     "num",
     "de"
    ],
-   "bytes": 10799760,
-   "gz": 2689374,
-   "hash": "10afe03be3e88f33"
+   "bytes": 11165379,
+   "gz": 2776010,
+   "hash": "335d4f648ff2bead"
   },
   {
    "id": "apolo-2",
@@ -76,9 +76,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 14422939,
-   "gz": 3748141,
-   "hash": "4df47a1858025b11"
+   "bytes": 15191984,
+   "gz": 3938728,
+   "hash": "9f2eb05b3128cbb6"
   },
   {
    "id": "apolo-3",
@@ -198,9 +198,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 24256048,
-   "gz": 6634840,
-   "hash": "eb6a651fdc73674e"
+   "bytes": 25503752,
+   "gz": 6933452,
+   "hash": "5584a8b503de5e85"
   },
   {
    "id": "apolo-6",
@@ -248,9 +248,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 20475565,
-   "gz": 5556200,
-   "hash": "7d6a6241c968544d"
+   "bytes": 23018177,
+   "gz": 6167189,
+   "hash": "cc4356edb1e75fe2"
   },
   {
    "id": "apolo-7",
@@ -284,9 +284,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 3852384,
-   "gz": 1058153,
-   "hash": "a439eec4008ea73a"
+   "bytes": 4983324,
+   "gz": 1344231,
+   "hash": "81845dc641ad47dc"
   },
   {
    "id": "meta",
