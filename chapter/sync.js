@@ -66,8 +66,9 @@
     });
   }
   function isWifi() {
-    var c = navigator.connection || {};
-    return c.type === 'wifi' || c.effectiveType === '4g' && c.saveData === false && false;
+    var c = navigator.connection || null;
+    if (!c || !c.type) return true;   /* متصفح مكتبي أو متصفح مش بيبلّغ عن نوع الشبكة: نعتبره Wi-Fi */
+    return c.type === 'wifi' || c.type === 'ethernet';
   }
   var el = null;
   function ui() {
@@ -140,7 +141,25 @@
     btn.textContent = 'نزّل التفسير والإصحاحات كامل (' + mb + ' ميجا)';
     btn.disabled = false;
   }
-  window.CH_BUNDLE = { get: get, sync: sync, manifest: manifest };
+  /* ضمان وجود حزمة نوع معيّن لسفر: بتنزّل حزمة المجموعة مرة واحدة لو مش موجودة.
+     بتتنادى لما المستخدم يفتح سفر — فالمجموعة اللي بيقرأ فيها بتبقى أوفلاين. */
+  function ensure(kind, id) {
+    return manifest().then(function (m) {
+      var b = find(m, kind, id);
+      if (!b) return null;
+      return caches.open(CACHE).then(function (c) {
+        return c.match('data/bundle/' + b.id + '.json.gz').then(function (hit) {
+          if (hit) return true;
+          var s = st();
+          return getJson('data/bundle/' + b.id + '.json.gz').then(function () {
+            if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
+            return true;
+          }).catch(function () { return false; });
+        });
+      });
+    }).catch(function () { return null; });
+  }
+  window.CH_BUNDLE = { get: get, sync: sync, manifest: manifest, ensure: ensure };
   /* يبدأ بعد أول رسم للشاشة، من غير ما يعطّل الفتح */
   function start() { setTimeout(function () { sync(); }, 1200); }
   if (document.readyState === 'complete' || document.readyState === 'interactive') start();

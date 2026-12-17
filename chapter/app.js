@@ -740,8 +740,15 @@ async function ensureCh(b) {
 async function getChapter(b, n) {
     const k = String(n);
     if (cacheMem[b.id]) { const c0 = cacheMem[b.id].find(x => ck(x) === k); if (c0) return c0; }
-    /* حزمة الإصحاحات (كاش دائم): بتخلي أي إصحاح يفتح أوفلاين من غير ما المستخدم يفتحه قبل كده */
-    if (window.CH_BUNDLE) { try { const bk = await window.CH_BUNDLE.get('chapters', b.id); if (bk && bk[k]) return sanitizeCh(bk[k]); } catch (e) { } }
+    /* حزمة الإصحاحات (كاش دائم): أول ما السفر يتفتح بننزّل حزمة مجموعته مرة واحدة،
+       وبعدها أي إصحاح في المجموعة بيفتح أوفلاين من غير ما يتفتح قبل كده. */
+    if (window.CH_BUNDLE) {
+        try {
+            const bk = await window.CH_BUNDLE.get('chapters', b.id);
+            if (bk && bk[k]) return sanitizeCh(bk[k]);
+            window.CH_BUNDLE.ensure('chapters', b.id).then(function () { });
+        } catch (e) { }
+    }
     const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
     if (h) {
         const url = DU('data/c/' + h + '/' + k + '.json');
