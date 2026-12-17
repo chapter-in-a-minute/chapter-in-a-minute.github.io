@@ -45,6 +45,25 @@ for (const [n, name, ids] of GROUPS) {
     w = write('tafsir-' + n, tf);
     manifest.bundles.push({ id: 'tafsir-' + n, kind: 'tafsir', name: 'التفسير — ' + name, books: Object.keys(tf), ...w });
   }
+  // الإصحاحات (كاش دائم عشان أوفلاين): {bookId: {chapterKey: chapterObject}}
+  const chs = {};
+  for (const id of ids) {
+    const b = byId[id];
+    const m = b && b.file && /\.([0-9a-f]+)\.json$/.exec(b.file);
+    if (!m) continue;
+    const dir = path.join(DATA, 'c', m[1]);
+    if (!fs.existsSync(dir)) continue;
+    const obj = {};
+    for (const f of fs.readdirSync(dir)) {
+      if (!/\.json$/.test(f) || f === 'ch.json' || f === 'index.json') continue;
+      obj[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    }
+    if (Object.keys(obj).length) chs[id] = obj;
+  }
+  if (Object.keys(chs).length) {
+    w = write('chapters-' + n, chs);
+    manifest.bundles.push({ id: 'chapters-' + n, kind: 'chapters', name: 'الإصحاحات — ' + name, books: Object.keys(chs), ...w });
+  }
 }
 // المقدمة/الملخص
 const meta = {};

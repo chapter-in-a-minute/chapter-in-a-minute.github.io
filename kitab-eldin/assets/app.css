@@ -702,15 +702,15 @@ html[data-theme="dark"] .pageveil{background:linear-gradient(100deg,rgba(0,0,0,0
 }
 
 /* ============ الآيات باللون الأحمر (قرار أبونا ١٥ ديسمبر) ============ */
-:root{--ayah:#a8121f}
-html[data-theme="dark"]{--ayah:#ff9aa4}
+:root{--ayah:#8E1B3A}
+html[data-theme="dark"]{--ayah:#E39AAE}
 .ayah{color:var(--ayah)}
 .ayah .vref{color:var(--ayah)}
-.vref{color:var(--ayah);border-bottom-color:rgba(168,18,31,.55)}
+.vref{color:var(--ayah);border-bottom-color:rgba(142,27,58,.55)}
 .vref.on{color:var(--ayah);background:var(--mark)}
 .verse .vt,.verse .vr,.verse.vgrp .vi,.verse.vgrp .vn{color:var(--ayah)}
 .tfig-vt,.tfig-vr{color:var(--ayah)}
-html[data-theme="dark"] .vref{border-bottom-color:rgba(255,154,164,.55)}
+html[data-theme="dark"] .vref{border-bottom-color:rgba(227,154,174,.55)}
 
 /* تعديل أبونا ٣:٠٥ م — النص أسود، والمرجع بس أحمر */
 .ayah{color:inherit}
