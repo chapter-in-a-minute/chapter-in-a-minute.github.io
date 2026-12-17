@@ -205,7 +205,7 @@ const TAFSIR_FULL = {}, TAFSIR_STATE = {};
    بنجيب data/tafsir-<id>/<chapter>.json للإصحاح المفتوح بس، وكل إصحاح بيتحفظ في الكاش لوحده.
    لو الملف مش موجود بنرجع للملف الكامل زي الأول. */
 const TAFSIR_SPLIT = { joh: 1, rom: 1 };
-const TF_CH = {}, TF_CH_STATE = {};
+const TF_CH = {}, TF_CH_STATE = {}, TF_CH_PROM = {};
 async function getTafsirCh(b, key) {
   const k = b.id + ':' + key;
   if (TF_CH_STATE[k] === 'ok' || TF_CH_STATE[k] === 'missing') return TF_CH[k];
@@ -226,7 +226,10 @@ function tafsirArr(b, key) {
   const k = b.id + ':' + key;
   if (TF_CH_STATE[k] === 'ok') return [TF_CH[k]];
   if (TF_CH_STATE[k] === 'missing') return Array.isArray(TAFSIR_FULL[b.id]) ? TAFSIR_FULL[b.id] : undefined;
-  if (TF_CH_STATE[k] === undefined) getTafsirCh(b, key);
+  if (TF_CH_STATE[k] === undefined) {
+    TF_CH_PROM[k] = getTafsirCh(b, key);
+    TF_CH_PROM[k].then(() => { if (curTab === 'tafsir') viewChapter(b, key, true); });
+  }
   return undefined;
 }
 async function getTafsirFull(b) {
@@ -1668,8 +1671,7 @@ async function viewChapter(b, kIn, keepTab) {
         
     } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_SPLIT[b.id] ? !tafsirArr(b, n) : !Array.isArray(TAFSIR_FULL[b.id]))) {
         /* بنحمّل تفسير الإصحاح بس (أو بنستنى التحميل) */
-        if (TAFSIR_SPLIT[b.id]) { const kk = b.id + ':' + n; if (TF_CH_STATE[kk] === undefined) getTafsirCh(b, n).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
-        else if (TAFSIR_STATE[b.id] === undefined) { getTafsirFull(b).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
+        if (!TAFSIR_SPLIT[b.id] && TAFSIR_STATE[b.id] === undefined) { getTafsirFull(b).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
         body += `<div class="box tfload"><b>بنحمّل التفسير…</b></div>`;
     } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(tafsirArr(b, n))) {
         const TARR = tafsirArr(b, n);
