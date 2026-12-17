@@ -1796,4 +1796,5 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   window.addEventListener('resize', later);
   window.addEventListener('hashchange', later);
   document.addEventListener('click', later, true);
+  try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();

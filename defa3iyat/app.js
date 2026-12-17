@@ -353,6 +353,7 @@
     var els = document.querySelectorAll(SEL), i, j, el, r, rects, tops, n, t;
     for (i = 0; i < els.length; i++) {
       el = els[i];
+      if (el.classList.contains('p-none')) continue;
       if (el.hasAttribute('data-vlong')) el.removeAttribute('data-vlong');
       r = document.createRange(); r.selectNodeContents(el);
       rects = r.getClientRects(); tops = {}; n = 0;
@@ -368,4 +369,5 @@
   window.addEventListener('resize', later);
   window.addEventListener('hashchange', later);
   document.addEventListener('click', later, true);
+  try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
