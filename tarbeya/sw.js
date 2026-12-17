@@ -1,25 +1,43 @@
-/* service worker — أوفلاين كامل. الشبكة أولًا للصفحة، والكاش لما الشبكة تغيب. */
-var V = 'td3-20261217-1320';
+/* service worker — أوفلاين كامل. الكاش أولًا (١٧ ديسمبر ٢٠٢٦)، والشبكة بس لو الكاش فاضي.
+   قبل كده كان التنقل شبكة-أولًا: كل فتحة أوفلاين كانت بتحاول الشبكة الأول (طلب فاشل)،
+   وكل صفحة بتتحفظ باسم index.html — فـ questions-69.html كانت بتفتح الرئيسية أوفلاين،
+   ولو اتفتحت مرة على النت كانت بتقلب كاش الرئيسية لصفحة الأسئلة. */
+var V = 'td3-20261217-1320-cf1';
+var SCOPE = new URL(self.registration.scope).pathname;
 var CORE = [
-  './', './index.html',
-  './assets/app.css', './assets/app.js', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js',
+  './', './index.html', './questions-69.html',
+  './assets/app.css', './assets/app.js', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.png',
   './manifest.webmanifest',
-  './fonts/plex400.woff2', './fonts/plex700.woff2',
-  './fonts/amiri700-ar.woff2',
+  './fonts/plex400.woff2', './fonts/plex700.woff2', './fonts/amiri700-ar.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', function(e){
-  e.waitUntil(caches.open(V).then(function(c){ return c.addAll(CORE); }));
+  e.waitUntil(caches.open(V).then(function(c){
+    /* كل ملف لوحده: ملف واحد ناقص مايفشّلش تثبيت الكاش كله */
+    return Promise.all(CORE.map(function(u){
+      return c.add(u).catch(function(){});
+    }));
+  }));
 });
 
 self.addEventListener('activate', function(e){
   e.waitUntil(
     caches.keys().then(function(keys){
-      return Promise.all(keys.filter(function(k){ return k !== V; }).map(function(k){ return caches.delete(k); }));
+      /* كاشات «td3-» بس. قبل كده كان بيمسح كل كاشات الأصل، وكل التطبيقات على نفس الدومين —
+         يعني فتح التربية كان بيمسح أوفلاين بيت أبويا وإصحاح والقطمارس وكل الباقي. */
+      return Promise.all(keys.filter(function(k){ return k.indexOf('td3-') === 0 && k !== V; }).map(function(k){ return caches.delete(k); }));
     }).then(function(){ return self.clients.claim(); })
   );
 });
+
+/* كنّاس: لو كاش قديم رجع بعد التفعيل (نسخة الـSW القديمة بتبقى شغالة لحظة التبديل)،
+   يتشال مع أول تنقل في النسخة الجديدة — والتنقل بيستنى الحذف يخلص. */
+function sweep(){
+  return caches.keys().then(function(keys){
+    return Promise.all(keys.filter(function(k){ return k.indexOf('td3-') === 0 && k !== V; }).map(function(k){ return caches.delete(k); }));
+  }).catch(function(){});
+}
 
 self.addEventListener('message', function(e){
   if(e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
@@ -30,30 +48,36 @@ self.addEventListener('fetch', function(e){
   if(req.method !== 'GET') return;
   var url = new URL(req.url);
   if(url.origin !== self.location.origin) return;
+  if(url.pathname.indexOf(SCOPE) !== 0) return;
 
+  /* التنقل: الصفحة المطلوبة نفسها من الكاش فورًا — صفر طلبات أوفلاين.
+     والشبكة بس لو الصفحة مش مخزّنة (بيلد جديد أو صفحة جديدة). */
   if(req.mode === 'navigate'){
-    e.respondWith(
-      fetch(req).then(function(r){
-        var cp = r.clone();
-        caches.open(V).then(function(c){ c.put('./index.html', cp); });
-        return r;
-      }).catch(function(){
-        return caches.match('./index.html').then(function(hit){ return hit || caches.match('./'); });
-      })
-    );
+    e.respondWith(sweep().then(function(){ return caches.open(V); }).then(function(c){
+      return c.match(req, {ignoreSearch:true}).then(function(hit){
+        if(hit) return hit;
+        return fetch(req).then(function(r){
+          if(r && r.ok && r.type === 'basic'){ var cp = r.clone(); c.put(req, cp).catch(function(){}); }
+          return r;
+        }).catch(function(){
+          /* صفحة مش مخزّنة والشبكة غايبة: قشرة التطبيق بدل شاشة خطأ المتصفح */
+          return c.match('./index.html', {ignoreSearch:true}).then(function(m){
+            return m || new Response('', {status:504, headers:{'Content-Type':'text/html; charset=utf-8'}});
+          });
+        });
+      });
+    }));
     return;
   }
 
-  e.respondWith(
-    caches.match(req).then(function(hit){
+  /* الأصول: الكاش أولًا، وignoreSearch لأن بعض الصفحات بتطلب ?v= والكاش مخزّن بالاسم */
+  e.respondWith(caches.open(V).then(function(c){
+    return c.match(req, {ignoreSearch:true}).then(function(hit){
       if(hit) return hit;
       return fetch(req).then(function(r){
-        if(r && r.ok){
-          var cp = r.clone();
-          caches.open(V).then(function(c){ c.put(req, cp); });
-        }
+        if(r && r.ok && r.type === 'basic'){ var cp = r.clone(); c.put(req, cp).catch(function(){}); }
         return r;
       });
-    })
-  );
+    });
+  }));
 });

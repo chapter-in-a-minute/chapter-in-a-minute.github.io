@@ -11,7 +11,7 @@
 
 :root{
   --paper:#f6efe0; --card:#FFFFFF; --ink:#2b2117; --ink2:#4b3a29;
-  --muted:#8a7660; --line:#e3d4b8; --maroon:#7b1f2c; --verse:#8E1B3A; --gold:#b3873a;
+  --muted:#7d6a55; --line:#e3d4b8; --maroon:#7b1f2c; --verse:#8E1B3A; --gold:#b3873a;
   --gold-soft:rgba(179,135,58,.14); --ok:#2e7d4f; --tbl-hi:#ffffff; --tbl-lo:rgba(96,62,16,.72); --tbl-edge:rgba(179,135,58,.46); --tbl-in-lo:rgba(96,62,16,.18); --tbl-line:rgba(179,135,58,.34); --tbl-line2:rgba(179,135,58,.62); --tbl-sh1:rgba(90,60,30,.24); --tbl-sh2:rgba(90,60,30,.17);
   --font-body:'Scheherazade','Noto Naskh Arabic','Traditional Arabic',serif;
   --font-head:'Ruqaa','Scheherazade',serif;
