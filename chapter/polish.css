@@ -1096,3 +1096,13 @@ html[data-theme=dark] body #app .aporg-fikry,html[data-theme=night] body #app .a
 /* النص الأصلي للعقيدة (إنجليزي) جانب الترجمة العربية — مقروء في الوضعين */
 html body #app .aporig{font-family:inherit;font-size:calc(17px*var(--z));line-height:1.7;color:#4A4038;opacity:.95}
 html[data-theme=dark] body #app .aporig,html[data-theme=night] body #app .aporig{color:#D9CDBA}
+
+/* شريط مزامنة الحزم (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
+#syncbar{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#0f766e;color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#syncbar.on{display:flex}
+#syncbar.ok{background:#166534}
+#syncbar .sbtxt{white-space:nowrap}
+#syncbar .sbbar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+#syncbar .sbbar i{display:block;height:100%;width:0;background:#fff;transition:width .25s}
+.syncoffer{position:fixed;inset-inline:12px;bottom:12px;z-index:9998;padding:12px 14px;border-radius:14px;border:1px solid #0f766e;background:#fff;color:#0f766e;font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.12);cursor:pointer}
+html[data-theme=dark] .syncoffer{background:#12201f;color:#7dd3c8;border-color:#2c4a48}

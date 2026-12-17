@@ -241,6 +241,7 @@ async function getTafsirFull(b) {
   if (TAFSIR_STATE[b.id] === 'loading') return undefined;
   TAFSIR_STATE[b.id] = 'loading';
   try {
+    if (window.CH_BUNDLE) { const bd = await window.CH_BUNDLE.get('tafsir', b.id); if (Array.isArray(bd)) { TAFSIR_FULL[b.id] = bd; TAFSIR_STATE[b.id] = 'ok'; return bd; } }
     const r = await fetch('data/tafsir-' + b.id + '.json');
     if (r.status === 404) { TAFSIR_STATE[b.id] = 'missing'; return undefined; }
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -790,6 +791,7 @@ async function getApoloBook(b) {
 }
 async function getMeta(b) {
     if (!b || !b.meta) return null;
+    try { if (window.CH_BUNDLE) { const bd = await window.CH_BUNDLE.get('meta', b.id); if (bd) { const T2 = {}; const pr = v => Array.isArray(v) ? v.map(s => Object.assign({}, s, { paragraphs: (Array.isArray(s && s.paragraphs) ? s.paragraphs : []).map(x => cleanSrc(extractCites(x, T2))) })) : cleanSrc(extractCites(v, T2)); const mm2 = Object.assign({}, bd, { intro: pr(bd.intro), summary: pr(bd.summary) }); mm2._src = T2; return mm2; } } } catch (e) { }
     const url = DU('data/' + b.meta);
     let res = null;
     try { if (window.caches) res = await caches.match(url); } catch (e) { }
@@ -810,6 +812,8 @@ async function getApolo(b) {
     if (!b || !b.ap) return null;
     const k = b.id + '.ap';
     if (cacheMem[k]) return cacheMem[k];
+    /* الحزمة الأول (مزامنة تلقائية): لو موجودة، مفيش طلب شبكة */
+    try { if (window.CH_BUNDLE) { const bd = await window.CH_BUNDLE.get('apolo', b.id); if (bd && bd.chapters) { cacheMem[k] = bd; return bd; } } } catch (e) { }
     const url = DU('data/' + b.ap);
     let res = null;
     try { if (window.caches) res = await caches.match(url); } catch (e) { }
