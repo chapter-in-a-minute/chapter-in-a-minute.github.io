@@ -344,17 +344,15 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ---------------- reader: صفحة لكل صلاة ---------------- */
   var RD = null, pendingReader = null;
   var OUT = null;   /* صورة الصفحة اللي بتخرج، عشان التقليب يبان صفحتين مش اهتزاز */
+  var OUT_DIR = 1;  /* اتجاه التقليبة الأخيرة: ١ = الجاي، -١ = اللي فات */
   function captureOut(fwd) {
-    var box = document.getElementById('reading');
+    /* الورقة بقت صورة الشاشة كلها — المحرك في /shared/pageturn.js (١٧ ديسمبر ٢٠٢٦) */
     OUT = null;
-    if (!box || !box.firstElementChild) return;
-    if (box.querySelector('.loading')) return;
-    var r = box.getBoundingClientRect();
-    var node = box.cloneNode(true);
-    node.removeAttribute('id');
-    node.className = 'reading rdghost';
-    OUT = { node: node, top: r.top, left: r.left, w: r.width, h: r.height, fwd: fwd };
-  }
+    var box = document.getElementById('reading');
+    if (box && box.querySelector('.loading')) return;
+    OUT_DIR = fwd ? 1 : -1;
+    if (window.PageTurn) { window.PageTurn.capture(); OUT = { fwd: !!fwd }; }
+}
   /* ورقة التقليب = الصفحة المعروضة كلها (قرار أبونا ١٧ ديسمبر ٢٠٢٦):
      عرض الشاشة كله، من تحت الشريط الثابت لآخر الشاشة — مفيش شرايط
      ثابتة على الجنب ولا تحت. نفس الحساب في التطبيقات اللي بتقلب. */
@@ -462,24 +460,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
   /* تشغيل الورقة اللي بتخرج — نفس الحركة في القارئ وفي الرجوع لصفحة الساعات */
   function playGhost(ghArg) {
-    var gh = ghArg || OUT; OUT = null;
-    if (!gh || !gh.node || reducedMotion()) return;
-    var made = buildLeaf(gh, gh.fwd, foldLite());
-    document.body.appendChild(made.wrap);
-    document.documentElement.classList.add('turning');
-    samplePerf();
-    /* مهلة إزالة الورقة = مدة الحركة الفعلية (من computed style) + ٦٠ms هامش */
-    var foldMs = 1044;
-    try {
-      var ad = getComputedStyle(made.leaf).animationDuration || '';
-      var sec = parseFloat(ad);
-      if (!isNaN(sec) && sec > 0) foldMs = Math.round(sec * 1000) + 60;
-    } catch (e) { }
-    setTimeout(function () {
-      if (made.wrap.parentNode) made.wrap.parentNode.removeChild(made.wrap);
-      document.documentElement.classList.remove('turning');
-    }, foldMs);
-  }
+    OUT = null;
+    if (window.PageTurn) window.PageTurn.play(OUT_DIR);
+}
 
   /* ---- سطر النسبة: الأب · العمل · الموضع · الشاهد · المصدر المنشور ---- */
   var AR_BOOKS = ['أر','مز','يو','مت','لو','مر','أع','رو','١كو','٢كو','كو','غل','أف','في','١تس','٢تس','١تي','٢تي','عب','يع','١بط','٢بط','١يو','٢يو','٣يو','يه','رؤ','دا','إش','أي','أم','جا','نش','صف','حج','زك','مل','حز','يون','ملا','١صم','٢صم','١مل','٢مل','عد','تث','خر','لا','يش','قض','را','عز','نح','أس','ها','عو','مي','حب','سي','بار','طو','١مك','٢مك','أش','حك','هو','يوئ','بط','تك','مرا','أشع','أشعيا','إشعياء','إرميا','أرميا','مزمور','مزامير','يوحنا','لوقا','متى','مرقس','أعمال','خروج','سيراخ','زكريا','أمثال','تكوين','عاموس','أيوب','هوشع','حكمة','حبقوق','مراثي','تثنية','عدد','لاويين','يشوع','قضاة','صموئيل','ملوك','أخبار','عزرا','نحميا','أستير','جامعة','نشيد','حزقيال','دانيال','يوئيل','عوبديا','يونان','ميخا','ناحوم','صفنيا','حجي','ملاخي','رومية','كورنثوس','غلاطية','أفسس','فيلبي','كولوسي','تسالونيكي','تيموثاوس','تيطس','فليمون','عبرانيين','يعقوب','بطرس','يهوذا','رؤيا'];
@@ -798,7 +781,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       box.classList.remove('turn', 'turnb', 'turninR', 'turninL');
       void box.offsetWidth;
       window.scrollTo(0, 0);
-      if (gh && gh.node && !reducedMotion()) {
+      if (gh && !reducedMotion()) {
         box.classList.add(back ? 'turninL' : 'turninR');
         playGhost(gh);
       }

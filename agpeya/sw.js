@@ -12,7 +12,7 @@
   var APP = 'agpeya';
   var PREFIXES = ["agpeya-"];
   var SCOPE_PATH = '/agpeya/';
-  var DEPS = ["/boot-guard.js", "/update-pill.js", "/build-watch.js", "/fonts/", "/vcons.css?v=1"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/build-watch.js", "/fonts/", "/vcons.css?v=1", "/shared/pageturn.js", "/shared/pageturn.css"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data: https://api.web3forms.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'agpeya-20261217-2140';
+const BUILD = 'agpeya-20261217-2250';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {

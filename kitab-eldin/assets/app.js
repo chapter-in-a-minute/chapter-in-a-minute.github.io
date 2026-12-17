@@ -717,16 +717,14 @@
   }
 
   /* ---------- تقليب الورق: نفس حركة «تسبيح» (ورقة بتتقلب + حافة مدوّرة) ---------- */
-  var OUT = null;
+  var OUT = null, OUT_DIR = 1;
   function reducedMotion(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
   function captureOut(fwd){
-    try{
-      var r = main.querySelector('.reader');
-      if(!r) { OUT = null; return; }
-      var rc = r.getBoundingClientRect();
-      OUT = {node:r.cloneNode(true), fwd:!!fwd, top:rc.top, left:rc.left, w:rc.width, h:rc.height};
-    }catch(e){ OUT = null; }
-  }
+    /* الورقة بقت صورة الشاشة كلها — المحرك في /shared/pageturn.js (١٧ ديسمبر ٢٠٢٦) */
+    OUT = null;
+    OUT_DIR = fwd ? 1 : -1;
+    if (window.PageTurn) window.PageTurn.capture();
+}
   /* لون الورقة: خلفية الصفحة على body مش على الصندوق اللي بيتنسخ */
   function pageBG(){
     var c = '';
@@ -752,57 +750,13 @@
     return { top: top, left: 0, w: window.innerWidth, h: Math.max(160, bottom - top) };
   }
   function playGhost(){
-    var gh = OUT; OUT = null;
-    if(!gh || !gh.node || reducedMotion()) return;
-    var fr = pageFrame();
-    var wrap = document.createElement('div');
-    wrap.className = 'foldwrap';
-    wrap.style.zIndex = '9000';
-    /* الورقة بتاخد الشاشة كلها، والصفحة اللي بتخرج بتفضل في مكانها جواها */
-    var paper = document.createElement('div');
-    paper.className = 'rdghost ' + (gh.fwd ? 'outL' : 'outR');
-    paper.style.position = 'absolute';
-    paper.style.top = fr.top + 'px';
-    paper.style.left = '0';
-    paper.style.width = fr.w + 'px';
-    paper.style.height = fr.h + 'px';
-    paper.style.background = pageBG();
-    var node = gh.node;
-    node.className = 'reader';
-    node.removeAttribute('style');
-    node.style.position = 'absolute';
-    node.style.top = (gh.top - fr.top) + 'px';
-    node.style.left = gh.left + 'px';
-    node.style.width = gh.w + 'px';
-    node.style.height = gh.h + 'px';
-    node.style.overflow = 'hidden';
-    node.style.margin = '0';
-    paper.appendChild(node);
-    var roll = document.createElement('i');
-    roll.className = 'curlroll';
-    roll.style.top = '0';
-    roll.style.height = fr.h + 'px';
-    roll.style.left = (gh.fwd ? -19 : (fr.w - 19)) + 'px';
-    paper.appendChild(roll);
-    wrap.appendChild(paper);
-    document.body.appendChild(wrap);
-    wrap.classList.add(gh.fwd ? 'outF' : 'outB');
-    var foldMs = FLIP_DURATION + 60;
-    try{
-      var ad = getComputedStyle(wrap).animationDuration || '';
-      var sec = parseFloat(ad);
-      if(!isNaN(sec) && sec > 0) foldMs = Math.round(sec * 1000) + 60;
-    }catch(e){}
-    setTimeout(function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); }, foldMs);
-  }
+    OUT = null;
+    if (window.PageTurn) window.PageTurn.play(OUT_DIR);
+}
   function turnIn(dir){
-    var rd = main.querySelector('.reader');
-    if(!rd || reducedMotion()) return;
-    rd.classList.remove('turninR','turninL');
-    void rd.offsetWidth;
-    rd.classList.add(dir > 0 ? 'turninR' : 'turninL');
-    setTimeout(function(){ rd.classList.remove('turninR','turninL'); }, FLIP_DURATION + 80);
-  }
+    /* الورقة نفسها هي اللي بتقلب — مفيش أنيميشن دخول تاني فوقيها */
+    return;
+}
 
   document.addEventListener('keydown', function(e){
     if(!isLessonPage()) return;

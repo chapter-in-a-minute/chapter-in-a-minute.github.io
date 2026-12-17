@@ -2161,7 +2161,7 @@ function p2Mount() {
 /* ---------- صوت تقليب الورق (المرحلة ٢) ----------
    الصوت ملف واحد بنفس مدة الحركة بالظبط (0.633 ثانية) — من غير أي تمديد أو تغيير سرعة.
    الحركة (leafIn) مصمّمة على LEAF_MS، فالاتنين بيبدأوا ويخلصوا مع بعض. */
-let leafKey = '', leafLast = 0, LEAF_OUT = null;
+let leafKey = '', leafLast = 0, LEAF_OUT = null, LEAF_DIR = 1;
 function leafSound(sample) {
     if (!sndOn) return;
     if (!sample && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2200,19 +2200,10 @@ function pageFrame() {
 
 /* بناخد صورة من الصفحة الظاهرة كلها قبل ما تتغير — الورقة بتشيلها */
 function measurePage(fwd) {
+    /* الورقة بقت صورة الشاشة كلها — المحرك في /shared/pageturn.js (١٧ ديسمبر ٢٠٢٦) */
+    LEAF_DIR = fwd ? 1 : -1;
     LEAF_OUT = null;
-    const m = $app.querySelector('main');
-    if (!m || !m.firstElementChild) return;
-    const r = m.getBoundingClientRect();
-    if (r.bottom < 40) return;
-    let node = null;
-    try {
-        node = m.cloneNode(true);
-        node.removeAttribute('id');
-        node.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-        node.querySelectorAll('audio,video').forEach(el => el.remove());
-    } catch (e) { node = null; }
-    LEAF_OUT = { node: node, top: r.top, left: r.left, w: r.width, h: r.height, fwd: fwd };
+    if (window.PageTurn) window.PageTurn.capture();
 }
 
 /* لون الورقة */
@@ -2357,24 +2348,8 @@ function edgeTurn(opt) {
 }
 
 function leafIn() {
-    const gh = LEAF_OUT; LEAF_OUT = null;
-    const m = $app.querySelector('main');
-    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (gh && !still && m) {
-        const made = buildLeaf(gh);
-        document.body.appendChild(made.wrap);
-        let foldMs = LEAF_MS + 60;
-        try {
-            const ad = getComputedStyle(made.leaf).animationDuration || '';
-            const sec = parseFloat(ad);
-            if (!isNaN(sec) && sec > 0) foldMs = Math.round(sec * 1000) + 60;
-        } catch (e) { }
-        setTimeout(() => { if (made.wrap.parentNode) made.wrap.parentNode.removeChild(made.wrap); }, foldMs);
-    }
-    if (!m || still) return;
-    m.classList.remove('leafin');
-    void m.offsetWidth;
-    m.classList.add('leafin');
-    setTimeout(() => m.classList.remove('leafin'), LEAF_MS + 60);
+    /* التقليب كله في /shared/pageturn.js: لفة ٠→١٨٠° على صورة الشاشة كلها */
+    LEAF_OUT = null;
+    if (window.PageTurn) window.PageTurn.play(LEAF_DIR);
 }
 

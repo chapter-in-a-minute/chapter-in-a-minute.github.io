@@ -877,15 +877,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
   /* بناخد صورة من الشاشة اللي بتخرج قبل ما نغيّرها */
   function captureView() {
-    if (OUTV) return;
-    var v = document.getElementById('view');
-    if (!v || !v.firstElementChild) return;
-    var r = v.getBoundingClientRect();
-    if (r.bottom < 40) return;
-    var cl = v.cloneNode(true);
-    cl.removeAttribute('id');
-    OUTV = { node: cl, top: r.top, left: r.left, w: r.width, h: r.height };
-  }
+    /* الورقة بقت صورة الشاشة كلها — المحرك في /shared/pageturn.js (١٧ ديسمبر ٢٠٢٦) */
+    if (window.PageTurn) window.PageTurn.capture();
+}
   /* لون الورقة: خلفية الصفحة على body مش على الصندوق اللي بيتنسخ */
   function pageBG() {
     var c = '';
@@ -941,28 +935,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
 
   function settleView(fwd) {
-    var gh = OUTV; OUTV = null; OUTR = null;
-    if (!gh || !gh.node) return;
-    if (reducedMotion()) return;
-    var made = buildLeaf(gh, fwd, foldLite());
-    document.body.appendChild(made.wrap);
-    samplePerf();
-    var v = document.getElementById('view');
-    if (v) { v.classList.remove('foldin'); void v.offsetWidth; v.classList.add('foldin'); }
-    document.documentElement.classList.add('folding');
-    /* مهلة إزالة الورقة = مدة الحركة الفعلية (من computed style) + ٦٠ms هامش */
-    var foldMs = 1044;
-    try {
-      var ad = getComputedStyle(made.leaf).animationDuration || '';
-      var sec = parseFloat(ad);
-      if (!isNaN(sec) && sec > 0) foldMs = Math.round(sec * 1000) + 60;
-    } catch (e) { }
-    setTimeout(function () {
-      if (made.wrap.parentNode) made.wrap.parentNode.removeChild(made.wrap);
-      document.documentElement.classList.remove('folding');
-      if (v) v.classList.remove('foldin');
-    }, foldMs);
-  }
+    /* التقليب كله في /shared/pageturn.js: لفة ٠→١٨٠° على صورة الشاشة كلها */
+    OUTV = null; OUTR = null;
+    if (window.PageTurn) window.PageTurn.play(fwd ? 1 : -1);
+}
 
   /* ---------------- render ---------------- */
   var currentSec = null, io = null;
