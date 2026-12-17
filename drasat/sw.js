@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'drasat-20261217-1349';
+const BUILD = 'drasat-20261217-2210';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -230,30 +230,18 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
   var isNav = req.mode === 'navigate';
-  var isSW = /(^|\/)sw\.js$/.test(url.pathname);
-  var isCode = /(^|\/)(app\.js|app\.css)$/.test(url.pathname);
-  /* التنقلات وسكربت الـSW: من الشبكة الأول. والكود (app.js/app.css) كمان من الشبكة
-     مع إعادة تحقق، عشان مايحصلش أبدًا إن index.html جديد يشتغل مع app.js قديم من الكاش */
-  if (isNav) { healShell(); }
-  if (isNav || isSW || isCode) {
-    e.respondWith(
-      Promise.race([
-        fetch((isNav || isCode) ? bustReq(req) : req, { cache: (isNav || isSW) ? 'no-store' : 'no-cache' }),
-        new Promise(function (res2) { if (isNav) setTimeout(function () { res2(null); }, 1200); })
-      ]).then(function (res) {
-        if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(isNav ? './index.html' : req, cp); }); }
-        return res || Promise.reject(new Error('nav-timeout'));
-      }).catch(function () {
-        return caches.match(isNav ? './index.html' : req).then(function (h) { return h || caches.match('./index.html'); }).then(function (h) { return h || offline(); });
-      }));
-    return;
-  }
-  /* الأصول الثابتة: من الكاش الأول */
-  e.respondWith(caches.match(req).then(function (hit) {
-    if (hit) return hit;
-    return fetch(req).then(function (res) {
-      if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
-      return res;
-    });
-  }));
+  if (isNav) healShell();
+  /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): القشرة والكود مربوطة بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
+     الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
+  e.respondWith(
+    caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
+      .then(function (h) { return h || (isNav ? caches.match('./index.html', { ignoreSearch: true }) : null); })
+      .then(function (hit) {
+        if (hit) return hit;
+        return fetch(req).then(function (res) {
+          if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(isNav ? './index.html' : req, cp); }).catch(function () { }); }
+          return res;
+        }).catch(function () { return isNav ? offline() : new Response('', { status: 504 }); });
+      })
+  );
 });
