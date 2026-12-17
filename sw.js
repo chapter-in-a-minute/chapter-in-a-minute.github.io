@@ -18,7 +18,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
   var DEPS = [];
   var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/", "/saints/", "/drasat/", "/defa3iyat/"];
   /* ملفات البيت نفسه اللي بتعيش جوه مسار تطبيق تاني: مستثناة من الاستثناء */
-  var ALLOW = ["/chapter/books.json", "/saints/7-c014.jpg", "/search-index.json"];
+  var ALLOW = ["/chapter/books.json", "/saints/7-c014.jpg", "/search-index.json", "/defa3iyat/icons/icon-192.png", "/tasbe7/icons/sec-agpeya.png", "/katamares/coptic.js", "/katamares/seasons.js"];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
   var SEC = {
@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub-20261214-2010';
+const BUILD = 'hub-20261217-2016';
 const SHELL = 'hub-shell-' + BUILD;
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -175,11 +175,11 @@ const PREV = ['hub-shell-hub20261212-2351', 'hub-shell-hub20261212-1246', 'hub-s
    - today.json (٣٤٤ كيلو) اتشال: مش مستخدم في أي صفحة، وكان بيبطّي أول تثبيت.
    - books.json و search-index.json وصورة قديس اليوم: البيت نفسه بيطلبهم، وكانوا
      مستثنيين من الكاش (مسارات تطبيقات تانية)، فكانوا بيضيعوا أوفلاين. */
-const FILES = ['./', 'index.html', 'entry.css', 'fonts/plex400.woff2', 'fonts/plex700.woff2', 'fonts/amiri-display-700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'hdr.css', 'hdr.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-96-v2.png', 'icons/hub-mark-v2.png', 'icons/characters.png', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp', '/bida3/icons/icon-192.png', '/saints/7-c014.jpg', '/chapter/books.json', '/search-index.json', '/boot-guard.js', '/update-pill.js'];
+const FILES = ['./', 'index.html', 'sw.js', 'icons/favicon-v2.ico', 'icons/hub-192-v2.png', 'icons/favicon-32-v2.png', 'icons/favicon-16-v2.png', 'icons/apple-touch-icon-v2.png', 'entry.css', 'fonts/plex400.woff2', 'fonts/plex700.woff2', 'fonts/amiri-display-700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'hdr.css', 'hdr.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-96-v2.png', 'icons/hub-mark-v2.png', 'icons/characters.png', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp', '/bida3/icons/icon-192.png', '/saints/7-c014.jpg', '/chapter/books.json', '/search-index.json', '/defa3iyat/icons/icon-192.png', '/tasbe7/icons/sec-agpeya.png', '/katamares/coptic.js', '/katamares/seasons.js', '/build-watch.js', '/boot-guard.js', '/update-pill.js'];
 
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/",P=["hub-shell-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 /* ملفات البيت اللي بتعيش جوه مسار تطبيق تاني (shield: ALLOW) */
-const CROSS = ['/chapter/books.json', '/saints/7-c014.jpg', '/search-index.json'];
+const CROSS = ['/chapter/books.json', '/saints/7-c014.jpg', '/search-index.json', '/defa3iyat/icons/icon-192.png', '/tasbe7/icons/sec-agpeya.png', '/katamares/coptic.js', '/katamares/seasons.js', '/sw.js'];
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
 /* صفحة البيت جوه كاش معيّن: صفحة الخصوصية لو المطلوب هو هي، وإلا القشرة */
@@ -266,15 +266,15 @@ function netTO(req, ms) {
 
 async function cross(req) {
   const hit = await fromCaches(req);
-  fetch(req).then(n => {
-    if (n && n.ok) caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { });
-  }).catch(() => { });
+  /* الكاش الأول بلا أي محاولة شبكة: القشرة مربوطة بالبيلد، فالبيلد الجديد = كاش جديد.
+     التحديث الصامت هنا كان بيعمل طلب فاشل في كل فتحة أوفلاين (١٧ ديسمبر ٢٠٢٦). */
   if (hit) return hit;
+  if (!netUp()) return offline();
   try {
     const n = await netTO(req, 2500);
     if (n && n.ok) caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { });
     return n;
-  } catch (e) { return new Response('', { status: 504 }); }
+  } catch (e) { netDownAt = Date.now(); return offline(); }
 }
 
 self.addEventListener('install', e => {
@@ -336,6 +336,14 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 
+/* navigator.onLine مش موجود في بيئة الاختبار الوهمية (sw-test) — بنحسبه بأمان.
+   وكمان: أي فشل شبكة بيعلّم «النت واقف» لمدة ٣٠ ثانية، عشان «واي فاي من غير نت» مايعملش
+   محاولات فاشلة متكررة (بلاغ أبونا ١٧ ديسمبر ٢٠٢٦). */
+let netDownAt = 0;
+function netUp() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+  return (Date.now() - netDownAt) > 30000;
+}
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -347,7 +355,12 @@ self.addEventListener('fetch', e => {
   // ما اشتغلش (أول زيارة) أو فشل تسجيله، الجذر كان بياخد المسار ويرجّع صفحته.
   if (CROSS.indexOf(url.pathname) >= 0) { e.respondWith(cross(req)); return; }
   if (/^\/(katamares|bible-characters|p-oudq13o7z7f966dgwofy5pig|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|part4|privacy|defa3iyat)(\/|$)/.test(url.pathname)) return;
-  if (req.mode === 'navigate') { e.respondWith(navigation(req)); return; }
+  /* التنقل: القشرة من الكاش فورًا (صفر طلبات)، والشبكة بس لو الكاش فاضي (بيلد جديد).
+     نفس نمط إصحاح ٨٢١٧ — عشان «واي فاي من غير نت» مايعملش محاولة فاشلة. */
+  if (req.mode === 'navigate') {
+    e.respondWith(anyShell(new URL(req.url).pathname).then(h => h || (netUp() ? navigation(req) : offline())));
+    return;
+  }
   // apps.json: network first so new apps appear, fall back to cache
   if (url.pathname.endsWith('/apps.json')) {
     e.respondWith(netTO(req, 2500)
@@ -358,13 +371,14 @@ self.addEventListener('fetch', e => {
   }
   /* b17: الكود (CSS/JS) بقى الشبكة الأول بمهلة ١٢٠٠ مللي، والكاش احتياطي أوفلاين. */
   if (/\.(css|js)$/.test(url.pathname)) {
-    e.respondWith(Promise.race([
+    /* الكود: الكاش الأول (الكاش مربوط بالبيلد) — نفس نمط ٨٢١٧ */
+    e.respondWith(fromCaches(req).then(hit => hit || (netUp() ? Promise.race([
       fetch(bustReq(req)).then(n => {
         if (n && n.ok && n.type === 'basic') caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { });
         return n;
       }),
       new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 1200))
-    ]).then(n => n).catch(() => fromCaches(req).then(r => r || offline())));
+    ]).catch(() => fromCaches(req).then(r => r || offline())) : offline())));
     return;
   }
   e.respondWith(fromCaches(req).then(r => r || fetch(req).then(n => {

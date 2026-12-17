@@ -97,7 +97,7 @@
         '<span class="df-axt">' + esc(a.title) + '</span></button>';
     });
     h += '<button class="df-ax df-ax-v" type="button" data-verse="1">' +
-      '<span class="df-axn">' + BOOKS.length + '</span><span class="df-axt">الآيات بحسب الأسفار</span></button>';
+      '<span class="df-axn">' + BOOKS.length + ' سفر</span><span class="df-axt">الآيات بحسب الأسفار</span></button>';
     h += '</div>';
     h += '<div id="dfpanel" class="df-panel"' + (OPEN_AXIS ? '' : ' hidden') + '></div>';
     h += '<div class="df-foot">تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span></div>';
