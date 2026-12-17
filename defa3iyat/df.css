@@ -337,3 +337,9 @@ html[data-theme=dark] .df-fsrc,html[data-theme=night] .df-fsrc{color:#e39bb0!imp
 /* شارة «درس» على بنود العقيدة في قائمة الإصحاح */
 .df-bbtn-k{display:inline-block;margin-inline-start:6px;font-size:.62rem;font-weight:800;line-height:1;padding:3px 7px;border:1px solid var(--gold);border-radius:999px;color:var(--acc);background:transparent;vertical-align:middle}
 .df-bbtn-doc{border-color:var(--gold)}
+
+/* شارة «جديد» على بنود المراجعة (١٧ ديسمبر ٢٠٢٦) */
+.df-new{display:inline-block;margin-inline-start:6px;font-size:.62rem;font-weight:800;line-height:1;padding:3px 7px;border:1px solid var(--gold);border-radius:999px;color:#fff!important;background:var(--acc);background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#fff!important;vertical-align:middle}
+.df-newline{margin:0 2px 10px;padding:6px 9px;border:1px dashed var(--line);border-radius:8px;background:var(--card);color:var(--mut);font-size:.78rem;line-height:1.5}
+[data-theme="night"] .df-newline{background:var(--card);border-color:var(--gold);color:#e9c98c}
+[data-theme="night"] .df-new{background:#7a1020!important;background-image:none!important;border-color:var(--gold);color:#fff!important;-webkit-text-fill-color:#fff!important}
