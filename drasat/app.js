@@ -1031,6 +1031,9 @@
     var p = max > 0 ? Math.min(1, h.scrollTop / max) : 0;
     var el = document.getElementById('barProgress');
     if (el) el.style.width = (p * 100) + '%';
+    /* ١٨ ديسمبر ٢٠٢٦: زر «أعلى الصفحة» العائم بيظهر بعد ٢٤٠px عشان ما يغطّيش نص */
+    var bt = document.getElementById('btnTop');
+    if (bt) bt.classList.toggle('on', h.scrollTop > 240);
   }, { passive: true });
 
   applySettings();

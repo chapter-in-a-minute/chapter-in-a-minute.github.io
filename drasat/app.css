@@ -642,3 +642,24 @@ html{font-size:120%!important}
    عنده قرنية مخروطية وعدسات صلبة، فـ11px على جسم كارت دراسته لسه صغيرة.
    التجاوز هنا بـ!important عشان يكسب قاعدة الـmedia query في كل عرض. */
 @media (max-width:700px){.studycard .smeta{font-size:12px!important}}
+
+
+/* ── زر «أعلى الصفحة» بقى عائم (١٨ ديسمبر ٢٠٢٦) ────────────────────────────────
+   كان جوّه صف الأدوات (.tools) وبيتدفع ٢٨px بره الشمال على ٣٩٠ (و٩٦px على ٣٢٠)،
+   ولفّ الصف كان بينقله تحت الهيدر جوه منطقة .frame فما كانش بيتنقر.
+   دلوقتي: عائم تحت الشمال، ٤٤×٤٤، بنفس لغة التطبيق (حدّ ذهبي · خلفية الكارت ·
+   ظل خفيف)، وبيظهر بس لما تنزل ٢٤٠px — فما بيغطّيش أي نص في أول الصفحة. */
+html body #btnTop#btnTop{
+  position:fixed!important;left:14px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  border-radius:50%!important;background:var(--card,#fff)!important;
+  border:1.5px solid var(--gold,#b08d3f)!important;color:var(--acc,#8a2b3d)!important;
+  box-shadow:0 6px 16px rgba(60,35,10,.18)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  z-index:70!important;font-size:18px!important;line-height:1!important;padding:0!important;
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .18s ease,transform .18s ease}
+html body #btnTop#btnTop.on{opacity:1;pointer-events:auto;transform:none}
+
+/* الزر العائم ما يغطّيش كلام الفوتر: نحجز له ٦٦px على الشمال (نفس عرضه + الهوامش) */
+@media (max-width:768px){html body .foot{padding-left:66px!important}}

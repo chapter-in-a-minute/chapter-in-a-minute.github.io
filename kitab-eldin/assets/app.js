@@ -221,6 +221,9 @@
   function applySettings(){
     root.style.setProperty('--z', String(st.z));
     root.style.setProperty('--lh', String(st.lh));
+    /* ١٨ ديسمبر ٢٠٢٦: لو مفيش اختيار ثيم متخزّن، نقرا إعداد النظام كل مرة — عشان
+       التطبيق يتقلب لو النظام اتغيّر وهو مفتوح، والاختيار اليدوي يفضل هو الأول. */
+    try{if(JSON.parse(localStorage.getItem(K_SET)||'{}').night==null) st.night = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);}catch(e){}
     root.setAttribute('data-theme', st.night ? 'dark' : 'light');
     var m = document.querySelector('meta[name="theme-color"]');
     if(m) m.setAttribute('content', st.night ? '#151210' : '#f6efe0');
@@ -352,6 +355,8 @@
 
     document.getElementById('backBtn').addEventListener('click', function(e){ e.preventDefault(); backStep(); });
     document.getElementById('themeBtn').addEventListener('click', function(){ st.night = document.documentElement.getAttribute('data-theme')!=='dark'; /* ١٧ ديسمبر ٢٠٢٦: العكس من المعروض */ saveSt(); applySettings(); });
+    /* ١٨ ديسمبر ٢٠٢٦: متابعة تغيير إعداد النظام والتطبيق مفتوح */
+    try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ applySettings(); });}catch(e){}
     document.getElementById('indexBtn').addEventListener('click', function(){ turnSound(); nav('#/index'); });
     document.getElementById('zIn').addEventListener('click', function(){ setZ(st.z + 0.08); });
     document.getElementById('zOut').addEventListener('click', function(){ setZ(st.z - 0.08); });
