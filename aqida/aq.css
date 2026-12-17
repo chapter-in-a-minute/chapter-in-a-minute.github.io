@@ -204,3 +204,6 @@ html[data-theme="night"] body #view#view#view .df-art .aq-origin{color:var(--mut
 html[data-theme="night"] .aq-links li{color:#efe7da}
 html body #view#view#view .df-art .aq-slink{color:#800020!important}
 html[data-theme="night"] body #view#view#view .df-art .aq-slink{color:#fff!important}
+
+/* ── tablet fix 2026-12-17: 10 axes as 2 rows of 5 on wide tablets (was 4+4+2) ── */
+@media (min-width:900px){ .aq-axes{grid-template-columns:repeat(5,1fr)} }

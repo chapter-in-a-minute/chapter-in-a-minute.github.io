@@ -775,3 +775,10 @@ html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar .ico,htm
 
 /* الوضع الليلي البديل: آيات نبيتي فاتح (نفس درجة إصحاح × دقيقة) */
 html[data-theme="dark"]{--verse:#E39AAE}
+
+/* ── tablet fix 2026-12-17: stop main from stretching and leaving a ~350px hole above «عن التطبيق» ── */
+@media (min-width:700px){ main{flex:0 0 auto} }
+@media (min-width:900px){ #app{max-width:min(1100px,94vw)} }
+
+/* ── tablet fix 2026-12-17: use the landscape width instead of a narrow phone column ── */
+@media (min-width:900px){ .app{max-width:min(1100px,94vw)} }

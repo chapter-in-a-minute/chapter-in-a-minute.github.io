@@ -85,7 +85,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     const readCount = Object.values(read).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
     if (last && byId[last.b]) {
       const b = byId[last.b];
-      const ch = b.ch.find(c => c.n === last.n) || b.ch[0];
+      const ch = b.ch.find(c => (c.k || String(c.n)) === String(last.n)) || b.ch[0];
       const pct = total ? Math.round(readCount / total * 100) : 0;
       readHtml += `<a class="banner" href="/chapter/#/b/${esc(b.id)}/${ch.n}">
         <span class="bk">تابع من حيث توقفت</span>

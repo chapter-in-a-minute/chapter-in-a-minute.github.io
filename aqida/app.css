@@ -792,3 +792,6 @@ html[data-theme="dark"] body #view#view#view#view#view .appbar-back:not(.on):not
 
 /* ==== العقيدة: خطوط +٢٠٪ على الأساس ==== */
 html{font-size:120%!important}
+
+/* ── tablet fix 2026-12-17: use the landscape width instead of a narrow phone column ── */
+@media (min-width:900px){ #view{max-width:min(1100px,94vw)} }

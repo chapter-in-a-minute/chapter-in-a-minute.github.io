@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kaps-v96">
+<meta name="app-build" content="kaps-v97">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -504,6 +504,11 @@ html[data-theme=dark],html[data-theme=night],html.night,:root[data-theme=dark],:
 :root:root:root:root:root .btn:active,:root:root:root:root:root .kbtn:active,:root:root:root:root:root .kchip:active,:root:root:root:root:root .kdatebtn:active,:root:root:root:root:root .kallbtn:active,:root:root:root:root:root .bkhub:active,:root:root:root:root:root .tbtn:active,:root:root:root:root:root .ib:active,:root:root:root:root:root .bkar:active,:root:root:root:root:root .back:active,:root:root:root:root:root .upbtn:active{filter:brightness(.94)!important}
 :root:root:root:root:root .btn:focus-visible,:root:root:root:root:root .kbtn:focus-visible,:root:root:root:root:root .kchip:focus-visible,:root:root:root:root:root .kdatebtn:focus-visible,:root:root:root:root:root .kallbtn:focus-visible,:root:root:root:root:root .bkhub:focus-visible,:root:root:root:root:root .tbtn:focus-visible,:root:root:root:root:root .ib:focus-visible,:root:root:root:root:root .bkar:focus-visible,:root:root:root:root:root .back:focus-visible,:root:root:root:root:root .upbtn:focus-visible{outline:2px solid var(--gb-edge)!important;outline-offset:2px}
 </style>
+<style>
+/* ── tablet fix 2026-12-17: years grid 4 per row (was 3 + a lone 2020) and a wider cap ── */
+@media (min-width:560px){ .yidx{grid-template-columns:repeat(4,1fr)!important} }
+@media (min-width:900px){ .yidx{max-width:900px!important} }
+</style>
 </head><body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع كبسولات روحية وبنمسح كاشه هو بس
@@ -813,7 +818,7 @@ async function share(id){
   try{await navigator.clipboard.writeText(url);alert('اتنسخ لينك الصورة')}catch(e){alert(url)}
 }
 async function saveAll(){
-  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v96');let n=0;
+  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v97');let n=0;
   for(const x of D){for(const u of [MB+'img/'+x.id+'.webp',MB+'th/'+x.id+'.webp']){if(!(await c.match(u)))try{await c.add(new Request(u,{mode:'cors'}))}catch(e){}}
     if(++n%25==0)p.textContent='تم حفظ '+A(n)+' من '+A(D.length)}
   p.textContent='تم حفظ الكل. التطبيق شغال بدون إنترنت.';
@@ -1155,5 +1160,13 @@ html:not([data-theme="dark"]):not([data-theme="night"]) body .kstat-num,html:not
 /* ابيض صريح نهاري: مفتاح الوضع + مربع الصورة الفاضي — الليلي متلمسش */
 html:not([data-theme=dark]) header.top .tbtn.thm{background:#FFFFFF!important}
 html:not([data-theme=dark]) .card .ph{background:#FFFFFF!important}
+
+/* ── tablet fix 2026-12-17: years grid 4 per row (was 3 + a lone 2020) ── */
+@media (min-width:560px){ #m .yidx{grid-template-columns:repeat(4,minmax(0,1fr))!important} }
+@media (min-width:900px){ #m .yidx{max-width:900px!important;margin-left:auto!important;margin-right:auto!important} }
+
+/* ── tablet fix 2026-12-17: years grid 4 per row (was 3 + a lone 2020) ── */
+@media (min-width:560px){ html body.khome #m .yidx,#m .yidx{grid-template-columns:repeat(4,minmax(0,1fr))!important} }
+@media (min-width:900px){ html body.khome #m .yidx,#m .yidx{max-width:900px!important;margin-left:auto!important;margin-right:auto!important} }
 </style>
 </body></html>

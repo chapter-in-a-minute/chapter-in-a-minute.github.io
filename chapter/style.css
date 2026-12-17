@@ -1735,3 +1735,9 @@ html:not([data-theme=dark]):not([data-theme=night]) body #app#app .cdxcta.cdxcta
 .tfs p{font-size:1rem;line-height:2.05;margin:0 0 12px;text-align:justify}
 .tff{margin:6px 0 0;font-size:.86rem;opacity:.75;font-style:normal}
 .tfload{padding:18px;text-align:center;line-height:1.9}
+
+/* ── tablet fix 2026-12-17: wider home column on landscape tablets ── */
+@media (min-width:900px){ #app.home{max-width:min(1100px,94vw)} }
+/* ── tablet fix 2026-12-17: «بحث شامل» and «ابدأ القراءة» equal width in one row ── */
+.ctarow{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
+.ctarow>.cdxfind,.ctarow>.cdxcta{margin:0!important;width:auto!important;min-width:0!important;justify-content:center!important;text-align:center!important}

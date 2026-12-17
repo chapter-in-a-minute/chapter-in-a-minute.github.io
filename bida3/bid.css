@@ -566,3 +566,6 @@ html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not(
 .bd-panel .bd-v p[data-vlong]{color:#6B3A46}
 html[data-theme=dark] .bd-panel .bd-v p,html[data-theme=night] .bd-panel .bd-v p{color:#E39AAE}
 html[data-theme=dark] .bd-panel .bd-v p[data-vlong],html[data-theme=night] .bd-panel .bd-v p[data-vlong]{color:#C9A2AB}
+
+/* ── tablet fix 2026-12-17: four category tiles in one row (was 3 cols + a lone 4th) ── */
+@media (min-width:560px){ .bd-tabs{grid-template-columns:repeat(4,1fr)} }
