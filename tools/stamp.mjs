@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// stamp.mjs — يزامن <meta name="app-build"> في index.html مع BUILD اللي في sw.js.
-// الهدف: الختم ما يتكتبش بالإيد، فما يكذبش على الجهاز اللي بنقيس عليه.
+// stamp.mjs — يزامن الختم والأرقام المكتوبة في الصفحة مع الملفات نفسها.
+// ١) <meta name="app-build"> في index.html مع BUILD اللي في sw.js.
+// ٢) سطر الأرقام في defa3iyat/app.js (شبهات الإصحاحات / بنود المحاور) مع العدّ الفعلي.
+// الهدف: ما فيش رقم مكتوب بالإيد، والرقم الغلط يوقف البيلد.
 // الاستخدام:
-//   node tools/stamp.mjs --dir .            # يظبط الختم على BUILD
+//   node tools/stamp.mjs --dir .            # يظبط الختم والأرقام
 //   node tools/stamp.mjs --dir . --check    # يفحص بس، ويفشل لو مش متطابقين
 import fs from 'node:fs';
 
@@ -11,6 +13,9 @@ const dirIdx = args.indexOf('--dir');
 const root = dirIdx >= 0 ? args[dirIdx + 1] : '.';
 const checkOnly = args.includes('--check');
 
+let failed = false;
+
+// ===== ١) ختم البيلد =====
 const swPath = root + '/sw.js';
 const htmlPath = root + '/index.html';
 const sw = fs.readFileSync(swPath, 'utf8');
@@ -23,9 +28,89 @@ const re = /<meta name="app-build" content="([^"]*)">/;
 const cur = h.match(re);
 if (!cur) { console.error('stamp: <meta name="app-build"> not found in index.html'); process.exit(2); }
 
-if (cur[1] === build) { console.log('stamp: in sync — ' + build); process.exit(0); }
-if (checkOnly) { console.error(`stamp: MISMATCH — app-build="${cur[1]}" BUILD="${build}"`); process.exit(1); }
+if (cur[1] === build) {
+  console.log('stamp: in sync — ' + build);
+} else if (checkOnly) {
+  console.error(`stamp: MISMATCH — app-build="${cur[1]}" BUILD="${build}"`);
+  failed = true;
+} else {
+  h = h.replace(re, `<meta name="app-build" content="${build}">`);
+  fs.writeFileSync(htmlPath, h);
+  console.log(`stamp: app-build ${cur[1]} -> ${build}`);
+}
 
-h = h.replace(re, `<meta name="app-build" content="${build}">`);
-fs.writeFileSync(htmlPath, h);
-console.log(`stamp: app-build ${cur[1]} -> ${build}`);
+// ===== ٢) أرقام الدفاعيات =====
+// الرقم ما يتكتبش بالإيد: يتحسب من data/axis/*.json و data/b/*.json.
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const toAr = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
+const dfDir = root + '/defa3iyat';
+if (fs.existsSync(dfDir + '/app.js')) {
+  const axisDir = dfDir + '/data/axis';
+  let axisTotal = 0;
+  for (const f of fs.readdirSync(axisDir)) {
+    if (!f.endsWith('.json')) continue;
+    axisTotal += (JSON.parse(fs.readFileSync(axisDir + '/' + f, 'utf8')).items || []).length;
+  }
+  let objTotal = 0;
+  const bDir = dfDir + '/data/b';
+  for (const f of fs.readdirSync(bDir)) {
+    if (!f.endsWith('.json')) continue;
+    const items = JSON.parse(fs.readFileSync(bDir + '/' + f, 'utf8')).items || {};
+    for (const k of Object.keys(items)) {
+      const it = items[k];
+      if (it && it.objection && !it.doctrine) objTotal++;
+    }
+  }
+  const appPath = dfDir + '/app.js';
+  let app = fs.readFileSync(appPath, 'utf8');
+  const leadRe = /(h \+= '<p class="df-lead">)([^<]*)(<\/p>';)/;
+  const lm = app.match(leadRe);
+  if (!lm) { console.error('stamp: df-lead line not found in defa3iyat/app.js'); process.exit(2); }
+  const want = `${toAr(objTotal)} شبهة على الإصحاحات · ${toAr(axisTotal)} في المحاور — من مدخل «آيات»`;
+  if (lm[2] === want) {
+    console.log('stamp: defa3iyat counts in sync — ' + objTotal + ' / ' + axisTotal);
+  } else if (checkOnly) {
+    console.error(`stamp: DEFAIYAT COUNT MISMATCH — page="${lm[2]}" actual="${want}"`);
+    failed = true;
+  } else {
+    app = app.replace(leadRe, lm[1] + want + lm[3]);
+    fs.writeFileSync(appPath, app);
+    console.log('stamp: defa3iyat counts -> ' + want);
+  }
+}
+
+// ===== ٣) عدد بنود كل محور على الكروت (data/axes.json) =====
+// الكارت لازم يقول عدد البنود اللي في data/axis/N.json بالظبط.
+if (fs.existsSync(dfDir + '/data/axes.json')) {
+  const axPath = dfDir + '/data/axes.json';
+  const axRaw = fs.readFileSync(axPath, 'utf8');
+  const axesDoc = JSON.parse(axRaw);
+  const real = {};
+  const axisDir2 = dfDir + '/data/axis';
+  for (const f of fs.readdirSync(axisDir2)) {
+    if (!f.endsWith('.json')) continue;
+    const d = JSON.parse(fs.readFileSync(axisDir2 + '/' + f, 'utf8'));
+    real[d.id] = { n: (d.items || []).length, title: d.title, nField: d.n };
+  }
+  let axesDirty = false;
+  const problems = [];
+  for (const ax of axesDoc.axes || []) {
+    const r = real[ax.id];
+    if (!r) { problems.push('axis ' + ax.id + ': no data/axis/' + ax.id + '.json'); continue; }
+    if (r.nField !== r.n) problems.push('axis ' + ax.id + ': n field ' + r.nField + ' != items ' + r.n);
+    if (r.title && ax.title !== r.title) problems.push('axis ' + ax.id + ': title mismatch "' + ax.title + '" vs "' + r.title + '"');
+    if (ax.n !== r.n) { problems.push('axes.json axis ' + ax.id + ': badge ' + ax.n + ' != items ' + r.n); ax.n = r.n; axesDirty = true; }
+  }
+  if (problems.length) {
+    for (const p of problems) console.error('stamp: ' + p);
+    if (checkOnly) failed = true;
+  }
+  if (axesDirty && !checkOnly) {
+    fs.writeFileSync(axPath, JSON.stringify(axesDoc) + '\n');
+    console.log('stamp: data/axes.json badges synced');
+  } else if (!problems.length) {
+    console.log('stamp: axis badges in sync');
+  }
+}
+
+process.exit(failed ? 1 : 0);
