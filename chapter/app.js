@@ -878,6 +878,9 @@ function srcBadge(t) {
 }
 /* وسم مصدر المادة (طلب أبونا ١٧ ديسمبر ٢٠٢٦): من مقالات د. غالي · من تفسير القمص تادرس · من كتب الآباء */
 const ORIGIN_LBL = { ghaly: 'من مقالات د. غالي', tadros: 'من تفسير القمص تادرس', fathers: 'من كتب الآباء', app: 'محتوى سابق' };
+/* مواد موقوفة عن العرض بقرار أبونا (١٧ ديسمبر ٢٠٢٦) — في الملف بس مش بتتعرض لحد ما يقرر */
+const AP_HIDDEN = [/^المسوح والمسيح$/, /^ان اليهودية انتشرت بالرعب$/, /^إن اليهودية انتشرت بالرعب$/];
+const apVisible = list => (list || []).filter(b => !AP_HIDDEN.some(re => re.test(String((b && b.title) || '').trim())));
 function apoloBoxesRaw(list, kind, openIdx, offset) {
     return list.map((b, i) => {
         let inner = '';
@@ -899,8 +902,6 @@ function apoloBoxesRaw(list, kind, openIdx, offset) {
         if (b.quote) inner += `<blockquote class="fqq">«${refsHTML(b.quote)}»</blockquote>`;
         if ((b.srcs || []).length) inner += `<div class="apfs">${b.srcs.map(s => `<p class="cap"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}${s.type ? ` · ${esc(s.type)}` : ''}</a></p>`).join('')}</div>`;
         if ((b.src || []).length) inner += `<div class="apfs"><p class="cap aplab">المصدر</p>${b.src.map(s => `<p class="cap"><a href="${esc(s.url || '#')}" target="_blank" rel="noopener">${esc(s.title || 'المصدر')}</a>${s.date ? ` · ${esc(s.date)}` : ''}</p>`).join('')}</div>`;
-        const badge = b.badge || srcBadge(((b.srcs || [])[0] || {}).type);
-        if (badge) inner = inner.replace('<div class="apfs">', '<div class="apfs"><span class="apbadge">' + esc(badge) + '</span>');
         if ((b.more || []).length) inner += '<div class="apfs"><p class="cap aplab">مصادر أخرى</p>' + b.more.map(m => '<p class="cap"><a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.name) + (m.type ? ' · ' + esc(m.type) : '') + '</a></p>').join('') + '</div>';
         if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote>${f.url ? `<p class="cap"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source || 'المصدر')}</a></p>` : ''}</details>`).join('')}</div>`;
         const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('') + (b.origin && ORIGIN_LBL[b.origin] ? `<span class="aporg">${esc(ORIGIN_LBL[b.origin])}</span>` : '');
@@ -910,6 +911,7 @@ function apoloBoxesRaw(list, kind, openIdx, offset) {
     }).join('');
 }
 function apoloBoxes(list, kind, openIdx, offset) {
+    list = apVisible(list);
     try { return apoloBoxesRaw(list, kind, openIdx, offset); }
     catch (e) {
         /* مادة واحدة بايظة ما تفقّعش التاب كله (١٧ ديسمبر ٢٠٢٦): بنعرضها نص بسيط بدل ما الصفحة تفضى */
@@ -1891,7 +1893,8 @@ async function viewChapter(b, kIn, keepTab) {
     } else if (curTab === 'apolo' || curTab === 'apold') {
         const isO = curTab === 'apolo';
         const ownList = apCh ? (isO ? (apCh.objections || []) : (apCh.doctrines || [])) : [];
-        const newList = (isO && ap2ForCh.length) ? ap2ForCh : [];
+        /* الطبقة القديمة (apolo2) اتشالت من تاب الإصحاح — قرار أبونا ١٧ ديسمبر ٢٠٢٦: مفيش وسوم «تحفّظ» ولا «المصادر مختلفة» */
+        const newList = [];
         const list = ownList;
         let apOut = '';
         const openIdx = st.ap == null ? -1 : st.ap;
