@@ -1684,7 +1684,7 @@ async function viewChapter(b, kIn, keepTab) {
     const n = ent ? ck(ent) : String(kIn);   // مفتاح الإصحاح: رقمه، أو «3b» لو نسخة التتمة
     if (last && (last.b !== b.id || last.n !== n)) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); } else if (!last) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); }
     const key = posKey(b, n), st = getPos(key);
-    if (!keepTab) { const _c0 = chByKey(b, kIn); curTab = st.tab || ((_c0 && _c0.p) ? 'text' : 'sum'); ptIndex = st.pt || 0; }
+    if (!keepTab) { const _c0 = chByKey(b, kIn); curTab = (_c0 && _c0.p) ? 'text' : (st.tab || 'sum'); ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
     topSub = 'الإصحاح ' + arsc(cnum) + (ent && ent.add ? ' (تتمة)' : '');
     /* قبل ما الهيكل يتغيّر: قيس منطقة القراءة عشان الورقة تعدي عليها */
