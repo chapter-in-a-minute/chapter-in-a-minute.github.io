@@ -93,6 +93,8 @@
   function applySettings() {
     document.documentElement.style.setProperty('--fs', st.fs + 'px');
     document.documentElement.style.setProperty('--lh', String(st.lh));
+    /* ١٧ ديسمبر ٢٠٢٦: لو ما فيش اختيار متخزّن، نقرا إعداد النظام */
+    try{if(JSON.parse(localStorage.getItem('drasat.v1.settings')||'{}').night==null) st.night=!!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);}catch(e){}
     document.documentElement.setAttribute('data-theme', st.night ? 'night' : 'day');
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', st.night ? '#151210' : '#f6efe0');

@@ -33,3 +33,21 @@ html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"]
   -webkit-text-fill-color:#1F1B18!important;
   opacity:.75;
 }
+
+/* ── مساحات لمس ٤٤×٤٤ لأزرار الشريط العلوي وشرائح الفلتر (١٧ ديسمبر ٢٠٢٦) ────────
+   المقاس على اللايف كان ٣٤×٣٤ · ٣٦×٣٦ · ٣٨×٣٨ · ٤٠×٤٠ في تسع تطبيقات — تحت حد الـ٤٤.
+   القاعدة دي بترفع الحد الأدنى بس: الشكل والحشو ما بيتغيّرش، والأزرار الأعرض من
+   ٤٤ (زي «رجوع» ٧٤) بيفضل عرضها زي ما هو.
+   ليه السلكتور طويل كده: كل تطبيق بيحط !important على مقاس صغير باسم مختلف
+   (.tbtn.zsb ٣٨px · .tbtn.p-srch ٣٨px · .bkhub ٣٨px · .railb ٤٠px · .df-bk ٤٠px)،
+   و«chapter» بالتحديد بيزوّد الوزن بـ#app#app فبندي #app#app#app + كلاس مكرر
+   عشان نكسب في الـspecificity من غير ما نلمس قواعدهم. */
+header button,header a[href],header [role=button],header input,header select,
+.appbar button,.appbar a[href],[data-appbar] button,[data-appbar] a[href],
+body .tbtn.tbtn,body .bkhub.bkhub,body .hback.hback,body .back.back,body .mico.mico,
+body .ib.ib,body .idxword.idxword,body .kbtn.kbtn,body .thm.thm,body .railb.railb,
+body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
+#app#app#app .tbtn.tbtn,#app#app#app .bkhub.bkhub,#app#app#app .hback.hback,
+#app#app#app .back.back,#app#app#app .mico.mico,#app#app#app .ib.ib,
+#app#app#app .railb.railb,#app#app#app .more.more,#app#app#app .allbtn.allbtn{
+  min-width:44px!important;min-height:44px!important}

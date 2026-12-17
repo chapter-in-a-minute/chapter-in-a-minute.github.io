@@ -35,7 +35,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   var BASE = window.innerWidth >= 820 ? 25 : 23;
   var st = load(K_SET, null);
   if (!st) {
-    st = { fs: BASE, lh: 1.7, night: false, snd: true };
+    /* ١٧ ديسمبر ٢٠٢٦: أول تشغيل = إعداد النظام (ليلي/نهاري) بدل النهاري دايمًا */
+    st = { fs: BASE, lh: 1.7, night: !!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches), snd: true };
     save(K_SET, st);
   }
   if (typeof st.fs !== 'number' || !isFinite(st.fs)) st.fs = BASE;

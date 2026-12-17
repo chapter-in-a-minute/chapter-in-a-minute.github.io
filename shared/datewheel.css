@@ -27,3 +27,11 @@
 .dw .whf:last-child .band{border-start-end-radius:12px;border-end-end-radius:12px}
 :root[data-theme=dark] .dw .whw .band,html.dark .dw .whw .band{background:rgba(217,179,106,.20)}
 @media(max-width:359px){.dw .whi{font-size:calc(15px*var(--z,1))}}
+
+/* ── أرقام عجلة التاريخ في الوضع النهاري (١٧ ديسمبر ٢٠٢٦) ──────────────────────
+   القاعدة اللي فوق (.dw .whi) بتحط opacity:.55، فاللون #6B5D4D بيبان فعليًا
+   #AEA69D على أبيض = ٢٫٤٠:١ (تحت ٤٫٥). إلغاء الشفافية في النهاري بس → ٦٫٣٧:١.
+   الليلي سليم (٧٫٤٧:١) وما بيلمسوش، والقيمة المختارة لسه متمايزة بـfont-weight:800
+   ولون var(--ink) من قاعدة [aria-selected="true"].
+   ملف مشترك: الشرط بيغطي كل طرق الثيم في التطبيقات (data-theme / .dark / النظام). */
+html:not([data-theme=dark]):not([data-theme=night]):not(.dark) .dw .whi{opacity:1!important}

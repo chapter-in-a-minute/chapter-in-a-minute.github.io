@@ -9,7 +9,7 @@
 <meta name="description" content="العقيدة: العقيدة القبطية الأرثوذكسية في عشرة أبواب، لكل بند سؤاله أو اعتراضه، والرد، وآياته، وشاهد حرفي من الآباء ومن كتّاب كنيستنا — تعمل بدون إنترنت.">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
-<meta name="app-build" content="aqida-20261217-1712">
+<meta name="app-build" content="aqida-20261217-1959">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5efe3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -22,7 +22,8 @@
 <script>
 try{
   var s=JSON.parse(localStorage.getItem('aq.settings')||'{}');
-  var n=(s.night==null)?false:!!s.night;
+  /* ١٧ ديسمبر ٢٠٢٦: لو المستخدم ما اختارش الوضع بنفسه، نتبع إعداد النظام (ليلي/نهاري) */
+  var n=(s.night==null)?!!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches):!!s.night;
   document.documentElement.setAttribute('data-theme', n?'night':'day');
   if(s.fs) document.documentElement.style.setProperty('--fs', String(s.fs));
   if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','night');

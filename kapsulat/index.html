@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kaps-v101">
+<meta name="app-build" content="kaps-v102">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -829,7 +829,7 @@ async function share(id){
   try{await navigator.clipboard.writeText(url);alert('اتنسخ لينك الصورة')}catch(e){alert(url)}
 }
 async function saveAll(){
-  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v101');let n=0;
+  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v102');let n=0;
   for(const x of D){for(const u of [MB+'img/'+x.id+'.webp',MB+'th/'+x.id+'.webp']){if(!(await c.match(u)))try{await c.add(new Request(u,{mode:'cors'}))}catch(e){}}
     if(++n%25==0)p.textContent='تم حفظ '+A(n)+' من '+A(D.length)}
   p.textContent='تم حفظ الكل. التطبيق شغال بدون إنترنت.';

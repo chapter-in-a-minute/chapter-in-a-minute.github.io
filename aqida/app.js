@@ -15,6 +15,8 @@
   function applySettings() {
     var s = settings();
     var forced = /[?&]night/.test(location.search);
+    /* ١٧ ديسمبر ٢٠٢٦: لو ما فيش اختيار متخزّن، نقرا إعداد النظام */
+    try{if(JSON.parse(localStorage.getItem('aq.settings')||'{}').night==null) s.night=!!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);}catch(e){}
     document.documentElement.setAttribute('data-theme', (forced || s.night) ? 'night' : 'day');
     document.documentElement.style.setProperty('--fs', String(s.fs));
   }

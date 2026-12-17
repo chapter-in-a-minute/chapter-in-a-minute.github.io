@@ -571,7 +571,7 @@ html.dr-home .appbar .kicker{display:none}
   .studycard .num{font-size:20px;line-height:1}
   .studycard .st{font-size:13px;line-height:1.35;padding-right:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .studycard .ss{display:none}
-  .studycard .smeta{justify-content:center;font-size:9.5px;margin-top:4px;gap:4px}
+  .studycard .smeta{justify-content:center;font-size:11px;margin-top:4px;gap:4px}
   .studycard .pbar{margin-top:6px;height:4px}
 }
 /* ===== GOLD-BTN v1 — كتلة مولّدة آليًا، متعدّلش بإيدك (المصدر: /tmp/gold/gen.py) ===== */

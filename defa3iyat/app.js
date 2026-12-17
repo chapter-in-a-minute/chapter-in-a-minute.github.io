@@ -16,6 +16,8 @@
   function settings() { return load(K_SET, { night: false, fs: 100 }); }
   function applySettings() {
     var s = settings();
+    /* ١٧ ديسمبر ٢٠٢٦: لو ما فيش اختيار متخزّن، نقرا إعداد النظام */
+    try{if(JSON.parse(localStorage.getItem('dfa.settings')||'{}').night==null) s.night=!!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);}catch(e){}
     document.documentElement.setAttribute('data-theme', s.night ? 'night' : 'day');
     document.documentElement.style.setProperty('--fs', s.fs + '%');
   }

@@ -211,7 +211,8 @@
   /* ---------- الإعدادات ---------- */
   var BASE_Z = 1.3;
   var st = jget(K_SET, null);
-  if(!st || typeof st!=='object') st = {z:BASE_Z, lh:1.7, night:false, snd:true};
+  /* ١٧ ديسمبر ٢٠٢٦: أول تشغيل = إعداد النظام (ليلي/نهاري) بدل النهاري دايمًا */
+  if(!st || typeof st!=='object') st = {z:BASE_Z, lh:1.7, night:!!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches), snd:true};
   if(typeof st.z!=='number' || !isFinite(st.z)) st.z = BASE_Z;
   if(typeof st.lh!=='number' || !isFinite(st.lh)) st.lh = 1.7;
   if(typeof st.night!=='boolean') st.night = false;
