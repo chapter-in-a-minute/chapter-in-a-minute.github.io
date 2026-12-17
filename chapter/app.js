@@ -370,8 +370,9 @@ async function getBgFull(b) {
 const bgEntry = (bid, ch) => {
   const arr = bid && Array.isArray(BG_FULL[bid]) ? BG_FULL[bid] : null;
   if (!arr || !ch) return null;
+  /* إصحاح «التتمة» (عنده k) ما يورثش خلفية الإصحاح الأصلي — ده كان بيعرض نفس الكروت مرتين */
   return arr.find(x => String(x.n) === String(ch.n) && (x.k || null) === (ch.k || null))
-      || arr.find(x => String(x.n) === String(ch.n)) || null;
+      || (ch.k ? null : arr.find(x => String(x.n) === String(ch.n))) || null;
 };
 const tabsFor = (ch, hasApO, hasApD, hasReadIn, bid) => {
   /* تاب الخلفية بيظهر بس للإصحاح اللي عنده مدخل bg فعلاً (قرار أبونا ١٦ ديسمبر) */
@@ -1380,7 +1381,7 @@ function centerTabs() {
         }
     } catch (e) { }
 }
-let curTab = 'text';
+let curTab = 'sum';   /* الافتتاحي «ملخص» (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
 let ptIndex = 0;
 let pending = null;
 /* ---------- aids de lecture ---------- */
@@ -1450,7 +1451,7 @@ async function viewChapter(b, kIn, keepTab) {
     const n = ent ? ck(ent) : String(kIn);   // مفتاح الإصحاح: رقمه، أو «3b» لو نسخة التتمة
     if (last && (last.b !== b.id || last.n !== n)) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); } else if (!last) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); }
     const key = posKey(b, n), st = getPos(key);
-    if (!keepTab) { curTab = st.tab || 'text'; ptIndex = st.pt || 0; }
+    if (!keepTab) { curTab = st.tab || 'sum'; ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
     topSub = 'الإصحاح ' + arsc(cnum) + (ent && ent.add ? ' (تتمة)' : '');
     /* قبل ما الهيكل يتغيّر: قيس منطقة القراءة عشان الورقة تعدي عليها */
@@ -1473,10 +1474,12 @@ async function viewChapter(b, kIn, keepTab) {
     if (ap2Has(b)) { try { const a2 = await getApolo2(b); const objs = (a2 && a2.book && a2.book.objections) || []; if (objs.length) ap2ForCh = objs.filter(o => ap2InCh(o.title, cnum, b.ch.length)); } catch (e) { } }
     let aqForCh = 0;
     if (window.aqRefs) { try { const rr = await window.aqRefs(); aqForCh = (((rr && rr.byChapter) || {})[b.id + '.' + cnum] || []).length; } catch (e) { } }
+    /* الافتتاحي «ملخص»: بنستنى الملخص يستحمّل قبل ما نبني شريط التابات، عشان تاب «ملخص» يكون موجود من أول رسمة */
+    if (SUM_STATE[b.id] === undefined) { await Promise.race([getSum(b), new Promise(r => setTimeout(r, 1200))]); }
     if (SUM_STATE[b.id] === undefined) { getSum(b).then(j => { if (j && curTab !== 'sum') viewChapter(b, n, true); }); }
     if (BG_STATE[b.id] === undefined) { getBgFull(b).then(j => { if (j) viewChapter(b, n, true); }); }
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id);
-    if (!tabs.some(t => t[0] === curTab)) curTab = tabs[0][0];   /* الوضع الجديد: أول تاب = الخلفية */
+    if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0];   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
 
@@ -1498,9 +1501,9 @@ async function viewChapter(b, kIn, keepTab) {
            دراسات الكلمة العبرية/اليونانية والجغرافيا من data/bg-<bookId>.json كنوع «لغوية» و«جغرافية»،
            وخلفيات المشروع من data/khelfa-<bookId>.json بأنواعها التسعة. فلتر واحد وبحث واحد. */
         const BGF = Array.isArray(BG_FULL[b.id]) ? BG_FULL[b.id] : null;
-        const bgCh = BGF ? (BGF.find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || BGF.find(x => String(x.n) === String(cnum))) : null;
+        const bgCh = BGF ? (BGF.find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || (ch.k ? null : BGF.find(x => String(x.n) === String(cnum)))) : null;
         if (KH_STATE[b.id] === undefined) getKhelfa(b).then(() => { if (curTab === 'bg') viewChapter(b, cnum, true); });
-        const kfCh = (KH_STATE[b.id] === 'ok') ? (KH_FULL[b.id] || []).find(x => String(x.n) === String(cnum)) : null;
+        const kfCh = (KH_STATE[b.id] === 'ok') ? ((KH_FULL[b.id] || []).find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || (ch.k ? null : (KH_FULL[b.id] || []).find(x => String(x.n) === String(cnum)))) : null;
         const items = [];
         if (bgCh) {
             const put = (arr, cat) => (arr || []).forEach(x => {
