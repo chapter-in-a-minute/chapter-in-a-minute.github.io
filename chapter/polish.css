@@ -1049,6 +1049,22 @@ html body #app#app#app#app .kf .kfv b{
   display:inline-block!important;min-width:18px!important;margin-inline-end:6px!important;
   font-size:calc(13px*var(--z))!important;color:var(--tf-verse)!important;opacity:.85!important
 }
+/* المدى الطويل (أكتر من ٣ آيات): أول آية ظاهرة، والباقي بيتفتح بالضغط — الكارت ما يبقاش صفحة (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
+html body #app#app#app#app .kf details.kfvmore{margin:0 0 10px!important}
+html body #app#app#app#app .kf details.kfvmore>summary{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;cursor:pointer!important;
+  list-style:none!important;padding:5px 13px!important;border-radius:999px!important;
+  border:1px solid rgba(142,27,58,.26)!important;background:rgba(142,27,58,.04)!important;
+  color:var(--tf-verse)!important;font-size:calc(13.5px*var(--z))!important;line-height:1.7!important
+}
+html body #app#app#app#app .kf details.kfvmore>summary::-webkit-details-marker{display:none!important}
+html body #app#app#app#app .kf details.kfvmore>summary::after{content:'▾';font-size:.85em!important;opacity:.7!important}
+html body #app#app#app#app .kf details.kfvmore[open]>summary::after{content:'▴'}
+html body #app#app#app#app .kf details.kfvmore>summary .kfvm-n{
+  min-width:19px!important;text-align:center!important;padding:0 6px!important;border-radius:999px!important;
+  background:rgba(142,27,58,.12)!important;font-size:calc(12px*var(--z))!important
+}
+html body #app#app#app#app .kf details.kfvmore[open]>summary{margin:0 0 10px!important}
 :root[data-theme=dark] { --tf-verse:#E39AAE; }
 @media(prefers-color-scheme:dark){ :root:not([data-theme=light]){ --tf-verse:#E39AAE; } }
 

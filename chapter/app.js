@@ -1748,7 +1748,11 @@ async function viewChapter(b, kIn, keepTab) {
             if (!nums || !Array.isArray(ch.v)) return '';
             const from = +nums[0], to = nums.length > 1 ? +nums[1] : from;
             const out = ch.v.filter(v => { const n = +arDigit(String(v.n)); return n >= from && n <= to; });
-            return out.length ? out.map(v => `<p class="kfv"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('') : '';
+            if (!out.length) return '';
+            const one = v => `<p class="kfv"><b>${ar(v.n)}</b>${esc(v.t)}</p>`;
+            /* المدى الطويل ما يبقاش صفحة (طلب أبونا ١٧ ديسمبر ٢٠٢٦): أول آية ظاهرة، والباقي بيتفتح بالضغط */
+            if (out.length <= 3) return out.map(one).join('');
+            return one(out[0]) + `<details class="kfvmore"><summary><span class="kfvm-l">باقي الآيات</span> <span class="kfvm-n">${ar(out.length - 1)}</span></summary>${out.slice(1).map(one).join('')}</details>`;
         };
         const cards = shown.map(x => {
             const ds = esc([x.h, x.verses, x.cat, x.t].join(' '));
