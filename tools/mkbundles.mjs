@@ -1,14 +1,21 @@
 #!/usr/bin/env node
-/* يبني حزم المزامنة: ١٥ حزمة + manifest.json
-   الدفاعيات: ٧ حزم (كل سفر بمفتاحه) · التفسير: ٧ حزم · المقدمة/الملخص: حزمة واحدة. */
+/* يبني حزم المزامنة (نسخة ١٧ ديسمبر ٢٠٢٦ — أوفلاين كامل):
+   الحزم بقت تغطي كل مسار بيقرا منه التطبيق، مش الإصحاحات والتفسير بس.
+   لكل مجموعة (١..٧): الدفاعيات · التفسير (إصحاح بإصحاح) · الإصحاحات · فهرس إصحاحات السفر ·
+   دفاعيات الإصحاح · ملف السفر للدفاعيات · الملخصات · الخلفيات · خلفيات الكتاب.
+   وحزم عامة: المقدمة/الملخص · الموسوعة · apolo2 · فهرس خلفيات الكتاب.
+   كل حزمة بتتخزن gzip والتطبيق بيفكّها بـ DecompressionStream.
+   manifest.version = بصمة محتوى الحزم (مش وقت البناء): مفيش إعادة تنزيل لو الداتا زي ما هي. */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
+
 const ROOT = 'chapter';
 const DATA = path.join(ROOT, 'data');
 const OUT = path.join(DATA, 'bundle');
-const books = JSON.parse(fs.readFileSync(path.join(ROOT, 'books.json'), 'utf8')).books;
+const booksJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'books.json'), 'utf8'));
+const books = booksJson.books;
 const GROUPS = [
   ['1', 'أسفار موسى', ['gen', 'exo', 'lev', 'num', 'de']],
   ['2', 'التاريخية', ['jo', 'jdg', 'rut', 'sa1', 'sa2', 'ki1', 'ki2', 'chr1', 'chr2', 'ezr', 'neh', 'tob', 'jdt', 'est']],
@@ -21,8 +28,7 @@ const GROUPS = [
 const byId = Object.fromEntries(books.map(b => [b.id, b]));
 fs.mkdirSync(OUT, { recursive: true });
 const H = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 16);
-/* الحزم بتتخزن مضغوطة (gzip) عشان حجم الريبو والتنزيل: ~٣٥ ميجا بدل ١٢٩ ميجا.
-   التطبيق بيفكّها بـ DecompressionStream في المتصفح. */
+
 const write = (id, obj) => {
   const s = JSON.stringify(obj);
   const raw = Buffer.from(s, 'utf8');
@@ -31,52 +37,104 @@ const write = (id, obj) => {
   try { fs.unlinkSync(path.join(OUT, id + '.json')); } catch (e) { }
   return { bytes: raw.length, gz: gz.length, hash: H(s) };
 };
-const manifest = { version: JSON.parse(fs.readFileSync(path.join(ROOT, 'books.json'), 'utf8')).build || 'x', generated: new Date().toISOString(), bundles: [] };
-for (const [n, name, ids] of GROUPS) {
-  // الدفاعيات
-  const ap = {};
-  for (const id of ids) { const b = byId[id]; if (b && b.ap && fs.existsSync(path.join(DATA, b.ap))) ap[id] = JSON.parse(fs.readFileSync(path.join(DATA, b.ap), 'utf8')); }
-  let w = write('apolo-' + n, ap);
-  manifest.bundles.push({ id: 'apolo-' + n, kind: 'apolo', name: 'الدفاعيات — ' + name, books: Object.keys(ap), ...w });
-  // التفسير
-  const tf = {};
-  for (const id of ids) { const p = path.join(DATA, 'tafsir-' + id + '.json'); if (fs.existsSync(p)) tf[id] = JSON.parse(fs.readFileSync(p, 'utf8')); }
-  if (Object.keys(tf).length) {
-    w = write('tafsir-' + n, tf);
-    manifest.bundles.push({ id: 'tafsir-' + n, kind: 'tafsir', name: 'التفسير — ' + name, books: Object.keys(tf), ...w });
+const rd = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const has = p => fs.existsSync(p);
+const hashOf = f => { const m = f && /\.([0-9a-f]+)\.json$/.exec(f); return m ? m[1] : null; };
+const dirJson = d => {
+  const o = {};
+  if (!has(d)) return o;
+  for (const f of fs.readdirSync(d)) {
+    if (!/\.json$/.test(f) || f === 'index.json') continue;
+    o[f.replace(/\.json$/, '')] = rd(path.join(d, f));
   }
-  // الإصحاحات (كاش دائم عشان أوفلاين): {bookId: {chapterKey: chapterObject}}
-  const chs = {};
+  return o;
+};
+
+const manifest = { version: 'x', generated: new Date().toISOString(), bundles: [] };
+const add = (id, kind, name, obj, ids) => {
+  const w = write(id, obj);
+  manifest.bundles.push({ id, kind, name, books: ids, ...w });
+};
+
+for (const [n, name, ids] of GROUPS) {
+  const ap = {}, tf = {}, chs = {}, chm = {}, apch = {}, apbk = {}, sum = {}, bg = {}, kh = {};
   for (const id of ids) {
     const b = byId[id];
-    const m = b && b.file && /\.([0-9a-f]+)\.json$/.exec(b.file);
-    if (!m) continue;
-    const dir = path.join(DATA, 'c', m[1]);
-    if (!fs.existsSync(dir)) continue;
-    const obj = {};
-    for (const f of fs.readdirSync(dir)) {
-      if (!/\.json$/.test(f) || f === 'ch.json' || f === 'index.json') continue;
-      obj[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (!b) continue;
+    if (b.ap && has(path.join(DATA, b.ap))) ap[id] = rd(path.join(DATA, b.ap));
+    /* التفسير إصحاح بإصحاح — نفس مسار القراءة في app.js: data/tafsir-<id>/<key>.json */
+    const tdir = path.join(DATA, 'tafsir-' + id);
+    if (has(tdir)) { const m = dirJson(tdir); if (Object.keys(m).length) tf[id] = m; }
+    else if (has(path.join(DATA, 'tafsir-' + id + '.json'))) {
+      const arr = rd(path.join(DATA, 'tafsir-' + id + '.json'));
+      if (Array.isArray(arr)) { const m = {}; arr.forEach((o, i) => { const k = String((o && o.k) || (o && o.n) || (i + 1)); m[m[k] ? k + 'b' : k] = o; }); tf[id] = m; }
     }
-    if (Object.keys(obj).length) chs[id] = obj;
+    /* الإصحاحات + فهرس إصحاحات السفر */
+    const hf = hashOf(b.file);
+    if (hf) {
+      const dir = path.join(DATA, 'c', hf);
+      if (has(dir)) {
+        const o = {};
+        for (const f of fs.readdirSync(dir)) {
+          if (!/\.json$/.test(f) || f === 'ch.json' || f === 'index.json') continue;
+          o[f.replace(/\.json$/, '')] = rd(path.join(dir, f));
+        }
+        if (Object.keys(o).length) chs[id] = o;
+        if (has(path.join(dir, 'ch.json'))) chm[id] = { ch: rd(path.join(dir, 'ch.json')) };
+      }
+    }
+    /* دفاعيات الإصحاح (a<n>.json) + ملف السفر (book.json) — في مجلد بصمة b.ap */
+    const ha = hashOf(b.ap);
+    if (ha) {
+      const dir = path.join(DATA, 'c', ha);
+      if (has(dir)) {
+        const o = {};
+        for (const f of fs.readdirSync(dir)) {
+          if (!/^a[0-9a-z]+\.json$/.test(f)) continue;
+          o[f.replace(/\.json$/, '')] = rd(path.join(dir, f));
+        }
+        if (Object.keys(o).length) apch[id] = o;
+        if (has(path.join(dir, 'book.json'))) apbk[id] = rd(path.join(dir, 'book.json'));
+      }
+    }
+    const sp = path.join(DATA, 'sum-' + id + '.json'); if (has(sp)) sum[id] = rd(sp);
+    const bp = path.join(DATA, 'bg-' + id + '.json'); if (has(bp)) bg[id] = rd(bp);
+    const kp = path.join(DATA, 'khelfa-' + id + '.json'); if (has(kp)) kh[id] = rd(kp);
   }
-  if (Object.keys(chs).length) {
-    w = write('chapters-' + n, chs);
-    manifest.bundles.push({ id: 'chapters-' + n, kind: 'chapters', name: 'الإصحاحات — ' + name, books: Object.keys(chs), ...w });
-  }
+  const push = (kind, obj, nm) => { if (Object.keys(obj).length) add(kind + '-' + n, kind, nm + ' — ' + name, obj, Object.keys(obj)); };
+  push('apolo', ap, 'الدفاعيات');
+  push('tafsir', tf, 'التفسير');
+  push('chapters', chs, 'الإصحاحات');
+  push('chmeta', chm, 'فهرس إصحاحات السفر');
+  push('apch', apch, 'دفاعيات الإصحاح');
+  push('apbook', apbk, 'ملف السفر للدفاعيات');
+  push('sum', sum, 'الملخصات');
+  push('bg', bg, 'الخلفيات');
+  push('khelfa', kh, 'خلفيات الكتاب');
 }
-// المقدمة/الملخص
+/* المقدمة/الملخص */
 const meta = {};
-for (const b of books) { if (b.meta && fs.existsSync(path.join(DATA, b.meta))) meta[b.id] = JSON.parse(fs.readFileSync(path.join(DATA, b.meta), 'utf8')); }
-const wm = write('meta', meta);
-manifest.bundles.push({ id: 'meta', kind: 'meta', name: 'المقدمة والملخص', books: Object.keys(meta), ...wm });
-/* نسخة المانيفست = بصمة محتوى الحزم نفسها (مش وقت البناء): التطبيق بيعيد التنزيل لما الداتا تتغير بس،
-   ومش بينزّل ٣٥ ميجا من جديد كل بيلد والداتا زي ما هي. */
+for (const b of books) { if (b.meta && has(path.join(DATA, b.meta))) meta[b.id] = rd(path.join(DATA, b.meta)); }
+add('meta', 'meta', 'المقدمة والملخص', meta, Object.keys(meta));
+/* الموسوعة الكنسية */
+const enc = {};
+if (has(path.join(DATA, 'enc-map.json'))) enc.map = rd(path.join(DATA, 'enc-map.json'));
+for (const f of fs.readdirSync(DATA)) if (/^enc-.+\.json$/.test(f) && f !== 'enc-map.json') enc[f.replace(/\.json$/, '')] = rd(path.join(DATA, f));
+add('enc', 'enc', 'الموسوعة الكنسية', enc, Object.keys(enc));
+/* فهرس خلفيات الكتاب */
+const khm = {};
+if (has(path.join(DATA, 'khelfa-map.json'))) khm.map = rd(path.join(DATA, 'khelfa-map.json'));
+add('khelfa-map', 'khelfa', 'فهرس خلفيات الكتاب', khm, Object.keys(khm));
+/* apolo2 (كروت الكلمات) */
+const ap2 = { books: {} };
+for (const f of fs.readdirSync(DATA)) if (/^apolo2\.p\d+\..*\.json$/.test(f)) { const j = rd(path.join(DATA, f)); Object.assign(ap2.books, j.books || {}); }
+add('apolo2', 'apolo2', 'كروت الكلمات', ap2, ['*']);
+
 manifest.version = H(manifest.bundles.map(b => b.id + ':' + b.hash).join('|'));
 fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1));
-const ap = manifest.bundles.filter(b => b.kind === 'apolo').reduce((s, b) => s + b.bytes, 0);
-const tf = manifest.bundles.filter(b => b.kind === 'tafsir').reduce((s, b) => s + b.bytes, 0);
-const apg = manifest.bundles.filter(b => b.kind === 'apolo').reduce((s, b) => s + b.gz, 0);
-const tfg = manifest.bundles.filter(b => b.kind === 'tafsir').reduce((s, b) => s + b.gz, 0);
-console.log('bundles', manifest.bundles.length, '| apolo', (ap / 1048576).toFixed(2) + ' MB (gz ' + (apg / 1048576).toFixed(2) + ')', '| tafsir', (tf / 1048576).toFixed(2) + ' MB (gz ' + (tfg / 1048576).toFixed(2) + ')');
-for (const b of manifest.bundles) console.log(' ', b.id, (b.bytes / 1048576).toFixed(2) + ' MB raw · ' + (b.gz / 1048576).toFixed(2) + ' MB gz', b.books.length + ' سفر');
+const gz = manifest.bundles.reduce((s, b) => s + b.gz, 0);
+const raw = manifest.bundles.reduce((s, b) => s + b.bytes, 0);
+console.log('bundles', manifest.bundles.length, '| gz', (gz / 1048576).toFixed(1) + ' MB', '| raw', (raw / 1048576).toFixed(1) + ' MB', '| version', manifest.version);
+const kinds = {};
+for (const b of manifest.bundles) { kinds[b.kind] = kinds[b.kind] || { gz: 0, n: 0 }; kinds[b.kind].gz += b.gz; kinds[b.kind].n++; }
+for (const k of Object.keys(kinds)) console.log('  ', k.padEnd(10), kinds[k].n + ' حزمة', (kinds[k].gz / 1048576).toFixed(1) + ' MB gz');

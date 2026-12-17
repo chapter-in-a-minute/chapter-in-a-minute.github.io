@@ -1,25 +1,43 @@
-/* مزامنة حزم الداتا (طلب أبونا ١٧ ديسمبر ٢٠٢٦): التطبيق ينزّل كل الداتا مرة واحدة في الخلفية
-   بدل سفر بسفر عند الفتح. الحزم يبنيها tools/mkbundles.mjs وقت البيلد، وmanifest.json صغير بيتقرا الأول. */
+/* مزامنة حزم المحتوى (١٧ ديسمبر ٢٠٢٦ — أوفلاين كامل):
+   التطبيق بينزّل حزم الداتا مرة واحدة (gzip) ويقرا منها بعد كده من غير أي طلب شبكة.
+   الحزم بيبنيها tools/mkbundles.mjs وقت البيلد، وmanifest.json صغير بيتقرا الأول.
+   كل حزمة بتتخزن في كاش دائم (ch-bundles) — يعني صفر تنزيل متكرر عند كل فتحة. */
 (function () {
   var MAN = 'data/bundle/manifest.json';
-  var KEY = 'chapter-bundles.v1';
-  var mem = {}, man = null, running = false, queue = null;
+  var KEY = 'chapter-bundles.v2';      /* v2: أنواع الحزم الجديدة (ملخصات · خلفيات · دفاعيات الإصحاح · الموسوعة) */
+  var BUILT = 'chapter-content.v1';    /* بصمة محتوى books.json: لما تتغيّر بنمسح كاش الملفات المفردة مرة واحدة */
+  var CACHE = 'ch-bundles';
+  var DATA_CACHE = 'ekhah-data';
+  /* الحزم الصغيرة بتتنزّل تلقائي على أي شبكة؛ الكبيرة على Wi-Fi أو بزرار «نزّل كل المحتوى» */
+  var AUTO = { apolo: 1, meta: 1, chmeta: 1, apbook: 1, apolo2: 1 };
+  var MEM_MAX = 3;                     /* أقصى عدد حزم مفكوكة في الذاكرة (حماية من نفاد الذاكرة على الموبايل) */
+  var mem = {}, memOrder = [], MANIFEST = null, running = false, queue = null;
+
   function st() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
-  /* الحزم مضغوطة gzip؛ بنفكّها في المتصفح بـ DecompressionStream.
-     لو المتصفح مش داعمها، المزامنة بتتوقف بهدوء والتطبيق يفضل شغال سفر بسفر زي الأول. */
-  var CACHE = 'ch-bundles';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function num(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function isWifi() {
+    var c = navigator.connection || null;
+    if (!c || !c.type) return true;   /* متصفح مكتبي أو مش بيبلّغ عن نوع الشبكة: نعتبره Wi-Fi */
+    return c.type === 'wifi' || c.type === 'ethernet';
+  }
   function decompress(r) {
     if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('no DecompressionStream'));
     return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
   }
-  /* الحزم بتتخزن في كاش دائم (مش في الذاكرة): بعد أول مزامنة صفر طلبات شبكة
-     لحزم المحتوى، والتطبيق بيفتح أوفلاين (قرار أبونا ١٧ ديسمبر ٢٠٢٦). */
+  function keep(id, obj) {
+    mem[id] = obj;
+    memOrder = memOrder.filter(function (x) { return x !== id; });
+    memOrder.push(id);
+    while (memOrder.length > MEM_MAX) { var o = memOrder.shift(); delete mem[o]; }
+  }
+  /* تنزيل حزمة واحدة (أو قراءتها من الكاش الدائم) وفكّها */
   function getJson(url) {
     if (!window.caches) return fetch(url).then(decompress);
     return caches.open(CACHE).then(function (c) {
       return c.match(url).then(function (hit) {
-        if (hit) return decompress(hit);
+        if (hit) return decompress(hit.clone());
         return fetch(url).then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           try { c.put(url, r.clone()).catch(function () { }); } catch (e) { }
@@ -29,22 +47,20 @@
     });
   }
   function manifest() {
-    if (man) return Promise.resolve(man);
-    var net = fetch(MAN, { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) return null;
-      try { if (window.caches) caches.open(CACHE).then(function (c) { c.put(MAN, r.clone()).catch(function () { }); }); } catch (e) { }
-      return r.clone().json();
-    });
-    return net.then(function (j) {
-      if (j) { man = j; return j; }
+    if (MANIFEST) return Promise.resolve(MANIFEST);
+    function fromCache() {
+      if (!window.caches) return Promise.resolve(null);
       return caches.open(CACHE).then(function (c) { return c.match(MAN); })
-        .then(function (h) { return h ? h.json() : null; })
-        .then(function (k) { man = k; return k; });
-    }).catch(function () {
-      if (!window.caches) return null;
-      return caches.open(CACHE).then(function (c) { return c.match(MAN); })
-        .then(function (h) { return h ? h.json() : null; }).then(function (k) { man = k; return k; });
-    });
+        .then(function (h) { return h ? h.json() : null; }).catch(function () { return null; });
+    }
+    if (navigator.onLine === false) return fromCache().then(function (k) { MANIFEST = k; return k; });
+    return fetch(MAN, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('man');
+      return r.json().then(function (j) {
+        try { if (window.caches) caches.open(CACHE).then(function (c) { c.put(MAN, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } })).catch(function () { }); }); } catch (e) { }
+        MANIFEST = j; return j;
+      });
+    }).catch(function () { return fromCache().then(function (k) { MANIFEST = k; return k; }); });
   }
   function find(m, kind, id) {
     if (!m || !m.bundles) return null;
@@ -54,21 +70,33 @@
     }
     return null;
   }
-  /* قراءة عنصر من الحزمة: من الذاكرة، وإلا بنجيب الحزمة كاملة مرة واحدة */
-  function get(kind, id) {
+  /* قراءة من الحزمة لو متخزنة بس — من غير أي طلب شبكة (مسار الفتح السريع) */
+  function peek(kind, id) {
     return manifest().then(function (m) {
       var b = find(m, kind, id);
       if (!b) return null;
       if (mem[b.id]) return mem[b.id][id] || null;
-      return getJson('data/bundle/' + b.id + '.json.gz').then(function (j) {
-        mem[b.id] = j; return j[id] || null;
+      if (!window.caches) return null;
+      var u = 'data/bundle/' + b.id + '.json.gz';
+      return caches.open(CACHE).then(function (c) {
+        return c.match(u).then(function (hit) {
+          if (!hit) return null;
+          return getJson(u).then(function (j) { keep(b.id, j); return j[id] || null; });
+        });
       }).catch(function () { return null; });
-    });
+    }).catch(function () { return null; });
   }
-  function isWifi() {
-    var c = navigator.connection || null;
-    if (!c || !c.type) return true;   /* متصفح مكتبي أو متصفح مش بيبلّغ عن نوع الشبكة: نعتبره Wi-Fi */
-    return c.type === 'wifi' || c.type === 'ethernet';
+  /* قراءة من الحزمة، ولو مش موجودة بننزّلها الأول */
+  function get(kind, id) {
+    return peek(kind, id).then(function (v) {
+      if (v) return v;
+      return manifest().then(function (m) {
+        var b = find(m, kind, id);
+        if (!b) return null;
+        return getJson('data/bundle/' + b.id + '.json.gz').then(function (j) { keep(b.id, j); return j[id] || null; })
+          .catch(function () { return null; });
+      });
+    });
   }
   var el = null;
   function ui() {
@@ -88,80 +116,108 @@
     e.querySelector('.sbbar i').style.width = total ? Math.round(done / total * 100) + '%' : '0%';
     if (done >= total) setTimeout(function () { e.className = 'syncbar'; }, 2500);
   }
-  function download(list, s, label) {
-    var done = 0, total = list.length;
-    paint(0, total, label + ' ٠ من ' + total);
+  /* تنزيل قائمة حزم بالترتيب: فشل حزمة مايوقفش الباقي، وبتتجرّب تاني في الفتحة الجاية */
+  function download(list, label) {
+    var done = 0, total = list.length, failed = 0;
+    paint(0, total, label + ' ' + num(0) + ' من ' + num(total));
     return list.reduce(function (p, b) {
       return p.then(function () {
+        if (navigator.onLine === false) return;
         return getJson('data/bundle/' + b.id + '.json.gz').then(function () {
-          s.ids.push(b.id); save(s); done++;
-          paint(done, total, label + ' ' + done + ' من ' + total);
+          var s = st();
+          if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
+        }).catch(function () { failed++; }).then(function () {
+          done++; paint(done, total, label + ' ' + num(done) + ' من ' + num(total));
         });
       });
-    }, Promise.resolve()).catch(function () { paint(0, total, 'التنزيل اتوقف — هيكمّل المرة الجاية'); });
+    }, Promise.resolve()).then(function () {
+      if (failed) paint(0, 1, 'التنزيل اتوقف — هيكمّل المرة الجاية');
+    });
   }
-  /* المزامنة: الدفاعيات والمقدمة تلقائي على أي شبكة · التفسير على Wi-Fi أو بزرار */
+  function missing(m, s) {
+    var have = {}; (s.ids || []).forEach(function (i) { have[i] = 1; });
+    return (m.bundles || []).filter(function (b) { return !have[b.id]; });
+  }
+  /* المزامنة: الصغيرة تلقائي على أي شبكة · الباقي على Wi-Fi · أو بزرار «نزّل كل المحتوى» */
   function sync(opts) {
     if (running) return queue;
+    if (navigator.onLine === false) return Promise.resolve();   /* أوفلاين: صفر طلبات */
     return manifest().then(function (m) {
       if (!m || !m.bundles || !m.bundles.length) return;
       var s = st();
       if (s.version !== m.version) { s = { version: m.version, ids: [] }; save(s); }
-      var have = {}; (s.ids || []).forEach(function (i) { have[i] = 1; });
-      var auto = [], wifi = isWifi();
-      m.bundles.forEach(function (b) {
-        if (have[b.id]) return;
-        if ((b.kind === 'tafsir' || b.kind === 'chapters') && !wifi && !(opts && opts.tafsir)) return;
-        auto.push(b);
+      var wifi = isWifi(), list = [];
+      missing(m, s).forEach(function (b) {
+        if (opts && opts.all) { list.push(b); return; }
+        if (AUTO[b.kind]) { list.push(b); return; }
+        if (wifi) list.push(b);
       });
-      if (!auto.length) { if (!(opts && opts.tafsir)) offerButton(m, s, wifi); return; }
+      if (!list.length) { offerButton(m, s); return; }
       running = true;
-      queue = download(auto, s, 'بينزّل…').then(function () { running = false; offerButton(m, s, isWifi()); });
+      queue = download(list, 'بينزّل المحتوى…').then(function () {
+        running = false;
+        offerButton(m, st());
+      });
       return queue;
     }).catch(function () { running = false; });
   }
-  /* زرار «نزّل التفسير كامل» على الداتا */
-  function offerButton(m, s, wifi) {
-    var have = {}; (s.ids || []).forEach(function (i) { have[i] = 1; });
-    var rest = (m.bundles || []).filter(function (b) { return (b.kind === 'tafsir' || b.kind === 'chapters') && !have[b.id]; });
-    if (!rest.length) return;
-    /* الحجم اللي المستخدم بينزّله فعلًا = حجم الملف المضغوط (gz)؛ bytes هو حجم المحتوى قبل الضغط وبيبقى ~٤ أضعاف الحقيقة */
-    var mb = Math.round(rest.reduce(function (a, b) { return a + (b.gz || b.bytes); }, 0) / 1048576);
+  /* زرار «نزّل كل المحتوى»: بيغطي كل الحزم المتبقية مرة واحدة، وبيقول الحجم الحقيقي */
+  function offerButton(m, s) {
+    var rest = missing(m, s);
     var btn = document.getElementById('syncoffer');
+    if (!rest.length) { if (btn) btn.remove(); return; }
+    var mb = Math.max(1, Math.round(rest.reduce(function (a, b) { return a + (b.gz || b.bytes); }, 0) / 1048576));
     if (!btn) {
       btn = document.createElement('button');
       btn.id = 'syncoffer';
       btn.className = 'syncoffer';
       document.body.appendChild(btn);
       btn.addEventListener('click', function () {
-        btn.disabled = true; btn.textContent = 'بينزّل التفسير…';
-        sync({ tafsir: true }).then(function () { btn.remove(); });
+        btn.disabled = true; btn.textContent = 'بينزّل كل المحتوى…';
+        sync({ all: true }).then(function () { btn.remove(); });
       });
     }
-    btn.textContent = 'نزّل كل المحتوى (' + mb + ' ميجا) — يشتغل أوفلاين بعدها';
+    btn.textContent = 'نزّل كل المحتوى (' + num(mb) + ' ميجا) — يشتغل أوفلاين بعدها';
     btn.disabled = false;
   }
-  /* ضمان وجود حزمة نوع معيّن لسفر: بتنزّل حزمة المجموعة مرة واحدة لو مش موجودة.
-     بتتنادى لما المستخدم يفتح سفر — فالمجموعة اللي بيقرأ فيها بتبقى أوفلاين. */
+  /* ضمان حزمة مجموعة سفر قبل القراءة (Wi-Fi بس — على الموبايل بنستنى الزرار) */
   function ensure(kind, id) {
     return manifest().then(function (m) {
       var b = find(m, kind, id);
       if (!b) return null;
+      if (mem[b.id]) return true;
+      var u = 'data/bundle/' + b.id + '.json.gz';
       return caches.open(CACHE).then(function (c) {
-        return c.match('data/bundle/' + b.id + '.json.gz').then(function (hit) {
+        return c.match(u).then(function (hit) {
           if (hit) return true;
-          var s = st();
-          return getJson('data/bundle/' + b.id + '.json.gz').then(function () {
-            if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
-            return true;
-          }).catch(function () { return false; });
+          if (!isWifi() || navigator.onLine === false) return false;
+          return download([b], 'بينزّل مجموعة السفر…').then(function () { offerButton(m, st()); return true; });
         });
       });
     }).catch(function () { return null; });
   }
-  window.CH_BUNDLE = { get: get, sync: sync, manifest: manifest, ensure: ensure };
-  /* يبدأ بعد أول رسم للشاشة، من غير ما يعطّل الفتح */
-  function start() { setTimeout(function () { sync(); }, 1200); }
-  if (document.readyState === 'complete' || document.readyState === 'interactive') start();
-  else document.addEventListener('DOMContentLoaded', start);
+  /* بوابة المحتوى: لو books.json build اتغيّر، كاش الملفات المفردة بيتمسح مرة واحدة
+     (الحزم ليها بصمة نسختها، فمش بتتنزّل تاني لو المحتوى زي ما هو) */
+  function contentGate() {
+    try {
+      return fetch('books.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.build) return;
+        var last = null;
+        try { last = localStorage.getItem(BUILT); } catch (e) { }
+        if (last === j.build) return;
+        try { localStorage.setItem(BUILT, j.build); } catch (e) { }
+        if (!last) return;
+        try { return caches.delete(DATA_CACHE); } catch (e) { }
+      }).catch(function () { });
+    } catch (e) { return Promise.resolve(); }
+  }
+  window.CH_BUNDLE = { get: get, peek: peek, sync: sync, manifest: manifest, ensure: ensure };
+  function start() {
+    if (navigator.onLine === false) { offerButton0(); return; }
+    contentGate().then(function () { sync(); });
+  }
+  /* أوفلاين من أول فتحة: الزرار بيظهر من الكاش من غير أي طلب */
+  function offerButton0() { manifest().then(function (m) { if (m) offerButton(m, st()); }).catch(function () { }); }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(start, 1200);
+  else document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 1200); });
 })();

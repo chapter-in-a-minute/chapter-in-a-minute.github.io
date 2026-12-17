@@ -216,6 +216,8 @@ async function getTafsirCh(b, key) {
   if (TF_CH_STATE[k] === 'loading') return undefined;
   TF_CH_STATE[k] = 'loading';
   try {
+    const bm = await bundleGet('tafsir', b.id);
+    if (bm && bm[key]) { TF_CH[k] = bm[key]; TF_CH_STATE[k] = 'ok'; return TF_CH[k]; }
     const j = await dcJson('data/tafsir-' + b.id + '/' + encodeURIComponent(key) + '.json');
     if (!j || typeof j !== 'object') throw new Error('bad shape');
     TF_CH[k] = j; TF_CH_STATE[k] = 'ok';
@@ -238,7 +240,8 @@ async function getTafsirFull(b) {
   if (TAFSIR_STATE[b.id] === 'loading') return undefined;
   TAFSIR_STATE[b.id] = 'loading';
   try {
-    if (window.CH_BUNDLE) { const bd = await window.CH_BUNDLE.get('tafsir', b.id); if (Array.isArray(bd)) { TAFSIR_FULL[b.id] = bd; TAFSIR_STATE[b.id] = 'ok'; return bd; } }
+    const bd = await bundleGet('tafsir', b.id);
+    if (bd) { const arr = Array.isArray(bd) ? bd : Object.keys(bd).map(x => bd[x]); TAFSIR_FULL[b.id] = arr; TAFSIR_STATE[b.id] = 'ok'; return arr; }
     const j = await dcJson('data/tafsir-' + b.id + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     TAFSIR_FULL[b.id] = j;
@@ -259,7 +262,7 @@ async function getEncMap() {
   if (ENC_MAP.state === 'loading') return undefined;
   ENC_MAP.state = 'loading';
   try {
-    const j = await dcJson('data/enc-map.json');
+    const j = (await bundleGet('enc', 'map')) || await dcJson('data/enc-map.json');
     ENC_MAP.data = j; ENC_MAP.state = 'ok'; return j;
   } catch (e) { ENC_MAP.state = 'missing'; return undefined; }
 }
@@ -269,7 +272,7 @@ async function getEncPart(code, part) {
   if (ENC_PSTATE[key] === 'loading') return undefined;
   ENC_PSTATE[key] = 'loading';
   try {
-    const j = await dcJson('data/enc-' + key + '.json');
+    const j = (await bundleGet('enc', key)) || await dcJson('data/enc-' + key + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     ENC_PARTS[key] = j; ENC_PSTATE[key] = 'ok'; return j;
   } catch (e) { ENC_PSTATE[key] = 'missing'; return undefined; }
@@ -343,7 +346,7 @@ async function getKhMap() {
   if (KH_MAP.state === 'loading') return undefined;
   KH_MAP.state = 'loading';
   try {
-    KH_MAP.data = await dcJson('data/khelfa-map.json'); KH_MAP.state = 'ok'; return KH_MAP.data;
+    KH_MAP.data = (await bundleGet('khelfa-map', 'map')) || await dcJson('data/khelfa-map.json'); KH_MAP.state = 'ok'; return KH_MAP.data;
   } catch (e) { KH_MAP.state = 'missing'; return undefined; }
 }
 async function getKhelfa(b) {
@@ -351,6 +354,8 @@ async function getKhelfa(b) {
   if (KH_STATE[b.id] === 'loading') return undefined;
   KH_STATE[b.id] = 'loading';
   try {
+    const bm = await bundleGet('khelfa', b.id);
+    if (Array.isArray(bm)) { KH_FULL[b.id] = bm; KH_STATE[b.id] = 'ok'; return bm; }
     const j = await dcJson('data/khelfa-' + b.id + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     KH_FULL[b.id] = j; KH_STATE[b.id] = 'ok'; return j;
@@ -364,6 +369,8 @@ async function getSum(b) {
   if (SUM_STATE[b.id] === 'loading') return undefined;
   SUM_STATE[b.id] = 'loading';
   try {
+    const bm = await bundleGet('sum', b.id);
+    if (Array.isArray(bm)) { SUM_FULL[b.id] = bm; SUM_STATE[b.id] = 'ok'; return bm; }
     const j = await dcJson('data/sum-' + b.id + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     SUM_FULL[b.id] = j; SUM_STATE[b.id] = 'ok'; return j;
@@ -380,6 +387,8 @@ async function getBgFull(b) {
   if (BG_STATE[b.id] === 'loading') return undefined;
   BG_STATE[b.id] = 'loading';
   try {
+    const bm = await bundleGet('bg', b.id);
+    if (Array.isArray(bm)) { BG_FULL[b.id] = bm; BG_STATE[b.id] = 'ok'; return bm; }
     const j = await dcJson('data/bg-' + b.id + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     BG_FULL[b.id] = j; BG_STATE[b.id] = 'ok'; return j;
@@ -689,6 +698,8 @@ function cycleTheme() {
 let BOOKS = [], BUILD = '';
 const cacheMem = {};
 const DATA_CACHE = 'ekhah-data';
+/* قراءة عنصر من حزمة المزامنة لو متخزنة على الجهاز (صفر طلبات شبكة). بترجع null لو الحزمة مش موجودة. */
+async function bundleGet(kind, id) { try { if (window.CH_BUNDLE && window.CH_BUNDLE.peek) { const v = await window.CH_BUNDLE.peek(kind, id); if (v) return v; } } catch (e) { } return null; }
 /* قراءة JSON بكاش دائم (قرار أبونا ١٧ ديسمبر ٢٠٢٦: التطبيق يشتغل أوفلاين بالكامل).
    الكاش الأول، ولو مش موجود نجيب من الشبكة ونخزّن. الملفات دي كانت بتتجاهل الكاش قبل كده:
    التفسير (كامل وإصحاح) · الموسوعة · الخلفيات · الملخصات · كروت الكلمات. */
@@ -734,6 +745,8 @@ function loadFullBooks() {
 async function ensureCh(b) {
     if (!b || !b._stub) return;
     const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
+    const bmc = await bundleGet('chmeta', b.id);
+    if (bmc && Array.isArray(bmc.ch)) { b.ch = bmc.ch; b._stub = 0; return; }
     if (h) { try { b.ch = await getSmall('data/c/' + h + '/ch.json'); b._stub = 0; return; } catch (e) { } }
     await loadFullBooks();
 }
@@ -781,6 +794,8 @@ async function getApoloCh(b, n) {
     if (!b || !b.ap) return null;
     const k = b.id + '.ap';
     if (cacheMem[k]) return (cacheMem[k].chapters || []).find(x => x.n === n) || null;
+    const bma = await bundleGet('apch', b.id);
+    if (bma) { const c = bma['a' + n]; if (c && ((c.objections || []).length || (c.doctrines || []).length)) return c; }
     const h = apH(b);
     if (h) { try { const c = await getSmall('data/c/' + h + '/a' + n + '.json');
         /* ملف الإصحاح مصدر مشتق: لو فاضي أو مش مقروء، بنرجع لملف السفر (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
@@ -792,6 +807,8 @@ async function getApoloBook(b) {
     if (!b || !b.ap) return null;
     const k = b.id + '.ap';
     if (cacheMem[k]) return cacheMem[k];
+    const bmb = await bundleGet('apbook', b.id);
+    if (bmb) return { book: bmb };
     const h = apH(b);
     if (h) { try { return { book: await getSmall('data/c/' + h + '/book.json') }; } catch (e) { } }
     return getApolo(b);
@@ -860,6 +877,7 @@ function ap2InCh(title, n, maxCh) {
 async function getApolo2(b) {
     if (!b) return null;
     const k = '.ap2';
+    if (!cacheMem[k]) { const bm2 = await bundleGet('apolo2', '*'); if (bm2 && bm2.books) cacheMem[k] = { books: bm2.books }; }
     if (!cacheMem[k]) {
         const books = {};
         for (const f of AP2) {
@@ -2139,6 +2157,8 @@ async function warmBooks() {
     if (warmBusy || navigator.onLine === false || !window.caches) return;
     const cn = navigator.connection || {};
     if (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || '')) return;
+    /* حزم المزامنة بقت بتغطي الإصحاحات كلها — مفيش تنزيل ملف ملف في الخلفية كل فتحة (١٧ ديسمبر ٢٠٢٦) */
+    try { if (window.CH_BUNDLE) { const mm = await window.CH_BUNDLE.manifest(); if (mm && mm.bundles && mm.bundles.length) return; } } catch (e) { }
     warmBusy = true;
     const dc = await caches.open(DATA_CACHE);
     const put = async u => {

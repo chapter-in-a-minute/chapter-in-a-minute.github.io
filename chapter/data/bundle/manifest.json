@@ -1,6 +1,6 @@
 {
- "version": "7e68ad12e26540a0",
- "generated": "2026-12-17T11:13:36.348Z",
+ "version": "953bd36cb3330a97",
+ "generated": "2026-12-17T11:52:45.151Z",
  "bundles": [
   {
    "id": "apolo-1",
@@ -28,9 +28,9 @@
     "num",
     "de"
    ],
-   "bytes": 11610217,
-   "gz": 2877764,
-   "hash": "9022e1cbc58b6db2"
+   "bytes": 11599693,
+   "gz": 2875748,
+   "hash": "4124fd1de1da42f2"
   },
   {
    "id": "chapters-1",
@@ -46,6 +46,96 @@
    "bytes": 12991133,
    "gz": 2589048,
    "hash": "c3e24febe140c2ac"
+  },
+  {
+   "id": "chmeta-1",
+   "kind": "chmeta",
+   "name": "فهرس إصحاحات السفر — أسفار موسى",
+   "books": [
+    "gen",
+    "exo",
+    "lev",
+    "num",
+    "de"
+   ],
+   "bytes": 40427,
+   "gz": 11732,
+   "hash": "ce3114618999a952"
+  },
+  {
+   "id": "apch-1",
+   "kind": "apch",
+   "name": "دفاعيات الإصحاح — أسفار موسى",
+   "books": [
+    "gen",
+    "exo",
+    "lev",
+    "num",
+    "de"
+   ],
+   "bytes": 1814216,
+   "gz": 436064,
+   "hash": "18e797bedcf1df67"
+  },
+  {
+   "id": "apbook-1",
+   "kind": "apbook",
+   "name": "ملف السفر للدفاعيات — أسفار موسى",
+   "books": [
+    "gen",
+    "exo",
+    "lev",
+    "num",
+    "de"
+   ],
+   "bytes": 49834,
+   "gz": 13911,
+   "hash": "32fa91215b5f8304"
+  },
+  {
+   "id": "sum-1",
+   "kind": "sum",
+   "name": "الملخصات — أسفار موسى",
+   "books": [
+    "gen",
+    "exo",
+    "lev",
+    "num",
+    "de"
+   ],
+   "bytes": 1655255,
+   "gz": 407413,
+   "hash": "9b127af2630cd9e5"
+  },
+  {
+   "id": "bg-1",
+   "kind": "bg",
+   "name": "الخلفيات — أسفار موسى",
+   "books": [
+    "gen",
+    "exo",
+    "lev",
+    "num",
+    "de"
+   ],
+   "bytes": 587064,
+   "gz": 121533,
+   "hash": "978bc96e33845ac5"
+  },
+  {
+   "id": "khelfa-1",
+   "kind": "khelfa",
+   "name": "خلفيات الكتاب — أسفار موسى",
+   "books": [
+    "gen",
+    "exo",
+    "lev",
+    "num",
+    "de"
+   ],
+   "bytes": 319739,
+   "gz": 78378,
+   "hash": "af037b5d8cdab66c"
   },
   {
    "id": "apolo-2",
@@ -68,8 +158,8 @@
     "est"
    ],
    "bytes": 2724785,
-   "gz": 598936,
-   "hash": "387288391158772b"
+   "gz": 598935,
+   "hash": "cef57894bcf459ca"
   },
   {
    "id": "tafsir-2",
@@ -91,9 +181,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 16896125,
-   "gz": 4347681,
-   "hash": "84418665512a0f1d"
+   "bytes": 16903837,
+   "gz": 4350810,
+   "hash": "15255a6882390be7"
   },
   {
    "id": "chapters-2",
@@ -118,6 +208,150 @@
    "bytes": 20850986,
    "gz": 4422729,
    "hash": "e2d501cd04f46c05"
+  },
+  {
+   "id": "chmeta-2",
+   "kind": "chmeta",
+   "name": "فهرس إصحاحات السفر — التاريخية",
+   "books": [
+    "jo",
+    "jdg",
+    "rut",
+    "sa1",
+    "sa2",
+    "ki1",
+    "ki2",
+    "chr1",
+    "chr2",
+    "ezr",
+    "neh",
+    "tob",
+    "jdt",
+    "est"
+   ],
+   "bytes": 45558,
+   "gz": 12707,
+   "hash": "6d7fc2f49cd5551e"
+  },
+  {
+   "id": "apch-2",
+   "kind": "apch",
+   "name": "دفاعيات الإصحاح — التاريخية",
+   "books": [
+    "jo",
+    "jdg",
+    "rut",
+    "sa1",
+    "sa2",
+    "ki1",
+    "ki2",
+    "chr1",
+    "chr2",
+    "ezr",
+    "neh",
+    "tob",
+    "jdt",
+    "est"
+   ],
+   "bytes": 2596398,
+   "gz": 568356,
+   "hash": "db47912914f6c791"
+  },
+  {
+   "id": "apbook-2",
+   "kind": "apbook",
+   "name": "ملف السفر للدفاعيات — التاريخية",
+   "books": [
+    "jo",
+    "jdg",
+    "rut",
+    "sa1",
+    "sa2",
+    "ki1",
+    "ki2",
+    "chr1",
+    "chr2",
+    "ezr",
+    "neh",
+    "tob",
+    "jdt",
+    "est"
+   ],
+   "bytes": 128667,
+   "gz": 30867,
+   "hash": "e5b633862e5f7583"
+  },
+  {
+   "id": "sum-2",
+   "kind": "sum",
+   "name": "الملخصات — التاريخية",
+   "books": [
+    "jo",
+    "jdg",
+    "rut",
+    "sa1",
+    "sa2",
+    "ki1",
+    "ki2",
+    "chr1",
+    "chr2",
+    "ezr",
+    "neh",
+    "tob",
+    "jdt",
+    "est"
+   ],
+   "bytes": 2872678,
+   "gz": 722018,
+   "hash": "a031f5bfed726af4"
+  },
+  {
+   "id": "bg-2",
+   "kind": "bg",
+   "name": "الخلفيات — التاريخية",
+   "books": [
+    "jo",
+    "jdg",
+    "rut",
+    "sa1",
+    "sa2",
+    "ki1",
+    "ki2",
+    "chr1",
+    "chr2",
+    "ezr",
+    "neh",
+    "tob",
+    "jdt",
+    "est"
+   ],
+   "bytes": 944019,
+   "gz": 183454,
+   "hash": "521b8e3bb356f06d"
+  },
+  {
+   "id": "khelfa-2",
+   "kind": "khelfa",
+   "name": "خلفيات الكتاب — التاريخية",
+   "books": [
+    "jo",
+    "jdg",
+    "rut",
+    "sa1",
+    "sa2",
+    "ki1",
+    "ki2",
+    "chr1",
+    "chr2",
+    "ezr",
+    "neh",
+    "tob",
+    "jdt",
+    "est"
+   ],
+   "bytes": 448627,
+   "gz": 107783,
+   "hash": "d9f729d436aae227"
   },
   {
    "id": "apolo-3",
@@ -149,9 +383,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 23905930,
-   "gz": 6677137,
-   "hash": "87429fc9d7005f0d"
+   "bytes": 23911902,
+   "gz": 6680633,
+   "hash": "f22357b60c31c0ca"
   },
   {
    "id": "chapters-3",
@@ -167,8 +401,110 @@
     "sir"
    ],
    "bytes": 28257549,
-   "gz": 6969335,
-   "hash": "6ef3ef297825efbb"
+   "gz": 6969331,
+   "hash": "f753037b79375411"
+  },
+  {
+   "id": "chmeta-3",
+   "kind": "chmeta",
+   "name": "فهرس إصحاحات السفر — الشعر والحكمة",
+   "books": [
+    "job",
+    "psa",
+    "pro",
+    "ecc",
+    "sng",
+    "wisdom",
+    "sir"
+   ],
+   "bytes": 45811,
+   "gz": 12707,
+   "hash": "50bab6e7f339283d"
+  },
+  {
+   "id": "apch-3",
+   "kind": "apch",
+   "name": "دفاعيات الإصحاح — الشعر والحكمة",
+   "books": [
+    "job",
+    "psa",
+    "pro",
+    "ecc",
+    "sng",
+    "wisdom",
+    "sir"
+   ],
+   "bytes": 6221448,
+   "gz": 1549128,
+   "hash": "0adfe53a699717bf"
+  },
+  {
+   "id": "apbook-3",
+   "kind": "apbook",
+   "name": "ملف السفر للدفاعيات — الشعر والحكمة",
+   "books": [
+    "job",
+    "psa",
+    "pro",
+    "ecc",
+    "sng",
+    "wisdom",
+    "sir"
+   ],
+   "bytes": 62906,
+   "gz": 15807,
+   "hash": "d2c0375ef8928414"
+  },
+  {
+   "id": "sum-3",
+   "kind": "sum",
+   "name": "الملخصات — الشعر والحكمة",
+   "books": [
+    "job",
+    "psa",
+    "pro",
+    "ecc",
+    "sng",
+    "wisdom",
+    "sir"
+   ],
+   "bytes": 2988984,
+   "gz": 755804,
+   "hash": "10d6992a5f11f283"
+  },
+  {
+   "id": "bg-3",
+   "kind": "bg",
+   "name": "الخلفيات — الشعر والحكمة",
+   "books": [
+    "job",
+    "psa",
+    "pro",
+    "ecc",
+    "sng",
+    "wisdom",
+    "sir"
+   ],
+   "bytes": 666362,
+   "gz": 132409,
+   "hash": "e5995646abfb055b"
+  },
+  {
+   "id": "khelfa-3",
+   "kind": "khelfa",
+   "name": "خلفيات الكتاب — الشعر والحكمة",
+   "books": [
+    "job",
+    "psa",
+    "pro",
+    "ecc",
+    "sng",
+    "wisdom",
+    "sir"
+   ],
+   "bytes": 344981,
+   "gz": 83806,
+   "hash": "21327ef4c4f0a9a7"
   },
   {
    "id": "apolo-4",
@@ -226,9 +562,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 17304701,
-   "gz": 4674537,
-   "hash": "f3fd807f63333211"
+   "bytes": 17306413,
+   "gz": 4677587,
+   "hash": "adb32f60d5c89bc9"
   },
   {
    "id": "chapters-4",
@@ -258,7 +594,187 @@
    ],
    "bytes": 19437276,
    "gz": 4057014,
-   "hash": "8e46f58b8a5d0fb1"
+   "hash": "bd0645ce59a32e0b"
+  },
+  {
+   "id": "chmeta-4",
+   "kind": "chmeta",
+   "name": "فهرس إصحاحات السفر — الأنبياء",
+   "books": [
+    "isa",
+    "jer",
+    "lam",
+    "bar",
+    "ezk",
+    "dan",
+    "hos",
+    "jol",
+    "amo",
+    "oba",
+    "jon",
+    "mic",
+    "nah",
+    "hab",
+    "zep",
+    "hag",
+    "zec",
+    "mal",
+    "mac1",
+    "mac2"
+   ],
+   "bytes": 37995,
+   "gz": 10144,
+   "hash": "9a041d4af0f0500a"
+  },
+  {
+   "id": "apch-4",
+   "kind": "apch",
+   "name": "دفاعيات الإصحاح — الأنبياء",
+   "books": [
+    "isa",
+    "jer",
+    "lam",
+    "bar",
+    "ezk",
+    "dan",
+    "hos",
+    "jol",
+    "amo",
+    "oba",
+    "jon",
+    "mic",
+    "nah",
+    "hab",
+    "zep",
+    "hag",
+    "zec",
+    "mal",
+    "mac1",
+    "mac2"
+   ],
+   "bytes": 3190409,
+   "gz": 710326,
+   "hash": "7a1f4551f47b04ee"
+  },
+  {
+   "id": "apbook-4",
+   "kind": "apbook",
+   "name": "ملف السفر للدفاعيات — الأنبياء",
+   "books": [
+    "isa",
+    "jer",
+    "lam",
+    "bar",
+    "ezk",
+    "dan",
+    "hos",
+    "jol",
+    "amo",
+    "oba",
+    "jon",
+    "mic",
+    "nah",
+    "hab",
+    "zep",
+    "hag",
+    "zec",
+    "mal",
+    "mac1",
+    "mac2"
+   ],
+   "bytes": 189381,
+   "gz": 42366,
+   "hash": "a3c75fc75e6766e1"
+  },
+  {
+   "id": "sum-4",
+   "kind": "sum",
+   "name": "الملخصات — الأنبياء",
+   "books": [
+    "isa",
+    "jer",
+    "lam",
+    "bar",
+    "ezk",
+    "dan",
+    "hos",
+    "jol",
+    "amo",
+    "oba",
+    "jon",
+    "mic",
+    "nah",
+    "hab",
+    "zep",
+    "hag",
+    "zec",
+    "mal",
+    "mac1",
+    "mac2"
+   ],
+   "bytes": 2608505,
+   "gz": 671646,
+   "hash": "e608398ba7fbedbf"
+  },
+  {
+   "id": "bg-4",
+   "kind": "bg",
+   "name": "الخلفيات — الأنبياء",
+   "books": [
+    "isa",
+    "jer",
+    "lam",
+    "bar",
+    "ezk",
+    "dan",
+    "hos",
+    "jol",
+    "amo",
+    "oba",
+    "jon",
+    "mic",
+    "nah",
+    "hab",
+    "zep",
+    "hag",
+    "zec",
+    "mal",
+    "mac1",
+    "mac2"
+   ],
+   "bytes": 821365,
+   "gz": 181408,
+   "hash": "15358b62df09c44f"
+  },
+  {
+   "id": "khelfa-4",
+   "kind": "khelfa",
+   "name": "خلفيات الكتاب — الأنبياء",
+   "books": [
+    "isa",
+    "jer",
+    "lam",
+    "bar",
+    "ezk",
+    "dan",
+    "hos",
+    "jol",
+    "amo",
+    "oba",
+    "jon",
+    "mic",
+    "nah",
+    "hab",
+    "zep",
+    "hag",
+    "zec",
+    "mal",
+    "mac1",
+    "mac2"
+   ],
+   "bytes": 375508,
+   "gz": 88150,
+   "hash": "0d2a73d4b23a2319"
   },
   {
    "id": "apolo-5",
@@ -284,9 +800,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 28865264,
-   "gz": 7756632,
-   "hash": "768e6af90bfa9b76"
+   "bytes": 28925021,
+   "gz": 7771307,
+   "hash": "900cc5cce5bd9e7b"
   },
   {
    "id": "chapters-5",
@@ -301,6 +817,90 @@
    "bytes": 7575126,
    "gz": 1793946,
    "hash": "b6a26b948114d8c9"
+  },
+  {
+   "id": "chmeta-5",
+   "kind": "chmeta",
+   "name": "فهرس إصحاحات السفر — الأناجيل",
+   "books": [
+    "mat",
+    "mar",
+    "luk",
+    "joh"
+   ],
+   "bytes": 13167,
+   "gz": 4029,
+   "hash": "0d6506e721c5e980"
+  },
+  {
+   "id": "apch-5",
+   "kind": "apch",
+   "name": "دفاعيات الإصحاح — الأناجيل",
+   "books": [
+    "mat",
+    "mar",
+    "luk",
+    "joh"
+   ],
+   "bytes": 2369496,
+   "gz": 580983,
+   "hash": "3a859d3df1da331c"
+  },
+  {
+   "id": "apbook-5",
+   "kind": "apbook",
+   "name": "ملف السفر للدفاعيات — الأناجيل",
+   "books": [
+    "mat",
+    "mar",
+    "luk",
+    "joh"
+   ],
+   "bytes": 23831,
+   "gz": 5631,
+   "hash": "16d18f77cc774f6b"
+  },
+  {
+   "id": "sum-5",
+   "kind": "sum",
+   "name": "الملخصات — الأناجيل",
+   "books": [
+    "mat",
+    "mar",
+    "luk",
+    "joh"
+   ],
+   "bytes": 1502740,
+   "gz": 384994,
+   "hash": "dfa616c22edb2182"
+  },
+  {
+   "id": "bg-5",
+   "kind": "bg",
+   "name": "الخلفيات — الأناجيل",
+   "books": [
+    "mat",
+    "mar",
+    "luk",
+    "joh"
+   ],
+   "bytes": 343134,
+   "gz": 95950,
+   "hash": "c26d44e0bce279da"
+  },
+  {
+   "id": "khelfa-5",
+   "kind": "khelfa",
+   "name": "خلفيات الكتاب — الأناجيل",
+   "books": [
+    "mat",
+    "mar",
+    "luk",
+    "joh"
+   ],
+   "bytes": 862997,
+   "gz": 219835,
+   "hash": "199070aab03b9428"
   },
   {
    "id": "apolo-6",
@@ -348,9 +948,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 26355619,
-   "gz": 6985625,
-   "hash": "760e1c88822e3128"
+   "bytes": 26392777,
+   "gz": 6991633,
+   "hash": "7e6f71b22162fcb8"
   },
   {
    "id": "chapters-6",
@@ -376,6 +976,156 @@
    "bytes": 9793022,
    "gz": 2472430,
    "hash": "63d2136f5c495091"
+  },
+  {
+   "id": "chmeta-6",
+   "kind": "chmeta",
+   "name": "فهرس إصحاحات السفر — أعمال وبولس",
+   "books": [
+    "act",
+    "rom",
+    "co1",
+    "co2",
+    "gal",
+    "eph",
+    "php",
+    "col",
+    "th1",
+    "th2",
+    "ti1",
+    "ti2",
+    "tit",
+    "phm",
+    "heb"
+   ],
+   "bytes": 23431,
+   "gz": 7080,
+   "hash": "b74bd1a3c1a2fdff"
+  },
+  {
+   "id": "apch-6",
+   "kind": "apch",
+   "name": "دفاعيات الإصحاح — أعمال وبولس",
+   "books": [
+    "act",
+    "rom",
+    "co1",
+    "co2",
+    "gal",
+    "eph",
+    "php",
+    "col",
+    "th1",
+    "th2",
+    "ti1",
+    "ti2",
+    "tit",
+    "phm",
+    "heb"
+   ],
+   "bytes": 2409312,
+   "gz": 612647,
+   "hash": "dd0e89abfd539988"
+  },
+  {
+   "id": "apbook-6",
+   "kind": "apbook",
+   "name": "ملف السفر للدفاعيات — أعمال وبولس",
+   "books": [
+    "act",
+    "rom",
+    "co1",
+    "co2",
+    "gal",
+    "eph",
+    "php",
+    "col",
+    "th1",
+    "th2",
+    "ti1",
+    "ti2",
+    "tit",
+    "phm",
+    "heb"
+   ],
+   "bytes": 154074,
+   "gz": 33674,
+   "hash": "c1149111fba9fae8"
+  },
+  {
+   "id": "sum-6",
+   "kind": "sum",
+   "name": "الملخصات — أعمال وبولس",
+   "books": [
+    "act",
+    "rom",
+    "co1",
+    "co2",
+    "gal",
+    "eph",
+    "php",
+    "col",
+    "th1",
+    "th2",
+    "ti1",
+    "ti2",
+    "tit",
+    "phm",
+    "heb"
+   ],
+   "bytes": 2091722,
+   "gz": 538274,
+   "hash": "35ccee00d2a5cb4c"
+  },
+  {
+   "id": "bg-6",
+   "kind": "bg",
+   "name": "الخلفيات — أعمال وبولس",
+   "books": [
+    "act",
+    "rom",
+    "co1",
+    "co2",
+    "gal",
+    "eph",
+    "php",
+    "col",
+    "th1",
+    "th2",
+    "ti1",
+    "ti2",
+    "tit",
+    "phm",
+    "heb"
+   ],
+   "bytes": 389425,
+   "gz": 57517,
+   "hash": "5a6523ad42883461"
+  },
+  {
+   "id": "khelfa-6",
+   "kind": "khelfa",
+   "name": "خلفيات الكتاب — أعمال وبولس",
+   "books": [
+    "act",
+    "rom",
+    "co1",
+    "co2",
+    "gal",
+    "eph",
+    "php",
+    "col",
+    "th1",
+    "th2",
+    "ti1",
+    "ti2",
+    "tit",
+    "phm",
+    "heb"
+   ],
+   "bytes": 470099,
+   "gz": 116907,
+   "hash": "d3b4acdcd25e524f"
   },
   {
    "id": "apolo-7",
@@ -409,9 +1159,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 5325886,
-   "gz": 1431149,
-   "hash": "9c67e9de5bca9783"
+   "bytes": 5329167,
+   "gz": 1431806,
+   "hash": "a292ed44782a93a4"
   },
   {
    "id": "chapters-7",
@@ -430,6 +1180,114 @@
    "bytes": 1715577,
    "gz": 379071,
    "hash": "ba5d494cb29b2699"
+  },
+  {
+   "id": "chmeta-7",
+   "kind": "chmeta",
+   "name": "فهرس إصحاحات السفر — الجامعة والرؤيا",
+   "books": [
+    "jas",
+    "pe1",
+    "pe2",
+    "jn1",
+    "jn2",
+    "jn3",
+    "jud",
+    "rev"
+   ],
+   "bytes": 7041,
+   "gz": 2341,
+   "hash": "44827ab9f92c831e"
+  },
+  {
+   "id": "apch-7",
+   "kind": "apch",
+   "name": "دفاعيات الإصحاح — الجامعة والرؤيا",
+   "books": [
+    "jas",
+    "pe1",
+    "pe2",
+    "jn1",
+    "jn2",
+    "jn3",
+    "jud",
+    "rev"
+   ],
+   "bytes": 374122,
+   "gz": 95646,
+   "hash": "6665884dcf8f4285"
+  },
+  {
+   "id": "apbook-7",
+   "kind": "apbook",
+   "name": "ملف السفر للدفاعيات — الجامعة والرؤيا",
+   "books": [
+    "jas",
+    "pe1",
+    "pe2",
+    "jn1",
+    "jn2",
+    "jn3",
+    "jud",
+    "rev"
+   ],
+   "bytes": 214247,
+   "gz": 51443,
+   "hash": "4e748862b0f52c80"
+  },
+  {
+   "id": "sum-7",
+   "kind": "sum",
+   "name": "الملخصات — الجامعة والرؤيا",
+   "books": [
+    "jas",
+    "pe1",
+    "pe2",
+    "jn1",
+    "jn2",
+    "jn3",
+    "jud",
+    "rev"
+   ],
+   "bytes": 682573,
+   "gz": 180161,
+   "hash": "80a80eafb8914cb0"
+  },
+  {
+   "id": "bg-7",
+   "kind": "bg",
+   "name": "الخلفيات — الجامعة والرؤيا",
+   "books": [
+    "jas",
+    "pe1",
+    "pe2",
+    "jn1",
+    "jn2",
+    "jn3",
+    "jud",
+    "rev"
+   ],
+   "bytes": 83096,
+   "gz": 24046,
+   "hash": "15c1143437bcc46d"
+  },
+  {
+   "id": "khelfa-7",
+   "kind": "khelfa",
+   "name": "خلفيات الكتاب — الجامعة والرؤيا",
+   "books": [
+    "jas",
+    "pe1",
+    "pe2",
+    "jn1",
+    "jn2",
+    "jn3",
+    "jud",
+    "rev"
+   ],
+   "bytes": 114073,
+   "gz": 29480,
+   "hash": "9f7fd76fb39cd3a0"
   },
   {
    "id": "meta",
@@ -513,6 +1371,128 @@
    "bytes": 1104443,
    "gz": 283076,
    "hash": "63bf26ab8f2315a3"
+  },
+  {
+   "id": "enc",
+   "kind": "enc",
+   "name": "الموسوعة الكنسية",
+   "books": [
+    "map",
+    "enc-act-1",
+    "enc-act-2",
+    "enc-bar-1",
+    "enc-chr1-1",
+    "enc-chr2-1",
+    "enc-co1-1",
+    "enc-co2-1",
+    "enc-col-1",
+    "enc-de-1",
+    "enc-de-2",
+    "enc-ecc-1",
+    "enc-eph-1",
+    "enc-est-1",
+    "enc-exo-1",
+    "enc-exo-2",
+    "enc-ezk-1",
+    "enc-ezk-2",
+    "enc-ezk-3",
+    "enc-ezr-1",
+    "enc-gal-1",
+    "enc-gen-1",
+    "enc-gen-2",
+    "enc-heb-1",
+    "enc-jas-1",
+    "enc-jdg-1",
+    "enc-jdt-1",
+    "enc-jer-1",
+    "enc-jer-2",
+    "enc-jn1-1",
+    "enc-jn2-1",
+    "enc-jn3-1",
+    "enc-jo-1",
+    "enc-job-1",
+    "enc-job-2",
+    "enc-joh-1",
+    "enc-joh-2",
+    "enc-jud-1",
+    "enc-ki1-1",
+    "enc-ki1-2",
+    "enc-ki2-1",
+    "enc-ki2-2",
+    "enc-lam-1",
+    "enc-lev-1",
+    "enc-lev-2",
+    "enc-luk-1",
+    "enc-luk-2",
+    "enc-mar-1",
+    "enc-mat-1",
+    "enc-mat-2",
+    "enc-neh-1",
+    "enc-num-1",
+    "enc-num-2",
+    "enc-pe1-1",
+    "enc-pe2-1",
+    "enc-phm-1",
+    "enc-php-1",
+    "enc-pro-1",
+    "enc-pro-2",
+    "enc-pro-3",
+    "enc-psa-1",
+    "enc-psa-2",
+    "enc-psa-3",
+    "enc-psa-4",
+    "enc-psa-5",
+    "enc-psa-6",
+    "enc-psa-7",
+    "enc-psa-8",
+    "enc-rev-1",
+    "enc-rev-2",
+    "enc-rom-1",
+    "enc-rut-1",
+    "enc-sa1-1",
+    "enc-sa1-2",
+    "enc-sa2-1",
+    "enc-sa2-2",
+    "enc-sir-1",
+    "enc-sir-2",
+    "enc-sir-3",
+    "enc-sir-4",
+    "enc-sng-1",
+    "enc-sng-2",
+    "enc-th1-1",
+    "enc-th2-1",
+    "enc-ti1-1",
+    "enc-ti2-1",
+    "enc-tit-1",
+    "enc-tob-1",
+    "enc-wisdom-1",
+    "enc-wisdom-2"
+   ],
+   "bytes": 20108525,
+   "gz": 5285541,
+   "hash": "435476ed5cc0a665"
+  },
+  {
+   "id": "khelfa-map",
+   "kind": "khelfa",
+   "name": "فهرس خلفيات الكتاب",
+   "books": [
+    "map"
+   ],
+   "bytes": 5243,
+   "gz": 841,
+   "hash": "66537bfcb5cc99de"
+  },
+  {
+   "id": "apolo2",
+   "kind": "apolo2",
+   "name": "كروت الكلمات",
+   "books": [
+    "*"
+   ],
+   "bytes": 1193158,
+   "gz": 266889,
+   "hash": "40b49a9ac97a4f54"
   }
  ]
 }

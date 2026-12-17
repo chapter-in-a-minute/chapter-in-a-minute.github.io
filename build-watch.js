@@ -23,6 +23,8 @@
   }
 
   function check() {
+    /* أوفلاين: مفيش طلب شبكة خالص — الصفحة اللي في الكاش هي الصح (١٧ ديسمبر ٢٠٢٦) */
+    if (navigator.onLine === false) return;
     var now = current();
     if (!now) return;
     var url = location.origin + location.pathname + (location.search || '');
