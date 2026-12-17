@@ -1340,3 +1340,33 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
   boot();
 })();
+
+/* آيات نبيتي موحّدة — وسم الآية اللي أكتر من ٣ أسطر مرسومة بـ data-vlong (١٧ ديسمبر ٢٠٢٦) */
+(function () {
+  var SEL = '.reading p.verse';
+  function mark() {
+    var els = document.querySelectorAll(SEL), i, j, el, r, rects, tops, n, t;
+    for (i = 0; i < els.length; i++) {
+      el = els[i];
+      
+      if (el.hasAttribute('data-vlong')) el.removeAttribute('data-vlong');
+      try {
+        r = document.createRange(); r.selectNodeContents(el);
+        rects = r.getClientRects(); tops = {}; n = 0;
+        for (j = 0; j < rects.length; j++) {
+          if (rects[j].height > 0 && rects[j].width > 0) { t = Math.round(rects[j].top); if (!tops[t]) { tops[t] = 1; n++; } }
+        }
+        if (n > 3) el.setAttribute('data-vlong', '');
+      } catch (e) {}
+    }
+  }
+  var timer;
+  function later() { clearTimeout(timer); timer = setTimeout(mark, 80); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
+  window.addEventListener('resize', later);
+  window.addEventListener('hashchange', later);
+  window.addEventListener('orientationchange', later);
+  document.addEventListener('click', later, true);
+  try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+})();
+

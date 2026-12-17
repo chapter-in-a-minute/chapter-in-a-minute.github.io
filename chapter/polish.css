@@ -1156,3 +1156,19 @@ html[data-theme=dark] body #app#app#app#app .cdxcta .ring b{
     background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
     -webkit-text-fill-color:transparent!important;color:#8a6a1f!important}
 }
+
+/* ═══ آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر ٢٠٢٦ ═══════════════════════════
+   النبيتي المعتمد: #8E1B3A للآية القصيرة، و#6B3A46 (أهدى) للآية ٤ سطور أو أكتر،
+   والليلي: #E39AAE / #C9A2AB. الوسم data-vlong بيتحدد بالـJS على الأسطر المرسومة فعلًا.
+   مفيش أي لون تاني في التطبيق اتغيّر. */
+html body #app#app#app#app .cd-b .v,html body #app#app#app#app .cd-b .v b,
+html body #app#app#app#app #vlist .v,html body #app#app#app#app #vlist .v b,
+html body #app#app#app#app .apvs .v,html body #app#app#app#app .apvs .v b{color:#8E1B3A!important}
+html body #app#app#app#app .cd-b .v[data-vlong],html body #app#app#app#app #vlist .v[data-vlong],
+html body #app#app#app#app .apvs .v[data-vlong]{color:#6B3A46!important}
+html[data-theme=dark] body #app#app#app#app .cd-b .v,html[data-theme=night] body #app#app#app#app .cd-b .v,
+html[data-theme=dark] body #app#app#app#app #vlist .v,html[data-theme=night] body #app#app#app#app #vlist .v,
+html[data-theme=dark] body #app#app#app#app .apvs .v,html[data-theme=night] body #app#app#app#app .apvs .v{color:#E39AAE!important}
+html[data-theme=dark] body #app#app#app#app .cd-b .v[data-vlong],html[data-theme=night] body #app#app#app#app .cd-b .v[data-vlong],
+html[data-theme=dark] body #app#app#app#app #vlist .v[data-vlong],html[data-theme=night] body #app#app#app#app #vlist .v[data-vlong],
+html[data-theme=dark] body #app#app#app#app .apvs .v[data-vlong],html[data-theme=night] body #app#app#app#app .apvs .v[data-vlong]{color:#C9A2AB!important}

@@ -266,7 +266,7 @@
       var el = els[i];
       if(!el.getClientRects().length) continue;
       var n = ayahLines(el);
-      el.classList.toggle('long', n > 5.05);
+      el.classList.toggle('long', n > 3.05);
     }
   }
   var ayahTimer = null;

@@ -573,9 +573,9 @@
   }
   function measure(){
     var b = document.querySelectorAll(BLOCK), i, e, n;
-    for(i=0;i<b.length;i++){ e=b[i]; n=blockLines(e); if(n) e.classList.toggle('vlong', n>5); }
+    for(i=0;i<b.length;i++){ e=b[i]; n=blockLines(e); if(n) e.classList.toggle('vlong', n>3); }
     var s = document.querySelectorAll(INLINE);
-    for(i=0;i<s.length;i++){ e=s[i]; n=inlineLines(e); if(n) e.classList.toggle('aq-long', n>5); }
+    for(i=0;i<s.length;i++){ e=s[i]; n=inlineLines(e); if(n) e.classList.toggle('aq-long', n>3); }
   }
   var t = null;
   function schedule(){ if(t) clearTimeout(t); t = setTimeout(measure, 80); }

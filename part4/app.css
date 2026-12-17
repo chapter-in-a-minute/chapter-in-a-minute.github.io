@@ -792,3 +792,11 @@ html[data-theme="dark"]{--verse:#E39AAE}
    كان ٥٧×١٥ و٥٥×٢١ — أصغر عنصر لمس في المنظومة. inline-flex + min-height بترفعه
    لـ٤٤px من غير ما تغيّر شكل السطر (النص بيفضل في نص الارتفاع). */
 footer a[href="/privacy/"],.appcredit a{display:inline-flex!important;align-items:center;min-height:44px!important;padding:0 2px!important}
+
+/* ═══ آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر ٢٠٢٦ ═══════════════════════════
+   النبيتي المعتمد: #8E1B3A للآية القصيرة، و#6B3A46 (أهدى) للآية ٤ سطور أو أكتر،
+   والليلي: #E39AAE / #C9A2AB. الوسم data-vlong بيتحدد بالـJS على الأسطر المرسومة فعلًا.
+   مفيش أي لون تاني في التطبيق اتغيّر. */
+.v[data-vlong],.vi[data-vlong],.v[data-vlong] b{color:#6B3A46}
+html[data-theme="night"] .v[data-vlong],html[data-theme="night"] .vi[data-vlong],
+html[data-theme="dark"] .v[data-vlong],html[data-theme="dark"] .vi[data-vlong]{color:#C9A2AB}

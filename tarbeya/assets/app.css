@@ -600,3 +600,11 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 #app#app#app .back.back,#app#app#app .mico.mico,#app#app#app .ib.ib,
 #app#app#app .railb.railb,#app#app#app .more.more,#app#app#app .allbtn.allbtn{
   min-width:44px!important;min-height:44px!important}
+
+/* ═══ آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر ٢٠٢٦ ═══════════════════════════
+   النبيتي المعتمد: #8E1B3A للآية القصيرة، و#6B3A46 (أهدى) للآية ٤ سطور أو أكتر،
+   والليلي: #E39AAE / #C9A2AB. الوسم data-vlong بيتحدد بالـJS على الأسطر المرسومة فعلًا.
+   مفيش أي لون تاني في التطبيق اتغيّر. */
+.verse .vt.vlong,.verse.vgrp .vi.vlong,.tfig .tfig-vt.vlong,.aq.aq-long{color:#6B3A46}
+html[data-theme="dark"] .verse .vt.vlong,html[data-theme="dark"] .verse.vgrp .vi.vlong,
+html[data-theme="dark"] .tfig .tfig-vt.vlong,html[data-theme="dark"] .aq.aq-long{color:#C9A2AB}

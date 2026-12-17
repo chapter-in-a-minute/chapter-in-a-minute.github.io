@@ -663,3 +663,22 @@ html body #btnTop#btnTop.on{opacity:1;pointer-events:auto;transform:none}
 
 /* الزر العائم ما يغطّيش كلام الفوتر: نحجز له ٦٦px على الشمال (نفس عرضه + الهوامش) */
 @media (max-width:768px){html body .foot{padding-left:66px!important}}
+
+/* ═══ آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر ٢٠٢٦ ═══════════════════════════
+   النبيتي المعتمد: #8E1B3A للآية القصيرة، و#6B3A46 (أهدى) للآية ٤ سطور أو أكتر،
+   والليلي: #E39AAE / #C9A2AB. الوسم data-vlong بيتحدد بالـJS على الأسطر المرسومة فعلًا.
+   مفيش أي لون تاني في التطبيق اتغيّر. */
+.verse{color:#8E1B3A}
+.verse[data-vlong]{color:#6B3A46}
+.vref{color:#8E1B3A}
+html[data-theme="night"] .verse,html[data-theme="dark"] .verse{color:#E39AAE}
+html[data-theme="night"] .verse[data-vlong],html[data-theme="dark"] .verse[data-vlong]{color:#C9A2AB}
+html[data-theme="night"] .vref,html[data-theme="dark"] .vref{color:#E39AAE}
+
+/* آيات نبيتي موحّدة — بالـ!important لأن في نمط بيتحط وقت التشغيل بيغلب القاعدة العادية (١٧ ديسمبر ٢٠٢٦) */
+.verse{color:#8E1B3A!important}
+.verse[data-vlong]{color:#6B3A46!important}
+.vref{color:#8E1B3A!important}
+html[data-theme="night"] .verse,html[data-theme="dark"] .verse{color:#E39AAE!important}
+html[data-theme="night"] .verse[data-vlong],html[data-theme="dark"] .verse[data-vlong]{color:#C9A2AB!important}
+html[data-theme="night"] .vref,html[data-theme="dark"] .vref{color:#E39AAE!important}

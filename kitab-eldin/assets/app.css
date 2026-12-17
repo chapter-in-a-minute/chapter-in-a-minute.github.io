@@ -726,8 +726,8 @@ html[data-theme="dark"] .vref{border-bottom-color:rgba(227,154,174,.55)}
 .verse .vr,.verse.vgrp .vn,.tfig-vr,.vref,.ayahref{color:var(--ayah)}
 
 /* قاعدة أبونا النهائية: آية طويلة (> ٥ سطور) نصها كحلي، والقصيرة حمرا، والمرجع أحمر دايمًا */
-:root{--ayah-long:#1b2a4a}
-html[data-theme="dark"]{--ayah-long:#a9c2f0}
+:root{--ayah-long:#6B3A46}
+html[data-theme="dark"]{--ayah-long:#C9A2AB}
 .verse .vt.long,.verse.vgrp .vi.long,.tfig-vt.long,.ayah.long{color:var(--ayah-long)}
 
 /* ============ تقليب الورق — نفس حركة «تسبيح/الأجبية» بالحرف ============

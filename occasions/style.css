@@ -998,3 +998,17 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 #app#app#app .back.back,#app#app#app .mico.mico,#app#app#app .ib.ib,
 #app#app#app .railb.railb,#app#app#app .more.more,#app#app#app .allbtn.allbtn{
   min-width:44px!important;min-height:44px!important}
+
+/* ═══ آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر ٢٠٢٦ ═══════════════════════════
+   النبيتي المعتمد: #8E1B3A للآية القصيرة، و#6B3A46 (أهدى) للآية ٤ سطور أو أكتر،
+   والليلي: #E39AAE / #C9A2AB. الوسم data-vlong بيتحدد بالـJS على الأسطر المرسومة فعلًا.
+   مفيش أي لون تاني في التطبيق اتغيّر. */
+.sermon .item.verse .ix,.item.verse .ix,p.ix.vv{color:#8E1B3A}
+.sermon .item.verse .ix[data-vlong],.item.verse .ix[data-vlong],p.ix.vv[data-vlong]{color:#6B3A46}
+html[data-theme=dark] .sermon .item.verse .ix,html[data-theme=night] .sermon .item.verse .ix,
+html[data-theme=dark] .item.verse .ix,html[data-theme=night] .item.verse .ix,
+html[data-theme=dark] p.ix.vv,html[data-theme=night] p.ix.vv{color:#E39AAE}
+html[data-theme=dark] p.ix.vv[data-vlong],html[data-theme=night] p.ix.vv[data-vlong]{color:#C9A2AB}
+
+html[data-theme=dark] .item.verse .ix[data-vlong],html[data-theme=night] .item.verse .ix[data-vlong],
+html[data-theme=dark] .sermon .item.verse .ix[data-vlong],html[data-theme=night] .sermon .item.verse .ix[data-vlong]{color:#C9A2AB}

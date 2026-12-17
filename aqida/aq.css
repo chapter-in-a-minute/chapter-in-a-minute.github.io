@@ -225,3 +225,17 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 #app#app#app .back.back,#app#app#app .mico.mico,#app#app#app .ib.ib,
 #app#app#app .railb.railb,#app#app#app .more.more,#app#app#app .allbtn.allbtn{
   min-width:44px!important;min-height:44px!important}
+
+/* ═══ آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر ٢٠٢٦ ═══════════════════════════
+   النبيتي المعتمد: #8E1B3A للآية القصيرة، و#6B3A46 (أهدى) للآية ٤ سطور أو أكتر،
+   والليلي: #E39AAE / #C9A2AB. الوسم data-vlong بيتحدد بالـJS على الأسطر المرسومة فعلًا.
+   مفيش أي لون تاني في التطبيق اتغيّر. */
+html body #view#view#view#view .df-art .df-vt{color:#8E1B3A!important;-webkit-text-fill-color:#8E1B3A!important}
+html body #view#view#view#view .df-art .df-vt[data-vlong]{color:#6B3A46!important;-webkit-text-fill-color:#6B3A46!important}
+html body #view#view#view#view .df-art .df-vref{color:#8E1B3A!important;-webkit-text-fill-color:#8E1B3A!important}
+html[data-theme=dark] body #view#view#view#view .df-art .df-vt,
+html[data-theme=night] body #view#view#view#view .df-art .df-vt{color:#E39AAE!important;-webkit-text-fill-color:#E39AAE!important}
+html[data-theme=dark] body #view#view#view#view .df-art .df-vt[data-vlong],
+html[data-theme=night] body #view#view#view#view .df-art .df-vt[data-vlong]{color:#C9A2AB!important;-webkit-text-fill-color:#C9A2AB!important}
+html[data-theme=dark] body #view#view#view#view .df-art .df-vref,
+html[data-theme=night] body #view#view#view#view .df-art .df-vref{color:#E39AAE!important;-webkit-text-fill-color:#E39AAE!important}
