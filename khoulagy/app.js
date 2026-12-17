@@ -7,8 +7,8 @@ const FLIP_DURATION = 984;
 const FLIP_VOLUME = 0.55;
 try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms'); } catch (e) { }
 
-  /* مفاتيح التخزين باسم tasbe7 عن قصد (١٧ ديسمبر ٢٠٢٦): التطبيق اتنقل من /tasbe7/ لـ/agpeya/
-     ونفس الأصل، فالمفاتيح دي لسه فيها إعداداته وعلاماته وموضع قراءته. تتقرا زي ما هي. */
+  /* مفاتيح التخزين خاصة بالخولاجي (khoulagy.*) — تطبيق جديد على نفس الأصل،
+     فمش بيرث إعدادات تطبيق تاني ولا بيلمس مفاتيحه. */
   var K_SET = 'khoulagy.settings', K_RESUME = 'khoulagy.resume1', K_MARKS = 'khoulagy.marks';
   /* تباعد السطور: تلات مستويات — القيمة بتتطبق على النص فعلاً عن طريق --lh */
   var LH_LEVELS = [{ v: 1.62, n: 'ضيق' }, { v: 1.88, n: 'عادي' }, { v: 2.25, n: 'واسع' }];
@@ -726,8 +726,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (!RD) return '';
     var part = (RD.parts || [])[RD.pi] || { from: 0, to: RD.pages.length - 1 };
     var pos = RD.sec === 'agpeya'
-      ? ((i + 1) + ' من ' + RD.pages.length)
-      : ((i - part.from + 1) + ' من ' + (part.to - part.from + 1));
+      ? (arDigits(i + 1) + ' من ' + arDigits(RD.pages.length))
+      : (arDigits(i - part.from + 1) + ' من ' + arDigits(part.to - part.from + 1));
     var sub = (part.title && part.title !== pg.t) ? part.title : '';
     return '<div class="bd-head"><div class="bd-dates">' +
       '<div class="bd-dt"><b>' + escT(RD.partTitle || '') + '</b>' + (sub ? '<span>' + escT(sub) + '</span>' : '') + '</div>' +
@@ -748,7 +748,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       if (RD.sec === 'agpeya') {
         pos.textContent = (i + 1) + ' من ' + RD.pages.length + (i === RD.pages.length - 1 ? ' — آخر الساعة' : '');
       } else {
-        pos.textContent = (i - part.from + 1) + ' من ' + (part.to - part.from + 1) + (i === part.to ? ' — آخر القسم' : '');
+        pos.textContent = arDigits(i - part.from + 1) + ' من ' + arDigits(part.to - part.from + 1) + (i === part.to ? ' — آخر القسم' : '');
       }
     }
     renderParts();
@@ -1034,18 +1034,34 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var sec = sectionOf(secId), p = partOf(secId, partId);
     if (!sec || !p) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
     var h = curtain(p.title, p.sub || '', '#/', true);
-    h += '<p class="sec-h">مراحل ' + esc(p.title) + '</p>';
-    h += '<div class="doors c3">';
-    var i = 0, idx = 0;
-    (p.groups || []).forEach(function (g) {
-      var n = (g.items || []).length;
-      if (!n) return;
-      i++;
-      h += '<a class="door g" href="#/r/' + sec.id + '/' + p.id + '/' + idx + '" title="' + escQ(g.title) + '">' +
-        '<span class="dn">' + i + '</span><span class="dt"><b>' + esc(g.title) + '</b></span></a>';
-      idx += n;
-    });
-    h += '</div>';
+    var ng = 0, nItems = 0;
+    (p.groups || []).forEach(function (g) { if ((g.items || []).length) { ng++; nItems += g.items.length; } });
+    /* مجموعة واحدة فيها صفحات كتير (زي صلوات القسم): تتعرض كفهرس أسماء، مش مربع واحد */
+    if (ng === 1 && nItems > 1) {
+      h += '<p class="sec-h">' + arDigits(nItems) + ' ' + (nItems >= 3 && nItems <= 10 ? 'قسمات' : 'قسمة') + '</p>';
+      var fi = 0;
+      (p.groups || []).forEach(function (g) {
+        (g.items || []).forEach(function (it) {
+          h += '<a class="row" href="#/r/' + sec.id + '/' + p.id + '/' + fi + '"><span class="n">' + arDigits(fi + 1) + '</span>' +
+            '<span class="tx"><b>' + esc(it.title) + '</b></span></a>';
+          fi++;
+        });
+      });
+    } else {
+      h += '<p class="sec-h">مراحل ' + esc(p.title) + '</p>';
+      var cols = ng === 4 ? 2 : (ng < 3 ? Math.max(1, ng) : 3);
+      h += '<div class="doors c' + cols + '">';
+      var i = 0, idx = 0;
+      (p.groups || []).forEach(function (g) {
+        var n = (g.items || []).length;
+        if (!n) return;
+        i++;
+        h += '<a class="door g" href="#/r/' + sec.id + '/' + p.id + '/' + idx + '" title="' + escQ(g.title) + '">' +
+          '<span class="dn">' + i + '</span><span class="dt"><b>' + esc(g.title) + '</b></span></a>';
+        idx += n;
+      });
+      h += '</div>';
+    }
     h += p.ready
       ? '<div class="bd-note"><b>النص كامل</b><p>' + arDigits(idx) + ' صفحة على ترتيب المصدر. تفتح المرحلة وتقلب صفحة ورا صفحة، أو تفتح «الفهرس» من جوه القارئ للانتقال لأي صفحة.</p></div>'
       : '<div class="bd-note"><b>النص لسه ماوصلش</b><p>الصفحات جاهزة، والنص بيتكتب فيها أول ما يوصل من المصدر اللي يعتمده أبونا.</p></div>';

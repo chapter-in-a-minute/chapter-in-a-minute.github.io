@@ -828,7 +828,7 @@
     {
      "id": "fractions",
      "title": "صلوات القسم",
-     "sub": "قسمة كل مناسبة",
+     "sub": "٤٧ قسمة — لكل مناسبة",
      "kind": "liturgy",
      "n": 1,
      "groups": [
@@ -836,13 +836,244 @@
        "title": "صلوات القسم",
        "items": [
         {
-         "id": "fractions-main",
-         "title": "صلوات القسم",
+         "id": "f01",
+         "title": "القسمة الوجيزه للآب تقال سنويا",
+         "file": "fractions"
+        },
+        {
+         "id": "f02",
+         "title": "قسمه النيروز",
+         "file": "fractions"
+        },
+        {
+         "id": "f03",
+         "title": "قسمة اعياد العدراء والملائكه والسمائيين",
+         "file": "fractions"
+        },
+        {
+         "id": "f04",
+         "title": "قسمة صوم الميلاد وعيد الميلاد وسنوى",
+         "file": "fractions"
+        },
+        {
+         "id": "f05",
+         "title": "قسمة عيد الغطاس وسنوي",
+         "file": "fractions"
+        },
+        {
+         "id": "f06",
+         "title": "قسمة للاب في الصوم الكبير",
+         "file": "fractions"
+        },
+        {
+         "id": "f07",
+         "title": "قسمه للأبن فى صوم الاربعين المقدسة",
+         "file": "fractions"
+        },
+        {
+         "id": "f08",
+         "title": "قسمة للأب في احد الشعانين",
+         "file": "fractions"
+        },
+        {
+         "id": "f09",
+         "title": "قسمة للآب في خميس العهد",
+         "file": "fractions"
+        },
+        {
+         "id": "f10",
+         "title": "قسمه للابن في ليلة أبو غالامسيس",
+         "file": "fractions"
+        },
+        {
+         "id": "f11",
+         "title": "قسمه للابن فى عيد القيامه",
+         "file": "fractions"
+        },
+        {
+         "id": "f12",
+         "title": "قسمة في عيد القيامة و الخماسين",
+         "file": "fractions"
+        },
+        {
+         "id": "f13",
+         "title": "قسمة للإبن في صوم الرسل",
+         "file": "fractions"
+        },
+        {
+         "id": "f14",
+         "title": "قسمة للابن فى الاعياد السيديه",
+         "file": "fractions"
+        },
+        {
+         "id": "f15",
+         "title": "قسمة للآب سنوي",
+         "file": "fractions"
+        },
+        {
+         "id": "f16",
+         "title": "قسمة للابن سنوي",
+         "file": "fractions"
+        },
+        {
+         "id": "f17",
+         "title": "قسمة للاب سنوى",
+         "file": "fractions"
+        },
+        {
+         "id": "f18",
+         "title": "القسمه السريانيه",
+         "file": "fractions"
+        },
+        {
+         "id": "f19",
+         "title": "قسمه للإبن سنوى",
+         "file": "fractions"
+        },
+        {
+         "id": "f20",
+         "title": "قسمه القديس كيرلس",
+         "file": "fractions"
+        },
+        {
+         "id": "f21",
+         "title": "قسمه للأبن سنوى",
+         "file": "fractions"
+        },
+        {
+         "id": "f22",
+         "title": "قسمة ميلاد الابن والاعياد السيدية",
+         "file": "fractions"
+        },
+        {
+         "id": "f23",
+         "title": "قسمة عيد الغطاس ويوحنا المعمدان",
+         "file": "fractions"
+        },
+        {
+         "id": "f24",
+         "title": "قسمه صيام ألرسل وسنوى",
+         "file": "fractions"
+        },
+        {
+         "id": "f25",
+         "title": "قسمة للابن في اي وقت",
+         "file": "fractions"
+        },
+        {
+         "id": "f26",
+         "title": "قسمة للاب للقديس اغريغوريوس",
+         "file": "fractions"
+        },
+        {
+         "id": "f27",
+         "title": "قسمه للابن سنوي",
+         "file": "fractions"
+        },
+        {
+         "id": "f28",
+         "title": "قسمة القديس ابيفانيوس",
+         "file": "fractions"
+        },
+        {
+         "id": "f29",
+         "title": "قسمة الآعياد السيدية و الميلاد",
+         "file": "fractions"
+        },
+        {
+         "id": "f30",
+         "title": "قسمة عيد الختان ودخول اورشليم",
+         "file": "fractions"
+        },
+        {
+         "id": "f31",
+         "title": "قسمه عيد البشاره المجيد",
+         "file": "fractions"
+        },
+        {
+         "id": "f32",
+         "title": "قسمة آحد الشعانين",
+         "file": "fractions"
+        },
+        {
+         "id": "f33",
+         "title": "قسمة عيد ألرسل",
+         "file": "fractions"
+        },
+        {
+         "id": "f34",
+         "title": "قسمة صوم العذرا واعيادها",
+         "file": "fractions"
+        },
+        {
+         "id": "f35",
+         "title": "قسمة تذكار البشاره والميلاد والقيامه",
+         "file": "fractions"
+        },
+        {
+         "id": "f36",
+         "title": "قسمه للاب فى كل وقت",
+         "file": "fractions"
+        },
+        {
+         "id": "f37",
+         "title": "صلاة قسمة سريانيه",
+         "file": "fractions"
+        },
+        {
+         "id": "f38",
+         "title": "قسمة البابا اثناسيوس الرسول",
+         "file": "fractions"
+        },
+        {
+         "id": "f39",
+         "title": "قسمه عيد عرس قانا الجليل",
+         "file": "fractions"
+        },
+        {
+         "id": "f40",
+         "title": "قسمة عيد التجلى ألمجيد",
+         "file": "fractions"
+        },
+        {
+         "id": "f41",
+         "title": "قسمة القداس الباسيلي للآب",
+         "file": "fractions"
+        },
+        {
+         "id": "f42",
+         "title": "قسمة القداس الغريغوري للإبن",
+         "file": "fractions"
+        },
+        {
+         "id": "f43",
+         "title": "قسمة القداس الكيرلسي للآب",
+         "file": "fractions"
+        },
+        {
+         "id": "f44",
+         "title": "قسمة عيد الغطاس",
+         "file": "fractions"
+        },
+        {
+         "id": "f45",
+         "title": "قسمة عيد مجئ المسيح إلى مصر",
+         "file": "fractions"
+        },
+        {
+         "id": "f46",
+         "title": "قسمة كل يوم 29 من الشهر القبطي",
+         "file": "fractions"
+        },
+        {
+         "id": "f47",
+         "title": "قسمة الصوم الكبير للحمل",
          "file": "fractions"
         }
        ]
       }
-     ]
+     ],
+     "ready": true
     }
    ]
   }
