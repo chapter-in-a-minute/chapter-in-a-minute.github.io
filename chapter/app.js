@@ -883,7 +883,13 @@ function apoloBoxes(list, kind, openIdx, offset) {
         const rep = Array.isArray(b.reply) ? b.reply : (b.answer ? [String(b.answer)] : []);
         if (kind === 'o') inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div><span class="apq-l">الرد</span>${rep.map(p => `<p>${refsHTML(p)}</p>`).join('')}`;
         if (b.who) inner += `<p class="cap">مَن يطرحه: ${esc(b.who)}</p>`;
-        else inner += (Array.isArray(b.body) ? b.body : (b.text ? [String(b.text)] : [])).map(p => `<p>${refsHTML(p)}</p>`).join('');
+        else if (Array.isArray(b.body)) inner += b.body.map(p => `<p>${refsHTML(p)}</p>`).join('');
+        else if (typeof b.body === 'string' && b.body.trim()) {
+            /* عقيدة من عظات الآباء: النص الأصلي بالإنجليزي، وتحته الترجمة العربية معلَّمة إنها ترجمة (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
+            inner += `<div class="apq"><span class="apq-l">النص الأصلي</span><p class="aporig" dir="ltr" lang="en">${esc(b.body.trim())}</p></div>`;
+            if (b.text) inner += `<span class="apq-l">الترجمة العربية</span><p>${refsHTML(String(b.text))}</p>`;
+        }
+        else if (b.text) inner += `<p>${refsHTML(String(b.text))}</p>`;
         if (typeof b.source === 'string' && b.source.trim()) inner += `<div class="apfs"><p class="cap aplab">المصدر</p><p class="cap">${esc(b.source.trim())}</p></div>`;
         if (b.father || b.ref || b.ghaly) inner += `<p class="cap">${[b.father, b.ref, b.ghaly].filter(x => x && String(x).trim()).map(esc).join(' · ')}${b.url ? ` · <a href="${esc(b.url)}" target="_blank" rel="noopener">النص الكامل</a>` : ''}</p>`;
         if ((b.verses || []).length) inner += `<div class="apvs">${b.verses.map(v => `<p class="v"><b>${esc(v.ref)}</b>${esc(v.text)}</p>`).join('')}</div>`;
