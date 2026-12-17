@@ -193,7 +193,7 @@ const IC_SND = SVGI('<path d="M4 9v6h3l4 3.5V5.5L7 9z"/><path d="M15.5 8.5a5 5 0
 const IC_SNDOFF = SVGI('<path d="M4 9v6h3l4 3.5V5.5L7 9z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/>');
 const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS.length) + '</span>';
 const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href="' + href + '"><i class="navi">' + (dir === 'nx' ? '‹' : '›') + '</i><span class="navt"><small>' + cap + '</small>الإصحاح ' + ar(n) + '</span></a>';
-const BOOK_TABS = [['ch', 'الإصحاحات'], ['intro', 'المقدمة'], ['summary', 'الملخص']];
+const BOOK_TABS = [['ch', 'الإصحاحات'], ['overview', 'نظرة شاملة']];   /* دمج «المقدمة» و«الملخص» في تاب واحد (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
 /* الوضع الجديد (قرار أبونا ١٦ ديسمبر ٢٠٢٦): الإصحاح اللي فيه p و bg بيعرض ٣ تابات بس
    بالترتيب: الخلفية ← النقاط ← التفسير. باقي التابات بتتشال. */
 const isNewMode = ch => !!(ch && ch.p);
@@ -1247,6 +1247,35 @@ function metaSections(text) {
     }
     return out;
 }
+/* «نظرة شاملة»: دمج المقدمة والملخص في نص واحد بدون جملة مكررة (قرار أبونا ١٧ ديسمبر ٢٠٢٦).
+   مفيش حذف معلومة: أي فقرة مكررة حرفيًا بتتشال مرة واحدة بس. */
+function metaMergedSections(meta) {
+    const A = metaSections(meta && meta.intro), B = metaSections(meta && meta.summary);
+    const seen = new Set(), out = [];
+    const push = s => {
+        const b = (s.b || []).filter(p => {
+            const k = String(p).replace(/\s+/g, ' ').trim();
+            if (!k || seen.has(k)) return false;
+            seen.add(k); return true;
+        });
+        if (s.h || b.length) out.push({ h: s.h || '', b });
+    };
+    A.forEach(push); B.forEach(push);
+    return out;
+}
+function metaOverviewBody(b, meta, key) {
+    NOTES = [];
+    SRC_TXT = meta._src || {};
+    const secs = metaMergedSections(meta);
+    const st = getPos(key);
+    const openIdx = (st.open == null) ? 0 : st.open;
+    const toc = secs.map((s, i) => s.h ? `<button class="chip" data-jump="${i}">${esc(s.h)}</button>` : '').join('');
+    const body = secs.map((s, i) => cardSection(i, esc(s.h || 'نظرة شاملة'), s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), i === openIdx, (s.h || '') + ' ' + s.b.join(' '))).join('');
+    return `<div class="opening"><button class="pcard opc" id="opc"><span class="pct"><span class="pck">نظرة شاملة</span><span class="pcn">${esc('نظرة شاملة على ' + b.name)}</span></span><span class="pcgo">انتقل إلى أول قسم ›</span></button>
+    <div class="toc">${toc}</div>
+    <input class="find" data-find="meta" placeholder="ابحث في نظرة شاملة" aria-label="بحث في نظرة شاملة">
+    <div class="secs">${body}</div>${notesHTML()}</div>`;
+}
 function metaBody(b, meta, key, which) {
     NOTES = [];
     const text = which === 'intro' ? meta.intro : meta.summary;
@@ -1266,7 +1295,7 @@ async function viewBook(b, keep) {
     if (!keep) { topSub = b.test === 'NT' ? 'العهد الجديد' : 'العهد القديم'; shell(esc(b.name), skeletonHTML(), '#/'); topSub = ''; }
     await ensureCh(b);
     NOTES = null;
-    if (!keep) bookTab = 'ch';
+    if (!keep) bookTab = 'overview';
     const rd = read[b.id] || [];
     let meta = null;
     if (b.meta) { try { meta = await getMeta(b); } catch (e) { } }
@@ -1281,7 +1310,8 @@ async function viewBook(b, keep) {
     const bTabs = BOOK_TABS.concat(hasApBO ? [['apolo', 'دفاعيات']] : [], hasApBD ? [['apold', 'عقيدة']] : []);
     let body = '';
     if (meta || hasApBO || hasApBD) body += `<div class="tabs booktabs" role="tablist">${bTabs.map(([v, l]) => `<button class="btn tabt${bookTab === v ? ' on' : ''}" data-btab="${v}" role="tab">${BTAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
-    if (bookTab === 'intro' && meta) body += metaBody(b, meta, b.id + '.intro', 'intro');
+    if (bookTab === 'overview' && meta) body += metaOverviewBody(b, meta, b.id + '.overview');
+    else if (bookTab === 'intro' && meta) body += metaBody(b, meta, b.id + '.intro', 'intro');
     else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
     else if (bookTab === 'apolo' && hasApBO) body += apoloBody(apObjs, [], -1, (ap2 && ap2.book.intro) || (apd && apd.book.intro));
     else if (bookTab === 'apold' && hasApBD) body += apoloBody([], apd.book.doctrines || [], -1);
@@ -1291,7 +1321,7 @@ async function viewBook(b, keep) {
     $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
     const cp = document.getElementById('chpick'), cl = document.getElementById('chplist');
     if (cp) cp.onclick = () => { const open = cp.getAttribute('aria-expanded') === 'true'; cp.setAttribute('aria-expanded', open ? 'false' : 'true'); cl.hidden = open; };
-    bindInteractions(b, bookTab === 'intro' || bookTab === 'summary' ? b.id + '.' + bookTab : null);
+    bindInteractions(b, bookTab === 'overview' || bookTab === 'intro' || bookTab === 'summary' ? b.id + '.' + bookTab : null);
     window.scrollTo(0, 0);
 }
 
