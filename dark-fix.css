@@ -1,0 +1,22 @@
+/* ═══════════════════════════════════════════════════════════════════
+   بيت أبويا — الوضع الليلي: تصحيح تباين النصوص (١٧ ديسمبر ٢٠٢٦)
+   قياس من الـDOM: «إشراف القس تاوضروس ربيع ويصا» كان #3A332C على #171310
+   = 1.49:1، ورابط «الخصوصية» #5B4A3A = 2.19:1. بعد التصحيح 8–10:1.
+   اللون النبيتي/الذهبي محفوظ بدرجة أفتح تناسب الخلفية الغامقة.
+   ═══════════════════════════════════════════════════════════════════ */
+:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body .credit-name,
+:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body header.aerf-hdr .credit-name,
+:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body #subline .credit-name{
+  color:#E6A0AE!important;
+  -webkit-text-fill-color:#E6A0AE!important;
+}
+:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body .appcredit p,
+:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body footer.appcredit p{
+  color:#BEB0A0!important;
+  -webkit-text-fill-color:#BEB0A0!important;
+}
+:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body footer a[href="/privacy/"],
+:root:root:root:root:root:root:root:root:root:root[data-theme="dark"] body footer a{
+  color:#CBB79A!important;
+  -webkit-text-fill-color:#CBB79A!important;
+}

@@ -1,0 +1,35 @@
+/* ═══════════════════════════════════════════════════════════════════
+   كل القديسين — الوضع الليلي: تصحيح تباين النصوص (١٧ ديسمبر ٢٠٢٦)
+   قياس من الـDOM: النص الثانوي #6b5d4d على #182326 = 2.53:1
+   (المطلوب 4.5:1)، وشارة التصنيف كانت وردي على كريمي فاتح = 1.87:1،
+   ورقم صغير كريمي على بلاطة ذهبية = 1.56:1. مفيش تغيير في المحتوى.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* النص الثانوي (تحت أسماء القديسين والتصنيفات) */
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .fsub,
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .card .sub,
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .count,
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .note,
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .empty,
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .dlrow .k,
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .fstrip .fh p,
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .kinrow small{
+  color:#CDC3B1!important;
+  -webkit-text-fill-color:#CDC3B1!important;
+}
+
+/* شارة التصنيف (استشهاد · نياحة …) — كارت غامق وذهبي بدل الكريمي الفاتح */
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .tag{
+  background:#2A2119!important;
+  border:1px solid rgba(217,179,106,.45)!important;
+  color:#E9C878!important;
+  -webkit-text-fill-color:#E9C878!important;
+}
+
+/* الرقم الصغير جوه زر الحرف — كان كريمي على بلاطة ذهبية */
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .railb small,
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] body .railb small *{
+  color:#1F1B18!important;
+  -webkit-text-fill-color:#1F1B18!important;
+  opacity:.75;
+}

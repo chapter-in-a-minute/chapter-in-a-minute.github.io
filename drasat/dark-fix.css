@@ -1,0 +1,32 @@
+/* ═══════════════════════════════════════════════════════════════════
+   دراسات — شريط الأدوات: أهداف لمس 44×44 (١٧ ديسمبر ٢٠٢٦)
+   القياس من الـDOM: الشريط ارتفاعه 30px، و10 أزرار من 20 أصغر من 44×44.
+   التعديل: ارتفاع أدنى 44px وحشو أفقي أوسع، من غير تغيير الشكل ولا الترتيب
+   ولا الأيقونات — بس مساحة اللمس. النص نفسه مقاسه زي ما هو.
+   ═══════════════════════════════════════════════════════════════════ */
+html body .toolbar .tbtn,
+html body #toolbar .tbtn,
+html body .tb .tbtn,
+html body .tbar .tbtn,
+html body .topbar .tbtn,
+html body header .tbtn,
+html body .bar .tbtn,
+html body .toolbar button,
+html body .tb button,
+html body .tbar button{
+  min-height:44px!important;
+  min-width:44px!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+html body .toolbar,
+html body .tb,
+html body .tbar,
+html body .topbar{
+  min-height:48px!important;
+}
+html body #fsPct.tbtn,
+html body .tbtn.pct{min-width:52px!important}
