@@ -1282,28 +1282,113 @@ function metaSections(text) {
 }
 /* «نظرة شاملة»: دمج المقدمة والملخص في نص واحد بدون جملة مكررة (قرار أبونا ١٧ ديسمبر ٢٠٢٦).
    مفيش حذف معلومة: أي فقرة مكررة حرفيًا بتتشال مرة واحدة بس. */
-function metaMergedSections(meta) {
-    const A = metaSections(meta && meta.intro), B = metaSections(meta && meta.summary);
-    const seen = new Set(), out = [];
-    const push = s => {
-        const b = (s.b || []).filter(p => {
-            const k = String(p).replace(/\s+/g, ' ').trim();
-            if (!k || seen.has(k)) return false;
-            seen.add(k); return true;
-        });
-        if (s.h || b.length) out.push({ h: s.h || '', b });
-    };
-    A.forEach(push); B.forEach(push);
+const OV_GROUPS = ['المقدمة', 'الموضوعات والدروس', 'ملخص السفر', 'الخلاصة', 'المصادر'];
+const ovNorm = s => String(s).replace(/\s+/g, ' ').trim();
+function ovSents(p) {
+    /* تقسيم لجمل من غير ما يضيع أي حرف: كل علامة نهاية بتمشي مع المسافة اللي بعدها */
+    const s = String(p), out = [];
+    let start = 0;
+    for (let i = 0; i < s.length; i++) {
+        if ('.؟!…'.indexOf(s[i]) < 0) continue;
+        let j = i + 1;
+        while (j < s.length && '.؟!…'.indexOf(s[j]) >= 0) j++;
+        /* علامة بعد كلمة قصيرة زي «١.» أو «م.» مش نهاية جملة — دي ترقيم قوايم واختصارات */
+        if (j - start < 15) { i = j - 1; continue; }
+        let k = j;
+        while (k < s.length && /\s/.test(s[k])) k++;
+        out.push(s.slice(start, k));
+        start = k; i = k - 1;
+    }
+    if (start < s.length) out.push(s.slice(start));
+    return out;
+}
+/* جملة كاملة بس هي اللي ينفع تتشال كتكرار: مقطوعة من نص مقتبس أو قصيرة زي «١.» مش جملة */
+function ovFull(t) {
+    const s = ovNorm(t);
+    if (s.length < 12 || !/[.؟!]$/.test(s)) return false;
+    if (/^[»)\]]/.test(s)) return false;
+    const open = (s.match(/«/g) || []).length, close = (s.match(/»/g) || []).length;
+    const po = (s.match(/\(/g) || []).length, pc = (s.match(/\)/g) || []).length;
+    return open === close && po === pc;
+}
+function ovGroupOf(h, fromSummary) {
+    const t = String(h || '').replace(/\s+/g, ' ').trim().replace(/[«»"']/g, '');
+    if (!t) return fromSummary ? 2 : 0;
+    if (/مصادر|المراجع/.test(t)) return 4;
+    if (/موضوعات|الدروس|دروس/.test(t)) return 1;
+    if (/(ال)?خلاصة|الدرس النهائي|ما جمعته|ما يبقى|مايبقى|الختام/.test(t)) return 3;
+    if (/^(أولًا|أولا|ثانيًا|ثانيا|ثالثًا|ثالثا|رابعًا|رابعا|خامسًا|سادسًا|سابعًا|ثامنًا|تاسعًا|عاشرًا)/.test(t)) return 2;
+    if (/ملخص|تقسيم|أقسام|البنية|بناء السفر/.test(t)) return 2;
+    return 0;
+}
+/* جملة الملخص الافتتاحية اللي بتقول اسم السفر العبري/العربي بتتشال، بس لو المقدمة فيها الاسم فعلًا
+   (قرار أبونا ١٧ ديسمبر ٢٠٢٦: مفيش تكرار). لو المقدمة مفيهاش الاسم، الجملة بتفضل — مش بنرمي معلومة. */
+function ovDropNameSentence(meta, secs) {
+    const NAME = /(اسمه\s+العبري|اسمه\s+العربي|بالعبرية|السبعينية)/;
+    if (!NAME.test(JSON.stringify((meta && meta.intro) || ''))) return secs;
+    for (const s of secs) {
+        for (let i = 0; i < s.b.length; i++) {
+            const toks = ovSents(s.b[i]);
+            const j = toks.findIndex(t => NAME.test(t));
+            if (j < 0) continue;
+            s.b[i] = s.b[i].replace(toks[j], '').trim();
+            if (!s.b[i]) s.b.splice(i, 1);
+            return secs;
+        }
+    }
+    return secs;
+}
+function metaOverviewGroups(meta) {
+    const A = metaSections(meta && meta.intro);
+    const B = ovDropNameSentence(meta, metaSections(meta && meta.summary).map(s => ({ h: s.h, b: s.b.slice() })));
+    const buckets = [[], [], [], [], []];
+    A.forEach(s => buckets[ovGroupOf(s.h, false)].push({ h: s.h || '', b: s.b.slice() }));
+    B.forEach(s => buckets[ovGroupOf(s.h, true)].push({ h: s.h || '', b: s.b.slice() }));
+    const out = [];
+    buckets.forEach((list, g) => {
+        if (!list.length) return;
+        const merged = [], at = new Map();
+        for (const s of list) {
+            const k = ovNorm(s.h);
+            if (k && at.has(k)) { const t = merged[at.get(k)]; t.b = t.b.concat(s.b); continue; }
+            if (k) at.set(k, merged.length);
+            merged.push({ h: s.h, b: s.b.slice() });
+        }
+        const seen = new Set(), secs = [];
+        for (const s of merged) {
+            const b = [];
+            for (const p of s.b) {
+                let keep = '';
+                for (const t of ovSents(p)) {
+                    const k = ovNorm(t);
+                    if (!k) { keep += t; continue; }
+                    if (!ovFull(t)) { keep += t; continue; }
+                    if (seen.has(k)) continue;
+                    seen.add(k); keep += t;
+                }
+                if (keep.trim()) b.push(keep.trim());
+            }
+            if (b.length) secs.push({ h: s.h, b });
+        }
+        if (secs.length) out.push({ g, name: OV_GROUPS[g], secs });
+    });
     return out;
 }
 function metaOverviewBody(b, meta, key) {
     NOTES = [];
     SRC_TXT = meta._src || {};
-    const secs = metaMergedSections(meta);
+    const groups = metaOverviewGroups(meta);
     const st = getPos(key);
     const openIdx = (st.open == null) ? 0 : st.open;
-    const toc = secs.map((s, i) => s.h ? `<button class="chip" data-jump="${i}">${esc(s.h)}</button>` : '').join('');
-    const body = secs.map((s, i) => cardSection(i, esc(s.h || 'نظرة شاملة'), s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), i === openIdx, (s.h || '') + ' ' + s.b.join(' '))).join('');
+    let ci = 0;
+    const toc = groups.map(g => `<button class="chip" data-jump="${ci}">${esc(g.name)}</button>`).join('');
+    const body = groups.map(g => {
+        const inner = g.secs.map(s => {
+            const i = ci++;
+            return cardSection(i, esc(s.h || g.name), s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), i === openIdx, (s.h || '') + ' ' + s.b.join(' '));
+        }).join('');
+        return `<div class="ovg" data-g="${g.g}"><div class="ovg-h"><span class="ovg-t">${esc(g.name)}</span><span class="ovg-n">${ar(g.secs.length)}</span></div>${inner}</div>`;
+    }).join('');
     return `<div class="opening"><button class="pcard opc" id="opc"><span class="pct"><span class="pck">نظرة شاملة</span><span class="pcn">${esc('نظرة شاملة على ' + b.name)}</span></span><span class="pcgo">انتقل إلى أول قسم ›</span></button>
     <div class="toc">${toc}</div>
     <input class="find" data-find="meta" placeholder="ابحث في نظرة شاملة" aria-label="بحث في نظرة شاملة">
@@ -1407,6 +1492,10 @@ function bindInteractions(b, key) {
                 el.classList.toggle('hide', !hit);
                 if (hit) hits++;
                 if (hit && q && el.classList.contains('cd')) el.classList.add('open');
+            });
+            main.querySelectorAll('.ovg').forEach(g => {
+                const any = Array.prototype.some.call(g.querySelectorAll('.cd'), c => !c.classList.contains('hide'));
+                g.classList.toggle('hide', !!q && !any);
             });
             // fathers: mark the quotes that match, and bring the first one into view
             let first = null;

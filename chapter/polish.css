@@ -1055,3 +1055,12 @@ html body #app#app#app#app .kf .kfv b{
 /* نص الآية نفسه بلون نبيتي (قرار أبونا ١٧ ديسمبر ٢٠٢٦) — التعليق والشرح يفضل حبر */
 html body #app#app#app#app #vlist .v{ color:var(--tf-verse)!important }
 html body #app#app#app#app #vlist .v b{ color:var(--tf-verse)!important;opacity:.9!important }
+
+/* «نظرة شاملة»: ٥ مجموعات بعنوان واضح فوق بلوكاتها (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
+html body #app .ovg{display:grid;gap:9px;margin:0 0 18px}
+html body #app .ovg.hide{display:none!important}
+html body #app .ovg-h{display:flex;align-items:center;gap:10px;padding:2px 2px 0}
+html body #app .ovg-t{font-family:var(--font-pt);font-weight:700;font-size:calc(19px*var(--z));color:var(--wine,#8e1b3a)}
+html body #app .ovg-n{flex:none;font-size:calc(12.6px*var(--z));color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:0 8px;min-width:24px;text-align:center;line-height:1.7}
+html body #app .ovg-h::after{content:'';flex:1;height:1px;background:var(--line)}
+html[data-theme=dark] body #app .ovg-t,html[data-theme=night] body #app .ovg-t{color:var(--gold)}
