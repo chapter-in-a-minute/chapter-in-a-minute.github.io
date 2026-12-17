@@ -880,10 +880,11 @@ function apoloBoxes(list, kind, openIdx, offset) {
     return list.map((b, i) => {
         let inner = '';
         /* فيه دفعات بتيجي بمفاتيح مختلفة (answer بدل reply · text بدل body · source نص) — بنقراها كلها من غير ما نغيّر المحتوى */
-        const rep = Array.isArray(b.reply) ? b.reply : (b.answer ? [String(b.answer)] : []);
+        const rep0 = Array.isArray(b.reply) ? b.reply : (b.answer ? [String(b.answer)] : []);
+        const SRC_TAIL = /^(تفسير|المصدر|الموسوعة|نقلًا عن|منقول من|عن)\b[\s\S]{0,140}(ملطي|القمص|أرثوذكسي|الأرثوذكسية|تادرس|st-takla)/;
+        const rep = rep0.filter(x => !SRC_TAIL.test(String(x).trim()));
         if (kind === 'o') inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div><span class="apq-l">الرد</span>${rep.map(p => `<p>${refsHTML(p)}</p>`).join('')}`;
-        if (b.who) inner += `<p class="cap">مَن يطرحه: ${esc(b.who)}</p>`;
-        else if (Array.isArray(b.body)) inner += b.body.map(p => `<p>${refsHTML(p)}</p>`).join('');
+        if (Array.isArray(b.body)) inner += b.body.map(p => `<p>${refsHTML(p)}</p>`).join('');
         else if (typeof b.body === 'string' && b.body.trim()) {
             /* عقيدة من عظات الآباء: النص الأصلي بالإنجليزي، وتحته الترجمة العربية معلَّمة إنها ترجمة (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
             inner += `<div class="apq"><span class="apq-l">النص الأصلي</span><p class="aporig" dir="ltr" lang="en">${esc(b.body.trim())}</p></div>`;
@@ -899,7 +900,6 @@ function apoloBoxes(list, kind, openIdx, offset) {
         const badge = b.badge || srcBadge(((b.srcs || [])[0] || {}).type);
         if (badge) inner = inner.replace('<div class="apfs">', '<div class="apfs"><span class="apbadge">' + esc(badge) + '</span>');
         if ((b.more || []).length) inner += '<div class="apfs"><p class="cap aplab">مصادر أخرى</p>' + b.more.map(m => '<p class="cap"><a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.name) + (m.type ? ' · ' + esc(m.type) : '') + '</a></p>').join('') + '</div>';
-        if (b.note) inner += '<div class="apnote"><b>ملاحظة</b><p>' + refsHTML(b.note) + '</p></div>';
         if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote>${f.url ? `<p class="cap"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source || 'المصدر')}</a></p>` : ''}</details>`).join('')}</div>`;
         const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('') + (b.origin && ORIGIN_LBL[b.origin] ? `<span class="aporg">${esc(ORIGIN_LBL[b.origin])}</span>` : '');
         const srch = b.title + ' ' + (b.objection || (b.body || []).join(' ')) + ' ' + (b.tags || []).join(' ') + ' ' + (b.who || '') + ' ' + (b.quote || '') + ' ' + (b.note || '') + ' ' + (b.srcs || []).concat(b.more || []).map(s => s.name).join(' ') + ' ' + (b.src || []).map(s => (s.title || '') + ' ' + (s.date || '')).join(' ');
