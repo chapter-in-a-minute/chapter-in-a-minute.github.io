@@ -1,5 +1,5 @@
 /* تطبيقاتي — service worker: يخزّن الصفحة وأيقونات التطبيقات للعمل بدون إنترنت */
-const BUILD = 'apps-bc-remove-20261217';
+const BUILD = 'apps-20261217-1954';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {

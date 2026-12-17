@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'tasbe7-20261217-1544';
+const BUILD = 'tasbe7-20261217-1954';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -173,40 +173,16 @@ var ASSETS = [
   './icons/icon-512-maskable.png',
   './icons/icon-512.png',
   './icons/sec-agpeya.png',
-  './icons/sec-pascha-96.png',
-  './icons/sec-pascha.png',
-  './icons/sec-tasbeha-96.png',
-  './icons/sec-tasbeha.png',
   '/fonts/amiri-display-700.woff2',
   '/boot-guard.js',
   '/update-pill.js',
   '/build-watch.js',
   '/fonts/plex400.woff2',
   '/fonts/plex700.woff2',
-  './data/agpeya-common.json',
   './data/agpeya.json',
   './data/index.json',
-  './pascha.css',
-  './data/pascha-week/index.json',
-  './data/pascha-week/lazarus.json',
-  './data/pascha-week/palm.json',
-  './data/pascha-week/mon.json',
-  './data/pascha-week/tue.json',
-  './data/pascha-week/wed.json',
-  './data/pascha-week/thu.json',
-  './data/pascha-week/fri.json',
-  './data/pascha-week/sat.json',
   './data/search.json',
-  './data/tasbeha/annual-01.json',
-  './data/tasbeha/annual-02.json',
-  './data/tasbeha/annual-03.json',
-  './data/tasbeha/annual-04.json',
-  './data/tasbeha/annual-05.json',
-  './data/tasbeha/annual-06.json',
-  './data/tasbeha/annual-07.json',
-  './data/tasbeha/annual-08.json',
-  './data/tasbeha/annual-09.json',
-  './data/tasbeha/kiahk.json'];
+];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();

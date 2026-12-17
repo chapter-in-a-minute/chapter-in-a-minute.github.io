@@ -13,7 +13,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function lhOf(s) { var k = (s && s.lh != null) ? s.lh : 1; return LH_LEVELS[k] || LH_LEVELS[1]; }
   var view = document.getElementById('view');
   var IDX = null, SEARCH = null;
-  var pendingItem = null, pendingHour = null, pendingDay = null;
+  var pendingItem = null, pendingHour = null;
   var FILES = {}, LOADING = {};
 
   /* ---------------- helpers ---------------- */
@@ -171,7 +171,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
   /* شريط علوي واحد لكل الشاشات — نفس عيلة كاتامرس والجزء الرابع */
   function homeBar() {
-    var titles = (IDX.sections || []).map(function (x) { return x.title; }).join(' · ');
+    var titles = (IDX.sections || []).length > 1 ? (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') : '';
     return '<div class="appbar">' +
       '<a class="bk" href="/" aria-label="رجوع إلى بيت أبويا">›</a>' +
       '<div class="tt"><b>تسبيح</b>' + (titles ? '<i>' + esc(titles) + '</i>' : '') + '</div>' +
@@ -211,104 +211,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '</header>';
   }
 
-  /* أقسام الرئيسية: ٣ تابات في صف واحد، واللي يتفتح بيبان تحتها في نفس الصفحة */
-  var OPENB = null;
-  function partUnit(sec) {
-    var n = (sec.parts || []).length;
-    if (sec.id === 'pascha') return n + (n === 2 ? ' يومين' : ' أيام');
-    if (sec.id === 'agpeya') return n + (n === 2 ? ' ساعتين' : ' ساعات');
-    return n + (n === 2 ? ' قسمين' : ' أقسام');
-  }
-  /* أيقونة واضحة لكل قسم — طلب أبونا «تفخيم الأيقونات» ١٤ ديسمبر */
-  var SEC_ICON = {
-    agpeya: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2.1"/></svg>',
-    tasbeha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 17.9V6.3l8.2-1.9v11.4"/><circle cx="7.1" cy="18.1" r="2.5"/><circle cx="15.3" cy="15.8" r="2.5"/></svg>',
-    pascha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3.4v17.2M7.3 8.7h9.4"/></svg>'
-  };
-  function tabsHTML() {
-    var h = '<div class="bd-tabs" id="btabs">';
-    (IDX.sections || []).forEach(function (sec) {
-      var on = OPENB === sec.id;
-      h += '<button class="bd-tab' + (on ? ' on' : '') + '" type="button" data-b="' + sec.id + '" aria-expanded="' + (on ? 'true' : 'false') + '">' +
-        '<span class="bd-ic">' + (SEC_ICON[sec.id] || SEC_ICON.agpeya) + '</span>' +
-        '<span>' + esc(sec.title) + '</span><small>' + partUnit(sec) + '</small></button>';
-    });
-    return h + '</div><div class="bd-bpanel" id="bpanel"' + (OPENB ? '' : ' hidden') + '></div>';
-  }
-  function panelName(t) {
-    var x = String(t || '').replace(/^صلاة\s+/, '').replace(/^تسبحة\s+/, '');
-    return x.length > 20 ? shortName(t) : x;
-  }
-  function panelHTML(sec) {
-    if (!sec) return '';
-    var h = '<div class="bd-bgrid">';
-    (sec.parts || []).forEach(function (p, i) {
-      var href = p.kind === 'pday' ? '#/pd/' + p.id : '#/r/' + sec.id + '/' + p.id + '/0';
-      var sub = p.kind === 'pday' ? (p.sub || '') : (p.kind === 'hour' ? '' : ((p.n || 0) + ' صفحة'));
-      h += '<a class="bd-btn" href="' + href + '" data-id="' + esc(p.id) + '">' +
-        '<span class="bd-num">' + (i + 1) + '</span>' +
-        '<span class="bd-bt">' + esc(panelName(p.title)) + '</span>' +
-        (sub ? '<small>' + esc(sub) + '</small>' : '') + '</a>';
-    });
-    return h + '</div>';
-  }
-  function openTab(id) {
-    var tabs = document.getElementById('btabs'), panel = document.getElementById('bpanel');
-    if (!tabs || !panel) return;
-    OPENB = id || null;
-    [].forEach.call(tabs.querySelectorAll('.bd-tab'), function (x) {
-      var on = x.getAttribute('data-b') === OPENB;
-      x.classList.toggle('on', on);
-      x.setAttribute('aria-expanded', on ? 'true' : 'false');
-    });
-    if (OPENB) { panel.innerHTML = panelHTML(sectionOf(OPENB)); panel.hidden = false; }
-    else { panel.innerHTML = ''; panel.hidden = true; }
-  }
-  function bindTabs() {
-    var tabs = document.getElementById('btabs');
-    if (!tabs) return;
-    tabs.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('.bd-tab') : null;
-      if (!b) return;
-      var id = b.getAttribute('data-b');
-      openTab(OPENB === id ? null : id);
-    });
-    if (OPENB) openTab(OPENB);
-  }
-
   /* ---------------- views ---------------- */
-  function homeView() {
-    if ((IDX.sections || []).length === 1) return singleHome(IDX.sections[0]);
-    var h = curtain('تسبيح', (IDX.sections || []).map(function (x) { return x.title; }).join(' · '), '/', true);
-    h += tabsHTML();      /* الأيقونات التلاتة تحت الستارة على طول (طلب أبونا ١٤ ديسمبر) */
-    h += dashHTML();
-    h += '<div class="sbox" id="sbox">' +
-      '<svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>' +
-      '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الأجبية والتسبحة والبصخة" aria-label="بحث">' +
-      '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
-    h += '<div id="sres"></div>';
-
-    var mk = marks(), keys = Object.keys(mk);
-    if (keys.length) {
-      h += '<p class="sec-h" style="margin-top:20px">المفضلة</p>';
-      keys.sort(function (a, b) { return mk[b].at - mk[a].at; }).slice(0, 12).forEach(function (k) {
-        var p = k.split('/'), f = p.slice(0, -1).join('/'), id = p[p.length - 1];
-        h += '<a class="row" href="' + (I2P[f + '/' + id] ? itemHref(f, id) : '#/') + '"><span class="star">★</span><span class="tx"><b>' + esc(mk[k].t) + '</b></span></a>';
-      });
-    }
-
-    h += '<footer class="foot">تسبيح — إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span><br>' +
-      'النصوص من كتب الكنيسة القبطية الأرثوذكسية (المصدر) · <a href="#/about">عن التطبيق</a></footer>';
-    return h;
-  }
-
-  function totalPieces() {
-    var n = 0;
-    (IDX.sections || []).forEach(function (s) {
-      (s.parts || []).forEach(function (p) { n += (p.n || 0); });
-    });
-    return n;
-  }
+  function homeView() { return singleHome(IDX.sections[0]); }
 
   /* جمع عربي: 1 مفرد · 2 مثنى · 3–10 جمع · 11+ مفرد منصوب */
   function arNoun(n, f) {
@@ -328,9 +232,6 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (n <= 2) return arNoun(n, f);
     return n + ' ' + arNoun(n, f);
   }
-  function statCell(n, f, tail) {
-    return '<div class="dstat"><b>' + ((n === 2) ? '' : String(n)) + '</b><span>' + arNoun(n, f) + (tail ? ' ' + tail : '') + '</span></div>';
-  }
 
   function nextHour() {
     var H = [['prime', 'صلاة باكر', 6], ['terce', 'صلاة الساعة الثالثة', 9], ['sext', 'صلاة الساعة السادسة', 12],
@@ -347,7 +248,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function dashHTML() {
     var r = getResume();
     var h = '<div class="dash">';
-    if (r && r.tot) {
+    if (r && r.tot && sectionOf(r.sec)) {
       var pct = Math.max(4, Math.min(100, Math.round(((r.n || 0) + 1) * 100 / r.tot)));
       var rk = (r.t && r.t !== 'بدأ الصلاة') ? r.t : '';
       if (rk) h += '<a class="dash-prog" href="' + (r.sec && r.p && r.n != null ? '#/r/' + r.sec + '/' + r.p + '/' + r.n : itemHref(r.f, r.i, r.sec, r.p)) + '">' +
@@ -369,19 +270,12 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   var SHORT = {
     'صلاة باكر': 'باكر', 'صلاة الساعة الثالثة': 'الثالثة', 'صلاة الساعة السادسة': 'السادسة',
     'صلاة الساعة التاسعة': 'التاسعة', 'صلاة الغروب': 'الغروب', 'صلاة النوم': 'النوم',
-    'صلاة نصف الليل': 'نصف الليل', 'صلاة الستار': 'الستار',
-    'تسبحة نصف الليل': 'نصف الليل', 'تسبحة عشية': 'عشية', 'تسبحة باكر': 'باكر',
-    'الإبصلمودية السنوية': 'السنوية', 'الإبصلمودية الكيهكية': 'الكيهكية',
-    'سبت لعازر': 'لعازر', 'أحد الشعانين': 'الشعانين', 'اثنين البصخة': 'الاثنين',
-    'ثلاثاء البصخة': 'الثلاثاء', 'أربعاء البصخة': 'الأربعاء', 'خميس العهد': 'خميس العهد',
-    'الجمعة العظيمة': 'الجمعة', 'سبت الفرح': 'سبت الفرح', 'عيد القيامة': 'القيامة',
-    'مقدمات البصخة والطلبات الثانية': 'المقدمات'
+    'صلاة نصف الليل': 'نصف الليل', 'صلاة الستار': 'الستار'
   };
   function shortName(t) {
     t = String(t || '');
     if (SHORT[t]) return SHORT[t];
-    if (/^مقدمات/.test(t)) return 'المقدمات';
-    var x = t.replace(/^صلاة\s+/, '').replace(/^تسبحة\s+/, '').replace(/^الإبصلمودية\s+/, '').replace(/\s*البصخة$/, '');
+    var x = t.replace(/^صلاة\s+/, '');
     return x.length > 12 ? x.slice(0, 11) + '…' : x;
   }
   function escQ(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
@@ -390,9 +284,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var cols = parts.length === 8 ? 4 : (parts.length === 10 ? 5 : 3);
     var h = '<div class="doors c' + cols + '">';
     parts.forEach(function (p, i) {
-      /* البصخة: كل يوم بيفتح صفحته الكاملة (ساعات + قراءات + تأمل + هدف + عظات) */
-      var href = p.kind === 'pday' ? '#/pd/' + p.id : '#/r/' + sec.id + '/' + p.id + '/0';
-      var sub = p.sub ? '<span>' + esc(p.sub) + '</span>' : '';
+      var href = '#/r/' + sec.id + '/' + p.id + '/0';
+      var sub = '';
       h += '<a class="door g" href="' + href + '" title="' + escQ(p.title) + '">' +
         '<span class="dn">' + (i + 1) + '</span>' +
         '<span class="dt"><b>' + esc(shortName(p.title)) + '</b>' + sub + '</span></a>';
@@ -412,54 +305,36 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في ' + esc(sec.title) + '" aria-label="بحث">' +
       '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
     h += '<div id="sres"></div>';
-    h += '<p class="sec-h">' + (sec.id === 'agpeya' ? 'الساعات' : 'الأقسام') + '</p>';
+    h += '<p class="sec-h">الساعات</p>';
     h += doorsHTML(sec);
+    var mk = marks(), keys = Object.keys(mk);
+    if (keys.length) {
+      h += '<p class="sec-h" style="margin-top:20px">المفضلة</p>';
+      keys.sort(function (a, b) { return mk[b].at - mk[a].at; }).slice(0, 12).forEach(function (k) {
+        var p = k.split('/'), f = p.slice(0, -1).join('/'), id = p[p.length - 1];
+        h += '<a class="row" href="' + (I2P[f + '/' + id] ? itemHref(f, id) : '#/') + '"><span class="star">★</span><span class="tx"><b>' + esc(mk[k].t) + '</b></span></a>';
+      });
+    }
     h += '<footer class="foot">' + esc(sec.title) + ' — إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span><br>' +
       'النصوص من كتب الكنيسة القبطية الأرثوذكسية (المصدر) · <a href="#/about">عن التطبيق</a></footer>';
     return h;
   }
 
-  var openSec = null;
-  function inlMark() {
-    var tiles = document.getElementById('tiles');
-    if (!tiles) return;
-    [].forEach.call(tiles.querySelectorAll('a.tile'), function (a) {
-      var on = a.getAttribute('data-sec') === openSec;
-      a.setAttribute('aria-expanded', on ? 'true' : 'false');
-      var cv = a.querySelector('.cv');
-      if (cv) cv.textContent = on ? '▲' : '▼';
-      if (on) a.classList.add('on'); else a.classList.remove('on');
-    });
-  }
-  function inlClose() {
-    openSec = null;
-    var b = document.getElementById('inlBox');
-    if (b) { b.hidden = true; b.innerHTML = ''; }
-    inlMark();
-  }
-  function inlOpen(secId) {
-    var sec = sectionOf(secId), b = document.getElementById('inlBox');
-    if (!sec || !b) return;
-    openSec = secId;
-    b.innerHTML = '<div class="inl-head"><span>' + esc(sec.title) + '</span></div>' + doorsHTML(sec);
-    b.hidden = false;
-    inlMark();
-  }
 
   function sectionView(secId) {
     var sec = sectionOf(secId);
     if (!sec) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
     var n = (sec.parts || []).length;
-    var unit = sec.id === 'pascha' ? 'أيام' : (sec.id === 'agpeya' ? 'ساعات' : 'أقسام');
-    var lbl = sec.id === 'pascha' ? 'أيام الأسبوع' : (sec.id === 'agpeya' ? 'الساعات' : 'الأقسام');
+    var unit = 'ساعات';
+    var lbl = 'الساعات';
     var h = curtain(sec.title, sec.sub || '', null, true);
     h += '<div class="bd-head"><div class="bd-dates">' +
       '<div class="bd-dt"><b>' + n + ' ' + unit + '</b><span>في ' + esc(sec.title) + '</span></div>' +
       '<div class="bd-dt"><b>بدون إنترنت</b><span>كل المحتوى على جهازك</span></div>' +
       '</div></div>';
     h += '<p class="sec-h">' + lbl + '</p>';
-    h += panelHTML(sec);
-    h += '<div class="bd-note"><b>كل المحتوى محفوظ على جهازك</b><p>الأجبية والتسبحة والبصخة تعمل بدون إنترنت، وتقدمك محفوظ تلقائيًا.</p></div>';
+    h += doorsHTML(sec);
+    h += '<div class="bd-note"><b>كل المحتوى محفوظ على جهازك</b><p>الأجبية تعمل بدون إنترنت، وتقدمك محفوظ تلقائيًا.</p></div>';
     h += '<footer class="foot"><a href="#/">بيت التطبيق</a></footer>';
     return h;
   }
@@ -801,7 +676,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var sec = sectionOf(secId), p = partOf(secId, partId);
     if (!sec || !p) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
     var h = bar(p.title, p.sub || '', '#/', toolButtons(null));
-    var navLbl = sec.id === 'agpeya' ? 'الساعات' : (sec.id === 'pascha' ? 'الأيام' : 'الأقسام');
+    var navLbl = 'الساعات';
     h += '<div class="rdtop"><div class="rdparts" id="rdparts"></div></div>';
     h += '<div class="reading" id="reading"><div class="loading">بنجهّز الصفحة…</div></div>';
     h += '<div class="rdtools">' +
@@ -1133,322 +1008,22 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
 
   function aboutView() {
-    var single = (IDX.sections || []).length === 1;
-    var h = bar('عن التطبيق', IDX.sections[0].title, '#/', '');
+    var h = bar('عن التطبيق', '', '#/', '');
     h += '<div class="reading">';
-    if (single) {
-      h += '<h2>إيه اللي جوه الأجبية</h2>' +
-        '<p>الصلوات السبع وصلاتا النوم والستار، كل ساعة بنصها الكامل: مقدمة الساعة، الصلاة الربانية، صلاة الشكر، المزمور الخمسون، مزامير الساعة بنصها، الإنجيل، القطع، الثلاث تقديسات، قانون الإيمان، التحليل، والطلبة.</p>' +
-        '<p>نصف الليل بخدماته الثلاث، وصلاة الستار بكل مزاميرها.</p>';
-    } else {
-      h += '<h2>إيه اللي جوه تسبيح</h2>' +
-        '<p>الأجبية: الصلوات السبع وصلاتا النوم والستار، كل ساعة بنصها الكامل — مقدمة الساعة، الصلاة الربانية، صلاة الشكر، المزمور الخمسون، مزامير الساعة، الإنجيل، القطع، الثلاث تقديسات، قانون الإيمان، التحليل، والطلبة.</p>' +
-        '<p>التسبحة: ترتيب نصف الليل وعشية وباكر، والإبصلمودية السنوية كاملة (الهوسات واللبش، الثيؤطوكيات، الذكصولوجيات، أرباع الناقوس، الإبصاليات)، والإبصلمودية الكيهكية.</p>' +
-        '<p>البصخة: أسبوع الآلام كامل من سبت لعازر إلى سبت النور — الساعات وقراءاتها بنصها، والتأمل، وهدف اليوم، والعظات المختارة، وسند كل عنصر. النسخة دي منقولة بالكامل من «عظات يومية» (القطمارس) بنفس إخراجه.</p>';
-    }
+    h += '<h2>إيه اللي جوه الأجبية</h2>' +
+      '<p>الصلوات السبع وصلاتا النوم والستار، كل ساعة بنصها الكامل: مقدمة الساعة، الصلاة الربانية، صلاة الشكر، المزمور الخمسون، مزامير الساعة بنصها، الإنجيل، القطع، الثلاث تقديسات، قانون الإيمان، التحليل، والطلبة.</p>' +
+      '<p>نصف الليل بخدماته الثلاث، وصلاة الستار بكل مزاميرها.</p>';
     h += '<h2>المنهج</h2>' +
       '<p>«تسبيح» بيتكلم بلسان الكنيسة القبطية الأرثوذكسية المصرية: نصوصها وطقوسها، وحكم آبائها وعلمائها وقديسيها ومدافعيها، من مار مرقس الرسول لحد البابا تواضروس الثاني.</p>' +
       '<p>كل نص في التطبيق منسوب: الأب أو المؤلف، والعمل، والموضع، والشاهد (الفصل والعدد) لو كان قراءة، والمصدر المنشور اللي اتنقل منه. ومفيش نص بلا مصدر.</p>' +
       '<h2>المصادر</h2>' +
-      '<p>النصوص: المصدر — الأجبية، والإبصلمودية السنوية والكيهكية، ودلال أسبوع الآلام. وتحت كل صفحة سطر بالنسبة كامل وموضعه ورابطه.</p>' +
-      '<p>ترتيب التسبحة (عشية، نصف الليل، باكر): كتاب «تسبحة عشية» للقمص تادرس يعقوب ملطي على المصدر هو الأساس، وموقع tasbeha.org — «The Arrangement of the Holy Psalmody» — مراجعة تانية.</p>' +
-      '<h2>اللي لسه بلا سند</h2>' +
-      '<p>عناصر هدف اليوم في أيام البصخة لسه بلا سند آبائي في المصدر نفسه، وبتظهر «بلا سند» زي ما هي في «عظات يومية».</p>' +
+      '<p>النصوص: الأجبية — وتحت كل صفحة سطر بالنسبة الكامل وموضعه ورابطه.</p>' +
       '<h2>ملاحظة</h2>' +
       '<p>لو فيه طبعة تانية أو رواية مختلفة لصلاة معينة، بلّغني وأنا أضيفها كاختيار منفصل من غير ما أدمجها في النص الأصلي.</p>' +
       '<p>التطبيق بيشتغل بدون إنترنت بعد أول فتح.</p></div>';
     return h;
   }
 
-  /* ---------------- البصخة: أسبوع الآلام كامل من «عظات يومية» ----------------
-     النسخة دي منقولة بالكامل من داتا كاتامارس (الساعات وقراءاتها بنصها، والتأمل،
-     وهدف اليوم، والعظات المختارة وسند كل عنصر). الشكل نفس كاتامارس: شريط ذهبي،
-     كبسولات، ومربعات قراءات. الهوية هوية تسبيح: عمود واحد، تكبير الخط، RTL،
-     وأرقام إنجليزية إلا مراجع الآيات. مفيش أي طلب شبكة في مسار القراءة:
-     الملفات كلها في data/pascha-week ومحفوظة في الـSW. */
-  var PW = null, PW_DAYS = {}, PW_REQ = {};
-  var PW_IDS = ['lazarus', 'palm', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-  function pwIndex() {
-    if (PW) return Promise.resolve(PW);
-    return getJSON('data/pascha-week/index.json').then(function (j) { PW = j; return PW; });
-  }
-  function pwDay(id) {
-    if (PW_DAYS[id]) return Promise.resolve(PW_DAYS[id]);
-    if (PW_REQ[id]) return PW_REQ[id];
-    PW_REQ[id] = getJSON('data/pascha-week/' + id + '.json')
-      .then(function (j) { PW_DAYS[id] = j; delete PW_REQ[id]; return j; })
-      .catch(function (e) { delete PW_REQ[id]; throw e; });
-    return PW_REQ[id];
-  }
-  function arN(n, f) { return arCount(n, f); }
-  var PW_DAY = ['قراءة', 'قراءتين', 'قراءات', 'قراءة'];
-  var PW_MED = ['نقطة تأمل', 'نقطتي تأمل', 'نقاط تأمل', 'نقطة تأمل'];
-  var PW_EL = ['عنصر', 'عنصرين', 'عناصر', 'عنصرًا'];
-  var PW_SER = ['عظة', 'عظتين', 'عظات', 'عظة'];
-
-  function pdayHead(d) {
-    var c = String(d.coptic || '').split(' ');
-    var g = String(d.gregorian || '').split(' ');
-    var copticDay = c.slice(0, 2).join(' '), copticYear = c.slice(2).join(' ');
-    var gregDay = g.slice(0, 2).join(' '), gregYear = g.slice(2).join(' ');
-    var tags = '<span class="p-pill">' + esc(d.weekday || '') + '</span>';
-    tags += '<span class="p-pill">' + (d.inWeek ? 'أسبوع الآلام' : 'سبت لعازر — خارج الأسبوع') + '</span>';
-    if (d.inWeek) tags += '<span class="p-pill">اليوم ' + (d.order - 1) + ' من 7</span>';
-    var n = d.counts || {};
-    var sum = [];
-    sum.push(arN(n.hours || 0, ['ساعة', 'ساعتين', 'ساعات', 'ساعة']));
-    sum.push(arN(n.readings || 0, PW_DAY));
-    sum.push(arN(n.withMed || 0, PW_MED));
-    sum.push(arN(n.goalElements || 0, PW_EL) + ' في هدف اليوم');
-    sum.push(arN(n.sermons || 0, PW_SER));
-    return '<div class="p-head">' +
-      '<div class="p-dates">' +
-      '<div class="p-dt"><b>' + esc(copticDay) + '</b><span>' + esc(copticYear) + ' ق</span></div>' +
-      '<div class="p-dt"><b>' + esc(gregDay) + '</b><span>' + esc(gregYear) + ' م</span></div>' +
-      '</div>' +
-      '<div class="p-tags">' + tags + '</div>' +
-      '<p class="p-sum">' + esc(sum.join(' · ')) + '</p>' +
-      '</div>';
-  }
-
-  function pdayTile(d, hi, ri, r) {
-    var refs = r.passages.map(function (p) { return '<span>' + esc(p.refText) + '</span>'; }).join('');
-    return '<button class="p-rd" type="button" data-p="rd" data-h="' + hi + '" data-i="' + ri + '">' +
-      '<span class="p-k">' + esc(r.label) + '</span>' +
-      '<span class="p-refs">' + refs + '</span></button>';
-  }
-
-  function pdayHours(d) {
-    var h = '';
-    (d.hours || []).forEach(function (hr, hi) {
-      var tiles = (hr.readings || []).map(function (r, ri) { return pdayTile(d, hi, ri, r); }).join('');
-      var n2 = (hr.readings || []).length;
-      h += '<section class="p-sec">' +
-        '<button class="p-sech" type="button" data-p="sec" aria-expanded="true">' +
-        '<span class="p-sh">' + esc(hr.name) + '</span>' +
-        '<span class="p-sc">' + esc(arN((hr.readings || []).length, PW_DAY)) + '</span>' +
-        '<span class="p-chev">▾</span></button>' +
-        '<div class="p-secb"><div class="p-tiles' + (n2 <= 2 ? ' p-t2' : '') + '">' + tiles + '</div>' +
-        '<div class="p-panel" hidden></div></div></section>';
-    });
-    return h;
-  }
-
-  function pdayReadingHtml(r) {
-    var h = '<div class="p-phead"><b>' + esc(r.label) + '</b><span>' + esc(r.ref) + '</span>' +
-      '<button class="p-x" type="button" data-p="close" aria-label="إغلاق">✕</button></div>';
-    if (r.intro) h += '<p class="p-intro">' + esc(r.intro) + '</p>';
-    (r.passages || []).forEach(function (p) {
-      h += '<div class="p-ps"><div class="p-ref">' + esc(p.refText) + '</div>';
-      if (!p.verses || !p.verses.length) {
-        h += '<p class="p-none">النص غير متوفر حاليًا لهذه القراءة.</p>';
-      } else {
-        p.verses.forEach(function (v) {
-          if (v.brk) h += '<div class="p-ref">الإصحاح ' + v.ch + '</div>';
-          h += '<p><sup>' + v.v + '</sup>' + esc(v.t) + '</p>';
-        });
-      }
-      h += '</div>';
-    });
-    if (r.outro) h += '<p class="p-outro">' + esc(r.outro) + '</p>';
-    return h;
-  }
-
-  function pdayMed(d) {
-    var rows = '', n = 0;
-    (d.hours || []).forEach(function (hr) {
-      var inner = '';
-      (hr.readings || []).forEach(function (r) {
-        if (!r.med || !r.med.length) return;
-        n++;
-        inner += '<div class="p-refl"><div class="p-rh"><b>' + esc(r.label) + '</b><span>' + esc(r.ref) + '</span></div>' +
-          r.med.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
-      });
-      if (inner) rows += '<h4 class="p-rsec">' + esc(hr.name) + '</h4>' + inner;
-    });
-    if (!n) return null;
-    return { b: '<button class="p-btn" type="button" data-p="cap" data-cap="med" aria-expanded="false">' +
-      '<span class="p-sh">تأمل</span><span class="p-sc">' + esc(arN(n, PW_MED)) + '</span><span class="p-chev">▾</span></button>',
-      x: '<div class="p-box" data-box="med">' + rows + '</div>' };
-  }
-
-  function pdayGoal(d) {
-    var g = d.goal;
-    if (!g) return null;
-    var els = (g.elements || []).map(function (e) {
-      var ok = e.support && e.support.type === 'father';
-      var badge = ok ? '<span class="p-gb ok">سند آبائي</span>' : '<span class="p-gb no">بلا سند</span>';
-      var work = ok ? String(e.support.work || '').trim() : '';
-      var src = ok ? String(e.support.source || '').trim() : '';
-      var host = src ? src.replace(/^https?:\/\/([^\/]+).*$/, '$1') : '';
-      var q = ok ? '<div class="p-gq" hidden><p class="p-gqt">«' + esc(e.support.quote) + '»</p>' +
-        '<p class="p-gfa">' + esc(e.support.father) + (work ? ' · ' + esc(work) : '') +
-        (e.support.range ? ' · ' + esc(e.support.range) : '') + '</p>' +
-        (src ? '<p class="p-gsrc">المصدر: <a href="' + ea(src) + '" target="_blank" rel="noopener noreferrer">' + esc(host) + '</a></p>' : '') +
-        '</div>' : '';
-      var tog = ok ? '<button class="p-gtog" type="button" data-p="gq" aria-expanded="false">الاقتباس</button>' : '';
-      return '<li class="p-gel' + (ok ? '' : ' nq') + '">' +
-        '<div class="p-gehead"><span class="p-gslot">' + esc(e.slot) + '</span>' +
-        '<span class="p-gref">' + esc(e.ref) + '</span>' + badge + tog + '</div>' +
-        '<p class="p-getext">' + esc(e.text) + '</p>' + q + '</li>';
-    }).join('');
-    var n = (g.elements || []).length;
-    var hb = '<button class="p-btn" type="button" data-p="cap" data-cap="goal" aria-expanded="false">' +
-      '<span class="p-sh">الهدف</span><span class="p-sc">' + esc(arN(n, PW_EL)) + '</span><span class="p-chev">▾</span></button>';
-    var h = '<div class="p-box" data-box="goal">';
-    if (g.month && g.monthText) h += '<p class="p-month">هدف شهر ' + esc(g.month) + ': ' + esc(g.monthText) + '</p>';
-    h += '<p class="p-goal">' + esc(g.text) + '</p>' +
-      (g.direction ? '<p class="p-dir">' + esc(g.direction) + '</p>' : '') +
-      '<ul class="p-glist">' + els + '</ul></div>';
-    return { b: hb, x: h };
-  }
-
-  function pdaySerm(d) {
-    var ss = d.sermons || [];
-    if (!ss.length) return null;
-    var cards = ss.map(function (s, i) {
-      return '<button class="p-selcard" type="button" data-p="serm" data-i="' + i + '">' +
-        '<span class="p-sn">' + (i + 1) + '</span><span class="p-st">' + esc(s.t) + '</span></button>';
-    }).join('');
-    return { b: '<button class="p-btn" type="button" data-p="cap" data-cap="serm" aria-expanded="false">' +
-      '<span class="p-sh">العظة</span><span class="p-sc">' + esc(arN(ss.length, PW_SER)) + '</span><span class="p-chev">▾</span></button>',
-      x: '<div class="p-box" data-box="serm"><p class="p-line">' + esc(arN(ss.length, PW_SER)) + ' مختارة من قراءات اليوم، كل عظة تفتح عناصرها</p>' +
-      '<div class="p-selgrid">' + cards + '</div><div class="p-sermpanel" hidden></div></div>' };
-  }
-
-  function pdaySermHtml(s) {
-    var body = (s.items || []).map(function (it) {
-      var q = it.q ? '<div class="p-sq"><p class="p-sqt">«' + esc(it.q) + '»</p>' + (it.fa ? '<p class="p-sfa">' + esc(it.fa) + '</p>' : '') + '</div>' : '';
-      return '<article class="p-sel">' +
-        '<div class="p-selhead"><p class="p-selk">' + esc(it.slot || '') + '</p>' +
-        (it.ref ? '<p class="p-sref">' + esc(it.ref) + '</p>' : '') + '</div>' +
-        (it.gl ? '<p class="p-sgl">' + esc(it.gl) + '</p>' : '') +
-        (it.verse ? '<p class="p-sv">' + esc(it.verse) + '</p>' : '') +
-        (it.x ? '<p class="p-sx">' + esc(it.x) + '</p>' : '') + q + '</article>';
-    }).join('');
-    return '<div class="p-shead"><button class="p-x" type="button" data-p="sclose" aria-label="إغلاق">✕</button></div>' +
-      '<h3 class="p-sermt">' + esc(s.t || '') + '</h3>' + (s.m ? '<p class="p-sermm">' + esc(s.m) + '</p>' : '') +
-      '<div class="p-sels">' + body + '</div>';
-  }
-
-  function pdayNav(d, idx) {
-    var days = (PW && PW.days) || [];
-    var pos = -1;
-    for (var i = 0; i < days.length; i++) if (days[i].id === d.id) pos = i;
-    var prev = pos > 0 ? days[pos - 1] : null;
-    var next = pos > -1 && pos < days.length - 1 ? days[pos + 1] : null;
-    var h = '<div class="p-daynav">';
-    h += prev ? '<a href="#/pd/' + prev.id + '"><span>اليوم السابق</span><b>' + esc(prev.title) + '</b></a>' : '<a class="dis"><span>اليوم السابق</span><b>—</b></a>';
-    h += next ? '<a href="#/pd/' + next.id + '"><span>اليوم التالي</span><b>' + esc(next.title) + '</b></a>' : '<a class="dis"><span>اليوم التالي</span><b>—</b></a>';
-    return h + '</div>';
-  }
-
-  function paintDay(d) {
-    var box = document.getElementById('pday');
-    if (!box) return;
-    var tri = [pdayMed(d), pdayGoal(d), pdaySerm(d)].filter(Boolean);
-    var trio = tri.length
-      ? '<div class="p-trio">' + tri.map(function (t) { return t.b; }).join('') + '</div>' +
-        tri.map(function (t) { return t.x; }).join('')
-      : '';
-    box.innerHTML = pdayHead(d) + pdayHours(d) + trio + pdayNav(d);
-    box.dataset.id = d.id;
-    var tt = document.querySelector('.appbar .tt b'), tti = document.querySelector('.appbar .tt i');
-    if (tt) tt.textContent = d.title;
-    if (tti) tti.textContent = d.coptic + ' · ' + d.gregorian;
-    window.scrollTo(0, 0);
-  }
-
-  function paschaDayView(dayId) {
-    var h = bar('البصخة', 'أسبوع الآلام', '#/s/pascha', toolButtons(null));
-    h += '<div class="pday" id="pday"><div class="loading">بنجهّز اليوم…</div></div>';
-    pendingDay = dayId;
-    return h;
-  }
-
-  function pdayOpen(hi, ri) {
-    var box = document.getElementById('pday');
-    if (!box) return;
-    var d = PW_DAYS[box.dataset.id];
-    if (!d) return;
-    var sec = box.querySelectorAll('.p-sec')[hi];
-    if (!sec) return;
-    var panel = sec.querySelector('.p-panel');
-    var r = (d.hours[hi].readings || [])[ri];
-    if (!r || !panel) return;
-    var cur = sec.querySelector('.p-rd.on');
-    if (cur === sec.querySelectorAll('.p-rd')[ri] && !panel.hidden) { pdayClose(sec); return; }
-    if (cur) cur.classList.remove('on');
-    var tile = sec.querySelectorAll('.p-rd')[ri];
-    if (tile) tile.classList.add('on');
-    panel.innerHTML = pdayReadingHtml(r);
-    panel.hidden = false;
-  }
-  function pdayClose(sec) {
-    if (!sec) return;
-    var panel = sec.querySelector('.p-panel');
-    if (panel) { panel.hidden = true; panel.innerHTML = ''; }
-    var on = sec.querySelector('.p-rd.on');
-    if (on) on.classList.remove('on');
-  }
-
-  function pdaySermOpen(i) {
-    var box = document.getElementById('pday');
-    if (!box) return;
-    var d = PW_DAYS[box.dataset.id];
-    if (!d) return;
-    var panel = box.querySelector('.p-sermpanel');
-    var s = (d.sermons || [])[i];
-    if (!panel || !s) return;
-    var cur = box.querySelector('.p-selcard.on');
-    if (cur) cur.classList.remove('on');
-    var card = box.querySelectorAll('.p-selcard')[i];
-    if (card) card.classList.add('on');
-    panel.innerHTML = pdaySermHtml(s);
-    panel.hidden = false;
-    if (panel.scrollIntoView) panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }
-
-  /* تفاعل صفحة البصخة: أقسام الساعات، مربعات القراءات، الكبسولات، الاقتباس، العظات */
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    var x = t.closest ? t.closest('#pday [data-p]') : null;
-    if (!x) return;
-    var act = x.getAttribute('data-p');
-    var box = document.getElementById('pday');
-    if (act === 'sec') {
-      var sec = x.closest('.p-sec');
-      var open = x.getAttribute('aria-expanded') !== 'true';
-      x.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (sec) sec.classList.toggle('closed', !open);
-    } else if (act === 'rd') {
-      e.preventDefault();
-      pdayOpen(+x.getAttribute('data-h'), +x.getAttribute('data-i'));
-    } else if (act === 'close') {
-      e.preventDefault();
-      pdayClose(x.closest('.p-sec'));
-    } else if (act === 'cap') {
-      var cap = x.getAttribute('data-cap');
-      var b = box.querySelector('.p-box[data-box="' + cap + '"]');
-      var on = x.getAttribute('aria-expanded') !== 'true';
-      x.setAttribute('aria-expanded', on ? 'true' : 'false');
-      if (b) b.classList.toggle('open', on);
-    } else if (act === 'gq') {
-      var gel = x.closest('.p-gel'), q = gel && gel.querySelector('.p-gq');
-      if (!q) return;
-      var op = q.hidden;
-      q.hidden = !op;
-      x.setAttribute('aria-expanded', op ? 'true' : 'false');
-      x.textContent = op ? 'إخفاء' : 'الاقتباس';
-    } else if (act === 'serm') {
-      pdaySermOpen(+x.getAttribute('data-i'));
-    } else if (act === 'sclose') {
-      var pn = box.querySelector('.p-sermpanel');
-      if (pn) { pn.hidden = true; pn.innerHTML = ''; }
-      var c = box.querySelector('.p-selcard.on');
-      if (c) c.classList.remove('on');
-    }
-  });
 
   /* شريط القسم في القارئ: يتفتح ويتقفل زي صفحة العنصر في «بدع وهرطقات» */
   document.addEventListener('click', function (e) {
@@ -1471,13 +1046,15 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     document.documentElement.classList.toggle('readpage', parts[0] === 'r');
     window.scrollTo(0, 0);
     if (!parts.length) { h = homeView(); }
-    else if (parts[0] === 's') { h = sectionView(parts[1]); }
-    else if (parts[0] === 'p') { location.replace('#/r/' + parts[1] + '/' + parts[2] + '/0'); return; }
-    else if (parts[0] === 'r' && parts[1] === 'pascha') {
-      /* الروابط القديمة بتاعة البصخة (وقبلها «تابع من حيث توقفت») تودّي لصفحة اليوم الجديدة */
-      location.replace(PW_IDS.indexOf(parts[2]) > -1 ? '#/pd/' + parts[2] : '#/s/pascha'); return;
+    else if (parts[0] === 's') {
+      /* لينك قديم لقسم اتشال: يرجّع للبيت بدل صفحة فاضية */
+      if (!sectionOf(parts[1])) { location.replace('#/'); return; }
+      h = sectionView(parts[1]);
     }
-    else if (parts[0] === 'r') { h = readerView(parts[1], parts[2], parts[3] === 'end' ? -1 : (parseInt(parts[3], 10) || 0)); }
+    else if (parts[0] === 'p') { location.replace('#/r/' + parts[1] + '/' + parts[2] + '/0'); return; }
+    else if (parts[0] === 'r') {
+      if (!sectionOf(parts[1])) { location.replace('#/'); return; }
+      h = readerView(parts[1], parts[2], parts[3] === 'end' ? -1 : (parseInt(parts[3], 10) || 0)); }
     else if (parts[0] === 'i') {
       var itemId = parts[parts.length - 1];
       var file = parts.slice(3, -1).join('/');
@@ -1490,7 +1067,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       }
       location.replace('#/r/' + parts[1] + '/' + parts[2] + '/' + idx0);
       return;
-    } else if (parts[0] === 'pd') { h = paschaDayView(parts[1]); }
+    }
+    else if (parts[0] === 'pd') { location.replace('#/'); return; }
     else if (parts[0] === 'about') { h = aboutView(); }
     else { h = '<div class="empty">الصفحة غير موجودة. <a href="#/">ارجع للبيت</a></div>'; }
     var ob = document.querySelector('#app > .hback');
@@ -1498,19 +1076,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     view.innerHTML = h;
     var hb = view.querySelector('.hback');
     if (hb) document.getElementById('app').appendChild(hb);
-    if (!parts.length) bindTabs();
     if (!pendingReader && OUT && !document.getElementById('reading')) playGhost();
     if (pendingReader) { var pr = pendingReader; pendingReader = null; readerBoot(pr); }
     if (pendingItem) { var pi = pendingItem; pendingItem = null; loadItem(pi.file, pi.id, pi.sec, pi.part); }
     if (pendingHour) { var ph = pendingHour; pendingHour = null; loadItem(ph.file, ph.id, ph.sec, ph.part); }
-    if (pendingDay) {
-      var pdd = pendingDay; pendingDay = null;
-      /* اليوم والفهرس مع بعض: أزرار «اليوم السابق/التالي» بتتظبط من فهرس الأسبوع */
-      Promise.all([pwDay(pdd), pwIndex()]).then(function (r) { paintDay(r[0]); }).catch(function () {
-        var b0 = document.getElementById('pday');
-        if (b0) b0.innerHTML = '<div class="empty">اليوم ما اتحمّلش. جرّب تفتحه تاني، ولو المشكلة فضلت افتح التطبيق من النت مرة واحدة.</div>';
-      });
-    }
     afterRender(parts);
   }
 
@@ -1658,7 +1227,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       out.forEach(function (x) {
         var sec = sectionOf(x.s);
         var sn = snippet(x.x || '', t);
-        var hitHref = x.pd ? '#/pd/' + x.pd : ((x.n != null) ? '#/r/' + x.s + '/' + x.p + '/' + x.n : itemHref(x.f, x.i, x.s, x.p));
+        var hitHref = (x.n != null) ? '#/r/' + x.s + '/' + x.p + '/' + x.n : itemHref(x.f, x.i, x.s, x.p);
         h += '<a class="hit" href="' + hitHref + '"><b>' + esc(x.t) + '</b><span>' +
           esc((sec ? sec.title : '') + (x.g ? ' · ' + x.g : '')) + (sn ? '<br>' + esc(sn) : '') + '</span></a>';
       });
@@ -1669,8 +1238,6 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
   /* ---------------- global actions ---------------- */
   document.addEventListener('click', function (e) {
-    var x = e.target.closest ? e.target.closest('[data-inl="close"]') : null;
-    if (x) { e.preventDefault(); inlClose(); return; }
     var rd = e.target.closest ? e.target.closest('[data-rd]') : null;
     if (rd) {
       e.preventDefault();
@@ -1761,8 +1328,6 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     ]).then(function (r) {
       IDX = r[0]; SEARCH = [];
       buildMaps();
-      var om = location.search.match(/[?&]open=([a-z0-9]+)/i);
-      if (om && sectionOf(om[1])) { openSec = om[1]; OPENB = om[1]; }
       route();
     }).catch(function () {
       view.innerHTML = '<div class="empty">التطبيق ما قدرش يفتح. افتحه من النت مرة واحدة.</div>';
@@ -1771,30 +1336,4 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
 
   boot();
-})();
-
-/* آيات نبيتي موحّدة — وسم الآية اللي أكتر من ٣ أسطر مرسومة بـ data-vlong (١٧ ديسمبر) */
-(function () {
-  var SEL = '.p-ps p, .p-refl p';
-  function mark() {
-    var els = document.querySelectorAll(SEL), i, j, el, r, rects, tops, n, t;
-    for (i = 0; i < els.length; i++) {
-      el = els[i];
-      if (el.classList.contains('p-none')) continue;
-      if (el.hasAttribute('data-vlong')) el.removeAttribute('data-vlong');
-      r = document.createRange(); r.selectNodeContents(el);
-      rects = r.getClientRects(); tops = {}; n = 0;
-      for (j = 0; j < rects.length; j++) {
-        if (rects[j].height > 0) { t = Math.round(rects[j].top); if (!tops[t]) { tops[t] = 1; n++; } }
-      }
-      if (n > 3) el.setAttribute('data-vlong', '');
-    }
-  }
-  var timer;
-  function later() { clearTimeout(timer); timer = setTimeout(mark, 80); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
-  window.addEventListener('resize', later);
-  window.addEventListener('hashchange', later);
-  document.addEventListener('click', later, true);
-  try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
