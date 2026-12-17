@@ -3791,7 +3791,15 @@
      "text": "إذ معرفة الله ظاهرة فيهم، لأن الله أظهرها لهم،"
     }
    ],
-   "fathers": [],
+   "fathers": [
+    {
+     "who": "القدّيس يوحنا ذهبي الفم",
+     "q": "لم يحتاجوا إلى ناموس، ومع ذلك أظهروا كل أعمال الناموس، إذ كانت الأعمال لا الحروف منقوشة في أذهانهم.",
+     "ref": "العظة ٥ على رومية (على رو ٢: ١٤–١٥)",
+     "url": "https://www.newadvent.org/fathers/210205.htm",
+     "note": "النص الإنجليزي كما ورد في الترجمة المنشورة (Nicene and Post-Nicene Fathers, Series I, Vol. XI): \"they required not a law, and yet exhibited all the doings of the Law, having the works, not the letters, graven upon their minds.\" — والتعريب أعلاه ترجمة له."
+    }
+   ],
    "refs": []
   },
   "df-rom-5-death": {
