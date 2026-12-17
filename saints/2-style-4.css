@@ -344,7 +344,7 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(15px*var(--z));paddi
 .top .row .backslot{width:72px;height:36px}
 .chip .cnt{font-size:.78em}
 .railb{min-width:44px}
-.railb small{font-size:9.6px;bottom:1px}
+.railb small{font-size:12px;bottom:1px}
 .fchip{font-size:calc(16.2px*var(--z))}
 .back{min-height:36px;margin:10px 0 0}
 .more{display:flex;width:100%;align-items:center;justify-content:center;height:36px;min-height:36px;margin:12px 0 2px;border-radius:999px}
@@ -365,8 +365,9 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(15px*var(--z));paddi
 /* ===== v4: شريط الحروف يلتف + هيدر أقصر + أقسام السيرة + هيرو على عمود المحتوى ===== */
 /* ١) شريط الحروف: كل الحروف ظاهرة، مفيش قص ولا سكرول مخفي */
 .rail{flex-wrap:wrap;overflow:visible;gap:4px;padding:8px 0 4px}
-.railb{min-width:36px;padding:0 6px}
-.railb small{font-size:9.6px;bottom:1px}
+.railb{min-width:40px;padding:0 6px;height:44px;min-height:44px;flex-direction:column;justify-content:center;gap:0}
+/* العدد ١٢px مش بيدخل جانب الحرف في حبة ٣٦px — بقى تحت الحرف في نفس الحبة */
+.railb small{position:static;font-size:12px;line-height:1;bottom:auto;left:auto;right:auto}
 /* ٢) صف التكبير في الهيدر أقصر */
 .top{padding:8px 0 9px}
 .top .tools{margin-top:2px;gap:4px}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="day">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="drasat-20261217-2210">
+<meta charset="utf-8"><meta name="app-build" content="drasat-20261217-1708">
 <script src="/build-watch.js" defer></script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data: https://api.web3forms.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -144,6 +144,13 @@ document.documentElement.setAttribute('data-theme', s0.night?'night':'day');}cat
 @media (min-width:820px){
   html body .app .slist{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;grid-auto-rows:1fr!important}
   html body .app .slist>a.studycard{height:100%!important;width:100%!important}
+}
+</style>
+<style id="drasat-slist-phone">
+/* فهرس الدراسة على الموبايل: عمود واحد. المقاس: الكارت ١١٥px كان يسيب ٩px للنص،
+   فالعنوان يتكسر كلمة في سطر ويطلع بره الكارت. كروت الرئيسية (.studycard) زي ما هي ٣ في الصف. */
+@media (max-width:480px){
+  html body .app .slist:has(>a.scard){grid-template-columns:1fr!important;gap:9px!important;grid-auto-rows:auto!important}
 }
 </style>
 <style id="contrast-day-fix">/* day-mode text contrast >= 4.5:1 */

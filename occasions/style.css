@@ -568,7 +568,7 @@ html body #app .grid.two a.card[href$="/other"][aria-expanded="true"]::after{bac
 #app .inl[hidden]{display:none!important}
 #app .inl .inl-head{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:0 2px;color:var(--occ-ink2);font-size:12px;font-weight:700}
-#app .inl .inl-x{appearance:none;border:0;background:transparent;color:var(--occ-gold);font:700 12px/1 inherit;
+#app .inl .inl-x{appearance:none;border:0;background:transparent;color:var(--occ-maroon);font:700 12px/1 inherit;
   min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 #app .inl a.inl-row{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
   gap:1px!important;min-height:44px!important;height:auto!important;padding:0 18px!important;
@@ -591,7 +591,7 @@ html body .wrap:has(> .grid.two){display:block!important;min-height:auto!importa
   border:1px solid var(--occ-gold)!important;border-radius:14px!important;background:var(--occ-ivory)!important;
   box-shadow:0 2px 6px rgba(90,60,30,.08)!important;text-decoration:none!important}
 #app a.cont::before{content:none!important;display:none!important}
-#app a.cont .ck{font-size:11px!important;line-height:1.2!important;color:var(--occ-gold)!important;font-weight:700!important}
+#app a.cont .ck{font-size:13px!important;line-height:1.25!important;color:#7a5a12!important;font-weight:700!important}
 #app a.cont .ct{font-size:15px!important;line-height:1.35!important;color:var(--occ-maroon)!important;font-weight:700!important}
 #app a.cont .cs{font-size:11px!important;line-height:1.25!important;color:var(--occ-ink2)!important}
 :root[data-theme=dark] #app a.cont{background:#181310!important;border-color:rgba(217,179,106,.55)!important}
@@ -666,9 +666,11 @@ a.card>.nm,a.row>.tx,.item>.ih{position:relative;z-index:1}
 
 /* شارات الأرقام الدائرية: تدرّج ذهبي + حلقة */
 a.row .no,.item .in{
-  background-image:linear-gradient(145deg,#d9b46a,#a97b22 62%,#7a5714);
+  background-image:linear-gradient(145deg,#f0daa4,#d9b46a 62%,#c9a45a);
   box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--gold),inset 0 1px 0 rgba(255,255,255,.55);
-  color:#fffdf5;font-weight:800;text-shadow:0 1px 1px rgba(90,60,10,.45)}
+  color:#1F1B18;font-weight:800;text-shadow:none}
+/* الشرائح المرقّمة الفاضية (جنب «الهدف» و«الاتجاه») ما تتعرضش */
+.sermon .item .in:empty{display:none!important}
 a.row.done .no{background-image:linear-gradient(145deg,#2f8f84,#0e3440 65%)}
 a.card .nm::before{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--gold),inset 0 1px 0 rgba(255,255,255,.5)}
 
@@ -736,9 +738,9 @@ html body #app .grid:not(.two) a.row .tt{font-size:1.04rem!important;font-weight
 html body #app .sermon .item{padding:15px 17px!important;border-radius:19px!important}
 html body #app .sermon .item .in,
 html body #app .grid:not(.two) a.row .no{
-  background:linear-gradient(145deg,#d9b46a,#a97b22 62%,#7a5714)!important;
+  background:linear-gradient(145deg,#f0daa4,#d9b46a 62%,#c9a45a)!important;
   box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--gold),inset 0 1px 0 rgba(255,255,255,.55)!important;
-  color:#fffdf5!important;text-shadow:0 1px 1px rgba(90,60,10,.45)}
+  color:#1F1B18!important;text-shadow:none}
 html body #app .grid:not(.two) a.row.done .no{background:linear-gradient(145deg,#2f8f84,#0e3440 65%)!important}
 html body #app .grid:not(.two) a.row:active,
 html body #app .grid.two a.card.card:active,

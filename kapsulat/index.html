@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kaps-v95">
+<meta name="app-build" content="kaps-v96">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -813,7 +813,7 @@ async function share(id){
   try{await navigator.clipboard.writeText(url);alert('اتنسخ لينك الصورة')}catch(e){alert(url)}
 }
 async function saveAll(){
-  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v95');let n=0;
+  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v96');let n=0;
   for(const x of D){for(const u of [MB+'img/'+x.id+'.webp',MB+'th/'+x.id+'.webp']){if(!(await c.match(u)))try{await c.add(new Request(u,{mode:'cors'}))}catch(e){}}
     if(++n%25==0)p.textContent='تم حفظ '+A(n)+' من '+A(D.length)}
   p.textContent='تم حفظ الكل. التطبيق شغال بدون إنترنت.';
@@ -984,6 +984,8 @@ body.khome header.top .hd{display:none!important}
   border:1.5px solid var(--gold);color:var(--r);font-family:var(--head);font-weight:700;font-size:19.2px}
 .ycard .cnt{font-size:15.6px;color:var(--m)}
 .ycard .cnt b{color:var(--gold)}
+  /* أعداد كبسولات السنوات: كان ذهبي بتباين ٢.٩:١ */
+  html body.khome #m .yidx>a.ycard .cnt b{color:#7a5a12!important}
 .kyear{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:6px 0 0}
 .kyear .yr{font-family:var(--head);font-size:45.6px;font-weight:700;color:var(--r);line-height:1.1}
 .kyear .kcnt{margin:0;font-size:16.2px;color:var(--m)}
