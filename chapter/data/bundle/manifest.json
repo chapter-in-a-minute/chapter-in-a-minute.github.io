@@ -1,6 +1,6 @@
 {
- "version": "aa6e50997ef4d800",
- "generated": "2026-12-17T12:45:14.169Z",
+ "version": "0e08fcde0b032395",
+ "generated": "2026-12-17T14:33:12.071Z",
  "bundles": [
   {
    "id": "apolo-1",
@@ -13,9 +13,9 @@
     "num",
     "de"
    ],
-   "bytes": 1863418,
-   "gz": 440308,
-   "hash": "1758beb8ced90516"
+   "bytes": 1863405,
+   "gz": 440306,
+   "hash": "a6d7776a11d3866c"
   },
   {
    "id": "tafsir-1",
@@ -73,9 +73,9 @@
     "num",
     "de"
    ],
-   "bytes": 1814216,
+   "bytes": 1814203,
    "gz": 436064,
-   "hash": "18e797bedcf1df67"
+   "hash": "094932ccd5b2ac7d"
   },
   {
    "id": "apbook-1",
@@ -181,9 +181,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 16897258,
-   "gz": 4349995,
-   "hash": "be6bd46fd7889f78"
+   "bytes": 16897141,
+   "gz": 4350008,
+   "hash": "a48b256af026b1ec"
   },
   {
    "id": "chapters-2",
@@ -301,9 +301,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 2872678,
-   "gz": 722018,
-   "hash": "a031f5bfed726af4"
+   "bytes": 2872626,
+   "gz": 722024,
+   "hash": "b0f239ab68c05346"
   },
   {
    "id": "bg-2",
@@ -366,9 +366,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 6283117,
-   "gz": 1562122,
-   "hash": "44330884c0ce9967"
+   "bytes": 6283078,
+   "gz": 1562129,
+   "hash": "139eefc6425836f7"
   },
   {
    "id": "tafsir-3",
@@ -383,9 +383,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 23925311,
-   "gz": 6683025,
-   "hash": "ede178ecb381b87b"
+   "bytes": 23924947,
+   "gz": 6683029,
+   "hash": "fba99b02f3fb8198"
   },
   {
    "id": "chapters-3",
@@ -400,9 +400,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 28257549,
-   "gz": 6969331,
-   "hash": "f753037b79375411"
+   "bytes": 28257510,
+   "gz": 6969333,
+   "hash": "aadbd82a6f42709f"
   },
   {
    "id": "chmeta-3",
@@ -434,9 +434,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 6221448,
-   "gz": 1549128,
-   "hash": "0adfe53a699717bf"
+   "bytes": 6221409,
+   "gz": 1549132,
+   "hash": "8a9b88b9c8700ae7"
   },
   {
    "id": "apbook-3",
@@ -468,9 +468,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 2988984,
-   "gz": 755804,
-   "hash": "10d6992a5f11f283"
+   "bytes": 2988347,
+   "gz": 755809,
+   "hash": "55558a5a530cf00a"
   },
   {
    "id": "bg-3",
@@ -532,9 +532,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 3379950,
+   "bytes": 3379937,
    "gz": 741747,
-   "hash": "4f980b1ec0f1c4ee"
+   "hash": "8708212dd6da0ecd"
   },
   {
    "id": "tafsir-4",
@@ -562,9 +562,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 17296395,
-   "gz": 4676636,
-   "hash": "60acfc4f96600bf8"
+   "bytes": 17296330,
+   "gz": 4676627,
+   "hash": "84a8d5178df22416"
   },
   {
    "id": "chapters-4",
@@ -652,9 +652,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 3190409,
-   "gz": 710326,
-   "hash": "7a1f4551f47b04ee"
+   "bytes": 3190396,
+   "gz": 710327,
+   "hash": "e62c159870055dc9"
   },
   {
    "id": "apbook-4",
@@ -712,9 +712,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 2608505,
-   "gz": 671646,
-   "hash": "e608398ba7fbedbf"
+   "bytes": 2608362,
+   "gz": 671648,
+   "hash": "d2ecf56f998e33e4"
   },
   {
    "id": "bg-4",
@@ -800,9 +800,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 28866207,
-   "gz": 7757707,
-   "hash": "18d62a8f360962d1"
+   "bytes": 28866181,
+   "gz": 7757708,
+   "hash": "3536089e3aabcbd6"
   },
   {
    "id": "chapters-5",
@@ -870,9 +870,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 1502740,
-   "gz": 384994,
-   "hash": "dfa616c22edb2182"
+   "bytes": 1502675,
+   "gz": 384996,
+   "hash": "0056a6102e67b723"
   },
   {
    "id": "bg-5",
@@ -948,9 +948,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 26356997,
-   "gz": 6986963,
-   "hash": "0271d40a10aed94c"
+   "bytes": 26356763,
+   "gz": 6986975,
+   "hash": "23e84229359964ae"
   },
   {
    "id": "chapters-6",
@@ -1073,9 +1073,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 2091722,
-   "gz": 538274,
-   "hash": "35ccee00d2a5cb4c"
+   "bytes": 2091488,
+   "gz": 538277,
+   "hash": "1c3fb11251994fe9"
   },
   {
    "id": "bg-6",
@@ -1249,9 +1249,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 682573,
-   "gz": 180161,
-   "hash": "80a80eafb8914cb0"
+   "bytes": 682521,
+   "gz": 180160,
+   "hash": "3c9a86d7a70816e6"
   },
   {
    "id": "bg-7",
