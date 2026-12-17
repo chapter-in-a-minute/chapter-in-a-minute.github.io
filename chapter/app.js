@@ -193,6 +193,8 @@ const IC_SND = SVGI('<path d="M4 9v6h3l4 3.5V5.5L7 9z"/><path d="M15.5 8.5a5 5 0
 const IC_SNDOFF = SVGI('<path d="M4 9v6h3l4 3.5V5.5L7 9z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/>');
 const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS.length) + '</span>';
 const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href="' + href + '"><i class="navi">' + (dir === 'nx' ? '‹' : '›') + '</i><span class="navt"><small>' + cap + '</small>الإصحاح ' + ar(n) + '</span></a>';
+/* أسفار عقائدها مش تتعرض لحد تأكيد النسبة (طلب أبونا ١٧ ديسمبر ٢٠٢٦ — متى v3) */
+const AP_DOC_HIDDEN = [];
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['overview', 'نظرة شاملة']];   /* دمج «المقدمة» و«الملخص» في تاب واحد (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
 /* الوضع الجديد (قرار أبونا ١٦ ديسمبر ٢٠٢٦): الإصحاح اللي فيه p و bg بيعرض ٣ تابات بس
    بالترتيب: الخلفية ← النقاط ← التفسير. باقي التابات بتتشال. */
@@ -418,7 +420,7 @@ const tabsFor = (ch, hasApO, hasApD, hasReadIn, bid, key) => {
     base = base.slice();
     base.splice(at < 0 ? base.length : at, 0, ['sum', 'ملخص']);
   }
-  return base.concat(hasApO ? [['apolo', 'دفاعيات']] : [], hasApD ? [['apold', 'عقيدة']] : []);
+  return base.concat(hasApO ? [['apolo', 'دفاعيات']] : [], (hasApD && AP_DOC_HIDDEN.indexOf(bid) < 0) ? [['apold', 'عقيدة']] : []);
 };
 
 // ---------- verse references ----------
