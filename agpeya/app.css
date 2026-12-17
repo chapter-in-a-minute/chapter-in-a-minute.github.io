@@ -920,3 +920,9 @@ html{font-size:120%!important}
 .reading p.verse[data-vlong]{color:#6B3A46}
 html[data-theme=dark] .reading p.verse,html[data-theme=night] .reading p.verse{color:#E39AAE}
 html[data-theme=dark] .reading p.verse[data-vlong],html[data-theme=night] .reading p.verse[data-vlong]{color:#C9A2AB}
+
+/* النص الكتابي بنبيتي الآيات المعتمد — ١٧ ديسمبر ٢٠٢٦ */
+.reading .bd-sec[data-scr] p{color:#8E1B3A}
+.reading .bd-sec[data-scr] p[data-vlong]{color:#8E1B3A}
+html[data-theme=dark] .reading .bd-sec[data-scr] p,html[data-theme=night] .reading .bd-sec[data-scr] p{color:#E39AAE}
+html[data-theme=dark] .reading .bd-sec[data-scr] p[data-vlong],html[data-theme=night] .reading .bd-sec[data-scr] p[data-vlong]{color:#E39AAE}

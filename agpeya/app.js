@@ -516,8 +516,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return h + '</div>';
   }
 
+  var SCR = /مزمور|المزامير|إنجيل|البولس|الكاثوليكون|الأبركسيس|القراءة/;
   function secBar(title, n, body) {
-    return '<section class="bd-sec"><button class="bd-sech" type="button" data-bdsec aria-expanded="true">' +
+    return '<section class="bd-sec"' + (SCR.test(String(title || '')) ? ' data-scr="1"' : '') + '><button class="bd-sech" type="button" data-bdsec aria-expanded="true">' +
       '<span class="bd-sh">' + escT(title) + '</span>' +
       (n ? '<span class="bd-sc">' + arCount(n, ['فقرة', 'فقرتين', 'فقرات', 'فقرة']) + '</span>' : '') +
       '<span class="bd-chev">▾</span></button>' +
@@ -1343,7 +1344,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
 /* آيات نبيتي موحّدة — وسم الآية اللي أكتر من ٣ أسطر مرسومة بـ data-vlong (١٧ ديسمبر ٢٠٢٦) */
 (function () {
-  var SEL = '.reading p.verse';
+  var SEL = '.reading .bd-sec[data-scr] p';
   function mark() {
     var els = document.querySelectorAll(SEL), i, j, el, r, rects, tops, n, t;
     for (i = 0; i < els.length; i++) {
