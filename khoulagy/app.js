@@ -659,12 +659,16 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       });
       h += '</div>';
     }
-    h += '<div class="rdpartrow">';
-    (RD.parts || []).forEach(function (p, k) {
-      h += '<button type="button" class="rdpart' + (k === RD.pi ? ' on' : '') + '" data-rd="part" data-pi="' + k + '">' + esc(p.title) + '</button>';
-    });
-    h += '</div>';
+    if ((RD.parts || []).length > 1) {
+      h += '<div class="rdpartrow">';
+      (RD.parts || []).forEach(function (p, k) {
+        h += '<button type="button" class="rdpart' + (k === RD.pi ? ' on' : '') + '" data-rd="part" data-pi="' + k + '">' + esc(p.title) + '</button>';
+      });
+      h += '</div>';
+    }
     box.innerHTML = h;
+    /* تاب بار بتاب واحد مش بيبدّل حاجة — يتشال بدل ما يبان مستطيل فاضي */
+    try { box.parentElement.style.display = h ? '' : 'none'; } catch (e) { }
   }
 
   function readerJump(i) {
