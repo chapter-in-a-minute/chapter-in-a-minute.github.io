@@ -3,6 +3,30 @@
   var DATA = window.DRASAT;
   var K_SET = 'drasat.v1.settings', K_DONE = 'drasat.v1.done', K_NOTES = 'drasat.v1.notes';
 
+  /* ١٨ ديسمبر ٢٠٢٦: بعد reload التحديث، نرجّع موضع القراءة.
+     بنستنى لحد ما المحتوى يترسم ويطوّل الصفحة (المحتوى بييجي من ملفات أجزاء). */
+  (function () {
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { }
+    var raw = null;
+    try { raw = sessionStorage.getItem('drasat:swu.pos'); if (raw != null) sessionStorage.removeItem('drasat:swu.pos'); } catch (e) { }
+    var y = parseFloat(raw);
+    if (!(y > 0)) return;
+    var t0 = Date.now(), stable = 0, last = -1;
+    function step() {
+      var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (max >= y - 2) {
+        if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+        if (Math.abs(window.scrollY - last) <= 2) stable++; else stable = 0;
+        last = window.scrollY;
+        if (stable >= 3 && Math.abs(window.scrollY - y) <= 2) return;
+      }
+      if (Date.now() - t0 > 2600) { if (max >= y - 2) window.scrollTo(0, y); return; }
+      requestAnimationFrame(step);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { requestAnimationFrame(step); }, { once: true });
+    else requestAnimationFrame(step);
+  })();
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1044,8 +1068,53 @@
   render();
 
   if ('serviceWorker' in navigator) {
+    /* ١٨ ديسمبر ٢٠٢٦: التحديث بيتطبّق مع أول لمسة، مش لوحده.
+       النسخة الجديدة بتاخد التحكم فورًا (skipWaiting + claim)، لكن الصفحة المفتوحة
+       بتفضل على الملفات القديمة. فبنستنى أول لمسة ضغط (مش سحب ولا تمرير)،
+       وبعدين reload مع الحفاظ على موضع القراءة. مفيش لمسة = مفيش reload. */
+    var K_UPD = 'drasat:swu.at', K_POS = 'drasat:swu.pos';
+    var ctlSeen = !!navigator.serviceWorker.controller;
+    var updReady = false, reloading = false;
+
+    function arm() {
+      if (reloading || updReady) return;
+      var last = 0;
+      try { last = +(sessionStorage.getItem(K_UPD) || 0); } catch (e) { }
+      if (Date.now() - last < 5000) return;    /* حرس ضد حلقة reload */
+      updReady = true;
+    }
+
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      /* أول claim بعد التثبيت الأول مش تحديث — منعملش reload عشانه */
+      if (ctlSeen) arm(); else ctlSeen = true;
+    });
+
+    /* لمسة الضغط بس: السحب/التمرير مابيولّدش click أصلًا، فمفيش حاجة زيادة لازمة. */
+    document.addEventListener('click', function () {
+      if (!updReady || reloading) return;
+      reloading = true;
+      var y = window.scrollY || 0, h = location.hash;
+      setTimeout(function () {
+        try {
+          /* لو اللمسة غيّرت القسم، منرجّعش الموضع القديم — القسم الجديد يبدأ من فوق */
+          sessionStorage.setItem(K_POS, String(location.hash === h ? y : 0));
+          sessionStorage.setItem(K_UPD, String(Date.now()));
+        } catch (e) { }
+        location.reload();
+      }, 180);
+    }, true);
+
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () { });
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        if (reg.waiting) arm();
+        reg.addEventListener('updatefound', function () {
+          var w = reg.installing;
+          if (!w) return;
+          w.addEventListener('statechange', function () {
+            if (w.state === 'installed' && ctlSeen) arm();
+          });
+        });
+      }).catch(function () { });
     });
   }
 })();
