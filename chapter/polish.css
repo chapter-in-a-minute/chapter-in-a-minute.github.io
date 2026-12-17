@@ -1090,6 +1090,8 @@ html[data-theme=dark] body #app .anc bdi,html[data-theme=night] body #app .anc b
 /* وسم مصدر المادة في الدفاعيات (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
 html body #app .aporg{display:inline-block;font-size:calc(11.5px*var(--z));font-weight:600;color:#0B5F7A;border:1px solid rgba(11,95,122,.4);border-radius:999px;padding:0 7px;margin-inline-start:6px;line-height:1.7;white-space:nowrap}
 html[data-theme=dark] body #app .aporg,html[data-theme=night] body #app .aporg{color:#9BDCF0;border-color:rgba(155,220,240,.45)}
+html body #app .aporg-fikry{color:#7A2F5F;border-color:rgba(122,47,95,.45)}
+html[data-theme=dark] body #app .aporg-fikry,html[data-theme=night] body #app .aporg-fikry{color:#E7A9CE;border-color:rgba(231,169,206,.5)}
 
 /* النص الأصلي للعقيدة (إنجليزي) جانب الترجمة العربية — مقروء في الوضعين */
 html body #app .aporig{font-family:inherit;font-size:calc(17px*var(--z));line-height:1.7;color:#4A4038;opacity:.95}

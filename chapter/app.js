@@ -195,7 +195,7 @@ const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS
 const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href="' + href + '"><i class="navi">' + (dir === 'nx' ? '‹' : '›') + '</i><span class="navt"><small>' + cap + '</small>الإصحاح ' + ar(n) + '</span></a>';
 /* أسفار عقائدها مش تتعرض لحد تأكيد النسبة (طلب أبونا ١٧ ديسمبر ٢٠٢٦ — متى v3) */
 const AP_DOC_HIDDEN = [];
-const BOOK_TABS = [['ch', 'الإصحاحات'], ['overview', 'نظرة شاملة']];   /* دمج «المقدمة» و«الملخص» في تاب واحد (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
+const BOOK_TABS = [['ch', 'الإصحاحات'], ['overview', 'مقدمة']];   /* دمج «المقدمة» و«الملخص» في تاب واحد (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
 /* الوضع الجديد (قرار أبونا ١٦ ديسمبر ٢٠٢٦): الإصحاح اللي فيه p و bg بيعرض ٣ تابات بس
    بالترتيب: الخلفية ← النقاط ← التفسير. باقي التابات بتتشال. */
 const isNewMode = ch => !!(ch && ch.p);
@@ -877,7 +877,7 @@ function srcBadge(t) {
     return 'مرجع';
 }
 /* وسم مصدر المادة (طلب أبونا ١٧ ديسمبر ٢٠٢٦): من مقالات د. غالي · من تفسير القمص تادرس · من كتب الآباء */
-const ORIGIN_LBL = { ghaly: 'من مقالات د. غالي', tadros: 'من تفسير القمص تادرس', fathers: 'من كتب الآباء', app: 'محتوى سابق' };
+const ORIGIN_LBL = { ghaly: 'من مقالات د. غالي', tadros: 'من تفسير القمص تادرس', fikry: 'من تفسير القمص أنطونيوس فكري', fathers: 'من كتب الآباء', app: 'محتوى سابق' };
 /* مواد موقوفة عن العرض بقرار أبونا (١٧ ديسمبر ٢٠٢٦) — في الملف بس مش بتتعرض لحد ما يقرر */
 const AP_HIDDEN = [/^المسوح والمسيح$/, /^ان اليهودية انتشرت بالرعب$/, /^إن اليهودية انتشرت بالرعب$/];
 const apVisible = list => (list || []).filter(b => !AP_HIDDEN.some(re => re.test(String((b && b.title) || '').trim())));
@@ -904,7 +904,7 @@ function apoloBoxesRaw(list, kind, openIdx, offset) {
         if ((b.src || []).length) inner += `<div class="apfs"><p class="cap aplab">المصدر</p>${b.src.map(s => `<p class="cap"><a href="${esc(s.url || '#')}" target="_blank" rel="noopener">${esc(s.title || 'المصدر')}</a>${s.date ? ` · ${esc(s.date)}` : ''}</p>`).join('')}</div>`;
         if ((b.more || []).length) inner += '<div class="apfs"><p class="cap aplab">مصادر أخرى</p>' + b.more.map(m => '<p class="cap"><a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.name) + (m.type ? ' · ' + esc(m.type) : '') + '</a></p>').join('') + '</div>';
         if ((b.fathers || []).length) inner += `<div class="apfs">${b.fathers.map(f => `<details class="apf"><summary>${esc(f.who)}${f.source ? ` · ${esc(f.source)}` : ''}</summary><blockquote class="fqq">«${refsHTML(f.quote)}»</blockquote>${f.url ? `<p class="cap"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source || 'المصدر')}</a></p>` : ''}</details>`).join('')}</div>`;
-        const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('') + (b.origin && ORIGIN_LBL[b.origin] ? `<span class="aporg">${esc(ORIGIN_LBL[b.origin])}</span>` : '');
+        const tags = (b.tags || []).map(t => `<span class="aptag">${esc(t)}</span>`).join('') + (b.origin && ORIGIN_LBL[b.origin] ? `<span class="aporg aporg-${esc(b.origin)}">${esc(ORIGIN_LBL[b.origin])}</span>` : '');
         const bodyTxt = Array.isArray(b.body) ? b.body.join(' ') : (typeof b.body === 'string' ? b.body : '');
         const srch = b.title + ' ' + (b.objection || bodyTxt) + ' ' + (b.tags || []).join(' ') + ' ' + (b.who || '') + ' ' + (b.quote || '') + ' ' + (b.note || '') + ' ' + (b.srcs || []).concat(b.more || []).map(s => s.name).join(' ') + ' ' + (b.src || []).map(s => (s.title || '') + ' ' + (s.date || '')).join(' ');
         return cardSection(offset + i, `<span class="cd-tl">${esc(b.title)}</span>${tags ? `<span class="aptags">${tags}</span>` : ''}`, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
