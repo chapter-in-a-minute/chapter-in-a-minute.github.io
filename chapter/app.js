@@ -259,9 +259,11 @@ const subTabBar = (b, cnum, key) => {
   const hasEnc = encHasBook(b);
   if (!hasEnc && encSub === 'enc') encSub = 'tf';
   if (encSub === 'kh') encSub = 'tf';
+  /* تاب «شروح الآباء» اتشال (قرار أبونا ١٧ ديسمبر ٢٠٢٦): التفسير بيفتح على المحتوى مباشرة،
+     والموسوعة الكنسية بس هي اللي بتفضل تاب فرعي. لو مفيش موسوعة للسفر مفيش شريط تابات خالص. */
+  if (!hasEnc) return '';
   return '<div class="subtabs" role="tablist">'
-    + `<button class="sbtn${encSub === 'tf' ? ' on' : ''}" data-subtab="tf" role="tab">شروح الآباء</button>`
-    + (hasEnc ? `<button class="sbtn${encSub === 'enc' ? ' on' : ''}" data-subtab="enc" role="tab">الموسوعة الكنسية</button>` : '')
+    + `<button class="sbtn${encSub === 'enc' ? ' on' : ''}" data-subtab="enc" role="tab">الموسوعة الكنسية</button>`
     + '</div>';
 };
 function encBody(b, ch, cnum, chkey) {
@@ -1600,10 +1602,10 @@ async function viewChapter(b, kIn, keepTab) {
         } else {
             const INTERPS = tfInterpList(TAFSIR_FULL[b.id]);
             const multi = INTERPS.length > 1;
-            const sel = multi ? (INTERPS.some(x => x.key === tfInterp) || tfInterp === 'all' ? tfInterp : INTERPS[0].key) : tfKeyOf(SEC[0]);
+            const sel = multi ? (INTERPS.some(x => x.key === tfInterp) ? tfInterp : INTERPS[0].key) : tfKeyOf(SEC[0]);
             const shown = multi && sel !== 'all' ? SEC.filter(sc => tfKeyOf(sc) === sel) : SEC;
+            /* «الكل» اتشال (قرار أبونا ١٧ ديسمبر ٢٠٢٦) — التفسير بيفتح على مفسّر واحد والتنقل بينهم بالأزرار */
             const picker = multi ? `<div class="tfwho" role="group" aria-label="اختيار المفسّر">`
-                + `<button class="who${sel === 'all' ? ' on' : ''}" data-tfinterp="all" aria-pressed="${sel === 'all' ? 'true' : 'false'}">الكل</button>`
                 + INTERPS.map(it => `<button class="who${sel === it.key ? ' on' : ''}" data-tfinterp="${esc(it.key)}" aria-pressed="${sel === it.key ? 'true' : 'false'}">${esc(tfLabel(it))}</button>`).join('')
                 + `</div>` : '';
             let lastKey = null;
