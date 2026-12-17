@@ -7,7 +7,7 @@
   var PAGE = 60, ZOOM = [0.85, 1, 1.15, 1.3, 1.5];
   var D = { chars: [], syn: [], cards: [], charById: {}, synById: {}, parts: {}, months: {} };
   var state = { q: '', type: 'all', t: 'all', g: 'all', hd: 'all', m: 'all', sort: 'alpha', letter: '', open: false, shown: 0 };
-  var root = document.documentElement, app = document.getElementById('app'), tok = 0, io = null;
+  var root = document.documentElement, app = document.getElementById('app'), tok = 0, io = null, secObs = null;
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -459,7 +459,9 @@
   function after() {
     setTheme(getTheme());
     var bd = document.getElementById('body');
-    if (bd && 'MutationObserver' in window) new MutationObserver(function () { buildSecNav(); }).observe(bd, { childList: true });
+    /* مراقب واحد بس لفهرس الأقسام: كل تنقّل جديد يقفل اللي قبله بدل ما يتراكم */
+    if (secObs) { try { secObs.disconnect(); } catch (e) {} secObs = null; }
+    if (bd && 'MutationObserver' in window) { secObs = new MutationObserver(function () { buildSecNav(); }); secObs.observe(bd, { childList: true }); }
     buildSecNav();
     var q = document.getElementById('q');
     if (q) {
