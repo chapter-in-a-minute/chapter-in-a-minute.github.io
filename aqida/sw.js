@@ -1,5 +1,5 @@
 /* العقيدة — عامل الخدمة: أوفلاين كامل بعد أول فتح، وكاش مستقل باسمه هو فقط */
-var V = 'aqida-20261217-2345';
+var V = 'aqida-20261218-0120';
 var OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100dvh"><div style="background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px;text-align:center">التطبيق ما فتحش صح — جرّب تفتحه من النت مرة واحدة.</div></body></html>';
 var CORE = ['/vcons.css?v=1',
   './', 'index.html', 'app.css', 'pascha.css', 'df.css', 'aq.css', 'app.js',
@@ -12,7 +12,15 @@ var CORE = ['/vcons.css?v=1',
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then(function (c) {
-    return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () { }); }));
+    var failed = [];
+    return Promise.all(CORE.map(function (u) {
+      return c.add(u).catch(function (err) {
+        failed.push(u);
+        try { console.warn('[aqida] precache failed: ' + u + ' - ' + (err && err.message)); } catch (e2) { }
+      });
+    })).then(function () {
+      if (failed.length) { try { console.error('[aqida] precache incomplete: ' + failed.length + '/' + CORE.length + ' - ' + failed.join(' , ')); } catch (e3) { } }
+    });
   }));
 });
 self.addEventListener('activate', function (e) {
