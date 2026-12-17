@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta name="app-build" content="hub-20261217-2110">
+<meta name="app-build" content="hub-20261217-2155">
 <script src="/build-watch.js" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -32,7 +32,7 @@
 <meta name="theme-color" content="#7a1f2b">
 <link rel="preload" href="/fonts/amiri-display-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>html{background:#f5efe3}@media(prefers-color-scheme:dark){html{background:#171310}}</style>
-<meta name="description" content="بيت أبويا: كل تطبيقات الخدمة في مكان واحد — إصحاح اليوم، تأمل اليوم، قديس اليوم، كبسولة، وعظة مناسبة.">
+<meta name="description" content="بيت أبويا: كل تطبيقات الخدمة في مكان واحد — إصحاح اليوم، تأمل اليوم، قديس اليوم، كبسولة، وصلاة الساعة.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/hub-mark-v2.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48-v2.png">
@@ -206,7 +206,7 @@ html[data-theme="dark"]{--wine:#EDE6DC!important;--gb-wine:#EDE6DC!important;--m
       <a class="qbtn" href="/katamares/"><img src="/icons/t-taamolat.webp" alt=""><span class="ql">تأمل اليوم</span></a>
       <a class="qbtn" href="/saints/#/today"><img src="/icons/q-saint.webp" alt=""><span class="ql">قديس اليوم</span></a>
       <a class="qbtn" href="/kapsulat/#/today"><img src="/icons/1-t-kapsula.webp" alt=""><span class="ql">كبسولة اليوم</span></a>
-      <a class="qbtn" href="/occasions/"><img src="/icons/t-occasions.webp" alt=""><span class="ql">عظة مناسبة</span></a>
+      <a class="qbtn" id="q-hour" href="/agpeya/"><img src="/icons/card-tasbeh.webp" alt=""><span class="ql" id="q-hour-l">صلاة الساعة</span></a>
     </div>
     <p class="sec-h">الأقسام</p>
     <div class="grid">
@@ -250,23 +250,37 @@ html[data-theme="dark"]{--wine:#EDE6DC!important;--gb-wine:#EDE6DC!important;--m
     a.setAttribute('href','/katamares/?d='+t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()));
   }
   setTimeout(todayLink,0); setTimeout(todayLink,1200); setTimeout(todayLink,3000);
-  /* «عظة مناسبة»: من تقويم seasons.js بتاع كاتامارس — تفتح عظة مناسبة بعينها، مش الصفحة العامة.
-     لو مفيش موسم بالاسم النهارده، بنمشي لورا يوم بيوم (٦٠ يوم) لأقرب موسم سابق/حالي. */
-  var OCC={kiahk:['eyad',1],nativity:['eyad',1],lent:['other',4],holy:['eyad',14],easter:['eyad',4],pent:['eyad',6],apostles:['eyad',6],jonah:['other',4]};
-  function occFor(d){
-    if(!(window.Seasons&&Seasons.season)) return null;
-    var ss=Seasons.season(d.getFullYear(),d.getMonth()+1,d.getDate())||[];
-    for(var i=0;i<ss.length;i++){ var m=OCC[ss[i].key]; if(m) return m; }
-    return null;
+  /* «صلاة الساعة»: الكارت بيفتح ساعة الصلاة الحالية في الأجبية.
+     نفس مواعيد تطبيق الأجبية (agpeya/app.js → nextHour) عشان الكارتين ما يختلفوش:
+     باكر ٦ · الثالثة ٩ · السادسة ١٢ · التاسعة ٣ · الغروب ٦م · النوم ٩م · الستار ١١م · نصف الليل ١٢م
+     الساعة اللي بنكون فيها = آخر ميعاد فات. قبل ٦ الصبح = نصف الليل. */
+  var HOURS=[['midnight','صلاة نصف الليل',0],['prime','صلاة باكر',6],['terce','صلاة الثالثة',9],
+             ['sext','صلاة السادسة',12],['none','صلاة التاسعة',15],['vespers','صلاة الغروب',18],
+             ['compline','صلاة النوم',21],['veil','صلاة الستار',23]];
+  function hourNow(d){
+    var n=d.getHours()+d.getMinutes()/60, pick=HOURS[0];
+    for(var i=0;i<HOURS.length;i++){ if(HOURS[i][2]<=n) pick=HOURS[i]; }
+    return pick;
   }
-  function occasionLink(){
-    var a=document.querySelector('.quick a[href="/occasions/"]');
-    if(!a) return;
-    var t=new Date(), pick=occFor(t);
-    for(var k=1;k<=60&&!pick;k++){ pick=occFor(new Date(t.getTime()-k*86400000)); }
-    if(pick) a.setAttribute('href','/occasions/#/d/'+pick[0]+'/'+pick[1]+'/0');
+  var qHour=document.getElementById('q-hour'), qHourL=document.getElementById('q-hour-l'), qHourId='', qHourT=null;
+  function hourCard(){
+    if(!qHour||!qHourL) return;
+    var h=hourNow(new Date());
+    if(h[0]!==qHourId){
+      qHourId=h[0];
+      qHourL.textContent=h[1];
+      qHour.setAttribute('href','/agpeya/#/r/agpeya/'+h[0]+'/0');
+      qHour.setAttribute('aria-label',h[1]+'، تفتح في الأجبية');
+      qHour.setAttribute('title',h[1]);
+    }
+    /* ميعاد التغيير الجاي بالظبط، عشان الكارت يقلب على ٦:٠٠ و٩:٠٠ … مش بعدها بدقيقة */
+    var now=new Date(), n=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600, nx=24;
+    for(var j=0;j<HOURS.length;j++){ if(HOURS[j][2]>n){ nx=HOURS[j][2]; break; } }
+    clearTimeout(qHourT);
+    qHourT=setTimeout(hourCard,Math.max(2000,(nx-n)*3600000+500));
   }
-  setTimeout(occasionLink,0); setTimeout(occasionLink,1200); setTimeout(occasionLink,3000);
+  hourCard();
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') hourCard(); });
   setTimeout(sync,1200); setTimeout(sync,2600); setTimeout(sync,4500);
 })();
 </script>
