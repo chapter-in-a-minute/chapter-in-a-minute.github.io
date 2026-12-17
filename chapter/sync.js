@@ -109,11 +109,17 @@
     document.body.appendChild(el);
     return el;
   }
+  /* حارس كتابة: كل سطر بيتغيّر بس لو قيمته اتغيّرت فعلًا — الكتابة بنفس القيمة
+     بتولّد mutation على شريط التنزيل، والمراقبات في الصفحة كانت بتشتغل عليها. */
   function paint(done, total, label) {
     var e = ui();
-    e.className = 'syncbar on' + (done >= total ? ' ok' : '');
-    e.querySelector('.sbtxt').textContent = label;
-    e.querySelector('.sbbar i').style.width = total ? Math.round(done / total * 100) + '%' : '0%';
+    var cls = 'syncbar on' + (done >= total ? ' ok' : '');
+    if (e.className !== cls) e.className = cls;
+    var t = e.querySelector('.sbtxt');
+    if (t && t.textContent !== label) t.textContent = label;
+    var b = e.querySelector('.sbbar i');
+    var w = total ? Math.round(done / total * 100) + '%' : '0%';
+    if (b && b.style.width !== w) b.style.width = w;
     if (done >= total) setTimeout(function () { e.className = 'syncbar'; }, 2500);
   }
   /* تنزيل قائمة حزم بالترتيب: فشل حزمة مايوقفش الباقي، وبتتجرّب تاني في الفتحة الجاية */

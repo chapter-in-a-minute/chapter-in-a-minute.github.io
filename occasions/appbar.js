@@ -120,6 +120,32 @@
       lastY = y;
     });
   }
+  var HSEL = 'header,.appbar,.tabs,.alphabar,[data-subbar]';
+  /* المراقب بيسمع الشريط بس: تغييرات باقي الصفحة (شريط تنزيل، عدّاد، رسم) مابتشغّلش
+     إعادة تركيب. الهيدر بيتغيّر فعليًا عند التنقل، فبنفحص العناصر المضافة/المتشالة. */
+  function touchesHeader(muts) {
+    if (findHdr() !== H) return true;
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i], t = m.target, j, n;
+      if (t && t.nodeType === 1) {
+        if (t === H) return true;
+        if (t.closest) { try { if (t.closest(HSEL)) return true; } catch (e) {} }
+      }
+      var a = m.addedNodes || [];
+      for (j = 0; j < a.length; j++) {
+        n = a[j];
+        if (!n || n.nodeType !== 1) continue;
+        if ((n.matches && n.matches(HSEL)) || (n.querySelector && n.querySelector(HSEL))) return true;
+      }
+      var r = m.removedNodes || [];
+      for (j = 0; j < r.length; j++) {
+        n = r[j];
+        if (!n || n.nodeType !== 1) continue;
+        if (n === H || (H && n.contains && n.contains(H))) return true;
+      }
+    }
+    return false;
+  }
   function scheduleMount() {
     if (deb) return;
     deb = setTimeout(function () { deb = null; mount(); }, 180);
@@ -134,10 +160,7 @@
     window.addEventListener('hashchange', function () { setTimeout(mount, 0); });
     window.addEventListener('load', function () { setTimeout(measure, 200); });
     try {
-      new MutationObserver(function () {
-        if (!H || !document.body.contains(H) || !H.hasAttribute('data-appbar')) scheduleMount();
-        else scheduleMount();
-      }).observe(document.body, { childList: true, subtree: true });
+      new MutationObserver(function (muts) { if (touchesHeader(muts)) scheduleMount(); }).observe(document.body, { childList: true, subtree: true });
     } catch (e) {}
     setTimeout(measure, 400);
     setTimeout(measure, 1400);
