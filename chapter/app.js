@@ -1684,7 +1684,7 @@ async function viewChapter(b, kIn, keepTab) {
     const n = ent ? ck(ent) : String(kIn);   // مفتاح الإصحاح: رقمه، أو «3b» لو نسخة التتمة
     if (last && (last.b !== b.id || last.n !== n)) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); } else if (!last) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); }
     const key = posKey(b, n), st = getPos(key);
-    if (!keepTab) { const _c0 = chByKey(b, kIn); curTab = (_c0 && _c0.p) ? 'text' : (st.tab || 'sum'); ptIndex = st.pt || 0; }
+    if (!keepTab) { curTab = st.tab || 'sum'; ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
     topSub = 'الإصحاح ' + arsc(cnum) + (ent && ent.add ? ' (تتمة)' : '');
     /* قبل ما الهيكل يتغيّر: قيس منطقة القراءة عشان الورقة تعدي عليها */
@@ -1697,6 +1697,8 @@ async function viewChapter(b, kIn, keepTab) {
     try { ch0 = await getChapter(b, n); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
     const i = data.findIndex(c => ck(c) === n); if (i < 0 || !ch0) { location.hash = '#/b/' + b.id; return; }
     const ch = ch0, rd = (read[b.id] || []).some(x => String(x) === n), pr = ptread[b.id] || [];
+    /* الوضع الجديد يفتح على «النص» دائمًا (قرار أبونا ١٧ ديسمبر ٢٠٢٦ مساءً) */
+    if (!keepTab && !pending && isNewMode(ch)) curTab = 'text';
     await Promise.race([getSermons(), new Promise(r => setTimeout(r, 2500))]);
     const rinAll = (await Promise.race([getReadIn(), new Promise(r => setTimeout(() => r({}), 2500))])) || {};
     const rinRows = rinAll[b.id + ':' + n] || [];
