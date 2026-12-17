@@ -1,6 +1,6 @@
 {
- "version": "953bd36cb3330a97",
- "generated": "2026-12-17T11:52:45.151Z",
+ "version": "6e1746d51c1bf684",
+ "generated": "2026-12-17T11:59:13.154Z",
  "bundles": [
   {
    "id": "apolo-1",
@@ -28,9 +28,9 @@
     "num",
     "de"
    ],
-   "bytes": 11599693,
-   "gz": 2875748,
-   "hash": "4124fd1de1da42f2"
+   "bytes": 11570893,
+   "gz": 2869702,
+   "hash": "8eb0b0e7f74ffc6a"
   },
   {
    "id": "chapters-1",
@@ -181,9 +181,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 16903837,
-   "gz": 4350810,
-   "hash": "15255a6882390be7"
+   "bytes": 16897449,
+   "gz": 4350230,
+   "hash": "5aad73e93e1d59e8"
   },
   {
    "id": "chapters-2",
@@ -383,9 +383,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 23911902,
-   "gz": 6680633,
-   "hash": "f22357b60c31c0ca"
+   "bytes": 23907490,
+   "gz": 6680314,
+   "hash": "71caa0ae31ac3479"
   },
   {
    "id": "chapters-3",
@@ -562,9 +562,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 17306413,
-   "gz": 4677587,
-   "hash": "adb32f60d5c89bc9"
+   "bytes": 17296277,
+   "gz": 4676599,
+   "hash": "07fc72a280c3c14d"
   },
   {
    "id": "chapters-4",
@@ -800,9 +800,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 28925021,
-   "gz": 7771307,
-   "hash": "900cc5cce5bd9e7b"
+   "bytes": 28865673,
+   "gz": 7757590,
+   "hash": "6de089376bb3734e"
   },
   {
    "id": "chapters-5",
@@ -948,9 +948,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 26392777,
-   "gz": 6991633,
-   "hash": "7e6f71b22162fcb8"
+   "bytes": 26356172,
+   "gz": 6986814,
+   "hash": "ef61929d72cd96ce"
   },
   {
    "id": "chapters-6",
@@ -1159,9 +1159,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 5329167,
-   "gz": 1431806,
-   "hash": "a292ed44782a93a4"
+   "bytes": 5326071,
+   "gz": 1431546,
+   "hash": "97e678b138876d1c"
   },
   {
    "id": "chapters-7",
