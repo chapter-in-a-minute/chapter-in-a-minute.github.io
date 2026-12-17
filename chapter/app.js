@@ -204,7 +204,7 @@ const TAFSIR_FULL = {}, TAFSIR_STATE = {};
 /* التفسير إصحاح بإصحاح للأسفار التقيلة (قرار أبونا ١٧ ديسمبر ٢٠٢٦): بدل ما نحمّل ملف السفر كله،
    بنجيب data/tafsir-<id>/<chapter>.json للإصحاح المفتوح بس، وكل إصحاح بيتحفظ في الكاش لوحده.
    لو الملف مش موجود بنرجع للملف الكامل زي الأول. */
-const TAFSIR_SPLIT = { joh: 1, rom: 1, psa: 1, luk: 1, mat: 1, job: 1 };
+const TAFSIR_SPLIT = { act: 1, amo: 1, bar: 1, chr1: 1, chr2: 1, co1: 1, co2: 1, col: 1, dan: 1, de: 1, ecc: 1, eph: 1, est: 1, exo: 1, ezk: 1, ezr: 1, gal: 1, gen: 1, hab: 1, hag: 1, heb: 1, hos: 1, isa: 1, jas: 1, jdg: 1, jdt: 1, jer: 1, jn1: 1, jn2: 1, jn3: 1, jo: 1, job: 1, joh: 1, jol: 1, jon: 1, jud: 1, ki1: 1, ki2: 1, lam: 1, lev: 1, luk: 1, mac1: 1, mac2: 1, mal: 1, mar: 1, mat: 1, mic: 1, nah: 1, neh: 1, num: 1, oba: 1, pe1: 1, pe2: 1, phm: 1, php: 1, pro: 1, psa: 1, rev: 1, rom: 1, rut: 1, sa1: 1, sa2: 1, sir: 1, sng: 1, th1: 1, th2: 1, ti1: 1, ti2: 1, tit: 1, tob: 1, wisdom: 1, zec: 1, zep: 1 };   /* كل الأسفار بتتقرأ إصحاح بإصحاح (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
 const TF_CH = {}, TF_CH_STATE = {}, TF_CH_PROM = {};
 async function getTafsirCh(b, key) {
   const k = b.id + ':' + key;
