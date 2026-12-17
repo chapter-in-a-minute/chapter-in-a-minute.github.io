@@ -289,6 +289,8 @@
       VERSES = r[1];
       var ids = (VERSES[bid] || {})[ch] || [];
       var h = appbar(b.name, 'الإصحاح ' + ch, '#/v/' + bid, toolsRow());
+      var chE = (b._chapters || []).filter(function (c) { return String(c.n) === String(ch); })[0];
+      if (chE && chE.notice) h += '<div class="df-box">' + esc(chE.notice) + '</div>';
       h += '<div class="df-chap"><div class="df-btn-grid">';
       ids.forEach(function (id) {
         var it = b._items[id];
