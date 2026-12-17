@@ -926,3 +926,7 @@ html[data-theme=dark] .reading p.verse[data-vlong],html[data-theme=night] .readi
 .reading .bd-sec[data-scr] p[data-vlong]{color:#8E1B3A}
 html[data-theme=dark] .reading .bd-sec[data-scr] p,html[data-theme=night] .reading .bd-sec[data-scr] p{color:#E39AAE}
 html[data-theme=dark] .reading .bd-sec[data-scr] p[data-vlong],html[data-theme=night] .reading .bd-sec[data-scr] p[data-vlong]{color:#E39AAE}
+
+/* 17 ديسمبر 2026 — زر رجوع بلافتة موحّدة «رجوع ›» (تعديل أزرار فقط) */
+.bk{width:auto!important;min-width:44px;padding:0 10px;gap:5px;display:inline-flex;align-items:center;justify-content:center}
+.bk .arr{font-size:18px;line-height:1}

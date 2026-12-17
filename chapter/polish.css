@@ -1172,3 +1172,6 @@ html[data-theme=dark] body #app#app#app#app .apvs .v,html[data-theme=night] body
 html[data-theme=dark] body #app#app#app#app .cd-b .v[data-vlong],html[data-theme=night] body #app#app#app#app .cd-b .v[data-vlong],
 html[data-theme=dark] body #app#app#app#app #vlist .v[data-vlong],html[data-theme=night] body #app#app#app#app #vlist .v[data-vlong],
 html[data-theme=dark] body #app#app#app#app .apvs .v[data-vlong],html[data-theme=night] body #app#app#app#app .apvs .v[data-vlong]{color:#C9A2AB!important}
+
+/* 17 ديسمبر 2026 - ازرار ادوات القراءة 44 */
+.rtools .btn{min-height:44px}

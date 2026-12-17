@@ -165,7 +165,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ---------------- header bits ---------------- */
   function bar(title, sub, backHref, tools) {
     return '<div class="appbar">' +
-      '<a class="bk" href="' + backHref + '" aria-label="رجوع">›</a>' +
+      '<a class="bk" href="' + backHref + '" aria-label="رجوع"><span class="bkw">رجوع</span><span class="arr" aria-hidden="true">›</span></a>' +
       '<div class="tt"><b>' + esc(title) + '</b>' + (sub ? '<i>' + esc(sub) + '</i>' : '') + '</div>' +
       (tools || '') +
       '<div class="prog"><i id="progbar"></i></div>' +
@@ -175,7 +175,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function homeBar() {
     var titles = (IDX.sections || []).length > 1 ? (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') : '';
     return '<div class="appbar">' +
-      '<a class="bk" href="/" aria-label="رجوع إلى بيت أبويا">›</a>' +
+      '<a class="bk" href="/" aria-label="رجوع إلى بيت أبويا"><span class="bkw">رجوع</span><span class="arr" aria-hidden="true">›</span></a>' +
       '<div class="tt"><b>الأجبية</b>' + (titles ? '<i>' + esc(titles) + '</i>' : '') + '</div>' +
       toolButtons(null) +
       '</div>';

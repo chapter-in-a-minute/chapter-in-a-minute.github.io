@@ -800,3 +800,7 @@ footer a[href="/privacy/"],.appcredit a{display:inline-flex!important;align-item
 .v[data-vlong],.vi[data-vlong],.v[data-vlong] b{color:#6B3A46}
 html[data-theme="night"] .v[data-vlong],html[data-theme="night"] .vi[data-vlong],
 html[data-theme="dark"] .v[data-vlong],html[data-theme="dark"] .vi[data-vlong]{color:#C9A2AB}
+
+/* 17 ديسمبر 2026 - 44 */
+.rawtoggle{min-height:44px}
+#markBtn{min-height:44px}

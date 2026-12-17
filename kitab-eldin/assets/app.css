@@ -807,3 +807,7 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 #app#app#app .back.back,#app#app#app .mico.mico,#app#app#app .ib.ib,
 #app#app#app .railb.railb,#app#app#app .more.more,#app#app#app .allbtn.allbtn{
   min-width:44px!important;min-height:44px!important}
+
+/* 17 ديسمبر 2026 - 44 */
+.openchap{min-height:44px}
+.vref{min-height:44px}
