@@ -1603,22 +1603,33 @@ async function viewChapter(b, kIn, keepTab) {
             }).join('') + `</div>`;
         }
     } else if (curTab === 'tafsir' && encSub === 'enc' && encHasBook(b)) {
-        body += subTabBar(b, cnum, n) + encBody(b, ch, cnum, n);
+        
     } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(TAFSIR_FULL[b.id])) {
         const fullCh = TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum));
-        body += subTabBar(b, cnum, n);
+        
         const SEC = (fullCh && fullCh.sections) || [];
         if (!SEC.length) {
             body += '<div class="box">لا يوجد تفسير كامل منشور لهذا الإصحاح بعد.</div>';
         } else {
             const INTERPS = tfInterpList(TAFSIR_FULL[b.id]);
-            const multi = INTERPS.length > 1;
-            const sel = multi ? (INTERPS.some(x => x.key === tfInterp) ? tfInterp : INTERPS[0].key) : tfKeyOf(SEC[0]);
-            const shown = multi && sel !== 'all' ? SEC.filter(sc => tfKeyOf(sc) === sel) : SEC;
-            /* «الكل» اتشال (قرار أبونا ١٧ ديسمبر ٢٠٢٦) — التفسير بيفتح على مفسّر واحد والتنقل بينهم بالأزرار */
+            /* قرار أبونا ١٧ ديسمبر ٢٠٢٦: مفيش تابات فرعية خلاص — صف أزرار لكل مفسّر عنده مادة فعلية
+               (ملطي · فكري · الموسوعة الكنسية · ذهبي الفم · كيرلس · أغسطينوس · أي أب تاني)، والمحتوى تحتهم. */
+            const hasEnc = encHasBook(b);
+            const keys = INTERPS.map(x => x.key);
+            if (hasEnc && keys.indexOf('enc') < 0) keys.push('enc');
+            const multi = keys.length > 1;
+            const sel = keys.indexOf(tfInterp) >= 0 ? tfInterp : keys[0];
+            const shown = SEC.filter(sc => tfKeyOf(sc) === sel);
             const picker = multi ? `<div class="tfwho" role="group" aria-label="اختيار المفسّر">`
-                + INTERPS.map(it => `<button class="who${sel === it.key ? ' on' : ''}" data-tfinterp="${esc(it.key)}" aria-pressed="${sel === it.key ? 'true' : 'false'}">${esc(tfLabel(it))}</button>`).join('')
+                + keys.map(k => {
+                    const it = INTERPS.find(x => x.key === k);
+                    const lb = k === 'enc' ? 'الموسوعة الكنسية' : tfLabel(it);
+                    return `<button class="who${sel === k ? ' on' : ''}" data-tfinterp="${esc(k)}" aria-pressed="${sel === k ? 'true' : 'false'}">${esc(lb)}</button>`;
+                }).join('')
                 + `</div>` : '';
+            if (sel === 'enc') {
+                body += `<div class="tfwrap">${picker}${encBody(b, ch, cnum, n)}</div>`;
+            } else {
             let lastKey = null;
             const secHTML = shown.map(sc => {
                 const paras = String(sc.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('');
@@ -1638,9 +1649,10 @@ async function viewChapter(b, kIn, keepTab) {
                 return head + `<section class="tfsec">${hTxt ? `<h3 class="tfh" dir="auto">${esc(hTxt)}</h3>` : ''}${vv ? `<p class="summeta"><span class="sumvs">الآيات ${esc(vv)}</span></p>` : ''}${paras}${fLine}</section>`;
             }).join('');
             body += `<div class="tfwrap"><input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل">${picker}<div class="tfs">${secHTML}</div></div>`;
+            }
         }
     } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_STATE[b.id] === 'loading' || TAFSIR_STATE[b.id] === undefined || TAFSIR_STATE[b.id] === 'error')) {
-        body += subTabBar(b, cnum, n);
+        
         if (TAFSIR_STATE[b.id] === undefined) { getTafsirFull(b).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
         if (TAFSIR_STATE[b.id] === 'error') {
             window.__tfRetry = () => { TAFSIR_STATE[b.id] = undefined; viewChapter(b, n, true); };
@@ -1653,7 +1665,7 @@ async function viewChapter(b, kIn, keepTab) {
     } else if (curTab === 'tafsir' && isNewMode(ch)) {
         /* الوضع الجديد: [{father, text, ref, source_url}] — العنوان اسم الأب، والنص من غير التنصيص الحوليه */
         const stripQ = x => String(x || '').trim().replace(/^["«]\s*/, '').replace(/\s*["»]$/, '');
-        body += subTabBar(b, cnum, n);
+        
         const TF = ch.tafseer || [];
         const openT = st.open == null ? 0 : st.open;
         body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">`
@@ -1662,7 +1674,7 @@ async function viewChapter(b, kIn, keepTab) {
             + (() => { const us = [...new Set(TF.map(x => x.source_url).filter(Boolean))]; return us.length ? `<p class="cap">المصادر: ${us.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${us.length > 1 ? 'المصدر ' + ar(i + 1) : 'النص الكامل'}</a>`).join(' · ')}</p>` : ''; })()
             + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
     } else if (curTab === 'tafsir') {
-        body += subTabBar(b, cnum, n);
+        
         const TAF = ch.secs;
         body += `<input class="find" data-find="tf" placeholder="ابحث في التفسير" aria-label="بحث في التفسير"><div class="secs">${TAF.map((s, j) => cardSection(j, `الآيات ${iso(esc(ar(s.r)))}${s.t ? ': ' + esc(s.t) : ''}`, String(s.p).split(/\n\n+/).map(x => `<p>${refsHTML(x)}</p>`).join(''), j === (st.open == null ? 0 : st.open), s.r + ' ' + (s.t || '') + ' ' + s.p)).join('')}</div>` + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
     } else if (curTab === 'fathers') {
