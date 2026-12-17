@@ -62,7 +62,7 @@
       '<div class="df-tools">' +
       '<button class="tbtn df-tb" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn df-tb" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-      '<button class="tbtn df-tb" type="button" data-act="night" aria-label="الوضع الليلي">' + (s.night ? I_SUN : I_MOON) + '</button>' +
+      '<button class="tbtn df-tb" type="button" data-act="night" aria-label="الوضع الليلي">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
       '</div></div>' +
       '<header class="top df-top">' +
       '<img class="df-flaticon" src="icons/icon-192-flat.png" alt="" width="84" height="84">' +
@@ -82,7 +82,7 @@
     return '<div class="df-tools df-tools-in">' +
       '<button class="tbtn df-tb" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn df-tb" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-      '<button class="tbtn df-tb" type="button" data-act="night" aria-label="الوضع الليلي">' + (s.night ? I_SUN : I_MOON) + '</button>' +
+      '<button class="tbtn df-tb" type="button" data-act="night" aria-label="الوضع الليلي">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
       '</div>';
   }
 
@@ -316,7 +316,7 @@
     VIEW.querySelectorAll('[data-act]').forEach(function (b) {
       b.onclick = function () {
         var s = settings(), a = b.getAttribute('data-act');
-        if (a === 'night') { s.night = !s.night; setSettings(s); redraw(); }
+        if (a === 'night') { /* ١٧ ديسمبر ٢٠٢٦: العكس من الوضع المعروض */ s.night = document.documentElement.getAttribute('data-theme')!=='night'; setSettings(s); redraw(); }
         else if (a === 'fsp') { s.fs = Math.min(160, (s.fs || 100) + 8); setSettings(s); }
         else if (a === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 8); setSettings(s); }
       };

@@ -215,7 +215,7 @@
   if(!st || typeof st!=='object') st = {z:BASE_Z, lh:1.7, night:!!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches), snd:true};
   if(typeof st.z!=='number' || !isFinite(st.z)) st.z = BASE_Z;
   if(typeof st.lh!=='number' || !isFinite(st.lh)) st.lh = 1.7;
-  if(typeof st.night!=='boolean') st.night = false;
+  if(typeof st.night!=='boolean') st.night = !!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches); /* ١٧ ديسمبر ٢٠٢٦: تفضيل خط بدون ثيم */
   if(typeof st.snd!=='boolean') st.snd = true;
   function saveSt(){ jset(K_SET, st); }
   function applySettings(){
@@ -351,7 +351,7 @@
     bar.innerHTML = MOON_CSS + h;
 
     document.getElementById('backBtn').addEventListener('click', function(e){ e.preventDefault(); backStep(); });
-    document.getElementById('themeBtn').addEventListener('click', function(){ st.night = !st.night; saveSt(); applySettings(); });
+    document.getElementById('themeBtn').addEventListener('click', function(){ st.night = document.documentElement.getAttribute('data-theme')!=='dark'; /* ١٧ ديسمبر ٢٠٢٦: العكس من المعروض */ saveSt(); applySettings(); });
     document.getElementById('indexBtn').addEventListener('click', function(){ turnSound(); nav('#/index'); });
     document.getElementById('zIn').addEventListener('click', function(){ setZ(st.z + 0.08); });
     document.getElementById('zOut').addEventListener('click', function(){ setZ(st.z - 0.08); });

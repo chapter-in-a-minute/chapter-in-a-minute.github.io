@@ -1022,7 +1022,7 @@
   document.getElementById('fsPct').addEventListener('click', function () { setFs(BASE); });
   document.getElementById('lhPlus').addEventListener('click', function () { setLh(st.lh + 0.07); });
   document.getElementById('lhMinus').addEventListener('click', function () { setLh(st.lh - 0.07); });
-  document.getElementById('btnNight').addEventListener('click', function () { st.night = !st.night; save(K_SET, st); applySettings(); });
+  document.getElementById('btnNight').addEventListener('click', function () { /* ١٧ ديسمبر ٢٠٢٦: العكس من المعروض */ st.night = document.documentElement.getAttribute('data-theme')!=='night'; save(K_SET, st); applySettings(); });
   document.getElementById('btnTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   window.addEventListener('scroll', function () {

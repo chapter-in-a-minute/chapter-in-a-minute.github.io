@@ -34,16 +34,20 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ---------------- settings ---------------- */
   var BASE = window.innerWidth >= 820 ? 25 : 23;
   var st = load(K_SET, null);
+  /* ١٧ ديسمبر ٢٠٢٦: تفضيل خط متخزّن بدون مفتاح night — نتبع إعداد النظام */
+  if (st && typeof st.night!=='boolean') st.night = !!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);
   if (!st) {
     /* ١٧ ديسمبر ٢٠٢٦: أول تشغيل = إعداد النظام (ليلي/نهاري) بدل النهاري دايمًا */
     st = { fs: BASE, lh: 1.7, night: !!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches), snd: true };
-    save(K_SET, st);
+    /* ١٧ ديسمبر ٢٠٢٦: ما بنحفظش القيمة المستنتجة من النظام، عشان لو النظام اتغيّر
+       والتطبيق مفتوح تفضل مستنتجة، ولو المستخدم اختار بنفسه بيتحفظ في مكان تاني. */
   }
   if (typeof st.fs !== 'number' || !isFinite(st.fs)) st.fs = BASE;
   if (typeof st.snd !== 'boolean') st.snd = true;
   function applySettings() {
     document.documentElement.style.setProperty('--fs', st.fs + 'px');
     document.documentElement.style.setProperty('--lh', String(st.lh));
+    try{if(JSON.parse(localStorage.getItem(K_SET)||'{}').night==null) st.night = !!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);}catch(e){} /* ١٧ ديسمبر ٢٠٢٦: اتباع النظام لو مفيش اختيار متخزّن */
     document.documentElement.setAttribute('data-theme', st.night ? 'night' : 'day');
     document.documentElement.setAttribute('data-snd', st.snd ? '1' : '0');
     var sb = document.getElementById('btnSnd');
@@ -1099,7 +1103,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   document.getElementById('lhPlus').addEventListener('click', function () { setLh(st.lh + 0.12); });
   document.getElementById('lhMinus').addEventListener('click', function () { setLh(st.lh - 0.12); });
   document.getElementById('btnNight').addEventListener('click', function () {
-    st.night = !st.night; save(K_SET, st); applySettings();
+    st.night = document.documentElement.getAttribute('data-theme')!=='night'; /* ١٧ ديسمبر ٢٠٢٦: العكس من المعروض */ save(K_SET, st); applySettings();
   });
   document.getElementById('btnSnd').addEventListener('click', function () {
     st.snd = !st.snd; save(K_SET, st); applySettings();
