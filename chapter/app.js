@@ -870,9 +870,13 @@ function srcBadge(t) {
 function apoloBoxes(list, kind, openIdx, offset) {
     return list.map((b, i) => {
         let inner = '';
-        if (kind === 'o') inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div><span class="apq-l">الرد</span>${b.reply.map(p => `<p>${refsHTML(p)}</p>`).join('')}`;
+        /* فيه دفعات بتيجي بمفاتيح مختلفة (answer بدل reply · text بدل body · source نص) — بنقراها كلها من غير ما نغيّر المحتوى */
+        const rep = Array.isArray(b.reply) ? b.reply : (b.answer ? [String(b.answer)] : []);
+        if (kind === 'o') inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div><span class="apq-l">الرد</span>${rep.map(p => `<p>${refsHTML(p)}</p>`).join('')}`;
         if (b.who) inner += `<p class="cap">مَن يطرحه: ${esc(b.who)}</p>`;
-        else inner += (b.body || []).map(p => `<p>${refsHTML(p)}</p>`).join('');
+        else inner += (Array.isArray(b.body) ? b.body : (b.text ? [String(b.text)] : [])).map(p => `<p>${refsHTML(p)}</p>`).join('');
+        if (typeof b.source === 'string' && b.source.trim()) inner += `<div class="apfs"><p class="cap aplab">المصدر</p><p class="cap">${esc(b.source.trim())}</p></div>`;
+        if (b.father || b.ref || b.ghaly) inner += `<p class="cap">${[b.father, b.ref, b.ghaly].filter(x => x && String(x).trim()).map(esc).join(' · ')}${b.url ? ` · <a href="${esc(b.url)}" target="_blank" rel="noopener">النص الكامل</a>` : ''}</p>`;
         if ((b.verses || []).length) inner += `<div class="apvs">${b.verses.map(v => `<p class="v"><b>${esc(v.ref)}</b>${esc(v.text)}</p>`).join('')}</div>`;
         if (b.quote) inner += `<blockquote class="fqq">«${refsHTML(b.quote)}»</blockquote>`;
         if ((b.srcs || []).length) inner += `<div class="apfs">${b.srcs.map(s => `<p class="cap"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}${s.type ? ` · ${esc(s.type)}` : ''}</a></p>`).join('')}</div>`;
