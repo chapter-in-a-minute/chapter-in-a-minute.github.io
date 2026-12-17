@@ -122,7 +122,6 @@
   }
   /* زرار «نزّل التفسير كامل» على الداتا */
   function offerButton(m, s, wifi) {
-    if (wifi) return;
     var have = {}; (s.ids || []).forEach(function (i) { have[i] = 1; });
     var rest = (m.bundles || []).filter(function (b) { return (b.kind === 'tafsir' || b.kind === 'chapters') && !have[b.id]; });
     if (!rest.length) return;
@@ -138,7 +137,7 @@
         sync({ tafsir: true }).then(function () { btn.remove(); });
       });
     }
-    btn.textContent = 'نزّل التفسير والإصحاحات كامل (' + mb + ' ميجا)';
+    btn.textContent = 'نزّل كل المحتوى (' + mb + ' ميجا) — يشتغل أوفلاين بعدها';
     btn.disabled = false;
   }
   /* ضمان وجود حزمة نوع معيّن لسفر: بتنزّل حزمة المجموعة مرة واحدة لو مش موجودة.
