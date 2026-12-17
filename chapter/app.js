@@ -1429,9 +1429,9 @@ function metaOverviewBody(b, meta, key) {
         }).join('');
         return `<div class="ovg" data-g="${g.g}"><div class="ovg-h"><span class="ovg-t">${esc(g.name)}</span><span class="ovg-n">${ar(g.secs.length)}</span></div>${inner}</div>`;
     }).join('');
-    return `<div class="opening"><button class="pcard opc" id="opc"><span class="pct"><span class="pck">نظرة شاملة</span><span class="pcn">${esc('نظرة شاملة على ' + b.name)}</span></span><span class="pcgo">انتقل إلى أول قسم ›</span></button>
+    return `<div class="opening"><button class="pcard opc" id="opc"><span class="pct"><span class="pck">مقدمة</span><span class="pcn">${esc('مقدمة سفر ' + b.name)}</span></span><span class="pcgo">انتقل إلى أول قسم ›</span></button>
     <div class="toc">${toc}</div>
-    <input class="find" data-find="meta" placeholder="ابحث في نظرة شاملة" aria-label="بحث في نظرة شاملة">
+    <input class="find" data-find="meta" placeholder="ابحث في المقدمة" aria-label="بحث في المقدمة">
     <div class="secs">${body}</div>${notesHTML()}</div>`;
 }
 function metaBody(b, meta, key, which) {
