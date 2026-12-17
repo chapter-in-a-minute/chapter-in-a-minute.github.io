@@ -150,6 +150,39 @@
   function offlinePage() {
     return new Response(OFFLINE, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
+
+  /* لا نخزّن إلا ردًا ناجحًا (١٧ ديسمبر ٢٠٢٦): الرد الفاشل (404/500) لو اتخزن بيفضل يخدم
+     من الكاش للأبد — وده اللي كان بيعمل «تعذّر تحميل العنصر» على أي جهاز خزّن رد فاشل مرة. */
+  function good(r) { return !!(r && r.ok && r.type !== 'opaque' && !r.redirected); }
+  function keep(req, r) {
+    if (!good(r)) return;
+    try {
+      var cp = r.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, cp); }).catch(function () { });
+    } catch (e) { }
+  }
+  function drop(req) {
+    try {
+      var path = new URL(req.url).pathname;
+      caches.open(CACHE).then(function (c) {
+        return c.keys().then(function (keys) {
+          return Promise.all(keys.map(function (k) {
+            if (new URL(k.url).pathname !== path) return null;
+            return c.delete(k).catch(function () { });
+          }));
+        });
+      }).catch(function () { });
+    } catch (e) { }
+  }
+  function sweep() {
+    return caches.open(CACHE).then(function (c) {
+      return c.keys().then(function (keys) {
+        return Promise.all(keys.map(function (k) {
+          return c.match(k).then(function (m) { if (m && !m.ok) return c.delete(k); }).catch(function () { });
+        }));
+      });
+    }).catch(function () { });
+  }
   function isOwnCache(name) { return String(name).indexOf(APP + '-') === 0; }
 
   self.addEventListener('install', function (e) {
@@ -173,7 +206,7 @@ async function __shellGuard() {
     for (const k of olds) {
       try {
         const oc = await caches.open(k);
-        for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v) await cur.put(rq, v); } catch (e) { } }
+        for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v && v.ok) await cur.put(rq, v); } catch (e) { } }
       } catch (e) { }
       if (await cur.match('index.html', { ignoreSearch: true })) return true;
     }
@@ -187,7 +220,7 @@ async function __shellGuard() {
           if (k.indexOf(APP + '-') === 0 && k !== CACHE) return caches.delete(k);
           return Promise.resolve();
         }));
-      }).then(function () { return self.clients.claim(); })
+      }).then(function () { return sweep(); }).then(function () { return self.clients.claim(); })
     );
   });
 
@@ -207,11 +240,12 @@ async function __shellGuard() {
     if (isStatic) {
       e.respondWith(
         caches.match(req, { ignoreSearch: true }).then(function (hit) {
-          return hit || fetch(req).then(function (r) {
-            var cp = r.clone();
-            caches.open(CACHE).then(function (c) { c.put(req, cp); }).catch(function () { });
+          if (hit && hit.ok) return hit;
+          if (hit) drop(req);
+          return fetch(req).then(function (r) {
+            keep(req, r);
             return r;
-          }).catch(function () { return caches.match(req, { ignoreSearch: true }).then(function (x) { return x || Response.error(); }); });
+          }).catch(function () { return caches.match(req, { ignoreSearch: true }).then(function (x) { return (x && x.ok) ? x : Response.error(); }); });
         })
       );
       return;
@@ -223,10 +257,10 @@ async function __shellGuard() {
          ولا على واي فاي من غير نت. */
       e.respondWith(
         caches.match(req, { ignoreSearch: true }).then(function (hit) {
-          if (hit) return hit;
+          if (hit && hit.ok) return hit;
+          if (hit) drop(req);                     /* مدخل فاشل قديم: نشيله ونروح للشبكة */
           return fetch(req).then(function (r) {
-            var cp = r.clone();
-            caches.open(CACHE).then(function (c) { c.put(req, cp); }).catch(function () { });
+            keep(req, r);
             return r;
           }).catch(function () { return isDoc ? offlinePage() : Response.error(); });
         })
@@ -236,7 +270,9 @@ async function __shellGuard() {
 
     e.respondWith(
       caches.match(req, { ignoreSearch: true }).then(function (hit) {
-        return hit || fetch(req).catch(function () { return Response.error(); });
+        if (hit && hit.ok) return hit;
+        if (hit) drop(req);
+        return fetch(req).catch(function () { return Response.error(); });
       })
     );
   });

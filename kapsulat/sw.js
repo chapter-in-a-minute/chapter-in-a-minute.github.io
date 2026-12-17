@@ -169,7 +169,7 @@ async function __shellGuard() {
     for (const k of olds) {
       try {
         const oc = await caches.open(k);
-        for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v) await cur.put(rq, v); } catch (e) { } }
+        for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v && v.ok) await cur.put(rq, v); } catch (e) { } }
       } catch (e) { }
       if (await cur.match('index.html', { ignoreSearch: true })) return true;
     }
