@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'v90-20261215';
+  var VERSION = 'v91-20261217';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = [
@@ -18,7 +18,126 @@
     'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
     'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
     '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/fonts/amiri-display-700.woff2',
-    'data/index.json', 'data/search.json'
+    'data/index.json', 'data/search.json',
+    './data/guide.json',
+    './data/index.json',
+    './data/intro.json',
+    './data/items/adoptionism.json',
+    './data/items/aerius.json',
+    './data/items/alogi.json',
+    './data/items/anglican.json',
+    './data/items/anomoeanism.json',
+    './data/items/anthropomorphism.json',
+    './data/items/apollinarianism.json',
+    './data/items/arianism.json',
+    './data/items/baptist.json',
+    './data/items/basilides.json',
+    './data/items/carpocrates.json',
+    './data/items/cerinthus.json',
+    './data/items/ch-apostolic.json',
+    './data/items/ch-body.json',
+    './data/items/ch-catholic.json',
+    './data/items/ch-forgiveness.json',
+    './data/items/ch-holy.json',
+    './data/items/ch-one.json',
+    './data/items/christian-science.json',
+    './data/items/cre-fall.json',
+    './data/items/cre-man.json',
+    './data/items/cre-providence.json',
+    './data/items/cre-world.json',
+    './data/items/docetism.json',
+    './data/items/donatism.json',
+    './data/items/ebionism.json',
+    './data/items/encratism.json',
+    './data/items/esc-eternal.json',
+    './data/items/esc-judgment.json',
+    './data/items/esc-second-coming.json',
+    './data/items/esc-signs.json',
+    './data/items/eutychianism.json',
+    './data/items/gnosticism.json',
+    './data/items/god-attributes.json',
+    './data/items/god-existence.json',
+    './data/items/god-incomprehensible.json',
+    './data/items/god-names.json',
+    './data/items/god-unity.json',
+    './data/items/homoiousians.json',
+    './data/items/iconoclasm.json',
+    './data/items/icons.json',
+    './data/items/inc-annunciation.json',
+    './data/items/inc-sinless.json',
+    './data/items/inc-testimonies.json',
+    './data/items/inc-theotokos.json',
+    './data/items/inc-two-natures.json',
+    './data/items/incarnation.json',
+    './data/items/jehovahs-witnesses.json',
+    './data/items/judaizing.json',
+    './data/items/liberal-theology.json',
+    './data/items/lutheran.json',
+    './data/items/macedonianism.json',
+    './data/items/manichaeism.json',
+    './data/items/marcionism.json',
+    './data/items/mary-ever-virgin.json',
+    './data/items/mary-mother-church.json',
+    './data/items/mary-new-eve.json',
+    './data/items/menander.json',
+    './data/items/messalianism.json',
+    './data/items/methodist.json',
+    './data/items/millenarianism.json',
+    './data/items/modalism.json',
+    './data/items/monothelitism.json',
+    './data/items/montanism.json',
+    './data/items/mormonism.json',
+    './data/items/nestorianism.json',
+    './data/items/nicolaitans.json',
+    './data/items/novatianism.json',
+    './data/items/ophites.json',
+    './data/items/origenism.json',
+    './data/items/paulianists.json',
+    './data/items/pelagianism.json',
+    './data/items/pentecostal.json',
+    './data/items/prayer-departed.json',
+    './data/items/quartodeciman.json',
+    './data/items/red-grace-faith.json',
+    './data/items/red-justification.json',
+    './data/items/red-not-to-devil.json',
+    './data/items/red-repentance.json',
+    './data/items/red-sanctification.json',
+    './data/items/red-why-cross.json',
+    './data/items/redemption.json',
+    './data/items/reformed.json',
+    './data/items/res-body.json',
+    './data/items/res-ours.json',
+    './data/items/res-third-day.json',
+    './data/items/sac-baptism.json',
+    './data/items/sac-chrismation.json',
+    './data/items/sac-eucharist.json',
+    './data/items/sac-intro.json',
+    './data/items/sac-marriage.json',
+    './data/items/sac-priesthood.json',
+    './data/items/sac-repentance.json',
+    './data/items/sac-unction.json',
+    './data/items/saints-intercession.json',
+    './data/items/scr-canon.json',
+    './data/items/scr-inspiration.json',
+    './data/items/scr-tradition.json',
+    './data/items/seventh-day.json',
+    './data/items/simony.json',
+    './data/items/spirit-god.json',
+    './data/items/spirit-person.json',
+    './data/items/spirit-procession.json',
+    './data/items/spirit-witness.json',
+    './data/items/spirit-works.json',
+    './data/items/spirit.json',
+    './data/items/tri-creed.json',
+    './data/items/tri-father.json',
+    './data/items/tri-son.json',
+    './data/items/tri-spirit.json',
+    './data/items/tri-unity.json',
+    './data/items/trinity.json',
+    './data/items/unitarian.json',
+    './data/items/valentinians.json',
+    './data/search.json',
+    '/build-watch.js', '/boot-guard.js', '/update-pill.js', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2'
   ];
 
   var OFFLINE = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +
@@ -78,7 +197,7 @@ async function __shellGuard() {
     var url;
     try { url = new URL(req.url); } catch (err) { return; }
     if (url.origin !== self.location.origin) return;
-    if (url.pathname.indexOf(SCOPE) !== 0 && SHELL.indexOf(url.pathname) < 0) return;
+    if (url.pathname.indexOf(SCOPE) !== 0 && SHELL.indexOf(url.pathname) < 0 && ['/build-watch.js', '/boot-guard.js', '/update-pill.js'].indexOf(url.pathname) < 0) return;
 
     var isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') > -1;
     var isData = url.pathname.indexOf(SCOPE + 'data/') === 0;
@@ -99,16 +218,17 @@ async function __shellGuard() {
     }
 
     if (isDoc || isData || isCode) {
+      /* الكاش الأول (١٧ ديسمبر ٢٠٢٦): الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
+         الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل عند الفتح أوفلاين
+         ولا على واي فاي من غير نت. */
       e.respondWith(
-        fetch(req).then(function (r) {
-          var cp = r.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, cp); }).catch(function () { });
-          return r;
-        }).catch(function () {
-          return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-            if (hit) return hit;
-            return isDoc ? offlinePage() : Response.error();
-          });
+        caches.match(req, { ignoreSearch: true }).then(function (hit) {
+          if (hit) return hit;
+          return fetch(req).then(function (r) {
+            var cp = r.clone();
+            caches.open(CACHE).then(function (c) { c.put(req, cp); }).catch(function () { });
+            return r;
+          }).catch(function () { return isDoc ? offlinePage() : Response.error(); });
         })
       );
       return;
