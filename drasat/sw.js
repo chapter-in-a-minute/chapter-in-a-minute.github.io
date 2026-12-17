@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'drasat-20261218-0115';
+const BUILD = 'drasat-20261218-0125';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -159,6 +159,15 @@ var ASSETS = ['/vcons.css?v=1','./', './index.html', './app.css', './app.js', '.
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './icons/icon-512-maskable.png', '/boot-guard.js', '/update-pill.js',
+  /* search indexes for offline search (8 files) */
+  './search/church.json',
+  './search/epistles.json',
+  './search/figures.json',
+  './search/panorama.json',
+  './search/program.json',
+  './search/psalms.json',
+  './search/salvation.json',
+  './search/ways.json',
   /* content of all studies (52 files) so any study opens offline from the first time */
   './content/church/church-01.json',
   './content/epistles/epistles-01.json',
