@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'drasat-20261217-2345';
+const BUILD = 'drasat-20261218-0115';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -158,16 +158,77 @@ async function clientsOpen() { try { const cs = await self.clients.matchAll({ ty
 var ASSETS = ['/vcons.css?v=1','./', './index.html', './app.css', './app.js', './data.core.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './icons/icon-512-maskable.png', '/boot-guard.js', '/update-pill.js'];
+  './icons/icon-512-maskable.png', '/boot-guard.js', '/update-pill.js',
+  /* content of all studies (52 files) so any study opens offline from the first time */
+  './content/church/church-01.json',
+  './content/epistles/epistles-01.json',
+  './content/epistles/epistles-02.json',
+  './content/epistles/epistles-03.json',
+  './content/figures/figures-01.json',
+  './content/panorama/panorama-01.json',
+  './content/panorama/panorama-02.json',
+  './content/panorama/panorama-03.json',
+  './content/panorama/panorama-04.json',
+  './content/panorama/panorama-05.json',
+  './content/panorama/panorama-06.json',
+  './content/panorama/panorama-07.json',
+  './content/panorama/panorama-08.json',
+  './content/panorama/panorama-09.json',
+  './content/program/program-01.json',
+  './content/psalms/psalms-01.json',
+  './content/psalms/psalms-02.json',
+  './content/psalms/psalms-03.json',
+  './content/psalms/psalms-04.json',
+  './content/psalms/psalms-05.json',
+  './content/psalms/psalms-06.json',
+  './content/psalms/psalms-07.json',
+  './content/psalms/psalms-08.json',
+  './content/psalms/psalms-09.json',
+  './content/psalms/psalms-10.json',
+  './content/psalms/psalms-11.json',
+  './content/psalms/psalms-12.json',
+  './content/psalms/psalms-13.json',
+  './content/psalms/psalms-14.json',
+  './content/psalms/psalms-15.json',
+  './content/psalms/psalms-16.json',
+  './content/psalms/psalms-17.json',
+  './content/psalms/psalms-18.json',
+  './content/psalms/psalms-19.json',
+  './content/psalms/psalms-20.json',
+  './content/psalms/psalms-21.json',
+  './content/psalms/psalms-22.json',
+  './content/psalms/psalms-23.json',
+  './content/psalms/psalms-24.json',
+  './content/psalms/psalms-25.json',
+  './content/psalms/psalms-26.json',
+  './content/psalms/psalms-27.json',
+  './content/psalms/psalms-28.json',
+  './content/psalms/psalms-29.json',
+  './content/psalms/psalms-30.json',
+  './content/psalms/psalms-31.json',
+  './content/salvation/salvation-01.json',
+  './content/salvation/salvation-02.json',
+  './content/salvation/salvation-03.json',
+  './content/salvation/salvation-04.json',
+  './content/salvation/salvation-05.json',
+  './content/ways/ways-01.json'];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   /* بنحمّل كل ملف لوحده: لو ملف واحد ناقص على السيرفر، التثبيت مايفشلش كله
      والكاش مايفضلش فاضي (addAll كانت بتفشل كلها لو واحد رجع 404) */
   e.waitUntil(caches.open(CACHE).then(function (c) {
+    var failed = [];
     return Promise.all(ASSETS.map(function (u) {
-      return c.add(new Request(u, { cache: 'reload' })).catch(function () { });
-    }));
+      return c.add(new Request(u, { cache: 'reload' })).catch(function (err) {
+        failed.push(u);
+        try { console.warn('[drasat] precache failed: ' + u + ' - ' + (err && err.message)); } catch (e2) { }
+      });
+    })).then(function () {
+      if (failed.length) {
+        try { console.error('[drasat] precache incomplete: ' + failed.length + '/' + ASSETS.length + ' - ' + failed.join(' , ')); } catch (e3) { }
+      }
+    });
   }));
 });
 
