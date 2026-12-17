@@ -10,6 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
+import { cleanTafsirNavigation } from './tafsir-navigation.mjs';
+import { cleanVerifiedPhotoCaptions } from './verified-photo-alt-cuts.mjs';
+import { restoreVerifiedTafsir } from './tafsir-source-restorations.mjs';
 
 const ROOT = 'chapter';
 const DATA = path.join(ROOT, 'data');
@@ -27,17 +30,22 @@ const GROUPS = [
 ];
 const byId = Object.fromEntries(books.map(b => [b.id, b]));
 fs.mkdirSync(OUT, { recursive: true });
+const WORK = fs.mkdtempSync(path.join(OUT, '.draft-bundles-'));
+process.on('exit', () => fs.rmSync(WORK, { recursive: true, force: true }));
 const H = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 16);
 
 const write = (id, obj) => {
   const s = JSON.stringify(obj);
   const raw = Buffer.from(s, 'utf8');
   const gz = zlib.gzipSync(raw, { level: 9 });
-  fs.writeFileSync(path.join(OUT, id + '.json.gz'), gz);
-  try { fs.unlinkSync(path.join(OUT, id + '.json')); } catch (e) { }
+  fs.writeFileSync(path.join(WORK, id + '.json.gz'), gz);
   return { bytes: raw.length, gz: gz.length, hash: H(s) };
 };
-const rd = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const rd = p => {
+  const name = path.relative(DATA, p);
+  const j = cleanVerifiedPhotoCaptions(JSON.parse(fs.readFileSync(p, 'utf8')), name);
+  return name.startsWith('tafsir-') ? cleanTafsirNavigation(restoreVerifiedTafsir(j)) : j;
+};
 const has = p => fs.existsSync(p);
 const hashOf = f => { const m = f && /\.([0-9a-f]+)\.json$/.exec(f); return m ? m[1] : null; };
 const dirJson = d => {
@@ -138,7 +146,10 @@ for (const f of fs.readdirSync(DATA)) if (/^apolo2\.p\d+\..*\.json$/.test(f)) { 
 add('apolo2', 'apolo2', 'كروت الكلمات', ap2, ['*']);
 
 manifest.version = H(manifest.bundles.map(b => b.id + ':' + b.hash).join('|'));
-fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1));
+fs.writeFileSync(path.join(WORK, 'manifest.json'), JSON.stringify(manifest, null, 1));
+/* A failed validation never changes any prior bundle. Promote the manifest last. */
+for (const {id} of manifest.bundles) fs.renameSync(path.join(WORK, id+'.json.gz'), path.join(OUT, id+'.json.gz'));
+fs.renameSync(path.join(WORK, 'manifest.json'), path.join(OUT, 'manifest.json'));
 const gz = manifest.bundles.reduce((s, b) => s + b.gz, 0);
 const raw = manifest.bundles.reduce((s, b) => s + b.bytes, 0);
 console.log('bundles', manifest.bundles.length, '| gz', (gz / 1048576).toFixed(1) + ' MB', '| raw', (raw / 1048576).toFixed(1) + ' MB', '| version', manifest.version);

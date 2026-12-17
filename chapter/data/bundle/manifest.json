@@ -1,6 +1,6 @@
 {
- "version": "0e08fcde0b032395",
- "generated": "2026-12-17T14:33:12.071Z",
+ "version": "320858cda277b7cf",
+ "generated": "2026-12-17T21:41:01.771Z",
  "bundles": [
   {
    "id": "apolo-1",
@@ -157,9 +157,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 2724785,
-   "gz": 598935,
-   "hash": "cef57894bcf459ca"
+   "bytes": 2722782,
+   "gz": 598229,
+   "hash": "c02cf9549fcd0c52"
   },
   {
    "id": "tafsir-2",
@@ -181,9 +181,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 16897141,
-   "gz": 4350008,
-   "hash": "a48b256af026b1ec"
+   "bytes": 16889351,
+   "gz": 4347850,
+   "hash": "f07e52dc2c27f633"
   },
   {
    "id": "chapters-2",
@@ -205,9 +205,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 20850986,
-   "gz": 4422729,
-   "hash": "e2d501cd04f46c05"
+   "bytes": 20848963,
+   "gz": 4422376,
+   "hash": "d7141b84b8b494c6"
   },
   {
    "id": "chmeta-2",
@@ -253,9 +253,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 2596398,
-   "gz": 568356,
-   "hash": "db47912914f6c791"
+   "bytes": 2594395,
+   "gz": 567649,
+   "hash": "d4b01b0500f5b188"
   },
   {
    "id": "apbook-2",
@@ -366,9 +366,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 6283078,
-   "gz": 1562129,
-   "hash": "139eefc6425836f7"
+   "bytes": 6269195,
+   "gz": 1555184,
+   "hash": "9471c6b248c4ed72"
   },
   {
    "id": "tafsir-3",
@@ -400,9 +400,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 28257510,
-   "gz": 6969333,
-   "hash": "aadbd82a6f42709f"
+   "bytes": 28256430,
+   "gz": 6969015,
+   "hash": "db79dc66942146d7"
   },
   {
    "id": "chmeta-3",
@@ -434,9 +434,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 6221409,
-   "gz": 1549132,
-   "hash": "8a9b88b9c8700ae7"
+   "bytes": 6207526,
+   "gz": 1542070,
+   "hash": "a7390521a7737256"
   },
   {
    "id": "apbook-3",
@@ -562,9 +562,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 17296330,
-   "gz": 4676627,
-   "hash": "84a8d5178df22416"
+   "bytes": 17295838,
+   "gz": 4676506,
+   "hash": "4a8bd946b4ec7c4e"
   },
   {
    "id": "chapters-4",
@@ -786,9 +786,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 2393180,
-   "gz": 585329,
-   "hash": "c3a8fc18da854144"
+   "bytes": 2392171,
+   "gz": 585019,
+   "hash": "382402f2167ceb48"
   },
   {
    "id": "tafsir-5",
@@ -800,9 +800,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 28866181,
-   "gz": 7757708,
-   "hash": "3536089e3aabcbd6"
+   "bytes": 28866094,
+   "gz": 7757588,
+   "hash": "0e52310c0f759bc2"
   },
   {
    "id": "chapters-5",
@@ -842,9 +842,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 2369496,
-   "gz": 580983,
-   "hash": "3a859d3df1da331c"
+   "bytes": 2368487,
+   "gz": 580679,
+   "hash": "d74c2e4daf2b5200"
   },
   {
    "id": "apbook-5",
@@ -923,9 +923,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 2564543,
-   "gz": 649111,
-   "hash": "6b5496b4ab99e36b"
+   "bytes": 2564227,
+   "gz": 648805,
+   "hash": "af2b958ad89b74e4"
   },
   {
    "id": "tafsir-6",
@@ -948,9 +948,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 26356763,
-   "gz": 6986975,
-   "hash": "23e84229359964ae"
+   "bytes": 26336675,
+   "gz": 6985105,
+   "hash": "50b4311f7d67e49a"
   },
   {
    "id": "chapters-6",
@@ -1023,9 +1023,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 2409312,
-   "gz": 612647,
-   "hash": "dd0e89abfd539988"
+   "bytes": 2408996,
+   "gz": 612345,
+   "hash": "1548681ea520daf5"
   },
   {
    "id": "apbook-6",
@@ -1141,9 +1141,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 588942,
-   "gz": 145960,
-   "hash": "bfb0754a41698c86"
+   "bytes": 588763,
+   "gz": 145810,
+   "hash": "5841b02fbcb06aeb"
   },
   {
    "id": "tafsir-7",
@@ -1159,9 +1159,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 5325553,
-   "gz": 1431480,
-   "hash": "1b5eee5f528c8966"
+   "bytes": 5326420,
+   "gz": 1431696,
+   "hash": "79c0e168a1badac4"
   },
   {
    "id": "chapters-7",
@@ -1213,9 +1213,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 374122,
-   "gz": 95646,
-   "hash": "6665884dcf8f4285"
+   "bytes": 373943,
+   "gz": 95511,
+   "hash": "7ed5b583c48e622d"
   },
   {
    "id": "apbook-7",
@@ -1474,7 +1474,7 @@
   },
   {
    "id": "khelfa-map",
-   "kind": "khelfa",
+   "kind": "khelfa-map",
    "name": "فهرس خلفيات الكتاب",
    "books": [
     "map"
