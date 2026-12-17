@@ -1038,7 +1038,7 @@ html body #app#app#app#app .kfsrc bdi,
 html body #app#app#app#app .encsrc bdi{unicode-bidi:isolate!important}
 
 /* سطر نص الآية جوه كارت الكلمة في تاب «الخلفية» (طلب أبونا ١٧ ديسمبر ٢٠٢٦): الآية بلون نبيتي */
-html body #app#app#app#app .kf .kfv{
+html body #app#app#app#app .tfs .tfsec p.kfv, html body #app#app#app#app .kf .kfv{
   margin:0 0 10px!important;padding:8px 10px!important;border-radius:10px!important;
   border-inline-start:3px solid var(--tf-verse)!important;
   background:rgba(142,27,58,.05)!important;
