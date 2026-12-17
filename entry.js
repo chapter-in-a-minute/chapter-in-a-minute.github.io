@@ -122,7 +122,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 <div class="hd2"><h1>بيت أبويا</h1><p>${greet} · كل التطبيقات في مكان واحد</p></div>
 
 </header>
-<div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الإصحاحات والشخصيات…" aria-label="ابحث في الإصحاحات والشخصيات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
+<div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الأسفار والإصحاحات…" aria-label="ابحث في الأسفار والإصحاحات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
 <div id="sr" hidden></div>
 <div id="home">
 <div id="reading"></div>
@@ -164,11 +164,11 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       if (norm(b.name).includes(t)) bkHits.push(b);
       b.ch.forEach(c => { if (norm(c.t).includes(t) || norm(c.g).includes(t)) chHits.push({ b, c }); });
     });
-    const cHits = (charIdx || []).filter(x => norm(x[1]).includes(t) || norm(x[2]).includes(t));
+    const cHits = (charIdx || []).filter(x => typeof x[3] === 'string' && x[3].startsWith('/saints/') && (norm(x[1]).includes(t) || norm(x[2]).includes(t)));
     let h = '';
     if (bkHits.length) h += `<h2 class="sh">الأسفار</h2>` + bkHits.slice(0, 4).map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join('');
     if (chHits.length) h += `<h2 class="sh">الإصحاحات <span class="sc">${ar(chHits.length)}</span></h2>` + chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${c.n}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join('');
-    if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3] || '/bible-characters/')}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`).join('');
+    if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3])}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`).join('');
     const ready = !!booksData || !!charIdx;
     sr.innerHTML = h || `<p class="loading">${ready ? 'لا نتائج لـ «' + esc(q.value.trim()) + '»' : 'بيدوّر…'}</p>`;
     sr.hidden = false; home.hidden = true; setSearchMode(true);

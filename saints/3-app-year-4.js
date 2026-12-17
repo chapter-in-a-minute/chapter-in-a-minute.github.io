@@ -285,7 +285,6 @@
     if (!ps.length && full) h += '<p class="p">لا يوجد نص لهذه الذكرى في طبعة المجمع المقدس.</p>';
     h += '<p class="src">المصدر: سنكسار طبعة المجمع المقدس (اللجنة الطقسية، 2012)</p>';
     if (linked && e.id) h += '<p class="src"><a href="#/s/' + esc(e.id) + '">فتح صفحة الذكرى ←</a></p>';
-    if (!linked && e.c) h += '<p class="src"><a href="/bible-characters/#/c/' + esc(e.c) + '">صفحة هذه الشخصية في تطبيق شخصيات الكتاب ←</a></p>';
     h += '</article>';
     return h;
   }

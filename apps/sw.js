@@ -1,5 +1,5 @@
 /* تطبيقاتي — service worker: يخزّن الصفحة وأيقونات التطبيقات للعمل بدون إنترنت */
-const BUILD = 'apps-20261217-1708';
+const BUILD = 'apps-bc-remove-20261217';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -8,7 +8,7 @@ function bustReq(req) {
 }
 const CACHE = 'apps-shell-' + BUILD;
 const SHELL = ["/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/apps/icon-192-v3.png", "/apps/icon-512-v3.png", "/apps/apple-touch-icon-v3.png", "/apps/icon-mark-192-v3.png", "/apps/favicon-48-v3.png"];
-const ICONS = ["/icons/characters.png", "/icons/hub-mark-v2.png", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-men.webp", "/icons/t-occasions.webp", "/icons/t-taamolat.webp", "/icons/t-women.webp", "/kapsulat/icon-192.png", "/part4/icons/icon-192.png"];
+const ICONS = ["/icons/hub-mark-v2.png", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-occasions.webp", "/icons/t-taamolat.webp", "/kapsulat/icon-192.png", "/part4/icons/icon-192.png"];
 const FILES = SHELL.concat(ICONS);
 /* علامة «الكاش ده كامل» — بتتحفظ جوّه الكاش نفسه، والتفعيل بيعتمد عليها قبل ما يمسح نسخة قديمة */
 const MARK = '__complete';
