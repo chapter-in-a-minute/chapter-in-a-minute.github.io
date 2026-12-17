@@ -125,7 +125,8 @@
     var have = {}; (s.ids || []).forEach(function (i) { have[i] = 1; });
     var rest = (m.bundles || []).filter(function (b) { return (b.kind === 'tafsir' || b.kind === 'chapters') && !have[b.id]; });
     if (!rest.length) return;
-    var mb = Math.round(rest.reduce(function (a, b) { return a + b.bytes; }, 0) / 1048576);
+    /* الحجم اللي المستخدم بينزّله فعلًا = حجم الملف المضغوط (gz)؛ bytes هو حجم المحتوى قبل الضغط وبيبقى ~٤ أضعاف الحقيقة */
+    var mb = Math.round(rest.reduce(function (a, b) { return a + (b.gz || b.bytes); }, 0) / 1048576);
     var btn = document.getElementById('syncoffer');
     if (!btn) {
       btn = document.createElement('button');
