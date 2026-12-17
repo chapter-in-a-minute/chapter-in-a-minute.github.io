@@ -1,0 +1,152 @@
+{
+ "book": "joh",
+ "chapters": [
+  {
+   "n": 1,
+   "file": "1.json",
+   "sections": 336,
+   "chars": 476276,
+   "bytes": 909286
+  },
+  {
+   "n": 2,
+   "file": "2.json",
+   "sections": 87,
+   "chars": 143894,
+   "bytes": 272523
+  },
+  {
+   "n": 3,
+   "file": "3.json",
+   "sections": 148,
+   "chars": 233340,
+   "bytes": 447802
+  },
+  {
+   "n": 4,
+   "file": "4.json",
+   "sections": 204,
+   "chars": 257172,
+   "bytes": 499529
+  },
+  {
+   "n": 5,
+   "file": "5.json",
+   "sections": 194,
+   "chars": 267939,
+   "bytes": 516172
+  },
+  {
+   "n": 6,
+   "file": "6.json",
+   "sections": 254,
+   "chars": 337397,
+   "bytes": 650139
+  },
+  {
+   "n": 7,
+   "file": "7.json",
+   "sections": 151,
+   "chars": 196623,
+   "bytes": 374918
+  },
+  {
+   "n": 8,
+   "file": "8.json",
+   "sections": 228,
+   "chars": 345573,
+   "bytes": 657895
+  },
+  {
+   "n": 9,
+   "file": "9.json",
+   "sections": 99,
+   "chars": 151152,
+   "bytes": 288660
+  },
+  {
+   "n": 10,
+   "file": "10.json",
+   "sections": 140,
+   "chars": 216686,
+   "bytes": 414458
+  },
+  {
+   "n": 11,
+   "file": "11.json",
+   "sections": 176,
+   "chars": 260127,
+   "bytes": 500167
+  },
+  {
+   "n": 12,
+   "file": "12.json",
+   "sections": 168,
+   "chars": 253990,
+   "bytes": 487281
+  },
+  {
+   "n": 13,
+   "file": "13.json",
+   "sections": 154,
+   "chars": 204145,
+   "bytes": 391387
+  },
+  {
+   "n": 14,
+   "file": "14.json",
+   "sections": 192,
+   "chars": 294642,
+   "bytes": 565228
+  },
+  {
+   "n": 15,
+   "file": "15.json",
+   "sections": 143,
+   "chars": 206985,
+   "bytes": 397614
+  },
+  {
+   "n": 16,
+   "file": "16.json",
+   "sections": 138,
+   "chars": 219608,
+   "bytes": 421998
+  },
+  {
+   "n": 17,
+   "file": "17.json",
+   "sections": 172,
+   "chars": 341770,
+   "bytes": 648021
+  },
+  {
+   "n": 18,
+   "file": "18.json",
+   "sections": 162,
+   "chars": 223310,
+   "bytes": 434823
+  },
+  {
+   "n": 19,
+   "file": "19.json",
+   "sections": 175,
+   "chars": 254289,
+   "bytes": 494704
+  },
+  {
+   "n": 20,
+   "file": "20.json",
+   "sections": 156,
+   "chars": 221141,
+   "bytes": 430536
+  },
+  {
+   "n": 21,
+   "file": "21.json",
+   "sections": 95,
+   "chars": 161289,
+   "bytes": 307932
+  }
+ ]
+}

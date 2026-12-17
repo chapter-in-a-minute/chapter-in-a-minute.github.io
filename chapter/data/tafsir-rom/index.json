@@ -1,0 +1,117 @@
+{
+ "book": "rom",
+ "chapters": [
+  {
+   "n": 1,
+   "file": "1.json",
+   "sections": 152,
+   "chars": 399415,
+   "bytes": 755778
+  },
+  {
+   "n": 2,
+   "file": "2.json",
+   "sections": 82,
+   "chars": 135162,
+   "bytes": 263237
+  },
+  {
+   "n": 3,
+   "file": "3.json",
+   "sections": 80,
+   "chars": 153217,
+   "bytes": 296519
+  },
+  {
+   "n": 4,
+   "file": "4.json",
+   "sections": 61,
+   "chars": 135154,
+   "bytes": 257744
+  },
+  {
+   "n": 5,
+   "file": "5.json",
+   "sections": 108,
+   "chars": 168277,
+   "bytes": 328057
+  },
+  {
+   "n": 6,
+   "file": "6.json",
+   "sections": 87,
+   "chars": 164111,
+   "bytes": 317188
+  },
+  {
+   "n": 7,
+   "file": "7.json",
+   "sections": 82,
+   "chars": 175626,
+   "bytes": 335585
+  },
+  {
+   "n": 8,
+   "file": "8.json",
+   "sections": 193,
+   "chars": 362549,
+   "bytes": 696437
+  },
+  {
+   "n": 9,
+   "file": "9.json",
+   "sections": 89,
+   "chars": 194635,
+   "bytes": 372117
+  },
+  {
+   "n": 10,
+   "file": "10.json",
+   "sections": 66,
+   "chars": 132406,
+   "bytes": 253637
+  },
+  {
+   "n": 11,
+   "file": "11.json",
+   "sections": 90,
+   "chars": 178182,
+   "bytes": 343996
+  },
+  {
+   "n": 12,
+   "file": "12.json",
+   "sections": 136,
+   "chars": 244661,
+   "bytes": 474080
+  },
+  {
+   "n": 13,
+   "file": "13.json",
+   "sections": 99,
+   "chars": 146531,
+   "bytes": 289505
+  },
+  {
+   "n": 14,
+   "file": "14.json",
+   "sections": 89,
+   "chars": 154493,
+   "bytes": 301368
+  },
+  {
+   "n": 15,
+   "file": "15.json",
+   "sections": 129,
+   "chars": 172768,
+   "bytes": 345644
+  },
+  {
+   "n": 16,
+   "file": "16.json",
+   "sections": 71,
+   "chars": 131234,
+   "bytes": 255323
+  }
+ ]
+}

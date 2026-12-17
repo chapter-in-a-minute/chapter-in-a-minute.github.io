@@ -201,6 +201,34 @@ const isNewMode = ch => !!(ch && ch.p);
    أول ما المستخدم يفتح تبويب التفسير في السفر، وبيفضل في الذاكرة. لو الملف مش موجود بنرجع
    للمداخل المختارة زي الأول. */
 const TAFSIR_FULL = {}, TAFSIR_STATE = {};
+/* التفسير إصحاح بإصحاح للأسفار التقيلة (قرار أبونا ١٧ ديسمبر ٢٠٢٦): بدل ما نحمّل ملف السفر كله،
+   بنجيب data/tafsir-<id>/<chapter>.json للإصحاح المفتوح بس، وكل إصحاح بيتحفظ في الكاش لوحده.
+   لو الملف مش موجود بنرجع للملف الكامل زي الأول. */
+const TAFSIR_SPLIT = { joh: 1, rom: 1 };
+const TF_CH = {}, TF_CH_STATE = {};
+async function getTafsirCh(b, key) {
+  const k = b.id + ':' + key;
+  if (TF_CH_STATE[k] === 'ok' || TF_CH_STATE[k] === 'missing') return TF_CH[k];
+  if (TF_CH_STATE[k] === 'loading') return undefined;
+  TF_CH_STATE[k] = 'loading';
+  try {
+    const r = await fetch('data/tafsir-' + b.id + '/' + encodeURIComponent(key) + '.json');
+    if (r.status === 404) { TF_CH_STATE[k] = 'missing'; return undefined; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!j || typeof j !== 'object') throw new Error('bad shape');
+    TF_CH[k] = j; TF_CH_STATE[k] = 'ok';
+    return j;
+  } catch (e) { TF_CH_STATE[k] = 'missing'; return undefined; }
+}
+function tafsirArr(b, key) {
+  if (!TAFSIR_SPLIT[b.id]) return TAFSIR_FULL[b.id];
+  const k = b.id + ':' + key;
+  if (TF_CH_STATE[k] === 'ok') return [TF_CH[k]];
+  if (TF_CH_STATE[k] === 'missing') return Array.isArray(TAFSIR_FULL[b.id]) ? TAFSIR_FULL[b.id] : undefined;
+  if (TF_CH_STATE[k] === undefined) getTafsirCh(b, key);
+  return undefined;
+}
 async function getTafsirFull(b) {
   if (TAFSIR_STATE[b.id] === 'ok' || TAFSIR_STATE[b.id] === 'missing') return TAFSIR_FULL[b.id];
   if (TAFSIR_STATE[b.id] === 'loading') return undefined;
@@ -597,7 +625,7 @@ const TF_MALATY = 'القمص تادرس يعقوب ملطي';
 const tfKeyOf = sc => (String((sc && sc.interp) || '').trim() || 'malaty');
 /* المصادر الآبائية بتعرض مدى الآيات تحت العنوان (طلب أبونا ١٧ ديسمبر ٢٠٢٦):
    ذهبي الفم بيدّي «١:١-٧». ملطي وفكري والموسوعة زي ما هم — عرضهم مايتغيرش. */
-const TF_VERSES = { chrysostom: 1, cyril: 1, augustine: 1 };
+const TF_VERSES = { chrysostom: 1, cyril: 1, augustine: 1, gregorios: 1, boushi: 1, ibnqaysar: 1, mattheos: 1, makarios: 1 };
 function tfInterpList(arr) {
   const map = new Map();
   (arr || []).forEach(c => (c.sections || []).forEach(sc => {
@@ -609,8 +637,12 @@ function tfInterpList(arr) {
   }));
   return [...map.values()];
 }
+const TF_NAMES = { gregorios: 'تفسير الأنبا غريغوريوس', boushi: 'تفسير أنبا بولس البوشي',
+  ibnqaysar: 'تفسير ابن كاتب قيصر', mattheos: 'تفسير القمص متى المسكين',
+  makarios: 'تفسير الأنبا مكاريوس الأسقف العام' };
 const tfLabel = it => {
   if (it.key === 'malaty') return 'تفسير ' + TF_MALATY;
+  if (TF_NAMES[it.key]) return TF_NAMES[it.key];
   const nm = String(it.who || '').trim();
   /* الاسم الظاهر يفضل زي ما هو لو بيبدأ بـ«تفسير» أو «الموسوعة» (قرار أبونا ١٧ ديسمبر:
      مصدر مارمرقس اسمه «الموسوعة الكنسية» مش «تفسير الموسوعة الكنسية»). */
@@ -1634,14 +1666,20 @@ async function viewChapter(b, kIn, keepTab) {
         }
     } else if (curTab === 'tafsir' && encSub === 'enc' && encHasBook(b)) {
         
-    } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(TAFSIR_FULL[b.id])) {
-        const fullCh = TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || TAFSIR_FULL[b.id].find(x => String(x.n) === String(cnum));
+    } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_SPLIT[b.id] ? !tafsirArr(b, n) : !Array.isArray(TAFSIR_FULL[b.id]))) {
+        /* بنحمّل تفسير الإصحاح بس (أو بنستنى التحميل) */
+        if (TAFSIR_SPLIT[b.id]) { const kk = b.id + ':' + n; if (TF_CH_STATE[kk] === undefined) getTafsirCh(b, n).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
+        else if (TAFSIR_STATE[b.id] === undefined) { getTafsirFull(b).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
+        body += `<div class="box tfload"><b>بنحمّل التفسير…</b></div>`;
+    } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(tafsirArr(b, n))) {
+        const TARR = tafsirArr(b, n);
+        const fullCh = TARR.find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || TARR.find(x => String(x.n) === String(cnum)) || TARR[0];
         
         const SEC = (fullCh && fullCh.sections) || [];
         if (!SEC.length) {
             body += '<div class="box">لا يوجد تفسير كامل منشور لهذا الإصحاح بعد.</div>';
         } else {
-            const INTERPS = tfInterpList(TAFSIR_FULL[b.id]);
+            const INTERPS = tfInterpList(TARR);
             /* قرار أبونا ١٧ ديسمبر ٢٠٢٦: مفيش تابات فرعية خلاص — صف أزرار لكل مفسّر عنده مادة فعلية
                (ملطي · فكري · الموسوعة الكنسية · ذهبي الفم · كيرلس · أغسطينوس · أي أب تاني)، والمحتوى تحتهم. */
             const hasEnc = encHasBook(b);
