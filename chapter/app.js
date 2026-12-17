@@ -204,7 +204,7 @@ const TAFSIR_FULL = {}, TAFSIR_STATE = {};
 /* التفسير إصحاح بإصحاح للأسفار التقيلة (قرار أبونا ١٧ ديسمبر ٢٠٢٦): بدل ما نحمّل ملف السفر كله،
    بنجيب data/tafsir-<id>/<chapter>.json للإصحاح المفتوح بس، وكل إصحاح بيتحفظ في الكاش لوحده.
    لو الملف مش موجود بنرجع للملف الكامل زي الأول. */
-const TAFSIR_SPLIT = { joh: 1, rom: 1 };
+const TAFSIR_SPLIT = { joh: 1, rom: 1, psa: 1, luk: 1, mat: 1, job: 1 };
 const TF_CH = {}, TF_CH_STATE = {}, TF_CH_PROM = {};
 async function getTafsirCh(b, key) {
   const k = b.id + ':' + key;
