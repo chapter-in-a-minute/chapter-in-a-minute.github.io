@@ -195,6 +195,8 @@ const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS
 const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href="' + href + '"><i class="navi">' + (dir === 'nx' ? '‹' : '›') + '</i><span class="navt"><small>' + cap + '</small>الإصحاح ' + ar(n) + '</span></a>';
 /* أسفار عقائدها مش تتعرض لحد تأكيد النسبة (طلب أبونا ١٧ ديسمبر ٢٠٢٦ — متى v3) */
 const AP_DOC_HIDDEN = [];
+/* عدد الإصحاحات = أرقام الإصحاحات المختلفة (أستير فيها «١٠ب تتمة» بنفس الرقم، فما تتعدّش إصحاح زيادة) */
+const chTotal = b => new Set((b.ch || []).map(c => c.n)).size;
 const BOOK_TABS = [['ch', 'الإصحاحات'], ['overview', 'مقدمة']];   /* دمج «المقدمة» و«الملخص» في تاب واحد (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
 /* الوضع الجديد (قرار أبونا ١٦ ديسمبر ٢٠٢٦): الإصحاح اللي فيه p و bg بيعرض ٣ تابات بس
    بالترتيب: الخلفية ← النقاط ← التفسير. باقي التابات بتتشال. */
@@ -1293,7 +1295,7 @@ function viewTestament(t) {
     const books = BOOKS.filter(b => b.test === t);
     const cb = books;   // مفيش أسفار تتمة منفصلة بقت: كلها إصحاحات جوه أسفارها
     const rd = cb.reduce((s, b) => s + (read[b.id] || []).length, 0);
-    const tt = cb.reduce((s, b) => s + b.ch.length, 0);
+    const tt = cb.reduce((s, b) => s + chTotal(b), 0);
     const body = `<h2 class="tsec"><span class="cap">${ar(cb.length)} سفرًا · ${ar(rd)} من ${ar(tt)} إصحاحًا</span></h2><div class="grid">${cb.map(bookCard).join('')}</div>`;
     topSub = 'الكتاب المقدس';
     shell(name, body, '#/');
@@ -1471,7 +1473,7 @@ async function viewBook(b, keep) {
     else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
     else if (bookTab === 'apolo' && hasApBO) body += apoloBody(apObjs, [], -1, (ap2 && ap2.book.intro) || (apd && apd.book.intro));
     else if (bookTab === 'apold' && hasApBD) body += apoloBody([], apd.book.doctrines || [], -1);
-    else body += `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(b.ch.length)} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><div class="grid">${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="card" href="#/b/${b.id}/${k}"><span class="num">${ar(c.n)}${on ? ' ✓' : ''}</span><span class="nm">${c.add ? '<i class="tagadd">تتمة</i>' : ''}${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`; }).join('')}</div>`;
+    else body += `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(chTotal(b))} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><div class="grid">${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="card" href="#/b/${b.id}/${k}"><span class="num">${ar(c.n)}${on ? ' ✓' : ''}</span><span class="nm">${c.add ? '<i class="tagadd">تتمة</i>' : ''}${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`; }).join('')}</div>`;
     topSub = b.test === 'NT' ? 'العهد الجديد' : 'العهد القديم';
     shell(esc(b.name), body, '#/');
     $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
@@ -1675,7 +1677,7 @@ async function viewChapter(b, kIn, keepTab) {
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id, n);
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0];   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
     SRC_TXT = ch._src || {};
-    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
+    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(chTotal(b))}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
 
     if (curTab === 'text') {
         const prevN = i > 0 ? ck(data[i - 1]) : null, nextN = i < data.length - 1 ? ck(data[i + 1]) : null;
