@@ -367,16 +367,17 @@ async function getBgFull(b) {
     BG_FULL[b.id] = j; BG_STATE[b.id] = 'ok'; return j;
   } catch (e) { BG_STATE[b.id] = 'missing'; return undefined; }
 }
-const bgEntry = (bid, ch) => {
+const bgEntry = (bid, ch, key) => {
   const arr = bid && Array.isArray(BG_FULL[bid]) ? BG_FULL[bid] : null;
   if (!arr || !ch) return null;
-  /* إصحاح «التتمة» (عنده k) ما يورثش خلفية الإصحاح الأصلي — ده كان بيعرض نفس الكروت مرتين */
-  return arr.find(x => String(x.n) === String(ch.n) && (x.k || null) === (ch.k || null))
-      || (ch.k ? null : arr.find(x => String(x.n) === String(ch.n))) || null;
+  /* مفتاح الإصحاح هو الهوية: '3' أو '3b' للتتمة. إصحاح التتمة ما يورثش خلفية الأصلي
+     (ده كان بيعرض نفس الكروت مرتين في دانيال ٣ وأستير ١٠). */
+  const kk = String(key != null ? key : (ch.k != null ? ch.k : ch.n));
+  return arr.find(x => String(x.k != null ? x.k : x.n) === kk) || null;
 };
-const tabsFor = (ch, hasApO, hasApD, hasReadIn, bid) => {
+const tabsFor = (ch, hasApO, hasApD, hasReadIn, bid, key) => {
   /* تاب الخلفية بيظهر بس للإصحاح اللي عنده مدخل bg فعلاً (قرار أبونا ١٦ ديسمبر) */
-  let base = isNewMode(ch) ? NEW_TABS.filter(([v]) => v !== 'bg' || !!bgEntry(bid, ch))
+  let base = isNewMode(ch) ? NEW_TABS.filter(([v]) => v !== 'bg' || !!bgEntry(bid, ch, key))
     : TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
   if (bid && SUM_STATE[bid] === 'ok') {
     const at = base.findIndex(t => t[0] === 'tafsir');
@@ -1478,7 +1479,7 @@ async function viewChapter(b, kIn, keepTab) {
     if (SUM_STATE[b.id] === undefined) { await Promise.race([getSum(b), new Promise(r => setTimeout(r, 1200))]); }
     if (SUM_STATE[b.id] === undefined) { getSum(b).then(j => { if (j && curTab !== 'sum') viewChapter(b, n, true); }); }
     if (BG_STATE[b.id] === undefined) { getBgFull(b).then(j => { if (j) viewChapter(b, n, true); }); }
-    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id);
+    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id, n);
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0];   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(b.ch.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.add ? '<i class="tagadd">تتمة</i>' : ''}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
@@ -1501,9 +1502,10 @@ async function viewChapter(b, kIn, keepTab) {
            دراسات الكلمة العبرية/اليونانية والجغرافيا من data/bg-<bookId>.json كنوع «لغوية» و«جغرافية»،
            وخلفيات المشروع من data/khelfa-<bookId>.json بأنواعها التسعة. فلتر واحد وبحث واحد. */
         const BGF = Array.isArray(BG_FULL[b.id]) ? BG_FULL[b.id] : null;
-        const bgCh = BGF ? (BGF.find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || (ch.k ? null : BGF.find(x => String(x.n) === String(cnum)))) : null;
+        const ckey = String(n);
+        const bgCh = BGF ? (BGF.find(x => String(x.k != null ? x.k : x.n) === ckey) || null) : null;
         if (KH_STATE[b.id] === undefined) getKhelfa(b).then(() => { if (curTab === 'bg') viewChapter(b, cnum, true); });
-        const kfCh = (KH_STATE[b.id] === 'ok') ? ((KH_FULL[b.id] || []).find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || (ch.k ? null : (KH_FULL[b.id] || []).find(x => String(x.n) === String(cnum)))) : null;
+        const kfCh = (KH_STATE[b.id] === 'ok') ? ((KH_FULL[b.id] || []).find(x => String(x.k != null ? x.k : x.n) === ckey) || null) : null;
         const items = [];
         if (bgCh) {
             const put = (arr, cat) => (arr || []).forEach(x => {
