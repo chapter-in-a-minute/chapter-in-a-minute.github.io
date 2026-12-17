@@ -343,3 +343,12 @@ html[data-theme=dark] .df-fsrc,html[data-theme=night] .df-fsrc{color:#e39bb0!imp
 .df-newline{margin:0 2px 10px;padding:6px 9px;border:1px dashed var(--line);border-radius:8px;background:var(--card);color:var(--mut);font-size:.78rem;line-height:1.5}
 [data-theme="night"] .df-newline{background:var(--card);border-color:var(--gold);color:#e9c98c}
 [data-theme="night"] .df-new{background:#7a1020!important;background-image:none!important;border-color:var(--gold);color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر: النبيتي في الكل، والآية الأكتر من ٣ أسطر بدرجة أهدى.
+   النبيتي #8E1B3A · الأهدى #6B3A46 (ليلي: #E39AAE · #C9A2AB). القياس على الأسطر المرسومة فعلًا. */
+html body #view#view#view#view#view .df-vt{color:#8E1B3A!important;-webkit-text-fill-color:#8E1B3A!important}
+html body #view#view#view#view#view .df-vref{color:#8E1B3A!important;-webkit-text-fill-color:#8E1B3A!important}
+html body #view#view#view#view#view .df-vt[data-vlong]{color:#6B3A46!important;-webkit-text-fill-color:#6B3A46!important}
+html[data-theme=dark] body #view#view#view#view#view .df-vt,html[data-theme=night] body #view#view#view#view#view .df-vt{color:#E39AAE!important;-webkit-text-fill-color:#E39AAE!important}
+html[data-theme=dark] body #view#view#view#view#view .df-vref,html[data-theme=night] body #view#view#view#view#view .df-vref{color:#E39AAE!important;-webkit-text-fill-color:#E39AAE!important}
+html[data-theme=dark] body #view#view#view#view#view .df-vt[data-vlong],html[data-theme=night] body #view#view#view#view#view .df-vt[data-vlong]{color:#C9A2AB!important;-webkit-text-fill-color:#C9A2AB!important}

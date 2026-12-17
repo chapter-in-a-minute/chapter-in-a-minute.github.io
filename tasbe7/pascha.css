@@ -261,3 +261,10 @@ html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not(
 html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+/* آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر: النبيتي في الكل، والآية الأكتر من ٣ أسطر بدرجة أهدى.
+   النبيتي #8E1B3A · الأهدى #6B3A46 (ليلي: #E39AAE · #C9A2AB). القياس على الأسطر المرسومة فعلًا. */
+.p-ps p:not(.p-none),.p-refl p{color:#8E1B3A}
+.p-ps p[data-vlong],.p-refl p[data-vlong]{color:#6B3A46}
+html[data-theme=dark] .p-ps p:not(.p-none),html[data-theme=dark] .p-refl p,html[data-theme=night] .p-ps p:not(.p-none),html[data-theme=night] .p-refl p{color:#E39AAE}
+html[data-theme=dark] .p-ps p[data-vlong],html[data-theme=dark] .p-refl p[data-vlong],html[data-theme=night] .p-ps p[data-vlong],html[data-theme=night] .p-refl p[data-vlong]{color:#C9A2AB}

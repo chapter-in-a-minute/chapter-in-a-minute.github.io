@@ -559,3 +559,10 @@ html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not(
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
 
 .bd-tier-other{background:transparent;border:1px dashed var(--mut);color:var(--mut)}
+
+/* آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر: النبيتي في الكل، والآية الأكتر من ٣ أسطر بدرجة أهدى.
+   النبيتي #8E1B3A · الأهدى #6B3A46 (ليلي: #E39AAE · #C9A2AB). القياس على الأسطر المرسومة فعلًا. */
+.bd-panel .bd-v p{color:#8E1B3A}
+.bd-panel .bd-v p[data-vlong]{color:#6B3A46}
+html[data-theme=dark] .bd-panel .bd-v p,html[data-theme=night] .bd-panel .bd-v p{color:#E39AAE}
+html[data-theme=dark] .bd-panel .bd-v p[data-vlong],html[data-theme=night] .bd-panel .bd-v p[data-vlong]{color:#C9A2AB}

@@ -345,3 +345,27 @@
   applySettings();
   route();
 })();
+
+/* آيات نبيتي موحّدة — وسم الآية اللي أكتر من ٣ أسطر مرسومة بـ data-vlong (١٧ ديسمبر) */
+(function () {
+  var SEL = '.df-vt';
+  function mark() {
+    var els = document.querySelectorAll(SEL), i, j, el, r, rects, tops, n, t;
+    for (i = 0; i < els.length; i++) {
+      el = els[i];
+      if (el.hasAttribute('data-vlong')) el.removeAttribute('data-vlong');
+      r = document.createRange(); r.selectNodeContents(el);
+      rects = r.getClientRects(); tops = {}; n = 0;
+      for (j = 0; j < rects.length; j++) {
+        if (rects[j].height > 0) { t = Math.round(rects[j].top); if (!tops[t]) { tops[t] = 1; n++; } }
+      }
+      if (n > 3) el.setAttribute('data-vlong', '');
+    }
+  }
+  var timer;
+  function later() { clearTimeout(timer); timer = setTimeout(mark, 80); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
+  window.addEventListener('resize', later);
+  window.addEventListener('hashchange', later);
+  document.addEventListener('click', later, true);
+})();
