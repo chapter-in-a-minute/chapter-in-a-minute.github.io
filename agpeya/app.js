@@ -7,6 +7,8 @@ const FLIP_DURATION = 984;
 const FLIP_VOLUME = 0.55;
 try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms'); } catch (e) { }
 
+  /* مفاتيح التخزين باسم tasbe7 عن قصد (١٧ ديسمبر ٢٠٢٦): التطبيق اتنقل من /tasbe7/ لـ/agpeya/
+     ونفس الأصل، فالمفاتيح دي لسه فيها إعداداته وعلاماته وموضع قراءته. تتقرا زي ما هي. */
   var K_SET = 'tasbe7.settings', K_RESUME = 'tasbe7.resume2', K_MARKS = 'tasbe7.marks';
   /* تباعد السطور: تلات مستويات — القيمة بتتطبق على النص فعلاً عن طريق --lh */
   var LH_LEVELS = [{ v: 1.62, n: 'ضيق' }, { v: 1.88, n: 'عادي' }, { v: 2.25, n: 'واسع' }];
@@ -174,7 +176,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var titles = (IDX.sections || []).length > 1 ? (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') : '';
     return '<div class="appbar">' +
       '<a class="bk" href="/" aria-label="رجوع إلى بيت أبويا">›</a>' +
-      '<div class="tt"><b>تسبيح</b>' + (titles ? '<i>' + esc(titles) + '</i>' : '') + '</div>' +
+      '<div class="tt"><b>الأجبية</b>' + (titles ? '<i>' + esc(titles) + '</i>' : '') + '</div>' +
       toolButtons(null) +
       '</div>';
   }
@@ -874,10 +876,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
 
   function sharePage() {
-    var t = (document.querySelector('.appbar .tt b') || {}).textContent || 'تسبيح';
+    var t = (document.querySelector('.appbar .tt b') || {}).textContent || 'الأجبية';
     var url = location.href;
     if (navigator.share) {
-      navigator.share({ title: t, text: t + ' — تسبيح', url: url }).catch(function () {});
+      navigator.share({ title: t, text: t + ' — الأجبية', url: url }).catch(function () {});
     } else if (navigator.clipboard) {
       navigator.clipboard.writeText(url).then(function () { toast('اتنسخ لينك الصفحة'); }).catch(function () {});
     }
@@ -1014,7 +1016,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '<p>الصلوات السبع وصلاتا النوم والستار، كل ساعة بنصها الكامل: مقدمة الساعة، الصلاة الربانية، صلاة الشكر، المزمور الخمسون، مزامير الساعة بنصها، الإنجيل، القطع، الثلاث تقديسات، قانون الإيمان، التحليل، والطلبة.</p>' +
       '<p>نصف الليل بخدماته الثلاث، وصلاة الستار بكل مزاميرها.</p>';
     h += '<h2>المنهج</h2>' +
-      '<p>«تسبيح» بيتكلم بلسان الكنيسة القبطية الأرثوذكسية المصرية: نصوصها وطقوسها، وحكم آبائها وعلمائها وقديسيها ومدافعيها، من مار مرقس الرسول لحد البابا تواضروس الثاني.</p>' +
+      '<p>«الأجبية» بيتكلم بلسان الكنيسة القبطية الأرثوذكسية المصرية: نصوصها وطقوسها، وحكم آبائها وعلمائها وقديسيها ومدافعيها، من مار مرقس الرسول لحد البابا تواضروس الثاني.</p>' +
       '<p>كل نص في التطبيق منسوب: الأب أو المؤلف، والعمل، والموضع، والشاهد (الفصل والعدد) لو كان قراءة، والمصدر المنشور اللي اتنقل منه. ومفيش نص بلا مصدر.</p>' +
       '<h2>المصادر</h2>' +
       '<p>النصوص: الأجبية — وتحت كل صفحة سطر بالنسبة الكامل وموضعه ورابطه.</p>' +
@@ -1322,7 +1324,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var fm = location.search.match(/[?&]fs=(\d+)/);
     if (fm) { s0.fs = Math.max(80, Math.min(170, parseInt(fm[1], 10) || 100)); save(K_SET, s0); }
     applySettings(s0);
-    view.innerHTML = '<div class="loading">بنجهّز تسبيح…</div>';
+    view.innerHTML = '<div class="loading">بنجهّز الأجبية…</div>';
     Promise.all([
       getJSON('data/index.json')
     ]).then(function (r) {

@@ -18,7 +18,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
   var DEPS = [];
   var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/", "/saints/", "/drasat/", "/defa3iyat/"];
   /* ملفات البيت نفسه اللي بتعيش جوه مسار تطبيق تاني: مستثناة من الاستثناء */
-  var ALLOW = ["/chapter/books.json", "/saints/7-c014.jpg", "/search-index.json", "/defa3iyat/icons/icon-192.png", "/tasbe7/icons/sec-agpeya.png", "/katamares/coptic.js", "/katamares/seasons.js"];
+  var ALLOW = ["/chapter/books.json", "/saints/7-c014.jpg", "/search-index.json", "/defa3iyat/icons/icon-192.png", "/agpeya/icons/sec-agpeya.png", "/katamares/coptic.js", "/katamares/seasons.js"];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
   var SEC = {
@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub-20261217-2006';
+const BUILD = 'hub-20261217-2110';
 const SHELL = 'hub-shell-' + BUILD;
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -357,7 +357,7 @@ self.addEventListener('fetch', e => {
   /* ١٧ ديسمبر ٢٠٢٦: القائمة بقت كل مجلدات التطبيقات في الريبو + التطبيقات اللي على مسارات
      من ريبوهات تانية (katamares · bible-characters · ayat). أي مسار هنا بيتساب لصاحبه،
      عشان البيت مايرجّعش index.html بتاعه لتطبيق تاني. */
-  if (/^\/(apps|aqida|ayat|bible-characters|bida3|chapter|defa3iyat|diag|drasat|kapsula-editor|kapsula|kapsulat|katamares|kitab-eldin|occasions|p-oudq13o7z7f966dgwofy5pig|part4|privacy|saints|tarbeya|tasbe7)(\/|$)/.test(url.pathname)) return;
+  if (/^\/(agpeya|apps|aqida|ayat|bible-characters|bida3|chapter|defa3iyat|diag|drasat|kapsula-editor|kapsula|kapsulat|katamares|kitab-eldin|occasions|p-oudq13o7z7f966dgwofy5pig|part4|privacy|saints|tarbeya|tasbe7)(\/|$)/.test(url.pathname)) return;
   /* التنقل: القشرة من الكاش فورًا (صفر طلبات)، والشبكة بس لو الكاش فاضي (بيلد جديد).
      نفس نمط إصحاح ٨٢١٧ — عشان «واي فاي من غير نت» مايعملش محاولة فاشلة. */
   if (req.mode === 'navigate') {
