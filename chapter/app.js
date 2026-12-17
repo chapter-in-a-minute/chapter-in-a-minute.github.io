@@ -2306,18 +2306,17 @@ function edgeTurn(opt) {
         down = { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target };
     }, true);
     document.addEventListener('pointercancel', () => { down = null; }, true);
-    document.addEventListener('pointerup', e => {
-        const d = down; down = null;
-        if (!d) return;
-        if (Date.now() - d.t > LONG) return;                                   /* ضغطة طويلة = تحديد نص */
-        if (Math.abs(e.clientX - d.x) > MOVED || Math.abs(e.clientY - d.y) > MOVED) return;  /* سحب = تمرير */
-        if (blocked() || !inside(d.el, d.x, d.y)) return;
+    /* قرار واحد للتقليب، بينده من pointerup ومن click كمان — عشان الضغطة
+       ما تسقطش لو المتصفح مبعتهاش pointerup (بيحصل على شاشات ضيّقة).
+       الدبل حماية بـGAP: مفيش تقليبتين من نفس الضغطة. */
+    function act(x, y, el) {
+        if (blocked() || !inside(el, x, y)) return;
         try { const s = window.getSelection(); if (s && String(s).length > 1) return; } catch (err) { }
         const w = window.innerWidth;
         if (!w) return;
         let dir = 0;
-        if (d.x < w * EDGE) dir = 1;
-        else if (d.x > w * (1 - EDGE)) dir = -1;
+        if (x < w * EDGE) dir = 1;
+        else if (x > w * (1 - EDGE)) dir = -1;
         if (!dir) return;
         const now = Date.now();
         if (now - last < GAP) return;
@@ -2326,6 +2325,34 @@ function edgeTurn(opt) {
         setTimeout(() => {
             if (opt.go(dir)) { try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) { } }
         }, 0);
+    }
+    document.addEventListener('pointerup', e => {
+        const d = down; down = null;
+        if (!d) return;
+        if (Date.now() - d.t > LONG) return;                                   /* ضغطة طويلة = تحديد نص */
+        if (Math.abs(e.clientX - d.x) > MOVED || Math.abs(e.clientY - d.y) > MOVED) return;  /* سحب = تمرير */
+        act(d.x, d.y, d.el);
+    }, true);
+    document.addEventListener('click', e => {
+        if (e.defaultPrevented || e.button) return;
+        act(e.clientX, e.clientY, e.target);
+    }, false);
+    /* شبكة أمان للمس: بعض المتصفحات بتبعت pointercancel للضغطة الأولى
+       بعد الرسم (وانت بتعمل scroll أو الشريط بيتحرك)، فمفيش pointerup.
+       touchend بييجي في الحالة دي، وGAP بيمنع أي تقليب مزدوج. */
+    let td = null;
+    document.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) { td = null; return; }
+        const t = e.touches[0];
+        td = { x: t.clientX, y: t.clientY, t: Date.now(), el: e.target };
+    }, true);
+    document.addEventListener('touchend', e => {
+        const d = td; td = null;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!d || !t) return;
+        if (Date.now() - d.t > LONG) return;
+        if (Math.abs(t.clientX - d.x) > MOVED || Math.abs(t.clientY - d.y) > MOVED) return;
+        act(d.x, d.y, d.el);
     }, true);
 }
 
