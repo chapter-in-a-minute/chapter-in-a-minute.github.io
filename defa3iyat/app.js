@@ -347,6 +347,10 @@
   }
   window.addEventListener('hashchange', function () { window.scrollTo(0, 0); route(); });
   applySettings();
+
+  /* ١٧ ديسمبر ٢٠٢٦: لو المستخدم غيّر وضع النظام والتطبيق مفتوح، نعيد التطبيق فورًا
+     (applySettings بيقرا إعداد النظام لو مفيش اختيار متخزّن). */
+  try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){applySettings();});}catch(e){}
   route();
 })();
 

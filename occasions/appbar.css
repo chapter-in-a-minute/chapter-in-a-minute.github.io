@@ -175,3 +175,9 @@ html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not(
 html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+
+/* ── رابط «الخصوصية» في الفوتر (١٧ ديسمبر ٢٠٢٦) ────────────────────────────────
+   كان ٥٧×١٥ و٥٥×٢١ — أصغر عنصر لمس في المنظومة. inline-flex + min-height بترفعه
+   لـ٤٤px من غير ما تغيّر شكل السطر (النص بيفضل في نص الارتفاع). */
+footer a[href="/privacy/"],.appcredit a{display:inline-flex!important;align-items:center;min-height:44px!important;padding:0 2px!important}

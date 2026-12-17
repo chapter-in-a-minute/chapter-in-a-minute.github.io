@@ -1361,6 +1361,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ---------------- boot ---------------- */
   BOOK.parts.forEach(function (p) { TOTAL += p.sections.length; });
   applySettings();
+
+  /* ١٧ ديسمبر ٢٠٢٦: لو المستخدم غيّر وضع النظام والتطبيق مفتوح، نعيد التطبيق فورًا
+     (applySettings بيقرا إعداد النظام لو مفيش اختيار متخزّن). */
+  try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){applySettings();});}catch(e){}
   var h0 = curHash();
   if (!location.hash) history.replaceState(null, '', '#/');
   hist.push(h0); pushed.push(false);

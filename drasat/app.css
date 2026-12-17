@@ -133,7 +133,7 @@ html[data-theme="night"] .plate{background:radial-gradient(120% 90% at 50% 0%,rg
 .studycard.pending{opacity:.78;background:transparent;border-style:dashed}
 .studycard.pending .num{color:var(--muted)}
 .studycard .ss{font-size:15px;color:var(--muted);line-height:1.6;margin-top:2px}
-.studycard .smeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-family:var(--font-ui);font-size:11.5px;color:var(--muted)}
+.studycard .smeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-family:var(--font-ui);font-size:12px;color:var(--muted)}
 .studycard .pbar{height:5px;border-radius:99px;background:var(--gold-soft);margin-top:10px;overflow:hidden}
 .studycard .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--maroon));border-radius:99px}
 .chip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 9px;font-family:var(--font-ui);font-size:11px;font-weight:700;border:1px solid var(--line);color:var(--muted);background:var(--card)}
@@ -635,3 +635,10 @@ html{font-size:120%!important}
 
 /* ── tablet fix 2026-12-17: use the landscape width instead of a narrow phone column ── */
 @media (min-width:900px){ .app{max-width:min(1100px,94vw)} }
+
+
+/* ── جسم كارت الدراسة على الموبايل ١٢px (١٧ ديسمبر ٢٠٢٦) ───────────────────────
+   القاعدة الأصلية جوّه media query كانت 9.5px، وبقت 11px في باتش سابق. أبونا
+   عنده قرنية مخروطية وعدسات صلبة، فـ11px على جسم كارت دراسته لسه صغيرة.
+   التجاوز هنا بـ!important عشان يكسب قاعدة الـmedia query في كل عرض. */
+@media (max-width:700px){.studycard .smeta{font-size:12px!important}}
