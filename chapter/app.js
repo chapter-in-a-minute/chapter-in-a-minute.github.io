@@ -1530,12 +1530,23 @@ async function viewChapter(b, kIn, keepTab) {
             const on = khCat === c;
             return `<button class="kfc${on ? ' on' : ''}" data-khcat="${c}" aria-pressed="${on ? 'true' : 'false'}">${c === 'all' ? 'الكل' : esc(c)}${n ? ` <span class="kfn">${ar(n)}</span>` : ''}</button>`;
         }).join('');
+        /* نص الآية جوه كارت الكلمة: بنجيب الآيات من نص الإصحاح نفسه (ch.v) حسب مرجع الكارت.
+           لو الكارت مالوش مرجع، مفيش نص آية — مفيش تخمين. */
+        const verseText = ref => {
+            const nums = arDigit(String(ref || '')).match(/\d+/g);
+            if (!nums || !Array.isArray(ch.v)) return '';
+            const from = +nums[0], to = nums.length > 1 ? +nums[1] : from;
+            const out = ch.v.filter(v => { const n = +arDigit(String(v.n)); return n >= from && n <= to; });
+            return out.length ? out.map(v => `<p class="kfv"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('') : '';
+        };
         const cards = shown.map(x => {
             const ds = esc([x.h, x.verses, x.cat, x.t].join(' '));
             const paras = x.t.split(/\n+/).map(z => z.trim()).filter(Boolean).map(z => `<p>${refsHTML(z)}</p>`).join('');
+            const vtxt = x.verses ? verseText(x.verses) : '';
             return `<section class="tfsec kf" data-s="${ds}">`
                 + `<p class="kfmeta">${x.cat ? `<span class="kfcat">${esc(x.cat)}</span>` : ''}${x.verses ? `<span class="sumvs">الآيات ${esc(x.verses)}</span>` : ''}</p>`
                 + (x.h ? `<h3 class="tfh" dir="auto">${esc(x.h)}${x.tr ? ` <span class="bgtr" dir="ltr">${esc(x.tr)}</span>` : ''}</h3>` : '')
+                + vtxt
                 + paras
                 + (x.src ? `<p class="kfsrc">المصدر: <bdi dir="auto">${esc(x.src)}</bdi></p>` : '')
                 + '</section>';
