@@ -635,7 +635,9 @@ let ptSrc = store.get('ekhah-ptsrc.v1', 'p');
    المفتاح interp في كل section، والافتراضي malaty عشان الملفات القديمة متتغيرش. */
 let tfInterp = store.get('ekhah-tfinterp.v1', 'malaty');
 const TF_MALATY = 'القمص تادرس يعقوب ملطي';
-const tfKeyOf = sc => (String((sc && sc.interp) || '').trim() || 'malaty');
+/* ممنوع نسبة افتراضية: لو مفيش interp ومفيش father، القسم يبقى «غير منسوب» مش «ملطي»
+   (قرار أبونا ١٧ ديسمبر ٢٠٢٦ — نسبة كلام لمؤلف غلط أخطر من كارت بلا اسم). */
+const tfKeyOf = sc => (String((sc && sc.interp) || '').trim() || 'unknown');
 /* المصادر الآبائية بتعرض مدى الآيات تحت العنوان (طلب أبونا ١٧ ديسمبر ٢٠٢٦):
    ذهبي الفم بيدّي «١:١-٧». ملطي وفكري والموسوعة زي ما هم — عرضهم مايتغيرش. */
 const TF_VERSES = { chrysostom: 1, cyril: 1, augustine: 1, gregorios: 1, boushi: 1, ibnqaysar: 1, mattheos: 1, makarios: 1 };
@@ -653,6 +655,11 @@ function tfInterpList(arr) {
 const TF_NAMES = {"abraham": "الأب إبراهيم", "ambrose": "القديس أمبروسيوس", "ambrosiaster": "الأب أمبروسياستر", "ansemus": "الأب أنسيمُس الأورشليمي", "anthimus": "الأب أنثيموس أسقف أورشليم", "anthony": "القديس أنطونيوس الكبير", "aphrahat": "القديس أفراهاط", "athanasius": "البابا أثناسيوس الرسولي", "augustine": "القديس أغسطينوس", "barnabas": "القديس برناباس", "barsanuphius": "الأب برصنوفيوس", "basil": "القديس باسيليوس الكبير", "caesarius": "الأب قيصريوس أسقف آرل", "cassian": "القديس يوحنا كاسيان", "cassiodorus": "الأب كاسيدورس", "chairemon": "الأب شيريمون", "chrysostom": "القديس يوحنا ذهبي الفم", "clement_alex": "القديس إكليمنضس السكندري", "clement_rome": "القديس إكليمنضس الروماني", "cyprian": "القديس كبريانوس", "cyril": "القديس كيرلس الكبير", "cyril_jer": "القديس كيرلس الأورشليمي", "daoud": "الموسوعة الكنسية", "didymus": "القديس ديديموس الضرير", "dorotheus": "الأب دوروثيؤس من غزة", "elder": "الشيخ الروحاني", "ephrem": "القديس مار أفرام السرياني", "eusebius": "يوسابيوس القيصري", "evagrius": "القديس أوغريس من بنطس", "fakhry": "القمص أنطونيوس فكري", "fulgentius": "الأب فولجينتيوس", "gregory_great": "البابا غريغوريوس الكبير", "gregory_naz": "القديس غريغوريوس النزينزي", "gregory_nyssa": "القديس غريغوريوس النيسي", "gregory_thm": "القديس غريغوريوس الصانع العجائب", "hermas": "الأب هرماس", "hilary": "القديس هيلاري أسقف بواتييه", "hilary_arles": "هيلاري أسقف آرل", "hippolytus": "القديس هيبوليتس الروماني", "ignatius": "القديس أغناطيوس الأنطاكي", "irenaeus": "القديس إيريناؤس", "isaac_priest": "الأب إسحق", "isaac_syrian": "مار إسحق السرياني", "isaiah_scete": "القديس إشعياء الإسقيطي", "jerome": "القديس جيروم", "john_climacus": "القديس يوحنا الدرجي", "john_dalyatha": "الشيخ الروحاني (يوحنا الدلياتي)", "john_damascus": "الأب يوحنا الدمشقي", "john_saba": "القديس يوحنا سابا", "justin": "الشهيد يوستين", "macarius": "القديس مقاريوس الكبير", "makarios": "الأنبا مكاريوس الأسقف العام", "marius_victorinus": "الأب ماريوس فيكتورينوس", "martyrius": "الأب مرتيروس السرياني", "maximus_confessor": "الأب مكسيموس المعترف", "maximus_turin": "الأب مكسيموس أسقف تورينو", "methodius": "القديس ميثوديوس", "moses": "الأب موسى", "moses_ethiopian": "القديس أنبا موسى الأسود", "nestorius": "الأب نسطوريوس", "origen": "العلامة أوريجينوس", "peter_chrysologus": "الأب بطرس خريستولوجوس", "philoxenus": "مار فيلوكسينوس المنبجي", "potinus": "القديس الأسقف بوتين", "serenus": "الأب سيرينوس", "severian": "سفيريان أسقف جبالة", "tertullian": "العلامة ترتليان", "theodore_mops": "الأب ثيؤدور أسقف المصيصة", "theodoret": "الأب ثيؤدورت أسقف قورش", "theonas": "الأب ثيوناس", "theophylact": "ثيؤفلاكت", "unknown": "غير منسوب", "valerian": "الأب فاليريان", "yaqub_sarugh": "القديس مار يعقوب السروجي"};
 const tfLabel = it => {
   if (it.key === 'malaty') return 'تفسير ' + TF_MALATY;
+  /* «غير منسوب» بس لما مفيش اسم أب أصلًا؛ لو فيه father بنعرضه هو */
+  if (it.key === 'unknown' && String(it.who || '').trim()) {
+    const nm0 = String(it.who).trim();
+    return /^(تفسير|الموسوعة)/.test(nm0) ? nm0 : 'تفسير ' + nm0;
+  }
   if (TF_NAMES[it.key]) return TF_NAMES[it.key];
   const nm = String(it.who || '').trim();
   /* الاسم الظاهر يفضل زي ما هو لو بيبدأ بـ«تفسير» أو «الموسوعة» (قرار أبونا ١٧ ديسمبر:
@@ -1770,6 +1777,17 @@ async function viewChapter(b, kIn, keepTab) {
             if (jb.chr) cards.push(['قراءة آبائية', `<p>${refsHTML(jb.chr)}</p>`, jb.chr]);
             const srch = (jb.src_jewish || '') + ' ' + (jb.src_other || '');
             if (srcLines(jb)) cards.push(['المصادر', srcLines(jb), srch]);
+            /* كروت الخلفية بمدى آيات (jb.cards): بتترسم بنفس شكل الكروت الحالية —
+               نفس cardSection ونفس سطر المصدر. مفتاح u (رابط المصدر) مش بيتعرض خالص. */
+            (Array.isArray(jb.cards) ? jb.cards : []).forEach(sc => {
+                const ch2 = String((sc && sc.h) || '').trim();
+                const vs2 = String((sc && sc.verses) || '').trim();
+                const tx2 = String((sc && sc.t) || '').trim();
+                const sr2 = String((sc && sc.src) || '').trim();
+                if (!tx2 && !ch2) return;
+                const ttl = ch2 + (vs2 ? (ch2 ? ' — ' : '') + vs2 : '');
+                cards.push([ttl || 'خلفية', `<p>${refsHTML(tx2)}</p>` + (sr2 ? `<p class="kfsrc">المصدر: <bdi dir="auto">${esc(sr2)}</bdi></p>` : ''), ch2 + ' ' + vs2 + ' ' + tx2]);
+            });
             const notes = (jb.note == null ? [] : (Array.isArray(jb.note) ? jb.note : [jb.note])).map(x => String(x).trim()).filter(Boolean);
             const noteHTML = notes.length ? `<div class="notecard" data-s="${esc(notes.join(' '))}"><span class="note-lbl">تنبيه</span>${notes.map(x => `<p>${refsHTML(x)}</p>`).join('')}</div>` : '';
             body += `<input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">${noteHTML}<div class="jb"><div class="secs">${cards.map((c, i) => cardSection(i, c[0], c[1], i === openIdx, c[2], ['t-teal', 't-gold', 't-indigo', 't-grey', 't-teal'][i % 5])).join('')}</div></div>`;
