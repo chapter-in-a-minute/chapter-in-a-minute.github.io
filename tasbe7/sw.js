@@ -12,7 +12,7 @@
   var APP = 'tasbe7';
   var PREFIXES = ["tasbe7-"];
   var SCOPE_PATH = '/tasbe7/';
-  var DEPS = ["/boot-guard.js"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/build-watch.js", "/fonts/"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data: https://api.web3forms.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'tasbe7-20261215-2520';
+const BUILD = 'tasbe7-20261217-2530';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -180,6 +180,9 @@ var ASSETS = [
   '/fonts/amiri-display-700.woff2',
   '/boot-guard.js',
   '/update-pill.js',
+  '/build-watch.js',
+  '/fonts/plex400.woff2',
+  '/fonts/plex700.woff2',
   './data/agpeya-common.json',
   './data/agpeya.json',
   './data/index.json',
@@ -275,38 +278,25 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
   var isNav = req.mode === 'navigate';
-  var isSW = /(^|\/)sw\.js$/.test(url.pathname);
-  var isCode = /(^|\/)(app\.js|app\.css)$/.test(url.pathname);
-  /* التنقلات وسكربت الـSW: من الشبكة الأول. والكود (app.js/app.css) كمان من الشبكة
-     مع إعادة تحقق، عشان مايحصلش أبدًا إن index.html جديد يشتغل مع app.js قديم من الكاش */
-  if (isNav) { healShell(); }
-  if (isNav || isSW || isCode) {
-    e.respondWith(
-      Promise.race([
-        fetch((isNav || isCode) ? bustReq(req) : req, { cache: (isNav || isSW) ? 'no-store' : 'no-cache' }),
-        new Promise(function (res2) { if (isNav) setTimeout(function () { res2(null); }, 1200); })
-      ]).then(function (res) {
-        if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(isNav ? './index.html' : req, cp); }); }
-        return res || Promise.reject(new Error('nav-timeout'));
-      }).catch(function () {
-        /* مهم (١٤ ديسمبر): الطلبات بتيجي متبوعة بـ?v=BUILD، فالبحث لازم يتجاهل الـquery،
-           وإلا app.js/app.css ما يتلاقوش في الكاش وقت الأوفلاين — وأسوأ من كده كان بيرجع
-           index.html مكانهم، فالملف يترفض بسبب الـMIME والصفحة تفضل فاضية. */
-        return caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
-          .then(function (h) { return h || (isNav ? caches.match('./index.html') : null); })
-          .then(function (h) {
-            if (h) return h;
-            return isNav ? offline() : new Response('', { status: 504, statusText: 'offline' });
+  if (isNav) healShell();
+  /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): القشرة والكود والأصول مربوطة بالبيلد،
+     فالبيلد الجديد = كاش جديد = تنزيل. كده مفيش أي محاولة شبكة عند الفتح،
+     حتى لو الجهاز على واي فاي من غير نت. الشبكة بس لو الكاش فاضي. */
+  e.respondWith(
+    caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
+      .then(function (h) { return h || (isNav ? caches.match('./index.html') : null); })
+      .then(function (hit) {
+        if (hit) return hit;
+        var net = isNav
+          ? fetch(bustReq(req), { cache: 'no-store' }).then(function (res) {
+            if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put('./index.html', cp); }); }
+            return res;
+          })
+          : fetch(req).then(function (res) {
+            if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
+            return res;
           });
-      }));
-    return;
-  }
-  /* الأصول الثابتة: من الكاش الأول */
-  e.respondWith(caches.match(req).then(function (hit) {
-    if (hit) return hit;
-    return fetch(req).then(function (res) {
-      if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
-      return res;
-    });
-  }));
+        return net.catch(function () { return isNav ? offline() : new Response('', { status: 504, statusText: 'offline' }); });
+      })
+  );
 });
