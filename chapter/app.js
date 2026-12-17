@@ -890,13 +890,16 @@ function apoloBoxesRaw(list, kind, openIdx, offset) {
         const rep0 = Array.isArray(b.reply) ? b.reply : (b.reply ? [String(b.reply)] : (b.answer ? [String(b.answer)] : []));
         const SRC_TAIL = /^(تفسير|المصدر|الموسوعة|نقلًا عن|منقول من|عن)\b[\s\S]{0,140}(ملطي|القمص|أرثوذكسي|الأرثوذكسية|تادرس|st-takla)/;
         const rep = rep0.filter(x => !SRC_TAIL.test(String(x).trim()));
+        let bodyUsed = false;
         if (kind === 'o') {
-            /* لو مفيش نص شبهة، سطر «الشبهة» ومسافته بيتشالوا خالص (طلب أبونا ١٧ ديسمبر ٢٠٢٦) — عرض بس، الداتا ما تتغيّرش */
-            const objRaw = Array.isArray(b.objection) ? b.objection.join(' ') : String(b.objection == null ? '' : b.objection);
-            if (objRaw.trim()) inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div>`;
+            /* نص الشبهة في الداتا بييجي في objection أو في body — بنعرض اللي فيه نص، ولو الاتنين فاضيين السطر ومسافته بيتشالوا (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
+            const j2 = x => Array.isArray(x) ? x.join(' ') : String(x == null ? '' : x);
+            const objTxt = j2(b.objection).trim() ? j2(b.objection) : j2(b.body).trim() ? j2(b.body) : '';
+            if (objTxt.trim()) { inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(objTxt)}</p></div>`; bodyUsed = true; }
             inner += `<span class="apq-l">الرد</span>` + rep.map(p => `<p>${refsHTML(p)}</p>`).join('');
         }
-        if (Array.isArray(b.body)) inner += b.body.map(p => `<p>${refsHTML(p)}</p>`).join('');
+        if (bodyUsed) { /* نص الشبهة اتعرض فوق، ما نكررهوش */ }
+        else if (Array.isArray(b.body)) inner += b.body.map(p => `<p>${refsHTML(p)}</p>`).join('');
         else if (typeof b.body === 'string' && b.body.trim()) {
             /* عقيدة من عظات الآباء: النص الأصلي بالإنجليزي، وتحته الترجمة العربية معلَّمة إنها ترجمة (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
             inner += `<div class="apq"><span class="apq-l">النص الأصلي</span><p class="aporig" dir="ltr" lang="en">${esc(b.body.trim())}</p></div>`;
