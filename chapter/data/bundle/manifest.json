@@ -1,6 +1,6 @@
 {
- "version": "54d02830cda4a569",
- "generated": "2026-12-17T10:50:24.249Z",
+ "version": "7e68ad12e26540a0",
+ "generated": "2026-12-17T11:13:36.348Z",
  "bundles": [
   {
    "id": "apolo-1",
@@ -43,9 +43,9 @@
     "num",
     "de"
    ],
-   "bytes": 12702293,
-   "gz": 2505023,
-   "hash": "b99c8c43791caa7f"
+   "bytes": 12991133,
+   "gz": 2589048,
+   "hash": "c3e24febe140c2ac"
   },
   {
    "id": "apolo-2",
@@ -115,9 +115,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 20444068,
-   "gz": 4308259,
-   "hash": "d1296b9fdf41a2e8"
+   "bytes": 20850986,
+   "gz": 4422729,
+   "hash": "e2d501cd04f46c05"
   },
   {
    "id": "apolo-3",
@@ -166,9 +166,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 27831880,
-   "gz": 6841851,
-   "hash": "101da3e3e3d750c4"
+   "bytes": 28257549,
+   "gz": 6969335,
+   "hash": "6ef3ef297825efbb"
   },
   {
    "id": "apolo-4",
@@ -256,9 +256,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 19044109,
-   "gz": 3944854,
-   "hash": "3a5be9a868a49c59"
+   "bytes": 19437276,
+   "gz": 4057014,
+   "hash": "8e46f58b8a5d0fb1"
   },
   {
    "id": "apolo-5",
@@ -298,9 +298,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 7072405,
-   "gz": 1652234,
-   "hash": "7b6ac1c6cca48577"
+   "bytes": 7575126,
+   "gz": 1793946,
+   "hash": "b6a26b948114d8c9"
   },
   {
    "id": "apolo-6",
@@ -373,9 +373,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 9450628,
-   "gz": 2387290,
-   "hash": "aacd1b95672a7b58"
+   "bytes": 9793022,
+   "gz": 2472430,
+   "hash": "63d2136f5c495091"
   },
   {
    "id": "apolo-7",
@@ -427,9 +427,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 1609605,
-   "gz": 353838,
-   "hash": "9bbad2fc1d8e0a4c"
+   "bytes": 1715577,
+   "gz": 379071,
+   "hash": "ba5d494cb29b2699"
   },
   {
    "id": "meta",
