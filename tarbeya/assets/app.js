@@ -374,7 +374,7 @@
     var h = '<section class="banner"><div class="btx"><p class="kick">'+esc(BOOK.sub||'')+'</p><h1>'+esc(BOOK.title)+'</h1><p>'+esc(BOOK.grade||'')+'</p>'+statsBar()+'</div><img class="bicon" src="icons/icon-192.png" alt="" width="78" height="78"></section>';
     h += '<div class="about-card">'
       + '<h2>عن التطبيق</h2>'
-      + '<img class="about-logo" src="assets/logo.png" alt="شعار التربية الدينية المسيحية" width="240" height="240">'
+      + '<img class="about-logo" src="assets/logo.webp" alt="شعار التربية الدينية المسيحية" width="240" height="240">'
       + '<p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة أبناءنا وبناتنا في الصف الثالث الثانوي لفهم محتوى مادة الدين المسيحي، ويحتوي على '+UNITS.length+' وحدات، و'+LESSONS.length+' فصلًا، و'+TOTAL_EL+' درسًا، و'+TOTAL_V+' آية'+(window.QA3UI && window.QA3UI.counts ? '، و'+window.QA3UI.counts.n+' سؤالًا تفاعليا' : '')+'</p>'
       + '<p>الشرح الصوتي لكل درس من قناة «إصحاح في دقيقة» على يوتيوب، ويفتح على الدقيقة الخاصة بالدرس.</p>'
       + '<p class="meta">'+UNITS.length+' وحدات · '+LESSONS.length+' درس · '+TOTAL_EL+' عنصر · '+TOTAL_V+' آية<br>إصدار البناء: '+esc(BUILD)+'</p>'

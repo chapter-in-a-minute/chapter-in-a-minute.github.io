@@ -698,7 +698,7 @@ function loadFullBooks() {
     fullP = (async () => {
         let j = null;
         for (let k = 0; k < 3 && !j; k++) {
-            try { const r = await fetch(DU('books.json'), { cache: 'no-cache' }); if (r.ok) j = await r.json(); } catch (e) { }
+            try { j = (window.loadBooks ? await window.loadBooks() : null); } catch (e) { }
             if (!j) await new Promise(z => setTimeout(z, 1000 * (k + 1)));
         }
         if (!j) { fullP = null; return; }

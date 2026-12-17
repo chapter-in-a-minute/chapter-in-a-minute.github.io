@@ -2,11 +2,11 @@
    قبل كده كان التنقل شبكة-أولًا: كل فتحة أوفلاين كانت بتحاول الشبكة الأول (طلب فاشل)،
    وكل صفحة بتتحفظ باسم index.html — فـ questions-69.html كانت بتفتح الرئيسية أوفلاين،
    ولو اتفتحت مرة على النت كانت بتقلب كاش الرئيسية لصفحة الأسئلة. */
-var V = 'td3-20261217-1959-cf3';
+var V = 'td3-20261217-2006-cf3';
 var SCOPE = new URL(self.registration.scope).pathname;
 var CORE = [
   './', './index.html', './questions-69.html',
-  './assets/app.css', './assets/app.js', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.png',
+  './assets/app.css', './assets/app.js', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.webp',
   './manifest.webmanifest',
   './fonts/plex400.woff2', './fonts/plex700.woff2', './fonts/amiri700-ar.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png'

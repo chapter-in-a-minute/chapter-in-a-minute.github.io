@@ -9,6 +9,17 @@
   var BUILT = 'chapter-content.v1';    /* بصمة محتوى books.json: لما تتغيّر بنمسح كاش الملفات المفردة مرة واحدة */
   var CACHE = 'ch-bundles';
   var DATA_CACHE = 'ekhah-data';
+  /* محمّل واحد لـ books.json: كل السكربتات بتاخد نفس الـpromise، فمفيش طلب مكرر (١٧ ديسمبر ٢٠٢٦) */
+  if (!window.loadBooks) {
+    window.loadBooks = function () {
+      if (window.__booksP) return window.__booksP;
+      var u = (window.LITE && window.LITE.base ? window.LITE.base : '') + 'books.json';
+      window.__booksP = fetch(u, { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('books ' + r.status); return r.json(); })
+        .catch(function () { window.__booksP = null; return null; });
+      return window.__booksP;
+    };
+  }
   /* الحزم الصغيرة بتتنزّل تلقائي على أي شبكة؛ الكبيرة على Wi-Fi أو بزرار «نزّل كل المحتوى» */
   var AUTO = { apolo: 1, meta: 1, chmeta: 1, apbook: 1, apolo2: 1 };
   var MEM_MAX = 3;                     /* أقصى عدد حزم مفكوكة في الذاكرة (حماية من نفاد الذاكرة على الموبايل) */
@@ -221,7 +232,7 @@
      (الحزم ليها بصمة نسختها، فمش بتتنزّل تاني لو المحتوى زي ما هو) */
   function contentGate() {
     try {
-      return fetch('books.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      return window.loadBooks().then(function (j) {
         if (!j || !j.build) return;
         var last = null;
         try { last = localStorage.getItem(BUILT); } catch (e) { }

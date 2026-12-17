@@ -443,9 +443,9 @@
     }
   }
   function run() { clearTimeout(timer); timer = setTimeout(paint, 40); }
-  fetch('books.json', { cache: 'force-cache' })
-    .then(function (r) { return r.json(); })
+  (window.loadBooks ? window.loadBooks() : Promise.resolve(null))
     .then(function (d) {
+      if (!d) return;
       NAMES = {};
       (d.books || []).forEach(function (b) { NAMES[b.name] = 1; });
       paint();
