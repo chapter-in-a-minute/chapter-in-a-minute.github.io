@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub-20261217-2016';
+const BUILD = 'hub-20261217-1507';
 const SHELL = 'hub-shell-' + BUILD;
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -354,7 +354,10 @@ self.addEventListener('fetch', e => {
   // kapsula-editor و kapsula و part4 و privacy، فلما عامل تطبيق لسه
   // ما اشتغلش (أول زيارة) أو فشل تسجيله، الجذر كان بياخد المسار ويرجّع صفحته.
   if (CROSS.indexOf(url.pathname) >= 0) { e.respondWith(cross(req)); return; }
-  if (/^\/(katamares|bible-characters|p-oudq13o7z7f966dgwofy5pig|chapter|occasions|diag|ayat|kapsulat|kapsula-editor|kapsula|part4|privacy|defa3iyat)(\/|$)/.test(url.pathname)) return;
+  /* ١٧ ديسمبر ٢٠٢٦: القائمة بقت كل مجلدات التطبيقات في الريبو + التطبيقات اللي على مسارات
+     من ريبوهات تانية (katamares · bible-characters · ayat). أي مسار هنا بيتساب لصاحبه،
+     عشان البيت مايرجّعش index.html بتاعه لتطبيق تاني. */
+  if (/^\/(apps|aqida|ayat|bible-characters|bida3|chapter|defa3iyat|diag|drasat|kapsula-editor|kapsula|kapsulat|katamares|kitab-eldin|occasions|p-oudq13o7z7f966dgwofy5pig|part4|privacy|saints|tarbeya|tasbe7)(\/|$)/.test(url.pathname)) return;
   /* التنقل: القشرة من الكاش فورًا (صفر طلبات)، والشبكة بس لو الكاش فاضي (بيلد جديد).
      نفس نمط إصحاح ٨٢١٧ — عشان «واي فاي من غير نت» مايعملش محاولة فاشلة. */
   if (req.mode === 'navigate') {
