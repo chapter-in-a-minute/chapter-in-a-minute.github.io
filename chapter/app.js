@@ -878,11 +878,11 @@ function srcBadge(t) {
 }
 /* وسم مصدر المادة (طلب أبونا ١٧ ديسمبر ٢٠٢٦): من مقالات د. غالي · من تفسير القمص تادرس · من كتب الآباء */
 const ORIGIN_LBL = { ghaly: 'من مقالات د. غالي', tadros: 'من تفسير القمص تادرس', fathers: 'من كتب الآباء', app: 'محتوى سابق' };
-function apoloBoxes(list, kind, openIdx, offset) {
+function apoloBoxesRaw(list, kind, openIdx, offset) {
     return list.map((b, i) => {
         let inner = '';
         /* فيه دفعات بتيجي بمفاتيح مختلفة (answer بدل reply · text بدل body · source نص) — بنقراها كلها من غير ما نغيّر المحتوى */
-        const rep0 = Array.isArray(b.reply) ? b.reply : (b.answer ? [String(b.answer)] : []);
+        const rep0 = Array.isArray(b.reply) ? b.reply : (b.reply ? [String(b.reply)] : (b.answer ? [String(b.answer)] : []));
         const SRC_TAIL = /^(تفسير|المصدر|الموسوعة|نقلًا عن|منقول من|عن)\b[\s\S]{0,140}(ملطي|القمص|أرثوذكسي|الأرثوذكسية|تادرس|st-takla)/;
         const rep = rep0.filter(x => !SRC_TAIL.test(String(x).trim()));
         if (kind === 'o') inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div><span class="apq-l">الرد</span>${rep.map(p => `<p>${refsHTML(p)}</p>`).join('')}`;
@@ -908,6 +908,19 @@ function apoloBoxes(list, kind, openIdx, offset) {
         const srch = b.title + ' ' + (b.objection || bodyTxt) + ' ' + (b.tags || []).join(' ') + ' ' + (b.who || '') + ' ' + (b.quote || '') + ' ' + (b.note || '') + ' ' + (b.srcs || []).concat(b.more || []).map(s => s.name).join(' ') + ' ' + (b.src || []).map(s => (s.title || '') + ' ' + (s.date || '')).join(' ');
         return cardSection(offset + i, `<span class="cd-tl">${esc(b.title)}</span>${tags ? `<span class="aptags">${tags}</span>` : ''}`, inner, openIdx === offset + i, srch, kind === 'o' ? 't-gold' : 't-indigo');
     }).join('');
+}
+function apoloBoxes(list, kind, openIdx, offset) {
+    try { return apoloBoxesRaw(list, kind, openIdx, offset); }
+    catch (e) {
+        /* مادة واحدة بايظة ما تفقّعش التاب كله (١٧ ديسمبر ٢٠٢٦): بنعرضها نص بسيط بدل ما الصفحة تفضى */
+        try { console.warn('apoloBoxes fallback:', e && e.message); } catch (_) { }
+        return list.map((b, i) => {
+            const t = String(b.title || 'مادة');
+            const o = String(b.objection || b.text || '');
+            const rp = Array.isArray(b.reply) ? b.reply.join(' ') : String(b.reply || b.answer || '');
+            return cardSection(offset + i, esc(t), `<p>${esc(o)}</p><p>${esc(rp)}</p>`, false, t + ' ' + o + ' ' + rp, 't-grey');
+        }).join('');
+    }
 }
 function apoloBody(obj, doc, openIdx, intro) {
     let out = '';
