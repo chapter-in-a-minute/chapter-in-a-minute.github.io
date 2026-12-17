@@ -43,8 +43,8 @@
 }
 /* المفصلة على حرف الكتاب: الجاية بتقلب من اليمين (الترتيب العربي)،
    واللي فاتت من الشمال — زي قرار أبونا ١٧ ديسمبر */
-.pt-dir-f .pt-leaf{transform-origin:calc(100% - 26px) 50%}
-.pt-dir-b .pt-leaf{transform-origin:26px 50%; animation-name:ptTurnB}
+.pt-dir-f .pt-leaf{transform-origin:calc(100% - 10px) 50%}
+.pt-dir-b .pt-leaf{transform-origin:10px 50%; animation-name:ptTurnB}
 
 .pt-face{
   position:absolute; inset:0; overflow:hidden;
@@ -77,50 +77,42 @@
 
 /* ---------- الحركة ---------- */
 @keyframes ptTurnF{
-  0%  {transform:translateZ(0)     rotateY(0deg)}
-  6%  {transform:translateZ(14px)  rotateY(10deg)}
-  14% {transform:translateZ(28px)  rotateY(26deg)}
-  26% {transform:translateZ(38px)  rotateY(48deg)}
-  40% {transform:translateZ(42px)  rotateY(68deg)}
-  56% {transform:translateZ(40px)  rotateY(84deg)}
-  72% {transform:translateZ(30px)  rotateY(90deg)}
-  80% {transform:translateZ(16px)  rotateY(96deg)}
-  100%{transform:translateZ(0)     rotateY(180deg)}
+  0%   {transform:translateZ(0)     rotateY(0deg)}
+  8.3% {transform:translateZ(14px)  rotateY(10deg)}
+  19.4%{transform:translateZ(28px)  rotateY(26deg)}
+  36%  {transform:translateZ(38px)  rotateY(48deg)}
+  55.5%{transform:translateZ(42px)  rotateY(68deg)}
+  78%  {transform:translateZ(40px)  rotateY(84deg)}
+  100% {transform:translateZ(30px)  rotateY(90deg)}
 }
 @keyframes ptTurnB{
-  0%  {transform:translateZ(0)     rotateY(0deg)}
-  6%  {transform:translateZ(14px)  rotateY(-10deg)}
-  14% {transform:translateZ(28px)  rotateY(-26deg)}
-  26% {transform:translateZ(38px)  rotateY(-48deg)}
-  40% {transform:translateZ(42px)  rotateY(-68deg)}
-  56% {transform:translateZ(40px)  rotateY(-84deg)}
-  72% {transform:translateZ(30px)  rotateY(-90deg)}
-  80% {transform:translateZ(16px)  rotateY(-96deg)}
-  100%{transform:translateZ(0)     rotateY(-180deg)}
+  0%   {transform:translateZ(0)     rotateY(0deg)}
+  8.3% {transform:translateZ(14px)  rotateY(-10deg)}
+  19.4%{transform:translateZ(28px)  rotateY(-26deg)}
+  36%  {transform:translateZ(38px)  rotateY(-48deg)}
+  55.5%{transform:translateZ(42px)  rotateY(-68deg)}
+  78%  {transform:translateZ(40px)  rotateY(-84deg)}
+  100% {transform:translateZ(30px)  rotateY(-90deg)}
 }
 
 /* شريط الظل بيمشي مع حرف الورقة الحر على الصفحة اللي تحتها */
 @keyframes ptBandL{
-  0%  {transform:translateX(-100%);  opacity:0}
-  6%  {transform:translateX(-94.2%); opacity:.25}
-  14% {transform:translateX(-61.2%); opacity:.50}
-  26% {transform:translateX(27.3%);  opacity:.72}
-  40% {transform:translateX(140.4%); opacity:.85}
-  56% {transform:translateX(244.3%); opacity:.80}
-  72% {transform:translateX(284.6%); opacity:.50}
-  80% {transform:translateX(325%);   opacity:.20}
-  100%{transform:translateX(330%);   opacity:0}
+  0%   {transform:translateX(-100%);  opacity:0}
+  8.3% {transform:translateX(-94.2%); opacity:.25}
+  19.4%{transform:translateX(-61.2%); opacity:.50}
+  36%  {transform:translateX(27.3%);  opacity:.72}
+  55.5%{transform:translateX(140.4%); opacity:.85}
+  78%  {transform:translateX(244.3%); opacity:.80}
+  100% {transform:translateX(284.6%); opacity:.35}
 }
 @keyframes ptBandR{
-  0%  {transform:translateX(100%);   opacity:0}
-  6%  {transform:translateX(94.2%);  opacity:.25}
-  14% {transform:translateX(61.2%);  opacity:.50}
-  26% {transform:translateX(-27.3%); opacity:.72}
-  40% {transform:translateX(-140.4%);opacity:.85}
-  56% {transform:translateX(-244.3%);opacity:.80}
-  72% {transform:translateX(-284.6%);opacity:.50}
-  80% {transform:translateX(-325%);  opacity:.20}
-  100%{transform:translateX(-330%);  opacity:0}
+  0%   {transform:translateX(100%);   opacity:0}
+  8.3% {transform:translateX(94.2%);  opacity:.25}
+  19.4%{transform:translateX(61.2%);  opacity:.50}
+  36%  {transform:translateX(-27.3%); opacity:.72}
+  55.5%{transform:translateX(-140.4%);opacity:.85}
+  78%  {transform:translateX(-244.3%);opacity:.80}
+  100% {transform:translateX(-284.6%);opacity:.35}
 }
 /* في وضع المفصلة على الجنب مفيش غير حرف واحد بيتحرك: الحرف الحر بس */
 .pt-dir-f .pt-band-r,.pt-dir-b .pt-band-l{animation:none; opacity:0}
@@ -129,15 +121,13 @@
 .pt-dir-b .pt-veil{background:linear-gradient(to right, rgba(30,19,7,.88), rgba(30,19,7,.22) 42%, rgba(30,19,7,0) 72%)}
 
 @keyframes ptVeil{
-  0%{opacity:0} 20%{opacity:.08} 46%{opacity:.24} 62%{opacity:.32}
-  78%{opacity:.24} 92%{opacity:.08} 100%{opacity:0}
+  0%{opacity:0} 18%{opacity:.10} 42%{opacity:.26} 65%{opacity:.30} 100%{opacity:0}
 }
 @keyframes ptSheen{
-  0%{opacity:0} 10%{opacity:.30} 30%{opacity:.62} 50%{opacity:.72}
-  70%{opacity:.50} 90%{opacity:.16} 100%{opacity:0}
+  0%{opacity:0} 12%{opacity:.30} 40%{opacity:.62} 70%{opacity:.65} 100%{opacity:.15}
 }
 @keyframes ptSheenB{
-  0%{opacity:0} 52%{opacity:0} 62%{opacity:.55} 80%{opacity:.42} 100%{opacity:.14}
+  0%{opacity:0} 70%{opacity:0} 88%{opacity:.40} 100%{opacity:.10}
 }
 
 @media (prefers-reduced-motion: reduce){
