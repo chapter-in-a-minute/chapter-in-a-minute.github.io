@@ -161,23 +161,31 @@
       return queue;
     }).catch(function () { running = false; });
   }
-  /* زرار «نزّل كل المحتوى»: بيغطي كل الحزم المتبقية مرة واحدة، وبيقول الحجم الحقيقي */
+  /* سطر أوفلاين واضح في وش الصفحة (قرار ١٧ ديسمبر ٢٠٢٦): المستخدم لازم يشوف إن التطبيق
+     محتاج ينزّل المحتوى مرة واحدة، مش أيقونة صغيرة في الركن. بيختفي أول ما التنزيل يخلص. */
   function offerButton(m, s) {
     var rest = missing(m, s);
-    var btn = document.getElementById('syncoffer');
-    if (!rest.length) { if (btn) btn.remove(); return; }
+    var bar = document.getElementById('offlinebar');
+    if (!rest.length) { if (bar) bar.remove(); return; }
     var mb = Math.max(1, Math.round(rest.reduce(function (a, b) { return a + (b.gz || b.bytes); }, 0) / 1048576));
-    if (!btn) {
-      btn = document.createElement('button');
-      btn.id = 'syncoffer';
-      btn.className = 'syncoffer';
-      document.body.appendChild(btn);
-      btn.addEventListener('click', function () {
-        btn.disabled = true; btn.textContent = 'بينزّل كل المحتوى…';
-        sync({ all: true }).then(function () { btn.remove(); });
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'offlinebar';
+      bar.setAttribute('role', 'status');
+      bar.style.cssText = 'position:sticky;top:0;z-index:9997;background:#0f766e;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.55;box-shadow:0 4px 14px rgba(0,0,0,.16)';
+      bar.innerHTML = '<span style="flex:1">التطبيق محتاج ينزّل المحتوى مرة واحدة عشان يشتغل من غير نت.</span>';
+      var b = document.createElement('button');
+      b.id = 'syncoffer';
+      b.style.cssText = 'font-family:inherit;font-weight:700;padding:9px 14px;border:0;border-radius:10px;background:#fff;color:#0f766e;white-space:nowrap';
+      b.addEventListener('click', function () {
+        b.disabled = true; b.textContent = 'بينزّل…';
+        sync({ all: true }).then(function () { if (!missing(m, st()).length) bar.remove(); else { b.disabled = false; offerButton(m, st()); } });
       });
+      bar.appendChild(b);
+      try { document.body.insertBefore(bar, document.body.firstChild); } catch (e) { document.body.appendChild(bar); }
     }
-    btn.textContent = 'نزّل كل المحتوى (' + num(mb) + ' ميجا) — يشتغل أوفلاين بعدها';
+    var btn = bar.querySelector('button');
+    btn.textContent = 'نزّل كل المحتوى (' + num(mb) + ' ميجا)';
     btn.disabled = false;
   }
   /* ضمان حزمة مجموعة سفر قبل القراءة (Wi-Fi بس — على الموبايل بنستنى الزرار) */

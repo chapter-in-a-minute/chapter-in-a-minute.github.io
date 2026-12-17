@@ -87,7 +87,7 @@
   /* ---------- home ---------- */
   function homeView() {
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
-    h += '<p class="df-lead">٤٥٦٨ شبهة على الإصحاحات · ٣١١ في المحاور — من مدخل «آيات»</p>';
+    h += '<p class="df-lead">٤٥٨٠ شبهة على الإصحاحات · ٣٢٣ في المحاور — من مدخل «آيات»</p>';
     h += '<div class="df-axes" id="dfaxes">';
     AXES.forEach(function (a) {
       var badge = a.n > 0 ? '<span class="df-axn">' + a.n + '</span>'
