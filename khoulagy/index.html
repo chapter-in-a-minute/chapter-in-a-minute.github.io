@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الخولاجي — الثلاث قداسات وصلوات القسم</title>
+<meta name="description" content="الخولاجي — القداس الباسيلي والغريغوري والكيرلسي وصلوات القسم، بخط يُقرأ في الكنيسة، ويعمل بدون إنترنت.">
+<meta name="app-build" content="khoulagy-20261217-2330">
+<script src="/build-watch.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5efe3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="الخولاجي">
+<script>
+try{
+  /* مفاتيح التخزين لسه باسم tasbe7 عن قصد: نفس الأصل، والمسار اتغيّر بس.
+     لو غيّرنا المفاتيح أبونا يخسر إعداداته وعلاماته وموضع قراءته. */
+  var s=JSON.parse(localStorage.getItem('khoulagy.settings')||'{}');
+  /* الوضع الليلي «تلقائي» افتراضيًا: يتبع النظام لحد ما المستخدم يختار بنفسه */
+  var n=(s.night==null)?!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches):!!s.night;
+  document.documentElement.setAttribute('data-theme', n?'dark':'day');
+  if(s.fs) document.documentElement.style.setProperty('--fs', s.fs+'%');
+  if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','dark');
+}catch(e){}
+</script>
+<link rel="stylesheet" href="app.css?v=khoulagy-20261217-2330"><link rel="stylesheet" href="/vcons.css?v=1"><link rel="stylesheet" href="/shared/pageturn.css?v=20261217-pt1">
+</head>
+<body>
+<div id="app">
+  <div id="view"></div>
+</div>
+<noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="app.js?v=khoulagy-20261217-2330"></script>
+<script src="/boot-guard.js" defer></script>
+<script src="/update-pill.js" defer></script>
+<script>
+/* تحديث ذاتي: لو في نسخة أحدث على السيرفر، الصفحة بترجع تحمّل نفسها مرة واحدة
+   عشان الشكل الجديد يبان — من غير ما المستخدم يعمل حاجة.
+   وكمان بنمنع المتصفح من استرجاع مكان السكرول القديم، فأول شاشة تفتح دايمًا من فوق. */
+(function(){
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  if(!('serviceWorker' in navigator)) return;
+  var sw = navigator.serviceWorker, hadCtl = !!sw.controller;
+  /* مفيش reload خالص: بنعمل إعادة رسم ناعمة للشاشة الحالية */
+  sw.addEventListener('controllerchange', function(){
+    if(!hadCtl) return;                                  /* أول تثبيت */
+    if(window.__tasbe7Rerender) window.__tasbe7Rerender();
+  });
+  function check(){
+    sw.getRegistration().then(function(r){ if(r && r.update) r.update().catch(function(){}); }).catch(function(){});
+  }
+  window.addEventListener('load', function(){
+    sw.register('sw.js',{updateViaCache:'none'}).then(function(r){
+      if(r && r.update) r.update().catch(function(){});
+      setInterval(check, 15*60*1000);
+    }).catch(function(){});
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState!=='visible') return;
+    check();
+  });
+})();
+</script>
+<audio id="sfxTurn" preload="auto" playsinline>
+  <source src="sfx/turn.mp3" type="audio/mpeg">
+  <source src="sfx/turn.webm" type="audio/webm;codecs=opus">
+  <source src="sfx/turn.ogg" type="audio/ogg;codecs=vorbis">
+</audio>
+<style id="contrast-day-fix">/* day-mode text contrast >= 4.5:1 */
+html:not([data-theme="dark"]):not([data-theme="night"]) body .card h2,html:not([data-theme="dark"]):not([data-theme="night"]) body .card h3,html:not([data-theme="dark"]):not([data-theme="night"]) body h2{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+</style>
+<style id="contrast-vars">html:not([data-theme="dark"]):not([data-theme="night"]){--gold:#75560f!important;--mut:#6b5d4d!important}
+html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot a{color:#75560f!important;-webkit-text-fill-color:#75560f!important}
+</style>
+</body>
+</html>
