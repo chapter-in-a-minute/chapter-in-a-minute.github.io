@@ -12,7 +12,7 @@
   var APP = 'kitab-eldin';
   var PREFIXES = ["kd-"];
   var SCOPE_PATH = '/kitab-eldin/';
-  var DEPS = [];
+  var DEPS = ["/vcons.css?v=1"];
   var EXCLUDE = [];
 
   /* نفس CSP اللي في ميتا index.html بالحرف — مفيش توسيع ولا تضييق */
@@ -140,7 +140,7 @@
 })();
 
 /* ===== كود التطبيق ===== */
-const BUILD = 'kd-20261217-2026';
+const BUILD = 'kd-20261217-2140';
 
 /* طلب متجاوز لكاش المتصفح والـCDN — للشبكة بس، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -152,7 +152,7 @@ const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="ut
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
 /* كل ملفات التطبيق — ١٩ ملف، مفيش أي طلب شبكة وقت الفتح */
-var ASSETS = [
+var ASSETS = ['/vcons.css?v=1',
   './',
   './index.html',
   './assets/app.css',

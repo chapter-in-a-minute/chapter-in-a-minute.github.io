@@ -353,8 +353,24 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var node = box.cloneNode(true);
     node.removeAttribute('id');
     node.className = 'reading rdghost';
-    OUT = { node: node, top: r.top, left: r.left, w: r.width,
-      h: Math.max(200, Math.min(r.height, window.innerHeight - r.top)), fwd: fwd };
+    OUT = { node: node, top: r.top, left: r.left, w: r.width, h: r.height, fwd: fwd };
+  }
+  /* ورقة التقليب = الصفحة المعروضة كلها (قرار أبونا ١٧ ديسمبر ٢٠٢٦):
+     عرض الشاشة كله، من تحت الشريط الثابت لآخر الشاشة — مفيش شرايط
+     ثابتة على الجنب ولا تحت. نفس الحساب في التطبيقات اللي بتقلب. */
+  /* قرار أبونا: الورقة بتقلب من تحت الهيدر (false) ولا من أول بكسل (true) — سطر واحد */
+  var PT_FULL_PAGE = true;
+  function pageFrame() {
+    var top = 0, bottom = window.innerHeight;
+    var hd = document.querySelector('.appbar');
+    if (!PT_FULL_PAGE && hd) {
+      var cs = getComputedStyle(hd);
+      if (cs.position === 'fixed' || cs.position === 'sticky') {
+        var hb = hd.getBoundingClientRect().bottom;
+        if (hb > 0 && hb < bottom) top = Math.round(hb);
+      }
+    }
+    return { top: top, left: 0, w: window.innerWidth, h: Math.max(160, bottom - top) };
   }
   function reducedMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 
@@ -402,16 +418,18 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* تركيب الورقة: صفحة قديمة على مفصلة واحدة، حرفها الحر بيتقوّس،
      وظلّها بيقع على الصفحة اللي تحتها. */
   function buildLeaf(gh, DIR, lite) {
+    var fr = pageFrame();
     var wrap = document.createElement('div');
     wrap.className = 'foldwrap ' + (DIR ? 'outF' : 'outB') + (lite ? ' lite' : '');
+    wrap.style.zIndex = '9000';
     var sheet = document.createElement('div');
     sheet.className = 'turnsheet';
-    wrap.style.top = gh.top + 'px';
-    wrap.style.height = gh.h + 'px';
+    wrap.style.top = fr.top + 'px';
+    wrap.style.height = fr.h + 'px';
     sheet.style.top = '0';
-    sheet.style.left = gh.left + 'px';
-    sheet.style.width = gh.w + 'px';
-    sheet.style.height = gh.h + 'px';
+    sheet.style.left = '0';
+    sheet.style.width = fr.w + 'px';
+    sheet.style.height = fr.h + 'px';
     sheet.style.setProperty('--turn-back', pageBG());
     var shade = document.createElement('i');
     shade.className = 'turnshade';
@@ -423,10 +441,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     page.className = 'turnpage';
     var node = gh.node;
     node.style.position = 'absolute';
-    node.style.top = '0';
-    node.style.left = '0';
-    node.style.width = '100%';
-    node.style.height = '100%';
+    node.style.top = (gh.top - fr.top) + 'px';
+    node.style.left = gh.left + 'px';
+    node.style.width = gh.w + 'px';
+    node.style.height = gh.h + 'px';
     node.style.margin = '0';
     node.style.overflow = 'hidden';
     node.style.background = pageBG();

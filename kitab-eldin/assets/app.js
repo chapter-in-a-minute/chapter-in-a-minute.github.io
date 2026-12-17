@@ -724,32 +724,67 @@
       var r = main.querySelector('.reader');
       if(!r) { OUT = null; return; }
       var rc = r.getBoundingClientRect();
-      OUT = {node:r.cloneNode(true), fwd:!!fwd, top:rc.top, left:rc.left, w:rc.width, h:rc.height, sy:window.scrollY || 0};
+      OUT = {node:r.cloneNode(true), fwd:!!fwd, top:rc.top, left:rc.left, w:rc.width, h:rc.height};
     }catch(e){ OUT = null; }
+  }
+  /* لون الورقة: خلفية الصفحة على body مش على الصندوق اللي بيتنسخ */
+  function pageBG(){
+    var c = '';
+    try{ c = getComputedStyle(document.body).backgroundColor; }catch(e){}
+    if(!c || /rgba\(0, 0, 0, 0\)|transparent/.test(c)){ try{ c = getComputedStyle(document.documentElement).backgroundColor; }catch(e){} }
+    return (c && !/rgba\(0, 0, 0, 0\)/.test(c)) ? c : '#f6efe2';
+  }
+  /* ورقة التقليب = الصفحة المعروضة كلها (قرار أبونا ١٧ ديسمبر ٢٠٢٦):
+     عرض الشاشة كله، من تحت الشريط الثابت لآخر الشاشة — مفيش شرايط
+     ثابتة على الجنب ولا تحت. نفس الحساب في التطبيقات اللي بتقلب. */
+  /* قرار أبونا: الورقة بتقلب من تحت الهيدر (false) ولا من أول بكسل (true) — سطر واحد */
+  var PT_FULL_PAGE = true;
+  function pageFrame(){
+    var top = 0, bottom = window.innerHeight;
+    var hd = document.querySelector('.appbar');
+    if(!PT_FULL_PAGE && hd){
+      var cs = getComputedStyle(hd);
+      if(cs.position === 'fixed' || cs.position === 'sticky'){
+        var hb = hd.getBoundingClientRect().bottom;
+        if(hb > 0 && hb < bottom) top = Math.round(hb);
+      }
+    }
+    return { top: top, left: 0, w: window.innerWidth, h: Math.max(160, bottom - top) };
   }
   function playGhost(){
     var gh = OUT; OUT = null;
     if(!gh || !gh.node || reducedMotion()) return;
+    var fr = pageFrame();
     var wrap = document.createElement('div');
     wrap.className = 'foldwrap';
+    wrap.style.zIndex = '9000';
+    /* الورقة بتاخد الشاشة كلها، والصفحة اللي بتخرج بتفضل في مكانها جواها */
+    var paper = document.createElement('div');
+    paper.className = 'rdghost ' + (gh.fwd ? 'outL' : 'outR');
+    paper.style.position = 'absolute';
+    paper.style.top = fr.top + 'px';
+    paper.style.left = '0';
+    paper.style.width = fr.w + 'px';
+    paper.style.height = fr.h + 'px';
+    paper.style.background = pageBG();
     var node = gh.node;
-    node.className = 'reader rdghost ' + (gh.fwd ? 'outL' : 'outR');
+    node.className = 'reader';
     node.removeAttribute('style');
     node.style.position = 'absolute';
-    node.style.top = (gh.top - gh.sy) + 'px';
+    node.style.top = (gh.top - fr.top) + 'px';
     node.style.left = gh.left + 'px';
     node.style.width = gh.w + 'px';
     node.style.height = gh.h + 'px';
     node.style.overflow = 'hidden';
     node.style.margin = '0';
-    node.style.background = getComputedStyle(document.body).backgroundColor;
-    wrap.appendChild(node);
+    paper.appendChild(node);
     var roll = document.createElement('i');
     roll.className = 'curlroll';
-    roll.style.top = (gh.top - gh.sy) + 'px';
-    roll.style.height = gh.h + 'px';
-    roll.style.left = (gh.fwd ? (gh.left - 19) : (gh.left + gh.w - 19)) + 'px';
-    wrap.appendChild(roll);
+    roll.style.top = '0';
+    roll.style.height = fr.h + 'px';
+    roll.style.left = (gh.fwd ? -19 : (fr.w - 19)) + 'px';
+    paper.appendChild(roll);
+    wrap.appendChild(paper);
     document.body.appendChild(wrap);
     wrap.classList.add(gh.fwd ? 'outF' : 'outB');
     var foldMs = FLIP_DURATION + 60;

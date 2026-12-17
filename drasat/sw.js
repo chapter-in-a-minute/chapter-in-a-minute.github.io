@@ -12,7 +12,7 @@
   var APP = 'drasat';
   var PREFIXES = ["drasat-"];
   var SCOPE_PATH = '/drasat/';
-  var DEPS = ["/boot-guard.js"];
+  var DEPS = ["/boot-guard.js", "/vcons.css?v=1"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data: https://api.web3forms.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-var ASSETS = ['./', './index.html', './app.css', './app.js', './data.core.js',
+var ASSETS = ['/vcons.css?v=1','./', './index.html', './app.css', './app.js', './data.core.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './icons/icon-512-maskable.png', '/boot-guard.js', '/update-pill.js'];

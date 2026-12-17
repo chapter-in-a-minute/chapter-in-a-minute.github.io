@@ -12,7 +12,7 @@
   var APP = 'agpeya';
   var PREFIXES = ["agpeya-"];
   var SCOPE_PATH = '/agpeya/';
-  var DEPS = ["/boot-guard.js", "/update-pill.js", "/build-watch.js", "/fonts/"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/build-watch.js", "/fonts/", "/vcons.css?v=1"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data: https://api.web3forms.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'agpeya-20261217-2110';
+const BUILD = 'agpeya-20261217-2140';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-var ASSETS = [
+var ASSETS = ['/vcons.css?v=1',
   './',
   './index.html',
   './app.css',

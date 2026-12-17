@@ -1,7 +1,7 @@
 /* العقيدة — عامل الخدمة: أوفلاين كامل بعد أول فتح، وكاش مستقل باسمه هو فقط */
-var V = 'aqida-20261217-2018';
+var V = 'aqida-20261217-2145';
 var OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100dvh"><div style="background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px;text-align:center">التطبيق ما فتحش صح — جرّب تفتحه من النت مرة واحدة.</div></body></html>';
-var CORE = [
+var CORE = ['/vcons.css?v=1',
   './', 'index.html', 'app.css', 'pascha.css', 'df.css', 'aq.css', 'app.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',

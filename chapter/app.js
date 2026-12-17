@@ -1990,6 +1990,17 @@ async function viewChapter(b, kIn, keepTab) {
                 if (e.key === 'ArrowLeft') nav(m2.dataset.nx);
                 if (e.key === 'ArrowRight') nav(m2.dataset.pv);
             });
+            /* جنب الشاشة بيقلّب لنفس الصفحة اللي بيسحبها الـswipe */
+            edgeTurn({
+                go: dir => {
+                    const m3 = document.querySelector('#app main');
+                    if (!m3) return false;
+                    const to = dir > 0 ? m3.dataset.nx : m3.dataset.pv;
+                    if (!to) return false;
+                    nav(to);
+                    return true;
+                }
+            });
         }
     }
     if (!keepTab) window.scrollTo(0, 0);
@@ -2169,17 +2180,39 @@ function pageBG() {
     return c || '#f6efe2';
 }
 
-/* بنقيس منطقة القراءة بس — مفيش نسخ DOM خالص */
+/* ورقة التقليب = الصفحة المعروضة كلها (قرار أبونا ١٧ ديسمبر ٢٠٢٦):
+   عرض الشاشة كله، من تحت الهيدر الثابت لآخر الشاشة — مفيش شرايط ثابتة
+   على الجنب ولا تحت. نفس الحساب في التطبيقات اللي بتقلب. */
+  /* قرار أبونا: الورقة بتقلب من تحت الهيدر (false) ولا من أول بكسل (true) — سطر واحد */
+  var PT_FULL_PAGE = true;
+function pageFrame() {
+    let top = 0, bottom = window.innerHeight;
+    const hd = $app.querySelector('header.top') || document.querySelector('header.top');
+    if (!PT_FULL_PAGE && hd) {
+        const cs = getComputedStyle(hd);
+        if (cs.position === 'fixed' || cs.position === 'sticky') {
+            const hb = hd.getBoundingClientRect().bottom;
+            if (hb > 0 && hb < bottom) top = Math.round(hb);
+        }
+    }
+    return { top: top, left: 0, w: window.innerWidth, h: Math.max(160, bottom - top) };
+}
+
+/* بناخد صورة من الصفحة الظاهرة كلها قبل ما تتغير — الورقة بتشيلها */
 function measurePage(fwd) {
     LEAF_OUT = null;
     const m = $app.querySelector('main');
     if (!m || !m.firstElementChild) return;
     const r = m.getBoundingClientRect();
     if (r.bottom < 40) return;
-    const hd = $app.querySelector('header.top');
-    const top = Math.max(r.top, hd ? hd.getBoundingClientRect().bottom : 0, 0);
-    LEAF_OUT = { top: top, left: r.left, w: r.width,
-        h: Math.max(200, Math.min(r.bottom, innerHeight) - top), fwd: fwd };
+    let node = null;
+    try {
+        node = m.cloneNode(true);
+        node.removeAttribute('id');
+        node.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+        node.querySelectorAll('audio,video').forEach(el => el.remove());
+    } catch (e) { node = null; }
+    LEAF_OUT = { node: node, top: r.top, left: r.left, w: r.width, h: r.height, fwd: fwd };
 }
 
 /* لون الورقة */
@@ -2192,19 +2225,21 @@ function pageBG() {
     return c && !/rgba\(0, 0, 0, 0\)/.test(c) ? c : '#f5efe3';
 }
 
-/* ورقة اصطناعية: مفيش أي محتوى جواها — ورق بلون الصفحة، حرفها الحر مقوّس،
-   ظل ناعم عند الحرف، وظل تاني منفصل تحتها على الصفحة الجديدة. */
+/* الورقة: عرض الشاشة كله، وفيها صورة الصفحة اللي بتخرج في مكانها بالظبط،
+   حرفها الحر مقوّس، وظل ناعم عند الحرف، وظل تاني منفصل تحتها. */
 function buildLeaf(gh) {
+    const fr = pageFrame();
     const wrap = document.createElement('div');
     wrap.className = 'foldwrap ' + (gh.fwd ? 'outF' : 'outB');
-    wrap.style.top = gh.top + 'px';
-    wrap.style.height = gh.h + 'px';
+    wrap.style.zIndex = '9000';
+    wrap.style.top = fr.top + 'px';
+    wrap.style.height = fr.h + 'px';
     const sheet = document.createElement('div');
     sheet.className = 'turnsheet';
     sheet.style.top = '0';
-    sheet.style.left = gh.left + 'px';
-    sheet.style.width = gh.w + 'px';
-    sheet.style.height = gh.h + 'px';
+    sheet.style.left = '0';
+    sheet.style.width = fr.w + 'px';
+    sheet.style.height = fr.h + 'px';
     sheet.style.setProperty('--turn-back', pageBG());
     const shade = document.createElement('i');
     shade.className = 'turnshade';
@@ -2214,12 +2249,84 @@ function buildLeaf(gh) {
     clip.className = 'turnclip';
     const paper = document.createElement('div');
     paper.className = 'turnpaper';
+    /* الصفحة اللي بتخرج بتبان على الورقة نفسها — مش ورقة فاضية بتعدي */
+    if (gh.node) {
+        const n = gh.node;
+        n.style.position = 'absolute';
+        n.style.top = (gh.top - fr.top) + 'px';
+        n.style.left = gh.left + 'px';
+        n.style.width = gh.w + 'px';
+        n.style.height = gh.h + 'px';
+        n.style.margin = '0';
+        n.style.overflow = 'hidden';
+        n.style.background = 'transparent';
+        n.style.boxShadow = 'none';
+        paper.appendChild(n);
+    }
     clip.appendChild(paper);
     leaf.appendChild(clip);
     sheet.appendChild(shade);
     sheet.appendChild(leaf);
     wrap.appendChild(sheet);
     return { wrap, leaf };
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ضغط على جنب الشاشة للتقليب (قرار أبونا ١٧ ديسمبر ٢٠٢٦)
+   شمال الشاشة = الصفحة الجاية · يمينها = الصفحة اللي فاتت — الترتيب العربي
+   (القراءة من اليمين للشمال). عرض المنطقة ٢٢٪ من عرض الشاشة، وبارتفاع
+   المحتوى الظاهر. مش بتشتغل على زرار أو لينك أو حقل إدخال أو تحديد نص،
+   ولا على سحب/تمرير، ولا على الهيدر/الفوتر الثابتين، ولا وفيه مودال مفتوح.
+   ══════════════════════════════════════════════════════════════════ */
+function edgeTurn(opt) {
+    const EDGE = 0.22, MOVED = 12, LONG = 600, GAP = 380;
+    let down = null, last = 0;
+    const SKIP = 'a,button,input,select,textarea,summary,label,[role="button"],[contenteditable="true"],' +
+        '.btn,.vref,.vbox,.verse,.tfig,.choice,.choices,.reveal,.ansbox,.pbtn,.scard,.qitem,.tocn,' +
+        '.rdpart,.rdidx,.rdbtn,.appbar,.bar,.foot,footer,header,.sheet,.sov,.dw,.datewheel,.modal,.updpill,.totop,.foldwrap';
+    function inside(el, x, y) {
+        const fr = pageFrame();
+        if (y < fr.top - 2 || y > fr.top + fr.h + 2) return false;
+        if (el && el.closest && el.closest(SKIP)) return false;
+        return true;
+    }
+    function blocked() {
+        try {
+            if (opt.blocked && opt.blocked()) return true;
+            const o = document.querySelector('[role="dialog"],.sheet:not([hidden]),.modal,.sov:not([hidden]),.dw,.datewheel,.shw.open');
+            if (o) {
+                const cs = getComputedStyle(o), r = o.getBoundingClientRect();
+                if (r.width > 40 && r.height > 40 && cs.visibility !== 'hidden' && cs.opacity !== '0' && cs.display !== 'none') return true;
+            }
+        } catch (e) { }
+        return false;
+    }
+    document.addEventListener('pointerdown', e => {
+        if (e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)) { down = null; return; }
+        down = { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target };
+    }, true);
+    document.addEventListener('pointercancel', () => { down = null; }, true);
+    document.addEventListener('pointerup', e => {
+        const d = down; down = null;
+        if (!d) return;
+        if (Date.now() - d.t > LONG) return;                                   /* ضغطة طويلة = تحديد نص */
+        if (Math.abs(e.clientX - d.x) > MOVED || Math.abs(e.clientY - d.y) > MOVED) return;  /* سحب = تمرير */
+        if (blocked() || !inside(d.el, d.x, d.y)) return;
+        try { const s = window.getSelection(); if (s && String(s).length > 1) return; } catch (err) { }
+        const w = window.innerWidth;
+        if (!w) return;
+        let dir = 0;
+        if (d.x < w * EDGE) dir = 1;
+        else if (d.x > w * (1 - EDGE)) dir = -1;
+        if (!dir) return;
+        const now = Date.now();
+        if (now - last < GAP) return;
+        last = now;
+        /* بعد ما الضغطة نفسها تخلص، عشان ما تنقلش الصفحة تحت الإيد */
+        setTimeout(() => {
+            if (opt.go(dir)) { try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) { } }
+        }, 0);
+    }, true);
 }
 
 function leafIn() {

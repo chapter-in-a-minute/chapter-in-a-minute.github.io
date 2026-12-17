@@ -13,7 +13,7 @@
   var VERSION = 'bida3-20261217-1959';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
-  var SHELL = [
+  var SHELL = ['/vcons.css?v=1',
     './', 'index.html', 'app.css', 'bid.css', 'app.js',
     'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
     'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',

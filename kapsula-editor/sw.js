@@ -12,7 +12,7 @@
   var APP = 'siyagha';
   var PREFIXES = ["kapsula-editor-shell-", "kapsula-editor-imm-"];
   var SCOPE_PATH = '/kapsula-editor/';
-  var DEPS = ["/update-pill.js", "/shared/datewheel.js", "/shared/datewheel.css"];
+  var DEPS = ["/update-pill.js", "/shared/datewheel.js", "/shared/datewheel.css", "/vcons.css?v=1"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -145,7 +145,7 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = '39f5a44c14-1959';
+const BUILD = '39f5a44c14-2145';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ function bustReq(req) {
 const SHELL = 'kapsula-editor-shell-' + BUILD;
 const IMMC = 'kapsula-editor-imm-' + BUILD;
 const PREV = ['kapsula-editor-shell-b19c40d7e2', 'kapsula-editor-imm-b19c40d7e2', 'kapsula-editor-shell-143611bfdb', 'kapsula-editor-shell-0fd050aab8', 'kapsula-editor-shell-c56a224f3b', 'kapsula-editor-shell-c1ed140637', 'kapsula-editor-imm-c1ed140637', 'kapsula-editor-shell-d38d5ad921', 'kapsula-editor-imm-d38d5ad921', 'kapsula-editor-shell-a1c77d354c', 'kapsula-editor-imm-a1c77d354c', 'kapsula-editor-shell-b8a156e48c', 'kapsula-editor-imm-b8a156e48c', 'a4ebf5f6b5', 'c6573d043a', 'kapsula-editor-shell-88719b55c8', 'kapsula-editor-imm-88719b55c8', 'kapsula-editor-shell-a6e65668be', 'kapsula-editor-imm-a6e65668be', 'kapsula-editor-shell-b3393becea-rb1', 'kapsula-editor-imm-b3393becea-rb1', 'kapsula-editor-shell-4bbc1e27a3', 'kapsula-editor-imm-4bbc1e27a3', 'kapsula-editor-shell-b3393becea', 'kapsula-editor-imm-b3393becea', 'kapsula-editor-shell-1d08a08c90', 'kapsula-editor-imm-1d08a08c90', 'kapsula-editor-shell-302429fc47', 'kapsula-editor-imm-302429fc47', 'kapsula-editor-shell-97ab39007d', 'kapsula-editor-imm-97ab39007d', 'kapsula-editor-shell-2c0d6719bd', 'kapsula-editor-imm-2c0d6719bd', 'kapsula-editor-shell-3f3af1ce68', 'kapsula-editor-imm-3f3af1ce68', 'kapsula-editor-shell-437b019223', 'kapsula-editor-imm-437b019223', 'kapsula-editor-shell-2aa5c0f0ee', 'kapsula-editor-imm-2aa5c0f0ee', 'kapsula-editor-shell-cfe9d737fa', 'kapsula-editor-imm-cfe9d737fa', 'kapsula-editor-shell-7a7151116b', 'kapsula-editor-imm-7a7151116b']; /* النسخة القديمة تفضل للصفحات المفتوحة */
-const IMMUTABLE = [
+const IMMUTABLE = ['/vcons.css?v=1',
   'fonts/amiri-400.c35e08d6.woff2',
   'fonts/amiri-700.eab4a738.woff2',
   'fonts/aref-ruqaa.616342d1.woff2',
