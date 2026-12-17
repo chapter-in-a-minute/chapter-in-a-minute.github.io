@@ -875,7 +875,7 @@ function srcBadge(t) {
     return 'مرجع';
 }
 /* وسم مصدر المادة (طلب أبونا ١٧ ديسمبر ٢٠٢٦): من مقالات د. غالي · من تفسير القمص تادرس · من كتب الآباء */
-const ORIGIN_LBL = { ghaly: 'من مقالات د. غالي', tadros: 'من تفسير القمص تادرس', fathers: 'من كتب الآباء' };
+const ORIGIN_LBL = { ghaly: 'من مقالات د. غالي', tadros: 'من تفسير القمص تادرس', fathers: 'من كتب الآباء', app: 'محتوى سابق' };
 function apoloBoxes(list, kind, openIdx, offset) {
     return list.map((b, i) => {
         let inner = '';
