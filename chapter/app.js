@@ -378,7 +378,7 @@ async function getSum(b) {
 }
 /* زر «النقاط» مخفي بأمر أبونا (٦:٠٩ م: «في تطبيق اصحاح الغي زر النقاط لا داعي له»).
    سويتش «مختصر ⇄ مفصّل» جوه فرع النقاط سايب زي ما هو — بيشتغل بس لو التاب رجع يومًا. */
-const NEW_TABS = [['bg', 'الخلفية'], ['tafsir', 'التفسير']];
+const NEW_TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['tafsir', 'التفسير']];
 /* الخلفيات الموسّعة (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/bg-<bookId>.json فيه خلفية يهودية/يونانية/جغرافية.
    بيتحمّل lazy، ولو الملف 404 أو الأقسام فاضية التاب بيفضل زي ما هو. */
 const BG_FULL = {}, BG_STATE = {};
@@ -1614,7 +1614,7 @@ function centerTabs() {
         }
     } catch (e) { }
 }
-let curTab = 'sum';   /* الافتتاحي «ملخص» (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
+let curTab = 'text';   /* الافتتاحي «النص» (قرار أبونا ١٧ ديسمبر ٢٠٢٦ مساءً: النص أول تاب وأول حاجة يشوفها) */
 let ptIndex = 0;
 let pending = null;
 /* ---------- aids de lecture ---------- */
@@ -1684,7 +1684,7 @@ async function viewChapter(b, kIn, keepTab) {
     const n = ent ? ck(ent) : String(kIn);   // مفتاح الإصحاح: رقمه، أو «3b» لو نسخة التتمة
     if (last && (last.b !== b.id || last.n !== n)) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); } else if (!last) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); }
     const key = posKey(b, n), st = getPos(key);
-    if (!keepTab) { curTab = st.tab || 'sum'; ptIndex = st.pt || 0; }
+    if (!keepTab) { const _c0 = chByKey(b, kIn); curTab = st.tab || ((_c0 && _c0.p) ? 'text' : 'sum'); ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
     topSub = 'الإصحاح ' + arsc(cnum) + (ent && ent.add ? ' (تتمة)' : '');
     /* قبل ما الهيكل يتغيّر: قيس منطقة القراءة عشان الورقة تعدي عليها */
@@ -1712,7 +1712,7 @@ async function viewChapter(b, kIn, keepTab) {
     if (SUM_STATE[b.id] === undefined) { getSum(b).then(j => { if (j && curTab !== 'sum') viewChapter(b, n, true); }); }
     if (BG_STATE[b.id] === undefined) { getBgFull(b).then(j => { if (j) viewChapter(b, n, true); }); }
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id, n);
-    if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0];   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
+    if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'text') ? 'text' : (tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0]);   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
     SRC_TXT = ch._src || {};
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(chTotal(b))}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
 
