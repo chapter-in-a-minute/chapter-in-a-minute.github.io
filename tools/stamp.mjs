@@ -113,4 +113,26 @@ if (fs.existsSync(dfDir + '/data/axes.json')) {
   }
 }
 
+// ===== ٤) items_total في data/build.json = مجموع بنود المحاور (مش مكتوب بإيد) =====
+if (fs.existsSync(dfDir + '/data/build.json')) {
+  const bp = dfDir + '/data/build.json';
+  const bd = JSON.parse(fs.readFileSync(bp, 'utf8'));
+  const axisDir3 = dfDir + '/data/axis';
+  let total = 0;
+  for (const f of fs.readdirSync(axisDir3)) {
+    if (!f.endsWith('.json')) continue;
+    total += (JSON.parse(fs.readFileSync(axisDir3 + '/' + f, 'utf8')).items || []).length;
+  }
+  if (bd.items_total === total) {
+    console.log('stamp: build.json items_total in sync — ' + total);
+  } else if (checkOnly) {
+    console.error('stamp: BUILD ITEMS_TOTAL MISMATCH — build.json=' + bd.items_total + ' actual=' + total);
+    failed = true;
+  } else {
+    bd.items_total = total;
+    fs.writeFileSync(bp, JSON.stringify(bd));
+    console.log('stamp: build.json items_total -> ' + total);
+  }
+}
+
 process.exit(failed ? 1 : 0);
