@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kaps-v92';
+const BUILD = 'kaps-v94';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-const SHELL=['./','index.html','fonts/amiri-400.woff2','fonts/amiri-700.woff2','fonts/plex400.woff2','fonts/plex700.woff2','appbar.css','appbar.js','data.json','manifest.json','icon-192.png','/boot-guard.js', '/update-pill.js', '/shared/datewheel.css', '/shared/datewheel.js'];
+const SHELL=['./','index.html','sw.js','fonts/amiri-400.woff2','fonts/amiri-700.woff2','fonts/plex400.woff2','fonts/plex700.woff2','appbar.css','appbar.js','data.json','manifest.json','icon-192.png','/boot-guard.js', '/update-pill.js', '/shared/datewheel.css', '/shared/datewheel.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0))))) });
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 /* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
@@ -219,19 +219,15 @@ function navTO(req) {
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const u=new URL(e.request.url);
-  if(u.origin!==location.origin)return; /* طلبات أي أصل تاني بتعدّي للشبكة زي ما هي، ومش بتتخزن في كاش التطبيق */
-  const core=/(\/|index\.html|data\.json|manifest\.json|sw\.js)$/.test(u.pathname);
-  if(core){if(e.request.mode==='navigate'){healShell();e.respondWith(navTO(e.request));return}e.respondWith(fetch(e.request,{cache:'reload'}).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(e.request,cp));return res}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(h=>h||caches.match('index.html')).then(h=>h||offline())));return}
-  /* b17: الكود (CSS/JS) الشبكة الأول بمهلة، والكاش احتياطي. */
-  if (/\.(css|js)$/.test(u.pathname)) {
-    e.respondWith(Promise.race([
-      fetch(bustReq(e.request)),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 1200))
-    ]).then(res => { if (res && res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(e.request, cp)).catch(() => { }); } return res; })
-      .catch(() => caches.match(e.request).then(h => h || caches.match('index.html'))));
+  if(u.origin!==location.origin)return;
+  /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): القشرة والكود مربوطة بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
+     الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
+  if(e.request.mode==='navigate'){
+    healShell();
+    e.respondWith(caches.open(V).then(c=>c.match('index.html',{ignoreSearch:true}).then(h=>h||c.match('./')).then(h=>h||navTO(e.request))));
     return;
   }
-  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{
-    if(res.ok&&u.origin===location.origin){const cp=res.clone();caches.open(V).then(c=>c.put(e.request,cp))}
-    return res}).catch(()=>caches.match('index.html'))));
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{
+    if(res&&res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(e.request,cp)).catch(()=>{})}
+    return res}).catch(()=>caches.match('index.html',{ignoreSearch:true}).then(h=>h||offline()))));
 });
