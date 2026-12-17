@@ -100,7 +100,9 @@ button,.tbtn,.ib,.qc,.clr{min-height:44px;min-width:44px}
 /* livelier layer:icons, press feedback, progress grow, check pop */
 a.card .nm::before{content:"";display:inline-block;width:2.1rem;height:2.1rem;margin-inline-end:.5rem;border-radius:50%;background:var(--soft);border:1.5px solid var(--gold);vertical-align:middle;transition:transform .25s;
   -webkit-mask:var(--ic) center/60% no-repeat;mask:var(--ic) center/60% no-repeat;background-image:none;background-color:var(--gold)}
+@media (hover: hover) and (pointer: fine){
 a.card:hover .nm::before{transform:scale(1.06)}
+}
 /* أيقونات مرسومة بدل الإيموجي: نفس الشكل على كل الأجهزة */
 a.card[href$="/afrah"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><circle cx='9' cy='14' r='5'/><circle cx='15' cy='14' r='5'/><path d='M12 5.5 10.4 3h3.2z'/></svg>")}
 a.card[href$="/eyad"]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><path d='M12 3c2.2 2.4 3.4 4.3 3.4 6.2A3.4 3.4 0 0 1 12 12.6a3.4 3.4 0 0 1-3.4-3.4C8.6 7.3 9.8 5.4 12 3z'/><path d='M10.2 12.6h3.6V21h-3.6z'/><path d='M8.4 21h7.2'/></svg>")}
@@ -210,7 +212,9 @@ header.top a[aria-label="رجوع"]{display:inline-flex;align-items:center;justi
 
 @media (prefers-reduced-motion:no-preference){
   a.card,a.row{transition:transform .18s cubic-bezier(.2,.75,.3,1),box-shadow .18s}
-  a.card:hover,a.row:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(90,60,30,.18)}
+  @media (hover: hover) and (pointer: fine){
+    a.card:hover,a.row:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(90,60,30,.18)}
+  }
 }
 @media (prefers-reduced-motion:reduce){a.card,a.row,.item{animation:none;transition:none}}
 

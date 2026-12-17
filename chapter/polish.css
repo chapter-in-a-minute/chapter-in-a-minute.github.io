@@ -201,7 +201,9 @@ html body #app#app#app#app#app .v{
   scroll-margin-top:calc(var(--appbar-h,56px) + 18px);
   transition:background-color .16s ease,border-color .16s ease
 }
+@media (hover: hover) and (pointer: fine){
 html body #app#app#app#app#app .v:hover{background:rgba(176,141,63,.07)}
+}
 html body #app#app#app#app#app .v b{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   min-width:21px!important;height:21px!important;margin-inline-end:8px!important;

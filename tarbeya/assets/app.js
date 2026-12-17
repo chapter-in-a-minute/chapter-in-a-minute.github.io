@@ -180,7 +180,7 @@
     var q = document.getElementById('q');
     if(q){ q.addEventListener('input', function(){ onSearch(q.value); }); }
     chipT.textContent = opts.chip || '';
-    chipBack.setAttribute('href', '#/');
+    if(chipBack) chipBack.setAttribute('href', '#/');   /* الزرار المخفي اتشال (١٧ ديسمبر ٢٠٢٦) */
     chip.classList.toggle('has-back', !isHome);
   }
 
@@ -473,7 +473,14 @@
 
   /* ---------- الستارة والرجوع ---------- */
   var lastY = 0, ticking = false, hiddenBar = false;
-  function measureBar(){ root.style.setProperty('--hdr', bar.offsetHeight+'px'); }
+  /* حارس ضد حلقة MutationObserver (١٧ ديسمبر ٢٠٢٦): الكتابة على نفس القيمة بترجّع
+     attribute mutation على <html>، فالمراقب بيلفّ. مفيش كتابة إلا لو الرقم اتغيّر فعلًا. */
+  function measureBar(){
+    var h = bar.offsetHeight + 'px';
+    if (root.__hdr === h) return;
+    root.__hdr = h;
+    root.style.setProperty('--hdr', h);
+  }
   function onScroll(){
     if(ticking) return;
     ticking = true;

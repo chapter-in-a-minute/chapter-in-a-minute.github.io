@@ -21,7 +21,9 @@
 .aqcard{display:flex;flex-direction:column;gap:4px;text-align:start;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--teal);border-radius:16px;padding:10px 12px;min-height:96px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .aqcard.t-gold{border-inline-start-color:var(--gold)}
 .aqcard.t-indigo{border-inline-start-color:#6b62b8}
+@media (hover: hover) and (pointer: fine){
 .aqcard:hover{box-shadow:0 4px 12px rgba(0,0,0,.14)}
+}
 .aqcard .aqn{font-family:var(--font-pt);font-weight:700;font-size:calc(18px*var(--z));line-height:1.45;color:var(--ink)}
 .aqcard .aqd{font-size:calc(15px*var(--z));line-height:1.5;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .aqcard .aqm{margin-top:auto;font-size:calc(13.8px*var(--z));line-height:1.4;color:var(--teal);font-weight:700}

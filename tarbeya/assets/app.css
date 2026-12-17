@@ -453,7 +453,10 @@ html[data-theme="dark"] .ansbox.missing{background:#2a1c22;border-color:#5c3542}
   unicode-bidi:isolate;display:inline-block;vertical-align:baseline;
   -webkit-tap-highlight-color:transparent;
 }
-.vref:hover,.vref:focus-visible{background:var(--verse-mark)}
+.vref:focus-visible{background:var(--verse-mark)}
+@media (hover: hover) and (pointer: fine){
+  .vref:hover{background:var(--verse-mark)}
+}
 .vref.on{background:var(--verse-mark);border-bottom-color:transparent}
 .vcit{white-space:nowrap;display:inline-block}
 .vbox{margin:0}
@@ -569,3 +572,13 @@ html[data-theme="dark"] .tfig-badge{background:var(--tfig-wine);color:#241d17}
 /* الآية المقتبسة جوه الفقرة: أحمر لحد ٥ سطور، وبعدها لون النص العادي */
 .aq{color:var(--verse)}
 .aq.aq-long{color:var(--navy)}
+
+/* تركيز الكيبورد واضح (١٧ ديسمبر ٢٠٢٦): ٣px بلون الذهب + فراغ ٣px.
+   بيظهر بس لما الجهاز يستخدم كيبورد — الماوس واللمس شكلهم ما بيتغيّرش. */
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,[role="button"]:focus-visible{
+  outline:3px solid var(--gold,#b08a3a)!important;outline-offset:3px;border-radius:inherit}
+html[data-theme="night"] a:focus-visible,html[data-theme="night"] button:focus-visible,
+html[data-theme="night"] [tabindex]:focus-visible,html[data-theme="night"] [role="button"]:focus-visible,
+html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="button"]:focus-visible{
+  outline-color:var(--gold2,#e5bd6a)!important}
