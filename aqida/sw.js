@@ -1,11 +1,13 @@
 /* العقيدة — عامل الخدمة: أوفلاين كامل بعد أول فتح، وكاش مستقل باسمه هو فقط */
-var V = 'aqida-20261215-2240';
+var V = 'aqida-20261217-2250';
+var OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100dvh"><div style="background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px;text-align:center">التطبيق ما فتحش صح — جرّب تفتحه من النت مرة واحدة.</div></body></html>';
 var CORE = [
   './', 'index.html', 'app.css', 'pascha.css', 'df.css', 'aq.css', 'app.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
   'fonts/amiri-display-700.woff2', 'fonts/plex400.woff2', 'fonts/plex700.woff2',
-  'data/axes.json'
+  'data/axes.json',
+  './data/axes.json', './data/bab/1.json', './data/bab/10.json', './data/bab/2.json', './data/bab/3.json', './data/bab/4.json', './data/bab/5.json', './data/bab/6.json', './data/bab/7.json', './data/bab/8.json', './data/bab/9.json'
 ];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -23,21 +25,18 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  var isShell = /\.(html|js|css)(\?|$)/.test(url.pathname) || url.pathname.endsWith('/');
-  if (isShell) {
-    e.respondWith(fetch(req).then(function (r) {
-      var cp = r.clone();
-      caches.open(V).then(function (c) { c.put(req, cp); });
-      return r;
-    }).catch(function () { return caches.match(req).then(function (m) { return m || caches.match('index.html'); }); }));
-    return;
-  }
-  e.respondWith(caches.match(req).then(function (m) {
-    if (m) return m;
-    return fetch(req).then(function (r) {
-      var cp = r.clone();
-      caches.open(V).then(function (c) { c.put(req, cp); });
-      return r;
-    });
-  }));
+  var isNav = req.mode === 'navigate';
+  /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
+     الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
+  e.respondWith(
+    caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
+      .then(function (h) { return h || (isNav ? caches.match('./index.html', { ignoreSearch: true }) : null); })
+      .then(function (hit) {
+        if (hit) return hit;
+        return fetch(req).then(function (r) {
+          if (r && r.ok) { var cp = r.clone(); caches.open(V).then(function (c) { c.put(isNav ? './index.html' : req, cp); }).catch(function () { }); }
+          return r;
+        }).catch(function () { return isNav ? new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }) : new Response('', { status: 504 }); });
+      })
+  );
 });
