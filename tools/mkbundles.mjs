@@ -50,6 +50,13 @@ const dirJson = d => {
   return o;
 };
 
+/* Do not replace good bundles with empty ones if run on the published export. */
+for (const b of books) {
+  for (const f of [b.file, b.meta, b.ap].filter(Boolean)) {
+    if (!has(path.join(DATA, f))) throw new Error('Bundle sources absent. Run from the unpruned authoring checkout: ' + f);
+  }
+}
+
 const manifest = { version: 'x', generated: new Date().toISOString(), bundles: [] };
 const add = (id, kind, name, obj, ids) => {
   const w = write(id, obj);
@@ -124,7 +131,7 @@ add('enc', 'enc', 'الموسوعة الكنسية', enc, Object.keys(enc));
 /* فهرس خلفيات الكتاب */
 const khm = {};
 if (has(path.join(DATA, 'khelfa-map.json'))) khm.map = rd(path.join(DATA, 'khelfa-map.json'));
-add('khelfa-map', 'khelfa', 'فهرس خلفيات الكتاب', khm, Object.keys(khm));
+add('khelfa-map', 'khelfa-map', 'فهرس خلفيات الكتاب', khm, Object.keys(khm));
 /* apolo2 (كروت الكلمات) */
 const ap2 = { books: {} };
 for (const f of fs.readdirSync(DATA)) if (/^apolo2\.p\d+\..*\.json$/.test(f)) { const j = rd(path.join(DATA, f)); Object.assign(ap2.books, j.books || {}); }

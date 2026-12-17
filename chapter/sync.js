@@ -4,14 +4,15 @@
    كل حزمة بتتخزن في كاش دائم (ch-bundles) — يعني صفر تنزيل متكرر عند كل فتحة. */
 (function () {
   var MAN = 'data/bundle/manifest.json';
-  var KEY = 'chapter-bundles.v2';      /* v2: أنواع الحزم الجديدة (ملخصات · خلفيات · دفاعيات الإصحاح · الموسوعة) */
+  var KEY = 'chapter-bundles.v3';      /* v3: الأوفلاين مربوط ببصمة النسخة المخزّنة */
+  var LEGACY = 'chapter-bundles.legacy-hashes.v1';
   var BUILT = 'chapter-content.v1';    /* بصمة محتوى books.json: لما تتغيّر بنمسح كاش الملفات المفردة مرة واحدة */
   var CACHE = 'ch-bundles';
   var DATA_CACHE = 'ekhah-data';
   /* الحزم الصغيرة بتتنزّل تلقائي على أي شبكة؛ الكبيرة على Wi-Fi أو بزرار «نزّل كل المحتوى» */
   var AUTO = { apolo: 1, meta: 1, chmeta: 1, apbook: 1, apolo2: 1 };
   var MEM_MAX = 3;                     /* أقصى عدد حزم مفكوكة في الذاكرة (حماية من نفاد الذاكرة على الموبايل) */
-  var mem = {}, memOrder = [], MANIFEST = null, running = false, queue = null;
+  var mem = {}, memOrder = [], MANIFEST = null, manifestP = null, running = false, queue = null, pending = {}, legacyChecked = {};
 
   function st() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
@@ -32,71 +33,90 @@
     memOrder.push(id);
     while (memOrder.length > MEM_MAX) { var o = memOrder.shift(); delete mem[o]; }
   }
-  /* تنزيل حزمة واحدة (أو قراءتها من الكاش الدائم) وفكّها */
-  function getJson(url) {
-    if (!window.caches) return fetch(url).then(decompress);
-    return caches.open(CACHE).then(function (c) {
-      return c.match(url).then(function (hit) {
-        if (hit) return decompress(hit.clone());
-        return fetch(url).then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          try { c.put(url, r.clone()).catch(function () { }); } catch (e) { }
-          return decompress(r);
-        });
-      });
-    });
+  function oldHashes() { try { return JSON.parse(localStorage.getItem(LEGACY) || '{}'); } catch (e) { return {}; } }
+  function markOld(b) {
+    legacyChecked[b.id] = b.hash;
+    try { var m = oldHashes(); m[b.id] = b.hash; localStorage.setItem(LEGACY, JSON.stringify(m)); } catch (e) { }
+  }
+  async function hasPayload(cache, b) {
+    if (!cache) return false;
+    return !!(await cache.match(bundleUrl(b))) || (oldHashes()[b.id] === b.hash && !!(await cache.match(baseUrl(b))));
+  }
+  function baseUrl(b) { return 'data/bundle/' + b.id + '.json.gz'; }
+  function bundleUrl(b) { return baseUrl(b) + '?v=' + b.hash; }
+  /* The URL includes the manifest hash so a new release cannot read old payloads. */
+  function getJson(b) {
+    var u = bundleUrl(b);
+    if (pending[u]) return pending[u];
+    pending[u] = (async function () {
+      var cache = window.caches ? await caches.open(CACHE).catch(function () { return null; }) : null;
+      var hit = cache && await cache.match(u);
+      if (hit) return decompress(hit);
+      /* Reuse an existing unversioned copy only if its decompressed bytes match. */
+      var old = cache && await cache.match(baseUrl(b));
+      if (old && legacyChecked[b.id] === b.hash) return decompress(old);
+      if (old && window.crypto && crypto.subtle && typeof DecompressionStream === 'function') {
+        try {
+          var bytes = await new Response(old.clone().body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+          var hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1', bytes)), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+          if (hash.slice(0, 16) === b.hash) {
+            var parsed = JSON.parse(new TextDecoder().decode(bytes));
+            /* Keep the matching legacy bytes in place, without doubling cache quota. */
+            markOld(b);
+            return parsed;
+          }
+        } catch (e) { }
+      }
+      if (navigator.onLine === false) throw new Error('bundle unavailable offline');
+      var r = await fetch(u);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var saved = cache && r.clone();
+      var data = await decompress(r);
+      if (saved) await cache.put(u, saved).catch(function () { });
+      return data;
+    })().finally(function () { delete pending[u]; });
+    return pending[u];
   }
   function manifest() {
     if (MANIFEST) return Promise.resolve(MANIFEST);
+    if (manifestP) return manifestP;
     function fromCache() {
       if (!window.caches) return Promise.resolve(null);
       return caches.open(CACHE).then(function (c) { return c.match(MAN); })
         .then(function (h) { return h ? h.json() : null; }).catch(function () { return null; });
     }
-    if (navigator.onLine === false) return fromCache().then(function (k) { MANIFEST = k; return k; });
-    return fetch(MAN, { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('man');
-      return r.json().then(function (j) {
-        try { if (window.caches) caches.open(CACHE).then(function (c) { c.put(MAN, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } })).catch(function () { }); }); } catch (e) { }
-        MANIFEST = j; return j;
-      });
-    }).catch(function () { return fromCache().then(function (k) { MANIFEST = k; return k; }); });
+    manifestP = (async function () {
+      if (navigator.onLine === false) return fromCache();
+      try {
+        var r = await fetch(MAN, { cache: 'no-store' });
+        if (!r.ok) throw new Error('manifest');
+        var j = await r.json();
+        if (!Array.isArray(j.bundles) || !j.bundles.length) throw new Error('empty manifest');
+        if (window.caches) {
+          try { var c = await caches.open(CACHE); await c.put(MAN, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } })); } catch (e) { }
+        }
+        return j;
+      } catch (e) { return fromCache(); }
+    })().then(function (m) { MANIFEST = m; return m; }).finally(function () { manifestP = null; });
+    return manifestP;
   }
   function find(m, kind, id) {
     if (!m || !m.bundles) return null;
     for (var i = 0; i < m.bundles.length; i++) {
       var b = m.bundles[i];
-      if (b.kind === kind && (b.books || []).indexOf(id) >= 0) return b;
+      if ((b.kind === kind || (kind === 'khelfa-map' && b.id === 'khelfa-map')) && (b.books || []).indexOf(id) >= 0) return b;
     }
     return null;
   }
-  /* قراءة من الحزمة لو متخزنة بس — من غير أي طلب شبكة (مسار الفتح السريع) */
-  function peek(kind, id) {
-    return manifest().then(function (m) {
-      var b = find(m, kind, id);
+  /* Load the bundle on demand, including on the first visit. */
+  async function get(kind, id) {
+    try {
+      var b = find(await manifest(), kind, id);
       if (!b) return null;
-      if (mem[b.id]) return mem[b.id][id] || null;
-      if (!window.caches) return null;
-      var u = 'data/bundle/' + b.id + '.json.gz';
-      return caches.open(CACHE).then(function (c) {
-        return c.match(u).then(function (hit) {
-          if (!hit) return null;
-          return getJson(u).then(function (j) { keep(b.id, j); return j[id] || null; });
-        });
-      }).catch(function () { return null; });
-    }).catch(function () { return null; });
-  }
-  /* قراءة من الحزمة، ولو مش موجودة بننزّلها الأول */
-  function get(kind, id) {
-    return peek(kind, id).then(function (v) {
-      if (v) return v;
-      return manifest().then(function (m) {
-        var b = find(m, kind, id);
-        if (!b) return null;
-        return getJson('data/bundle/' + b.id + '.json.gz').then(function (j) { keep(b.id, j); return j[id] || null; })
-          .catch(function () { return null; });
-      });
-    });
+      var key = bundleUrl(b), j = mem[key];
+      if (!j) { j = await getJson(b); keep(key, j); }
+      return kind === 'apolo2' && id === '*' ? j : j[id] || null;
+    } catch (e) { return null; }
   }
   var el = null;
   function ui() {
@@ -129,7 +149,8 @@
     return list.reduce(function (p, b) {
       return p.then(function () {
         if (navigator.onLine === false) return;
-        return getJson('data/bundle/' + b.id + '.json.gz').then(function () {
+        return getJson(b).then(async function () {
+          if (!window.caches || !await hasPayload(await caches.open(CACHE), b)) throw new Error('bundle not saved');
           var s = st();
           if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
         }).catch(function () { failed++; }).then(function () {
@@ -146,26 +167,28 @@
   }
   /* المزامنة: الصغيرة تلقائي على أي شبكة · الباقي على Wi-Fi · أو بزرار «نزّل كل المحتوى» */
   function sync(opts) {
-    if (running) return queue;
-    if (navigator.onLine === false) return Promise.resolve();   /* أوفلاين: صفر طلبات */
-    return manifest().then(function (m) {
+    if (running) return opts && opts.all ? queue.then(function () { return sync(opts); }) : queue;
+    if (navigator.onLine === false) return Promise.resolve();
+    running = true;
+    queue = manifest().then(async function (m) {
       if (!m || !m.bundles || !m.bundles.length) return;
       var s = st();
-      if (s.version !== m.version) { s = { version: m.version, ids: [] }; save(s); }
-      var wifi = isWifi(), list = [];
-      missing(m, s).forEach(function (b) {
-        if (opts && opts.all) { list.push(b); return; }
-        if (AUTO[b.kind]) { list.push(b); return; }
-        if (wifi) list.push(b);
-      });
-      if (!list.length) { offerButton(m, s); return; }
-      running = true;
-      queue = download(list, 'بينزّل المحتوى…').then(function () {
-        running = false;
-        offerButton(m, st());
-      });
-      return queue;
-    }).catch(function () { running = false; });
+      if (s.version !== m.version) s = { version: m.version, ids: [] };
+      if (window.caches) {
+        var cache = await caches.open(CACHE);
+        var urls = new Set((await cache.keys()).map(function (r) { return r.url; }));
+        var old = oldHashes();
+        s.ids = m.bundles.filter(function (b) {
+          return urls.has(new URL(bundleUrl(b), location.href).href) || (old[b.id] === b.hash && urls.has(new URL(baseUrl(b), location.href).href));
+        }).map(function (b) { return b.id; });
+      }
+      save(s);
+      var wifi = isWifi();
+      var list = missing(m, s).filter(function (b) { return (opts && opts.all) || AUTO[b.kind] || wifi; });
+      if (list.length) await download(list, 'بينزّل المحتوى…');
+      offerButton(m, st());
+    }).catch(function () { }).finally(function () { running = false; });
+    return queue;
   }
   /* سطر أوفلاين واضح في وش الصفحة (قرار ١٧ ديسمبر ٢٠٢٦): المستخدم لازم يشوف إن التطبيق
      محتاج ينزّل المحتوى مرة واحدة، مش أيقونة صغيرة في الركن. بيختفي أول ما التنزيل يخلص. */
@@ -194,22 +217,6 @@
     btn.textContent = 'نزّل كل المحتوى (' + num(mb) + ' ميجا)';
     btn.disabled = false;
   }
-  /* ضمان حزمة مجموعة سفر قبل القراءة (Wi-Fi بس — على الموبايل بنستنى الزرار) */
-  function ensure(kind, id) {
-    return manifest().then(function (m) {
-      var b = find(m, kind, id);
-      if (!b) return null;
-      if (mem[b.id]) return true;
-      var u = 'data/bundle/' + b.id + '.json.gz';
-      return caches.open(CACHE).then(function (c) {
-        return c.match(u).then(function (hit) {
-          if (hit) return true;
-          if (!isWifi() || navigator.onLine === false) return false;
-          return download([b], 'بينزّل مجموعة السفر…').then(function () { offerButton(m, st()); return true; });
-        });
-      });
-    }).catch(function () { return null; });
-  }
   /* بوابة المحتوى: لو books.json build اتغيّر، كاش الملفات المفردة بيتمسح مرة واحدة
      (الحزم ليها بصمة نسختها، فمش بتتنزّل تاني لو المحتوى زي ما هو) */
   function contentGate() {
@@ -225,7 +232,7 @@
       }).catch(function () { });
     } catch (e) { return Promise.resolve(); }
   }
-  window.CH_BUNDLE = { get: get, peek: peek, sync: sync, manifest: manifest, ensure: ensure };
+  window.CH_BUNDLE = { get: get, peek: get, sync: sync, manifest: manifest };
   function start() {
     if (navigator.onLine === false) { offerButton0(); return; }
     contentGate().then(function () { sync(); });

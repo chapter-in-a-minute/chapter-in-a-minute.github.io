@@ -6,7 +6,6 @@ const HUB = 'بيت أبويا';
 const LITE = (typeof window !== 'undefined' && window.LITE) || null;
 const DB = (LITE && LITE.base) || '';
 const DU = u => DB + u;
-const AP2 = ['apolo2.p1.bd4e1e4514.json','apolo2.p2.bd4e1e4514.json','apolo2.p3.bd4e1e4514.json','apolo2.p4.bd4e1e4514.json','apolo2.p5.bd4e1e4514.json','apolo2.p6.bd4e1e4514.json','apolo2.p7.bd4e1e4514.json','apolo2.p8.bd4e1e4514.json','apolo2.p9.bd4e1e4514.json'];
 const AP2BOOKS = 'gen,exo,dan,lev,num,de,jo,jdg,rut,sa1,sa2,ki1,ki2,chr1,chr2,ezr,neh,est,job,pro,ecc,isa,jer,lam,tob,jdt,esa,sng,wisdom,sir,bar,ezk,daa,hos,jol,amo,oba,jon,mic,nah,hab,zep,hag,zec,mal,mac1,mac2,psa,mat,mar,luk,joh,act,rom,co1,co2,gal,eph,php,col,th1,th2,ti1,ti2,tit,phm,heb,jas,pe1,pe2,jn1,jn2,jn3,jud,rev'.split(',');
 const ap2Has = b => !!b && AP2BOOKS.indexOf(b.id) >= 0;
 const $app = document.getElementById('app');
@@ -201,13 +200,8 @@ const BOOK_TABS = [['ch', 'الإصحاحات'], ['overview', 'مقدمة']];   
 /* الوضع الجديد (قرار أبونا ١٦ ديسمبر ٢٠٢٦): الإصحاح اللي فيه p و bg بيعرض ٣ تابات بس
    بالترتيب: الخلفية ← النقاط ← التفسير. باقي التابات بتتشال. */
 const isNewMode = ch => !!(ch && ch.p);
-/* التفسير الكامل (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/tafsir-<bookId>.json بيتحمّل مرة واحدة
-   أول ما المستخدم يفتح تبويب التفسير في السفر، وبيفضل في الذاكرة. لو الملف مش موجود بنرجع
-   للمداخل المختارة زي الأول. */
+/* التفسير من حزم المزامنة المضغوطة. */
 const TAFSIR_FULL = {}, TAFSIR_STATE = {};
-/* التفسير إصحاح بإصحاح للأسفار التقيلة (قرار أبونا ١٧ ديسمبر ٢٠٢٦): بدل ما نحمّل ملف السفر كله،
-   بنجيب data/tafsir-<id>/<chapter>.json للإصحاح المفتوح بس، وكل إصحاح بيتحفظ في الكاش لوحده.
-   لو الملف مش موجود بنرجع للملف الكامل زي الأول. */
 const TAFSIR_SPLIT = { act: 1, amo: 1, bar: 1, chr1: 1, chr2: 1, co1: 1, co2: 1, col: 1, dan: 1, de: 1, ecc: 1, eph: 1, est: 1, exo: 1, ezk: 1, ezr: 1, gal: 1, gen: 1, hab: 1, hag: 1, heb: 1, hos: 1, isa: 1, jas: 1, jdg: 1, jdt: 1, jer: 1, jn1: 1, jn2: 1, jn3: 1, jo: 1, job: 1, joh: 1, jol: 1, jon: 1, jud: 1, ki1: 1, ki2: 1, lam: 1, lev: 1, luk: 1, mac1: 1, mac2: 1, mal: 1, mar: 1, mat: 1, mic: 1, nah: 1, neh: 1, num: 1, oba: 1, pe1: 1, pe2: 1, phm: 1, php: 1, pro: 1, psa: 1, rev: 1, rom: 1, rut: 1, sa1: 1, sa2: 1, sir: 1, sng: 1, th1: 1, th2: 1, ti1: 1, ti2: 1, tit: 1, tob: 1, wisdom: 1, zec: 1, zep: 1 };   /* كل الأسفار بتتقرأ إصحاح بإصحاح (قرار أبونا ١٧ ديسمبر ٢٠٢٦) */
 const TF_CH = {}, TF_CH_STATE = {}, TF_CH_PROM = {};
 async function getTafsirCh(b, key) {
@@ -218,10 +212,7 @@ async function getTafsirCh(b, key) {
   try {
     const bm = await bundleGet('tafsir', b.id);
     if (bm && bm[key]) { TF_CH[k] = bm[key]; TF_CH_STATE[k] = 'ok'; return TF_CH[k]; }
-    const j = await dcJson('data/tafsir-' + b.id + '/' + encodeURIComponent(key) + '.json');
-    if (!j || typeof j !== 'object') throw new Error('bad shape');
-    TF_CH[k] = j; TF_CH_STATE[k] = 'ok';
-    return j;
+    throw new Error('chapter commentary unavailable');
   } catch (e) { TF_CH_STATE[k] = 'missing'; return undefined; }
 }
 function tafsirArr(b, key) {
@@ -242,11 +233,7 @@ async function getTafsirFull(b) {
   try {
     const bd = await bundleGet('tafsir', b.id);
     if (bd) { const arr = Array.isArray(bd) ? bd : Object.keys(bd).map(x => bd[x]); TAFSIR_FULL[b.id] = arr; TAFSIR_STATE[b.id] = 'ok'; return arr; }
-    const j = await dcJson('data/tafsir-' + b.id + '.json');
-    if (!Array.isArray(j)) throw new Error('bad shape');
-    TAFSIR_FULL[b.id] = j;
-    TAFSIR_STATE[b.id] = 'ok';
-    return j;
+    throw new Error('book commentary unavailable');
   } catch (e) {
     TAFSIR_STATE[b.id] = 'error';
     return undefined;
@@ -262,7 +249,8 @@ async function getEncMap() {
   if (ENC_MAP.state === 'loading') return undefined;
   ENC_MAP.state = 'loading';
   try {
-    const j = (await bundleGet('enc', 'map')) || await dcJson('data/enc-map.json');
+    const j = await bundleGet('enc', 'map');
+    if (!j) throw new Error('encyclopedia index unavailable');
     ENC_MAP.data = j; ENC_MAP.state = 'ok'; return j;
   } catch (e) { ENC_MAP.state = 'missing'; return undefined; }
 }
@@ -272,7 +260,7 @@ async function getEncPart(code, part) {
   if (ENC_PSTATE[key] === 'loading') return undefined;
   ENC_PSTATE[key] = 'loading';
   try {
-    const j = (await bundleGet('enc', key)) || await dcJson('data/enc-' + key + '.json');
+    const j = await bundleGet('enc', 'enc-' + key);
     if (!Array.isArray(j)) throw new Error('bad shape');
     ENC_PARTS[key] = j; ENC_PSTATE[key] = 'ok'; return j;
   } catch (e) { ENC_PSTATE[key] = 'missing'; return undefined; }
@@ -298,7 +286,7 @@ function encBody(b, ch, cnum, chkey) {
   const mp = ENC_MAP.data;
   if (ENC_MAP.state !== 'ok') {
     if (ENC_MAP.state === undefined) {
-      getEncMap().then(() => { if (curTab === 'tafsir' && encSub === 'enc') viewChapter(b, chkey, true); });
+      getEncMap().then(() => { if (curTab === 'tafsir' && tfInterp === 'enc') viewChapter(b, chkey, true); });
       return '<div class="box tfload"><b>بنحمّل الموسوعة الكنسية…</b></div>';
     }
     return '<div class="box">مش قادر أحمّل فهرس الموسوعة الكنسية. جرّب تاني بعد شوية.</div>';
@@ -310,7 +298,7 @@ function encBody(b, ch, cnum, chkey) {
   if (!rng) return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
   const key = b.id + '-' + rng.part;
   if (ENC_PSTATE[key] !== 'ok') {
-    if (ENC_PSTATE[key] === undefined) getEncPart(b.id, rng.part).then(() => { if (curTab === 'tafsir' && encSub === 'enc') viewChapter(b, ck(ch), true); });
+    if (ENC_PSTATE[key] === undefined) getEncPart(b.id, rng.part).then(() => { if (curTab === 'tafsir' && tfInterp === 'enc') viewChapter(b, ck(ch), true); });
     if (ENC_PSTATE[key] === 'missing') return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
     return '<div class="box tfload"><b>بنحمّل الموسوعة الكنسية…</b></div>';
   }
@@ -346,7 +334,9 @@ async function getKhMap() {
   if (KH_MAP.state === 'loading') return undefined;
   KH_MAP.state = 'loading';
   try {
-    KH_MAP.data = (await bundleGet('khelfa-map', 'map')) || await dcJson('data/khelfa-map.json'); KH_MAP.state = 'ok'; return KH_MAP.data;
+    KH_MAP.data = await bundleGet('khelfa-map', 'map');
+    if (!KH_MAP.data) throw new Error('background index unavailable');
+    KH_MAP.state = 'ok'; return KH_MAP.data;
   } catch (e) { KH_MAP.state = 'missing'; return undefined; }
 }
 async function getKhelfa(b) {
@@ -354,9 +344,7 @@ async function getKhelfa(b) {
   if (KH_STATE[b.id] === 'loading') return undefined;
   KH_STATE[b.id] = 'loading';
   try {
-    const bm = await bundleGet('khelfa', b.id);
-    if (Array.isArray(bm)) { KH_FULL[b.id] = bm; KH_STATE[b.id] = 'ok'; return bm; }
-    const j = await dcJson('data/khelfa-' + b.id + '.json');
+    const j = await bundleGet('khelfa', b.id);
     if (!Array.isArray(j)) throw new Error('bad shape');
     KH_FULL[b.id] = j; KH_STATE[b.id] = 'ok'; return j;
   } catch (e) { KH_STATE[b.id] = 'missing'; return undefined; }
@@ -369,9 +357,7 @@ async function getSum(b) {
   if (SUM_STATE[b.id] === 'loading') return undefined;
   SUM_STATE[b.id] = 'loading';
   try {
-    const bm = await bundleGet('sum', b.id);
-    if (Array.isArray(bm)) { SUM_FULL[b.id] = bm; SUM_STATE[b.id] = 'ok'; return bm; }
-    const j = await dcJson('data/sum-' + b.id + '.json');
+    const j = await bundleGet('sum', b.id);
     if (!Array.isArray(j)) throw new Error('bad shape');
     SUM_FULL[b.id] = j; SUM_STATE[b.id] = 'ok'; return j;
   } catch (e) { SUM_STATE[b.id] = 'missing'; return undefined; }
@@ -387,9 +373,7 @@ async function getBgFull(b) {
   if (BG_STATE[b.id] === 'loading') return undefined;
   BG_STATE[b.id] = 'loading';
   try {
-    const bm = await bundleGet('bg', b.id);
-    if (Array.isArray(bm)) { BG_FULL[b.id] = bm; BG_STATE[b.id] = 'ok'; return bm; }
-    const j = await dcJson('data/bg-' + b.id + '.json');
+    const j = await bundleGet('bg', b.id);
     if (!Array.isArray(j)) throw new Error('bad shape');
     BG_FULL[b.id] = j; BG_STATE[b.id] = 'ok'; return j;
   } catch (e) { BG_STATE[b.id] = 'missing'; return undefined; }
@@ -698,33 +682,15 @@ function cycleTheme() {
 let BOOKS = [], BUILD = '';
 const cacheMem = {};
 const DATA_CACHE = 'ekhah-data';
-/* قراءة عنصر من حزمة المزامنة لو متخزنة على الجهاز (صفر طلبات شبكة). بترجع null لو الحزمة مش موجودة. */
-async function bundleGet(kind, id) { try { if (window.CH_BUNDLE && window.CH_BUNDLE.peek) { const v = await window.CH_BUNDLE.peek(kind, id); if (v) return v; } } catch (e) { } return null; }
-/* قراءة JSON بكاش دائم (قرار أبونا ١٧ ديسمبر ٢٠٢٦: التطبيق يشتغل أوفلاين بالكامل).
-   الكاش الأول، ولو مش موجود نجيب من الشبكة ونخزّن. الملفات دي كانت بتتجاهل الكاش قبل كده:
-   التفسير (كامل وإصحاح) · الموسوعة · الخلفيات · الملخصات · كروت الكلمات. */
-async function dcJson(url) {
-  let dc = null;
-  try { if (window.caches) dc = await caches.open(DATA_CACHE); } catch (e) { }
-  if (dc) { try { const hit = await dc.match(url); if (hit) return await hit.json(); } catch (e) { } }
-  const r = await fetch(url);
-  if (!r.ok) { const er = new Error('HTTP ' + r.status); er.status = r.status; throw er; }
-  if (dc) { try { dc.put(url, r.clone()).catch(function () { }); } catch (e) { } }
-  return await r.json();
+/* الحزم هي مصدر محتوى الإصحاحات. نحافظ على ترتيب السفر للفهرس والبحث. */
+async function bundleGet(kind, id) {
+    return window.CH_BUNDLE ? window.CH_BUNDLE.get(kind, id) : null;
 }
 async function getBook(b) {
     if (!b) throw new Error('book');
-    if (cacheMem[b.id]) return cacheMem[b.id];
-    const url = DU('data/' + b.file);
-    let res = null;
-    try { if (window.caches) res = await caches.match(url); } catch (e) { }
-    if (!res) {
-        res = await fetch(url);
-        if (!res.ok) throw new Error('load');
-        try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
-    }
-    cacheMem[b.id] = (await res.json()).map(sanitizeCh);
-    return cacheMem[b.id];
+    const chapters = await bundleGet('chapters', b.id);
+    if (!chapters || !b.ch.every(c => chapters[ck(c)])) throw new Error('book unavailable');
+    return b.ch.map(c => sanitizeCh(Object.assign({}, chapters[ck(c)])));
 }
 let fullP = null;
 function loadFullBooks() {
@@ -744,40 +710,15 @@ function loadFullBooks() {
 }
 async function ensureCh(b) {
     if (!b || !b._stub) return;
-    const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
-    const bmc = await bundleGet('chmeta', b.id);
-    if (bmc && Array.isArray(bmc.ch)) { b.ch = bmc.ch; b._stub = 0; return; }
-    if (h) { try { b.ch = await getSmall('data/c/' + h + '/ch.json'); b._stub = 0; return; } catch (e) { } }
+    const m = await bundleGet('chmeta', b.id);
+    if (m && Array.isArray(m.ch)) { b.ch = m.ch; b._stub = 0; return; }
     await loadFullBooks();
 }
 async function getChapter(b, n) {
-    const k = String(n);
-    if (cacheMem[b.id]) { const c0 = cacheMem[b.id].find(x => ck(x) === k); if (c0) return c0; }
-    /* حزمة الإصحاحات (كاش دائم): أول ما السفر يتفتح بننزّل حزمة مجموعته مرة واحدة،
-       وبعدها أي إصحاح في المجموعة بيفتح أوفلاين من غير ما يتفتح قبل كده. */
-    if (window.CH_BUNDLE) {
-        try {
-            const bk = await window.CH_BUNDLE.get('chapters', b.id);
-            if (bk && bk[k]) return sanitizeCh(bk[k]);
-            window.CH_BUNDLE.ensure('chapters', b.id).then(function () { });
-        } catch (e) { }
-    }
-    const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
-    if (h) {
-        const url = DU('data/c/' + h + '/' + k + '.json');
-        try {
-            let res = null, dc = null;
-            try { if (window.caches) { dc = await caches.open(DATA_CACHE); res = await dc.match(url); } } catch (e) { }
-            if (!res) {
-                res = await fetch(url);
-                if (!res.ok) throw new Error('ch');
-                if (dc) dc.put(url, res.clone()).catch(() => { });
-            }
-            return sanitizeCh(await res.json());
-        } catch (e) { /* fall back to the whole book (offline copy) */ }
-    }
-    const data = await getBook(b);
-    return data.find(x => ck(x) === k) || null;
+    const chapters = await bundleGet('chapters', b.id);
+    if (!chapters) throw new Error('book unavailable');
+    const chapter = chapters[String(n)];
+    return chapter ? sanitizeCh(Object.assign({}, chapter)) : null;
 }
 async function getSmall(url) {
     let res = null, dc = null;
@@ -789,17 +730,12 @@ async function getSmall(url) {
     }
     return res.json();
 }
-const apH = b => ((b.ap || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
 async function getApoloCh(b, n) {
     if (!b || !b.ap) return null;
     const k = b.id + '.ap';
     if (cacheMem[k]) return (cacheMem[k].chapters || []).find(x => x.n === n) || null;
     const bma = await bundleGet('apch', b.id);
     if (bma) { const c = bma['a' + n]; if (c && ((c.objections || []).length || (c.doctrines || []).length)) return c; }
-    const h = apH(b);
-    if (h) { try { const c = await getSmall('data/c/' + h + '/a' + n + '.json');
-        /* ملف الإصحاح مصدر مشتق: لو فاضي أو مش مقروء، بنرجع لملف السفر (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
-        if (c && ((c.objections || []).length || (c.doctrines || []).length)) return c; } catch (e) { } }
     const apd = await getApolo(b);
     return apd ? (apd.chapters || []).find(x => x.n === n) || null : null;
 }
@@ -809,21 +745,12 @@ async function getApoloBook(b) {
     if (cacheMem[k]) return cacheMem[k];
     const bmb = await bundleGet('apbook', b.id);
     if (bmb) return { book: bmb };
-    const h = apH(b);
-    if (h) { try { return { book: await getSmall('data/c/' + h + '/book.json') }; } catch (e) { } }
     return getApolo(b);
 }
 async function getMeta(b) {
     if (!b || !b.meta) return null;
-    try { if (window.CH_BUNDLE) { const bd = await window.CH_BUNDLE.get('meta', b.id); if (bd) { const T2 = {}; const pr = v => Array.isArray(v) ? v.map(s => Object.assign({}, s, { paragraphs: (Array.isArray(s && s.paragraphs) ? s.paragraphs : []).map(x => cleanSrc(extractCites(x, T2))) })) : cleanSrc(extractCites(v, T2)); const mm2 = Object.assign({}, bd, { intro: pr(bd.intro), summary: pr(bd.summary) }); mm2._src = T2; return mm2; } } } catch (e) { }
-    const url = DU('data/' + b.meta);
-    let res = null;
-    try { if (window.caches) res = await caches.match(url); } catch (e) { }
-    if (!res) {
-        res = await fetch(url); if (!res.ok) throw new Error('meta');
-        try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
-    }
-    const m = await res.json();
+    const m = await bundleGet('meta', b.id);
+    if (!m) throw new Error('book introduction unavailable');
     const T = {};
     const proc = v => Array.isArray(v)
         ? v.map(s => Object.assign({}, s, { paragraphs: (Array.isArray(s && s.paragraphs) ? s.paragraphs : []).map(x => cleanSrc(extractCites(x, T))) }))
@@ -836,18 +763,9 @@ async function getApolo(b) {
     if (!b || !b.ap) return null;
     const k = b.id + '.ap';
     if (cacheMem[k]) return cacheMem[k];
-    /* الحزمة الأول (مزامنة تلقائية): لو موجودة، مفيش طلب شبكة */
-    try { if (window.CH_BUNDLE) { const bd = await window.CH_BUNDLE.get('apolo', b.id); if (bd && bd.chapters) { cacheMem[k] = bd; return bd; } } } catch (e) { }
-    const url = DU('data/' + b.ap);
-    let res = null;
-    try { if (window.caches) res = await caches.match(url); } catch (e) { }
-    if (!res) {
-        try { res = await fetch(url); } catch (e) { return null; }
-        if (!res.ok) return null;
-        try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
-    }
-    cacheMem[k] = await res.json();
-    return cacheMem[k];
+    const ap = await bundleGet('apolo', b.id);
+    if (ap && ap.chapters) { cacheMem[k] = ap; return ap; }
+    return null;
 }
 const AP2_AR = '٠١٢٣٤٥٦٧٨٩';
 const ap2Norm = s => String(s || '').replace(/[٠-٩]/g, d => AP2_AR.indexOf(d));
@@ -877,21 +795,10 @@ function ap2InCh(title, n, maxCh) {
 async function getApolo2(b) {
     if (!b) return null;
     const k = '.ap2';
-    if (!cacheMem[k]) { const bm2 = await bundleGet('apolo2', '*'); if (bm2 && bm2.books) cacheMem[k] = { books: bm2.books }; }
     if (!cacheMem[k]) {
-        const books = {};
-        for (const f of AP2) {
-            const url = DU('data/' + f);
-            let res = null;
-            try { if (window.caches) res = await caches.match(url); } catch (e) { }
-            if (!res) {
-                try { res = await fetch(url); } catch (e) { return null; }
-                if (!res.ok) return null;
-                try { if (window.caches) { const cp = res.clone(); caches.open(DATA_CACHE).then(c => c.put(url, cp)).catch(() => { }); } } catch (e) { }
-            }
-            try { const j = await res.json(); Object.assign(books, j.books || {}); } catch (e) { return null; }
-        }
-        cacheMem[k] = { books: books };
+        const data = await bundleGet('apolo2', '*');
+        if (!data || !data.books) return null;
+        cacheMem[k] = data;
     }
     const one = cacheMem[k] && cacheMem[k].books && cacheMem[k].books[b.id];
     return one ? { book: one } : null;
@@ -1677,8 +1584,16 @@ async function getReadIn() {
 const AR_MONTH = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const fmtDay = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? (+m[3]) + ' ' + AR_MONTH[+m[2] - 1] : ''; };
 
+/* A late bundle response must not redraw a chapter after the reader has left it. */
+let chapterRender = 0;
 async function viewChapter(b, kIn, keepTab) {
+    const h = location.hash;
+    const r = h.replace(/^#\/?/, '').split('/');
+    if (!b || r[0] !== 'b' || r[1] !== b.id || r[2] !== String(kIn)) return;
+    const seq = ++chapterRender;
+    const current = () => h === location.hash && seq === chapterRender;
     await ensureCh(b);
+    if (!current()) return;
     NOTES = [];
     const ent = chByKey(b, kIn), cnum = ent ? ent.n : +kIn;
     const n = ent ? ck(ent) : String(kIn);   // مفتاح الإصحاح: رقمه، أو «3b» لو نسخة التتمة
@@ -1692,9 +1607,10 @@ async function viewChapter(b, kIn, keepTab) {
         const oldN = +String(leafKey).split('.')[1];
         measurePage(!(b.id === String(leafKey).split('.')[0] && +n < oldN));
     }
-    shell(esc(b.name), skeletonHTML(), '#/b/' + b.id);
+    if (!keepTab) shell(esc(b.name), skeletonHTML(), '#/b/' + b.id);
     let data = b.ch, ch0 = null;
-    try { ch0 = await getChapter(b, n); } catch (e) { $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
+    try { ch0 = await getChapter(b, n); } catch (e) { if (current()) $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
+    if (!current()) return;
     const i = data.findIndex(c => ck(c) === n); if (i < 0 || !ch0) { location.hash = '#/b/' + b.id; return; }
     const ch = ch0, rd = (read[b.id] || []).some(x => String(x) === n), pr = ptread[b.id] || [];
     /* الوضع الجديد يفتح على «النص» دائمًا (قرار أبونا ١٧ ديسمبر ٢٠٢٦ مساءً) */
@@ -1710,9 +1626,14 @@ async function viewChapter(b, kIn, keepTab) {
     let aqForCh = 0;
     if (window.aqRefs) { try { const rr = await window.aqRefs(); aqForCh = (((rr && rr.byChapter) || {})[b.id + '.' + cnum] || []).length; } catch (e) { } }
     /* الافتتاحي «ملخص»: بنستنى الملخص يستحمّل قبل ما نبني شريط التابات، عشان تاب «ملخص» يكون موجود من أول رسمة */
-    if (SUM_STATE[b.id] === undefined) { await Promise.race([getSum(b), new Promise(r => setTimeout(r, 1200))]); }
-    if (SUM_STATE[b.id] === undefined) { getSum(b).then(j => { if (j && curTab !== 'sum') viewChapter(b, n, true); }); }
+    if (SUM_STATE[b.id] === undefined) {
+        const summary = getSum(b);
+        await Promise.race([summary, new Promise(r => setTimeout(r, 1200))]);
+        if (SUM_STATE[b.id] === 'loading') summary.then(j => { if (j && location.hash.split('?')[0] === '#/b/' + b.id + '/' + n) viewChapter(b, n, true); });
+    }
     if (BG_STATE[b.id] === undefined) { getBgFull(b).then(j => { if (j) viewChapter(b, n, true); }); }
+    if (curTab === 'tafsir' && ENC_MAP.state === undefined) await getEncMap();
+    if (!current()) return;
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id, n);
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'text') ? 'text' : (tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0]);   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
     SRC_TXT = ch._src || {};
@@ -1848,9 +1769,7 @@ async function viewChapter(b, kIn, keepTab) {
                     + `</section>`;
             }).join('') + `</div>`;
         }
-    } else if (curTab === 'tafsir' && encSub === 'enc' && encHasBook(b)) {
-        
-    } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_SPLIT[b.id] ? !tafsirArr(b, n) : !Array.isArray(TAFSIR_FULL[b.id]))) {
+    } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_SPLIT[b.id] ? (!tafsirArr(b, n) && TF_CH_STATE[b.id + ':' + n] !== 'missing') : !Array.isArray(TAFSIR_FULL[b.id]))) {
         /* بنحمّل تفسير الإصحاح بس (أو بنستنى التحميل) */
         if (!TAFSIR_SPLIT[b.id] && TAFSIR_STATE[b.id] === undefined) { getTafsirFull(b).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
         body += `<div class="box tfload"><b>بنحمّل التفسير…</b></div>`;
@@ -2092,11 +2011,12 @@ async function viewSearch(q) {
     const tok = ++searchTok, k = norm(q);
     topSub = 'بحث في الكتاب المقدس';
     shell(esc('نتائج البحث'), `<p class="cap">البحث عن «${esc(q)}»</p><div class="prog"><i id="sp"></i></div><p class="cap" id="sst">جارٍ البحث…</p><div id="sres" class="pts"></div>`, '#/');
-    const out = []; let i = 0;
+    const out = []; let i = 0, skipped = 0;
     for (const b of BOOKS) {
         if (tok !== searchTok) return;
         i++; document.getElementById('sst').textContent = 'جارٍ البحث في ' + b.name + '…'; document.getElementById('sp').style.width = Math.round(i / BOOKS.length * 100) + '%';
-        let data; try { data = await getBook(b); } catch (e) { continue; }
+        let data; try { data = await getBook(b); } catch (e) { skipped++; continue; }
+        if (tok !== searchTok || !document.getElementById('sres')) return;
         for (const c of data) {
             const pt = c.pts.find(p => norm(p.t).includes(k));
             const v = pt ? null : c.v.find(x => norm(x.t).includes(k));
@@ -2113,7 +2033,10 @@ async function viewSearch(q) {
     }
     const spb = document.getElementById('sp');
     if (spb) { const box = spb.parentElement; if (box) box.remove(); }
-    document.getElementById('sst').textContent = out.length ? `${ar(out.length)} نتيجة${out.length >= 80 ? ' (أول 80)' : ''}` : 'لا نتائج.';
+    const st = document.getElementById('sst');
+    if (!st || tok !== searchTok) return;
+    st.textContent = (out.length ? `${ar(out.length)} نتيجة${out.length >= 80 ? ' (أول 80)' : ''}` : 'لا نتائج في الأسفار المتاحة.')
+        + (skipped ? ` البحث غير كامل: ${ar(skipped)} سفر لم يتحمّل. افتح التطبيق مع اتصال بالإنترنت لتنزيل كل المحتوى.` : '');
 }
 
 // ---------- update + service worker ----------
@@ -2153,48 +2076,6 @@ function setupSW() {
 /* تنزيل كل الأسفار في الخلفية للأوفلاين (طلب أبونا ١٤ ديسمبر: «كل العظات تنزل مش الرقم
    الصغير ده» — ونفس المنطق على الأسفار). بيشتغل بعد أول رسم، ملف كل ٦٠ms، بيتخطى الموجود،
    وبيقف لو النت قطع. كل ملف بيتحفظ في كاش البيانات ekhah-data اللي بيفضل بين البيلدات. */
-let warmBusy = false;
-async function warmBooks() {
-  try {
-    if (warmBusy || navigator.onLine === false || !window.caches) return;
-    const cn = navigator.connection || {};
-    if (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || '')) return;
-    /* حزم المزامنة بقت بتغطي الإصحاحات كلها — مفيش تنزيل ملف ملف في الخلفية كل فتحة (١٧ ديسمبر ٢٠٢٦) */
-    try { if (window.CH_BUNDLE) { const mm = await window.CH_BUNDLE.manifest(); if (mm && mm.bundles && mm.bundles.length) return; } } catch (e) { }
-    warmBusy = true;
-    const dc = await caches.open(DATA_CACHE);
-    const put = async u => {
-      try {
-        if (await dc.match(u)) return;
-        const r = await fetch(u);
-        if (r && r.ok) await dc.put(u, r.clone());
-      } catch (e) { }
-    };
-    for (const b of BOOKS) {
-      if (navigator.onLine === false) break;
-      const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
-      if (b.meta) await put(DU('data/' + b.meta));
-      if (b.ap) await put(DU('data/' + b.ap));
-      let keys = (b.ch || []).map(c => (c && c.n !== undefined) ? c.n : c);
-      if (h) {
-        const cu = DU('data/c/' + h + '/ch.json');
-        let cj = null;
-        try { if (await dc.match(cu)) cj = await (await dc.match(cu)).json(); } catch (e) { }
-        if (!cj) { try { const r = await fetch(cu); if (r && r.ok) { cj = await r.clone().json(); await dc.put(cu, r); } } catch (e) { } }
-        if (Array.isArray(cj) && cj.length) keys = cj.map(c => (c && c.n !== undefined) ? c.n : c);
-        for (const n of keys) {
-          if (navigator.onLine === false) break;
-          await put(DU('data/c/' + h + '/' + n + '.json'));
-          await new Promise(z => setTimeout(z, 60));
-        }
-      } else if (b.file) {
-        await put(DU('data/' + b.file));
-        await new Promise(z => setTimeout(z, 60));
-      }
-    }
-  } catch (e) { } finally { warmBusy = false; }
-}
-
 (async function init() {
     setupSW();
     /* هيكل تحميل فوري: أول فتحة على نت ضعيف كانت شاشة فاضية لحد ما الفهرس يوصل (١١ ديسمبر ٢٠٢٦) */
@@ -2209,7 +2090,6 @@ async function warmBooks() {
     } catch (e) { $app.innerHTML = '<p style="padding:20px">تعذر تحميل الفهرس. افتح التطبيق مرة واحدة مع اتصال بالإنترنت.</p>'; return; }
     route();
     if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
-    setTimeout(warmBooks, 3000);   /* تنزيل كل الأسفار أوفلاين في الخلفية */
     checkUpd();
 })();
 
