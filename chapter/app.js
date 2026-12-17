@@ -772,7 +772,9 @@ async function getApoloCh(b, n) {
     const k = b.id + '.ap';
     if (cacheMem[k]) return (cacheMem[k].chapters || []).find(x => x.n === n) || null;
     const h = apH(b);
-    if (h) { try { return await getSmall('data/c/' + h + '/a' + n + '.json'); } catch (e) { } }
+    if (h) { try { const c = await getSmall('data/c/' + h + '/a' + n + '.json');
+        /* ملف الإصحاح مصدر مشتق: لو فاضي أو مش مقروء، بنرجع لملف السفر (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
+        if (c && ((c.objections || []).length || (c.doctrines || []).length)) return c; } catch (e) { } }
     const apd = await getApolo(b);
     return apd ? (apd.chapters || []).find(x => x.n === n) || null : null;
 }
