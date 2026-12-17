@@ -12,7 +12,7 @@
   var APP = 'chapter';
   var PREFIXES = ["ekhah-"];
   var SCOPE_PATH = '/chapter/';
-  var DEPS = ["/boot-guard.js", "/update-pill.js"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/build-watch.js"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -144,7 +144,7 @@
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
 const BUILD = 'chapter-20261217-8215';
-const PREV = ['chapter-20261215-2780', 'chapter-20261214-2690', 'chapter-20261214-2690', 'chapter-20261214-2690', 'chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-f3a9d120', 'ekhah-shell-c658d419', 'ekhah-shell-a054b540', 'ekhah-shell-484cb474', 'ekhah-shell-400ae1f7', 'ekhah-shell-c4a8d03f', 'ekhah-shell-dcf0c7bd80', 'ekhah-shell-8e9c9d82cc', 'ekhah-shell-b72e8a9d61', 'ekhah-shell-0f03f25a68', 'ekhah-shell-00db468f60', 'ekhah-shell-15cfd9999c', 'ekhah-shell-33ad392764', 'ekhah-shell-58cf9b78', 'ekhah-shell-9f3c1e7b', 'ekhah-shell-4b848f95', 'ekhah-shell-5c7d1e02', 'ekhah-shell-5c7d1e03', 'ekhah-shell-b7d2e041', 'ekhah-shell-c41e8b07'];
+const PREV = ['chapter-20261217-8209', 'chapter-20261215-2780', 'chapter-20261214-2690', 'chapter-20261214-2690', 'chapter-20261214-2690', 'chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-f3a9d120', 'ekhah-shell-c658d419', 'ekhah-shell-a054b540', 'ekhah-shell-484cb474', 'ekhah-shell-400ae1f7', 'ekhah-shell-c4a8d03f', 'ekhah-shell-dcf0c7bd80', 'ekhah-shell-8e9c9d82cc', 'ekhah-shell-b72e8a9d61', 'ekhah-shell-0f03f25a68', 'ekhah-shell-00db468f60', 'ekhah-shell-15cfd9999c', 'ekhah-shell-33ad392764', 'ekhah-shell-58cf9b78', 'ekhah-shell-9f3c1e7b', 'ekhah-shell-4b848f95', 'ekhah-shell-5c7d1e02', 'ekhah-shell-5c7d1e03', 'ekhah-shell-b7d2e041', 'ekhah-shell-c41e8b07'];
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/chapter/",P=["ekhah-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
@@ -158,7 +158,7 @@ function bustReq(req) {
   var u = req.url, sep = u.indexOf('?') < 0 ? '?' : '&';
   return new Request(u + sep + 'b=' + encodeURIComponent(BUILD), { cache: 'no-store' });
 }
-const FILES = ['./sfx/turn.mp3', './sfx/turn.webm', './sfx/turn.ogg', './', 'index.html', 'style.css', 'sync.js', 'app.js', 'aq.js', 'aq.css', 'appbar.css', 'appbar.js', 'polish.css', 'polish.js', 'books-index.json', 'data/read-in.json', 'sermons.json', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/cairo-arabic-700.woff2', 'fonts/naskh.woff2', 'fonts/arefruqaa-arabic-700.woff2', 'bida3-data/index.json', 'bida3-data/refs.json', '/boot-guard.js', '/update-pill.js'];
+const FILES = ['./sfx/turn.mp3', './sfx/turn.webm', './sfx/turn.ogg', './', 'index.html', 'style.css', 'sync.js', 'app.js', 'aq.js', 'aq.css', 'appbar.css', 'appbar.js', 'polish.css', 'polish.js', 'books-index.json', 'data/read-in.json', 'sermons.json', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/cairo-arabic-700.woff2', 'fonts/naskh.woff2', 'fonts/arefruqaa-arabic-700.woff2', 'bida3-data/index.json', 'bida3-data/refs.json', '/boot-guard.js', '/update-pill.js', '/build-watch.js'];
 const REST = ['bida3-data/items/adoptionism.json', 'bida3-data/items/aerius.json', 'bida3-data/items/anomoeanism.json', 'bida3-data/items/anthropomorphism.json', 'bida3-data/items/apollinarianism.json', 'bida3-data/items/arianism.json', 'bida3-data/items/docetism.json', 'bida3-data/items/donatism.json', 'bida3-data/items/ebionism.json', 'bida3-data/items/encratism.json', 'bida3-data/items/eutychianism.json', 'bida3-data/items/gnosticism.json', 'bida3-data/items/god-attributes.json', 'bida3-data/items/god-existence.json', 'bida3-data/items/god-incomprehensible.json', 'bida3-data/items/god-names.json', 'bida3-data/items/god-unity.json', 'bida3-data/items/iconoclasm.json', 'bida3-data/items/inc-annunciation.json', 'bida3-data/items/inc-sinless.json', 'bida3-data/items/inc-testimonies.json', 'bida3-data/items/inc-theotokos.json', 'bida3-data/items/inc-two-natures.json', 'bida3-data/items/incarnation.json', 'bida3-data/items/judaizing.json', 'bida3-data/items/macedonianism.json', 'bida3-data/items/manichaeism.json', 'bida3-data/items/marcionism.json', 'bida3-data/items/messalianism.json', 'bida3-data/items/millenarianism.json', 'bida3-data/items/modalism.json', 'bida3-data/items/monothelitism.json', 'bida3-data/items/montanism.json', 'bida3-data/items/nestorianism.json', 'bida3-data/items/novatianism.json', 'bida3-data/items/origenism.json', 'bida3-data/items/pelagianism.json', 'bida3-data/items/redemption.json', 'bida3-data/items/simony.json', 'bida3-data/items/spirit.json', 'bida3-data/items/tri-creed.json', 'bida3-data/items/tri-father.json', 'bida3-data/items/tri-son.json', 'bida3-data/items/tri-spirit.json', 'bida3-data/items/tri-unity.json', 'bida3-data/items/trinity.json', 'books.json', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-48.png', 'icons/hero.jpg', 'fonts/cairo-latin-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/noto-greek-700.woff2'];
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => { await Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })))); setTimeout(() => REST.forEach(f => c.add(new Request(f)).catch(() => 0)), 4000); })); });
@@ -232,27 +232,47 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  /* حزم المحتوى: كاش دائم أولًا (sync.js بيخزّنها في ch-bundles) — أوفلاين كامل */
+  const netUp = self.navigator.onLine !== false;
+  const shell = () => caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(h => h || c.match('index.html', { ignoreSearch: true })));
+  /* مانيفست الحزم: شبكة الأول وقت وجود نت (نسخة جديدة توصل)، وكاش على طول أوفلاين */
+  if (/\/data\/bundle\/manifest\.json$/.test(url.pathname)) {
+    if (!netUp) { e.respondWith(caches.open('ch-bundles').then(c => c.match(req, { ignoreSearch: true })).then(r => r || Response.error())); return; }
+    e.respondWith(fetch(new Request(req.url, { cache: 'no-store' }))
+      .then(r => { if (r && r.ok) { const cp = r.clone(); caches.open('ch-bundles').then(c => c.put(req, cp)).catch(() => { }); } return r; })
+      .catch(() => caches.open('ch-bundles').then(c => c.match(req, { ignoreSearch: true })).then(r => r || Response.error())));
+    return;
+  }
+  /* حزم المحتوى: كاش دائم أولًا (sync.js بيخزّنها في ch-bundles) — أوفلاين كامل.
+     التخزين هنا مش بيعمل clone على جسم متدفق: ده كان بيكسر الرد في كروم. */
   if (/\/data\/bundle\//.test(url.pathname)) {
     e.respondWith(caches.open('ch-bundles').then(c => c.match(req, { ignoreSearch: true }))
-      .then(r => r || fetch(req)));
+      .then(r => r || (netUp ? fetch(req) : Response.error())));
     return;
   }
-  if (/\/data\//.test(url.pathname)) return;
-  if (req.mode === 'navigate') { healShell(); e.respondWith(navTO(req)); return; }
-  // books.json: network first so updates are seen, fall back to cache
-  if (/\/books(-index)?\.json$/.test(url.pathname)) {
-    e.respondWith(fetch(req).catch(() => caches.open(SHELL).then(c => c.match(req))));
+  /* بقية ملفات المحتوى (التفسير إصحاح بإصحاح · الخلفيات · الملخصات · كروت الكلمات · الموسوعة):
+     كاش دائم أولًا، والشبكة لو مش موجودة. كده أي ملف اتقرأ مرة بيفضل شغال أوفلاين. */
+  if (/\/data\//.test(url.pathname)) {
+    e.respondWith(caches.open('ekhah-data').then(c => c.match(req).then(hit => {
+      if (hit) return hit;
+      if (!netUp) return Response.error();
+      return fetch(req).then(n => {
+        if (!n || !n.ok) return n;
+        return n.arrayBuffer().then(buf => {
+          try { c.put(req, new Response(buf, { status: n.status, headers: n.headers })).catch(() => { }); } catch (e) { }
+          return new Response(buf, { status: n.status, statusText: n.statusText, headers: n.headers });
+        });
+      });
+    })));
     return;
   }
-  /* b17: الكود (CSS/JS) الشبكة الأول بمهلة، والكاش احتياطي. */
-  if (/\.(css|js)$/.test(url.pathname)) {
-    e.respondWith(Promise.race([
-      fetch(bustReq(req)),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('net-timeout')), 1200))
-    ]).then(n => { if (n && n.ok && n.type === 'basic') caches.open(SHELL).then(c => c.put(req, n.clone())).catch(() => { }); return n; })
-      .catch(() => caches.open(SHELL).then(c => c.match(req)).then(h => h || Response.error())));
+  /* التنقل: القشرة من الكاش فورًا (صفر طلبات)، والشبكة بس لو الكاش فاضي (بيلد جديد) */
+  if (req.mode === 'navigate') {
+    healShell();
+    e.respondWith(caches.open(SHELL).then(c => c.match('index.html', { ignoreSearch: true }).then(h => h || c.match('./'))
+      .then(h => h || (netUp ? navTO(req) : offline()))));
     return;
   }
-  e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; }))));
+  /* الكود وbooks.json: الكاش الأول (الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل) */
+  e.respondWith(caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(r => r
+    || (netUp ? fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()).catch(() => { }); return n; }).catch(() => Response.error()) : Response.error()))));
 });
