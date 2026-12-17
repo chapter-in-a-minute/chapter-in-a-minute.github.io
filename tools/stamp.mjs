@@ -66,7 +66,8 @@ if (fs.existsSync(dfDir + '/app.js')) {
   const leadRe = /(h \+= '<p class="df-lead">)([^<]*)(<\/p>';)/;
   const lm = app.match(leadRe);
   if (!lm) { console.error('stamp: df-lead line not found in defa3iyat/app.js'); process.exit(2); }
-  const want = `${toAr(objTotal)} شبهة على الإصحاحات · ${toAr(axisTotal)} في المحاور — من مدخل «آيات»`;
+  /* أرقام لاتينية (قاعدة أبونا: كل الأرقام إنجليزي إلا أرقام الآيات) — ١٧ ديسمبر ٢٠٢٦ */
+  const want = `${objTotal} شبهة على الإصحاحات · ${axisTotal} في المحاور — من مدخل «آيات»`;
   if (lm[2] === want) {
     console.log('stamp: defa3iyat counts in sync — ' + objTotal + ' / ' + axisTotal);
   } else if (checkOnly) {

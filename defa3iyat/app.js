@@ -87,7 +87,7 @@
   /* ---------- home ---------- */
   function homeView() {
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
-    h += '<p class="df-lead">٤٦٩٢ شبهة على الإصحاحات · ٤٠٧ في المحاور — من مدخل «آيات»</p>';
+    h += '<p class="df-lead">4692 شبهة على الإصحاحات · 407 في المحاور — من مدخل «آيات»</p>';
     h += '<div class="df-axes" id="dfaxes">';
     AXES.forEach(function (a) {
       var badge = a.n > 0 ? '<span class="df-axn">' + a.n + '</span>'
@@ -132,7 +132,7 @@
       }
       var ax = AX[OPEN_AXIS] || {};
       var h = '<div class="df-panel-h"><span>' + esc(ax.title || '') + '</span> · <span>' + items.length + ' بندًا</span></div>';
-      if (items.some(function (it) { return it.new; })) h += '<div class="df-newline">★ البنود المعلَّمة «جديد» أُضيفت في مراجعة ١٧ ديسمبر ٢٠٢٦</div>';
+      if (items.some(function (it) { return it.new; })) h += '<div class="df-newline">★ البنود المعلَّمة «جديد» أُضيفت في مراجعة 17 ديسمبر 2026</div>';
       h += '<div class="df-btn-grid">';
       items.forEach(function (it) {
         h += '<a class="df-bbtn" href="#/i/' + it.b + '/' + it.id + '">' +
@@ -156,7 +156,7 @@
       var ref = b.name + (it.chapter ? ' · الإصحاح ' + it.chapter : '');
       var h = appbar(it.title, ref, '#/', '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>');
       h += '<article class="df-art">';
-      if (it.new) h += '<div class="df-newline">★ بند جديد — أُضيف في مراجعة ١٧ ديسمبر ٢٠٢٦</div>';
+      if (it.new) h += '<div class="df-newline">★ بند جديد — أُضيف في مراجعة 17 ديسمبر 2026</div>';
       if (it.who) h += '<div class="df-who">مَن يثيرها: ' + esc(it.who) + '</div>';
       if (it.objection) {
         h += '<div class="df-obj"><div class="df-lbl">الشبهة</div><p>' + esc(it.objection) + '</p></div>';
