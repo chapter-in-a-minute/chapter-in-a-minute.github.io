@@ -1064,3 +1064,19 @@ html body #app .ovg-t{font-family:var(--font-pt);font-weight:700;font-size:calc(
 html body #app .ovg-n{flex:none;font-size:calc(12.6px*var(--z));color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:0 8px;min-width:24px;text-align:center;line-height:1.7}
 html body #app .ovg-h::after{content:'';flex:1;height:1px;background:var(--line)}
 html[data-theme=dark] body #app .ovg-t,html[data-theme=night] body #app .ovg-t{color:var(--gold)}
+
+/* ضبط القراءة (طلب أبونا ١٧ ديسمبر ٢٠٢٦): حبر أغمق للنص العادي، الآية نبيتي غامق، سطر أوسع ١.٧٥،
+   والتبويب النشط في الوضع الليلي كان نبيتي غامق على أسود (تباين ١.٨٨) — بقى ذهبي فاتح (١٤.١٥). */
+html body #app#app .cd-b p,html body #app#app .tfs p,html body #app#app .tfsec p,html body #app#app .box p,html body #app#app .ptx{color:#3A2E2A!important;line-height:1.75!important}
+html body #app#app .cd-b p{font-size:calc(19.4px*var(--z))!important}
+html body #app#app .cd-b .v,html body #app#app #vlist .v,html body #app#app .apvs .v,html body #app#app .cd-b .v b{color:#8E1B3A!important;line-height:1.75!important}
+html[data-theme=dark] body #app#app .cd-b p,html[data-theme=night] body #app#app .cd-b p,
+html[data-theme=dark] body #app#app .tfs p,html[data-theme=night] body #app#app .tfs p,
+html[data-theme=dark] body #app#app .tfsec p,html[data-theme=night] body #app#app .tfsec p,
+html[data-theme=dark] body #app#app .box p,html[data-theme=night] body #app#app .box p,
+html[data-theme=dark] body #app#app .ptx,html[data-theme=night] body #app#app .ptx{color:#EFE3CF!important}
+html[data-theme=dark] body #app#app .cd-b .v,html[data-theme=night] body #app#app .cd-b .v,
+html[data-theme=dark] body #app#app #vlist .v,html[data-theme=night] body #app#app #vlist .v,
+html[data-theme=dark] body #app#app .apvs .v,html[data-theme=night] body #app#app .apvs .v{color:#F2AFC0!important}
+html[data-theme=dark] body #app#app .tabt.on,html[data-theme=night] body #app#app .tabt.on,
+html[data-theme=dark] body #app#app .tabt[aria-selected="true"],html[data-theme=night] body #app#app .tabt[aria-selected="true"]{color:#F6DFAE!important}
