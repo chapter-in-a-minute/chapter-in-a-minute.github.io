@@ -890,7 +890,12 @@ function apoloBoxesRaw(list, kind, openIdx, offset) {
         const rep0 = Array.isArray(b.reply) ? b.reply : (b.reply ? [String(b.reply)] : (b.answer ? [String(b.answer)] : []));
         const SRC_TAIL = /^(تفسير|المصدر|الموسوعة|نقلًا عن|منقول من|عن)\b[\s\S]{0,140}(ملطي|القمص|أرثوذكسي|الأرثوذكسية|تادرس|st-takla)/;
         const rep = rep0.filter(x => !SRC_TAIL.test(String(x).trim()));
-        if (kind === 'o') inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div><span class="apq-l">الرد</span>${rep.map(p => `<p>${refsHTML(p)}</p>`).join('')}`;
+        if (kind === 'o') {
+            /* لو مفيش نص شبهة، سطر «الشبهة» ومسافته بيتشالوا خالص (طلب أبونا ١٧ ديسمبر ٢٠٢٦) — عرض بس، الداتا ما تتغيّرش */
+            const objRaw = Array.isArray(b.objection) ? b.objection.join(' ') : String(b.objection == null ? '' : b.objection);
+            if (objRaw.trim()) inner += `<div class="apq"><span class="apq-l">الشبهة</span><p>${refsHTML(b.objection)}</p></div>`;
+            inner += `<span class="apq-l">الرد</span>` + rep.map(p => `<p>${refsHTML(p)}</p>`).join('');
+        }
         if (Array.isArray(b.body)) inner += b.body.map(p => `<p>${refsHTML(p)}</p>`).join('');
         else if (typeof b.body === 'string' && b.body.trim()) {
             /* عقيدة من عظات الآباء: النص الأصلي بالإنجليزي، وتحته الترجمة العربية معلَّمة إنها ترجمة (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
