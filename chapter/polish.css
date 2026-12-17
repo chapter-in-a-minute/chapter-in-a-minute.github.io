@@ -1051,3 +1051,7 @@ html body #app#app#app#app .kf .kfv b{
 }
 :root[data-theme=dark] { --tf-verse:#E39AAE; }
 @media(prefers-color-scheme:dark){ :root:not([data-theme=light]){ --tf-verse:#E39AAE; } }
+
+/* نص الآية نفسه بلون نبيتي (قرار أبونا ١٧ ديسمبر ٢٠٢٦) — التعليق والشرح يفضل حبر */
+html body #app#app#app#app #vlist .v{ color:var(--tf-verse)!important }
+html body #app#app#app#app #vlist .v b{ color:var(--tf-verse)!important;opacity:.9!important }
