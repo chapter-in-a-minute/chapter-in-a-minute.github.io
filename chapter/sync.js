@@ -8,20 +8,43 @@
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
   /* الحزم مضغوطة gzip؛ بنفكّها في المتصفح بـ DecompressionStream.
      لو المتصفح مش داعمها، المزامنة بتتوقف بهدوء والتطبيق يفضل شغال سفر بسفر زي الأول. */
+  var CACHE = 'ch-bundles';
+  function decompress(r) {
+    if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('no DecompressionStream'));
+    return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
+  }
+  /* الحزم بتتخزن في كاش دائم (مش في الذاكرة): بعد أول مزامنة صفر طلبات شبكة
+     لحزم المحتوى، والتطبيق بيفتح أوفلاين (قرار أبونا ١٧ ديسمبر ٢٠٢٦). */
   function getJson(url) {
-    return fetch(url).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      if (/\.gz$/.test(url) && typeof DecompressionStream === 'function') {
-        return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
-      }
-      if (/\.gz$/.test(url)) throw new Error('no DecompressionStream');
-      return r.json();
+    if (!window.caches) return fetch(url).then(decompress);
+    return caches.open(CACHE).then(function (c) {
+      return c.match(url).then(function (hit) {
+        if (hit) return decompress(hit);
+        return fetch(url).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          try { c.put(url, r.clone()).catch(function () { }); } catch (e) { }
+          return decompress(r);
+        });
+      });
     });
   }
   function manifest() {
     if (man) return Promise.resolve(man);
-    return fetch(MAN, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { man = j; return j; }).catch(function () { return null; });
+    var net = fetch(MAN, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) return null;
+      try { if (window.caches) caches.open(CACHE).then(function (c) { c.put(MAN, r.clone()).catch(function () { }); }); } catch (e) { }
+      return r.clone().json();
+    });
+    return net.then(function (j) {
+      if (j) { man = j; return j; }
+      return caches.open(CACHE).then(function (c) { return c.match(MAN); })
+        .then(function (h) { return h ? h.json() : null; })
+        .then(function (k) { man = k; return k; });
+    }).catch(function () {
+      if (!window.caches) return null;
+      return caches.open(CACHE).then(function (c) { return c.match(MAN); })
+        .then(function (h) { return h ? h.json() : null; }).then(function (k) { man = k; return k; });
+    });
   }
   function find(m, kind, id) {
     if (!m || !m.bundles) return null;
@@ -87,7 +110,7 @@
       var auto = [], wifi = isWifi();
       m.bundles.forEach(function (b) {
         if (have[b.id]) return;
-        if (b.kind === 'tafsir' && !wifi && !(opts && opts.tafsir)) return;
+        if ((b.kind === 'tafsir' || b.kind === 'chapters') && !wifi && !(opts && opts.tafsir)) return;
         auto.push(b);
       });
       if (!auto.length) { if (!(opts && opts.tafsir)) offerButton(m, s, wifi); return; }
@@ -100,7 +123,7 @@
   function offerButton(m, s, wifi) {
     if (wifi) return;
     var have = {}; (s.ids || []).forEach(function (i) { have[i] = 1; });
-    var rest = (m.bundles || []).filter(function (b) { return b.kind === 'tafsir' && !have[b.id]; });
+    var rest = (m.bundles || []).filter(function (b) { return (b.kind === 'tafsir' || b.kind === 'chapters') && !have[b.id]; });
     if (!rest.length) return;
     var mb = Math.round(rest.reduce(function (a, b) { return a + b.bytes; }, 0) / 1048576);
     var btn = document.getElementById('syncoffer');
@@ -114,7 +137,7 @@
         sync({ tafsir: true }).then(function () { btn.remove(); });
       });
     }
-    btn.textContent = 'نزّل التفسير كامل (' + mb + ' ميجا)';
+    btn.textContent = 'نزّل التفسير والإصحاحات كامل (' + mb + ' ميجا)';
     btn.disabled = false;
   }
   window.CH_BUNDLE = { get: get, sync: sync, manifest: manifest };

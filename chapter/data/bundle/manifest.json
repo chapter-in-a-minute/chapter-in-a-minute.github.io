@@ -1,6 +1,6 @@
 {
- "version": "2442c7a3a9731ceb",
- "generated": "2026-12-17T10:40:29.286Z",
+ "version": "54d02830cda4a569",
+ "generated": "2026-12-17T10:50:24.249Z",
  "bundles": [
   {
    "id": "apolo-1",
@@ -31,6 +31,21 @@
    "bytes": 11610217,
    "gz": 2877764,
    "hash": "9022e1cbc58b6db2"
+  },
+  {
+   "id": "chapters-1",
+   "kind": "chapters",
+   "name": "الإصحاحات — أسفار موسى",
+   "books": [
+    "gen",
+    "exo",
+    "lev",
+    "num",
+    "de"
+   ],
+   "bytes": 12702293,
+   "gz": 2505023,
+   "hash": "b99c8c43791caa7f"
   },
   {
    "id": "apolo-2",
@@ -81,6 +96,30 @@
    "hash": "84418665512a0f1d"
   },
   {
+   "id": "chapters-2",
+   "kind": "chapters",
+   "name": "الإصحاحات — التاريخية",
+   "books": [
+    "jo",
+    "jdg",
+    "rut",
+    "sa1",
+    "sa2",
+    "ki1",
+    "ki2",
+    "chr1",
+    "chr2",
+    "ezr",
+    "neh",
+    "tob",
+    "jdt",
+    "est"
+   ],
+   "bytes": 20444068,
+   "gz": 4308259,
+   "hash": "d1296b9fdf41a2e8"
+  },
+  {
    "id": "apolo-3",
    "kind": "apolo",
    "name": "الدفاعيات — الشعر والحكمة",
@@ -113,6 +152,23 @@
    "bytes": 23905930,
    "gz": 6677137,
    "hash": "87429fc9d7005f0d"
+  },
+  {
+   "id": "chapters-3",
+   "kind": "chapters",
+   "name": "الإصحاحات — الشعر والحكمة",
+   "books": [
+    "job",
+    "psa",
+    "pro",
+    "ecc",
+    "sng",
+    "wisdom",
+    "sir"
+   ],
+   "bytes": 27831880,
+   "gz": 6841851,
+   "hash": "101da3e3e3d750c4"
   },
   {
    "id": "apolo-4",
@@ -175,6 +231,36 @@
    "hash": "f3fd807f63333211"
   },
   {
+   "id": "chapters-4",
+   "kind": "chapters",
+   "name": "الإصحاحات — الأنبياء",
+   "books": [
+    "isa",
+    "jer",
+    "lam",
+    "bar",
+    "ezk",
+    "dan",
+    "hos",
+    "jol",
+    "amo",
+    "oba",
+    "jon",
+    "mic",
+    "nah",
+    "hab",
+    "zep",
+    "hag",
+    "zec",
+    "mal",
+    "mac1",
+    "mac2"
+   ],
+   "bytes": 19044109,
+   "gz": 3944854,
+   "hash": "3a5be9a868a49c59"
+  },
+  {
    "id": "apolo-5",
    "kind": "apolo",
    "name": "الدفاعيات — الأناجيل",
@@ -201,6 +287,20 @@
    "bytes": 28865264,
    "gz": 7756632,
    "hash": "768e6af90bfa9b76"
+  },
+  {
+   "id": "chapters-5",
+   "kind": "chapters",
+   "name": "الإصحاحات — الأناجيل",
+   "books": [
+    "mat",
+    "mar",
+    "luk",
+    "joh"
+   ],
+   "bytes": 7072405,
+   "gz": 1652234,
+   "hash": "7b6ac1c6cca48577"
   },
   {
    "id": "apolo-6",
@@ -253,6 +353,31 @@
    "hash": "760e1c88822e3128"
   },
   {
+   "id": "chapters-6",
+   "kind": "chapters",
+   "name": "الإصحاحات — أعمال وبولس",
+   "books": [
+    "act",
+    "rom",
+    "co1",
+    "co2",
+    "gal",
+    "eph",
+    "php",
+    "col",
+    "th1",
+    "th2",
+    "ti1",
+    "ti2",
+    "tit",
+    "phm",
+    "heb"
+   ],
+   "bytes": 9450628,
+   "gz": 2387290,
+   "hash": "aacd1b95672a7b58"
+  },
+  {
    "id": "apolo-7",
    "kind": "apolo",
    "name": "الدفاعيات — الجامعة والرؤيا",
@@ -287,6 +412,24 @@
    "bytes": 5325886,
    "gz": 1431149,
    "hash": "9c67e9de5bca9783"
+  },
+  {
+   "id": "chapters-7",
+   "kind": "chapters",
+   "name": "الإصحاحات — الجامعة والرؤيا",
+   "books": [
+    "jas",
+    "pe1",
+    "pe2",
+    "jn1",
+    "jn2",
+    "jn3",
+    "jud",
+    "rev"
+   ],
+   "bytes": 1609605,
+   "gz": 353838,
+   "hash": "9bbad2fc1d8e0a4c"
   },
   {
    "id": "meta",

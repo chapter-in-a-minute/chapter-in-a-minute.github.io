@@ -216,10 +216,7 @@ async function getTafsirCh(b, key) {
   if (TF_CH_STATE[k] === 'loading') return undefined;
   TF_CH_STATE[k] = 'loading';
   try {
-    const r = await fetch('data/tafsir-' + b.id + '/' + encodeURIComponent(key) + '.json');
-    if (r.status === 404) { TF_CH_STATE[k] = 'missing'; return undefined; }
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
+    const j = await dcJson('data/tafsir-' + b.id + '/' + encodeURIComponent(key) + '.json');
     if (!j || typeof j !== 'object') throw new Error('bad shape');
     TF_CH[k] = j; TF_CH_STATE[k] = 'ok';
     return j;
@@ -242,10 +239,7 @@ async function getTafsirFull(b) {
   TAFSIR_STATE[b.id] = 'loading';
   try {
     if (window.CH_BUNDLE) { const bd = await window.CH_BUNDLE.get('tafsir', b.id); if (Array.isArray(bd)) { TAFSIR_FULL[b.id] = bd; TAFSIR_STATE[b.id] = 'ok'; return bd; } }
-    const r = await fetch('data/tafsir-' + b.id + '.json');
-    if (r.status === 404) { TAFSIR_STATE[b.id] = 'missing'; return undefined; }
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
+    const j = await dcJson('data/tafsir-' + b.id + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     TAFSIR_FULL[b.id] = j;
     TAFSIR_STATE[b.id] = 'ok';
@@ -265,9 +259,7 @@ async function getEncMap() {
   if (ENC_MAP.state === 'loading') return undefined;
   ENC_MAP.state = 'loading';
   try {
-    const r = await fetch('data/enc-map.json');
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
+    const j = await dcJson('data/enc-map.json');
     ENC_MAP.data = j; ENC_MAP.state = 'ok'; return j;
   } catch (e) { ENC_MAP.state = 'missing'; return undefined; }
 }
@@ -277,10 +269,7 @@ async function getEncPart(code, part) {
   if (ENC_PSTATE[key] === 'loading') return undefined;
   ENC_PSTATE[key] = 'loading';
   try {
-    const r = await fetch('data/enc-' + key + '.json');
-    if (r.status === 404) { ENC_PSTATE[key] = 'missing'; return undefined; }
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
+    const j = await dcJson('data/enc-' + key + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     ENC_PARTS[key] = j; ENC_PSTATE[key] = 'ok'; return j;
   } catch (e) { ENC_PSTATE[key] = 'missing'; return undefined; }
@@ -354,9 +343,7 @@ async function getKhMap() {
   if (KH_MAP.state === 'loading') return undefined;
   KH_MAP.state = 'loading';
   try {
-    const r = await fetch('data/khelfa-map.json');
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    KH_MAP.data = await r.json(); KH_MAP.state = 'ok'; return KH_MAP.data;
+    KH_MAP.data = await dcJson('data/khelfa-map.json'); KH_MAP.state = 'ok'; return KH_MAP.data;
   } catch (e) { KH_MAP.state = 'missing'; return undefined; }
 }
 async function getKhelfa(b) {
@@ -364,9 +351,7 @@ async function getKhelfa(b) {
   if (KH_STATE[b.id] === 'loading') return undefined;
   KH_STATE[b.id] = 'loading';
   try {
-    const r = await fetch('data/khelfa-' + b.id + '.json');
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
+    const j = await dcJson('data/khelfa-' + b.id + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     KH_FULL[b.id] = j; KH_STATE[b.id] = 'ok'; return j;
   } catch (e) { KH_STATE[b.id] = 'missing'; return undefined; }
@@ -379,10 +364,7 @@ async function getSum(b) {
   if (SUM_STATE[b.id] === 'loading') return undefined;
   SUM_STATE[b.id] = 'loading';
   try {
-    const r = await fetch('data/sum-' + b.id + '.json');
-    if (r.status === 404) { SUM_STATE[b.id] = 'missing'; return undefined; }
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
+    const j = await dcJson('data/sum-' + b.id + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     SUM_FULL[b.id] = j; SUM_STATE[b.id] = 'ok'; return j;
   } catch (e) { SUM_STATE[b.id] = 'missing'; return undefined; }
@@ -398,10 +380,7 @@ async function getBgFull(b) {
   if (BG_STATE[b.id] === 'loading') return undefined;
   BG_STATE[b.id] = 'loading';
   try {
-    const r = await fetch('data/bg-' + b.id + '.json');
-    if (r.status === 404) { BG_STATE[b.id] = 'missing'; return undefined; }
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
+    const j = await dcJson('data/bg-' + b.id + '.json');
     if (!Array.isArray(j)) throw new Error('bad shape');
     BG_FULL[b.id] = j; BG_STATE[b.id] = 'ok'; return j;
   } catch (e) { BG_STATE[b.id] = 'missing'; return undefined; }
@@ -710,6 +689,18 @@ function cycleTheme() {
 let BOOKS = [], BUILD = '';
 const cacheMem = {};
 const DATA_CACHE = 'ekhah-data';
+/* قراءة JSON بكاش دائم (قرار أبونا ١٧ ديسمبر ٢٠٢٦: التطبيق يشتغل أوفلاين بالكامل).
+   الكاش الأول، ولو مش موجود نجيب من الشبكة ونخزّن. الملفات دي كانت بتتجاهل الكاش قبل كده:
+   التفسير (كامل وإصحاح) · الموسوعة · الخلفيات · الملخصات · كروت الكلمات. */
+async function dcJson(url) {
+  let dc = null;
+  try { if (window.caches) dc = await caches.open(DATA_CACHE); } catch (e) { }
+  if (dc) { try { const hit = await dc.match(url); if (hit) return await hit.json(); } catch (e) { } }
+  const r = await fetch(url);
+  if (!r.ok) { const er = new Error('HTTP ' + r.status); er.status = r.status; throw er; }
+  if (dc) { try { dc.put(url, r.clone()).catch(function () { }); } catch (e) { } }
+  return await r.json();
+}
 async function getBook(b) {
     if (!b) throw new Error('book');
     if (cacheMem[b.id]) return cacheMem[b.id];
@@ -749,6 +740,8 @@ async function ensureCh(b) {
 async function getChapter(b, n) {
     const k = String(n);
     if (cacheMem[b.id]) { const c0 = cacheMem[b.id].find(x => ck(x) === k); if (c0) return c0; }
+    /* حزمة الإصحاحات (كاش دائم): بتخلي أي إصحاح يفتح أوفلاين من غير ما المستخدم يفتحه قبل كده */
+    if (window.CH_BUNDLE) { try { const bk = await window.CH_BUNDLE.get('chapters', b.id); if (bk && bk[k]) return sanitizeCh(bk[k]); } catch (e) { } }
     const h = ((b.file || '').match(/\.([0-9a-f]+)\.json$/) || [])[1];
     if (h) {
         const url = DU('data/c/' + h + '/' + k + '.json');
