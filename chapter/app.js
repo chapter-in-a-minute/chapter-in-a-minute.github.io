@@ -190,6 +190,7 @@ const IC_LH = SVGI('<path d="M4 6h16M4 12h16M4 18h16"/>');
 const IC_EYE = SVGI('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>');
 const IC_SND = SVGI('<path d="M4 9v6h3l4 3.5V5.5L7 9z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/>');
 const IC_SNDOFF = SVGI('<path d="M4 9v6h3l4 3.5V5.5L7 9z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/>');
+const IC_KJV = SVGI('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5a14 14 0 0 1 0 17a14 14 0 0 1 0-17"/>');
 const lhLabel = () => IC_LH + '<span>تباعد ' + ar(lhIdx + 1) + '/' + ar(LHS.length) + '</span>';
 const navCard = (href, dir, cap, n) => '<a class="btn nav navc ' + dir + '" href="' + href + '"><i class="navi">' + (dir === 'nx' ? '‹' : '›') + '</i><span class="navt"><small>' + cap + '</small>الإصحاح ' + ar(n) + '</span></a>';
 /* أسفار عقائدها مش تتعرض لحد تأكيد النسبة (طلب أبونا ١٧ ديسمبر ٢٠٢٦ — متى v3) */
@@ -600,6 +601,8 @@ let ptread = store.get('ekhah-ptread.v2', {});
 let zoom = store.get('ekhah-zoom.v1', 100);
 let pos = store.get('ekhah-pos.v2', {});
 let ptMode = store.get('ekhah-ptmode.v1', 'one');
+/* الترجمة الإنجليزية (KJV): مخفية افتراضيًا، وحالتها بتتحفظ (قرار أبونا ١٨ ديسمبر ٢٠٢٦) */
+let kjvOn = store.get('ekhah-kjv.v1', false) === true;
 /* مستوى تفصيل النقاط (قرار أبونا ١٦ ديسمبر ٢٠٢٦): «مختصر» = p زي الأول (الافتراضي)،
    «مفصّل» = pts بكل السند الآبائي. الإضافة مش استبدال: الافتراضي متغيّرش. */
 let ptSrc = store.get('ekhah-ptsrc.v1', 'p');
@@ -720,6 +723,17 @@ async function getChapter(b, n) {
     const chapter = chapters[String(n)];
     return chapter ? sanitizeCh(Object.assign({}, chapter)) : null;
 }
+/* الترجمة الإنجليزية: حزمة «kjv» لكل مجموعة أسفار (زي باقي الحزم)، بتتحمّل مرة واحدة وتفضل في الكاش */
+const KJV_MEM = {};
+async function getKjv(b) {
+    if (!b) return null;
+    if (b.id in KJV_MEM) return KJV_MEM[b.id];
+    let j = null;
+    try { j = await bundleGet('kjv', b.id); } catch (e) { j = null; }
+    KJV_MEM[b.id] = (j && typeof j === 'object') ? j : null;
+    return KJV_MEM[b.id];
+}
+
 async function getSmall(url) {
     let res = null, dc = null;
     try { if (window.caches) { dc = await caches.open(DATA_CACHE); res = await dc.match(url); } } catch (e) { }
@@ -1640,10 +1654,16 @@ async function viewChapter(b, kIn, keepTab) {
     let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(chTotal(b))}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
 
     if (curTab === 'text') {
+        /* الإنجليزية بتتجمّع هنا قبل الرسم، والزرار بيظهر بس لو السفر عنده ترجمة */
+        let kjvBook = null;
+        try { kjvBook = await getKjv(b); } catch (e) { }
+        if (!current()) return;
+        const kjvCh = (kjvBook && kjvBook[String(n)]) || null;
+        const kjvHas = !!(kjvCh && Object.keys(kjvCh).length);
         const prevN = i > 0 ? ck(data[i - 1]) : null, nextN = i < data.length - 1 ? ck(data[i + 1]) : null;
         const prevL = i > 0 ? data[i - 1].n : null, nextL = i < data.length - 1 ? data[i + 1].n : null;
         const sel = selVerses[b.id + '.' + n] || [];
-        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button><button class="btn${sndOn ? ' on' : ''}" id="sndbtn" aria-pressed="${sndOn}" aria-label="صوت تقليب الورق">${sndOn ? IC_SND : IC_SNDOFF}<span>صوت التقليب</span></button></div></div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير اللذان يشرحانها.</p><div id="vlist">${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}</p>`).join('')}</div>`;
+        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button><button class="btn${sndOn ? ' on' : ''}" id="sndbtn" aria-pressed="${sndOn}" aria-label="صوت تقليب الورق">${sndOn ? IC_SND : IC_SNDOFF}<span>صوت التقليب</span></button></div>${kjvHas ? `<div class="rrow2 kjvrow"><button class="btn${kjvOn ? ' on' : ''}" id="kjvbtn" aria-pressed="${kjvOn}" aria-label="${kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية'}">${IC_KJV}<span>${kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة'}</span></button></div>` : ''}</div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير اللذان يشرحانها.</p><div id="vlist"${kjvOn ? ' class="kjv-on"' : ''}>${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}${kjvHas && kjvCh[v.n] ? `<span class="kjvt" dir="ltr" lang="en">${esc(kjvCh[v.n])}</span>` : ''}</p>`).join('')}</div>`;
     } else if (curTab === 'readin') {
         const byDay = rinRows.slice().sort((a, z) => String(a.d).localeCompare(String(z.d)));
         body += '<div class="secs">' + byDay.map((r, j) => {
@@ -1962,6 +1982,16 @@ async function viewChapter(b, kIn, keepTab) {
     leafKey = kk;
     const rmb = document.getElementById('rmbtn');
     if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
+    /* زر الترجمة: بيقلب الحالة ويحفظها، والنص الإنجليزي ظاهر/مخفي بـCSS من غير إعادة رسم */
+    const kjb = document.getElementById('kjvbtn');
+    if (kjb) kjb.onclick = () => {
+        kjvOn = !kjvOn; store.set('ekhah-kjv.v1', kjvOn);
+        kjb.classList.toggle('on', kjvOn); kjb.setAttribute('aria-pressed', String(kjvOn));
+        kjb.setAttribute('aria-label', kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية');
+        kjb.innerHTML = IC_KJV + '<span>' + (kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة') + '</span>';
+        const vl = document.getElementById('vlist');
+        if (vl) vl.classList.toggle('kjv-on', kjvOn);
+    };
     $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { } openVerse(b, n, +v.dataset.vn); });
     updateRProg();
     p2Mount();

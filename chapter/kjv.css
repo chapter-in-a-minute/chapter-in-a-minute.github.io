@@ -1,0 +1,85 @@
+/* ═══════════════════════════════════════════════════════════════════
+   kjv.css — الترجمة الإنجليزية (KJV) تحت الآية العربية
+   ١٨ ديسمبر ٢٠٢٦ · طلب أبونا: «نضيف لكل آية الآية المقابلة بالإنجليزية KJV،
+   لكن تظل مخفية داخل التطبيق، ووضع زر داخل الصفحة إظهار الترجمة».
+
+   القواعد:
+   ١) النص الإنجليزي مخفي افتراضيًا، وبيظهر بس لما #vlist ياخد .kjv-on.
+   ٢) تحت الآية العربية مباشرة، أصغر منها، لاتيني LTR، محاذاة شمال،
+      من غير ما يكسر اتجاه الصفحة العربي (isolate + grid-column:2).
+   ٣) المقاسات كلها مضروبة في --z (تكبير الخط) وسطورها في --lh (تباعد الأسطر).
+   ٤) نهاري وليلي من نفس متغيّرات التطبيق.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ---------- النص الإنجليزي جوه كارت الآية ---------- */
+#app #vlist .kjvt,
+html body #app#app#app#app#app#app #vlist .v .kjvt{
+  grid-column:2!important;
+  display:block!important;
+  direction:ltr!important;
+  unicode-bidi:isolate!important;
+  text-align:left!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  font-family:Georgia,'Times New Roman','Noto Serif',serif!important;
+  font-size:calc(15.5px*var(--z))!important;
+  font-weight:400!important;
+  line-height:calc(var(--lh,1.4)*0.92)!important;
+  letter-spacing:0!important;
+  color:var(--ink2,#6b5c53)!important;
+  -webkit-text-fill-color:currentColor!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  max-width:100%!important;
+}
+
+/* مخفي لحد ما المستخدم يضغط «إظهار الترجمة» — بنفس أولوية قاعدة الإظهار وبعدها في الملف،
+   عشان تكسب في الترتيب (الملف مليان قواعد بـ٦ تكرارات و!important) */
+html body #app#app#app#app#app#app #vlist:not(.kjv-on) .v .kjvt,
+html body #app#app#app#app#app#app #vlist:not(.kjv-on) .kjvt{display:none!important}
+
+/* ليلي: حبر أفتح شوية عشان يبان على الكارت الغامق */
+html[data-theme=dark] #app #vlist .kjvt,
+html[data-theme=dark] body #app#app#app#app#app#app #vlist .v .kjvt{
+  color:#cbb8a2!important;
+}
+
+/* الآية اللي فيها ترجمة: مسافة تحتية أوسع شوية عشان السطرين ما يلزقوش */
+#app #vlist.kjv-on .v{padding-bottom:14px!important}
+
+/* ---------- زرار «إظهار الترجمة» ---------- */
+/* صف لوحده تحت زرارَي وضع القراءة والصوت: بيضاوي زي باقي أزرار إصحاح،
+   بنفس الذهبي/النبيتي، ومساحة لمس ٤٦px */
+html body #app#app#app#app#app#app .rrow2.kjvrow{margin-top:6px!important}
+html body #app#app#app#app#app#app .rrow2.kjvrow .btn{
+  flex:1 1 100%!important;
+  width:100%!important;
+  min-height:46px!important;
+  border-radius:999px!important;
+  border:1px solid var(--gc-btn-line,#d9b978)!important;
+  background:var(--gc-btn-bg,#fff)!important;
+  background-image:none!important;
+  color:var(--gc-btn-ink,#6d2230)!important;
+  -webkit-text-fill-color:currentColor!important;
+  box-shadow:var(--gc-card-shadow)!important;
+  font-size:calc(15px*var(--z))!important;
+  font-weight:700!important;
+}
+html body #app#app#app#app#app#app .rrow2.kjvrow .btn.on{
+  background:var(--gc-btn-on-bg,#6d2230)!important;
+  border-color:var(--gc-btn-on-bg,#6d2230)!important;
+  color:var(--gc-btn-on-ink,#e8c98a)!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+html body #app#app#app#app#app#app .rrow2.kjvrow .btn .ti{
+  width:17px!important;
+  height:17px!important;
+  flex:none!important;
+}
+html body #app#app#app#app#app#app .rrow2.kjvrow .btn:active{transform:scale(.99)}
+
+/* على الشاشات الضيقة: مفيش سكرول أفقي، والنص بيلف */
+@media (max-width:400px){
+  #app #vlist .kjvt{font-size:calc(15px*var(--z))!important}
+}

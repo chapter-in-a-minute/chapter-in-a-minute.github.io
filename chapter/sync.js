@@ -21,7 +21,9 @@
     };
   }
   /* الحزم الصغيرة بتتنزّل تلقائي على أي شبكة؛ الكبيرة على Wi-Fi أو بزرار «نزّل كل المحتوى» */
-  var AUTO = { apolo: 1, meta: 1, chmeta: 1, apbook: 1, apolo2: 1 };
+  /* kjv: الترجمة الإنجليزية (قرار أبونا ١٨ ديسمبر ٢٠٢٦) — تتنزّل تلقائي على أي شبكة
+   عشان الميزة تشتغل أوفلاين من غير ما المستخدم يفتح كل سفر الأول. */
+  var AUTO = { apolo: 1, meta: 1, chmeta: 1, apbook: 1, apolo2: 1, kjv: 1 };
   var MEM_MAX = 3;                     /* أقصى عدد حزم مفكوكة في الذاكرة (حماية من نفاد الذاكرة على الموبايل) */
   var mem = {}, memOrder = [], MANIFEST = null, manifestP = null, running = false, queue = null, pending = {}, legacyChecked = {};
 
