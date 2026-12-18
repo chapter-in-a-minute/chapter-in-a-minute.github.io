@@ -915,18 +915,17 @@
      "edition": "فان دايك"
     }
    ],
-   "fathers": {
-    "who": "القديس كبريانوس القرطاجي",
-    "book": "في وحدة الكنيسة (De unitate Ecclesiae)",
-    "loc": "الفصل 4",
-    "quote": "«لكي يُظهر الوحدة، رتّب بسلطانه أصل تلك الوحدة، مبتدئًا من واحد... وهذه الكنيسة الواحدة هي التي أشار إليها الروح القدس في سفر النشيد، قائلًا: حمامتي، الوحيدة لي، هي واحدة.»",
-    "src": "https://www.newadvent.org/fathers/050701.htm",
-    "tier": "fathers",
-    "note": "النص من ANF Vol. 5 — Cyprian, On the Unity of the Church, ch. 4.",
-    "orig": "yet, that He might set forth unity, He arranged by His authority the origin of that unity, as beginning from one... Which one Church, also, the Holy Spirit in the Song of Songs designated in the person of our Lord, and says, My dove, my spotless one, is but one."
-   },
+   "fathers": null,
    "origins": [],
-   "coptic": null,
+   "coptic": {
+    "who": "القمص تادرس يعقوب ملطي",
+    "book": "تفسير الرسالة إلى أفسس",
+    "loc": "الفصل الرابع: وحدة الروح",
+    "quote": "الآن ما هو هذا الجسد الواحد؟ إنه المؤمنون في العالم كله، الكائنون الآن، والذين كانوا، والذين سيكونون. مرة أخرى، الذين أرضوا الله قبل مجيء المسيح هم \"جسد واحد\". كيف يكون هذا؟ لأنهم هم أيضًا عرفوا المسيح. من أين يظهر هذا؟ يقول: \"أبوكم إبراهيم تهلل بأن يرى يومي، فرأى وفرح\" (يو 8: 56). كما قال: \"لو كنتم تصدقون موسى لكنتم تصدقونني، لأنه هو كتب عني\" (يو 5: 46). لم يكن ممكنًا للأنبياء أن يكتبوا أيضًا",
+    "src": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/10-Resalet-Afasos/Tafseer-Resalat-Afacoc__01-Chapter-04.html",
+    "tier": "coptic",
+    "note": "نص من تفسير القمص تادرس يعقوب ملطي على أفسس ٤، الصفحة المنشورة."
+   },
    "other": null,
    "notesources": []
   },
@@ -992,17 +991,17 @@
      "edition": "فان دايك"
     }
    ],
-   "fathers": {
-    "who": "القديس يوحنا ذهبي الفم",
-    "book": "تفسير القمص تادرس يعقوب ملطي",
-    "loc": "",
-    "quote": "كن متواضعًا حتى في أعمالك الصالحة. اسمع ما يقوله المسيح: \"طوبى للمساكين بالروح\" (مت ٥: ٣)، وقد وضع هذا في بداية (التطويبات) .",
-    "src": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/10-Resalet-Afasos/Tafseer-Resalat-Afacoc__01-Chapter-04.html",
-    "tier": "fathers",
-    "note": "من تفسير القمص تادرس يعقوب ملطي."
-   },
+   "fathers": null,
    "origins": [],
-   "coptic": null,
+   "coptic": {
+    "who": "القمص تادرس يعقوب ملطي",
+    "book": "تفسير الرسالة إلى أفسس",
+    "loc": "الفصل الرابع: وحدة الإيمان ووحدة العمل",
+    "quote": "تحدث الرسول بولس عن الوحدة الكنسية التي تُدعَّم أساسًا على وحدة الإيمان ] 1- 6 [ ، عاد ليؤكد وحدة العمل بالرغم من تنوع المواهب ] 7- 11 [ حيث يتسلم الكل دوره في بناء الكنيسة من يد المسيح الواحد الذي",
+    "src": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/10-Resalet-Afasos/Tafseer-Resalat-Afacoc__01-Chapter-04.html",
+    "tier": "coptic",
+    "note": "نص من تفسير القمص تادرس يعقوب ملطي على أفسس ٤، الصفحة المنشورة."
+   },
    "other": null,
    "notesources": []
   },
@@ -1445,18 +1444,17 @@
      "edition": "فان دايك"
     }
    ],
-   "fathers": {
-    "who": "القديس كيرلس الأورشليمي",
-    "book": "العظات التعليمية (الكاتيكيزم)",
-    "loc": "العظة 18، الفقرة 23",
-    "quote": "«تُسمى جامعة لأنها تمتد على العالم كله من أقصى الأرض إلى أقصاها؛ ولأنها تعلّم تعليمًا شاملًا كاملًا كل العقائد التي يجب أن تصل إلى معرفة الناس، عن الأشياء المنظورة وغير المنظورة، السماوية والأرضية.»",
-    "src": "https://www.newadvent.org/fathers/310118.htm",
-    "tier": "fathers",
-    "note": "النص من NPNF Ser. II, Vol. 7 — Cyril of Jerusalem, Catechetical Lecture 18, §23.",
-    "orig": "It is called Catholic then because it extends over all the world, from one end of the earth to the other; and because it teaches universally and completely one and all the doctrines which ought to come to men's knowledge, concerning things both visible and invisible, heavenly and earthly."
-   },
+   "fathers": null,
    "origins": [],
-   "coptic": null,
+   "coptic": {
+    "who": "العلامة أوريجينوس",
+    "book": "نقلًا عن تفسير القمص تادرس يعقوب ملطي — الرسالة إلى أفسس",
+    "loc": "الفصل الرابع",
+    "quote": "العلامة أوريجينوس في إحدى عظاته عن الفصح عن الإيمان الواحد الذي تعيشه الكنيسة الواحدة لتخلص معلقًا على ممارسة الفصح لكل عائلة في بيت واحد (خر 12: 46)، قائلًا: [هذا يعني أنه بيت واحد له الخلاص في",
+    "src": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/10-Resalet-Afasos/Tafseer-Resalat-Afacoc__01-Chapter-04.html",
+    "tier": "coptic",
+    "note": "اقتباس أوريجينوس كما نقله القمص تادرس يعقوب ملطي في تفسير أفسس ٤."
+   },
    "other": null,
    "notesources": []
   }
