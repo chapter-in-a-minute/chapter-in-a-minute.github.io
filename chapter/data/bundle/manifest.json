@@ -1,5 +1,5 @@
 {
- "version": "e383b7050ccd51fc",
+ "version": "58332d08550eb443",
  "generated": "2026-12-17T21:41:01.771Z",
  "bundles": [
   {
@@ -1543,11 +1543,12 @@
     "pro",
     "ecc",
     "sng",
-    "wisdom"
+    "wisdom",
+    "sir"
    ],
-   "bytes": 535388,
-   "gz": 173198,
-   "hash": "64abc6cf71ab3a00"
+   "bytes": 686747,
+   "gz": 222399,
+   "hash": "fdadebd39ac05ca4"
   },
   {
    "id": "kjv-4",
@@ -1632,9 +1633,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 121648,
-   "gz": 37942,
-   "hash": "a196a5cabca9c97d"
+   "bytes": 121646,
+   "gz": 37934,
+   "hash": "304f9a6b169e2b60"
   }
  ]
 }
