@@ -32,8 +32,11 @@
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function num(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function isWifi() {
+    /* ١٨ ديسمبر ٢٠٢٦: «مش بيبلّغ عن نوع الشبكة» مش معناها Wi-Fi. قبل كده أي متصفح من غير
+       Network Information API (سفاري على iOS مثلًا) كان بيتعامل كـWi-Fi وينزّل كل المحتوى
+       (~٤٠ ميجا) في الخلفية مع أول فتحة. دلوقتي لازم يقول Wi-Fi صريح. */
     var c = navigator.connection || null;
-    if (!c || !c.type) return true;   /* متصفح مكتبي أو مش بيبلّغ عن نوع الشبكة: نعتبره Wi-Fi */
+    if (!c || !c.type) return false;
     return c.type === 'wifi' || c.type === 'ethernet';
   }
   function decompress(r) {
@@ -81,8 +84,10 @@
         } catch (e) { }
       }
       if (navigator.onLine === false) throw new Error('bundle unavailable offline');
-      var r = await fetch(u);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      /* ١٨ ديسمبر ٢٠٢٦: لو الـpreload في الهيد طلب نفس الملف، نستعمله بدل طلب تاني. */
+      var r = null, pre = window.__boot && window.__boot.pre;
+      if (pre && pre.u === u) { try { var pr = await pre.p; if (pr && pr.ok) r = pr.clone(); } catch (e) { r = null; } }
+      if (!r) { r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); }
       var saved = cache && r.clone();
       var data = await decompress(r);
       if (saved) await cache.put(u, saved).catch(function () { });
@@ -262,9 +267,23 @@
     } catch (e) { return null; }
   }
   window.CH_BUNDLE = { get: get, peek: get, sync: sync, manifest: manifest, chapter: chapterOne };
+  /* ١٨ ديسمبر ٢٠٢٦: التنزيل في الخلفية ما يبدأش غير بعد ما الإصحاح يرسم، وبعد مهلة ٢.٥ ثانية
+     كمان، عشان ما يزاحمش فتح الصفحة على الشبكات البطيئة. */
+  function firstText() {
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function tick() {
+        var m = document.querySelector('#app main');
+        if ((m && m.innerText.trim().length > 100) || Date.now() - t0 > 6000) return res();
+        setTimeout(tick, 250);
+      })();
+    });
+  }
   function start() {
     if (navigator.onLine === false) { offerButton0(); return; }
-    contentGate().then(function () { sync(); });
+    contentGate().then(firstText).then(function () {
+      return new Promise(function (r) { setTimeout(r, 2500); });
+    }).then(function () { sync(); });
   }
   /* أوفلاين من أول فتحة: الزرار بيظهر من الكاش من غير أي طلب */
   function offerButton0() { manifest().then(function (m) { if (m) offerButton(m, st()); }).catch(function () { }); }

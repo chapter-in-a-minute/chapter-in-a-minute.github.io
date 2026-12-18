@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-gold-card-20261218-2251">
+<meta name="app-build" content="chapter-gold-card-20261218-2252">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -38,17 +38,30 @@ window.__boot = {
   man: fetch('data/bundle/manifest.json', { cache: 'no-store' }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; })
 };
 (function () {
-  var m = /^#\/b\/([a-z0-9]+)/.exec(location.hash);
+  /* ١٨ ديسمبر ٢٠٢٦: الرابط المباشر لإصحاح كان بيحمّل ملف السفر كامل (متى ٧٧٨KB · مزامير ٢.٦٩MB)
+     قبل ما يعرف الإصحاح. دلوقتي لو الـhash فيه إصحاح بنحمّل ملف الإصحاح نفسه. */
+  var m = /^#\/b\/([a-z0-9]+)(?:\/([^\/?#]+))?/.exec(location.hash);
   if (!m || !window.__boot || !window.__boot.man) return;
+  var book = m[1], ch = m[2];
   window.__boot.man.then(function (j) {
     if (!j || !Array.isArray(j.bundles)) return;
-    var b = j.bundles.filter(function (x) { return x.kind === 'chapters' && (x.books || []).indexOf(m[1]) >= 0; })[0];
+    if (ch) {
+      var c = j.bundles.filter(function (x) { return x.kind === 'chapter' && x.id === 'chapter-' + book + '-' + ch; })[0];
+      if (c) {
+        /* نفس الطلب بيتستخدم بعدين في sync.js بدل ما يتعمل مرتين. */
+        var u = 'data/bundle/' + c.id + '.json.gz?v=' + c.hash;
+        window.__boot.pre = { u: u, p: fetch(u).catch(function () { return null; }) };
+        return;
+      }
+    }
+    var b = j.bundles.filter(function (x) { return x.kind === 'chapters' && (x.books || []).indexOf(book) >= 0; })[0];
     if (!b) return;
-    fetch('data/bundle/' + b.id + '.json.gz?v=' + b.hash).catch(function () { });
+    var bu = 'data/bundle/' + b.id + '.json.gz?v=' + b.hash;
+    window.__boot.pre = { u: bu, p: fetch(bu).catch(function () { return null; }) };
   }).catch(function () { });
 })();
 </script>
-<link rel="preload" as="script" href="app.js?v=20261218-2251">
+<link rel="preload" as="script" href="app.js?v=20261218-2252">
 <link rel="preload" as="script" href="sync.js">
 <link rel="preload" as="script" href="aq.js">
 <link rel="preload" as="style" href="style.css">
@@ -263,7 +276,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="sync.js"></script>
-<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="app.js?v=20261218-2251"></script>
+<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="app.js?v=20261218-2252"></script>
 <script src="aq.js"></script>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{
