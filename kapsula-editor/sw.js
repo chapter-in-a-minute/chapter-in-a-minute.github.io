@@ -212,6 +212,9 @@ self.addEventListener('activate', function(e){
     }
     await self.clients.claim();
   })());
+
+  /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
+  try { e.waitUntil(self.clients.claim()); } catch (err) { }
 });
 
 /* إصلاح ذاتي للقشرة: iOS بيمسح الكاش من غير ما يمسح الـSW. لو التنقل لقى القشرة ناقصة،

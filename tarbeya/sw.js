@@ -28,6 +28,9 @@ self.addEventListener('activate', function(e){
       return Promise.all(keys.filter(function(k){ return k.indexOf('td3-') === 0 && k !== V; }).map(function(k){ return caches.delete(k); }));
     }).then(function(){ return self.clients.claim(); })
   );
+
+  /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
+  try { e.waitUntil(self.clients.claim()); } catch (err) { }
 });
 
 /* كنّاس: لو كاش قديم رجع بعد التفعيل (نسخة الـSW القديمة بتبقى شغالة لحظة التبديل)،

@@ -181,6 +181,9 @@ self.addEventListener('activate', e => {
     for (const k of await caches.keys()) if (k.startsWith('saints-shell-') && k !== SHELL) await caches.delete(k);
     await self.clients.claim();
   })());
+
+  /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
+  try { e.waitUntil(self.clients.claim()); } catch (err) { }
 });
 let healing = false;
 async function healShell() {

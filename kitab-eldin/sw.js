@@ -210,6 +210,9 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(__shellGuard().then(function () { return caches.keys(); }).then(function (ks) {
     return Promise.all(ks.filter(function (k) { return k.indexOf('kd-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
+
+  /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
+  try { e.waitUntil(self.clients.claim()); } catch (err) { }
 });
 
 /* إصلاح ذاتي للقشرة: iOS بيمسح الكاش من غير ما يمسح الـSW. لو التنقل لقى القشرة ناقصة،

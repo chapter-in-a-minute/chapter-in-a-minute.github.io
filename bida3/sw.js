@@ -253,7 +253,10 @@ async function __shellGuard() {
         }));
       }).then(function () { return sweep(); }).then(function () { return self.clients.claim(); })
     );
-  });
+  
+  /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
+  try { e.waitUntil(self.clients.claim()); } catch (err) { }
+});
 
   self.addEventListener('fetch', function (e) {
     var req = e.request;

@@ -176,7 +176,10 @@ async function __shellGuard() {
     return false;
   } catch (e) { return false; }
 }
-self.addEventListener('activate',e=>{e.waitUntil(__shellGuard().then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k.indexOf('kaps-')===0&&k!==V).map(k=>caches.delete(k)))).then(()=>clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(__shellGuard().then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k.indexOf('kaps-')===0&&k!==V).map(k=>caches.delete(k)))).then(()=>clients.claim()))
+  /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
+  try { e.waitUntil(self.clients.claim()); } catch (err) { }
+});
 
 /* إصلاح ذاتي للقشرة: iOS بيمسح الكاش من غير ما يمسح الـSW. لو التنقل لقى القشرة ناقصة،
    بنعيد تعبئتها مرة واحدة. العلامة بتتحفظ في كاش منفصل (sw-heal) وبتتشال بعد النجاح،
