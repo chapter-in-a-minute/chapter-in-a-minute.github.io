@@ -249,8 +249,11 @@ html body #app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt.on{
 }
 html body #app#app#app#app#app#app .tabs .btn.tabt .ti{display:none!important}
 /* التبويبات المثبّتة تحجب سطور الصفحة أثناء التمرير، من غير قصّ أسماء الأقسام. */
+html body #app#app#app#app#app#app main > .tabs,
+html body #app#app#app#app#app#app .tabs.booktabs,
 html body #app#app#app#app#app#app .tabs:not(.booktabs){background:var(--gc-paper)!important}
-html body #app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt{
+html body #app#app#app#app#app#app main > .tabs .btn.tabt,
+html body #app#app#app#app#app#app .tabs .btn.tabt{
   white-space:normal!important;
   overflow-wrap:anywhere;
   overflow:visible!important;
@@ -526,7 +529,8 @@ html body #app#app#app#app#app#app .tfwho .who{
 }
 /* نسخة (ب): سطر واحد */
 html body #app#app#app#app#app#app .tfwho.tfnowrap .who{
-  white-space:nowrap!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
 }
 html body #app#app#app#app#app#app .tfwho .who.on{
   background:var(--gc-btn-on-bg)!important;
@@ -637,3 +641,135 @@ html body #app#app#app#app#app#app .tfwrap p.cap.tfsrclink a{
   border-color:var(--gc-btn-on-bg)!important;
 }
 #tfwsh .tfwn{font-size:calc(10.5px*var(--z))!important;font-weight:400!important;opacity:.75}
+
+/* ---------- ١٤) نفس الإخراج في بقية شاشات إصحاح ---------- */
+/* كروت الفهرس والنتائج والأقسام: ظل ورقي هادئ، مع إبقاء ألوان الحالات وعلامات الأقسام. */
+html:not([data-theme=dark]) body #app#app#app#app#app#app main :is(.grid > a.card,.tlist .bcard,.tfsec,.secs .cd,#sres .pt,.aqcard){
+  box-shadow:var(--gc-verse-shadow)!important;
+}
+html body #app#app#app#app#app#app :is(.tfs .tfsec,.tfs .sumw .tfsec,.encwrap .tfs .tfsec:first-child){
+  border-radius:var(--gc-r-inner)!important;
+  padding:12px!important;
+  min-inline-size:0;
+}
+html body #app#app#app#app#app#app :is(.card .nm,.bcard .bn,.cd-h .cd-t,.aqcard .nm){
+  min-inline-size:0;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  text-overflow:clip!important;
+}
+html body #app#app#app#app#app#app .grid > a.card .nm{
+  display:block!important;
+  -webkit-line-clamp:unset!important;
+  max-block-size:none!important;
+  overflow:visible!important;
+}
+/* الأزرار النظيرة في صف واحد وبمقاس متساوٍ، من غير تغيير وظائف الأزرار أو ترتيبها. */
+html body #app#app#app#app#app#app main > .actions{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  gap:6px!important;
+}
+html body #app#app#app#app#app#app main > .actions > .btn{
+  flex:1 1 0!important;
+  min-inline-size:0!important;
+  height:auto!important;
+  min-block-size:44px;
+  padding-inline:5px!important;
+  border-radius:999px!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+/* عشرة فلاتر لا تتسع في صف هاتف بحجم قابل للقراءة: صفّان من خمسة، وصف كامل على التابلت. */
+html body #app#app#app#app#app#app .khchips{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:5px!important;
+}
+html body #app#app#app#app#app#app .khchips .kfc{
+  min-inline-size:0!important;
+  height:auto!important;
+  padding-inline:3px!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+}
+@media(min-width:700px){
+  html body #app#app#app#app#app#app .khchips{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+
+/* نافذة الآية: نفس الكارت، مع إبقاء التظليل والإرسال والنسخ كما هي. */
+html body .shw .sh .shv{
+  background:var(--gc-card-bg)!important;
+  color:var(--gc-ink)!important;
+  border:1px solid var(--gc-card-line)!important;
+  border-radius:var(--gc-r-inner)!important;
+  box-shadow:var(--gc-verse-shadow,var(--gc-card-shadow));
+}
+html body .shw .sh .vacts{display:flex;flex-wrap:nowrap;gap:5px}
+html body .shw .sh .vacts .btn{
+  flex:1 1 0;
+  min-inline-size:0;
+  padding-inline:5px;
+  border-radius:999px!important;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+@media(max-width:480px){
+  html body .shw .sh .vacts .btn{flex-direction:column;gap:3px;padding-block:6px}
+}
+
+/* أسماء الغلاف والستارة الصغيرة تظل مقروءة بالكامل عند العرض الضيق. */
+html body #app#app#app#app#app#app .ctarow .cdxcta .n,
+html body .appbar-chip .appbar-chip-t{
+  white-space:normal!important;
+  text-overflow:clip!important;
+  overflow:visible!important;
+  overflow-wrap:anywhere;
+}
+html body .appbar-chip .appbar-chip-t{
+  color:var(--gc-curtain-ink)!important;
+  -webkit-text-fill-color:var(--gc-curtain-ink)!important;
+}
+html body .appbar-chip .appbar-back{flex-shrink:0}
+/* نفس عرض الأزرار الستة في اقتراحات البحث، في الشاشة والنافذة. */
+html body :is(#app main,.psh) .p-chips{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:4px;
+  max-inline-size:100%;
+}
+html body :is(#app main,.psh) .p-chips .p-chip{
+  min-inline-size:0;
+  min-block-size:44px;
+  padding-inline:3px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+@media(max-width:360px){
+  html body :is(#app main,.psh) .p-chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* أدوات ضبط الكتابة تستخدم المقاسات المتساوية وألوان الستارة في زر الإنهاء. */
+html body #zsh .pn .zrow .btn{
+  flex:1 1 0!important;
+  min-inline-size:0!important;
+  border-radius:999px!important;
+  padding-inline:5px!important;
+  white-space:normal!important;
+}
+html body #zsh .pn .btn.zdone{
+  border-radius:999px!important;
+  color:var(--gc-curtain-ink)!important;
+  -webkit-text-fill-color:var(--gc-curtain-ink)!important;
+}
+html body #zsh .pn .zrow:has(> [data-zz]){
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+/* شريط التنزيل لا يغطي زر «تم» أو أي تحكم داخل النافذة المفتوحة. */
+html body:has(.zsh.open,.shw.open,.pshw.open,#tfwsh.open,#aboutOverlay:not([hidden])) #syncbar{
+  visibility:hidden!important;
+  pointer-events:none!important;
+}

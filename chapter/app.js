@@ -352,32 +352,40 @@ async function getKhelfa(b) {
 }
 /* الملخص التفسيري (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/sum-<bookId>.json بيتحمّل مرة واحدة lazy،
    والتاب بيظهر بس لو الملف موجود فعلًا — مفيش تاب فاضي ولا رسالة «قريبًا». */
-const SUM_FULL = {}, SUM_STATE = {};
-async function getSum(b) {
+const SUM_FULL = {}, SUM_STATE = {}, SUM_WORK = {};
+function getSum(b) {
+  if (SUM_WORK[b.id]) return SUM_WORK[b.id];
   if (SUM_STATE[b.id] === 'ok' || SUM_STATE[b.id] === 'missing') return SUM_FULL[b.id];
-  if (SUM_STATE[b.id] === 'loading') return undefined;
   SUM_STATE[b.id] = 'loading';
-  try {
-    const j = await bundleGet('sum', b.id);
-    if (!Array.isArray(j)) throw new Error('bad shape');
-    SUM_FULL[b.id] = j; SUM_STATE[b.id] = 'ok'; return j;
-  } catch (e) { SUM_STATE[b.id] = 'missing'; return undefined; }
+  SUM_WORK[b.id] = (async () => {
+    try {
+      const j = await bundleGet('sum', b.id);
+      if (!Array.isArray(j)) throw new Error('bad shape');
+      SUM_FULL[b.id] = j; SUM_STATE[b.id] = 'ok'; return j;
+    } catch (e) { SUM_STATE[b.id] = 'missing'; return undefined; }
+    finally { delete SUM_WORK[b.id]; }
+  })();
+  return SUM_WORK[b.id];
 }
 /* زر «النقاط» مخفي بأمر أبونا (٦:٠٩ م: «في تطبيق اصحاح الغي زر النقاط لا داعي له»).
    سويتش «مختصر ⇄ مفصّل» جوه فرع النقاط سايب زي ما هو — بيشتغل بس لو التاب رجع يومًا. */
 const NEW_TABS = [['text', 'النص'], ['bg', 'الخلفية'], ['tafsir', 'التفسير']];
 /* الخلفيات الموسّعة (قرار أبونا ١٦ ديسمبر ٢٠٢٦): data/bg-<bookId>.json فيه خلفية يهودية/يونانية/جغرافية.
    بيتحمّل lazy، ولو الملف 404 أو الأقسام فاضية التاب بيفضل زي ما هو. */
-const BG_FULL = {}, BG_STATE = {};
-async function getBgFull(b) {
+const BG_FULL = {}, BG_STATE = {}, BG_WORK = {};
+function getBgFull(b) {
+  if (BG_WORK[b.id]) return BG_WORK[b.id];
   if (BG_STATE[b.id] === 'ok' || BG_STATE[b.id] === 'missing') return BG_FULL[b.id];
-  if (BG_STATE[b.id] === 'loading') return undefined;
   BG_STATE[b.id] = 'loading';
-  try {
-    const j = await bundleGet('bg', b.id);
-    if (!Array.isArray(j)) throw new Error('bad shape');
-    BG_FULL[b.id] = j; BG_STATE[b.id] = 'ok'; return j;
-  } catch (e) { BG_STATE[b.id] = 'missing'; return undefined; }
+  BG_WORK[b.id] = (async () => {
+    try {
+      const j = await bundleGet('bg', b.id);
+      if (!Array.isArray(j)) throw new Error('bad shape');
+      BG_FULL[b.id] = j; BG_STATE[b.id] = 'ok'; return j;
+    } catch (e) { BG_STATE[b.id] = 'missing'; return undefined; }
+    finally { delete BG_WORK[b.id]; }
+  })();
+  return BG_WORK[b.id];
 }
 const bgEntry = (bid, ch, key) => {
   const arr = bid && Array.isArray(BG_FULL[bid]) ? BG_FULL[bid] : null;
@@ -977,7 +985,7 @@ function placeYt() {
    وكانت بتعرض سطر صغير وباقي الصفحة فاضي (١١ ديسمبر ٢٠٢٦). */
 function skeletonHTML() {
     const ws = [92, 78, 86, 64, 80, 54, 88, 70];
-    return '<div class="sk" aria-hidden="true"><div class="skbar"></div>' +
+    return '<p class="cap" role="status">جارٍ التحميل…</p><div class="sk" aria-hidden="true"><div class="skbar"></div>' +
         ws.map(w => '<i class="skl" style="width:' + w + '%"></i>').join('') + '</div>';
 }
 function shell(title, body, back, home) {
@@ -1502,19 +1510,45 @@ function metaBody(b, meta, key, which) {
     <input class="find" data-find="meta" placeholder="ابحث في ${which === 'intro' ? 'المقدمة' : 'الملخص'}" aria-label="بحث">
     <div class="secs">${body}</div>${notesHTML()}</div>`;
 }
+function bookChapterList(b, rd) {
+    return `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(chTotal(b))} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${on ? ' ✓' : ''}</a>`; }).join('')}</div><div class="grid">${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="card" href="#/b/${b.id}/${k}"><span class="num">${ar(c.n)}${on ? ' ✓' : ''}</span><span class="nm">${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`; }).join('')}</div>`;
+}
+let bookRender = 0;
 async function viewBook(b, keep) {
-    if (!keep) { topSub = b.test === 'NT' ? 'العهد الجديد' : 'العهد القديم'; shell(esc(b.name), skeletonHTML(), '#/'); topSub = ''; }
-    await ensureCh(b);
-    NOTES = null;
-    if (!keep) bookTab = 'overview';
+    const hash = location.hash, render = ++bookRender;
+    const current = () => hash === location.hash && render === bookRender;
     const rd = read[b.id] || [];
-    let meta = null;
-    if (b.meta) { try { meta = await getMeta(b); } catch (e) { } }
-    let apd = null;
-    if (b.ap) { try { apd = await getApoloBook(b); } catch (e) { } }
+    const subtitle = b.test === 'NT' ? 'العهد الجديد' : 'العهد القديم';
+    let pickedEarly = false;
+    NOTES = null;
+    if (!keep) {
+        bookTab = 'overview';
+        // The lightweight index already has every chapter number and link. Don't wait for the introduction or apologetics.
+        topSub = subtitle;
+        shell(esc(b.name), bookChapterList(b, rd), '#/');
+        const picker = document.getElementById('chpick');
+        const list = document.getElementById('chplist');
+        if (picker && list) picker.onclick = () => {
+            pickedEarly = true;
+            list.hidden = !list.hidden;
+            picker.setAttribute('aria-expanded', String(!list.hidden));
+        };
+        window.scrollTo(0, 0);
+    }
+    const [meta, apd] = await Promise.all([
+        b.meta ? getMeta(b).catch(() => null) : null,
+        b.ap ? getApoloBook(b).catch(() => null) : null,
+        ensureCh(b).catch(() => {}),
+    ]);
+    if (!current()) return;
+    const previousList = document.getElementById('chplist');
+    const keepPicker = pickedEarly && previousList && !previousList.hidden;
+    const preserveY = !keep && window.scrollY;
+    if (!keep && (pickedEarly || preserveY > 16)) bookTab = 'ch';
     const hasApBO = !!((apd && (apd.book.objections || []).length) || ap2Has(b));
     let ap2 = null;
     if (bookTab === 'apolo' && ap2Has(b)) { try { ap2 = await getApolo2(b); } catch (e) { } }
+    if (!current()) return;
     const apObjs = (ap2 && ap2.book.objections && ap2.book.objections.length) ? ap2.book.objections.slice() : ((apd && apd.book.objections) || []);
     const hasApBD = !!(apd && (apd.book.doctrines || []).length);
     if ((!meta && bookTab !== 'ch' && bookTab !== 'apolo' && bookTab !== 'apold') || (bookTab === 'apolo' && !hasApBO) || (bookTab === 'apold' && !hasApBD)) bookTab = 'ch';
@@ -1526,14 +1560,15 @@ async function viewBook(b, keep) {
     else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
     else if (bookTab === 'apolo' && hasApBO) body += apoloBody(apObjs, [], -1, (ap2 && ap2.book.intro) || (apd && apd.book.intro));
     else if (bookTab === 'apold' && hasApBD) body += apoloBody([], apd.book.doctrines || [], -1);
-    else body += `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(chTotal(b))} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${on ? ' ✓' : ''}</a>`; }).join('')}</div><div class="grid">${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="card" href="#/b/${b.id}/${k}"><span class="num">${ar(c.n)}${on ? ' ✓' : ''}</span><span class="nm">${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`; }).join('')}</div>`;
-    topSub = b.test === 'NT' ? 'العهد الجديد' : 'العهد القديم';
+    else body += bookChapterList(b, rd);
+    topSub = subtitle;
     shell(esc(b.name), body, '#/');
     $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
     const cp = document.getElementById('chpick'), cl = document.getElementById('chplist');
     if (cp) cp.onclick = () => { const open = cp.getAttribute('aria-expanded') === 'true'; cp.setAttribute('aria-expanded', open ? 'false' : 'true'); cl.hidden = open; };
     bindInteractions(b, bookTab === 'overview' || bookTab === 'intro' || bookTab === 'summary' ? b.id + '.' + bookTab : null);
-    window.scrollTo(0, 0);
+    if (keepPicker && cp && cl) { cp.setAttribute('aria-expanded', 'true'); cl.hidden = false; }
+    window.scrollTo(0, preserveY || 0);
 }
 
 // ---------- shared interactions: collapse, filter, jump ----------
@@ -1698,6 +1733,42 @@ const AR_MONTH = ['يناير','فبراير','مارس','أبريل','مايو'
 const fmtDay = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? (+m[3]) + ' ' + AR_MONTH[+m[2] - 1] : ''; };
 
 /* A late bundle response must not redraw a chapter after the reader has left it. */
+function chapterEntryBody(b, n, cnum) {
+    return `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(chTotal(b))}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${on ? ' ✓' : ''}</a>`; }).join('')}</div>`;
+}
+function chapterTextBody(b, n, ch, data, i, kjvBook) {
+    const kjvCh = (kjvBook && kjvBook[String(n)]) || null;
+    const kjvHas = !!(kjvCh && Object.keys(kjvCh).length);
+    const prevN = i > 0 ? ck(data[i - 1]) : null, nextN = i < data.length - 1 ? ck(data[i + 1]) : null;
+    const prevL = i > 0 ? data[i - 1].n : null, nextL = i < data.length - 1 ? data[i + 1].n : null;
+    const sel = selVerses[b.id + '.' + n] || [];
+    return `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button><button class="btn${sndOn ? ' on' : ''}" id="sndbtn" aria-pressed="${sndOn}" aria-label="صوت تقليب الورق">${sndOn ? IC_SND : IC_SNDOFF}<span>صوت التقليب</span></button></div>${kjvHas ? `<div class="rrow2 kjvrow"><button class="btn${kjvOn ? ' on' : ''}" id="kjvbtn" aria-pressed="${kjvOn}" aria-label="${kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية'}">${IC_KJV}<span>${kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة'}</span></button></div>` : ''}</div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير اللذان يشرحانها.</p><div id="vlist"${kjvOn ? ' class="kjv-on"' : ''}>${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}${kjvHas && kjvCh[v.n] ? `<span class="kjvt" dir="ltr" lang="en">${esc(kjvCh[v.n])}</span>` : ''}</p>`).join('')}</div>`;
+}
+function bindVerseReader(b, n) {
+    applyRead();
+    const lhb = document.getElementById('lhbtn');
+    if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v2', lhIdx); applyRead(); lhb.innerHTML = lhLabel(); };
+    const sndb = document.getElementById('sndbtn');
+    if (sndb) sndb.onclick = () => {
+        sndOn = !sndOn; store.set('ekhah-snd.v1', sndOn);
+        sndb.classList.toggle('on', sndOn); sndb.setAttribute('aria-pressed', String(sndOn));
+        sndb.innerHTML = (sndOn ? IC_SND : IC_SNDOFF) + '<span>صوت التقليب</span>';
+        if (sndOn) leafSound(true);
+    };
+    const rmb = document.getElementById('rmbtn');
+    if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
+    /* زر الترجمة: بيقلب الحالة ويحفظها، والنص الإنجليزي ظاهر/مخفي بـCSS من غير إعادة رسم */
+    const kjb = document.getElementById('kjvbtn');
+    if (kjb) kjb.onclick = () => {
+        kjvOn = !kjvOn; store.set('ekhah-kjv.v1', kjvOn);
+        kjb.classList.toggle('on', kjvOn); kjb.setAttribute('aria-pressed', String(kjvOn));
+        kjb.setAttribute('aria-label', kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية');
+        kjb.innerHTML = IC_KJV + '<span>' + (kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة') + '</span>';
+        const vl = document.getElementById('vlist');
+        if (vl) vl.classList.toggle('kjv-on', kjvOn);
+    };
+    $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { } openVerse(b, n, +v.dataset.vn); });
+}
 let chapterRender = 0;
 async function viewChapter(b, kIn, keepTab) {
     const h = location.hash;
@@ -1705,8 +1776,6 @@ async function viewChapter(b, kIn, keepTab) {
     if (!b || r[0] !== 'b' || r[1] !== b.id || r[2] !== String(kIn)) return;
     const seq = ++chapterRender;
     const current = () => h === location.hash && seq === chapterRender;
-    await ensureCh(b);
-    if (!current()) return;
     NOTES = [];
     const ent = chByKey(b, kIn), cnum = ent ? ent.n : +kIn;
     const n = ent ? ck(ent) : String(kIn);   // مفتاح الإصحاح: رقمه، أو «3b» لو نسخة التتمة
@@ -1767,41 +1836,39 @@ async function viewChapter(b, kIn, keepTab) {
     const ch = ch0, rd = (read[b.id] || []).some(x => String(x) === n), pr = ptread[b.id] || [];
     /* الوضع الجديد يفتح على «النص» دائمًا (قرار أبونا ١٧ ديسمبر ٢٠٢٦ مساءً) */
     if (!keepTab && !pending && isNewMode(ch)) curTab = 'text';
-    await Promise.race([getSermons(), new Promise(r => setTimeout(r, 2500))]);
-    const rinAll = (await Promise.race([getReadIn(), new Promise(r => setTimeout(() => r({}), 2500))])) || {};
-    const rinRows = rinAll[b.id + ':' + n] || [];
-    const ytB = ytHTML(ytList(b.id, cnum));
-    let apCh = null, apO = 0, apD = 0;
-    if (b.ap) { try { { const c = await getApoloCh(b, cnum); if (c && c.n) { apO = (c.objections || []).length; apD = (c.doctrines || []).length; if (apO || apD) apCh = c; } } } catch (e) { } }
-    let ap2ForCh = [];
-    if (ap2Has(b)) { try { const a2 = await getApolo2(b); const objs = (a2 && a2.book && a2.book.objections) || []; if (objs.length) ap2ForCh = objs.filter(o => ap2InCh(o.title, cnum, b.ch.length)); } catch (e) { } }
-    let aqForCh = 0;
-    if (window.aqRefs) { try { const rr = await window.aqRefs(); aqForCh = (((rr && rr.byChapter) || {})[b.id + '.' + cnum] || []).length; } catch (e) { } }
-    /* الافتتاحي «ملخص»: بنستنى الملخص يستحمّل قبل ما نبني شريط التابات، عشان تاب «ملخص» يكون موجود من أول رسمة */
-    if (SUM_STATE[b.id] === undefined) {
-        const summary = getSum(b);
-        await Promise.race([summary, new Promise(r => setTimeout(r, 1200))]);
-        if (SUM_STATE[b.id] === 'loading') summary.then(j => { if (j && location.hash.split('?')[0] === '#/b/' + b.id + '/' + n) viewChapter(b, n, true); });
+    if (!keepTab && curTab === 'text') {
+        // Paint the same reading controls and Arabic verses first, even if extras stall without a JS error.
+        $app.querySelector('main').innerHTML = chapterEntryBody(b, n, cnum) + chapterTextBody(b, n, ch, data, i, null);
+        bindInteractions(b, null);
+        bindVerseReader(b, n);
+        updateRProg();
     }
-    if (BG_STATE[b.id] === undefined) { getBgFull(b).then(j => { if (j) viewChapter(b, n, true); }); }
+    const after = (promise, ms, fallback) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(fallback), ms))]);
+    const [rinAll, apCh, ap2, aqData, kjvBook] = await Promise.all([
+        after(getReadIn(), 2500, {}),
+        b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
+        ap2Has(b) ? getApolo2(b).catch(() => null) : null,
+        window.aqRefs ? window.aqRefs().catch(() => null) : null,
+        getKjv(b).catch(() => null),
+        after(getSermons(), 2500),
+        getSum(b),
+        getBgFull(b),
+    ]);
+    const rinRows = (rinAll || {})[b.id + ':' + n] || [];
+    const ytB = ytHTML(ytList(b.id, cnum));
+    const apO = (apCh && apCh.n && (apCh.objections || []).length) || 0;
+    const apD = (apCh && apCh.n && (apCh.doctrines || []).length) || 0;
+    const ap2ForCh = ((ap2 && ap2.book && ap2.book.objections) || []).filter(o => ap2InCh(o.title, cnum, b.ch.length));
+    const aqForCh = (((aqData && aqData.byChapter) || {})[b.id + '.' + cnum] || []).length;
     if (curTab === 'tafsir' && ENC_MAP.state === undefined) await getEncMap();
     if (!current()) return;
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id, n);
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'text') ? 'text' : (tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0]);   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
     SRC_TXT = ch._src || {};
-    let body = `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(chTotal(b))}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${on ? ' ✓' : ''}</a>`; }).join('')}</div><h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
+    let body = chapterEntryBody(b, n, cnum) + `<h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
 
     if (curTab === 'text') {
-        /* الإنجليزية بتتجمّع هنا قبل الرسم، والزرار بيظهر بس لو السفر عنده ترجمة */
-        let kjvBook = null;
-        try { kjvBook = await getKjv(b); } catch (e) { }
-        if (!current()) return;
-        const kjvCh = (kjvBook && kjvBook[String(n)]) || null;
-        const kjvHas = !!(kjvCh && Object.keys(kjvCh).length);
-        const prevN = i > 0 ? ck(data[i - 1]) : null, nextN = i < data.length - 1 ? ck(data[i + 1]) : null;
-        const prevL = i > 0 ? data[i - 1].n : null, nextL = i < data.length - 1 ? data[i + 1].n : null;
-        const sel = selVerses[b.id + '.' + n] || [];
-        body += `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button><button class="btn${sndOn ? ' on' : ''}" id="sndbtn" aria-pressed="${sndOn}" aria-label="صوت تقليب الورق">${sndOn ? IC_SND : IC_SNDOFF}<span>صوت التقليب</span></button></div>${kjvHas ? `<div class="rrow2 kjvrow"><button class="btn${kjvOn ? ' on' : ''}" id="kjvbtn" aria-pressed="${kjvOn}" aria-label="${kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية'}">${IC_KJV}<span>${kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة'}</span></button></div>` : ''}</div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير اللذان يشرحانها.</p><div id="vlist"${kjvOn ? ' class="kjv-on"' : ''}>${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}${kjvHas && kjvCh[v.n] ? `<span class="kjvt" dir="ltr" lang="en">${esc(kjvCh[v.n])}</span>` : ''}</p>`).join('')}</div>`;
+        body += chapterTextBody(b, n, ch, data, i, kjvBook);
     } else if (curTab === 'readin') {
         const byDay = rinRows.slice().sort((a, z) => String(a.d).localeCompare(String(z.d)));
         body += '<div class="secs">' + byDay.map((r, j) => {
@@ -2113,6 +2180,8 @@ async function viewChapter(b, kIn, keepTab) {
     }
     const fv = (fav[b.id] || []).some(x => String(x) === n);
     body += `<div class="actions"><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i - 1])}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i + 1])}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
+    const earlyY = !keepTab ? window.scrollY : 0;
+    const earlyPicker = !keepTab && document.getElementById('chpick')?.getAttribute('aria-expanded') === 'true';
     $app.querySelector('main').innerHTML = body;
     placeYt();
     if (curTab === 'apold' && window.aqMountTab) aqMountTab(b, n);
@@ -2174,32 +2243,10 @@ async function viewChapter(b, kIn, keepTab) {
         if (el) { el.classList.add('hi'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     }
     pending = null;
-    applyRead();
-    const lhb = document.getElementById('lhbtn');
-    if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v2', lhIdx); applyRead(); lhb.innerHTML = lhLabel(); };
-    const sndb = document.getElementById('sndbtn');
-    if (sndb) sndb.onclick = () => {
-        sndOn = !sndOn; store.set('ekhah-snd.v1', sndOn);
-        sndb.classList.toggle('on', sndOn); sndb.setAttribute('aria-pressed', String(sndOn));
-        sndb.innerHTML = (sndOn ? IC_SND : IC_SNDOFF) + '<span>صوت التقليب</span>';
-        if (sndOn) leafSound(true);
-    };
     const kk = b.id + '.' + n;
     if (!keepTab && leafKey && leafKey !== kk) { leafSound(); leafIn(); }
     leafKey = kk;
-    const rmb = document.getElementById('rmbtn');
-    if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
-    /* زر الترجمة: بيقلب الحالة ويحفظها، والنص الإنجليزي ظاهر/مخفي بـCSS من غير إعادة رسم */
-    const kjb = document.getElementById('kjvbtn');
-    if (kjb) kjb.onclick = () => {
-        kjvOn = !kjvOn; store.set('ekhah-kjv.v1', kjvOn);
-        kjb.classList.toggle('on', kjvOn); kjb.setAttribute('aria-pressed', String(kjvOn));
-        kjb.setAttribute('aria-label', kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية');
-        kjb.innerHTML = IC_KJV + '<span>' + (kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة') + '</span>';
-        const vl = document.getElementById('vlist');
-        if (vl) vl.classList.toggle('kjv-on', kjvOn);
-    };
-    $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { } openVerse(b, n, +v.dataset.vn); });
+    bindVerseReader(b, n);
     updateRProg();
     p2Mount();
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
@@ -2240,7 +2287,12 @@ async function viewChapter(b, kIn, keepTab) {
             });
         }
     }
-    if (!keepTab) window.scrollTo(0, 0);
+    if (earlyPicker) {
+        document.getElementById('chpick')?.setAttribute('aria-expanded', 'true');
+        const list = document.getElementById('chplist');
+        if (list) list.hidden = false;
+    }
+    if (!keepTab) window.scrollTo(0, earlyY);
 }
 
 // ---------- search ----------
