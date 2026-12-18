@@ -700,9 +700,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
   var RROLE_HEAD = /^(الكاهن|الشماس|الشعب)\s*(\([^)]{1,12}\))?\s*:\s*/;
   /* الصفحة بتبقى سلسلة وحدات: توجيه طقسي · عربي · قبطي — كل وحدة عارفة صاحبها */
-  function flowUnits(blocks) {
+  function flowUnits(blocks, copBlocks) {
     var units = [];
-    (blocks || []).forEach(function (p) {
+    (blocks || []).forEach(function (p, pi) {
       roleSegs(p).forEach(function (seg) {
         var txt = seg.text, role = seg.role;
         if (role) txt = txt.replace(RROLE_HEAD, '');
@@ -713,6 +713,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
           });
         });
       });
+      /* النص القبطي بالقلم القبطي: فقرة مقابل فقرة، من غير أي تغيير في العربي */
+      if (copBlocks && copBlocks[pi] && String(copBlocks[pi]).trim()) {
+        units.push({ k: 'copScript', t: String(copBlocks[pi]) });
+      }
     });
     return units;
   }
@@ -741,8 +745,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return b;
   }
   var COPMODE = (function () { try { var v = localStorage.getItem('khoulagy.copmode'); return v === 'arabic' ? 'arabic' : 'script'; } catch (e) { return 'script'; } })();
-  function colsHTML(blocks, title) {
-    var units = flowUnits(stripLeadNum(blocks, title));
+  function colsHTML(blocks, title, copBlocks) {
+    var units = flowUnits(stripLeadNum(blocks, title), copBlocks);
     var h = '', row = { ar: [], cop: [], copScript: [] }, hasCop = false, hasScript = false, two = false;
     var pend = { role: null, parts: [] };
     function flushSpeech() {
@@ -758,10 +762,14 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       if (!row.ar.length && !row.cop.length && !row.copScript.length) { row = { ar: [], cop: [], copScript: [] }; return; }
       var ar = row.ar.length ? '<div class="c2col c2ar">' + row.ar.join('') + '</div>' : '';
       var cp = '';
-      if (row.cop.length) {
+      if (row.cop.length || row.copScript.length) {
         var sc = row.copScript && row.copScript.length ? row.copScript.join(' ') : '';
-        var body = (COPMODE === 'script' && sc) ? sc : row.cop.join(' ');
-        cp = '<div class="c2col c2cp' + ((COPMODE === 'script' && sc) ? ' cop' : '') + '"><p>' + renderPara(body) + '</p></div>';
+        /* القلم القبطي بيتكتب زي ما هو: من غير تقسيم لمقاطع ولا تحويل،
+           عشان الحركات (النجم/الكسرة) ما تتقطعش عن حروفها */
+        var scriptMode = (COPMODE === 'script' && sc) || !row.cop.length;
+        var body = scriptMode ? sc : row.cop.join(' ');
+        cp = '<div class="c2col c2cp' + (scriptMode ? ' cop' : '') + '"><p' + (scriptMode ? ' dir="ltr"' : '') + '>'
+           + (scriptMode ? esc(body) : renderPara(body)) + '</p></div>';
       }
       if (ar && cp) two = true;
       h += '<div class="c2' + ((ar && cp) ? '' : ' one') + '">' + ar + cp + '</div>';
@@ -774,6 +782,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         return;
       }
       if (u.k === 'cop') { flushSpeech(); row.cop.push(u.t); hasCop = true; return; }
+      if (u.k === 'copScript') {
+        flushSpeech(); row.copScript.push(u.t); hasScript = true; hasCop = true; flush(); return;
+      }
       if (pend.role !== u.role) { flushSpeech(); pend.role = u.role; }
       pend.parts.push(u.t);
     });
@@ -1315,8 +1326,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     secs.forEach(function (s) {
       (s.b || []).forEach(function (p) { allB.push(p); });
       var t = (s.t && s.t !== item.title) ? s.t : (multi ? '' : (s.t || item.title));
-      if (t) h += secBar(t, (s.b || []).length, colsHTML(s.b, t));
-      else h += '<div class="bd-plain">' + colsHTML(s.b, null) + '</div>';
+      if (t) h += secBar(t, (s.b || []).length, colsHTML(s.b, t, s.cop));
+      else h += '<div class="bd-plain">' + colsHTML(s.b, null, s.cop) + '</div>';
     });
     if (item.src) h += srcBox(item.src, item.title, allB);
     return h;
@@ -1372,6 +1383,20 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return h;
   }
 
+
+  /* تبديل قبطي/عربي: يحفظ الاختيار ويعيد رسم الصفحة الحالية من غير ما يغيّر مكان القارئ */
+  document.addEventListener('click', function (e) {
+    var tb = e.target.closest ? e.target.closest('[data-copmode]') : null;
+    if (!tb) return;
+    e.preventDefault();
+    var m = tb.getAttribute('data-copmode') === 'arabic' ? 'arabic' : 'script';
+    if (m === COPMODE) return;
+    COPMODE = m;
+    try { localStorage.setItem('khoulagy.copmode', m); } catch (err) {}
+    var y = window.scrollY;
+    route();
+    window.scrollTo(0, y);
+  });
 
   /* شريط القسم في القارئ: يتفتح ويتقفل زي صفحة العنصر في «بدع وهرطقات» */
   document.addEventListener('click', function (e) {

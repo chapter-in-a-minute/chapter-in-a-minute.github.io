@@ -324,6 +324,18 @@ html body .reading .c2cp.cop,html body .reading .c2cp.cop p{
   font-family:"NotoCoptic","TasbehNaskh","HubPlex",serif;font-size:calc(20px * var(--fs) / 100);
   line-height:2.0;direction:ltr;text-align:left}
 html body .reading .c2.one .c2cp.cop p{font-size:calc(23px * var(--fs) / 100)}
+/* النص القبطي ما بيتقطعش في نص الكلمة */
+html body .reading .c2cp.cop p{overflow-wrap:normal;word-break:normal;hyphens:none}
+/* على الشاشات الضيقة: العمودين فوق بعض بنفس الترتيب — العربي الأول والقبطي تحته */
+@media (max-width:640px){
+  html body .reading .c2{grid-template-columns:1fr}
+  html body .reading .c2cp{border-inline-start:0;padding-inline-start:0;margin-top:8px;padding-top:8px;
+    border-top:1px solid rgba(176,141,63,.30)}
+  html[data-theme="night"] body .reading .c2cp,html[data-theme="dark"] body .reading .c2cp{border-top-color:rgba(217,179,106,.32)}
+  html body .reading .c2col{padding:0}
+  html body .reading .c2col p{font-size:calc(19px * var(--fs) / 100)}
+  html body .reading .c2cp.cop p{font-size:calc(19px * var(--fs) / 100);line-height:2.05}
+}
 html body .reading .c2cap .c2tg{display:flex;gap:4px;justify-content:center;align-items:center}
 html body .reading .c2cap .c2tg button{font-family:"HubPlex",sans-serif;font-size:10px;line-height:1.7;
   padding:0 8px;border-radius:999px;border:1px solid var(--gold);background:var(--card);color:var(--mut);cursor:pointer}
