@@ -158,7 +158,7 @@ async function clientsOpen() { try { const cs = await self.clients.matchAll({ ty
 var ASSETS = ['/vcons.css?v=1',
   './',
   './index.html',
-  './app.css',
+  './app.css', './gold.css',
   './app.js',
   './manifest.webmanifest',
   './fonts/amiri400.woff2',
