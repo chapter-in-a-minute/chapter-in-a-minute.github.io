@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261218-1530';
+  var VERSION = 'bida3-20261218-1600';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
@@ -23,6 +23,7 @@
     './data/index.json',
     './data/intro.json',
     './data/items/tome-of-leo.json', './data/items/peter-fuller.json', './data/items/apollonius-tyana.json',
+    './data/items/elchasai.json', './data/items/barlaam.json',
     './data/items/adoptionism.json',
     './data/items/aerius.json',
     './data/items/alogi.json',
