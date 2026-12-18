@@ -1627,7 +1627,37 @@ async function viewChapter(b, kIn, keepTab) {
     }
     if (!keepTab) shell(esc(b.name), skeletonHTML(), '#/b/' + b.id);
     let data = b.ch, ch0 = null;
-    try { ch0 = await getChapter(b, n); } catch (e) { if (current()) $app.querySelector('main').innerHTML = '<div class="box">تعذر تحميل هذا السفر. تأكد من الاتصال بالإنترنت لأول مرة، ثم حاول مرة أخرى.</div>'; return; }
+    try { ch0 = await getChapter(b, n); } catch (e) {
+      /* 18 ديسمبر 2026: مفيش «تعذّر تحميل» غامض — المستخدم يعرف إن المحتوى لسه ما نزّلش، وفيه زرار ينزّله. */
+      if (current()) {
+        var host = $app.querySelector('main');
+        if (host) {
+          var off = (navigator.onLine === false);
+          host.innerHTML = '<div class="box" id="needdl">'
+            + '<p style="margin:0 0 6px;font-weight:700">الإصحاح ده لسه ما نزّلش على الجهاز.</p>'
+            + '<p style="margin:0 0 12px;line-height:1.7">'
+            + (off ? 'إنت دلوقتي من غير نت، فمقدرناش نجيبه.' : 'التحميل ما كملش.')
+            + ' نزّل المحتوى مرة واحدة وإنت على الشبكة، وبعد كده كل الأسفار تفتح من غير نت.</p>'
+            + '<button id="dlbtn" style="font:inherit;font-weight:700;padding:11px 18px;border:0;border-radius:12px;background:#0e3440;color:#fff">نزّل المحتوى</button>'
+            + '<p id="dlmsg" style="margin:10px 0 0;font-size:.9rem;color:#6b5d4d"></p></div>';
+          var dlb = host.querySelector('#dlbtn'), dlmsg = host.querySelector('#dlmsg');
+          if (dlb) dlb.addEventListener('click', function () {
+            dlb.disabled = true; dlb.textContent = 'بينزّل المحتوى…';
+            dlmsg.textContent = 'سيب الصفحة مفتوحة لحد ما يخلص.';
+            var pr = window.chapterSyncAll ? window.chapterSyncAll() : Promise.reject(new Error('no-sync'));
+            pr.then(function () {
+              dlb.textContent = 'تم التنزيل';
+              dlmsg.textContent = 'اتنزّل. هيفتح الإصحاح دلوقتي…';
+              setTimeout(function () { location.reload(); }, 800);
+            }).catch(function () {
+              dlb.disabled = false; dlb.textContent = 'جرّب تاني';
+              dlmsg.textContent = 'التنزيل ما كملش. اتأكد إن فيه نت وجرّب تاني.';
+            });
+          });
+        }
+      }
+      return;
+    }
     if (!current()) return;
     const i = data.findIndex(c => ck(c) === n); if (i < 0 || !ch0) { location.hash = '#/b/' + b.id; return; }
     const ch = ch0, rd = (read[b.id] || []).some(x => String(x) === n), pr = ptread[b.id] || [];

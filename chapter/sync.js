@@ -230,6 +230,9 @@
     btn.textContent = 'نزّل كل المحتوى (' + num(mb) + ' ميجا)';
     btn.disabled = false;
   }
+  /* 18 ديسمبر 2026: واجهة للصفحة عشان زرار «نزّل المحتوى» في رسالة السفر اللي لسه ما نزّلش */
+  window.chapterSyncAll = function () { return sync({ all: true }); };
+  window.chapterMissingCount = function () { return manifest().then(function (m) { return m ? missing(m, st()).length : 0; }).catch(function () { return 0; }); };
   /* بوابة المحتوى: لو books.json build اتغيّر، كاش الملفات المفردة بيتمسح مرة واحدة
      (الحزم ليها بصمة نسختها، فمش بتتنزّل تاني لو المحتوى زي ما هو) */
   function contentGate() {
