@@ -1,0 +1,348 @@
+/* ═══════════════════════════════════════════════════════════════════
+   gold.css — اتجاه «الكارت المذهّب» (١٨ ديسمبر ٢٠٢٦)
+   الدفعة الأولى: العقيدة · بدع وهرطقات · الدفاعيات
+
+   نفس روح إصحاح × دقيقة (chapter/gold-card.css):
+   ورق كريمي #fbf5e9 · كارت أبيض بإطار ذهبي رفيع #e3c98a · عنوان نبيتي #6d2230 ·
+   أزرار بإطار ذهبي #d9b978 وحرف نبيتي · الستارة نبيتي بحرف ذهبي #e8c98a ·
+   الحبر بني غامق #3b2a22.
+
+   محتوى التطبيقات ما اتغيّرش: الملف ده ألوان وإطارات وزوايا بس.
+   الوضع الليلي (data-theme="night") ما اتلمسش خالص.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root{
+  --g-paper:#fbf5e9;
+  --g-card:#ffffff;
+  --g-ink:#3b2a22;
+  --g-ink2:#6b5c53;
+  --g-line:#e3c98a;
+  --g-line-soft:rgba(227,201,138,.55);
+  --g-gold:#d9b978;
+  --g-goldl:#e8c98a;
+  --g-wine:#6d2230;
+  --g-shadow:0 2px 6px rgba(90,60,30,.10);
+  --g-shadow-h:0 8px 20px rgba(90,60,30,.16);
+  --g-r:16px;
+  --g-r-sm:12px;
+}
+
+/* ---------- ١) الورق والحبر ---------- */
+html[data-theme="day"]{background:var(--g-paper)!important}
+html[data-theme="day"] body{background:var(--g-paper)!important;color:var(--g-ink)!important}
+html[data-theme="day"] #view{background:var(--g-paper)!important}
+
+/* ---------- ٢) الستارة: نبيتي بحرف ذهبي ---------- */
+/* العقيدة والدفاعيات: صف الأزرار العلوي هو الستارة */
+html[data-theme="day"] #view > .df-toprow{
+  width:calc(100% + 32px)!important;
+  box-sizing:border-box!important;
+  margin-inline:-16px!important;
+  padding:8px 16px 10px!important;
+  background:var(--g-wine)!important;
+  background-image:none!important;
+  border-bottom:1px solid var(--g-gold)!important;
+  box-shadow:0 10px 22px -14px rgba(60,20,25,.55)!important;
+}
+html[data-theme="day"] #view > .df-toprow .df-bk,
+html[data-theme="day"] #view > .df-toprow .df-tb{
+  background:rgba(255,255,255,.06)!important;
+  background-image:none!important;
+  border:1px solid rgba(232,201,138,.55)!important;
+  color:var(--g-goldl)!important;
+  -webkit-text-fill-color:var(--g-goldl)!important;
+  box-shadow:none!important;
+}
+html[data-theme="day"] #view > .df-toprow .df-bk{border-radius:999px!important;font-weight:700!important}
+html[data-theme="day"] #view > .df-toprow .df-tb{border-radius:var(--g-r-sm)!important}
+html[data-theme="day"] #view > .df-toprow svg,
+html[data-theme="day"] #view > .df-toprow svg *{stroke:var(--g-goldl)!important;color:var(--g-goldl)!important}
+
+/* الغلاف (أيقونة + اسم التطبيق): نبيتي بحرف ذهبي زي «بدع وهرطقات» */
+html[data-theme="day"] #view > header.top{
+  background:var(--g-wine)!important;
+  background-image:none!important;
+  border-bottom:1px solid var(--g-gold)!important;
+}
+html[data-theme="day"] #view > header.top h1{
+  color:var(--g-goldl)!important;
+  -webkit-text-fill-color:var(--g-goldl)!important;
+  background-image:none!important;
+}
+html[data-theme="day"] #view > header.top p{
+  color:var(--g-goldl)!important;
+  -webkit-text-fill-color:var(--g-goldl)!important;
+  opacity:.85;
+}
+html[data-theme="day"] #view > header.top img{
+  border:2px solid rgba(232,201,138,.75)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.28)!important;
+}
+html[data-theme="day"] #view > header.top .rule{background:var(--g-gold)!important}
+
+/* زر الرجوع خارج الستارة (بدع وهرطقات) */
+html[data-theme="day"] #view > .bk.hback,
+html[data-theme="day"] #view > .bk{
+  background:var(--g-card)!important;
+  border:1px solid var(--g-gold)!important;
+  border-radius:999px!important;
+  color:var(--g-wine)!important;
+  box-shadow:var(--g-shadow)!important;
+}
+html[data-theme="day"] #view > .bk.hback svg *{stroke:var(--g-wine)!important}
+
+/* ---------- ٣) الكروت: أبيض بإطار ذهبي رفيع ---------- */
+html[data-theme="day"] #view .df-panel,
+html[data-theme="day"] #view .df-box,
+html[data-theme="day"] #view .df-item-card,
+html[data-theme="day"] #view .bd-card,
+html[data-theme="day"] #view .bd-gcard,
+html[data-theme="day"] #view .bd-panel,
+html[data-theme="day"] #view .bd-guidecard,
+html[data-theme="day"] #view .aqcard,
+html[data-theme="day"] #view .aqentry,
+html[data-theme="day"] #view .card,
+html[data-theme="day"] #view .tile,
+html[data-theme="day"] #view .row{
+  background:var(--g-card)!important;
+  background-image:none!important;
+  border:1px solid var(--g-line)!important;
+  border-radius:var(--g-r)!important;
+  box-shadow:var(--g-shadow)!important;
+  color:var(--g-ink)!important;
+}
+html[data-theme="day"] #view .df-panel:hover,
+html[data-theme="day"] #view .bd-card:hover,
+html[data-theme="day"] #view .bd-gcard:hover,
+html[data-theme="day"] #view .aqcard:hover{box-shadow:var(--g-shadow-h)!important}
+
+/* ---------- ٤) كروت الأقسام: إطار ذهبي رفيع وعنوان نبيتي ---------- */
+html[data-theme="day"] #view .df-ax,
+html[data-theme="day"] #view .aq-ax,
+html[data-theme="day"] #view .bd-card,
+html[data-theme="day"] #view .bd-gcard{
+  background:var(--g-card)!important;
+  background-image:none!important;
+  border:1px solid var(--g-line)!important;
+  border-radius:var(--g-r)!important;
+  box-shadow:var(--g-shadow)!important;
+}
+html[data-theme="day"] #view .df-axt,
+html[data-theme="day"] #view .df-lead,
+html[data-theme="day"] #view .aq-ax .df-axt,
+html[data-theme="day"] #view .bd-gh,
+html[data-theme="day"] #view .bd-card h2,
+html[data-theme="day"] #view .bd-card h3,
+html[data-theme="day"] #view .bd-intro h1,
+html[data-theme="day"] #view .bd-intro h2,
+html[data-theme="day"] #view .aq-grp-t,
+html[data-theme="day"] #view .aqcard h2,
+html[data-theme="day"] #view .aqcard h3{
+  color:var(--g-wine)!important;
+  -webkit-text-fill-color:var(--g-wine)!important;
+}
+html[data-theme="day"] #view .aq-axd,
+html[data-theme="day"] #view .df-axd{color:var(--g-ink2)!important}
+
+/* ---------- ٥) الأزرار: بيضاوية بإطار ذهبي وحرف نبيتي ---------- */
+html[data-theme="day"] #view .homebar,
+html[data-theme="day"] #view .htools,
+html[data-theme="day"] #view .bd-btn,
+html[data-theme="day"] #view .bd-tab,
+html[data-theme="day"] #view .bg-go,
+html[data-theme="day"] #view .aq-slink{
+  background:var(--g-card)!important;
+  background-image:none!important;
+  border:1px solid var(--g-gold)!important;
+  border-radius:999px!important;
+  color:var(--g-wine)!important;
+  -webkit-text-fill-color:var(--g-wine)!important;
+  box-shadow:var(--g-shadow)!important;
+}
+html[data-theme="day"] #view .homebar .tbtn,
+html[data-theme="day"] #view .htools .tbtn{
+  background:var(--g-card)!important;
+  border:1px solid var(--g-line)!important;
+  border-radius:999px!important;
+  color:var(--g-wine)!important;
+}
+html[data-theme="day"] #view .homebar .tbtn svg *,
+html[data-theme="day"] #view .htools .tbtn svg *{stroke:var(--g-wine)!important}
+html[data-theme="day"] #view .bd-tab.on,
+html[data-theme="day"] #view .homebar.on,
+html[data-theme="day"] #view .bd-tab[aria-selected="true"]{
+  background:var(--g-wine)!important;
+  border-color:var(--g-wine)!important;
+  color:var(--g-goldl)!important;
+  -webkit-text-fill-color:var(--g-goldl)!important;
+}
+
+/* ---------- ٦) الآيات والاقتباسات ---------- */
+html[data-theme="day"] #view .bd-quote,
+html[data-theme="day"] #view .df-quote{color:#1f2f4d!important}
+html[data-theme="day"] #view .bd-num,
+html[data-theme="day"] #view .df-axt,
+html[data-theme="day"] #view .aq-ax{color:var(--g-wine)!important}
+
+
+/* ---------- ٨) صفوف الكروت: آخر صف متوسّط، مفيش كارت لوحده على جنب ---------- */
+html[data-theme="day"] #view .df-axes,
+html[data-theme="day"] #view .aq-axes{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:10px!important;
+}
+html[data-theme="day"] #view .df-axes > .df-ax,
+html[data-theme="day"] #view .aq-axes > .df-ax,
+html[data-theme="day"] #view .aq-axes > .aq-ax{
+  flex:0 0 calc(50% - 5px)!important;
+  max-width:calc(50% - 5px)!important;
+  box-sizing:border-box!important;
+}
+@media (min-width:560px){
+  html[data-theme="day"] #view .df-axes > .df-ax,
+  html[data-theme="day"] #view .aq-axes > .df-ax,
+  html[data-theme="day"] #view .aq-axes > .aq-ax{
+    flex:0 0 calc(33.333% - 7px)!important;
+    max-width:calc(33.333% - 7px)!important;
+  }
+}
+@media (min-width:760px){
+  html[data-theme="day"] #view .df-axes > .df-ax,
+  html[data-theme="day"] #view .aq-axes > .df-ax,
+  html[data-theme="day"] #view .aq-axes > .aq-ax{
+    flex:0 0 calc(25% - 8px)!important;
+    max-width:calc(25% - 8px)!important;
+  }
+}
+
+/* ---------- ٩) تبويبات «بدع وهرطقات»: ٢×٢ على الموبايل وأربعة في صف على الواسع ---------- */
+html[data-theme="day"] #view .bd-tabs{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+html[data-theme="day"] #view .bd-tabs > .bd-tab{
+  width:auto!important;
+  min-width:0!important;
+  border:1px solid var(--g-line)!important;
+  border-radius:var(--g-r)!important;
+  background:var(--g-card)!important;
+  background-image:none!important;
+  box-shadow:var(--g-shadow)!important;
+}
+@media (min-width:620px){
+  html[data-theme="day"] #view .bd-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+/* ---------- ١٠) زر الرجوع: دايرة زي إصحاح في التلاتة ---------- */
+html[data-theme="day"] #view > .bk.hback,
+html[data-theme="day"] #view > .bk{
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-size:0!important;
+  line-height:0!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(232,201,138,.55)!important;
+  box-shadow:none!important;
+}
+html[data-theme="day"] #view > .bk.hback svg,
+html[data-theme="day"] #view > .bk svg{width:22px!important;height:22px!important;font-size:initial!important}
+html[data-theme="day"] #view > .bk.hback svg,
+html[data-theme="day"] #view > .bk svg{color:var(--g-goldl)!important;transform:scaleX(-1)!important}
+html[data-theme="day"] #view > .bk.hback svg *,
+html[data-theme="day"] #view > .bk svg *{stroke:currentColor!important;color:var(--g-goldl)!important}
+
+/* ---------- ١١) الغلاف: مسافات أقرب زي «بدع وهرطقات» ---------- */
+html[data-theme="day"] body #view#view header.top.df-top{
+  min-height:0!important;
+  padding:8px 16px 12px!important;
+  gap:2px!important;
+}
+html[data-theme="day"] body #view#view header.top.df-top img{
+  width:72px!important;
+  height:72px!important;
+  margin-bottom:2px!important;
+}
+html[data-theme="day"] body #view#view header.top.df-top h1{
+  font-size:1.55rem!important;
+  line-height:1.25!important;
+  margin:0!important;
+  color:var(--g-wine)!important;
+  -webkit-text-fill-color:var(--g-wine)!important;
+}
+html[data-theme="day"] body #view#view header.top.df-top p{
+  font-size:.82rem!important;
+  line-height:1.5!important;
+  margin:0!important;
+}
+
+
+/* ---------- ١٢) ستارة القراءة: العنوان يلفّ سطرين بدل ما يتقصّ ---------- */
+html[data-theme="day"] #view .df-bar,
+html[data-theme="day"] #view .appbar{
+  height:auto!important;
+  min-height:64px!important;
+  padding-block:7px!important;
+  overflow:visible!important;
+}
+html[data-theme="day"] #view .df-bar .tt,
+html[data-theme="day"] #view .appbar .tt{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+html[data-theme="day"] #view .df-bar .tt b,
+html[data-theme="day"] #view .appbar .tt b{
+  white-space:normal!important;
+  overflow:visible!important;
+  display:-webkit-box!important;
+  -webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;
+  line-height:1.28!important;
+  font-size:.95rem!important;
+}
+html[data-theme="day"] #view .df-bar .tt i,
+html[data-theme="day"] #view .appbar .tt i{
+  white-space:normal!important;
+  overflow:visible!important;
+  line-height:1.3!important;
+}
+
+
+/* ---------- ١٣) مكان زر الرجوع: شمال فوق في التلاتة، وزرار الوضع يمين ---------- */
+html[data-theme="day"] #view{position:relative!important}
+html[data-theme="day"] #view > .df-toprow{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+}
+html[data-theme="day"] #view > .df-toprow > .df-tools{order:1!important;margin-inline-start:0!important;margin-inline-end:0!important}
+html[data-theme="day"] #view > .df-toprow > .df-bk{order:2!important;margin-inline-start:0!important;margin-inline-end:0!important}
+/* بدع وهرطقات: زر الرجوع عايم فوق شمال، زي التانين */
+html[data-theme="day"] #view > .bk.hback{
+  position:absolute!important;
+  left:12px!important;
+  right:auto!important;
+  top:10px!important;
+  z-index:70!important;
+  margin:0!important;
+}
+
+/* ---------- ٧) الفوتر ---------- */
+html[data-theme="day"] #view .df-foot,
+html[data-theme="day"] #view .foot{
+  background:transparent!important;
+  border-top:1px solid var(--g-line-soft)!important;
+  color:var(--g-ink2)!important;
+}
+html[data-theme="day"] #view .credit-name{color:var(--g-wine)!important}
