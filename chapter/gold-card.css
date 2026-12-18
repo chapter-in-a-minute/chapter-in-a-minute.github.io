@@ -474,3 +474,131 @@ html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ytb{
   order:7!important;flex:0 0 auto!important;width:auto!important;max-width:100%!important;
   margin:0 auto!important;
 }
+
+/* ---------- ١٣) تابات المفسّرين: نفس شكل التابات الستة، صفّين بالكتير ----------
+   قرار أبونا ١٨ ديسمبر ٢٠٢٦: اسم مفرد مختصر في التاب، والاسم الكامل في المتن،
+   والزيادة عن صفّين تروح في زرار «الباقي (ن)» يفتح القايمة الكاملة. */
+html body #app#app#app#app#app#app .tfwho{
+  display:grid!important;
+  grid-template-columns:repeat(var(--tf-cols,6),minmax(0,1fr))!important;
+  grid-auto-rows:minmax(var(--tf-minh,44px),auto)!important;
+  gap:3px!important;
+  margin:10px 0!important;
+  padding:0!important;
+  background:transparent!important;
+  align-items:stretch!important;
+}
+html body #app#app#app#app#app#app .tfwho .who{
+  min-width:0!important;
+  min-height:var(--tf-minh,44px)!important;
+  height:100%!important;
+  padding:5px 3px!important;
+  display:grid!important;
+  place-items:center!important;
+  text-align:center!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  border-radius:999px!important;
+  border:1px solid var(--gc-btn-line)!important;
+  background:var(--gc-btn-bg)!important;
+  background-image:none!important;
+  color:var(--gc-btn-ink)!important;
+  -webkit-text-fill-color:currentColor!important;
+  font-family:var(--font-pt)!important;
+  font-weight:700!important;
+  font-size:min(calc(12.5px*var(--z)),13.5px)!important;
+  line-height:1.2!important;
+  box-shadow:var(--gc-card-shadow)!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  line-height:1.15!important;
+}
+/* نسخة (ب): سطر واحد */
+html body #app#app#app#app#app#app .tfwho.tfnowrap .who{
+  white-space:nowrap!important;
+}
+html body #app#app#app#app#app#app .tfwho .who.on{
+  background:var(--gc-btn-on-bg)!important;
+  border-color:var(--gc-btn-on-bg)!important;
+  color:var(--gc-btn-on-ink)!important;
+  -webkit-text-fill-color:currentColor!important;
+  box-shadow:0 4px 12px rgba(109,34,48,.26)!important;
+}
+html body #app#app#app#app#app#app .tfwho .who[hidden]{display:none!important}
+html body #app#app#app#app#app#app .tfwho .who[data-tfmore]{
+  grid-column:1 / -1!important;
+  border-style:dashed!important;
+  padding:6px 10px!important;
+  font-size:min(calc(13px*var(--z)),14px)!important;
+}
+
+/* سطر المصدر تحت كل سكشن: الاسم الكامل زي ما هو في النص */
+html body #app#app#app#app#app#app .tfs .tfsec p.tff{
+  color:var(--ink2)!important;
+  -webkit-text-fill-color:currentColor!important;
+  font-size:calc(13.5px*var(--z))!important;
+  line-height:1.6!important;
+  margin:10px 0 0!important;
+  padding-top:6px!important;
+  border-top:1px solid var(--gc-card-line)!important;
+  opacity:1!important;
+  font-style:normal!important;
+}
+
+/* الاسم بيتكتب مرة واحدة فوق أقسام الأب (طلب أبونا ١٨ ديسمبر ٢٠٢٦: مفيش اسم متكرر) */
+html body #app#app#app#app#app#app .tfs .tfsec p.tff.tfsrc{
+  margin:0 0 10px!important;
+  padding:0 0 8px!important;
+  border-top:0!important;
+  border-bottom:1px solid var(--gc-card-line)!important;
+  color:var(--gc-title)!important;
+  -webkit-text-fill-color:currentColor!important;
+  font-size:calc(13px*var(--z))!important;
+  line-height:1.6!important;
+}
+
+/* سطر «أيضًا:» للعنوان التاني لما قسمين بنفس النص بيتجمعوا */
+html body #app#app#app#app#app#app .tfs .tfsec p.tfalt{
+  color:var(--ink2)!important;
+  -webkit-text-fill-color:currentColor!important;
+  font-size:calc(12.5px*var(--z))!important;
+  line-height:1.55!important;
+  margin:-2px 0 10px!important;
+  opacity:.9!important;
+}
+
+/* شيت «كل المفسّرين» */
+#tfwsh .tfws{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+  max-height:52vh;
+  overflow:auto;
+  margin:6px 0 10px;
+  padding:2px;
+}
+#tfwsh .tfws .who{
+  flex:0 1 auto!important;
+  min-height:44px!important;
+  display:inline-flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:1px!important;
+  padding:6px 10px!important;
+  border-radius:14px!important;
+  border:1px solid var(--gc-btn-line)!important;
+  background:var(--gc-btn-bg)!important;
+  color:var(--gc-btn-ink)!important;
+  -webkit-text-fill-color:currentColor!important;
+  font-family:var(--font-pt)!important;
+  font-size:calc(13.5px*var(--z))!important;
+  font-weight:700!important;
+}
+#tfwsh .tfws .who.on{
+  background:var(--gc-btn-on-bg)!important;
+  color:var(--gc-btn-on-ink)!important;
+  border-color:var(--gc-btn-on-bg)!important;
+}
+#tfwsh .tfwn{font-size:calc(10.5px*var(--z))!important;font-weight:400!important;opacity:.75}

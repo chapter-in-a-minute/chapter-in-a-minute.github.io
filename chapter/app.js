@@ -628,6 +628,20 @@ function tfInterpList(arr) {
   return [...map.values()];
 }
 const TF_NAMES = {"abraham": "الأب إبراهيم", "ambrose": "القديس أمبروسيوس", "ambrosiaster": "الأب أمبروسياستر", "ansemus": "الأب أنسيمُس الأورشليمي", "anthimus": "الأب أنثيموس أسقف أورشليم", "anthony": "القديس أنطونيوس الكبير", "aphrahat": "القديس أفراهاط", "athanasius": "البابا أثناسيوس الرسولي", "augustine": "القديس أغسطينوس", "barnabas": "القديس برناباس", "barsanuphius": "الأب برصنوفيوس", "basil": "القديس باسيليوس الكبير", "caesarius": "الأب قيصريوس أسقف آرل", "cassian": "يوحنا كاسيان", "cassiodorus": "الأب كاسيدورس", "chairemon": "الأب شيريمون", "chrysostom": "القديس يوحنا ذهبي الفم", "clement_alex": "القديس إكليمنضس السكندري", "clement_rome": "القديس إكليمنضس الروماني", "cyprian": "القديس كبريانوس", "cyril": "القديس كيرلس الكبير", "cyril_jer": "القديس كيرلس الأورشليمي", "daoud": "الموسوعة الكنسية", "didymus": "القديس ديديموس الضرير", "dorotheus": "الأب دوروثيؤس من غزة", "elder": "الشيخ الروحاني", "ephrem": "القديس مار أفرام السرياني", "eusebius": "يوسابيوس القيصري", "evagrius": "القديس أوغريس من بنطس", "fakhry": "القمص أنطونيوس فكري", "fulgentius": "الأب فولجينتيوس", "gregory_great": "البابا غريغوريوس الكبير", "gregory_naz": "القديس غريغوريوس النزينزي", "gregory_nyssa": "القديس غريغوريوس النيسي", "gregory_thm": "القديس غريغوريوس الصانع العجائب", "hermas": "الأب هرماس", "hilary": "القديس هيلاري أسقف بواتييه", "hilary_arles": "هيلاري أسقف آرل", "hippolytus": "القديس هيبوليتس الروماني", "ignatius": "القديس أغناطيوس الأنطاكي", "irenaeus": "القديس إيريناؤس", "isaac_priest": "الأب إسحق", "isaac_syrian": "مار إسحق السرياني", "isaiah_scete": "القديس إشعياء الإسقيطي", "jerome": "القديس جيروم", "john_climacus": "القديس يوحنا الدرجي", "john_dalyatha": "الشيخ الروحاني (يوحنا الدلياتي)", "john_damascus": "الأب يوحنا الدمشقي", "john_saba": "القديس يوحنا سابا", "justin": "الشهيد يوستين", "macarius": "القديس مقاريوس الكبير", "makarios": "الأنبا مكاريوس الأسقف العام", "marius_victorinus": "الأب ماريوس فيكتورينوس", "martyrius": "الأب مرتيروس السرياني", "maximus_confessor": "الأب مكسيموس المعترف", "maximus_turin": "الأب مكسيموس أسقف تورينو", "maximos_samuel": "القس مكسيموس صموئيل", "nagib": "الأرشيذياكون نجيب جرجس", "pauline": "الأستاذة بولين تودري", "methodius": "القديس ميثوديوس", "moses": "الأب موسى", "moses_ethiopian": "القديس أنبا موسى الأسود", "nestorius": "الأب نسطوريوس", "origen": "العلامة أوريجينوس", "peter_chrysologus": "الأب بطرس خريستولوجوس", "philoxenus": "مار فيلوكسينوس المنبجي", "potinus": "القديس الأسقف بوتين", "serenus": "الأب سيرينوس", "severian": "سفيريان أسقف جبالة", "tertullian": "العلامة ترتليان", "theodore_mops": "الأب ثيؤدور أسقف المصيصة", "theodoret": "الأب ثيؤدورت أسقف قورش", "theonas": "الأب ثيوناس", "theophylact": "ثيؤفلاكت", "unknown": "غير منسوب", "valerian": "الأب فاليريان", "yaqub_sarugh": "القديس مار يعقوب السروجي"};
+
+/* اختصار أسماء المفسّرين في التابات فقط (قرار أبونا ١٨ ديسمبر ٢٠٢٦).
+   الاسم الكامل بيفضل في متن كل سكشن تحت «المصدر:» — ممنوع الاختصار في المتن. */
+const TF_SHORT = {"malaty":"ملطي","abraham": "إبراهيم", "ambrose": "أمبروسيوس", "ambrosiaster": "أمبروسياستر", "ansemus": "أنسيمس", "anthimus": "أنثيموس", "anthony": "أنطونيوس", "aphrahat": "أفراهاط", "athanasius": "أثناسيوس", "augustine": "أغسطينوس", "barnabas": "برناباس", "barsanuphius": "برصنوفيوس", "basil": "باسيليوس", "caesarius": "قيصريوس", "cassian": "كاسيان", "cassiodorus": "كاسيدورس", "chairemon": "شيريمون", "chrysostom": "ذهبي الفم", "clement_alex": "إكليمنضس", "clement_rome": "إكليمنضس الروماني", "cyprian": "كبريانوس", "cyril": "كيرلس", "cyril_jer": "كيرلس أورشليم", "daoud": "الموسوعة", "didymus": "ديديموس", "dorotheus": "دوروثيوس", "elder": "الشيخ الروحاني", "ephrem": "أفرام", "eusebius": "يوسابيوس", "evagrius": "أوغريس", "fakhry": "فكري", "fulgentius": "فولجينتيوس", "gregory_great": "غريغوريوس الكبير", "gregory_naz": "النزينزي", "gregory_nyssa": "النيسي", "gregory_thm": "غريغوريوس العجائبي", "hermas": "هرماس", "hilary": "هيلاري", "hilary_arles": "هيلاري آرل", "hippolytus": "هيبوليتس", "ignatius": "أغناطيوس", "irenaeus": "إيريناؤس", "isaac_priest": "إسحق", "isaac_syrian": "إسحق", "isaiah_scete": "إشعياء", "jerome": "جيروم", "john_climacus": "الدرجي", "john_dalyatha": "الدلياتي", "john_damascus": "الدمشقي", "john_saba": "سابا", "justin": "يوستين", "macarius": "مقاريوس الكبير", "makarios": "مكاريوس", "marius_victorinus": "فيكتورينوس", "martyrius": "مرتيروس", "maximus_confessor": "مكسيموس المعترف", "maximus_turin": "تورينو", "maximos_samuel": "صموئيل", "nagib": "نجيب جرجس", "pauline": "تودري", "methodius": "ميثوديوس", "moses": "موسى", "moses_ethiopian": "موسى الأسود", "nestorius": "نسطوريوس", "origen": "أوريجينوس", "peter_chrysologus": "خريستولوجوس", "philoxenus": "فيلوكسينوس", "potinus": "بوتين", "serenus": "سيرينوس", "severian": "سفيريان", "tertullian": "ترتليان", "theodore_mops": "ثيؤدور", "theodoret": "ثيؤدورت", "theonas": "ثيوناس", "theophylact": "ثيؤفلاكت", "unknown": "غير منسوب", "valerian": "فاليريان", "yaqub_sarugh": "السروجي", "enc": "الموسوعة"};
+/* الأسماء الكاملة زي ما هي في البيانات → الاسم المفرد (لمّ نفس الشخص بالرسم المختلف) */
+const TF_FULL2SHORT = {"القمص أنطونيوس فكري": "فكري", "القس أنطونيوس فكري": "فكري", "القمص تادرس يعقوب ملطي": "ملطي", "الموسوعة الكنسية": "الموسوعة", "الموسوعة الكنسية لتفسير العهد القديم — كنيسة مارمرقس بمصر الجديدة": "الموسوعة", "القديس يوحنا ذهبي الفم": "ذهبي الفم", "القديس يوحنا الذهبي الفم": "ذهبي الفم", "القديس أغسطينوس": "أغسطينوس", "القمص متى المسكين": "متى المسكين", "الأنبا مكاريوس الأسقف العام": "مكاريوس", "القديس مقاريوس الكبير": "مقاريوس الكبير", "القديس أبا مقاريوس الكبير": "مقاريوس الكبير", "القديس أمبروسيوس": "أمبروسيوس", "الأب أمبروسياستر": "أمبروسياستر", "أمبروسياستر": "أمبروسياستر", "القديس جيروم": "جيروم", "القديس چيروم": "جيروم", "القديس ﭽيروم": "جيروم", "العلامة أوريجينوس": "أوريجينوس", "العلامة أوريجانوس": "أوريجينوس", "القديس كيرلس الكبير": "كيرلس", "القديس كيرلس السكندري": "كيرلس", "القديس كيرلس الأورشليمي": "كيرلس أورشليم", "مار أفرام السرياني": "أفرام", "القديس مار أفرام السرياني": "أفرام", "القديس أفرام السرياني": "أفرام", "القديس باسيليوس الكبير": "باسيليوس", "القديس مار يعقوب السروجي": "السروجي", "مار يعقوب السروجي": "السروجي", "القديس يعقوب السروجي": "السروجي", "القس مكسيموس صموئيل": "صموئيل", "الراهب القمص أنجيلوس المقاري": "أنجيلوس", "القديس إكليمنضس السكندري": "إكليمنضس", "القديس إكليمنضس الإسكندري": "إكليمنضس", "القديس إكليمنضس الروماني": "إكليمنضس الروماني", "الأنبا غريغوريوس": "غريغوريوس", "القديس غريغوريوس النزينزي": "النزينزي", "القديس غريغوريوس النيسي": "النيسي", "القديس غريغوريوس أسقف نيصص": "النيسي", "القديس غريغوريوس النيصي": "النيسي", "القديس غريغوريوس النيسى": "النيسي", "القديس غريغوريوس الصانع العجائب": "غريغوريوس العجائبي", "البابا غريغوريوس (الكبير)": "غريغوريوس الكبير", "الأب غريغوريوس (الكبير)": "غريغوريوس الكبير", "ابن كاتب قيصر": "كاتب قيصر", "أنبا بولس البوشي": "البوشي", "الراهب القمص يوأنس الأنبا بولا": "يوأنس", "الأستاذة بولين تودري": "تودري", "البابا أثناسيوس الرسولي": "أثناسيوس", "القديس أثناسيوس الرسولي": "أثناسيوس", "القديس البابا أثناسيوس الرسول": "أثناسيوس", "القديس أثناسيوس الاسكندري": "أثناسيوس", "الأنبا أثناسيوس مطران بني سويف": "أثناسيوس بني سويف", "العلامة ترتليان": "ترتليان", "مار إسحق السرياني": "إسحق", "القديس مار إسحق السرياني": "إسحق", "القدِّيس مار اسحق السرياني": "إسحق", "القديس مار اسحق السرياني": "إسحق", "الأب إسحق": "إسحق", "القديس إيريناؤس": "إيريناؤس", "القديس كبريانوس": "كبريانوس", "الشهيد كبريانوس": "كبريانوس", "الأب قيصريوس أسقف آرل": "قيصريوس", "الأب قيصريوس": "قيصريوس", "الأب قيصريوس اسقف آرل": "قيصريوس", "الأب ثيؤدورت أسقف قورش": "ثيؤدورت", "الأب ثيؤدورت": "ثيؤدورت", "ثيؤدورت أسقف قورش": "ثيؤدورت", "ثيؤدرت أسقف قورش": "ثيؤدورت", "ثيؤدور أسقف المصيصة": "ثيؤدور", "الأب ثيؤدور أسقف المصيصة": "ثيؤدور", "الأرشيذياكون نجيب جرجس": "نجيب جرجس", "القديس أنطونيوس الكبير": "أنطونيوس", "القديس أنبا أنطونيوس الكبير": "أنطونيوس", "القديس أنبا أنطونيوس": "أنطونيوس", "الطوباوي أنبا أنطونيوس": "أنطونيوس", "يوحنا كاسيان": "كاسيان", "القديس يوحنا سابا": "سابا", "القديس هيبوليتس الروماني": "هيبوليتس", "القديس هيبوليتس": "هيبوليتس", "الأب هيبوليتس": "هيبوليتس", "القديس ديديموس الضرير": "ديديموس", "غير منسوب": "غير منسوب", "الأستاذ حلمي القمص يعقوب": "حلمي", "القديس أفراهاط": "أفراهاط", "القديس أفراهاط الحكيم الفارسي": "أفراهاط", "القديس هيلاري أسقف بواتييه": "هيلاري", "هيلاري أسقف آرل": "هيلاري", "الشيخ الروحاني (يوحنا الدلياتي)": "الدلياتي", "الشيخ الروحاني": "الدلياتي", "القديس يوحنا الدرجي": "الدرجي", "القديس يوحنا الدرجي (كليماكوس)": "الدرجي", "الأب يوحنا الدمشقي": "الدمشقي", "الأب موسى": "موسى", "القديس أنبا موسى الأسود": "موسى الأسود", "الأب أنسيمُس الأورشليمي": "أنسيمس", "الأب ثيوناس": "ثيوناس", "القديس أوغريس من بنطس": "أوغريس", "الأب أنثيموس أسقف أورشليم": "أنثيموس", "أنثيموس أسقف أورشليم": "أنثيموس", "الأب شيريمون": "شيريمون", "الأب فاليريان": "فاليريان", "الأب بطرس خريستولوجوس": "خريستولوجوس", "الأب برصنوفيوس": "برصنوفيوس", "القديس أغناطيوس الأنطاكي": "أغناطيوس", "الأب نسطوريوس": "نسطوريوس", "يوسابيوس القيصري": "يوسابيوس", "الشهيد يوستين": "يوستين", "القديس يوستينوس الشهيد": "يوستين", "القديس يوستين الشهيد": "يوستين", "الأب كاسيدورس": "كاسيدورس", "الأب مكسيموس المعترف": "مكسيموس المعترف", "الأب مكسيموس أسقف تورينو": "تورينو", "الأب مكسيموس أسقف تورين": "تورينو", "القديس دوروثيؤس": "دوروثيوس", "الأب دوروثيؤس": "دوروثيوس", "الأب دوروثيؤس من غزة": "دوروثيوس", "الأب دورثيئوس": "دوروثيوس", "القديس الأسقف بوتين": "بوتين", "القديس ميثوديوس أسقف أولمبيوس": "ميثوديوس", "الأب ميثوديوس": "ميثوديوس", "القديس إشعياء الإسقيطي": "إشعياء", "مار فيلوكسينوس المنبجي": "فيلوكسينوس", "ثيؤفلاكت": "ثيؤفلاكت", "الأب فولجينتيوس": "فولجينتيوس", "الأب إبراهيم": "إبراهيم", "القديس برناباس": "برناباس", "الأب هرماس": "هرماس", "الأب ماريوس فيكتورينوس": "فيكتورينوس", "سفيريان أسقف جبالة": "سفيريان", "الأب مرتيروس السرياني": "مرتيروس", "الأب سيرينوس": "سيرينوس"};
+function tfShortOf(it) {
+    const k = String((it && it.key) || '');
+    if (TF_SHORT[k]) return TF_SHORT[k];
+    const nm = String((it && it.who) || '').trim();
+    if (nm && TF_FULL2SHORT[nm]) return TF_FULL2SHORT[nm];
+    if (k === 'unknown') return 'غير منسوب';
+    return nm || k;
+}
 const tfLabel = it => {
   if (it.key === 'malaty') return 'تفسير ' + TF_MALATY;
   /* «غير منسوب» بس لما مفيش اسم أب أصلًا؛ لو فيه father بنعرضه هو */
@@ -1015,6 +1029,87 @@ function syncZSheet() {
 }
 function closeZSheet() {
     const d = document.getElementById('zsh');
+    if (d) d.classList.remove('open');
+    document.documentElement.style.overflow = '';
+}
+/* شبكة تابات المفسّرين — نسختين للعرض على ٣٩٠ (قرار أبونا ١٨ ديسمبر ٢٠٢٦):
+   (أ) ٦ في الصف، أقل خط ١١px، والاسم الطويل بيلفّ سطرين والتاب بيطول.
+   (ب) ٤ في الصف على ٣٩٠ و٦ على ٧٦٨، وكل الأسماء ١٢.٥px سطر واحد.
+   الاختيار من data-tf على <html> (الافتراضي أ). */
+/* توزيع تابات المفسّرين (قرار أبونا ١٨ ديسمبر ٢٠٢٦ — نهائي): ٤ في الصف على الموبايل،
+   و٦ على الشاشات الواسعة، وكل الأسماء بخط واحد ١٢.٥px بدون قص ولا لف. */
+function tfGridCfg() {
+    const wide = window.matchMedia('(min-width:700px)').matches;
+    return { cols: wide ? 6 : 4, minFs: 12.5, minH: 44, wrap: false };
+}
+function fitTfWho() {
+    const box = document.querySelector('.tfwho');
+    if (!box) return;
+    const cfg = tfGridCfg();
+    box.style.setProperty('--tf-cols', cfg.cols);
+    box.style.setProperty('--tf-minh', cfg.minH + 'px');
+    box.classList.toggle('tfnowrap', !cfg.wrap);
+    const all = [...box.querySelectorAll('.who')];
+    const btns = all.filter(b => !b.hasAttribute('data-tfmore'));
+    const more = all.find(b => b.hasAttribute('data-tfmore'));
+    if (!btns.length) return;
+    const rows = () => new Set(all.filter(b => !b.hidden).map(b => Math.round(b.getBoundingClientRect().top))).size;
+    /* ٦ في الصف بالظبط وصفّين = ١٢ تاب ظاهر (قرار أبونا ١٨ ديسمبر ٢٠٢٦)،
+       و«الباقي» صف لوحده تحتهم ومش بيتحسب من الستة. */
+    btns.forEach(b => { b.hidden = false; });
+    if (more) more.hidden = true;
+    const perRow = cfg.cols, maxShow = perRow * 2;
+    if (btns.length > maxShow) {
+        btns.forEach((b, i) => { b.hidden = i >= maxShow; });
+        if (more) { more.hidden = false; more.textContent = 'الباقي (' + ar(btns.length - maxShow) + ')'; }
+    }
+    /* اسم طويل ما يتقصّش: نقيس عرض النص نفسه ونصغّر خطّه لحد ما يسع في خانته
+       (الأسماء المركّبة بتلفّ سطرين، والكلمة الواحدة الطويلة بس هي اللي بتصغّر) */
+    const textW = el => {
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const b = r.getBoundingClientRect();
+        return b.width;
+    };
+    all.filter(b => !b.hidden).forEach(el => {
+        el.style.removeProperty('font-size');
+        const cs = getComputedStyle(el);
+        const room = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) - 1;
+        let fs = parseFloat(cs.fontSize) || 12.5;
+        let guard = 0;
+        while (textW(el) > room && fs > cfg.minFs && guard++ < 20) {
+            fs -= 0.5;
+            el.style.setProperty('font-size', fs + 'px', 'important');
+        }
+    });
+}
+function openTfWhoSheet() {
+    const box = document.querySelector('.tfwho');
+    if (!box) return;
+    const btns = [...box.querySelectorAll('.who')].filter(b => !b.hasAttribute('data-tfmore'));
+    let d = document.getElementById('tfwsh');
+    if (!d) {
+        d = document.createElement('div');
+        d.id = 'tfwsh';
+        d.className = 'zsh';
+        document.body.appendChild(d);
+        d.addEventListener('click', e => { if (e.target === d || e.target.hasAttribute('data-tfclose')) closeTfWhoSheet(); });
+    }
+    d.innerHTML = '<div class="bd" data-tfclose></div><div class="pn" role="dialog" aria-modal="true" aria-label="كل المفسّرين">'
+        + '<div class="gr"></div><p class="ttl">المفسّرون</p>'
+        + '<div class="tfws">' + btns.map(b => `<button class="who${b.classList.contains('on') ? ' on' : ''}" data-tfpick="${esc(b.dataset.tfinterp)}">${esc(b.textContent)}${b.dataset.full ? `<span class="tfwn" dir="auto">${esc(b.dataset.full)}</span>` : ''}</button>`).join('') + '</div>'
+        + '<button class="btn zdone" data-tfclose>تم</button></div>';
+    d.querySelectorAll('[data-tfpick]').forEach(x => x.onclick = () => {
+        const k = x.dataset.tfpick;
+        closeTfWhoSheet();
+        const src = box.querySelector(`[data-tfinterp="${k}"]`);
+        if (src) src.click();
+    });
+    d.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+}
+function closeTfWhoSheet() {
+    const d = document.getElementById('tfwsh');
     if (d) d.classList.remove('open');
     document.documentElement.style.overflow = '';
 }
@@ -1850,38 +1945,84 @@ async function viewChapter(b, kIn, keepTab) {
             const hasEnc = encHasBook(b);
             const keys = INTERPS.map(x => x.key);
             if (hasEnc && keys.indexOf('enc') < 0) keys.push('enc');
-            const multi = keys.length > 1;
-            const sel = keys.indexOf(tfInterp) >= 0 ? tfInterp : keys[0];
-            const shown = SEC.filter(sc => tfKeyOf(sc) === sel);
+            /* تاب لكل مفسّر باسم مفرد مختصر (قرار أبونا ١٨ ديسمبر ٢٠٢٦).
+               الأسماء المتشابهة في البيانات (نفس الشخص برسم مختلف، أو نفس المصدر
+               متكرر) بتتجمّع في تاب واحد، فمفيش تاب مكرر. */
+            const GROUPS = [];
+            keys.forEach(k => {
+                const it = INTERPS.find(x => x.key === k) || { key: k, who: '', work: '' };
+                const lb = tfShortOf(it);
+                let g = GROUPS.find(x => x.label === lb);
+                if (!g) { g = { label: lb, keys: [], it }; GROUPS.push(g); }
+                g.keys.push(k);
+            });
+            const multi = GROUPS.length > 1;
+            const selG = GROUPS.find(g => g.keys.indexOf(tfInterp) >= 0) || GROUPS[0];
+            const sel = selG ? selG.keys[0] : keys[0];
+            const shown = SEC.filter(sc => selG && selG.keys.indexOf(tfKeyOf(sc)) >= 0);
             const picker = multi ? `<div class="tfwho" role="group" aria-label="اختيار المفسّر">`
-                + keys.map(k => {
-                    const it = INTERPS.find(x => x.key === k);
-                    const lb = k === 'enc' ? 'الموسوعة الكنسية' : tfLabel(it);
-                    return `<button class="who${sel === k ? ' on' : ''}" data-tfinterp="${esc(k)}" aria-pressed="${sel === k ? 'true' : 'false'}">${esc(lb)}</button>`;
+                + GROUPS.map(g => {
+                    const nm = String((g.it && g.it.who) || TF_NAMES[g.keys[0]] || '').trim();
+                    return `<button class="who${g === selG ? ' on' : ''}" data-tfinterp="${esc(g.keys[0])}" data-full="${esc(nm)}" aria-pressed="${g === selG ? 'true' : 'false'}">${esc(g.label)}</button>`;
                 }).join('')
+                + `<button class="who" data-tfmore hidden aria-label="كل المفسّرين">الباقي</button>`
                 + `</div>` : '';
-            if (sel === 'enc') {
-                body += `<div class="tfwrap">${picker}${encBody(b, ch, cnum, n)}</div>`;
-            } else {
-            let lastKey = null;
-            const secHTML = shown.map(sc => {
-                const paras = String(sc.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('');
-                const f = String(sc.father || '').trim();
-                const fLine = (f && f !== TF_MALATY) ? `<p class="tff">— ${esc(f)}</p>` : '';
-                const hTxt = String(sc.h || '').replace(/^\s*[.\-–]?\s*\d+\s*[.\-–)]\s*/, '').replace(/^\s*[)\]]\s*/, '').trim();
-                const vv = TF_VERSES[tfKeyOf(sc)] ? String(sc.verses || '').trim() : '';
-                let head = '';
-                if (multi && sel === 'all') {
-                    const k = tfKeyOf(sc);
-                    if (k !== lastKey) {
-                        const it = INTERPS.find(x => x.key === k) || { key: k };
-                        head = `<h2 class="tfinterp" dir="auto">${esc(tfLabel(it))}</h2>`;
-                        lastKey = k;
+            /* تنضيف التكرار (طلب أبونا ١٨ ديسمبر ٢٠٢٦): القسم اللي بييجي بنفس النص حرفيًا
+               وبنفس العنوان بيتعرض مرة واحدة. نص مختلف أو عنوان مختلف ما بيتشالش أبدًا. */
+            const tfDedupe = arr => {
+                const seen = new Map(), out = [];
+                (arr || []).forEach(sc => {
+                    const t = String(sc.t || '').trim();
+                    if (!t) { out.push(sc); return; }
+                    const sig = tfKeyOf(sc) + '\u0001' + t;
+                    const prev = seen.get(sig);
+                    const h2 = String(sc.h || '').trim();
+                    if (!prev) { const keep = Object.assign({}, sc); seen.set(sig, keep); out.push(keep); return; }
+                    /* نفس النص ونفس العنوان = مكرر بالحرف → الزيادة بتتشال */
+                    if (String(prev.h || '').trim() === h2) return;
+                    /* نفس النص الطويل بعنوان مختلف → قسم واحد، والعنوان التاني بيفضل كسطر مرجع
+                       (قرار أبونا ١٨ ديسمبر ٢٠٢٦ — مفيش عنوان بيتضيّع) */
+                    if (t.length >= 100) {
+                        prev._alt = (prev._alt || []);
+                        if (h2) prev._alt.push(h2);
+                        return;
                     }
-                }
-                return head + `<section class="tfsec">${hTxt ? `<h3 class="tfh" dir="auto">${esc(hTxt)}</h3>` : ''}${vv ? `<p class="summeta"><span class="sumvs">الآيات ${esc(vv)}</span></p>` : ''}${paras}${fLine}</section>`;
-            }).join('');
-            body += `<div class="tfwrap"><input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل">${picker}<div class="tfs">${secHTML}</div></div>`;
+                    /* نص قصير متكرر بعنوان مختلف (لاويين ٢٣: نفس الآية في شهور مختلفة) — بيتساب زي ما هو */
+                    out.push(sc);
+                });
+                return out;
+            };
+            const renderSecs = arr => {
+                let lastKey = null, lastSrc = null;
+                return tfDedupe(arr).map(sc => {
+                    const paras = String(sc.t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${refsHTML(x)}</p>`).join('');
+                    /* الاسم الكامل في المتن: قاعدة أبونا — التاب بس هو اللي بيتاختصَر.
+                       والاسم بيتكتب مرة واحدة فوق أقسام الأب، مش تحت كل قسم (طلب أبونا ١٨ ديسمبر ٢٠٢٦). */
+                    const f = String(sc.father || '').trim() || String(TF_NAMES[tfKeyOf(sc)] || '').trim();
+                    const hTxt = String(sc.h || '').replace(/^\s*[.\-–]?\s*\d+\s*[.\-–)]\s*/, '').replace(/^\s*[)\]]\s*/, '').trim();
+                    const vv = TF_VERSES[tfKeyOf(sc)] ? String(sc.verses || '').trim() : '';
+                    let head = '';
+                    if (multi && sel === 'all') {
+                        const k = tfKeyOf(sc);
+                        if (k !== lastKey) {
+                            const it = INTERPS.find(x => x.key === k) || { key: k };
+                            head = `<h2 class="tfinterp" dir="auto">${esc(tfLabel(it))}</h2>`;
+                            lastKey = k;
+                            lastSrc = f || lastSrc;   /* الاسم فوق القسم خلاص */
+                        }
+                    }
+                    const srcLine = (f && f !== lastSrc) ? `<p class="tff tfsrc">المصدر: <bdi dir="auto">${esc(f)}</bdi></p>` : '';
+                    if (f) lastSrc = f;
+                    const altH = (sc._alt || []).map(x => String(x).replace(/^\s*[.\-–]?\s*\d+\s*[.\-–)]\s*/, '').replace(/^\s*[)\]]\s*/, '').trim()).filter(Boolean);
+                    const altLine = altH.length ? `<p class="tfalt">أيضًا: <bdi dir="auto">${esc(altH.join(' · '))}</bdi></p>` : '';
+                    return head + `<section class="tfsec">${srcLine}${hTxt ? `<h3 class="tfh" dir="auto">${esc(hTxt)}</h3>` : ''}${altLine}${vv ? `<p class="summeta"><span class="sumvs">الآيات ${esc(vv)}</span></p>` : ''}${paras}</section>`;
+                }).join('');
+            };
+            if (selG && selG.keys.indexOf('enc') >= 0) {
+                const extra = renderSecs(shown.filter(sc => tfKeyOf(sc) !== 'enc'));
+                body += `<div class="tfwrap">${picker}${encBody(b, ch, cnum, n)}${extra ? `<div class="tfs">${extra}</div>` : ''}</div>`;
+            } else {
+                body += `<div class="tfwrap"><input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل">${picker}<div class="tfs">${renderSecs(shown)}</div></div>`;
             }
         }
     } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_STATE[b.id] === 'loading' || TAFSIR_STATE[b.id] === undefined || TAFSIR_STATE[b.id] === 'error')) {
@@ -1967,6 +2108,17 @@ async function viewChapter(b, kIn, keepTab) {
     $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
     $app.querySelectorAll('[data-subtab]').forEach(t => t.onclick = () => { encSub = t.dataset.subtab; viewChapter(b, n, true); window.scrollTo(0, 0); });
     $app.querySelectorAll('[data-tfinterp]').forEach(t => t.onclick = () => { tfInterp = t.dataset.tfinterp; store.set('ekhah-tfinterp.v1', tfInterp); viewChapter(b, n, true); window.scrollTo(0, 0); });
+    /* صفّين بالكتير لتابات المفسّرين + زرار «الباقي» */
+    const tfMore = $app.querySelector('.tfwho [data-tfmore]');
+    if (tfMore) tfMore.onclick = openTfWhoSheet;
+    fitTfWho();
+    requestAnimationFrame(fitTfWho);
+    if (!window.__tfWhoFit) {
+        window.__tfWhoFit = 1;
+        let tfT = null;
+        addEventListener('resize', () => { clearTimeout(tfT); tfT = setTimeout(fitTfWho, 150); });
+        addEventListener('keydown', e => { if (e.key === 'Escape') closeTfWhoSheet(); });
+    }
     $app.querySelectorAll('[data-khcat]').forEach(t => t.onclick = () => { khCat = t.dataset.khcat; viewChapter(b, n, true); window.scrollTo(0, 0); });
     /* الشريط بيتسحب لآخر تبويب مفتوح من غير ما الصفحة تتحرك (١٤ ديسمبر) */
     centerTabs();
