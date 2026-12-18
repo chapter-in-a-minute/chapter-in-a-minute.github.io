@@ -1,0 +1,5 @@
+/* gold.css — اتجاه «الكارت المذهّب» · دراسات (18 ديسمبر 2026) */
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) body{background:#fbf5e9!important;color:#3b2a22!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #btnBack{left:10px!important;right:auto!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;border-radius:999px!important;border:1px solid #d9b978!important;background:#fff!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #btnBack svg{transform:scaleX(-1)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #btnBack svg *{stroke:#6d2230!important;fill:none!important}
