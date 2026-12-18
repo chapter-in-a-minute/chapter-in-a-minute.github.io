@@ -32,6 +32,18 @@ for (const g of groups) {
     wrote++;
     total += gz.length;
     perBook.push({id, kind: 'chapters', name: 'الإصحاحات — ' + book, books: [book], bytes: body.length, gz: gz.length, hash: createHash('sha1').update(gz).digest('hex').slice(0, 16)});
+    /* السفر الكبير (مزامير وأمثاله): ملف لكل إصحاح، عشان فتح إصحاح واحد ما ينزّلش السفر كله. */
+    if (gz.length > 1500 * 1024) {
+      for (const key of Object.keys(part)) {
+        const one = Buffer.from(JSON.stringify({[key]: part[key]}));
+        const ogz = gzipSync(one, {level: 9});
+        const cid = `chapter-${book}-${key}`;
+        if (!check) writeFileSync(join(dir, cid + '.json.gz'), ogz);
+        wrote++;
+        total += ogz.length;
+        perBook.push({id: cid, kind: 'chapter', name: 'إصحاح ' + key + ' — ' + book, books: [book], bytes: one.length, gz: ogz.length, hash: createHash('sha1').update(ogz).digest('hex').slice(0, 16)});
+      }
+    }
   }
 }
 const rest = man.bundles.filter(b => b.kind !== 'chapters');

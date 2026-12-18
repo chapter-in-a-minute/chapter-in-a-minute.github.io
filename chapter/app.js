@@ -740,9 +740,16 @@ async function ensureCh(b) {
     await loadFullBooks();
 }
 async function getChapter(b, n) {
-    const chapters = await bundleGet('chapters', b.id);
-    if (!chapters) throw new Error('book unavailable');
-    const chapter = chapters[String(n)];
+    /* ملف الإصحاح لوحده لو موجود (الأسفار الكبيرة)، وإلا ملف السفر كامل. */
+    let chapter = null;
+    if (window.CH_BUNDLE && window.CH_BUNDLE.chapter) {
+        try { chapter = await window.CH_BUNDLE.chapter(b.id, String(n)); } catch (e) { chapter = null; }
+    }
+    if (!chapter) {
+        const chapters = await bundleGet('chapters', b.id);
+        if (!chapters) throw new Error('book unavailable');
+        chapter = chapters[String(n)];
+    }
     return chapter ? sanitizeCh(Object.assign({}, chapter)) : null;
 }
 /* الترجمة الإنجليزية: حزمة «kjv» لكل مجموعة أسفار (زي باقي الحزم)، بتتحمّل مرة واحدة وتفضل في الكاش */
@@ -1847,22 +1854,30 @@ async function viewChapter(b, kIn, keepTab) {
     const after = (promise, ms, fallback) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(fallback), ms))]);
     /* ١٨ ديسمبر ٢٠٢٦: المواد الإضافية (تفسير · دفاعيات · ملخص · خلفية · ترجمة) مش شرط لرسم النص.
        بنستناها ١.٢ ثانية بالكتير، وبعد كده بنرسم، ولو وصلت بعدها بنكمّل التابات والترجمة في الخلفية. */
-    const extras = Promise.all([
-        after(getReadIn(), 2500, {}),
-        b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
-        ap2Has(b) ? getApolo2(b).catch(() => null) : null,
-        window.aqRefs ? window.aqRefs().catch(() => null) : null,
-        getKjv(b).catch(() => null),
-        after(getSermons(), 2500),
-        getSum(b),
-        getBgFull(b),
-    ]);
-    const [rinAll, apCh, ap2, aqData, kjvBook] = await Promise.race([
-        extras,
-        new Promise(r => setTimeout(() => r([{}, null, null, null, null]), 1200)),
-    ]);
+    /* ١٨ ديسمبر ٢٠٢٦ (شبكة الموبايل): المواد الإضافية مش بتتطلبش إلا للتاب المفتوح، ولو التاب نص
+       بنرسمه فورًا وبنجيب الترجمة والملخص بعدين. كانت بتتنزّل كلها مع النص فبتزاحمه على الشبكة البطيئة. */
     const richKey = b.id + '.' + n;
-    if (!keepTab && !RICH.has(richKey)) { RICH.add(richKey); extras.then(() => { if (current()) viewChapter(b, n, true); }); }
+    const wants = t => curTab === t;
+    const extras = Promise.all([
+        wants('readin') ? after(getReadIn(), 2500, {}) : {},
+        (wants('apolo') || wants('apold')) && b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
+        wants('apolo') && ap2Has(b) ? getApolo2(b).catch(() => null) : null,
+        (wants('apolo') || wants('apold')) && window.aqRefs ? window.aqRefs().catch(() => null) : null,
+        wants('tafsir') ? getKjv(b).catch(() => null) : null,
+        {},
+        wants('sum') ? getSum(b) : null,
+        wants('bg') ? getBgFull(b) : null,
+    ]);
+    const [rinAll, apCh, ap2, aqData, kjvBook] = wants('text')
+        ? [{}, null, null, null, null]
+        : await Promise.race([extras, new Promise(r => setTimeout(() => r([{}, null, null, null, null]), 1200))]);
+    if (wants('text') && !keepTab && !RICH.has(richKey)) {
+        RICH.add(richKey);
+        setTimeout(() => {
+            Promise.all([getKjv(b).catch(() => null), getSum(b), getBgFull(b), getSermons().catch(() => null), getReadIn().catch(() => null)])
+                .then(() => { if (current()) viewChapter(b, n, true); });
+        }, 2500);
+    }
     const rinRows = (rinAll || {})[b.id + ':' + n] || [];
     const ytB = ytHTML(ytList(b.id, cnum));
     const apO = (apCh && apCh.n && (apCh.objections || []).length) || 0;

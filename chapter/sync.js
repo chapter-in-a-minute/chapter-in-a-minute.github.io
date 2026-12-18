@@ -247,7 +247,21 @@
       }).catch(function () { });
     } catch (e) { return Promise.resolve(); }
   }
-  window.CH_BUNDLE = { get: get, peek: get, sync: sync, manifest: manifest };
+  /* إصحاح واحد من ملفه الخاص (١٨ ديسمبر ٢٠٢٦): الأسفار الكبيرة زي مزامير كانت بتفتح
+     بـ2.7MB قبل أول آية؛ دلوقتي بنجيب ملف الإصحاح نفسه لو موجود، وإلا السفر كامل. */
+  async function chapterOne(bookId, key) {
+    try {
+      var m = await manifest();
+      if (!m || !Array.isArray(m.bundles)) return null;
+      var id = 'chapter-' + bookId + '-' + key;
+      var b = m.bundles.filter(function (x) { return x.kind === 'chapter' && x.id === id; })[0];
+      if (!b) return null;
+      var k = bundleUrl(b), j = mem[k];
+      if (!j) { j = await getJson(b); keep(k, j); }
+      return j[key] || null;
+    } catch (e) { return null; }
+  }
+  window.CH_BUNDLE = { get: get, peek: get, sync: sync, manifest: manifest, chapter: chapterOne };
   function start() {
     if (navigator.onLine === false) { offerButton0(); return; }
     contentGate().then(function () { sync(); });
