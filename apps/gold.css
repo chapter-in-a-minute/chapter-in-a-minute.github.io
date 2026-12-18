@@ -1,0 +1,29 @@
+/* ═══ gold.css — اتجاه «الكارت المذهّب» · تطبيقاتي (١٨ ديسمبر ٢٠٢٦) ═══ */
+:root{--g-paper:#fbf5e9;--g-card:#fff;--g-ink:#3b2a22;--g-ink2:#6b5c53;--g-line:#e3c98a;--g-gold:#d9b978;--g-goldl:#e8c98a;--g-wine:#6d2230;--g-sh:0 2px 6px rgba(90,60,30,.10);--g-r:16px}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]){--bg:var(--g-paper);--surface:var(--g-card);--ink:var(--g-ink);--ink2:var(--g-ink2);--line:var(--g-line);--cardline:var(--g-line);--wine:var(--g-wine);--gold:var(--g-gold);--gold2:var(--g-gold);--r:var(--g-r)}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body{background:var(--g-paper)!important;color:var(--g-ink)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) .wrap{background:var(--g-paper)!important}
+/* الستارة: نبيتي بحرف ذهبي */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top{background:var(--g-wine)!important;border-bottom:1px solid var(--g-gold)!important;box-shadow:0 10px 22px -18px rgba(60,20,25,.55)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .tools button,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .portal{
+  background:rgba(255,255,255,.08)!important;background-image:none!important;
+  border:1px solid rgba(232,201,138,.55)!important;color:var(--g-goldl)!important;
+  -webkit-text-fill-color:var(--g-goldl)!important;box-shadow:none!important;border-radius:999px!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .tools svg,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .tools svg *{stroke:var(--g-goldl)!important;fill:none!important;color:var(--g-goldl)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .brand img{border:1px solid rgba(232,201,138,.6)!important;border-radius:12px!important}
+/* الغلاف */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero{background:#fff!important;background-image:none!important;border:1px solid var(--g-line)!important;border-radius:var(--g-r)!important;box-shadow:var(--g-sh)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero h1,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sec,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .nm{color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero .rule{background:var(--g-gold)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero p{color:var(--g-ink2)!important}
+/* البحث */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .search input,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #q{background:#fff!important;border:1px solid var(--g-gold)!important;border-radius:999px!important;color:var(--g-ink)!important;box-shadow:var(--g-sh)!important}
+/* كروت التطبيقات */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card{background:#fff!important;background-image:none!important;border:1px solid var(--g-line)!important;border-radius:var(--g-r)!important;box-shadow:var(--g-sh)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .sd{color:var(--g-ink2)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name{color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important}

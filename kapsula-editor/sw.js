@@ -145,7 +145,7 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = '39f5a44c14-1321';
+const BUILD = '39f5a44c14-2350';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -182,6 +182,7 @@ self.addEventListener('install', function(e){
       /* b19: عجلة التاريخ برّه نطاق الـSW، وكانت بتفشل أوفلاين فتختفي العجلة كلها */
       c.add(new Request('/shared/datewheel.js', { cache: 'no-cache' })).catch(function(){}),
       c.add(new Request('/shared/datewheel.css', { cache: 'no-cache' })).catch(function(){}),
+      c.add(new Request('gold.css?v=39f5a44c14-2350', { cache: 'no-cache' })).catch(function(){}),
       /* b19: خطوط القايمة الستة اللي مكانتش بتتخزن خالص */
       ...['fonts/cairo.woff2','fonts/harmattan.woff2','fonts/lateef.woff2','fonts/noto-naskh.woff2','fonts/reem-kufi.woff2','fonts/scheherazade.woff2']
         .map(function(p){ return c.add(new Request(p, { cache: 'no-cache' })).catch(function(){}); })
