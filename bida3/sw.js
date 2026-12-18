@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261218-1340';
+  var VERSION = 'bida3-20261218-1350';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
@@ -139,6 +139,13 @@
     './data/items/trinity.json',
     './data/items/unitarian.json',
     './data/items/valentinians.json',
+    './data/items/mixed-marriage.json',
+    './data/items/immaculate-conception.json',
+    './data/items/same-sex-marriage.json',
+    './data/items/limbo.json',
+    './data/items/women-priesthood.json',
+    './data/items/christian-zionism.json',
+    './data/items/millerites.json',
     './data/search.json',
     '/build-watch.js', '/boot-guard.js', '/update-pill.js', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2'
   ];
