@@ -1,0 +1,121 @@
+/* ═══════════════════════════════════════════════════════════════════
+   gold.css — اتجاه «الكارت المذهّب» (١٨ ديسمبر ٢٠٢٦) · بيت أبويا (الهَب)
+   ورق كريمي #fbf5e9 · كارت أبيض بإطار ذهبي #e3c98a وزوايا ١٦px ·
+   عنوان نبيتي #6d2230 · أزرار/حبوب بإطار #d9b978 ·
+   الستارة نبيتي بحرف ذهبي #e8c98a · الحبر #3b2a22.
+   ألوان وإطارات وزوايا بس — المحتوى والوظائف ما اتغيّرش.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --g-paper:#fbf5e9;--g-card:#fff;--g-ink:#3b2a22;--g-ink2:#6b5c53;
+  --g-line:#e3c98a;--g-gold:#d9b978;--g-goldl:#e8c98a;--g-wine:#6d2230;
+  --g-sh:0 2px 6px rgba(90,60,30,.10);--g-r:16px;
+}
+
+/* ---------- ١) الورق ---------- */
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]){
+  background:var(--g-paper)!important;
+}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body,
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #app,
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) .wrap{
+  background:var(--g-paper)!important;color:var(--g-ink)!important;
+}
+
+/* ---------- ٢) الستارة: نبيتي بحرف ذهبي ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr{
+  background:var(--g-wine)!important;
+  background-image:none!important;
+  border-bottom:1px solid var(--g-gold)!important;
+  box-shadow:0 10px 22px -18px rgba(60,20,25,.55)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr h1{
+  color:var(--g-goldl)!important;-webkit-text-fill-color:var(--g-goldl)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr p,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr #subline{
+  color:rgba(232,201,138,.92)!important;-webkit-text-fill-color:rgba(232,201,138,.92)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr .credit-name{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr .rule{
+  background:var(--g-gold)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr .thm{
+  background:rgba(255,255,255,.08)!important;background-image:none!important;
+  border:1px solid rgba(232,201,138,.55)!important;
+  color:var(--g-goldl)!important;-webkit-text-fill-color:var(--g-goldl)!important;
+  box-shadow:none!important;border-radius:999px!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr .thm svg,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr .thm svg *{
+  stroke:var(--g-goldl)!important;color:var(--g-goldl)!important;fill:none!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr .ib img{
+  border:1px solid rgba(232,201,138,.6)!important;border-radius:18px!important;
+}
+
+/* ---------- ٣) البحث ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sbox input,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #q{
+  background:#fff!important;border:1px solid var(--g-gold)!important;
+  border-radius:999px!important;color:var(--g-ink)!important;
+  -webkit-text-fill-color:var(--g-ink)!important;box-shadow:var(--g-sh)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sbox .qc{
+  color:var(--g-wine)!important;background:transparent!important;
+}
+
+/* ---------- ٤) أزرار «إصحاح اليوم…» ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .quick .qbtn{
+  background:#fff!important;background-image:none!important;
+  border:1px solid var(--g-line)!important;border-radius:var(--g-r)!important;
+  box-shadow:var(--g-sh)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .quick .qbtn .ql{
+  color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important;
+}
+
+/* ---------- ٥) الأقسام ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sec-h{
+  color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card{
+  background:#fff!important;background-image:none!important;
+  border:1px solid var(--g-line)!important;border-radius:var(--g-r)!important;
+  box-shadow:var(--g-sh)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card .nm{
+  color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card .sd{
+  color:var(--g-ink2)!important;-webkit-text-fill-color:var(--g-ink2)!important;
+}
+
+/* ---------- ٦) نتايج البحث ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #sr .card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #reading .card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #sr a,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #reading a{
+  border-radius:var(--g-r)!important;
+}
+
+/* ---------- ٧) الفوتر ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) footer.appcredit{
+  background:transparent!important;border-top:1px solid rgba(227,201,138,.55)!important;
+  color:var(--g-ink2)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name{
+  color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) footer.appcredit .credit-name{
+  color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important;
+}
+
+/* ---------- ٨) إشعار التحديث: من عيلة الاتجاه ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #up-toast{
+  background:var(--g-wine)!important;background-image:none!important;
+  border:1px solid var(--g-gold)!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;border-radius:999px!important;
+  box-shadow:0 8px 20px rgba(60,20,25,.35)!important;
+}
