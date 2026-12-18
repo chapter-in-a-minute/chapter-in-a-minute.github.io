@@ -2018,11 +2018,23 @@ async function viewChapter(b, kIn, keepTab) {
                     return head + `<section class="tfsec">${srcLine}${hTxt ? `<h3 class="tfh" dir="auto">${esc(hTxt)}</h3>` : ''}${altLine}${vv ? `<p class="summeta"><span class="sumvs">الآيات ${esc(vv)}</span></p>` : ''}${paras}</section>`;
                 }).join('');
             };
+            /* رابط «النص الكامل لتفسير هذا الإصحاح» (طلب أبونا ١٨ ديسمبر ٢٠٢٦):
+               مرة واحدة تحت أقسام المفسّر المختار، وبيتغيّر مع التاب. الأولوية لـsource_url
+               بتاع أقسامه، وبعدها ch.url (وهو رابط تفسير القمص تادرس ملطي، فما ينفعش
+               يتحط تحت مفسّر تاني)، ولو الاتنين غابوا مفيش رابط — مش بنخترع واحد. */
+            const srcCap = arr0 => {
+                const arr = arr0 || [];
+                const us = [...new Set(arr.map(x => String(x.source_url || '').trim()).filter(Boolean))];
+                let u = us[0] || '';
+                if (!u && arr.length && arr.every(x => tfKeyOf(x) === 'malaty')) u = String(ch.url || '').trim();
+                if (!u) return '';
+                return `<p class="cap tfsrclink"><a href="${esc(u)}" target="_blank" rel="noopener">النص الكامل لتفسير هذا الإصحاح</a></p>`;
+            };
             if (selG && selG.keys.indexOf('enc') >= 0) {
                 const extra = renderSecs(shown.filter(sc => tfKeyOf(sc) !== 'enc'));
-                body += `<div class="tfwrap">${picker}${encBody(b, ch, cnum, n)}${extra ? `<div class="tfs">${extra}</div>` : ''}</div>`;
+                body += `<div class="tfwrap">${picker}${encBody(b, ch, cnum, n)}${extra ? `<div class="tfs">${extra}</div>` : ''}${srcCap(shown)}</div>`;
             } else {
-                body += `<div class="tfwrap"><input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل">${picker}<div class="tfs">${renderSecs(shown)}</div></div>`;
+                body += `<div class="tfwrap"><input class="find" data-find="tf" placeholder="ابحث في التفسير الكامل" aria-label="بحث في التفسير الكامل">${picker}<div class="tfs">${renderSecs(shown)}</div>${srcCap(shown)}</div>`;
             }
         }
     } else if (curTab === 'tafsir' && isNewMode(ch) && (TAFSIR_STATE[b.id] === 'loading' || TAFSIR_STATE[b.id] === undefined || TAFSIR_STATE[b.id] === 'error')) {
