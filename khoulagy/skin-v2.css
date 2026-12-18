@@ -343,3 +343,10 @@ html body .reading .c2cap .c2tg button{font-family:"HubPlex",sans-serif;font-siz
   padding:0 8px;border-radius:999px;border:1px solid var(--gold);background:var(--card);color:var(--mut);cursor:pointer}
 html body .reading .c2cap .c2tg button.on{background:#7c2233;border-color:#7c2233;color:#fff}
 html[data-theme="night"] body .reading .c2cap .c2tg button.on,html[data-theme="dark"] body .reading .c2cap .c2tg button.on{background:#e39bb0;border-color:#e39bb0;color:#2b2118}
+
+/* سطر تعريفي في أول صفحة من القداس (مش توجيه طقسي، ومش نص صلاة) */
+html body .rdnote{font-family:"HubPlex",sans-serif;
+  font-size:calc(13.5px * var(--fs) / 100);line-height:1.9;color:#5c5346;
+  background:rgba(176,141,63,.10);border:1px solid rgba(176,141,63,.35);
+  border-radius:10px;padding:8px 11px;margin:0 0 14px}
+html[data-theme="night"] body .rdnote,html[data-theme="dark"] body .rdnote{color:#cfc4b0;background:rgba(217,179,106,.10);border-color:rgba(217,179,106,.30)}
