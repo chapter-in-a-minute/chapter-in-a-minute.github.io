@@ -1,0 +1,31 @@
+/* ═══ gold.css — اتجاه «الكارت المذهّب» · كتاب الدين (١٨ ديسمبر ٢٠٢٦) ═══ */
+:root{--g-paper:#fbf5e9;--g-card:#fff;--g-ink:#3b2a22;--g-ink2:#6b5c53;--g-line:#e3c98a;--g-gold:#d9b978;--g-goldl:#e8c98a;--g-wine:#6d2230;--g-sh:0 2px 6px rgba(90,60,30,.10);--g-r:16px}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body{background:var(--g-paper)!important;color:var(--g-ink)!important}
+/* الستارة: نبيتي بحرف ذهبي · الرجوع دايرة شمال · الوضع يمين */
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar{background:var(--g-wine)!important;border-bottom:1px solid var(--g-gold)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar{position:relative!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar #backBtn{position:absolute!important;top:50%!important;left:8px!important;right:auto!important;transform:translateY(-50%)!important;z-index:3!important;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;font-size:0!important;border-radius:999px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(232,201,138,.55)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar #backBtn svg{width:20px!important;height:20px!important;transform:scaleX(-1)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar #backBtn svg *{stroke:var(--g-goldl)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .tbtn{background:rgba(255,255,255,.06)!important;border:1px solid rgba(232,201,138,.55)!important;border-radius:12px!important;color:var(--g-goldl)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .tbtn svg *{stroke:var(--g-goldl)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .tt,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar b,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar small{color:var(--g-goldl)!important;-webkit-text-fill-color:var(--g-goldl)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #main .plate,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #main .card{background:var(--g-card)!important;border:1px solid var(--g-line)!important;border-radius:var(--g-r)!important;box-shadow:var(--g-sh)!important;box-sizing:border-box!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #main h1,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #main h2{color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important}
+/* الكيكر: ما يتقصّش */
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) .kicker{white-space:normal!important;overflow:visible!important;height:auto!important;max-height:none!important;line-height:1.7!important}
+/* الرجوع المعطّل ما يبانش */
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar #backBtn.off{display:none!important}
+/* عنوان الستارة: ذهبي على النبيتي */
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .titles,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .titles *{color:var(--g-goldl)!important;-webkit-text-fill-color:var(--g-goldl)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .titles .kicker{opacity:.92!important}
+/* عنوان الستارة: يتوسّط عموديًا وما يتقصّش من فوق */
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar{height:auto!important;min-height:59px!important;overflow:visible!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .bar{min-height:58px!important;height:auto!important;padding:6px 0!important;box-sizing:border-box!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .titles{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;min-height:0!important;height:auto!important;max-height:none!important;padding:0!important;overflow:visible!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .titles .kicker{line-height:1.7!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0 0 1px!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .titles .ttl{line-height:1.35!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important}
+/* على الموبايل: كيكر الستارة يختفي (النص موجود تحت في الصفحة) عشان السطر ما يتكسرش */
+@media (max-width:430px){
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .titles .kicker{display:none!important}
+}
