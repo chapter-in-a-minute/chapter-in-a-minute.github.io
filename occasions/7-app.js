@@ -15,7 +15,7 @@
   let done = ls('occ-done.v1', []);
   let fs = ls('occ-fs.v1', 1.05);
   const LM = [.7, .8, .9, 1, 1.15, 1.3], LD = 3; let lh = ls('occ-lh.v1', LD); if (!(lh >= 0 && lh < LM.length)) lh = LD;
-  const pc = f => Math.round(f / 1.05 * 100).toLocaleString('ar-EG') + '%';
+  const pc = f => Math.round(f / 1.05 * 100) + '%';
   const key = (a, b, c) => a + '.' + b + '.' + c;
   const total = t => t.s.length;
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
