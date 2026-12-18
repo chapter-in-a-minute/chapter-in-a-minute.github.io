@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261218-1240';
+  var VERSION = 'bida3-20261218-1330';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
@@ -96,6 +96,7 @@
     './data/items/pelagianism.json',
     './data/items/pentecostal.json',
     './data/items/prayer-departed.json',
+    './data/items/purgatory.json',
     './data/items/quartodeciman.json',
     './data/items/red-grace-faith.json',
     './data/items/red-justification.json',
@@ -128,6 +129,7 @@
     './data/items/spirit-witness.json',
     './data/items/spirit-works.json',
     './data/items/spirit.json',
+    './data/items/tongues.json',
     './data/items/tri-creed.json',
     './data/items/tri-father.json',
     './data/items/tri-son.json',
