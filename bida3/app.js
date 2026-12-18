@@ -90,7 +90,7 @@
   function bar(title, sub, backHref) {
     return '<a class="bk hback" href="' + (backHref || '/') + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' +
       '<header class="top">' +
-      '<button class="tbtn hthm" type="button" data-act="night" aria-label="الوضع الليلي">' + I_SUN + I_MOON + '</button>' +
+      '<button class="tbtn hthm" type="button" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>' +
       '<img src="icons/icon-192.png" alt="" width="84" height="84">' +
       '<h1>بدع وهرطقات</h1>' +
       '<p>العقيدة والبدع والهرطقات والرد الأرثوذكسي</p><span class="rule"></span>' +

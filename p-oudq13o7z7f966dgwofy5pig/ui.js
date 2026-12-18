@@ -16,7 +16,7 @@
     var b = document.querySelector('[data-act="theme"]');
     if (b) {
       b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
-      b.setAttribute('aria-label', t === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن');
+      b.setAttribute('aria-label', 'تغيير الوضع');
     }
   }
   var qtheme = null;
@@ -31,7 +31,7 @@
     R.style.setProperty('--z', z);
     store.set('psy.z', z);
     var p = document.querySelector('[data-act="pct"]');
-    if (p) p.textContent = Math.round(z * 100) + '٪';
+    if (p) p.textContent = Math.round(z * 100) + '%';
   }
   var LHMIN = 1.5, LHMAX = 2.4, LHSTEP = 0.15;
   function lhval() { return parseFloat(store.get('psy.lh', '1.85')) || 1.85; }

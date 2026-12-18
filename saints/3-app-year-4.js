@@ -40,7 +40,7 @@
   function getTheme() { return localStorage.getItem('saints-t') || ((window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'); }
   var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>';
   var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg>';
-  function setTheme(t, save) { if (save) localStorage.setItem('saints-t', t); root.setAttribute('data-theme', t); var b = document.getElementById('thm'); if (b) { b.innerHTML = t === 'dark' ? ICON_MOON : ICON_SUN; b.setAttribute('aria-label', t === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'); } }
+  function setTheme(t, save) { if (save) localStorage.setItem('saints-t', t); root.setAttribute('data-theme', t); var b = document.getElementById('thm'); if (b) { b.innerHTML = t === 'dark' ? ICON_MOON : ICON_SUN; b.setAttribute('aria-label', 'تغيير الوضع'); } }
   try { var _mq = window.matchMedia('(prefers-color-scheme: dark)');
     var _onSys = function (e) { if (!localStorage.getItem('saints-t')) setTheme(e.matches ? 'dark' : 'light'); };
     if (_mq.addEventListener) _mq.addEventListener('change', _onSys); else if (_mq.addListener) _mq.addListener(_onSys); } catch (e) {}

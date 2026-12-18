@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="39f5a44c14-2145">
+<meta charset="utf-8"><meta name="app-build" content="39f5a44c14-1240">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -552,12 +552,12 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
       <div class="card">
         <div class="ctlrow" id="tRow">
           <label for="tScale">حجم العنوان</label>
-          <span class="badge" id="tVal">٧٠٪</span>
+          <span class="badge" id="tVal">٧٠%</span>
           <input id="tScale" type="range" min="50" max="100" step="5" value="70" aria-label="حجم العنوان">
         </div>
         <div class="ctlrow" id="lRow">
           <label for="lhRange">تباعد الأسطر</label>
-          <span class="badge" id="lhVal">٨٥٪</span>
+          <span class="badge" id="lhVal">٨٥%</span>
           <input id="lhRange" type="range" min="0" max="9" step="1" value="0" aria-label="تباعد الأسطر">
         </div>
         <canvas id="cv" width="976" height="1600"></canvas>
@@ -1590,7 +1590,7 @@ function saveImage(cv){
   const KEY='kapsula_title_scale';
   const saved=parseFloat(localStorage.getItem(KEY)||'');
   if(saved>=0.5&&saved<=1){ TITLE_BAR_SCALE=saved; r.value=Math.round(saved*100); }
-  const paint=()=>{ v.textContent=ar(Math.round(TITLE_BAR_SCALE*100))+'٪'; };
+  const paint=()=>{ v.textContent=ar(Math.round(TITLE_BAR_SCALE*100))+'%'; };
   paint();
   r.addEventListener('input',()=>{
     TITLE_BAR_SCALE=(+r.value)/100;
@@ -1873,7 +1873,7 @@ function buildRulesUI(){
 }
 $('#lhRange').addEventListener('input',e=>{
   lhPct=85+5*(+e.target.value);
-  $('#lhVal').textContent=ar(lhPct)+'٪';
+  $('#lhVal').textContent=ar(lhPct)+'%';
   draw();
 });
 $('#phFont').addEventListener('change',e=>{
@@ -2026,9 +2026,9 @@ window.addEventListener('resize',draw);
       if(s.font){ phFont=s.font; if(fsel&&[].some.call(fsel.options,function(o){return o.value===s.font;})) fsel.value=s.font; }
       if(s.color){ phColor=s.color; var chip=chipFor(s.color); if(chip){ try{ chip.click(); }catch(e){} } }
       if(typeof s.lh==='number'){ lhPct=s.lh; var lr=el('lhRange'); if(lr) lr.value=String(Math.max(0,Math.round((s.lh-85)/5)));
-        var lv=el('lhVal'); if(lv) lv.textContent=ar(lhPct)+'٪'; }
+        var lv=el('lhVal'); if(lv) lv.textContent=ar(lhPct)+'%'; }
       if(typeof s.tscale==='number'){ TITLE_BAR_SCALE=s.tscale; var ts=el('tScale'); if(ts) ts.value=String(Math.round(s.tscale*100));
-        var tv=el('tVal'); if(tv) tv.textContent=ar(Math.round(s.tscale*100))+'٪'; }
+        var tv=el('tVal'); if(tv) tv.textContent=ar(Math.round(s.tscale*100))+'%'; }
       if(s.date){ if(+s.date.d>0) D.d=+s.date.d; if(+s.date.m>0) D.m=+s.date.m; if(+s.date.y>0) D.y=+s.date.y; }
       try{ buildDateUI(); }catch(e){}
       try{ buildVerseUI(); }catch(e){}

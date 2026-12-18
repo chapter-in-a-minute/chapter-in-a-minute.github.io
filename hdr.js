@@ -46,7 +46,7 @@
       ? '<a class="ib bk" href="'+o.back+'" data-aerf-back aria-label="رجوع"><img src="'+icon+'" alt="" width="84" height="84"><span class="bl">رجوع</span></a>'
       : '<span class="ib plain" aria-hidden="true" style="pointer-events:none"><img src="'+icon+'" alt="" width="84" height="84"></span>';
     return '<header class="aerf-hdr"><div class="hwrap">'
-      + '<button class="thm" type="button" data-aerf-theme aria-label="الوضع الليلي">' + THM_SVG + '</button>'
+      + '<button class="thm" type="button" data-aerf-theme aria-label="تغيير الوضع">' + THM_SVG + '</button>'
       + ib
       + '<h1>'+(o.title||'')+'</h1>'
       + (o.sub?'<p>'+o.sub+'</p>':'')

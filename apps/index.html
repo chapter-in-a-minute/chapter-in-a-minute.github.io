@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="apps-20261217-2110">
+<meta name="app-build" content="apps-20261218-1240">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 
@@ -257,7 +257,7 @@ footer .fnote{margin-top:6px}
     var dark=isDark();
     R.setAttribute('data-theme',dark?'dark':'light');
     var b=document.getElementById('tb');
-    if(b){b.title=dark?'الوضع: ليلي':'الوضع: نهاري';b.setAttribute('aria-label','تغيير الوضع — '+b.title);}
+    if(b){b.title='تغيير الوضع';b.setAttribute('aria-label','تغيير الوضع');}
     var m=document.querySelector('meta[name=theme-color]');
     if(m)m.setAttribute('content',dark?'#0e1a24':'#0e3440');
   }

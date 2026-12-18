@@ -784,7 +784,7 @@ function allCaps(){
   const f=D[0],l=D[D.length-1];
   let out=`<div class="topbar"><div class="crumb"><a href="#/">الفهرس</a> › كل الكبسولات</div></div>`+
     `<p class="allsum">${A(D.length)} كبسولة · من ${mName(f.d)} ${A(f.d.slice(0,4))} لـ ${mName(l.d)} ${A(l.d.slice(0,4))}</p>`+
-    `<div class="tzrow" role="group" aria-label="حجم الخط"><button class="tzbtn" type="button" onclick="tzStep(-5)" aria-label="تصغير الخط">أ−</button><button class="tzbtn tzv" type="button" onclick="tzReset()" aria-label="إعادة الحجم الأصلي">${tz}%</button><button class="tzbtn" type="button" onclick="tzStep(5)" aria-label="تكبير الخط">أ+</button></div>`;
+    `<div class="tzrow" role="group" aria-label="حجم الخط"><button class="tzbtn" type="button" onclick="tzStep(-5)" aria-label="تصغير الخط">A−</button><button class="tzbtn tzv" type="button" onclick="tzReset()" aria-label="إعادة الحجم الأصلي">${tz}%</button><button class="tzbtn" type="button" onclick="tzStep(5)" aria-label="تكبير الخط">A+</button></div>`;
   out+=yrs.map(y=>{
     const keys=Object.keys(by).filter(k=>k.slice(0,4)===A(y)).sort();
     const total=keys.reduce((s,k)=>s+by[k].length,0),months={};

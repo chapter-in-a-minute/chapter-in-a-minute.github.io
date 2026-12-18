@@ -649,14 +649,14 @@ function readTotals() { const t = totalCh(); return { r: readCount(), t, pct: t 
 const posKey = (b, n) => b.id + '.' + n;
 const getPos = k => pos[k] || {};
 function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); store.set('ekhah-pos.v2', pos); }
-const applyZoom = () => { zoom = Math.min(220, Math.max(70, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = ar(zoom) + '٪'; };
+const applyZoom = () => { zoom = Math.min(220, Math.max(70, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = ar(zoom) + '%'; };
 applyZoom();
 
 // ---------- theme (auto / light / dark) ----------
 let theme = store.get('ekhah-theme.v1', 'auto');
 const prefersDark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches;
 const THEME_ICON = { auto: '◐', light: '☀', dark: '☾' };
-const THEME_LBL = { auto: 'الوضع: تلقائي (يتبع النظام)', light: 'الوضع: نهاري', dark: 'الوضع: ليلي' };
+const THEME_LBL = { auto: 'تغيير الوضع', light: 'تغيير الوضع', dark: 'تغيير الوضع' };
 function applyPrefs() {
     const dark = theme === 'dark' || (theme === 'auto' && prefersDark());
     const r = document.documentElement;
@@ -906,7 +906,7 @@ function srcLines(jb) {
 const totalCh = () => BOOKS.reduce((s, b) => s + b.ch.length, 0);
 const totalPts = () => BOOKS.reduce((s, b) => s + b.ch.reduce((x, c) => x + c.c, 0), 0);
 const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
-function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-5" aria-label="تصغير الخط">أ−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}٪</button><button class="btn" data-z="5" aria-label="تكبير الخط">أ+</button></div>`; }
+function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-5" aria-label="تصغير الخط">A−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${ar(zoom)}%</button><button class="btn" data-z="5" aria-label="تكبير الخط">A+</button></div>`; }
 function mountTop() {
     let bar = document.getElementById('tobar');
     if (!bar) {
@@ -995,7 +995,7 @@ function applyLh() {
 }
 function syncZSheet() {
     const v = document.getElementById('zval');
-    if (v) v.textContent = ar(zoom) + '٪';
+    if (v) v.textContent = ar(zoom) + '%';
     const l = document.getElementById('lhval');
     if (l) l.textContent = ar(lhIdx + 1) + ' / ' + ar(LHS.length);
 }
@@ -1013,7 +1013,7 @@ function openZSheet() {
         d.innerHTML = '<div class="bd" data-zclose></div><div class="pn" role="dialog" aria-modal="true" aria-label="ضبط الكتابة">'
             + '<div class="gr"></div>'
             + '<p class="ttl">حجم الخط</p>'
-            + '<div class="zrow"><button class="btn" data-zz="-5" aria-label="تصغير الخط">أ−</button><button class="btn val" id="zval" data-zreset aria-label="إعادة الحجم الأصلي"></button><button class="btn" data-zz="5" aria-label="تكبير الخط">أ+</button></div>'
+            + '<div class="zrow"><button class="btn" data-zz="-5" aria-label="تصغير الخط">A−</button><button class="btn val" id="zval" data-zreset aria-label="إعادة الحجم الأصلي"></button><button class="btn" data-zz="5" aria-label="تكبير الخط">A+</button></div>'
             + '<p class="ttl zttl2">تباعد الأسطر</p>'
             + '<div class="zrow"><button class="btn lhb" data-lhcyc aria-label="تباعد الأسطر">' + IC_LH + '<span>تباعد الأسطر</span></button></div>'
             + '<button class="btn zdone" data-zclose>تم</button>'
@@ -1168,7 +1168,7 @@ function viewIndex() {
   </section>
   <div class="ctarow">
   <a class="cdxcta" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
-    <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${ar(rt.pct)}٪</b></span>
+    <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${ar(rt.pct)}%</b></span>
     <span class="t"><span class="k">${startLabel}</span><span class="n">${chapLabel}</span></span>
     <span class="go" aria-hidden="true">‹</span>
   </a>

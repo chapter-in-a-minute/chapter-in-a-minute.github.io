@@ -234,7 +234,7 @@
     var s2 = document.getElementById('sndTop');
     if(s2) s2.setAttribute('aria-pressed', st.snd ? 'true' : 'false');
     var mb = document.getElementById('themeBtn');
-    if(mb) mb.setAttribute('aria-label', st.night ? 'الوضع النهاري' : 'الوضع الليلي');
+    if(mb) mb.setAttribute('aria-label', 'تغيير الوضع');
     scheduleAyahFit();
   }
   function setZ(v){ st.z = Math.round(Math.min(1.95, Math.max(0.9, v))*100)/100; saveSt(); applySettings(); }
@@ -331,7 +331,7 @@
     var h = '';
     h += '<div class="bar">';
     h += '<button class="bkhub'+(home?' off':'')+'" id="backBtn" type="button"'+(home?' aria-hidden="true" tabindex="-1"':'')+'>رجوع</button>';
-    h += '<button class="tbtn modebtn" id="themeBtn" type="button" aria-label="الوضع">'+SUN+'</button>';
+    h += '<button class="tbtn modebtn" id="themeBtn" type="button" aria-label="تغيير الوضع">'+SUN+'</button>';
     h += '<button class="tbtn snd top" id="sndTop" type="button" aria-label="صوت تقليب الورق" aria-pressed="true">'+SNDICO+'</button>';
     h += '<button class="ico idx" id="indexBtn" type="button" aria-label="الفهرس" title="الفهرس">'+IDXICO+'<span class="idxword">الفهرس</span></button>';
     h += '<div class="titles"><div class="kicker">'+esc(kicker)+'</div><div class="ttl">'+esc(title)+'</div></div>';

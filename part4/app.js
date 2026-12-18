@@ -57,7 +57,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var mb = document.querySelector('#btnNight .mico');       // الأيقونة بتشاور على الوضع اللي هتنتقل له: نهاري قمر، ليلي شمس
     if (mb) mb.textContent = st.night ? '☀' : '☾';
     var pct = document.getElementById('fsPct');
-    if (pct) pct.textContent = Math.round(st.fs / BASE * 100) + '٪';
+    if (pct) pct.textContent = Math.round(st.fs / BASE * 100) + '%';
     if (typeof fitTables === 'function') fitTables();
   }
   function setFs(v) { st.fs = Math.max(17, Math.min(38, v)); save(K_SET, st); applySettings(); }

@@ -33,9 +33,9 @@ const BUILD='psy-20261211-2015';
 const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'";
 
 const TOOLS=`<div class="tools" role="group" aria-label="أدوات القراءة">
-  <button class="pillbtn" type="button" data-act="zout" aria-label="تصغير الخط">أ−</button>
-  <button class="pillbtn pct" type="button" data-act="pct" aria-label="إرجاع حجم الخط إلى ١٠٠٪">١٠٠٪</button>
-  <button class="pillbtn" type="button" data-act="zin" aria-label="تكبير الخط">أ+</button>
+  <button class="pillbtn" type="button" data-act="zout" aria-label="تصغير الخط">A−</button>
+  <button class="pillbtn pct" type="button" data-act="pct" aria-label="إرجاع حجم الخط إلى ١٠٠%">١٠٠%</button>
+  <button class="pillbtn" type="button" data-act="zin" aria-label="تكبير الخط">A+</button>
   <button class="pillbtn" type="button" data-act="lhout" aria-label="تقليل تباعد الأسطر">ت−</button>
   <button class="pillbtn" type="button" data-act="lhin" aria-label="زيادة تباعد الأسطر">ت+</button>
 </div>`;
@@ -76,7 +76,7 @@ if(z)document.documentElement.style.setProperty("--z",z);if(lh)document.document
     <div class="hd-top">
       <div class="side">${o.back ? `<a class="pillbtn bk" href="${o.back}" data-back aria-label="رجوع">${arrowR}<span>رجوع</span></a>` : ''}</div>
       <a class="hd-icon" href="/p-oudq13o7z7f966dgwofy5pig/" aria-label="افهم النفسية"><img src="/p-oudq13o7z7f966dgwofy5pig/icon-192.png" alt="" width="56" height="56"></a>
-      <div class="side end"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
+      <div class="side end"><button class="pillbtn sq" type="button" data-act="theme" aria-pressed="false" aria-label="تغيير الوضع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button></div>
     </div>
     <div class="hd-t">
       <h1>${o.h1||'افهم النفسية'}</h1>

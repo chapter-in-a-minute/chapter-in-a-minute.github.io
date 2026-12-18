@@ -71,14 +71,14 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   let done = ls('occ-done.v1', []);
   let fs = ls('occ-fs.v1', 1.05);
   const LM = [.7, .8, .9, 1, 1.15, 1.3], LD = 3; let lh = ls('occ-lh.v1', LD); if (!(lh >= 0 && lh < LM.length)) lh = LD;
-  const pc = f => Math.round(f / 1.05 * 100) + '٪';
+  const pc = f => Math.round(f / 1.05 * 100) + '%';
   const key = (a, b, c) => a + '.' + b + '.' + c;
   const total = t => t.s.length;
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
   const secRead = s => s.titles.reduce((n, t, ti) => n + t.s.filter((x, i) => read.includes(key(s.id, ti, i))).length, 0);
   const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
   /* شريط التكبير على كل شاشة (طلب أبونا: التكبير في كل صفحة) — نفس شكل شريط العظة */
-  const zbar = () => `<div class="zb zrow" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">أ−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">أ+</button></div>`;
+  const zbar = () => `<div class="zb zrow" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">A−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">A+</button></div>`;
   const applyZoom = () => {
     const sc = document.querySelector('.sermon');
     if (sc) { sc.style.setProperty('--fs', fs + 'rem'); document.documentElement.style.removeProperty('--oz'); }
@@ -159,7 +159,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const isF = fav.includes(k);
     let h = head(t.n, s.name, '#/t/' + sid + '/' + ti);
     h += `<div class="sermon" style="--fs:${fs}rem;--lm:${LM[lh]}"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p><h2>${esc(x.t)}</h2>
-    <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><span class="zb" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">أ−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">أ+</button></span><button class="ib lhb" data-a="lh" aria-label="تباعد الأسطر">↕ التباعد</button></div>`;
+    <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><span class="zb" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">A−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">A+</button></span><button class="ib lhb" data-a="lh" aria-label="تباعد الأسطر">↕ التباعد</button></div>`;
     let elN = 0;
     x.items.forEach((it, n) => {
       const cls = it.v ? 'verse' : (it.w ? 'fa' : (it.s === 'الهدف' ? 'aim' : (it.s === 'الاتجاه' ? 'dir' : '')));
@@ -235,7 +235,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
 (function(){
   var K='ekhah-theme.v1',theme='auto';
   try{var v=localStorage.getItem(K);if(v)theme=JSON.parse(v);}catch(e){}
-  var LBL={auto:'الوضع: تلقائي (يتبع النظام)',light:'الوضع: نهاري',dark:'الوضع: ليلي'};
+  var LBL={auto:'تغيير الوضع',light:'تغيير الوضع',dark:'تغيير الوضع'};
   function pd(){return window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;}
   function apply(){
     var dark=theme==='dark'||(theme==='auto'&&pd());var r=document.documentElement;

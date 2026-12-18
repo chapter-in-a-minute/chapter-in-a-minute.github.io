@@ -185,7 +185,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return '<div class="tools">' +
       '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-      (skipNight ? '' : '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="الوضع الليلي">' + (s.night ? '☀' : '☾') + '</button>') +
+      (skipNight ? '' : '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="تغيير الوضع">' + (s.night ? '☀' : '☾') + '</button>') +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
       '</div>';
   }
@@ -205,7 +205,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       : '';
     return '<a class="bk hback" href="' + (backHref || '#/') + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' +
       '<header class="top">' +
-      '<button class="tbtn hthm" type="button" data-act="night" aria-label="الوضع الليلي">' + I_SUN + I_MOON + '</button>' +
+      '<button class="tbtn hthm" type="button" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>' +
       zoom +
       '<img src="icons/icon-192.png" alt="" width="84" height="84">' +
       '<h1>' + esc(title) + '</h1>' +

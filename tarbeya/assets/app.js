@@ -152,7 +152,7 @@
     else { h += '<a class="bkpill" id="backBtn" href="/" aria-label="رجوع إلى بيت أبويا">رجوع<span class="arr">›</span></a>'; }
     h += '<button class="ico" id="searchBtn" type="button" aria-label="بحث في الكتاب" title="بحث">'+MAG+'</button>';
     h += '<span class="sp"></span>';
-    h += '<button class="ico" id="themeBtn" type="button" aria-label="الوضع الليلي">'+SUN+'</button>';
+    h += '<button class="ico" id="themeBtn" type="button" aria-label="تغيير الوضع">'+SUN+'</button>';
     h += '</div>';
     h += '<div class="trow">';
     h += '<button class="tbtn" id="zOut" type="button" aria-label="تصغير النص">A−</button>';

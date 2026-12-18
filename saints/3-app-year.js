@@ -37,7 +37,7 @@
   function getZoom() { var v = parseFloat(localStorage.getItem('saints-z')); return isFinite(v) ? v : 1; }
   function setZoom(v) { localStorage.setItem('saints-z', String(v)); root.style.setProperty('--z', v); }
   function getTheme() { return localStorage.getItem('saints-t') || 'light'; }
-  function setTheme(t) { localStorage.setItem('saints-t', t); root.setAttribute('data-theme', t); var b = document.getElementById('thm'); if (b) { b.textContent = t === 'dark' ? '☀' : '☾'; b.setAttribute('aria-label', t === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'); } }
+  function setTheme(t) { localStorage.setItem('saints-t', t); root.setAttribute('data-theme', t); var b = document.getElementById('thm'); if (b) { b.textContent = t === 'dark' ? '☀' : '☾'; b.setAttribute('aria-label', 'تغيير الوضع'); } }
 
   /* ---------- data -> cards ---------- */
   function build() {

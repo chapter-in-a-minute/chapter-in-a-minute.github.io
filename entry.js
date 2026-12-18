@@ -91,7 +91,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
         <span class="bk">تابع من حيث توقفت</span>
         <span class="bt">${esc(b.name)} · الإصحاح ${ar(ch.n)} — ${esc(ch.t)}</span>
         <span class="bpr"><i style="width:${pct}%"></i></span>
-        <span class="bp">قرأتَ ${ar(readCount)} من ${ar(total)} إصحاحًا · <b class="pct">${ar(pct)}٪</b></span>
+        <span class="bp">قرأتَ ${ar(readCount)} من ${ar(total)} إصحاحًا · <b class="pct">${ar(pct)}%</b></span>
       </a>`;
     }
     const day = Math.floor(Date.now() / 86400000);
