@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kaps-v105';
+const BUILD = 'kaps-v106';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -227,6 +227,12 @@ self.addEventListener('fetch',e=>{
     }
   /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): القشرة والكود مربوطة بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
      الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
+  /* ١٨ ديسمبر ٢٠٢٦: صور المصغّرات من /kapsulat-media/ (مسار بره نطاق التطبيق) بتتخزّن في كاش مستقل
+     عشان تفضل شغالة أوفلاين؛ الاسم مش بيبدأ بـkaps- فمش بيتمسح مع تغيير البيلد. */
+  if(u.pathname.indexOf('/kapsulat-media/')===0){
+    e.respondWith(caches.open('media-kapsulat-1').then(function(c){return c.match(e.request,{ignoreSearch:true}).then(function(h){return h||fetch(e.request).then(function(res){try{if(res&&res.ok)c.put(e.request,res.clone());}catch(x){}return res;}).catch(function(){return h||Response.error();});});}));
+    return;
+  }
   if(e.request.mode==='navigate'){
     healShell();
     e.respondWith(caches.open(V).then(c=>c.match('index.html',{ignoreSearch:true}).then(h=>h||c.match('./')).then(h=>h||navTO(e.request))));
