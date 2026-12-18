@@ -1862,7 +1862,7 @@ async function viewChapter(b, kIn, keepTab) {
     const aqForCh = (((aqData && aqData.byChapter) || {})[b.id + '.' + cnum] || []).length;
     if (curTab === 'tafsir' && ENC_MAP.state === undefined) await getEncMap();
     if (!current()) return;
-    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, apD > 0 || aqForCh > 0, rinRows.length > 0, b.id, n);
+    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, true, rinRows.length > 0, b.id, n);   /* تاب «عقيدة» في كل إصحاح (قرار ١٨ ديسمبر ٢٠٢٦) */
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'text') ? 'text' : (tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0]);   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
     SRC_TXT = ch._src || {};
     let body = chapterEntryBody(b, n, cnum) + `<h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
@@ -2166,7 +2166,8 @@ async function viewChapter(b, kIn, keepTab) {
             /* قسم العقيدة داخل الإصحاح: العقائد المستخرجة من تفسير الإصحاح نفسه بس.
                البحث في كل العقائد مكانه تطبيق «بدع وهرطقات». */
             if (list.length) apOut += `<h3 class="aph">عقائد من تفسير الإصحاح</h3><input class="find" data-find="ap" placeholder="ابحث في العقائد" aria-label="بحث في العقيدة"><div class="secs">${apoloBoxes(list, 'd', st.ap == null ? -1 : st.ap, 0)}</div>`;
-            else apOut += `<div class="box"><b>لا عقائد مستخرجة من تفسير هذا الإصحاح</b><br>زر «عقيدة» هنا بيعرض العقائد اللي جوه تفسير الإصحاح بس. للبحث في كل العقائد، افتح تطبيق «بدع وهرطقات».</div>`;
+            /* مفيش عقائد مستخرجة من التفسير هنا: قسم «العقيدة» (aq.js) بيظهر تحت على طول، فمفيش داعي لصندوق فاضي */
+            else apOut += '';
         }
         body += `<div class="apw">${apOut}</div>`;
     } else {

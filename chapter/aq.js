@@ -248,6 +248,23 @@
       h += aqCard(it.id, t.title, t.desc || '', 'الباب كامل · ' + (it.era || ''), 't-teal');
     });
     h += '</div>';
+    /* كل بنود العقيدة بابًا بابًا — مفيش بند مخفي (١٨ ديسمبر ٢٠٢٦) */
+    var aqAll = items.filter(function (x) { return x.branch === 'aqida'; });
+    var seenAq = {};
+    topics.forEach(function (t) {
+      var mine = aqAll.filter(function (x) { return x.topic === t.id; }).sort(function (a, z) { return (a.order || 0) - (z.order || 0); });
+      if (!mine.length) return;
+      mine.forEach(function (x) { seenAq[x.id] = 1; });
+      h += '<h3 class="aph">' + esc(t.title) + ' <span class="aqhn">' + esc(String(mine.length)) + '</span></h3><div class="aqgrid">';
+      mine.forEach(function (it) { h += aqCard(it.id, it.title, it.short || '', it.era || '', 't-teal'); });
+      h += '</div>';
+    });
+    var aqOrphan = aqAll.filter(function (x) { return !seenAq[x.id]; }).sort(function (a, z) { return (a.order || 0) - (z.order || 0); });
+    if (aqOrphan.length) {
+      h += '<h3 class="aph">بنود عقيدة أخرى <span class="aqhn">' + esc(String(aqOrphan.length)) + '</span></h3><div class="aqgrid">';
+      aqOrphan.forEach(function (it) { h += aqCard(it.id, it.title, it.short || '', it.era || '', 't-teal'); });
+      h += '</div>';
+    }
     var bida3 = items.filter(function (x) { return x.branch === 'bida3'; }).sort(function (a, z) { return (a.order || 0) - (z.order || 0); });
     var har = items.filter(function (x) { return x.branch === 'haraqat'; }).sort(function (a, z) { return (a.order || 0) - (z.order || 0); });
     if (bida3.length) {
@@ -258,6 +275,12 @@
     if (har.length) {
       h += '<h3 class="aph">الهرطقات <span class="aqhn">' + esc(String(har.length)) + '</span></h3><div class="aqgrid">';
       har.forEach(function (it) { h += aqCard(it.id, it.title, it.short || '', it.era || '', 't-indigo'); });
+      h += '</div>';
+    }
+    var tw = items.filter(function (x) { return x.branch === 'tawaif'; }).sort(function (a, z) { return (a.order || 0) - (z.order || 0); });
+    if (tw.length) {
+      h += '<h3 class="aph">اختلافات وطائف <span class="aqhn">' + esc(String(tw.length)) + '</span></h3><div class="aqgrid">';
+      tw.forEach(function (it) { h += aqCard(it.id, it.title, it.short || '', it.era || '', 't-gold'); });
       h += '</div>';
     }
     h += '<p class="cap" id="aqsync">المادة محدّثة حتى بيلد ' + esc(idx.build || '—') + '.</p>';
@@ -435,6 +458,8 @@
       } else {
         h += '<p class="cap">مفيش بند من الأبواب والهرطقات بيستشهد بآية من الإصحاح ده، والأبواب الأربعة فوق مفتوحة لك.</p>';
       }
+      h += '<p class="cap">فهرس العقيدة كامل: ' + esc(String((items.filter(function (x) { return x.branch === 'aqida'; }) || []).length)) + ' بندًا في ' + esc(String(topics.length)) + ' بابًا، و' + esc(String(items.filter(function (x) { return x.branch === 'tawaif'; }).length)) + ' بند طوائف.</p>';
+      h += '<div class="actions"><a class="btn" href="#/aq">افتح فهرس العقيدة كله</a></div>';
       h += '<p class="cap aqsync2">المادة دي هي نفس مادة تطبيق «بدع وهرطقات» (بيلد ' + aqT(idx.build || '—') + ')، وبتتحدّث لوحدها لما هناك يزيد.</p>';
       host2.innerHTML = h;
     }).catch(function () {
