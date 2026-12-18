@@ -8,8 +8,7 @@ var CORE = ['/vcons.css?v=1',
   /* محاور الدفاعيات (١١ ملف، ٦٨ كيلو) — من غيرها أول فتحة أوفلاين على محور بتفشل (١٧ ديسمبر ٢٠٢٦) */
   'data/axis/1.json', 'data/axis/2.json', 'data/axis/3.json', 'data/axis/4.json', 'data/axis/5.json',
   'data/axis/6.json', 'data/axis/7.json', 'data/axis/8.json', 'data/axis/9.json', 'data/axis/10.json',
-  'data/axis/11.json'
-];
+  'data/axis/11.json', "/boot-guard.js", "/update-pill.js", "/build-watch.js"];
 
 /* تسخين أسفار الدفاعيات (٧٣ ملف، ~١٦ ميجا) بعد التفعيل، واحد ورا واحد على نت المستخدم.
    مفتاح واحد: حطّه false وخلاص. */
@@ -88,6 +87,11 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
+    /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
+    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
+      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).catch(function () { return fetch(e.request); }));
+      return;
+    }
   var isShell = /\.(html|js|css)(\?|$)/.test(url.pathname) || url.pathname.endsWith('/');
   if (isShell) {
     /* القشرة: الكاش أولًا (١٧ ديسمبر ٢٠٢٦). الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.

@@ -150,7 +150,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 const SHELL = 'saints-shell-' + BUILD;
 /* القشرة: كل اللي الصفحة محتاجاه عشان تفتح من غير نت */
-const FILES = ['/vcons.css?v=1','./', 'index.html', '0-coptic.js', '2-style-4.css?v=12', '3-app-year-4.js?v=16', '1-d-links.json', '3-d-chars.json', '4-d-syn.json', '5-d-m1.json', '6-d-m2.json', '7-d-m3.json', '8-d-m4.json', '9-d-m5.json', '10-d-m6.json', '11-d-m7.json', '12-d-m8.json', '13-d-m9.json', '14-d-m10.json', '15-d-m11.json', '16-d-m12.json', '17-d-m13.json', '6-markazi.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', '/boot-guard.js', '/update-pill.js'];
+const FILES = ['/vcons.css?v=1','./', 'index.html', '0-coptic.js', '2-style-4.css?v=12', '3-app-year-4.js?v=16', '1-d-links.json', '3-d-chars.json', '4-d-syn.json', '5-d-m1.json', '6-d-m2.json', '7-d-m3.json', '8-d-m4.json', '9-d-m5.json', '10-d-m6.json', '11-d-m7.json', '12-d-m8.json', '13-d-m9.json', '14-d-m10.json', '15-d-m11.json', '16-d-m12.json', '17-d-m13.json', '6-markazi.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', '/boot-guard.js', '/update-pill.js', "/build-watch.js"];
 /* البيانات الكاملة + الصور: بتتخزن بعد التثبيت بهدوء (٨ ميجا تقريبًا) */
 const REST = ["18-d-c1.json", "19-d-c2.json", "20-d-c3.json", "21-d-c4.json", "22-d-c5.json", "23-d-c6.json", "24-d-c7.json", "25-d-c8.json", "26-d-c9.json", "7-c014.jpg", "8-c028.jpg", "9-c033.jpg", "10-c052.jpg", "11-c057.jpg", "12-c061.jpg", "13-c071.jpg", "14-c074.jpg", "15-c322.jpg", "4-chars.json", "5-koiak.json"];
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
@@ -221,6 +221,11 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+    /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
+    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
+      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).catch(function () { return fetch(e.request); }));
+      return;
+    }
   /* التنقل: القشرة من الكاش فورًا (صفر طلبات)، والشبكة بس لو الكاش فاضي (بيلد جديد) — ١٧ ديسمبر ٢٠٢٦ */
   if (req.mode === 'navigate') {
     healShell();

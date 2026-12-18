@@ -172,8 +172,7 @@ var ASSETS = ['/vcons.css?v=1',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-180.png',
-  './icons/icon-maskable-512.png'
-];
+  './icons/icon-maskable-512.png', "/boot-guard.js", "/update-pill.js", "/build-watch.js"];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -241,6 +240,11 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
+    /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
+    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
+      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).catch(function () { return fetch(e.request); }));
+      return;
+    }
   var isNav = req.mode === 'navigate';
   if (isNav) healShell();
   /* الكاش الأول لكل حاجة: القشرة والكود والأصول مربوطة بالبيلد،

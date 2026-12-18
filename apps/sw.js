@@ -7,7 +7,7 @@ function bustReq(req) {
   return new Request(u + sep + 'b=' + encodeURIComponent(BUILD), { cache: 'no-store' });
 }
 const CACHE = 'apps-shell-' + BUILD;
-const SHELL = ['/vcons.css?v=1',"/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/apps/icon-192-v3.png", "/apps/icon-512-v3.png", "/apps/apple-touch-icon-v3.png", "/apps/icon-mark-192-v3.webp", "/apps/favicon-48-v3.png"];
+const SHELL = ['/vcons.css?v=1',"/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/apps/icon-192-v3.png", "/apps/icon-512-v3.png", "/apps/apple-touch-icon-v3.png", "/apps/icon-mark-192-v3.webp", "/apps/favicon-48-v3.png", "/boot-guard.js", "/update-pill.js", "/build-watch.js"];
 const ICONS = ["/apps/icon-mark-192-v3.webp", "/icons/card-agpeya.webp", "/icons/card-aqida.png", "/icons/card-bida3.png", "/icons/card-defa3iyat.png", "/icons/card-drasat.png", "/icons/card-kapsulat.webp", "/icons/card-khoulagy.webp", "/icons/card-kitab-eldin.png", "/icons/card-nafsiya.png", "/icons/card-part4.png", "/icons/card-saints.png", "/icons/card-tarbeya.png", "/icons/hub-mark-v2.webp", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-occasions.webp", "/icons/t-taamolat.webp"];
 const FILES = SHELL.concat(ICONS);
 /* علامة «الكاش ده كامل» — بتتحفظ جوّه الكاش نفسه، والتفعيل بيعتمد عليها قبل ما يمسح نسخة قديمة */
@@ -110,6 +110,11 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+    /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
+    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
+      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).catch(function () { return fetch(e.request); }));
+      return;
+    }
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       topUp();   /* فرصة لإكمال الكاش الناقص عند أول فتح بعد رجوع الشبكة */

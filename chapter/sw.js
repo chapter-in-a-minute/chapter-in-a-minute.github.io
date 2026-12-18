@@ -232,6 +232,11 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+    /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
+    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
+      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).catch(function () { return fetch(e.request); }));
+      return;
+    }
   /* navigator.onLine مش موجود في بيئة الاختبار الوهمية (sw-test) — بنحسبه بأمان */
   const netUp = !(typeof navigator !== 'undefined' && navigator.onLine === false);
   const shell = () => caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(h => h || c.match('index.html', { ignoreSearch: true })));

@@ -12,7 +12,7 @@
   var APP = 'siyagha';
   var PREFIXES = ["kapsula-editor-shell-", "kapsula-editor-imm-"];
   var SCOPE_PATH = '/kapsula-editor/';
-  var DEPS = ["/update-pill.js", "/shared/datewheel.js", "/shared/datewheel.css", "/vcons.css?v=1"];
+  var DEPS = ["/update-pill.js", "/shared/datewheel.js", "/shared/datewheel.css", "/vcons.css?v=1", "/boot-guard.js", "/build-watch.js"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -245,6 +245,11 @@ self.addEventListener('fetch', function(e){
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+    /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
+    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
+      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).catch(function () { return fetch(e.request); }));
+      return;
+    }
   if (req.mode === 'navigate') {
     healShell();
     /* PATCH53 التنقل بيتخطى كاش المتصفح والـCDN (GitHub Pages بيدّي html ماكس-إيدج ٦٠٠ ثانية)،

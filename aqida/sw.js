@@ -7,8 +7,7 @@ var CORE = ['/vcons.css?v=1',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
   'fonts/amiri-display-700.woff2', 'fonts/plex400.woff2', 'fonts/plex700.woff2',
   'data/axes.json',
-  './data/axes.json', './data/bab/1.json', './data/bab/10.json', './data/bab/2.json', './data/bab/3.json', './data/bab/4.json', './data/bab/5.json', './data/bab/6.json', './data/bab/7.json', './data/bab/8.json', './data/bab/9.json'
-];
+  './data/axes.json', './data/bab/1.json', './data/bab/10.json', './data/bab/2.json', './data/bab/3.json', './data/bab/4.json', './data/bab/5.json', './data/bab/6.json', './data/bab/7.json', './data/bab/8.json', './data/bab/9.json', "/boot-guard.js", "/update-pill.js", "/build-watch.js"];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then(function (c) {
@@ -33,6 +32,11 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
+    /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
+    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
+      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).catch(function () { return fetch(e.request); }));
+      return;
+    }
   var isNav = req.mode === 'navigate';
   /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
      الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
