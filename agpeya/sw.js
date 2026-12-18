@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'agpeya-20261218-1255';
+const BUILD = 'agpeya-20261218-1310';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -170,6 +170,8 @@ var ASSETS = ['/vcons.css?v=1',
   './fonts/scheherazade.woff2',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
+  './icons/favicon-32.png',
+  './icons/favicon-16.png',
   './icons/icon-512-maskable.png',
   './icons/icon-512.png',
   './icons/sec-agpeya.png',
