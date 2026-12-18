@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-/* Per-book chapter bundles (18 Dec 2026).
-   The chapter data shipped as one gzip per group of 5-20 books, so opening a single
-   chapter downloaded 1.7-6.6 MB before the first verse. This splits every group into
-   one small file per book and registers it in the manifest ahead of the group, so
-   sync.js's find() picks the small file and the group stays as a fallback.
+/* Per-book and per-chapter bundles (18 Dec 2026).
+   الإصحاحات كانت بتتشحن كملف واحد لكل مجموعة (5-20 سفر)، ففتح إصحاح واحد كان بينزّل
+   1.7-6.6MB قبل أول آية. السكربت ده بيعمل ملف لكل سفر، وملف لكل إصحاح في الأسفار
+   الكبيرة، ويشيل بندلات المجموعات القديمة (الملفات والمدخلات) بعد ما البيانات تبقى
+   محفوظة في ملفات الأسفار. تشغيله أكتر من مرة بيدي نفس النتيجة.
    Run from the repo root:  node tools/mk-perbook-bundles.mjs [--check]
 */
-import {readFileSync, writeFileSync, existsSync, statSync} from 'node:fs';
+import {readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync} from 'node:fs';
 import {gunzipSync, gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
@@ -15,38 +15,72 @@ const dir = join('chapter', 'data', 'bundle');
 const manPath = join(dir, 'manifest.json');
 const man = JSON.parse(readFileSync(manPath, 'utf8'));
 const check = process.argv.includes('--check');
-const groups = man.bundles.filter(b => b.kind === 'chapters');
-const perBook = [];
-let wrote = 0, total = 0;
-for (const g of groups) {
-  const file = join(dir, g.id + '.json.gz');
-  if (!existsSync(file)) throw new Error('missing group bundle ' + file);
-  const obj = JSON.parse(gunzipSync(readFileSync(file)).toString('utf8'));
-  for (const book of g.books) {
-    const part = obj[book];
-    if (!part) throw new Error(`${g.id} has no data for ${book}`);
-    const body = Buffer.from(JSON.stringify({[book]: part}));
-    const gz = gzipSync(body, {level: 9});
-    const id = `chapters-${book}-1`;
-    if (!check) writeFileSync(join(dir, id + '.json.gz'), gz);
-    wrote++;
-    total += gz.length;
-    perBook.push({id, kind: 'chapters', name: 'الإصحاحات — ' + book, books: [book], bytes: body.length, gz: gz.length, hash: createHash('sha1').update(gz).digest('hex').slice(0, 16)});
-    /* السفر الكبير (مزامير وأمثاله): ملف لكل إصحاح، عشان فتح إصحاح واحد ما ينزّلش السفر كله. */
-    if (gz.length > 1500 * 1024) {
-      for (const key of Object.keys(part)) {
-        const one = Buffer.from(JSON.stringify({[key]: part[key]}));
-        const ogz = gzipSync(one, {level: 9});
-        const cid = `chapter-${book}-${key}`;
-        if (!check) writeFileSync(join(dir, cid + '.json.gz'), ogz);
-        wrote++;
-        total += ogz.length;
-        perBook.push({id: cid, kind: 'chapter', name: 'إصحاح ' + key + ' — ' + book, books: [book], bytes: one.length, gz: ogz.length, hash: createHash('sha1').update(ogz).digest('hex').slice(0, 16)});
-      }
+/* السفر اللي ملفه أكبر من كده بياخد ملف لكل إصحاح كمان. */
+const BIG = 300 * 1024;
+
+/* ١) نجمع بيانات كل سفر من أي ملف موجود: بندل مجموعة قديم أو بندل سفر.
+      كده السكربت يقدر يشتغل بعد ما بندلات المجموعات تتشال. */
+const src = new Map();
+const books = new Set();
+const groups = [];
+const load = id => {
+  const p = join(dir, id + '.json.gz');
+  if (!existsSync(p)) return null;
+  try { return JSON.parse(gunzipSync(readFileSync(p)).toString('utf8')); } catch (e) { return null; }
+};
+for (const b of man.bundles) {
+  if (b.kind !== 'chapters') continue;
+  for (const x of (b.books || [])) books.add(x);
+  if ((b.books || []).length > 1) groups.push(b.id);
+  const j = load(b.id);
+  if (!j) continue;
+  for (const k of Object.keys(j)) if (!src.has(k)) src.set(k, j[k]);
+}
+if (!books.size) throw new Error('مفيش مصادر إصحاحات في ' + dir);
+
+/* ٢) ملف لكل سفر + ملف لكل إصحاح في السفر الكبير. */
+const rest = man.bundles.filter(b => b.kind !== 'chapters' && b.kind !== 'chapter');
+const out = [];
+const keepCh = new Set();
+let wrote = 0, total = 0, chFiles = 0, chBytes = 0;
+for (const book of books) {
+  const part = src.get(book);
+  if (!part) throw new Error('مفيش بيانات للسفر ' + book);
+  const body = Buffer.from(JSON.stringify({[book]: part}));
+  const gz = gzipSync(body, {level: 9});
+  const id = `chapters-${book}-1`;
+  if (!check) writeFileSync(join(dir, id + '.json.gz'), gz);
+  wrote++; total += gz.length;
+  out.push({id, kind: 'chapters', name: 'الإصحاحات — ' + book, books: [book], bytes: body.length, gz: gz.length, hash: createHash('sha1').update(gz).digest('hex').slice(0, 16)});
+  if (gz.length > BIG) {
+    for (const key of Object.keys(part)) {
+      const one = Buffer.from(JSON.stringify({[key]: part[key]}));
+      const ogz = gzipSync(one, {level: 9});
+      const cid = `chapter-${book}-${key}`;
+      if (!check) writeFileSync(join(dir, cid + '.json.gz'), ogz);
+      keepCh.add(cid);
+      wrote++; total += ogz.length; chFiles++; chBytes += ogz.length;
+      out.push({id: cid, kind: 'chapter', name: 'إصحاح ' + key + ' — ' + book, books: [book], bytes: one.length, gz: ogz.length, hash: createHash('sha1').update(ogz).digest('hex').slice(0, 16)});
     }
   }
 }
-const rest = man.bundles.filter(b => b.kind !== 'chapters');
-man.bundles = perBook.concat(rest, groups);
+
+/* ٣) شيل بندلات المجموعات القديمة وملفات الإصحاحات اللي مبقاش لها لازمة. */
+let removedGroups = 0, removedStale = 0, freed = 0;
+if (!check) {
+  for (const id of groups) {
+    const p = join(dir, id + '.json.gz');
+    if (!existsSync(p)) continue;
+    freed += readFileSync(p).length; unlinkSync(p); removedGroups++;
+  }
+  for (const f of readdirSync(dir)) {
+    if (!/^chapter-[a-z0-9]+-[^-]+\.json\.gz$/.test(f)) continue;
+    if (keepCh.has(f.slice(0, -'.json.gz'.length))) continue;
+    const p = join(dir, f);
+    freed += readFileSync(p).length; unlinkSync(p); removedStale++;
+  }
+}
+
+man.bundles = out.concat(rest);
 if (!check) writeFileSync(manPath, JSON.stringify(man));
-console.log(`${check ? 'checked' : 'wrote'} ${wrote} per-book chapter bundles, ${(total / 1048576).toFixed(1)} MB total`);
+console.log(`${check ? 'checked' : 'wrote'} ${wrote} files (${books.size} book bundles, ${chFiles} chapter bundles ${(chBytes / 1048576).toFixed(1)} MB), ${(total / 1048576).toFixed(1)} MB total; removed ${removedGroups} group bundles and ${removedStale} stale chapter files, ${(freed / 1048576).toFixed(1)} MB freed`);
