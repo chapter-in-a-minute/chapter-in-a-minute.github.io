@@ -680,11 +680,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   })();
   /* كلمة قبطية = ١ · كلمة عربية = -١ · محايدة = ٠ */
   function langOfWord(w) {
-    var n = normAr(w).replace(/[^\u0621-\u064A]/g, '');
-    if (!n || n.length < 2) return 0;
-    if (COPT_W[n]) return 1;
-    if (AR_W[n]) return -1;
-    if (n.length > 3 && n.slice(0, 2) === 'ال') return -1;
+    /* قاعدة (١٨ ديسمبر ٢٠٢٦): الكلمة تبقى قبطي بس لو فيها حرف قبطي أونيكود،
+       وممنوع أي كلمة بحروف عربية تطلع في العمود القبطي. */
+    var s = String(w == null ? '' : w);
+    if (/[\u0600-\u06FF]/.test(s)) return -1;
+    if (/[\u2C80-\u2CFF\u03E2-\u03EF]/.test(s)) return 1;
     return 0;
   }
   /* الجملة الواحدة بتبقى فيها قبطي وعربي مع بعض: بنقسّمها لمقاطع لغة */
@@ -727,6 +727,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       if (copBlocks && copBlocks[pi] && String(copBlocks[pi]).trim()) {
         units.push({ k: 'copScript', t: String(copBlocks[pi]) });
       }
+      if (copBlocks && copBlocks.length) units.push({ k: 'brk' });
     });
     return units;
   }
@@ -792,6 +793,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         return;
       }
       if (u.k === 'cop') { flushSpeech(); row.cop.push(u.t); hasCop = true; return; }
+      if (u.k === 'brk') { flushSpeech(); flush(); return; }
       if (u.k === 'copScript') {
         flushSpeech(); row.copScript.push(u.t); hasScript = true; hasCop = true; flush(); return;
       }
