@@ -222,7 +222,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       // الـreload هنا كان بيخلي الصفحة تنزّل نفسها كلها مرتين وتفضى الشاشة في النص.
       // بنعمل reload بس لو كان فيه SW شغال قبل التحميل (يعني نسخة جديدة نزلت).
       const hadController = !!navigator.serviceWorker.controller;
-      await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { try { r.update(); } catch (e) { } return r; });
+      await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { try { r.update().catch(function(){}); } catch (e) { } return r; });
       let reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (reloaded || !hadController) return;

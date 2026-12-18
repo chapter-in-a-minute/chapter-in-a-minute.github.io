@@ -1450,7 +1450,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
            "Failed to update a ServiceWorker ... Not found" وبتسقط الـregistration كلها.
            بنستنى ready (يعني اتثبّت واشتغل) وبعدها نتحقق من التحديث. */
         navigator.serviceWorker.ready.then(function () {
-          setTimeout(function () { try { reg.update(); } catch (e) { } }, 5000);
+          setTimeout(function () { try { reg.update().catch(function(){}); } catch (e) { } }, 5000);
         }).catch(function () { });
         if (reg.waiting && navigator.serviceWorker.controller) { try { reg.waiting.postMessage('skip'); } catch (e) { } doReload(); }
         reg.addEventListener('updatefound', function () {
@@ -1460,8 +1460,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
             if (nw.state === 'installed' && navigator.serviceWorker.controller) { try { nw.postMessage('skip'); } catch (e) { } doReload(); }
           });
         });
-        document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update(); } catch (e) { } } });
-        setInterval(function () { try { reg.update(); } catch (e) { } }, 1800000);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update().catch(function(){}); } catch (e) { } } });
+        setInterval(function () { try { reg.update().catch(function(){}); } catch (e) { } }, 1800000);
         var n = 0, iv = setInterval(function () { n++; try { if (reg.waiting) { reg.waiting.postMessage('skip'); doReload(); } } catch (e) { } if (n > 15) clearInterval(iv); }, 1000);
       }).catch(function () { });
     });

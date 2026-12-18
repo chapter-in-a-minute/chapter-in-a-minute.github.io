@@ -279,3 +279,40 @@ html body header.top .hsearch{display:none!important}
 
 /* اسم التطبيق: Amiri بيسيب فرجة واضحة بعد الألف في «الخولاجي» — تقفيل بسيط */
 html body header.top h1{letter-spacing:normal!important;font-family:TasbehDisplay,TasbehAmiri,serif!important;font-size:22px!important;font-weight:700!important}
+
+/* ===== عمودان متجاوران: العربي والقبطي (نظام كتب الخولاجي المطبوعة) ===== */
+html body .reading .c2cap{display:grid;grid-template-columns:1fr 1fr;font-family:"HubPlex",sans-serif;
+  font-size:10px;line-height:1.6;color:#8a7a63;margin:0 0 6px;padding:0 4px}
+html body .reading .c2cap span{text-align:center}
+html body .reading .c2cap span+span{border-inline-start:1px solid rgba(176,141,63,.35)}
+html body .reading .c2{display:grid;grid-template-columns:1fr 1fr;column-gap:0;align-items:start;margin:0 0 8px}
+html body .reading .c2hd{grid-column:1/-1;font-family:"HubPlex",sans-serif;font-weight:700;
+  font-size:calc(11.5px * var(--fs) / 100);line-height:1.7;color:var(--rl-c);
+  margin:2px 0 1px;padding-inline-start:2px}
+html body .reading .c2hd.rl-pr{--rl-c:#7c2233}
+html body .reading .c2hd.rl-dk{--rl-c:#8a6a1f}
+html body .reading .c2hd.rl-pp{--rl-c:#1f4a5c}
+html[data-theme="night"] body .reading .c2hd.rl-pr,html[data-theme="dark"] body .reading .c2hd.rl-pr{--rl-c:#e39bb0}
+html[data-theme="night"] body .reading .c2hd.rl-dk,html[data-theme="dark"] body .reading .c2hd.rl-dk{--rl-c:#e5bd6a}
+html[data-theme="night"] body .reading .c2hd.rl-pp,html[data-theme="dark"] body .reading .c2hd.rl-pp{--rl-c:#9fc6d4}
+html body .reading .c2col{min-width:0;padding:0 6px;overflow-wrap:break-word;word-break:normal}
+html body .reading .c2col p{margin:0 0 .35em;text-align:right;text-justify:auto;
+  font-size:calc(18.5px * var(--fs) / 100);line-height:1.92}
+html body .reading .c2ar{padding-inline-start:0}
+html body .reading .c2cp{border-inline-start:1px solid rgba(176,141,63,.30);padding-inline-start:8px}
+html body .reading .c2.one .c2col{grid-column:1/-1;padding:0}
+html body .reading .c2.one .c2col p{font-size:calc(22px * var(--fs) / 100);line-height:1.9}
+html body .reading .c2.one .c2cp{border-inline-start:0}
+html[data-theme="night"] body .reading .c2cp,html[data-theme="dark"] body .reading .c2cp{border-inline-start-color:rgba(217,179,106,.32)}
+html[data-theme="night"] body .reading .c2cap,html[data-theme="dark"] body .reading .c2cap{color:#b3a693}
+html[data-theme="night"] body .reading .c2cap span+span,html[data-theme="dark"] body .reading .c2cap span+span{border-inline-start-color:rgba(217,179,106,.32)}
+@media (min-width:700px){
+  html body .reading .c2col p{font-size:calc(21px * var(--fs) / 100)}
+  html body .reading .c2.one .c2col p{font-size:calc(26px * var(--fs) / 100)}
+}
+/* داخل عمودين: بلوكات الصلاة بتضيق من غير ما تفقد شكلها */
+html body .reading .c2col .rl{margin:0 0 10px;padding:6px 9px 6px 8px;border-radius:0 10px 10px 0}
+html body .reading .c2col .rl>p{margin:0}
+html body .reading .c2col .rl .rt{font-size:.52em;padding:0 7px;margin-inline-end:5px}
+html body .reading .c2col p{margin:0 0 .4em}
+html body .reading .c2.one .c2col .rl{margin:0 0 12px;padding:8px 12px 8px 10px}

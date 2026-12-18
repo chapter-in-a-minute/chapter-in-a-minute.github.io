@@ -211,8 +211,8 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     var _hadSW = !!navigator.serviceWorker.controller, _rl = false;
     try {
       var _reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
-      try { _reg.update(); } catch (e) {}
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { _reg.update(); } catch (e) {} } });
+      try { _reg.update().catch(function(){}); } catch (e) {}
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { _reg.update().catch(function(){}); } catch (e) {} } });
     } catch (e) {}
     navigator.serviceWorker.addEventListener('controllerchange', function () { if (_hadSW && !_rl) { _rl = true; location.reload(); } });
   }

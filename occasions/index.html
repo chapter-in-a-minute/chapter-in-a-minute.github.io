@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="occasions-20261218-1256">
+<meta name="app-build" content="occasions-20261218-1400">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -44,7 +44,7 @@
 var u='data/occ-body-'+m[1]+'-'+m[2]+'.json';
 window.__occBodyEarly={url:u,p:fetch(u,{cache:'default'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
 }catch(e){}})();</script>
-<link rel="stylesheet" href="style.css?v=occasions-20261218-1256">
+<link rel="stylesheet" href="style.css?v=occasions-20261218-1400">
 
 <link rel="stylesheet" href="appbar.css"><style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
 
@@ -190,7 +190,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
  var had=!!navigator.serviceWorker.controller,re=false,GUARD='occ-sw-reloaded';
  function reloadOnce(){ if(!had||re)return; try{ if(sessionStorage.getItem(GUARD))return; sessionStorage.setItem(GUARD,'1'); }catch(e){} re=true; void 0; }
  function poke(r){ try{ if(r&&r.waiting){ void 0; reloadOnce(); } }catch(e){} }
- function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update()}catch(e){};poke(r);
+ function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update().catch(function(){})}catch(e){};poke(r);
    var n=0,iv=setInterval(function(){n++;poke(r);if(n>15)clearInterval(iv)},1000);})}catch(e){}}
  addEventListener('load',upd);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});

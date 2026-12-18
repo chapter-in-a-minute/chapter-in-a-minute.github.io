@@ -636,6 +636,147 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return true;
   }
 
+  /* ---------------- عمودان متجاوران: العربي والقبطي ----------------
+     النماذج اللي بنمشي عليها (كتب الخولاجي المطبوعة اللي في التقرير):
+       • خولاجي ١٩٠٢ (القمص عبد المسيح صليب): عمودان — القبطي في عمود والعربي جنبه.
+       • خولاجي إيبارشية روما ٢٠٠٧ (قبطي/إيطالي/عربي): العربي في عمود والقبطي جنبه،
+         والتوجيه الطقسي بعرض الصفحة، و«+ الكاهن / + الشماس / + الشعب» في أول كل كلام.
+     النص ما بيتغيّرش حرف واحد: بنقسّمه على عموده بس. القبطي في الداتا مكتوب
+     بالحروف العربية (زي ما الكنيسة بتطبعه)، فبنعرفه من كلماته. */
+  function normAr(s) {
+    return String(s == null ? '' : s).replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي')
+      .replace(/ؤ/g, 'و').replace(/ة/g, 'ه');
+  }
+  var COPT_W = {}, AR_W = {};
+  (function () {
+    var cw = 'انتي ني بي ام ان ات اف انجي امموس امموف خين شا تيرو تيرف افنوتي شويس اخرستوس ايسوس ' +
+      'ابنيفما اثؤواب ماريا كيري ليسون اكسيون ايفخاريس انو ايمون طو سو مي طاس كارذياس ابروس طون ' +
+      'كيريون ايكاثي ميني اناسثيتي ايس اناطولاس اقليبساتي انثوك غار ايراتو كوتي شيروفيم سيرافيم ' +
+      'هيمنوس كارورو ايجو اومون ناهراف انجيلوس ارشي اكسوسيا اثرونوس ميت جوم نيفين فاي ايتاك ثاميو ' +
+      'ابتيرف هي اتاف نيم هيجين هيتين ابشويس بين امبين انتاف انتوس افا ابريسفيا ثيؤطوطوس اري اهموت ' +
+      'نان امبي ايفول نين نوفي افكي ذياكون اتزماروؤت شورب مارتيروس اثلوفوروس باشويس ابؤرو ' +
+      'جيئورجيوس افامينا فايات اسطوس ايئوناس نيئثنوس ازمو مارو اسباتير اجيوس ايفلوجيطوس كيريوس ' +
+      'اوثيئوس بيف مونوجينيس انشيري ثيسيا اقرام ايساك ياكوب اوطايو بان اترياس هيريني ايجين ' +
+      'اممفاتس كاثوليكي افران اونوتي اوأوت بانطوكرارطور افماتي اشتي ايبيرتون تيميون ذورون توطون ' +
+      'ثيسيون فيرون اويريوس ميطابانطون ابنيقماتو كي طاطو ايخومين تيسومين توكيريو اليطوس غارخين ' +
+      'اوميثمي فيئتشوب خاجوؤو ابنيه اوي اورو اينيه اتتشوسي جوشت نيئتثيقيوت فيئيتاف اتبفي ابكاهي ' +
+      'افيوم نيئتي انخيتو افيوت بيننوتي سوتير طف ناق ايروؤونيم انسيناق ايروؤو ان هيمسي اناسثيتي ' +
+      'فيئتو غاربي اتؤ بيك اثميه امقال نابي تنه ايقئير اتك ايقجو خومين اثنيه جي خا جوف امبي سيو ' +
+      'انتيه هان اطو اوي شوبي امنتيه انوك اوشت اممون بيكجوك ساركس تونف اكئواب اكؤواب افتشي ' +
+      'ايممون ارتين ايم مويت تشي بالين مارين اجياتيس سوما';
+    cw.split(/\s+/).forEach(function (w) { if (w) COPT_W[normAr(w)] = 1; });
+    var aw = 'من في الي علي ان الذي التي ما لا هو هي ثم قد كان يقول الشعب الكاهن الشماس الرب الله يا ' +
+      'كل بعد قبل عند مع هذا هذه ذلك لكن لم لن وهو وهي به له منها فيه وكان يكون عن بين كما وقد ' +
+      'اذا حتي ايضا الذين هؤلاء امام حول داخل خارج واحد واحده الاب الابن الروح القدس انت انا نحن ' +
+      'هم كله كلها جميع ايام يوم ساعه وقت حين عندما شئت اراد اردت';
+    aw.split(/\s+/).forEach(function (w) { if (w) AR_W[normAr(w)] = 1; });
+  })();
+  /* كلمة قبطية = ١ · كلمة عربية = -١ · محايدة = ٠ */
+  function langOfWord(w) {
+    var n = normAr(w).replace(/[^\u0621-\u064A]/g, '');
+    if (!n || n.length < 2) return 0;
+    if (COPT_W[n]) return 1;
+    if (AR_W[n]) return -1;
+    if (n.length > 3 && n.slice(0, 2) === 'ال') return -1;
+    return 0;
+  }
+  /* الجملة الواحدة بتبقى فيها قبطي وعربي مع بعض: بنقسّمها لمقاطع لغة */
+  function langRuns(text) {
+    var raw = String(text == null ? '' : text).split(/\s+/), toks = [], votes = [], i;
+    for (i = 0; i < raw.length; i++) { if (raw[i]) { toks.push(raw[i]); votes.push(langOfWord(raw[i])); } }
+    if (!toks.length) return [];
+    var lab = votes.slice(), last = 0;
+    for (i = 0; i < lab.length; i++) { if (lab[i]) last = lab[i]; else lab[i] = last; }
+    var nxt = 0;
+    for (i = lab.length - 1; i >= 0; i--) { if (votes[i]) nxt = votes[i]; else if (!lab[i]) lab[i] = nxt; }
+    var runs = [], cur = null;
+    for (i = 0; i < toks.length; i++) {
+      var v = lab[i] || -1;
+      if (!cur || cur.v !== v) { cur = { v: v, t: toks[i] }; runs.push(cur); }
+      else cur.t += ' ' + toks[i];
+    }
+    return runs;
+  }
+  var RROLE_HEAD = /^(الكاهن|الشماس|الشعب)\s*(\([^)]{1,12}\))?\s*:\s*/;
+  /* الصفحة بتبقى سلسلة وحدات: توجيه طقسي · عربي · قبطي — كل وحدة عارفة صاحبها */
+  function flowUnits(blocks) {
+    var units = [];
+    (blocks || []).forEach(function (p) {
+      roleSegs(p).forEach(function (seg) {
+        var txt = seg.text, role = seg.role;
+        if (role) txt = txt.replace(RROLE_HEAD, '');
+        sentencesOf(txt).forEach(function (s) {
+          if (!role && isRubricSentence(s)) { units.push({ k: 'rub', t: s }); return; }
+          langRuns(s).forEach(function (r) {
+            units.push({ k: r.v === 1 ? 'cop' : 'ar', t: r.t, role: role });
+          });
+        });
+      });
+    });
+    return units;
+  }
+  function roleClsOf(w) { return w === 'الكاهن' ? 'pr' : (w === 'الشماس' ? 'dk' : 'pp'); }
+  /* العنوان المكرر في أول فقرة (زي «7- لحن يا كل حكماء…») بيتشال من العرض بس،
+     والنص الليتورجي نفسه ما بيتغيّرش ولا كلمة. */
+  function stripLeadNum(blocks, title) {
+    var b = (blocks || []).slice();
+    if (!b.length) return b;
+    var s0 = String(b[0]);
+    var m = s0.match(/^\s*\d{1,3}\s*[-.)]\s*/);
+    if (!m) return b;
+    var rest = s0.slice(m[0].length);
+    var nz = function (x) { return normAr(String(x)).replace(/[^\u0621-\u064A0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); };
+    var rw = nz(rest).split(' ').filter(function (x) { return x; });
+    var tw = nz(title).split(' ').filter(function (x) { return x; });
+    var k = 0;
+    while (k < tw.length && k < rw.length && tw[k] === rw[k]) k++;
+    if (k >= 2 && k >= Math.ceil(tw.length * 0.6)) {
+      var raw = rest.split(/\s+/), got = 0, i = 0;
+      while (i < raw.length && got < k) { if (nz(raw[i])) got++; i++; }
+      rest = raw.slice(i).join(' ');
+    }
+    if (!rest.trim()) return b.slice(1);
+    b[0] = rest.replace(/^\s+/, '');
+    return b;
+  }
+  function colsHTML(blocks, title) {
+    var units = flowUnits(stripLeadNum(blocks, title));
+    var h = '', row = { ar: [], cop: [] }, hasCop = false, two = false;
+    var pend = { role: null, parts: [] };
+    function flushSpeech() {
+      if (!pend.parts.length) {
+        if (pend.role) row.ar.push(roleBlock(pend.role, pend.role + ':'));
+        pend = { role: null, parts: [] }; return;
+      }
+      var txt = pend.parts.join(' ');
+      row.ar.push(pend.role ? roleBlock(pend.role, pend.role + ': ' + txt) : '<p>' + renderPara(txt) + '</p>');
+      pend = { role: null, parts: [] };
+    }
+    function flush() {
+      if (!row.ar.length && !row.cop.length) { row = { ar: [], cop: [] }; return; }
+      var ar = row.ar.length ? '<div class="c2col c2ar">' + row.ar.join('') + '</div>' : '';
+      var cp = row.cop.length ? '<div class="c2col c2cp"><p>' + renderPara(row.cop.join(' ')) + '</p></div>' : '';
+      if (ar && cp) two = true;
+      h += '<div class="c2' + ((ar && cp) ? '' : ' one') + '">' + ar + cp + '</div>';
+      row = { ar: [], cop: [] };
+    }
+    units.forEach(function (u) {
+      if (u.k === 'rub') {
+        flushSpeech(); flush();
+        h += '<p class="rub">' + renderPara(u.t) + '</p>';
+        return;
+      }
+      if (u.k === 'cop') { flushSpeech(); row.cop.push(u.t); hasCop = true; return; }
+      if (pend.role !== u.role) { flushSpeech(); pend.role = u.role; }
+      pend.parts.push(u.t);
+    });
+    flushSpeech(); flush();
+    if (hasCop && two) {
+      h = '<div class="c2cap"><span>العربي</span><span>القبطي</span></div>' + h;
+    }
+    return h;
+  }
+
   function roleSegs(raw) {
     var marks = [], re = new RegExp(RROLE.source, 'g'), m;
     while ((m = re.exec(raw))) marks.push({ at: m.index + m[1].length, who: m[2] });
@@ -684,8 +825,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
   function renderBlocks(title, blocks, src, ctxTitle) {
     var h = '';
-    if (title) h += secBar(title, (blocks || []).length, parasHTML(blocks));
-    else h += '<div class="bd-plain">' + parasHTML(blocks) + '</div>';
+    if (title) h += secBar(title, (blocks || []).length, colsHTML(blocks, title));
+    else h += '<div class="bd-plain">' + colsHTML(blocks, title) + '</div>';
     if (src) h += srcBox(src, ctxTitle || title, blocks);
     return h;
   }
@@ -1163,8 +1304,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     secs.forEach(function (s) {
       (s.b || []).forEach(function (p) { allB.push(p); });
       var t = (s.t && s.t !== item.title) ? s.t : (multi ? '' : (s.t || item.title));
-      if (t) h += secBar(t, (s.b || []).length, parasHTML(s.b));
-      else h += '<div class="bd-plain">' + parasHTML(s.b) + '</div>';
+      if (t) h += secBar(t, (s.b || []).length, colsHTML(s.b, t));
+      else h += '<div class="bd-plain">' + colsHTML(s.b, null) + '</div>';
     });
     if (item.src) h += srcBox(item.src, item.title, allB);
     return h;

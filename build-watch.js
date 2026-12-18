@@ -16,7 +16,7 @@
     try {
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
         navigator.serviceWorker.getRegistration().then(function (r) {
-          if (r && r.update) r.update();
+          if (r && r.update) r.update().catch(function(){});
         }).catch(function () {});
       }
     } catch (e) {}

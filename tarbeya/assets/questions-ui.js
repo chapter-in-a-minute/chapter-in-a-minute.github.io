@@ -59,7 +59,7 @@
 
   var NQ = LIST.length;
   var NA = LIST.filter(function(x){ return x.hasA; }).length;
-  var NREV = LIST.filter(function(x){ return x.rev || !x.hasA || x.inc; }).length;
+  var NREV = LIST.filter(function(x){ return x.rev || !x.hasA || x.inc || x.dup; }).length;
 
   /* ---------- أدوات ---------- */
   function srcIdx(v){ for(var i=0;i<SRC.length;i++) if(SRC[i].video===v) return i; return -1; }
