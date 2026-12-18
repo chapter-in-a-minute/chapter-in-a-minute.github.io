@@ -336,3 +336,7 @@ html[data-theme="dark"] body #app#app#app#app#app .appbar-back:not(.on):not([ari
 
 /* ==== بيت أبويا: خطوط +٢٠٪ على الأساس (الكروت بقت أبيض من تعريف --card النهاري) ==== */
 html{font-size:120%!important}
+/* علامة «جاهز أوفلاين» على الكارت اللي عامله مسجّل (١٨ ديسمبر ٢٠٢٦) */
+a.card.off-ready, a.qbtn.off-ready{position:relative}
+a.card.off-ready::after{content:"أوفلاين ✓";position:absolute;top:8px;left:8px;font-size:10px;line-height:1;padding:4px 6px;border-radius:8px;background:#0e3440;color:#f5efe3;opacity:.9}
+html[data-theme=dark] a.card.off-ready::after{background:#e8c98a;color:#17120f}

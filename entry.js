@@ -256,3 +256,57 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   addEventListener('load', function () { setTimeout(mount, 200); });
   setTimeout(mount, 900);
 })();
+
+/* ---------- تسجيل عوامل التطبيقات بعد تحميل الصفحة (١٨ ديسمبر ٢٠٢٦) ----------
+   المشكلة: لو المستخدم فتح «بيت أبويا» بس، مفيش تطبيق مسجّل عامله، فأي كارت أوفلاين
+   كان بيروح للشبكة ويطلع صفحة كروم ERR_INTERNET_DISCONNECTED.
+   الحل: البيت يسجّل عوامل التطبيقات بنفسه — الخفيف فورًا، والتقيل لما الشبكة تكون كويسة
+   أو بعد ما المستخدم يوقف شوية. مفيش تنزيل ضخم من غير ما نراعي الشبكة. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var LIGHT = ['agpeya', 'apps', 'aqida', 'bida3', 'defa3iyat', 'drasat', 'kitab-eldin', 'occasions', 'saints', 'tarbeya', 'khoulagy', 'kapsula-editor', 'p-oudq13o7z7f966dgwofy5pig'];
+  var HEAVY = ['chapter', 'kapsulat', 'part4']; /* katamares ريبو تاني ومالوش sw.js هنا */
+  function conn() { try { return navigator.connection || {}; } catch (e) { return {}; } }
+  function saveData() { var c = conn(); return c.saveData === true; }
+  function goodNet() { var c = conn(); var t = c.effectiveType || ''; return !saveData() && (t === '' || t === '4g'); }
+  function reg(app) {
+    return navigator.serviceWorker.register('/' + app + '/sw.js', { scope: '/' + app + '/' }).catch(function () { return null; });
+  }
+  function regList(list, gap) {
+    var i = 0;
+    (function next() {
+      if (i >= list.length) return;
+      var app = list[i++];
+      reg(app).then(function () { setTimeout(next, gap); });
+    })();
+  }
+  function markOfflineReady() {
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      var scopes = {};
+      rs.forEach(function (r) { try { scopes[new URL(r.scope).pathname] = 1; } catch (e) { } });
+      Array.prototype.forEach.call(document.querySelectorAll('a.card, a.qbtn'), function (a) {
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) !== '/') return;
+        var p = href.split('#')[0].split('?')[0];
+        if (p.charAt(p.length - 1) !== '/') p += '/';
+        if (scopes[p]) a.classList.add('off-ready');
+      });
+    }).catch(function () { });
+  }
+  function boot() {
+    /* الخفيف: على طول */
+    regList(LIGHT, 350);
+    /* التقيل: لو الشبكة كويسة؛ وإلا نستنى تحسّن الشبكة أو وقفة المستخدم */
+    if (goodNet()) { setTimeout(function () { regList(HEAVY, 900); }, 2500); }
+    else if (!saveData()) {
+      var started = false;
+      var start = function () { if (started) return; started = true; setTimeout(function () { regList(HEAVY, 900); }, 1200); };
+      try { conn().addEventListener('change', function () { if (goodNet()) start(); }); } catch (e) { }
+      setTimeout(start, 90000);
+    }
+    setTimeout(markOfflineReady, 6000);
+    setTimeout(markOfflineReady, 20000);
+  }
+  if (document.readyState === 'complete') setTimeout(boot, 800);
+  else window.addEventListener('load', function () { setTimeout(boot, 800); });
+})();
