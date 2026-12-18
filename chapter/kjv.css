@@ -19,14 +19,17 @@ html body #app#app#app#app#app#app #vlist .v .kjvt{
   direction:ltr!important;
   unicode-bidi:isolate!important;
   text-align:left!important;
-  margin:7px 0 0!important;
-  padding:0!important;
+  margin:8px 0 0!important;
+  padding:3px 8px 3px 9px!important;
+  border-left:2px solid var(--kjv-rule,#c08a3e)!important;
+  border-radius:0 3px 3px 0!important;
+  background:var(--kjv-tint,rgba(138,90,22,.05))!important;
   font-family:Georgia,'Times New Roman','Noto Serif',serif!important;
-  font-size:calc(15.5px*var(--z))!important;
+  font-size:calc(14.4px*var(--z))!important;
   font-weight:400!important;
-  line-height:calc(var(--lh,1.4)*0.92)!important;
-  letter-spacing:0!important;
-  color:var(--ink2,#6b5c53)!important;
+  line-height:calc(var(--lh,1.4)*1.06)!important;
+  letter-spacing:.15px!important;
+  color:var(--kjv-ink,#8a5a16)!important;
   -webkit-text-fill-color:currentColor!important;
   overflow-wrap:break-word!important;
   word-break:normal!important;
@@ -42,7 +45,19 @@ html body #app#app#app#app#app#app #vlist:not(.kjv-on) .kjvt{display:none!import
 /* ليلي: حبر أفتح شوية عشان يبان على الكارت الغامق */
 html[data-theme=dark] #app #vlist .kjvt,
 html[data-theme=dark] body #app#app#app#app#app#app #vlist .v .kjvt{
-  color:#cbb8a2!important;
+  color:var(--kjv-ink-d,#e8c98a)!important;
+  border-left-color:var(--kjv-rule-d,#8a6a3a)!important;
+  background:var(--kjv-tint-d,rgba(232,201,138,.07))!important;
+}
+
+/* لوحة لون الترجمة — اختارها أبونا: ذهبي غامق/نحاسي (ب) */
+:root{
+  --kjv-ink:#8a5a16;
+  --kjv-ink-d:#e8c98a;
+  --kjv-rule:#c08a3e;
+  --kjv-rule-d:#8a6a3a;
+  --kjv-tint:rgba(138,90,22,.05);
+  --kjv-tint-d:rgba(232,201,138,.07);
 }
 
 /* الآية اللي فيها ترجمة: مسافة تحتية أوسع شوية عشان السطرين ما يلزقوش */
