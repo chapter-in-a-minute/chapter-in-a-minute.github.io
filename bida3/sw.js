@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261218-1350';
+  var VERSION = 'bida3-20261218-1430';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
@@ -146,6 +146,11 @@
     './data/items/women-priesthood.json',
     './data/items/christian-zionism.json',
     './data/items/millerites.json',
+    './data/items/mark-ibn-kunbar.json',
+    './data/items/sabians.json',
+    './data/items/soul-sleep.json',
+    './data/items/seventy-weeks.json',
+    './data/items/azazil-novel.json',
     './data/search.json',
     '/build-watch.js', '/boot-guard.js', '/update-pill.js', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2'
   ];
