@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-aq-full-20261218-2150">
+<meta name="app-build" content="chapter-gold-card-20261218-2215">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -30,6 +30,29 @@
 <style>/* first paint before style.css: same values as --bg so there is no white flash */html{background:#fbf5e9}html[data-theme=dark]{background:#17120f}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#17120f}}</style>
 <script>/* set the theme before the first paint */try{var _t=JSON.parse(localStorage.getItem('ekhah-theme.v1')||'"auto"');var _d=_t==='dark'||(_t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);var _r=document.documentElement;_r.dataset.theme=_d?'dark':'light';_r.dataset.pref=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_d?'#17120f':'#6d2230');}catch(e){}</script>
 <meta name="description" content="إصحاح X دقيقة: الكتاب المقدس بنص فان دايك مع نقاط وتفسير وأقوال الآباء، يعمل دون إنترنت.">
+<script>/* الفتح البارد (١٨ ديسمبر ٢٠٢٦): نبدأ طلبات الفهرس وبيان الحزم مع تحميل app.js
+  بدل ما نستناها واحدة ورا التانية. أول فتحة على شبكة ضعيفة كانت بتقف ١٣–٢٢ ثانية
+  لأن كل خطوة كانت مستنية اللي قبلها. */
+window.__boot = {
+  bi: fetch('books-index.json', { cache: 'no-cache' }).catch(function () { return null; }),
+  man: fetch('data/bundle/manifest.json', { cache: 'no-store' }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; })
+};
+(function () {
+  var m = /^#\/b\/([a-z0-9]+)/.exec(location.hash);
+  if (!m || !window.__boot || !window.__boot.man) return;
+  window.__boot.man.then(function (j) {
+    if (!j || !Array.isArray(j.bundles)) return;
+    var b = j.bundles.filter(function (x) { return x.kind === 'chapters' && (x.books || []).indexOf(m[1]) >= 0; })[0];
+    if (!b) return;
+    fetch('data/bundle/' + b.id + '.json.gz?v=' + b.hash).catch(function () { });
+  }).catch(function () { });
+})();
+</script>
+<link rel="preload" as="script" href="app.js?v=20261218-2215">
+<link rel="preload" as="script" href="sync.js">
+<link rel="preload" as="script" href="aq.js">
+<link rel="preload" as="style" href="style.css">
+<link rel="preload" as="style" href="gold-card.css?v=20261218-gc7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -202,7 +225,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 
 /* الذهبي: اتساب زي ما هو في كل تطبيق — تغييره نزّل التباين تحت 4.5 في تسبيح */
 
-</style><link rel="stylesheet" href="/shared/pageturn.css?v=20261217-pt1"><link rel="stylesheet" href="gold-card.css?v=20261218-gc6"><link rel="stylesheet" href="kjv.css?v=20261218-3"></head>
+</style><link rel="stylesheet" href="/shared/pageturn.css?v=20261217-pt1"><link rel="stylesheet" href="gold-card.css?v=20261218-gc7"><link rel="stylesheet" href="kjv.css?v=20261218-3"></head>
 <body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع إصحاح X دقيقة وبنمسح كاشه هو بس
@@ -240,7 +263,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="sync.js"></script>
-<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="app.js?v=20261218-2130"></script>
+<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="app.js?v=20261218-2210"></script>
 <script src="aq.js"></script>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{

@@ -101,9 +101,8 @@
     manifestP = (async function () {
       if (navigator.onLine === false) return fromCache();
       try {
-        var r = await fetch(MAN, { cache: 'no-store' });
-        if (!r.ok) throw new Error('manifest');
-        var j = await r.json();
+        var j = (window.__boot && window.__boot.man) ? await window.__boot.man : null;
+        if (!j) { var r = await fetch(MAN, { cache: 'no-store' }); if (!r.ok) throw new Error('manifest'); j = await r.json(); }
         if (!Array.isArray(j.bundles) || !j.bundles.length) throw new Error('empty manifest');
         if (window.caches) {
           try { var c = await caches.open(CACHE); await c.put(MAN, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } })); } catch (e) { }

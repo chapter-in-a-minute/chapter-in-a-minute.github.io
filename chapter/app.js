@@ -1769,6 +1769,7 @@ function bindVerseReader(b, n) {
     };
     $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { } openVerse(b, n, +v.dataset.vn); });
 }
+const RICH = new Set();
 let chapterRender = 0;
 async function viewChapter(b, kIn, keepTab) {
     const h = location.hash;
@@ -1844,7 +1845,9 @@ async function viewChapter(b, kIn, keepTab) {
         updateRProg();
     }
     const after = (promise, ms, fallback) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(fallback), ms))]);
-    const [rinAll, apCh, ap2, aqData, kjvBook] = await Promise.all([
+    /* ١٨ ديسمبر ٢٠٢٦: المواد الإضافية (تفسير · دفاعيات · ملخص · خلفية · ترجمة) مش شرط لرسم النص.
+       بنستناها ١.٢ ثانية بالكتير، وبعد كده بنرسم، ولو وصلت بعدها بنكمّل التابات والترجمة في الخلفية. */
+    const extras = Promise.all([
         after(getReadIn(), 2500, {}),
         b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
         ap2Has(b) ? getApolo2(b).catch(() => null) : null,
@@ -1854,6 +1857,12 @@ async function viewChapter(b, kIn, keepTab) {
         getSum(b),
         getBgFull(b),
     ]);
+    const [rinAll, apCh, ap2, aqData, kjvBook] = await Promise.race([
+        extras,
+        new Promise(r => setTimeout(() => r([{}, null, null, null, null]), 1200)),
+    ]);
+    const richKey = b.id + '.' + n;
+    if (!keepTab && !RICH.has(richKey)) { RICH.add(richKey); extras.then(() => { if (current()) viewChapter(b, n, true); }); }
     const rinRows = (rinAll || {})[b.id + ':' + n] || [];
     const ytB = ytHTML(ytList(b.id, cnum));
     const apO = (apCh && apCh.n && (apCh.objections || []).length) || 0;
@@ -2382,7 +2391,7 @@ function setupSW() {
     /* هيكل تحميل فوري: أول فتحة على نت ضعيف كانت شاشة فاضية لحد ما الفهرس يوصل (١١ ديسمبر ٢٠٢٦) */
     if (!BOOKS.length) { try { shell(APPX, skeletonHTML(), '#/'); } catch (e) { } }
     try {
-        let res = await fetch(DU('books-index.json'), { cache: 'no-cache' }).catch(() => null);
+        let res = await (window.__boot && window.__boot.bi ? window.__boot.bi : fetch(DU('books-index.json'), { cache: 'no-cache' }).catch(() => null));
         let stub = true;
         if (!res || !res.ok) res = await caches.match('books-index.json');
         if (!res) { stub = false; res = await fetch(DU('books.json'), { cache: 'no-cache' }).catch(() => null); if (!res || !res.ok) res = await caches.match(DU('books.json')); }
