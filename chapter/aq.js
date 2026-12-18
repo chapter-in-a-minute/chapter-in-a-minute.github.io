@@ -93,10 +93,10 @@
       var cached = lsGet(K_IT + id);
       var cachedOk = cached && cached.data && cached.data.id === id && bnum(cached.build) >= bnum(idx.build);
       if (cachedOk) { MEM[id] = cached.data; aqItemSync(id); return cached.data; }
-      return jget(SNAP + 'items/' + id + '.json', 6000).then(function (snap) {
+      return jget(SNAP + 'items/' + id + '.json', 15000).then(function (snap) {
         if (snap && snap.id === id) { MEM[id] = snap; aqItemSync(id); return snap; }
         if (cached && cached.data && cached.data.id === id) { MEM[id] = cached.data; aqItemSync(id); return cached.data; }
-        return jget(LIVE + 'data/items/' + id + '.json', 6000).then(function (live) {
+        return jget(LIVE + 'data/items/' + id + '.json', 15000).then(function (live) {
           if (live && live.id === id) { MEM[id] = live; lsSet(K_IT + id, { build: idx.build, data: live }); }
           return live || null;
         });
@@ -107,7 +107,7 @@
   /* تحديث العنصر من الحيّ في الخلفية: لو اتغيّر بيتخزّن، ولو الصفحة مفتوحة عليه بتترسم تاني */
   function aqItemSync(id) {
     if (!navigator.onLine) return;
-    jget(LIVE + 'data/items/' + id + '.json', 6000).then(function (live) {
+    jget(LIVE + 'data/items/' + id + '.json', 15000).then(function (live) {
       if (!live || live.id !== id) return;
       var old = MEM[id];
       if (old && JSON.stringify(old) === JSON.stringify(live)) return;
@@ -374,9 +374,13 @@
       return aqItem(id);
     }).then(function (it) {
       if (!it) {
-        var host = document.getElementById('aqitem');
-        if (host) host.innerHTML = '<div class="box">تعذّر تحميل هذا الباب. جرّب تفتحه تاني، أو افتحه من تطبيق «بدع وهرطقات».</div>';
-        return;
+        /* ١٨ ديسمبر ٢٠٢٦: أول زيارة بتكون بطيئة (العامل بيثبّت)، والطلب كان بياخد أكتر من ٦ ثواني.
+           محاولة تانية واحدة قبل رسالة الخطأ، بدل ما البند يبان مكسور. */
+        return aqItem(id).then(function (again) {
+          if (again) { aqSetTitle(again.title); aqPaintItem(again); return; }
+          var host = document.getElementById('aqitem');
+          if (host) host.innerHTML = '<div class="box">تعذّر تحميل هذا الباب. جرّب تفتحه تاني، أو افتحه من تطبيق «بدع وهرطقات».</div>';
+        });
       }
       aqSetTitle(it.title);
       aqPaintItem(it);
