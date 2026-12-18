@@ -419,7 +419,7 @@
     switch (t) {
       case 'p': h += '<p>' + bidiTxt(b[1]) + '</p>'; break;
       case 'li': h += '<div class="li"><i>◆</i><span>' + bidiTxt(b[1]) + '</span></div>'; break;
-      case 'h4': h += '<h4 class="b-h4">' + bidiTxt(b[1]) + '</h4>'; break;
+      case 'h4': h += '<h3 class="b-h4">' + bidiTxt(b[1]) + '</h3>'; break;
       case 'kv': h += '<div class="kv"><div class="kv-k">' + bidiTxt(b[1]) + '</div><div class="kv-x">' + bidiTxt(b[2]) + '</div></div>'; break;
       case 'note': h += '<div class="note"><div class="note-k">' + bidiTxt(b[1]) + '</div><div>' + bidiTxt(b[2]) + '</div></div>'; break;
       case 'key': h += '<div class="keyverse"><span>الآية المفتاحية</span>' + bidiTxt(b[1]) + '</div>'; break;
