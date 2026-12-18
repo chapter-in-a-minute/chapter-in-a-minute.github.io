@@ -15,7 +15,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function lhOf(s) { var k = (s && s.lh != null) ? s.lh : 1; return LH_LEVELS[k] || LH_LEVELS[1]; }
   var view = document.getElementById('view');
   var IDX = null, SEARCH = null;
-  var pendingItem = null, pendingHour = null;
+  var pendingItem = null, pendingHour = null, pendingOpenStage = null;
   var FILES = {}, LOADING = {};
 
   /* ---------------- helpers ---------------- */
@@ -185,7 +185,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return '<div class="tools">' +
       '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-      (skipNight ? '' : '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="تغيير الوضع">' + (s.night ? '☀' : '☾') + '</button>') +
+      (skipNight ? '' : '<button class="tbtn hthm' + (s.night ? ' on' : '') + '" type="button" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>') +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
       '</div>';
   }
@@ -193,25 +193,103 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ---------------- الستارة العلوية: نفس «بدع وهرطقات» بالحرف ---------------- */
   var I_BKAR = '<svg class="bkar" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>';
   var I_SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"></path></svg>';
+  var I_SRCH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>';
   var I_MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"></path></svg>';
 
   function curtain(title, sub, backHref, withZoom) {
-    /* طلب أبونا ١٤ ديسمبر: التكبير/التصغير جوّه الشريط العلوي تحت الستارة — مفيش صف فاضي لوحده */
-    var zoom = withZoom
-      ? '<div class="hzoom">' +
-        '<button class="tbtn" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
-        '<button class="tbtn" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-        '</div>'
-      : '';
-    return '<a class="bk hback" href="' + (backHref || '#/') + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' +
-      '<header class="top">' +
-      '<button class="tbtn hthm" type="button" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>' +
-      zoom +
-      '<img src="icons/icon-192.png" alt="" width="84" height="84">' +
-      '<h1>' + esc(title) + '</h1>' +
-      (sub ? '<p>' + esc(sub) + '</p>' : '') +
+    /* ١٨ ديسمبر ٢٠٢٦ — الستارة على بناء «عظات يومية»: أيقونة ٦٤ فوق، الاسم، الوصف،
+       رجوع في طرف والوضع الليلي في الطرف التاني. مفيش صف أدوات زيادة جوه الستارة. */
+    return '<header class="top" data-appbar>' +
+      (backHref ? '<a class="bk" href="' + backHref + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' : '') +
+      '<button class="tbtn hthm" type="button" style="border-radius:50%!important" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>' +
+
+      '<img src="icons/icon-192.png" alt="" width="64" height="64">' +
+      '<h1 style="font-family:TasbehDisplay,TasbehAmiri,serif">' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h1>' +
       '</header>';
   }
+
+  /* ---------------- الشكل الخارجي: حبات وكروت ولوحة تفتح على نفس الصفحة ---------------- */
+  var ROLES = null;          /* data/roles.json — مين بيتكلم في كل قطعة */
+  var OPEN_PART = null;      /* قسم مفتوح عند الدخول من لينك قديم */
+
+  function zoomRow() {
+    var s = settings();
+    return '<div class="zoomrow">' +
+      '<button type="button" data-act="fsm" aria-label="تصغير الخط">أ−</button>' +
+      '<button type="button" data-act="fsn" aria-label="حجم الخط" id="fsv">' + Math.round(s.fs || 100) + '%</button>' +
+      '<button type="button" data-act="fsp" aria-label="تكبير الخط">أ+</button>' +
+      '<button type="button" data-act="search" aria-label="بحث">بحث</button>' +
+      '</div>';
+  }
+
+  function chipsOf(agg, withRubric) {
+    if (!agg) return '';
+    var out = '';
+    var st = ' style="border-radius:999px!important"';
+    if (agg.pr) out += '<span class="chip pr"' + st + '>الكاهن</span>';
+    if (agg.dk) out += '<span class="chip dk"' + st + '>الشماس</span>';
+    if (agg.pp) out += '<span class="chip pp"' + st + '>الشعب</span>';
+    if (withRubric && agg.rb) out += '<span class="chip rl"' + st + '>توجيه</span>';
+    return out ? '<span class="chips">' + out + '</span>' : '';
+  }
+  function chipsFor(id, withRubric) { return chipsOf(ROLES && ROLES[id], withRubric); }
+
+  function groupRoles(g) {
+    var agg = { pr: 0, dk: 0, pp: 0, rb: 0 };
+    (g.items || []).forEach(function (it) {
+      var r = ROLES && ROLES[it.id];
+      if (!r) return;
+      agg.pr += r.pr || 0; agg.dk += r.dk || 0; agg.pp += r.pp || 0; agg.rb += r.rb || 0;
+    });
+    return agg;
+  }
+
+  function stageCards(p) {
+    var h = '<div class="tiles">';
+    (p.groups || []).forEach(function (g, gi) {
+      var n = (g.items || []).length;
+      if (!n) return;
+      h += '<div class="rd" data-g="' + gi + '">' +
+        '<button type="button" class="rdb" data-stage="' + gi + '" aria-expanded="false">' +
+        '<span class="r1"><span class="k">' + esc(g.title) + '</span>' +
+        '<span class="n">' + n + ' صفحة</span></span>' +
+        chipsOf(groupRoles(g)) +
+        '</button></div>';
+    });
+    return h + '</div>';
+  }
+
+  function piecesPanel(p, gi, secId) {
+    var g = (p.groups || [])[gi];
+    if (!g) return '';
+    var off = 0;
+    (p.groups || []).forEach(function (gg, k) { if (k < gi) off += (gg.items || []).length; });
+    var h = '<div class="rdpanel">';
+    (g.items || []).forEach(function (it, k) {
+      h += '<a class="prow" href="#/r/' + secId + '/' + p.id + '/' + (off + k) + '">' +
+        '<span class="pn" style="border-radius:999px!important">' + (k + 1) + '</span>' +
+        '<span class="pbody"><span class="pt">' + esc(it.title) + '</span>' +
+        chipsFor(it.id) + '</span>' +
+        '<span class="pc">‹</span></a>';
+    });
+    return h + '</div>';
+  }
+
+  function pillSection(sec, p, open) {
+    var groups = (p.groups || []).filter(function (g) { return (g.items || []).length; });
+    var single = groups.length === 1;
+    var body;
+    if (single) {
+      body = piecesPanel(p, (p.groups || []).indexOf(groups[0]), sec.id);
+    } else {
+      body = stageCards(p) + '<div class="slot"></div>';
+    }
+    return '<section class="sec' + (open ? ' open' : '') + '" data-part="' + p.id + '">' +
+      '<button class="sech" type="button" data-pill aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span class="sh">' + esc(p.title) + '</span><span class="chev">▾</span></button>' +
+      '<div class="secb">' + body + '</div></section>';
+  }
+
 
   /* ---------------- views ---------------- */
   function homeView() { return singleHome(IDX.sections[0]); }
@@ -296,50 +374,44 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
 
   function singleHome(sec) {
-    var h = homeBar() + '<header class="top">' +
-      '<img src="icons/icon-192.png" alt="" width="76" height="76">' +
-      '<h1>' + esc(sec.title) + '</h1>' +
-      '<p>' + esc(sec.sub || '') + '</p><span class="rule"></span>' +
-      '</header>';
-    h += dashHTML();
-    h += '<div class="sbox" id="sbox">' +
+    var h = curtain('الخولاجي', sec.sub || '', '/', false);
+    h += zoomRow();
+    h += '<div class="searchwrap" id="searchwrap" hidden>' +
+      '<div class="sbox" id="sbox">' +
       '<svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>' +
-      '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في ' + esc(sec.title) + '" aria-label="بحث">' +
-      '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
-    h += '<div id="sres"></div>';
-    h += '<p class="sec-h">القداسات وصلوات القسم</p>';
-    h += doorsHTML(sec);
+      '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الخولاجي" aria-label="بحث">' +
+      '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>' +
+      '<div id="sres"></div></div>';
+    h += '<div class="pills">';
+    (sec.parts || []).forEach(function (p, i) {
+      h += pillSection(sec, p, i === 0 || p.id === OPEN_PART);
+    });
+    h += '</div>';
     var mk = marks(), keys = Object.keys(mk);
     if (keys.length) {
-      h += '<p class="sec-h" style="margin-top:20px">المفضلة</p>';
-      keys.sort(function (a, b) { return mk[b].at - mk[a].at; }).slice(0, 12).forEach(function (k) {
+      h += '<div class="rdpanel"><div class="prow"><span class="pt">المفضلة</span><span class="pc">★</span></div>';
+      keys.sort(function (a, b) { return mk[b].at - mk[a].at; }).slice(0, 8).forEach(function (k) {
         var p = k.split('/'), f = p.slice(0, -1).join('/'), id = p[p.length - 1];
-        h += '<a class="row" href="' + (I2P[f + '/' + id] ? itemHref(f, id) : '#/') + '"><span class="star">★</span><span class="tx"><b>' + esc(mk[k].t) + '</b></span></a>';
+        var href = I2P[f + '/' + id] ? itemHref(f, id) : '#/';
+        h += '<a class="prow" href="' + href + '"><span class="pt">' + esc(mk[k].t) + '</span><span class="pc">‹</span></a>';
       });
+      h += '</div>';
     }
-    h += '<footer class="foot">' + esc(sec.title) + ' — إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span><br>' +
-      'النصوص من المصدر المعتمد · <a href="#/about">عن التطبيق</a></footer>';
+    h += '<footer class="foot">' + esc(sec.title) + ' — النصوص من المصدر المعتمد<br>' +
+      'إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> · <a href="#/about">عن التطبيق</a></footer>';
     return h;
   }
+
 
 
   function sectionView(secId) {
+    /* القسم بقى جوه صفحة واحدة: الحبة بتتفتح والمحتوى تحتها على نفس الصفحة */
     var sec = sectionOf(secId);
     if (!sec) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
-    var n = (sec.parts || []).length;
-    var unit = 'قداسات';
-    var lbl = 'القداسات وصلوات القسم';
-    var h = curtain(sec.title, sec.sub || '', null, true);
-    h += '<div class="bd-head"><div class="bd-dates">' +
-      '<div class="bd-dt"><b>' + n + ' ' + unit + '</b><span>في ' + esc(sec.title) + '</span></div>' +
-      '<div class="bd-dt"><b>بدون إنترنت</b><span>كل المحتوى على جهازك</span></div>' +
-      '</div></div>';
-    h += '<p class="sec-h">' + lbl + '</p>';
-    h += doorsHTML(sec);
-    h += '<div class="bd-note"><b>كل المحتوى محفوظ على جهازك</b><p>الخولاجي يعمل بدون إنترنت، وتقدمك محفوظ تلقائيًا.</p></div>';
-    h += '<footer class="foot"><a href="#/">بيت التطبيق</a></footer>';
-    return h;
+    OPEN_PART = secId;
+    return singleHome(sec);
   }
+
 
   /* ---------------- reader: صفحة لكل صلاة ---------------- */
   var RD = null, pendingReader = null;
@@ -525,12 +597,91 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
   function parasHTML(blocks) {
     var h = '';
-    (blocks || []).forEach(function (p) {
-      var cls = /^[+٭]/.test(p) ? ' class="verse"' : '';
-      h += '<p' + cls + '>' + renderPara(p) + '</p>';
+    (blocks || []).forEach(function (p) { h += richPara(p); });
+    return h;
+  }
+
+  /* ---------------- تفريق الصلاة عن التوجيه الطقسي، والكاهن/الشماس/الشعب ----------------
+     القاعدة (١٨ ديسمبر ٢٠٢٦): النص نفسه ما بيتغيّرش حرف واحد. بنقسّمه لبلوكات
+     حسب صاحبه، وبنغيّر الشكل بس:
+       • سطر بيبدأ بـ«الكاهن:» أو «الشماس:» أو «الشعب:» (بعد نقطة أو في أول السطر)
+         → بلوك ليه لون وصاحب معلن.
+       • جملة بتبدأ بفعل حركة (ثم/وبعد/يقف/يأخذ/يرشم…) أو برقم بند → توجيه طقسي.
+       • الباقي → كلمات صلاة بالنص المقدّس زي ما هو.
+     نفس القواعد في tools/khoulagy-roles.py اللي بيبني data/roles.json. */
+  var RROLE = /(^|[.:؛!؟]\n?\s*)(الكاهن|الشعب|الشماس)\s*(\([^)]{1,12}\))?\s*:/g;
+  var RRUB = /^(?:ثم|وبعد|وعندما|وعند|وحين|وبعدما|وعقب|وأثناء|وقبل|وأخير|وبعدها|وهنا|ثمَّ|ويقف|ويأخذ|ويضع|ويرفع|ويقدم|ويغسل|ويلبس|ويجعل|ويرشم|ويصعد|وينزل|ويقول|ويقرأ|ويبدأ|وينتهي|ويعطي|ويحمل|ويلف|ويبل|ويختار|ويذكر|ويصلي|ويخرج|ويدخل|ويغطي|وينشف|ويدور|ويسجد|ويقبل|ويحل|ويفرش|ويجلس|ويقوم|وينحني|ويشير|ويأمر|ويتلو|ويتقدم|ويتجه|ويواجه|ويبارك|ويصرف|ويصافح|ويسلم|ويرد|ويجيب|ويتكلم|وينطق|ويستمر|ويكمل|ويتمم|ويعود|ويبتدئ|ويرتل|وينشد|يقف|يأخذ|يضع|يرفع|يقدم|يغسل|يلبس|يجعل|يرشم|يصعد|ينزل|يقول|يقرأ|يبدأ|ينتهي|يعطي|يحمل|يلف|يبل|يختار|يذكر|يصلي|يخرج|يدخل|يغطي|ينشف|يدور|يسجد|يقبل|يحل|يفرش|يجلس|يقوم|ينحني|يشير|يأمر|يتلو|يتقدم|يتجه|يواجه|يبارك|يصرف|يصافح|يسلم|يرد|يجيب|يتكلم|ينطق|يستمر|يكمل|يتمم|يعود|يبتدئ|يرتل|ينشد|يمسح|يفتح|يغلق|يسكب|يصب|ينفخ|يرش|يشم|يمد|يبسط|يطوي|يتوجه|الكاهن\s|الشماس\s|الشعب\s|الخديم\s|الشمامسة\s|الكهنة\s)/;
+
+  function sentencesOf(t) {
+    var out = [], cur = '', i = 0;
+    while (i < t.length) {
+      var ch = t.charAt(i); cur += ch;
+      if (ch === '.' || ch === '؟' || ch === '!') {
+        var j = i + 1;
+        while (j < t.length && t.charAt(j) === ' ') j++;
+        if (j < t.length) { out.push(cur); cur = ''; i = j; continue; }
+      }
+      i++;
+    }
+    if (cur.trim()) out.push(cur);
+    return out;
+  }
+
+  function isRubricSentence(s) {
+    var x = String(s).replace(/^[\s+٭\-–—•*]+/, '');
+    if (/^\d+\s*[-.)]\s/.test(x)) return true;
+    if (!RRUB.test(x)) return false;
+    var w = (x.split(/\s+/)[0] || '').replace(/[،.:؛]+$/, '');
+    if (/(نا|ني)$/.test(w)) return false;   /* ويجعلنا / ويعطينا: صلاة مش توجيه */
+    return true;
+  }
+
+  function roleSegs(raw) {
+    var marks = [], re = new RegExp(RROLE.source, 'g'), m;
+    while ((m = re.exec(raw))) marks.push({ at: m.index + m[1].length, who: m[2] });
+    if (!marks.length) return [{ role: null, text: raw }];
+    var out = [], last = 0;
+    for (var i = 0; i < marks.length; i++) {
+      if (marks[i].at > last) out.push({ role: null, text: raw.slice(last, marks[i].at) });
+      var end = (i + 1 < marks.length) ? marks[i + 1].at : raw.length;
+      out.push({ role: marks[i].who, text: raw.slice(marks[i].at, end) });
+      last = end;
+    }
+    return out;
+  }
+
+  function plainRich(text) {
+    var out = '', buf = '', cls = null;
+    var flush = function () {
+      if (buf.trim()) out += (cls === 'rub') ? '<p class="rub">' + buf + '</p>' : '<p>' + buf + '</p>';
+      buf = ''; cls = null;
+    };
+    sentencesOf(text).forEach(function (s) {
+      var c = isRubricSentence(s) ? 'rub' : 'pray';
+      if (cls && c !== cls) flush();
+      cls = c; buf += renderPara(s);
+    });
+    flush();
+    return out;
+  }
+
+  function roleBlock(who, text) {
+    var cls = (who === 'الكاهن') ? 'pr' : (who === 'الشماس' ? 'dk' : 'pp');
+    var i = text.indexOf(':');
+    var label = (i >= 0) ? text.slice(0, i + 1) : text;
+    var body = (i >= 0) ? text.slice(i + 1) : '';
+    return '<div class="rl rl-' + cls + '"><p><span class="rt">' + renderPara(label) + '</span>' + renderPara(body) + '</p></div>';
+  }
+
+  function richPara(raw) {
+    var h = '';
+    roleSegs(raw).forEach(function (s) {
+      if (s.role) h += roleBlock(s.role, s.text);
+      else h += plainRich(s.text);
     });
     return h;
   }
+
   function renderBlocks(title, blocks, src, ctxTitle) {
     var h = '';
     if (title) h += secBar(title, (blocks || []).length, parasHTML(blocks));
@@ -714,30 +865,38 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var box = document.getElementById('rdtoc');
     if (!box || !RD) return;
     var h = '<div class="rdtoc-h">صفحات «' + esc(RD.partTitle) + '» <span>' + RD.pages.length + '</span></div>';
+    h += '<div class="legend"><span class="lg pr" style="border-radius:999px!important">الكاهن</span><span class="lg dk" style="border-radius:999px!important">الشماس</span>' +
+      '<span class="lg pp" style="border-radius:999px!important">الشعب</span><span class="lg ru" style="border-radius:999px!important">توجيه طقسي</span></div>';
     var parts = RD.parts || [{ title: '', from: 0, to: RD.pages.length - 1 }];
     parts.forEach(function (pt) {
       h += '<div class="rdtoc-sub">' + esc(pt.title) + ' <span>' + (pt.to - pt.from + 1) + '</span></div>';
-      h += '<div class="tocgrid">';
       for (var i = pt.from; i <= pt.to; i++) {
-        h += '<a class="tocn' + (i === RD.i ? ' on' : '') + '" href="#/r/' + RD.sec + '/' + RD.part + '/' + i + '" title="' + escQ(RD.pages[i].t) + '">' + (i - pt.from + 1) + '</a>';
+        var pg = RD.pages[i];
+        h += '<a class="tocrow' + (i === RD.i ? ' on' : '') + '" href="#/r/' + RD.sec + '/' + RD.part + '/' + i + '">' +
+          '<span class="tn">' + (i - pt.from + 1) + '</span>' +
+          '<span class="tt">' + esc(pg.t) + '</span>' +
+          (pg.id ? chipsFor(pg.id, true) : '') + '</a>';
       }
-      h += '</div>';
     });
     box.innerHTML = h;
   }
+
 
   function pageHead(pg, i) {
     if (!RD) return '';
     var part = (RD.parts || [])[RD.pi] || { from: 0, to: RD.pages.length - 1 };
     var pos = RD.sec === 'agpeya'
-      ? (arDigits(i + 1) + ' من ' + arDigits(RD.pages.length))
-      : (arDigits(i - part.from + 1) + ' من ' + arDigits(part.to - part.from + 1));
+      ? ((i + 1) + ' من ' + RD.pages.length)
+      : ((i - part.from + 1) + ' من ' + (part.to - part.from + 1));
     var sub = (part.title && part.title !== pg.t) ? part.title : '';
-    return '<div class="bd-head"><div class="bd-dates">' +
+    return '<div class="legend"><span class="lg pr" style="border-radius:999px!important">الكاهن</span><span class="lg dk" style="border-radius:999px!important">الشماس</span>' +
+      '<span class="lg pp" style="border-radius:999px!important">الشعب</span><span class="lg ru" style="border-radius:999px!important">توجيه طقسي</span></div>' +
+      '<div class="bd-head"><div class="bd-dates">' +
       '<div class="bd-dt"><b>' + escT(RD.partTitle || '') + '</b>' + (sub ? '<span>' + escT(sub) + '</span>' : '') + '</div>' +
       '<div class="bd-dt"><b>' + esc(pos) + '</b><span>الصفحة</span></div>' +
       '</div></div>';
   }
+
 
   function showPage(i) {
     if (!RD || !RD.pages.length) return;
@@ -752,7 +911,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       if (RD.sec === 'agpeya') {
         pos.textContent = (i + 1) + ' من ' + RD.pages.length + (i === RD.pages.length - 1 ? ' — آخر الساعة' : '');
       } else {
-        pos.textContent = arDigits(i - part.from + 1) + ' من ' + arDigits(part.to - part.from + 1) + (i === part.to ? ' — آخر القسم' : '');
+        pos.textContent = (i - part.from + 1) + ' من ' + (part.to - part.from + 1) + (i === part.to ? ' — آخر القسم' : '');
       }
     }
     renderParts();
@@ -1037,41 +1196,12 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function partView(secId, partId) {
     var sec = sectionOf(secId), p = partOf(secId, partId);
     if (!sec || !p) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
-    var h = curtain(p.title, p.sub || '', '#/', true);
-    var ng = 0, nItems = 0;
-    (p.groups || []).forEach(function (g) { if ((g.items || []).length) { ng++; nItems += g.items.length; } });
-    /* مجموعة واحدة فيها صفحات كتير (زي صلوات القسم): تتعرض كفهرس أسماء، مش مربع واحد */
-    if (ng === 1 && nItems > 1) {
-      h += '<p class="sec-h">' + arDigits(nItems) + ' ' + (nItems >= 3 && nItems <= 10 ? 'قسمات' : 'قسمة') + '</p>';
-      var fi = 0;
-      (p.groups || []).forEach(function (g) {
-        (g.items || []).forEach(function (it) {
-          h += '<a class="row" href="#/r/' + sec.id + '/' + p.id + '/' + fi + '"><span class="n">' + arDigits(fi + 1) + '</span>' +
-            '<span class="tx"><b>' + esc(it.title) + '</b></span></a>';
-          fi++;
-        });
-      });
-    } else {
-      h += '<p class="sec-h">مراحل ' + esc(p.title) + '</p>';
-      var cols = ng === 4 ? 2 : (ng < 3 ? Math.max(1, ng) : 3);
-      h += '<div class="doors c' + cols + '">';
-      var i = 0, idx = 0;
-      (p.groups || []).forEach(function (g) {
-        var n = (g.items || []).length;
-        if (!n) return;
-        i++;
-        h += '<a class="door g" href="#/r/' + sec.id + '/' + p.id + '/' + idx + '" title="' + escQ(g.title) + '">' +
-          '<span class="dn">' + i + '</span><span class="dt"><b>' + esc(g.title) + '</b></span></a>';
-        idx += n;
-      });
-      h += '</div>';
-    }
-    h += p.ready
-      ? '<div class="bd-note"><b>النص كامل</b><p>' + arDigits(idx) + ' صفحة على ترتيب المصدر. تفتح المرحلة وتقلب صفحة ورا صفحة، أو تفتح «الفهرس» من جوه القارئ للانتقال لأي صفحة.</p></div>'
-      : '<div class="bd-note"><b>النص لسه ماوصلش</b><p>الصفحات جاهزة، والنص بيتكتب فيها أول ما يوصل من المصدر اللي يعتمده أبونا.</p></div>';
-    h += '<footer class="foot"><a href="#/">بيت التطبيق</a></footer>';
+    OPEN_PART = secId;
+    var h = singleHome(sec);
+    pendingOpenStage = partId;
     return h;
   }
+
 
   function aboutView() {
     var h = bar('عن التطبيق', '', '#/', '');
@@ -1153,13 +1283,24 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
 
   function syncBarH() {
-    var ab = document.querySelector('.appbar');
+    var ab = document.querySelector('header.top') || document.querySelector('.appbar');
     var hh = (ab && ab.offsetHeight) ? ab.offsetHeight : 0;
     document.documentElement.style.setProperty('--barh', hh + 'px');
   }
 
+
   function afterRender(parts) {
     syncBarH();
+    if (pendingOpenStage) {
+      var want = pendingOpenStage; pendingOpenStage = null;
+      var secW = document.querySelector('.sec[data-part="' + want + '"]');
+      if (secW) {
+        secW.classList.add('open');
+        var b0 = secW.querySelector('[data-stage="0"]');
+        if (b0) b0.click();
+        setTimeout(function () { secW.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+      }
+    }
     if (!document.body.dataset.barh) {
       document.body.dataset.barh = '1';
       window.addEventListener('resize', syncBarH);
@@ -1357,14 +1498,58 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       }
       return;
     }
+    /* حبات الأقسام وكروت المراحل: المحتوى بيفتح على نفس الصفحة */
+    var pill = e.target.closest ? e.target.closest('[data-pill]') : null;
+    if (pill) {
+      var secEl = pill.closest('.sec');
+      var openNow = !secEl.classList.contains('open');
+      secEl.classList.toggle('open', openNow);
+      pill.setAttribute('aria-expanded', openNow ? 'true' : 'false');
+      return;
+    }
+    var stg = e.target.closest ? e.target.closest('[data-stage]') : null;
+    if (stg) {
+      var card = stg.closest('.rd');
+      var secEl2 = stg.closest('.sec');
+      var slot = secEl2.querySelector('.slot');
+      var gi = parseInt(stg.getAttribute('data-stage'), 10) || 0;
+      var wasOpen = card.classList.contains('open');
+      var all = secEl2.querySelectorAll('.rd.open');
+      for (var ci = 0; ci < all.length; ci++) all[ci].classList.remove('open');
+      if (slot) slot.innerHTML = '';
+      if (!wasOpen) {
+        var s0 = (IDX.sections || [])[0];
+        var pp = s0 ? partOf(s0.id, secEl2.getAttribute('data-part')) : null;
+        if (pp && slot) {
+          slot.innerHTML = piecesPanel(pp, gi, s0.id);
+          card.classList.add('open');
+          stg.setAttribute('aria-expanded', 'true');
+        }
+      }
+      return;
+    }
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b) return;
     var act = b.getAttribute('data-act');
     var s = settings();
     if (act === 'fsp') { s.fs = Math.min(170, (s.fs || 100) + 10); setSettings(s); }
     else if (act === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 10); setSettings(s); }
+    else if (act === 'fsn') { s.fs = 100; setSettings(s); }
+    if (act === 'fsp' || act === 'fsm' || act === 'fsn') {
+      var fv0 = document.getElementById('fsv');
+      if (fv0) fv0.textContent = Math.round(settings().fs || 100) + '%';
+    }
+    else if (act === 'search') {
+      var sw = document.getElementById('searchwrap');
+      if (sw) {
+        sw.hidden = !sw.hidden;
+        if (!sw.hidden) { var qi = document.getElementById('q'); if (qi) qi.focus(); }
+      }
+    }
     else if (act === 'night') {
       s.night = !s.night; setSettings(s);   /* اختيار صريح: من هنا بنبطل نتبع النظام */
+      var fv = document.getElementById('fsv');
+      if (fv) fv.textContent = Math.round(s.fs || 100) + '%';
       var ns = document.querySelectorAll('[data-act="night"]');
       for (var ni = 0; ni < ns.length; ni++) {
         ns[ni].classList.toggle('on', s.night);
@@ -1393,9 +1578,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     applySettings(s0);
     view.innerHTML = '<div class="loading">بنجهّز الخولاجي…</div>';
     Promise.all([
-      getJSON('data/index.json')
+      getJSON('data/index.json'),
+      getJSON('data/roles.json').catch(function () { return null; })
     ]).then(function (r) {
-      IDX = r[0]; SEARCH = [];
+      IDX = r[0]; ROLES = r[1]; SEARCH = [];
       buildMaps();
       route();
     }).catch(function () {

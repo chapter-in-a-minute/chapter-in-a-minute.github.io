@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'khoulagy-20261218-1240';
+const BUILD = 'khoulagy-20261218-v2';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -159,6 +159,7 @@ var ASSETS = ['/vcons.css?v=1',
   './',
   './index.html',
   './app.css',
+  './skin-v2.css',
   './app.js',
   './manifest.webmanifest',
   './fonts/amiri400.woff2',
@@ -185,6 +186,7 @@ var ASSETS = ['/vcons.css?v=1',
   './data/fractions.json',
   './data/index.json',
   './data/search.json',
+  './data/roles.json',
 ];
 
 self.addEventListener('install', function (e) {

@@ -1,0 +1,281 @@
+/* ══════════════════════════════════════════════════════════════════════
+   الخولاجي — الشكل الخارجي v2 (١٨ ديسمبر ٢٠٢٦)
+   بناء «عظات يومية» بالقياس، مش بالتقدير:
+     ستارة ١٢٩px · أيقونة ٦٤ (نصف قطر ٢٤، إطار ٢ ذهبي، هالة ٤)
+     زرار قسم: عرض ٥٠٪ · ارتفاع ٥٠ · نصف قطر ٩٩٩ · خلفية #d3bc94 · إطار ١px #b08d3f
+     كارت: ٢ في الصف · ارتفاع ٧٢+ · إطار ١px ذهبي · نصف قطر ٢٠ · ظل 0 6px 16px
+     المفتوح: هالة 0 0 0 2px ذهبي · اللوحة تحته: إطار ذهبي · نصف قطر ٢٠ · حشو 2px 16px 14px
+     المسافات: ٨ بين الكروت · ٨–١٢ بين الأقسام · حشو الصفحة 16 (390) / 20 (768)
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ---------- الستارة ---------- */
+html body header.top{
+  position:sticky;top:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:4px 12px 10px;background:var(--bg);border:0;
+  box-shadow:0 1px 0 rgba(176,141,63,.18);margin:0 0 10px;text-align:center;
+}
+html body header.top img{width:64px;height:64px;border-radius:24px;border:2px solid var(--gold);
+  background:#f3e6c4;box-shadow:0 0 0 4px var(--ring),0 8px 20px rgba(90,60,30,.28);flex:none}
+html body header.top h1{font-family:"TasbehAmiri","TasbehDisplay",serif;font-weight:700;font-size:22px;
+  line-height:1.22;color:#7c2233;margin:3px 0 0;letter-spacing:0}
+html body header.top h1 small{display:block;font-family:"HubPlex",sans-serif;font-size:12px;font-weight:400;
+  color:var(--mut);margin-top:2px;line-height:1.4}
+html body header.top .rule{display:none}
+html body header.top .bk{
+  position:absolute;inset-inline-start:12px;inset-inline-end:auto;right:12px;left:auto;top:9px;display:inline-flex;align-items:center;gap:4px;
+  min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);
+  background:var(--card);color:#7c2233;font-family:"HubPlex",sans-serif;font-size:13px;font-weight:700;
+  box-shadow:0 3px 10px rgba(90,60,30,.16);text-decoration:none;z-index:2}
+html body header.top .bk svg{width:13px;height:13px;color:var(--gold)}
+html body header.top .hthm{
+  position:absolute;inset-inline-end:12px;inset-inline-start:auto;left:12px;right:auto;top:9px;width:44px;height:44px;min-width:44px;min-height:44px;
+  border-radius:50%;border:1px solid var(--gold);background:var(--card);color:#7c2233;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 10px rgba(90,60,30,.16);z-index:2}
+html body header.top .hzoom{position:absolute;inset-inline-start:12px;top:58px;display:flex;gap:6px;z-index:2}
+html body header.top .hzoom .tbtn{width:44px;height:44px;min-width:44px;border-radius:50%;
+  border:1px solid var(--gold);background:var(--card);color:#7c2233;font-size:13px;font-weight:700;padding:0}
+html[data-theme="night"] body header.top,html[data-theme="dark"] body header.top{background:var(--bg);box-shadow:0 1px 0 rgba(217,179,106,.18)}
+html[data-theme="night"] body header.top h1,html[data-theme="dark"] body header.top h1{color:#d08a97}
+html[data-theme="night"] body header.top .bk,html[data-theme="dark"] body header.top .bk,
+html[data-theme="night"] body header.top .hthm,html[data-theme="dark"] body header.top .hthm,
+html[data-theme="night"] body header.top .hzoom .tbtn,html[data-theme="dark"] body header.top .hzoom .tbtn{background:var(--card);color:#e39bb0;border-color:var(--gold)}
+
+/* صف أدوات النص: أ− · النسبة · أ+ */
+html body .zoomrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 14px}
+html body .zoomrow button{min-width:44px;height:44px;border-radius:999px;border:1px solid var(--gold);
+  background:var(--card);color:#7c2233;font-family:"HubPlex",sans-serif;font-size:14px;font-weight:700;
+  padding:0 14px;box-shadow:0 3px 10px rgba(90,60,30,.12)}
+html[data-theme="night"] body .zoomrow button,html[data-theme="dark"] body .zoomrow button{color:#e39bb0;background:var(--card)}
+
+/* ---------- حبات الأقسام (القداسات وصلوات القسم) ---------- */
+html body .pills{display:block}
+html body .sec{margin:0 0 10px}
+html body .sech{
+  position:relative;display:flex;width:50%;margin:0 auto 8px;min-height:50px;align-items:center;
+  justify-content:center;gap:10px;padding:8px 30px;border-radius:999px;border:1px solid var(--gold);
+  background:linear-gradient(180deg,#dfcaa6,#d3bc94);color:#7c2233;
+  box-shadow:0 4px 12px rgba(90,60,30,.16),0 1px 0 rgba(255,255,255,.45) inset}
+html body .sech:active{filter:brightness(.97)}
+html body .sech .sh{font-family:"TasbehAmiri","TasbehDisplay",serif;font-weight:700;font-size:19px;
+  line-height:1.3;color:#7c2233;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .sech .sc{display:none}
+html body .sech .chev{position:absolute;inset-inline-end:14px;top:50%;margin-top:-.5em;font-size:11px;
+  line-height:1;color:#7c2233;opacity:.8;transition:transform .25s}
+html body .sec.open .sech .chev{transform:rotate(180deg)}
+html body .sec:not(.open) .secb{display:none}
+html[data-theme="night"] body .sech,html[data-theme="dark"] body .sech{
+  background:linear-gradient(180deg,#241d14,#1a150e);border-color:var(--gold);
+  box-shadow:0 4px 12px rgba(0,0,0,.45)}
+html[data-theme="night"] body .sech .sh,html[data-theme="dark"] body .sech .sh{color:#e8c07a}
+html[data-theme="night"] body .sech .chev,html[data-theme="dark"] body .sech .chev{color:#e8c07a}
+
+/* ---------- كروت المراحل ---------- */
+html body .tiles{display:grid;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 10px!important;max-width:none!important}
+html body .tiles .rd{display:flex;background:none;border:0;box-shadow:none;border-radius:20px;margin:0}
+html body .tiles .rd>button{
+  display:flex;flex-direction:column;gap:6px;width:100%;min-height:88px;padding:10px 12px;text-align:start;
+  background:var(--card);border:1px solid var(--gold);border-radius:20px;
+  box-shadow:0 6px 16px rgba(90,60,30,.14),0 1px 0 rgba(255,255,255,.9) inset;transition:box-shadow .18s}
+html body .tiles .rd.open>button{box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(90,60,30,.14)}
+html body .tiles .rd .r1{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%}
+html body .tiles .rd .k{font-family:"TasbehAmiri","TasbehDisplay",serif;font-weight:800;font-size:17px;
+  line-height:1.35;color:#8f2b3d;min-width:0;overflow-wrap:anywhere}
+html body .tiles .rd .n{font-family:"HubPlex",sans-serif;font-size:12px;color:var(--mut);white-space:nowrap}
+html[data-theme="night"] body .tiles .rd>button,html[data-theme="dark"] body .tiles .rd>button{
+  background:var(--card);border-color:var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+html[data-theme="night"] body .tiles .rd .k,html[data-theme="dark"] body .tiles .rd .k{color:#e39bb0}
+
+/* ---------- اللوحة اللي بتفتح على نفس الصفحة ---------- */
+html body .rdpanel{background:var(--card);border:1px solid var(--gold);border-radius:20px;
+  padding:4px 14px 10px;margin:0 0 12px;box-shadow:0 8px 20px rgba(90,60,30,.14)}
+html body .prow{display:flex;align-items:flex-start;gap:10px;min-height:56px;padding:9px 2px;
+  border-bottom:1px solid var(--line);text-decoration:none;background:none}
+html body .prow .pbody{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+html body .prow:last-child{border-bottom:0}
+html body .prow .pn{flex:none;width:26px;height:26px;border-radius:999px;border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;font-family:"HubPlex",sans-serif;
+  font-size:12px;color:#7c2233}
+html body .prow .pt{font-family:"TasbehAmiri","TasbehDisplay",serif;
+  font-weight:700;font-size:15.5px;line-height:1.4;color:#8f2b3d;overflow-wrap:anywhere}
+html body .prow .pc{flex:none;color:var(--gold);font-size:14px;line-height:1}
+html[data-theme="night"] body .prow .pt,html[data-theme="dark"] body .prow .pt{color:#e39bb0}
+html[data-theme="night"] body .prow .pn,html[data-theme="dark"] body .prow .pn{color:#e8c07a}
+
+/* ---------- حبات الأدوار (في الكروت والفهرس) ---------- */
+html body .chips{display:flex;flex-wrap:wrap;gap:3px;background:none}
+html body .chip{font-family:"HubPlex",sans-serif;font-size:10px;line-height:1.7;padding:0 5px;
+  border-radius:999px;border:1px solid currentColor;white-space:nowrap;background:transparent}
+html body .chip.pr{color:#7c2233}
+html body .chip.dk{color:#8a6a1f}
+html body .chip.pp{color:#1f4a5c}
+html body .chip.rl{color:#6b5d4d}
+html[data-theme="night"] body .chip.pr,html[data-theme="dark"] body .chip.pr{color:#e39bb0}
+html[data-theme="night"] body .chip.dk,html[data-theme="dark"] body .chip.dk{color:#e5bd6a}
+html[data-theme="night"] body .chip.pp,html[data-theme="dark"] body .chip.pp{color:#9fc6d4}
+html[data-theme="night"] body .chip.rl,html[data-theme="dark"] body .chip.rl{color:#b3a693}
+
+/* ---------- دليل الصفحة ---------- */
+html body .legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px}
+html body .legend .lg{font-family:"HubPlex",sans-serif;font-size:11px;line-height:1.8;padding:0 9px;
+  border-radius:999px;border:1px solid currentColor;background:var(--card)}
+html body .legend .lg.pr{color:#7c2233}
+html body .legend .lg.dk{color:#8a6a1f}
+html body .legend .lg.pp{color:#1f4a5c}
+html body .legend .lg.ru{color:#6b5d4d;border-style:dashed}
+html[data-theme="night"] body .legend .lg.pr,html[data-theme="dark"] body .legend .lg.pr{color:#e39bb0}
+html[data-theme="night"] body .legend .lg.dk,html[data-theme="dark"] body .legend .lg.dk{color:#e5bd6a}
+html[data-theme="night"] body .legend .lg.pp,html[data-theme="dark"] body .legend .lg.pp{color:#9fc6d4}
+html[data-theme="night"] body .legend .lg.ru,html[data-theme="dark"] body .legend .lg.ru{color:#b3a693}
+
+/* ---------- القارئ: شريط رفيع زي رأس صفحة القراءة في «عظات يومية» ---------- */
+html body .appbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;
+  padding:6px 2px 8px;min-height:56px;background:var(--bg);border-bottom:1px solid rgba(176,141,63,.55);
+  box-shadow:0 8px 14px -14px rgba(60,30,10,.5);margin:0 0 10px;overflow:visible}
+html body .appbar .bk{flex:none;width:44px;height:44px;min-width:44px;border-radius:50%;
+  border:1px solid var(--gold);background:var(--card);color:#7c2233;display:inline-flex;
+  align-items:center;justify-content:center;font-size:18px;line-height:1;box-shadow:0 3px 10px rgba(90,60,30,.14)}
+html body .appbar .tt{flex:1 1 auto;min-width:0;text-align:center}
+html body .appbar .tt b{display:block;font-family:"TasbehAmiri","TasbehDisplay",serif;font-size:16px;
+  font-weight:700;line-height:1.3;color:#7c2233;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .appbar .tt i{display:block;font-family:"HubPlex",sans-serif;font-style:normal;font-size:11px;
+  color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+html body .appbar .tools{flex:none;display:flex;gap:6px}
+html body .appbar .tbtn{width:44px;height:44px;min-width:44px;border-radius:50%;border:1px solid var(--gold);
+  background:var(--card);color:#7c2233;font-size:13px;font-weight:700;padding:0;display:inline-flex;
+  align-items:center;justify-content:center}
+html body .appbar .tbtn.on{background:#7c2233;color:#fff;border-color:#7c2233}
+html body .appbar .prog{position:absolute;inset-inline:0;bottom:-1px;height:2px;background:transparent}
+html[data-theme="night"] body .appbar .tt b,html[data-theme="dark"] body .appbar .tt b{color:#e8c07a}
+html[data-theme="night"] body .appbar .bk,html[data-theme="dark"] body .appbar .bk,
+html[data-theme="night"] body .appbar .tbtn,html[data-theme="dark"] body .appbar .tbtn{color:#e39bb0;background:var(--card)}
+
+/* ---------- نص الصلاة والتوجيه الطقسي ---------- */
+html body .reading .rl{border-inline-start:4px solid var(--rl-c);background:var(--rl-bg);
+  border-radius:0 14px 14px 0;padding:8px 12px 8px 10px;margin:0 0 12px}
+html body .reading .rl>p{margin:0}
+html body .reading .rl .rt{font-family:"HubPlex",sans-serif;font-weight:700;font-size:.6em;
+  letter-spacing:0;color:#fff;-webkit-text-fill-color:#fff;display:inline-block;margin-inline-end:8px;
+  background:var(--rl-c);border:0;border-radius:999px;padding:0 10px;line-height:1.95;vertical-align:middle}
+html body .reading .rl-pr{--rl-c:#7c2233;--rl-bg:rgba(124,34,51,.05)}
+html body .reading .rl-dk{--rl-c:#8a6a1f;--rl-bg:rgba(176,141,63,.08)}
+html body .reading .rl-pp{--rl-c:#1f4a5c;--rl-bg:rgba(31,74,92,.06)}
+html[data-theme="night"] body .reading .rl-pr,html[data-theme="dark"] body .reading .rl-pr{--rl-c:#e39bb0;--rl-bg:rgba(227,155,176,.09)}
+html[data-theme="night"] body .reading .rl-dk,html[data-theme="dark"] body .reading .rl-dk{--rl-c:#e5bd6a;--rl-bg:rgba(229,189,106,.08)}
+html[data-theme="night"] body .reading .rl-pp,html[data-theme="dark"] body .reading .rl-pp{--rl-c:#9fc6d4;--rl-bg:rgba(159,198,212,.08)}
+
+html body .reading p.rub{font-family:"HubPlex",sans-serif;font-size:calc(15px * var(--fs) / 100);
+  line-height:1.85;color:var(--mut);border-inline-start:3px solid var(--gold);
+  padding:2px 10px 2px 0;margin:0 0 12px;text-align:start}
+html body .reading p.rub::before{content:"◇";color:var(--gold);font-size:.9em;margin-inline-end:6px;vertical-align:middle}
+html[data-theme="night"] body .reading p.rub,html[data-theme="dark"] body .reading p.rub{color:#b3a693}
+
+/* شرايط الأقسام جوه الصفحة: حبة ذهبية زي أزرار الأقسام */
+html body #app#app .bd-sech{background:linear-gradient(180deg,#dfcaa6,#d3bc94)!important;background-image:linear-gradient(180deg,#dfcaa6,#d3bc94)!important;
+  border:1px solid var(--gold)!important;border-radius:999px!important;min-height:44px;padding:6px 34px!important;
+  box-shadow:0 3px 10px rgba(90,60,30,.14)!important}
+html body .bd-sh{color:#7c2233;font-size:17px}
+html body .bd-sh::before{background:#7c2233}
+html body .bd-sc{color:#7c2233;opacity:.75;font-size:12px}
+html body .bd-chev{color:#7c2233}
+html[data-theme="night"] body #app#app .bd-sech,html[data-theme="dark"] body #app#app .bd-sech{background:linear-gradient(180deg,#241d14,#1a150e)!important;background-image:linear-gradient(180deg,#241d14,#1a150e)!important}
+html[data-theme="night"] body .bd-sh,html[data-theme="dark"] body .bd-sh,
+html[data-theme="night"] body .bd-sc,html[data-theme="dark"] body .bd-sc,
+html[data-theme="night"] body .bd-chev,html[data-theme="dark"] body .bd-chev{color:#e8c07a}
+html[data-theme="night"] body .bd-sh::before,html[data-theme="dark"] body .bd-sh::before{background:#e8c07a}
+
+/* أدوات القارئ: حبات بسيطة بإطار ذهبي (من غير توهّج) */
+html body #app#app .rdidx,html body #app#app .tocn,html body .tocn{
+  background:var(--card)!important;background-image:none!important;border:1px solid var(--gold)!important;
+  box-shadow:0 3px 10px rgba(90,60,30,.12)!important;color:#7c2233!important;-webkit-text-fill-color:#7c2233!important;
+  border-radius:999px!important;font-family:"HubPlex",sans-serif!important;font-size:13px!important;font-weight:700!important}
+html body #app#app .rdidx.on{background:#7c2233!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-theme="night"] body #app#app .rdidx,html[data-theme="dark"] body #app#app .rdidx,
+html[data-theme="night"] body #app#app .tocn,html[data-theme="dark"] body #app#app .tocn{
+  color:#e8c07a!important;-webkit-text-fill-color:#e8c07a!important;background:var(--card)!important}
+
+/* رأس الصفحة في القارئ */
+html body .reading .bd-head{border:1px solid var(--gold);border-radius:20px;box-shadow:0 6px 16px rgba(90,60,30,.12)}
+html body .reading .bd-dt{background:var(--bg);border:0}
+html body .reading .bd-dt b{color:#8f2b3d}
+html[data-theme="night"] body .reading .bd-dt b,html[data-theme="dark"] body .reading .bd-dt b{color:#e39bb0}
+
+/* شريط مراحل القارئ: حبات ذهبية زي أزرار الأقسام (بدل الصناديق السودا) */
+html body .rdtop{background:var(--bg);border-bottom:1px solid rgba(176,141,63,.45);
+  box-shadow:none;padding:6px 0 8px;margin:0 0 10px}
+html body .rdpartrow{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+html body button.rdpart{
+  background:var(--card)!important;border:1px solid var(--gold)!important;border-radius:999px!important;
+  color:#7c2233!important;-webkit-text-fill-color:#7c2233!important;font-family:"HubPlex",sans-serif!important;
+  font-size:13px!important;font-weight:700!important;min-height:44px!important;padding:6px 8px!important;
+  line-height:1.25!important;box-shadow:0 3px 10px rgba(90,60,30,.10)!important}
+html body button.rdpart.on{
+  background:linear-gradient(180deg,#dfcaa6,#d3bc94)!important;border-color:var(--gold)!important;
+  color:#7c2233!important;-webkit-text-fill-color:#7c2233!important;box-shadow:0 0 0 2px var(--ring)!important}
+html[data-theme="night"] body button.rdpart,html[data-theme="dark"] body button.rdpart{
+  background:var(--card)!important;color:#e8c07a!important;-webkit-text-fill-color:#e8c07a!important;border-color:var(--gold)!important}
+html[data-theme="night"] body button.rdpart.on,html[data-theme="dark"] body button.rdpart.on{
+  background:linear-gradient(180deg,#241d14,#1a150e)!important;color:#f3e0bb!important;-webkit-text-fill-color:#f3e0bb!important}
+
+/* فهرس الصفحات: صفوف فيها الاسم وحبات الأدوار */
+html body .tocrow{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 4px;
+  border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+html body .tocrow:last-child{border-bottom:0}
+html body .tocrow.on{background:rgba(176,141,63,.10);border-radius:12px}
+html body .tocrow .tn{flex:none;width:24px;height:24px;border-radius:999px;border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;font-family:"HubPlex",sans-serif;font-size:11px;color:#7c2233}
+html body .tocrow .tt{flex:1 1 auto;min-width:0;font-family:"TasbehAmiri","TasbehDisplay",serif;
+  font-size:15px;line-height:1.35;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme="night"] body .tocrow .tn,html[data-theme="dark"] body .tocrow .tn{color:#e8c07a}
+
+html body header.top .hsearch{position:absolute;inset-inline-end:12px;inset-inline-start:auto;left:12px;right:auto;top:58px;width:44px;height:44px;
+  border-radius:50%;border:1px solid var(--gold);background:var(--card);color:#7c2233;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 10px rgba(90,60,30,.16);z-index:2}
+html[data-theme="night"] body header.top .hsearch,html[data-theme="dark"] body header.top .hsearch{background:var(--card);color:#e39bb0}
+
+/* أيقونات الوضع الليلي جوه شريط القارئ */
+html body .appbar .hthm .i-sun{display:none}
+html body .appbar .hthm .i-moon{display:block}
+html[data-theme="night"] body .appbar .hthm .i-sun,html[data-theme="dark"] body .appbar .hthm .i-sun{display:block}
+html[data-theme="night"] body .appbar .hthm .i-moon,html[data-theme="dark"] body .appbar .hthm .i-moon{display:none}
+
+/* حبات الأدوار في فهرس الصفحات: شفافة بلون الدور، مش بقع بيضا */
+html body .rdsheet .chip{background:transparent!important}
+html body .rdsheet .chip.pr{color:#7c2233!important;-webkit-text-fill-color:#7c2233!important}
+html body .rdsheet .chip.dk{color:#8a6a1f!important;-webkit-text-fill-color:#8a6a1f!important}
+html body .rdsheet .chip.pp{color:#1f4a5c!important;-webkit-text-fill-color:#1f4a5c!important}
+html body .rdsheet .chip.rl{color:#6b5d4d!important;-webkit-text-fill-color:#6b5d4d!important}
+html[data-theme="night"] body .rdsheet .chip.pr,html[data-theme="dark"] body .rdsheet .chip.pr{color:#e39bb0!important;-webkit-text-fill-color:#e39bb0!important}
+html[data-theme="night"] body .rdsheet .chip.dk,html[data-theme="dark"] body .rdsheet .chip.dk{color:#e5bd6a!important;-webkit-text-fill-color:#e5bd6a!important}
+html[data-theme="night"] body .rdsheet .chip.pp,html[data-theme="dark"] body .rdsheet .chip.pp{color:#9fc6d4!important;-webkit-text-fill-color:#9fc6d4!important}
+html[data-theme="night"] body .rdsheet .chip.rl,html[data-theme="dark"] body .rdsheet .chip.rl{color:#b3a693!important;-webkit-text-fill-color:#b3a693!important}
+
+/* روابط الفوتر: مساحة لمس ٤٤ */
+html body footer.foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+
+/* تنظيف أي خلفية/ظل/استدارة جاية من طبقات قديمة على عناوين اللوحة والفهرس */
+html body .prow .pt,html body .tocrow .tt,html body .tiles .rd .k,html body .tiles .rd .n{
+  background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}
+
+/* الوضع الليلي: نص الحبة غامق على لون فاتح (تباين مقروء) */
+html[data-theme="night"] body .reading .rl .rt,html[data-theme="dark"] body .reading .rl .rt{
+  color:#171310!important;-webkit-text-fill-color:#171310!important}
+
+/* استدارة كاملة للحبات الدائرية (الطبقات القديمة كانت بتخليها ١٨) */
+html body header.top .hthm,html body header.top .hsearch,html body .appbar .bk,
+html body .appbar .tbtn,html body .chip,html body .legend .lg,html body .prow .pn{
+  border-radius:999px!important}
+html body .zoomrow button{border-radius:999px!important}
+
+/* كسر طبقة GOLD-BTN القديمة (#app#app .tbtn/.chip) في الاستدارة */
+html #app#app header.top .hthm,html #app#app header.top .hsearch{width:44px;height:44px;border-radius:50%!important}
+html #app#app header.top .bk{border-radius:999px!important}
+html #app#app .chip{border-radius:999px!important}
+html #app#app .prow .pn{border-radius:999px!important}
+
+/* الرجوع تحت زرار الوضع في نفس الطرف — زي «عظات يومية» (مفيش زرار بحث في الطرف) */
+html body header.top .hthm{inset-inline-start:12px!important;inset-inline-end:auto!important;right:12px!important;left:auto!important;top:9px!important}
+html body header.top .bk{inset-inline-start:12px!important;inset-inline-end:auto!important;right:12px!important;left:auto!important;top:58px!important}
+html body header.top .hsearch{display:none!important}
+
+/* اسم التطبيق: Amiri بيسيب فرجة واضحة بعد الألف في «الخولاجي» — تقفيل بسيط */
+html body header.top h1{letter-spacing:normal!important;font-family:TasbehDisplay,TasbehAmiri,serif!important;font-size:22px!important;font-weight:700!important}
