@@ -176,13 +176,17 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   const loadCharIdx = () => {
     if (charIdx || charIdxLoading) return;
     charIdxLoading = true;
-    const ac = new AbortController();
-    const tm = setTimeout(() => { try { ac.abort(); } catch (_) { } }, 2500);
-    fetch('search-index.json', { cache: 'no-cache', signal: ac.signal })
-      .then(r => r.json())
-      .then(j => { charIdx = Array.isArray(j) ? j : []; })
+    /* ١٨ ديسمبر ٢٠٢٦: مهلة ٨ ثواني ومحاولة تانية — أول فتحة بتبطأ مع تثبيت العامل */
+    const grab = (n) => {
+      const ac = new AbortController();
+      const tm = setTimeout(() => { try { ac.abort(); } catch (_) { } }, 8000);
+      return fetch('search-index.json', { cache: n ? 'reload' : 'no-cache', signal: ac.signal })
+        .then(r => r.json())
+        .finally(() => { clearTimeout(tm); });
+    };
+    grab(0).catch(() => grab(1)).then(j => { charIdx = Array.isArray(j) ? j : []; })
       .catch(() => { charIdx = []; })
-      .finally(() => { clearTimeout(tm); charIdxLoading = false; if (norm(q.value.trim()).length >= 2) runSearch(); });
+      .finally(() => { charIdxLoading = false; if (norm(q.value.trim()).length >= 2) runSearch(); });
   };
   q.addEventListener('input', () => {
     qc.hidden = !q.value;

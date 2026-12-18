@@ -1583,14 +1583,18 @@ function ytHTML(list) {
 let READIN = null;
 async function getReadIn() {
     if (READIN) return READIN;
-    /* سقف زمني: لو الملف علّق (أول فتحة على شبكة بطيئة) منقعدش نستناه — الشاشة كانت بتفضل هيكل فاضي */
-    try {
-        const ctl = new AbortController();
-        const to = setTimeout(() => ctl.abort(), 2500);
-        const r = await fetch('data/read-in.json', { signal: ctl.signal });
-        clearTimeout(to);
-        if (r.ok) READIN = await r.json();
-    } catch (e) { }
+    /* سقف زمني: لو الملف علّق (أول فتحة على شبكة بطيئة) منقعدش نستناه — الشاشة كانت بتفضل هيكل فاضي.
+       ١٨ ديسمبر ٢٠٢٦: المهلة بقت ٨ ثواني، ومعاها محاولة تانية قبل ما نرجع للكاش —
+       أول فتحة عند المستخدم بتصادف تثبيت العامل وكل الطلبات بتبطأ. */
+    for (let attempt = 0; attempt < 2 && !READIN; attempt++) {
+        try {
+            const ctl = new AbortController();
+            const to = setTimeout(() => ctl.abort(), 8000);
+            const r = await fetch('data/read-in.json', { signal: ctl.signal, cache: attempt ? 'reload' : 'default' });
+            clearTimeout(to);
+            if (r.ok) READIN = await r.json();
+        } catch (e) { }
+    }
     if (!READIN) { try { const c = await caches.match('data/read-in.json'); if (c) READIN = await c.json(); } catch (e) { } }
     if (!READIN) READIN = {};
     return READIN;
