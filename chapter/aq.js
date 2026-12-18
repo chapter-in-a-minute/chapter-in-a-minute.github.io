@@ -431,7 +431,16 @@
 
   function aqMountTab(b, n) {
     var host = document.getElementById('aqtab');
-    if (!host) return;
+    if (!host) {
+      /* مفيش سايب مكان للتاب؟ نعمله بنفسنا جوه main — عشان قسم العقيدة يظهر في كل إصحاح */
+      var mainEl = document.querySelector('main') || document.body;
+      if (!mainEl) return;
+      host = document.createElement('div');
+      host.id = 'aqtab';
+      mainEl.appendChild(host);
+    }
+    try { host.setAttribute('data-bid', b.id); host.setAttribute('data-cn', String(n)); } catch (e) { }
+    if (!host.innerHTML || host.innerHTML.indexOf('جارٍ تحميل') < 0) host.innerHTML = '<p class="cap">جارٍ تحميل أبواب العقيدة…</p>';
     Promise.all([aqIndex(), aqRefs()]).then(function (r) {
       var host2 = document.getElementById('aqtab');
       if (!host2) return;
