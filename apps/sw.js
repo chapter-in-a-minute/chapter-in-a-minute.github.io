@@ -1,5 +1,5 @@
 /* تطبيقاتي — service worker: يخزّن الصفحة وأيقونات التطبيقات للعمل بدون إنترنت */
-const BUILD = 'apps-20261218-1255';
+const BUILD = 'apps-20261218-1330';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -8,7 +8,7 @@ function bustReq(req) {
 }
 const CACHE = 'apps-shell-' + BUILD;
 const SHELL = ['/vcons.css?v=1',"/apps/", "/apps/index.html", "/apps/manifest.webmanifest", "/apps/icon-192-v3.png", "/apps/icon-512-v3.png", "/apps/apple-touch-icon-v3.png", "/apps/icon-mark-192-v3.webp", "/apps/favicon-48-v3.png"];
-const ICONS = ["/icons/hub-mark-v2.png", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-occasions.webp", "/icons/t-taamolat.webp", "/icons/card-kapsulat.webp", "/icons/card-tasbeh.webp", "/icons/card-agpeya.webp", "/icons/hub-mark-v2.webp", "/part4/icons/icon-192.png"];
+const ICONS = ["/apps/icon-mark-192-v3.webp", "/icons/card-agpeya.webp", "/icons/card-aqida.png", "/icons/card-bida3.png", "/icons/card-defa3iyat.png", "/icons/card-drasat.png", "/icons/card-kapsulat.webp", "/icons/card-khoulagy.webp", "/icons/card-kitab-eldin.png", "/icons/card-nafsiya.png", "/icons/card-part4.png", "/icons/card-saints.png", "/icons/card-tarbeya.png", "/icons/hub-mark-v2.webp", "/icons/t-chapter.webp", "/icons/t-kapsula.webp", "/icons/t-occasions.webp", "/icons/t-taamolat.webp"];
 const FILES = SHELL.concat(ICONS);
 /* علامة «الكاش ده كامل» — بتتحفظ جوّه الكاش نفسه، والتفعيل بيعتمد عليها قبل ما يمسح نسخة قديمة */
 const MARK = '__complete';
