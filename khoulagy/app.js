@@ -215,9 +215,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function zoomRow() {
     var s = settings();
     return '<div class="zoomrow">' +
-      '<button type="button" data-act="fsm" aria-label="تصغير الخط">أ−</button>' +
+      '<button type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button type="button" data-act="fsn" aria-label="حجم الخط" id="fsv">' + Math.round(s.fs || 100) + '%</button>' +
-      '<button type="button" data-act="fsp" aria-label="تكبير الخط">أ+</button>' +
+      '<button type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
       '<button type="button" data-act="search" aria-label="بحث">بحث</button>' +
       '</div>';
   }

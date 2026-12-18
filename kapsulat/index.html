@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kaps-v107">
+<meta name="app-build" content="kaps-v108">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -928,7 +928,7 @@ async function share(id){
   try{await navigator.clipboard.writeText(url);alert('اتنسخ لينك الصورة')}catch(e){alert(url)}
 }
 async function saveAll(){
-  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v107');let n=0;
+  const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v108');let n=0;
   for(const x of D){for(const u of [MB+'img/'+x.id+'.webp',MB+'th/'+x.id+'.webp']){if(!(await c.match(u)))try{await c.add(new Request(u,{mode:'cors'}))}catch(e){}}
     if(++n%25==0)p.textContent='تم حفظ '+A(n)+' من '+A(D.length)}
   p.textContent='تم حفظ الكل. التطبيق شغال بدون إنترنت.';
@@ -1025,7 +1025,7 @@ if('serviceWorker' in navigator){
 })();</script>
 <script>(function(){var K='ekhah-theme.v1',theme='auto';
 try{var v=localStorage.getItem(K);if(v)theme=JSON.parse(v);}catch(e){}
-var LBL={auto:'الوضع: تلقائي (يتبع النظام)',light:'الوضع: نهاري',dark:'الوضع: ليلي'};
+var LBL={auto:'تغيير الوضع',light:'تغيير الوضع',dark:'تغيير الوضع'};
 function pd(){return window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;}
 function apply(){var dark=theme==='dark'||(theme==='auto'&&pd());var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.dataset.pref=theme;
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#171310':'#fbf6ec');
