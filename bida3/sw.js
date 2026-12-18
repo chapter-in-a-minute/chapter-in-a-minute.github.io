@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261218-1330';
+  var VERSION = 'bida3-20261218-1340';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
@@ -46,6 +46,7 @@
     './data/items/cre-providence.json',
     './data/items/cre-world.json',
     './data/items/docetism.json',
+    './data/items/davinci-code.json',
     './data/items/donatism.json',
     './data/items/ebionism.json',
     './data/items/encratism.json',
