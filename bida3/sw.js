@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261218-1455';
+  var VERSION = 'bida3-20261218-1505';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
@@ -157,6 +157,13 @@
     './data/items/max-michel.json',
     './data/items/buddhism-borrowing.json',
     './data/items/mujaddidun.json',
+    './data/items/bardaisan.json',
+    './data/items/saturninus.json',
+    './data/items/tatian.json',
+    './data/items/beryllus.json',
+    './data/items/lucian-antioch.json',
+    './data/items/hieracas.json',
+    './data/items/magdy-sadek-books.json',
     './data/search.json',
     '/build-watch.js', '/boot-guard.js', '/update-pill.js', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2'
   ];
