@@ -26,3 +26,21 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) main .pillbtn{
   border:1px solid var(--g-gold)!important;color:var(--g-wine)!important;
   -webkit-text-fill-color:var(--g-wine)!important;box-shadow:var(--g-sh)!important;
 }
+
+/* إشعار التحديث من عيلة الاتجاه (أ) */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #up-toast{
+  background:#6d2230!important;background-image:none!important;
+  border:1px solid #d9b978!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-radius:999px!important;box-shadow:0 8px 20px rgba(60,20,25,.35)!important;
+}
+
+/* أدوات النص: سطر واحد مرتب ومسافات أقرب */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) main > .tools{
+  margin:4px 0 0!important;gap:6px!important;flex-wrap:nowrap!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) main > .tools .pillbtn{
+  min-width:0!important;flex:1 1 0!important;padding:0 4px!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .searchbox{
+  margin:8px 0 6px!important;
+}

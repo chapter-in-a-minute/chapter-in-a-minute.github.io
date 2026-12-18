@@ -19,3 +19,10 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .whi{
 html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .btn{background:var(--g-wine)!important;background-image:none!important;border:1px solid var(--g-wine)!important;border-radius:999px!important;color:var(--g-goldl)!important;-webkit-text-fill-color:var(--g-goldl)!important;box-shadow:var(--g-sh)!important}
 html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .btn.ghost{background:#fff!important;border:1px solid var(--g-gold)!important;color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important}
 html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name{color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important}
+
+/* إشعار التحديث من عيلة الاتجاه (أ) */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #up-toast{
+  background:#6d2230!important;background-image:none!important;
+  border:1px solid #d9b978!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-radius:999px!important;box-shadow:0 8px 20px rgba(60,20,25,.35)!important;
+}
