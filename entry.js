@@ -265,17 +265,17 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 (function () {
   if (!('serviceWorker' in navigator)) return;
   var LIGHT = ['agpeya', 'apps', 'aqida', 'bida3', 'defa3iyat', 'drasat', 'kitab-eldin', 'occasions', 'saints', 'tarbeya', 'khoulagy', 'kapsula-editor', 'p-oudq13o7z7f966dgwofy5pig'];
-  var HEAVY = ['chapter', 'kapsulat', 'part4']; /* katamares ريبو تاني ومالوش sw.js هنا */
+  var HEAVY = ['chapter', 'kapsulat', 'part4', 'katamares'];
   function conn() { try { return navigator.connection || {}; } catch (e) { return {}; } }
   function saveData() { var c = conn(); return c.saveData === true; }
   function goodNet() { var c = conn(); var t = c.effectiveType || ''; return !saveData() && (t === '' || t === '4g'); }
   function reg(app) {
     return navigator.serviceWorker.register('/' + app + '/sw.js', { scope: '/' + app + '/' }).catch(function () { return null; });
   }
-  function regList(list, gap) {
+  function regList(list, gap, done) {
     var i = 0;
     (function next() {
-      if (i >= list.length) return;
+      if (i >= list.length) { if (done) done(); return; }
       var app = list[i++];
       reg(app).then(function () { setTimeout(next, gap); });
     })();
@@ -295,17 +295,18 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   }
   function boot() {
     /* الخفيف: على طول */
-    regList(LIGHT, 350);
+    regList(LIGHT, 350, function () { markOfflineReady(); setTimeout(markOfflineReady, 1500); });
     /* التقيل: لو الشبكة كويسة؛ وإلا نستنى تحسّن الشبكة أو وقفة المستخدم */
-    if (goodNet()) { setTimeout(function () { regList(HEAVY, 900); }, 2500); }
+    if (goodNet()) { setTimeout(function () { regList(HEAVY, 900, markOfflineReady); }, 2500); }
     else if (!saveData()) {
       var started = false;
-      var start = function () { if (started) return; started = true; setTimeout(function () { regList(HEAVY, 900); }, 1200); };
+      var start = function () { if (started) return; started = true; setTimeout(function () { regList(HEAVY, 900, markOfflineReady); }, 1200); };
       try { conn().addEventListener('change', function () { if (goodNet()) start(); }); } catch (e) { }
       setTimeout(start, 90000);
     }
     setTimeout(markOfflineReady, 6000);
     setTimeout(markOfflineReady, 20000);
+    try { navigator.serviceWorker.addEventListener('controllerchange', function () { setTimeout(markOfflineReady, 500); }); } catch (err) { }
   }
   if (document.readyState === 'complete') setTimeout(boot, 800);
   else window.addEventListener('load', function () { setTimeout(boot, 800); });

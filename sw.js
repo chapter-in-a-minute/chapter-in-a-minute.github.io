@@ -16,7 +16,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
   var PREFIXES = ["hub-shell-"];
   var SCOPE_PATH = '/';
   var DEPS = ["/vcons.css?v=1"];
-  var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/katamares/", "/bible-characters/", "/saints/", "/drasat/", "/defa3iyat/"];
+  var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/bible-characters/", "/saints/", "/drasat/", "/defa3iyat/"];
   /* ملفات البيت نفسه اللي بتعيش جوه مسار تطبيق تاني: مستثناة من الاستثناء */
   var ALLOW = ["/chapter/books.json", "/saints/7-c014.jpg", "/search-index.json", "/defa3iyat/icons/icon-192.png", "/agpeya/icons/sec-agpeya.png", "/katamares/coptic.js", "/katamares/seasons.js"];
 
@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub-20261218-1520';
+const BUILD = 'hub-20261218-1530';
 const SHELL = 'hub-shell-' + BUILD;
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
