@@ -688,7 +688,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return 0;
   }
   /* الجملة الواحدة بتبقى فيها قبطي وعربي مع بعض: بنقسّمها لمقاطع لغة */
+  var AR_STRONG = /(^|\s)(الذي|التي|الذين|اللهم|أن نقول|إن|أن|هذا|هذه)(\s|$)/;
   function langRuns(text) {
+    /* جملة فيها كلمة عربية صريحة تبقى عربي، حتى لو فيها كلمة قبطية مكتوبة بحروف عربية */
+    if (AR_STRONG.test(String(text || ''))) return [{ v: -1, t: String(text) }];
     var raw = String(text == null ? '' : text).split(/\s+/), toks = [], votes = [], i;
     for (i = 0; i < raw.length; i++) { if (raw[i]) { toks.push(raw[i]); votes.push(langOfWord(raw[i])); } }
     if (!toks.length) return [];
