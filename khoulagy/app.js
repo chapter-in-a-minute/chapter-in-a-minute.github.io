@@ -1346,6 +1346,22 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         if (x < window.innerWidth / 2) readerGo(1); else readerGo(-1);
       }, { passive: true });
     }
+    if (parts[0] === 'r' && !document.body.dataset.rdclick) {
+      document.body.dataset.rdclick = '1';
+      var lastTouch = 0;
+      document.addEventListener('touchend', function () { lastTouch = Date.now(); }, { passive: true });
+      document.addEventListener('click', function (e) {
+        if (!/^#\/r\//.test(location.hash)) return;
+        if (Date.now() - lastTouch < 800) return;
+        if (e.pointerType === 'touch') return;
+        if (e.button) return;
+        var t = e.target;
+        if (t && t.closest && t.closest('a,button,input,textarea,select,label,.appbar,.rdtop,.rdpager,.rdtools,.rdfind,.rdsheet,.chip,.pn,footer')) return;
+        var sel = window.getSelection && window.getSelection();
+        if (sel && String(sel).length > 1) return;
+        readerGo(e.clientX < window.innerWidth / 2 ? 1 : -1);
+      });
+    }
     if (parts[0] === 'r' && !document.body.dataset.rdkeys) {
       document.body.dataset.rdkeys = '1';
       document.addEventListener('keydown', function (e) {

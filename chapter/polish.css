@@ -712,7 +712,8 @@ html body #app#app#app#app.p-hero-page{overflow-x:clip!important}
 
 /* ٢٧) ألوان أسماء الأسفار وأرقام الإصحاحات (قرار أبونا 9:03)
    نهاري: الأسطح فاتحة → نبيتي #800020 | ليلي: أبيض #ffffff */
-html body #app#app#app#app .p-bkn,
+/* 18 ديسمبر 2026: .p-bkn اتشال من هنا — عنوان الهيدر بياخد حبر الستارة الذهبي من gold-card.css.
+   لو رجع هنا، أي تغيير في ترتيب التحميل بيرجّعه نبيتي على نبيتي. */
 html body #app#app#app#app .p-h-k,
 html body #app#app#app#app .appbar-chip-t,
 html body #app#app#app#app .cdxcta .t .n,
