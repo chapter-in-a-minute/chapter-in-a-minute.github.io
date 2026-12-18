@@ -163,9 +163,11 @@ html[data-theme="night"] body .reading .rl-pr,html[data-theme="dark"] body .read
 html[data-theme="night"] body .reading .rl-dk,html[data-theme="dark"] body .reading .rl-dk{--rl-c:#e5bd6a;--rl-bg:rgba(229,189,106,.08)}
 html[data-theme="night"] body .reading .rl-pp,html[data-theme="dark"] body .reading .rl-pp{--rl-c:#9fc6d4;--rl-bg:rgba(159,198,212,.08)}
 
-html body .reading p.rub{font-family:"HubPlex",sans-serif;font-size:calc(15px * var(--fs) / 100);
-  line-height:1.85;color:var(--mut);border-inline-start:3px solid var(--gold);
+html body .reading p.rub{font-family:"HubPlex",sans-serif;font-size:calc(14px * var(--fs) / 100);
+  line-height:1.8;color:#8f5560;border-inline-start:3px solid rgba(176,141,63,.55);
   padding:2px 10px 2px 0;margin:0 0 12px;text-align:start}
+/* إخفاء التوجيه الطقسي بالزرار — النص ما بيتغيّرش، بيتخفي بس */
+html.rub-off body .reading p.rub{display:none}
 html body .reading p.rub::before{content:"◇";color:var(--gold);font-size:.9em;margin-inline-end:6px;vertical-align:middle}
 html[data-theme="night"] body .reading p.rub,html[data-theme="dark"] body .reading p.rub{color:#b3a693}
 

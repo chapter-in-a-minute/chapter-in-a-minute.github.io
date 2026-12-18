@@ -180,11 +180,17 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       toolButtons(null) +
       '</div>';
   }
+  /* التوجيه الطقسي ظاهر دايمًا افتراضيًا (زي الكتاب المطبوع)، والزرار بيخفيه */
+  function applyRub(on) {
+    document.documentElement.classList.toggle('rub-off', !on);
+  }
+
   function toolButtons(marked, skipNight) {
     var s = settings();
     return '<div class="tools">' +
       '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
+      '<button class="tbtn rubt' + (settings().rub === false ? '' : ' on') + '" type="button" data-act="rub" aria-label="إظهار/إخفاء التوجيه الطقسي" aria-pressed="' + (settings().rub === false ? 'false' : 'true') + '">◇</button>' +
       (skipNight ? '' : '<button class="tbtn hthm' + (s.night ? ' on' : '') + '" type="button" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>') +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
       '</div>';
@@ -707,7 +713,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         var txt = seg.text, role = seg.role;
         if (role) txt = txt.replace(RROLE_HEAD, '');
         sentencesOf(txt).forEach(function (s) {
-          if (!role && isRubricSentence(s)) { units.push({ k: 'rub', t: s }); return; }
+          /* التوجيه الطقسي بيتفصل عن نص الصلاة حتى لو جوه بلوك كاهن/شماس/شعب */
+          if (isRubricSentence(s)) { units.push({ k: 'rub', t: s }); return; }
           langRuns(s).forEach(function (r) {
             units.push({ k: r.v === 1 ? 'cop' : 'ar', t: r.t, role: role });
           });
@@ -1750,6 +1757,16 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         if (!ns[ni].classList.contains('hthm')) ns[ni].textContent = s.night ? '☀' : '☾';
       }
     }
+    else if (act === 'rub') {
+      s.rub = (s.rub === false) ? true : false;
+      setSettings(s);
+      applyRub(s.rub !== false);
+      var rb = document.querySelectorAll('[data-act="rub"]');
+      for (var ri = 0; ri < rb.length; ri++) {
+        rb[ri].classList.toggle('on', s.rub !== false);
+        rb[ri].setAttribute('aria-pressed', s.rub !== false ? 'true' : 'false');
+      }
+    }
     else if (act === 'mark') {
       var parts = location.hash.replace(/^#/, '').split('/').filter(Boolean);
       if (parts[0] === 'i') {
@@ -1769,6 +1786,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var fm = location.search.match(/[?&]fs=(\d+)/);
     if (fm) { s0.fs = Math.max(80, Math.min(170, parseInt(fm[1], 10) || 100)); save(K_SET, s0); }
     applySettings(s0);
+    applyRub(s0.rub !== false);
     view.innerHTML = '<div class="loading">بنجهّز الخولاجي…</div>';
     Promise.all([
       getJSON('data/index.json'),
