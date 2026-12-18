@@ -93,13 +93,27 @@
       var cached = lsGet(K_IT + id);
       var cachedOk = cached && cached.data && cached.data.id === id && bnum(cached.build) >= bnum(idx.build);
       if (cachedOk) { MEM[id] = cached.data; aqItemSync(id); return cached.data; }
-      return jget(SNAP + 'items/' + id + '.json', 15000).then(function (snap) {
-        if (snap && snap.id === id) { MEM[id] = snap; aqItemSync(id); return snap; }
-        if (cached && cached.data && cached.data.id === id) { MEM[id] = cached.data; aqItemSync(id); return cached.data; }
-        return jget(LIVE + 'data/items/' + id + '.json', 15000).then(function (live) {
-          if (live && live.id === id) { MEM[id] = live; lsSet(K_IT + id, { build: idx.build, data: live }); }
-          return live || null;
+      /* ١٨ ديسمبر ٢٠٢٦: أول زيارة، عامل إصحاح بيبقى بيثبّت وبيحجز طلبات مساره، فنسخة
+         bida3-data كانت بتاخد ١٨ ثانية (مقاسة) والبند يبان مكسور. بنطلب النسختين مع بعض
+         وأول واحدة توصل سليمة هي اللي بترسم، والحيّ بيتخزّن عشان المرة الجاية. */
+      var haveCached = !!(cached && cached.data && cached.data.id === id);
+      return new Promise(function (resolve) {
+        var settled = false;
+        function take(j, from) {
+          if (settled || !j || j.id !== id) return;
+          settled = true;
+          MEM[id] = j;
+          if (from === 'live') lsSet(K_IT + id, { build: idx.build, data: j });
+          resolve(j);
+        }
+        if (haveCached) { MEM[id] = cached.data; resolve(cached.data); return; }
+        jget(SNAP + 'items/' + id + '.json', 20000).then(function (snap) {
+          if (snap && snap.id === id) { aqItemSync(id); take(snap, 'snap'); }
         });
+        jget(LIVE + 'data/items/' + id + '.json', 20000).then(function (live) {
+          if (live && live.id === id) { take(live, 'live'); }
+        });
+        setTimeout(function () { if (!settled) { settled = true; resolve(null); } }, 20000);
       });
     });
   }
