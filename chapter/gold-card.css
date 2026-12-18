@@ -69,6 +69,7 @@
   --gc-card-bg:#ffffff;
   --gc-card-line:#e3c98a;
   --gc-card-shadow:0 2px 6px rgba(90,60,30,.10);
+  --gc-verse-shadow:0 1px 2px rgba(77,53,51,.06);
   --gc-btn-bg:#ffffff;
   --gc-btn-line:#d9b978;
   --gc-btn-ink:#6d2230;
@@ -247,6 +248,14 @@ html body #app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt.on{
   transform:none!important;
 }
 html body #app#app#app#app#app#app .tabs .btn.tabt .ti{display:none!important}
+/* التبويبات المثبّتة تحجب سطور الصفحة أثناء التمرير، من غير قصّ أسماء الأقسام. */
+html body #app#app#app#app#app#app .tabs:not(.booktabs){background:var(--gc-paper)!important}
+html body #app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt{
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
 
 /* ---------- ٦) أدوات القراءة والتنقّل ---------- */
 html body #app#app#app#app#app#app .rrow2{gap:6px!important}
@@ -314,7 +323,8 @@ html body #app#app#app#app#app#app .rnav .navc.nx .navi{
 /* ---------- ٧) كارت الآية: أبيض بإطار ذهبي رفيع وظل خفيف ---------- */
 html body #app#app#app#app#app#app #vlist .v{
   display:grid!important;
-  grid-template-columns:auto 1fr!important;
+  grid-template-columns:auto minmax(0,1fr)!important;
+  overflow-wrap:anywhere;
   gap:0 10px!important;
   align-items:start!important;
   background:var(--gc-card-bg)!important;
@@ -323,7 +333,7 @@ html body #app#app#app#app#app#app #vlist .v{
   border-radius:var(--gc-r-inner)!important;
   padding:12px!important;
   margin:0 0 12px!important;
-  box-shadow:var(--gc-card-shadow)!important;
+  box-shadow:var(--gc-verse-shadow,var(--gc-card-shadow))!important;
   color:var(--gc-ink)!important;
   -webkit-text-fill-color:currentColor!important;
   font-size:calc(21.6px*var(--z))!important;
@@ -340,7 +350,7 @@ html body #app#app#app#app#app#app #vlist .v:hover{background:var(--gc-card-bg)!
 html body #app#app#app#app#app#app #vlist .v.sel{
   background:var(--gc-card-bg)!important;
   border-color:var(--gc-btn-line)!important;
-  box-shadow:inset 3px 0 0 var(--gc-title),var(--gc-card-shadow)!important;
+  box-shadow:inset 3px 0 0 var(--gc-title),var(--gc-verse-shadow,var(--gc-card-shadow))!important;
 }
 
 /* ---------- ٨) باقي أسطح الصفحة: نفس الورق والإطار ---------- */

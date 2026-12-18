@@ -63,36 +63,35 @@ html[data-theme=dark] body #app#app#app#app#app#app #vlist .v .kjvt{
 /* الآية اللي فيها ترجمة: مسافة تحتية أوسع شوية عشان السطرين ما يلزقوش */
 #app #vlist.kjv-on .v{padding-bottom:14px!important}
 
-/* ---------- زرار «إظهار الترجمة» ---------- */
-/* صف لوحده تحت زرارَي وضع القراءة والصوت: بيضاوي زي باقي أزرار إصحاح،
-   بنفس الذهبي/النبيتي، ومساحة لمس ٤٦px */
-html body #app#app#app#app#app#app .rrow2.kjvrow{margin-top:6px!important}
-html body #app#app#app#app#app#app .rrow2.kjvrow .btn{
-  flex:1 1 100%!important;
-  width:100%!important;
+/* أدوات القراءة: زرّان أو ثلاثة متساوية في صف واحد. لا يتغيّر ترتيب الأزرار أو عملها. */
+html body #app#app#app#app#app#app .rtools{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  column-gap:6px!important;
+  width:100%;
+  max-width:none;
+}
+html body #app#app#app#app#app#app .rtools .rrow2{display:contents!important}
+html body #app#app#app#app#app#app .rtools .rrow2 .btn{
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
   min-height:46px!important;
-  border-radius:999px!important;
-  border:1px solid var(--gc-btn-line,#d9b978)!important;
-  background:var(--gc-btn-bg,#fff)!important;
-  background-image:none!important;
-  color:var(--gc-btn-ink,#6d2230)!important;
-  -webkit-text-fill-color:currentColor!important;
-  box-shadow:var(--gc-card-shadow)!important;
-  font-size:calc(15px*var(--z))!important;
-  font-weight:700!important;
+  height:auto!important;
+  padding:5px 6px!important;
+  gap:4px!important;
+  white-space:normal!important;
+  text-align:center;
+  line-height:1.25!important;
+  overflow:visible!important;
 }
-html body #app#app#app#app#app#app .rrow2.kjvrow .btn.on{
-  background:var(--gc-btn-on-bg,#6d2230)!important;
-  border-color:var(--gc-btn-on-bg,#6d2230)!important;
-  color:var(--gc-btn-on-ink,#e8c98a)!important;
-  -webkit-text-fill-color:currentColor!important;
+html body #app#app#app#app#app#app .rtools .rrow2 .btn span{
+  min-width:0;
+  overflow-wrap:anywhere;
 }
-html body #app#app#app#app#app#app .rrow2.kjvrow .btn .ti{
-  width:17px!important;
-  height:17px!important;
-  flex:none!important;
-}
-html body #app#app#app#app#app#app .rrow2.kjvrow .btn:active{transform:scale(.99)}
+html body #app#app#app#app#app#app .rtools .rrow2 .btn .ti{flex:none!important}
 
 /* على الشاشات الضيقة: مفيش سكرول أفقي، والنص بيلف */
 @media (max-width:400px){
