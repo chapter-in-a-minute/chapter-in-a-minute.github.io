@@ -316,3 +316,16 @@ html body .reading .c2col .rl>p{margin:0}
 html body .reading .c2col .rl .rt{font-size:.52em;padding:0 7px;margin-inline-end:5px}
 html body .reading .c2col p{margin:0 0 .4em}
 html body .reading .c2.one .c2col .rl{margin:0 0 12px;padding:8px 12px 8px 10px}
+
+/* ===== القلم القبطي (Noto Sans Coptic — SIL OFL 1.1) ===== */
+@font-face{font-family:"NotoCoptic";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/noto-coptic-400.woff2") format("woff2")}
+html body .reading .c2cp.cop,html body .reading .c2cp.cop p{
+  font-family:"NotoCoptic","TasbehNaskh","HubPlex",serif;font-size:calc(20px * var(--fs) / 100);
+  line-height:2.0;direction:ltr;text-align:left}
+html body .reading .c2.one .c2cp.cop p{font-size:calc(23px * var(--fs) / 100)}
+html body .reading .c2cap .c2tg{display:flex;gap:4px;justify-content:center;align-items:center}
+html body .reading .c2cap .c2tg button{font-family:"HubPlex",sans-serif;font-size:10px;line-height:1.7;
+  padding:0 8px;border-radius:999px;border:1px solid var(--gold);background:var(--card);color:var(--mut);cursor:pointer}
+html body .reading .c2cap .c2tg button.on{background:#7c2233;border-color:#7c2233;color:#fff}
+html[data-theme="night"] body .reading .c2cap .c2tg button.on,html[data-theme="dark"] body .reading .c2cap .c2tg button.on{background:#e39bb0;border-color:#e39bb0;color:#2b2118}

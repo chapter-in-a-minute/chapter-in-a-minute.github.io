@@ -740,9 +740,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     b[0] = rest.replace(/^\s+/, '');
     return b;
   }
+  var COPMODE = (function () { try { var v = localStorage.getItem('khoulagy.copmode'); return v === 'arabic' ? 'arabic' : 'script'; } catch (e) { return 'script'; } })();
   function colsHTML(blocks, title) {
     var units = flowUnits(stripLeadNum(blocks, title));
-    var h = '', row = { ar: [], cop: [] }, hasCop = false, two = false;
+    var h = '', row = { ar: [], cop: [], copScript: [] }, hasCop = false, hasScript = false, two = false;
     var pend = { role: null, parts: [] };
     function flushSpeech() {
       if (!pend.parts.length) {
@@ -754,12 +755,17 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       pend = { role: null, parts: [] };
     }
     function flush() {
-      if (!row.ar.length && !row.cop.length) { row = { ar: [], cop: [] }; return; }
+      if (!row.ar.length && !row.cop.length && !row.copScript.length) { row = { ar: [], cop: [], copScript: [] }; return; }
       var ar = row.ar.length ? '<div class="c2col c2ar">' + row.ar.join('') + '</div>' : '';
-      var cp = row.cop.length ? '<div class="c2col c2cp"><p>' + renderPara(row.cop.join(' ')) + '</p></div>' : '';
+      var cp = '';
+      if (row.cop.length) {
+        var sc = row.copScript && row.copScript.length ? row.copScript.join(' ') : '';
+        var body = (COPMODE === 'script' && sc) ? sc : row.cop.join(' ');
+        cp = '<div class="c2col c2cp' + ((COPMODE === 'script' && sc) ? ' cop' : '') + '"><p>' + renderPara(body) + '</p></div>';
+      }
       if (ar && cp) two = true;
       h += '<div class="c2' + ((ar && cp) ? '' : ' one') + '">' + ar + cp + '</div>';
-      row = { ar: [], cop: [] };
+      row = { ar: [], cop: [], copScript: [] };
     }
     units.forEach(function (u) {
       if (u.k === 'rub') {
@@ -773,7 +779,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     });
     flushSpeech(); flush();
     if (hasCop && two) {
-      h = '<div class="c2cap"><span>العربي</span><span>القبطي</span></div>' + h;
+      var tg = hasScript
+        ? '<span class="c2tg"><button type="button" data-copmode="script" class="' + (COPMODE === 'script' ? 'on' : '') + '">قبطي</button>' +
+          '<button type="button" data-copmode="arabic" class="' + (COPMODE !== 'script' ? 'on' : '') + '">عربي</button></span>'
+        : 'القبطي';
+      h = '<div class="c2cap"><span>العربي</span><span>' + tg + '</span></div>' + h;
     }
     return h;
   }
