@@ -192,4 +192,4 @@ self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new
     }
 if(u.pathname.indexOf('/p-oudq13o7z7f966dgwofy5pig/patterns/')===0)return;
 if(e.request.mode==='navigate'){healShell();const KEY=u.origin+u.pathname;e.respondWith(fetch(e.request,{cache:'reload'}).then(r=>{if(good(r)){const cp=r.clone();caches.open(C).then(c=>c.put(KEY,cp)).catch(()=>{})}return r}).catch(()=>caches.open(C).then(async c=>{const exact=await c.match(KEY,{ignoreSearch:true});if(exact&&exact.ok)return exact;const shell=await c.match('./');return (shell&&shell.ok)?shell:offline()})));return}
-e.respondWith(caches.match(e.request).then(r=>(r&&r.ok)?r:fetch(e.request).then(n=>{keep(e.request,n);return n}).catch(()=>caches.match('./'))))});
+e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r=>(r&&r.ok)?r:fetch(e.request).then(n=>{keep(e.request,n);return n}).catch(()=>caches.match('./'))))});
