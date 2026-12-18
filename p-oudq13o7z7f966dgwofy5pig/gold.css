@@ -33,7 +33,6 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #up-toast{
   border:1px solid #d9b978!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
   border-radius:999px!important;box-shadow:0 8px 20px rgba(60,20,25,.35)!important;
 }
-
 /* أدوات النص: سطر واحد مرتب ومسافات أقرب */
 html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) main > .tools{
   margin:4px 0 0!important;gap:6px!important;flex-wrap:nowrap!important;
