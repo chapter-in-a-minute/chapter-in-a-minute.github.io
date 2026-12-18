@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261218-1505';
+  var VERSION = 'bida3-20261218-1515';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
@@ -164,6 +164,7 @@
     './data/items/lucian-antioch.json',
     './data/items/hieracas.json',
     './data/items/magdy-sadek-books.json',
+    './data/items/tritheism.json',
     './data/search.json',
     '/build-watch.js', '/boot-guard.js', '/update-pill.js', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2'
   ];
