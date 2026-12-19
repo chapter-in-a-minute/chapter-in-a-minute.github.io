@@ -51,15 +51,18 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const ytURL = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
   /* ١٩ ديسمبر ٢٠٢٦ (طلب أبونا): صورة الحلقة نفسها مصغّرة بدل لوجو يوتيوب — متخزّنة أوفلاين في thumbs/،
      ولو الصورة مش موجودة بيرجع للدايرة الحمرا زي الأول. */
-  const ytIco = id => `<span class="ytplay" aria-hidden="true"><img class="ytthumb" alt="" loading="lazy" decoding="async" src="thumbs/${encodeURIComponent(id)}.jpg" onload="this.parentNode.classList.add('has-thumb')" onerror="this.parentNode.classList.add('no-thumb');this.remove()"></span>`;
+    /* ١٩ ديسمبر ٢٠٢٦ (طلب أبونا): العظة مسموعة مش مرئية — أيقونة صوت (سماعة) SVG بخط واحد،
+     وصورة الحلقة بقت عنصر صغير جانب الزر مش بدل الأيقونة. */
+  const SND_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15a2 2 0 0 0 2 2h1v-4H6a2 2 0 0 0-2 2z"/><path d="M20 15a2 2 0 0 1-2 2h-1v-4h1a2 2 0 0 1 2 2z"/></svg>';
+  const ytIco = id => `<span class="sndico" aria-hidden="true">${SND_SVG}</span><img class="ytthumb-sm" alt="" loading="lazy" decoding="async" src="thumbs/${encodeURIComponent(id)}.jpg" onerror="this.remove()">`;
   function ytBlock(sid, name) {
     const list = (YT.map && YT.map[sid + '|' + name]) || [];
     if (!list.length) return '';
     if (list.length === 1) {
       const v = list[0];
-      return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer">${ytIco(v.i)}<span class="ytt"><span class="ytlbl">شوف العظة</span><span class="ytd">${esc(v.d)} · يوتيوب</span></span></a>`;
+      return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer">${ytIco(v.i)}<span class="ytt"><span class="ytlbl">اسمع العظة</span><span class="ytd">${esc(v.d)} · مسموعة</span></span></a>`;
     }
-    return `<div class="ytbox"><div class="ythd">${ytIco(list[0].i)}<span class="ytlbl">شوف العظة</span><span class="ytn">${ar(list.length)} عظات</span></div>` +
+    return `<div class="ytbox"><div class="ythd">${ytIco(list[0].i)}<span class="ytlbl">اسمع العظة</span><span class="ytn">${ar(list.length)} عظات</span></div>` +
       list.map(v => `<a class="ytr" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer">${ytIco(v.i)}<span class="ytt"><span class="yttx">${esc(v.t)}</span><span class="ytd">${esc(v.d)}</span></span></a>`).join('') + '</div>';
   }
   if (LITE) {

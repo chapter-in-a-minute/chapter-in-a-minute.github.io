@@ -1996,3 +1996,14 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
    بهوامش متساوية يمين وشمال — نفس عرض وارتفاع ومسافة الصفوف اللي فوقهم. */
 .tchoice{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:12px auto 8px!important;max-width:720px!important;width:100%!important;padding:0!important;box-sizing:border-box!important}
 @media(min-width:700px){.tchoice{max-width:600px!important;margin:14px auto 8px!important}}
+/* ١٩ ديسمبر ٢٠٢٦ (طلب أبونا): زر العظة أيقونته صوت (سماعة SVG بخط واحد) — مش يوتيوب ولا صورة حلقة */
+.ytb .sndico,.ythd .sndico,.ytr .sndico{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border-radius:50%;background:var(--tealbg,#e6f4f1);border:1.5px solid var(--teal,#0f766e);color:var(--teal,#0f766e)}
+.ytb .sndico svg,.ythd .sndico svg,.ytr .sndico svg{width:19px;height:19px;display:block}
+.ytb .ytthumb-sm,.ythd .ytthumb-sm,.ytr .ytthumb-sm{width:30px;height:30px;flex:0 0 auto;border-radius:8px;object-fit:cover;border:1px solid rgba(15,118,110,.25)}
+.ytb .ytplay,.ythd .ytplay,.ytr .ytplay{display:none!important}
+/* زر العظة: صف واحد — أيقونة صوت + النص + صورة صغيرة، مش كارت صورة كبير */
+.ytb{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important}
+.ytb .ytt{order:0!important;flex:1 1 auto!important;align-items:flex-start!important;min-width:0!important}
+.ytb .ytlbl{font-size:15px!important;font-weight:800!important;color:#0f766e!important}
+.ytb .ytd{font-size:12.5px!important;color:#5b6b68!important}
+.ytb .ytcover,.ytb .ytring,.ytb .ytchip{display:none!important}

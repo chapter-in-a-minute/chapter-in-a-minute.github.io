@@ -1027,3 +1027,11 @@ html[data-theme=dark] .sermon .item.verse .ix[data-vlong],html[data-theme=night]
 #app .ythd .ytplay.has-thumb::after,
 #app .ytr .ytplay.has-thumb::after,
 #app header.top[data-appbar] .ytb .ytplay.has-thumb::after{display:none!important;content:none!important}
+/* ١٩ ديسمبر ٢٠٢٦ (طلب أبونا): زر العظة أيقونته صوت (سماعة SVG) مش يوتيوب */
+.ytb .sndico,.ythd .sndico,.ytr .sndico{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border-radius:50%;background:#e6f4f1;border:1.5px solid #0f766e;color:#0f766e}
+.ytb .sndico svg,.ythd .sndico svg,.ytr .sndico svg{width:19px;height:19px;display:block}
+.ytb .ytthumb-sm,.ythd .ytthumb-sm,.ytr .ytthumb-sm{width:30px;height:30px;flex:0 0 auto;border-radius:8px;object-fit:cover;border:1px solid rgba(15,118,110,.25)}
+.ytb .ytplay,.ythd .ytplay,.ytr .ytplay{display:none!important}
+.ytb{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important}
+.ytb .ytt{order:0!important;flex:1 1 auto!important;align-items:flex-start!important;min-width:0!important}
+.ytb .ytlbl{font-size:15px!important;font-weight:800!important;color:#0f766e!important}
