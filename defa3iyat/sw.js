@@ -163,10 +163,10 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-const BUILD = 'dfa-20261219-2380';
+const BUILD = 'dfa-20261219-2390';
 var V = BUILD;
 var FILES = ['/vcons.css?v=1',
-  './', 'index.html', 'app.css?v=v0340', 'gold.css?v=dfa-20261219-1055', 'df2.css?v=dfa-20261219-2380', 'sakinah.css?v=dfa-20261219-2380', 'data/add1.json', 'pascha.css?v=v0340', 'df.css?v=v0340', 'app.js?v=dfa-20261219-2380',
+  './', 'index.html', 'app.css?v=v0340', 'gold.css?v=dfa-20261219-1055', 'df2.css?v=dfa-20261219-2390', 'sakinah.css?v=dfa-20261219-2390', 'data/add1.json', 'data/sproul.json', 'pascha.css?v=v0340', 'df.css?v=dfa-20261219-2390', 'app.js?v=dfa-20261219-2390',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-192-flat.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
   'data/axes.json', 'data/books.json', 'data/verses.json', 'data/build.json',

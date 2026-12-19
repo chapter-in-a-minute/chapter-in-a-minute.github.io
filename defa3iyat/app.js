@@ -145,6 +145,9 @@
     });
     h += '<button class="df-ax df-ax-v" type="button" data-verse="1">' +
       '<span class="df-axn">' + BOOKS.length + ' سفر</span><span class="df-axt">الآيات بحسب الأسفار</span></button>';
+    /* ٢٠ ديسمبر ٢٠٢٦ (قرار أبونا): قسم منفصل «آر سي سبرول» — reformed، غير مدموج مع الآباء ولا مع القمص تادرس */
+    h += '<button class="df-ax df-ax-sp" type="button" data-sproul="1">' +
+      '<span class="df-axn">33</span><span class="df-axt">آر سي سبرول</span></button>';
     h += '</div>';
     h += '<div id="dfpanel" class="df-panel"' + (OPEN_AXIS ? '' : ' hidden') + '></div>';
     h += '<div class="df-foot">تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span></div>';
@@ -161,6 +164,8 @@
         if (OPEN_AXIS) openAxisPanel();
         return;
       }
+      var sp = e.target.closest('[data-sproul]');
+      if (sp) { location.hash = '#/sproul'; return; }
       var v = e.target.closest('[data-verse]');
       if (v) location.hash = '#/v';
     });
@@ -442,6 +447,44 @@
     ['copticocc.org', 'https://copticocc.org/', 'مقالات مختصرة'],
     ['arabchurch.com — الدفاعيات', 'https://arabchurch.com/apologetics', 'فهرس اعتراضات بحسب السفر']
   ];
+  /* ---------- آر سي سبرول (قسم منفصل) ---------- */
+  var SPROUL = null;
+  function sproulView() {
+    var h = appbar('آر سي سبرول', '', '#/', toolsRow());
+    h += '<article class="df-art df-sproul"><div class="df-load">جارٍ التحميل…</div></article>';
+    VIEW.innerHTML = h;
+    bindChrome();
+    (SPROUL ? Promise.resolve(SPROUL) : fetch('data/sproul.json').then(function (r) { return r.json(); }).then(function (j) { SPROUL = j; return j; }))
+      .then(function (d) {
+        var n = 0; (d.axes || []).forEach(function (a) { n += (a.quotes || []).length; });
+        var x = '<article class="df-art df-sproul">';
+        x += '<div class="df-sp-head"><h1 class="df-sp-name">' + esc(d.author_ar || 'آر سي سبرول') + '</h1>' +
+             '<span class="df-sp-badge">reformed</span></div>';
+        x += '<p class="df-sp-note">قسم منفصل باسمه ومصدره، مكتوب فيه أنه reformed؛ غير مدموج مع الآباء ولا مع القمص تادرس يعقوب ملطي.</p>';
+        x += '<p class="df-sp-meta">' + n + ' اقتباسًا في ' + (d.axes || []).length + ' محاور · النص الإنجليزي حرفي من المصدر، والعربية للعرض.</p>';
+        (d.axes || []).forEach(function (a) {
+          x += '<div class="df-sec df-sp-sec"><div class="df-lbl">' + esc(a.title || '') + '</div>';
+          (a.quotes || []).forEach(function (q) {
+            x += '<article class="df-sp-q">';
+            x += '<p class="df-sp-t">' + esc(q.title || '') + '</p>';
+            x += '<p class="df-sp-ar">' + esc(q.ar || '') + '</p>';
+            if (q.en) x += '<p class="df-sp-en" dir="ltr" lang="en">' + esc(q.en) + '</p>';
+            x += '<p class="df-sp-ref" dir="ltr">' + esc(q.ref_book || '') + (q.ref_locator ? ' · ' + esc(q.ref_locator) : '') + '</p>';
+            if (q.why) x += '<p class="df-sp-why">' + esc(q.why) + '</p>';
+            x += '</article>';
+          });
+          x += '</div>';
+        });
+        x += '</article>';
+        VIEW.innerHTML = appbar('آر سي سبرول', '', '#/', toolsRow()) + x;
+        bindChrome();
+      })
+      .catch(function () {
+        VIEW.innerHTML = appbar('آر سي سبرول', '', '#/', toolsRow()) + '<div class="df-box">تعذّر تحميل القسم. تأكد من الاتصال في أول فتح.</div>';
+        bindChrome();
+      });
+  }
+
   function aboutView() {
     var h = appbar('عن التطبيق', '', '#/', toolsRow());
     h += '<article class="df-art df-about">';
@@ -502,6 +545,7 @@
       if (p[0] === 'i' && p[1] && p[2]) { itemView(p[1], p[2]); return; }
       if (p[0] === 's') { searchView(); return; }
       if (p[0] === 'about') { aboutView(); return; }
+      if (p[0] === 'sproul') { sproulView(); return; }
       if (p[0] === 'v') {
         if (p.length === 1) verseBooksView();
         else if (p.length === 2) verseChaptersView(p[1]);

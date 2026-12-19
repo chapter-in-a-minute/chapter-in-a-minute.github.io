@@ -370,3 +370,18 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 #app#app#app .back.back,#app#app#app .mico.mico,#app#app#app .ib.ib,
 #app#app#app .railb.railb,#app#app#app .more.more,#app#app#app .allbtn.allbtn{
   min-width:44px!important;min-height:44px!important}
+
+/* ٢٠ ديسمبر ٢٠٢٦: قسم «آر سي سبرول» — سطر إنجليزي/مرجع لاتيني LTR منفصل، والباقي RTL */
+.df-sp-head{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .4rem}
+.df-sp-name{font-size:1.15rem;margin:0}
+.df-sp-badge{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.72rem;letter-spacing:.04em;border:1px solid currentColor;border-radius:999px;padding:.1rem .5rem;opacity:.85}
+.df-sp-note{font-size:.9rem;line-height:1.8;opacity:.85;margin:.1rem 0 .35rem}
+.df-sp-meta{font-size:.85rem;opacity:.75;margin:0 0 .8rem}
+.df-sp-sec{margin:.9rem 0 0}
+.df-sp-q{border:1px solid var(--df-line,#e3d6cb);border-radius:.7rem;padding:.65rem .7rem;margin:.55rem 0;overflow-wrap:anywhere}
+.df-sp-t{font-weight:700;margin:0 0 .3rem}
+.df-sp-ar{margin:0 0 .35rem;line-height:1.9}
+.df-sp-en{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.85rem;line-height:1.6;opacity:.85;margin:.2rem 0 .3rem;overflow-wrap:anywhere}
+.df-sp-ref{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.78rem;opacity:.7;margin:0;overflow-wrap:anywhere}
+.df-sp-why{font-size:.88rem;line-height:1.8;margin:.35rem 0 0;opacity:.9}
+.df-ax-sp .df-axn{background:var(--df-gold,#b08d57);color:#fff}

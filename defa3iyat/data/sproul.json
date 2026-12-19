@@ -1,0 +1,422 @@
+{
+ "author": "R.C. Sproul",
+ "author_ar": "آر سي سبرول",
+ "tradition": "reformed",
+ "tradition_note": "قسم منفصل باسمه ومصدره، مكتوب فيه أنه reformed؛ غير مدموج مع الآباء ولا مع القمص تادرس يعقوب ملطي.",
+ "source_file": "https://files.instinct.com/1kygk2umepn1-r-c-sproul",
+ "quote_rule": "كل نص إنجليزي حرفي من المصدر، والترجمة العربية للعرض، والمرجع مع كل اقتباس.",
+ "axes": [
+  {
+   "title": "١. مهمة الدفاعيات",
+   "note": null,
+   "quotes": [
+    {
+     "id": 1,
+     "title": "ما هي الدفاعيات",
+     "ar": "مهمة الدفاعيات، أو علم الدفاعيات، تتعلق أولًا بتقديم دفاع عقلي عن ادعاءات الإيمان بالحق.",
+     "en": "The task or science of Christian apologetics is primarily concerned with providing an intellectual defense of the truth claims of the faith.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ١: The Task of Apologetics",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ١: The Task of Apologetics",
+     "why": "تعريف مختصر يصلح مفتاحًا للقسم كله في التطبيق."
+    },
+    {
+     "id": 2,
+     "title": "الدفاع ليس مباراة جدل",
+     "ar": "لهذا السبب، الدفاعيات ليست مجرد كسب جدال، بل كسب نفوس.",
+     "en": "Apologetics, for this reason, is not merely about winning an argument. It is about winning souls.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ١",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ١",
+     "why": "يضبط نبرة القسم: دفاع بمحبة لا مجادلة."
+    },
+    {
+     "id": 3,
+     "title": "البرهان شيء والإقناع شيء آخر",
+     "ar": "البرهان موضوعي، والإقناع شخصي.",
+     "en": "Proof is objective and persuasion is subjective.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ١",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ١",
+     "why": "يفرّق بين إقامة الحجة وحركة القلب، وهذا يريح من يخاف من الجدل العقيم."
+    },
+    {
+     "id": 4,
+     "title": "الروح لا يطلب منا تصديق المستحيل",
+     "ar": "الروح وحده يستطيع أن يغلب هذه العداوة، لكن الروح لا يطلب من الناس أبدًا أن يصدّقوا ما هو محال أو غير عقلي.",
+     "en": "Only the Spirit can overcome this enmity, but the Spirit never asks people to believe what is absurd or irrational.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ١",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ١",
+     "why": "أفضل جواب لمن يقول: «الإيمان ضد العقل»."
+    }
+   ]
+  },
+  {
+   "title": "٢. الإيمان ليس قفزة في الظلام",
+   "note": null,
+   "quotes": [
+    {
+     "id": 5,
+     "title": "لا قفزة في الظلام",
+     "ar": "الكتاب المقدس لا يطلب منا أبدًا أن نقفز قفزة إيمان في الظلام ونرجو أن يكون هناك أحد. الكتاب يدعونا أن نقفز من الظلام إلى النور. وهذه ليست قفزة عمياء.",
+     "en": "The Bible never tells us to take a leap of faith into the darkness and hope that there's somebody out there. The Bible calls us to jump out of the darkness and into the light. That is not a blind leap.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢: Apologetics and Saving Faith",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢: Apologetics and Saving Faith",
+     "why": "الاقتباس المحوري ضد الفيديّة (الإيمان الأعمى)، ويصلح لعنوان المحور."
+    },
+    {
+     "id": 6,
+     "title": "مهمة الدفاعيات: إظهار قوة الأدلة",
+     "ar": "مهمة الدفاعيات أن تُظهر أن الأدلة التي يدعو العهد الجديد الناس إلى تسليم حياتهم لها هي أدلة قاهرة ومستحقة لكامل تسليمنا.",
+     "en": "The task of apologetics is to show that the evidence that the New Testament calls people to commit their lives to is compelling evidence and worthy of our full commitment.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢",
+     "why": "يربط الدفاع بالتسليم، فلا يبقى العلم وحده بلا ثمرة."
+    },
+    {
+     "id": 7,
+     "title": "نعمل نحن قبل أن يعمل الروح",
+     "ar": "علينا أن نتعب ونؤدي عملنا قبل أن يعمل الروح عمله، لأن الروح لا يطلب من الناس أن يضعوا ثقتهم وإيمانهم ومحبتهم في كلام فارغ أو سخيف.",
+     "en": "We must take the trouble to do our work before the Spirit does his work, because the Spirit does not ask people to put their trust and faith and affection in nonsense or absurdity.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢",
+     "why": "يدفع إلى الإعداد الجدّي للمادة قبل الكلام مع أحد."
+    }
+   ]
+  },
+  {
+   "title": "٣. المبادئ الأربعة للمعرفة والمنطق",
+   "note": "هذه المبادئ هي الأداة العملية في الدفاع: من يرفضها يهدم إمكان المعرفة كلها.",
+   "quotes": [
+    {
+     "id": 8,
+     "title": "المبادئ الأربعة",
+     "ar": "في نقطة ما من حججهم ضد الإيمان بالله، هاجموا واحدًا أو أكثر من المبادئ المعرفية الأربعة الأساسية (وكلها مفترضة في الكتاب المقدس): ١) قانون عدم التناقض؛ ٢) قانون السببية؛ ٣) الاعتماد الأساسي (وإن لم يكن كاملًا) على الحواس؛ ٤) الاستخدام التشابهي للغة.",
+     "en": "At some point in their arguments against theism, they attacked one or more of the four basic epistemological premises (all of which are presupposed in Scripture): 1) the law of noncontradiction; 2) the law of causality; 3) the basic (although not perfect) reliability of sense perception; and 4) the analogical use of language.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٣: Introducing the Four Principles",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٣: Introducing the Four Principles",
+     "why": "إطار كامل يمكن بناء محور تعليمي عليه في التطبيق."
+    },
+    {
+     "id": 9,
+     "title": "الكتاب يفترض أن الحق لا يتناقض",
+     "ar": "الكتاب المقدس يفترض أن الحق لا يمكن أن يكون متناقضًا.",
+     "en": "The Bible assumes that truth cannot be contradictory.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٣",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٣",
+     "why": "قصير وحاسم، ويصلح كعنوان فرعي."
+    },
+    {
+     "id": 10,
+     "title": "من ينكر المنطق يخدم قضيتنا",
+     "ar": "إن كان أحد يجعل من رفضه للعقلانية أو للمنطق سببًا لعدم إيمانه بالمسيحية، فهو بذلك قد أقام الحجة للمسيحية.",
+     "en": "If a person claims their disbelief in rationality or logic as a reason for not believing in Christianity, then they have made the case for Christianity.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٤: The Law of Noncontradiction",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٤: The Law of Noncontradiction",
+     "why": "حركة ذكية تنهي كثيرًا من الحوارات، وتريح من يواجه النسبية."
+    },
+    {
+     "id": 11,
+     "title": "مثال الكتاب والسمكة",
+     "ar": "إنكار هذا القانون مثل أن تقول: «الكتاب الذي في يدك الآن ليس كتابًا بل سمكة».",
+     "en": "Denying this law would be like saying, \"The book you currently hold in your hands is not a book, but a fish.\"",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٤",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٤",
+     "why": "مثال بسيط يفهمه كل أحد، مناسب للشرح للشباب."
+    },
+    {
+     "id": 12,
+     "title": "لا يوجد نسبيّ ثابت",
+     "ar": "لا يستطيع أحد أن يبقى نسبيًّا ثابتًا زمنًا طويلًا؛ فحتى حين يُنكر وجود حق مطلق، فإن المنكرين يؤكدون مطلقًا واحدًا على الأقل، وهو أنه لا توجد مطلقات.",
+     "en": "No one can be a consistent relativist for very long; even when absolute truth is denied to exist, those denying it affirm at least one absolute, namely, that no absolutes exist.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٤",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٤",
+     "why": "أسرع طريق لإظهار تناقض النسبية في أي حوار."
+    },
+    {
+     "id": 13,
+     "title": "الله لا يعلن نفسه بالمحال",
+     "ar": "الله أعلن نفسه إعلانًا إلهيًّا في كلمته، لا بالمحال بل بالنظام والاتساق.",
+     "en": "God has divinely revealed himself in his Word, not through the absurd, but through order and coherency.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٤",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٤",
+     "why": "يربط الوحي بالعقل في جملة واحدة."
+    }
+   ]
+  },
+  {
+   "title": "٤. التناقض والمفارقة والسر",
+   "note": "هذا المحور يخدم العقيدة أيضًا: الثالوث والتجسد ليسا تناقضًا بل مفارقة، وما بقي سرًّا.",
+   "quotes": [
+    {
+     "id": 14,
+     "title": "الثالوث ليس تناقضًا",
+     "ar": "عقيدة الثالوث التاريخية تؤكد أن الله واحد في الجوهر، وثلاثة في الأقنوم. […] الله ثلاثة في شيء واحد، وواحد في شيء آخر. هذا ليس تناقضًا.",
+     "en": "The historic doctrine of the Trinity asserts that God is one in essence, or substance, and three in person. […] God is three in one thing, and one in another thing. This is no contradiction.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٥: Contradiction, Paradox, and Mystery",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٥: Contradiction, Paradox, and Mystery",
+     "why": "يرد على أكثر اعتراض يُسمعه المسيحي: «ثالوثكم غير منطقي»."
+    },
+    {
+     "id": 15,
+     "title": "المسيح إله وإنسان بلا تناقض",
+     "ar": "أعلنت الكنيسة أن يسوع هو الله حقًّا (أ) والإنسان حقًّا (ب). هو أ وب معًا، بكل خصائص كل منهما. الله واحد في الطبيعة (الجوهر) وثلاثة في الأقنوم. والمسيح واحد في الأقنوم، لكنه اثنان في الطبيعة. ولا صيغة من هاتين الصيغتين متناقضة، بل كلتاهما مفارقة.",
+     "en": "The church declared that Jesus is both truly God (A) and truly man (B). He is both A and B, with all of their respective attributes. God is one in nature (essence) and three in person. Christ is one in person, but two in nature. Neither of these formulae is contradictory, but both are paradoxical.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٥",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٥",
+     "why": "شرح دقيق لصيغة خلقيدونية بلغة عصرية، ويصلح للمشترك في العقيدة."
+    },
+    {
+     "id": 16,
+     "title": "مجمع خلقيدونية يضع السياج",
+     "ar": "في مجمع خلقيدونية سنة ٤٥١ وضعت الكنيسة سياجًا حول عقيدة التجسد. أكّد المجمع أن يسوع هو الله حقًّا والإنسان حقًّا، وأن الطبيعتين متميّزتان لكنهما متحدتان اتحادًا كاملًا؛ لا تختلطان ولا تمتزجان ولا تنفصلان ولا تنقسمان.",
+     "en": "at the Council of Chalcedon in 451 the church put a fence around the doctrine of the Incarnation. The Council affirmed that Jesus is truly God and truly man, and that these two natures are distinct but perfectly united; they are not confused, mixed, separated, or divided.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٥",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٥",
+     "why": "لفظ قريب جدًّا من صيغة الكنيسة القبطية، ويصلح للمشترك."
+    },
+    {
+     "id": 17,
+     "title": "من أين جاء التناقض",
+     "ar": "التناقضات جاءت من فم الحية في الجنة، أما المفارقات فتُظهر لنا أعمق الحقائق، والأسرار تقودنا لنصرخ مع بولس: «يا لعمق غنى حكمة الله وعلمه!…».",
+     "en": "Contradictions came from the serpent's mouth in the garden, while paradoxes show us the profoundest of truths, and mysteries lead us to cry with Paul, \"Oh, the depth of the riches and wisdom and knowledge of God! …\"",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٥ (والاقتباس الأخير من رومية ١١: ٣٣)",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٥ (والاقتباس الأخير من رومية ١١: ٣٣)",
+     "why": "جملة جامعة يمكن أن تُختم بها صفحة تعليمية."
+    },
+    {
+     "id": 18,
+     "title": "لو صحّ التناقض في ذهن الله",
+     "ar": "إن كان يمكن التوفيق بين التناقضات في ذهن الله، فلا يمكننا أن نثق بكلمة واحدة من الكتاب، لأنه قد يكون المسيح في ذهن الله مسيحًا ضدًا أيضًا. سرّ؟ نعم. تناقض؟ لا.",
+     "en": "If contradictions can be reconciled in the mind of God, then we cannot trust a word of Scripture, for in God’s mind Christ might also be antichrist. Mystery? Yes. Contradiction? No.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٥",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٥",
+     "why": "يحمي الكتاب والعقيدة معًا من تبرير أي تناقض باسم «سرّ»."
+    }
+   ]
+  },
+  {
+   "title": "٥. قانون السببية ووجود الله",
+   "note": null,
+   "quotes": [
+    {
+     "id": 19,
+     "title": "كل ما هو أثر يحتاج سببًا",
+     "ar": "إن أمكن إثبات أن شيئًا ما أثرٌ، فهو بوصفه أثرًا يحتاج إلى سبب.",
+     "en": "if something can be shown to be an effect, then as an effect it requires a cause.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٦: The Law of Causality",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٦: The Law of Causality",
+     "why": "الصيغة الدقيقة التي تحمي البرهان الكوني من الاعتراضات."
+    },
+    {
+     "id": 20,
+     "title": "لا وجود لأثر بلا سبب",
+     "ar": "من المستحيل تمامًا أن يوجد أثر بلا سبب، لأن الأثر بحكم تعريفه شيء له سبب.",
+     "en": "it is quite impossible to have an uncaused effect, because an effect, by definition, is something that has a cause.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٦",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٦",
+     "why": "يحسم الاعتراض الشائع: «ومَن قال إن كل شيء له سبب؟»."
+    },
+    {
+     "id": 21,
+     "title": "لا أعرف السبب ليس إنكارًا للسبب",
+     "ar": "شيء أن تقول كما قال هيوم: «لا أعرف (ولا أستطيع أن أعرف) ما سبب هذا الحدث»، وشيء آخر تمامًا أن تقول كما يقول من يظنون أن هيوم هدم قانون السببية: «لا شيء سبب هذا الحدث». هذا المحال لا يمكن التمسك به بثبات يومًا واحدًا.",
+     "en": "it is one thing to say, as Hume did, \"I do not know (nor can I know) what caused this event,\" and it is quite another thing to say, as do those who think Hume demolished the law of causality, \"Nothing has caused this event.\" Such absurdity cannot be held consistently for even one day.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٧: Hume’s Critique of Causality and the Basic Reliability of Sense Perception",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٧: Hume’s Critique of Causality and the Basic Reliability of Sense Perception",
+     "why": "من أقوى الاقتباسات في تفكيك الحجة الإلحادية المبنية على هيوم."
+    },
+    {
+     "id": 22,
+     "title": "الخلق الذاتي مستحيل",
+     "ar": "لكي يخلق شيء نفسه، أو يكون أثره وسببه معًا، يجب أن يوجد قبل أن يوجد. والكون، لكي يكون مخلوقًا من نفسه، يجب أن يكون قبل أن يكون.",
+     "en": "For something to create itself, or to be its own effect as well as its own cause, it would have to exist before it existed. The universe, to be self-created, would have to be before it was.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ١٢: Self-Creation",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ١٢: Self-Creation",
+     "why": "يُبطل كل صيغ «الكون أوجد نفسه» في سطرين."
+    },
+    {
+     "id": 23,
+     "title": "الوجود الذاتي ليس محالًا",
+     "ar": "لا شيء غير منطقي على الإطلاق في فكرة كائن قائم بذاته أزلي، أي كائن لم يسببه شيء آخر.",
+     "en": "there is nothing illogical, whatsoever, about the idea of a self-existent, eternal being—that is, of a being not caused by something else.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ١٤: A Self-Existent Being",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ١٤: A Self-Existent Being",
+     "why": "يسدّ الثغرة التي يهرب منها الملحد: «إذن مَن خلق الله؟»."
+    },
+    {
+     "id": 24,
+     "title": "المصادفة لا شيء",
+     "ar": "لكن المصادفة ليست شيئًا. لا وزن لها ولا قياس ولا قوة. هي مجرد كلمة نستخدمها لوصف احتمالات رياضية. لا تستطيع أن تفعل شيئًا. لا تستطيع لأنها ليست شيئًا.",
+     "en": "But chance is no thing. It has no weight, no measurements, no power. It is merely a word we use to describe mathematical possibilities. It can do nothing. It can do nothing because it is nothing.",
+     "ref": "The Holiness of God (Tyndale, 1985/1998)، الفصل ١: The Holy Grail، ص. ١٠",
+     "ref_book": "The Holiness of God (Tyndale, 1985/1998)",
+     "ref_locator": "الفصل ١: The Holy Grail، ص. ١٠",
+     "why": "قوي جدًّا في مناقشة أصل الكون، وسهل الحفظ."
+    }
+   ]
+  },
+  {
+   "title": "٦. العقل والطبيعة والنعمة",
+   "note": null,
+   "quotes": [
+    {
+     "id": 25,
+     "title": "الكتاب والعلم حق واحد",
+     "ar": "الكتاب المقدس والعلم يُعلنان الحق نفسه. وكل منهما يسند الآخر، لأن إعلان الله عن نفسه في الطبيعة صادق تمامًا كإعلانه عن نفسه في الكتاب.",
+     "en": "The Scriptures and science proclaim the same truth. They support each other because God’s revelation of himself in nature is just as true as his revelation of himself in Scripture.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٩: Natural Theology and Science",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٩: Natural Theology and Science",
+     "why": "مناسب جدًّا لمواجهة فكرة أن العلم والدين خصمان."
+    },
+    {
+     "id": 26,
+     "title": "أكويناس وأوغسطين: حيث يوجد الحق",
+     "ar": "فهم أكويناس، كأوغسطين قبله، أن الحق حيثما وُجد فإنه يُكتشف حق الله.",
+     "en": "Like Augustine before him, Aquinas understood that wherever truth is found, the truth of God is being discovered.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٩",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٩",
+     "why": "روح أرثوذكسية تمامًا في تقدير كل حق، ويصلح مدخلًا للمحور."
+    }
+   ]
+  },
+  {
+   "title": "٧. الضمير والبرهان الأخلاقي",
+   "note": null,
+   "quotes": [
+    {
+     "id": 27,
+     "title": "الإحساس الفطري بالله",
+     "ar": "كل إنسان يأتي إلى هذا العالم يحمل إحساسًا فطريًّا بالله، وضعه فيه الله نفسه.",
+     "en": "Each person coming into this world carries an innate sense of God, put there by God himself.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٩ (في الكلام عن رومية ١: ١٨ وما بعدها)",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٩ (في الكلام عن رومية ١: ١٨ وما بعدها)",
+     "why": "يفتح الكلام عن الإعلان العام والضمير، وهو مدخل قريب من القلب."
+    },
+    {
+     "id": 28,
+     "title": "الضمير لا يُستأصل",
+     "ar": "حتى لو جادلنا فيما هو عادة وفيما هو قانون مطلق، لا نستطيع أن نستأصل الضمير.",
+     "en": "even though we may debate what belongs to custom and what belongs to absolute law, we cannot eradicate the conscience.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ١٧: Kant’s Moral Argument",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ١٧: Kant’s Moral Argument",
+     "why": "حجة عملية ضد من يقول إن الأخلاق مجرد عرف اجتماعي."
+    }
+   ]
+  },
+  {
+   "title": "٨. صدق الكتاب المقدس",
+   "note": null,
+   "quotes": [
+    {
+     "id": 29,
+     "title": "الكتاب نَفَس الله",
+     "ar": "ما يؤكده بولس هنا ليس بقدر ما أن الكتاب مُلهَم («نُفِخ فيه» بتدبير إلهي) بل أنه «مُخرَج بالنفس» («نُفِخ منه» من الله). وهو ادعاء عن مصدر الكتاب، ومن ثم عن أساس سلطانه.",
+     "en": "The claim Paul makes here is not so much that the Bible is inspired (\"breathed-in,\" by divine superintendence) but that it is \"expired\" (\"breathed out\" from God). It is a claim of the Bible’s source and therefore of the basis or ground of its authority.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢٠: The Authority of the Bible",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢٠: The Authority of the Bible",
+     "why": "يشرح أساس سلطان الكتاب بلغة دقيقة."
+    },
+    {
+     "id": 30,
+     "title": "الله أعلن نفسه في كلمات بشر",
+     "ar": "الله نفسه أعلن ذاته في كلمات البشر.",
+     "en": "God himself has revealed himself in the words of man.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢٠",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢٠",
+     "why": "جملة قصيرة تشرح الوحي دون فلسفة."
+    },
+    {
+     "id": 31,
+     "title": "الكلمة المكتوبة والكلمة المتجسّد",
+     "ar": "كلمة الله والكلمة المتجسّد مرتبطتان ارتباطًا لا انفكاك فيه.",
+     "en": "The Word of God and the Word made flesh are inextricably tied together.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢١: Jesus’ Teaching About Scripture",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢١: Jesus’ Teaching About Scripture",
+     "why": "يصل الكتاب بالمسيح، وهذا محور قريب من الطرح الأرثوذكسي."
+    },
+    {
+     "id": 32,
+     "title": "الموثوقية التاريخية اليوم",
+     "ar": "لم تكن الموثوقية التاريخية للعهدين القديم والجديد، في أي عصر من تاريخ الكنيسة، موثَّقة كما هي اليوم.",
+     "en": "At no time in church history has the historical reliability of the Old and New Testaments been as well-documented as it is today.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢١",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢١",
+     "why": "طمأنينة للقارئ الشاب الذي يتعرض لشبهات الجامعة."
+    },
+    {
+     "id": 33,
+     "title": "سلطان الكتاب يقوم على شهادة المسيح",
+     "ar": "سلطان الكتاب المقدس، في أعلى معانيه، يقوم على شهادة يسوع.",
+     "en": "the authority of the Bible, in its highest sense, rests upon the testimony of Jesus.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢١",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢١",
+     "why": "يرد على من يقبل المسيح ويرفض الكتاب."
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "title": "الاختيار والاختيار المزدوج"
+  },
+  {
+   "title": "فهم الخطية الأصلية"
+  },
+  {
+   "title": "الأسرار"
+  },
+  {
+   "title": "السلطان الكنسي"
+  },
+  {
+   "title": "التبرير"
+  },
+  {
+   "title": "قانون الكتاب المقدس"
+  }
+ ],
+ "needs_verification": [
+  {
+   "title": "الفيليوكويه"
+  },
+  {
+   "title": "عمر الخلق والتطور"
+  },
+  {
+   "title": "لقب «والدة الإله»"
+  },
+  {
+   "title": "شفاعة القديسين والأيقونات"
+  }
+ ]
+}
