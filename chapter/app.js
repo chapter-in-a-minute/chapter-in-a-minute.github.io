@@ -1328,7 +1328,8 @@ function wirePlan() {
     const lineOf = (test, label) => {
       const list = chs.filter(c => (test === 'NT' ? c.b.test === 'NT' : c.b.test !== 'NT'));
       if (!list.length) return '';
-      const parts = list.map(c => c.b.name + ' ' + ar(c.n));
+      /* ١٩ ديسمبر ٢٠٢٦: الرقم مربوط باسم السفر بـnon-breaking space — ما ينزلش لوحده على سطر */
+      const parts = list.map(c => c.b.name + '\u00A0' + ar(c.n));
       return label + ': ' + (parts.length > 2 ? parts.slice(0, 2).join('، ') + ' …' : parts.join('، '));
     };
     /* ١٩ ديسمبر ٢٠٢٦ (نص أبونا): «اقرأ اليوم» على اليمين، وتحته سطرين — الأعلى «عهد قديم» والأسفل «عهد جديد».
