@@ -77,3 +77,7 @@ html body .tools .ib.lhb{grid-column:1 / -1!important;justify-self:center!import
 /* الخطّان تحت الهيدر: header.top عنده border-bottom + box-shadow 0 1px 0 */
 html body header.top{border-bottom:0!important;box-shadow:none!important}
 html body .wrap{border-top:0!important}
+/* القاعدة اللي كانت بتكسب: html body .wrap.wrap.wrap > header.top.top.top — لازم نفس التخصيص أو أعلى */
+html body .wrap.wrap.wrap.wrap > header.top.top.top.top.top,
+html body #view#view#view#view .wrap.wrap.wrap > header.top.top.top.top.top{
+ border-bottom:0!important;box-shadow:none!important}
