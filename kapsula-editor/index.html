@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261219-1325">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261219-2030">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -285,7 +285,7 @@ html[data-theme="dark"] .whl-it.on{color:#e6bf5e}
 .grid>div:first-child>.card>h2 svg{width:15px!important;height:15px!important}
 #phCard{margin-top:9px!important}
 label{font-size:15px!important;margin:5px 0 8px!important;line-height:1.5!important}
-/* العجلات: ٣ صفوف × ٣٠px = ٩٠px بدل ١٣٢px */
+/* العجلات: 3 صفوف × 30px = 90px بدل 132px */
 .spins{gap:4px!important;align-items:center!important;margin:2px 0 0!important}
 .spins .sep{font-size:13.2px!important;padding:0!important;opacity:.65}
 .spins .daybox{margin-top:0!important;flex:0 0 auto!important;min-width:46px!important}
@@ -299,7 +299,7 @@ label{font-size:15px!important;margin:5px 0 8px!important;line-height:1.5!import
 .spins>[data-whl="d"],.spins>[data-whl="m"]{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
 .spins>[data-whl="y"]{flex:2 2 0!important;width:auto!important;min-width:0!important;max-width:none!important}
 .spins .daybox{flex:3 3 0!important;width:auto!important;min-width:0!important;max-width:none!important}
-/* PATCH61 عرض خانة اسم اليوم ٧٠٪ من عرضها (3/7 → 2.1/7) والفرق موزّع على خانة رقم اليوم وخانة الشهر
+/* PATCH61 عرض خانة اسم اليوم 70٪ من عرضها (3/7 → 2.1/7) والفرق موزّع على خانة رقم اليوم وخانة الشهر
    النسب: رقم اليوم 29 · الشهر 29 · السنة 40 · اسم اليوم 42  (المجموع 140 = 7 وحدات زي الأول) */
 .spins>[data-whl="d"],.spins>[data-whl="m"]{flex:29 29 0!important}
 .spins>[data-whl="y"]{flex:40 40 0!important}
@@ -311,7 +311,7 @@ label{font-size:15px!important;margin:5px 0 8px!important;line-height:1.5!import
   color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;opacity:1!important;
   background:#FFFFFF!important;border:1px solid #dcc9a2!important;padding:0 6px!important;line-height:1!important;text-align:center!important}
 html[data-theme="dark"] .spins .daybox select{color:#e6bf5e!important;-webkit-text-fill-color:#e6bf5e!important;background:#241d17!important;border-color:#3a2f24!important}
-/* PATCH62 حجم الكتابة في خانات التاريخ (اليوم/الشهر/السنة) وخانة اسم اليوم +٢٠٪: 18→21.6px و 17→20.4px */
+/* PATCH62 حجم الكتابة في خانات التاريخ (اليوم/الشهر/السنة) وخانة اسم اليوم +20٪: 18→21.6px و 17→20.4px */
 .whl-it{font-size:25.92px!important}
 .spins .daybox select{font-size:24.48px!important}
 /* PATCH59 حجم العنوان وتباعد الأسطر: الكلمة والقيمة والسلايدر في سطر واحد والفراغات أقل ما يمكن */
@@ -323,9 +323,9 @@ html[data-theme="dark"] .spins .daybox select{color:#e6bf5e!important;-webkit-te
 .whl-it.on{opacity:1!important;color:#1F1B18!important;font-weight:700!important}
 html[data-theme="dark"] .whl-it{color:#b3a69b!important}
 html[data-theme="dark"] .whl-it.on{color:#e6bf5e!important}
-/* الحقول: ارتفاع ٤٤px (هدف لمس) بدل ~٤٨px */
+/* الحقول: ارتفاع 44px (هدف لمس) بدل ~48px */
 #phText,#phFont{font-size:19.2px!important;padding:0 10px!important;border-radius:10px!important;height:44px!important;min-height:44px!important}
-/* شريط الألوان: النقطة المصغّرة جوه هدف لمس ٤٤×٤٤ */
+/* شريط الألوان: النقطة المصغّرة جوه هدف لمس 44×44 */
 .chips{margin-top:5px!important;padding:0!important;gap:2px!important;height:44px!important;align-items:center;justify-content:flex-start!important}
 .chip{width:44px!important;height:44px!important;flex:0 0 44px!important;border:0!important;background:transparent!important;
   position:relative!important;display:grid!important;place-items:center!important;font-size:13.2px!important;padding:0!important}
@@ -477,7 +477,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 
 </style>
 <style>.dw-spins .dw .whl{position:static!important;height:auto!important;overflow:visible!important;border:0!important;border-radius:0!important;background:none!important;padding:0!important}.dw-spins .dw .whl::before,.dw-spins .dw .whl::after{content:none!important;display:none!important}.dw-hidden{display:none!important}.dw-spins{display:flex!important;gap:8px!important;align-items:flex-end!important;flex-wrap:wrap!important}.dw-spins>#dwDate{display:flex!important;flex-direction:row!important;flex:1 1 100%!important;width:auto!important;min-width:0!important;gap:0!important;align-items:flex-start!important}.dw-spins>#dwDate .whf{flex:1 1 0%!important;min-width:0!important;width:auto!important}.dw-spins>#dwDate .whw,.dw-spins>#dwDate .wh{width:100%!important}.dw-spins .daybox{flex:0 0 auto!important;margin-inline-start:0!important;margin-inline-end:auto!important}</style>
-<style id="dw-block-right">/* PATCH68: بكرات التاريخ بلوك في أعلى الكارت على اليمين بعرض ٧٠٪ — مش بعرض الكارت كله */
+<style id="dw-block-right">/* PATCH68: بكرات التاريخ بلوك في أعلى الكارت على اليمين بعرض 70٪ — مش بعرض الكارت كله */
 .dw-spins>#dwDate{flex:0 0 auto!important;max-width:none!important;min-width:0!important;width:auto!important;margin-right:auto!important;margin-left:0!important;zoom:.85;transform-origin:top left;align-self:flex-start!important}
 /* PATCH70: الأعمدة متلاصقة — الفراغ بينها اتشال والمساحة راحت في حجم الرقم */
 .dw-spins>#dwDate .whf{flex:0 0 auto!important;width:auto!important;padding:0!important}
@@ -506,7 +506,7 @@ html[data-theme="dark"] .daybox .daychip{background:#241d17!important;color:#e6b
 .dw-spins .daybox select{display:inline-block!important;width:auto!important;min-width:48px!important;box-sizing:border-box}
 @media (max-width:480px){.dw-spins>#dwDate{flex:0 0 auto!important;max-width:none!important;width:auto!important}}</style>
 <style id="align-kapsula-editor">
-/* قاعدة أبونا ١٢ ديسمبر: سطر الحقوق على نفس عمود الكروت. */
+/* قاعدة أبونا 12 ديسمبر: سطر الحقوق على نفس عمود الكروت. */
 html .wrap>.credit{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
 </style>
 <style id="ed-hdr-flex">html body .ed-hdr{display:flex!important;align-items:center!important;gap:8px!important;padding:2px 2px 8px!important}html body .ed-hdr>.ed-ttl{order:2;flex:1 1 auto;min-width:0}html body .ed-hdr>.ed-ico{order:3;flex:0 0 auto;grid-column:auto!important;grid-row:auto!important}html body .ed-hdr>.ed-theme{order:4;flex:0 0 auto;grid-column:auto!important;grid-row:auto!important}</style>
@@ -560,7 +560,7 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 :root:root:root:root:root:root button:not(.on):not(.whi):not(.pal):not(.plain):not([aria-pressed="true"]):not([aria-selected="true"]):not(.sel):not(.active){background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
 }
 </style>
-<link rel="stylesheet" href="gold.css?v=kapsula-editor-20261219-1325">
+<link rel="stylesheet" href="gold.css?v=kapsula-editor-20261219-2030">
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
@@ -578,7 +578,7 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 </div>
 <script>window.__kapsReady=(function(){var done=false;return function(){if(done)return;done=true;var s=document.getElementById('kaps-splash');if(!s)return;s.className='ks-out';setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},420);};})();setTimeout(function(){try{window.__kapsReady()}catch(e){}},6000);</script>
 <script>/* <<<boot-watch>>>
- حراسة الإقلاع: لو التطبيق ما اشتغلش خلال ٩ ثواني بنقول للمستخدم ونخليه هو اللي يحدّث.
+ حراسة الإقلاع: لو التطبيق ما اشتغلش خلال 9 ثواني بنقول للمستخدم ونخليه هو اللي يحدّث.
  مفيش unregister للـservice worker، مفيش مسح كاش، ومفيش إعادة تحميل تلقائية:
  الكاش هو اللي بينقذ المستخدم في الفتحة الجاية، وأي خطأ في مورد واحد مش سبب كافي. */
 (function(){try{
@@ -686,7 +686,7 @@ const BODYFONT="Amiri,system-ui,-apple-system,'Segoe UI',sans-serif";
 const QFONT="ArefRuqaa,Amiri,system-ui,sans-serif";   // خط القول الآبائي
 /* PATCH27 مفتاح القول الآبائي: true = أوتوماتيك زي دلوقتي، false = نص عادي لحد ما المستخدم يختاره */
 let PQ_AUTO=true;
-let TITLE_BAR_SCALE=0.7; /* اختيار أبونا ٢ — ٧٠٪، بيتحكم فيه من الشريط */
+let TITLE_BAR_SCALE=0.7; /* اختيار أبونا 2 — 70٪، بيتحكم فيه من الشريط */
 const QGAP=6;
 const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',gold:'#E6BF5E',
          titleYellow:'#FFD400', /* PATCH66 لون عنوان الشريط الأسود: أصفر */
@@ -763,8 +763,8 @@ function capsuleLayout(d){
   setBody(d);
   const maxW=(W-G.left-G.right)-G.padL-G.padR;
   let fs=22, lines=[], lh=0;
-  /* PATCH63 البحث عن المقاس بيبدأ من آخر مقاس نجح، ويطلع/ينزل من عنده بدل ما يعدّي على ٦٨ مقاس كل مرة.
-     النتيجة نفسها بالظبط: أكبر مقاس بخطوات ٠٫٢٥ اللي بيدخل. */
+  /* PATCH63 البحث عن المقاس بيبدأ من آخر مقاس نجح، ويطلع/ينزل من عنده بدل ما يعدّي على 68 مقاس كل مرة.
+     النتيجة نفسها بالظبط: أكبر مقاس بخطوات 0٫25 اللي بيدخل. */
   const mkF=(f)=>{ const l=f*LH0*(lhPct/100); const ls=layout(itemsOf(d.text,d.verses,f),maxW,f,l); return {f:f,lines:ls,lh:l,ok:fits(ls,f,l)}; };
   const q4=(x)=>Math.round(x*4)/4;
   const __len=(d.text||'').length;
@@ -815,10 +815,10 @@ const RULEFONTS=[['زي النص',''],['تجوال','Tajawal'],['كايرو','Ca
 /* PATCH54 قسم العبارة: الافتراضي المراعي والكحلي، والتغيير بيتطبق على طول في إطار المعاينة */
 const PH_DEF_COLOR='#00005A', PH_DEF_FONT='Almarai';
 let phColor=PH_DEF_COLOR, phFont=PH_DEF_FONT;
-/* تباعد الأسطر: ١٠ درجات، أول درجة أقل ١٥٪ من الطبيعي */
+/* تباعد الأسطر: 10 درجات، أول درجة أقل 15٪ من الطبيعي */
 const LH0=1.36;
 let lhPct=85;
-const ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ARD=['0','1','2','3','4','5','6','7','8','9'];
 const ar=n=>String(n).replace(/[0-9]/g,d=>ARD[+d]);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const DAYNAMES=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -1031,7 +1031,7 @@ function itemsOf(text,verses,fs){
     });
   };
   const inline=(p)=>{
-    const num=/^\s*[0-9٠-٩]+\s*[.)\-]/.test(p);
+    const num=/^\s*[0-90-9]+\s*[.)\-]/.test(p);
     const plain=(str)=>pushWords(str,num,null);
     const re=/«[^»]*»|\*\*[^*]+\*\*|!![^!]+!!|@@[^@]+@@/g; let last=0,m;
     while((m=re.exec(p))){
@@ -1118,7 +1118,7 @@ function itemsOf(text,verses,fs){
   return out;
 }
 
-/* PATCH29 لفّ الآية: سطر واحد لو دخلت، وإلا سطور متوازنة بالطول (٢ أو ٣ أو أكتر حسب الطول)،
+/* PATCH29 لفّ الآية: سطر واحد لو دخلت، وإلا سطور متوازنة بالطول (2 أو 3 أو أكتر حسب الطول)،
    بدون كسر كلمة، وبدون سطر أخير فيه كلمة واحدة */
 /* PATCH32 تقسيم متوازن على مصفوفة عروض (بتستخدمه الآية العادية والآية المنسّقة) */
 function balanceGroups(w,sp,vmax){
@@ -1323,7 +1323,7 @@ function renderCapsule(ctx,data,S,Hx){
   const barTop=hdrTop;
   /* PATCH34 عنوان الشريط الأسود أصغر (TITLE_BAR_SCALE) */
   /* PATCH68: العنوان بيدخل الشريط في كل الحالات — صفر خروج.
-     (١) سطر واحد وتصغير لحد أرضية ١٢px → (٢) سطرين وتصغير تاني → (٣) قطع عند آخر كلمة كاملة + «…».
+     (1) سطر واحد وتصغير لحد أرضية 12px → (2) سطرين وتصغير تاني → (3) قطع عند آخر كلمة كاملة + «…».
      القياس بيحسب عرض الحدّة كمان (swK)، مش نص الكلمة بس. */
   const T_MAXW=278, T_MAXH=G.blackH-2, T_TX=205, T_FLOOR=12;
   const tFont=fs=>'900 '+fs+'px NotoKufiBlack,system-ui,sans-serif';
@@ -1441,7 +1441,7 @@ function renderCapsule(ctx,data,S,Hx){
   /* صندوق القول الآبائي: خلفية حمرا شفافة جدًا + خط رفيع على الجانب */
   {
     const boxes=[];
-    /* PATCH36 حد الصندوق بيتحسب من أقصى بكسل حبر نازل في السطر اللي فوق + ٦ بكسل */
+    /* PATCH36 حد الصندوق بيتحسب من أقصى بكسل حبر نازل في السطر اللي فوق + 6 بكسل */
     const inkDsc=(l)=>{
       if(!l||l.blank) return 0;
       let d=0;
@@ -1616,7 +1616,7 @@ function draw(){
   setTimeout(()=>{ if(raf===t){ try{cancelAnimationFrame(t);}catch(e){} raf=null; render(); } },250);
 }
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-/* PATCH30 تصدير ×٤ = ١٩٥٢ بكسل عرض (كان ×٢ = ٩٧٦) */
+/* PATCH30 تصدير ×4 = 1952 بكسل عرض (كان ×2 = 976) */
 const EXPORT_SCALE=4;
 function makeCanvas(){
   const d=data(); const h=capsuleHeight(d);
@@ -2014,10 +2014,10 @@ window.addEventListener('resize',draw);
 
 /* ═══════════════════════════════════════════════════════════════════════
    PATCH-DRAFT — حفظ تلقائي للمسودة واسترجاعها
-   (طلب أبونا ١٢ ديسمبر: «أطلع أجيب نص من مكان تاني، أرجع ألاقي الشغل اتمسح»)
+   (طلب أبونا 12 ديسمبر: «أطلع أجيب نص من مكان تاني، أرجع ألاقي الشغل اتمسح»)
    بيتحفظ: النص · الآيات · العبارات المنسّقة · العبارة · الخط · اللون ·
            تباعد الأسطر · حجم العنوان · التاريخ المختار
-   المفتاح: kapsula.draft.v1 — والحفظ بـdebounce ٥٠٠ms + flush فوري عند الخروج.
+   المفتاح: kapsula.draft.v1 — والحفظ بـdebounce 500ms + flush فوري عند الخروج.
    ═══════════════════════════════════════════════════════════════════════ */
 (function(){
   var KEY='kapsula.draft.v1', DEBOUNCE=500, MAXLEN=200000;
@@ -2116,7 +2116,7 @@ window.addEventListener('resize',draw);
     if(!raw) return false;
     var s; try{ s=JSON.parse(raw); }catch(e){ return false; }
     if(!s||s.v!==1||!hasWork(s)) return false;
-    if(s.ts && (Date.now()-s.ts) > 30*24*3600*1000) return false;   /* مسودة أقدم من ٣٠ يوم */
+    if(s.ts && (Date.now()-s.ts) > 30*24*3600*1000) return false;   /* مسودة أقدم من 30 يوم */
     try{
       var t=el('text'); if(t&&s.text) t.value=s.text;
       var p=el('phText'); if(p&&s.phrase) p.value=s.phrase;
@@ -2354,7 +2354,7 @@ if('serviceWorker' in navigator){
       return;
     }
     window.__kapsVisible=false;
-    /* fallback محدود: ٨ محاولات (~٣ ثواني) وبعدها نسيبها للسكرول/الريزن */
+    /* fallback محدود: 8 محاولات (~3 ثواني) وبعدها نسيبها للسكرول/الريزن */
     if(!document.hidden && kapsTries<8){ kapsTries++; kapsTimer=setTimeout(kapsFlush,400); }
   }
   window.__kapsFlush=kapsFlush;
@@ -2379,7 +2379,7 @@ if('serviceWorker' in navigator){
 </script>
 <script src="/update-pill.js" defer></script>
 <style id="touch44-patch">
-/* PATCH68 أهداف لمس ٤٤px من غير تكبير الشكل */
+/* PATCH68 أهداف لمس 44px من غير تكبير الشكل */
 #tb{position:relative}
 #tb svg{display:block;width:20px;height:20px}
 #tb .i-moon{display:none}
@@ -2388,7 +2388,7 @@ html[data-theme="dark"] #tb .i-moon{display:block}
 #tb::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
 #lhRange,#tScale,input[type=range]{height:44px!important}
 p.credit a[href="/privacy/"]{display:inline-block;padding:11px 2px;line-height:22px}
-/* PATCH69 منطقة تحت المعاينة: ٧٠٪ من الحجم + الأزرار على قد النص + مفيش فراغ ميت */
+/* PATCH69 منطقة تحت المعاينة: 70٪ من الحجم + الأزرار على قد النص + مفيش فراغ ميت */
 #dl{font-size:16.8px!important;padding:10px 13px!important;margin-top:11px!important;display:block!important;width:fit-content!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;text-align:center!important;line-height:1.25!important}
 #dl svg{width:16px!important;height:16px!important;vertical-align:-2px!important}
 .dlhelp{font-size:12px!important;margin-top:6px!important;line-height:1.45!important}
@@ -2431,7 +2431,7 @@ html body .ed-ttl{grid-column:2!important;grid-row:1!important;flex-direction:ro
 html body .ed-theme{grid-column:3!important;grid-row:1!important}
 </style>
 
-<style id="chips-3col">/* شبكة الشرائح: ٤ أعمدة × صفين، كلهم بنفس المقاس — النصوص الأول والألوان بعدها */
+<style id="chips-3col">/* شبكة الشرائح: 4 أعمدة × صفين، كلهم بنفس المقاس — النصوص الأول والألوان بعدها */
 .palrow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;align-items:center!important;justify-items:center!important;height:auto!important;margin-top:10px}
 #phColors{display:contents!important}
 #palEdit{order:1}

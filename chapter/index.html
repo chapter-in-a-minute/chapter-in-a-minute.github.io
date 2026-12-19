@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-20261219-1980">
+<meta name="app-build" content="chapter-20261219-2030">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -30,15 +30,15 @@
 <style>/* first paint before style.css: same values as --bg so there is no white flash */html{background:#fbf5e9}html[data-theme=dark]{background:#17120f}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#17120f}}</style>
 <script>/* set the theme before the first paint */try{var _t=JSON.parse(localStorage.getItem('ekhah-theme.v1')||'"auto"');var _d=_t==='dark'||(_t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);var _r=document.documentElement;_r.dataset.theme=_d?'dark':'light';_r.dataset.pref=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_d?'#17120f':'#6d2230');}catch(e){}</script>
 <meta name="description" content="إصحاح X دقيقة: الكتاب المقدس بنص فان دايك مع نقاط وتفسير وأقوال الآباء، يعمل دون إنترنت.">
-<script>/* الفتح البارد (١٨ ديسمبر ٢٠٢٦): نبدأ طلبات الفهرس وبيان الحزم مع تحميل app.js
-  بدل ما نستناها واحدة ورا التانية. أول فتحة على شبكة ضعيفة كانت بتقف ١٣–٢٢ ثانية
+<script>/* الفتح البارد (18 ديسمبر 2026): نبدأ طلبات الفهرس وبيان الحزم مع تحميل app.js
+  بدل ما نستناها واحدة ورا التانية. أول فتحة على شبكة ضعيفة كانت بتقف 13–22 ثانية
   لأن كل خطوة كانت مستنية اللي قبلها. */
 window.__boot = {
   bi: fetch('books-index.json', { cache: 'no-cache' }).catch(function () { return null; }),
   man: fetch('data/bundle/manifest.json', { cache: 'no-store' }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; })
 };
 (function () {
-  /* ١٨ ديسمبر ٢٠٢٦: الرابط المباشر لإصحاح كان بيحمّل ملف السفر كامل (متى ٧٧٨KB · مزامير ٢.٦٩MB)
+  /* 18 ديسمبر 2026: الرابط المباشر لإصحاح كان بيحمّل ملف السفر كامل (متى 778KB · مزامير 2.69MB)
      قبل ما يعرف الإصحاح. دلوقتي لو الـhash فيه إصحاح بنحمّل ملف الإصحاح نفسه. */
   var m = /^#\/b\/([a-z0-9]+)(?:\/([^\/?#]+))?/.exec(location.hash);
   if (!m || !window.__boot || !window.__boot.man) return;
@@ -79,9 +79,9 @@ window.__boot = {
 <style id="aerf-soul">
 
 /* ===== بيت أبويا: نفس روح الصفحة الرئيسية ===== */
-/* ٢) مفيش فراغ أعلى الصفحة */
+/* 2) مفيش فراغ أعلى الصفحة */
 header.top{margin-top:0!important}
-/* ٣) حركة دخول ناعمة واحترام تقليل الحركة */
+/* 3) حركة دخول ناعمة واحترام تقليل الحركة */
 @keyframes aerfRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: no-preference){
   .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
@@ -119,7 +119,7 @@ html body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{display:inline-flex
 html body header.top[data-appbar] .wrap .ttlwrap{padding-top:0!important}
 html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk .bl{background:linear-gradient(180deg,#352b21,#241d17)!important}
 </style>
-<style id="chapter-layout-2026-12-10">/* تظبيط الأماكن (١٠ ديسمبر ٢٠٢٦): زرار اختيار الإصحاح في سطر واحد، و«اسمع العظة» جانب زرار التشغيل */
+<style id="chapter-layout-2026-12-10">/* تظبيط الأماكن (10 ديسمبر 2026): زرار اختيار الإصحاح في سطر واحد، و«اسمع العظة» جانب زرار التشغيل */
 #app .pcard.chpc{flex-wrap:nowrap!important;gap:6px 10px!important;align-items:center!important;padding:11px 16px!important}
 #app .pcard.chpc .pct{flex:1 1 auto!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 8px!important;min-width:0!important}
 #app .pcard.chpc .pcgo{flex:0 0 auto!important;white-space:nowrap!important}
@@ -129,14 +129,14 @@ html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk .bl{background:l
 #app .ytb .ytt{order:2!important;align-items:flex-start!important;text-align:start!important}
 </style>
 <style id="fix-2026-12-10-ui">
-/* ١) زرار النور: أيقونة واحدة بس (كان بيطلع قمرين ورا بعض) */
+/* 1) زرار النور: أيقونة واحدة بس (كان بيطلع قمرين ورا بعض) */
 header.top .tbtn.thm{font-size:0!important;line-height:0!important}
 header.top .tbtn.thm::before{content:none!important}
 header.top .tbtn.thm .thmico{width:21px;height:21px;display:block;pointer-events:none}
 header.top .tbtn.thm .thmico .i-moon{display:none}
 :root[data-theme=dark] header.top .tbtn.thm .thmico .i-sun{display:none}
 :root[data-theme=dark] header.top .tbtn.thm .thmico .i-moon{display:block}
-/* ٢) صورة الافتتاحية على التابلت: كانت بتاخد أكتر من شاشة كاملة */
+/* 2) صورة الافتتاحية على التابلت: كانت بتاخد أكتر من شاشة كاملة */
 @media (min-width:700px){.codex .cdxphoto{height:420px!important;overflow:hidden!important}.codex .cdxphoto .cdxcover{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 32%!important}}
 </style>
 <link rel="stylesheet" href="dark-fix.css?v=20261217-dark1"><style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
@@ -284,13 +284,13 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
  var had=!!navigator.serviceWorker.controller,re=false,GUARD='ekhah-sw-reloaded';
  function reloadOnce(){
    if(!had||re)return; re=true;
-   function go(){ /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك ١٢:٢٠): مفيش reload تلقائي */ }
+   function go(){ /* 19 ديسمبر 2026 (قرار المالك 12:20): مفيش reload تلقائي */ }
    function busy(){ return document.visibilityState==='visible' && (window.scrollY>120 || String(window.getSelection()||'').trim().length>0); }
    if(!busy()){ setTimeout(go,600); return; }
    var onNav=function(){ removeEventListener('hashchange',onNav); setTimeout(go,300); };
    addEventListener('hashchange',onNav);
    document.addEventListener('visibilitychange',function(){ if(document.visibilityState!=='visible') setTimeout(go,400); });
-   setTimeout(go, 60*1000);   /* ١٩ ديسمبر ٢٠٢٦: بدل ١٥ دقيقة — التحديث ما يستناش ربع ساعة لو الصفحة متسكرولت */
+   setTimeout(go, 60*1000);   /* 19 ديسمبر 2026: بدل 15 دقيقة — التحديث ما يستناش ربع ساعة لو الصفحة متسكرولت */
  }
  function poke(r){ /* مفيش reload تلقائي */ }
  function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update()}catch(e){};poke(r);
@@ -299,7 +299,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
  document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
  setInterval(upd,300000);
  setTimeout(function(){ try{sessionStorage.removeItem(GUARD)}catch(e){} },25000);
- /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك ١٢:٢٠): اتشال الـreload التلقائي — الاستقرار أهم */
+ /* 19 ديسمبر 2026 (قرار المالك 12:20): اتشال الـreload التلقائي — الاستقرار أهم */
 }catch(e){}})();
 </script>
 <style>.appcredit{padding:10px 18px 14px;text-align:center}.appcredit p{color:#6b5d4d;font-size:.7rem;opacity:.85;line-height:1.7;margin:0}html[data-theme="dark"] .appcredit p{color:#b3a693}</style><footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer>
@@ -309,14 +309,14 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 <script src="polish.js" defer></script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;if((t.classList&&t.classList.contains('bkhub'))||(u.pathname==='/'&&!u.search&&!u.hash))return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
 <style id="latin-verse-refs-css">.rfx{direction:ltr;unicode-bidi:isolate}</style>
-<script id="latin-verse-refs">/* مراجع الآيات باللاتينية: ١٣:٤ ← 13:4 (بقية الأرقام والنصوص ما تتلمسش) */
+<script id="latin-verse-refs">/* مراجع الآيات باللاتينية: 13:4 ← 13:4 (بقية الأرقام والنصوص ما تتلمسش) */
 (function(){
   var MAP = {'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9'};
   var RE = /[\u0660-\u0669]{1,3}\s*:\s*[\u0660-\u0669]{1,3}/g;
   function conv(s){ return s.replace(/[\u0660-\u0669]/g, function(c){ return MAP[c]; }); }
   function fixText(node){
     var pe = node.parentElement;
-    /* سطر المصدر بيتعرض زي ما هو مكتوب في الملف بالحرف — من غير تحويل ولا عزل (طلب أبونا ١٧ ديسمبر ٢٠٢٦) */
+    /* سطر المصدر بيتعرض زي ما هو مكتوب في الملف بالحرف — من غير تحويل ولا عزل (طلب أبونا 17 ديسمبر 2026) */
     if (pe && pe.closest && pe.closest('.kfsrc,.encsrc')) return;
     var v = node.nodeValue;
     if (!v || v.indexOf(':') < 0) return;
@@ -324,7 +324,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
     var out = v.replace(RE, function(m){ return '\u2066' + conv(m).replace(/\s*:\s*/, ': ') + '\u2069'; });
     if (out !== v) node.nodeValue = out;
   }
-  /* عناصر المراجع المركّبة: <span class="rfx"><span class="rn">٥</span>: <span class="rn">١٢</span></span> */
+  /* عناصر المراجع المركّبة: <span class="rfx"><span class="rn">5</span>: <span class="rn">12</span></span> */
   function fixRefEl(el){
     var i, kids = el.children;
     for (i = 0; i < kids.length; i++) if (!kids[i].children.length) kids[i].textContent = conv(kids[i].textContent);
@@ -335,7 +335,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
       var out = conv(v).replace(/\s*:\s*/, ': ');
       if (out !== v) n.nodeValue = out;
     }
-    /* مدى بعد المرجع: (1:16-١٨) */
+    /* مدى بعد المرجع: (1:16-18) */
     var sib = el.nextSibling;
     if (sib && sib.nodeType === 3) {
       var sv = sib.nodeValue || '';

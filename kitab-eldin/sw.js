@@ -140,7 +140,7 @@
 })();
 
 /* ===== كود التطبيق ===== */
-const BUILD = 'kd-20261219-1325';
+const BUILD = 'kd-20261219-2030';
 
 /* طلب متجاوز لكاش المتصفح والـCDN — للشبكة بس، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 var ASSETS = ['/vcons.css?v=1',
   './',
   './index.html',
-  './assets/app.css', './gold.css?v=kd-20261219-1325',
+  './assets/app.css', './gold.css?v=kd-20261219-2030',
   './assets/app.js',
   './assets/tfig.js',
   './assets/data.js',
