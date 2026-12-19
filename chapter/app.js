@@ -1766,7 +1766,10 @@ function bindVerseReader(b, n) {
     if (rmb) rmb.onclick = () => { rmode = !rmode; store.set('ekhah-rmode.v1', rmode); applyRead(); rmb.classList.toggle('on', rmode); rmb.setAttribute('aria-pressed', String(rmode)); };
     /* زر الترجمة: بيقلب الحالة ويحفظها، والنص الإنجليزي ظاهر/مخفي بـCSS من غير إعادة رسم */
     const kjb = document.getElementById('kjvbtn');
-    if (kjb) kjb.onclick = () => {
+    if (kjb) kjb.onclick = e => {
+        /* ١٩ ديسمبر ٢٠٢٦: الزرار بيستبدل محتواه بنفسه، فالهدف بيبقى مفصول عن الصفحة
+           ومستمع تقليب الصفحة من جنب الشاشة بيعدّيه وبيقلّب الإصحاح. الضغطة توقف هنا. */
+        if (e && e.stopPropagation) e.stopPropagation();
         kjvOn = !kjvOn; store.set('ekhah-kjv.v1', kjvOn);
         kjb.classList.toggle('on', kjvOn); kjb.setAttribute('aria-pressed', String(kjvOn));
         kjb.setAttribute('aria-label', kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية');
