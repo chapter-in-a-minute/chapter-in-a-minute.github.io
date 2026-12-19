@@ -1313,10 +1313,14 @@ function wirePlan() {
     if (!plan || !plan.days || !document.getElementById('ctaMain')) return;
     const day = planToday(plan), chs = planChapters(day);
     if (!chs.length) return;
-    const target = chs.find(c => !isRead(c)) || chs[0];
+    /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): الزر بقى «قراءة اليوم» وبيفتح نصيب اليوم من الخطة بالترتيب،
+       مش «حدث الآن» ولا آخر موضع قراءة. لو اليوم خلص بيرجع لأول إصحاح في اليوم. */
+    const target = chs[0];
     a.setAttribute('href', '#/b/' + target.b.id + '/' + target.key);
     const k = a.querySelector('.k');
-    if (k) k.textContent = (planDayDone(day.d) || chs.some(isRead)) ? 'متابعة القراءة' : 'ابدأ القراءة';
+    if (k) k.textContent = 'قراءة اليوم';
+    const nEl = a.querySelector('.n');
+    if (nEl && day) nEl.textContent = 'يوم ' + iso(day.d) + ' من ' + iso(plan.days.length);   /* iso: الأرقام ما تتقلبش في RTL */
     /* عدّادات التقدّم من الخطة */
     const tt = planTotals(plan);
     const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
