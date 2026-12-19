@@ -133,6 +133,7 @@
         '<span class="aqt-cm">' + n + ' بندًا</span></a>';
     });
     h += '</div>';
+    h += '<a class="aqt-card aqt-spcard" href="#/aq/sproul"><span class="aqt-num">RC</span><span class="aqt-ct">آر سي سبرول</span><span class="aqt-cm">18 اقتباسًا مشتركة</span></a>';
     h += '<div class="aqt-foot">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</div>';
     VIEW.classList.add('aqt');
     VIEW.innerHTML = h;
@@ -362,6 +363,44 @@
     VIEW.innerHTML = h;
     bindChrome();
   }
+  /* ٢٠٢٦-١٢-٢٠ (قرار أبونا ٢): قسم «آر سي سبرول» — المشترك فقط، reformed، منفصل عن الآباء وعن القمص تادرس */
+  var SP = null;
+  function sproulView() {
+    VIEW.classList.add('aqt');
+    VIEW.innerHTML = curtain('#/aq') + '<div class="aqt-empty">جارٍ التحميل…</div>';
+    bindChrome();
+    (SP ? Promise.resolve(SP) : getJSON('data/aq/sproul.json').then(function (j) { SP = j; return j; }))
+      .then(function (d) {
+        var n = 0; (d.axes || []).forEach(function (a) { n += (a.quotes || []).length; });
+        var h = '<div class="aqt-bar"><a class="aqt-bk" href="#/aq" aria-label="رجوع">›</a><span class="aqt-bt">آر سي سبرول</span></div>';
+        h += '<div class="aqt-head"><h1>آر سي سبرول</h1><span class="aqt-spb">reformed</span>' +
+             '<p class="aqt-spn">قسم منفصل باسمه ومصدره، مكتوب فيه أنه reformed؛ غير مدموج مع الآباء ولا مع القمص تادرس يعقوب ملطي.</p>' +
+             '<p class="aqt-spn">المشترك فقط — النقاط المتفق عليها مع التعليم الأرثوذكسي · ' + n + ' اقتباسًا في ' + (d.axes || []).length + ' نقاط.</p></div>';
+        (d.axes || []).forEach(function (a) {
+          h += '<div class="aqt-blk"><div class="aqt-lbl">' + ea(a.title || '') + '</div>';
+          (a.quotes || []).forEach(function (q) {
+            h += '<article class="aqt-spq"><p class="aqt-spt">' + ea(q.title || '') + '</p>' +
+                 '<p class="aqt-spa">' + ea(q.ar || '') + '</p>' +
+                 (q.en ? '<p class="aqt-spe" dir="ltr" lang="en">' + ea(q.en) + '</p>' : '') +
+                 '<p class="aqt-spr" dir="ltr">' + ea(q.ref_book || '') + (q.ref_locator ? ' · ' + ea(q.ref_locator) : '') + '</p>' +
+                 (q.why ? '<p class="aqt-spw">' + ea(q.why) + '</p>' : '') + '</article>';
+          });
+          h += '</div>';
+        });
+        if ((d.excluded || []).length) {
+          h += '<div class="aqt-blk"><div class="aqt-lbl">نقاط خلافية عند الأرثوذكسية — مسجّلة بالاسم، بلا اقتباس</div><ul class="aqt-exc">';
+          d.excluded.forEach(function (x) { h += '<li>' + ea(typeof x === 'string' ? x : (x.title || x.name || '')) + '</li>'; });
+          h += '</ul></div>';
+        }
+        VIEW.innerHTML = curtain('#/aq') + h;
+        bindChrome();
+      })
+      .catch(function () {
+        VIEW.innerHTML = curtain('#/aq') + '<div class="aqt-empty">تعذّر تحميل القسم.</div>';
+        bindChrome();
+      });
+  }
+
   function aboutView() {
     VIEW.classList.add('aqt');
     VIEW.innerHTML = curtain('#/aq') +
@@ -392,6 +431,7 @@
       if (p[1] === 's') { searchView(); return; }
       if (p[1] === 'v') { versesView(); return; }
       if (p[1] === 'about') { aboutView(); return; }
+      if (p[1] === 'sproul') { sproulView(); return; }
       home();
     }).catch(function () {
       VIEW.classList.add('aqt');

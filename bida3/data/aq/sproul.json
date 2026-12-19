@@ -1,0 +1,273 @@
+{
+ "author": "R.C. Sproul",
+ "author_ar": "آر سي سبرول",
+ "tradition": "reformed",
+ "tradition_note": "قسم منفصل باسمه ومصدره، مكتوب فيه أنه reformed؛ غير مدموج مع الآباء ولا مع القمص تادرس يعقوب ملطي.",
+ "source_file": "https://files.instinct.com/1kygk2umepn1-r-c-sproul",
+ "quote_rule": "كل نص إنجليزي حرفي من المصدر، والترجمة العربية للعرض، والمرجع مع كل اقتباس.",
+ "axes": [
+  {
+   "title": "د١. مجمعات الكنيسة الأولى",
+   "note": null,
+   "quotes": [
+    {
+     "id": 101,
+     "title": "المجامع كُتبت ضد البدع",
+     "ar": "الإيمانيات العظيمة في تاريخ الكنيسة، مثل قانون الإيمان النيقاوي وقانون خلقيدونية، كُتبت ردًّا على آراء هرطوقية خطيرة كانت تنشأ وتهدد جوهر الإيمان المسيحي.",
+     "en": "The great creeds of church history, such as the Nicene Creed and the Chalcedonian Creed, were written in response to serious heretical views that were arising and threatening the very essence of the Christian faith.",
+     "ref": "Ligonier Ministries، «How important are creeds and confessions?» (Ask R.C.، نُشر ١٩ يوليو ٢٠١٩) — learn.ligonier.org/qas/how-important-are-creeds-and-confessions",
+     "ref_book": "Ligonier Ministries",
+     "ref_locator": "«How important are creeds and confessions?» (Ask R.C.، نُشر ١٩ يوليو ٢٠١٩) — learn.ligonier.org/qas/how-important-are-creeds-and-confessions",
+     "why": "يقرّ بدور المجمعات المسكونية، وهو ما تعلّمه الكنيسة القبطية."
+    },
+    {
+     "id": 102,
+     "title": "النيقاوي: واحدة مقدسة جامعة رسولية",
+     "ar": "في القرن الرابع، عرّف قانون الإيمان النيقاوي الكنيسة بأربعة أوصاف: واحدة، مقدسة، جامعة، رسولية.",
+     "en": "In the fourth century, in the Nicene Creed, the church was defined with four adjectival qualifiers: one, holy, catholic, and Apostolic.",
+     "ref": "Ligonier Ministries، «The Church Is One» (١ يونيو ٢٠١٢) — learn.ligonier.org/articles/the-church-is-one",
+     "ref_book": "Ligonier Ministries",
+     "ref_locator": "«The Church Is One» (١ يونيو ٢٠١٢) — learn.ligonier.org/articles/the-church-is-one",
+     "why": "صيغة نستخدمها نحن حرفيًّا في القداس، فالاقتباس مأمون."
+    }
+   ]
+  },
+  {
+   "title": "د٢. صفات الله",
+   "note": null,
+   "quotes": [
+    {
+     "id": 103,
+     "title": "اسم الله: الكائن",
+     "ar": "ليس «كنت» ولا «سأكون» ولا «أنا في عملية تغيّر أو صيرورة»، بل «أنا هو الكائن». […] هذا هو اسم الله، ذاك الذي كينونته حاضرة دائمًا، حاضرة أزليًّا، ولا تتغيّر أبدًا، والذي بغير كينونته لا يمكن أن يوجد شيء آخر.",
+     "en": "Not \"I was\" or \"I will be\" or \"I’m in the process of change or becoming,\" but, \"I AM WHO I AM.\" […] This is the name of God, the one whose being is always present, eternally present, and eternally unchanging, without whose being nothing else could possibly be.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ١٤: A Self-Existent Being (عن خروج ٣: ١٤)",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ١٤: A Self-Existent Being (عن خروج ٣: ١٤)",
+     "why": "يشرح الأزلية وعدم التغيّر من اسم الله نفسه، بلغة الآباء."
+    },
+    {
+     "id": 104,
+     "title": "الآسيتي: القائم بذاته",
+     "ar": "فكرة الوجود الذاتي، التي نسميها في اللاهوت صفة «القائم بذاته»، هي أن شيئًا موجود في ذاته ومن ذاته؛ غير مسبَّب وغير مخلوق، ويختلف عن كل ما في الكون مما له سبب.",
+     "en": "The idea of self-existence, which in theology we call the attribute of aseity, is the idea that something exists in and of itself; it is uncaused, uncreated, and differs from everything in the universe that has a cause.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ١٤",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ١٤",
+     "why": "مصطلح لاهوتي دقيق يمكن شرحه بجانب «الكائن» في سفر الخروج."
+    }
+   ]
+  },
+  {
+   "title": "د٣. الخلق",
+   "note": null,
+   "quotes": [
+    {
+     "id": 105,
+     "title": "الخلق من العدم",
+     "ar": "هو يستطيع أن يُخرج من العدم شيئًا، ومن الموت حياة. يستطيع أن يفعل ذلك بصوت كلمته.",
+     "en": "He can bring something out of nothing, life out of death. He can do these things by the sound of His voice.",
+     "ref": "The Holiness of God (Tyndale)، الفصل ١: The Holy Grail، ص. ٨",
+     "ref_book": "The Holiness of God (Tyndale)",
+     "ref_locator": "الفصل ١: The Holy Grail، ص. ٨",
+     "why": "جملة قصيرة لتعليم الخلق من العدم."
+    },
+    {
+     "id": 106,
+     "title": "«في البدء الله»",
+     "ar": "يقول الكتاب: «في البدء الله». الإله الذي نعبده هو الإله الذي كان دائمًا. هو وحده يستطيع أن يخلق كائنات، لأنه وحده له قدرة الكينونة.",
+     "en": "The Bible says, \"In the beginning God.\" The God we worship is the God who has always been. He alone can create beings, because He alone has the power of being.",
+     "ref": "The Holiness of God (Tyndale)، الفصل ١، ص. ١٠",
+     "ref_book": "The Holiness of God (Tyndale)",
+     "ref_locator": "الفصل ١، ص. ١٠",
+     "why": "يربط الخلق بصفة الوجود الذاتي في سطر واحد."
+    }
+   ]
+  },
+  {
+   "title": "د٤. حقيقة الخطية",
+   "note": null,
+   "quotes": [
+    {
+     "id": 107,
+     "title": "الخطية خيانة كونية",
+     "ar": "الخطية خيانة كونية. […] فأصغر خطية يرتكبها المخلوق ضد خالقه تفعل عنفًا بقداسة الخالق ومجده وبرّه.",
+     "en": "Sin is cosmic treason. […] even the slightest sin that a creature commits against his Creator does violence to the Creator’s holiness, His glory, and His righteousness.",
+     "ref": "Ligonier Ministries، «Cosmic Treason» (١ مايو ٢٠٠٨) — learn.ligonier.org/articles/cosmic-treason؛ وقد شرحها في كتابه The Truth of the Cross في فصل عن «خطية الخطية»",
+     "ref_book": "Ligonier Ministries",
+     "ref_locator": "«Cosmic Treason» (١ مايو ٢٠٠٨) — learn.ligonier.org/articles/cosmic-treason؛ وقد شرحها في كتابه The Truth of the Cross في فصل عن «خطية الخطية»",
+     "why": "يردّ على تسطيح الخطية إلى «اختيار سيئ»، بلا أي كلام عن الطبيعة الموروثة."
+    },
+    {
+     "id": 108,
+     "title": "لن نأخذ الخطية بجدية قبل الله",
+     "ar": "لن نأخذ الخطية بجدية حتى نأخذ الله بجدية.",
+     "en": "Not until we take God seriously will we ever take sin seriously.",
+     "ref": "Ligonier Ministries، «Cosmic Treason» (١ مايو ٢٠٠٨)",
+     "ref_book": "Ligonier Ministries",
+     "ref_locator": "«Cosmic Treason» (١ مايو ٢٠٠٨)",
+     "why": "مفتاح تربوي لصفحة التوبة في التطبيق."
+    }
+   ]
+  },
+  {
+   "title": "د٥. القيامة",
+   "note": null,
+   "quotes": [
+    {
+     "id": 109,
+     "title": "القيامة بشهادة شهود عيان",
+     "ar": "القيامة تُدافَع لا باستنتاجات من قبر فارغ، بل بشهادات شهود عيان رأوا يسوع القائم.",
+     "en": "The Resurrection is defended not by inferences drawn from an empty tomb but from eyewitness reports of seeing the risen Jesus.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٣: Introducing the Four Principles",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٣: Introducing the Four Principles",
+     "why": "يصلح كأساس لمحور القيامة مع شهادات الإنجيل."
+    },
+    {
+     "id": 110,
+     "title": "علاقة بجسد",
+     "ar": "إن قلنا إن لنا علاقة شخصية بالمسيح لكننا لا نؤمن بأنه قام من الأموات، فنحن نقول إن لنا علاقة شخصية بجسد ميت.",
+     "en": "If we say we have a personal relationship with Christ but don’t believe in the truth that he was raised from the dead, then we’re saying we have a personal relationship with a corpse.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢: Apologetics and Saving Faith",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢: Apologetics and Saving Faith",
+     "why": "قوية جدًّا مع الشباب، وتربط العقيدة بالحياة."
+    }
+   ]
+  },
+  {
+   "title": "د٦. الثالوث",
+   "note": null,
+   "quotes": [
+    {
+     "id": 14,
+     "title": "الثالوث ليس تناقضًا",
+     "ar": "عقيدة الثالوث التاريخية تؤكد أن الله واحد في الجوهر، وثلاثة في الأقنوم. […] الله ثلاثة في شيء واحد، وواحد في شيء آخر. هذا ليس تناقضًا.",
+     "en": "The historic doctrine of the Trinity asserts that God is one in essence, or substance, and three in person. […] God is three in one thing, and one in another thing. This is no contradiction.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٥: Contradiction, Paradox, and Mystery",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٥: Contradiction, Paradox, and Mystery",
+     "why": "يرد على أكثر اعتراض يُسمعه المسيحي: «ثالوثكم غير منطقي»."
+    }
+   ]
+  },
+  {
+   "title": "د٧. طبيعتا المسيح",
+   "note": null,
+   "quotes": [
+    {
+     "id": 15,
+     "title": "المسيح إله وإنسان بلا تناقض",
+     "ar": "أعلنت الكنيسة أن يسوع هو الله حقًّا (أ) والإنسان حقًّا (ب). هو أ وب معًا، بكل خصائص كل منهما. الله واحد في الطبيعة (الجوهر) وثلاثة في الأقنوم. والمسيح واحد في الأقنوم، لكنه اثنان في الطبيعة. ولا صيغة من هاتين الصيغتين متناقضة، بل كلتاهما مفارقة.",
+     "en": "The church declared that Jesus is both truly God (A) and truly man (B). He is both A and B, with all of their respective attributes. God is one in nature (essence) and three in person. Christ is one in person, but two in nature. Neither of these formulae is contradictory, but both are paradoxical.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٥",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٥",
+     "why": "شرح دقيق لصيغة خلقيدونية بلغة عصرية، ويصلح للمشترك في العقيدة."
+    },
+    {
+     "id": 16,
+     "title": "مجمع خلقيدونية يضع السياج",
+     "ar": "في مجمع خلقيدونية سنة ٤٥١ وضعت الكنيسة سياجًا حول عقيدة التجسد. أكّد المجمع أن يسوع هو الله حقًّا والإنسان حقًّا، وأن الطبيعتين متميّزتان لكنهما متحدتان اتحادًا كاملًا؛ لا تختلطان ولا تمتزجان ولا تنفصلان ولا تنقسمان.",
+     "en": "at the Council of Chalcedon in 451 the church put a fence around the doctrine of the Incarnation. The Council affirmed that Jesus is truly God and truly man, and that these two natures are distinct but perfectly united; they are not confused, mixed, separated, or divided.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٥",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٥",
+     "why": "لفظ قريب جدًّا من صيغة الكنيسة القبطية، ويصلح للمشترك."
+    }
+   ]
+  },
+  {
+   "title": "د٨. سلطان الكتاب المقدس",
+   "note": null,
+   "quotes": [
+    {
+     "id": 29,
+     "title": "الكتاب نَفَس الله",
+     "ar": "ما يؤكده بولس هنا ليس بقدر ما أن الكتاب مُلهَم («نُفِخ فيه» بتدبير إلهي) بل أنه «مُخرَج بالنفس» («نُفِخ منه» من الله). وهو ادعاء عن مصدر الكتاب، ومن ثم عن أساس سلطانه.",
+     "en": "The claim Paul makes here is not so much that the Bible is inspired (\"breathed-in,\" by divine superintendence) but that it is \"expired\" (\"breathed out\" from God). It is a claim of the Bible’s source and therefore of the basis or ground of its authority.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢٠: The Authority of the Bible",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢٠: The Authority of the Bible",
+     "why": "يشرح أساس سلطان الكتاب بلغة دقيقة."
+    },
+    {
+     "id": 30,
+     "title": "الله أعلن نفسه في كلمات بشر",
+     "ar": "الله نفسه أعلن ذاته في كلمات البشر.",
+     "en": "God himself has revealed himself in the words of man.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢٠",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢٠",
+     "why": "جملة قصيرة تشرح الوحي دون فلسفة."
+    },
+    {
+     "id": 31,
+     "title": "الكلمة المكتوبة والكلمة المتجسّد",
+     "ar": "كلمة الله والكلمة المتجسّد مرتبطتان ارتباطًا لا انفكاك فيه.",
+     "en": "The Word of God and the Word made flesh are inextricably tied together.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢١: Jesus’ Teaching About Scripture",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢١: Jesus’ Teaching About Scripture",
+     "why": "يصل الكتاب بالمسيح، وهذا محور قريب من الطرح الأرثوذكسي."
+    },
+    {
+     "id": 32,
+     "title": "الموثوقية التاريخية اليوم",
+     "ar": "لم تكن الموثوقية التاريخية للعهدين القديم والجديد، في أي عصر من تاريخ الكنيسة، موثَّقة كما هي اليوم.",
+     "en": "At no time in church history has the historical reliability of the Old and New Testaments been as well-documented as it is today.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢١",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢١",
+     "why": "طمأنينة للقارئ الشاب الذي يتعرض لشبهات الجامعة."
+    },
+    {
+     "id": 33,
+     "title": "سلطان الكتاب يقوم على شهادة المسيح",
+     "ar": "سلطان الكتاب المقدس، في أعلى معانيه، يقوم على شهادة يسوع.",
+     "en": "the authority of the Bible, in its highest sense, rests upon the testimony of Jesus.",
+     "ref": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)، الفصل ٢١",
+     "ref_book": "Defending Your Faith: An Introduction to Apologetics (Crossway, 2003)",
+     "ref_locator": "الفصل ٢١",
+     "why": "يرد على من يقبل المسيح ويرفض الكتاب."
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "title": "الاختيار والاختيار المزدوج"
+  },
+  {
+   "title": "فهم الخطية الأصلية"
+  },
+  {
+   "title": "الأسرار"
+  },
+  {
+   "title": "السلطان الكنسي"
+  },
+  {
+   "title": "التبرير"
+  },
+  {
+   "title": "قانون الكتاب المقدس"
+  }
+ ],
+ "needs_verification": [
+  {
+   "title": "الفيليوكويه"
+  },
+  {
+   "title": "عمر الخلق والتطور"
+  },
+  {
+   "title": "لقب «والدة الإله»"
+  },
+  {
+   "title": "شفاعة القديسين والأيقونات"
+  }
+ ],
+ "scope": "المشترك فقط — النقاط المتفق عليها مع التعليم الأرثوذكسي"
+}
