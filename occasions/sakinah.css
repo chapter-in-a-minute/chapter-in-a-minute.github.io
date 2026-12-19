@@ -82,3 +82,10 @@ html body .wrap.wrap.wrap.wrap header.top.top.top.top.top,
 html body #view#view#view#view .wrap.wrap.wrap header.top.top.top.top.top,
 html body .wrap:has(> .sermon) header.top{
  border-bottom:0!important;box-shadow:none!important}
+/* القاعدة اللي بتكسب فيها #id — لازم id في السيلكتور عشان نغلبها */
+html body #app .wrap.wrap.wrap header.top.top.top.top.top,
+html body #root .wrap.wrap.wrap header.top.top.top.top.top,
+html body #view#view#view#view .wrap.wrap.wrap header.top.top.top.top.top,
+html body #app header[data-appbar].top.top.top,
+html body header[data-appbar].top.top.top.top.top{
+ border-bottom:0!important;box-shadow:none!important;background-image:none!important}
