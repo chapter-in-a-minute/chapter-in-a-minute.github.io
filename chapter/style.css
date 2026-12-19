@@ -2303,3 +2303,9 @@ html[data-theme=night] .deeptab .darrs .darb .dar,html[data-theme=night] .deepta
 /* ١٩ ديسمبر ٢٠٢٦: مساحة لمس السهم ٤٤px تتمدّد لفوق (على النص غير القابل للمس) مش على الكروت */
 .deeptab .darrs .darb{margin:-22px 0 0!important}
 .deeptab .darrs{height:22px!important}
+/* ١٩ ديسمبر ٢٠٢٦ (أبونا): مفيش «...» في كارطة «اقرأ اليوم» — الاسم يلتف طبيعي والرقم ملتصق بآخر كلمة */
+.ctarow .cdxcta .n.l1{
+  display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;
+  -webkit-box-orient:initial!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+}
+.ctarow .cdxcta .n.l1,.ctarow .cdxcta .n.l2{font-size:calc(12px*min(var(--z),1.35))!important;line-height:1.38!important}

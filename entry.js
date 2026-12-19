@@ -23,7 +23,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   if (location.hash) { location.replace('/chapter/' + location.hash); return; }
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const ar = n => String(n);
   const norm = s => String(s).replace(/[\u064B-\u0652]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').toLowerCase();
   // ---------- مراجع الآيات: كل مرجع شريحة مستقلة، والمدى يُعزل اتجاهيًا فيُقرأ تصاعديًا ----------
   // البيانات لا تُلمس: التقسيم على «؛» للعرض فقط.
