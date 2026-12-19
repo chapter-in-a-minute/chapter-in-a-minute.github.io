@@ -2267,3 +2267,8 @@ html[data-theme=night] .deeptab .darrs .dar path{stroke:#e0b45c!important}
 #app .grid,#app .tgrid{gap:8px!important}
 #app{padding-bottom:8px!important}
 #app .appcredit{padding:8px 18px 10px!important}
+/* ١٩ ديسمبر ٢٠٢٦ (أبونا): توسيط عمود المحتوى في نص الشاشة على كل المقاسات */
+#app .codex,#app .ctarow,#app .row3.row3.row3,#app .deeptab,#app .tchoice,#app .actions,#app p.cap,#app .pcl,#app .grid,#app .tgrid,#app .tlist{
+  width:100%!important;max-width:720px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;
+}
+#app .deeptab{width:auto!important;max-width:720px!important;margin-inline:auto!important}
