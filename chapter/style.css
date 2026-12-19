@@ -1983,3 +1983,12 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
 /* سطور نصيب اليوم في زر القراءة: أصغر ومتناسقين، وبحد أقصى سطرين مع «…» */
 .cdxcta .n{font-size:calc(12px*min(var(--z),1.4))!important;font-weight:700!important;line-height:1.45!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
 @media(min-width:700px){.cdxcta .n{font-size:calc(13.2px*min(var(--z),1.4))!important}}
+/* ١٩ ديسمبر ٢٠٢٦ (طلب أبونا): كارتا «اقرأ اليوم» و«تقدّمك في القراءة» مجموعة واحدة
+   متوسّطة في الشاشة — نفس الهامش يمين وشمال، والنسبة بينهم محفوظة (التقدّم أكبر). */
+.ctarow{display:grid!important;grid-template-columns:1.15fr .85fr!important;gap:10px!important;align-items:stretch!important;margin:10px auto 0!important;width:100%!important;max-width:600px!important;padding:0!important;box-sizing:border-box!important}
+.ctarow>.cdxcta{margin:0!important;width:100%!important;min-width:0!important}
+.ctarow>.pbar{margin:0!important;width:100%!important;min-width:0!important}
+@media(min-width:700px){.ctarow{max-width:600px!important;margin-top:12px!important}}
+/* مسافة «ادخل إلى العمق» متساوية فوق وتحت — مفيش فراغ زايد تحته */
+.deeptab{margin:12px auto 0!important}
+.tchoice{margin:12px 0 8px!important}
