@@ -1772,3 +1772,68 @@ html:not([data-theme=dark]):not([data-theme=night]) body #app#app .cdxcta.cdxcta
 #app .ythd .ytplay.has-thumb::after,
 #app .ytr .ytplay.has-thumb::after,
 #app header.top[data-appbar] .ytb .ytplay.has-thumb::after{display:none!important;content:none!important}
+
+/* ===== ١٩ ديسمبر ٢٠٢٦: زر «شوف العظة» بشكل غلاف مصغّر =====
+   الصورة المصغّرة الحقيقية هي الغلاف، فوقها دايرة تشغيل مرسومة بالحدود بس
+   (من غير أي تعبئة ولا blur ولا ظل)، والمدة شيب صغير جوه الصورة في الركن. */
+
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb{
+  background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;
+  padding:0!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:12px!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytcover{
+  position:relative!important;flex:0 0 auto!important;width:140px!important;aspect-ratio:16/9!important;
+  border-radius:10px!important;overflow:hidden!important;border:1px solid rgba(232,201,138,.65)!important;
+  box-shadow:0 7px 16px rgba(30,6,12,.45)!important;display:block!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytcover .ytplay{
+  position:absolute!important;inset:0!important;order:0!important;width:100%!important;height:100%!important;
+  min-width:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;
+  display:block!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytcover .ytplay::after{
+  display:none!important;content:none!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytcover .ytthumb{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;border-radius:10px!important;display:block!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytring{
+  position:absolute!important;inset:0!important;margin:auto!important;width:42px!important;height:42px!important;
+  border-radius:50%!important;border:1px solid rgba(255,255,255,.42)!important;background:none!important;
+  box-shadow:none!important;pointer-events:none!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytring::after{
+  content:""!important;position:absolute!important;inset:0!important;margin:auto!important;
+  width:0!important;height:0!important;border-style:solid!important;border-width:6.5px 0 6.5px 11px!important;
+  border-color:transparent transparent transparent rgba(255,255,255,.98)!important;
+  transform:translateX(1.5px)!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.42))!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytchip{
+  position:absolute!important;right:5px!important;bottom:5px!important;direction:ltr!important;
+  font-family:var(--font-pt,'Cairo',sans-serif)!important;font-weight:700!important;font-size:9px!important;
+  line-height:1!important;color:#f9e8bf!important;background:rgba(22,4,9,.72)!important;
+  border:1px solid rgba(232,201,138,.42)!important;border-radius:5px!important;padding:2px 4.5px!important;
+  letter-spacing:.2px!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytt{
+  order:2!important;flex:0 0 auto!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:2px!important;text-align:start!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytlbl{
+  font-family:var(--font-head,'Aref Ruqaa',serif)!important;font-weight:700!important;font-size:19px!important;
+  line-height:1.3!important;white-space:nowrap!important;color:#f2dcae!important;-webkit-text-fill-color:#f2dcae!important;
+}
+html[data-theme=dark] body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytlbl{
+  color:#f0cf87!important;-webkit-text-fill-color:#f0cf87!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd{
+  font-family:var(--font-pt,'Cairo',sans-serif)!important;font-weight:600!important;font-size:12px!important;
+  line-height:1.3!important;white-space:nowrap!important;color:rgba(255,244,226,.74)!important;-webkit-text-fill-color:rgba(255,244,226,.74)!important;
+}
+html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{content:none!important}
+@media(max-width:360px){
+  html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytcover{width:120px!important}
+  html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytlbl{font-size:17px!important}
+}

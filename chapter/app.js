@@ -1730,7 +1730,7 @@ function ytHTML(list) {
     if (!list || !list.length) return '';
     if (list.length === 1) {
         const v = list[0];
-        return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer">${ytIco(v.i)}<span class="ytt"><span class="ytlbl">شوف العظة</span><span class="ytd">${esc(v.d)}</span></span></a>`;
+        return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytcover">${ytIco(v.i)}<span class="ytring" aria-hidden="true"></span><span class="ytchip">${esc(v.d)}</span></span><span class="ytt"><span class="ytlbl">شوف العظة</span></span></a>`;
     }
     return `<div class="ytbox"><div class="ythd">${ytIco(list[0].i)}<span class="ytlbl">شوف العظة</span><span class="ytn">${ar(list.length)} عظات</span></div>` +
         list.map(v => `<a class="ytr" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer">${ytIco(v.i)}<span class="ytt"><span class="yttx">${esc(v.t)}</span><span class="ytd">${esc(v.d)}</span></span></a>`).join('') + '</div>';
