@@ -318,7 +318,7 @@
     var vs = aqItemRefs(it.id);
     var q = ['from=chapter', 'app=chapter'];
     if (vs.length) { q.push('b=' + vs[0].b); q.push('c=' + vs[0].c); q.push('v=' + vs[0].v1); }
-    return LIVE + '?' + q.join('&') + '#/h/' + encodeURIComponent(it.id);
+    return LIVE + '?' + q.join('&') + '#/aq/h/' + encodeURIComponent(it.id);
   }
 
   function aqPaintItem(it) {

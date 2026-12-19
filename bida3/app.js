@@ -389,6 +389,7 @@
     [].forEach.call(tabs.querySelectorAll('.bd-tab'), function (btn) {
       btn.addEventListener('click', function () {
         var id = btn.getAttribute('data-b');
+        if (id === 'aqida' && window.AQTAB) { location.hash = '#/aq'; return; }
         var willOpen = (OPENB !== id);
         OPENB = willOpen ? id : null;
         [].forEach.call(tabs.querySelectorAll('.bd-tab'), function (x) {
@@ -763,6 +764,14 @@
   /* ---------------- router ---------------- */
   function route() {
     var hash = location.hash.replace(/^#/, '');
+    /* ١٩ ديسمبر ٢٠٢٦: تاب العقيدة شاشته الخاصة بنفس شكل الدفاعيات */
+    if (window.AQTAB && window.AQTAB.take(location.hash)) { ITEM = null; window.scrollTo(0, 0); return; }
+    if (window.AQTAB && window.AQTAB.clear) window.AQTAB.clear();
+    var _p = hash.split('/').filter(Boolean);
+    if (window.AQTAB && _p[0] === 'h' && _p[1] && IDX) {
+      var _it = itemOf(_p[1]);
+      if (_it && _it.branch === 'aqida') { location.replace('#/aq/h/' + encodeURIComponent(_p[1])); return; }
+    }
     var parts = hash.split('/').filter(Boolean);
     var h = '';
     ITEM = null;
