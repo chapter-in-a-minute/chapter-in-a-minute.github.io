@@ -1320,6 +1320,9 @@ function wirePlan() {
     const k = a.querySelector('.k');
     /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): الاسم القديم زي ما هو — السلوك بس هو اللي بيتغيّر */
     if (k) k.textContent = (planDayDone(day.d) || chs.some(isRead)) ? 'متابعة القراءة' : 'ابدأ القراءة';
+    /* السطر الصغير لازم يوصف نفس الهدف اللي الزر هيفتحه — من نفس مصدر الخطة */
+    const nEl = a.querySelector('.n');
+    if (nEl) nEl.textContent = target.b.name + ' · الإصحاح ' + ar(target.n);
     /* عدّادات التقدّم من الخطة */
     const tt = planTotals(plan);
     const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
