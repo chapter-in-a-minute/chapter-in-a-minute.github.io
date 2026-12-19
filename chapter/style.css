@@ -2058,3 +2058,10 @@ html[data-theme=night] .deeptab .darrs{color:#e0b45c!important}
 .cdxcta .n{font-size:9.5px!important;line-height:1.25!important;display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:ellipsis!important}
 @media(max-width:340px){.cdxcta .k{font-size:13px!important}.cdxcta .n{font-size:9px!important}}
 @media(min-width:700px){.ctarow>.cdxcta,.ctarow>.pbar{height:78px!important;min-height:78px!important;max-height:78px!important}.cdxcta .k{font-size:16px!important}.cdxcta .n{font-size:10.5px!important}}
+/* ضبط أخير: صندوق التقدّم من غير شرائط عشان مفيش قطع، والنص بيتوسّط */
+.ctarow>.pbar .seg{display:none!important}
+.ctarow>.pbar{padding:5px 9px!important;justify-content:center!important}
+.pbar .r>span{font-size:10px!important}
+.pbar .prow2{font-size:9.5px!important}
+.cdxcta .n{font-size:9px!important}
+@media(min-width:400px){.cdxcta .n{font-size:9.5px!important}.pbar .r>span{font-size:10.5px!important}}
