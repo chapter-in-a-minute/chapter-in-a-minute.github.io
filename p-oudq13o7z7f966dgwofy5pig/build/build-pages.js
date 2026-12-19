@@ -34,7 +34,7 @@ const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'sel
 
 const TOOLS=`<div class="tools" role="group" aria-label="أدوات القراءة">
   <button class="pillbtn" type="button" data-act="zout" aria-label="تصغير الخط">A−</button>
-  <button class="pillbtn pct" type="button" data-act="pct" aria-label="إرجاع حجم الخط إلى ١٠٠%">١٠٠%</button>
+  <button class="pillbtn pct" type="button" data-act="pct" aria-label="إرجاع حجم الخط إلى 100%">100%</button>
   <button class="pillbtn" type="button" data-act="zin" aria-label="تكبير الخط">A+</button>
   <button class="pillbtn" type="button" data-act="lhout" aria-label="تقليل تباعد الأسطر">ت−</button>
   <button class="pillbtn" type="button" data-act="lhin" aria-label="زيادة تباعد الأسطر">ت+</button>
