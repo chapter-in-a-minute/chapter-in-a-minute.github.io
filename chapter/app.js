@@ -1296,7 +1296,6 @@ function viewIndex() {
     <span class="t"><span class="k">${startLabel}</span><span class="n">${chapLabel}</span></span>
     <span class="go" aria-hidden="true">‹</span>
   </a>
-  <button class="cdxfind" id="deep" type="button" aria-label="ابحث داخل النصوص والنقاط في كل الأسفار" title="ابحث داخل النصوص والنقاط في كل الأسفار"><span class="qi" aria-hidden="true">⌕</span><span class="lb">بحث شامل</span></button>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
     <span class="r"><span>تقدّمك في القراءة</span></span>
     <span class="prow2"><span>العهد القديم</span><b dir="ltr">${ar(otR)} / ${ar(otT)}</b></span>
@@ -1306,6 +1305,8 @@ function viewIndex() {
   </button>
   </div>
   <div class="cdxq">
+    <button class="cq" data-act="fav"><span class="qi" aria-hidden="true">★</span><span>المفضلة</span></button>
+    <button class="cdxfind" id="deep" type="button" aria-label="ابحث داخل النصوص والنقاط في كل الأسفار" title="ابحث داخل النصوص والنقاط في كل الأسفار"><span class="qi" aria-hidden="true">⌕</span><span class="lb">بحث شامل</span></button>
     <button class="cq" data-act="upd"><span class="qi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v4.2h-4.2"/></svg></span><span>حدث الآن</span></button>
   </div>
   <a class="aqentry" href="#/aq"><span class="aqe-i" aria-hidden="true">✝</span><span class="t"><span class="k">العقيدة والبدع</span><span class="n">أبواب العقيدة والهرطقات بشواهد الآباء ومجامعها — نفس مادة تطبيق «بدع وهرطقات»</span></span><span class="go" aria-hidden="true">‹</span></a>

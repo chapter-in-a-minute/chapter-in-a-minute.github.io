@@ -1869,3 +1869,33 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
 /* عرض أدنى لـ«بحث شامل» عشان الكلمة تفضل في سطر واحد على الشاشات الكبيرة */
 .ctarow>.cdxfind{min-width:132px!important}
 @media (min-width:700px){.ctarow>.cdxfind{min-width:168px!important}}
+
+/* ١٩ ديسمبر ٢٠٢٦ (قرار المالك، ١١:٥٥ ص): الصفوف بقت اتنين.
+   فوق (٢): يمين «متابعة القراءة» · شمال «تقدّمك في القراءة».
+   تحت (٣): يمين «المفضلة» · وسط «بحث شامل» · شمال «حدث الآن».
+   ده بيلغي القاعدة القديمة في السطر ١٧٥٨ (عمودين) واللي في ١٨٤٤ (تلات أعمدة) — الاتنين كانوا بـ!important. */
+.ctarow{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.82fr)!important;grid-template-areas:none!important;align-items:stretch!important;gap:8px!important;margin:10px 0 0!important}
+.ctarow>.cdxcta,.ctarow>.pbar{grid-area:auto!important}
+.cdxq{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;justify-content:stretch!important;gap:8px!important;margin:10px 0 0!important}
+.cdxq>*{max-width:none!important;width:100%!important;height:100%!important;min-width:0!important}
+.cdxq>.cq,.cdxq>.cdxfind{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:9px 4px 8px!important;border-radius:16px!important}
+@media (max-width:400px){
+  .ctarow{grid-template-columns:minmax(0,1fr) minmax(0,.86fr)!important;gap:6px!important}
+  .ctarow>.pbar .r span{font-size:.66rem}
+  .ctarow>.pbar .prow2{font-size:.58rem}
+  .ctarow>.cdxcta .n{font-size:.78rem}
+  .cdxq{gap:6px!important}
+  .cdxq>.cq,.cdxq>.cdxfind{padding:8px 3px 7px!important}
+  .cdxq .lb{font-size:.68rem!important}
+  .cdxq .qi{width:32px;height:32px}
+}
+@media (max-width:360px){
+  .cdxq .lb{font-size:.62rem!important}
+  .cdxq .qi{width:30px;height:30px;font-size:16px}
+  .ctarow>.pbar .r span{font-size:.6rem}
+  .ctarow>.pbar .prow2{font-size:.54rem}
+  .ctarow>.cdxcta .k{font-size:.8rem}
+}
+/* «بحث شامل» في الصف التحتاني يبقى بنفس لون وشكل أخواته (المفضلة / حدث الآن) — مش نص متدرّج */
+.cdxq>.cdxfind{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 1px 3px rgba(0,0,0,.05)!important}
+.cdxq>.cdxfind .lb{background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:var(--ink2)!important;font-family:var(--font-pt)!important;font-weight:700!important;line-height:1.2!important;text-align:center!important}
