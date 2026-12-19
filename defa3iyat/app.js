@@ -4,7 +4,14 @@
   var VIEW = document.getElementById('view');
   var CHAP = 'https://chapter-in-a-minute.github.io/chapter/#/b/';
   var K_SET = 'dfa.settings', K_MARK = 'dfa.marks';
-  var AXES = null, BOOKS = null, AX = {}, BKC = {}, BKN = {}, SEARCH = null, VERSES = null;
+  var AXES = null, BOOKS = null, AX = {}, BKC = {}, BKN = {}, SEARCH = null, VERSES = null, ADD = null;
+  /* طبقة الإضافات: ملف واحد بيتحمّل مع التطبيق، وبيتدمج في المحاور والأسفار والفهرس.
+     كل بند فيها معلَّم «جديد» عشان يبان مختلف عن نص المستخدم. */
+  function loadAdd() {
+    if (ADD) return Promise.resolve(ADD);
+    return getJSON('data/add1.json').then(function (j) { ADD = j; return j; })
+      .catch(function () { ADD = { items: {}, chapters: {}, axes: {}, verses: {}, search: [], counts: {} }; return ADD; });
+  }
   var OPEN_AXIS = null, OPEN_BOOK = null;
 
   /* ---------- helpers ---------- */
@@ -39,15 +46,34 @@
       BOOKS = r[1];
       BOOKS.forEach(function (b) { BKC[b.id] = b; BKN[b.name] = b.id; });
       AXES.forEach(function (a) { AX[a.id] = a; });
+    }).then(function () { return loadAdd(); }).then(function () {
+      AXES.forEach(function (a) { if (ADD.counts && ADD.counts[String(a.id)]) a.n = (a.n || 0) + ADD.counts[String(a.id)]; });
     });
   }
   function axisData(id) {
     if (AX[id]._items) return Promise.resolve(AX[id]._items);
-    return getJSON('data/axis/' + id + '.json').then(function (j) { AX[id]._items = j.items; return j.items; });
+    return Promise.all([getJSON('data/axis/' + id + '.json'), loadAdd()]).then(function (r) {
+      var items = (r[0].items || []).slice();
+      (r[1].axes[String(id)] || []).forEach(function (x) { items.push(x); });
+      AX[id]._items = items;
+      return items;
+    });
   }
   function bookData(bid) {
     if (BKC[bid]._items) return Promise.resolve(BKC[bid]);
-    return getJSON('data/b/' + bid + '.json').then(function (j) { BKC[bid]._items = j.items; BKC[bid]._chapters = j.chapters; return BKC[bid]; });
+    return Promise.all([getJSON('data/b/' + bid + '.json'), loadAdd()]).then(function (r) {
+      var j = r[0], extra = r[1];
+      var addItems = (extra.items || {})[bid] || {};
+      Object.keys(addItems).forEach(function (k) { j.items[k] = addItems[k]; });
+      var addCh = (extra.chapters || {})[bid] || {};
+      Object.keys(addCh).forEach(function (cn) {
+        var hit = (j.chapters || []).filter(function (c) { return String(c.n) === String(cn); })[0];
+        if (hit) { addCh[cn].forEach(function (i) { if (hit.items.indexOf(i) < 0) hit.items.push(i); }); }
+        else { j.chapters = j.chapters || []; j.chapters.push({ n: String(cn), items: addCh[cn].slice() }); }
+      });
+      BKC[bid]._items = j.items; BKC[bid]._chapters = j.chapters;
+      return BKC[bid];
+    });
   }
 
   /* ---------- chrome ---------- */
@@ -93,7 +119,8 @@
   /* ---------- home ---------- */
   function homeView() {
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
-    h += '<p class="df-lead">4692 شبهة على الإصحاحات · 407 في المحاور — من مدخل «آيات»</p>';
+    var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : 429;
+    h += '<p class="df-lead">4714 شبهة على الإصحاحات · ' + axn + ' في المحاور — من مدخل «آيات»</p>';
     var last = null;
     try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
     if (last && last.id && BKC[last.b]) {
@@ -269,7 +296,7 @@
     VIEW.innerHTML = appbar(b.name, 'اختر الإصحاح', '#/v', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
     bindChrome();
     Promise.all([bookData(bid), VERSES ? Promise.resolve(VERSES) : getJSON('data/verses.json')]).then(function (r) {
-      VERSES = r[1];
+      VERSES = r[1]; mergeVerses();
       var map = VERSES[bid] || {};
       var have = {};
       b.ap_chapters.forEach(function (c) { have[String(c)] = 1; });
@@ -306,7 +333,7 @@
     VIEW.innerHTML = appbar(b.name, 'الإصحاح ' + ch, '#/v/' + bid, toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
     bindChrome();
     Promise.all([bookData(bid), VERSES ? Promise.resolve(VERSES) : getJSON('data/verses.json')]).then(function (r) {
-      VERSES = r[1];
+      VERSES = r[1]; mergeVerses();
       var ids = (VERSES[bid] || {})[ch] || [];
       var h = appbar(b.name, 'الإصحاح ' + ch, '#/v/' + bid, toolsRow());
       var chE = (b._chapters || []).filter(function (c) { return String(c.n) === String(ch); })[0];
@@ -330,6 +357,18 @@
   }
 
 
+  function mergeVerses() {
+    if (!VERSES || !ADD || !ADD.verses) return;
+    Object.keys(ADD.verses).forEach(function (b) {
+      VERSES[b] = VERSES[b] || {};
+      Object.keys(ADD.verses[b]).forEach(function (c) {
+        var cur = VERSES[b][c] || [];
+        ADD.verses[b][c].forEach(function (i) { if (cur.indexOf(i) < 0) cur.push(i); });
+        VERSES[b][c] = cur;
+      });
+    });
+  }
+
   /* ---------- search ---------- */
   function norm(s) {
     return String(s == null ? '' : s)
@@ -340,7 +379,10 @@
   }
   function loadSearch() {
     if (SEARCH) return Promise.resolve(SEARCH);
-    return getJSON('data/search.json').then(function (j) { SEARCH = j; return j; });
+    return Promise.all([getJSON('data/search.json'), loadAdd()]).then(function (r) {
+      SEARCH = r[0].concat((r[1].search || []));
+      return SEARCH;
+    });
   }
   function searchView() {
     var h = appbar('بحث', 'في الشبهات والردود', '#/', toolsRow());
@@ -417,7 +459,7 @@
       '<li>أي أب قبل سنة ٤٥١ م يُحتجّ به للكنيسة كلها.</li>' +
       '<li>نصوص الآيات بحسب ترجمة فان دايك، مع الحفاظ على تتمة أستير ودانيال كما هي.</li>' +
       '<li>ما يُضاف يُعلَّم بعلامة ظاهرة تفصله عن نص المستخدم.</li></ul></div>';
-    h += '<div class="df-sec"><div class="df-lbl">العدد</div><p>' + (SEARCH ? SEARCH.length : '4692') + ' بندًا على الإصحاحات، و' + (AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : '407') + ' بندًا في المحاور.</p></div>';
+    h += '<div class="df-sec"><div class="df-lbl">العدد</div><p>' + '4714' + ' بندًا على الإصحاحات، و' + (AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : '407') + ' بندًا في المحاور.</p></div>';
     h += '</article>';
     VIEW.innerHTML = h;
     bindChrome();
