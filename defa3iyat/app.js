@@ -179,7 +179,7 @@
       }
       var ax = AX[OPEN_AXIS] || {};
       var h = '<div class="df-panel-h"><span>' + esc(ax.title || '') + '</span> · <span>' + items.length + ' بندًا</span></div>';
-      if (items.some(function (it) { return it.new; })) h += '<div class="df-newline">★ البنود المعلَّمة «جديد» أُضيفت في مراجعة 17 ديسمبر 2026</div>';
+      if (items.some(function (it) { return it.new; })) h += '<div class="df-newline">★ البنود المعلَّمة «جديد» أُضيفت في آخر مراجعات التطبيق</div>';
       h += '<div class="df-btn-grid">';
       items.forEach(function (it) {
         h += '<a class="df-bbtn" href="#/i/' + it.b + '/' + it.id + '">' +
@@ -204,7 +204,7 @@
       var ref = b.name + (it.chapter ? ' · الإصحاح ' + it.chapter : '');
       var h = appbar(it.title, ref, '#/', '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>');
       h += '<article class="df-art">';
-      if (it.new) h += '<div class="df-newline">★ بند جديد — أُضيف في مراجعة 17 ديسمبر 2026</div>';
+      if (it.new) h += '<div class="df-newline">★ بند جديد — أُضيف في مراجعة ' + esc(it.added || '17 ديسمبر 2026') + '</div>';
       if (it.who) h += '<div class="df-who">مَن يثيرها: ' + esc(it.who) + '</div>';
       if (it.objection) {
         h += '<div class="df-obj"><div class="df-lbl">الشبهة</div><p>' + esc(it.objection) + '</p></div>';
