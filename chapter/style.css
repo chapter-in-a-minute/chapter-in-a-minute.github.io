@@ -2239,3 +2239,8 @@ html[data-theme=night] .deeptab .darrs .dar path{stroke:#e0b45c!important}
 .deeptab .darrs{height:12px!important}
 .deeptab .darrs .dar{width:12px!important;height:12px!important}
 .tchoice{margin-top:0!important}
+/* ١٩ ديسمبر ٢٠٢٦ (أبونا): «اقرأ اليوم» على اليمين جوّه الكارطة، وسطر العهد القديم يطلع لفوق (مسافة أقل من العنوان) */
+.ctarow .cdxcta .t{align-items:flex-start!important;text-align:right!important}
+.ctarow .cdxcta .k{text-align:right!important;width:100%!important;display:block!important}
+.ctarow .cdxcta .n.l1{margin-top:0!important}
+.ctarow .cdxcta .n.l2{margin-top:2px!important}
