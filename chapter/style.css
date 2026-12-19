@@ -2209,3 +2209,25 @@ html[data-theme=night] .deeptab .darrs .dar{stroke:#e0b45c!important;color:#e0b4
 /* ١٩ ديسمبر ٢٠٢٦ (ملاحظة أبونا): «دقيقة» كانت بتتقري «رقيقة» في خط الرقعة — العنوان بقى بخط نسخ واضح
    (نفس الحجم والوزن والذهبي، الحرف بس بقى مميّز) */
 .cdxname,.cdxname .x,header.top h1,.herocap{font-family:'Noto Naskh Arabic','Amiri',var(--font-head)!important}
+/* ═══ ١٩ ديسمبر ٢٠٢٦ (طلب أبونا بالقياس): السهمين جوّه فراغ ٢٤px بالظبط بين سطر «ادخل إلى العمق» وكروت العهدين ═══ */
+.deeptab{margin-bottom:0!important}
+.deeptab .darrs{
+  height:24px!important;margin:0!important;padding:0!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  gap:96px!important;line-height:0!important;font-size:0!important;overflow:visible!important;
+}
+.deeptab .darrs .dar{
+  width:18px!important;height:18px!important;display:block!important;flex:0 0 auto!important;
+  stroke:#7a5c15!important;fill:none!important;color:#7a5c15!important;
+  stroke-dasharray:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  opacity:.95!important;
+}
+.deeptab .darrs .dar path{stroke-dasharray:none!important;stroke:#7a5c15!important;fill:none!important}
+html[data-theme=night] .deeptab .darrs .dar{stroke:#e0b45c!important}
+html[data-theme=night] .deeptab .darrs .dar path{stroke:#e0b45c!important}
+.tchoice{margin-top:0!important}
+@media(max-width:400px){.deeptab .darrs{gap:80px!important}}
+@media(max-width:360px){.deeptab .darrs{gap:64px!important}}
+/* سطر «اقرأ اليوم»: سطرين كحد أقصى — الرقم مستحيل ينزل سطر لوحده */
+.ctarow .cdxcta .n.l1{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;white-space:normal!important}
+.ctarow .cdxcta .n.l2{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
