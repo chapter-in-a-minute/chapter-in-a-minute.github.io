@@ -2158,3 +2158,5 @@ html[data-theme=night] .deeptab .darrs .dar{stroke:#e0b45c!important;color:#e0b4
   .ctarow .cdxcta .n.l2{margin-top:4px!important}
   .ctarow .cdxcta .n.l1{line-height:1.36!important}
 }
+/* ١٩ ديسمبر ٢٠٢٦ (قرار أبونا): سطر العهد يختفي لو مفيش نصيب في اليوم */
+.ctarow .cdxcta .n.hide{display:none!important}

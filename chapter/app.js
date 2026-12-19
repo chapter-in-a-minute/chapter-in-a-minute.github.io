@@ -1334,8 +1334,14 @@ function wirePlan() {
     /* ١٩ ديسمبر ٢٠٢٦ (نص أبونا): «اقرأ اليوم» على اليمين، وتحته سطرين — الأعلى «عهد قديم» والأسفل «عهد جديد».
        السطرين دايماً موجودين؛ اللي مالهوش نصيب النهاردة يظهر بلافتته وبشرطة بس (مفيش نص مخترع). */
     const otEl = a.querySelector('#ctaOt'), ntEl = a.querySelector('#ctaNt');
-    if (otEl) otEl.textContent = lineOf('OT', 'عهد قديم') || 'عهد قديم: —';
-    if (ntEl) ntEl.textContent = lineOf('NT', 'عهد جديد') || 'عهد جديد: —';
+    /* ١٩ ديسمبر ٢٠٢٦ (قرار أبونا): السطر يظهر بس لو فيه نصيب فعلي في اليوم — من غير شرطة ومن غير سطر فاضي. */
+    const setLine = (el, txt) => {
+      if (!el) return;
+      if (txt) { el.textContent = txt; el.classList.remove('hide'); }
+      else { el.textContent = ''; el.classList.add('hide'); }
+    };
+    setLine(otEl, lineOf('OT', 'عهد قديم'));
+    setLine(ntEl, lineOf('NT', 'عهد جديد'));
     /* عدّادات التقدّم من الخطة */
     const tt = planTotals(plan);
     const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
