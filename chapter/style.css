@@ -2234,3 +2234,8 @@ html[data-theme=night] .deeptab .darrs .dar path{stroke:#e0b45c!important}
 /* ١٩ ديسمبر ٢٠٢٦ (أبونا): كارتَي العهدين يترفعوا لفوق شوية — الفراغ ١٦px والسهمين جواه */
 .deeptab .darrs{height:16px!important}
 .deeptab .darrs .dar{width:14px!important;height:14px!important}
+/* ١٩ ديسمبر ٢٠٢٦ (أبونا: «نطلع فوق شوية»): الكارتين أعلى — الفراغ فوق «ادخل إلى العمق» ٨px والفراغ تحته ١٢px والسهمين جواه */
+.deeptab{margin-top:8px!important;margin-bottom:0!important}
+.deeptab .darrs{height:12px!important}
+.deeptab .darrs .dar{width:12px!important;height:12px!important}
+.tchoice{margin-top:0!important}
