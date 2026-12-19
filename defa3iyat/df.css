@@ -392,3 +392,8 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 /* ٢٠٢٦-١٢-٢٠: الحاوية كانت ٣٥٨px جوه ٣٢٠ (padding 16 على كل ناحية بـcontent-box) — نثبّت الصندوق */
 .df-art.df-sproul{box-sizing:border-box!important;width:100%!important;max-width:100%!important;overflow-x:hidden}
 .df-sproul .df-sp-sec,.df-sproul .df-sp-q{box-sizing:border-box!important;width:100%!important;max-width:100%!important}
+/* ٢٠٢٦-١٢-٢٠: تداخل حشو واحد بدل تلاتة — عمود النص العربي لازم يوصل ٢٥٥+ على ٣٢٠ */
+.df-art.df-sproul{margin:0 auto!important;padding:8px!important;width:100%!important;box-sizing:border-box!important}
+.df-sproul .df-sp-sec{padding:0!important;margin:10px 0 0!important;width:100%!important;box-sizing:border-box!important}
+.df-sproul .df-sp-q{padding:10px!important;margin:8px 0!important;width:100%!important;box-sizing:border-box!important}
+.df-sproul .df-sp-ar,.df-sproul .df-sp-en,.df-sproul .df-sp-ref,.df-sproul .df-sp-why,.df-sproul .df-sp-t{width:100%!important;max-width:100%!important;box-sizing:border-box!important}

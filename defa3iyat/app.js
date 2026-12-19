@@ -453,7 +453,7 @@
   /* ---------- آر سي سبرول (قسم منفصل) ---------- */
   var SPROUL = null;
   function sproulView() {
-    var h = appbar('آر سي سبرول', '', '#/', toolsRow());
+    var h = appbar('سبرول', '', '#/', toolsRow());
     h += '<article class="df-art df-sproul"><div class="df-load">جارٍ التحميل…</div></article>';
     VIEW.innerHTML = h;
     bindChrome();
@@ -479,11 +479,11 @@
           x += '</div>';
         });
         x += '</article>';
-        VIEW.innerHTML = appbar('آر سي سبرول', '', '#/', toolsRow()) + x;
+        VIEW.innerHTML = appbar('سبرول', '', '#/', toolsRow()) + x;
         bindChrome();
       })
       .catch(function () {
-        VIEW.innerHTML = appbar('آر سي سبرول', '', '#/', toolsRow()) + '<div class="df-box">تعذّر تحميل القسم. تأكد من الاتصال في أول فتح.</div>';
+        VIEW.innerHTML = appbar('سبرول', '', '#/', toolsRow()) + '<div class="df-box">تعذّر تحميل القسم. تأكد من الاتصال في أول فتح.</div>';
         bindChrome();
       });
   }
