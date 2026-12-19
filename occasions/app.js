@@ -106,7 +106,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   };
 
   function home() {
-    let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + '، العناصر وشاهدها الآبائي', HUB_BACK);
+    let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + ' · العناصر وشواهدها الآبائية', HUB_BACK);
     h += zbar();
     const lk = ls('occ-last.v1', null);
     let resume = '';
