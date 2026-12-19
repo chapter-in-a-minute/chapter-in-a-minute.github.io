@@ -68,3 +68,9 @@ html body .tools .zb{flex:1 1 100%!important;display:grid!important;grid-templat
 html body .tools .ib.lhb{flex:0 0 100%!important;width:100%!important;max-width:none!important;margin:0!important}
 /* الخطين الأفقيين: أي حدّ علوي على أول عنصر بعد الهيدر */
 html body .zb,html body .grid,html body .sec,html body .tools{border-top:0!important}
+/* .tools = grid بثلاث أعمدة في التطبيق — الزرارين النصّيين ياخدوا الصف كله */
+html body .tools{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:8px!important}
+html body .tools .ib[data-a="fav"],html body .tools .ib[data-a="copy"]{grid-column:1 / -1!important;width:auto!important;max-width:none!important;
+ font-size:.92rem!important;white-space:nowrap!important;justify-self:stretch!important}
+html body .tools .zb{grid-column:1 / -1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+html body .tools .ib.lhb{grid-column:1 / -1!important;justify-self:center!important;max-width:180px!important}
