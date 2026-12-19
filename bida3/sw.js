@@ -10,15 +10,15 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261219-1710';
+  var VERSION = 'bida3-20261219-1800';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
-    './', 'index.html', 'app.css', 'gold.css?v=bida3-20261219-1710', 'bid.css', 'aqtab.css', 'aqtab.js', 'app.js',
+    './', 'index.html', 'app.css', 'gold.css?v=bida3-20261219-1800', 'bid.css', 'aqtab.css', 'aqtab.js', 'app.js',
     'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
     'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
     '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/fonts/amiri-display-700.woff2',
-    'data/index.json', 'data/search.json', 'aqtab.css', 'aqtab.js', 'data/aqtab-add.json', 'data/aq/index.json', 'data/aq/axes.json', 'data/aq/bab/1.json', 'data/aq/bab/2.json', 'data/aq/bab/3.json', 'data/aq/bab/4.json', 'data/aq/bab/5.json', 'data/aq/bab/6.json', 'data/aq/bab/7.json', 'data/aq/bab/8.json', 'data/aq/bab/9.json', 'data/aq/bab/10.json',
+    'data/index.json', 'data/search.json', 'aqtab.css', 'aqtab.js', 'data/aqtab-add.json', 'data/aq/index.json', 'data/aq/axes.json', 'data/aq/bab/1.json', 'data/aq/bab/2.json', 'data/aq/bab/3.json', 'data/aq/bab/4.json', 'data/aq/bab/5.json', 'data/aq/bab/6.json', 'data/aq/bab/7.json', 'data/aq/bab/8.json', 'data/aq/bab/9.json', 'data/aq/bab/10.json', 'data/aq/bab/11.json', 'data/aq/bab/12.json',
     './data/guide.json',
     './data/index.json',
     './data/intro.json',
