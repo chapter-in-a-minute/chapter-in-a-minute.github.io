@@ -94,11 +94,29 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
         <span class="bp">قرأتَ ${ar(readCount)} من ${ar(total)} إصحاحًا · <b class="pct">${pct}%</b></span>
       </a>`;
     }
-    const day = Math.floor(Date.now() / 86400000);
-    let idx = total ? day % total : 0, pick = null;
-    for (const b of booksData) { if (idx < b.ch.length) { pick = { b, c: b.ch[idx] }; break; } idx -= b.ch.length; }
+    /* ١٩ ديسمبر ٢٠٢٦ (طلب أبونا): «إصحاح اليوم» بقى من جدول الخطة نفسه (reading-plan.json)،
+       مش من عدّاد أيام % عدد الإصحاحات. يوم الخطة = ترتيب اليوم في السنة، و٢٩ فبراير
+       بياخد نصيب ٢٨ فبراير (يوم ٥٩) في السنة الكبيسة. */
+    const plan = await fetch('/chapter/data/reading-plan.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null);
+    let pick = null;
+    if (plan && Array.isArray(plan.days) && plan.days.length) {
+      const now = new Date();
+      const dn = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+      const y = now.getFullYear();
+      const doy = dn(y, now.getMonth() + 1, now.getDate()) - dn(y, 1, 1) + 1;
+      const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+      const eff = (leap && doy > 59) ? doy - 1 : doy;
+      const pday = plan.days[Math.min(plan.days.length, eff) - 1];
+      const first = pday && ((pday.ot && pday.ot[0]) || (pday.nt && pday.nt[0]));
+      if (first) {
+        const b = booksData.find(x => x.name === first.b) || booksData.find(x => x.name.replace(/\s+/g, '') === String(first.b).replace(/\s+/g, ''));
+        const num = String(first.c).replace(/[\u0660-\u0669]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).split(/[,\-–]/)[0].trim();
+        const ch = b && b.ch.find(c => String(c.k || c.n) === String(num));
+        if (b && ch) pick = { b, c: ch };
+      }
+    }
     if (pick) {
-      readHtml += `<a class="today" href="/chapter/#/b/${esc(pick.b.id)}/${pick.c.n}">
+      readHtml += `<a class="today" href="/chapter/#/b/${esc(pick.b.id)}/${esc(pick.c.k || pick.c.n)}">
         <span class="tk">إصحاح اليوم</span>
         <span class="tt">${esc(pick.b.name)} · الإصحاح ${ar(pick.c.n)}</span>
         <span class="td">${esc(pick.c.t)}</span>
