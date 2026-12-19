@@ -1837,3 +1837,35 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
   html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytcover{width:120px!important}
   html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytlbl{font-size:17px!important}
 }
+
+/* ١٩ ديسمبر ٢٠٢٦ (قرار المالك، ١١:٢٧ ص): صف واحد — يمين: متابعة القراءة · وسط: بحث شامل · شمال: تقدّمك في القراءة.
+   اتشال «بحث» و«المفضلة» والشريط العريض. «حدث الآن» بيفضل، وبيتقفل تحت في النص بعرض معقول.
+   القاعدة القديمة في السطر ١٧٥٨ كانت بتفرض عمودين بـ!important — دي بتلغيها. */
+.ctarow{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,.8fr)!important;align-items:stretch!important;gap:8px!important;margin:10px 0 0!important;position:relative;z-index:3}
+.ctarow>*{align-self:stretch!important;margin:0!important;min-width:0!important;height:100%!important;box-sizing:border-box}
+.ctarow>.cdxcta,.ctarow>.cdxfind{display:flex!important;align-items:center!important;justify-content:center!important;padding:10px 8px!important}
+.ctarow>.pbar{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:8px 10px!important;max-width:none!important;width:100%!important}
+.ctarow>.pbar .r span{font-size:.78rem;line-height:1.25}
+.ctarow>.pbar .prow2{font-size:.7rem;line-height:1.3;display:flex!important;justify-content:space-between;gap:4px}
+.cdxq{display:flex!important;justify-content:center!important;margin:10px 0 0!important;gap:8px!important}
+.cdxq>.cq{max-width:220px!important;width:100%}
+@media (max-width:400px){
+  .ctarow{grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr)!important;gap:6px!important}
+  .ctarow>.pbar{padding:6px 7px!important}
+  .ctarow>.pbar .r span{font-size:.66rem}
+  .ctarow>.pbar .prow2{font-size:.58rem}
+  .ctarow>.cdxfind .lb{font-size:.68rem}
+  .ctarow>.cdxcta .n{font-size:.8rem}
+}
+/* ٣٢٠ بكسل: الصف بيتزنق فالأرقام بتتقص — «تقدّمك في القراءة» بينزل سطر تحت بعرض كامل، والاتنين التانيين في سطر واحد.
+   مفيش كلام بيتقطع ومفيش تداخل. */
+@media (max-width:360px){
+  .ctarow{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"cta find" "pbar pbar"!important;gap:6px!important}
+  .ctarow>.cdxcta{grid-area:cta}
+  .ctarow>.cdxfind{grid-area:find}
+  .ctarow>.pbar{grid-area:pbar;max-width:none!important;width:100%!important}
+  .ctarow>.pbar .prow2{font-size:.68rem}
+}
+/* عرض أدنى لـ«بحث شامل» عشان الكلمة تفضل في سطر واحد على الشاشات الكبيرة */
+.ctarow>.cdxfind{min-width:132px!important}
+@media (min-width:700px){.ctarow>.cdxfind{min-width:168px!important}}

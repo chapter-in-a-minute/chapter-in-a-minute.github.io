@@ -1297,13 +1297,6 @@ function viewIndex() {
     <span class="go" aria-hidden="true">‹</span>
   </a>
   <button class="cdxfind" id="deep" type="button" aria-label="ابحث داخل النصوص والنقاط في كل الأسفار" title="ابحث داخل النصوص والنقاط في كل الأسفار"><span class="qi" aria-hidden="true">⌕</span><span class="lb">بحث شامل</span></button>
-  </div>
-  <div class="cdxq">
-    <button class="cq" data-act="fav"><span class="qi">★</span><span>المفضلة</span></button>
-    <button class="cq" data-act="search"><span class="qi">⌕</span><span>بحث</span></button>
-    <button class="cq" data-act="upd"><span class="qi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v4.2h-4.2"/></svg></span><span>حدث الآن</span></button>
-  </div>
-  <a class="aqentry" href="#/aq"><span class="aqe-i" aria-hidden="true">✝</span><span class="t"><span class="k">العقيدة والبدع</span><span class="n">أبواب العقيدة والهرطقات بشواهد الآباء ومجامعها — نفس مادة تطبيق «بدع وهرطقات»</span></span><span class="go" aria-hidden="true">‹</span></a>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
     <span class="r"><span>تقدّمك في القراءة</span></span>
     <span class="prow2"><span>العهد القديم</span><b dir="ltr">${ar(otR)} / ${ar(otT)}</b></span>
@@ -1311,6 +1304,11 @@ function viewIndex() {
     <span class="prow2"><span>العهد الجديد</span><b dir="ltr">${ar(ntR)} / ${ar(ntT)}</b></span>
     <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(ntR, ntT)))}%"></i></span>
   </button>
+  </div>
+  <div class="cdxq">
+    <button class="cq" data-act="upd"><span class="qi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v4.2h-4.2"/></svg></span><span>حدث الآن</span></button>
+  </div>
+  <a class="aqentry" href="#/aq"><span class="aqe-i" aria-hidden="true">✝</span><span class="t"><span class="k">العقيدة والبدع</span><span class="n">أبواب العقيدة والهرطقات بشواهد الآباء ومجامعها — نفس مادة تطبيق «بدع وهرطقات»</span></span><span class="go" aria-hidden="true">‹</span></a>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${ck(c)}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
   ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
