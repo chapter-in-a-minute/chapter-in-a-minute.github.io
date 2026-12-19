@@ -2272,3 +2272,10 @@ html[data-theme=night] .deeptab .darrs .dar path{stroke:#e0b45c!important}
   width:100%!important;max-width:720px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;
 }
 #app .deeptab{width:auto!important;max-width:720px!important;margin-inline:auto!important}
+/* ١٩ ديسمبر ٢٠٢٦ (أبونا): صفوف التابات متوسّطة بالظبط — هوامش يمين = شمال */
+#app .row3.row3.row3{width:100%!important;max-width:720px!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;justify-items:stretch!important;place-items:stretch!important}
+#app .row3.row3.row3>*{width:100%!important;min-width:0!important;margin:0!important}
+#app .daytabs.daytabs.daytabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#app .cdxq.row3.row3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+/* بعد حذف فقرة الإحصاء: الكارتين يقربوا من «عن التطبيق» */
+#app .actions{margin-top:10px!important}
