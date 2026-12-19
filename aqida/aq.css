@@ -239,3 +239,7 @@ html[data-theme=dark] body #view#view#view#view .df-art .df-vt[data-vlong],
 html[data-theme=night] body #view#view#view#view .df-art .df-vt[data-vlong]{color:#C9A2AB!important;-webkit-text-fill-color:#C9A2AB!important}
 html[data-theme=dark] body #view#view#view#view .df-art .df-vref,
 html[data-theme=night] body #view#view#view#view .df-art .df-vref{color:#E39AAE!important;-webkit-text-fill-color:#E39AAE!important}
+
+/* ---------- سطر الإشراف الكامل (١٩ ديسمبر ٢٠٢٦) ---------- */
+.aq-about{max-width:560px;margin:26px auto 6px;padding:0 10px;line-height:1.9;font-size:calc(.8rem * var(--fs) / 100);color:var(--mut);text-align:center}
+.aq-about .credit-name{font-weight:700}

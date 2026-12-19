@@ -134,7 +134,7 @@
     });
     h += '</div>';
     h += '<div id="aqpanel" class="df-panel"' + (OPEN_BAB ? '' : ' hidden') + '></div>';
-    h += '<div class="df-foot">تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span></div>';
+    h += '<div class="df-foot aq-about">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</div>';
     VIEW.innerHTML = h;
     bindChrome();
     var axesEl = document.getElementById('aqaxes');
