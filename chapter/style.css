@@ -2244,3 +2244,11 @@ html[data-theme=night] .deeptab .darrs .dar path{stroke:#e0b45c!important}
 .ctarow .cdxcta .k{text-align:right!important;width:100%!important;display:block!important}
 .ctarow .cdxcta .n.l1{margin-top:0!important}
 .ctarow .cdxcta .n.l2{margin-top:2px!important}
+/* ١٩ ديسمبر ٢٠٢٦ (أبونا): «عهد جديد» تحت «عهد قديم» بالمسطرة — عمود لافتة وعمود رقم بعرض ثابت في الصفّين */
+.pbar .r{justify-content:space-between!important}
+.pbar .r .r2,.pbar .prow2{
+  display:grid!important;grid-template-columns:auto 64px!important;
+  column-gap:6px!important;align-items:baseline!important;justify-content:end!important;
+}
+.pbar .r .r2 .rl,.pbar .prow2>span:first-child{text-align:right!important}
+.pbar .r .r2 b,.pbar .prow2 b{text-align:right!important;margin:0!important}
