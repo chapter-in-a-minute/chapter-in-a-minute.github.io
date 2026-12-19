@@ -1318,9 +1318,8 @@ function wirePlan() {
     const target = chs[0];
     a.setAttribute('href', '#/b/' + target.b.id + '/' + target.key);
     const k = a.querySelector('.k');
-    if (k) k.textContent = 'اقرأ الآن';
-    const nEl = a.querySelector('.n');
-    if (nEl && day) nEl.textContent = 'يوم ' + iso(day.d) + ' من ' + iso(plan.days.length);   /* iso: الأرقام ما تتقلبش في RTL */
+    /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): الاسم القديم زي ما هو — السلوك بس هو اللي بيتغيّر */
+    if (k) k.textContent = (planDayDone(day.d) || chs.some(isRead)) ? 'متابعة القراءة' : 'ابدأ القراءة';
     /* عدّادات التقدّم من الخطة */
     const tt = planTotals(plan);
     const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
