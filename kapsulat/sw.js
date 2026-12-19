@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kaps-20261219-2402';
+const BUILD = 'kaps-20261219-1245';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-const SHELL=['/vcons.css?v=1','./','index.html','gold.css?v=kaps-20261219-2402','sw.js','fonts/amiri-400.woff2','fonts/amiri-700.woff2','fonts/plex400.woff2','fonts/plex700.woff2','appbar.css','appbar.js','data.json','manifest.json','icon-192.png','/boot-guard.js', '/update-pill.js', '/shared/datewheel.css', '/shared/datewheel.js', "/build-watch.js"];
+const SHELL=['/vcons.css?v=1','./','index.html','gold.css?v=kaps-20261219-1245','sw.js','fonts/amiri-400.woff2','fonts/amiri-700.woff2','fonts/plex400.woff2','fonts/plex700.woff2','appbar.css','appbar.js','data.json','manifest.json','icon-192.png','/boot-guard.js', '/update-pill.js', '/shared/datewheel.css', '/shared/datewheel.js', "/build-watch.js"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0))))) });
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 /* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
@@ -219,6 +219,15 @@ function navTO(req) {
   ]).then(r => r || cached()).catch(() => cached());
 }
 
+/* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): التنقل بقى شبكة-الأول بمهلة ١.٢ ثانية والكاش بديل فوري.
+   السبب: الكاش-الأول كان بيخلّي الجهاز المثبَّت يفضل على البيلد القديم لحد ما الـSW نفسه يتحدّث. */
+function navFirst(req, fallback) {
+  return Promise.race([
+    fetch(new Request(req.url, { cache: 'reload' })),
+    new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })
+  ]).then(function (r) { return (r && r.ok) ? r : fallback(); })
+    .catch(function () { return fallback(); });
+}
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const u=new URL(e.request.url);
@@ -240,7 +249,7 @@ self.addEventListener('fetch',e=>{
   }
   if(e.request.mode==='navigate'){
     healShell();
-    e.respondWith(caches.open(V).then(c=>c.match('index.html',{ignoreSearch:true}).then(h=>h||c.match('./')).then(h=>h||navTO(e.request))));
+    e.respondWith((function () { var __cf = function () { return caches.open(V).then(c=>c.match('index.html',{ignoreSearch:true}).then(h=>h||c.match('./')).then(h=>h||navTO(e.request))); }; return e.request.mode === 'navigate' ? navFirst(e.request, __cf) : __cf(); })());
     return;
   }
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{

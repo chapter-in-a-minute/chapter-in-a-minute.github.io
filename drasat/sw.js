@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'drasat-20261218-1746';
+const BUILD = 'drasat-20261219-1245';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-var ASSETS = ['/vcons.css?v=1','./gold.css?v=drasat-20261218-1746', './', './index.html', './app.css', './app.js', './data.core.js',
+var ASSETS = ['/vcons.css?v=1','./gold.css?v=drasat-20261219-1245', './', './index.html', './app.css', './app.js', './data.core.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './icons/icon-512-maskable.png', '/boot-guard.js', '/update-pill.js',
@@ -297,6 +297,15 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 
+/* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): التنقل بقى شبكة-الأول بمهلة ١.٢ ثانية والكاش بديل فوري.
+   السبب: الكاش-الأول كان بيخلّي الجهاز المثبَّت يفضل على البيلد القديم لحد ما الـSW نفسه يتحدّث. */
+function navFirst(req, fallback) {
+  return Promise.race([
+    fetch(new Request(req.url, { cache: 'reload' })),
+    new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })
+  ]).then(function (r) { return (r && r.ok) ? r : fallback(); })
+    .catch(function () { return fallback(); });
+}
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
@@ -313,8 +322,7 @@ self.addEventListener('fetch', function (e) {
   if (isNav) healShell();
   /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): القشرة والكود مربوطة بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
      الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
-  e.respondWith(
-    caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
+  e.respondWith((function () { var __cf = function () { return caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
       .then(function (h) { return h || (isNav ? caches.match('./index.html', { ignoreSearch: true }) : null); })
       .then(function (hit) {
         if (hit) return hit;
@@ -322,6 +330,5 @@ self.addEventListener('fetch', function (e) {
           if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(isNav ? './index.html' : req, cp); }).catch(function () { }); }
           return res;
         }).catch(function () { return isNav ? offline() : new Response('', { status: 504 }); });
-      })
-  );
+      }); }; return isNav ? navFirst(req, __cf) : __cf(); })());
 });

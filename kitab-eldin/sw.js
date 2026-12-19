@@ -140,7 +140,7 @@
 })();
 
 /* ===== كود التطبيق ===== */
-const BUILD = 'kd-20261218-1242';
+const BUILD = 'kd-20261219-1245';
 
 /* طلب متجاوز لكاش المتصفح والـCDN — للشبكة بس، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 var ASSETS = ['/vcons.css?v=1',
   './',
   './index.html',
-  './assets/app.css', './gold.css?v=kd-20261218-1242',
+  './assets/app.css', './gold.css?v=kd-20261219-1245',
   './assets/app.js',
   './assets/tfig.js',
   './assets/data.js',
@@ -238,6 +238,15 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 
+/* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): التنقل بقى شبكة-الأول بمهلة ١.٢ ثانية والكاش بديل فوري.
+   السبب: الكاش-الأول كان بيخلّي الجهاز المثبَّت يفضل على البيلد القديم لحد ما الـSW نفسه يتحدّث. */
+function navFirst(req, fallback) {
+  return Promise.race([
+    fetch(new Request(req.url, { cache: 'reload' })),
+    new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })
+  ]).then(function (r) { return (r && r.ok) ? r : fallback(); })
+    .catch(function () { return fallback(); });
+}
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
@@ -255,8 +264,7 @@ self.addEventListener('fetch', function (e) {
   /* الكاش الأول لكل حاجة: القشرة والكود والأصول مربوطة بالبيلد،
      فالبيلد الجديد = كاش جديد = تنزيل. كده مفيش أي محاولة شبكة عند الفتح،
      حتى لو الجهاز على واي فاي من غير نت. الشبكة بس لو الكاش فاضي. */
-  e.respondWith(
-    caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
+  e.respondWith((function () { var __cf = function () { return caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
       .then(function (h) { return h || (isNav ? caches.match('./index.html') : null); })
       .then(function (hit) {
         if (hit) return hit;
@@ -270,6 +278,5 @@ self.addEventListener('fetch', function (e) {
             return res;
           });
         return net.catch(function () { return isNav ? offline() : new Response('', { status: 504, statusText: 'offline' }); });
-      })
-  );
+      }); }; return isNav ? navFirst(req, __cf) : __cf(); })());
 });

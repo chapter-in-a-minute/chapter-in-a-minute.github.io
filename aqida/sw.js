@@ -1,8 +1,8 @@
 /* العقيدة — عامل الخدمة: أوفلاين كامل بعد أول فتح، وكاش مستقل باسمه هو فقط */
-var V = 'aqida-20261219-1258';
+var V = 'aqida-20261219-1245';
 var OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100dvh"><div style="background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px;text-align:center">التطبيق ما فتحش صح — جرّب تفتحه من النت مرة واحدة.</div></body></html>';
 var CORE = ['/vcons.css?v=1',
-  './', 'index.html', 'app.css', 'gold.css?v=aqida-20261219-1258', 'pascha.css', 'df.css', 'aq.css', 'app.js',
+  './', 'index.html', 'app.css', 'gold.css?v=aqida-20261219-1245', 'pascha.css', 'df.css', 'aq.css', 'app.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
   'fonts/amiri-display-700.woff2', 'fonts/plex400.woff2', 'fonts/plex700.woff2',
@@ -36,6 +36,15 @@ self.addEventListener('activate', function (e) {
   /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
   try { e.waitUntil(self.clients.claim()); } catch (err) { }
 });
+/* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): التنقل بقى شبكة-الأول بمهلة ١.٢ ثانية والكاش بديل فوري.
+   السبب: الكاش-الأول كان بيخلّي الجهاز المثبَّت يفضل على البيلد القديم لحد ما الـSW نفسه يتحدّث. */
+function navFirst(req, fallback) {
+  return Promise.race([
+    fetch(new Request(req.url, { cache: 'reload' })),
+    new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })
+  ]).then(function (r) { return (r && r.ok) ? r : fallback(); })
+    .catch(function () { return fallback(); });
+}
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
@@ -51,8 +60,7 @@ self.addEventListener('fetch', function (e) {
   var isNav = req.mode === 'navigate';
   /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
      الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
-  e.respondWith(
-    caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
+  e.respondWith((function () { var __cf = function () { return caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
       .then(function (h) { return h || (isNav ? caches.match('./index.html', { ignoreSearch: true }) : null); })
       .then(function (hit) {
         if (hit) return hit;
@@ -60,6 +68,5 @@ self.addEventListener('fetch', function (e) {
           if (r && r.ok) { var cp = r.clone(); caches.open(V).then(function (c) { c.put(isNav ? './index.html' : req, cp); }).catch(function () { }); }
           return r;
         }).catch(function () { return isNav ? new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }) : new Response('', { status: 504 }); });
-      })
-  );
+      }); }; return isNav ? navFirst(req, __cf) : __cf(); })());
 });

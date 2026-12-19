@@ -10,11 +10,11 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261218-1633';
+  var VERSION = 'bida3-20261219-1245';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
-    './', 'index.html', 'app.css', 'gold.css?v=bida3-20261218-1633', 'bid.css', 'app.js',
+    './', 'index.html', 'app.css', 'gold.css?v=bida3-20261219-1245', 'bid.css', 'app.js',
     'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
     'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
     '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/fonts/amiri-display-700.woff2',
@@ -258,6 +258,15 @@ async function __shellGuard() {
   try { e.waitUntil(self.clients.claim()); } catch (err) { }
 });
 
+/* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): التنقل بقى شبكة-الأول بمهلة ١.٢ ثانية والكاش بديل فوري.
+   السبب: الكاش-الأول كان بيخلّي الجهاز المثبَّت يفضل على البيلد القديم لحد ما الـSW نفسه يتحدّث. */
+function navFirst(req, fallback) {
+  return Promise.race([
+    fetch(new Request(req.url, { cache: 'reload' })),
+    new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })
+  ]).then(function (r) { return (r && r.ok) ? r : fallback(); })
+    .catch(function () { return fallback(); });
+}
   self.addEventListener('fetch', function (e) {
     var req = e.request;
     if (req.method !== 'GET') return;
@@ -296,16 +305,14 @@ async function __shellGuard() {
       /* الكاش الأول (١٧ ديسمبر ٢٠٢٦): الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
          الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل عند الفتح أوفلاين
          ولا على واي فاي من غير نت. */
-      e.respondWith(
-        caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      e.respondWith((function () { var __cf = function () { return caches.match(req, { ignoreSearch: true }).then(function (hit) {
           if (hit && hit.ok) return hit;
           if (hit) drop(req);                     /* مدخل فاشل قديم: نشيله ونروح للشبكة */
           return fetch(req).then(function (r) {
             keep(req, r);
             return r;
           }).catch(function () { return isDoc ? offlinePage() : Response.error(); });
-        })
-      );
+        }); }; return isDoc ? navFirst(req, __cf) : __cf(); })());
       return;
     }
 

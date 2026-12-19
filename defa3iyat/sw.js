@@ -1,7 +1,7 @@
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-var V = 'dfa-20261219-1340';
+var V = 'dfa-20261219-1345';
 var CORE = ['/vcons.css?v=1',
-  './', 'index.html', 'app.css?v=v0340', 'gold.css?v=dfa-20261219-1055', 'df2.css?v=dfa-20261219-1340', 'data/add1.json', 'pascha.css?v=v0340', 'df.css?v=v0340', 'app.js?v=v0340',
+  './', 'index.html', 'app.css?v=v0340', 'gold.css?v=dfa-20261219-1055', 'df2.css?v=dfa-20261219-1345', 'data/add1.json', 'pascha.css?v=v0340', 'df.css?v=v0340', 'app.js?v=v0340',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-192-flat.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
   'data/axes.json', 'data/books.json', 'data/verses.json', 'data/build.json',
@@ -91,6 +91,15 @@ self.addEventListener('activate', function (e) {
   /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
   try { e.waitUntil(self.clients.claim()); } catch (err) { }
 });
+/* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): التنقل بقى شبكة-الأول بمهلة ١.٢ ثانية والكاش بديل فوري.
+   السبب: الكاش-الأول كان بيخلّي الجهاز المثبَّت يفضل على البيلد القديم لحد ما الـSW نفسه يتحدّث. */
+function navFirst(req, fallback) {
+  return Promise.race([
+    fetch(new Request(req.url, { cache: 'reload' })),
+    new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })
+  ]).then(function (r) { return (r && r.ok) ? r : fallback(); })
+    .catch(function () { return fallback(); });
+}
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
@@ -107,14 +116,14 @@ self.addEventListener('fetch', function (e) {
   if (isShell) {
     /* القشرة: الكاش أولًا (١٧ ديسمبر ٢٠٢٦). الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
        الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
-    e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
+    e.respondWith((function () { var __cf = function () { return caches.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit && hit.ok) return hit;
       if (hit) drop(req);                       /* مدخل فاشل قديم: نشيله ونروح للشبكة */
       return fetch(req).then(function (r) {
         keep(req, r);
         return r;
       }).catch(function () { return caches.match('index.html', { ignoreSearch: true }).then(function (m) { return m || new Response('', { status: 504 }); }); });
-    }));
+    }); }; return req.mode === 'navigate' ? navFirst(req, __cf) : __cf(); })());
     return;
   }
   /* البيانات: الكاش أولًا — بس الكاش الناجح بس */

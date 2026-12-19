@@ -2,12 +2,12 @@
    قبل كده كان التنقل شبكة-أولًا: كل فتحة أوفلاين كانت بتحاول الشبكة الأول (طلب فاشل)،
    وكل صفحة بتتحفظ باسم index.html — فـ questions-69.html كانت بتفتح الرئيسية أوفلاين،
    ولو اتفتحت مرة على النت كانت بتقلب كاش الرئيسية لصفحة الأسئلة. */
-var V = 'td3-20261218-2356';
-var BUILD = 'td3-20261218-2356';
+var V = 'td3-20261219-1245';
+var BUILD = 'td3-20261219-1245';
 var SCOPE = new URL(self.registration.scope).pathname;
 var CORE = ['/vcons.css?v=1',
   './', './index.html', './questions-69.html',
-  './gold.css?v=td3-20261218-2356', './assets/app.css', './assets/app.js', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.webp',
+  './gold.css?v=td3-20261219-1245', './assets/app.css', './assets/app.js', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.webp',
   './manifest.webmanifest',
   './fonts/plex400.woff2', './fonts/plex700.woff2', './fonts/amiri700-ar.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png', "/boot-guard.js", "/update-pill.js", "/build-watch.js"];
@@ -46,6 +46,15 @@ self.addEventListener('message', function(e){
   if(e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
+/* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): التنقل بقى شبكة-الأول بمهلة ١.٢ ثانية والكاش بديل فوري.
+   السبب: الكاش-الأول كان بيخلّي الجهاز المثبَّت يفضل على البيلد القديم لحد ما الـSW نفسه يتحدّث. */
+function navFirst(req, fallback) {
+  return Promise.race([
+    fetch(new Request(req.url, { cache: 'reload' })),
+    new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })
+  ]).then(function (r) { return (r && r.ok) ? r : fallback(); })
+    .catch(function () { return fallback(); });
+}
 self.addEventListener('fetch', function(e){
   var req = e.request;
   if(req.method !== 'GET') return;
@@ -63,7 +72,7 @@ self.addEventListener('fetch', function(e){
   /* التنقل: الصفحة المطلوبة نفسها من الكاش فورًا — صفر طلبات أوفلاين.
      والشبكة بس لو الصفحة مش مخزّنة (بيلد جديد أو صفحة جديدة). */
   if(req.mode === 'navigate'){
-    e.respondWith(sweep().then(function(){ return caches.open(V); }).then(function(c){
+    e.respondWith((function () { var __cf = function () { return sweep().then(function(){ return caches.open(V); }).then(function(c){
       return c.match(req, {ignoreSearch:true}).then(function(hit){
         if(hit) return hit;
         return fetch(req).then(function(r){
@@ -76,7 +85,7 @@ self.addEventListener('fetch', function(e){
           });
         });
       });
-    }));
+    }); }; return req.mode === 'navigate' ? navFirst(req, __cf) : __cf(); })());
     return;
   }
 
