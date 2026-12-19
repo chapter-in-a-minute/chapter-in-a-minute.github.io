@@ -389,3 +389,6 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 .df-art.df-sproul{display:block;width:100%;box-sizing:border-box}
 .df-sproul .df-sp-head,.df-sproul .df-sp-note,.df-sproul .df-sp-meta,.df-sproul .df-sp-sec,.df-sproul .df-sp-q{width:100%;box-sizing:border-box;max-width:none}
 .df-sproul .df-sp-en,.df-sproul .df-sp-ref{max-width:100%}
+/* ٢٠٢٦-١٢-٢٠: الحاوية كانت ٣٥٨px جوه ٣٢٠ (padding 16 على كل ناحية بـcontent-box) — نثبّت الصندوق */
+.df-art.df-sproul{box-sizing:border-box!important;width:100%!important;max-width:100%!important;overflow-x:hidden}
+.df-sproul .df-sp-sec,.df-sproul .df-sp-q{box-sizing:border-box!important;width:100%!important;max-width:100%!important}
