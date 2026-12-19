@@ -1318,11 +1318,13 @@ function wirePlan() {
     const target = chs[0];
     a.setAttribute('href', '#/b/' + target.b.id + '/' + target.key);
     const k = a.querySelector('.k');
-    /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): الاسم القديم زي ما هو — السلوك بس هو اللي بيتغيّر */
-    if (k) k.textContent = (planDayDone(day.d) || chs.some(isRead)) ? 'متابعة القراءة' : 'ابدأ القراءة';
-    /* السطر الصغير لازم يوصف نفس الهدف اللي الزر هيفتحه — من نفس مصدر الخطة */
+    /* ١٩ ديسمبر ٢٠٢٦ (نص أبونا النهائي): «اقرأ اليوم» عنوانًا، وتحته «ما يجب قراءته حسب الخطة السنوية».
+       مفيش اسم سفر مكتوب تحت الزر — الزر بيفتح أول إصحاح في خطة اليوم بس. */
+    if (k) k.textContent = 'اقرأ اليوم';
+    /* السطر التاني = نصيب اليوم من جدول الخطة نفسه (مش جملة ثابتة)، وكل إصحاحات اليوم
+       لو أكتر من واحد مفصولة بفاصلة. الضغط بيفتح أول إصحاح في النصيب. */
     const nEl = a.querySelector('.n');
-    if (nEl) nEl.textContent = target.b.name + ' · الإصحاح ' + ar(target.n);
+    if (nEl) nEl.textContent = chs.map(c => c.b.name + ' · الإصحاح ' + ar(c.n)).join('، ');
     /* عدّادات التقدّم من الخطة */
     const tt = planTotals(plan);
     const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
@@ -1434,8 +1436,9 @@ function viewIndex() {
     BOOKS.forEach(b => (fav[b.id] || []).forEach(n => { const c = chByKey(b, n); if (c) fl.push({ b, c }); }));
     const shown = BOOKS.filter(list);
     const R = 2 * Math.PI * 19, off = R * (1 - Math.min(100, Math.max(0, rt.pct)) / 100);
-    const startLabel = lt && last ? 'متابعة القراءة' : 'ابدأ القراءة';
-    const chapLabel = lt ? `${esc(lt.b.name)} · الإصحاح ${ar(lt.c ? lt.c.n : lt.n)}` : '';
+    /* ١٩ ديسمبر ٢٠٢٦ (نص أبونا النهائي): سطرين ثابتين — العنوان «اقرأ اليوم» وتحته الوصف. */
+    const startLabel = 'اقرأ اليوم';
+    const chapLabel = '';   /* السطر التاني بيتحسب من خطة اليوم بعد التحميل — مفيش اسم قديم يتعرض */
     topSub = 'تفسير الكتاب المقدس';
     shell(APPX, `
   <section class="codex" aria-label="افتتاحية التطبيق">
