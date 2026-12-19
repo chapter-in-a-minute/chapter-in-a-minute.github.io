@@ -1,0 +1,51 @@
+name: sermons-daily
+# عظات القناة في «إصحاح × دقيقة»: مرة كل يوم — يقرأ قناة يوتيوب، يضيف الجديد بس
+# (من غير ما يلمس أي لينك قديم)، ينزّل صورة كل حلقة مع التطبيق، ويعمل كوميت لو في جديد.
+on:
+  schedule:
+    - cron: '10 3 * * *' # ٥:١٠ صباحًا بتوقيت القاهرة
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/sermons-daily.mjs'
+      - '.github/workflows/sermons-daily.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sermons-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: تحديث العظات والصور
+        run: node tools/sermons-daily.mjs --dir . | tee /tmp/sermons-report.json
+      - name: كوميت لو في جديد
+        id: commit
+        run: |
+          git config user.name 'sermons-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A chapter/sermons.json chapter/thumbs occasions/data/occ-sermons.json occasions/thumbs
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "مفيش جديد النهاردة."
+            exit 0
+          fi
+          git commit -m "عظات القناة: تحديث يومي $(date -u +%Y-%m-%d)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: طلب بناء صفحات الموقع
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
