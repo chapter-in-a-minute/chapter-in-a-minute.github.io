@@ -290,7 +290,7 @@ function encBody(b, ch, cnum, chkey) {
       getEncMap().then(() => { if (curTab === 'tafsir' && tfInterp === 'enc') viewChapter(b, chkey, true); });
       return '<div class="box tfload"><b>بنحمّل الموسوعة الكنسية…</b></div>';
     }
-    return '<div class="box">مش قادر أحمّل فهرس الموسوعة الكنسية. جرّب تاني بعد شوية.</div>';
+    return '<div class="box">تعذّر تحميل فهرس الموسوعة الكنسية. حاول مرة أخرى بعد قليل.</div>';
   }
   const miss = Array.isArray(mp.missing_from_source) ? mp.missing_from_source : [];
   const info = (mp.books || {})[b.id];
@@ -1791,7 +1791,7 @@ function bindInteractions(b, key) {
             if (hits) { st.className = 'fstatus ok'; st.textContent = ar(hits) + ' من ' + ar(total); return; }
             st.className = 'fstatus none';
             const t1 = document.createElement('span');
-            t1.textContent = 'مفيش نتيجة لـ«' + q0 + '» في الصفحة دي. ';
+            t1.textContent = 'لا توجد نتيجة لـ«' + q0 + '» في الصفحة دي. ';
             const a = document.createElement('a');
             a.href = '#/s/' + encodeURIComponent(q0);
             a.textContent = 'ابحث في كل الكتاب ›';
@@ -2012,10 +2012,10 @@ async function viewChapter(b, kIn, keepTab) {
         if (host) {
           var off = (navigator.onLine === false);
           host.innerHTML = '<div class="box" id="needdl">'
-            + '<p style="margin:0 0 6px;font-weight:700">الإصحاح ده لسه ما نزّلش على الجهاز.</p>'
+            + '<p style="margin:0 0 6px;font-weight:700">لم يُنزَّل هذا الإصحاح على الجهاز بعد.</p>'
             + '<p style="margin:0 0 12px;line-height:1.7">'
-            + (off ? 'إنت دلوقتي من غير نت، فمقدرناش نجيبه.' : 'التحميل ما كملش.')
-            + ' نزّل المحتوى مرة واحدة وإنت على الشبكة، وبعد كده كل الأسفار تفتح من غير نت.</p>'
+            + (off ? 'أنت الآن بلا اتصال، فلم نتمكّن من تحميله.' : 'التحميل ما كملش.')
+            + ' نزّل المحتوى مرة واحدة وأنت على الشبكة، وبعد ذلك تُفتح كل الأسفار بلا إنترنت.</p>'
             + '<button id="dlbtn" style="font:inherit;font-weight:700;padding:11px 18px;border:0;border-radius:12px;background:#0e3440;color:#fff">نزّل المحتوى</button>'
             + '<p id="dlmsg" style="margin:10px 0 0;font-size:.9rem;color:#6b5d4d"></p></div>';
           var dlb = host.querySelector('#dlbtn'), dlmsg = host.querySelector('#dlmsg');
@@ -2023,7 +2023,7 @@ async function viewChapter(b, kIn, keepTab) {
             /* 18 ديسمبر 2026: من غير نت الزرار ما يعملش حاجة صامتة — رسالة واضحة والزرار يفضل مفعّل. */
             if (navigator.onLine === false) {
               dlb.disabled = false; dlb.textContent = 'نزّل المحتوى';
-              dlmsg.textContent = 'محتاج نت عشان تنزّل المحتوى. لما ترجع على الشبكة دوس تاني.';
+              dlmsg.textContent = 'تحتاج اتصالًا لتنزيل المحتوى. عندما تعود الشبكة اضغط مرة أخرى.';
               return;
             }
             dlb.disabled = true; dlb.textContent = 'بينزّل المحتوى…';
@@ -2034,7 +2034,7 @@ async function viewChapter(b, kIn, keepTab) {
             }).then(function (left) {
               if (left > 0) throw new Error('still-missing');
               dlb.textContent = 'تم التنزيل';
-              dlmsg.textContent = 'اتنزّل. هيفتح الإصحاح دلوقتي…';
+              dlmsg.textContent = 'تم التنزيل. سيُفتح الإصحاح الآن…';
               setTimeout(function () { location.reload(); }, 800);
             }).catch(function () {
               dlb.disabled = false; dlb.textContent = 'جرّب تاني';
@@ -2174,7 +2174,7 @@ async function viewChapter(b, kIn, keepTab) {
         }).join('');
         body += `<div class="khwrap"><input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">`
             + `<div class="khchips" role="group" aria-label="نوع الخلفية">${chips}</div>`
-            + `<div class="tfs khlist">${cards || `<div class="box">${khCat === 'all' ? 'لا توجد خلفية لهذا الإصحاح بعد.' : `مفيش خلفيات من نوع «${esc(khCat)}» في الإصحاح ده.`}</div>`}</div></div>`;
+            + `<div class="tfs khlist">${cards || `<div class="box">${khCat === 'all' ? 'لا توجد خلفية لهذا الإصحاح بعد.' : `لا توجد خلفيات من نوع «${esc(khCat)}» في هذا الإصحاح.`}</div>`}</div></div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
@@ -2349,11 +2349,11 @@ async function viewChapter(b, kIn, keepTab) {
         if (TAFSIR_STATE[b.id] === undefined) { getTafsirFull(b).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
         if (TAFSIR_STATE[b.id] === 'error') {
             window.__tfRetry = () => { TAFSIR_STATE[b.id] = undefined; viewChapter(b, n, true); };
-            body += `<div class="box"><b>مش قادر أحمّل التفسير الكامل</b><br>حاول تاني — أو اقرأ المداخل المختارة تحت.<br><button class="btn" onclick="window.__tfRetry&&window.__tfRetry()">إعادة المحاولة</button></div>`;
+            body += `<div class="box"><b>تعذّر تحميل التفسير الكامل</b><br>حاول مرة أخرى — أو اقرأ المداخل المختارة أدناه.<br><button class="btn" onclick="window.__tfRetry&&window.__tfRetry()">إعادة المحاولة</button></div>`;
             const TFx = ch.tafseer || [];
             body += `<div class="secs">` + TFx.map((x, j) => cardSection(j, esc(x.father || 'التفسير'), `<p>${refsHTML(String(x.text || '').trim().replace(/^["«]\s*/, '').replace(/\s*["»]$/, ''))}</p>`, j === (st.open == null ? 0 : st.open), (x.father || '') + ' ' + (x.text || ''), 't-indigo')).join('') + `</div>`;
         } else {
-            body += `<div class="box tfload"><b>بنحمّل التفسير الكامل…</b><br>أول مرة بس لكل سفر، بعدها بيفضل محفوظ.</div>`;
+            body += `<div class="box tfload"><b>بنحمّل التفسير الكامل…</b><br>في المرة الأولى فقط لكل سفر، ثم يبقى محفوظًا.</div>`;
         }
     } else if (curTab === 'tafsir' && isNewMode(ch)) {
         /* الوضع الجديد: [{father, text, ref, source_url}] — العنوان اسم الأب، والنص من غير التنصيص الحوليه */
