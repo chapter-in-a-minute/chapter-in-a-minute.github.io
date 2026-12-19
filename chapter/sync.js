@@ -30,7 +30,7 @@
   function st() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
   var AR = '٠١٢٣٤٥٦٧٨٩';
-  function num(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function num(n) { return String(n); }   /* ١٩ ديسمبر ٢٠٢٦ (قرار أبونا ٨): كل الأرقام إنجليزي */
   function isWifi() {
     /* ١٨ ديسمبر ٢٠٢٦: «مش بيبلّغ عن نوع الشبكة» مش معناها Wi-Fi. قبل كده أي متصفح من غير
        Network Information API (سفاري على iOS مثلًا) كان بيتعامل كـWi-Fi وينزّل كل المحتوى

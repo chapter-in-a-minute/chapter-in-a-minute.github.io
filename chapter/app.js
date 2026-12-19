@@ -2032,8 +2032,8 @@ async function viewChapter(b, kIn, keepTab) {
               dlmsg.textContent = 'تحتاج اتصالًا لتنزيل المحتوى. عندما تعود الشبكة اضغط مرة أخرى.';
               return;
             }
-            dlb.disabled = true; dlb.textContent = 'بينزّل المحتوى…';
-            dlmsg.textContent = 'سيب الصفحة مفتوحة لحد ما يخلص.';
+            dlb.disabled = true; dlb.textContent = 'يُنزّل المحتوى…';
+            dlmsg.textContent = 'اترك الصفحة مفتوحة حتى ينتهي.';
             var pr = window.chapterSyncAll ? window.chapterSyncAll() : Promise.reject(new Error('no-sync'));
             pr.then(function () {
               return window.chapterMissingCount ? window.chapterMissingCount() : 0;
