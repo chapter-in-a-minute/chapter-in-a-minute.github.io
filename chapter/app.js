@@ -1777,6 +1777,8 @@ function bindVerseReader(b, n) {
     $app.querySelectorAll('#vlist .v').forEach(v => v.onclick = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { } openVerse(b, n, +v.dataset.vn); });
 }
 const RICH = new Set();
+/* ١٩ ديسمبر ٢٠٢٦: إصحاحات اتعملها إعادة رسم مرة واحدة عشان زر الترجمة يظهر لو حزمة kjv وصلت متأخرة */
+const KJV_LATE = new Set();
 let chapterRender = 0;
 async function viewChapter(b, kIn, keepTab) {
     const h = location.hash;
@@ -1863,14 +1865,24 @@ async function viewChapter(b, kIn, keepTab) {
         (wants('apolo') || wants('apold')) && b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
         wants('apolo') && ap2Has(b) ? getApolo2(b).catch(() => null) : null,
         (wants('apolo') || wants('apold')) && window.aqRefs ? window.aqRefs().catch(() => null) : null,
-        wants('tafsir') ? getKjv(b).catch(() => null) : null,
+        (wants('tafsir') || wants('text')) ? getKjv(b).catch(() => null) : null,
         {},
         wants('sum') ? getSum(b) : null,
         wants('bg') ? getBgFull(b) : null,
     ]);
-    const [rinAll, apCh, ap2, aqData, kjvBook] = wants('text')
+    const [rinAll, apCh, ap2, aqData, kjvBookX] = wants('text')
         ? [{}, null, null, null, null]
         : await Promise.race([extras, new Promise(r => setTimeout(() => r([{}, null, null, null, null]), 1200))]);
+    /* ١٩ ديسمبر ٢٠٢٦: تاب «النص» كان بياخد kjvBook = null دايمًا (اختصار ١٨ ديسمبر للسرعة)،
+       فزر «إظهار الترجمة» ما كانش يظهر خالص. بنجيب الترجمة هنا بحد أقصى ١.٢ ثانية بعد الرسمة
+       الأولى، ولو ما وصلتش في الوقت بنعيد الرسم مرة واحدة أول ما توصل. */
+    const kjvBook = wants('text')
+        ? await Promise.race([getKjv(b).catch(() => null), new Promise(r => setTimeout(() => r(null), 1200))])
+        : kjvBookX;
+    if (wants('text') && !kjvBook && !KJV_LATE.has(richKey)) {
+        KJV_LATE.add(richKey);
+        getKjv(b).then(kj => { if (kj && current() && !document.getElementById('kjvbtn')) viewChapter(b, n, true); }).catch(() => null);
+    }
     if (wants('text') && !keepTab && !RICH.has(richKey)) {
         RICH.add(richKey);
         setTimeout(() => {
