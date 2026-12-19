@@ -58,3 +58,5 @@ html body .tools .zb{display:inline-flex!important;gap:6px!important;flex:0 0 au
 html body .tools .ib.lhb{flex:0 0 100%!important;max-width:180px!important;margin:0 auto!important}
 html body #view > h1,html body .wrap > h1{font-size:1.35rem!important;line-height:1.5!important;margin:8px 0 4px!important;font-weight:800!important}
 html body .crumb,html body .bc,html body .path{white-space:nowrap!important;font-size:.85rem!important}
+html body .tools .ib{width:auto!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important;font-size:.82rem!important;padding:0 10px!important}
+html body .tools .ib[data-a="fav"],html body .tools .ib[data-a="copy"]{flex:1 1 44%!important;max-width:48%!important}
