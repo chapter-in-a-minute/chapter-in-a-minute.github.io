@@ -74,3 +74,6 @@ html body .tools .ib[data-a="fav"],html body .tools .ib[data-a="copy"]{grid-colu
  font-size:.92rem!important;white-space:nowrap!important;justify-self:stretch!important}
 html body .tools .zb{grid-column:1 / -1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 html body .tools .ib.lhb{grid-column:1 / -1!important;justify-self:center!important;max-width:180px!important}
+/* الخطّان تحت الهيدر: header.top عنده border-bottom + box-shadow 0 1px 0 */
+html body header.top{border-bottom:0!important;box-shadow:none!important}
+html body .wrap{border-top:0!important}
