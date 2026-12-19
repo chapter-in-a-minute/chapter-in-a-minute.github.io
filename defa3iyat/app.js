@@ -121,7 +121,7 @@
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
     var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : 429;
     var ctn = (ADD && ADD.chapter_total) ? ADD.chapter_total : 4692;
-    h += '<p class="df-lead">' + ctn + ' شبهة على الإصحاحات · ' + axn + ' في المحاور — من مدخل «آيات»</p>';
+    h += '<p class="df-lead">' + ctn + ' شبهة على الإصحاحات، و' + axn + ' شبهة في ' + (AXES ? AXES.length : 16) + ' محورًا، تُفتح كلها من مدخل «آيات».</p>';
     var last = null;
     try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
     if (last && last.id && BKC[last.b]) {
