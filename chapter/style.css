@@ -2144,3 +2144,17 @@ html[data-theme=night] .deeptab .darrs .dar{stroke:#e0b45c!important;color:#e0b4
 /* ١٩ ديسمبر ٢٠٢٦: سطرَي «اقرأ اليوم» على سطر واحد كل واحد — خط أصغر شوية ومساحة أوسع للكارتين */
 .ctarow>.cdxcta{flex:1.42 1 0!important}
 .ctarow .cdxcta .n.l1,.ctarow .cdxcta .n.l2{font-size:calc(12.2px*min(var(--z),1.35))!important;letter-spacing:-.1px!important}
+/* ١٩ ديسمبر ٢٠٢٦ (عيب 320): سطر «عهد جديد» كان بيركب على آخر سطر من «عهد قديم» — السطور ما تتضغطش،
+   وسطر العهد القديم بيتقصّر على سطرين بعلامة حذف، والكارت بيطول على قد محتواه. صفر تراكب. */
+.ctarow .cdxcta .t .n{flex:0 0 auto!important;min-height:0!important}
+.ctarow .cdxcta .n.l1,.ctarow .cdxcta .n.l2{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media(max-width:345px){
+  .ctarow .cdxcta .n.l1{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:clip!important}
+  .ctarow>.cdxcta,.ctarow>.pbar{min-height:88px!important}
+}
+/* ١٩ ديسمبر ٢٠٢٦: تنفّس بين سطرَي الكارت على 320 (مفيش تراكب خالص) */
+@media(max-width:345px){
+  .ctarow>.cdxcta,.ctarow>.pbar{min-height:92px!important}
+  .ctarow .cdxcta .n.l2{margin-top:4px!important}
+  .ctarow .cdxcta .n.l1{line-height:1.36!important}
+}
