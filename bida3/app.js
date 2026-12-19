@@ -119,7 +119,7 @@
       h += '<div class="bd-bgrid">';
       topicsOf(bid).forEach(function (t, i) {
         var n = (IDX.items || []).filter(function (x) { return x.topic === t.id; }).length;
-        h += btnHtml('#/t/' + t.id, i + 1, t.title, n + (n === 1 ? ' عنصر' : ' عناصر'), t.id);
+        h += btnHtml('#/t/' + t.id, i + 1, t.title, n + ' ' + pl(n,'عنصر','عنصران','عناصر','عنصرًا'), t.id);
       });
       h += '</div>';
     } else {
@@ -370,7 +370,7 @@
       var n = b.mode === 'topical' ? topicsOf(b.id).length : countItems(b.id);
       h += '<button class="bd-tab" type="button" data-b="' + b.id + '" aria-expanded="false">' +
         '<span>' + esc(b.title) + '</span>' +
-        '<small>' + n + (b.mode === 'topical' ? ' أبواب' : ' عناصر') + '</small></button>';
+        '<small>' + n + ' ' + (b.mode === 'topical' ? pl(n,'باب','بابان','أبواب','بابًا') : pl(n,'عنصر','عنصران','عناصر','عنصرًا')) + '</small></button>';
     });
     h += '</div>';
     h += '<div class="bd-bpanel" id="bpanel" hidden></div>';
@@ -424,6 +424,14 @@
   function topicOf(id) {
     var t = (IDX.topics || []).filter(function (x) { return x.id === id; });
     return t[0] || null;
+  }
+  /* صيغة العدد العربية الصحيحة: 1 مفرد · 2 مثنى · 3–10 جمع · 11+ مفرد منصوب */
+  function pl(n, one, two, few, many) {
+    n = Number(n) || 0;
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return few;
+    return many;
   }
   function topicsOf(bid) {
     return (IDX.topics || []).filter(function (x) { return x.branch === bid; })
@@ -500,7 +508,7 @@
       h += '<section class="bd-sec">' +
         '<button class="bd-sech" type="button" data-p="sec" aria-expanded="true">' +
         '<span class="bd-sh">' + esc(sec.title) + '</span>' +
-        '<span class="bd-sc">' + n + (n === 1 ? ' عنصر' : ' عناصر') + '</span>' +
+        '<span class="bd-sc">' + n + ' ' + pl(n,'عنصر','عنصران','عناصر','عنصرًا') + '</span>' +
         '<span class="bd-chev">▾</span></button>' +
         '<div class="bd-secb"><div class="bd-tiles' + cls + '">' + tiles + '</div>' +
         '<div class="bd-panel" hidden></div></div></section>';
