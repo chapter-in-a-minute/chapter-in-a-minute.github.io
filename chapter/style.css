@@ -2163,3 +2163,46 @@ html[data-theme=night] .deeptab .darrs .dar{stroke:#e0b45c!important;color:#e0b4
 /* ١٩ ديسمبر ٢٠٢٦ (تكملة أبونا): السهمين يترفعوا لفوق بنفس شكلهم، وكارتَي العهدين يترفعوا معاهم بنفس المقدار */
 .deeptab .darrs{margin-top:-1px!important}
 .tchoice{margin-top:25px!important}
+
+/* ═══════════════════════════════════════════════════════════════
+   ١٩ ديسمبر ٢٠٢٦ — رفع مستوى إخراج الواجهة (تشطيب بصري، مش إعادة تصميم)
+   التركيب زي ما هو: نفس الكروت ونفس التابات ونفس الأماكن. اللي اتظبط:
+   تدرّج طباعي · إيقاع مسافات ٨/١٢/١٦/٢٤ · عمق وظلال · حواف موحّدة · تباين AA.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --p-card-r:18px; --p-tab-r:14px;
+  --p-hair:#e9dfcb;
+  --p-gold-ink:#7a5c15;              /* ذهبي داكن للنص: تباين 4.9:1 على الورق الكريمي */
+  --p-shadow:0 1px 2px rgba(74,50,24,.06), 0 10px 26px -20px rgba(120,88,20,.55);
+  --p-shadow-tab:0 1px 1px rgba(74,50,24,.05), 0 6px 16px -14px rgba(120,88,20,.45);
+}
+/* — العمق والحواف: كل الكروت بنفس نصف القطر ونفس سماكة الإطار — */
+.ctarow>.cdxcta,.ctarow>.pbar{box-shadow:var(--p-shadow)!important;border-radius:var(--p-card-r)!important}
+.ctarow>.pbar{border:1px solid var(--p-hair)!important}
+.row3.row3.row3>.cq,.row3.row3.row3>.cdxfind,.row3.row3.row3>.daytab{border-radius:var(--p-tab-r)!important;border:1px solid var(--p-hair)!important;box-shadow:var(--p-shadow-tab)!important}
+.tbtn2{border-radius:var(--p-card-r)!important;box-shadow:var(--p-shadow)!important;border:1px solid var(--p-hair)!important}
+#app .card{border-radius:var(--p-card-r)!important}
+/* — التدرّج الطباعي: عنوان › عنوان كارت › سطر › رقم — */
+.ctarow .cdxcta .k,.pbar .r .rt{font-weight:800!important;letter-spacing:.02em!important}
+.ctarow .cdxcta .n.l1,.ctarow .cdxcta .n.l2{font-weight:600!important;line-height:1.45!important}
+.pbar .r .r2 b,.pbar .prow2 b{font-variant-numeric:tabular-nums!important;letter-spacing:0!important}
+.ctarow .cdxcta .ring b{font-variant-numeric:tabular-nums!important}
+.row3.row3.row3>.cq .lb,.row3.row3.row3>.cdxfind .lb,.row3.row3.row3>.daytab .lb{font-weight:700!important;letter-spacing:0!important}
+.deeptab .dtxt{letter-spacing:0!important;text-shadow:0 1px 0 rgba(255,255,255,.75)!important}
+/* — تباين الذهبي: ما يبقاش باهت على الفاتح — */
+.row3.row3.row3>.cq .qi,.row3.row3.row3>.cdxfind .qi,.row3.row3.row3>.daytab .qi{color:var(--p-gold-ink)!important;border-color:#e3cfa4!important}
+.pbar .r .r2 .rl,.pbar .prow2>span:first-child{color:#5c5145!important}
+.deeptab .darrs .dar{stroke:var(--p-gold-ink)!important}
+/* — إيقاع المسافات (٨/١٢/١٦/٢٤) — */
+.ctarow{margin-top:12px!important}
+.row3.row3.row3{margin:12px 0!important}
+.deeptab{margin:16px auto 4px!important}
+.tchoice{margin-top:24px!important}
+/* — منع أي نطّة حركية في العناصر الصغيرة — */
+.row3.row3.row3>.cq,.row3.row3.row3>.daytab,.row3.row3.row3>.cdxfind{transition:box-shadow .18s ease,border-color .18s ease!important}
+.row3.row3.row3>.cq:active,.row3.row3.row3>.daytab:active,.row3.row3.row3>.cdxfind:active{transform:none!important}
+/* ١٩ ديسمبر ٢٠٢٦: شريط الأوفلاين — فصحى + انسجام مع هوية الورق (نفس النبيتي، مش أخضر) */
+#offlinebar{background:linear-gradient(180deg,#6d1f2b,#5b1723)!important;color:#f7ead0!important;border-bottom:1px solid rgba(224,178,92,.45)!important;box-shadow:0 6px 18px -14px rgba(0,0,0,.5)!important;padding:10px 14px!important;font-size:13.5px!important;line-height:1.5!important}
+#offlinebar button{background:#f7ead0!important;color:#6d1f2b!important;border-radius:12px!important;font-weight:800!important;padding:9px 14px!important;box-shadow:0 1px 2px rgba(0,0,0,.25)!important}
+/* ذيل الصفحة (الإحصاء) — قراءة أريح */
+#app p.cap{line-height:1.85!important;color:#5c5145!important}

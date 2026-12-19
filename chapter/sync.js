@@ -202,7 +202,7 @@
       save(s);
       var wifi = isWifi();
       var list = missing(m, s).filter(function (b) { return (opts && opts.all) || AUTO[b.kind] || wifi; });
-      if (list.length) await download(list, 'بينزّل المحتوى…');
+      if (list.length) await download(list, 'جارٍ تنزيل المحتوى…');
       offerButton(m, st());
     }).catch(function () { }).finally(function () { running = false; });
     return queue;
@@ -219,12 +219,12 @@
       bar.id = 'offlinebar';
       bar.setAttribute('role', 'status');
       bar.style.cssText = 'position:sticky;top:0;z-index:9997;background:#0f766e;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.55;box-shadow:0 4px 14px rgba(0,0,0,.16)';
-      bar.innerHTML = '<span style="flex:1">التطبيق محتاج ينزّل المحتوى مرة واحدة عشان يشتغل من غير نت.</span>';
+      bar.innerHTML = '<span style="flex:1">التطبيق يحتاج تنزيل المحتوى مرة واحدة ليعمل دون إنترنت.</span>';
       var b = document.createElement('button');
       b.id = 'syncoffer';
       b.style.cssText = 'font-family:inherit;font-weight:700;padding:9px 14px;border:0;border-radius:10px;background:#fff;color:#0f766e;white-space:nowrap';
       b.addEventListener('click', function () {
-        b.disabled = true; b.textContent = 'بينزّل…';
+        b.disabled = true; b.textContent = 'جارٍ التنزيل…';
         sync({ all: true }).then(function () { if (!missing(m, st()).length) bar.remove(); else { b.disabled = false; offerButton(m, st()); } });
       });
       bar.appendChild(b);
