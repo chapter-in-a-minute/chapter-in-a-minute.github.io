@@ -120,7 +120,8 @@
   function homeView() {
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
     var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : 429;
-    h += '<p class="df-lead">4714 شبهة على الإصحاحات · ' + axn + ' في المحاور — من مدخل «آيات»</p>';
+    var ctn = (ADD && ADD.chapter_total) ? ADD.chapter_total : 4692;
+    h += '<p class="df-lead">' + ctn + ' شبهة على الإصحاحات · ' + axn + ' في المحاور — من مدخل «آيات»</p>';
     var last = null;
     try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
     if (last && last.id && BKC[last.b]) {
@@ -459,7 +460,7 @@
       '<li>أي أب قبل سنة ٤٥١ م يُحتجّ به للكنيسة كلها.</li>' +
       '<li>نصوص الآيات بحسب ترجمة فان دايك، مع الحفاظ على تتمة أستير ودانيال كما هي.</li>' +
       '<li>ما يُضاف يُعلَّم بعلامة ظاهرة تفصله عن نص المستخدم.</li></ul></div>';
-    h += '<div class="df-sec"><div class="df-lbl">العدد</div><p>' + '4714' + ' بندًا على الإصحاحات، و' + (AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : '407') + ' بندًا في المحاور.</p></div>';
+    h += '<div class="df-sec"><div class="df-lbl">العدد</div><p>' + ((ADD && ADD.chapter_total) ? ADD.chapter_total : 4692) + ' بندًا على الإصحاحات، و' + (AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : '407') + ' بندًا في المحاور.</p></div>';
     h += '</article>';
     VIEW.innerHTML = h;
     bindChrome();
