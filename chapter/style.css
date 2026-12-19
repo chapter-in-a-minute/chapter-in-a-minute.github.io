@@ -2046,3 +2046,15 @@ html[data-theme=night] .deeptab .dtxt{color:#f0cf87!important;-webkit-text-fill-
 .deeptab .darrs{display:flex!important;align-items:center!important;justify-content:center!important;gap:44px!important;margin-top:2px!important;color:#b08a2e!important}
 html[data-theme=night] .deeptab .darrs{color:#e0b45c!important}
 .deeptab .dar{width:22px!important;height:22px!important;display:block!important}
+/* ضبط الارتفاع النهائي: الكارتين بنفس العرض ونص الارتفاع بالظبط، والنص جوه الحدود */
+.ctarow>.cdxcta,.ctarow>.pbar{height:72px!important;min-height:72px!important;max-height:72px!important;overflow:hidden!important}
+.ctarow>.pbar{justify-content:center!important;gap:1px!important;padding:6px 9px!important}
+.pbar .r>span{font-size:10.5px!important;line-height:1.2!important}
+.pbar .prow2{font-size:9.5px!important;line-height:1.25!important;gap:2px!important}
+.pbar .seg{height:2px!important;margin:1px 0!important}
+.cdxcta{gap:6px!important}
+.cdxcta .t{min-width:0!important;flex:1 1 auto!important}
+.cdxcta .k{font-size:14px!important;line-height:1.2!important}
+.cdxcta .n{font-size:9.5px!important;line-height:1.25!important;display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media(max-width:340px){.cdxcta .k{font-size:13px!important}.cdxcta .n{font-size:9px!important}}
+@media(min-width:700px){.ctarow>.cdxcta,.ctarow>.pbar{height:78px!important;min-height:78px!important;max-height:78px!important}.cdxcta .k{font-size:16px!important}.cdxcta .n{font-size:10.5px!important}}
