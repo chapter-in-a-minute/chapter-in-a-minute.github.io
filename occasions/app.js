@@ -49,15 +49,18 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     } catch (e) { }
   }).catch(function () { });
   const ytURL = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+  /* ١٩ ديسمبر ٢٠٢٦ (طلب أبونا): صورة الحلقة نفسها مصغّرة بدل لوجو يوتيوب — متخزّنة أوفلاين في thumbs/،
+     ولو الصورة مش موجودة بيرجع للدايرة الحمرا زي الأول. */
+  const ytIco = id => `<span class="ytplay" aria-hidden="true"><img class="ytthumb" alt="" loading="lazy" decoding="async" src="thumbs/${encodeURIComponent(id)}.jpg" onload="this.parentNode.classList.add('has-thumb')" onerror="this.parentNode.classList.add('no-thumb');this.remove()"></span>`;
   function ytBlock(sid, name) {
     const list = (YT.map && YT.map[sid + '|' + name]) || [];
     if (!list.length) return '';
     if (list.length === 1) {
       const v = list[0];
-      return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytplay" aria-hidden="true"></span><span class="ytt"><span class="ytlbl">اسمع العظة</span><span class="ytd">${esc(v.d)} · يوتيوب</span></span></a>`;
+      return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer">${ytIco(v.i)}<span class="ytt"><span class="ytlbl">شوف العظة</span><span class="ytd">${esc(v.d)} · يوتيوب</span></span></a>`;
     }
-    return `<div class="ytbox"><div class="ythd"><span class="ytplay" aria-hidden="true"></span><span class="ytlbl">اسمع العظة</span><span class="ytn">${ar(list.length)} عظات</span></div>` +
-      list.map(v => `<a class="ytr" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytplay" aria-hidden="true"></span><span class="ytt"><span class="yttx">${esc(v.t)}</span><span class="ytd">${esc(v.d)}</span></span></a>`).join('') + '</div>';
+    return `<div class="ytbox"><div class="ythd">${ytIco(list[0].i)}<span class="ytlbl">شوف العظة</span><span class="ytn">${ar(list.length)} عظات</span></div>` +
+      list.map(v => `<a class="ytr" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer">${ytIco(v.i)}<span class="ytt"><span class="yttx">${esc(v.t)}</span><span class="ytd">${esc(v.d)}</span></span></a>`).join('') + '</div>';
   }
   if (LITE) {
     for (const s of secs) {

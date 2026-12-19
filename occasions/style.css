@@ -1012,3 +1012,18 @@ html[data-theme=dark] p.ix.vv[data-vlong],html[data-theme=night] p.ix.vv[data-vl
 
 html[data-theme=dark] .item.verse .ix[data-vlong],html[data-theme=night] .item.verse .ix[data-vlong],
 html[data-theme=dark] .sermon .item.verse .ix[data-vlong],html[data-theme=night] .sermon .item.verse .ix[data-vlong]{color:#C9A2AB}
+
+/* ===== ١٩ ديسمبر ٢٠٢٦: صورة الحلقة مصغّرة بدل لوجو يوتيوب =====
+   نفس مقاس الأيقونة بالظبط (مفيش تغيير في حجم الزر ولا مكانه)، زوايا مدوّرة،
+   ولو الصورة مش موجودة الكلاس has-thumb مش بيتضاف فترجع الدايرة القديمة بمثلثها. */
+.ytthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.ytplay.has-thumb{background:transparent!important;box-shadow:none!important}
+.ytplay.has-thumb::after{display:none!important;content:none!important}
+#app .ytb .ytplay.has-thumb,
+#app .ythd .ytplay.has-thumb,
+#app .ytr .ytplay.has-thumb,
+#app header.top[data-appbar] .ytb .ytplay.has-thumb{background:transparent!important;box-shadow:none!important}
+#app .ytb .ytplay.has-thumb::after,
+#app .ythd .ytplay.has-thumb::after,
+#app .ytr .ytplay.has-thumb::after,
+#app header.top[data-appbar] .ytb .ytplay.has-thumb::after{display:none!important;content:none!important}
