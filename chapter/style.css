@@ -2231,3 +2231,6 @@ html[data-theme=night] .deeptab .darrs .dar path{stroke:#e0b45c!important}
 /* سطر «اقرأ اليوم»: سطرين كحد أقصى — الرقم مستحيل ينزل سطر لوحده */
 .ctarow .cdxcta .n.l1{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;white-space:normal!important}
 .ctarow .cdxcta .n.l2{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* ١٩ ديسمبر ٢٠٢٦ (أبونا): كارتَي العهدين يترفعوا لفوق شوية — الفراغ ١٦px والسهمين جواه */
+.deeptab .darrs{height:16px!important}
+.deeptab .darrs .dar{width:14px!important;height:14px!important}
