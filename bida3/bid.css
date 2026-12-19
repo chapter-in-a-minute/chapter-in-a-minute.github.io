@@ -72,6 +72,10 @@ a.bd-door .e{color:var(--mut);font-size:calc(13.2px * var(--fs) / 100);line-heig
 .bd-t:active{transform:scale(.985)}
 .bd-k{font-weight:800;color:var(--acc);font-size:calc(17.4px * var(--fs) / 100);line-height:1.35;overflow-wrap:anywhere}
 .bd-refs{display:flex;flex-direction:column;gap:2px;font-size:calc(14.4px * var(--fs) / 100);color:var(--mut);line-height:1.45;overflow-wrap:anywhere}
+/* قرار أبونا (١٩ ديسمبر ٢٠٢٦): الشواهد جوّه البلاطات تتلوّن نبيتي — اللون بس، من غير أي تغيير في الكلام */
+.bd-t .bd-refs{color:#7a1f2b!important;-webkit-text-fill-color:#7a1f2b!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;font-weight:600}
+/* في الوضع الليلي البلاطات بتفضل فاتحة (قاعدة الأزرار البيضا)، فالنبيتي الغامق هو المقروء */
+html[data-theme="night"] .bd-t .bd-refs,html[data-theme="dark"] .bd-t .bd-refs{color:#6f1a26!important;-webkit-text-fill-color:#6f1a26!important}
 .bd-t.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),var(--sh)}
 
 /* ---------- لوحة المحتوى ---------- */

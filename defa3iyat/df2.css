@@ -235,3 +235,30 @@ html body #view#view#view#view#view#view#view#view .df-qb{
   width:auto!important;max-width:none!important;min-width:0!important;flex:1 1 auto!important;
   box-sizing:border-box!important;
 }
+
+
+/* ---------- وسم «غير متحقَّق» لسند آبائي (قرار أبونا ١٩ ديسمبر ٢٠٢٦) ---------- */
+.df-fq-unv{border-inline-start-color:#7a1f2b!important}
+.df-unv{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;
+  border:1px solid #7a1f2b;color:#7a1f2b;background:transparent;font-size:.72em;font-weight:700;
+  line-height:1.7;white-space:nowrap;vertical-align:middle}
+.df-unvnote{margin:6px 0 0;font-size:.8em;color:#7a1f2b;opacity:.9}
+html[data-theme="night"] .df-unv,html[data-theme="dark"] .df-unv{border-color:#e8b4bc;color:#e8b4bc}
+html[data-theme="night"] .df-unvnote,html[data-theme="dark"] .df-unvnote{color:#e8b4bc}
+html[data-theme="night"] .df-fq-unv,html[data-theme="dark"] .df-fq-unv{border-inline-start-color:#e8b4bc!important}
+
+
+/* ---------- ٢٠ ديسمبر ٢٠٢٦: عمود القراءة على الموبايل الضيّق ----------
+   على ٣٢٠ كان الكارت بيسيب ~٩٠ بكسل فاضي جوّه الشاشة (الكارت ١٧٢ من ٣٢٠).
+   هنا بناخد العرض الكامل ناقص هوامش صغيرة، والكارت ياخد عرض المقال. مفيش لمس لأي حجم خط. */
+@media (max-width:360px){
+  /* ٢٠ ديسمبر ٢٠٢٦ — عمود القراءة على ٣٢٠: كان الكارت ١٧٢ من ٣٢٠ و~٩٠ بكسل فاضي.
+     الحل: حشو الحاوية ١٤ بدل ١٦، صفر هوامش للمقال، وكارت السند يخرج لحدود المقال.
+     مفيش أي لمس لحجم الخط. */
+  html body #view#view{padding-left:14px!important;padding-right:14px!important}
+  html body .df-art.df-art{margin-left:0!important;margin-right:0!important;padding:0!important}
+  html body .df-art .df-sec.df-sec{margin-left:0!important;margin-right:0!important;padding:10px!important}
+  html body .df-art .df-sec-fq.df-sec-fq{padding:0!important}
+  html body .df-art .df-fq.df-fq{padding:10px!important;border-radius:10px!important}
+  html body .df-art .df-fq.df-fq p{margin-left:0!important;margin-right:0!important}
+}

@@ -1,0 +1,173 @@
+file	rule	old	new	count
+apps.json	B12	رياضة 10 دقايق	رياضة 10 دقائق	1
+apps.json	B12b	دقايق	دقائق	2
+bida3/data/aq/bab/10.json	A8	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+bida3/data/aq/bab/10.json	A12	أوسابيوس	يوسابيوس	2
+bida3/data/aq/bab/14.json	A2	يوحنا السلّمي	يوحنا الدرجي	6
+bida3/data/aq/bab/4.json	A1	أوريجانوس	أوريجينوس	2
+bida3/data/aq/bab/4.json	A8	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+bida3/data/aq/bab/4.json	A9	غريغوريوس النيسي	غريغوريوس أسقف نيصص	5
+bida3/data/aq/bab/6.json	A8	كيرلس الأورشليمي	كيرلس أسقف أورشليم	8
+bida3/data/aq/bab/7.json	A2	يوحنا السلّمي	يوحنا الدرجي	1
+bida3/data/aq/bab/7.json	A8	كيرلس الأورشليمي	كيرلس أسقف أورشليم	11
+bida3/data/aq/bab/8.json	A1	أوريجانوس	أوريجينوس	3
+bida3/data/aq/bab/8.json	A8	كيرلس الأورشليمي	كيرلس أسقف أورشليم	4
+bida3/data/aq/bab/9.json	A8	كيرلس الأورشليمي	كيرلس أسقف أورشليم	7
+bida3/data/guide.json	A3	الإوخيتية	الإفخيتية	2
+bida3/data/guide.json	A4	الأيريونية	الأيريوسية	1
+bida3/data/index.json	A4	الأيريونية	الأيريوسية	2
+bida3/data/items/aerius.json	A4	الأيريونية	الأيريوسية	3
+bida3/data/items/arianism.json	A12	أوسابيوس	يوسابيوس	1
+bida3/data/search.json	A4	الأيريونية	الأيريوسية	3
+defa3iyat/data/axis/8.json	A6	عزّة	عزّا	1
+defa3iyat/data/b/sa2.json	A6	عزّة	عزّا	3
+defa3iyat/data/b/sir.json	A10	إيريناؤس	إيرينيؤس	1
+defa3iyat/data/b/sir.json	A11	إكليمنضس	إكليمندس	1
+defa3iyat/data/b/ti2.json	A1	أوريجانوس	أوريجينوس	1
+entry.js	B11	بيدوّر…	جارٍ البحث…	1
+index.html	B13	كبسولات الأنبا بنيامين	كبسولات نيافة الأنبا بنيامين	1
+occasions/data/occ-body-afrah-0.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah-1.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah-1.json	B5	إكليمنضس	إكليمندس	1
+occasions/data/occ-body-afrah-2.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah-3.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah-3.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	2
+occasions/data/occ-body-afrah-4.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah-5.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah-5.json	B5	إكليمنضس	إكليمندس	2
+occasions/data/occ-body-afrah-6.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah-6.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-afrah-7.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah-8.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah-8.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-afrah-8.json	B7	هيبوليتس	هيبوليتوس	1
+occasions/data/occ-body-afrah-9.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-afrah.json	B1	من تفسير ملطي	من التفسير	100
+occasions/data/occ-body-afrah.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	2
+occasions/data/occ-body-afrah.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	2
+occasions/data/occ-body-afrah.json	B5	إكليمنضس	إكليمندس	3
+occasions/data/occ-body-afrah.json	B7	هيبوليتس	هيبوليتوس	1
+occasions/data/occ-body-eyad-0.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-0.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-eyad-0.json	B4	إيريناؤس	إيرينيؤس	1
+occasions/data/occ-body-eyad-1.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-10.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-10.json	B8	إفرآم	أفرام	1
+occasions/data/occ-body-eyad-11.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-12.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-12.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-eyad-13.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-14.json	B1	من تفسير ملطي	من التفسير	11
+occasions/data/occ-body-eyad-15.json	B1	من تفسير ملطي	من التفسير	11
+occasions/data/occ-body-eyad-16.json	B1	من تفسير ملطي	من التفسير	11
+occasions/data/occ-body-eyad-17.json	B1	من تفسير ملطي	من التفسير	11
+occasions/data/occ-body-eyad-2.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-2.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	2
+occasions/data/occ-body-eyad-3.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-4.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-4.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-eyad-5.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-6.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-6.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	2
+occasions/data/occ-body-eyad-7.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-7.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-eyad-8.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-eyad-8.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-eyad-9.json	B1	من تفسير ملطي	من التفسير	14
+occasions/data/occ-body-eyad.json	B1	من تفسير ملطي	من التفسير	149
+occasions/data/occ-body-eyad.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	8
+occasions/data/occ-body-eyad.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-eyad.json	B4	إيريناؤس	إيرينيؤس	1
+occasions/data/occ-body-eyad.json	B8	إفرآم	أفرام	1
+occasions/data/occ-body-ganayez-0.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-0.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-ganayez-0.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-ganayez-1.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-2.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-2.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-ganayez-3.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-4.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-5.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-5.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	3
+occasions/data/occ-body-ganayez-6.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-6.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-ganayez-6.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	3
+occasions/data/occ-body-ganayez-6.json	B5	إكليمنضس	إكليمندس	1
+occasions/data/occ-body-ganayez-7.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-7.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-ganayez-7.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-ganayez-7.json	B5	إكليمنضس	إكليمندس	1
+occasions/data/occ-body-ganayez-8.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-9.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-ganayez-9.json	B5	إكليمنضس	إكليمندس	2
+occasions/data/occ-body-ganayez.json	B1	من تفسير ملطي	من التفسير	100
+occasions/data/occ-body-ganayez.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	3
+occasions/data/occ-body-ganayez.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	9
+occasions/data/occ-body-ganayez.json	B5	إكليمنضس	إكليمندس	4
+occasions/data/occ-body-khidma-0.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-1.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-2.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-3.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-4.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-4.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-khidma-5.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-6.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-7.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-7.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-khidma-8.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-9.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-khidma-9.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-khidma.json	B1	من تفسير ملطي	من التفسير	100
+occasions/data/occ-body-khidma.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-khidma.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	2
+occasions/data/occ-body-other-0.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-other-1.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-other-1.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-other-1.json	B5	إكليمنضس	إكليمندس	1
+occasions/data/occ-body-other-2.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-other-3.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-other-3.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-other-4.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-other-5.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-other-6.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-other-7.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-other-8.json	B1	من تفسير ملطي	من التفسير	9
+occasions/data/occ-body-other-9.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-other.json	B1	من تفسير ملطي	من التفسير	99
+occasions/data/occ-body-other.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	2
+occasions/data/occ-body-other.json	B5	إكليمنضس	إكليمندس	1
+occasions/data/occ-body-shabab-0.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-shabab-1.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-shabab-2.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-shabab-2.json	B7	هيبوليتس	هيبوليتوس	1
+occasions/data/occ-body-shabab-3.json	B1	من تفسير ملطي	من التفسير	7
+occasions/data/occ-body-shabab-4.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-shabab-5.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-shabab-6.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-shabab-6.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-shabab-6.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-shabab-7.json	B1	من تفسير ملطي	من التفسير	9
+occasions/data/occ-body-shabab-8.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-shabab-8.json	B5	إكليمنضس	إكليمندس	1
+occasions/data/occ-body-shabab-9.json	B1	من تفسير ملطي	من التفسير	10
+occasions/data/occ-body-shabab.json	B1	من تفسير ملطي	من التفسير	96
+occasions/data/occ-body-shabab.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	1
+occasions/data/occ-body-shabab.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	1
+occasions/data/occ-body-shabab.json	B5	إكليمنضس	إكليمندس	1
+occasions/data/occ-body-shabab.json	B7	هيبوليتس	هيبوليتوس	1
+occasions/data/occ.json	B2	كيرلس الأورشليمي	كيرلس أسقف أورشليم	6
+occasions/data/occ.json	B3	غريغوريوس النيسي	غريغوريوس أسقف نيصص	4
+occasions/data/occ.json	B4	إيريناؤس	إيرينيؤس	5
+occasions/data/occ.json	B5	إكليمنضس	إكليمندس	6
+occasions/data/occ.json	B7	هيبوليتس	هيبوليتوس	1
+occasions/data/occ.json	V3	اكليمنضس	إكليمندس	1
+occasions/data/occ.json	V4	افرآم	أفرام	1
+riyada10/app.js	B9	'الاثنين'	'الإثنين'	1
+riyada10/app.js	B12	رياضة 10 دقايق	رياضة 10 دقائق	2
+riyada10/app.js	B12b	دقايق	دقائق	6
+riyada10/data.js	B12	رياضة 10 دقايق	رياضة 10 دقائق	1
+riyada10/data.js	B12b	دقايق	دقائق	4
+riyada10/index.html	B12	رياضة 10 دقايق	رياضة 10 دقائق	4
+riyada10/index.html	B12b	دقايق	دقائق	10
+riyada10/sw.js	B12	رياضة 10 دقايق	رياضة 10 دقائق	1
+riyada10/sw.js	B12b	دقايق	دقائق	1

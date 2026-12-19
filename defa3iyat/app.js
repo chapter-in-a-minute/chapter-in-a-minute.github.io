@@ -251,9 +251,12 @@
         fgroups.forEach(function (g) {
           var sel = it.fathers.filter(function (f) { return (f.tier || 'fathers') === g[0]; });
           if (!sel.length) return;
-          h += '<div class="df-sec"><div class="df-lbl">' + g[1] + '</div>';
+          h += '<div class="df-sec df-sec-fq"><div class="df-lbl">' + g[1] + '</div>';
           sel.forEach(function (f) {
-            h += '<blockquote class="df-fq' + (g[0] === 'other' ? ' df-fq-other' : '') + '"><p>' + esc(f.q || f.quote || '') + '</p><cite>' + esc(f.who || '') + (f.ref ? ' — ' + esc(f.ref) : '') + '</cite>'
+            /* وسم «غير متحقَّق» (قرار أبونا ١٩ ديسمبر ٢٠٢٦): بيتفعّل من البيانات بحقل verify:"unverified" أو unverified:true، ومفيش أي تغيير في نص الاقتباس */
+            var unv = (f.verify === 'unverified' || f.unverified === true);
+            h += '<blockquote class="df-fq' + (g[0] === 'other' ? ' df-fq-other' : '') + (unv ? ' df-fq-unv' : '') + '"><p>' + esc(f.q || f.quote || '') + '</p><cite>' + esc(f.who || '') + (f.ref ? ' — ' + esc(f.ref) : '') + (unv ? ' <span class="df-unv">غير متحقَّق</span>' : '') + '</cite>'
+              + (unv ? '<p class="df-unvnote">النص منسوب لهذا الأب ولم يُعثر عليه في مصدره، فلم يُتحقَّق منه.</p>' : '')
               + (f.note ? '<p class="df-fnote">' + esc(f.note) + '</p>' : '')
               + (f.url ? '<a class="df-fsrc" target="_blank" rel="noopener" href="' + esc(f.url) + '">النص في مصدره</a>' : (f.ref ? '<p class="df-fnote">مرجع كامل — النص غير منشور على الإنترنت</p>' : ''))
               + '</blockquote>';

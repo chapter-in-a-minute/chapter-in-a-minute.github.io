@@ -188,7 +188,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     if (chHits.length) h += `<h2 class="sh">الإصحاحات <span class="sc">${ar(chHits.length)}</span></h2>` + chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${c.n}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join('');
     if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3])}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`).join('');
     const ready = !!booksData || !!charIdx;
-    sr.innerHTML = h || `<p class="loading">${ready ? 'لا نتائج لـ «' + esc(q.value.trim()) + '»' : 'بيدوّر…'}</p>`;
+    sr.innerHTML = h || `<p class="loading">${ready ? 'لا نتائج لـ «' + esc(q.value.trim()) + '»' : 'جارٍ البحث…'}</p>`;
     sr.hidden = false; home.hidden = true; setSearchMode(true);
   };
   const loadCharIdx = () => {
@@ -265,7 +265,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     o.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">'
       + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2>عن التطبيق</h2></div>'
       + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
-      + '<h3>التطبيق</h3><p>بيت أبويا: بوابة تجمع تطبيقات الخدمة في مكان واحد — تفسير الكتاب المقدس، عظات المناسبات، تأملات القطمارس، شخصيات الكتاب، وكبسولة. وكل تطبيق يعمل بدون إنترنت بعد أول فتحة.</p>'
+      + '<h3>التطبيق</h3><p>بيت أبويا: بوابة تجمع تطبيقات الخدمة في مكان واحد — إصحاح X دقيقة، عظات يومية، عظات مناسبات، كبسولات روحية، كل القديسين، الأجبية، الخولاجي، تسبيح، الدفاعيات، وبدع وهرطقات. وكل تطبيق يعمل بدون إنترنت بعد أول فتحة.</p>'
       + '<h3>المصادر</h3><p>كل تطبيق فيه مصادره وموادّه في شاشة «عن التطبيق» الخاصة به.</p>'
       + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">hub56adc5c7f7</p>'
       + '</div>';

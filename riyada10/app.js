@@ -1,4 +1,4 @@
-/* «رياضة 10 دقايق» — منطق التطبيق */
+/* «رياضة 10 دقائق» — منطق التطبيق */
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
@@ -14,7 +14,7 @@
     return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
   }
   function fmt(d) {
-    var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    var days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
     var m = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
     return days[d.getDay()] + ' ' + d.getDate() + ' ' + m[d.getMonth()];
   }
@@ -33,7 +33,7 @@
   /* ---------- التنقل ---------- */
   var stack = ['home'];
   var TITLES = {
-    home: ['رياضة 10 دقايق', 'حركة كل يوم'], session: ['التمرين', '10 دقايق'],
+    home: ['رياضة 10 دقائق', 'حركة كل يوم'], session: ['التمرين', '10 دقائق'],
     done: ['خلصت', 'سجل النهاردة'], pelvic: ['قاع الحوض', 'كيجل'],
     level: ['التدرّج', 'خطة الأسابيع'], tips: ['نصائح', 'قصيرة وعملية'],
     safety: ['قبل ما تبدأ', 'تنبيه طبي'], log: ['السجل', 'أيام التمرين'],
@@ -116,8 +116,8 @@
     about: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 10.6 L12 16.4" class="thin"/><circle cx="12" cy="7.9" r=".9" class="fill"/></svg>'
   };
   var TILES = [
-    { go: 'session', i: 'play', n: 'التمرين', s: '10 دقايق' },
-    { go: 'pelvic', i: 'pelvic', n: 'قاع الحوض', s: '3 دقايق' },
+    { go: 'session', i: 'play', n: 'التمرين', s: '10 دقائق' },
+    { go: 'pelvic', i: 'pelvic', n: 'قاع الحوض', s: '3 دقائق' },
     { go: 'level', i: 'level', n: 'التدرّج', s: 'خطة الأسابيع' },
     { go: 'tips', i: 'tips', n: 'نصائح', s: 'وزن وسكر' },
     { go: 'safety', i: 'safety', n: 'قبل ما تبدأ', s: 'تنبيه طبي' },
@@ -270,7 +270,7 @@
     $('#doneStats').innerHTML =
       '<div><b>' + totalDone + '</b><span>مرة في السجل</span></div>' +
       '<div><b>' + level() + '</b><span>مستواك دلوقتي</span></div>' +
-      '<div><b>10</b><span>دقايق في اليوم</span></div>';
+      '<div><b>10</b><span>دقائق في اليوم</span></div>';
     go('done');
   }
 
