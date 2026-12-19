@@ -100,6 +100,10 @@
   }
 
   /* ---------------- الرئيسية: عشرة أبواب ---------------- */
+  /* ١٩ ديسمبر ٢٠٢٦: شبكة الأبواب كانت بتقرا AQ.bab وده مش موجود في data/aq/index.json
+     (الملف شكله {items})، فالشبكة كانت بتطلع فاضية. الأبواب الـ١٥ بقت من ملفات data/aq/bab. */
+  var BABS = [{"id": 1, "title": "الثالوث القدوس", "n": 14}, {"id": 2, "title": "المسيح", "n": 14}, {"id": 3, "title": "الروح القدس", "n": 14}, {"id": 4, "title": "الخلق والسقوط", "n": 70}, {"id": 5, "title": "الخلاص", "n": 13}, {"id": 6, "title": "الكنيسة", "n": 50}, {"id": 7, "title": "الأسرار السبعة", "n": 50}, {"id": 8, "title": "العذراء والقديسون", "n": 66}, {"id": 9, "title": "الحياة الأبدية", "n": 40}, {"id": 10, "title": "الدفاع العقائدي", "n": 85}, {"id": 11, "title": "الآب", "n": 16}, {"id": 12, "title": "الطقوس والليتورجيا", "n": 43}, {"id": 13, "title": "الكتاب المقدس والتقليد", "n": 35}, {"id": 14, "title": "علم النفس الأرثوذكسي والجهاد الروحي", "n": 35}, {"id": 15, "title": "الأخلاق والحياة المسيحية", "n": 40}];
+
   function home() {
     var last = load(K_LAST, null);
     var h = curtain('#/');
@@ -119,11 +123,14 @@
       '<button class="aqt-qb" type="button" data-aqgo="#/aq/about">' + I_INFO + '<span>عن التطبيق</span></button>' +
       '</div>';
     h += '<div class="aqt-grid" id="aqgrid">';
-    (AQ.bab || []).forEach(function (b, i) {
+    var cnt = {};
+    ((AQ && AQ.items) || []).forEach(function (x) { cnt[x.b] = (cnt[x.b] || 0) + 1; });
+    BABS.forEach(function (b, i) {
+      var n = cnt[b.id] || b.n;
       h += '<a class="aqt-card" href="#/aq/b/' + b.id + '">' +
         '<span class="aqt-num">' + (i + 1) + '</span>' +
         '<span class="aqt-ct">' + ea(b.title) + '</span>' +
-        '<span class="aqt-cm">' + b.n + ' بندًا</span></a>';
+        '<span class="aqt-cm">' + n + ' بندًا</span></a>';
     });
     h += '</div>';
     h += '<div class="aqt-foot">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</div>';
