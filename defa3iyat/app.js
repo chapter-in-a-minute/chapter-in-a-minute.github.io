@@ -4,7 +4,7 @@
   var VIEW = document.getElementById('view');
   var CHAP = 'https://chapter-in-a-minute.github.io/chapter/#/b/';
   var K_SET = 'dfa.settings', K_MARK = 'dfa.marks';
-  var AXES = null, BOOKS = null, AX = {}, BKC = {}, SEARCH = null, VERSES = null;
+  var AXES = null, BOOKS = null, AX = {}, BKC = {}, BKN = {}, SEARCH = null, VERSES = null;
   var OPEN_AXIS = null, OPEN_BOOK = null;
 
   /* ---------- helpers ---------- */
@@ -37,7 +37,7 @@
     return Promise.all([getJSON('data/axes.json'), getJSON('data/books.json')]).then(function (r) {
       AXES = r[0].axes;
       BOOKS = r[1];
-      BOOKS.forEach(function (b) { BKC[b.id] = b; });
+      BOOKS.forEach(function (b) { BKC[b.id] = b; BKN[b.name] = b.id; });
       AXES.forEach(function (a) { AX[a.id] = a; });
     });
   }
@@ -54,11 +54,15 @@
   var I_SUN = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>';
   var I_MOON = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></svg>';
   var I_BACK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  var I_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>';
+  var I_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.4 4.3 8.3 3.8 5 3.9v14.3c3.3-.1 5.4.4 7 1.6 1.6-1.2 3.7-1.7 7-1.6V3.9c-3.3-.1-5.4.4-7 1.6Z"/><path d="M12 5.5v14.3"/></svg>';
+  var I_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>';
 
   function curtain(sub) {
     var s = settings();
     return '<div class="df-toprow">' +
       '<a class="df-bk" href="/" aria-label="رجوع إلى بيت أبويا">' + I_BACK + '</a>' +
+      '<span class="df-cur">الدفاعيات</span>' +
       '<div class="df-tools">' +
       '<button class="tbtn df-tb" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="tbtn df-tb" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
@@ -90,6 +94,19 @@
   function homeView() {
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
     h += '<p class="df-lead">4692 شبهة على الإصحاحات · 407 في المحاور — من مدخل «آيات»</p>';
+    var last = null;
+    try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
+    if (last && last.id && BKC[last.b]) {
+      h += '<a class="df-last" href="#/i/' + esc(last.b) + '/' + esc(last.id) + '">' +
+        '<span class="df-last-k">متابعة القراءة</span>' +
+        '<span class="df-last-t">' + esc(last.t || '') + '</span>' +
+        '<span class="df-last-m">' + esc(last.bn || '') + '</span></a>';
+    }
+    h += '<div class="df-quick">' +
+      '<button class="df-qb" type="button" data-go="#/s"><span class="df-qi">' + I_SEARCH + '</span><span>بحث في الشبهات</span></button>' +
+      '<button class="df-qb" type="button" data-go="#/v"><span class="df-qi">' + I_BOOK + '</span><span>الآيات بحسب الأسفار</span></button>' +
+      '<button class="df-qb" type="button" data-go="#/about"><span class="df-qi">' + I_INFO + '</span><span>عن التطبيق</span></button>' +
+      '</div>';
     h += '<div class="df-axes" id="dfaxes">';
     AXES.forEach(function (a) {
       var badge = a.n > 0 ? '<span class="df-axn">' + a.n + '</span>'
@@ -155,6 +172,7 @@
     bookData(bid).then(function (b) {
       var it = b._items[id];
       if (!it) throw new Error('missing');
+      try { localStorage.setItem('dfa.last', JSON.stringify({ b: bid, id: id, t: it.title, bn: b.name })); } catch (e) { }
       var ref = b.name + (it.chapter ? ' · الإصحاح ' + it.chapter : '');
       var h = appbar(it.title, ref, '#/', '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>');
       h += '<article class="df-art">';
@@ -311,8 +329,113 @@
     });
   }
 
+
+  /* ---------- search ---------- */
+  function norm(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[ؤئ]/g, 'ء').replace(/\s+/g, ' ')
+      .toLowerCase();
+  }
+  function loadSearch() {
+    if (SEARCH) return Promise.resolve(SEARCH);
+    return getJSON('data/search.json').then(function (j) { SEARCH = j; return j; });
+  }
+  function searchView() {
+    var h = appbar('بحث', 'في الشبهات والردود', '#/', toolsRow());
+    h += '<div class="df-sbox"><input id="dfq" type="search" inputmode="search" autocomplete="off" ' +
+      'placeholder="اكتب كلمة: الثالوث · القيامة · أيقونة · الطوفان" aria-label="بحث في الشبهات">' +
+      '<button class="df-sclr" type="button" id="dfqclr" aria-label="مسح">×</button></div>';
+    h += '<div id="dfsn" class="df-sn"></div><div id="dfres" class="df-sres"><div class="df-box">جارٍ تحميل الفهرس…</div></div>';
+    VIEW.innerHTML = h;
+    bindChrome();
+    var inp = document.getElementById('dfq'), res = document.getElementById('dfres'), sn = document.getElementById('dfsn');
+    document.getElementById('dfqclr').onclick = function () { inp.value = ''; run(); inp.focus(); };
+    function run() {
+      var q = norm(inp.value).trim();
+      if (q.length < 2) { res.innerHTML = '<div class="df-box">اكتب حرفين على الأقل. البحث يشمل عناوين الشبهات في ٧٣ سفرًا وفي المحاور.</div>'; sn.textContent = ''; return; }
+      var toks = q.split(' ').filter(Boolean);
+      var hits = [], i, row, hay, ok, k, titleHay;
+      for (i = 0; i < SEARCH.length; i++) {
+        row = SEARCH[i];
+        titleHay = norm(row[1]);
+        hay = titleHay + ' ' + norm(row[2]) + ' ' + norm(row[4] || '') + ' ' + row[3];
+        ok = true;
+        for (k = 0; k < toks.length; k++) { if (hay.indexOf(toks[k]) < 0) { ok = false; break; } }
+        if (!ok) continue;
+        hits.push({ row: row, t: titleHay.indexOf(toks[0]) >= 0 ? 0 : 1 });
+      }
+      hits.sort(function (a, b) { return a.t - b.t; });
+      var cap = hits.slice(0, 80);
+      sn.textContent = hits.length ? (hits.length + ' نتيجة' + (hits.length > cap.length ? ' — أول ' + cap.length : '')) : '';
+      if (!hits.length) {
+        res.innerHTML = '<div class="df-box">لا نتيجة لهذه الكلمة. جرّب كلمة واحدة أقصر، أو تصفّح المحاور من الرئيسية.</div>';
+        return;
+      }
+      var out = '';
+      cap.forEach(function (x) {
+        var r = x.row, bid = BKN[r[2]];
+        if (!bid) return;
+        out += '<a class="df-sr" href="#/i/' + bid + '/' + r[0] + '"><b>' + esc(r[1]) + '</b><span>' +
+          esc(r[2]) + (r[3] ? ' · الإصحاح ' + esc(r[3]) : '') + (r[4] ? ' · ' + esc(r[4]) : '') + '</span></a>';
+      });
+      res.innerHTML = out || '<div class="df-box">لا نتيجة.</div>';
+    }
+    inp.addEventListener('input', function () { clearTimeout(inp.__t); inp.__t = setTimeout(run, 140); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
+    loadSearch().then(function () { inp.focus(); run(); }).catch(function () {
+      res.innerHTML = '<div class="df-box">تعذّر تحميل الفهرس. تأكد من الاتصال في أول فتح.</div>';
+    });
+  }
+
+  /* ---------- about ---------- */
+  var SRC_LIST = [
+    ['موقع دفاعيات — فريق اللاهوت الدفاعي', 'https://www.difa3iat.com/', 'أبحاث وشبهات وردود'],
+    ['موقع الأنبا تكلا هيمانوت', 'https://st-takla.org/', 'قسم الإيمان الأرثوذكسي والأسئلة والكتب'],
+    ['مشروع الكنوز القبطية', 'https://coptic-treasures.com/', 'نصوص الكتب العقيدية القبطية'],
+    ['موقع الكتاب المقدس للدكتور غالي', 'https://drghaly.com/', 'العلم وسلامة النص والرؤيا'],
+    ['موقع نيافة الأنبا بيشوي', 'https://www.metropolitan-bishoy.org/arabic/responses.htm', 'ردود هادئة رسمية'],
+    ['copticocc.org', 'https://copticocc.org/', 'مقالات مختصرة'],
+    ['arabchurch.com — الدفاعيات', 'https://arabchurch.com/apologetics', 'فهرس اعتراضات بحسب السفر']
+  ];
+  function aboutView() {
+    var h = appbar('عن التطبيق', '', '#/', toolsRow());
+    h += '<article class="df-art df-about">';
+    h += '<p class="df-sup">تم تصميم وتطوير هذا التطبيق تحت إشراف القس تاوضروس ربيع ويصا وهدفه مساعدة الكاهن والخادم في خدمتهم</p>';
+    h += '<div class="df-sec"><div class="df-lbl">ما هذا التطبيق</div>' +
+      '<p>الدفاعيات تطبيق شبهات وردود: كل اعتراض على الإيمان المسيحي أو على الكتاب المقدس يُعرض في صيغته كما يطرحها صاحبه، ثم يُردّ عليه ردًّا مسندًا، ثم تُذكر الآيات بنصها ومرجعها، وأقوال الآباء بنصها الحرفي ومصدرها.</p>' +
+      '<p>البنود مرتبة على محاور عقيدية، ومرتبة أيضًا على أسفار الكتاب المقدس وإصحاحاته، فتُقرأ الشبهة بجوار نصّها. ويعمل التطبيق كاملًا بدون إنترنت بعد أول فتح.</p></div>';
+    h += '<div class="df-sec"><div class="df-lbl">المصادر</div><div class="df-srcs">';
+    SRC_LIST.forEach(function (s) {
+      h += '<a class="df-src" target="_blank" rel="noopener" href="' + esc(s[1]) + '"><span class="df-src-n">' + esc(s[0]) + '</span><span class="df-src-t">' + esc(s[2]) + '</span></a>';
+    });
+    h += '</div></div>';
+    h += '<div class="df-sec"><div class="df-lbl">قواعد التحرير</div><ul class="df-refs">' +
+      '<li>لا سند ملفَّق: كل اقتباس آبائي بنصه الحرفي ومرجعه، وما لا سند له يبقى بلا سند.</li>' +
+      '<li>اسم «القمص تادرس يعقوب ملطي» كاملًا في كل موضع.</li>' +
+      '<li>أي أب قبل سنة ٤٥١ م يُحتجّ به للكنيسة كلها.</li>' +
+      '<li>نصوص الآيات بحسب ترجمة فان دايك، مع الحفاظ على تتمة أستير ودانيال كما هي.</li>' +
+      '<li>ما يُضاف يُعلَّم بعلامة ظاهرة تفصله عن نص المستخدم.</li></ul></div>';
+    h += '<div class="df-sec"><div class="df-lbl">العدد</div><p>' + (SEARCH ? SEARCH.length : '4692') + ' بندًا على الإصحاحات، و' + (AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : '407') + ' بندًا في المحاور.</p></div>';
+    h += '</article>';
+    VIEW.innerHTML = h;
+    bindChrome();
+  }
+
   /* ---------- chrome binding ---------- */
   function bindChrome() {
+    VIEW.querySelectorAll('[data-go]').forEach(function (b) {
+      b.onclick = function () { location.hash = b.getAttribute('data-go'); };
+    });
+    var tr = VIEW.querySelector('.df-toprow');
+    if (tr) {
+      var onScroll = function () { tr.classList.toggle('is-stuck', (window.scrollY || 0) > 8); };
+      window.removeEventListener('scroll', window.__dfScroll || function () { });
+      window.__dfScroll = onScroll;
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
     VIEW.querySelectorAll('[data-act]').forEach(function (b) {
       b.onclick = function () {
         var s = settings(), a = b.getAttribute('data-act');
@@ -334,6 +457,8 @@
       if (!p.length) { OPEN_AXIS = null; homeView(); return; }
       if (p[0] === 'a' && p[1]) { OPEN_AXIS = +p[1]; OPEN_BOOK = null; homeView(); var pn = document.getElementById('dfpanel'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'start' }); return; }
       if (p[0] === 'i' && p[1] && p[2]) { itemView(p[1], p[2]); return; }
+      if (p[0] === 's') { searchView(); return; }
+      if (p[0] === 'about') { aboutView(); return; }
       if (p[0] === 'v') {
         if (p.length === 1) verseBooksView();
         else if (p.length === 2) verseChaptersView(p[1]);
