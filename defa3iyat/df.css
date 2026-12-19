@@ -385,3 +385,7 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 .df-sp-ref{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.78rem;opacity:.7;margin:0;overflow-wrap:anywhere}
 .df-sp-why{font-size:.88rem;line-height:1.8;margin:.35rem 0 0;opacity:.9}
 .df-ax-sp .df-axn{background:var(--df-gold,#b08d57);color:#fff}
+/* ٢٠ ديسمبر ٢٠٢٦: الحاوية كانت flex ومتمركزة، فالكروت بتضيق لعرض المحتوى — نثبّتها بعرض كامل */
+.df-art.df-sproul{display:block;width:100%;box-sizing:border-box}
+.df-sproul .df-sp-head,.df-sproul .df-sp-note,.df-sproul .df-sp-meta,.df-sproul .df-sp-sec,.df-sproul .df-sp-q{width:100%;box-sizing:border-box;max-width:none}
+.df-sproul .df-sp-en,.df-sproul .df-sp-ref{max-width:100%}
