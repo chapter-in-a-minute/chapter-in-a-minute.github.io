@@ -195,7 +195,7 @@
     return h;
   }
   function introView() {
-    if (!INTRO) return '<div class="empty">بيتم تحميل المقدمة… جرّب تفتحها تاني.</div>';
+    if (!INTRO) return '<div class="empty">جارٍ تحميل المقدمة… أعد المحاولة.</div>';
     var h = bar(INTRO.title, INTRO.sub || '', '#/');
     if (INTRO.lead) h += '<div class="bd-head"><p class="bd-lead" style="border:0;padding:0;margin:0">' + esc(INTRO.lead) + '</p></div>';
     h += '<div class="bd-bgrid" id="igrid">';
@@ -327,7 +327,7 @@
     });
   }
   function guideView() {
-    if (!GUIDE) return '<div class="empty">بيتم تحميل الدليل… جرّب تفتحه تاني.</div>';
+    if (!GUIDE) return '<div class="empty">جارٍ تحميل الدليل… أعد المحاولة.</div>';
     var h = bar(GUIDE.title, GUIDE.sub || '', '#/');
     if (GUIDE.lead) h += '<div class="bd-head"><p class="bd-lead" style="border:0;padding:0;margin:0">' + esc(GUIDE.lead) + '</p></div>';
     h += '<div class="bd-bgrid" id="ggrid">';
@@ -375,7 +375,7 @@
     h += '</div>';
     h += '<div class="bd-bpanel" id="bpanel" hidden></div>';
     h += '<a class="bd-intro" href="#/intro"><span class="bd-ib"><b>مقدمة · البدعة والهرطقة والانشقاق</b>' +
-      '<small>أساس التصنيف: إيه الفرق، وإزاي نفحص تعليم قبل ما نحكم</small></span><span class="bg-go">›</span></a>';
+      '<small>أساس التصنيف: الفرق بينهما، وكيف نفحص تعليمًا قبل أن نحكم</small></span><span class="bg-go">›</span></a>';
     h += '<a class="bd-intro bd-guidecard" href="#/guide"><span class="bd-ib"><b>دليل البدع والهرطقات</b>' +
       '<small>القائمتين · الحقول الأربعة · التصنيف · المصادر الآبائية · الملاحظات المنهجية</small></span><span class="bg-go">›</span></a>';
     h += '<footer class="foot">بدع وهرطقات — إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span><br>' +
@@ -617,7 +617,7 @@
     if (it) { OPENB = it.branch; LASTITEM = it.id; saveLast(it.branch, it.id); }
     var h = bar(it ? (it.short || it.title) : '…', b ? b.title : '', '#/');
     h += chapterBackHtml();
-    h += '<div class="bd" id="bd"><div class="loading">بنجهّز العنصر…</div></div>';
+    h += '<div class="bd" id="bd"><div class="loading">جارٍ تجهيز العنصر…</div></div>';
     ITEM_ID = id;
     return h;
   }
@@ -727,7 +727,7 @@
       for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) { ok = false; break; }
       if (ok) hits.push(r);
     });
-    if (!hits.length) { box.innerHTML = '<p class="empty">مفيش نتيجة للبحث ده.</p>'; return; }
+    if (!hits.length) { box.innerHTML = '<p class="empty">لا نتيجة لهذا البحث.</p>'; return; }
     var h = '<div class="sres">';
     hits.slice(0, 40).forEach(function (r) {
       var b = branchOf(r.branch) || {};
@@ -805,7 +805,7 @@
         ITEM = d; paintItem(d);
       }).catch(function () {
         var box = document.getElementById('bd');
-        if (box) box.innerHTML = '<div class="empty">تعذّر تحميل العنصر. جرّب تفتحه تاني.</div>';
+        if (box) box.innerHTML = '<div class="empty">تعذّر تحميل العنصر. أعد المحاولة.</div>';
       });
     }
   }

@@ -319,7 +319,7 @@
       h += '</div>';
       var missing = all.filter(function (c) { return !have[c]; });
       if (missing.length) {
-        h += '<div class="df-box df-miss">' + missing.length + ' إصحاحًا من هذا السفر لسه بنودها قيد الإعداد: ' + missing.join(' · ') + '</div>';
+        h += '<div class="df-box df-miss">' + missing.length + ' إصحاحًا من هذا السفر بنودها قيد الإعداد: ' + missing.join(' · ') + '</div>';
       }
       VIEW.innerHTML = h;
       bindChrome();
@@ -397,7 +397,7 @@
     document.getElementById('dfqclr').onclick = function () { inp.value = ''; run(); inp.focus(); };
     function run() {
       var q = norm(inp.value).trim();
-      if (q.length < 2) { res.innerHTML = '<div class="df-box">اكتب حرفين على الأقل. البحث يشمل عناوين الشبهات في ٧٣ سفرًا وفي المحاور.</div>'; sn.textContent = ''; return; }
+      if (q.length < 2) { res.innerHTML = '<div class="df-box">اكتب حرفين على الأقل. البحث يشمل عناوين الشبهات في 73 سفرًا وفي المحاور.</div>'; sn.textContent = ''; return; }
       var toks = q.split(' ').filter(Boolean);
       var hits = [], i, row, hay, ok, k, titleHay;
       for (i = 0; i < SEARCH.length; i++) {
@@ -457,7 +457,7 @@
     h += '<div class="df-sec"><div class="df-lbl">قواعد التحرير</div><ul class="df-refs">' +
       '<li>لا سند ملفَّق: كل اقتباس آبائي بنصه الحرفي ومرجعه، وما لا سند له يبقى بلا سند.</li>' +
       '<li>اسم «القمص تادرس يعقوب ملطي» كاملًا في كل موضع.</li>' +
-      '<li>أي أب قبل سنة ٤٥١ م يُحتجّ به للكنيسة كلها.</li>' +
+      '<li>أي أب قبل سنة 451 م يُحتجّ به للكنيسة كلها.</li>' +
       '<li>نصوص الآيات بحسب ترجمة فان دايك، مع الحفاظ على تتمة أستير ودانيال كما هي.</li>' +
       '<li>ما يُضاف يُعلَّم بعلامة ظاهرة تفصله عن نص المستخدم.</li></ul></div>';
     h += '<div class="df-sec"><div class="df-lbl">العدد</div><p>' + ((ADD && ADD.chapter_total) ? ADD.chapter_total : 4692) + ' بندًا على الإصحاحات، و' + (AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : '407') + ' بندًا في المحاور.</p></div>';

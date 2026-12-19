@@ -106,7 +106,7 @@
     h += '<div class="aqt-head">' +
       '<img src="icons/icon-192.png" alt="" width="72" height="72">' +
       '<h1>العقيدة</h1>' +
-      '<p>العقيدة القبطية الأرثوذكسية في اثني عشر بابًا — من الكتاب والآباء وكتّاب كنيستنا. لكل بند سؤاله أو اعتراضه، والرد، وآياته، وشاهد حرفي.</p>' +
+      '<p>العقيدة القبطية الأرثوذكسية في خمسة عشر بابًا — من الكتاب والآباء وكتّاب كنيستنا. لكل بند سؤاله أو اعتراضه، والرد، وآياته، وشاهد حرفي.</p>' +
       '</div>';
     if (last && last.t && (last.b || last.id)) {
       var href = last.b ? ('#/aq/i/' + last.b + '/' + ea(last.k)) : ('#/aq/h/' + ea(last.id));
@@ -166,7 +166,7 @@
       VIEW.innerHTML = out;
       bindChrome();
     }).catch(function () {
-      VIEW.innerHTML = curtain('#/aq') + '<div class="aqt-empty">تعذّر تحميل الباب. جرّب تفتحه تاني.</div>';
+      VIEW.innerHTML = curtain('#/aq') + '<div class="aqt-empty">تعذّر تحميل الباب. أعد المحاولة.</div>';
       bindChrome();
     });
   }
@@ -226,7 +226,7 @@
       bindChrome();
       save(K_LAST, { b: n, k: key, t: it.t, bn: info ? info.title : '' });
     }).catch(function () {
-      VIEW.innerHTML = curtain('#/aq') + '<div class="aqt-empty">تعذّر تحميل البند. جرّب تفتحه تاني.</div>';
+      VIEW.innerHTML = curtain('#/aq') + '<div class="aqt-empty">تعذّر تحميل البند. أعد المحاولة.</div>';
       bindChrome();
     });
   }
@@ -313,7 +313,7 @@
   function searchView() {
     VIEW.classList.add('aqt');
     VIEW.innerHTML = curtain('#/aq') +
-      '<div class="aqt-head"><h1>بحث في العقيدة</h1><p>ابحث في عناوين كل بنود الأبواب العشرة.</p></div>' +
+      '<div class="aqt-head"><h1>بحث في العقيدة</h1><p>ابحث في عناوين كل بنود الأبواب الخمسة عشر.</p></div>' +
       '<div class="aqt-sbox">' + I_SEARCH +
       '<input id="aqq" type="search" inputmode="search" autocomplete="off" placeholder="اكتب كلمة من عنوان البند" aria-label="بحث">' +
       '</div><div class="aqt-panel" id="aqres"><div class="aqt-empty">اكتب كلمة للبحث.</div></div>';
@@ -360,7 +360,7 @@
     VIEW.innerHTML = curtain('#/aq') +
       '<div class="aqt-head"><h1>عن التطبيق</h1></div>' +
       '<div class="aqt-art"><div class="aqt-blk">' +
-      '<p>تاب «العقيدة»: العقيدة القبطية الأرثوذكسية في اثني عشر بابًا — الثالوث، والمسيح، والروح القدس، والخلق والسقوط، والخلاص، والكنيسة، والأسرار السبعة، والعذراء والقديسون، والحياة الأبدية، والدفاع العقائدي.</p>' +
+      '<p>تاب «العقيدة»: العقيدة القبطية الأرثوذكسية في اثني عشر بابًا — الثالوث، والمسيح، والروح القدس، والخلق والسقوط، والخلاص، والكنيسة، والأسرار السبعة، والعذراء والقديسون، والحياة الأبدية، والدفاع العقائدي، والآب، والطقوس والليتورجيا، والكتاب المقدس والتقليد، وعلم النفس الأرثوذكسي والجهاد الروحي، والأخلاق والحياة المسيحية.</p>' +
       '<p>لكل بند سؤاله أو اعتراضه، والرد، وآيات فان دايك، وشاهد حرفي من الآباء بمرجعه، وشاهد من كتّاب كنيستنا. والنصوص منقولة حرفيًا بمراجعها من st-takla.org وcoptic-treasures.com وnewadvent.org وochorus.com، ولم يُكتب اقتباس من الذاكرة.</p>' +
       '<p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم.</p>' +
       '</div></div>';
