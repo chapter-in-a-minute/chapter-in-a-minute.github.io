@@ -1321,10 +1321,19 @@ function wirePlan() {
     /* ١٩ ديسمبر ٢٠٢٦ (نص أبونا النهائي): «اقرأ اليوم» عنوانًا، وتحته «ما يجب قراءته حسب الخطة السنوية».
        مفيش اسم سفر مكتوب تحت الزر — الزر بيفتح أول إصحاح في خطة اليوم بس. */
     if (k) k.textContent = 'اقرأ اليوم';
-    /* السطر التاني = نصيب اليوم من جدول الخطة نفسه (مش جملة ثابتة)، وكل إصحاحات اليوم
-       لو أكتر من واحد مفصولة بفاصلة. الضغط بيفتح أول إصحاح في النصيب. */
-    const nEl = a.querySelector('.n');
-    if (nEl) nEl.textContent = chs.map(c => c.b.name + ' · الإصحاح ' + ar(c.n)).join('، ');
+    /* ١٩ ديسمبر ٢٠٢٦ (نص أبونا النهائي — ٣ سطور): العنوان «اقرأ اليوم»، وتحته سطر العهد القديم
+       وسطر العهد الجديد، كل واحد من نصيب اليوم في جدول الخطة. لو عهد مالوش نصيب النهاردة
+       سطره يختفي. أكتر من إصحاح في عهد = مفصولين بفاصلة، ولو زادوا عن اتنين يتقصّروا بـ«…».
+       الضغط بيفتح أول إصحاح في نصيب اليوم. */
+    const lineOf = (test, label) => {
+      const list = chs.filter(c => (test === 'NT' ? c.b.test === 'NT' : c.b.test !== 'NT'));
+      if (!list.length) return '';
+      const parts = list.map(c => c.b.name + ' ' + ar(c.n));
+      return label + ': ' + (parts.length > 2 ? parts.slice(0, 2).join('، ') + ' …' : parts.join('، '));
+    };
+    const otEl = a.querySelector('#ctaOt'), ntEl = a.querySelector('#ctaNt');
+    if (otEl) otEl.textContent = lineOf('OT', 'العهد القديم');
+    if (ntEl) ntEl.textContent = lineOf('NT', 'العهد الجديد');
     /* عدّادات التقدّم من الخطة */
     const tt = planTotals(plan);
     const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
@@ -1458,7 +1467,7 @@ function viewIndex() {
   <div class="ctarow">
   <a class="cdxcta" id="ctaMain" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
     <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${rt.pct}%</b></span>
-    <span class="t"><span class="k">${startLabel}</span><span class="n">${chapLabel}</span></span>
+    <span class="t"><span class="k">${startLabel}</span><span class="n" id="ctaOt"></span><span class="n n2" id="ctaNt"></span></span>
     <span class="go" aria-hidden="true">‹</span>
   </a>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">

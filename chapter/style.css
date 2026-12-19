@@ -1977,3 +1977,6 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
 .cdxcta .n{font-family:var(--font-pt)!important;font-size:calc(13.2px*min(var(--z),1.5))!important;font-weight:700!important;letter-spacing:.02em!important;opacity:.8!important;line-height:1.4!important;margin-top:3px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 @media(min-width:700px){.cdxcta .k{font-size:calc(26.4px*min(var(--z),1.5))!important}.cdxcta .n{font-size:calc(14.4px*min(var(--z),1.5))!important}}
 @media(max-width:360px){.cdxcta .k{font-size:calc(20.4px*min(var(--z),1.45))!important}.cdxcta .n{font-size:calc(11.4px*min(var(--z),1.35))!important}}
+/* السطر التالت (العهد الجديد) في زر القراءة — نفس شكل السطر التاني، وبيختفي لو فاضي */
+.cdxcta .n.n2{margin-top:2px!important}
+.cdxcta .n:empty{display:none!important}
