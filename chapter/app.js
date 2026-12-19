@@ -1253,9 +1253,26 @@ const chByKey = (b, key) => ((b && b.ch) || []).find(c => ck(c) === String(key))
 let PLAN = null, PLAN_P = null;
 function loadPlan() {
   if (PLAN) return Promise.resolve(PLAN);
-  if (!PLAN_P) PLAN_P = fetch('data/reading-plan-2027.json').then(r => r.json()).then(j => (PLAN = j)).catch(() => null);
+  if (!PLAN_P) PLAN_P = fetch('data/reading-plan.json').then(r => r.json()).then(j => (PLAN = j)).catch(() => null);
   return PLAN_P;
 }
+/* الخطة دورة ٣٦٥ قراءة لكل سنة: يوم الخطة = ترتيب اليوم في السنة (dayOfYear).
+   ١ يناير = يوم ١ في أي سنة. في السنة الكبيسة ٢٩ فبراير بياخد قراية ٢٨ فبراير (يوم ٥٩)
+   وكل اللي بعده ما بيتزحلقش، فالخطة تفضل ٣٦٥ يوم.
+   الحساب على التاريخ بس (UTC) عشان فروق التوقيت الصيفي ما تزحلقش اليوم. */
+const dayNum = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+function planDayIndex(plan) {
+  const n = plan.days.length;
+  const now = new Date();
+  const y = now.getFullYear();
+  const doy = dayNum(y, now.getMonth() + 1, now.getDate()) - dayNum(y, 1, 1) + 1;
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const eff = (leap && doy > 59) ? doy - 1 : doy;   /* ٢٩ فبراير = يوم ٥٩ زي ٢٨ فبراير */
+  return Math.min(n, eff) - 1;
+}
+/* تقدّم الخطة محفوظ على الجهاز لكل يوم من أيام الدورة (١–٣٦٥) */
+let planDone = store.get('ekhah-plan.v1', []);
+const planDayDone = d => planDone.indexOf(d) >= 0;
 const isoOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 function chapterKeys(c) {
   const toAscii = t => String(t).replace(/[\u0660-\u0669]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -1278,12 +1295,16 @@ function planChapters(day) {
 }
 const isRead = k => (read[k.b.id] || []).some(x => String(x) === k.key);
 function planToday(plan) {
-  const t = isoOf(new Date());
-  const day = plan.days.find(x => x.date === t);
-  if (day) return day;
-  if (t < plan.start) return plan.days[0];
-  const inc = plan.days.find(x => { const ch = planChapters(x); return ch.length && !ch.every(isRead); });
-  return inc || plan.days[plan.days.length - 1];
+  return plan.days[planDayIndex(plan)];
+}
+/* عدّادات «تقدّمك في القراءة» بتتحسب من أيام الخطة اللي اتعلّمت على الجهاز */
+function planTotals(plan) {
+  const ot = new Set(), nt = new Set();
+  plan.days.forEach(day => {
+    if (!planDayDone(day.d)) return;
+    planChapters(day).forEach(c => (c.b.test === 'NT' ? nt : ot).add(c.b.id + '.' + c.key));
+  });
+  return { ot: ot.size, nt: nt.size, days: planDone.length };
 }
 function wirePlan() {
   const a = document.getElementById('ctaMain');
@@ -1295,7 +1316,22 @@ function wirePlan() {
     const target = chs.find(c => !isRead(c)) || chs[0];
     a.setAttribute('href', '#/b/' + target.b.id + '/' + target.key);
     const k = a.querySelector('.k');
-    if (k) k.textContent = chs.some(isRead) ? 'متابعة القراءة' : 'ابدأ القراءة';
+    if (k) k.textContent = (planDayDone(day.d) || chs.some(isRead)) ? 'متابعة القراءة' : 'ابدأ القراءة';
+    /* عدّادات التقدّم من الخطة */
+    const tt = planTotals(plan);
+    const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
+    if (o) o.textContent = tt.ot;
+    if (nn) nn.textContent = tt.nt;
+    const seg = document.querySelectorAll('#pcard .seg i');
+    const all = plan.days.length;
+    if (seg.length === 2) {
+      seg[0].style.width = Math.min(100, Math.round(tt.ot / Math.max(1, BOOKS.filter(x => x.test === 'OT').reduce((s2, b) => s2 + b.ch.length, 0)) * 100)) + '%';
+      seg[1].style.width = Math.min(100, Math.round(tt.nt / Math.max(1, BOOKS.filter(x => x.test === 'NT').reduce((s2, b) => s2 + b.ch.length, 0)) * 100)) + '%';
+    }
+    const ring = a.querySelector('.ring b');
+    if (ring) ring.textContent = Math.round(tt.days / all * 100) + '%';
+    const dash = a.querySelector('.ring circle:nth-of-type(2)');
+    if (dash) { const R2 = 2 * Math.PI * 19; dash.setAttribute('stroke-dashoffset', (R2 * (1 - Math.min(100, tt.days / all * 100) / 100)).toFixed(1)); }
   });
 }
 function mountPlanStrip(b, n) {
@@ -1310,14 +1346,18 @@ function mountPlanStrip(b, n) {
     const chips = chs.map(c => `<a class="pchip${isRead(c) ? ' on' : ''}" href="#/b/${c.b.id}/${c.key}">${esc(c.b.name)} ${ar(c.n)}</a>`).join('');
     const el = document.createElement('div');
     el.className = 'planstrip'; el.id = 'planstrip';
-    el.innerHTML = `<div class="ph"><b>خطة القراءة ٢٠٢٧</b><span>يوم ${ar(day.d)} من ${ar(plan.days.length)} · ${ar(done)}/${ar(chs.length)} إصحاح</span></div>
+    const MN = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    const now = new Date();
+    const stamp = ar(now.getDate()) + ' ' + MN[now.getMonth()];
+    el.innerHTML = `<div class="ph"><b>خطة القراءة</b><span>يوم ${ar(day.d)} من ${ar(plan.days.length)} · ${stamp}</span></div>
       <div class="pchips">${chips}</div>
-      <button class="pbtn" id="plandone" type="button">${done === chs.length ? '✓ قراية اليوم اتعلّمت' : '✓ خلّصت قراية اليوم'}</button>`;
+      <button class="pbtn" id="plandone" type="button">${done === chs.length ? '✓ قراية اليوم اتعلّمت' : '✓ خلّصت قراية اليوم'} · ${ar(done)}/${ar(chs.length)}</button>`;
     main.insertBefore(el, main.firstChild);
     const btn = document.getElementById('plandone');
     if (btn) btn.onclick = () => {
       chs.forEach(c => { const a = read[c.b.id] || []; if (!a.some(x => String(x) === c.key)) read[c.b.id] = [...a, c.key]; });
       store.set('ekhah-read.v2', read);
+      if (!planDayDone(day.d)) { planDone = [...planDone, day.d]; store.set('ekhah-plan.v1', planDone); }
       btn.textContent = '✓ تم — قراية اليوم اتعلّمت';
       el.querySelectorAll('.pchip').forEach(x => x.classList.add('on'));
       el.querySelector('.ph span').textContent = `يوم ${ar(day.d)} من ${ar(plan.days.length)} · ${ar(chs.length)}/${ar(chs.length)} إصحاح`;
@@ -1376,9 +1416,9 @@ function viewIndex() {
   </a>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
     <span class="r"><span>تقدّمك في القراءة</span></span>
-    <span class="prow2"><span>العهد القديم</span><b dir="ltr">${ar(otR)} / ${ar(otT)}</b></span>
+    <span class="prow2"><span>العهد القديم</span><b dir="ltr"><span id="otCount">${ar(otR)}</span> / ${ar(otT)}</b></span>
     <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(otR, otT)))}%"></i></span>
-    <span class="prow2"><span>العهد الجديد</span><b dir="ltr">${ar(ntR)} / ${ar(ntT)}</b></span>
+    <span class="prow2"><span>العهد الجديد</span><b dir="ltr"><span id="ntCount">${ar(ntR)}</span> / ${ar(ntT)}</b></span>
     <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(ntR, ntT)))}%"></i></span>
   </button>
   </div>
