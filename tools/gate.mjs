@@ -87,7 +87,9 @@ async function swChecks(root, a) {
   await Promise.all(waits); await tick();
   const logAfter = r.env.log.slice();
   const iSkip = logAfter.indexOf('skipWaiting');
-  const lastAdd = logAfter.reduce((acc, x, i) => (x.startsWith('add:') ? i : acc), -1);
+  /* ١٩ ديسمبر ٢٠٢٦: التخزين في التثبيت بقى مقبول بشكلين — add أو put.
+     psychopathy بيخزّن بـfetch+c.put (النمط الآمن اللي منع مشكلة c.add)، فالبوابة ما تعتبرهاش فشل. */
+  const lastAdd = logAfter.reduce((acc, x, i) => ((x.startsWith('add:') || x.startsWith('put:')) ? i : acc), -1);
   ok(`${tag}: بيتثبت`, lastAdd >= 0, 'مفيش ملفات اتخزنت');
   ok(`${tag}: skipWaiting بعد التخزين`, iSkip === -1 || lastAdd === -1 || iSkip > lastAdd,
      `add@${lastAdd} skip@${iSkip}`);
@@ -123,8 +125,10 @@ async function swChecks(root, a) {
       const bad = items.filter((it) => {
         if (!it.startsWith('/')) return false;              // نسبي = جوه النطاق
         if (it.startsWith(a.scope)) return false;           // جوه نطاقه
-        const SHARED = ['/update-pill.js', '/boot-guard.js']; // ملفات مشتركة على نفس الأصل
-        if (SHARED.includes(it)) return false;
+        /* ١٩ ديسمبر ٢٠٢٦: /build-watch.js و/vcons.css ملفات مشتركة على نفس الأصل زي boot-guard
+           وupdate-pill — بتتخزن مع كل تطبيق وهي بره نطاقه، فالبوابة ما تعتبرهاش خروج عن النطاق. */
+        const SHARED = ['/update-pill.js', '/boot-guard.js', '/build-watch.js', '/vcons.css'];
+        if (SHARED.some((x) => it === x || it.startsWith(x + '?'))) return false;
         return !deps.some((d) => it.startsWith(d));         // أو تبعية مسجّلة
       });
       ok(`${tag}: precache كله جوه نطاقه`, bad.length === 0, bad.join(','));
