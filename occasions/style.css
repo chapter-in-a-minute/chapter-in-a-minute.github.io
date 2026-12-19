@@ -1035,3 +1035,10 @@ html[data-theme=dark] .sermon .item.verse .ix[data-vlong],html[data-theme=night]
 .ytb{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important}
 .ytb .ytt{order:0!important;flex:1 1 auto!important;align-items:flex-start!important;min-width:0!important}
 .ytb .ytlbl{font-size:15px!important;font-weight:800!important;color:#0f766e!important}
+
+/* شاهد آبائي — اقتباس + اسم الشاهد فقط (قرار أبونا ١٦ ديسمبر). لا مرجع ولا لينك مصدر. */
+.wit{margin-top:12px;padding:12px 14px;border:1px solid #e9dfcb;border-radius:14px;background:#fbf7ee}
+.wit .withd{font-size:.78rem;font-weight:800;color:#7a5c15;letter-spacing:.2px;margin-bottom:6px}
+.wit .witq{margin:0;font-size:.95rem;line-height:1.95;color:#3b3226}
+.wit .witn{margin:8px 0 0;font-size:.82rem;color:#7a5c15;opacity:.9}
+@media (prefers-color-scheme:dark){.wit{background:#211a16;border-color:rgba(217,183,106,.26)}.wit .witq{color:#e8ddc9}.wit .withd,.wit .witn{color:#d9b76a}}
