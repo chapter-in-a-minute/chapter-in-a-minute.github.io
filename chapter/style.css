@@ -1929,3 +1929,22 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
 
 /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): «ادخل إلى العمق» عنصر توجيه بصري بس — مش زر ومش لينك */
 .deeptab{cursor:default!important;pointer-events:none!important;-webkit-tap-highlight-color:transparent!important;text-decoration:none!important}
+
+/* ١٩ ديسمبر ٢٠٢٦ (معيار المالك: شياكة وجمال وفخامة): «ادخل إلى العمق» قطعة فنية — دعوة لا زر.
+   إطار ذهبي رفيع متدرّج، ظل ناعم، خط كنسي أكبر، وتنفّس خفيف جدًا. مش قابل للضغط. */
+.deeptab{position:relative!important;width:62%!important;margin:14px auto 4px!important;padding:14px 18px 13px!important;border:0!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(255,252,244,.96),rgba(248,238,214,.96))!important;box-shadow:0 10px 26px -18px rgba(120,88,20,.55),0 1px 2px rgba(120,88,20,.10)!important;cursor:default!important;pointer-events:none!important}
+.deeptab::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(135deg,#e7cf9a 0%,#c9a24a 38%,#f3e3bb 62%,#c9a24a 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.deeptab::after{content:"";position:absolute;inset:6px;border-radius:15px;border:1px solid rgba(201,162,74,.22);pointer-events:none}
+.deeptab .dtxt{font-family:var(--font-aref,'Aref Ruqaa',var(--font-pt))!important;font-size:calc(21px*min(var(--z),1.4))!important;font-weight:700!important;letter-spacing:.3px;background:linear-gradient(180deg,#7c2233,#5d1725);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:deepBreath 5.2s ease-in-out infinite}
+.deeptab .dsub{font-size:calc(11px*min(var(--z),1.35))!important;color:#8a7350!important;opacity:.9;margin-top:2px}
+@keyframes deepBreath{0%,100%{opacity:.92}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .deeptab .dtxt{animation:none!important} }
+/* التابات التلاتة: وزن أيقونات موحّد، ارتفاع واحد، تباعد متساوي، وحالة نشطة واضحة */
+.daytabs{gap:10px!important;margin:12px 0 0!important}
+.daytabs>.daytab{position:relative!important;padding:11px 6px 10px!important;border-radius:18px!important;border:1px solid rgba(201,162,74,.28)!important;background:linear-gradient(180deg,rgba(255,253,247,.98),rgba(250,243,229,.98))!important;box-shadow:0 6px 16px -14px rgba(120,88,20,.45)!important;transition:transform .18s ease,box-shadow .18s ease}
+.daytabs>.daytab:active{transform:translateY(1px);box-shadow:0 3px 10px -12px rgba(120,88,20,.5)!important}
+.daytabs>.daytab .qi{width:34px!important;height:34px!important;border:1px solid rgba(201,162,74,.35)!important;background:radial-gradient(circle at 50% 35%,#fffdf7,#f4e9d3)!important;color:#8a6a1f!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.daytabs>.daytab .qi svg{width:18px;height:18px}
+.daytabs>.daytab .lb{font-size:calc(13.2px*min(var(--z),1.45))!important;color:#4a3f30!important}
+@media (max-width:400px){ .deeptab{width:74%!important;padding:12px 14px 11px!important} .deeptab .dtxt{font-size:1.12rem!important} .daytabs{gap:8px!important} }
+@media (max-width:360px){ .deeptab{width:84%!important} .deeptab .dtxt{font-size:1.02rem!important} .deeptab .dsub{font-size:.58rem} .daytabs>.daytab{padding:9px 4px 8px!important} .daytabs>.daytab .lb{font-size:.64rem!important} .daytabs>.daytab .qi{width:30px!important;height:30px!important} }
