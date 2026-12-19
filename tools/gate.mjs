@@ -19,7 +19,8 @@ const APPS = [
   { app: 'siyagha', sw: 'kapsula-editor/sw.js', scope: '/kapsula-editor/', prefixes: ['kapsula-editor-shell-', 'kapsula-editor-imm-'] },
   { app: 'drasat', sw: 'drasat/sw.js', scope: '/drasat/', prefixes: ['drasat-'] },
   { app: 'agpeya', sw: 'agpeya/sw.js', scope: '/agpeya/', prefixes: ['agpeya-'] },
-  { app: 'khoulagy', sw: 'khoulagy/sw.js', scope: '/khoulagy/', prefixes: ['khoulagy-'] }
+  { app: 'khoulagy', sw: 'khoulagy/sw.js', scope: '/khoulagy/', prefixes: ['khoulagy-'] },
+  { app: 'defa3iyat', sw: 'defa3iyat/sw.js', scope: '/defa3iyat/', prefixes: ['dfa-'] }
 ];
 
 // تطبيقات بتتنشر من مكان تاني: ملفاتها مش في الشجرة (git log --all على مساراتها فاضي)،
@@ -34,7 +35,7 @@ const EXTERNAL = [
 
 const PAGES = ['index.html', 'chapter/index.html',
   'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'p-oudq13o7z7f966dgwofy5pig/index.html',
-  'kapsula-editor/index.html', 'saints/index.html', 'privacy/index.html', 'drasat/index.html', 'agpeya/index.html', 'khoulagy/index.html'];
+  'kapsula-editor/index.html', 'saints/index.html', 'privacy/index.html', 'drasat/index.html', 'agpeya/index.html', 'khoulagy/index.html', 'defa3iyat/index.html'];
 
 const ORIGIN = 'https://site.test';
 const unhandled = [];
