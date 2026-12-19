@@ -178,6 +178,29 @@
       if (failed) paint(0, 1, 'التنزيل اتوقف — هيكمّل المرة الجاية');
     });
   }
+  /* ١٩ ديسمبر ٢٠٢٦ (أداء): جدولة التحميل الخلفي على أوقات فراغ المتصفح — حزمة واحدة كل مرة.
+     المحتوى اللي بيتخزن هو نفسه؛ اللي اتغيّر إن المعالج مش بيتشغل كله مرة واحدة. */
+  var idleCb = (window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 8; } }); }, 200); });
+  var deferring = false;
+  function deferDownload(list) {
+    if (deferring || !list || !list.length) return;
+    deferring = true;
+    var idx = 0, done = 0, total = list.length;
+    function step() {
+      if (navigator.onLine === false) { deferring = false; return; }
+      if (idx >= list.length) { deferring = false; return; }
+      var b = list[idx++];
+      getJson(b).then(async function () {
+        if (!window.caches || !await hasPayload(await caches.open(CACHE), b)) throw new Error('bundle not saved');
+        var s = st();
+        if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
+      }).catch(function () { }).then(function () {
+        done++; paint(done, total, 'جارٍ تنزيل المحتوى…');
+        idleCb(step);
+      });
+    }
+    idleCb(step);
+  }
   function missing(m, s) {
     var have = {}; (s.ids || []).forEach(function (i) { have[i] = 1; });
     return (m.bundles || []).filter(function (b) { return !have[b.id]; });
@@ -202,7 +225,13 @@
       save(s);
       var wifi = isWifi();
       var list = missing(m, s).filter(function (b) { return (opts && opts.all) || AUTO[b.kind] || wifi; });
-      if (list.length) await download(list, 'جارٍ تنزيل المحتوى…');
+      /* ١٩ ديسمبر ٢٠٢٦ (أداء): التحميل الخلفي بيتأجّل لبعد ما الصفحة تبقى قابلة للاستخدام،
+         وحزمة واحدة كل مرة. نفس الحزم ونفس الكاش بالظبط — التوقيت والتوالي بس.
+         زرار «نزّل كل المحتوى» بيفضل فوري زي ما هو. */
+      if (list.length) {
+        if (opts && opts.all) await download(list, 'جارٍ تنزيل المحتوى…');
+        else deferDownload(list);
+      }
       offerButton(m, st());
     }).catch(function () { }).finally(function () { running = false; });
     return queue;
