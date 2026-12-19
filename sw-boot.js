@@ -11,12 +11,23 @@
     var m = document.querySelector('meta[name="app-build"]');
     var v = m ? (m.getAttribute('content') || '') : '';
     var url = 'sw.js' + (v ? ('?v=' + encodeURIComponent(v)) : '');
-    navigator.serviceWorker.register(url, { updateViaCache: 'none' }).then(function (r) {
-      function upd() { try { if (r && r.update) r.update().catch(function () { }); } catch (e) { } }
-      upd();
-      addEventListener('load', upd);
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) upd(); });
-      setInterval(upd, 5 * 60 * 1000);
-    }).catch(function () { });
+    /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك ١٢:٢٠): مفيش تسجيل بمسار تاني — التسجيل المزدوج كان بيعمل
+       تثبيت متكرر للـSW (المسار العادي + المسار اللي فيه ?v=) وده كان بيحمّل القشرة كل فتحة.
+       دلوقتي: لو فيه تسجيل موجود بنعمل update بس، ولو مفيش بنسجّل مرة واحدة. */
+    function upd(r) {
+      try { if (r && r.update) r.update().catch(function () { }); } catch (e) { }
+    }
+    function wire(r) {
+      upd(r);
+      addEventListener('load', function () { upd(r); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) upd(r); });
+      setInterval(function () { upd(r); }, 5 * 60 * 1000);
+    }
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (reg) { wire(reg); return; }
+      navigator.serviceWorker.register(url, { updateViaCache: 'none' }).then(wire).catch(function () { });
+    }).catch(function () {
+      navigator.serviceWorker.register(url, { updateViaCache: 'none' }).then(wire).catch(function () { });
+    });
   } catch (e) { }
 })();
