@@ -10,11 +10,11 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261219-2360';
+  var VERSION = 'bida3-20261219-2375';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
-    './', 'index.html', 'app.css', 'sakinah.css?v=bida3-20261219-2360', 'gold.css?v=bida3-20261219-2360', 'bid.css', 'aqtab.css', 'aqtab.js', 'app.js',
+    './', 'index.html', 'app.css', 'sakinah.css?v=bida3-20261219-2375', 'gold.css?v=bida3-20261219-2375', 'bid.css', 'aqtab.css', 'aqtab.js', 'app.js',
     'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
     'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
     '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/fonts/amiri-display-700.woff2',
@@ -301,7 +301,20 @@ function navFirst(req, fallback) {
       return;
     }
 
-    if (isDoc || isData || isCode) {
+    /* ١٩ ديسمبر ٢٠٢٦ (بلاغ أبونا «تاب العقيدة لا يعمل»): الكود (js/css) كان بيتجاب
+       من الكاش بـignoreSearch، فطلب aqtab.js?v=<جديد> كان بيرجّع نسخة قديمة مخزّنة
+       والـHTML جديد — التطبيق يفتح والتاب فاضي. الكود بقى شبكة-أولًا مع كاش احتياطي. */
+    if (isCode) {
+      e.respondWith(fetch(req).then(function (r) { keep(req, r); return r; })
+        .catch(function () {
+          return caches.match(req, { ignoreSearch: true }).then(function (h) {
+            return (h && h.ok) ? h : Response.error();
+          });
+        }));
+      return;
+    }
+
+    if (isDoc || isData) {
       /* الكاش الأول (١٧ ديسمبر ٢٠٢٦): الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
          الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل عند الفتح أوفلاين
          ولا على واي فاي من غير نت. */
