@@ -399,3 +399,6 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 .df-sproul .df-sp-ar,.df-sproul .df-sp-en,.df-sproul .df-sp-ref,.df-sproul .df-sp-why,.df-sproul .df-sp-t{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 /* ٢٠٢٦-١٢-٢٠: حشو الكارت ٦ بدل ١٠ — عمود العربي ٢٥٦+ على ٣٢٠ */
 .df-sproul .df-sp-q{padding:6px!important}
+/* ٢٠٢٦-١٢-٢٠: آخر ضبط — ٢٥٨+ على ٣٢٠ */
+.df-art.df-sproul{padding:6px!important}
+.df-sproul .df-sp-q{padding:5px!important}
