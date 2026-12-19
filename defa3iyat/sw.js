@@ -163,10 +163,10 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-const BUILD = 'dfa-20261219-2370';
+const BUILD = 'dfa-20261219-2380';
 var V = BUILD;
 var FILES = ['/vcons.css?v=1',
-  './', 'index.html', 'app.css?v=v0340', 'gold.css?v=dfa-20261219-1055', 'df2.css?v=dfa-20261219-2370', 'sakinah.css?v=dfa-20261219-2370', 'data/add1.json', 'pascha.css?v=v0340', 'df.css?v=v0340', 'app.js?v=dfa-20261219-2370',
+  './', 'index.html', 'app.css?v=v0340', 'gold.css?v=dfa-20261219-1055', 'df2.css?v=dfa-20261219-2380', 'sakinah.css?v=dfa-20261219-2380', 'data/add1.json', 'pascha.css?v=v0340', 'df.css?v=v0340', 'app.js?v=dfa-20261219-2380',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-192-flat.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
   'data/axes.json', 'data/books.json', 'data/verses.json', 'data/build.json',
@@ -279,6 +279,19 @@ self.addEventListener('fetch', function (e) {
       return;
     }
   var isShell = /\.(html|js|css)(\?|$)/.test(url.pathname) || url.pathname.endsWith('/');
+  /* ٢٠ ديسمبر ٢٠٢٦ (نفس عيب بدع): الكود (js/css) كان بيتجاب من الكاش بـignoreSearch،
+     فطلب app.js?v=<جديد> كان ممكن يرجّع نسخة قديمة مخزّنة مع HTML جديد.
+     الكود بقى شبكة-أولًا مع كاش احتياطي؛ المستندات والبيانات زي ما هي. */
+  var isCode = /\.(js|css)(\?|$)/.test(url.pathname) && req.mode !== 'navigate';
+  if (isCode) {
+    e.respondWith(fetch(req).then(function (r) { keep(req, r); return r; })
+      .catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (h) {
+          return (h && h.ok) ? h : Response.error();
+        });
+      }));
+    return;
+  }
   if (req.mode === 'navigate') healShell();
   if (isShell) {
     /* القشرة: الكاش أولًا (١٧ ديسمبر ٢٠٢٦). الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
