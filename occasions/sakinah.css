@@ -78,6 +78,7 @@ html body .tools .ib.lhb{grid-column:1 / -1!important;justify-self:center!import
 html body header.top{border-bottom:0!important;box-shadow:none!important}
 html body .wrap{border-top:0!important}
 /* القاعدة اللي كانت بتكسب: html body .wrap.wrap.wrap > header.top.top.top — لازم نفس التخصيص أو أعلى */
-html body .wrap.wrap.wrap.wrap > header.top.top.top.top.top,
-html body #view#view#view#view .wrap.wrap.wrap > header.top.top.top.top.top{
+html body .wrap.wrap.wrap.wrap header.top.top.top.top.top,
+html body #view#view#view#view .wrap.wrap.wrap header.top.top.top.top.top,
+html body .wrap:has(> .sermon) header.top{
  border-bottom:0!important;box-shadow:none!important}
