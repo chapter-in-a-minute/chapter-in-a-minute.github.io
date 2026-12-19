@@ -1246,6 +1246,84 @@ function heroMotion() {
    (تتمة دانيال ٣، تتمة أستير ١٠) بياخد مفتاح مميّز زي «3b» عشان اللينك والتقدّم ما يتلخبطوش. */
 const ck = c => String(c && c.k != null ? c.k : (c ? c.n : ''));
 const chByKey = (b, key) => ((b && b.ch) || []).find(c => ck(c) === String(key)) || null;
+
+/* ===== خطة القراءة ٢٠٢٧ (١٩ ديسمبر ٢٠٢٦) =====
+   «ابدأ/متابعة القراءة» بيفتح قراية النهاردة من خطة ٣٦٥ يوم (عهد قديم + عهد جديد + عدد الكلمات).
+   التقدّم محفوظ في نفس مخزن القراءة (ekhah-read.v2)، فعدادات «تقدّمك في القراءة» بتتغذّى من الخطة. */
+let PLAN = null, PLAN_P = null;
+function loadPlan() {
+  if (PLAN) return Promise.resolve(PLAN);
+  if (!PLAN_P) PLAN_P = fetch('data/reading-plan-2027.json').then(r => r.json()).then(j => (PLAN = j)).catch(() => null);
+  return PLAN_P;
+}
+const isoOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function chapterKeys(c) {
+  const toAscii = t => String(t).replace(/[\u0660-\u0669]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  return toAscii(c).split(',').map(x => x.trim()).filter(Boolean).reduce((acc, part) => {
+    const m = part.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+    if (m) { for (let i = +m[1]; i <= +m[2]; i++) acc.push(String(i)); }
+    else if (/^\d+[a-z]$/.test(part)) acc.push(part);
+    else { const k = part.replace(/\D+$/, ''); if (k) acc.push(k); }
+    return acc;
+  }, []);
+}
+function planChapters(day) {
+  const out = [];
+  [...((day && day.ot) || []), ...((day && day.nt) || [])].forEach(it => {
+    const b = BOOKS.find(x => x.name === it.b) || BOOKS.find(x => norm(x.name) === norm(it.b));
+    if (!b) return;
+    chapterKeys(it.c).forEach(k => { const c = chByKey(b, k); if (c) out.push({ b, key: ck(c), n: c.n }); });
+  });
+  return out;
+}
+const isRead = k => (read[k.b.id] || []).some(x => String(x) === k.key);
+function planToday(plan) {
+  const t = isoOf(new Date());
+  const day = plan.days.find(x => x.date === t);
+  if (day) return day;
+  if (t < plan.start) return plan.days[0];
+  const inc = plan.days.find(x => { const ch = planChapters(x); return ch.length && !ch.every(isRead); });
+  return inc || plan.days[plan.days.length - 1];
+}
+function wirePlan() {
+  const a = document.getElementById('ctaMain');
+  if (!a) return;
+  loadPlan().then(plan => {
+    if (!plan || !plan.days || !document.getElementById('ctaMain')) return;
+    const day = planToday(plan), chs = planChapters(day);
+    if (!chs.length) return;
+    const target = chs.find(c => !isRead(c)) || chs[0];
+    a.setAttribute('href', '#/b/' + target.b.id + '/' + target.key);
+    const k = a.querySelector('.k');
+    if (k) k.textContent = chs.some(isRead) ? 'متابعة القراءة' : 'ابدأ القراءة';
+  });
+}
+function mountPlanStrip(b, n) {
+  loadPlan().then(plan => {
+    if (!plan || !plan.days) return;
+    const main = document.querySelector('#app main');
+    if (!main) return;
+    const day = planToday(plan), chs = planChapters(day);
+    if (!chs.some(c => c.b.id === b.id && c.key === String(n))) return;
+    if (document.getElementById('planstrip')) return;
+    const done = chs.filter(isRead).length;
+    const chips = chs.map(c => `<a class="pchip${isRead(c) ? ' on' : ''}" href="#/b/${c.b.id}/${c.key}">${esc(c.b.name)} ${ar(c.n)}</a>`).join('');
+    const el = document.createElement('div');
+    el.className = 'planstrip'; el.id = 'planstrip';
+    el.innerHTML = `<div class="ph"><b>خطة القراءة ٢٠٢٧</b><span>يوم ${ar(day.d)} من ${ar(plan.days.length)} · ${ar(done)}/${ar(chs.length)} إصحاح</span></div>
+      <div class="pchips">${chips}</div>
+      <button class="pbtn" id="plandone" type="button">${done === chs.length ? '✓ قراية اليوم اتعلّمت' : '✓ خلّصت قراية اليوم'}</button>`;
+    main.insertBefore(el, main.firstChild);
+    const btn = document.getElementById('plandone');
+    if (btn) btn.onclick = () => {
+      chs.forEach(c => { const a = read[c.b.id] || []; if (!a.some(x => String(x) === c.key)) read[c.b.id] = [...a, c.key]; });
+      store.set('ekhah-read.v2', read);
+      btn.textContent = '✓ تم — قراية اليوم اتعلّمت';
+      el.querySelectorAll('.pchip').forEach(x => x.classList.add('on'));
+      el.querySelector('.ph span').textContent = `يوم ${ar(day.d)} من ${ar(plan.days.length)} · ${ar(chs.length)}/${ar(chs.length)} إصحاح`;
+    };
+  });
+}
 /* لينكات قديمة كانت بتروح لسفر التتمة المستقل: تتحوّل للسفر الأصلي */
 const LEGACY = { daa: ['dan', { 3: '3b' }], esa: ['est', { 10: '10b' }] };
 const canon = t => BOOKS.filter(b => !t || b.test === t);
@@ -1291,7 +1369,7 @@ function viewIndex() {
     </div>
   </section>
   <div class="ctarow">
-  <a class="cdxcta" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
+  <a class="cdxcta" id="ctaMain" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
     <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${rt.pct}%</b></span>
     <span class="t"><span class="k">${startLabel}</span><span class="n">${chapLabel}</span></span>
     <span class="go" aria-hidden="true">‹</span>
@@ -1323,6 +1401,7 @@ function viewIndex() {
   <div class="actions"><button class="btn" id="aboutBtn" type="button">عن التطبيق</button></div>`, null, true);
     const dp = document.getElementById('deep');
     if (dp) dp.onclick = () => { location.hash = '#/s/'; };
+    wirePlan();
     const tl = document.getElementById('tlist');
     $app.querySelectorAll('.tbtn2').forEach(b => b.onclick = () => {
       const t = b.dataset.t;
@@ -2307,6 +2386,7 @@ async function viewChapter(b, kIn, keepTab) {
     bindVerseReader(b, n);
     updateRProg();
     p2Mount();
+    mountPlanStrip(b, n);
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
     const fb = document.getElementById('fv'); if (fb) fb.onclick = () => { const a = fav[b.id] || []; fav[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-fav.v1', fav); viewChapter(b, n, true); };
     const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);
