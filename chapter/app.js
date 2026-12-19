@@ -1700,21 +1700,40 @@ addEventListener('scroll', updateRProg, { passive: true });
 // sermons.json: { books: { <bookId>: { <chapter>: [{t:title, i:videoId, d:duration}] } } }
 // لا يظهر الزر إلا إذا كان لهذا السفر وهذا الإصحاح عظة واحدة على الأقل.
 let YT = null, ytTried = 0;
+/* ١٩ ديسمبر ٢٠٢٦: الشبكة الأول — عظات القناة بتتحدّث كل يوم في الريبو، والكاش القديم كان بيقفل الجديد.
+   أوفلاين: بنرجع لآخر نسخة مخزّنة، فمفيش أي كسر في الشغل من غير نت. */
 async function getSermons() {
     if (YT || ytTried >= 2) return;
     ytTried++;
-    try { YT = await getSmall(DU('sermons.json')); } catch (e) { YT = null; }
+    try {
+        const r = await fetch(DU('sermons.json'), { cache: 'no-store' });
+        if (!r.ok) throw new Error('x');
+        YT = await r.json();
+        try {
+            const dc = await caches.open(DATA_CACHE);
+            dc.put(DU('sermons.json'), new Response(JSON.stringify(YT), { headers: { 'Content-Type': 'application/json' } })).catch(() => { });
+        } catch (e) { }
+    } catch (e) {
+        try {
+            const dc = await caches.open(DATA_CACHE);
+            const c = await dc.match(DU('sermons.json'));
+            YT = c ? await c.json() : null;
+        } catch (e2) { YT = null; }
+    }
 }
 const ytList = (bid, n) => (YT && YT.books && YT.books[bid] && YT.books[bid][n]) || [];
 const ytURL = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+/* ١٩ ديسمبر ٢٠٢٦ (طلب أبونا): بدل لوجو يوتيوب، صورة الحلقة نفسها مصغّرة.
+   الصور متخزّنة مع التطبيق في thumbs/ فبتشتغل أوفلاين؛ ولو صورة مش موجودة بيرجع للوجو القديم. */
+const ytIco = id => `<span class="ytplay" aria-hidden="true"><img class="ytthumb" alt="" loading="lazy" decoding="async" src="thumbs/${encodeURIComponent(id)}.jpg" onload="this.parentNode.classList.add('has-thumb')" onerror="this.parentNode.classList.add('no-thumb');this.remove()"></span>`;
 function ytHTML(list) {
     if (!list || !list.length) return '';
     if (list.length === 1) {
         const v = list[0];
-        return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytplay" aria-hidden="true"></span><span class="ytt"><span class="ytlbl">اسمع العظة</span><span class="ytd">${esc(v.d)}</span></span></a>`;
+        return `<a class="ytb" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer">${ytIco(v.i)}<span class="ytt"><span class="ytlbl">شوف العظة</span><span class="ytd">${esc(v.d)}</span></span></a>`;
     }
-    return `<div class="ytbox"><div class="ythd"><span class="ytplay" aria-hidden="true"></span><span class="ytlbl">اسمع العظة</span><span class="ytn">${ar(list.length)} عظات</span></div>` +
-        list.map(v => `<a class="ytr" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer"><span class="ytplay" aria-hidden="true"></span><span class="ytt"><span class="yttx">${esc(v.t)}</span><span class="ytd">${esc(v.d)}</span></span></a>`).join('') + '</div>';
+    return `<div class="ytbox"><div class="ythd">${ytIco(list[0].i)}<span class="ytlbl">شوف العظة</span><span class="ytn">${ar(list.length)} عظات</span></div>` +
+        list.map(v => `<a class="ytr" href="${ytURL(v.i)}" target="_blank" rel="noopener noreferrer">${ytIco(v.i)}<span class="ytt"><span class="yttx">${esc(v.t)}</span><span class="ytd">${esc(v.d)}</span></span></a>`).join('') + '</div>';
 }
 
 let READIN = null;
