@@ -56,11 +56,19 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const SND_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15a2 2 0 0 0 2 2h1v-4H6a2 2 0 0 0-2 2z"/><path d="M20 15a2 2 0 0 1-2 2h-1v-4h1a2 2 0 0 1 2 2z"/></svg>';
   const ytIco = id => `<span class="sndico" aria-hidden="true">${SND_SVG}</span><img class="ytthumb-sm" alt="" loading="lazy" decoding="async" src="thumbs/${encodeURIComponent(id)}.jpg" onerror="this.remove()">`;
   /* قرار أبونا ١٦ ديسمبر (١١:٣١ و١١:٤٤ م): السند يظهر كاقتباس + اسم الشاهد فقط.
-     لا مرجع (supc) ولا لينك مصدر (supsrc) — الاتنين اتشالوا بقراره. */
-  const supCard = it => (it && it.sup && it.supstate !== 'quote-only')
-    ? '<div class="wit"><div class="withd">شاهد آبائي</div><p class="witq">' + esc(it.sup) + '</p>'
-      + (it.supw ? '<p class="witn">— ' + esc(it.supw) + '</p>' : '') + '</div>'
-    : '';
+     لا مرجع آية (supc) ولا لينك مصدر (supsrc/srcs) — كلهم اتشالوا بقراره.
+     عنوان الكارت: الآباء القدامى «شاهد آبائي» · ملطي/فكري «شاهد تفسيري».
+     قرار ١٩ ديسمبر: العناصر اللي supstate = quote-only أو الفاضية ما يظهرش عليها سند. */
+  const MODERN = ['تادرس', 'فكري'];
+  const supCard = it => {
+    if (!it || it.supstate === 'quote-only') return '';
+    var q = it.sup, w = it.supw, t = 'شاهد آبائي';
+    if (!q && it.coptic) { q = it.coptic; w = it.copticw; t = 'شاهد تفسيري'; }
+    if (!q) return '';
+    if (w && MODERN.some(function (m) { return String(w).indexOf(m) >= 0; })) t = 'شاهد تفسيري';
+    return '<div class="wit"><div class="withd">' + t + '</div><p class="witq">' + esc(q) + '</p>'
+      + (w ? '<p class="witn">— ' + esc(w) + '</p>' : '') + '</div>';
+  };
   function ytBlock(sid, name) {
     const list = (YT.map && YT.map[sid + '|' + name]) || [];
     if (!list.length) return '';
@@ -178,7 +186,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
       const pts = it.l ? `<ol class="pts">${it.l.map((z, pi) => { const dk = k + '.' + n + '.' + pi, on = done.includes(dk); return `<li class="pt${on ? ' on' : ''}" data-a="pt" data-e="${n}" data-p="${pi}" role="button" tabindex="0"><span class="ptck" aria-hidden="true">${on ? '✓' : ''}</span><span class="ptx">${esc(z)}</span></li>`; }).join('')}</ol>` : (it.v ? `<p class="ix vv">${esc(it.v)}</p><p class="ix ex">${esc(it.x)}</p>` : `<p class="ix">${esc(it.x)}</p>`);
       /* قرار أبونا ١٦ ديسمبر: السند ما يظهرش للقارئ — اسم الشاهد بس، بلا عمل ولا موضع ولا زر مصدر.
          الحقول (o/c/src) فاضلة في الداتا زي ما هي. */
-      h += `<div class="item ${cls}"><div class="ih"><span class="in">${it.v ? ar(++elN) : ''}</span><span class="is">${esc(it.s)}</span>${it.k ? `<span class="ik">${esc(it.k)}</span>` : ''}</div>${pts}${supCard(it)}${it.r ? `<span class="rf">${esc(isoNums(it.r))}</span>` : ''}${it.w ? `<span class="wh">${esc(it.w)}</span>` : ''}</div>`;
+      h += `<div class="item ${cls}"><div class="ih"><span class="in">${it.v ? ar(++elN) : ''}</span><span class="is">${esc(it.s)}</span>${it.k ? `<span class="ik">${esc(it.k)}</span>` : ''}</div>${pts}${it.r ? `<span class="rf">${esc(isoNums(it.r))}</span>` : ''}${supCard(it)}${it.w ? `<span class="wh">${esc(it.w)}</span>` : ''}</div>`;
     });
     const pv = i > 0 ? `<a class="ib" href="#/d/${sid}/${ti}/${i - 1}">› السابقة</a>` : '', nx = i < t.s.length - 1 ? `<a class="ib" href="#/d/${sid}/${ti}/${i + 1}">التالية ‹</a>` : '';
     h += `<div class="nav">${nx}${pv}</div></div>`;
