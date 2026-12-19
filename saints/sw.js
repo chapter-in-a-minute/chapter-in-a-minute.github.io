@@ -154,7 +154,7 @@ const FILES = ['/vcons.css?v=1','./', 'index.html', '0-coptic.js', '2-style-4.cs
 /* البيانات الكاملة + الصور: بتتخزن بعد التثبيت بهدوء (٨ ميجا تقريبًا) */
 const REST = ["18-d-c1.json", "19-d-c2.json", "20-d-c3.json", "21-d-c4.json", "22-d-c5.json", "23-d-c6.json", "24-d-c7.json", "25-d-c8.json", "26-d-c9.json", "7-c014.jpg", "8-c028.jpg", "9-c033.jpg", "10-c052.jpg", "11-c057.jpg", "12-c061.jpg", "13-c071.jpg", "14-c074.jpg", "15-c322.jpg", "4-chars.json", "5-koiak.json"];
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => { await Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => 0))); setTimeout(() => REST.forEach(f => c.add(new Request(f)).catch(() => 0)), 4000); })); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => { await Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => 0))); setTimeout(() => REST.forEach(f => c.add(new Request(f, { cache: 'reload' })).catch(() => 0)), 4000); })); });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 /* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
    لو الجديد فاضي (تثبيت والجهاز أوفلاين أو النت ضعيف) بينقل القشرة من أحدث كاش قديم الأول،

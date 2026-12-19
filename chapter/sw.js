@@ -170,7 +170,7 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.o
   await c.add(new Request('index.html', { cache: 'reload' })).catch(() => 0);
   setTimeout(() => { (async () => {
     for (const f of FILES) { if (f === 'index.html') continue; await c.add(new Request(f, { cache: 'reload' })).catch(() => 0); }
-    for (const f of LATE) await c.add(new Request(f)).catch(() => 0);
+    for (const f of LATE) await c.add(new Request(f, { cache: 'reload' })).catch(() => 0);
   })(); }, 12000);
 })); });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });

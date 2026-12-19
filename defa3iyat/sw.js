@@ -71,7 +71,13 @@ function warmBooks() {
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then(function (c) {
-    return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () { }); }));
+    return Promise.all(CORE.map(function (u) {
+      /* ١٩ ديسمبر ٢٠٢٦: fetch بـcache:'reload' بدل c.add — عشان البيلد الجديد ما ياخدش نسخة قديمة من كاش الـHTTP */
+      return fetch(new Request(u, { cache: 'reload' })).then(function (r) {
+        if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
+        return c.put(u, r.clone());
+      }).catch(function () { });
+    }));
   }));
 });
 self.addEventListener('activate', function (e) {

@@ -156,7 +156,7 @@ const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.
 function good(r){return !!(r&&r.ok&&r.type!=='opaque'&&!r.redirected)}
 function keep(req,r){if(!good(r))return;try{var cp=r.clone();caches.open(C).then(c=>c.put(req,cp)).catch(()=>{})}catch(e){}}
 function sweep(){return caches.open(C).then(c=>c.keys().then(ks=>Promise.all(ks.map(k=>c.match(k).then(m=>{if(m&&!m.ok)return c.delete(k)}).catch(()=>{}))))).catch(()=>{})}
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(r&&r.ok)return c.put(u,r.clone())}).catch(()=>0)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('psy-')&&x!==C).map(x=>caches.delete(x)))).then(()=>sweep()).then(()=>self.clients.claim()))
   /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
   try { e.waitUntil(self.clients.claim()); } catch (err) { }

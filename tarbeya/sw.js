@@ -16,7 +16,7 @@ self.addEventListener('install', function(e){
   e.waitUntil(caches.open(V).then(function(c){
     /* كل ملف لوحده: ملف واحد ناقص مايفشّلش تثبيت الكاش كله */
     return Promise.all(CORE.map(function(u){
-      return c.add(u).catch(function(){});
+      return fetch(new Request(u, { cache: 'reload' })).then(function(r){ if(!r||!r.ok) throw new Error('HTTP '+(r&&r.status)); return c.put(u, r.clone()); }).catch(function(){});
     }));
   }));
 });
