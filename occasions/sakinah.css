@@ -48,3 +48,6 @@ html body header.top .hd small,html body .wrap.wrap.wrap > header.top.top.top sm
 /* شيل الخطين الأفقيين حوالين الكارت */
 html body header.top .hd{border:0!important;box-shadow:none!important;background-image:none!important}
 html body header.top .hd::before,html body header.top .hd::after{display:none!important;content:none!important;border:0!important}
+/* شيل الخطين الأفقيين تحت الستارة (كانوا من border-bottom للهيدر + border-top للحاوية) */
+html body header.top.top.top{border-bottom:0!important}
+html body .wrap.wrap.wrap{border-top:0!important}
