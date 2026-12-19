@@ -702,7 +702,14 @@
      "url": "https://chapter-in-a-minute.github.io/bida3/#/h/homoiousians"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "آباء مجمع نيقية الأول",
+    "book": "قانون إيمان نيقية",
+    "loc": "325 م، فقرة الاعتراف بالابن",
+    "quote": "مولود غير مخلوق، مساوٍ للآب في الجوهر",
+    "src": "https://ep-church.org/confession-of-the-nicene-faith/",
+    "note": "النص من الترجمة العربية المنشورة في المصدر."
+   },
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
     "book": "تفسير العبرانيين، الإصحاح 1",
@@ -2245,7 +2252,14 @@
      "url": "https://chapter-in-a-minute.github.io/bida3/#/h/ophites"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس إيرينيؤس أسقف ليون",
+    "book": "ضد الهرطقات",
+    "loc": "الكتاب الخامس، ف٢١، فقرة ١، إحالة إلى تكوين ٣:١٥",
+    "quote": "أُعلن أن الذي سيولد من امرأة، أي من العذراء على شبه آدم، يترقب رأس الحية.",
+    "src": "https://www.newadvent.org/fathers/0103521.htm",
+    "note": "ترجمة عربية للدراسة عن النص الإنجليزي المنشور أدناه."
+   },
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
     "book": "تفسير تكوين، الإصحاح 3",
@@ -2513,7 +2527,14 @@
      "url": "https://chapter-in-a-minute.github.io/bida3/#/h/origenism"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس أثناسيوس الرسولي",
+    "book": "الرسالة إلى إبكتيتوس (Ad Epictetum)",
+    "loc": "الرسالة 59، الفقرة 7",
+    "quote": "لكن خلاصنا ليس ظاهرًا، ولا يقتصر على الجسد، بل الإنسان كله، جسدًا ونفسًا، نال الخلاص حقًا في الكلمة نفسه. فالذي وُلد من مريم هو بحسب الكتب الإلهية إنسان بالطبيعة، وجسد الرب كان جسدًا حقيقيًا؛ وكان هذا لأنه هو نفسه جسدنا، لأن مريم كانت أختنا من جهة أننا كلنا من آدم.",
+    "src": "https://www.newadvent.org/fathers/2806059.htm",
+    "note": "النص من New Advent — NPNF Ser. II, Vol. 4."
+   },
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
     "book": "تفسير الرسالة إلى رومية، الإصحاح ٨",
@@ -2555,7 +2576,14 @@
      "url": "https://chapter-in-a-minute.github.io/bida3/#/h/iconoclasm"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس يوحنا الدمشقي",
+    "book": "في الأيقونات المقدسة (المقالة الأولى)",
+    "loc": "الفقرة 16",
+    "quote": "في القديم، لم يكن الله، غير الجسدي وغير المحصور، يُرسم أبدًا. أما الآن، حين رُئي الله لابسًا جسدًا ويكلّم الناس، أصنع صورة لله الذي أراه. لا أعبد المادة، بل أعبد إله المادة الذي صار مادة من أجلي، وتنازل أن يسكن المادة، وبه صنع خلاصي. ولن أكفّ عن إكرام تلك المادة التي صنعت خلاصي؛ أُوقّرها، لكن لا كإله.",
+    "src": "https://www.gutenberg.org/files/49917/49917-h/49917-h.htm",
+    "note": "النص من Project Gutenberg — St John Damascene on Holy Images."
+   },
    "coptic": {
     "who": "الأنبا بيشوي",
     "book": "هل نحن نعبد الأصنام في الكنيسة القبطية الأرثوذكسية؟",
@@ -2868,7 +2896,14 @@
      "url": "https://chapter-in-a-minute.github.io/bida3/#/h/arianism"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس أثناسيوس الرسولي",
+    "book": "ضد الأريوسيين",
+    "loc": "المقالة الثانية",
+    "quote": "«فالأسماء لا تسبق الجواهر، بل الجواهر أوّلًا والأسماء بعدها. ولذلك حين يكون الجوهر عملًا أو مخلوقًا، فحينئذ تُستعمل فيه ألفاظ «عمل» و«صار» و«خلق» على وجهها، وتدلّ على العمل. وأمّا حين يكون الجوهر مولودًا وابنًا، فلم تعد ألفاظ «عمل» و«صار» و«خلق» تخصّه على وجهها ولا تدلّ على عمل؛ بل إننا نستعمل «عمل» بلا تردّد بمعنى «وَلَد».»",
+    "src": "https://www.newadvent.org/fathers/28162.htm",
+    "note": "ترجمة عن النص الإنجليزي المنشور (سلسلة Nicene and Post-Nicene Fathers، المجلد الرابع). النص الأصلي: For terms are not prior to essences, but essences are first, and terms second. Wherefore also when the essence is a work or creature, then the words 'He made,' and 'He became,' and 'He created,' are used of it properly, and designate the work. But when the Essence is an Offspring and Son, then 'He made,' and 'He became,' and 'He created,' no longer properly belong to it, nor designate a work; but 'He made' we use without question for 'He begot'."
+   },
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
     "book": "تفسير كولوسي، الإصحاح 1",

@@ -695,7 +695,14 @@
      "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/joh/df-joh-20-forgive"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس كبريانوس القرطاجي",
+    "book": "في وحدة الكنيسة (De unitate Ecclesiae)",
+    "loc": "الفصل 4",
+    "quote": "«وقال: كما أرسلني الآب أرسلكم أيضًا. اقبلوا الروح القدس. من غفرتم خطاياه تُغفر له، ومن أمسكتم خطاياه تُمسك... لكي يُظهر الوحدة، رتّب بسلطانه أصل تلك الوحدة مبتدئًا من واحد.»",
+    "src": "https://www.newadvent.org/fathers/050701.htm",
+    "note": "النص من ANF Vol. 5 — Cyprian, On the Unity of the Church, ch. 4."
+   },
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
     "book": "تفسير إنجيل يوحنا، الإصحاح ٢٠",

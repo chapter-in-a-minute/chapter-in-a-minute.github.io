@@ -391,7 +391,13 @@
      "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-holy.json"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس أغسطينوس",
+    "book": "القديس أغسطينوس — نقلًا عن تفسير القمص تادرس يعقوب ملطي، إنجيل متى، الإصحاح 18",
+    "loc": "",
+    "quote": "إذ أخطأ إليك أخوك سرًا ابحث عنه لتصحِّح خطأه خفية... فإن أردت توبيخه أمام الجميع فأنت لا تكون مصلحًا لأمره بل فاشيًا للسرّ... إن كان قد أخطأ إليك وحدك، وأنت تعرف ذلك، فهو مخطئ إليك وحدك، أمّا إذا أساء إليك أمام كثيرين، فقد أخطأ إليهم أيضًا بمشاهدتهم إساءته إليك... لهذا يجب انتهاره أمام جميع من ارتكب أمامهم الخطأ",
+    "src": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-18.html"
+   },
    "coptic": {
     "who": "البابا شنودة الثالث",
     "book": "قانون الإيمان",
@@ -556,7 +562,14 @@
      "url": "https://chapter-in-a-minute.github.io/bida3/data/items/ch-catholic.json"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس كيرلس الأورشليمي",
+    "book": "العظات التعليمية",
+    "loc": "العظة ١٨، فقرة ٢٤",
+    "quote": "بحق دُعِيَت \"إكليسيّا\" لأنها تدعو كل الناس، وتجمعهم مع بعضهم البعض.",
+    "src": "https://st-takla.org/books/fr-tadros-malaty/cyril/church.html",
+    "note": "النص من الترجمة العربية المنشورة في المصدر."
+   },
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
     "book": "تفسير أعمال الرسل، الإصحاح ٢",
@@ -877,7 +890,14 @@
      "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/act/df-act-2-devoted"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "الديداخي",
+    "book": "تعليم الرب للأمم",
+    "loc": "الفصل 14",
+    "quote": "«وفي كل يوم ربّ اجتمعوا واكسروا خبزًا واشكروا، بعد أن تعترفوا بخطاياكم، حتى يكون ذبيحتكم نقيّة.»",
+    "src": "https://www.newadvent.org/fathers/0714.htm",
+    "note": "النص من ANF Vol. 7 — The Didache, ch. 14."
+   },
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
     "book": "تفسير أعمال الرسل، الإصحاح ٢",
@@ -961,7 +981,14 @@
      "edition": "فان دايك"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس كبريانوس القرطاجي",
+    "book": "وحدانية الكنيسة الكاثوليكية (De Catholicae Ecclesiae Unitate)",
+    "loc": "الفصل 5",
+    "quote": "ووحدة الجسد غير منفصلة. إنها تمد أغصانها على كل الأرض في وفرة خصيبة (مثمرة). […] وهي الأم الواحدة الوفيرة في نتائج إثمارها. نحن ولدنا من رحمها واغتذينا بلبنها وانتعشنا بروحها.",
+    "src": "https://st-takla.org/books/fr-angelos-almaqary/cyprian-treatises/unity-of-church.html",
+    "note": "النص من الترجمة العربية المنشورة في المصدر."
+   },
    "origins": [],
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
@@ -1039,7 +1066,14 @@
      "edition": "فان دايك"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس إيرينيؤس أسقف ليون",
+    "book": "ضد الهرطقات",
+    "loc": "الكتاب الأول، الفصل 10، فقرة 2",
+    "quote": "هذا التعليم وهذا الإيمان تحفظه الكنيسة بعناية وحرص بالرغم من انتشارها في العالم كله، كما لو كانت تسكن في بيت واحد",
+    "src": "https://st-takla.org/books/fr-athnasius-fahmy/st-erinaos/ecclesiology.html",
+    "note": "النص من الترجمة العربية المنشورة في المصدر."
+   },
    "origins": [],
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
@@ -1509,7 +1543,14 @@
      "edition": "فان دايك"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس كيرلس الأورشليمي",
+    "book": "العظات التعليمية (الكاتيكيزم)",
+    "loc": "العظة 18، الفقرة 23",
+    "quote": "«تُسمى جامعة لأنها تمتد على العالم كله من أقصى الأرض إلى أقصاها؛ ولأنها تعلّم تعليمًا شاملًا كاملًا كل العقائد التي يجب أن تصل إلى معرفة الناس، عن الأشياء المنظورة وغير المنظورة، السماوية والأرضية.»",
+    "src": "https://www.newadvent.org/fathers/310118.htm",
+    "note": "النص من NPNF Ser. II, Vol. 7 — Cyril of Jerusalem, Catechetical Lecture 18, §23."
+   },
    "origins": [],
    "coptic": {
     "who": "أوريجانوس",

@@ -1582,7 +1582,14 @@
      "url": "https://chapter-in-a-minute.github.io/defa3iyat/#/i/gen/df-gen-1-evolution"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "أوريجانوس",
+    "book": "تفسير القمص تادرس يعقوب ملطي",
+    "loc": "",
+    "quote": "الذي صُنع علي صورة الله هو إنساننا الداخلي غير المنظور، غير الجسدي، غير المائت ولا فانٍ. بهذه السمات الحقيقية تتصف صورة الله وبها تُعرف",
+    "src": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/01-Sefr-El-Takween/Tafseer-Sefr-El-Takwin__01-Chapter-01.html",
+    "note": "من تفسير القمص تادرس يعقوب ملطي."
+   },
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
     "book": "تفسير تكوين، الإصحاح 1",
@@ -2199,7 +2206,14 @@
      "edition": "فان دايك"
     }
    ],
-   "fathers": null,
+   "fathers": {
+    "who": "القديس غريغوريوس النيسي",
+    "book": "في خلق الإنسان",
+    "loc": "ف١٦، فقرة ١٨",
+    "quote": "هكذا فإنّ الطبيعةَ كلَّها التي تمتدُّ من البدء حتّى النهايةِ تُشَكِّلُ صورةً واحدةً لمَن هو الكائنُ.",
+    "src": "https://www.christianlib.com/36366.html/%d9%83%d8%aa%d8%a7%d8%a8-%d8%ae%d9%84%d9%82-%d8%a7%d9%84%d8%a5%d9%86%d8%b3%d8%a7%d9%86-%d8%ba%d8%b1%d9%8a%d8%ba%d9%88%d8%b1%d9%8a%d9%88%d8%b3-%d8%a7%d9%84%d9%86%d9%8a%d8%b5%d9%8a-%d8%aa%d8%b1/",
+    "note": "ترجمة المطران كيرلس سليم والأب نقولا بسترس، ص. 92."
+   },
    "origins": [],
    "coptic": {
     "who": "القمص تادرس يعقوب ملطي",
