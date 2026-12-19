@@ -1980,3 +1980,6 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
 /* السطر التالت (العهد الجديد) في زر القراءة — نفس شكل السطر التاني، وبيختفي لو فاضي */
 .cdxcta .n.n2{margin-top:2px!important}
 .cdxcta .n:empty{display:none!important}
+/* سطور نصيب اليوم في زر القراءة: أصغر ومتناسقين، وبحد أقصى سطرين مع «…» */
+.cdxcta .n{font-size:calc(12px*min(var(--z),1.4))!important;font-weight:700!important;line-height:1.45!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+@media(min-width:700px){.cdxcta .n{font-size:calc(13.2px*min(var(--z),1.4))!important}}
