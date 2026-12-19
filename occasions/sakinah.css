@@ -89,3 +89,9 @@ html body #view#view#view#view .wrap.wrap.wrap header.top.top.top.top.top,
 html body #app header[data-appbar].top.top.top,
 html body header[data-appbar].top.top.top.top.top{
  border-bottom:0!important;box-shadow:none!important;background-image:none!important}
+/* الخط المتبقي: header.top::after شريط 1.5px ذهبي */
+html body #app header.top.top.top::after,
+html body #root header.top.top.top::after,
+html body #view#view#view#view header.top.top.top::after,
+html body header[data-appbar].top.top.top::after,
+html body header.top::after{content:none!important;display:none!important;height:0!important;background:none!important;border:0!important}
