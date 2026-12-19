@@ -2017,3 +2017,5 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
 #app header.top[data-appbar] .ytb .ytt{order:2!important;flex:0 1 auto!important}
 #app header.top[data-appbar] .ytb .ytlbl{font-size:15px!important;line-height:1.2!important;white-space:nowrap!important}
 #app header.top[data-appbar] .ytb .ytd{font-size:12.5px!important;white-space:nowrap!important}
+/* في ستارة الإصحاح: المدة بتتشال — الزر «اسمع العظة» + أيقونة الصوت + صورة صغيرة بس */
+#app header.top[data-appbar] .ytb .ytd{display:none!important}
