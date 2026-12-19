@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-20261219-1221">
+<meta name="app-build" content="chapter-20261219-1230">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -290,7 +290,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
    var onNav=function(){ removeEventListener('hashchange',onNav); setTimeout(go,300); };
    addEventListener('hashchange',onNav);
    document.addEventListener('visibilitychange',function(){ if(document.visibilityState!=='visible') setTimeout(go,400); });
-   setTimeout(go, 15*60*1000);
+   setTimeout(go, 60*1000);   /* ١٩ ديسمبر ٢٠٢٦: بدل ١٥ دقيقة — التحديث ما يستناش ربع ساعة لو الصفحة متسكرولت */
  }
  function poke(r){ try{ if(r&&r.waiting){ void 0; reloadOnce(); } }catch(e){} }
  function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update()}catch(e){};poke(r);
