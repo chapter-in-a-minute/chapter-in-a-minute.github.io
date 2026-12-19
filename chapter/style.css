@@ -2019,3 +2019,30 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
 #app header.top[data-appbar] .ytb .ytd{font-size:12.5px!important;white-space:nowrap!important}
 /* في ستارة الإصحاح: المدة بتتشال — الزر «اسمع العظة» + أيقونة الصوت + صورة صغيرة بس */
 #app header.top[data-appbar] .ytb .ytd{display:none!important}
+/* ═══ ١٩ ديسمبر ٢٠٢٦ (نص أبونا): كارتَي القراءة بنفس العرض ونص الارتفاع، التابات أقل،
+   و«ادخل إلى العمق» نص عادي بلون مميز وسهمين للعهدين ═══ */
+.ctarow{grid-template-columns:1fr 1fr!important;gap:10px!important;max-width:600px!important}
+.ctarow>.cdxcta,.ctarow>.pbar{min-height:0!important;height:auto!important;padding:7px 9px!important;border-radius:14px!important}
+.cdxcta .ring{width:30px!important;height:30px!important}
+.cdxcta .ring svg{width:30px!important;height:30px!important}
+.cdxcta .ring b{font-size:10px!important}
+.cdxcta .t{gap:0!important}
+.cdxcta .k{font-size:15px!important;line-height:1.25!important}
+.cdxcta .n{font-size:10.5px!important;line-height:1.3!important;margin-top:1px!important;-webkit-line-clamp:1!important}
+.cdxcta .go{display:none!important}
+.pbar .r>span{font-size:11.5px!important}
+.pbar .prow2{font-size:10.5px!important;line-height:1.35!important}
+.pbar .seg{height:3px!important}
+.row3>*{padding:7px 3px 6px!important;border-radius:14px!important}
+.row3>* .qi{width:28px!important;height:28px!important;font-size:15px!important;margin:0 auto 3px!important}
+.row3>* .qi svg{width:15px;height:15px}
+.row3>* .lb,.row3>* span:last-child{font-size:calc(11.5px*min(var(--z),1.35))!important;line-height:1.25!important}
+@media(min-width:700px){.ctarow{max-width:600px!important}}
+.deeptab{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto!important;max-width:100%!important;margin:16px auto 4px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important}
+.deeptab::before,.deeptab::after{display:none!important}
+.deeptab .dtxt{font-family:var(--font-head,'Aref Ruqaa',var(--font-pt))!important;font-size:calc(20px*min(var(--z),1.4))!important;font-weight:800!important;letter-spacing:.2px!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#7c2233!important;-webkit-text-fill-color:#7c2233!important;animation:none!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html[data-theme=night] .deeptab .dtxt{color:#f0cf87!important;-webkit-text-fill-color:#f0cf87!important}
+.deeptab .dsub{display:none!important}
+.deeptab .darrs{display:flex!important;align-items:center!important;justify-content:center!important;gap:44px!important;margin-top:2px!important;color:#b08a2e!important}
+html[data-theme=night] .deeptab .darrs{color:#e0b45c!important}
+.deeptab .dar{width:22px!important;height:22px!important;display:block!important}
