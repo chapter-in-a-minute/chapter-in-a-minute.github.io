@@ -1318,7 +1318,7 @@ function wirePlan() {
     const target = chs[0];
     a.setAttribute('href', '#/b/' + target.b.id + '/' + target.key);
     const k = a.querySelector('.k');
-    if (k) k.textContent = 'قراءة اليوم';
+    if (k) k.textContent = 'اقرأ الآن';
     const nEl = a.querySelector('.n');
     if (nEl && day) nEl.textContent = 'يوم ' + iso(day.d) + ' من ' + iso(plan.days.length);   /* iso: الأرقام ما تتقلبش في RTL */
     /* عدّادات التقدّم من الخطة */
