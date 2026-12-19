@@ -1331,9 +1331,11 @@ function wirePlan() {
       const parts = list.map(c => c.b.name + ' ' + ar(c.n));
       return label + ': ' + (parts.length > 2 ? parts.slice(0, 2).join('، ') + ' …' : parts.join('، '));
     };
+    /* ١٩ ديسمبر ٢٠٢٦ (نص أبونا): «اقرأ اليوم» على اليمين، وتحته سطرين — الأعلى «عهد قديم» والأسفل «عهد جديد».
+       السطرين دايماً موجودين؛ اللي مالهوش نصيب النهاردة يظهر بلافتته وبشرطة بس (مفيش نص مخترع). */
     const otEl = a.querySelector('#ctaOt'), ntEl = a.querySelector('#ctaNt');
-    if (otEl) otEl.textContent = lineOf('OT', 'العهد القديم');
-    if (ntEl) ntEl.textContent = lineOf('NT', 'العهد الجديد');
+    if (otEl) otEl.textContent = lineOf('OT', 'عهد قديم') || 'عهد قديم: —';
+    if (ntEl) ntEl.textContent = lineOf('NT', 'عهد جديد') || 'عهد جديد: —';
     /* عدّادات التقدّم من الخطة */
     const tt = planTotals(plan);
     const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
@@ -1467,14 +1469,13 @@ function viewIndex() {
   <div class="ctarow">
   <a class="cdxcta" id="ctaMain" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
     <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${rt.pct}%</b></span>
-    <span class="t"><span class="k">${startLabel}</span><span class="n" id="ctaOt"></span><span class="n n2" id="ctaNt"></span></span>
+    <span class="t"><span class="k">${startLabel}</span><span class="n l1" id="ctaOt"></span><span class="n n2 l2" id="ctaNt"></span></span>
     <span class="go" aria-hidden="true">‹</span>
   </a>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
-    <span class="r"><span>تقدّمك في القراءة</span></span>
-    <span class="prow2"><span>العهد القديم</span><b dir="ltr"><span id="otCount">${ar(otR)}</span> / ${ar(otT)}</b></span>
+    <span class="r"><span class="rt">تقدّمك في القراءة</span><span class="r2"><span class="rl">عهد قديم</span><b dir="ltr"><span id="otCount">${ar(otR)}</span> / ${ar(otT)}</b></span></span>
     <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(otR, otT)))}%"></i></span>
-    <span class="prow2"><span>العهد الجديد</span><b dir="ltr"><span id="ntCount">${ar(ntR)}</span> / ${ar(ntT)}</b></span>
+    <span class="prow2"><span>عهد جديد</span><b dir="ltr"><span id="ntCount">${ar(ntR)}</span> / ${ar(ntT)}</b></span>
     <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(ntR, ntT)))}%"></i></span>
   </button>
   </div>
@@ -1488,7 +1489,7 @@ function viewIndex() {
     <a class="daytab" id="dtDf" href="/defa3iyat/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg></span><span class="lb">دفاعيات اليوم</span></a>
     <a class="daytab" id="dtTf" href="#/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M8 8h7M8 12h5"/></svg></span><span class="lb">تفسير اليوم</span></a>
   </div>
-  <div class="deeptab" id="dtDeep" role="presentation"><span class="dtxt">ادخل إلى العمق</span><span class="darrs" aria-hidden="true"><svg class="dar dr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l11 11"/><path d="M17 9v8h-8"/></svg><svg class="dar dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L7 17"/><path d="M7 9v8h8"/></svg></span></div>
+  <div class="deeptab" id="dtDeep" role="presentation"><span class="dtxt">ادخل إلى العمق</span><span class="darrs" aria-hidden="true"><svg class="dar dar-r" viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="#8a6a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision"><path d="M7 7 L19 19"/><path d="M19 11.5 V19 H11.5"/></svg><svg class="dar dar-l" viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="#8a6a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision"><path d="M19 7 L7 19"/><path d="M7 11.5 V19 H14.5"/></svg></span></div>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${ck(c)}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
   ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
