@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-20261219-1315">
+<meta name="app-build" content="chapter-20261219-1325">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -284,7 +284,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
  var had=!!navigator.serviceWorker.controller,re=false,GUARD='ekhah-sw-reloaded';
  function reloadOnce(){
    if(!had||re)return; re=true;
-   function go(){ try{ if(sessionStorage.getItem(GUARD))return; sessionStorage.setItem(GUARD,'1'); }catch(e){} location.reload(); }
+   function go(){ /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك ١٢:٢٠): مفيش reload تلقائي */ }
    function busy(){ return document.visibilityState==='visible' && (window.scrollY>120 || String(window.getSelection()||'').trim().length>0); }
    if(!busy()){ setTimeout(go,600); return; }
    var onNav=function(){ removeEventListener('hashchange',onNav); setTimeout(go,300); };
@@ -292,14 +292,14 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
    document.addEventListener('visibilitychange',function(){ if(document.visibilityState!=='visible') setTimeout(go,400); });
    setTimeout(go, 60*1000);   /* ١٩ ديسمبر ٢٠٢٦: بدل ١٥ دقيقة — التحديث ما يستناش ربع ساعة لو الصفحة متسكرولت */
  }
- function poke(r){ try{ if(r&&r.waiting){ void 0; reloadOnce(); } }catch(e){} }
+ function poke(r){ /* مفيش reload تلقائي */ }
  function upd(){try{navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;try{r.update()}catch(e){};poke(r);
    var n=0,iv=setInterval(function(){n++;poke(r);if(n>15)clearInterval(iv)},1000);})}catch(e){}}
  addEventListener('load',upd);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
  setInterval(upd,300000);
  setTimeout(function(){ try{sessionStorage.removeItem(GUARD)}catch(e){} },25000);
- navigator.serviceWorker.addEventListener('controllerchange',reloadOnce);
+ /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك ١٢:٢٠): اتشال الـreload التلقائي — الاستقرار أهم */
 }catch(e){}})();
 </script>
 <style>.appcredit{padding:10px 18px 14px;text-align:center}.appcredit p{color:#6b5d4d;font-size:.7rem;opacity:.85;line-height:1.7;margin:0}html[data-theme="dark"] .appcredit p{color:#b3a693}</style><footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم · <a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer>
@@ -375,6 +375,6 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
   <source src="sfx/turn.webm" type="audio/webm;codecs=opus">
   <source src="sfx/turn.ogg" type="audio/ogg;codecs=vorbis">
 </audio>
-<script src="/sw-boot.js" defer></script>
+<script src="/sw-boot.js?v=20261219-1325" defer></script>
 </body>
 </html>

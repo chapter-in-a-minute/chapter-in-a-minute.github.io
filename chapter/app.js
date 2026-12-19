@@ -1334,6 +1334,44 @@ function wirePlan() {
     if (dash) { const R2 = 2 * Math.PI * 19; dash.setAttribute('stroke-dashoffset', (R2 * (1 - Math.min(100, tt.days / all * 100) / 100)).toFixed(1)); }
   });
 }
+/* ١٩ ديسمبر ٢٠٢٦: تابات «محتوى اليوم» — عقيدة/دفاعيات/تفسير.
+   الاختيار بحسب ترتيب اليوم في السنة (نفس قاعدة خطة القراءة): يوم ١ = أول عنصر، وبيلفّ على العدد الكلي. */
+function dayOfYearIndex(n) {
+  const now = new Date(), y = now.getFullYear();
+  const doy = Math.floor((Date.UTC(y, now.getMonth(), now.getDate()) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const eff = (leap && doy > 59) ? doy - 1 : doy;
+  return n > 0 ? (eff - 1) % n : 0;
+}
+function wireDayTabs() {
+  /* تفسير اليوم: إصحاح قراية النهاردة */
+  loadPlan().then(plan => {
+    if (!plan) return;
+    const day = planToday(plan), chs = planChapters(day);
+    const t = document.getElementById('dtTf');
+    if (t && chs.length) t.setAttribute('href', '#/b/' + chs[0].b.id + '/' + chs[0].key);
+  }).catch(() => { });
+  /* عقيدة اليوم */
+  fetch('bida3-data/index.json').then(r => r.json()).then(d => {
+    const it = (d.items || []).filter(x => x && x.id);
+    if (!it.length) return;
+    const pick = it[dayOfYearIndex(it.length)];
+    const a = document.getElementById('dtAq');
+    if (a) a.setAttribute('href', '#/aq/' + encodeURIComponent(pick.id));
+  }).catch(() => { });
+  /* دفاعيات اليوم */
+  fetch('/defa3iyat/data/add1.json').then(r => r.json()).then(d => {
+    const flat = [];
+    Object.keys(d.items || {}).forEach(axis => {
+      const ch = d.items[axis] || {};
+      Object.keys(ch).forEach(id => flat.push({ axis, id }));
+    });
+    if (!flat.length) return;
+    const pick = flat[dayOfYearIndex(flat.length)];
+    const a = document.getElementById('dtDf');
+    if (a) a.setAttribute('href', '/defa3iyat/#/i/' + encodeURIComponent(pick.axis) + '/' + encodeURIComponent(pick.id));
+  }).catch(() => { });
+}
 function mountPlanStrip(b, n) {
   loadPlan().then(plan => {
     if (!plan || !plan.days) return;
@@ -1427,7 +1465,12 @@ function viewIndex() {
     <button class="cdxfind" id="deep" type="button" aria-label="ابحث داخل النصوص والنقاط في كل الأسفار" title="ابحث داخل النصوص والنقاط في كل الأسفار"><span class="qi" aria-hidden="true">⌕</span><span class="lb">بحث شامل</span></button>
     <button class="cq" data-act="upd"><span class="qi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v4.2h-4.2"/></svg></span><span>حدث الآن</span></button>
   </div>
-  <a class="aqentry" href="#/aq"><span class="aqe-i" aria-hidden="true">✝</span><span class="t"><span class="k">العقيدة والبدع</span><span class="n">أبواب العقيدة والهرطقات بشواهد الآباء ومجامعها — نفس مادة تطبيق «بدع وهرطقات»</span></span><span class="go" aria-hidden="true">‹</span></a>
+  <div class="daytabs" role="group" aria-label="محتوى اليوم">
+    <a class="daytab" id="dtAq" href="#/aq"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M7 8h10"/></svg></span><span class="lb">عقيدة اليوم</span></a>
+    <a class="daytab" id="dtDf" href="/defa3iyat/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg></span><span class="lb">دفاعيات اليوم</span></a>
+    <a class="daytab" id="dtTf" href="#/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M8 8h7M8 12h5"/></svg></span><span class="lb">تفسير اليوم</span></a>
+  </div>
+  <a class="deeptab" id="dtDeep" href="#/aq"><span class="dtxt">ادخل إلى العمق</span><span class="dsub">الدراسة الموسوعية الكاملة — كل الأبواب</span></a>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${ck(c)}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
   ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
@@ -1442,6 +1485,7 @@ function viewIndex() {
     const dp = document.getElementById('deep');
     if (dp) dp.onclick = () => { location.hash = '#/s/'; };
     wirePlan();
+    wireDayTabs();
     const tl = document.getElementById('tlist');
     $app.querySelectorAll('.tbtn2').forEach(b => b.onclick = () => {
       const t = b.dataset.t;

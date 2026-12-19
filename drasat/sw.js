@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'drasat-20261219-1315';
+const BUILD = 'drasat-20261219-1325';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-var ASSETS = ['/vcons.css?v=1','./gold.css?v=drasat-20261219-1315', './', './index.html', './app.css', './app.js', './data.core.js',
+var ASSETS = ['/vcons.css?v=1','./gold.css?v=drasat-20261219-1325', './', './index.html', './app.css', './app.js', './data.core.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './icons/icon-512-maskable.png', '/boot-guard.js', '/update-pill.js',
