@@ -2300,3 +2300,6 @@ html[data-theme=night] .deeptab .darrs .darb .dar,html[data-theme=night] .deepta
   .deeptab .darrs .darb .dar{animation:none!important}
   .deeptab .darrs .darb{outline:1px solid rgba(122,92,21,.35)!important;outline-offset:-6px!important}
 }
+/* ١٩ ديسمبر ٢٠٢٦: مساحة لمس السهم ٤٤px تتمدّد لفوق (على النص غير القابل للمس) مش على الكروت */
+.deeptab .darrs .darb{margin:-22px 0 0!important}
+.deeptab .darrs{height:22px!important}
