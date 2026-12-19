@@ -6,7 +6,7 @@
   var MAN = 'data/bundle/manifest.json';
   var KEY = 'chapter-bundles.v3';      /* v3: الأوفلاين مربوط ببصمة النسخة المخزّنة */
   var LEGACY = 'chapter-bundles.legacy-hashes.v1';
-  var BUILT = 'chapter-content.v1';    /* بصمة محتوى books.json: لما تتغيّر بنمسح كاش الملفات المفردة مرة واحدة */
+  var BUILT = 'chapter-content.v2';    /* بصمة محتوى books.json: لما تتغيّر بنمسح كاش الملفات المفردة مرة واحدة */
   var CACHE = 'ch-bundles';
   var DATA_CACHE = 'ekhah-data';
   /* محمّل واحد لـ books.json: كل السكربتات بتاخد نفس الـpromise، فمفيش طلب مكرر (١٧ ديسمبر ٢٠٢٦) */

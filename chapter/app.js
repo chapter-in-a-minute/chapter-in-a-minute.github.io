@@ -1496,7 +1496,7 @@ function viewIndex() {
     <a class="daytab" id="dtDf" href="/defa3iyat/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg></span><span class="lb">دفاعيات اليوم</span></a>
     <a class="daytab" id="dtTf" href="#/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M8 8h7M8 12h5"/></svg></span><span class="lb">تفسير اليوم</span></a>
   </div>
-  <div class="deeptab" id="dtDeep" role="presentation"><span class="dtxt">ادخل إلى العمق</span><span class="darrs" aria-hidden="true"><svg class="dar dar-r" viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="#8a6a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision"><path d="M7 7 L19 19"/><path d="M19 11.5 V19 H11.5"/></svg><svg class="dar dar-l" viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="#8a6a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision"><path d="M19 7 L7 19"/><path d="M7 11.5 V19 H14.5"/></svg></span></div>
+  <div class="deeptab" id="dtDeep" role="presentation"><span class="dtxt">ادخل إلى العمق</span><span class="darrs"><button class="darb" type="button" data-t="OT" aria-label="افتح العهد القديم"><svg class="dar dar-r" viewBox="0 0 26 26" width="14" height="14" fill="none" stroke="#7a5c15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 L19 19"/><path d="M19 11.5 V19 H11.5"/></svg></button><button class="darb" type="button" data-t="NT" aria-label="افتح العهد الجديد"><svg class="dar dar-l" viewBox="0 0 26 26" width="14" height="14" fill="none" stroke="#7a5c15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7 L7 19"/><path d="M7 11.5 V19 H14.5"/></svg></button></span></div>
   <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${ck(c)}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
   ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
@@ -1505,7 +1505,16 @@ function viewIndex() {
   </div>
   <div class="tlist" id="tlist"${openT ? '' : ' hidden'}>${tlistHTML}</div>`}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
+  <p class="cap">نص الآيات بترجمة فان دايك: ${ar(canon().length)} سفرًا و${ar(totalCh())} إصحاحًا.</p>
+  <p class="cap">مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتفاسير متعددة لكل إصحاح.</p>
   <div class="actions"><button class="btn" id="aboutBtn" type="button">عن التطبيق</button></div>`, null, true);
+    /* ١٩ ديسمبر ٢٠٢٦ (أبونا): السهمين أزرار فعلية تفتح كارطة العهد بتاعتها */
+    document.querySelectorAll('#dtDeep .darb').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = document.querySelector('.tbtn2[data-t="' + b.getAttribute('data-t') + '"]');
+        if (t) t.click();
+      });
+    });
     const dp = document.getElementById('deep');
     if (dp) dp.onclick = () => { location.hash = '#/s/'; };
     wirePlan();
