@@ -294,7 +294,9 @@ if (urlIdx >= 0) {
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, 'utf8');
     ok(`صفحة ${p}: مفيش skip تلقائي`, !/postMessage\(\s*['"]skip['"]\s*\)/.test(h) && !h.includes('SKIP_WAITING'));
-    ok(`صفحة ${p}: مفيش reload تلقائي بعد controllerchange`, !/controllerchange[\s\S]{0,400}?location\.reload/.test(h));
+    /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك ١٢:١٠): العكس بقى هو الصح — التحديث لازم يوصل لوحده،
+       فالبوابة بتقبل إما reload بعد controllerchange أو تحميل /sw-boot.js المشترك. */
+    if (/name="app-build"/.test(h)) ok(`صفحة ${p}: تحديث ذاتي (reload بعد controllerchange أو sw-boot)`, /controllerchange[\s\S]{0,400}?location\.reload/.test(h) || h.indexOf('sw-boot.js') > -1);
   }
   // بوابة: ستايل فوتر الصفحة الرئيسية ولينك الخصوصية
   {
