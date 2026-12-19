@@ -130,3 +130,6 @@ html[data-theme="night"] .aqt .aqt-foot .credit-name{color:#d98a97}
 .aqt-spw{font-size:.88rem;line-height:1.8;margin:.35rem 0 0;opacity:.9}
 .aqt-exc{margin:.3rem 0 0;padding:0 1.1rem 0 0;font-size:.92rem;line-height:1.9}
 .aqt-spcard{border:1px solid rgba(122,31,43,.35)}
+/* ٢٠٢٦-١٢-٢٠: العربي يمين (مش justify) · LTR يسار */
+.aqt .aqt-spa,.aqt .aqt-spt,.aqt .aqt-spw,.aqt .aqt-spn,.aqt .aqt-exc{text-align:right!important;text-align-last:auto!important}
+.aqt .aqt-spe,.aqt .aqt-spr{text-align:left!important;text-align-last:left!important}

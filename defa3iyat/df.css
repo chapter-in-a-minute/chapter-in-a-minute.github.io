@@ -402,3 +402,9 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 /* ٢٠٢٦-١٢-٢٠: آخر ضبط — ٢٥٨+ على ٣٢٠ */
 .df-art.df-sproul{padding:6px!important}
 .df-sproul .df-sp-q{padding:5px!important}
+/* ٢٠٢٦-١٢-٢٠: LTR بمحاذاة يسار (مش justify) · العربي يمين · شارة reformed في سطر تحت العنوان */
+.df-sproul .df-sp-en,.df-sproul .df-sp-ref{text-align:left!important;text-align-last:left!important}
+.df-sproul .df-sp-ar,.df-sproul .df-sp-t,.df-sproul .df-sp-why,.df-sproul .df-sp-note,.df-sproul .df-sp-meta{text-align:right!important;text-align-last:auto!important}
+.df-sproul .df-sp-head{display:block!important;width:100%!important}
+.df-sproul .df-sp-name{width:100%!important;text-align:right!important}
+.df-sproul .df-sp-badge{display:inline-block!important;margin-top:4px}
