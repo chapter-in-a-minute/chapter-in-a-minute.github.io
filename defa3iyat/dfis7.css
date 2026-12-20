@@ -439,3 +439,16 @@ html[data-theme] body #view#view#view .appbar.df-bar .tt i{
 }
 html[data-theme="dark"] body #view#view#view .appbar.df-bar .tt i,
 html[data-theme="night"] body #view#view#view .appbar.df-bar .tt i{color:#C9A86A!important;-webkit-text-fill-color:#C9A86A!important}
+
+/* v7b — الستارة الفاتحة على شريط الرئيسية (sakinah.css بتستخدم ٨ ids) */
+html[data-theme] body #view#view#view#view#view#view#view#view#view#view .df-toprow,
+html[data-theme] body #view#view#view#view#view#view#view#view#view#view .appbar.df-bar{
+  background:var(--i7-curtain)!important;background-image:var(--i7-curtain)!important;background-color:transparent!important;
+  border-bottom:1px solid rgba(242,223,180,.34)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 12px 28px -20px rgba(40,10,16,.55)!important;
+}
+html[data-theme] body #view#view#view#view#view#view#view#view#view#view .df-toprow .df-cur,
+html[data-theme] body #view#view#view#view#view#view#view#view#view#view .df-toprow .tbtn,
+html[data-theme] body #view#view#view#view#view#view#view#view#view#view .df-toprow .df-bk{
+  color:#F2DFB4!important;-webkit-text-fill-color:#F2DFB4!important;
+}
