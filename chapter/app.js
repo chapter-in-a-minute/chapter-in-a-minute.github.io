@@ -2192,13 +2192,13 @@ async function viewChapter(b, kIn, keepTab) {
         if (bgCh) {
             const put = (arr, cat) => (arr || []).forEach(x => {
                 if (!x || !(x.word || x.place || x.t)) return;
-                items.push({ cat, h: String(x.word || x.place || ''), tr: String(x.translit || ''), verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || '') });
+                items.push({ cat, h: String(x.word || x.place || ''), tr: String(x.translit || ''), verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || ''), ar: String(x.ar_gloss || ''), en: String(x.en_gloss || '') });
             });
             put([].concat(Array.isArray(bgCh.hebrew) ? bgCh.hebrew : [], Array.isArray(bgCh.greek) ? bgCh.greek : []), 'لغوية');
             put(Array.isArray(bgCh.geography) ? bgCh.geography : [], 'جغرافية');
         }
         if (kfCh) (kfCh.sections || []).forEach(x => {
-            items.push({ cat: String(x.cat || ''), h: String(x.h || ''), tr: '', verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || '') });
+            items.push({ cat: String(x.cat || ''), h: String(x.h || ''), tr: '', verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || ''), ar: String(x.ar_gloss || ''), en: String(x.en_gloss || '') });
         });
         const vstart = it => { const m = arDigit(it.verses).match(/\d+/); return m ? +m[0] : 9999; };
         items.sort((a, b) => vstart(a) - vstart(b));
@@ -2229,6 +2229,9 @@ async function viewChapter(b, kIn, keepTab) {
             return `<section class="tfsec kf" data-s="${ds}">`
                 + `<p class="kfmeta">${x.cat ? `<span class="kfcat">${esc(x.cat)}</span>` : ''}${x.verses ? `<span class="sumvs">الآيات ${esc(x.verses)}</span>` : ''}</p>`
                 + (x.h ? `<h3 class="tfh" dir="auto">${esc(x.h)}${x.tr ? ` <span class="bgtr" dir="ltr">${esc(x.tr)}</span>` : ''}</h3>` : '')
+                /* سطر المعنى (طلب أبونا ٢٠ ديسمبر ٢٠٢٦): عربي يمين · إنجليزي شمال · قبل الشرح.
+                   لو الحقلين مش موجودين ما بنعرضش سطر فاضي. */
+                + ((x.ar || x.en) ? `<p class="kfgloss"><span class="kfg-ar" dir="rtl">${esc(x.ar)}</span><span class="kfg-en" dir="ltr" lang="en">${esc(x.en)}</span></p>` : '')
                 + vtxt
                 + paras
                 + (x.src ? `<p class="kfsrc">المصدر: <bdi dir="auto">${esc(x.src)}</bdi></p>` : '')
