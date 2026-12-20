@@ -249,3 +249,12 @@ html[data-v7app="drasat"] body .li{
 html[data-v7app="drasat"] body .li.v7zo{
   background:rgba(176,141,63,.18)!important;
 }
+
+/* العقيدة: تظليل بالتبادل لقوايم النقاط داخل بطاقة القراءة */
+html[data-v7app="bida3"] body .aqt .aqt-art li:nth-child(odd){
+  background:rgba(176,141,63,.18)!important;
+  border-radius:12px!important;
+  padding:10px 12px!important;
+  border:0!important;
+  box-shadow:none!important;
+}
