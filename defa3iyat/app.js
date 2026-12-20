@@ -27,6 +27,9 @@
     try{if(JSON.parse(localStorage.getItem('dfa.settings')||'{}').night==null) s.night=!!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);}catch(e){}
     document.documentElement.setAttribute('data-theme', s.night ? 'night' : 'day');
     document.documentElement.style.setProperty('--fs', s.fs + '%');
+    /* ٢٠ ديسمبر ٢٠٢٦: --fs نسبة مئوية، فـcalc(... * var(--fs)/100) كانت لاغية والنص ما بيتكبّرش.
+       --fsn رقم مجرّد عشان أي font-size يقدر يتحرك مع التكبير. */
+    document.documentElement.style.setProperty('--fsn', String(s.fs || 100));
   }
   function setSettings(s) { save(K_SET, s); applySettings(); }
   function marks() { return load(K_MARK, {}); }
