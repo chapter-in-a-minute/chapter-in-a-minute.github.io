@@ -2194,6 +2194,13 @@ function vBookName(bid) {
     return x ? String(x.name).replace(/^سفر /, '').replace(/^إنجيل /, '').replace(/^رسالة /, '') : bid;
 }
 /* ٢١ ديسمبر ٢٠٢٦: الشواهد — بنود نص فان دايك من بيانات التطبيق وكل واحدة توديك لإصحاحها */
+const SHCH = Object.create(null);
+function getShChapter(bid, cn) {
+    var k = bid + '-' + cn;
+    if (SHCH[k]) return Promise.resolve(SHCH[k]);
+    return vBundleUrl('chapter-' + k).then(function (u) { return fetchGzJSON(u); })
+        .then(function (d) { SHCH[k] = d || {}; return SHCH[k]; });
+}
 function vOpenSh(b, n, vn, items) {
     vCloseSheet();
     var y = window.scrollY;
@@ -2204,16 +2211,29 @@ function vOpenSh(b, n, vn, items) {
     var rows = list.map(function (r) {
         var nm = vBookName(r.b);
         var lbl = nm + ' ' + ar(r.c) + ': ' + ar(r.v) + (r.e ? '-' + ar(r.e) : '');
-        return '<li><a class="vsrow" href="#/b/' + esc(r.b) + '/' + esc(String(r.c)) + '">' + esc(lbl) + '</a></li>';
+        return '<li><a class="vsrow" href="#/b/' + esc(r.b) + '/' + esc(String(r.c)) + '">' + esc(lbl) + '</a>'
+            + '<p class="vstext" data-b="' + esc(r.b) + '" data-c="' + esc(String(r.c)) + '" data-v="' + esc(String(r.v)) + '" data-e="' + esc(String(r.e || '')) + '"></p></li>';
     }).join('');
     ov.innerHTML = '<div class="vsheet" role="dialog" aria-modal="true" aria-label="شواهد — الآية ' + esc(ar(vn)) + '">'
         + '<div class="vsheeth"><b>شواهد — الآية ' + esc(ar(vn)) + '</b><button type="button" class="vsclose" aria-label="إغلاق">✕</button></div>'
         + '<ul class="vslist">' + rows + '</ul>'
-        + '<p class="vattr">الشواهد من OpenBible.info — رخصة CC-BY 4.0</p></div>';
+        + '<p class="vattr">الشواهد من OpenBible.info (CC-BY 4.0) — والقانونية الثانية من Catholic Cross References (ملك عام)</p></div>';
     document.body.appendChild(ov); document.body.style.overflow = 'hidden';
     ov.addEventListener('click', function (e) { if (e.target === ov) vCloseSheet(); });
     var cl = ov.querySelector('.vsclose'); if (cl) cl.onclick = vCloseSheet;
     ov.querySelectorAll('a.vsrow').forEach(function (a) { a.onclick = function () { vCloseSheet(); }; });
+    /* نص فان دايك لكل شاهد — تحميل على الطلب مع كاش (٢١ ديسمبر ٢٠٢٦) */
+    ov.querySelectorAll('.vstext').forEach(function (el) {
+        var rb = el.getAttribute('data-b'), rc = el.getAttribute('data-c');
+        var rv = +el.getAttribute('data-v'), re = +el.getAttribute('data-e') || rv;
+        getShChapter(rb, rc).then(function (d) {
+            var ch = ((d || {})[rc]) || (((d || {})[rb] || {})[rc]) || {};
+            var vs = ch.v || [];
+            var pick = vs.filter(function (x) { return +x.n >= rv && +x.n <= re; });
+            if (!pick.length) return;
+            el.textContent = pick.map(function (x) { return String(x.t || ''); }).join(' ');
+        });
+    });
 }
 /* الآباء/التفسير/القطمارس: نفتح التاب المناسب ونروح على أقرب قسم للبند */
 function vOpenTabSimple(b, n, t, it) {
