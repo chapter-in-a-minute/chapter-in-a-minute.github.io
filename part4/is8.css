@@ -117,4 +117,4 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view{padding-b
 /* v10: مسافة أسفل صفحة القارئ عشان شريط الزووم ما يغطيش الفوتر (٥٨px زي صفحة بند الدفاعيات) */
 html body .treewrap{padding-bottom:58px!important}
 /* v11: نفس المسافة على حاوية التطبيق — آخر فقرة (الفوتر) بره .treewrap */
-html body #app{padding-bottom:58px!important}
+html body .app{padding-bottom:58px!important}
