@@ -120,3 +120,7 @@ html body .treewrap{padding-bottom:58px!important}
 html body .app{padding-bottom:58px!important}
 /* v13: زرار «عودة لأعلى» (#v7top) فوق شريط الزووم بدل ما يتدفن تحته */
 html body #v7top{top:auto!important;bottom:calc(46px + 12px)!important;z-index:61!important}
+
+/* v14 — ٢٠ ديسمبر ٢٠٢٦ (قرار أبونا): شرائح الأسماء في بلوكات النسب ٣ في السطر، بلا قص أي اسم */
+html body #view#view#view#view#view#view#view#view#view#view#view#view .kgroup{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;justify-content:stretch!important;align-items:center!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .kgroup .kname{min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-align:center!important;justify-self:stretch!important}
