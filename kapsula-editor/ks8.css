@@ -78,22 +78,15 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc
   outline:0!important;border-color:#A97B22!important;box-shadow:0 0 0 3px rgba(217,185,120,.35)!important}
 
 /* ── ٦) الفواصل: خطوط ذهبية رفيعة بين كتل الصفحة ── */
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .preview{
-  border-top:1px solid rgba(217,185,120,.55)!important;padding-top:14px!important;margin-top:16px!important}
+/* [اتشال — المعاينة رجعت لأصلها] */
 html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .foot{
   border-top:1px solid rgba(217,185,120,.55)!important;padding-top:10px!important;margin-top:14px!important}
 html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fbar{
   border-top:1px solid rgba(217,185,120,.55)!important;padding-top:8px!important;margin-top:10px!important}
 
 /* ── ٧) النوافذ: سطح أبيض بحد ذهبي ورأس ثابت بلون الورق ── */
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbox,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbox{
-  background:#FFFFFF!important;border:1px solid #D9B978!important;border-radius:18px!important;
-  box-shadow:0 10px 28px rgba(60,30,15,.22)!important}
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbar,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbar{
-  background:#FCF7ED!important;border-bottom:1px solid rgba(217,185,120,.55)!important;
-  box-shadow:none!important;border-radius:18px 18px 0 0!important}
+/* [اتشال — رجعت لأصلها] */
+/* [اتشال — رجعت لأصلها] */
 
 /* ── ٨) الوضع الليلي: نفس الستاندرد (‎#241D17 + ‎#E8C98A) — بيصلّح كروت كانت فاضلة بيضا ── */
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc),
@@ -135,16 +128,8 @@ html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) input[type="text"],
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) select{
   background:#1B1611!important;border-color:rgba(232,201,138,.35)!important;color:#EFE7DA!important;-webkit-text-fill-color:#EFE7DA!important}
-html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbox,
-html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbox,
-html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbox,
-html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbox{
-  background:#241D17!important;border-color:rgba(232,201,138,.4)!important;box-shadow:0 10px 28px rgba(0,0,0,.55)!important}
-html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbar,
-html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbar,
-html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbar,
-html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbar{
-  background:#1F1913!important;border-bottom-color:rgba(232,201,138,.3)!important}
+/* [اتشال — رجعت لأصلها] */
+/* [اتشال — رجعت لأصلها] */
 
 /* ── ٩) مسح شامل للوضع الليلي (طلب أبونا ٢١ ديسمبر): كل نص ليه لون نهار ثابت لازم يتغطى ── */
 /* بكرة التاريخ: الأرقام كانت ‎#6D2230 على ‎#241D17 = ١.٥٢:١ — بقت ذهبية والصف المختار شريط بلون مميز */
@@ -189,3 +174,10 @@ html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .daylbl,
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .daylbl{
   color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+
+/* ── ١٠) المعاينة رجعت لأصلها (طلب أبونا ٢١ ديسمبر): الإطار بلونه الأصلي ‎#E3C98A ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .preview .card{
+  border-color:#E3C98A!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .preview .card,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .preview .card{
+  border-color:#E3C98A!important}
