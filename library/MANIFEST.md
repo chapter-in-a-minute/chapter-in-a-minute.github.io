@@ -28,14 +28,14 @@
 ## قواعد الاستخدام
 1. **مفيش سند من غير رابط.** عمود `الرابط` هو الإثبات؛ أي نسبة غير مؤكدة تُكتب «غير متحقق».
 2. الاقتباس ١٥٠–٢٥٠ حرفًا · جمل كاملة · صفر حروف لاتينية.
-3. **المرساة من نص الآية مش من رقم مكتوب** (أرقام ملطي المطبوعة طلعت غلط ٣/٣ في العينة).
+3. **المرساة من نص الآية مش من رقم مكتوب** (أرقام القمص تادرس يعقوب ملطي المطبوعة طلعت غلط ٣/٣ في العينة).
 4. الترميز: صفحات التفاسير windows-1256 · صفحات الكتاب المقدس UTF-8.
 
 ## النسخة الكاملة
 النسخة الكاملة محفوظة عند المالك في ملف خاص.
 
 ## المصادر
-- فهرس ملطي: `https://st-takla.org/pub_Bible-Interpretations/Tafseer-Al-Keta-Al-Mokadas-index-1-Father-Tadros-Yaacoub-Malaty.html`
+- فهرس القمص تادرس يعقوب ملطي: `https://st-takla.org/pub_Bible-Interpretations/Tafseer-Al-Keta-Al-Mokadas-index-1-Father-Tadros-Yaacoub-Malaty.html`
 - فهرس فكري: `https://st-takla.org/pub_Bible-Interpretations/Tafseer-Al-Keta-Al-Mokadas-index-2-Father-Antonios-Fekry.html`
 - نص الكتاب المقدس: `https://st-takla.org/Bibles/BibleSearch/showChapter.php?book=NN&chapter=NN`
 - غريغوريوس/لوقا: `https://awtar-alsama.com/bible/luke/tafseer-luke-NN/` · المسكين/يوحنا: `https://awtar-alsama.com/bible/john/tafsir-john-NN/`
