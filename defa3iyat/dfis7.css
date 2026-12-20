@@ -9,7 +9,7 @@
   --i7-sh-1:0 1px 1px rgba(74,50,24,.04), 0 6px 16px -12px rgba(74,50,24,.20);
   --i7-sh-2:0 1px 2px rgba(74,50,24,.05), 0 14px 30px -18px rgba(74,50,24,.30);
   --i7-sh-3:0 2px 4px rgba(74,50,24,.06), 0 24px 50px -26px rgba(74,50,24,.40);
-  --i7-curtain:linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%);
+  --i7-curtain:linear-gradient(180deg,#96535E 0%,#8A4E59 46%,#794650 100%);
   --i7-goldline:linear-gradient(90deg,rgba(192,154,46,0),rgba(192,154,46,.55) 16%,rgba(192,154,46,.55) 84%,rgba(192,154,46,0));
   --i7-ease:cubic-bezier(.22,.8,.26,1);
 }
@@ -451,4 +451,12 @@ html[data-theme] body #view#view#view#view#view#view#view#view#view#view .df-top
 html[data-theme] body #view#view#view#view#view#view#view#view#view#view .df-toprow .tbtn,
 html[data-theme] body #view#view#view#view#view#view#view#view#view#view .df-toprow .df-bk{
   color:#F2DFB4!important;-webkit-text-fill-color:#F2DFB4!important;
+}
+
+/* v8 — ٢١ ديسمبر ٢٠٢٦ (قرار أبونا): الشريط النبيتي العلوي يرجع للنبيتي الأصلي بدون نسبة الـ٢٠٪ أبيض (الستارة نفسها زي ما هي) */
+html[data-theme="day"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-toprow,
+html[data-theme="day"] body #view#view#view#view#view#view#view#view#view#view#view#view .appbar.df-bar,
+html[data-theme="day"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-bar{
+  background:linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%)!important;
+  background-image:linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%)!important;
 }
