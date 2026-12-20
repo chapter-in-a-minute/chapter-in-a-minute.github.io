@@ -1386,7 +1386,8 @@ function wireDayTabs() {
     if (a) a.setAttribute('href', '#/aq/' + encodeURIComponent(pick.id));
   }).catch(() => { });
   /* دفاعيات اليوم */
-  fetch('/defa3iyat/data/add1.json').then(r => r.json()).then(d => {
+  /* ٢٠ ديسمبر ٢٠٢٦: فهرس محلي جوّا chapter بدل سحب ملف من تطبيق تاني (قرار أبونا) */
+  fetch('data/df-index.json').then(r => r.json()).then(d => {
     const flat = [];
     Object.keys(d.items || {}).forEach(axis => {
       const ch = d.items[axis] || {};
