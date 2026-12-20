@@ -172,3 +172,10 @@ html body .aqt .aqt-q blockquote p{
 #v7z{inset-inline-start:auto!important;inset-inline-end:14px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
 #v7z button{width:40px!important;height:34px!important;font-size:13px!important}
 html body .df-art,html body .aqt .aqt-art{scroll-margin-bottom:56px}
+
+/* ===== جسر: الأجبية ===== */
+html body .reading p,html body .reading li,html body .reading .cop,html body .reading .ref{
+  font-size:calc(var(--v7-fs) * var(--fsn,100) / 100)!important;
+  line-height:var(--v7-lh)!important;
+}
+html body .reading{max-width:820px}
