@@ -333,3 +333,28 @@ html[data-theme] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .
 html[data-theme] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .modebtn .mico svg{width:21px!important;height:21px!important;overflow:visible!important;display:block!important}
 /* كارت القراءة: مسافة تحت الستارة */
 html[data-theme] body #view#view#view#view#view#view#view#view .reader{margin-top:18px!important}
+
+/* ---- اسم أبونا في الفوتر: خط بنقط واضحة (Amiri) عشان «ويصا» تتقرأ صح ---- */
+@font-face{font-family:'i7-name';src:url('/fonts/amiri-display-700.woff2') format('woff2');font-weight:700;font-display:swap}
+html[data-theme] body body footer.foot .credit-name,
+html[data-theme] body body footer.foot .credit-name *{
+  font-family:'i7-name','Amiri','Noto Naskh Arabic',serif!important;
+  font-size:15.5px!important;line-height:1.7!important;letter-spacing:0!important;
+  color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
+}
+
+/* اسم أبونا — نسخة أقوى في الأولوية */
+html[data-theme] body body body body footer.foot,
+html[data-theme] body body body body footer.foot span.credit-name,
+html[data-theme] body body body body footer.foot span.credit-name span{
+  font-family:'i7-name','Amiri','Noto Naskh Arabic',serif!important;
+  font-size:15.5px!important;line-height:1.75!important;letter-spacing:0!important;
+  color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
+}
+
+/* ---- اسم أبونا في الفوتر: Amiri بنقط واضحة (متحقق على اللايف) ---- */
+footer.foot .credit-name{
+  font-family:'i7-name','Amiri','Noto Naskh Arabic',serif!important;
+  font-size:16px!important;line-height:1.75!important;letter-spacing:0!important;
+}
+footer.foot .dot{display:none!important}

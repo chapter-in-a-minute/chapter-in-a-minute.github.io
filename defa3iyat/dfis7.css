@@ -379,3 +379,9 @@ html[data-theme] body body body body .df-foot span.credit-name span{
   font-size:15.5px!important;line-height:1.75!important;letter-spacing:0!important;
   color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
 }
+
+/* ---- اسم أبونا: المحدد اللي اتأكد على اللايف ---- */
+.df-foot .credit-name{
+  font-family:'i7-name','Amiri','Noto Naskh Arabic',serif!important;
+  font-size:16px!important;line-height:1.75!important;letter-spacing:0!important;
+}
