@@ -2356,7 +2356,7 @@ async function viewChapter(b, kIn, keepTab) {
                 + ((x.ar || x.en) ? `<p class="kfgloss"><span class="kfg-ar" dir="rtl">${esc(x.ar)}</span><span class="kfg-en" dir="ltr" lang="en">${esc(x.en)}</span></p>` : '')
                 + vtxt
                 + paras
-                + (x.src ? `<p class="kfsrc">المصدر: <bdi class="ltr" dir="ltr">${srcHTML(x.src)}</bdi></p>` : '')
+                + (x.src ? `<p class="kfsrc">المصدر: ${srcHTML(x.src)}</p>` : '')
                 + '</section>';
         }).join('');
         body += `<div class="khwrap"><input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">`
@@ -2383,7 +2383,7 @@ async function viewChapter(b, kIn, keepTab) {
                 const sr2 = String((sc && sc.src) || '').trim();
                 if (!tx2 && !ch2) return;
                 const ttl = ch2 + (vs2 ? (ch2 ? ' — ' : '') + vs2 : '');
-                cards.push([ttl || 'خلفية', `<p>${refsHTML(tx2)}</p>` + (sr2 ? `<p class="kfsrc">المصدر: <bdi class="ltr" dir="ltr">${srcHTML(sr2)}</bdi></p>` : ''), ch2 + ' ' + vs2 + ' ' + tx2]);
+                cards.push([ttl || 'خلفية', `<p>${refsHTML(tx2)}</p>` + (sr2 ? `<p class="kfsrc">المصدر: ${srcHTML(sr2)}</p>` : ''), ch2 + ' ' + vs2 + ' ' + tx2]);
             });
             const notes = (jb.note == null ? [] : (Array.isArray(jb.note) ? jb.note : [jb.note])).map(x => String(x).trim()).filter(Boolean);
             const noteHTML = notes.length ? `<div class="notecard" data-s="${esc(notes.join(' '))}"><span class="note-lbl">تنبيه</span>${notes.map(x => `<p>${refsHTML(x)}</p>`).join('')}</div>` : '';

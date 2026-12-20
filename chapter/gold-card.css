@@ -799,3 +799,16 @@ html body:has(.zsh.open,.shw.open,.pshw.open,#tfwsh.open,#aboutOverlay:not([hidd
     white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;
   }
 }
+
+/* ---------- ٢٠ ديسمبر ٢٠٢٦: أزرار آخر الصفحة عراض وبتلف، مش دواير ضيقة ----------
+   القاعدة اللي فوق (٦ تكرارات #app) كانت بتخلّيهم flex:1 1 0 وnowrap، فالتلاتة
+   بيتزنقوا في صف واحد والنص بيخرج. بنسمح باللف وبنجبر عرض ٤٦٪. */
+html body #app#app#app#app#app#app#app main > .actions{
+  display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:stretch!important;
+}
+html body #app#app#app#app#app#app#app main > .actions > .btn{
+  flex:1 1 46%!important;min-inline-size:46%!important;max-inline-size:none!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  min-block-size:50px!important;height:50px!important;padding-inline:10px!important;
+  border-radius:999px!important;font-size:calc(15px*var(--z))!important;
+}

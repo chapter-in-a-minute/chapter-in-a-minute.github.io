@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-20261220-1507">
+<meta name="app-build" content="chapter-20261220-1510">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -315,6 +315,22 @@ footer, .appcredit{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!i
 .appcredit a[href="/privacy/"],.appcredit a[href*="privacy"]{display:block;margin-top:6px}
 /* آخر الصفحة: مساحة تحت سطر الإشراف بقدر الشريط العائم — ٢٠ ديسمبر ٢٠٢٦ */
 .appcredit{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+/* آخر الصفحة: أزرار عراض بتلف بدل دواير ضيقة — ٢٠ ديسمبر ٢٠٢٦ */
+.actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+.actions .btn{flex:1 1 46%!important;min-width:46%!important;max-width:none!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;height:50px!important;min-height:50px!important;
+  border-radius:999px!important;font-size:calc(15px*var(--z))!important}
+/* تابات الإصحاح: تتمدد وتملأ الصف من غير خانة فاضية */
+@media(max-width:699px){
+  html body #app#app#app#app#app#app#app main > .tabs,
+  html body #app#app#app#app#app#app#app .tabs:not(.booktabs){
+    display:flex!important;flex-wrap:wrap!important;grid-template-columns:none!important;gap:7px!important;
+  }
+  html body #app#app#app#app#app#app#app main > .tabs .btn.tabt,
+  html body #app#app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt{
+    flex:1 1 calc(33.333% - 7px)!important;min-width:calc(33.333% - 7px)!important;max-width:none!important;width:auto!important;
+  }
+}
 </style>
 </head>
 <body>
