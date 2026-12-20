@@ -108,3 +108,37 @@ html body .wrap:not(header .wrap) p,html body .wrap:not(header .wrap) li{
   text-align:start;
 }
 @media (min-width:700px){html body .wrap:not(header .wrap){padding:22px 24px}}
+
+/* ===== جسر: عظات مناسبات (٢٠ ديسمبر) — عناصر القراءة بلا صندوق ولا ظل، والفصل hairline =====
+   ملاحظة: التطبيق فيه طبقة vc بأولوية :not(#vc)×٦، فالسيلكتور هنا لازم يعديها. */
+html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item,
+html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item.verse{
+  background:transparent!important;background-image:none!important;background-color:transparent!important;
+  border:0!important;border-bottom:1px solid var(--v7-gold2)!important;
+  border-radius:0!important;box-shadow:none!important;
+  padding:13px 0!important;
+}
+html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item:last-child{
+  border-bottom:0!important;
+}
+html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item .ix{
+  font-size:calc(var(--v7-fs) * var(--v7k,1))!important;
+  line-height:var(--v7-lh)!important;
+  text-align:start!important;
+}
+html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item .in{box-shadow:none!important}
+html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item .ih{margin-bottom:4px!important}
+html body #app .sermon{gap:0!important}
+
+/* مناسبات: الترويسة فيها شعار كبير (٨٤px) + عنوان (٥٨px) = ١٦٣.٦px طبيعي.
+   فرض ٤٨px بيقص الشعار، فبنسيبها بطبيعتها لحد ما أبونا يقرر — البند مسجّل. */
+html[data-v7app="occasions"] body header.top{
+  height:auto!important;min-height:0!important;overflow:visible!important;
+}
+
+/* طبقة الإطار في مناسبات بتترسم على ::after — من غير ما نشيلها البطاقة بتفضل باينة */
+html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item::after,
+html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item::before{
+  content:none!important;background:none!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;display:none!important;
+}

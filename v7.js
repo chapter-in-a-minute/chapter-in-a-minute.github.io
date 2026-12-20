@@ -66,12 +66,25 @@
     if (document.querySelector('#zsb,[data-z],[data-zz],.kbtn,.v7nozoom')) return true;
     var bs = document.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) {
+      if (bs[i].closest && bs[i].closest('#v7z')) continue;
       var t = (bs[i].textContent || '').trim();
       if (t === 'A+' || t === 'A−' || t === 'A-') return true;
     }
     return false;
   }
+  /* عظات مناسبات: التكبير بتاع التطبيق بيغيّر --fs على .sermon، فبنحوّله لنسبة v7 */
+  function occSync() {
+    var sc = document.querySelector('.sermon');
+    if (!sc) return;
+    var raw = (sc.style.getPropertyValue('--fs') || '').trim();
+    var n = parseFloat(raw);
+    if (!n) n = 1.05;
+    sc.style.setProperty('--v7k', (n / 1.05).toFixed(3));
+  }
   function ensure() {
+    occSync();
+    var z0 = document.getElementById('v7z');
+    if (z0 && hasOwnZoom() && z0.parentNode) z0.parentNode.removeChild(z0);  /* التطبيق بقى عنده تكبيره — منسيبش أزرارنا العائمة */
     if (!document.getElementById('v7z') && !hasOwnZoom()) {
       var box = document.createElement('div');
       box.id = 'v7z'; box.className = 'v7zin';
@@ -100,10 +113,15 @@
   }
 
   var APP = (location.pathname.split('/')[1] || '');
+  try { document.documentElement.setAttribute('data-v7app', APP); } catch (e) { }
   function boot() {
     sync();
     if (APP === 'chapter') applyBar();   /* الستائر بتترسم بالجافاسكريبت — منلمسهاش غير في إصحاح */
     ensure();
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-a]') : null;
+      if (b) setTimeout(occSync, 60);
+    }, true);
     try {
       var root = document.getElementById('app') || document.body;
       var t = null;
