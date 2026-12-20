@@ -1176,28 +1176,3 @@ html[data-theme=dark] body #app#app#app#app .apvs .v[data-vlong],html[data-theme
 
 /* 17 ديسمبر 2026 - ازرار ادوات القراءة 44 */
 html body #app#app#app#app .rrow2 .btn{min-height:44px!important}
-
-/* ---------- ٢٠ ديسمبر ٢٠٢٦: أسماء تابات الإصحاح ما تتقسمش نص الكلمة ----------
-   كانت شبكة ٣ أعمدة بعرض ٤٨px، فـ«دفاعيات» و«التفسير» بيتقسموا سطرين.
-   رجّعناها صفّ واحد بيتسحب أفقياً، والزرار بياخد عرض كلمته. */
-@media(max-width:699px){
-  html body #app#app#app#app#app main > .tabs,
-  html body #app#app#app#app#app .tabs:not(.booktabs){
-    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
-    grid-template-columns:none!important;gap:7px!important;padding:4px 2px 8px!important;margin:8px -2px 2px!important;
-    justify-content:flex-start!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-  }
-  html body #app#app#app#app#app main > .tabs::-webkit-scrollbar,
-  html body #app#app#app#app#app .tabs:not(.booktabs)::-webkit-scrollbar{display:none}
-  html body #app#app#app#app#app main > .tabs .btn.tabt,
-  html body #app#app#app#app#app .tabs .btn.tabt{
-    width:auto!important;min-width:0!important;flex:0 0 auto!important;flex-direction:row!important;
-    min-height:42px!important;height:42px!important;padding:0 13px!important;border-radius:999px!important;
-    gap:6px!important;font-size:calc(15px*var(--z))!important;white-space:nowrap!important;
-    overflow:visible!important;text-overflow:clip!important;
-  }
-  html body #app#app#app#app#app main > .tabs .btn.tabt span,
-  html body #app#app#app#app#app .tabs .btn.tabt span{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
-  html body #app#app#app#app#app main > .tabs .btn.tabt .ti,
-  html body #app#app#app#app#app .tabs .btn.tabt .ti{width:17px!important;height:17px!important}
-}

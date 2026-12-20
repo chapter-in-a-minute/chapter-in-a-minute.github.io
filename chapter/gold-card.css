@@ -773,3 +773,29 @@ html body:has(.zsh.open,.shw.open,.pshw.open,#tfwsh.open,#aboutOverlay:not([hidd
   visibility:hidden!important;
   pointer-events:none!important;
 }
+
+/* ---------- ٢٠ ديسمبر ٢٠٢٦: تابات الإصحاح — صفّ واحد، مفيش تراكب ----------
+   gold-card.css كان بيعمل flex:1 1 0 فالأزرار بتتضغط والنص بيخرج فوق اللي جنبه.
+   دلوقتي: flex + nowrap + overflow-x داخل الصف بس، وكل زرار بعرض محتواه. */
+@media(max-width:699px){
+  html body #app#app#app#app#app#app#app main > .tabs,
+  html body #app#app#app#app#app#app#app .tabs:not(.booktabs){
+    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    grid-template-columns:none!important;gap:8px!important;padding:4px 2px 8px!important;margin:8px -2px 2px!important;
+    justify-content:flex-start!important;scroll-snap-type:none!important;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  html body #app#app#app#app#app#app#app main > .tabs::-webkit-scrollbar,
+  html body #app#app#app#app#app#app#app .tabs:not(.booktabs)::-webkit-scrollbar{display:none}
+  html body #app#app#app#app#app#app#app main > .tabs .btn.tabt,
+  html body #app#app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt{
+    flex:0 0 auto!important;width:auto!important;min-width:max-content!important;max-width:none!important;
+    height:42px!important;min-height:42px!important;padding:0 13px!important;border-radius:999px!important;
+    white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+    font-size:calc(15px*var(--z))!important;position:static!important;
+  }
+  html body #app#app#app#app#app#app#app main > .tabs .btn.tabt span,
+  html body #app#app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt span{
+    white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;
+  }
+}

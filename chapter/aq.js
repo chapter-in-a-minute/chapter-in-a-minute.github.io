@@ -451,7 +451,8 @@
     var apwEl = document.querySelector('main .apw');
     var apwHas = !!(apwEl && apwEl.textContent.replace(/\s+/g, '').length);
     if (!ids.length && apwHas) { host.innerHTML = ''; return; }
-    var h = '<h3 class="aph">بنود عقيدة في هذا الإصحاح <span class="aqhn">' + esc(String(ids.length)) + '</span></h3>';
+    /* عدد صفر = مفيش عنوان، الرسالة والزرار بس (٢٠ ديسمبر ٢٠٢٦) */
+    var h = ids.length ? '<h3 class="aph">بنود عقيدة في هذا الإصحاح <span class="aqhn">' + esc(String(ids.length)) + '</span></h3>' : '';
     if (ids.length) {
       var cards = ids.map(function (id) {
         var it = meta[id];
