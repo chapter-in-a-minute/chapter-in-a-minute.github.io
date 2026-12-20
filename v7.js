@@ -62,8 +62,10 @@
   }
   function zoom(delta) { FS = Math.min(220, Math.max(70, FS + delta)); sync(); }
 
+  var APPZOOM = false;  /* التطبيق شاف له أزرار تكبير في أي شاشة — مش هنحط أزرار عائمة فوق النص */
   function hasOwnZoom() {
-    if (document.querySelector('#zsb,[data-z],[data-zz],.kbtn,.v7nozoom')) return true;
+    if (document.querySelector('#zsb,[data-z],[data-zz],[data-act="fsp"],[data-act="fsm"],.df-tb,.kbtn,.v7nozoom')) { APPZOOM = true; return true; }
+    if (APPZOOM) return true;
     var bs = document.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) {
       if (bs[i].closest && bs[i].closest('#v7z')) continue;

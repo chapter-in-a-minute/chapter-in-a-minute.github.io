@@ -74,6 +74,11 @@ html body header.top{
   height:var(--v7-bar,48px)!important;min-height:0!important;padding:3px 0!important;
   overflow:hidden!important;align-items:center!important;
 }
+/* قرار ٢٠ ديسمبر: مفيش تطبيق ترويسته تتغيّر قبل ما أبونا يقرر.
+   الـ٤٨px مقاس ومتأكد في إصحاح وقديسين بس؛ أي تطبيق تاني بياخد ارتفاعه الطبيعي. */
+html[data-v7app]:not([data-v7app="chapter"]):not([data-v7app="saints"]) body header.top{
+  height:auto!important;min-height:0!important;overflow:visible!important;
+}
 html body header.top .wrap{gap:6px!important;align-items:center!important;padding:0 10px!important}
 html body header.top .ib img{width:26px!important;height:26px!important}
 html body header.top h1{font-size:calc(16px*var(--z))!important;line-height:1.2!important;padding-block:0!important}
@@ -141,4 +146,16 @@ html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .it
 html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item::before{
   content:none!important;background:none!important;background-image:none!important;
   border:0!important;box-shadow:none!important;display:none!important;
+}
+
+/* ===== جسر: الدفاعيات — النص على توكنز v7 (df3.css بيستخدم #view×٦، فالسيلكتور لازم يعديه) ===== */
+html body #view#view#view#view#view#view .df-art p{
+  font-size:calc(var(--v7-fs) * var(--fsn,100) / 100)!important;
+  line-height:var(--v7-lh)!important;
+  text-align:start;
+}
+html body #view#view#view#view#view#view .df-art .df-obj p,
+html body #view#view#view#view#view#view .df-art .df-sec p{
+  font-size:calc(var(--v7-fs) * var(--fsn,100) / 100)!important;
+  line-height:var(--v7-lh)!important;
 }
