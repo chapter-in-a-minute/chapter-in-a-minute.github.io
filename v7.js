@@ -22,12 +22,13 @@
       e.style.setProperty('font-size', FONT, 'important');
       e.style.setProperty('line-height', LH, 'important');
       e.style.setProperty('color', VERSE, 'important');
-      e.style.setProperty('border', '0', 'important');
-      e.style.setProperty('border-bottom', '1px solid #f2ebdd', 'important');
-      e.style.setProperty('border-radius', '0', 'important');
-      e.style.setProperty('background', 'transparent', 'important');
-      e.style.setProperty('box-shadow', 'none', 'important');
-      e.style.setProperty('padding', '10px 4px', 'important');
+      /* صندوق الآية — منقول بالحرف من `.item.verse` بتاع مناسبات (تصميم أبونا) */
+      e.style.setProperty('border', '1.5px solid #b08d3f', 'important');
+      e.style.setProperty('border-radius', '18px', 'important');
+      e.style.setProperty('background', 'linear-gradient(180deg,#f0e7d4,#fffdf7 70%)', 'important');
+      e.style.setProperty('box-shadow', '0 2px 10px rgba(90,60,30,.10)', 'important');
+      e.style.setProperty('padding', '14px 16px', 'important');
+      e.style.setProperty('margin', '0 0 8px', 'important');
     });
     styleAll('#vlist .v > b', function (e) { e.style.setProperty('color', INK, 'important'); });
   }
