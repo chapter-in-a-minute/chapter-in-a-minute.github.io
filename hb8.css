@@ -1,0 +1,96 @@
+/* ===== بيت أبويا — v8: نظام «إصحاح × دقيقة» على الستاندرد المقيس من اللايف (٢١ ديسمبر ٢٠٢٦)
+   المرجع: part4/is8.css?v=13 و defa3iyat/dfis8.css?v=14c
+   نهار: سطح #FFFFFF · كتابة #7C2233 · حد 1px #D9B978 · radius 999 · ظل 0 2px 6px rgba(90,60,30,.10)
+   أساسي: #6D2230 + #E8C98A · ليل: #241D17 + #E8C98A + حد rgba(232,201,138,.4)
+   قواعد أبونا: ٢٠٪ أبيض على الخلفيات · الستارة هيدر علوي مثبت ذهبي · أزرار مش شرائط · أرقام إنجليزية. */
+
+/* ── ١) ٢٠٪ أبيض: الورق ‎#FBF5E9 ← ‎#FCF7ED · الهيدر ‎#6D2230 ← ‎#8A4E59 (‎+٢٠٪ لكل قناة) ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc),
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .wrap{
+  background:#FCF7ED!important;background-image:none!important}
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr{
+  background:#6D2230!important;background-image:none!important}
+
+/* ── ٢) الستارة العلوية: الشريط المثبت بقى ستارة الستاندرد (تدرّج + ذهبي) ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appbar-chip.appbar-chip{
+  height:52px!important;min-height:52px!important;
+  background:linear-gradient(180deg,#96535E 0%,#8A4E59 46%,#794650 100%)!important;
+  border:0!important;border-bottom:1px solid rgba(242,223,180,.55)!important;border-radius:0!important;
+  color:#F2DFB4!important;-webkit-text-fill-color:#F2DFB4!important;
+  box-shadow:0 2px 10px rgba(60,20,25,.35)!important;font-weight:700!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appbar-chip.appbar-chip *{color:#F2DFB4!important;-webkit-text-fill-color:#F2DFB4!important}
+
+/* ── ٣) الأزرار السريعة: حبّات الستاندرد، ٣ في السطر على الموبايل ── */
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .qbtn{
+  background:#FFFFFF!important;background-image:none!important;
+  border:1px solid #D9B978!important;border-radius:16px!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important;
+  width:auto!important;min-width:0!important;
+  transition:transform .12s,box-shadow .18s,border-color .18s}
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .qbtn:active{transform:scale(.96);box-shadow:0 4px 12px rgba(109,34,48,.18)!important}
+
+/* ── ٤) كروت الأقسام ── */
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card{
+  background:#FFFFFF!important;background-image:none!important;
+  border:1px solid #D9B978!important;border-radius:16px!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important;
+  transition:transform .12s,box-shadow .18s,border-color .18s}
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card:active{transform:scale(.97);box-shadow:0 4px 12px rgba(109,34,48,.18)!important}
+
+/* ── ٥) زر «عن التطبيق» ── */
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #aboutBtn{
+  background:#FFFFFF!important;background-image:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important;
+  border:1px solid #A97B22!important;border-radius:999px!important;font-weight:700!important;box-shadow:none!important}
+
+/* ── ٦) البحث: سطح أبيض بحد ذهبي (كان كده، اتثبّت على الستاندرد) ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) input#q,
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sbox input{
+  background:#FFFFFF!important;border:1px solid #D9B978!important;color:#3B2A22!important;-webkit-text-fill-color:#3B2A22!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
+
+/* ── ٧) الفواصل: خطوط ذهبية رفيعة بين الأقسام ── */
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sec-h{border-bottom:1px solid rgba(217,185,120,.55)!important;padding-bottom:6px!important;margin-bottom:10px!important}
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #aboutBtn{margin-top:14px!important}
+html body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appcredit{border-top:1px solid rgba(217,185,120,.55)!important;padding-top:10px!important}
+
+/* ── ٨) الوضع الليلي: مسح شامل — كانت الكروت والبحث والأزرار فاضلة بيضا ── */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc),
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc),
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .wrap,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .wrap{
+  background:#171310!important;color:#EFE7DA!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.aerf-hdr{
+  background:#6D2230!important;background-image:none!important}
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card,
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .qbtn,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .qbtn{
+  background:#241D17!important;background-image:none!important;
+  border-color:rgba(232,201,138,.4)!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important;color:#EFE7DA!important}
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .qbtn *,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .qbtn *{
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card *,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card *{
+  color:#EFE7DA!important;-webkit-text-fill-color:#EFE7DA!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) input#q,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) input#q,
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sbox input,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sbox input{
+  background:#241D17!important;border-color:rgba(232,201,138,.4)!important;color:#EFE7DA!important;-webkit-text-fill-color:#EFE7DA!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #aboutBtn,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #aboutBtn{
+  background:#241D17!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important;border-color:rgba(217,179,106,.75)!important}
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sec-h,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sec-h{
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;border-bottom-color:rgba(232,201,138,.3)!important}
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appcredit,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appcredit,
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appcredit *,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appcredit *{
+  border-top-color:rgba(232,201,138,.3)!important;color:#C9B79C!important;-webkit-text-fill-color:#C9B79C!important}
+html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name,
+html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name{
+  color:#D9B978!important;-webkit-text-fill-color:#D9B978!important}
