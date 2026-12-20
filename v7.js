@@ -55,14 +55,22 @@
 
   function sync() {
     d.style.setProperty('--fsn', String(FS));
-    d.style.setProperty('--z', String(FS / 100));
+    /* ممنوع نلمس --z خالص: التطبيقات بتضبطه بنفسها وكتير منها بيبدأ على ١٢٩٪ */
     try { localStorage.setItem('v7.fs', String(FS)); } catch (e) { }
     apply();
   }
   function zoom(delta) { FS = Math.min(220, Math.max(70, FS + delta)); sync(); }
 
+  function hasOwnZoom() {
+    var bs = document.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var t = (bs[i].textContent || '').trim();
+      if (t === 'A+' || t === 'A−' || t === 'A-') return true;
+    }
+    return false;
+  }
   function ensure() {
-    if (!document.getElementById('v7z')) {
+    if (!document.getElementById('v7z') && !hasOwnZoom()) {
       var box = document.createElement('div');
       box.id = 'v7z'; box.className = 'v7zin';
       var mk = function (id, txt, dlt, label) {
@@ -89,8 +97,11 @@
     }
   }
 
+  var APP = (location.pathname.split('/')[1] || '');
   function boot() {
-    sync(); applyBar(); ensure();
+    sync();
+    if (APP === 'chapter') applyBar();   /* الستائر بتترسم بالجافاسكريبت — منلمسهاش غير في إصحاح */
+    ensure();
     try {
       var root = document.getElementById('app') || document.body;
       var t = null;

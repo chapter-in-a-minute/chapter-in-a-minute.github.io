@@ -95,3 +95,16 @@ html[data-theme="dark"] #v7z button,html[data-theme="night"] #v7z button{backgro
 #v7z.v7zin{display:flex;gap:6px;flex:0 0 auto}
 #v7z.v7zin button{height:38px;min-width:46px;border-radius:999px;border:1px solid var(--v7-gold);
  background:var(--v7-card);color:var(--v7-ink);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;padding:0 10px}
+
+/* ===== جسر: كل القديسين ===== */
+html body > .wrap{
+  background:var(--v7-card);border:1px solid var(--v7-gold);border-radius:var(--v7-radius);
+  box-shadow:var(--v7-shadow);margin:10px 12px 18px;padding:18px 17px;
+}
+html[data-theme="dark"] body > .wrap{background:#241d17;border-color:#3A332C}
+html body > .wrap p,html body > .wrap li{
+  font-size:calc(var(--v7-fs) * var(--fsn,100) / 100);
+  line-height:var(--v7-lh);
+  text-align:start;
+}
+@media (min-width:700px){html body > .wrap{padding:22px 24px}}
