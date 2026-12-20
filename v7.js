@@ -33,6 +33,7 @@
   }
 
   function applyBar() {
+    if ((location.pathname.split('/')[1] || '') !== 'chapter') return;  /* الستائر بتترسم بالجافاسكريبت — منلمسهاش غير في إصحاح */
     var hd = document.querySelector('header.top');
     if (!hd) return;
     hd.style.setProperty('height', '48px', 'important');
