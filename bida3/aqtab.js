@@ -75,7 +75,7 @@
     var s = settings();
     return '<div class="aqt-cur">' +
       '<a class="aqt-bk" href="' + (back || '#/') + '" aria-label="رجوع">' + I_BACK + '</a>' +
-      '<span class="aqt-name">العقيدة</span>' +
+      '<span class="aqt-name">عقيدتنا الأرثوذكسية</span>' +
       '<div class="aqt-tools">' +
       '<button class="aqt-tb" type="button" data-aq="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="aqt-tb" type="button" data-aq="fsp" aria-label="تكبير الخط">A+</button>' +
@@ -109,7 +109,7 @@
     var h = curtain('#/');
     h += '<div class="aqt-head">' +
       '<img src="icons/icon-192.png" alt="" width="72" height="72">' +
-      '<h1>العقيدة</h1>' +
+      '<h1>عقيدتنا الأرثوذكسية</h1>' +
       '<p>العقيدة القبطية الأرثوذكسية في خمسة عشر بابًا — من الكتاب والآباء وكتّاب كنيستنا. لكل بند سؤاله أو اعتراضه، والرد، وآياته، وشاهد حرفي.</p>' +
       '</div>';
     if (last && last.t && (last.b || last.id)) {
