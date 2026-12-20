@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-20261220-1427">
+<meta name="app-build" content="chapter-20261220-1429">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -267,6 +267,8 @@ html[data-theme=dark] .kfgloss .kfg-en{color:#cbbfa8}
 /* شيب فلتر الخلفية وشيب الآيات: الكلمة ما تتقسمش (٢٠ ديسمبر ٢٠٢٦) */
 .khchips .kfc,.vchips .vchip{white-space:nowrap!important;min-width:max-content!important;word-break:normal!important;overflow-wrap:normal!important}
 .khchips .kfc span{white-space:nowrap}
+/* عزل الاتيني/الأرقام في سطر المصدر (bidi) — ٢٠ ديسمبر ٢٠٢٦ */
+.kfsrc bdi.ltr{unicode-bidi:isolate;direction:ltr}
 </style>
 </head>
 <body>

@@ -1966,6 +1966,25 @@ const VL_BOOKS = { jn1: 1, jn2: 1, jn3: 1 };
 const VL_LABEL = { bg: 'الخلفيات', def: 'الدفاعيات', aq: 'العقيدة' };
 const VL_ORDER = ['bg', 'def', 'aq'];
 let VLDATA = null;
+/* سطر المصدر: لاتيني وأرقام جوه سطر عربي بيتقلبوا (bidi) — ٢٠ ديسمبر ٢٠٢٦.
+   كل مقطع لاتيني/أرقام بيتلف في <bdi dir="ltr"> معزول، فـ«Strong H6726» تفضل وحدة واحدة
+   والنقطة تفضل في آخر السطر. */
+function srcHTML(s) {
+    const isAr = t => /[\u0600-\u06FF]/.test(t);
+    const toks = String(s || '').split(/\s+/).filter(Boolean);
+    let out = '', run = [];
+    const flush = () => {
+        if (!run.length) return;
+        out += (out ? ' ' : '') + '<bdi class="ltr" dir="ltr">' + esc(run.join(' ')) + '</bdi>';
+        run = [];
+    };
+    toks.forEach(t => {
+        if (isAr(t)) { flush(); out += (out ? ' ' : '') + esc(t); }
+        else run.push(t);
+    });
+    flush();
+    return out;
+}
 function getVerseLinks() {
     if (VLDATA) return Promise.resolve(VLDATA);
     return fetch('data/verse-links-john.json').then(r => r.ok ? r.json() : { books: {} })
@@ -2234,7 +2253,7 @@ async function viewChapter(b, kIn, keepTab) {
                 + ((x.ar || x.en) ? `<p class="kfgloss"><span class="kfg-ar" dir="rtl">${esc(x.ar)}</span><span class="kfg-en" dir="ltr" lang="en">${esc(x.en)}</span></p>` : '')
                 + vtxt
                 + paras
-                + (x.src ? `<p class="kfsrc">المصدر: <bdi dir="auto">${esc(x.src)}</bdi></p>` : '')
+                + (x.src ? `<p class="kfsrc">المصدر: <bdi class="ltr" dir="ltr">${srcHTML(x.src)}</bdi></p>` : '')
                 + '</section>';
         }).join('');
         body += `<div class="khwrap"><input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">`
@@ -2261,7 +2280,7 @@ async function viewChapter(b, kIn, keepTab) {
                 const sr2 = String((sc && sc.src) || '').trim();
                 if (!tx2 && !ch2) return;
                 const ttl = ch2 + (vs2 ? (ch2 ? ' — ' : '') + vs2 : '');
-                cards.push([ttl || 'خلفية', `<p>${refsHTML(tx2)}</p>` + (sr2 ? `<p class="kfsrc">المصدر: <bdi dir="auto">${esc(sr2)}</bdi></p>` : ''), ch2 + ' ' + vs2 + ' ' + tx2]);
+                cards.push([ttl || 'خلفية', `<p>${refsHTML(tx2)}</p>` + (sr2 ? `<p class="kfsrc">المصدر: <bdi class="ltr" dir="ltr">${srcHTML(sr2)}</bdi></p>` : ''), ch2 + ' ' + vs2 + ' ' + tx2]);
             });
             const notes = (jb.note == null ? [] : (Array.isArray(jb.note) ? jb.note : [jb.note])).map(x => String(x).trim()).filter(Boolean);
             const noteHTML = notes.length ? `<div class="notecard" data-s="${esc(notes.join(' '))}"><span class="note-lbl">تنبيه</span>${notes.map(x => `<p>${refsHTML(x)}</p>`).join('')}</div>` : '';
