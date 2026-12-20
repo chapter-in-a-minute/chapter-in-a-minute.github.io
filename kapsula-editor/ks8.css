@@ -1,0 +1,190 @@
+/* ===== صياغة — v8: نظام «إصحاح × دقيقة» على الستاندرد المقيس من اللايف (٢١ ديسمبر ٢٠٢٦)
+   المرجع: part4/is8.css?v=13 و defa3iyat/dfis8.css?v=14c
+   نهار: سطح #FFFFFF · كتابة #7C2233 · حد 1px #D9B978 · radius 999 · ظل 0 2px 6px rgba(90,60,30,.10)
+   أساسي: #6D2230 + #E8C98A · ليل: #241D17 + #E8C98A + حد rgba(232,201,138,.4)
+   قواعد أبونا المطبَّقة: ٢٠٪ أبيض على الخلفيات · صياغة بلا ستارة وبلا زر رجوع (قراره) · أرقام إنجليزية. */
+
+/* ── ١) ٢٠٪ أبيض على الورق: ‎#FBF5E9 ← ‎#FCF7ED (‎+٢٠٪ لكل قناة) ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc),
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .wrap{
+  background:#FCF7ED!important;background-image:none!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .wrap{
+  border-color:#D9B978!important;border-radius:20px!important;box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
+
+/* ── ٢) الهيدر: سطح أبيض رفيع بخط ذهبي تحته (بلا ستارة — قرار أبونا) ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr{
+  background:#FFFFFF!important;background-image:none!important;
+  border:1px solid #D9B978!important;border-radius:16px!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important;
+  padding:8px 12px 10px!important;margin:0 0 12px!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr .ed-ttl{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  color:#6B5C53!important;-webkit-text-fill-color:#6B5C53!important;font-size:12.5px!important;font-weight:400!important;line-height:1.35!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr .ed-ttl span{
+  display:block!important;color:#6B5C53!important;-webkit-text-fill-color:#6B5C53!important;font-size:12.5px!important;font-weight:400!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr .ed-ttl b{
+  display:block!important;color:#6D2230!important;-webkit-text-fill-color:#6D2230!important;
+  font-size:19.2px!important;font-weight:700!important;line-height:1.25!important;margin:0 0 1px!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #tb{
+  background:#FFFFFF!important;background-image:none!important;border:1px solid #A97B22!important;
+  border-radius:999px!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important;box-shadow:none!important}
+
+/* ── ٣) الكروت: سطح أبيض · حد ذهبي 1px · radius 16 · ظل الستاندرد ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card{
+  background:#FFFFFF!important;background-image:none!important;
+  border:1px solid #D9B978!important;border-radius:16px!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
+
+/* ── ٤) الأزرار: الستاندرد حرفيًا ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .btn,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.btn{
+  background:#6D2230!important;background-image:none!important;border:1px solid #6D2230!important;
+  border-radius:999px!important;color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
+  box-shadow:0 4px 12px rgba(109,34,48,.26)!important;font-weight:700!important;
+  transition:background .18s,color .18s,border-color .18s,transform .12s}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .btn.ghost,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.btn.ghost{
+  background:#FFFFFF!important;background-image:none!important;border:1px solid #A97B22!important;
+  color:#7C2233!important;-webkit-text-fill-color:#7C2233!important;box-shadow:none!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .btn:active,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .btn.ghost:active{transform:scale(.96)}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palbtn{
+  background:#FFFFFF!important;background-image:none!important;border:1px solid #A97B22!important;
+  border-radius:999px!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important;
+  box-shadow:none!important;font-weight:700!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palbtn.on{
+  background:#6D2230!important;border-color:#6D2230!important;color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+/* دوائر الألوان: حد ذهبي رفيع، والمختار حلقة نبيتي */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chip{
+  border:1px solid #D9B978!important;box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chip.on,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chip[aria-pressed="true"]{
+  box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #6D2230,0 2px 6px rgba(90,60,30,.10)!important}
+/* شريحة اليوم: حبّة بالستاندرد */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .daychip{
+  background:#FFFFFF!important;background-image:none!important;border:1px solid #D9B978!important;
+  border-radius:999px!important;color:#6D2230!important;-webkit-text-fill-color:#6D2230!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important;font-weight:700!important}
+
+/* ── ٥) الحقول: سطح أبيض بحد ذهبي ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) textarea,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) input[type="text"],
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) select{
+  background:#FFFFFF!important;border:1px solid #D9B978!important;border-radius:14px!important;
+  color:#3B2A22!important;-webkit-text-fill-color:#3B2A22!important;box-shadow:none!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) textarea:focus,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) input:focus,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) select:focus{
+  outline:0!important;border-color:#A97B22!important;box-shadow:0 0 0 3px rgba(217,185,120,.35)!important}
+
+/* ── ٦) الفواصل: خطوط ذهبية رفيعة بين كتل الصفحة ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .preview{
+  border-top:1px solid rgba(217,185,120,.55)!important;padding-top:14px!important;margin-top:16px!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .foot{
+  border-top:1px solid rgba(217,185,120,.55)!important;padding-top:10px!important;margin-top:14px!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fbar{
+  border-top:1px solid rgba(217,185,120,.55)!important;padding-top:8px!important;margin-top:10px!important}
+
+/* ── ٧) النوافذ: سطح أبيض بحد ذهبي ورأس ثابت بلون الورق ── */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbox,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbox{
+  background:#FFFFFF!important;border:1px solid #D9B978!important;border-radius:18px!important;
+  box-shadow:0 10px 28px rgba(60,30,15,.22)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbar,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbar{
+  background:#FCF7ED!important;border-bottom:1px solid rgba(217,185,120,.55)!important;
+  box-shadow:none!important;border-radius:18px 18px 0 0!important}
+
+/* ── ٨) الوضع الليلي: نفس الستاندرد (‎#241D17 + ‎#E8C98A) — بيصلّح كروت كانت فاضلة بيضا ── */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc),
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc),
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .wrap,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .wrap{
+  background:#171310!important;color:#EFE7DA!important;border-color:rgba(232,201,138,.4)!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card{
+  background:#241D17!important;background-image:none!important;border-color:rgba(232,201,138,.4)!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.45)!important;color:#EFE7DA!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr{
+  background:#241D17!important;border-color:rgba(232,201,138,.4)!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr .ed-ttl,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr .ed-ttl b,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr .ed-ttl,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr .ed-ttl b{
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #tb,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #tb{
+  background:#241D17!important;border-color:rgba(217,179,106,.75)!important;color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .btn.ghost,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .btn.ghost,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palbtn,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palbtn{
+  background:#241D17!important;border-color:rgba(217,179,106,.75)!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chip,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chip{
+  border-color:rgba(232,201,138,.45)!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .daychip,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .daychip{
+  background:#241D17!important;border-color:rgba(232,201,138,.4)!important;color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) textarea,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) input[type="text"],
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) select,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) textarea,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) input[type="text"],
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) select{
+  background:#1B1611!important;border-color:rgba(232,201,138,.35)!important;color:#EFE7DA!important;-webkit-text-fill-color:#EFE7DA!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbox,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbox,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbox,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbox{
+  background:#241D17!important;border-color:rgba(232,201,138,.4)!important;box-shadow:0 10px 28px rgba(0,0,0,.55)!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbar,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbar,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pvbar,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ovbar{
+  background:#1F1913!important;border-bottom-color:rgba(232,201,138,.3)!important}
+
+/* ── ٩) مسح شامل للوضع الليلي (طلب أبونا ٢١ ديسمبر): كل نص ليه لون نهار ثابت لازم يتغطى ── */
+/* بكرة التاريخ: الأرقام كانت ‎#6D2230 على ‎#241D17 = ١.٥٢:١ — بقت ذهبية والصف المختار شريط بلون مميز */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .whi,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .whi{
+  color:#C9B79C!important;-webkit-text-fill-color:#C9B79C!important;opacity:1!important;background:transparent!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .whi[aria-selected="true"],
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .whi[aria-selected="true"]{
+  color:#F2DFB4!important;-webkit-text-fill-color:#F2DFB4!important;
+  background:#4E3629!important;border-radius:8px!important;opacity:1!important}
+/* سطر الحقوق: كان ‎#6D2230 على ‎#171310 = ١.٦٩:١ */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) p.credit,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) p.credit{
+  color:#D9B978!important;-webkit-text-fill-color:#D9B978!important}
+/* شرح الهيدر: كان ‎#6B5C53 على ‎#241D17 = ٢.٦:١ */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr .ed-ttl span,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ed-hdr .ed-ttl span{
+  color:#C9B79C!important;-webkit-text-fill-color:#C9B79C!important}
+/* التلميحات والشارات الصغيرة */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hint,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hint,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palhint,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palhint,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .dlhelp,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .dlhelp{
+  color:#B9A98F!important;-webkit-text-fill-color:#B9A98F!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .badge,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .badge{
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;background:#2A2119!important;border-color:rgba(232,201,138,.4)!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .foot,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .foot,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fbar,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fbar{
+  color:#C9B79C!important;-webkit-text-fill-color:#C9B79C!important;border-top-color:rgba(232,201,138,.3)!important}
+/* عناوين الكروت والقوائم */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card h3,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card h3,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .lbl,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .lbl,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .daylbl,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .daylbl{
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
