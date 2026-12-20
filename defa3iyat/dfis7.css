@@ -397,3 +397,11 @@ html[data-theme] body #view#view#view#view#view#view .df-sec-fq,
 html[data-theme] body #view#view#view#view#view#view .df-refsec{padding:8px 10px!important;margin:0 0 8px!important}
 html[data-theme] body #view#view#view#view#view#view nav.df-idx{margin:0 0 8px!important;padding:9px 10px 9px!important}
 html[data-theme] body #view#view#view#view#view#view a.df-next{margin:10px 0 0!important;padding:12px 14px!important}
+
+/* ---- v6: دايرة رقم المحور تتوسع لو النص أكتر من رقم (زي «٧٣ سفر») ---- */
+html[data-theme] body #view#view#view#view#view#view .df-ax .df-axn{
+  width:auto!important;min-width:42px!important;height:auto!important;min-height:42px!important;
+  padding:4px 9px!important;line-height:1.15!important;white-space:nowrap!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;box-sizing:border-box!important;
+}
