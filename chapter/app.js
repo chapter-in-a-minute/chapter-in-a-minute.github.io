@@ -1995,6 +1995,63 @@ function vChipHref(t, it) {
     if (t === 'def') return '/defa3iyat/#/i/' + encodeURIComponent(it.b || 'joh') + '/' + encodeURIComponent(it.id);
     return '#';
 }
+/* القايمة اللي بتفتح جوه الإصحاح لما تدوس على شيب — ٢٠ ديسمبر ٢٠٢٦.
+   أبونا: «الشيب مش يطلّعنا لأقسام خارجية». الشيب بيفتح بنود الآية دي بس،
+   والقايمة بتقفل وترجّعك لنفس مكانك في الإصحاح. */
+var VSHEET = null;
+function vCloseSheet() {
+    var ov = document.getElementById('vsheetov');
+    if (!ov) return;
+    var y = +ov.dataset.y || 0;
+    ov.remove();
+    document.body.style.overflow = '';
+    VSHEET = null;
+    window.scrollTo(0, y);
+}
+function vOpenSheet(b, n, vn, t, items) {
+    vCloseSheet();
+    var y = window.scrollY;
+    var ov = document.createElement('div');
+    ov.id = 'vsheetov';
+    ov.className = 'vsheetov';
+    ov.dataset.y = String(y);
+    var rows = items.map(function (it) {
+        var title = it.ti || it.id;
+        if (t === 'bg') {
+            var k = String(it.id).split(':').pop();
+            return '<li><button type="button" class="vsrow" data-vbg="' + esc(it.id) + '">خلفية ' + esc(ar(k)) + '</button></li>';
+        }
+        var href = t === 'aq'
+            ? '../bida3/#/aq/i/' + encodeURIComponent(it.b) + '/' + encodeURIComponent(it.id)
+            : '/defa3iyat/#/i/' + encodeURIComponent(it.b || 'joh') + '/' + encodeURIComponent(it.id);
+        return '<li><a class="vsrow" href="' + href + '">' + esc(title) + '</a></li>';
+    }).join('');
+    ov.innerHTML = '<div class="vsheet" role="dialog" aria-modal="true" aria-label="' + VL_LABEL[t] + ' — الآية ' + esc(ar(vn)) + '">'
+        + '<div class="vsheeth"><b>' + VL_LABEL[t] + ' — الآية ' + esc(ar(vn)) + '</b>'
+        + '<button type="button" class="vsclose" aria-label="إغلاق">✕</button></div>'
+        + '<ul class="vslist">' + rows + '</ul></div>';
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+    VSHEET = { b: b.id, n: n, vn: vn, t: t };
+    ov.addEventListener('click', function (e) { if (e.target === ov) vCloseSheet(); });
+    var cl = ov.querySelector('.vsclose');
+    if (cl) cl.onclick = vCloseSheet;
+    ov.querySelectorAll('[data-vbg]').forEach(function (btn) {
+        btn.onclick = function () {
+            var id = btn.getAttribute('data-vbg');
+            vCloseSheet();
+            var tb = document.querySelector('[data-tab="bg"]');
+            if (tb) tb.click();
+            setTimeout(function () { vScrollToBg(id); }, 400);
+        };
+    });
+}
+function vScrollToBg(id) {
+    var kind = String(id).split(':')[2] || '';
+    var nodes = [].slice.call(document.querySelectorAll('.tfsec.kf'));
+    var hit = nodes.filter(function (x) { return /لغوي|جغراف/.test(x.textContent || '') && x.querySelector('.kfgloss'); })[0] || nodes[0];
+    if (hit) hit.scrollIntoView({ block: 'start' });
+}
 function vChipsMount(b, n) {
     if (!VL_BOOKS[b.id]) return;
     getVerseLinks().then(d => {
@@ -2008,14 +2065,11 @@ function vChipsMount(b, n) {
             VL_ORDER.forEach(t => {
                 const g = items.filter(x => x.t === t);
                 if (!g.length) return;
-                const a = document.createElement('a');
+                const a = document.createElement('button');
+                a.type = 'button';
                 a.className = 'vchip vchip-' + t;
-                a.href = vChipHref(t, g[0]);
                 a.textContent = VL_LABEL[t] + (g.length > 1 ? ' ' + g.length : '');
-                if (t === 'bg') {
-                    a.href = '#';
-                    a.onclick = (e) => { e.preventDefault(); const tb = document.querySelector('[data-tab="bg"]'); if (tb) tb.click(); };
-                }
+                a.onclick = (e) => { e.preventDefault(); e.stopPropagation(); vOpenSheet(b, n, vn, t, g); };
                 row.appendChild(a);
             });
             p.appendChild(row);
