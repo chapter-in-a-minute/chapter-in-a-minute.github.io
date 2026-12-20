@@ -116,7 +116,7 @@
   var FATHERS = /(القديس|البابا|القمص|الأنبا|مار |أثناسيوس|ذهبي الفم|أغسطينوس|أوريجانوس|باسيليوس|كيرلس|غريغوريوس|جيروم|ديديموس|شنودة)/;
   function markVerses() {
     if ((location.pathname.split('/')[1] || '') !== 'part4') return;
-    var RE = /«([^«»]{12,})»(\s*\([^)]{3,40}\))/g;
+    var RE = /«([^«»"]{12,})[»"](\s*\([^)]{3,40}\))/g;
     document.querySelectorAll('#view p, #view li, #view td, #view div').forEach(function (el) {
       if (el.closest('.v, .vi')) return;
       if (el.querySelector('p, li, div, span.vi')) return;
