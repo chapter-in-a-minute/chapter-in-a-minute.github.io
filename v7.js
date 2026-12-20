@@ -88,7 +88,14 @@
   var TB0 = 0;
   /* تربية: التطبيق بيزوّم بـ --z (خط أساسه ١٫٣) — بنحوّله لنسبة --fsn بتاعة v7 */
   function tbSync() {
-    if ((location.pathname.split('/')[1] || '') !== 'tarbeya') return;
+    var app0 = (location.pathname.split('/')[1] || '');
+    if (app0 === 'khoulagy') {
+      /* الخولاجي بيزوّم بـ --fs كنسبة مئوية (١٠٠ = الأساس) */
+      var f = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 100;
+      document.documentElement.style.setProperty('--fsn', String(Math.round(f)));
+      return;
+    }
+    if (app0 !== 'tarbeya') return;
     var r = document.documentElement;
     var z = parseFloat(getComputedStyle(r).getPropertyValue('--z')) || 1;
     if (!TB0) TB0 = z;
