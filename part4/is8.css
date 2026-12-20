@@ -118,3 +118,5 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view{padding-b
 html body .treewrap{padding-bottom:58px!important}
 /* v11: نفس المسافة على حاوية التطبيق — آخر فقرة (الفوتر) بره .treewrap */
 html body .app{padding-bottom:58px!important}
+/* v13: زرار «عودة لأعلى» (#v7top) فوق شريط الزووم بدل ما يتدفن تحته */
+html body #v7top{top:auto!important;bottom:calc(46px + 12px)!important;z-index:61!important}
