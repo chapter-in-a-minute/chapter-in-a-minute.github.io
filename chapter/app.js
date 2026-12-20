@@ -1986,6 +1986,8 @@ const VL_BOOKS = { jn1: 1, jn2: 1, jn3: 1 };
 const VL_LABEL = { bg: 'الخلفيات', def: 'الدفاعيات', aq: 'العقيدة' };
 const VL_ORDER = ['bg', 'def', 'aq'];
 let VLDATA = null;
+/* ٢١ ديسمبر ٢٠٢٦: ملف روابط لكل سفر على حدة — تحميل خفيف على الطلب */
+const VLCACHE = Object.create(null);
 /* سطر المصدر: لاتيني وأرقام جوه سطر عربي بيتقلبوا (bidi) — ٢٠ ديسمبر ٢٠٢٦.
    كل مقطع لاتيني/أرقام بيتلف في <bdi dir="ltr"> معزول، فـ«Strong H6726» تفضل وحدة واحدة
    والنقطة تفضل في آخر السطر. */
@@ -2005,10 +2007,10 @@ function srcHTML(s) {
     flush();
     return out;
 }
-function getVerseLinks() {
-    if (VLDATA) return Promise.resolve(VLDATA);
-    return fetch('data/verse-links-john.json').then(r => r.ok ? r.json() : { books: {} })
-        .then(d => (VLDATA = d)).catch(() => (VLDATA = { books: {} }));
+function getVerseLinks(bid) {
+    if (VLCACHE[bid]) return Promise.resolve(VLCACHE[bid]);
+    return fetch('data/vl/' + bid + '.json').then(r => r.ok ? r.json() : { chapters: {} })
+        .then(d => (VLCACHE[bid] = d)).catch(() => (VLCACHE[bid] = { chapters: {} }));
 }
 function vChipHref(t, it) {
     if (t === 'aq') return '../bida3/#/aq/i/' + encodeURIComponent(it.b) + '/' + encodeURIComponent(it.id);
@@ -2028,7 +2030,10 @@ function vCloseSheet() {
     VSHEET = null;
     window.scrollTo(0, y);
 }
-function vOpenSheet(b, n, vn, t, items) {
+function vOpenSheet(b, n, vn, t, items, showAll) {
+    var CAP = 5;
+    var all = items.slice();
+    if (!showAll) items = items.slice(0, CAP);
     vCloseSheet();
     var y = window.scrollY;
     var ov = document.createElement('div');
@@ -2049,16 +2054,19 @@ function vOpenSheet(b, n, vn, t, items) {
             : '/defa3iyat/#/i/' + encodeURIComponent(it.b || 'joh') + '/' + encodeURIComponent(it.id);
         return '<li><a class="vsrow" href="' + href + '">' + esc(title) + '</a></li>';
     }).join('');
+    var more = (!showAll && all.length > CAP) ? '<li><button type="button" class="vsrow vsmore">وغيرها ' + esc(ar(all.length - CAP)) + '</button></li>' : '';
     ov.innerHTML = '<div class="vsheet" role="dialog" aria-modal="true" aria-label="' + VL_LABEL[t] + ' — الآية ' + esc(ar(vn)) + '">'
         + '<div class="vsheeth"><b>' + VL_LABEL[t] + ' — الآية ' + esc(ar(vn)) + '</b>'
         + '<button type="button" class="vsclose" aria-label="إغلاق">✕</button></div>'
-        + '<ul class="vslist">' + rows + '</ul></div>';
+        + '<ul class="vslist">' + rows + more + '</ul></div>';
     document.body.appendChild(ov);
     document.body.style.overflow = 'hidden';
     VSHEET = { b: b.id, n: n, vn: vn, t: t };
     ov.addEventListener('click', function (e) { if (e.target === ov) vCloseSheet(); });
     var cl = ov.querySelector('.vsclose');
     if (cl) cl.onclick = vCloseSheet;
+    var vm = ov.querySelector('.vsm');
+    if (vm) vm.onclick = function () { vOpenSheet(b, n, vn, t, all, true); };
     ov.querySelectorAll('[data-vbg]').forEach(function (btn) {
         btn.onclick = function () {
             var id = btn.getAttribute('data-vbg');
@@ -2068,6 +2076,37 @@ function vOpenSheet(b, n, vn, t, items) {
             setTimeout(function () { vScrollToBg(id); }, 400);
         };
     });
+}
+/* ٢١ ديسمبر ٢٠٢٦ (قرار أبونا): الشيب يفتح نفس الشبهة/العقيدة جوه تاب «دفاعيات»/«عقيدة»
+   في الإصحاح اللي البند عايش فيه — مفتوحة على طول، ومش بيرجع المستخدم يدوّر. */
+function vOpenInTab(it, t) {
+    if (!it) return;
+    var bid = it.ob || it.b, cn = it.oc, idx = (it.i == null ? -1 : it.i);
+    var b = BOOKS.find(function (x) { return x.id === bid; });
+    if (!b || !cn) return;
+    var ent = b.ch.find(function (c) { return ck(c) === String(cn); }) || b.ch[+cn - 1];
+    if (!ent) return;
+    var go = function () {
+        curTab = (t === 'def') ? 'apolo' : 'apold';
+        var key = posKey(b, ck(ent));
+        savePos(key, { tab: curTab, ap: idx });
+        viewChapter(b, ck(ent), true);
+        var tries = 0;
+        (function hunt() {
+            var el = document.querySelector('.cd[data-i="' + idx + '"]');
+            if (el) {
+                el.scrollIntoView({ block: 'center' });
+                el.classList.add('vl-hit');
+                var hd = el.querySelector('.cd-h');
+                if (hd && !el.classList.contains('open')) hd.click();
+                return;
+            }
+            if (++tries < 12) setTimeout(hunt, 150);
+        })();
+    };
+    var target = '#/b/' + bid + '/' + cn;
+    if (location.hash !== target) { location.hash = target; setTimeout(go, 650); }
+    else go();
 }
 function vScrollToBg(id) {
     var kind = String(id).split(':')[2] || '';
@@ -2091,6 +2130,7 @@ const TIDX_P = (function () {
     } catch (e) { TIDX_READY = true; return Promise.resolve(TIDX); }
 })();
 function vldefBuild(d) {
+    if (!d) return;
     VLDEF = {};
     const books = (d && d.books) || {};
     Object.keys(books).forEach(bid => {
@@ -2104,8 +2144,8 @@ function vldefBuild(d) {
     VLDEF_READY = true;
 }
 function vldefList(b, n) {
-    const d = VLDATA; if (!d) return [];
-    const ch = (((d.books || {})[b.id] || {})[String(n)]) || {};
+    const d = VLCACHE[b.id]; if (!d) return [];
+    const ch = ((d.chapters || {})[String(n)]) || {};
     const out = [];
     Object.keys(ch).forEach(vn => (ch[vn] || []).forEach(x => { if (x.t === 'def') out.push({ vn: vn, id: x.id, b: x.b || 'joh', ti: x.ti || x.id }); }));
     return out;
@@ -2121,9 +2161,9 @@ function vldefSection(b, n) {
 }
 
 function vChipsMount(b, n) {
-    if (!VL_BOOKS[b.id]) return;
-    getVerseLinks().then(d => {
-        const ch = (((d.books || {})[b.id] || {})[String(n)]) || {};
+    /* ٢١ ديسمبر ٢٠٢٦: الشيب بقى لكل الأسفار — مفيش بوابة سفر */
+    getVerseLinks(b.id).then(d => {
+        const ch = ((d.chapters || {})[String(n)]) || {};
         Object.keys(ch).forEach(vn => {
             const p = document.getElementById('v' + vn);
             const items = ch[vn] || [];
@@ -2137,7 +2177,11 @@ function vChipsMount(b, n) {
                 a.type = 'button';
                 a.className = 'vchip vchip-' + t;
                 a.textContent = VL_LABEL[t] + ' ' + g.length;   /* الرقم دايماً — قاعدة أبونا ٢٠ ديسمبر ٢٠٢٦ */
-                a.onclick = (e) => { e.preventDefault(); e.stopPropagation(); vOpenSheet(b, n, vn, t, g); };
+                a.onclick = (e) => {
+                    e.preventDefault(); e.stopPropagation();
+                    if (t === 'def' || t === 'aq') { vOpenInTab(g[0], t); return; }
+                    vOpenSheet(b, n, vn, t, g);
+                };
                 row.appendChild(a);
             });
             p.appendChild(row);
@@ -2631,7 +2675,7 @@ async function viewChapter(b, kIn, keepTab) {
             /* مفيش عقائد مستخرجة من التفسير هنا: قسم «العقيدة» (aq.js) بيظهر تحت على طول، فمفيش داعي لصندوق فاضي */
             else apOut += '';
         }
-        if (isO && VLDEF_READY && vldefList(b, n).length) apOut = vldefSection(b, n) + apOut;
+        if (isO && VLDEF_READY && vldefList(b, n).length && !(apCh && (apCh.objections || []).length)) apOut = vldefSection(b, n) + apOut;
         body += `<div class="apw">${apOut}</div>` + (curTab === 'apold' && window.aqTabShell ? window.aqTabShell(b, n) : '');
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
