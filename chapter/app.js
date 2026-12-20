@@ -2561,7 +2561,7 @@ async function viewChapter(b, kIn, keepTab) {
         body += `<div class="chend"><div class="chend-t">وصلت إلى نهاية الإصحاح ${ar(cnum)}</div><div class="chend-b">${pv2 ? navCard('#/b/' + b.id + '/' + pv2, 'pv', 'السابق', pv2L) : ''}${nx2 ? navCard('#/b/' + b.id + '/' + nx2, 'nx', 'التالي', nx2L) : ''}</div><button class="btn ghost" id="rd2">${rd ? 'قرأتُ هذا الإصحاح ✓' : 'علّم أنني قرأته'}</button></div>`;
     }
     const fv = (fav[b.id] || []).some(x => String(x) === n);
-    body += `<div class="actions"><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button><button class="btn" id="top">أعلى الصفحة</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i - 1])}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i + 1])}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
+    body += `<div class="actions"><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button></div><div class="actions">${i > 0 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i - 1])}">الإصحاح السابق</a>` : ''}${i < data.length - 1 ? `<a class="btn" href="#/b/${b.id}/${ck(data[i + 1])}">الإصحاح التالي</a>` : ''}<a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
     const earlyY = !keepTab ? window.scrollY : 0;
     const earlyPicker = !keepTab && document.getElementById('chpick')?.getAttribute('aria-expanded') === 'true';
     $app.querySelector('main').innerHTML = body;
