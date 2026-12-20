@@ -64,7 +64,7 @@
   function zoom(delta) { FS = Math.min(220, Math.max(70, FS + delta)); sync(); }
 
   var NOFLOAT = { saints: 1, occasions: 1 };
-  var FORCEZOOM = { chapter: 1, drasat: 1 };  /* إصحاح: الزوم بتاعه بيحط --z ومش ظاهر في شاشة القراءة — بنحط بتوعنا */  /* دول عندهم تكبير جوه شاشة القراءة نفسها */  /* تطبيقات عندها تكبيرها — مفيش أزرار عائمة فوق النص */
+  var FORCEZOOM = { chapter: 1, drasat: 1, part4: 1 };  /* إصحاح: الزوم بتاعه بيحط --z ومش ظاهر في شاشة القراءة — بنحط بتوعنا */  /* دول عندهم تكبير جوه شاشة القراءة نفسها */  /* تطبيقات عندها تكبيرها — مفيش أزرار عائمة فوق النص */
   /* التكبير في شاشة القراءة: لو التطبيق عنده زراره جوه الشاشة دي نفسها منحطش بتوعنا */
   function hasOwnZoom() {
     if (document.querySelector('#zsb,[data-z],[data-zz],.kbtn,.v7nozoom')) return true;
@@ -90,7 +90,7 @@
     var z0 = document.getElementById('v7z');
     if (z0 && (hasOwnZoom() || NOFLOAT[(location.pathname.split('/')[1] || '')]) && z0.parentNode) z0.parentNode.removeChild(z0);  /* التطبيق بقى عنده تكبيره — منسيبش أزرارنا العائمة */
     var nofloat = !!NOFLOAT[(location.pathname.split('/')[1] || '')];
-    var reading = !!document.querySelector('.df-art,.aqt-art,.sermon,#vlist .v,p.verse,.reading,.article,.study');
+    var reading = !!document.querySelector('.df-art,.aqt-art,.sermon,#vlist .v,p.verse,.reading,.article,.study,#view p');
     var force = !!FORCEZOOM[(location.pathname.split('/')[1] || '')];
     if (!document.getElementById('v7z') && (!hasOwnZoom() || force) && !nofloat && reading) {
       var box = document.createElement('div');
