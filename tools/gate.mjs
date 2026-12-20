@@ -421,5 +421,20 @@ for (const e of EXTERNAL) console.log(`  ${e.app}: ${e.reason}`);
     ok('chapter: فحص النسب اشتغل', false, String(e && e.message));
   }
 }
+// ---------- بوابة: اسم القمص تادرس يعقوب ملطي كاملًا في كل حقل إسناد ----------
+{
+  try {
+    const diN = process.argv.indexOf('--dir');
+    const gateRootN = diN >= 0 ? process.argv[diN + 1] : '.';
+    const nc = path.join(gateRootN, 'tools', 'name-check.mjs');
+    if (fs.existsSync(nc)) {
+      const rN = spawnSync(process.execPath, [nc, '--dir', gateRootN], { encoding: 'utf8' });
+      const outN = ((rN.stdout || '') + (rN.stderr || '')).trim();
+      ok('كل التطبيقات: «القمص تادرس يعقوب ملطي» كامل في حقول الإسناد', rN.status === 0, outN.split('\n').slice(0, 4).join(' · ').slice(0, 300));
+    }
+  } catch (e) {
+    ok('فحص الاسم اشتغل', false, String(e && e.message));
+  }
+}
 if (fail) { console.log('\nاللي فشل:'); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }
 console.log('البوابة مفتوحة ✅');

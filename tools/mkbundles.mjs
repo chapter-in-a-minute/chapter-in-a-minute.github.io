@@ -34,8 +34,20 @@ const WORK = fs.mkdtempSync(path.join(OUT, '.draft-bundles-'));
 process.on('exit', () => fs.rmSync(WORK, { recursive: true, force: true }));
 const H = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 16);
 
+/* قاعدة أبونا: اسم القمص يُكتب كاملًا دايماً «القمص تادرس يعقوب ملطي».
+   التصحيح هنا وقت البناء، مش في المخرجات بس — أي مصدر جاي بصيغة ناقصة
+   (via/work/note/name) بيتصلّح قبل ما الحزمة تتكتب، فإعادة البناء ما ترجّعش الغلط.
+   المتن والمقتبس ما بيتلمسوش: الصيغ دي في حقول الإسناد بس. */
+const NAME_FIX = [
+  ['"via":"ملطي — ', '"via":"القمص تادرس يعقوب ملطي — '],
+  ['(نقلًا عن ملطي)', '(نقلًا عن القمص تادرس يعقوب ملطي)'],
+  ['تفسير الأب تادرس يعقوب ملطي', 'تفسير القمص تادرس يعقوب ملطي'],
+  ['صموئيل الأول، الأب تادرس يعقوب ملطي', 'صموئيل الأول، القمص تادرس يعقوب ملطي'],
+];
+const normalizeNames = s => NAME_FIX.reduce((x, [a, b]) => x.split(a).join(b), s);
+
 const write = (id, obj) => {
-  const s = JSON.stringify(obj);
+  const s = normalizeNames(JSON.stringify(obj));
   const raw = Buffer.from(s, 'utf8');
   const gz = zlib.gzipSync(raw, { level: 9 });
   fs.writeFileSync(path.join(WORK, id + '.json.gz'), gz);
