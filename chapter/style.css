@@ -2309,3 +2309,11 @@ html[data-theme=night] .deeptab .darrs .darb .dar,html[data-theme=night] .deepta
   -webkit-box-orient:initial!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
 }
 .ctarow .cdxcta .n.l1,.ctarow .cdxcta .n.l2{font-size:calc(12px*min(var(--z),1.35))!important;line-height:1.38!important}
+
+/* ٢٠/١٢/٢٠٢٦ (عيب ٣٢٠): كارت «اقرأ اليوم» كان ارتفاعه مثبّت ٧٢ مع overflow:hidden،
+   والمحتوى محتاج ١٢٦ على عرض ٣٢٠ — فالسطر التاني كان بيتقطع. الارتفاع بقى بيتّسع لمحتواه
+   على الشاشات الضيقة بس، وباقي المقاسات زي ما هي. */
+@media (max-width:420px){
+  .ctarow>.cdxcta{height:auto!important;max-height:none!important;overflow:visible!important;min-height:72px!important}
+  .ctarow>.cdxcta .t{overflow:visible!important}
+}
