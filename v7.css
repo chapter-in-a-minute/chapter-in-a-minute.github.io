@@ -234,30 +234,11 @@ html[data-v7app="part4"] body #view .li.v7zo{
   background:rgba(176,141,63,.18)!important;
 }
 
-/* مناسبات: تظليل بالتبادل لقايمة «العناصر» — العناصر دي أزرار تعليم، فبنسيب الهامش والاستدارة بتوعهم */
-html[data-v7app="occasions"] body .sermon .pts li.pt:nth-child(odd):not(.on){
-  background:rgba(176,141,63,.18)!important;
-}
 
-/* دراسات: تظليل بالتبادل لقوايم النقاط */
-html[data-v7app="drasat"] body .li{
-  padding:10px 12px!important;
-  border-radius:12px!important;
-  border:0!important;
-  box-shadow:none!important;
-}
 html[data-v7app="drasat"] body .li.v7zo{
   background:rgba(176,141,63,.18)!important;
 }
 
-/* العقيدة: تظليل بالتبادل لقوايم النقاط داخل بطاقة القراءة */
-html[data-v7app="bida3"] body .aqt .aqt-art li:nth-child(odd){
-  background:rgba(176,141,63,.18)!important;
-  border-radius:12px!important;
-  padding:10px 12px!important;
-  border:0!important;
-  box-shadow:none!important;
-}
 
 /* كبسولات: نص الكبسولة على توكنز v7 */
 html[data-v7app="kapsulat"] body .aboutbox p,

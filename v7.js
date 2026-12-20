@@ -104,7 +104,7 @@
   /* الجزء الرابع: تظليل بالتبادل — بنحسبه بالجافاسكريبت عشان العناصر مش دايمًا إخوات متتاليين */
   function zebra() {
     var app1 = (location.pathname.split('/')[1] || '');
-    if (app1 !== 'part4' && app1 !== 'drasat') return;
+    if (app1 !== 'part4') return;
     var i = 0;
     document.querySelectorAll('#view .li, #app .li, .wrap .li').forEach(function (e) {
       if (e.classList.contains('tag') || (e.parentElement && e.parentElement.classList.contains('cards'))) { e.classList.remove('v7zo'); return; }
