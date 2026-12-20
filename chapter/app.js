@@ -1962,6 +1962,7 @@ function chapterEntryBody(b, n, cnum) {
 /* ---------- شيب الآيات (١·٢·٣ يوحنا) — ٢٠ ديسمبر ٢٠٢٦ ----------
    تحت الآية وترجمتها: شيب صغيرة بالعناصر المرتبطة بالآية دي بس.
    مفيش ارتباط = مفيش شيب خالص (ولا مساحة فاضية). النص والترجمة ما بيتلمسوش. */
+const APCH_TRIED = new Set();
 const VL_BOOKS = { jn1: 1, jn2: 1, jn3: 1 };
 const VL_LABEL = { bg: 'الخلفيات', def: 'الدفاعيات', aq: 'العقيدة' };
 const VL_ORDER = ['bg', 'def', 'aq'];
@@ -2204,17 +2205,17 @@ async function viewChapter(b, kIn, keepTab) {
     const wants = t => curTab === t;
     const extras = Promise.all([
         wants('readin') ? after(getReadIn(), 2500, {}) : {},
-        (wants('apolo') || wants('apold')) && b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
+        b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
         wants('apolo') && ap2Has(b) ? getApolo2(b).catch(() => null) : null,
         (wants('apolo') || wants('apold')) && window.aqRefs ? window.aqRefs().catch(() => null) : null,
         (wants('tafsir') || wants('text')) ? getKjv(b).catch(() => null) : null,
         {},
-        wants('sum') ? getSum(b) : null,
-        wants('bg') ? getBgFull(b) : null,
+        getSum(b).catch(() => null),
+        getBgFull(b).catch(() => null),
     ]);
-    const [rinAll, apCh, ap2, aqData, kjvBookX] = wants('text')
-        ? [{}, null, null, null, null]
-        : await Promise.race([extras, new Promise(r => setTimeout(() => r([{}, null, null, null, null]), 1200))]);
+    /* ٢٠ ديسمبر ٢٠٢٦: التابات (الخلفية · ملخص · دفاعيات) كانت ما تظهرش غير بعد فتح تاب تاني.
+       بنستنى نفس المواد لكل التابات بس بسقف ١٫٢ ثانية، فالتابات تبقى كاملة من أول فتحة. */
+    const [rinAll, apCh, ap2, aqData, kjvBookX] = await Promise.race([extras, new Promise(r => setTimeout(() => r([{}, null, null, null, null]), 1200))]);
     /* ١٩ ديسمبر ٢٠٢٦: تاب «النص» كان بياخد kjvBook = null دايمًا (اختصار ١٨ ديسمبر للسرعة)،
        فزر «إظهار الترجمة» ما كانش يظهر خالص. بنجيب الترجمة هنا بحد أقصى ١.٢ ثانية بعد الرسمة
        الأولى، ولو ما وصلتش في الوقت بنعيد الرسم مرة واحدة أول ما توصل. */
