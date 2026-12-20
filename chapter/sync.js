@@ -318,6 +318,13 @@
       return new Promise(function (r) { setTimeout(r, 2500); });
     }).then(function () { sync(); });
   }
+  /* ٢١ ديسمبر ٢٠٢٦: الشيب بيقرا نفس عنوان الحزمة المخزّنة (بالـhash) عشان يشتغل أوفلاين */
+  window.syncBundleUrl = function (id) {
+    return manifest().then(function (m) {
+      var b = ((m && m.bundles) || []).filter(function (x) { return x.id === id; })[0];
+      return b ? bundleUrl(b) : ('data/bundle/' + id + '.json.gz');
+    }).catch(function () { return 'data/bundle/' + id + '.json.gz'; });
+  };
   /* أوفلاين من أول فتحة: الزرار بيظهر من الكاش من غير أي طلب */
   function offerButton0() { manifest().then(function (m) { if (m) offerButton(m, st()); }).catch(function () { }); }
   if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(start, 1200);

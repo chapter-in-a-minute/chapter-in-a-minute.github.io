@@ -1983,8 +1983,9 @@ function chapterEntryBody(b, n, cnum) {
    مفيش ارتباط = مفيش شيب خالص (ولا مساحة فاضية). النص والترجمة ما بيتلمسوش. */
 const TABPRE = new Set();
 const VL_BOOKS = { jn1: 1, jn2: 1, jn3: 1 };
-const VL_LABEL = { bg: 'الخلفيات', def: 'الدفاعيات', aq: 'العقيدة' };
-const VL_ORDER = ['bg', 'def', 'aq'];
+const VL_LABEL = { bg: 'الخلفيات', def: 'الدفاعيات', aq: 'العقيدة', sh: 'شواهد', fa: 'آباء', tf: 'تفسير', kat: 'قطمارس' };
+const VL_ORDER = ['bg', 'def', 'aq', 'sh', 'fa', 'tf', 'kat'];
+const VL_MAXCHIPS = 3;   /* سقف الشيبس في الآية الواحدة — الباقي «+N» (طلب أبونا ٢١ ديسمبر ٢٠٢٦) */
 let VLDATA = null;
 /* ٢١ ديسمبر ٢٠٢٦: ملف روابط لكل سفر على حدة — تحميل خفيف على الطلب */
 const VLCACHE = Object.create(null);
@@ -2007,10 +2008,38 @@ function srcHTML(s) {
     flush();
     return out;
 }
+/* ٢١ ديسمبر ٢٠٢٦: ملفات البيانات بقت .gz — فك الضغط في المتصفح (DecompressionStream)
+   ولو المتصفح ما يدعمهاش، الشيب بيسكت بهدوء بدل ما الصفحة تتكسر. */
+async function fetchGzJSON(url) {
+    try {
+        const r = await fetch(url);
+        if (!r.ok) return null;
+        const buf = new Uint8Array(await r.arrayBuffer());
+        if (buf[0] === 0x1f && buf[1] === 0x8b) {
+            if (typeof DecompressionStream !== 'function') return null;
+            const ds = new DecompressionStream('gzip');
+            const txt = await new Response(new Blob([buf]).stream().pipeThrough(ds)).text();
+            return JSON.parse(txt);
+        }
+        return JSON.parse(new TextDecoder().decode(buf));
+    } catch (e) { return null; }
+}
+const XRCACHE = Object.create(null), VXCACHE = Object.create(null);
+function vBundleUrl(id) {
+    if (typeof window.syncBundleUrl === 'function') return window.syncBundleUrl(id);
+    return Promise.resolve('data/bundle/' + id + '.json.gz');
+}
 function getVerseLinks(bid) {
     if (VLCACHE[bid]) return Promise.resolve(VLCACHE[bid]);
-    return fetch('data/vl/' + bid + '.json').then(r => r.ok ? r.json() : { chapters: {} })
-        .then(d => (VLCACHE[bid] = d)).catch(() => (VLCACHE[bid] = { chapters: {} }));
+    return vBundleUrl('vl-' + bid).then(u => fetchGzJSON(u)).then(d => (VLCACHE[bid] = d || { chapters: {} }));
+}
+function getXR(bid) {
+    if (XRCACHE[bid]) return Promise.resolve(XRCACHE[bid]);
+    return vBundleUrl('xr-' + bid).then(u => fetchGzJSON(u)).then(d => (XRCACHE[bid] = d || { chapters: {} }));
+}
+function getVX(bid) {
+    if (VXCACHE[bid]) return Promise.resolve(VXCACHE[bid]);
+    return vBundleUrl('vx-' + bid).then(u => fetchGzJSON(u)).then(d => (VXCACHE[bid] = d || { chapters: {} }));
 }
 function vChipHref(t, it) {
     if (t === 'aq') return '../bida3/#/aq/i/' + encodeURIComponent(it.b) + '/' + encodeURIComponent(it.id);
@@ -2160,30 +2189,134 @@ function vldefSection(b, n) {
         + '</div>';
 }
 
+function vBookName(bid) {
+    const x = BOOKS.find(function (v) { return v.id === bid; });
+    return x ? String(x.name).replace(/^سفر /, '').replace(/^إنجيل /, '').replace(/^رسالة /, '') : bid;
+}
+/* ٢١ ديسمبر ٢٠٢٦: الشواهد — بنود نص فان دايك من بيانات التطبيق وكل واحدة توديك لإصحاحها */
+function vOpenSh(b, n, vn, items) {
+    vCloseSheet();
+    var y = window.scrollY;
+    var ov = document.createElement('div');
+    ov.id = 'vsheetov'; ov.className = 'vsheetov'; ov.dataset.y = String(y);
+    var list = [];
+    items.forEach(function (it) { (it.refs || []).forEach(function (r) { list.push(r); }); });
+    var rows = list.map(function (r) {
+        var nm = vBookName(r.b);
+        var lbl = nm + ' ' + ar(r.c) + ': ' + ar(r.v) + (r.e ? '-' + ar(r.e) : '');
+        return '<li><a class="vsrow" href="#/b/' + esc(r.b) + '/' + esc(String(r.c)) + '">' + esc(lbl) + '</a></li>';
+    }).join('');
+    ov.innerHTML = '<div class="vsheet" role="dialog" aria-modal="true" aria-label="شواهد — الآية ' + esc(ar(vn)) + '">'
+        + '<div class="vsheeth"><b>شواهد — الآية ' + esc(ar(vn)) + '</b><button type="button" class="vsclose" aria-label="إغلاق">✕</button></div>'
+        + '<ul class="vslist">' + rows + '</ul>'
+        + '<p class="vattr">الشواهد من OpenBible.info — رخصة CC-BY 4.0</p></div>';
+    document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+    ov.addEventListener('click', function (e) { if (e.target === ov) vCloseSheet(); });
+    var cl = ov.querySelector('.vsclose'); if (cl) cl.onclick = vCloseSheet;
+    ov.querySelectorAll('a.vsrow').forEach(function (a) { a.onclick = function () { vCloseSheet(); }; });
+}
+/* الآباء/التفسير/القطمارس: نفتح التاب المناسب ونروح على أقرب قسم للبند */
+function vOpenTabSimple(b, n, t, it) {
+    var map = { fa: 'fathers', tf: 'tafsir', kat: 'readin' };
+    var tab = map[t]; if (!tab) return;
+    var ent = b.ch.find(function (c) { return ck(c) === String(n); }) || b.ch[+n - 1];
+    if (!ent) return;
+    curTab = tab;
+    savePos(posKey(b, ck(ent)), { tab: tab });
+    viewChapter(b, ck(ent), true);
+    var needle = String((it && it.ti) || '').slice(0, 18);
+    var tries = 0;
+    (function hunt() {
+        var host = document.querySelector('main');
+        var el = null;
+        if (host && needle) {
+            var cands = [].slice.call(host.querySelectorAll('.cd, .tfsec'));
+            el = cands.filter(function (x) { return (x.textContent || '').indexOf(needle) >= 0; })[0] || null;
+        }
+        if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('vl-hit'); return; }
+        if (++tries < 12) setTimeout(hunt, 150);
+    })();
+}
+/* «+N»: باقي الأنواع في ورقة واحدة */
+function vOpenMore(b, n, vn, groups) {
+    vCloseSheet();
+    var y = window.scrollY;
+    var ov = document.createElement('div');
+    ov.id = 'vsheetov'; ov.className = 'vsheetov'; ov.dataset.y = String(y);
+    var rows = groups.map(function (g) {
+        return '<li><button type="button" class="vsrow" data-vmore="' + esc(g.t) + '">' + esc(VL_LABEL[g.t] + ' ' + g.items.length) + '</button></li>';
+    }).join('');
+    ov.innerHTML = '<div class="vsheet" role="dialog" aria-modal="true" aria-label="عناصر أخرى — الآية ' + esc(ar(vn)) + '">'
+        + '<div class="vsheeth"><b>عناصر أخرى — الآية ' + esc(ar(vn)) + '</b><button type="button" class="vsclose" aria-label="إغلاق">✕</button></div>'
+        + '<ul class="vslist">' + rows + '</ul></div>';
+    document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+    ov.addEventListener('click', function (e) { if (e.target === ov) vCloseSheet(); });
+    var cl = ov.querySelector('.vsclose'); if (cl) cl.onclick = vCloseSheet;
+    ov.querySelectorAll('[data-vmore]').forEach(function (btn) {
+        btn.onclick = function () {
+            var t = btn.getAttribute('data-vmore');
+            var g = groups.filter(function (x) { return x.t === t; })[0];
+            vCloseSheet();
+            if (!g) return;
+            if (t === 'def' || t === 'aq') { vOpenInTab(g.items[0], t); return; }
+            if (t === 'sh') { vOpenSh(b, n, vn, g.items); return; }
+            if (t === 'fa' || t === 'tf' || t === 'kat') { vOpenTabSimple(b, n, t, g.items[0]); return; }
+            vOpenSheet(b, n, vn, t, g.items);
+        };
+    });
+}
 function vChipsMount(b, n) {
-    /* ٢١ ديسمبر ٢٠٢٦: الشيب بقى لكل الأسفار — مفيش بوابة سفر */
-    getVerseLinks(b.id).then(d => {
-        const ch = ((d.chapters || {})[String(n)]) || {};
-        Object.keys(ch).forEach(vn => {
+    Promise.all([getVerseLinks(b.id), getXR(b.id), getVX(b.id)]).then(function (res) {
+        const vl = res[0] || {}, xr = res[1] || {}, vx = res[2] || {};
+        const ch = ((vl.chapters || {})[String(n)]) || {};
+        const xch = ((xr.chapters || {})[String(n)]) || {};
+        const vch = ((vx.chapters || {})[String(n)]) || {};
+        const byVerse = {};
+        const put = (vn, it) => { (byVerse[vn] = byVerse[vn] || []).push(it); };
+        Object.keys(ch).forEach(vn => (ch[vn] || []).forEach(it => put(vn, it)));
+        Object.keys(xch).forEach(vn => {
+            const refs = xch[vn] || [];
+            if (refs.length) put(vn, { t: 'sh', id: 'sh:' + b.id + ':' + n + ':' + vn, refs: refs });
+        });
+        Object.keys(vch).forEach(vn => {
+            const o = vch[vn] || {};
+            (o.fathers || []).forEach(x => put(vn, { t: 'fa', id: x.id, ti: x.ti, tx: x.tx, lnk: x.lnk }));
+            (o.tafsir || []).forEach(x => put(vn, { t: 'tf', id: x.id, ti: x.ti, sec: x.sec }));
+            (o.kat || []).forEach(x => put(vn, { t: 'kat', id: x.id, ti: x.ti }));
+        });
+        Object.keys(byVerse).forEach(vn => {
             const p = document.getElementById('v' + vn);
-            const items = ch[vn] || [];
+            const items = byVerse[vn];
             if (!p || !items.length || p.querySelector('.vchips')) return;
+            const groups = VL_ORDER.map(t => ({ t: t, items: items.filter(x => x.t === t) })).filter(g => g.items.length);
+            if (!groups.length) return;
             const row = document.createElement('span');
             row.className = 'vchips';
-            VL_ORDER.forEach(t => {
-                const g = items.filter(x => x.t === t);
-                if (!g.length) return;
+            const shown = groups.length > VL_MAXCHIPS ? groups.slice(0, VL_MAXCHIPS - 1) : groups;
+            const rest = groups.length > VL_MAXCHIPS ? groups.slice(VL_MAXCHIPS - 1) : [];
+            const fire = (t, g) => {
+                if (t === 'def' || t === 'aq') { vOpenInTab(g.items[0], t); return; }
+                if (t === 'sh') { vOpenSh(b, n, vn, g.items); return; }
+                if (t === 'fa' || t === 'tf' || t === 'kat') { vOpenTabSimple(b, n, t, g.items[0]); return; }
+                vOpenSheet(b, n, vn, t, g.items);
+            };
+            shown.forEach(g => {
                 const a = document.createElement('button');
                 a.type = 'button';
-                a.className = 'vchip vchip-' + t;
-                a.textContent = VL_LABEL[t] + ' ' + g.length;   /* الرقم دايماً — قاعدة أبونا ٢٠ ديسمبر ٢٠٢٦ */
-                a.onclick = (e) => {
-                    e.preventDefault(); e.stopPropagation();
-                    if (t === 'def' || t === 'aq') { vOpenInTab(g[0], t); return; }
-                    vOpenSheet(b, n, vn, t, g);
-                };
+                a.className = 'vchip vchip-' + g.t;
+                a.textContent = VL_LABEL[g.t] + ' ' + g.items.length;
+                a.onclick = (e) => { e.preventDefault(); e.stopPropagation(); fire(g.t, g); };
                 row.appendChild(a);
             });
+            if (rest.length) {
+                const m = document.createElement('button');
+                m.type = 'button';
+                m.className = 'vchip vchip-more';
+                m.textContent = '+' + ar(rest.length);
+                m.setAttribute('aria-label', 'عناصر أخرى في الآية ' + ar(vn));
+                m.onclick = (e) => { e.preventDefault(); e.stopPropagation(); vOpenMore(b, n, vn, rest); };
+                row.appendChild(m);
+            }
             p.appendChild(row);
         });
     });
