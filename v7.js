@@ -112,10 +112,44 @@
       i++;
     });
   }
+  /* الجزء الرابع: تعليم الآية اللي جوّه الشرح — بس اللي بين «» وبعدها مرجع بين قوسين */
+  var FATHERS = /(القديس|البابا|القمص|الأنبا|مار |أثناسيوس|ذهبي الفم|أغسطينوس|أوريجانوس|باسيليوس|كيرلس|غريغوريوس|جيروم|ديديموس|شنودة)/;
+  function markVerses() {
+    if ((location.pathname.split('/')[1] || '') !== 'part4') return;
+    var RE = /«([^«»]{12,})»(\s*\([^)]{3,40}\))/g;
+    document.querySelectorAll('#view p, #view li, #view td, #view div').forEach(function (el) {
+      if (el.closest('.v, .vi')) return;
+      if (el.querySelector('p, li, div, span.vi')) return;
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        var t = n.nodeValue || '';
+        if (t.indexOf('«') < 0 || t.length < 20) return;
+        var pre = (n.parentElement && n.parentElement.textContent || '').slice(0, 120);
+        if (FATHERS.test(pre)) return;
+        RE.lastIndex = 0;
+        if (!RE.test(t)) return;
+        RE.lastIndex = 0;
+        var frag = document.createDocumentFragment(), last = 0, m;
+        while ((m = RE.exec(t))) {
+          frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+          var sp = document.createElement('span');
+          sp.className = 'vi';
+          sp.textContent = '«' + m[1] + '»';
+          frag.appendChild(sp);
+          last = m.index + m[0].length - m[2].length;
+        }
+        frag.appendChild(document.createTextNode(t.slice(last)));
+        n.parentNode.replaceChild(frag, n);
+      });
+    });
+  }
   function ensure() {
     occSync();
     tbSync();
     zebra();
+    markVerses();
     var z0 = document.getElementById('v7z');
     if (z0 && (hasOwnZoom() || NOFLOAT[(location.pathname.split('/')[1] || '')]) && z0.parentNode) z0.parentNode.removeChild(z0);  /* التطبيق بقى عنده تكبيره — منسيبش أزرارنا العائمة */
     var nofloat = !!NOFLOAT[(location.pathname.split('/')[1] || '')];

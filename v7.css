@@ -246,3 +246,13 @@ html[data-v7app="kapsulat"] body .aboutbox li{
   font-size:calc(var(--v7-fs) * var(--fsn,100) / 100)!important;
   line-height:var(--v7-lh)!important;
 }
+
+/* الجزء الرابع: علامة الآية جوّه الشرح (مش صندوق) */
+html[data-v7app="part4"] body #view .vi{
+  color:#c62828!important;
+  background:rgba(176,141,63,.10)!important;
+  border-inline-start:2px solid rgba(176,141,63,.45)!important;
+  border-radius:6px!important;
+  padding:1px 6px!important;
+  box-shadow:none!important;
+}
