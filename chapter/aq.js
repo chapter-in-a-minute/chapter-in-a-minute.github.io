@@ -446,6 +446,11 @@
     if (!host) return;
     var ids = (((mp && mp.map) || {})[b.id] || {})[String(n)] || [];
     var meta = (mp && mp.items) || {};
+    /* «عقائد من تفسير الإصحاح» بتتعرض الأول (٢٠ ديسمبر ٢٠٢٦). رسالة «مفيش بنود»
+       والزرار بيظهروا بس لو القسمين فاضيين — مش وإحنا بنعرض عقائد تحته. */
+    var apwEl = document.querySelector('main .apw');
+    var apwHas = !!(apwEl && apwEl.textContent.replace(/\s+/g, '').length);
+    if (!ids.length && apwHas) { host.innerHTML = ''; return; }
     var h = '<h3 class="aph">بنود عقيدة في هذا الإصحاح <span class="aqhn">' + esc(String(ids.length)) + '</span></h3>';
     if (ids.length) {
       var cards = ids.map(function (id) {
@@ -473,8 +478,8 @@
       host = document.createElement('div');
       host.id = 'aqtab';
       /* مكانه فوق «عقائد من تفسير الإصحاح» مباشرةً، مش آخر الصفحة (٢٠ ديسمبر ٢٠٢٦) */
-      var apw = document.querySelector('main .apw');
-      if (apw && apw.parentNode) apw.parentNode.insertBefore(host, apw);
+      var apw0 = document.querySelector('main .apw');
+      if (apw0 && apw0.parentNode) apw0.parentNode.insertBefore(host, apw0.nextSibling);
       else mainEl.appendChild(host);
     }
     try { host.setAttribute('data-bid', b.id); host.setAttribute('data-cn', String(n)); } catch (e) { }

@@ -2120,7 +2120,7 @@ async function viewChapter(b, kIn, keepTab) {
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, true, rinRows.length > 0, b.id, n);   /* تاب «عقيدة» في كل إصحاح (قرار ١٨ ديسمبر ٢٠٢٦) */
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'text') ? 'text' : (tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0]);   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
     SRC_TXT = ch._src || {};
-    let body = chapterEntryBody(b, n, cnum) + `<h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span>${l}</span></button>`).join('')}</div>`;
+    let body = chapterEntryBody(b, n, cnum) + `<h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span style="white-space:nowrap">${l}</span></button>`).join('')}</div>`;
 
     if (curTab === 'text') {
         body += chapterTextBody(b, n, ch, data, i, kjvBook);
@@ -2424,7 +2424,7 @@ async function viewChapter(b, kIn, keepTab) {
             /* مفيش عقائد مستخرجة من التفسير هنا: قسم «العقيدة» (aq.js) بيظهر تحت على طول، فمفيش داعي لصندوق فاضي */
             else apOut += '';
         }
-        body += (curTab === 'apold' && window.aqTabShell ? window.aqTabShell(b, n) : '') + `<div class="apw">${apOut}</div>`;
+        body += `<div class="apw">${apOut}</div>` + (curTab === 'apold' && window.aqTabShell ? window.aqTabShell(b, n) : '');
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }
