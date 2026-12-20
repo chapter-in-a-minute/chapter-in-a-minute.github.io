@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-20261220-2208">
+<meta name="app-build" content="chapter-20261220-2216">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -64,7 +64,7 @@ window.__boot = {
   }).catch(function () { });
 })();
 </script>
-<link rel="preload" as="script" href="app.js?v=chapter-20261220-2208">
+<link rel="preload" as="script" href="app.js?v=chapter-20261220-2216">
 <link rel="preload" as="script" href="sync.js?v=20261219-2320">
 <link rel="preload" as="script" href="aq.js">
 <link rel="preload" as="style" href="style.css">
@@ -370,7 +370,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="sync.js?v=20261219-2320"></script>
-<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="app.js?v=chapter-20261220-2208"></script>
+<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="app.js?v=chapter-20261220-2216"></script>
 <script src="aq.js"></script>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{
@@ -400,7 +400,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
 <script src="appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
-<script src="polish.js?v=chapter-20261220-2208" defer></script>
+<script src="polish.js?v=chapter-20261220-2216" defer></script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;if((t.classList&&t.classList.contains('bkhub'))||(u.pathname==='/'&&!u.search&&!u.hash))return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
 <style id="latin-verse-refs-css">.rfx{direction:ltr;unicode-bidi:isolate}</style>
 <script id="latin-verse-refs">/* مراجع الآيات باللاتينية: 13:4 ← 13:4 (بقية الأرقام والنصوص ما تتلمسش) */
