@@ -99,7 +99,7 @@
     toks.forEach(function(t){
       out += esc(p.slice(last, t.s));
       if(t.type === 'ref'){
-        out += '<span class="vcit">(<button type="button" class="vref" data-r="' + esc(t.key) + '" data-i="' + t.i + '" aria-expanded="false" aria-label="آية ' + esc(t.key) + '">' + esc(t.text) + '</button>)</span>';
+        out += '<span class="vcit">(<button type="button" class="vref" data-r="' + esc(t.key) + '" data-i="' + t.i + '" aria-expanded="false" aria-label="آية ' + esc(t.key) + '">' + esc('\u2066' + t.text + '\u2069') + '</button>)</span>';
       } else {
         out += '<span class="ayah">' + esc(p.slice(t.s, t.e)) + '</span>';
       }
