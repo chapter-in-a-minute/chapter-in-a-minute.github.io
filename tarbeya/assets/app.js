@@ -22,14 +22,14 @@
   var VV = window.TD3V || {};          /* نص الشاهد من الشاهد نفسه */
   var XS = window.TD3X || {};          /* شواهد المطبوع اللي نص الدرس ما ذكرها */
   var REFRX = /\(([^()]{2,60}?)\)/g;
-  function refKey(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+  function refKey(s){ return String(s||'').replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }).replace(/\s+/g,' ').trim(); }
   var AQ_RE = /«([^«»]{2,4000})([«»])/g;
   function aqWrap(t){ return String(t).replace(AQ_RE, '<span class="aq">«$1$2</span>'); }
   function paraHTML(p, ei, pi){
     var out='', last=0, m, n=0; REFRX.lastIndex=0;
     while((m=REFRX.exec(p))){
       var inner = m[1];
-      if(!/[\u0660-\u0669]/.test(inner) || inner.indexOf(':')<0) continue;
+      if(!/[\u0660-\u0669\d]/.test(inner) || inner.indexOf(':')<0) continue;
       var k = refKey(inner);
       if(!VV[k]) continue;
       out += aqWrap(esc(p.slice(last, m.index)));

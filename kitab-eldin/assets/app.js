@@ -29,7 +29,7 @@
   var VV = window.TD3V || {};
   var XS = window.TD3X || {};
   var REFRX = /\(([^()]{2,60}?)\)/g;
-  function refKey(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+  function refKey(s){ return String(s||'').replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }).replace(/\s+/g,' ').trim(); }
   /* الآية الحمرا = نص آية كتابية أو مرجعها. الاقتباس اللي مش آية يفضل بلون النص. */
   var AYAH_Q = /«([^«»]{2,4000})([«»])/g;
   var REF_NEAR = /\([^()]{1,42}?[\u0660-\u0669\d]{1,3}\s*:\s*[\u0660-\u0669\d]{1,3}[^()]{0,12}\)/;
@@ -79,7 +79,7 @@
     var re = /\(([^()]{2,60}?)\)/g;
     while((m = re.exec(p))){
       var inner = m[1];
-      if(!/[\u0660-\u0669]/.test(inner) || inner.indexOf(':') < 0) continue;
+      if(!/[\u0660-\u0669\d]/.test(inner) || inner.indexOf(':') < 0) continue;
       var k = refKey(inner);
       if(!VV[k]) continue;
       toks.push({s:m.index, e:m.index + m[0].length, type:'ref', key:k, text:inner, i:n++});
