@@ -101,9 +101,20 @@
     if (!TB0) TB0 = z;
     r.style.setProperty('--fsn', String(Math.round((z / TB0) * 100)));
   }
+  /* الجزء الرابع: تظليل بالتبادل — بنحسبه بالجافاسكريبت عشان العناصر مش دايمًا إخوات متتاليين */
+  function zebra() {
+    if ((location.pathname.split('/')[1] || '') !== 'part4') return;
+    var i = 0;
+    document.querySelectorAll('#view .li').forEach(function (e) {
+      if (e.classList.contains('tag') || (e.parentElement && e.parentElement.classList.contains('cards'))) { e.classList.remove('v7zo'); return; }
+      e.classList.toggle('v7zo', i % 2 === 0);
+      i++;
+    });
+  }
   function ensure() {
     occSync();
     tbSync();
+    zebra();
     var z0 = document.getElementById('v7z');
     if (z0 && (hasOwnZoom() || NOFLOAT[(location.pathname.split('/')[1] || '')]) && z0.parentNode) z0.parentNode.removeChild(z0);  /* التطبيق بقى عنده تكبيره — منسيبش أزرارنا العائمة */
     var nofloat = !!NOFLOAT[(location.pathname.split('/')[1] || '')];

@@ -221,3 +221,15 @@ html[data-v7app="part4"] body .v{
   margin:0 0 8px!important;
 }
 
+
+
+/* الجزء الرابع: تظليل بالتبادل لقوايم النقاط (تظليل مش صندوق — صفر حد وصفر ظل) */
+html[data-v7app="part4"] body #view .li:not(.tag):not(.cards > .li){
+  padding:10px 12px!important;
+  border-radius:12px!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html[data-v7app="part4"] body #view .li.v7zo{
+  background:rgba(176,141,63,.12)!important;
+}
