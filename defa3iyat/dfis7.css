@@ -27,7 +27,7 @@ html[data-theme="dark"],html[data-theme="night"]{
 }
 
 /* الأساس */
-html[data-theme] body body{
+html[data-theme] body{
   background-color:var(--i7-paper)!important;
   background-image:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 60%),linear-gradient(180deg,var(--i7-paper) 0%,var(--i7-paper-2) 100%)!important;
   background-attachment:fixed!important;
@@ -191,14 +191,14 @@ html[data-theme] body #view#view#view .df-panel:not(:empty){
 }
 
 /* ٧) الفوتر: نفس بلوك الجزء الرابع */
-html[data-theme] body body .df-foot{
+html[data-theme] body .df-foot{
   display:block!important;margin:16px 12px 0!important;
   padding:18px 10px calc(34px + env(safe-area-inset-bottom,0px))!important;
   text-align:center!important;border-top:1px solid var(--i7-hair)!important;
   color:var(--i7-muted)!important;-webkit-text-fill-color:var(--i7-muted)!important;
   font-size:12.6px!important;line-height:1.9!important;
 }
-html[data-theme] body body .df-foot .credit-name{color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important}
+html[data-theme] body .df-foot .credit-name{color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important}
 
 /* ٨) القارئ: ورقة بظل مركّب */
 html[data-theme] body #view#view#view article.df-art{
@@ -364,17 +364,17 @@ html[data-theme="night"] body #view#view#view nav.df-idx .df-idxb{
 
 /* ---- اسم أبونا في الفوتر: خط بنقط واضحة (Amiri) ---- */
 @font-face{font-family:'i7-name';src:url('fonts/amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
-html[data-theme] body body .df-foot .credit-name,
-html[data-theme] body body .df-foot .credit-name *{
+html[data-theme] body .df-foot .credit-name,
+html[data-theme] body .df-foot .credit-name *{
   font-family:'i7-name','Amiri','Noto Naskh Arabic',serif!important;
   font-size:15.5px!important;line-height:1.7!important;letter-spacing:0!important;
   color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
 }
 
 /* اسم أبونا — نسخة أقوى في الأولوية */
-html[data-theme] body body body body .df-foot,
-html[data-theme] body body body body .df-foot span.credit-name,
-html[data-theme] body body body body .df-foot span.credit-name span{
+html[data-theme] body .df-foot,
+html[data-theme] body .df-foot span.credit-name,
+html[data-theme] body .df-foot span.credit-name span{
   font-family:'i7-name','Amiri','Noto Naskh Arabic',serif!important;
   font-size:15.5px!important;line-height:1.75!important;letter-spacing:0!important;
   color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
@@ -385,3 +385,15 @@ html[data-theme] body body body body .df-foot span.credit-name span{
   font-family:'i7-name','Amiri','Noto Naskh Arabic',serif!important;
   font-size:16px!important;line-height:1.75!important;letter-spacing:0!important;
 }
+
+
+/* ---- v5: نفس الشكل بمسافات أضيق (رجوع لطول ٤.٦٧ شاشة) ---- */
+html[data-theme] body #view#view#view#view#view#view section.df-sec{margin:0 0 12px!important}
+html[data-theme] body #view#view#view#view#view#view .df-sech{padding-bottom:6px!important;margin:0 0 10px!important}
+html[data-theme] body #view#view#view#view#view#view .df-vs,
+html[data-theme] body #view#view#view#view#view#view .df-v{padding:8px 10px!important;margin:0 0 8px!important;font-size:inherit!important;line-height:inherit!important}
+html[data-theme] body #view#view#view#view#view#view .df-srcs,
+html[data-theme] body #view#view#view#view#view#view .df-sec-fq,
+html[data-theme] body #view#view#view#view#view#view .df-refsec{padding:8px 10px!important;margin:0 0 8px!important}
+html[data-theme] body #view#view#view#view#view#view nav.df-idx{margin:0 0 8px!important;padding:9px 10px 9px!important}
+html[data-theme] body #view#view#view#view#view#view a.df-next{margin:10px 0 0!important;padding:12px 14px!important}
