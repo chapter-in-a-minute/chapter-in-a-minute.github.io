@@ -2018,8 +2018,10 @@ function vOpenSheet(b, n, vn, t, items) {
     var rows = items.map(function (it) {
         var title = it.ti || it.id;
         if (t === 'bg') {
-            var k = String(it.id).split(':').pop();
-            return '<li><button type="button" class="vsrow" data-vbg="' + esc(it.id) + '">خلفية ' + esc(ar(k)) + '</button></li>';
+            var seg = String(it.id).split(':');
+            var kind = seg[3] || '', num = seg[4] || '';
+            var kname = kind === 'greek' ? 'كلمة يونانية' : (kind === 'hebrew' ? 'كلمة عبرانية' : (kind === 'khelfa' ? 'خلفية' : 'خلفية'));
+            return '<li><button type="button" class="vsrow" data-vbg="' + esc(it.id) + '">' + esc(kname) + (num ? ' ' + esc(ar(num)) : '') + '</button></li>';
         }
         var href = t === 'aq'
             ? '../bida3/#/aq/i/' + encodeURIComponent(it.b) + '/' + encodeURIComponent(it.id)
