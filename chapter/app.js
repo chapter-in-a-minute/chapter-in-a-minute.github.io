@@ -389,7 +389,9 @@ function getBgFull(b) {
 }
 const bgEntry = (bid, ch, key) => {
   const arr = bid && Array.isArray(BG_FULL[bid]) ? BG_FULL[bid] : null;
-  if (!arr || !ch) return null;
+  if (!arr) { const kk0 = String(key != null ? key : (ch && (ch.k != null ? ch.k : ch.n)));
+    return (TIDX.bg && TIDX.bg[bid] && TIDX.bg[bid][kk0]) ? { k: kk0, _idx: 1 } : null; }
+  if (!ch) return null;
   /* مفتاح الإصحاح هو الهوية: '3' أو '3b' للتتمة. إصحاح التتمة ما يورثش خلفية الأصلي
      (ده كان بيعرض نفس الكروت مرتين في دانيال ٣ وأستير ١٠). */
   const kk = String(key != null ? key : (ch.k != null ? ch.k : ch.n));
@@ -399,7 +401,7 @@ const tabsFor = (ch, hasApO, hasApD, hasReadIn, bid, key) => {
   /* تاب الخلفية بيظهر بس للإصحاح اللي عنده مدخل bg فعلاً (قرار أبونا ١٦ ديسمبر) */
   let base = isNewMode(ch) ? NEW_TABS.filter(([v]) => v !== 'bg' || !!bgEntry(bid, ch, key))
     : TABS.filter(([v]) => (v !== 'bg' || (ch && ch.jb)) && (v !== 'readin' || hasReadIn) && (v !== 'apolo' || hasApO) && (v !== 'apold' || hasApD));
-  if (bid && SUM_STATE[bid] === 'ok') {
+  if (bid && (SUM_STATE[bid] === 'ok' || (TIDX.sum && TIDX.sum[bid] && TIDX.sum[bid].length))) {
     const at = base.findIndex(t => t[0] === 'tafsir');
     base = base.slice();
     base.splice(at < 0 ? base.length : at, 0, ['sum', 'ملخص']);
@@ -2060,6 +2062,17 @@ function vScrollToBg(id) {
    التاب كان ما يظهرش لسفر مالوش مادة apolo، مع إن عنده بنود دفاعيات في الفهرس. */
 let VLDEF = {};
 let VLDEF_READY = false;
+/* ٢٠٢٦-١٢-٢٠: فهرس صغير (٥٩ ك) بعدد بنود الدفاعيات/العقيدة ووجود تابَي «ملخص» و«الخلفية».
+   قبل كده كان التاب بيتقرر بعد تنزيل apch (٥٦٧ ك) + sum (٣٧٧ ك) + bg (٩٩ ك) — ~١ ميجا
+   على المسار الحرج بتحارب صورة الغلاف والخط والنص. */
+let TIDX = { ap: {}, sum: {}, bg: {} }, TIDX_READY = false;
+const TIDX_P = (function () {
+    try {
+        return fetch('data/tabs-index.json').then(function (r) { return r.json(); })
+            .then(function (d) { TIDX = d || TIDX; TIDX_READY = true; return TIDX; })
+            .catch(function () { TIDX_READY = true; return TIDX; });
+    } catch (e) { TIDX_READY = true; return Promise.resolve(TIDX); }
+})();
 function vldefBuild(d) {
     VLDEF = {};
     const books = (d && d.books) || {};
@@ -2157,7 +2170,14 @@ const RICH = new Set();
 /* ١٩ ديسمبر ٢٠٢٦: إصحاحات اتعملها إعادة رسم مرة واحدة عشان زر الترجمة يظهر لو حزمة kjv وصلت متأخرة */
 const KJV_LATE = new Set();
 let chapterRender = 0;
+/* ٢٠٢٦-١٢-٢٠: التنزيلات الخلفية تبدأ بعد load + وقت فراغ، مش وهي بتزاحم الغلاف والخط. */
+function afterLoadIdle(fn, delay) {
+    const go = function () { try { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 4000 }); else setTimeout(fn, 600); } catch (e) { setTimeout(fn, 600); } };
+    const wait = function () { setTimeout(go, delay || 0); };
+    if (document.readyState === 'complete') wait(); else window.addEventListener('load', wait, { once: true });
+}
 async function viewChapter(b, kIn, keepTab) {
+  if (!TIDX_READY) { try { await Promise.race([TIDX_P, new Promise(r => setTimeout(r, 350))]); } catch (e) { } }
     const h = location.hash;
     const r = h.replace(/^#\/?/, '').split('/');
     if (!b || r[0] !== 'b' || r[1] !== b.id || r[2] !== String(kIn)) return;
@@ -2262,10 +2282,10 @@ async function viewChapter(b, kIn, keepTab) {
     }
     if (wants('text') && !keepTab && !RICH.has(richKey)) {
         RICH.add(richKey);
-        setTimeout(() => {
+        afterLoadIdle(() => {
             Promise.all([getKjv(b).catch(() => null), getSum(b), getBgFull(b), getSermons().catch(() => null), getReadIn().catch(() => null)])
                 .then(() => { if (current()) viewChapter(b, n, true); });
-        }, 2500);
+        }, 1200);
     }
     const rinRows = (rinAll || {})[b.id + ':' + n] || [];
     const ytB = ytHTML(ytList(b.id, cnum));
@@ -2274,14 +2294,12 @@ async function viewChapter(b, kIn, keepTab) {
     if (!TABPRE.has(richKey)) {
         TABPRE.add(richKey);
         Promise.all([
-            b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
-            getSum(b).catch(() => null),
-            getBgFull(b).catch(() => null),
             getVerseLinks().then(d => { vldefBuild(d); return d; }).catch(() => null)
         ]).then(() => { if (current()) viewChapter(b, n, true); }).catch(() => null);
     }
-    const apO = (apCh && apCh.n && (apCh.objections || []).length) || 0;
-    const apD = (apCh && apCh.n && (apCh.doctrines || []).length) || 0;
+    const apIx = (TIDX.ap && TIDX.ap[b.id] && TIDX.ap[b.id][String(cnum)]) || null;
+    const apO = Math.max((apCh && apCh.n && (apCh.objections || []).length) || 0, apIx ? apIx[0] : 0);
+    const apD = Math.max((apCh && apCh.n && (apCh.doctrines || []).length) || 0, apIx ? apIx[1] : 0);
     const ap2ForCh = ((ap2 && ap2.book && ap2.book.objections) || []).filter(o => ap2InCh(o.title, cnum, b.ch.length));
     const aqForCh = (((aqData && aqData.byChapter) || {})[b.id + '.' + cnum] || []).length;
     if (curTab === 'tafsir' && ENC_MAP.state === undefined) await getEncMap();
