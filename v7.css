@@ -167,3 +167,8 @@ html body .aqt .aqt-q blockquote p{
   font-size:calc(var(--v7-fs) * var(--fs,100) / 100)!important;
   line-height:var(--v7-lh)!important;
 }
+
+/* أزرار التكبير العائمة: تحت في الهامش، ومش بتغطي آخر سطر — وقاعدة أبونا: الزوم في كل صفحة قراءة */
+#v7z{inset-inline-start:auto!important;inset-inline-end:14px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
+#v7z button{width:40px!important;height:34px!important;font-size:13px!important}
+html body .df-art,html body .aqt .aqt-art{scroll-margin-bottom:56px}

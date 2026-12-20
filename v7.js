@@ -62,11 +62,10 @@
   }
   function zoom(delta) { FS = Math.min(220, Math.max(70, FS + delta)); sync(); }
 
-  var NOFLOAT = { chapter: 1, saints: 1, occasions: 1, defa3iyat: 1, bida3: 1 };  /* تطبيقات عندها تكبيرها — مفيش أزرار عائمة فوق النص */
-  var APPZOOM = false;  /* التطبيق شاف له أزرار تكبير في أي شاشة — مش هنحط أزرار عائمة فوق النص */
+  var NOFLOAT = { chapter: 1, saints: 1, occasions: 1 };  /* دول عندهم تكبير جوه شاشة القراءة نفسها */  /* تطبيقات عندها تكبيرها — مفيش أزرار عائمة فوق النص */
+  /* التكبير في شاشة القراءة: لو التطبيق عنده زراره جوه الشاشة دي نفسها منحطش بتوعنا */
   function hasOwnZoom() {
-    if (document.querySelector('#zsb,[data-z],[data-zz],[data-act="fsp"],[data-act="fsm"],.df-tb,.kbtn,.v7nozoom')) { APPZOOM = true; return true; }
-    if (APPZOOM) return true;
+    if (document.querySelector('#zsb,[data-z],[data-zz],.kbtn,.v7nozoom')) return true;
     var bs = document.querySelectorAll('button,a,[role="button"]');
     for (var i = 0; i < bs.length; i++) {
       if (bs[i].closest && bs[i].closest('#v7z')) continue;
@@ -89,7 +88,8 @@
     var z0 = document.getElementById('v7z');
     if (z0 && (hasOwnZoom() || NOFLOAT[(location.pathname.split('/')[1] || '')]) && z0.parentNode) z0.parentNode.removeChild(z0);  /* التطبيق بقى عنده تكبيره — منسيبش أزرارنا العائمة */
     var nofloat = !!NOFLOAT[(location.pathname.split('/')[1] || '')];
-    if (!document.getElementById('v7z') && !hasOwnZoom() && !nofloat) {
+    var reading = !!document.querySelector('.df-art,.aqt-art,.sermon,#vlist .v,.df-art p');
+    if (!document.getElementById('v7z') && !hasOwnZoom() && !nofloat && reading) {
       var box = document.createElement('div');
       box.id = 'v7z'; box.className = 'v7zin';
       var mk = function (id, txt, dlt, label) {
