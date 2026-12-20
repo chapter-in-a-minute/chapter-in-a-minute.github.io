@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-0029">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-0038">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -793,10 +793,9 @@ function capsuleHeight(d){
   const isEmpty=!(d.title||'').trim() && !(d.text||'').trim()
     && !(d.verses||[]).some(v=>v&&v.t&&v.t.trim());
   if(isEmpty) return H;
-  const L=capsuleLayout(d);
-  /* PATCH21 هامش صغير تحت آخر سطر عشان نزول الحروف ميتقطعش عند حد الإطار */
-  const need=Math.round(lastBaseline(L.lines,L.fs,L.lh)+descOf(L.lines[L.lines.length-1],L.fs)+18);
-  return Math.max(Math.min(H,need),BT+TBH+70);
+  /* ٢١ ديسمبر ٢٠٢٦ (قرار أبونا): ارتفاع الكبسولة ثابت 800 مهما كان طول النص،
+     عشان الإطار ميضيقش والنص ميلزقش في الشريط الأسود. */
+  return H;
 }
 ;
 const PHOTO=new Image(); PHOTO.src='photos/abouna.29b9593d.webp';
