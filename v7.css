@@ -79,3 +79,19 @@ html body header.top .ib img{width:26px!important;height:26px!important}
 html body header.top h1{font-size:calc(16px*var(--z))!important;line-height:1.2!important;padding-block:0!important}
 html body header.top .ttlwrap p{display:none!important}
 html body header.top .tbtn,html body header.top .bkhub{height:34px!important;min-height:34px!important;padding:0 10px!important}
+/* أزرار التكبير v7 في الشريط */
+html body header.top .tbtn.v7z{font-family:inherit;font-size:13px!important;font-weight:800!important;line-height:1!important;padding:0 8px!important}
+/* مساحة: أزرار v7 أضيق + الشريط يفضل ≤٤٨px من غير ما يخفي أزرار التطبيق */
+html body header.top .tbtn.v7z{width:28px!important;min-width:28px!important;padding:0!important;font-size:12px!important}
+html body header.top .wrap{gap:4px!important}
+html body header.top .bkhub{padding:0 8px!important;font-size:12px!important}
+html body header.top .tbtn{width:32px!important;min-width:32px!important;padding:0!important}
+/* أزرار التكبير العائمة */
+#v7z{position:fixed;inset-inline-start:14px;bottom:68px;display:flex;gap:6px;z-index:60}
+#v7z button{width:44px;height:36px;border-radius:12px;border:1px solid var(--v7-gold);background:var(--v7-card);
+ color:var(--v7-ink);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0;box-shadow:var(--v7-shadow)}
+html[data-theme="dark"] #v7z button,html[data-theme="night"] #v7z button{background:#241d17;color:#e8dcc8}
+/* أزرار التكبير جوه صف أدوات القراءة بتاع التطبيق (مش عائمة فوق النص) */
+#v7z.v7zin{display:flex;gap:6px;flex:0 0 auto}
+#v7z.v7zin button{height:38px;min-width:46px;border-radius:999px;border:1px solid var(--v7-gold);
+ background:var(--v7-card);color:var(--v7-ink);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;padding:0 10px}
