@@ -12,7 +12,7 @@
   var APP = 'part4';
   var PREFIXES = ["part4-"];
   var SCOPE_PATH = '/part4/';
-  var DEPS = ["/boot-guard.js", "/update-pill.js", "/vcons.css?v=1", "/shared/pageturn.js", "/shared/pageturn.css", "is7.css?v=8", "is7.js?v=7", "is8.css?v=14", "is8.js?v=13"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/vcons.css?v=1", "/shared/pageturn.js", "/shared/pageturn.css", "is7.css?v=9", "is7.js?v=7", "is8.css?v=14", "is8.js?v=13"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'part4-20261221-0041';
+const BUILD = 'part4-20261221-0043';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {

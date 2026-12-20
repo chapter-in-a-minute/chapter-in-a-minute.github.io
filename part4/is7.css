@@ -404,8 +404,8 @@ html[data-theme="dark"] body #appbar#appbar#appbar .titles .kicker,
 html[data-theme="night"] body #appbar#appbar#appbar .titles .kicker{color:#C9A86A!important;-webkit-text-fill-color:#C9A86A!important}
 
 /* v8 — ٢١ ديسمبر ٢٠٢٦ (قرار أبونا): الشريط النبيتي العلوي يرجع للنبيتي الأصلي بدون نسبة الـ٢٠٪ أبيض */
-html[data-theme="day"] body #view#view#view#view#view#view#view#view#view#view#view#view .appbar,
-html[data-theme="day"] body #view#view#view#view#view#view#view#view#view#view#view#view header.appbar{
+html[data-theme="day"] body #appbar#appbar#appbar#appbar,
+html[data-theme="day"] body header#appbar{
   background:linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%)!important;
   background-image:linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%)!important;
 }
