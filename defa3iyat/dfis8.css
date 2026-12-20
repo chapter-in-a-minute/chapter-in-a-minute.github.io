@@ -129,3 +129,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view .df-axes{
 html body #view#view#view#view#view#view#view#view#view#view#view#view .df-ax{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:3px!important;height:auto!important;min-height:52px!important;padding:5px 4px!important;overflow:hidden!important}
 html body #view#view#view#view#view#view#view#view#view#view#view#view .df-ax .df-axn{flex:0 0 auto!important;font-size:9px!important;padding:0 2px!important;min-width:0!important}
 html body #view#view#view#view#view#view#view#view#view#view#view#view .df-ax .df-axt{flex:1 1 auto!important;min-width:0!important;font-size:10.5px!important;line-height:1.2!important;white-space:normal!important;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-align:center!important}
+
+/* v14b — ٢٠ ديسمبر ٢٠٢٦: عيب موجود من قبل — sakinah.css بتحدد -webkit-text-fill-color:#241a16 بدون قيد الثيم، فاسم الشريحة كان غامق على خلفية غامقة في الليل */
+html[data-theme="night"] body html body #view#view#view#view#view#view#view#view#view#view#view#view .df-ax:not(.on) .df-axt,
+html[data-theme="dark"] body html body #view#view#view#view#view#view#view#view#view#view#view#view .df-ax:not(.on) .df-axt{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;background-image:none!important}
