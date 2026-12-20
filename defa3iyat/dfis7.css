@@ -1,0 +1,381 @@
+/* الدفاعيات — طبقة «إصحاح+» (٢١ ديسمبر ٢٠٢٦). آخر ملف، بيحكم على اللي قبله. */
+:root{
+  --i7-wine-900:#4A1420; --i7-wine-800:#571824; --i7-wine:#6D2230; --i7-wine-600:#7E2C3B;
+  --i7-gold-050:#FDF8EA; --i7-gold-200:#F2DFB4; --i7-gold-300:#E4C784; --i7-gold-500:#C09A2E; --i7-gold-700:#8A6512;
+  --i7-paper:#FAF5EB; --i7-paper-2:#F5EDDD; --i7-card:#FFFFFF;
+  --i7-ink:#2A211B; --i7-ink-2:#5F5142; --i7-muted:#8A7660;
+  --i7-hair:rgba(176,135,58,.30); --i7-hair-2:rgba(176,135,58,.46);
+  --i7-r-xs:10px; --i7-r-sm:14px; --i7-r-md:18px; --i7-r-lg:22px; --i7-r-xl:26px; --i7-r-pill:999px;
+  --i7-sh-1:0 1px 1px rgba(74,50,24,.04), 0 6px 16px -12px rgba(74,50,24,.20);
+  --i7-sh-2:0 1px 2px rgba(74,50,24,.05), 0 14px 30px -18px rgba(74,50,24,.30);
+  --i7-sh-3:0 2px 4px rgba(74,50,24,.06), 0 24px 50px -26px rgba(74,50,24,.40);
+  --i7-curtain:linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%);
+  --i7-goldline:linear-gradient(90deg,rgba(192,154,46,0),rgba(192,154,46,.55) 16%,rgba(192,154,46,.55) 84%,rgba(192,154,46,0));
+  --i7-ease:cubic-bezier(.22,.8,.26,1);
+}
+html[data-theme="dark"],html[data-theme="night"]{
+  --i7-wine-900:#2C0D14; --i7-wine-800:#351016; --i7-wine:#3D1219; --i7-wine-600:#4A1A22;
+  --i7-gold-050:#241D15; --i7-gold-200:#4A3A1E; --i7-gold-300:#C9A86A; --i7-gold-500:#E3B45C; --i7-gold-700:#EFD79A;
+  --i7-paper:#12100D; --i7-paper-2:#191510; --i7-card:#1F1913;
+  --i7-ink:#F2E9DA; --i7-ink-2:#C3B49E; --i7-muted:#9C8B74;
+  --i7-hair:rgba(227,201,138,.22); --i7-hair-2:rgba(227,201,138,.34);
+  --i7-sh-1:0 1px 1px rgba(0,0,0,.30), 0 6px 16px -12px rgba(0,0,0,.55);
+  --i7-sh-2:0 1px 2px rgba(0,0,0,.35), 0 14px 30px -18px rgba(0,0,0,.65);
+  --i7-sh-3:0 2px 4px rgba(0,0,0,.40), 0 24px 50px -26px rgba(0,0,0,.75);
+  --i7-curtain:linear-gradient(180deg,#4A1A22 0%,#3D1219 50%,#2C0D14 100%);
+  --i7-goldline:linear-gradient(90deg,rgba(227,180,92,0),rgba(227,180,92,.42) 16%,rgba(227,180,92,.42) 84%,rgba(227,180,92,0));
+}
+
+/* الأساس */
+html[data-theme] body body{
+  background-color:var(--i7-paper)!important;
+  background-image:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 60%),linear-gradient(180deg,var(--i7-paper) 0%,var(--i7-paper-2) 100%)!important;
+  background-attachment:fixed!important;
+  color:var(--i7-ink)!important;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme="dark"] body,html[data-theme="night"] body{
+  background-image:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 60%),linear-gradient(180deg,var(--i7-paper) 0%,var(--i7-paper-2) 100%)!important;
+}
+html[data-theme] ::selection{background:rgba(192,154,46,.28);color:inherit}
+
+/* ١) الستارة */
+html[data-theme] body #view#view#view .df-toprow,
+html[data-theme] body #view#view#view .appbar.df-bar{
+  background:var(--i7-curtain)!important;background-image:var(--i7-curtain)!important;
+  border-bottom:1px solid rgba(232,201,138,.34)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 12px 28px -20px rgba(40,10,16,.85)!important;
+  min-height:56px!important;
+  padding-top:calc(2px + env(safe-area-inset-top,0px))!important;padding-bottom:2px!important;
+}
+html[data-theme] body #view#view#view .df-cur{
+  color:var(--i7-gold-300)!important;-webkit-text-fill-color:var(--i7-gold-300)!important;
+  font-size:16.5px!important;font-weight:700!important;letter-spacing:.2px!important;
+}
+html[data-theme] body #view#view#view .appbar.df-bar .tt b{
+  color:var(--i7-gold-300)!important;-webkit-text-fill-color:var(--i7-gold-300)!important;font-size:16.5px!important;font-weight:700!important;
+}
+html[data-theme] body #view#view#view .appbar.df-bar .tt i{
+  color:rgba(232,201,138,.80)!important;-webkit-text-fill-color:rgba(232,201,138,.80)!important;font-size:12.4px!important;letter-spacing:.3px!important;font-style:normal!important;
+}
+html[data-theme] body #view#view#view .df-toprow .tbtn,
+html[data-theme] body #view#view#view .df-toprow .df-bk,
+html[data-theme] body #view#view#view .appbar.df-bar .tbtn,
+html[data-theme] body #view#view#view .appbar.df-bar .bk{
+  min-width:44px!important;height:44px!important;padding:0 12px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:var(--i7-r-sm)!important;border:1px solid rgba(232,201,138,.42)!important;
+  background:rgba(255,255,255,.055)!important;
+  color:var(--i7-gold-300)!important;-webkit-text-fill-color:var(--i7-gold-300)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset!important;
+  transition:background .18s var(--i7-ease),border-color .18s var(--i7-ease),transform .14s var(--i7-ease)!important;
+}
+html[data-theme] body #view#view#view .df-toprow .tbtn:hover,
+html[data-theme] body #view#view#view .df-toprow .df-bk:hover,
+html[data-theme] body #view#view#view .appbar.df-bar .tbtn:hover,
+html[data-theme] body #view#view#view .appbar.df-bar .bk:hover{background:rgba(232,201,138,.14)!important;border-color:rgba(232,201,138,.70)!important}
+html[data-theme] body #view#view#view .df-toprow .tbtn:active,
+html[data-theme] body #view#view#view .df-toprow .df-bk:active,
+html[data-theme] body #view#view#view .appbar.df-bar .tbtn:active,
+html[data-theme] body #view#view#view .appbar.df-bar .bk:active{transform:translateY(1px) scale(.985)!important;background:rgba(232,201,138,.20)!important}
+html[data-theme] body #view#view#view .df-toprow .tbtn svg,
+html[data-theme] body #view#view#view .df-toprow .df-bk svg,
+html[data-theme] body #view#view#view .appbar.df-bar .tbtn svg,
+html[data-theme] body #view#view#view .appbar.df-bar .bk svg{width:20px!important;height:20px!important;stroke:currentColor!important;fill:none!important}
+html[data-theme] body #view#view#view .df-toprow .tbtn.zval{border-radius:var(--i7-r-pill)!important;padding:0 8px!important;gap:2px!important;font-size:13.5px!important;font-weight:700!important}
+html[data-theme] body #view#view#view .df-tools{gap:8px!important}
+
+/* ٢) كارت الغلاف */
+html[data-theme] body #view#view#view header.df-top{
+  position:relative!important;margin:14px 12px 0!important;padding:26px 20px 22px!important;
+  background:var(--i7-card)!important;border:1px solid var(--i7-hair)!important;
+  border-radius:var(--i7-r-xl)!important;box-shadow:var(--i7-sh-3)!important;overflow:hidden!important;
+}
+html[data-theme] body #view#view#view header.df-top:before{
+  content:"";position:absolute;inset:6px;border:1px solid var(--i7-hair)!important;
+  border-radius:calc(var(--i7-r-xl) - 7px);pointer-events:none;
+}
+html[data-theme] body #view#view#view header.df-top:after{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(109,34,48,0),rgba(109,34,48,.85) 22%,rgba(192,154,46,.85) 50%,rgba(109,34,48,.85) 78%,rgba(109,34,48,0));
+}
+html[data-theme] body #view#view#view header.df-top .df-flaticon{
+  width:64px!important;height:64px!important;padding:10px!important;display:block!important;margin:0 auto 12px!important;
+  border-radius:var(--i7-r-md)!important;
+  background:linear-gradient(180deg,var(--i7-gold-050),#FFFDF7)!important;
+  border:1px solid var(--i7-hair-2)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 8px 18px -14px rgba(138,101,18,.55)!important;
+}
+html[data-theme] body #view#view#view header.df-top h1{
+  color:var(--i7-wine)!important;-webkit-text-fill-color:var(--i7-wine)!important;
+  font-size:31px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:0!important;margin:0 0 8px!important;
+}
+html[data-theme] body #view#view#view header.df-top p{
+  color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
+  font-size:14.6px!important;line-height:1.7!important;margin:0!important;
+}
+html[data-theme] body #view#view#view header.df-top h1 + p:before{
+  content:"";display:block;width:74px;height:1px;margin:0 auto 12px;background:var(--i7-goldline);
+}
+
+/* ٣) سطر التوضيح */
+html[data-theme] body #view#view#view .df-lead{
+  margin:12px 12px 0!important;padding:14px 16px!important;
+  background:linear-gradient(180deg,rgba(253,248,234,.85),rgba(250,245,235,.55))!important;
+  border:1px solid var(--i7-hair)!important;border-radius:var(--i7-r-md)!important;
+  box-shadow:var(--i7-sh-1)!important;
+  color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
+  font-size:14.2px!important;line-height:1.85!important;text-align:center!important;
+}
+
+/* ٤) الأزرار السريعة */
+html[data-theme] body #view#view#view .df-quick{gap:10px!important;margin:12px 12px 0!important}
+html[data-theme] body #view#view#view .df-qb{
+  background:var(--i7-card)!important;border:1px solid var(--i7-hair)!important;
+  border-radius:var(--i7-r-md)!important;box-shadow:var(--i7-sh-1)!important;
+  padding:14px 8px 12px!important;min-height:96px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  transition:transform .18s var(--i7-ease),box-shadow .18s var(--i7-ease),border-color .18s var(--i7-ease)!important;
+}
+html[data-theme] body #view#view#view .df-qb:hover{transform:translateY(-1px)!important;box-shadow:var(--i7-sh-2)!important;border-color:var(--i7-hair-2)!important}
+html[data-theme] body #view#view#view .df-qb:active{transform:translateY(0) scale(.985)!important}
+html[data-theme] body #view#view#view .df-qb .df-qi{
+  width:38px!important;height:38px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:var(--i7-r-pill)!important;
+  background:linear-gradient(180deg,var(--i7-gold-050),#FFFDF7)!important;
+  border:1px solid var(--i7-hair-2)!important;
+  color:var(--i7-gold-700)!important;-webkit-text-fill-color:var(--i7-gold-700)!important;font-size:17px!important;
+}
+html[data-theme] body #view#view#view .df-qb span:last-child{
+  color:var(--i7-wine)!important;-webkit-text-fill-color:var(--i7-wine)!important;
+  font-size:14.2px!important;font-weight:700!important;line-height:1.45!important;text-align:center!important;
+}
+
+/* ٥) كروت المحاور */
+html[data-theme] body #view#view#view .df-axes{gap:10px!important;margin:14px 12px 0!important}
+html[data-theme] body #view#view#view .df-ax{
+  position:relative!important;background:var(--i7-card)!important;
+  border:1px solid var(--i7-hair)!important;border-radius:var(--i7-r-md)!important;
+  box-shadow:var(--i7-sh-1)!important;padding:16px 10px 14px!important;min-height:104px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  transition:transform .18s var(--i7-ease),box-shadow .18s var(--i7-ease),border-color .18s var(--i7-ease)!important;
+}
+html[data-theme] body #view#view#view .df-ax:before{
+  content:"";position:absolute;inset:5px;border:1px solid rgba(176,135,58,.16)!important;
+  border-radius:calc(var(--i7-r-md) - 5px);pointer-events:none;
+}
+html[data-theme] body #view#view#view .df-ax:hover{transform:translateY(-1px)!important;box-shadow:var(--i7-sh-2)!important;border-color:var(--i7-hair-2)!important}
+html[data-theme] body #view#view#view .df-ax:active{transform:translateY(0) scale(.985)!important}
+html[data-theme] body #view#view#view .df-ax .df-axn{
+  width:42px!important;height:42px!important;line-height:40px!important;border-radius:var(--i7-r-pill)!important;
+  border:1.5px solid var(--i7-gold-500)!important;
+  background:linear-gradient(180deg,var(--i7-gold-050),#FFFDF7)!important;
+  color:var(--i7-wine)!important;-webkit-text-fill-color:var(--i7-wine)!important;
+  font-size:15.5px!important;font-weight:700!important;text-align:center!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset!important;
+}
+html[data-theme] body #view#view#view .df-ax .df-axt{
+  color:var(--i7-wine)!important;-webkit-text-fill-color:var(--i7-wine)!important;
+  font-size:14.4px!important;font-weight:700!important;line-height:1.5!important;text-align:center!important;
+}
+html[data-theme] body #view#view#view .df-ax.df-ax-v .df-axn,
+html[data-theme] body #view#view#view .df-ax.df-ax-sp .df-axn{
+  border-color:rgba(232,201,138,.9)!important;background:var(--i7-curtain)!important;
+  color:var(--i7-gold-300)!important;-webkit-text-fill-color:var(--i7-gold-300)!important;
+}
+
+/* ٦) اللوحة المنسدلة */
+html[data-theme] body #view#view#view .df-panel:not(:empty){
+  margin:12px 12px 0!important;padding:16px!important;background:var(--i7-card)!important;
+  border:1px solid var(--i7-hair)!important;border-radius:var(--i7-r-lg)!important;box-shadow:var(--i7-sh-2)!important;
+}
+
+/* ٧) الفوتر: نفس بلوك الجزء الرابع */
+html[data-theme] body body .df-foot{
+  display:block!important;margin:16px 12px 0!important;
+  padding:18px 10px calc(34px + env(safe-area-inset-bottom,0px))!important;
+  text-align:center!important;border-top:1px solid var(--i7-hair)!important;
+  color:var(--i7-muted)!important;-webkit-text-fill-color:var(--i7-muted)!important;
+  font-size:12.6px!important;line-height:1.9!important;
+}
+html[data-theme] body body .df-foot .credit-name{color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important}
+
+/* ٨) القارئ: ورقة بظل مركّب */
+html[data-theme] body #view#view#view article.df-art{
+  margin:14px 10px 0!important;padding:18px 16px 22px!important;background:var(--i7-card)!important;
+  border:1px solid var(--i7-hair)!important;border-radius:var(--i7-r-xl)!important;
+  box-shadow:var(--i7-sh-3)!important;color:var(--i7-ink)!important;
+}
+
+/* ٩) «الملف المفهرس» — زي ما هو، بشكل أرقى */
+html[data-theme] body #view#view#view nav.df-idx{
+  background:linear-gradient(180deg,rgba(253,248,234,.95),rgba(250,245,235,.70))!important;
+  border:1px solid var(--i7-hair-2)!important;border-radius:var(--i7-r-md)!important;
+  box-shadow:var(--i7-sh-1)!important;padding:11px 10px 10px!important;margin:0 0 16px!important;
+}
+html[data-theme] body #view#view#view nav.df-idx .df-idx-h{
+  color:var(--i7-gold-700)!important;-webkit-text-fill-color:var(--i7-gold-700)!important;
+  font-size:11.8px!important;font-weight:700!important;letter-spacing:.6px!important;display:block!important;margin-bottom:9px!important;
+}
+html[data-theme] body #view#view#view nav.df-idx .df-idx-row{gap:7px!important}
+html[data-theme] body #view#view#view nav.df-idx .df-idxb{
+  flex:1 1 0!important;min-width:0!important;border-radius:var(--i7-r-sm)!important;
+  border:1px solid var(--i7-hair-2)!important;background:var(--i7-card)!important;
+  color:var(--i7-wine)!important;-webkit-text-fill-color:var(--i7-wine)!important;
+  font-size:12.6px!important;font-weight:700!important;line-height:1.35!important;padding:8px 4px!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset!important;
+  transition:background .18s var(--i7-ease),transform .14s var(--i7-ease),border-color .18s var(--i7-ease)!important;
+}
+html[data-theme] body #view#view#view nav.df-idx .df-idxb:hover{border-color:var(--i7-gold-500)!important}
+html[data-theme] body #view#view#view nav.df-idx .df-idxb:active{transform:scale(.97)!important}
+html[data-theme] body #view#view#view nav.df-idx .df-idxb.on,
+html[data-theme] body #view#view#view nav.df-idx .df-idxb[aria-current],
+html[data-theme] body #view#view#view nav.df-idx .df-idxb.act{
+  background:var(--i7-curtain)!important;border-color:rgba(232,201,138,.55)!important;
+  color:var(--i7-gold-300)!important;-webkit-text-fill-color:var(--i7-gold-300)!important;
+  box-shadow:0 6px 14px -10px rgba(40,10,16,.8)!important;
+}
+
+/* ١٠) عناوين الأقسام والنصوص */
+html[data-theme] body #view#view#view section.df-sec{margin:0 0 20px!important}
+html[data-theme] body #view#view#view .df-sech{
+  position:relative!important;color:var(--i7-wine)!important;-webkit-text-fill-color:var(--i7-wine)!important;
+  font-size:17.5px!important;font-weight:700!important;line-height:1.4!important;
+  padding-bottom:9px!important;margin:0 0 12px!important;border-bottom:1px solid var(--i7-hair)!important;
+}
+html[data-theme] body #view#view#view .df-sech:after{
+  content:"";position:absolute;inset-inline-start:0;bottom:-1px;width:52px;height:1px;
+  background:linear-gradient(90deg,var(--i7-gold-500),rgba(192,154,46,0));
+}
+html[data-theme] body #view#view#view p.df-pt{
+  color:var(--i7-ink)!important;-webkit-text-fill-color:var(--i7-ink)!important;
+  font-size:15.2px!important;line-height:1.95!important;margin:0 0 10px!important;
+}
+html[data-theme] body #view#view#view .df-vs,
+html[data-theme] body #view#view#view .df-v{
+  background:linear-gradient(180deg,rgba(253,248,234,.95),rgba(250,245,235,.60))!important;
+  border:1px solid var(--i7-hair)!important;border-inline-start:3px solid var(--i7-gold-500)!important;
+  border-radius:var(--i7-r-sm)!important;padding:14px 16px!important;margin:0 0 12px!important;
+  color:var(--i7-wine)!important;-webkit-text-fill-color:var(--i7-wine)!important;
+  font-size:15.4px!important;line-height:1.95!important;
+}
+html[data-theme] body #view#view#view .df-lbl{
+  color:var(--i7-gold-700)!important;-webkit-text-fill-color:var(--i7-gold-700)!important;
+  font-size:12px!important;font-weight:700!important;letter-spacing:.5px!important;margin:0 0 8px!important;
+}
+html[data-theme] body #view#view#view .df-srcs,
+html[data-theme] body #view#view#view .df-sec-fq,
+html[data-theme] body #view#view#view .df-refsec{
+  background:rgba(253,248,234,.60)!important;border:1px solid var(--i7-hair)!important;
+  border-radius:var(--i7-r-sm)!important;padding:12px 14px!important;margin:0 0 12px!important;
+  color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
+  font-size:13.6px!important;line-height:1.8!important;
+}
+html[data-theme] body #view#view#view a.df-open{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  border-radius:var(--i7-r-pill)!important;border:1px solid var(--i7-hair-2)!important;
+  background:var(--i7-card)!important;color:var(--i7-wine)!important;-webkit-text-fill-color:var(--i7-wine)!important;
+  font-size:13.6px!important;font-weight:700!important;padding:10px 18px!important;
+  box-shadow:var(--i7-sh-1)!important;transition:transform .16s var(--i7-ease),border-color .16s var(--i7-ease)!important;
+}
+html[data-theme] body #view#view#view a.df-open:hover{border-color:var(--i7-gold-500)!important;transform:translateY(-1px)!important}
+
+/* ١١) فاصل ونهاية البند */
+html[data-theme] body #view#view#view a.df-next{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  margin:18px 0 4px!important;padding:16px 18px!important;border-radius:var(--i7-r-md)!important;
+  background:var(--i7-curtain)!important;border:1px solid rgba(232,201,138,.45)!important;
+  color:var(--i7-gold-300)!important;-webkit-text-fill-color:var(--i7-gold-300)!important;
+  font-size:15.4px!important;font-weight:700!important;text-decoration:none!important;
+  box-shadow:0 2px 4px rgba(40,10,16,.18), 0 18px 34px -22px rgba(40,10,16,.85)!important;
+  transition:transform .16s var(--i7-ease),filter .16s var(--i7-ease)!important;
+}
+html[data-theme] body #view#view#view a.df-next:hover{filter:brightness(1.06)!important}
+html[data-theme] body #view#view#view a.df-next:active{transform:translateY(1px) scale(.99)!important}
+
+/* ١٢) الوضع الليلي: الأسطح الكريمية ما تفضلش فاتحة */
+html[data-theme="dark"] body #view#view#view .df-lead,
+html[data-theme="night"] body #view#view#view .df-lead,
+html[data-theme="dark"] body #view#view#view nav.df-idx,
+html[data-theme="night"] body #view#view#view nav.df-idx,
+html[data-theme="dark"] body #view#view#view .df-vs,
+html[data-theme="night"] body #view#view#view .df-vs,
+html[data-theme="dark"] body #view#view#view .df-v,
+html[data-theme="night"] body #view#view#view .df-v,
+html[data-theme="dark"] body #view#view#view .df-srcs,
+html[data-theme="night"] body #view#view#view .df-srcs,
+html[data-theme="dark"] body #view#view#view .df-sec-fq,
+html[data-theme="night"] body #view#view#view .df-sec-fq,
+html[data-theme="dark"] body #view#view#view .df-refsec,
+html[data-theme="night"] body #view#view#view .df-refsec{
+  background:rgba(255,255,255,.045)!important;
+}
+html[data-theme="dark"] body #view#view#view header.df-top .df-flaticon,
+html[data-theme="night"] body #view#view#view header.df-top .df-flaticon,
+html[data-theme="dark"] body #view#view#view .df-qb .df-qi,
+html[data-theme="night"] body #view#view#view .df-qb .df-qi,
+html[data-theme="dark"] body #view#view#view .df-ax .df-axn,
+html[data-theme="night"] body #view#view#view .df-ax .df-axn{
+  background:rgba(255,255,255,.05)!important;
+}
+
+/* ١٣) الوضع الليلي: النصوص النبيتي تتحول ذهبي فاتح */
+html[data-theme="dark"] body #view#view#view .df-sech,
+html[data-theme="night"] body #view#view#view .df-sech,
+html[data-theme="dark"] body #view#view#view .df-lbl,
+html[data-theme="night"] body #view#view#view .df-lbl,
+html[data-theme="dark"] body #view#view#view .df-ax .df-axt,
+html[data-theme="night"] body #view#view#view .df-ax .df-axt,
+html[data-theme="dark"] body #view#view#view .df-qb span:last-child,
+html[data-theme="night"] body #view#view#view .df-qb span:last-child,
+html[data-theme="dark"] body #view#view#view nav.df-idx .df-idxb,
+html[data-theme="night"] body #view#view#view nav.df-idx .df-idxb,
+html[data-theme="dark"] body #view#view#view a.df-open,
+html[data-theme="night"] body #view#view#view a.df-open,
+html[data-theme="dark"] body #view#view#view header.df-top h1,
+html[data-theme="night"] body #view#view#view header.df-top h1,
+html[data-theme="dark"] body #view#view#view .df-vs,
+html[data-theme="night"] body #view#view#view .df-vs,
+html[data-theme="dark"] body #view#view#view .df-v,
+html[data-theme="night"] body #view#view#view .df-v{
+  color:var(--i7-gold-300)!important;-webkit-text-fill-color:var(--i7-gold-300)!important;
+}
+html[data-theme="dark"] body #view#view#view .df-ax .df-axn,
+html[data-theme="night"] body #view#view#view .df-ax .df-axn{
+  color:var(--i7-gold-300)!important;-webkit-text-fill-color:var(--i7-gold-300)!important;
+  border-color:rgba(227,201,138,.55)!important;
+}
+
+/* ١٤) الوضع الليلي: أي نص جوه الكروت ما يفضلش نبيتي على أسود */
+html[data-theme="dark"] body #view#view#view .df-ax .df-axt *,
+html[data-theme="night"] body #view#view#view .df-ax .df-axt *,
+html[data-theme="dark"] body #view#view#view .df-qb span:last-child *,
+html[data-theme="night"] body #view#view#view .df-qb span:last-child *,
+html[data-theme="dark"] body #view#view#view nav.df-idx .df-idxb *,
+html[data-theme="night"] body #view#view#view nav.df-idx .df-idxb *,
+html[data-theme="dark"] body #view#view#view .df-ax .df-axt,
+html[data-theme="night"] body #view#view#view .df-ax .df-axt,
+html[data-theme="dark"] body #view#view#view .df-qb span:last-child,
+html[data-theme="night"] body #view#view#view .df-qb span:last-child,
+html[data-theme="dark"] body #view#view#view nav.df-idx .df-idxb,
+html[data-theme="night"] body #view#view#view nav.df-idx .df-idxb{
+  color:#F2E9DA!important;-webkit-text-fill-color:#F2E9DA!important;
+}
+
+/* ---- اسم أبونا في الفوتر: خط بنقط واضحة (Amiri) ---- */
+@font-face{font-family:'i7-name';src:url('fonts/amiri700.woff2') format('woff2');font-weight:700;font-display:swap}
+html[data-theme] body body .df-foot .credit-name,
+html[data-theme] body body .df-foot .credit-name *{
+  font-family:'i7-name','Amiri','Noto Naskh Arabic',serif!important;
+  font-size:15.5px!important;line-height:1.7!important;letter-spacing:0!important;
+  color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
+}
+
+/* اسم أبونا — نسخة أقوى في الأولوية */
+html[data-theme] body body body body .df-foot,
+html[data-theme] body body body body .df-foot span.credit-name,
+html[data-theme] body body body body .df-foot span.credit-name span{
+  font-family:'i7-name','Amiri','Noto Naskh Arabic',serif!important;
+  font-size:15.5px!important;line-height:1.75!important;letter-spacing:0!important;
+  color:var(--i7-ink-2)!important;-webkit-text-fill-color:var(--i7-ink-2)!important;
+}
