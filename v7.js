@@ -1,8 +1,7 @@
-/* v7 — السلوك المشترك (٢٠ ديسمبر ٢٠٢٦)
-   ١) التكبير الرقمي --fsn متزامن مع تكبير التطبيق نفسه (--z).
-   ٢) زر العودة لأعلى.
-   ٣) تثبيت نص القراءة على مقاس v7 (التطبيقات بتستخدم !important وأسبقيات عالية،
-      فالطريقة المضمونة هي ستايل مضمّن بـimportant مع مراقبة إعادة الرسم). */
+/* v7 — السلوك المشترك لكل تطبيقات بيت أبويا (٢٠ ديسمبر ٢٠٢٦)
+   ١) تكبير رقمي --fsn (+8% للضغطة) بيأثر على نص القراءة نفسه.
+   ٢) زر عودة لأعلى (لو التطبيق مش عنده واحد).
+   ٣) نص القراءة: ٢٢٫٥px · line-height ١٫٤٥ · لون v7 · بلا صناديق — بفاصل hairline. */
 (function () {
   var d = document.documentElement;
   var FONT = 'calc(var(--v7-fs,22.5px) * var(--fsn,100) / 100)';
@@ -12,17 +11,27 @@
 
   var FS = 100;
   try { FS = parseInt(localStorage.getItem('v7.fs') || '100', 10) || 100; } catch (e) { }
-  function sync() {
-    d.style.setProperty('--fsn', String(FS));
-    d.style.setProperty('--z', String(FS / 100));   /* يخلي باقي الصفحة تتكبّر مع النص */
-    try { localStorage.setItem('v7.fs', String(FS)); } catch (e) { }
-    apply();
-  }
-  function zoom(delta) { FS = Math.min(220, Math.max(70, FS + delta)); sync(); }
+
   function styleAll(sel, fn) {
     var els = document.querySelectorAll(sel);
     for (var i = 0; i < els.length; i++) fn(els[i]);
   }
+
+  function apply() {
+    styleAll('#vlist .v', function (e) {
+      e.style.setProperty('font-size', FONT, 'important');
+      e.style.setProperty('line-height', LH, 'important');
+      e.style.setProperty('color', VERSE, 'important');
+      e.style.setProperty('border', '0', 'important');
+      e.style.setProperty('border-bottom', '1px solid #f2ebdd', 'important');
+      e.style.setProperty('border-radius', '0', 'important');
+      e.style.setProperty('background', 'transparent', 'important');
+      e.style.setProperty('box-shadow', 'none', 'important');
+      e.style.setProperty('padding', '10px 4px', 'important');
+    });
+    styleAll('#vlist .v > b', function (e) { e.style.setProperty('color', INK, 'important'); });
+  }
+
   function applyBar() {
     var hd = document.querySelector('header.top');
     if (!hd) return;
@@ -36,69 +45,60 @@
     if (h1) { h1.style.setProperty('font-size', '16px', 'important'); h1.style.setProperty('line-height', '1.2', 'important'); }
     var sub = hd.querySelector('.ttlwrap p');
     if (sub) sub.style.setProperty('display', 'none', 'important');
-    var tw = hd.querySelector('.ttlwrap');
-    if (tw) { tw.style.setProperty('flex', '1 1 auto', 'important'); tw.style.setProperty('min-width', '0', 'important'); tw.style.setProperty('overflow', 'hidden', 'important'); }
     var bts = hd.querySelectorAll('.tbtn');
     for (var i = 0; i < bts.length; i++) {
       bts[i].style.setProperty('width', '30px', 'important');
       bts[i].style.setProperty('min-width', '30px', 'important');
       bts[i].style.setProperty('padding', '0', 'important');
     }
-    var bp = hd.querySelector('.bkhub');
-    if (bp) { bp.style.setProperty('padding', '0 6px', 'important'); bp.style.setProperty('font-size', '11.5px', 'important'); }
   }
-  function apply() {
-    applyBar();
-    styleAll('#vlist .v', function (e) {
-      e.style.setProperty('font-size', FONT, 'important');
-      e.style.setProperty('line-height', LH, 'important');
-      e.style.setProperty('color', VERSE, 'important');
-      /* بند v7: مفيش صندوق حوالين الآية — فاصل hairline بس */
-      e.style.setProperty('border', '0', 'important');
-      e.style.setProperty('border-bottom', '1px solid #f2ebdd', 'important');
-      e.style.setProperty('border-radius', '0', 'important');
-      e.style.setProperty('background', 'transparent', 'important');
-      e.style.setProperty('box-shadow', 'none', 'important');
-      e.style.setProperty('padding', '10px 4px', 'important');
-    });
-    styleAll('#vlist .v > b', function (e) {
-      e.style.setProperty('color', INK, 'important');
-    });
-  }
-  function boot() {
-    sync();
-    var root = document.getElementById('app') || document.body;
-    try {
-      new MutationObserver(function () { apply(); }).observe(root, { childList: true, subtree: true });
-    } catch (e) { }
 
-    /* أزرار التكبير: عائمة فوق زر العودة لأعلى — شريط التطبيق شبكة (grid) فمينفعش نزود أزرار جواه */
+  function sync() {
+    d.style.setProperty('--fsn', String(FS));
+    d.style.setProperty('--z', String(FS / 100));
+    try { localStorage.setItem('v7.fs', String(FS)); } catch (e) { }
+    apply();
+  }
+  function zoom(delta) { FS = Math.min(220, Math.max(70, FS + delta)); sync(); }
+
+  function ensure() {
     if (!document.getElementById('v7z')) {
       var box = document.createElement('div');
-      box.id = 'v7z';
-      box.className = 'v7zin';
+      box.id = 'v7z'; box.className = 'v7zin';
       var mk = function (id, txt, dlt, label) {
         var x = document.createElement('button');
         x.id = id; x.type = 'button'; x.textContent = txt;
         x.setAttribute('aria-label', label);
         x.addEventListener('click', function () { zoom(dlt); });
         box.appendChild(x);
-        return x;
       };
       mk('v7fp', 'A+', 8, 'تكبير الخط');
       mk('v7fm', 'A−', -8, 'تصغير الخط');
       var row = document.querySelector('.rtools .rrow2');
-      if (row) { row.appendChild(box); } else { document.body.appendChild(box); }
+      if (row) row.appendChild(box); else document.body.appendChild(box);
     }
-    /* لو التطبيق عنده زر عودة لأعلى بتاعه، منعملش نسخة تانية */
-    if (document.getElementById('p2top') || document.querySelector('.p2top,.totop,.backtop')) return;
-    var b = document.createElement('button');
-    b.id = 'v7top'; b.type = 'button'; b.setAttribute('aria-label', 'عودة لأعلى'); b.textContent = '↑';
-    b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    document.body.appendChild(b);
-    window.addEventListener('scroll', function () {
-      b.classList.toggle('on', (window.pageYOffset || 0) > 600);
-    }, { passive: true });
+    if (!document.getElementById('v7top') && !document.getElementById('p2top') &&
+        !document.querySelector('.p2top,.totop,.backtop')) {
+      var b = document.createElement('button');
+      b.id = 'v7top'; b.type = 'button'; b.setAttribute('aria-label', 'عودة لأعلى'); b.textContent = '↑';
+      b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.body.appendChild(b);
+      window.addEventListener('scroll', function () {
+        b.classList.toggle('on', (window.pageYOffset || 0) > 600);
+      }, { passive: true });
+    }
+  }
+
+  function boot() {
+    sync(); applyBar(); ensure();
+    try {
+      var root = document.getElementById('app') || document.body;
+      var t = null;
+      new MutationObserver(function () {
+        clearTimeout(t);
+        t = setTimeout(function () { applyBar(); ensure(); apply(); }, 60);
+      }).observe(root, { childList: true, subtree: true });
+    } catch (e) { }
   }
   if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
 })();
