@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta name="app-build" content="hub-20261220-1935">
+<meta name="app-build" content="hub-20261220-2145">
 <script src="/build-watch.js" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -123,6 +123,7 @@
 #app .qbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 4px;height:92px;background:var(--card,var(--hdr-card));border:1.5px solid var(--gold,var(--hdr-gold));border-radius:16px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 12px rgba(90,60,30,.08);transition:transform .16s ease,box-shadow .16s ease}
 #app .qbtn:active{transform:scale(.97);box-shadow:0 2px 6px rgba(90,60,30,.12)}
 #app .qbtn img{width:32px;height:32px;border-radius:10px;object-fit:cover;display:block}
+    .qbtn img.qcross{border-radius:0;object-fit:contain;background:none}
 #app .qbtn .ql{font-size:.7rem;font-weight:700;line-height:1.35;text-align:center;color:var(--acc,var(--hdr-wine))}
 @media (min-width:620px){
  #app .quick{gap:12px}
@@ -187,7 +188,7 @@ header.aerf-hdr[data-appbar] .hwrap>.ib{gap:2px!important}
 :root{--wine:#1F1B18!important;--gb-wine:#1F1B18!important;--maroon:#1F1B18!important}
 html[data-theme="dark"]{--wine:#EDE6DC!important;--gb-wine:#EDE6DC!important;--maroon:#EDE6DC!important;--wine-d:#EDE6DC!important;--gb-wine-d:#EDE6DC!important}
 </style>
-<link rel="stylesheet" href="/dark-fix.css?v=20261217-dark1"><link rel="stylesheet" href="/vcons.css?v=1"><link rel="stylesheet" href="gold.css?v=hub-20261220-1935">
+<link rel="stylesheet" href="/dark-fix.css?v=20261217-dark1"><link rel="stylesheet" href="/vcons.css?v=1"><link rel="stylesheet" href="gold.css?v=hub-20261220-2145">
 </head>
 <body>
 <div id="app"><div class="wrap" data-lvl="home">
@@ -207,7 +208,7 @@ html[data-theme="dark"]{--wine:#EDE6DC!important;--gb-wine:#EDE6DC!important;--m
       <a class="qbtn" href="/katamares/"><img src="/icons/t-taamolat.webp" alt=""><span class="ql">تأمل اليوم</span></a>
       <a class="qbtn" href="/saints/#/today"><img src="/icons/q-saint.webp" alt=""><span class="ql">قديس اليوم</span></a>
       <a class="qbtn" href="/kapsulat/#/today"><img src="/icons/1-t-kapsula.webp" alt=""><span class="ql">كبسولة اليوم</span></a>
-      <a class="qbtn" id="q-hour" href="/agpeya/"><img src="/icons/card-agpeya.webp" alt=""><span class="ql" id="q-hour-l">صلاة الساعة</span></a>
+      <a class="qbtn" id="q-hour" href="/agpeya/"><img src="/icons/cross-coptic.svg" alt="" class="qcross"><span class="ql" id="q-hour-l">صلاة الساعة</span></a>
     </div>
     <p class="sec-h">الأقسام</p>
     <div class="grid">

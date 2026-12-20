@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="صليب قبطي">
+  <g fill="none" stroke="#6d2230" stroke-width="3.4" stroke-linecap="round">
+    <path d="M24 7v34"/>
+    <path d="M9 17h30"/>
+  </g>
+  <g fill="#6d2230">
+    <circle cx="24" cy="7" r="2.6"/>
+    <circle cx="24" cy="41" r="2.6"/>
+    <circle cx="9" cy="17" r="2.6"/>
+    <circle cx="39" cy="17" r="2.6"/>
+    <circle cx="24" cy="17" r="3.2"/>
+  </g>
+  <g fill="none" stroke="#6d2230" stroke-width="1.6" stroke-linecap="round">
+    <path d="M24 1.5v3M24 43.5v3M3.5 17h3M41.5 17h3"/>
+  </g>
+</svg>
