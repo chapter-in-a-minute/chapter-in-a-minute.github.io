@@ -74,6 +74,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     document.documentElement.setAttribute('data-theme', s.night ? 'dark' : 'day');
     document.documentElement.style.setProperty('--fs', String(s.fs || 100));   /* رقم مش نسبة: عشان calc() يبقى صالح */
     document.documentElement.style.setProperty('--lh', String(lhOf(s).v));
+    /* لافتة النسبة في شريط الأدوات تتحدّث فورًا مع كل تغيير */
+    var pct = (s.fs || 100) + '%';
+    document.querySelectorAll('.zval').forEach(function (e) { if (e.textContent !== pct) e.textContent = pct; });
   }
   /* تغيّر وضع النظام وأثناء الاستخدام: بنتبع النظام لو المستخدم ما اختارش بنفسه */
   try {
@@ -184,6 +187,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var s = settings();
     return '<div class="tools">' +
       '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
+      '<button class="tbtn zval" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
       '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
       (skipNight ? '' : '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="تغيير الوضع">' + (s.night ? '☀' : '☾') + '</button>') +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
@@ -200,6 +204,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var zoom = withZoom
       ? '<div class="hzoom">' +
         '<button class="tbtn" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
+        '<button class="tbtn zval" type="button" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
         '<button class="tbtn" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
         '</div>'
       : '';
@@ -1298,6 +1303,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var s = settings();
     if (act === 'fsp') { s.fs = Math.min(170, (s.fs || 100) + 10); setSettings(s); }
     else if (act === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 10); setSettings(s); }
+    /* ٢٠٢٦-١٢-٢٠: الضغط على النسبة يرجّع الحجم ١٠٠٪ (زي مناسبات/عظات/قديسين) */
+    else if (act === 'fsz') { s.fs = 100; setSettings(s); }
     else if (act === 'night') {
       s.night = !s.night; setSettings(s);   /* اختيار صريح: من هنا بنبطل نتبع النظام */
       var ns = document.querySelectorAll('[data-act="night"]');

@@ -966,7 +966,7 @@ function srcLines(jb) {
 const totalCh = () => BOOKS.reduce((s, b) => s + b.ch.length, 0);
 const totalPts = () => BOOKS.reduce((s, b) => s + b.ch.reduce((x, c) => x + c.c, 0), 0);
 const readCount = () => Object.values(read).reduce((s, a) => s + a.length, 0);
-function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-5" aria-label="تصغير الخط">A−</button><button class="btn" data-z="0" aria-label="إعادة الحجم الأصلي" id="zv">${zoom}%</button><button class="btn" data-z="5" aria-label="تكبير الخط">A+</button></div>`; }
+function zbar() { return `<div class="zb" role="group" aria-label="حجم الخط"><button class="btn" data-z="-5" aria-label="تصغير الخط">A−</button><button class="btn" data-zreset aria-label="إعادة الحجم الأصلي" id="zv">${zoom}%</button><button class="btn" data-z="5" aria-label="تكبير الخط">A+</button></div>`; }
 function mountTop() {
     let bar = document.getElementById('tobar');
     if (!bar) {
@@ -1026,6 +1026,8 @@ function shell(title, body, back, home) {
     $app.classList.toggle('home', !!home);
     $app.innerHTML = `${hd}<main>${body}</main>`;
     placeYt();
+    /* ٢٠٢٦-١٢-٢٠: الضغط على النسبة نفسها يرجّع ١٠٠٪ */
+    $app.querySelectorAll('[data-zreset]').forEach(b => b.onclick = () => { zoom = 100; applyZoom(); });
     $app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; zoom = d ? zoom + d : 100; applyZoom(); });
     const tb = $app.querySelector('[data-theme-toggle]');
     if (tb) tb.onclick = cycleTheme;
