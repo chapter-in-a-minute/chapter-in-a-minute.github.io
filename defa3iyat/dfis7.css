@@ -460,3 +460,9 @@ html[data-theme="day"] body #view#view#view#view#view#view#view#view#view#view#v
   background:linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%)!important;
   background-image:linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%)!important;
 }
+
+/* v9 — ٢١ ديسمبر ٢٠٢٦ (قرار أبونا): لمعة مصقولة على الشريط النبيتي العلوي (نهار وليل) */
+html[data-theme="day"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-toprow, html[data-theme="day"] body #view#view#view#view#view#view#view#view#view#view#view#view .appbar.df-bar, html[data-theme="day"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-bar{
+  background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 38%,rgba(0,0,0,.06) 100%), linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 38%,rgba(0,0,0,.06) 100%), linear-gradient(180deg,#7C2836 0%,#6D2230 46%,#571824 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-toprow, html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-toprow, html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .appbar.df-bar, html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .appbar.df-bar{
+  background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 42%,rgba(0,0,0,.10) 100%), linear-gradient(180deg,#4A1A22 0%,#3D1219 50%,#2C0D14 100%)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 42%,rgba(0,0,0,.10) 100%), linear-gradient(180deg,#4A1A22 0%,#3D1219 50%,#2C0D14 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important}
