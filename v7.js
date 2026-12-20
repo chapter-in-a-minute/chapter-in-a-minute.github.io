@@ -63,6 +63,7 @@
   function zoom(delta) { FS = Math.min(220, Math.max(70, FS + delta)); sync(); }
 
   function hasOwnZoom() {
+    if (document.querySelector('#zsb,[data-z],[data-zz],.kbtn,.v7nozoom')) return true;
     var bs = document.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) {
       var t = (bs[i].textContent || '').trim();
