@@ -85,8 +85,18 @@
     if (!n) n = 1.05;
     sc.style.setProperty('--v7k', (n / 1.05).toFixed(3));
   }
+  var TB0 = 0;
+  /* تربية: التطبيق بيزوّم بـ --z (خط أساسه ١٫٣) — بنحوّله لنسبة --fsn بتاعة v7 */
+  function tbSync() {
+    if ((location.pathname.split('/')[1] || '') !== 'tarbeya') return;
+    var r = document.documentElement;
+    var z = parseFloat(getComputedStyle(r).getPropertyValue('--z')) || 1;
+    if (!TB0) TB0 = z;
+    r.style.setProperty('--fsn', String(Math.round((z / TB0) * 100)));
+  }
   function ensure() {
     occSync();
+    tbSync();
     var z0 = document.getElementById('v7z');
     if (z0 && (hasOwnZoom() || NOFLOAT[(location.pathname.split('/')[1] || '')]) && z0.parentNode) z0.parentNode.removeChild(z0);  /* التطبيق بقى عنده تكبيره — منسيبش أزرارنا العائمة */
     var nofloat = !!NOFLOAT[(location.pathname.split('/')[1] || '')];
@@ -126,8 +136,7 @@
     if (APP === 'chapter') applyBar();   /* الستائر بتترسم بالجافاسكريبت — منلمسهاش غير في إصحاح */
     ensure();
     document.addEventListener('click', function (e) {
-      var b = e.target && e.target.closest ? e.target.closest('[data-a]') : null;
-      if (b) setTimeout(occSync, 60);
+      setTimeout(function () { occSync(); tbSync(); }, 60);
     }, true);
     try {
       var root = document.getElementById('app') || document.body;
