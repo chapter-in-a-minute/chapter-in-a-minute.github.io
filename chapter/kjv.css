@@ -97,3 +97,41 @@ html body #app#app#app#app#app#app .rtools .rrow2 .btn .ti{flex:none!important}
 @media (max-width:400px){
   #app #vlist .kjvt{font-size:calc(15px*var(--z))!important}
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢١ ديسمبر ٢٠٢٦ — إصلاح «كلمات متداخلة»
+   السبب: الملف ده كان بيتحمّل async (media="print" + onload). لو الـonload
+   ما اشتغلش، قاعدة grid-column:2 ما بتتطبّقش، والسبان الإنجليزي بينزل في
+   عمود رقم الآية، وmax-content بتاعه (الجملة كلها في سطر) بيسحب عرض
+   الـauto track فيبقى عمود النص العربي صفر — الحروف تتراكم فوق بعضها
+   والإنجليزي يتراكب عليها. تثبيت المكان هنا + في style.css كضمان.
+   ═══════════════════════════════════════════════════════════════════ */
+#app #vlist .kjvt,
+html body #app#app#app#app#app#app #vlist .v .kjvt{
+  grid-column:2!important;
+  grid-row:2!important;
+  min-width:0!important;
+  max-width:100%!important;
+  width:auto!important;
+}
+
+/* ليلي: كارت الآية كان بيفضل فاتح (تدرّج فاتح محقون inline من v7.js بـ!important،
+   فمفيش قاعدة CSS تقدر تلغيه). الحل: طبقة ::before غامقة بنفس لون كروت التطبيق
+   الليلي، فالكارت يبقى زي باقي الصفحة، وحبر الترجمة يفضل ذهبي زي ما أبونا اختار.
+   قياس التباين: الذهبي #e8c98a على #241d17 = 10.41:1. */
+html[data-theme=dark] #app #vlist .v{
+  position:relative!important;
+  isolation:isolate;
+  --v7-verse:#e39bb0;   /* آية ليلية فاتحة بدل النبيتي الغامق (7.59:1 على الكارت الغامق) */
+  --v7-ink:#e8c98a;     /* رقم الآية ذهبي */
+}
+html[data-theme=dark] #app #vlist .v::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:var(--paper,#241d17);
+  z-index:-1;
+  pointer-events:none;
+}

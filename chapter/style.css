@@ -2309,3 +2309,9 @@ html[data-theme=night] .deeptab .darrs .darb .dar,html[data-theme=night] .deepta
   -webkit-box-orient:initial!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
 }
 .ctarow .cdxcta .n.l1,.ctarow .cdxcta .n.l2{font-size:calc(12px*min(var(--z),1.35))!important;line-height:1.38!important}
+
+
+/* ٢١ ديسمبر ٢٠٢٦ — ضمان تخطيط الآية لو ملف الترجمة kjv.css ما اتحمّلش:
+   السبان يفضل في العمود التاني ومخفي لحد ما «إظهار الترجمة» يتضغط. */
+#app #vlist .v > .kjvt{grid-column:2!important;grid-row:2!important;min-width:0!important}
+#app #vlist:not(.kjv-on) .v > .kjvt{display:none!important}
