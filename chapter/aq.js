@@ -425,8 +425,43 @@
   }
 
   /* ---------- تاب «عقيدة» جوّه الإصحاح ---------- */
+  /* ٢٠ ديسمبر ٢٠٢٦: التاب بيعرض بس بنود الإصحاح المفتوح، من فهرس الربط
+     data/aq-chapter-map.json (سفر → إصحاح → IDs)، المبني من مراجع الآيات
+     في بنود «بدع وهرطقات»: ٥٨٥ بند · ١٢٢٤ علاقة · ٢٩٤ إصحاح. */
+  var AQMAP = null;
+  function aqChapterMap() {
+    if (AQMAP) return Promise.resolve(AQMAP);
+    return fetch('data/aq-chapter-map.json').then(function (r) {
+      if (!r.ok) throw new Error('aqmap ' + r.status);
+      return r.json();
+    }).then(function (d) { AQMAP = d; return d; });
+  }
+
   function aqTabShell(b, n) {
-    return '<div id="aqtab" data-bid="' + esc(b.id) + '" data-cn="' + esc(String(n)) + '"><p class="cap">جارٍ تحميل أبواب العقيدة…</p></div>';
+    return '<div id="aqtab" data-bid="' + esc(b.id) + '" data-cn="' + esc(String(n)) + '"><p class="cap">جارٍ تحميل بنود العقيدة…</p></div>';
+  }
+
+  function aqPaintTab(b, n, mp) {
+    var host = document.getElementById('aqtab');
+    if (!host) return;
+    var ids = (((mp && mp.map) || {})[b.id] || {})[String(n)] || [];
+    var meta = (mp && mp.items) || {};
+    var h = '<h3 class="aph">بنود عقيدة في هذا الإصحاح <span class="aqhn">' + esc(String(ids.length)) + '</span></h3>';
+    if (ids.length) {
+      var cards = ids.map(function (id) {
+        var it = meta[id];
+        if (!it) return '';
+        return '<a class="aqcard t-gold" href="../bida3/#/aq/i/' + esc(String(it.b)) + '/' + esc(id) + '">' +
+          '<span class="aqn">' + aqT(it.t) + '</span></a>';
+      }).join('');
+      h += '<div class="aqgrid">' + cards + '</div>';
+      h += '<p class="cap">البند بيفتح في تطبيق «عقيدتنا الأرثوذكسية».</p>';
+    } else {
+      h += '<div class="box" style="text-align:center">' +
+        '<p>لا توجد بنود عقيدة مرتبطة بهذا الإصحاح</p>' +
+        '<div class="actions"><a class="btn" href="../bida3/#/aq">عقيدتنا الأرثوذكسية</a></div></div>';
+    }
+    host.innerHTML = h;
   }
 
   function aqMountTab(b, n) {
@@ -437,43 +472,16 @@
       if (!mainEl) return;
       host = document.createElement('div');
       host.id = 'aqtab';
-      mainEl.appendChild(host);
+      /* مكانه فوق «عقائد من تفسير الإصحاح» مباشرةً، مش آخر الصفحة (٢٠ ديسمبر ٢٠٢٦) */
+      var apw = document.querySelector('main .apw');
+      if (apw && apw.parentNode) apw.parentNode.insertBefore(host, apw);
+      else mainEl.appendChild(host);
     }
     try { host.setAttribute('data-bid', b.id); host.setAttribute('data-cn', String(n)); } catch (e) { }
-    if (!host.innerHTML || host.innerHTML.indexOf('جارٍ تحميل') < 0) host.innerHTML = '<p class="cap">جارٍ تحميل أبواب العقيدة…</p>';
-    Promise.all([aqIndex(), aqRefs()]).then(function (r) {
-      var host2 = document.getElementById('aqtab');
-      if (!host2) return;
-      var idx = r[0], refs = r[1];
-      var items = idx.items || [];
-      var topics = (idx.topics || []).filter(function (t) { return t.branch === 'aqida'; }).sort(function (a, z) { return (a.order || 0) - (z.order || 0); });
-      var byTopic = {};
-      items.forEach(function (it) { if (it.topic) byTopic[it.topic] = it; });
-      var h = '<h3 class="aph">أبواب العقيدة</h3><div class="aqgrid aqgrid4">';
-      topics.forEach(function (t) {
-        var it = byTopic[t.id];
-        if (!it) return;
-        h += aqCard(it.id, t.title, t.desc || '', (it.era || '') + ' · الباب كامل', 't-teal');
-      });
-      h += '</div>';
-      var rel = ((refs && refs.byChapter) || {})[b.id + '.' + n] || [];
-      h += '<h3 class="aph">مرتبط بهذا الإصحاح <span class="aqhn">' + esc(String(rel.length)) + '</span></h3>';
-      if (rel.length) {
-        h += '<div class="aqgrid">' + rel.map(function (id) {
-          var it = items.filter(function (x) { return x.id === id; })[0];
-          if (!it) return '';
-          return aqCard(it.id, it.title, it.short || '', it.era || '', 't-gold');
-        }).join('') + '</div>';
-      } else {
-        h += '<p class="cap">مفيش بند من الأبواب والهرطقات بيستشهد بآية من الإصحاح ده، والأبواب الأربعة فوق مفتوحة لك.</p>';
-      }
-      h += '<p class="cap">فهرس العقيدة كامل: ' + esc(String((items.filter(function (x) { return x.branch === 'aqida'; }) || []).length)) + ' بندًا في ' + esc(String(topics.length)) + ' بابًا، و' + esc(String(items.filter(function (x) { return x.branch === 'tawaif'; }).length)) + ' بند طوائف.</p>';
-      h += '<div class="actions"><a class="btn" href="#/aq">افتح فهرس العقيدة كله</a></div>';
-      h += '<p class="cap aqsync2">المادة دي هي نفس مادة تطبيق «بدع وهرطقات» (بيلد ' + aqT(idx.build || '—') + ')، وبتتحدّث لوحدها لما هناك يزيد.</p>';
-      host2.innerHTML = h;
-    }).catch(function () {
+    if (!host.innerHTML || host.innerHTML.indexOf('جارٍ تحميل') < 0) host.innerHTML = '<p class="cap">جارٍ تحميل بنود العقيدة…</p>';
+    aqChapterMap().then(function (mp) { aqPaintTab(b, n, mp); }).catch(function () {
       var h2 = document.getElementById('aqtab');
-      if (h2) h2.innerHTML = '<div class="box">تعذّر تحميل مادة العقيدة. افتح التطبيق مرة بالنت.</div>';
+      if (h2) h2.innerHTML = '<div class="box">تعذّر تحميل بنود العقيدة. افتح التطبيق مرة بالنت.</div>';
     });
   }
 

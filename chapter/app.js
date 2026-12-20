@@ -2424,7 +2424,7 @@ async function viewChapter(b, kIn, keepTab) {
             /* مفيش عقائد مستخرجة من التفسير هنا: قسم «العقيدة» (aq.js) بيظهر تحت على طول، فمفيش داعي لصندوق فاضي */
             else apOut += '';
         }
-        body += `<div class="apw">${apOut}</div>`;
+        body += (curTab === 'apold' && window.aqTabShell ? window.aqTabShell(b, n) : '') + `<div class="apw">${apOut}</div>`;
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
     }

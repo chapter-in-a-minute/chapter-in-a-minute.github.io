@@ -13,6 +13,42 @@ const dirIdx = args.indexOf('--dir');
 const root = dirIdx >= 0 ? args[dirIdx + 1] : '.';
 const checkOnly = args.includes('--check');
 
+// ===== ٠) توليد الختم وقت البناء (مش sed على رقم ثابت) =====
+// الاستخدام: node tools/stamp.mjs --dir . --bump chapter
+// يكتب ختم جديد <prefix>-YYYYMMDD-HHMM بتوقيت القاهرة في sw.js (BUILD) و index.html مع بعض،
+// فمستحيل الاتنين يختلفوا، ومفيش رقم بيتكتب بالإيد.
+const bumpIdx = args.indexOf('--bump');
+if (bumpIdx >= 0) {
+  const prefix = args[bumpIdx + 1];
+  if (!prefix || prefix.startsWith('--')) { console.error('stamp: --bump محتاج اسم التطبيق، مثال: --bump chapter'); process.exit(2); }
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false
+  }).formatToParts(new Date());
+  const g = (t) => (parts.find((x) => x.type === t) || {}).value;
+  const stamp = `${prefix}-${g('year')}${g('month')}${g('day')}-${g('hour')}${g('minute')}`;
+  const swP = root + '/sw.js';
+  const htmlP = root + '/index.html';
+  let wrote = [];
+  if (fs.existsSync(swP)) {
+    let swSrc = fs.readFileSync(swP, 'utf8');
+    if (/const BUILD = '[^']+';/.test(swSrc)) {
+      swSrc = swSrc.replace(/const BUILD = '[^']+';/, `const BUILD = '${stamp}';`);
+    } else if (/const V='[^']+';/.test(swSrc)) {
+      swSrc = swSrc.replace(/const V='[^']+';/, `const V='${stamp}';`);
+    } else { console.error('stamp: BUILD not found in sw.js'); process.exit(2); }
+    fs.writeFileSync(swP, swSrc);
+    wrote.push('sw.js');
+  }
+  let hSrc = fs.readFileSync(htmlP, 'utf8');
+  const reB = /<meta name="app-build" content="([^"]*)">/;
+  if (!reB.test(hSrc)) { console.error('stamp: <meta name="app-build"> not found in index.html'); process.exit(2); }
+  hSrc = hSrc.replace(reB, `<meta name="app-build" content="${stamp}">`);
+  fs.writeFileSync(htmlP, hSrc);
+  wrote.push('index.html');
+  console.log(`stamp: NEW ${stamp} -> ${wrote.join(' + ')}`);
+}
+
 let failed = false;
 
 // ===== ١) ختم البيلد =====
