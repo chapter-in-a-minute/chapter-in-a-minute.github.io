@@ -256,3 +256,13 @@ html[data-v7app="part4"] body #view .vi{
   padding:1px 6px!important;
   box-shadow:none!important;
 }
+
+/* الجزء الرابع: الفقرات المرقّمة — فاصل + مسافة زي النقاط */
+html[data-v7app="part4"] body #view p.v7np{
+  margin:14px 0!important;
+  padding:10px 12px!important;
+  border-radius:12px!important;
+  border-bottom:1px solid rgba(176,141,63,.35)!important;
+}
+html[data-v7app="part4"] body #view p.v7np.v7npfirst{border-top:0!important}
+html[data-v7app="part4"] body #view p.v7np.v7nplast{border-bottom:0!important}

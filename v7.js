@@ -145,11 +145,27 @@
       });
     });
   }
+  /* الجزء الرابع: الفقرات المرقّمة (1. · 2- · (3)) تاخد نفس الفاصل والمسافة، من غير فاصل قبل الأول أو بعد الأخير */
+  function numbered() {
+    if ((location.pathname.split('/')[1] || '') !== 'part4') return;
+    var RE = /^\s*(\d+\s*[\.\-\)]|\(\d+\))/;
+    var ps = [].slice.call(document.querySelectorAll('#view p'));
+    var run = [];
+    ps.forEach(function (el, i) {
+      var isNum = RE.test(el.textContent || '');
+      if (isNum) { el.classList.add('v7np'); run.push(el); }
+      else if (run.length) { run[run.length - 1].classList.add('v7nplast'); run = []; }
+    });
+    if (run.length) run[run.length - 1].classList.add('v7nplast');
+    var first = document.querySelector('#view p.v7np');
+    if (first) first.classList.add('v7npfirst');
+  }
   function ensure() {
     occSync();
     tbSync();
     zebra();
     markVerses();
+    numbered();
     var z0 = document.getElementById('v7z');
     if (z0 && (hasOwnZoom() || NOFLOAT[(location.pathname.split('/')[1] || '')]) && z0.parentNode) z0.parentNode.removeChild(z0);  /* التطبيق بقى عنده تكبيره — منسيبش أزرارنا العائمة */
     var nofloat = !!NOFLOAT[(location.pathname.split('/')[1] || '')];
