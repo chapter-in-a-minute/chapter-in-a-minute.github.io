@@ -159,3 +159,11 @@ html body #view#view#view#view#view#view .df-art .df-sec p{
   font-size:calc(var(--v7-fs) * var(--fsn,100) / 100)!important;
   line-height:var(--v7-lh)!important;
 }
+
+/* ===== جسر: بدع وهرطقات / العقيدة — النص على توكنز v7 ===== */
+html body .aqt .aqt-blk p,
+html body .aqt .aqt-lead,
+html body .aqt .aqt-q blockquote p{
+  font-size:calc(var(--v7-fs) * var(--fs,100) / 100)!important;
+  line-height:var(--v7-lh)!important;
+}
