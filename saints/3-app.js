@@ -10,6 +10,9 @@
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+/* عزل اتجاهي لأي تعبير رقمي جوه نص عربي: يمنع قلب المدى «7: 30-34» في RTL */
+function isoNums(t){ return String(t).replace(/[0-9\u0660-\u0669]+(?:\s*[:\uFF1A،,؛;\-–\/]\s*[0-9\u0660-\u0669]+)*\s*[%٪]?/g, function(m){ return '\u2066' + m + '\u2069'; }); }
   var DIA = /[\u064B-\u065F\u0670\u0640]/g;
   function norm(s) {
     s = String(s || '').replace(DIA, '');
@@ -158,7 +161,7 @@
     h += '<div class="wrap">';
     h += '<a class="back" href="#/">← رجوع للفهرس</a>';
     h += '<div class="ch-hero"><span class="pic">' + (c.img ? '<img src="' + esc(c.img) + '" alt="">' : esc(firstLetter(c.name))) + '</span>' +
-      '<div><h1>' + esc(c.name) + '</h1><div class="meta"><b>' + (c.testament === 'nt' ? 'العهد الجديد' : 'العهد القديم') + '</b> · ' + esc(c.books || '') + '</div>' +
+      '<div><h1>' + esc(c.name) + '</h1><div class="meta"><b>' + (c.testament === 'nt' ? 'العهد الجديد' : 'العهد القديم') + '</b> · ' + isoNums(c.books || '') + '</div>' +
       (hasSyn ? '<div class="meta" style="margin-top:4px">ذكره في السنكسار: <b>' + c.days.map(function (d) { return dayLabel(d.day); }).join(' · ') + '</b></div>' : '') +
       '</div></div>';
     if (hasSyn) {
