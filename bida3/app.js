@@ -44,10 +44,13 @@
   }
   function lhOf(s) { var k = (s && s.lh != null) ? s.lh : 1; return LH_LEVELS[k] || LH_LEVELS[1]; }
   function setSettings(s) { save(K_SET, s); applySettings(s); }
+  /* لافتة النسبة: تتحدّث في نفس الضغطة */
+  function zvalSync(fs) { var p=(fs||100)+'%'; document.querySelectorAll('.zval').forEach(function(e){ if(e.textContent!==p) e.textContent=p; }); }
   function applySettings(s) {
     document.documentElement.setAttribute('data-theme', s.night ? 'night' : 'day');
     document.documentElement.style.setProperty('--fs', String(s.fs || 100));
     document.documentElement.style.setProperty('--lh', String(lhOf(s).v));
+    try { var _p=(s.fs||100)+'%'; document.querySelectorAll('.zval').forEach(function(e){ if(e.textContent!==_p) e.textContent=_p; }); } catch(e){}
   }
   /* تغيّر وضع النظام أثناء الاستخدام: بنتبع النظام لو المستخدم ما اختارش بنفسه */
   try {
@@ -97,6 +100,7 @@
       '</header>' +
       '<div class="homebar htools">' +
       '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
+      '<button class="tbtn zval" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
       '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
       '</div>';
   }
@@ -704,8 +708,10 @@
     if (!b) return;
     var act = b.getAttribute('data-act');
     var s = settings();
-    if (act === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 10); setSettings(s); }
-    else if (act === 'fsp') { s.fs = Math.min(160, (s.fs || 100) + 10); setSettings(s); }
+    if (act === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 10); setSettings(s); zvalSync(s.fs); }
+    /* ٢٠٢٦-١٢-٢٠: الضغط على النسبة يرجّع ١٠٠٪ */
+    else if (act === 'fsz') { s.fs = 100; setSettings(s); zvalSync(s.fs); }
+    else if (act === 'fsp') { s.fs = Math.min(160, (s.fs || 100) + 10); setSettings(s); zvalSync(s.fs); }
     else if (act === 'night') {
       s.night = !s.night; setSettings(s);
       [].forEach.call(document.querySelectorAll('[data-act="night"]'), function (x) {

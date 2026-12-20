@@ -10,11 +10,11 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261220-1515';
+  var VERSION = 'bida3-20261220-2135';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
-    './', 'index.html', 'app.css', 'sakinah.css?v=bida3-20261220-1515', 'gold.css?v=bida3-20261220-1515', 'bid.css', 'aqtab.css', 'bid3.css', 'aqtab.js', 'app.js',
+    './', 'index.html', 'app.css', 'sakinah.css?v=bida3-20261220-2135', 'gold.css?v=bida3-20261220-2135', 'bid.css', 'aqtab.css', 'bid3.css', 'aqtab.js', 'app.js',
     'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
     'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
     '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/fonts/amiri-display-700.woff2',

@@ -30,8 +30,11 @@
     /* ٢٠ ديسمبر ٢٠٢٦: --fs نسبة مئوية، فـcalc(... * var(--fs)/100) كانت لاغية والنص ما بيتكبّرش.
        --fsn رقم مجرّد عشان أي font-size يقدر يتحرك مع التكبير. */
     document.documentElement.style.setProperty('--fsn', String(s.fs || 100));
+    try { var _p=(s.fs||100)+'%'; document.querySelectorAll('.zval').forEach(function(e){ if(e.textContent!==_p) e.textContent=_p; }); } catch(e){}
   }
   function setSettings(s) { save(K_SET, s); applySettings(); }
+  /* لافتة النسبة: تتحدّث في نفس الضغطة، مش مستنية إعادة رسم */
+  function zvalSync(fs) { var p=(fs||100)+'%'; document.querySelectorAll('.zval').forEach(function(e){ if(e.textContent!==p) e.textContent=p; }); }
   function marks() { return load(K_MARK, {}); }
   function isMarked(id) { return !!marks()[id]; }
   function toggleMark(id) { var m = marks(); if (m[id]) delete m[id]; else m[id] = 1; save(K_MARK, m); }
@@ -94,6 +97,7 @@
       '<span class="df-cur">الدفاعيات</span>' +
       '<div class="df-tools">' +
       '<button class="tbtn df-tb" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
+      '<button class="tbtn df-tb zval" type="button" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
       '<button class="tbtn df-tb" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
       '</div></div>' +
@@ -114,6 +118,7 @@
     var s = settings();
     return '<div class="df-tools df-tools-in">' +
       '<button class="tbtn df-tb" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
+      '<button class="tbtn df-tb zval" type="button" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
       '<button class="tbtn df-tb" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
       '</div>';
@@ -537,8 +542,10 @@
       b.onclick = function () {
         var s = settings(), a = b.getAttribute('data-act');
         if (a === 'night') { /* ١٧ ديسمبر ٢٠٢٦: العكس من الوضع المعروض */ s.night = document.documentElement.getAttribute('data-theme')!=='night'; setSettings(s); redraw(); }
-        else if (a === 'fsp') { s.fs = Math.min(160, (s.fs || 100) + 8); setSettings(s); }
-        else if (a === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 8); setSettings(s); }
+        else if (a === 'fsp') { s.fs = Math.min(160, (s.fs || 100) + 8); setSettings(s); zvalSync(s.fs); }
+        else if (a === 'fsm') { s.fs = Math.max(80, (s.fs || 100) - 8); setSettings(s); zvalSync(s.fs); }
+        /* ٢٠٢٦-١٢-٢٠: الضغط على النسبة يرجّع ١٠٠٪ */
+        else if (a === 'fsz') { s.fs = 100; setSettings(s); zvalSync(s.fs); }
       };
     });
   }
