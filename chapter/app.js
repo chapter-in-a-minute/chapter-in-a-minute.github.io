@@ -2020,8 +2020,9 @@ function vOpenSheet(b, n, vn, t, items) {
         if (t === 'bg') {
             var seg = String(it.id).split(':');
             var kind = seg[3] || '', num = seg[4] || '';
-            var kname = kind === 'greek' ? 'كلمة يونانية' : (kind === 'hebrew' ? 'كلمة عبرانية' : (kind === 'khelfa' ? 'خلفية' : 'خلفية'));
-            return '<li><button type="button" class="vsrow" data-vbg="' + esc(it.id) + '">' + esc(kname) + (num ? ' ' + esc(ar(num)) : '') + '</button></li>';
+            var kname = kind === 'greek' ? 'كلمة يونانية' : (kind === 'hebrew' ? 'كلمة عبرانية' : 'خلفية');
+            var lbl = it.ti ? (it.ti + (num ? ' · ' + ar(num) : '')) : (kname + (num ? ' ' + ar(num) : ''));
+            return '<li><button type="button" class="vsrow" data-vbg="' + esc(it.id) + '">' + esc(lbl) + '</button></li>';
         }
         var href = t === 'aq'
             ? '../bida3/#/aq/i/' + encodeURIComponent(it.b) + '/' + encodeURIComponent(it.id)
@@ -2070,7 +2071,7 @@ function vChipsMount(b, n) {
                 const a = document.createElement('button');
                 a.type = 'button';
                 a.className = 'vchip vchip-' + t;
-                a.textContent = VL_LABEL[t] + (g.length > 1 ? ' ' + g.length : '');
+                a.textContent = VL_LABEL[t] + ' ' + g.length;   /* الرقم دايماً — قاعدة أبونا ٢٠ ديسمبر ٢٠٢٦ */
                 a.onclick = (e) => { e.preventDefault(); e.stopPropagation(); vOpenSheet(b, n, vn, t, g); };
                 row.appendChild(a);
             });
