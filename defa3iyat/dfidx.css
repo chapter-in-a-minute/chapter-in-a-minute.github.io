@@ -1,0 +1,33 @@
+/* ===== ٢١ ديسمبر ٢٠٢٦ — «الملف المفهرس» (اختيار أبونا ٢١ ديسمبر ٢٠٢٦)
+   فهرس البند في الأول · عناوين أقسام مرقّمة ٢١px · فاصل نبيتي رفيع بين نقاط الرد · زر «التالي في المحور».
+   المحتوى ونصوصه زي ما هي — عرض بس. بيتحمّل بعد sakinah.css عشان يحكم. ===== */
+
+/* ١) فهرس البند */
+.df-idx{margin:0 0 4px;padding:11px 12px 12px;border:1.5px solid var(--gold,#b08d3f);border-radius:16px;background:var(--bg,#f7f2e6)}
+.df-idx-h{display:block;margin:0 0 9px;font-size:calc(13.5px * var(--fsn,100) / 100);font-weight:800;color:var(--acc,#7c2233);letter-spacing:.2px}
+.df-idx-row{display:grid;gap:7px}
+.df-idxb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;border:1.5px solid var(--line,#e0d5c0);border-radius:11px;background:var(--card,#fff);color:var(--acc,#7c2233);font-family:inherit;font-size:calc(14px * var(--fsn,100) / 100);font-weight:800;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.df-idxb-n{font-size:calc(12.5px * var(--fsn,100) / 100);font-weight:800;color:var(--gold,#b08d3f)}
+.df-idxb:active{transform:translateY(1px)}
+
+/* ٢) عنوان القسم المرقّم */
+.df-sech{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;margin:2px 0 10px}
+.df-secn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(180deg,#fff6d2,#dfbc6a 62%,#c39a45);border:1px solid #c69c46;color:#6f5314;font-size:calc(15px * var(--fsn,100) / 100);font-weight:900;line-height:1}
+.df-sect{font-size:calc(21px * var(--fsn,100) / 100);font-weight:900;color:var(--acc,#7c2233);line-height:1.25}
+.df-secm{font-style:normal;font-size:calc(13.5px * var(--fsn,100) / 100);font-weight:700;color:var(--mut,#6b5d4d);line-height:1.35}
+.df-sech:after{content:"";flex:1 1 12px;height:1px;min-width:8px;background:linear-gradient(90deg,var(--gold,#b08d3f),transparent)}
+
+/* ٣) الفاصل النبيتي الرفيع بين نقاط الرد */
+html body #view .df-art p.df-pt{padding-inline-end:12px;border-inline-end:2px solid rgba(124,34,51,.35)}
+html[data-theme="night"] body #view .df-art p.df-pt,
+html[data-theme="dark"] body #view .df-art p.df-pt{border-inline-end-color:rgba(227,155,176,.38)}
+
+/* ٤) زر «التالي في المحور» */
+.df-next{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0;padding:12px 14px;border:1.5px solid var(--gold,#b08d3f);border-radius:14px;background:var(--card,#fff);color:var(--acc,#7c2233);text-decoration:none;font-weight:800;font-size:calc(15px * var(--fsn,100) / 100)}
+.df-next-l{flex:0 0 auto}
+.df-next-t{font-size:calc(13px * var(--fsn,100) / 100);font-weight:700;color:var(--mut,#6b5d4d);text-align:end;line-height:1.35}
+.df-next:active{transform:translateY(1px)}
+
+/* ٥) المراسي: القفز من الفهرس يوقف عند العنوان مش تحته */
+.df-sec{scroll-margin-top:14px}
+@media (max-width:360px){.df-idx-row{gap:5px}.df-idxb{font-size:calc(12.5px * var(--fsn,100) / 100)}}

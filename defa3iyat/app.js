@@ -201,12 +201,70 @@
       });
       h += '</div>';
       panel.innerHTML = h;
+      /* ٢١ ديسمبر ٢٠٢٦: نتذكّر المحور اللي اتفتح منه البند، عشان زر «التالي في المحور» */
+      panel.onclick = function (e) {
+        if (e.target.closest && e.target.closest('a.df-bbtn')) { try { sessionStorage.setItem('dfa.ax', String(OPEN_AXIS)); } catch (err) { } }
+      };
     }).catch(function () {
       panel.innerHTML = '<div class="df-box">تعذّر تحميل البنود. تأكد من الاتصال في أول فتح.</div>';
     });
   }
 
   /* ---------- item ---------- */
+  /* ٢١ ديسمبر ٢٠٢٦ — «الملف المفهرس» (اختيار أبونا ٢١ ديسمبر ٢٠٢٦):
+     فهرس البند في الأول، وعناوين أقسام مرقّمة ٢١px، وفاصل نبيتي رفيع بين نقاط الرد،
+     وزر «التالي في المحور» في الآخر. المحتوى ونصوصه زي ما هي — عرض بس. */
+  function arCount(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    return n + ' ' + (n >= 3 && n <= 10 ? few : many);
+  }
+  function dfSech(n, title, note) {
+    return '<div class="df-sech"><span class="df-secn">' + n + '</span><span class="df-sect">' + esc(title) + '</span>' +
+      (note ? '<em class="df-secm">' + esc(note) + '</em>' : '') + '</div>';
+  }
+  /* خريطة «البند ← محوره» للتنقّل: من سياق المحور اللي جيت منه، وإلا خريطة محفوظة، وإلا بتُبنى مرة واحدة */
+  var AXI = null;
+  function axIndex() {
+    if (AXI) return Promise.resolve(AXI);
+    var saved = load('dfa.axidx', null);
+    if (saved) { AXI = saved; return Promise.resolve(AXI); }
+    var ids = (AXES || []).map(function (a) { return a.id; });
+    return Promise.all(ids.map(function (aid) {
+      return axisData(aid).catch(function () { return []; });
+    })).then(function (lists) {
+      var map = {};
+      lists.forEach(function (items, k) {
+        (items || []).forEach(function (x, i) { if (x && x.id && !map[x.id]) map[x.id] = [ids[k], i]; });
+      });
+      AXI = map; save('dfa.axidx', map); return map;
+    });
+  }
+  function nextInAxis(id, cb) {
+    function find(items) {
+      var i = -1;
+      (items || []).forEach(function (x, k) { if (x.id === id) i = k; });
+      return i;
+    }
+    var hint = null;
+    try { hint = sessionStorage.getItem('dfa.ax'); } catch (e) { }
+    var fromHint = hint ? axisData(+hint).then(function (items) {
+      var i = find(items);
+      if (i < 0) return undefined; /* المحور مش بتاع البند — نجيب الخريطة */
+      return items[i + 1] || null;
+    }).catch(function () { return undefined; }) : Promise.resolve(undefined);
+    fromHint.then(function (res) {
+      if (res !== undefined) { cb(res); return; }
+      axIndex().then(function (map) {
+        var e = map[id];
+        if (!e) { cb(null); return; }
+        axisData(e[0]).then(function (items) {
+          var i = find(items);
+          cb(i >= 0 && items[i + 1] ? items[i + 1] : null);
+        }).catch(function () { cb(null); });
+      }).catch(function () { cb(null); });
+    });
+  }
   function itemView(bid, id) {
     VIEW.innerHTML = appbar('البند', '', '#/', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
     bindChrome();
@@ -218,17 +276,47 @@
       var h = appbar(it.title, ref, '#/', '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>');
       h += '<article class="df-art">';
       if (it.new) h += '<div class="df-newline">★ بند جديد — أُضيف في مراجعة ' + esc(it.added || '17 ديسمبر 2026') + '</div>';
-      if (it.who) h += '<div class="df-who">مَن يثيرها: ' + esc(it.who) + '</div>';
-      if (it.objection) {
-        h += '<div class="df-obj"><div class="df-lbl">الشبهة</div><p>' + esc(it.objection) + '</p></div>';
+
+      var fathers = it.fathers || [], srcs = it.srcs || [], refs = it.refs || [];
+      var srcQuotes = (it.source && it.source.quotes) || [];
+      var secs = [];
+      if (it.objection) secs.push({ k: 'obj', t: 'الشبهة', n: 1, note: it.who ? 'مَن يثيرها: ' + it.who : '' });
+      if ((it.reply || []).length) secs.push({ k: 'reply', t: 'الرد', n: it.reply.length, note: arCount(it.reply.length, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة') });
+      if ((it.verses || []).length) secs.push({ k: 'verses', t: 'الآيات', n: it.verses.length, note: arCount(it.verses.length, 'آية واحدة', 'آيتان', 'آيات', 'آية') });
+      var sanadN = fathers.length + srcs.length + (it.quote ? 1 : 0) + srcQuotes.length;
+      if (sanadN || refs.length) {
+        var np = [];
+        if (fathers.length) np.push(arCount(fathers.length, 'أب واحد', 'أبوان', 'آباء', 'أبًا'));
+        if (srcs.length) np.push(arCount(srcs.length, 'مصدر واحد', 'مصدران', 'مصادر', 'مصدرًا'));
+        secs.push({ k: 'sanad', t: 'السند', n: sanadN, note: np.join(' · ') });
       }
-      if ((it.reply || []).length) {
-        h += '<div class="df-sec"><div class="df-lbl">الرد</div>';
-        it.reply.forEach(function (p) { h += '<p>' + esc(p) + '</p>'; });
-        h += '</div>';
+      var byk = {}, seq = 0;
+      secs.forEach(function (s) { seq++; s.i = seq; byk[s.k] = s; });
+
+      /* فهرس البند */
+      if (secs.length > 1) {
+        h += '<nav class="df-idx" aria-label="فهرس البند"><span class="df-idx-h">فهرس البند</span>' +
+          '<div class="df-idx-row" style="grid-template-columns:repeat(' + secs.length + ',1fr)">';
+        secs.forEach(function (s) {
+          h += '<button class="df-idxb" type="button" data-goto="df-s' + s.i + '">' +
+            '<span>' + esc(s.t) + '</span><span class="df-idxb-n">' + s.n + '</span></button>';
+        });
+        h += '</div></nav>';
       }
-      if ((it.verses || []).length) {
-        h += '<div class="df-sec"><div class="df-lbl">الآيات</div><div class="df-vs">';
+      function openSec(s) { return '<section class="df-sec" id="df-s' + s.i + '">' + dfSech(s.i, s.t, s.note); }
+
+      if (byk.obj) {
+        h += openSec(byk.obj) + '<p>' + esc(it.objection) + '</p></section>';
+      } else if (it.who) {
+        h += '<div class="df-who">مَن يثيرها: ' + esc(it.who) + '</div>';
+      }
+      if (byk.reply) {
+        h += openSec(byk.reply);
+        it.reply.forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
+        h += '</section>';
+      }
+      if (byk.verses) {
+        h += openSec(byk.verses) + '<div class="df-vs">';
         it.verses.forEach(function (v) {
           var ref2 = v.ref || '';
           h += '<div class="df-v"><span class="df-vref">' + esc(ref2) + '</span><span class="df-vt">' + esc(v.text || '') + '</span>' +
@@ -238,63 +326,80 @@
         if (it.chapter) {
           h += '<a class="df-open" target="_blank" rel="noopener" href="' + CHAP + bid + '/' + it.chapter + '">افتح الإصحاح في «إصحاح × دقيقة»</a>';
         }
-        h += '</div>';
+        h += '</section>';
       }
-      if (it.quote) {
-        h += '<div class="df-sec"><div class="df-lbl">اقتباس مسند</div>' +
-          '<blockquote class="df-fq"><p>' + esc(it.quote) + '</p></blockquote></div>';
-      }
-      if ((it.srcs || []).length) {
-        h += '<div class="df-sec"><div class="df-lbl">المصادر</div><div class="df-srcs">';
-        it.srcs.forEach(function (s) {
-          h += '<a class="df-src" target="_blank" rel="noopener" href="' + esc(s.url || '#') + '">' +
-            '<span class="df-src-n">' + esc(s.name || '') + '</span>' +
-            (s.type ? '<span class="df-src-t">' + esc(s.type) + '</span>' : '') + '</a>';
-        });
-        h += '</div></div>';
-      }
-      if (it.note) h += '<div class="df-note">ملاحظة التحرير: ' + esc(it.note) + '</div>';
-      if ((it.fathers || []).length) {
-        var fgroups = [['fathers', 'من الآباء'], ['coptic', 'من كتّاب كنيستنا'], ['other', 'من كنائس أخرى — للاستئناس']];
-        fgroups.forEach(function (g) {
-          var sel = it.fathers.filter(function (f) { return (f.tier || 'fathers') === g[0]; });
-          if (!sel.length) return;
-          h += '<div class="df-sec df-sec-fq"><div class="df-lbl">' + g[1] + '</div>';
-          sel.forEach(function (f) {
-            /* وسم «غير متحقَّق» (قرار أبونا ١٩ ديسمبر ٢٠٢٦): بيتفعّل من البيانات بحقل verify:"unverified" أو unverified:true، ومفيش أي تغيير في نص الاقتباس */
-            /* حالتان (قرار أبونا ٢٠ ديسمبر ٢٠٢٦): unverified = النص مش موجود في مصدره · no-source = المصدر نفسه مش متاح للفحص */
-            var vs = f.verify || (f.unverified === true ? 'unverified' : '');
-            var unv = (vs === 'unverified' || vs === 'no-source');
-            var unvNote = (vs === 'no-source')
-              ? 'لم يُتحقَّق من مصدره، فلم يُثبت نصّه.'
-              : 'النص منسوب لهذا الأب ولم يُعثر عليه في مصدره، فلم يُتحقَّق منه.';
-            h += '<blockquote class="df-fq' + (g[0] === 'other' ? ' df-fq-other' : '') + (unv ? ' df-fq-unv' : '') + '"><p>' + esc(f.q || f.quote || '') + '</p><cite>' + esc(f.who || '') + (f.ref ? ' — ' + esc(f.ref) : '') + (unv ? ' <span class="df-unv">غير متحقَّق</span>' : '') + '</cite>'
-              + (unv ? '<p class="df-unvnote">' + unvNote + '</p>' : '')
-              + (f.note ? '<p class="df-fnote">' + esc(f.note) + '</p>' : '')
-              + (f.url ? '<a class="df-fsrc" target="_blank" rel="noopener" href="' + esc(f.url) + '">النص في مصدره</a>' : (f.ref ? '<p class="df-fnote">مرجع كامل — النص غير منشور على الإنترنت</p>' : ''))
-              + '</blockquote>';
+      if (byk.sanad) {
+        h += openSec(byk.sanad);
+        if (it.quote) {
+          h += '<div class="df-lbl">اقتباس مسند</div>' +
+            '<blockquote class="df-fq"><p>' + esc(it.quote) + '</p></blockquote>';
+        }
+        if (srcs.length) {
+          h += '<div class="df-lbl">المصادر</div><div class="df-srcs">';
+          srcs.forEach(function (s) {
+            h += '<a class="df-src" target="_blank" rel="noopener" href="' + esc(s.url || '#') + '">' +
+              '<span class="df-src-n">' + esc(s.name || '') + '</span>' +
+              (s.type ? '<span class="df-src-t">' + esc(s.type) + '</span>' : '') + '</a>';
           });
           h += '</div>';
-        });
-      }
-      if ((it.refs || []).length) {
-        h += '<div class="df-sec df-refsec"><div class="df-lbl">مصدر للاستزادة</div><ul class="df-refs">';
-        it.refs.forEach(function (r) { h += '<li>' + esc(r) + '</li>'; });
-        h += '</ul></div>';
-      }
-      if (it.source && (it.source.quotes || []).length) {
-        h += '<div class="df-sec"><div class="df-lbl">المصدر</div>' +
-          '<p class="df-src-h">' + esc(it.source.author) + '، «' + esc(it.source.title) + '»، ' + esc(it.source.date) + ':</p>';
-        it.source.quotes.forEach(function (q) { h += '<blockquote class="df-fq df-src-q"><p>' + esc(q) + '</p></blockquote>'; });
-        h += '</div>';
+        }
+        if (it.note) h += '<div class="df-note">ملاحظة التحرير: ' + esc(it.note) + '</div>';
+        if (fathers.length) {
+          var fgroups = [['fathers', 'من الآباء'], ['coptic', 'من كتّاب كنيستنا'], ['other', 'من كنائس أخرى — للاستئناس']];
+          fgroups.forEach(function (g) {
+            var sel = fathers.filter(function (f) { return (f.tier || 'fathers') === g[0]; });
+            if (!sel.length) return;
+            h += '<div class="df-sec-fq"><div class="df-lbl">' + g[1] + '</div>';
+            sel.forEach(function (f) {
+              /* وسم «غير متحقَّق» (قرار أبونا ١٩ ديسمبر ٢٠٢٦): بيتفعّل من البيانات بحقل verify:"unverified" أو unverified:true، ومفيش أي تغيير في نص الاقتباس */
+              /* حالتان (قرار أبونا ٢٠ ديسمبر ٢٠٢٦): unverified = النص مش موجود في مصدره · no-source = المصدر نفسه مش متاح للفحص */
+              var vs = f.verify || (f.unverified === true ? 'unverified' : '');
+              var unv = (vs === 'unverified' || vs === 'no-source');
+              var unvNote = (vs === 'no-source')
+                ? 'لم يُتحقَّق من مصدره، فلم يُثبت نصّه.'
+                : 'النص منسوب لهذا الأب ولم يُعثر عليه في مصدره، فلم يُتحقَّق منه.';
+              h += '<blockquote class="df-fq' + (g[0] === 'other' ? ' df-fq-other' : '') + (unv ? ' df-fq-unv' : '') + '"><p>' + esc(f.q || f.quote || '') + '</p><cite>' + esc(f.who || '') + (f.ref ? ' — ' + esc(f.ref) : '') + (unv ? ' <span class="df-unv">غير متحقَّق</span>' : '') + '</cite>'
+                + (unv ? '<p class="df-unvnote">' + unvNote + '</p>' : '')
+                + (f.note ? '<p class="df-fnote">' + esc(f.note) + '</p>' : '')
+                + (f.url ? '<a class="df-fsrc" target="_blank" rel="noopener" href="' + esc(f.url) + '">النص في مصدره</a>' : (f.ref ? '<p class="df-fnote">مرجع كامل — النص غير منشور على الإنترنت</p>' : ''))
+                + '</blockquote>';
+            });
+            h += '</div>';
+          });
+        }
+        if (refs.length) {
+          h += '<div class="df-refsec"><div class="df-lbl">مصدر للاستزادة</div><ul class="df-refs">';
+          refs.forEach(function (r) { h += '<li>' + esc(r) + '</li>'; });
+          h += '</ul></div>';
+        }
+        if (srcQuotes.length) {
+          h += '<div class="df-lbl">المصدر</div>' +
+            '<p class="df-src-h">' + esc(it.source.author) + '، «' + esc(it.source.title) + '»، ' + esc(it.source.date) + ':</p>';
+          srcQuotes.forEach(function (q) { h += '<blockquote class="df-fq df-src-q"><p>' + esc(q) + '</p></blockquote>'; });
+        }
+        h += '</section>';
       }
       if (it.doctrine) h += '<div class="df-box">هذا بند عقيدة، وليس شبهة.</div>';
       h += '<div class="df-cross">العقيدة الموجبة الكاملة في تطبيق «بدع وهرطقات» ← قسم العقيدة.</div>';
+      h += '<div id="df-next-slot"></div>';
       h += '</article>';
       VIEW.innerHTML = h;
       bindChrome();
       var mk = VIEW.querySelector('[data-mark]');
       if (mk) mk.onclick = function () { toggleMark(id); mk.classList.toggle('on'); };
+      Array.prototype.forEach.call(VIEW.querySelectorAll('[data-goto]'), function (btn) {
+        btn.onclick = function () {
+          var t = document.getElementById(btn.getAttribute('data-goto'));
+          if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      });
+      var slot = document.getElementById('df-next-slot');
+      nextInAxis(id, function (n) {
+        if (!n || !slot) return;
+        slot.innerHTML = '<a class="df-next" href="#/i/' + esc(n.b) + '/' + esc(n.id) + '">' +
+          '<span class="df-next-l">التالي في المحور</span>' +
+          '<span class="df-next-t">' + esc(n.t || '') + '</span></a>';
+      });
     }).catch(function () {
       VIEW.innerHTML = appbar('البند', '', '#/', '') + '<div class="df-box">تعذّر تحميل البند.</div>';
       bindChrome();
