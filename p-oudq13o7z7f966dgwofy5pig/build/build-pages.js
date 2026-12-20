@@ -331,7 +331,7 @@ ${cards}
 ${inlBoxes}
   </div>
   <div class="empty" data-empty style="display:none">لا يوجد قسم يطابق بحثك.</div>
-  <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2، 3 ديسمبر 2026.</p>
+  <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2.3 — ديسمبر 2026.</p>
 </main>
 ${homeScript}`;
 
@@ -396,7 +396,7 @@ ${toc}
 ${body}
 ${srcBlock}
 ${pager}
-  <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2، 3 ديسمبر 2026.</p>
+  <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2.3 — ديسمبر 2026.</p>
 </main>`;
 
   fs.writeFileSync(path.join(ROOT,'sec',s.id+'.html'),shell({title:s.title+' · افهم النفسية',back:'/p-oudq13o7z7f966dgwofy5pig/',h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main}));
@@ -421,7 +421,7 @@ ${TOOLS}
 ${one}
 ${tnav}
   <nav class="pager" aria-label="التنقل"><a class="ghost-link" href="#" aria-hidden="true" tabindex="-1"></a><a class="next" href="${BASE}sec/${s.id}.html"><span class="lb">القسم كامل</span><b>${esc(s.title)}</b></a></nav>
-  <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2، 3 ديسمبر 2026.</p>
+  <p class="foot">محتوى تعليمي لا يُغني عن تقييم مختص. الإصدار 2.3 — ديسمبر 2026.</p>
 </main>`;
     fs.writeFileSync(path.join(tdir,b.id+'.html'),shell({title:bTitle(b)+' · '+s.title+' · افهم النفسية',back:BASE,h1:'افهم النفسية',sub:'علم النفس والاضطرابات والسلوك بلغة واضحة',main:tmain}));
     ALLTOPIC.push('sec/'+s.id+'/'+b.id+'.html');
