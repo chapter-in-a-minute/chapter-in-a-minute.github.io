@@ -358,3 +358,12 @@ footer.foot .credit-name{
   font-size:16px!important;line-height:1.75!important;letter-spacing:0!important;
 }
 footer.foot .dot{display:none!important}
+
+/* ---- إصلاح تقاطع كلمة «الفهرس» مع أيقونات الهيدر (بيبان على ٧٦٨) ---- */
+html[data-theme] body #appbar .ico.idx .idxword,
+html[data-theme] body #appbar .ico.idx .mword{display:none!important}
+html[data-theme] body #appbar .ico.idx{
+  width:auto!important;min-width:44px!important;padding:0 10px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;
+  overflow:visible!important;
+}
