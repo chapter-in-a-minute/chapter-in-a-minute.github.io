@@ -231,5 +231,5 @@ html[data-v7app="part4"] body #view .li:not(.tag):not(.cards > .li){
   box-shadow:none!important;
 }
 html[data-v7app="part4"] body #view .li.v7zo{
-  background:rgba(176,141,63,.12)!important;
+  background:rgba(176,141,63,.18)!important;
 }
