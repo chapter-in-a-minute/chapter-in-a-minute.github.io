@@ -930,3 +930,12 @@ html[data-theme=dark] .reading .bd-sec[data-scr] p[data-vlong],html[data-theme=n
 /* 17 ديسمبر 2026 — زر رجوع بلافتة موحّدة «رجوع ›» (تعديل أزرار فقط) */
 .bk{width:auto!important;min-width:44px;padding:0 10px;gap:5px;display:inline-flex;align-items:center;justify-content:center}
 .bk .arr{font-size:18px;line-height:1}
+
+/* الوضع الليلي: أدوات القارئ كانت بتظهر فاضية — النص الذهبي الغامق على خلفية غامقة.
+   (١٩ ديسمبر ٢٠٢٦) تباين مقروء في الوضعين الليلي/النهاري بدون تغيير الشكل النهاري. */
+html[data-theme="dark"] #app#app .rdidx,
+html[data-theme="night"] #app#app .rdidx,
+html[data-theme="dark"] #app#app .tocn,
+html[data-theme="night"] #app#app .tocn{
+  color:#e8c07a!important;-webkit-text-fill-color:#e8c07a!important;background-image:none!important;
+}
