@@ -145,7 +145,7 @@
     });
     h += '<button class="df-ax df-ax-v" type="button" data-verse="1">' +
       '<span class="df-axn">' + BOOKS.length + ' سفر</span><span class="df-axt">الآيات بحسب الأسفار</span></button>';
-    /* ٢٠ ديسمبر ٢٠٢٦ (قرار أبونا): قسم منفصل «آر سي سبرول» — reformed، غير مدموج مع الآباء ولا مع القمص تادرس */
+    /* ٢٠ ديسمبر ٢٠٢٦ (قرار أبونا): قسم منفصل «آر سي سبرول» */
     h += '<button class="df-ax df-ax-sp" type="button" data-sproul="1">' +
       '<span class="df-axn">33</span><span class="df-axt">آر سي سبرول</span></button>';
     h += '</div>';
@@ -254,9 +254,14 @@
           h += '<div class="df-sec df-sec-fq"><div class="df-lbl">' + g[1] + '</div>';
           sel.forEach(function (f) {
             /* وسم «غير متحقَّق» (قرار أبونا ١٩ ديسمبر ٢٠٢٦): بيتفعّل من البيانات بحقل verify:"unverified" أو unverified:true، ومفيش أي تغيير في نص الاقتباس */
-            var unv = (f.verify === 'unverified' || f.unverified === true);
+            /* حالتان (قرار أبونا ٢٠ ديسمبر ٢٠٢٦): unverified = النص مش موجود في مصدره · no-source = المصدر نفسه مش متاح للفحص */
+            var vs = f.verify || (f.unverified === true ? 'unverified' : '');
+            var unv = (vs === 'unverified' || vs === 'no-source');
+            var unvNote = (vs === 'no-source')
+              ? 'لم يُتحقَّق من مصدره، فلم يُثبت نصّه.'
+              : 'النص منسوب لهذا الأب ولم يُعثر عليه في مصدره، فلم يُتحقَّق منه.';
             h += '<blockquote class="df-fq' + (g[0] === 'other' ? ' df-fq-other' : '') + (unv ? ' df-fq-unv' : '') + '"><p>' + esc(f.q || f.quote || '') + '</p><cite>' + esc(f.who || '') + (f.ref ? ' — ' + esc(f.ref) : '') + (unv ? ' <span class="df-unv">غير متحقَّق</span>' : '') + '</cite>'
-              + (unv ? '<p class="df-unvnote">النص منسوب لهذا الأب ولم يُعثر عليه في مصدره، فلم يُتحقَّق منه.</p>' : '')
+              + (unv ? '<p class="df-unvnote">' + unvNote + '</p>' : '')
               + (f.note ? '<p class="df-fnote">' + esc(f.note) + '</p>' : '')
               + (f.url ? '<a class="df-fsrc" target="_blank" rel="noopener" href="' + esc(f.url) + '">النص في مصدره</a>' : (f.ref ? '<p class="df-fnote">مرجع كامل — النص غير منشور على الإنترنت</p>' : ''))
               + '</blockquote>';
