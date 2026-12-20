@@ -405,3 +405,37 @@ html[data-theme] body #view#view#view#view#view#view .df-ax .df-axn{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   flex:0 0 auto!important;box-sizing:border-box!important;
 }
+
+/* ================= v7 — ٢٠٪ أبيض في الخلفية (نهار) ================= */
+:root{
+  --i7-curtain:linear-gradient(180deg,#96535E 0%,#8A4E59 46%,#794650 100%);
+  --i7-gold-300:#F2DFB4; --i7-gold-200:#F8EBCF;
+  --i7-paper:#FBF7EF; --i7-paper-2:#F7F1E4;
+  --i7-wine:#7A2A3A;
+}
+html[data-theme="dark"],html[data-theme="night"]{
+  --i7-curtain:linear-gradient(180deg,#4A1A22 0%,#3D1219 50%,#2C0D14 100%);
+  --i7-gold-300:#C9A86A; --i7-gold-200:#4A3A1E;
+  --i7-paper:#12100D; --i7-paper-2:#191510;
+  --i7-wine:#3D1219;
+}
+/* زر «الفهرس» في شريط البند */
+html[data-theme] body #view#view#view .df-bar .bk.df-idx,
+html[data-theme] body #view#view#view .df-bar a.bk.df-idx{
+  width:auto!important;min-width:44px!important;height:44px!important;
+  padding:0 13px!important;gap:7px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:999px!important;
+  border:1px solid rgba(242,223,180,.55)!important;
+  background:rgba(255,255,255,.09)!important;
+  color:#F2DFB4!important;-webkit-text-fill-color:#F2DFB4!important;
+  font-size:13.2px!important;font-weight:700!important;text-decoration:none!important;
+}
+html[data-theme] body #view#view#view .df-bar a.bk.df-idx svg{width:18px!important;height:18px!important}
+
+/* v7 — تباين السطر الصغير على الستارة الفاتحة (AA) */
+html[data-theme] body #view#view#view .appbar.df-bar .tt i{
+  color:#F2DFB4!important;-webkit-text-fill-color:#F2DFB4!important;opacity:1!important;
+}
+html[data-theme="dark"] body #view#view#view .appbar.df-bar .tt i,
+html[data-theme="night"] body #view#view#view .appbar.df-bar .tt i{color:#C9A86A!important;-webkit-text-fill-color:#C9A86A!important}
