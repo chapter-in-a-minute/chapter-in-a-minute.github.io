@@ -238,3 +238,14 @@ html[data-v7app="part4"] body #view .li.v7zo{
 html[data-v7app="occasions"] body .sermon .pts li.pt:nth-child(odd):not(.on){
   background:rgba(176,141,63,.18)!important;
 }
+
+/* دراسات: تظليل بالتبادل لقوايم النقاط */
+html[data-v7app="drasat"] body .li{
+  padding:10px 12px!important;
+  border-radius:12px!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html[data-v7app="drasat"] body .li.v7zo{
+  background:rgba(176,141,63,.18)!important;
+}
