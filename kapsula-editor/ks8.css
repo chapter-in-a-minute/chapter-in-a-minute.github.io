@@ -181,3 +181,13 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .preview .card,
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .preview .card{
   border-color:#E3C98A!important}
+
+/* ── ١١) الاختيار باين في الليل زي النهار — دوائر الألوان وزرّ «نص» (طلب أبونا ٢١ ديسمبر) ── */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chip.on,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chip.on,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chip[aria-pressed="true"],
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chip[aria-pressed="true"]{
+  box-shadow:0 0 0 3px #241D17,0 0 0 5px #E8C98A,0 2px 6px rgba(0,0,0,.40)!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palbtn.on,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palbtn.on{
+  background:#6D2230!important;border-color:#E8C98A!important;color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}

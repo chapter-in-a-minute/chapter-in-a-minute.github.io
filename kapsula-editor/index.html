@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-0021">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-0029">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -118,8 +118,6 @@ p.credit{text-align:center;color:var(--muted);font-size:14.4px;opacity:.85;line-
   font-size:14.4px;color:#1F1B18;cursor:pointer;font-family:inherit;padding:0}
 .chip.on{border-color:#E5DED2;box-shadow:0 0 0 3px rgba(128,0,32,.18)}
 .chip .dot{width:22px;height:22px;border-radius:999px;display:block}
-.pqrow{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:18px;font-weight:700;color:#1F1B18;cursor:pointer}
-.pqrow input{width:20px;height:20px;accent-color:#1F1B18;margin:0}
 .phrow{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fbf7ee;border:1px dashed #dcc9a2;
   border-radius:12px;padding:8px 10px;margin-top:8px;font-size:20.4px}
 .phrow button{border:0;background:#fdecec;color:#b3261e;font-size:18px;border-radius:9px;padding:6px 10px;cursor:pointer;font-family:inherit}
@@ -562,7 +560,7 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 </style>
 <link rel="stylesheet" href="gold.css?v=kapsula-editor-20261220-2216">
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1425">
-<link rel="stylesheet" href="ks8.css?v=ks8-20261221-0125">
+<link rel="stylesheet" href="ks8.css?v=ks8-20261221-0135">
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
@@ -685,9 +683,6 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 <script>
 const W=488,H=800;
 const BODYFONT="Amiri,system-ui,-apple-system,'Segoe UI',sans-serif";
-const QFONT="ArefRuqaa,Amiri,system-ui,sans-serif";   // خط القول الآبائي
-/* PATCH27 مفتاح القول الآبائي: true = أوتوماتيك زي دلوقتي، false = نص عادي لحد ما المستخدم يختاره */
-let PQ_AUTO=true;
 let TITLE_BAR_SCALE=0.7; /* اختيار أبونا 2 — 70٪، بيتحكم فيه من الشريط */
 const QGAP=6;
 const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',gold:'#E6BF5E',
@@ -698,9 +693,9 @@ const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
 // height of the capsule follows the text — the frame hugs the content instead of a fixed 800px
 /* سطر القول الآبائي محتاج مسافة أكبر عشان نزول الحروف في خط الرقعة */
 /* PATCH13 قبل صندوق القول بنسيب مسافة زيادة عشان الصندوق ميلزقش في السطر اللي فوقه */
-const incOf=(l,fs,lh)=> ((l&&l.words&&l.words[0]&&l.words[0].pq)?Math.max(lh*1.42,fs*1.8):lh)+(l&&l.qNext?fs*0.30:0)+(l&&l.qStart?fs*0.92+20:0);
+const incOf=(l,fs,lh)=> lh;
 /* خط القول الآبائي نازل تحت السطر، فبياخد هامش أكبر تحت */
-const descOf=(l,fs)=> (l&&l.words&&l.words[0]&&l.words[0].pq)?fs*0.9:fs*0.6;
+const descOf=(l,fs)=> fs*0.6;
 /* PATCH17 مساحة النص — بتبدأ من أول الإطار لو الهيدر مقفول */
 let BT=G.bodyTop, BB=G.bodyBottom, TBH=0, TITLE=null;
 /* قياسات العنوان بخط Noto Kufi Black — بيصغر لو طويل */
@@ -814,8 +809,8 @@ let rules=[];
 const RULECOLORS=[['زي النص',null],['أحمر','#9B0000'],['كحلي','#00005A'],['أخضر','#1a7f37'],['ذهبي','#8a6a00'],['أزرق','#3C84C4'],['بني','#7C2233'],['بنفسجي','#5B2A86'],['تركواز','#00695C'],['برتقالي','#B45309'],['وردي','#A3175B'],['رمادي','#3F3F46'],['زيتوني','#4D7C0F'],['نيلي','#283593']];
 /* PATCH56 الخطوط اللي اتشالت من القايمة: لطيف، كتبه، شهرزاد — وأميري رجع مكانه */
 const RULEFONTS=[['زي النص',''],['تجوال','Tajawal'],['كايرو','Cairo'],['المراعي','Almarai'],['نوتو نسخ','NotoNaskh'],['بلكس','Plex'],['عارف رقعة','ArefRuqaa'],['أميري','Amiri'],['هرمتان','Harmattan'],['كوفي','ReemKufi']];
-/* PATCH54 قسم العبارة: الافتراضي المراعي والكحلي، والتغيير بيتطبق على طول في إطار المعاينة */
-const PH_DEF_COLOR='#00005A', PH_DEF_FONT='Almarai';
+/* قسم العبارة: الافتراضي زي النص — مفيش لون ولا خط بيتطبق لوحده */
+const PH_DEF_COLOR=null, PH_DEF_FONT='';
 let phColor=PH_DEF_COLOR, phFont=PH_DEF_FONT;
 /* تباعد الأسطر: 10 درجات، أول درجة أقل 15٪ من الطبيعي */
 const LH0=1.36;
@@ -888,17 +883,9 @@ function updateVHint(){
 function fontOf(bold,fs){ return (bold?'700 ':'400 ')+fs+'px '+BODYFONT; }
 
 /* ---------- ترقيم وأقوال آبائية ---------- */
-function qFontOf(fs){ return '700 '+(fs*1.05)+'px '+QFONT; }
-let QSTATE=0; /* 0 لسه، 1 بيتحمّل، 2 جاهز */
-function ensureQFont(){
-  if(QSTATE||!document.fonts) return;
-  QSTATE=1;
-  document.fonts.load('700 20px ArefRuqaa').then(function(){ QSTATE=2; draw(); }).catch(function(){ QSTATE=2; });
-}
 function wFont(w,fs){
-  if(w.pq) ensureQFont();
-  const size=w.pq?fs*1.05:fs;
-  const fam=w.fam||(w.pq?QFONT:BODYFONT);
+  const size=fs;
+  const fam=w.fam||BODYFONT;
   return (w.bold?'700 ':'400 ')+size+'px '+fam;
 }
 /* مقارنة العبارات من غير تشكيل ولا تطويل ولا فروق في الهمزات */
@@ -1010,13 +997,7 @@ function gluePunct(toks){
   });
   return out;
 }
-/* بداية القول الآبائي: «يقول القديس …» / «قال الأب …» — القول كله كحلي بخط مميز */
-const PQ_RE=/(?:^|[\s«"'\-–—])((?:و?كما(?:\s+ما)?\s+)?(?:ويقول|وتقول|وقالت|وقال|يقول|تقول|قالت|قال|ويكمل|وتكمل|يكمل|تكمل|ويعلّم|ويعلِّم|يعلّم|يعلم|ويذكر|يذكر)\s+(?:القديس|القدّيس|القديسة|الأب|الأنبا|الانبا|البابا|المعلم|العلامة|مار|الشيخ|الآباء|آباء))/;
-/* كتّاب الكتاب المقدس: اللي بعدهم آية حمرا مش قول آبائي */
-const BIBLICAL=/بولس|بطرس|يوحنا|يعقوب|متى|مرقس|لوقا|يهوذا|داود|اشعياء|ارميا|موسى|سليمان|ايوب|ابراهيم|اسحق|يعقوب|يشوع|صموئيل|حبقوق|زكريا|ملاخي|هوشع|يوئيل|عاموس|عوبديا|يونان|ناحوم|صفنيا|حجي|دانيال|حزقيال|عزرا|نحميا|ميخا|ميكاه|الياس|ايليا|فيلبس|توما|اندراوس|برنابا|استفانوس/;
-const PATQ=/ذهبى الفم|الذهبى|الذهبي|ذهبي الفم|الذهبي|الفم|الاسكندرى|الاسكندري|الرهاوى|الرهاوي/;
-
-/* words: «» آية حمرا، **…** و !!…!! كحلي، @@…@@ قول آبائي يدوي */
+/* words: «» آية حمرا، **…** و !!…!! كحلي */
 function itemsOf(text,verses,fs){
   const ctx=document.createElement('canvas').getContext('2d');
   const paras=[];
@@ -1026,22 +1007,21 @@ function itemsOf(text,verses,fs){
     else paras.push(p);
   });
   const out=[];
-  const pushWords=(str,bold,color,pq)=>{
+  const pushWords=(str,bold,color)=>{
     gluePunct(str.split(/\s+/).filter(Boolean)).forEach(word=>{
-      ctx.font=pq?qFontOf(fs):fontOf(bold,fs);
-      out.push({kind:'word',text:word,w:ctx.measureText(word).width,bold:bold,color:color,pq:!!pq});
+      ctx.font=fontOf(bold,fs);
+      out.push({kind:'word',text:word,w:ctx.measureText(word).width,bold:bold,color:color});
     });
   };
   const inline=(p)=>{
     const num=/^\s*[0-90-9]+\s*[.)\-]/.test(p);
     const plain=(str)=>pushWords(str,num,null);
-    const re=/«[^»]*»|\*\*[^*]+\*\*|!![^!]+!!|@@[^@]+@@/g; let last=0,m;
+    const re=/«[^»]*»|\*\*[^*]+\*\*|!![^!]+!!/g; let last=0,m;
     while((m=re.exec(p))){
       if(m.index>last) plain(p.slice(last,m.index));
       const head=m[0].slice(0,2);
       if(head==='**'){ pushWords(m[0].slice(2,-2),true,'navy'); last=re.lastIndex; }
       else if(head==='!!'){ pushWords(m[0].slice(2,-2),true,'quote'); last=re.lastIndex; }
-      else if(head==='@@'){ pushWords(m[0].slice(2,-2),true,'quote',true); last=re.lastIndex; }
       else {
         last=re.lastIndex;
         const rm=/^\s*\([^)]*\)/.exec(p.slice(last));
@@ -1068,46 +1048,9 @@ function itemsOf(text,verses,fs){
     }
     if(last<p.length) plain(p.slice(last));
   };
-  /* PATCH11 حدود القول الآبائي: يبدأ عند «يقول القديس …» وينتهي عند آخر آية ومرجعها
-     أو عند علامة إغلاق القول — أي كلام بعده يبقى نص عادي لحد القول التالي */
-  const qEnd=(p,st)=>{
-    const op=p.indexOf('«',st);
-    if(op<0) return p.length;
-    const cl=p.indexOf('»',op+1);
-    if(cl<0) return p.length;
-    let e=cl+1;
-    const rm=/^\s*\([^)]*\)/.exec(p.slice(e));
-    if(rm) e+=rm[0].length;
-    const pm=/^[\s.،,؛;:!؟?…]+/.exec(p.slice(e));
-    if(pm) e+=pm[0].length;
-    return e;
-  };
-  let qid=0; /* PATCH12 رقم مجموعة لكل قول آبائي عشان يترسم لوحده صندوق */
   paras.forEach((p,pi)=>{
     if(pi) out.push({kind:'break'});
-    let pos=0;
-    const reQ=new RegExp(PQ_RE.source,'g');
-    if(!PQ_AUTO) reQ.lastIndex=p.length;
-    let mm;
-    while((mm=reQ.exec(p))){
-      const cand=mm.index+(mm[0].length-mm[1].length);
-      if(cand<pos) continue;
-      /* نشوف الاسم اللي بعد «يقول القديس …»: لو كاتب كتابي يبقى آية،
-         إلا لو معاه وصف آبائي زي «يوحنا ذهبي الفم» */
-      const head=normA(p.slice(cand).split(/\s+/).slice(0,5).join(' '));
-      const biblical=BIBLICAL.test(head) && !PATQ.test(head);
-      if(biblical){ reQ.lastIndex=cand+1; continue; }
-      if(cand>pos) inline(p.slice(pos,cand));
-      const e=qEnd(p,cand);
-      out.push({kind:'break'});
-      const q0=out.length;
-      pushWords(p.slice(cand,e),true,'quote',true);
-      for(let qi=q0;qi<out.length;qi++) out[qi].qg=qid;
-      qid++;
-      out.push({kind:'break'});
-      pos=e; reQ.lastIndex=e;
-    }
-    if(pos<p.length) inline(p.slice(pos));
+    inline(p);
   });
   (verses||[]).forEach(v=>{
     if(!v||!v.t) return;
@@ -1713,8 +1656,6 @@ function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=M
 $('#text').addEventListener('input',growText);
 window.addEventListener('resize',growText);
 $('#text').addEventListener('input',draw);
-/* خط القول الآبائي بيتحمّل أول ما يبدأ يكتب حاجة — مش مع الشل */
-$('#text').addEventListener('input',function(){ if(window.ensureQFont) ensureQFont(); });
 /* عجلة التاريخ: بتلف باللمس/السكرول وبتكتب القيمة في نفس الـselect القديم
    عشان كل الكود اللي بيقرا #d/#m/#y يفضل شغال زي ما هو */
 /* عجلة التاريخ الموحّدة /shared/datewheel.js — والـselects القديمة تفضل مصدر القيمة
@@ -2186,8 +2127,6 @@ if('serviceWorker' in navigator){
     if(sel && sel.length<=160) ph.value=sel;
   };
   ['select','mouseup','touchend','keyup'].forEach(ev=>tx.addEventListener(ev,fill));
-  /* PATCH55 البوكس اتشال من القسم — كشف القول الآبائي بيفضل شغال دايمًا */
-  PQ_AUTO=true;
 })();
 </script>
 <div id="pv"><div class="pvbox">
@@ -2446,8 +2385,6 @@ html body .ed-theme{grid-column:3!important;grid-row:1!important}
 :root:root[data-theme="dark"] #dlsave{color:#e0708f!important;-webkit-text-fill-color:#e0708f!important}
 </style>
 <style id="contrast-day-fix">/* day-mode text contrast >= 4.5:1 */
-html:not([data-theme="dark"]):not([data-theme="night"]) body .dot{background-color:#1F1B18!important;border-color:#1F1B18!important}
-
 /* ابيض صريح للاسطح + خطوط +20% على الاساس - الليلي متلمسش */
 html{font-size:120%!important}
 </style>
