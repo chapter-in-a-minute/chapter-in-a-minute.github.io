@@ -33,7 +33,7 @@
       var k = refKey(inner);
       if(!VV[k]) continue;
       out += aqWrap(esc(p.slice(last, m.index)));
-      out += '<span class="vcit">(<button type="button" class="vref" data-r="'+esc(k)+'" data-i="'+(n++)+'" aria-expanded="false" aria-label="آية '+esc(k)+'">'+esc(inner)+'</button>)</span>';
+      out += '<span class="vcit">(<button type="button" class="vref" data-r="'+esc(k)+'" data-i="'+(n++)+'" aria-expanded="false" aria-label="آية '+esc(k)+'">'+esc('\u2066'+inner+'\u2069')+'</button>)</span>';
       last = m.index + m[0].length;
     }
     out += aqWrap(esc(p.slice(last)));
