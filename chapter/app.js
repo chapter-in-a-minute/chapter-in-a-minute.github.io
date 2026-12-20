@@ -1959,6 +1959,52 @@ const fmtDay = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$
 function chapterEntryBody(b, n, cnum) {
     return `<button class="pcard chp chpc" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاح</span><span class="pcn">${ar(cnum)} من ${ar(chTotal(b))}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = k === n; return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${on ? ' ✓' : ''}</a>`; }).join('')}</div>`;
 }
+/* ---------- شيب الآيات (١·٢·٣ يوحنا) — ٢٠ ديسمبر ٢٠٢٦ ----------
+   تحت الآية وترجمتها: شيب صغيرة بالعناصر المرتبطة بالآية دي بس.
+   مفيش ارتباط = مفيش شيب خالص (ولا مساحة فاضية). النص والترجمة ما بيتلمسوش. */
+const VL_BOOKS = { jn1: 1, jn2: 1, jn3: 1 };
+const VL_LABEL = { bg: 'الخلفيات', def: 'الدفاعيات', aq: 'العقيدة' };
+const VL_ORDER = ['bg', 'def', 'aq'];
+let VLDATA = null;
+function getVerseLinks() {
+    if (VLDATA) return Promise.resolve(VLDATA);
+    return fetch('data/verse-links-john.json').then(r => r.ok ? r.json() : { books: {} })
+        .then(d => (VLDATA = d)).catch(() => (VLDATA = { books: {} }));
+}
+function vChipHref(t, it) {
+    if (t === 'aq') return '../bida3/#/aq/i/' + encodeURIComponent(it.b) + '/' + encodeURIComponent(it.id);
+    if (t === 'def') return '/defa3iyat/#/i/' + encodeURIComponent(it.b || 'joh') + '/' + encodeURIComponent(it.id);
+    return '#';
+}
+function vChipsMount(b, n) {
+    if (!VL_BOOKS[b.id]) return;
+    getVerseLinks().then(d => {
+        const ch = (((d.books || {})[b.id] || {})[String(n)]) || {};
+        Object.keys(ch).forEach(vn => {
+            const p = document.getElementById('v' + vn);
+            const items = ch[vn] || [];
+            if (!p || !items.length || p.querySelector('.vchips')) return;
+            const row = document.createElement('span');
+            row.className = 'vchips';
+            VL_ORDER.forEach(t => {
+                const g = items.filter(x => x.t === t);
+                if (!g.length) return;
+                const a = document.createElement('a');
+                a.className = 'vchip vchip-' + t;
+                a.href = vChipHref(t, g[0]);
+                a.textContent = VL_LABEL[t] + (g.length > 1 ? ' ' + g.length : '');
+                if (t === 'bg') {
+                    a.href = '#';
+                    a.onclick = (e) => { e.preventDefault(); const tb = document.querySelector('[data-tab="bg"]'); if (tb) tb.click(); };
+                }
+                row.appendChild(a);
+            });
+            p.appendChild(row);
+        });
+    });
+}
+window.vChipsMount = vChipsMount;
+
 function chapterTextBody(b, n, ch, data, i, kjvBook) {
     const kjvCh = (kjvBook && kjvBook[String(n)]) || null;
     const kjvHas = !!(kjvCh && Object.keys(kjvCh).length);
@@ -1969,6 +2015,7 @@ function chapterTextBody(b, n, ch, data, i, kjvBook) {
 }
 function bindVerseReader(b, n) {
     applyRead();
+    vChipsMount(b, n);
     const lhb = document.getElementById('lhbtn');
     if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v2', lhIdx); applyRead(); lhb.innerHTML = lhLabel(); };
     const sndb = document.getElementById('sndbtn');
