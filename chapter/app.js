@@ -1962,7 +1962,7 @@ function chapterEntryBody(b, n, cnum) {
 /* ---------- شيب الآيات (١·٢·٣ يوحنا) — ٢٠ ديسمبر ٢٠٢٦ ----------
    تحت الآية وترجمتها: شيب صغيرة بالعناصر المرتبطة بالآية دي بس.
    مفيش ارتباط = مفيش شيب خالص (ولا مساحة فاضية). النص والترجمة ما بيتلمسوش. */
-const APCH_TRIED = new Set();
+const TABPRE = new Set();
 const VL_BOOKS = { jn1: 1, jn2: 1, jn3: 1 };
 const VL_LABEL = { bg: 'الخلفيات', def: 'الدفاعيات', aq: 'العقيدة' };
 const VL_ORDER = ['bg', 'def', 'aq'];
@@ -2056,6 +2056,40 @@ function vScrollToBg(id) {
     var hit = nodes.filter(function (x) { return /لغوي|جغراف/.test(x.textContent || '') && x.querySelector('.kfgloss'); })[0] || nodes[0];
     if (hit) hit.scrollIntoView({ block: 'start' });
 }
+/* عدد بنود الدفاعيات المرتبطة بالإصحاح (من فهرس روابط الآيات) — ٢٠٢٦-١٢-٢٠.
+   التاب كان ما يظهرش لسفر مالوش مادة apolo، مع إن عنده بنود دفاعيات في الفهرس. */
+let VLDEF = {};
+let VLDEF_READY = false;
+function vldefBuild(d) {
+    VLDEF = {};
+    const books = (d && d.books) || {};
+    Object.keys(books).forEach(bid => {
+        Object.keys(books[bid] || {}).forEach(cn => {
+            let k = 0;
+            const vs = books[bid][cn] || {};
+            Object.keys(vs).forEach(vn => { (vs[vn] || []).forEach(x => { if (x.t === 'def') k++; }); });
+            if (k) VLDEF[bid + '.' + cn] = k;
+        });
+    });
+    VLDEF_READY = true;
+}
+function vldefList(b, n) {
+    const d = VLDATA; if (!d) return [];
+    const ch = (((d.books || {})[b.id] || {})[String(n)]) || {};
+    const out = [];
+    Object.keys(ch).forEach(vn => (ch[vn] || []).forEach(x => { if (x.t === 'def') out.push({ vn: vn, id: x.id, b: x.b || 'joh', ti: x.ti || x.id }); }));
+    return out;
+}
+function vldefSection(b, n) {
+    const list = vldefList(b, n);
+    if (!list.length) return '';
+    return '<h3 class="aph">دفاعيات مرتبطة بهذا الإصحاح <span class="aqhn">' + esc(String(list.length)) + '</span></h3>'
+        + '<div class="secs">' + list.map(x =>
+            '<a class="vsrow" style="display:block;margin:0 0 8px" href="/defa3iyat/#/i/' + encodeURIComponent(x.b) + '/' + encodeURIComponent(x.id) + '">'
+            + '<b style="color:var(--wine,#6c1a26)">الآية ' + esc(ar(x.vn)) + '</b> — ' + esc(x.ti) + '</a>').join('')
+        + '</div>';
+}
+
 function vChipsMount(b, n) {
     if (!VL_BOOKS[b.id]) return;
     getVerseLinks().then(d => {
@@ -2205,17 +2239,17 @@ async function viewChapter(b, kIn, keepTab) {
     const wants = t => curTab === t;
     const extras = Promise.all([
         wants('readin') ? after(getReadIn(), 2500, {}) : {},
-        b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
+        (wants('apolo') || wants('apold')) && b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
         wants('apolo') && ap2Has(b) ? getApolo2(b).catch(() => null) : null,
         (wants('apolo') || wants('apold')) && window.aqRefs ? window.aqRefs().catch(() => null) : null,
         (wants('tafsir') || wants('text')) ? getKjv(b).catch(() => null) : null,
         {},
-        getSum(b).catch(() => null),
-        getBgFull(b).catch(() => null),
+        wants('sum') ? getSum(b) : null,
+        wants('bg') ? getBgFull(b) : null,
     ]);
-    /* ٢٠ ديسمبر ٢٠٢٦: التابات (الخلفية · ملخص · دفاعيات) كانت ما تظهرش غير بعد فتح تاب تاني.
-       بنستنى نفس المواد لكل التابات بس بسقف ١٫٢ ثانية، فالتابات تبقى كاملة من أول فتحة. */
-    const [rinAll, apCh, ap2, aqData, kjvBookX] = await Promise.race([extras, new Promise(r => setTimeout(() => r([{}, null, null, null, null]), 1200))]);
+    const [rinAll, apCh, ap2, aqData, kjvBookX] = wants('text')
+        ? [{}, null, null, null, null]
+        : await Promise.race([extras, new Promise(r => setTimeout(() => r([{}, null, null, null, null]), 1200))]);
     /* ١٩ ديسمبر ٢٠٢٦: تاب «النص» كان بياخد kjvBook = null دايمًا (اختصار ١٨ ديسمبر للسرعة)،
        فزر «إظهار الترجمة» ما كانش يظهر خالص. بنجيب الترجمة هنا بحد أقصى ١.٢ ثانية بعد الرسمة
        الأولى، ولو ما وصلتش في الوقت بنعيد الرسم مرة واحدة أول ما توصل. */
@@ -2235,13 +2269,24 @@ async function viewChapter(b, kIn, keepTab) {
     }
     const rinRows = (rinAll || {})[b.id + ':' + n] || [];
     const ytB = ytHTML(ytList(b.id, cnum));
+    /* ٢٠٢٦-١٢-٢٠: التابات (الخلفية · ملخص · دفاعيات) كانت ما تظهرش غير بعد فتح تاب تاني.
+       بنجيب موادها في الخلفية مرة واحدة ونعيد الرسم، فالتابات تبقى كاملة من غير ما نلمس مسار الضغط. */
+    if (!TABPRE.has(richKey)) {
+        TABPRE.add(richKey);
+        Promise.all([
+            b.ap ? getApoloCh(b, cnum).catch(() => null) : null,
+            getSum(b).catch(() => null),
+            getBgFull(b).catch(() => null),
+            getVerseLinks().then(d => { vldefBuild(d); return d; }).catch(() => null)
+        ]).then(() => { if (current()) viewChapter(b, n, true); }).catch(() => null);
+    }
     const apO = (apCh && apCh.n && (apCh.objections || []).length) || 0;
     const apD = (apCh && apCh.n && (apCh.doctrines || []).length) || 0;
     const ap2ForCh = ((ap2 && ap2.book && ap2.book.objections) || []).filter(o => ap2InCh(o.title, cnum, b.ch.length));
     const aqForCh = (((aqData && aqData.byChapter) || {})[b.id + '.' + cnum] || []).length;
     if (curTab === 'tafsir' && ENC_MAP.state === undefined) await getEncMap();
     if (!current()) return;
-    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0, true, rinRows.length > 0, b.id, n);   /* تاب «عقيدة» في كل إصحاح (قرار ١٨ ديسمبر ٢٠٢٦) */
+    const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0 || (VLDEF[b.id + '.' + cnum] || 0) > 0, true, rinRows.length > 0, b.id, n);   /* تاب «عقيدة» في كل إصحاح (قرار ١٨ ديسمبر ٢٠٢٦) */
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'text') ? 'text' : (tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0]);   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
     SRC_TXT = ch._src || {};
     let body = chapterEntryBody(b, n, cnum) + `<h2 class="ch-title">${esc(ch.t)}</h2>${ytB}<div class="tabs" role="tablist">${tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span style="white-space:nowrap">${l}</span></button>`).join('')}</div>`;
@@ -2551,6 +2596,7 @@ async function viewChapter(b, kIn, keepTab) {
             /* مفيش عقائد مستخرجة من التفسير هنا: قسم «العقيدة» (aq.js) بيظهر تحت على طول، فمفيش داعي لصندوق فاضي */
             else apOut += '';
         }
+        if (isO && VLDEF_READY && vldefList(b, n).length) apOut = vldefSection(b, n) + apOut;
         body += `<div class="apw">${apOut}</div>` + (curTab === 'apold' && window.aqTabShell ? window.aqTabShell(b, n) : '');
     } else {
         body += `<div class="box app"><span class="app-lbl">تطبيق عملي</span><p class="app-txt">${refsHTML(ch.p)}</p></div>`;
