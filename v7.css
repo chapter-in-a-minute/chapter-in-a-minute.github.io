@@ -196,3 +196,15 @@ html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .it
   box-shadow:0 2px 10px rgba(90,60,30,.10)!important;
   margin:0 0 8px!important;
 }
+
+/* دراسات: سطر آية عادي = صندوق الآية الموحّد (و«الآية المفتاحية» .keyverse بشكل أبونا، ميتغيّرش) */
+html[data-v7app="drasat"] body p.verse{
+  background:linear-gradient(180deg,#f0e7d4,#fffdf7 70%)!important;
+  border:1.5px solid #b08d3f!important;
+  border-radius:18px!important;
+  padding:14px 16px!important;
+  box-shadow:0 2px 10px rgba(90,60,30,.10)!important;
+  margin:0 0 8px!important;
+  font-size:calc(var(--v7-fs) * var(--fsn,100) / 100)!important;
+  line-height:var(--v7-lh)!important;
+}
