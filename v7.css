@@ -179,3 +179,10 @@ html body .reading p,html body .reading li,html body .reading .cop,html body .re
   line-height:var(--v7-lh)!important;
 }
 html body .reading{max-width:820px}
+
+/* ===== إصحاح: الترجمة الإنجليزية (KJV) بنفس مقاس العربي وبتتحرك مع الزوم ===== */
+html body #app#app#app#app#app#app#app #vlist .v .kjvt{
+  font-size:calc(var(--v7-fs) * var(--z,1) * var(--fsn,100) / 100)!important;
+  line-height:var(--v7-lh)!important;
+  overflow-wrap:anywhere;
+}

@@ -4,7 +4,7 @@
    ٣) نص القراءة: ٢٢٫٥px · line-height ١٫٤٥ · لون v7 · بلا صناديق — بفاصل hairline. */
 (function () {
   var d = document.documentElement;
-  var FONT = 'calc(var(--v7-fs,22.5px) * var(--fsn,100) / 100)';
+  var FONT = 'calc(var(--v7-fs,22.5px) * var(--z,1) * var(--fsn,100) / 100)';
   var LH = 'var(--v7-lh,1.45)';
   var VERSE = 'var(--v7-verse,#c62828)';
   var INK = 'var(--v7-ink,#800020)';
@@ -63,7 +63,8 @@
   }
   function zoom(delta) { FS = Math.min(220, Math.max(70, FS + delta)); sync(); }
 
-  var NOFLOAT = { chapter: 1, saints: 1, occasions: 1 };  /* دول عندهم تكبير جوه شاشة القراءة نفسها */  /* تطبيقات عندها تكبيرها — مفيش أزرار عائمة فوق النص */
+  var NOFLOAT = { saints: 1, occasions: 1 };
+  var FORCEZOOM = { chapter: 1 };  /* إصحاح: الزوم بتاعه بيحط --z ومش ظاهر في شاشة القراءة — بنحط بتوعنا */  /* دول عندهم تكبير جوه شاشة القراءة نفسها */  /* تطبيقات عندها تكبيرها — مفيش أزرار عائمة فوق النص */
   /* التكبير في شاشة القراءة: لو التطبيق عنده زراره جوه الشاشة دي نفسها منحطش بتوعنا */
   function hasOwnZoom() {
     if (document.querySelector('#zsb,[data-z],[data-zz],.kbtn,.v7nozoom')) return true;
@@ -90,7 +91,8 @@
     if (z0 && (hasOwnZoom() || NOFLOAT[(location.pathname.split('/')[1] || '')]) && z0.parentNode) z0.parentNode.removeChild(z0);  /* التطبيق بقى عنده تكبيره — منسيبش أزرارنا العائمة */
     var nofloat = !!NOFLOAT[(location.pathname.split('/')[1] || '')];
     var reading = !!document.querySelector('.df-art,.aqt-art,.sermon,#vlist .v,.df-art p');
-    if (!document.getElementById('v7z') && !hasOwnZoom() && !nofloat && reading) {
+    var force = !!FORCEZOOM[(location.pathname.split('/')[1] || '')];
+    if (!document.getElementById('v7z') && (!hasOwnZoom() || force) && !nofloat && reading) {
       var box = document.createElement('div');
       box.id = 'v7z'; box.className = 'v7zin';
       var mk = function (id, txt, dlt, label) {
