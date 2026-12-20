@@ -9,7 +9,7 @@
   var K_SET = 'bida3.settings';
   var LH_LEVELS = [{ v: 1.62, n: 'ضيق' }, { v: 1.88, n: 'عادي' }, { v: 2.25, n: 'واسع' }];
   var view = document.getElementById('view');
-  var IDX = null, SEARCH = null, ITEM = null, ITEM_ID = null;
+  var IDX = null, SEARCH = null, SEARCHP = null, ITEM = null, ITEM_ID = null;
   var FILES = {}, LOADING = {};
 
   /* ---------------- helpers ---------------- */
@@ -725,6 +725,8 @@
   function runSearch(q) {
     var box = document.getElementById('sres');
     if (!box) return;
+    /* الفهرس لسه بيتحمّل؟ نستناه ونعيد البحث بدل ما نرجّع «لا نتيجة» غلط. */
+    if (SEARCH === null && SEARCHP) { SEARCHP.then(function () { runSearch(q); }); return; }
     var s = norm(q).trim();
     if (!s) { box.innerHTML = ''; return; }
     var words = s.split(/\s+/).filter(Boolean);
@@ -830,9 +832,10 @@
     return getJSON('data/guide.json').catch(function () { return null; });
   }).then(function (gd) {
     GUIDE = gd;
-    return getJSON('data/search.json').catch(function () { return []; });
-  }).then(function (s) {
-    SEARCH = s || [];
+    /* ٢٠/١٢/٢٠٢٦ (أداء): فهرس البحث (١٤١ ك) مكانش لازم يوقف الرسم الأول — كان بيأخّره ١.٤ ثانية.
+       بقى بيتحمّل في الخلفية، وrunSearch بيستناه لو المستخدم سبقه. */
+    SEARCHP = getJSON('data/search.json').then(function (s) { SEARCH = s || []; return SEARCH; })
+      .catch(function () { SEARCH = []; return SEARCH; });
     route();
   }).catch(function () {
     view.innerHTML = '<div class="empty">تعذّر تحميل فهرس التطبيق. تأكد من الاتصال بالإنترنت أول مرة.</div>';
