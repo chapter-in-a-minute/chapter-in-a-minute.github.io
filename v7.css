@@ -258,3 +258,10 @@ html[data-v7app="bida3"] body .aqt .aqt-art li:nth-child(odd){
   border:0!important;
   box-shadow:none!important;
 }
+
+/* كبسولات: نص الكبسولة على توكنز v7 */
+html[data-v7app="kapsulat"] body .aboutbox p,
+html[data-v7app="kapsulat"] body .aboutbox li{
+  font-size:calc(var(--v7-fs) * var(--fsn,100) / 100)!important;
+  line-height:var(--v7-lh)!important;
+}
