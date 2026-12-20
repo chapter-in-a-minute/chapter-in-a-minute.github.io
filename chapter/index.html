@@ -2,13 +2,16 @@
 <html lang="ar" dir="rtl" style="color-scheme:light">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-20261220-0805">
+<meta name="app-build" content="chapter-20261220-1015">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="إصحاح × دقيقة">
+<!-- ٢٠/١٢/٢٠٢٦ (أداء): الغلاف بيتحقن بالجافاسكريبت بعد ما التطبيق يجهز، فطلب الصورة كان
+     بيبدأ الساعة ٤.٧ ثانية والـLCP يقف عليها. preload بيبدأ الطلب مع الـHTML — نفس الشكل بالظبط. -->
+<link rel="preload" as="image" href="icons/hero.jpg" fetchpriority="high">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash/1179x2556.png">
 <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash/1284x2778.png">
