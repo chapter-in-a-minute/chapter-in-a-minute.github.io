@@ -57,8 +57,22 @@ const ar = n => String(n);
 const unar = s => String(s).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 // عزل الأرقام والمراجع اللاتينية داخل نص عربي (يمنع قلب المرجع)
 const iso = t => '\u2066' + String(t) + '\u2069';
-const isoNums = t => String(t).replace(/[0-9\u0660-\u0669\u06F0-\u06F9]+(?:\s*[:.\-–,\u060C\u061B]\s*[0-9\u0660-\u0669\u06F0-\u06F9]+)*/g, m => iso(m));
-const isoText = h => String(h).split(/(<[^>]*>)/).map(seg => seg.charAt(0) === '<' ? seg : seg.replace(/[0-9\u0660-\u0669\u06F0-\u06F9]+(?:\s*[:.\-–,\u060C\u061B]\s*[0-9\u0660-\u0669\u06F0-\u06F9]+)*/g, m => iso(m))).join('');
+/* ٢٠٢٦-١٢-٢٠: العزل بقى للأرقام اللاتينية بس. الأرقام العربية-الهندية سليمة في RTL،
+   وعزلها كان بيخلي المرجع «(٥: ٥، ٦، ١٣)» يتقلب لـ«5: 5.)» — والقوس كان بيتقفل في الناحية الغلط
+   لأن العزل كان بيتطبق مرتين (isoNums جوه isoText) فبيطلع «⁦⁦…⁩…⁩». */
+const ISO_RUN = /[0-9]+(?:\s*[:.\-–,\u060C\u061B]\s*[0-9]+)*/g;
+/* ٢٠٢٦-١٢-٢٠: المرجع بين قوسين بيتعزل بأقواسه — القوس بره العزل بيتقلب في السياق العربي
+   فيطلع «5: 5.)». المجموعة المسموحة جوه القوسين: أرقام لاتيني/عربي-هندي وفواصل ونقطتين. */
+const ISO_PAREN = /\([\s0-9\u0660-\u0669:.\-–,\u060C\u061B]{1,60}\)/g;
+const isoOnce = m => '\u2066' + m + '\u2069';
+const isoNums = t => String(t).replace(ISO_RUN, isoOnce);
+const isoText = h => String(h).split(/(<[^>]*>)/).map(seg => {
+    if (seg.charAt(0) === '<') return seg;
+    if (seg.indexOf('\u2066') >= 0) return seg;
+    const withParen = seg.replace(ISO_PAREN, isoOnce);
+    if (withParen !== seg) return withParen;   /* الأقواس جوه العزل خلاص — مفيش طبقة تانية */
+    return withParen.replace(ISO_RUN, isoOnce);
+}).join('');
 const norm = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي');
 // ---------- source-tag cleanup (render time) ----------
 // The delivered tafsir/fathers data still carries the source's own footnote and
@@ -479,6 +493,7 @@ function refsHTML(s) {
     // the Bible witness stays in the text: a verse reference is written in place, never numbered
     const out = t.replace(REF_RE, (m, ord, word, ch, v1, v2) => {
         const bid = resolveRef(ord, word);
+        /* قرار أبونا ١٩ ديسمبر ٢:٢٧ م: كل الأرقام إنجليزي — الشواهد كمان. مفيش تحويل لعربي-هندي. */
         if (!bid) return '<span class="ref">' + m + '</span>';
         return refBtn(bid, unar(ch), unar(v1), v2 ? unar(v2) : '', m);
     });

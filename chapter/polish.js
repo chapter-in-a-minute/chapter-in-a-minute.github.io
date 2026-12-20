@@ -34,11 +34,38 @@
     el.textContent = t.replace(/[\u0660-\u0669]/g, function (c) { return String(AR.indexOf(c)); });
   }
   function fixNumbers(root) {
+    try { latinizeDigits(root || doc); } catch (e) { }
     NUM_SEL.split(',').forEach(function (sel) {
       try { $$(sel, root || doc).forEach(latinDigits); } catch (e) { }
     });
   }
 
+  /* ---------- كل الأرقام إنجليزي (قرار أبونا ١٩ ديسمبر ٢٠٢٦ ٢:٢٧ م) ----------
+     أي رقم عربي-هندي في نص ظاهر بيتحوّل لاتيني: المفرد، والمدى «١-٢»، والقوايم «٣، ٥، ١٣».
+     استثناءات: الاقتباسات الآبائية ونص الآية والترجمة الإنجليزية — ما تتلمسش.
+     التحويل في اتجاه واحد (عربي→لاتيني) فمفيش إعادة رسم متكررة. */
+  var ARD = '٠١٢٣٤٥٦٧٨٩';
+  var SKIP = '.fqq,.sq,.squote,.kfv,.v,.kjvt,.apq,.aporig,.anc,[dir="ltr"],[lang="en"],pre,code';
+  function toLatin(node) {
+    var t = node.nodeValue || '';
+    var n = t.replace(/[٠-٩]/g, function (d) { return String(ARD.indexOf(d)); });
+    if (n !== t) node.nodeValue = n;
+  }
+  function latinizeDigits(root) {
+    var host = root || doc;
+    if (!host.querySelectorAll) return;
+    var walker = doc.createTreeWalker(host, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !/[٠-٩]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var list = [], x;
+    while ((x = walker.nextNode())) list.push(x);
+    for (var i = 0; i < list.length; i++) toLatin(list[i]);
+  }
   /* ---------- قفل الشيتات عند تغيير الشاشة ---------- */
   function closeSheets() {
     $$('.shw.open').forEach(function (w) { w.classList.remove('open'); });
