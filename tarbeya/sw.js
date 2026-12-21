@@ -3,9 +3,10 @@
    وكل صفحة بتتحفظ باسم index.html — فـ questions-69.html كانت بتفتح الرئيسية أوفلاين،
    ولو اتفتحت مرة على النت كانت بتقلب كاش الرئيسية لصفحة الأسئلة. */
 var V = 'td3-20261220-2203';
-var BUILD = 'td3-20261221-1045';
+var BUILD = 'td3-20261221-1053';
 var SCOPE = new URL(self.registration.scope).pathname;
 var CORE = ['/vcons.css?v=1',
+  '/tarbeya/td8.css?v=1',
   './', './index.html', './questions-69.html',
   './gold.css?v=td3-20261220-2203', './assets/app.css', './assets/app.js', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.webp',
   './manifest.webmanifest',
