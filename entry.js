@@ -287,7 +287,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 (function () {
   if (!('serviceWorker' in navigator)) return;
   var LIGHT = ['agpeya', 'apps', 'aqida', 'bida3', 'defa3iyat', 'drasat', 'kitab-eldin', 'occasions', 'saints', 'tarbeya', 'khoulagy', 'kapsula-editor', 'p-oudq13o7z7f966dgwofy5pig'];
-  var HEAVY = ['chapter', 'kapsulat', 'part4', 'katamares'];
+  var HEAVY = ['chapter', 'kapsulat', 'part4', 'khalas', 'katamares'];
   function conn() { try { return navigator.connection || {}; } catch (e) { return {}; } }
   function saveData() { var c = conn(); return c.saveData === true; }
   function goodNet() { var c = conn(); var t = c.effectiveType || ''; return !saveData() && (t === '' || t === '4g'); }

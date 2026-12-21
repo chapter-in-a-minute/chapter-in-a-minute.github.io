@@ -14,6 +14,7 @@ const APPS = [
   { app: 'occasions',        sw: 'occasions/sw.js',        scope: '/occasions/',          prefixes: ['occ-'] },
   { app: 'psychopathy',      sw: 'p-oudq13o7z7f966dgwofy5pig/sw.js',      scope: '/p-oudq13o7z7f966dgwofy5pig/',        prefixes: ['psy-'] },
   { app: 'part4',            sw: 'part4/sw.js',            scope: '/part4/',              prefixes: ['part4-'] },
+  { app: 'khalas',           sw: 'khalas/sw.js',           scope: '/khalas/',             prefixes: ['khalas-'] },
   { app: 'kapsulat',         sw: 'kapsulat/sw.js',         scope: '/kapsulat/',           prefixes: ['kaps-'] },
   { app: 'saints',          sw: 'saints/sw.js',          scope: '/saints/',            prefixes: ['saints-'] },
   { app: 'siyagha', sw: 'kapsula-editor/sw.js', scope: '/kapsula-editor/', prefixes: ['kapsula-editor-shell-', 'kapsula-editor-imm-'] },
@@ -34,7 +35,7 @@ const EXTERNAL = [
 ];
 
 const PAGES = ['index.html', 'chapter/index.html',
-  'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'p-oudq13o7z7f966dgwofy5pig/index.html',
+  'kapsulat/index.html', 'occasions/index.html', 'part4/index.html', 'khalas/index.html', 'p-oudq13o7z7f966dgwofy5pig/index.html',
   'kapsula-editor/index.html', 'saints/index.html', 'privacy/index.html', 'drasat/index.html', 'agpeya/index.html', 'khoulagy/index.html', 'defa3iyat/index.html'];
 
 const ORIGIN = 'https://site.test';
