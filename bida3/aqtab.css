@@ -133,3 +133,8 @@ html[data-theme="night"] .aqt .aqt-foot .credit-name{color:#d98a97}
 /* ٢٠٢٦-١٢-٢٠: العربي يمين (مش justify) · LTR يسار */
 .aqt .aqt-spa,.aqt .aqt-spt,.aqt .aqt-spw,.aqt .aqt-spn,.aqt .aqt-exc{text-align:right!important;text-align-last:auto!important}
 .aqt .aqt-spe,.aqt .aqt-spr{text-align:left!important;text-align-last:left!important}
+
+/* ٢١ ديسمبر ٢٠٢٦: عنوان مجموعة المحاور + كارت الأبواب المنتقلة */
+.aqt .aqt-th{grid-column:1/-1;margin:10px 2px 2px;font:700 15px/1.4 inherit;color:#7a1f1f;opacity:.9}
+.aqt[data-theme="night"] .aqt-th{color:#e6c98a}
+.aqt .aqt-moved{display:flex;grid-column:1/-1;align-items:center;gap:8px;margin-top:10px}

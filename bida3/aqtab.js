@@ -5,7 +5,7 @@
   'use strict';
   var VIEW = document.getElementById('view');
   var K_SET = 'bida3.settings', K_LAST = 'bida3.aq.last';
-  var AQ = null, AQ_LOAD = null, BAB = {}, B3 = null, B3_LOAD = null, ADD = null;
+  var AQ = null, AQ_LOAD = null, BAB = {}, B3 = null, B3_LOAD = null, B3T = [], ADD = null;
 
   function ea(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -50,6 +50,7 @@
     if (B3_LOAD) return B3_LOAD;
     B3_LOAD = getJSON('data/index.json').then(function (j) {
       B3 = (j.items || []).filter(function (x) { return x.branch === 'aqida'; });
+      B3T = (j.topics || []).slice();
       return B3;
     }).catch(function () { B3 = []; return B3; });
     return B3_LOAD;
@@ -110,7 +111,7 @@
     h += '<div class="aqt-head">' +
       '<img src="icons/icon-192.png" alt="" width="72" height="72">' +
       '<h1>عقيدتنا الأرثوذكسية</h1>' +
-      '<p>العقيدة القبطية الأرثوذكسية في خمسة عشر بابًا — من الكتاب والآباء وكتّاب كنيستنا. لكل بند سؤاله أو اعتراضه، والرد، وآياته، وشاهد حرفي.</p>' +
+      '<p>محاور العقيدة القبطية الأرثوذكسية — من الكتاب والآباء وكتّاب كنيستنا. وأبواب العقيدة الـ١٥ (٥٨٥ بندًا) بقت في تطبيق الدفاعيات.</p>' +
       '</div>';
     if (last && last.t && (last.b || last.id)) {
       var href = last.b ? ('#/aq/i/' + last.b + '/' + ea(last.k)) : ('#/aq/h/' + ea(last.id));
@@ -122,17 +123,32 @@
       '<button class="aqt-qb" type="button" data-aqgo="#/aq/v">' + I_BOOK + '<span>الآيات بحسب الأسفار</span></button>' +
       '<button class="aqt-qb" type="button" data-aqgo="#/aq/about">' + I_INFO + '<span>عن التطبيق</span></button>' +
       '</div>';
+    /* ٢١ ديسمبر ٢٠٢٦ (قرار أبونا): الـ٥٨٥ بندًا انتقلوا لتطبيق الدفاعيات قسم «العقيدة».
+       التاب بقى يعرض محاور العقيدة الـ٧٨ بس. ملفات data/aq/bab باقية في الريبو كنسخة احتياطية. */
     h += '<div class="aqt-grid" id="aqgrid">';
-    var cnt = {};
-    ((AQ && AQ.items) || []).forEach(function (x) { cnt[x.b] = (cnt[x.b] || 0) + 1; });
-    BABS.forEach(function (b, i) {
-      var n = cnt[b.id] || b.n;
-      h += '<a class="aqt-card" href="#/aq/b/' + b.id + '">' +
-        '<span class="aqt-num">' + (i + 1) + '</span>' +
-        '<span class="aqt-ct">' + ea(b.title) + '</span>' +
-        '<span class="aqt-cm">' + n + ' بندًا</span></a>';
+    var byT = {}, order = [];
+    (B3 || []).forEach(function (x) {
+      var t = x.topic || '';
+      if (!byT[t]) { byT[t] = []; order.push(t); }
+      byT[t].push(x);
+    });
+    var tName = {};
+    (B3T || []).forEach(function (t) { tName[t.id] = t.title || t.name || t.id; });
+    order.forEach(function (t) {
+      var list = byT[t];
+      h += '<div class="aqt-th">' + ea(tName[t] || 'محاور') + ' · ' + list.length + '</div>';
+      list.forEach(function (it, i) {
+        h += '<a class="aqt-card" href="#/aq/h/' + ea(it.id) + '">' +
+          '<span class="aqt-num">' + (i + 1) + '</span>' +
+          '<span class="aqt-ct">' + ea(it.short || it.title) + '</span>' +
+          (it.title && it.short && it.title !== it.short ? '<span class="aqt-cm">' + ea(it.title) + '</span>' : '') +
+          '</a>';
+      });
     });
     h += '</div>';
+    h += '<a class="aqt-card aqt-moved" href="https://chapter-in-a-minute.github.io/defa3iyat/#/aq">' +
+      '<span class="aqt-num">585</span><span class="aqt-ct">أبواب العقيدة الـ١٥</span>' +
+      '<span class="aqt-cm">انتقلت إلى تطبيق الدفاعيات — افتحها من هناك</span></a>';
     h += '<a class="aqt-card aqt-spcard" href="#/aq/sproul"><span class="aqt-num">RC</span><span class="aqt-ct">آر سي سبرول</span><span class="aqt-cm">18 اقتباسًا مشتركة</span></a>';
     h += '<div class="aqt-foot">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</div>';
     VIEW.classList.add('aqt');
