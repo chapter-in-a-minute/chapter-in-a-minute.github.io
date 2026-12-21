@@ -14,8 +14,11 @@
   let fav = ls('occ-fav.v1', []), read = ls('occ-read.v1', []);
   let done = ls('occ-done.v1', []);
   let fs = ls('occ-fs.v1', 1.05);
+  v7Sync(fs);
   const LM = [.7, .8, .9, 1, 1.15, 1.3], LD = 3; let lh = ls('occ-lh.v1', LD); if (!(lh >= 0 && lh < LM.length)) lh = LD;
   const pc = f => Math.round(f / 1.05 * 100) + '%';
+  /* v7 بياخد التكبير من --fsn ومن localStorage['v7.fs'] — نكتب النسبة مع كل تغيير */
+  const v7Sync = f => { try { const p = Math.round(f / 1.05 * 100); document.documentElement.style.setProperty('--fsn', String(p)); localStorage.setItem('v7.fs', String(p)); } catch (e) { } };
   const key = (a, b, c) => a + '.' + b + '.' + c;
   const total = t => t.s.length;
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
@@ -115,7 +118,7 @@
       if (a === 'fav') { fav = fav.includes(k) ? fav.filter(z => z !== k) : fav.concat(k); sv('occ-fav.v1', fav); const on = fav.includes(k); b.classList.toggle('on', on); b.textContent = on ? '★ في المفضلة' : '☆ أضف للمفضلة'; }
       else if (a === 'copy') { const t = plain(p[1], +p[2], +p[3]); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ')); }
       else if (a === 'lh') { lh = (lh + 1) % LM.length; sv('occ-lh.v1', lh); document.querySelector('.sermon').style.setProperty('--lm', LM[lh]); toast('تباعد الأسطر: ' + (lh + 1).toLocaleString('ar-EG') + ' من ' + LM.length.toLocaleString('ar-EG') + (lh === LD ? ' (الأصلي)' : '')); }
-      else { fs = a === 'zreset' ? 1.05 : Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); document.querySelector('.sermon').style.setProperty('--fs', fs + 'rem'); const zv = document.querySelector('.zv'); if (zv) zv.textContent = pc(fs); }
+      else { fs = a === 'zreset' ? 1.05 : Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); document.querySelector('.sermon').style.setProperty('--fs', fs + 'rem'); const zv = document.querySelector('.zv'); if (zv) zv.textContent = pc(fs); v7Sync(fs); }
     });
   }
   const pg = document.createElement('div'); pg.className = 'pgbar'; pg.setAttribute('aria-hidden', 'true'); document.body.appendChild(pg);
