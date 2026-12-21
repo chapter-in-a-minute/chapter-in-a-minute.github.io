@@ -10,10 +10,9 @@
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
-<!-- ٢٠/١٢/٢٠٢٦ (أداء): بيانات الدفاعيات (١٩٦ ك) بتتحمّل بعد ما app.js يجهز (الساعة ١.١ث)
-     والرسم كله مستنيها. preload بيبدأ الطلب مع الـHTML — نفس الشكل بالظبط. -->
-<link rel="preload" as="fetch" href="data/add1.json" crossorigin="anonymous">
-<meta name="app-build" content="dfa-20261221-1210">
+<!-- ٢١/١٢/٢٠٢٦ (أداء): شيلنا preload بتاع add1.json (١٩٦ ك) — كان بيبدأ مع الـHTML
+     وبيزاحم الملفات الحرجة على الشبكة البطيئة. التحميل بقى من backgroundAdd() بعد الرسم. -->
+<meta name="app-build" content="dfa-20261221-1218">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5efe3">
 <link rel="manifest" href="manifest.webmanifest">
