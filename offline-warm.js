@@ -163,13 +163,27 @@
     if (done && done.build === build && done.count) { state.done = done.count; state.bytes = done.bytes; state.finishedAt = done.ms; return; }
     /* ٢١ ديسمبر ٢٠٢٦ (طلب المنسّق): التحميل ما يبدأش غير بعد ما الصفحة تبقى تفاعلية —
        بعد load + وقت خمول، عشان ما يزاحمش أول رسم على نت بطيء. */
-    var go = function () { setTimeout(run, 1200); };
-    function afterLoad() {
-      if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 4000 });
-      else go();
+    /* ٢١ ديسمبر ٢٠٢٦ (٤:٤٥ م): ممنوع التحميل التلقائي جوّه أي تطبيق.
+       القياس: /chapter/ لوحده ١٧٧٥ ملف = ١١٩.٨ ميجا، وكل التطبيقات ٢٠٩.٨ ميجا —
+       وكان بيبدأ لوحده بعد load من غير أي طلب من المستخدم.
+       دلوقتي: زر صريح بس، والمستخدم هو اللي يبدأ. */
+    offerButton();
+  }
+  function offerButton() {
+    function put() {
+      if (document.getElementById('hubWarmOffer')) return;
+      var b = document.createElement('button');
+      b.id = 'hubWarmOffer'; b.type = 'button'; b.dir = 'rtl';
+      b.textContent = 'تحميل التطبيق أوفلاين';
+      b.style.cssText = 'position:fixed;inset-inline:10px;bottom:10px;z-index:2147483000;background:#241D17;color:#E8C98A;'
+        + 'border:1px solid rgba(232,201,138,.45);border-radius:14px;padding:10px 14px;font:600 13px/1.4 system-ui,Tahoma,Arial;'
+        + 'box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer';
+      b.onclick = function () { b.remove(); run(); };
+      document.body.appendChild(b);
+      setTimeout(function () { if (b.parentNode) b.remove(); }, 12000);
     }
-    if (document.readyState === 'complete') afterLoad();
-    else window.addEventListener('load', afterLoad);
+    if (document.readyState === 'complete') setTimeout(put, 1500);
+    else window.addEventListener('load', function () { setTimeout(put, 1500); });
   }
   start();
 })();
