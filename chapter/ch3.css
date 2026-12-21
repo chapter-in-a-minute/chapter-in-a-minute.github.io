@@ -30,3 +30,26 @@ html body #app#app#app#app#app#app#app #backPill > svg,
 html body #app#app#app#app#app#app#app #backPill > img{
   display:none!important;
 }
+
+/* v2 — تابات الإصحاح (النص · الخلفية · ملخص · التفسير · دفاعيات · عقيدة): 97×42 ← 44 ارتفاعًا
+   box-sizing + padding مظبوطين عشان النص ما يتقصّش والسطر ما يتكسرش. */
+html body #app#app#app#app#app#app#app .tabt:not(#zz9):not(#zz8):not(#zz7):not(#zz6){
+  min-height:44px!important;
+  height:auto!important;
+  box-sizing:border-box!important;
+  padding-top:4px!important;
+  padding-bottom:4px!important;
+  line-height:1.15!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+html body #app#app#app#app#app#app#app .tabt:not(#zz9):not(#zz8):not(#zz7):not(#zz6) .ti{
+  flex:none!important;
+}
+
+/* v2ب — حبّات الشواهد .vchip كانت 41×44 → 44 عرضًا */
+html body #app#app#app#app#app#app#app .vchip:not(#zz9):not(#zz8):not(#zz7):not(#zz6){
+  min-width:44px!important;
+  box-sizing:border-box!important;
+}
