@@ -1,6 +1,9 @@
 /* kp10 — كبسولات: زر «أعلى» من 34 لعرض 44 (هدف لمس)
    بيدخل بعد kp9.css. */
 
+/* ٢١ ديسمبر ٢٠٢٦: البوتون الحقيقي في التطبيق اسمه #top مش .totop —
+   القاعدة القديمة كانت مش مطابقة لأي عنصر، فـkp10 كان منشور من غير أثر. */
+html body #top:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb),
 html body .totop:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
   min-width:44px!important;
   width:44px!important;
