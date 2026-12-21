@@ -59,3 +59,60 @@ html body .btn.primary .stack,html body #view#view#view#view#view#view#view#view
 html body .btn.primary .stack small,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack small{
   color:rgba(128,0,32,.88)!important;-webkit-text-fill-color:rgba(128,0,32,.88)!important;opacity:1!important;
 }
+
+/* ---------- ١٢) شاشة القسم + شاشة القراءة ---------- */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .scard{
+  background:var(--ch-card)!important;background-image:none!important;
+  border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-r)!important;box-shadow:var(--ch-sh)!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .scard .stitle{
+  color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .scard .snum{
+  background:var(--ch-maroon)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:999px!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .sechead{
+  color:var(--ch-gold)!important;-webkit-text-fill-color:var(--ch-gold)!important;
+  display:flex!important;align-items:center!important;gap:8px!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .sechead::before{
+  content:""!important;width:7px!important;height:7px!important;flex:none!important;
+  background:var(--ch-gold)!important;transform:rotate(45deg)!important;border-radius:1px!important;display:block!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .rule{
+  background:var(--ch-hair)!important;height:1px!important;border:0!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .markdone,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .endnav .btn{
+  background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:999px!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+  box-shadow:var(--ch-sh)!important;
+}
+/* ---------- ١٣) صندوق «ملاحظاتي» على شاشة القراءة ---------- */
+html body #notesBox{
+  background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-r)!important;box-shadow:var(--ch-sh)!important;padding:14px!important;margin:18px 0 6px!important;
+}
+html body #notesBox .nb-h{
+  color:var(--ch-gold)!important;-webkit-text-fill-color:var(--ch-gold)!important;
+  font-weight:800!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 10px!important;
+}
+html body #notesBox .nb-h::before{
+  content:""!important;width:7px!important;height:7px!important;background:var(--ch-gold)!important;
+  transform:rotate(45deg)!important;border-radius:1px!important;flex:none!important;
+}
+html body #notesBox textarea{
+  width:100%!important;box-sizing:border-box!important;min-height:64px!important;
+  background:var(--ch-bg)!important;border:1.5px solid var(--ch-hair-soft)!important;border-radius:12px!important;
+  padding:10px 12px!important;color:var(--ch-ink)!important;font:inherit!important;resize:vertical!important;
+}
+html body #notesBox #noteAdd{
+  margin-top:8px!important;background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;
+  border-radius:999px!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+  padding:8px 18px!important;font-weight:700!important;min-height:40px!important;cursor:pointer!important;
+}
+html body #notesBox .noteitem{border-top:1px solid var(--ch-hair-soft)!important;padding-top:8px!important;margin-top:8px!important}
+html body #notesBox .nh{display:flex!important;justify-content:space-between!important;align-items:center!important;color:var(--ch-ink2)!important;font-size:.8em!important}
+html body #notesBox .xbtn{background:none!important;border:0!important;color:var(--ch-ink2)!important;cursor:pointer!important;font-size:1em!important;padding:2px 6px!important}
+html body #notesBox .nb-empty{color:var(--ch-ink2)!important;font-size:.9em!important;margin-top:6px!important}
