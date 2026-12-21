@@ -17,6 +17,13 @@ const checkOnly = args.includes('--check');
 // الاستخدام: node tools/stamp.mjs --dir . --bump chapter
 // يكتب ختم جديد <prefix>-YYYYMMDD-HHMM بتوقيت القاهرة في sw.js (BUILD) و index.html مع بعض،
 // فمستحيل الاتنين يختلفوا، ومفيش رقم بيتكتب بالإيد.
+const STAMP_RE = [
+  /const BUILD = '([^']+)';/,
+  /const V='([^']+)';/,
+  /var VERSION = '([^']+)';/,
+  /const VERSION = '([^']+)';/,
+  /var BUILD = '([^']+)';/,
+];
 const bumpIdx = args.indexOf('--bump');
 if (bumpIdx >= 0) {
   const prefix = args[bumpIdx + 1];
@@ -40,14 +47,17 @@ if (bumpIdx >= 0) {
   }
   const swP = root + '/sw.js';
   const htmlP = root + '/index.html';
+  const revP = root + '/revision-manifest.json';
   let wrote = [];
+  /* ٢١ ديسمبر ٢٠٢٦: أي صيغة بصمة، أي تطبيق. قبل كده كان بيعرف BUILD وV بس،
+     وbida3 بيستخدم VERSION فكان لازم ضبط يدوي — والضبط اليدوي هو اللي بيفتح باب التكرار. */
+  let oldStamp = null;
   if (fs.existsSync(swP)) {
     let swSrc = fs.readFileSync(swP, 'utf8');
-    if (/const BUILD = '[^']+';/.test(swSrc)) {
-      swSrc = swSrc.replace(/const BUILD = '[^']+';/, `const BUILD = '${stamp}';`);
-    } else if (/const V='[^']+';/.test(swSrc)) {
-      swSrc = swSrc.replace(/const V='[^']+';/, `const V='${stamp}';`);
-    } else { console.error('stamp: BUILD not found in sw.js'); process.exit(2); }
+    const re = STAMP_RE.find((r) => r.test(swSrc));
+    if (!re) { console.error('stamp: no build stamp found in sw.js (tried BUILD / V / VERSION)'); process.exit(2); }
+    oldStamp = (swSrc.match(re) || [])[1] || null;
+    swSrc = swSrc.replace(re, re.source.replace('([^\']+)', stamp).replace(/\\/g, ''));
     fs.writeFileSync(swP, swSrc);
     wrote.push('sw.js');
   }
@@ -57,6 +67,13 @@ if (bumpIdx >= 0) {
   hSrc = hSrc.replace(reB, `<meta name="app-build" content="${stamp}">`);
   fs.writeFileSync(htmlP, hSrc);
   wrote.push('index.html');
+  if (oldStamp && fs.existsSync(revP)) {
+    const revSrc = fs.readFileSync(revP, 'utf8');
+    if (revSrc.indexOf(oldStamp) >= 0) {
+      fs.writeFileSync(revP, revSrc.split(oldStamp).join(stamp));
+      wrote.push('revision-manifest.json');
+    }
+  }
   console.log(`stamp: NEW ${stamp} -> ${wrote.join(' + ')}`);
 }
 
@@ -66,7 +83,7 @@ let failed = false;
 const swPath = root + '/sw.js';
 const htmlPath = root + '/index.html';
 const sw = fs.readFileSync(swPath, 'utf8');
-const m = sw.match(/const BUILD = '([^']+)';/) || sw.match(/const V='([^']+)';/);
+const m = STAMP_RE.map((r) => sw.match(r)).find(Boolean) || null;
 if (!m) { console.error('stamp: BUILD (or V) not found in sw.js'); process.exit(2); }
 const build = m[1];
 
