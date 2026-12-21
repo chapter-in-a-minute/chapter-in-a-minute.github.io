@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261221-234230';
+  var VERSION = 'bida3-20261221-235818';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',

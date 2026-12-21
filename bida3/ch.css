@@ -90,3 +90,8 @@ html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#
 /* ===== توحيد جولة أعمق شاشة ٢١ ديسمبر ===== */
 html body #app#app#app#app#app#app#app#app#app#app .top, html body #app#app#app#app#app#app#app#app#app#app .bd-head{border:1px solid var(--ch-hair)!important;border-radius:16px!important;}
 html body #app#app#app#app#app#app#app#app#app#app .bd-btn{border:1px solid var(--ch-hair)!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
+
+/* ===== الدواير المرقّمة في #/intro: نفس لغة الأزرار — أبيض + hairline + رقم نبيتي (قرار أبونا ٢١ ديسمبر) ===== */
+html body #app#app#app#app#app#app#app#app#app#app .bd-num{background:var(--ch-card)!important;background-image:none!important;
+  border:1px solid var(--ch-hair)!important;box-sizing:border-box!important;
+  color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
