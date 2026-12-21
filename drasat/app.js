@@ -116,6 +116,11 @@
   if (typeof st.night !== 'boolean') st.night = false;
   function applySettings() {
     document.documentElement.style.setProperty('--fs', st.fs + 'px');
+    /* v7 بياخد التكبير من --fsn ومن localStorage['v7.fs'] — النسبة المئوية مش البكسل،
+       من غير السطرين دول A+ بيحرّك اللافتة بس ونص القراءة بيفضل زي ما هو */
+    var fsPct = Math.round(st.fs / BASE * 100);
+    document.documentElement.style.setProperty('--fsn', String(fsPct));
+    try { localStorage.setItem('v7.fs', String(fsPct)); } catch (e) { }
     document.documentElement.style.setProperty('--lh', String(st.lh));
     /* ١٧ ديسمبر ٢٠٢٦: لو ما فيش اختيار متخزّن، نقرا إعداد النظام */
     try{if(JSON.parse(localStorage.getItem('drasat.v1.settings')||'{}').night==null) st.night=!!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);}catch(e){}
