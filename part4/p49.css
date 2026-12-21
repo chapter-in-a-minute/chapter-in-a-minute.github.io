@@ -1,0 +1,44 @@
+/* p49 — الجزء الرابع: شكل زر الرجوع (دايرة 44×44 · سهم › من ::after) + أزرار التكبير العائمة 44×44
+   بيدخل بعد آخر شيت في التطبيق. مفيش أي تعديل على المواضع — الترتيب شغل JS عند الناشر. */
+
+/* 1) زر الرجوع: المقاس والشكل */
+html body #btnBack:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){
+  width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  padding:0!important;
+  border-radius:999px!important;
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-size:0!important;line-height:0!important;text-indent:0!important;
+  overflow:hidden!important;
+}
+/* السهم القديم «‹» (وهو معكوس بـscaleX(-1) على الزر نفسه) يتشال */
+html body #btnBack:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::before{
+  content:none!important;display:none!important;
+}
+/* السهم الجديد. الزر نفسه متحول بـscaleX(-1) من السكربت، فبنعكس الحدّين معه
+   عشان النتيجة النهائية سهم › لليمين. لو الناشر شال الـscaleX(-1) من السكربت،
+   شيل كلمة scaleX(-1) من السطر اللي تحت وخلاص. */
+html body #btnBack:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after{
+  content:""!important;
+  display:block!important;
+  width:9px!important;height:9px!important;
+  border-top:2.2px solid currentColor!important;
+  border-right:2.2px solid currentColor!important;
+  border-radius:1px!important;
+  transform:rotate(45deg)!important;
+  margin-left:-2px!important;
+  flex:none!important;
+}
+
+/* 2) أزرار التكبير العائمة من v7 — 46×34 ← 44×44 */
+html body #v7fp:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2),
+html body #v7fm:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){
+  width:44px!important;
+  min-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  box-sizing:border-box!important;
+}
