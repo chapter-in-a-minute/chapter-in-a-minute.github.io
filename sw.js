@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub-20261221-0550';
+const BUILD = 'hub-20261221-0846';
 const SHELL = 'hub-shell-' + BUILD;
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -175,14 +175,45 @@ const PREV = ['hub-shell-hub-20261220-0645', 'hub-shell-hub-20261218-2400', 'hub
    - today.json (٣٤٤ كيلو) اتشال: مش مستخدم في أي صفحة، وكان بيبطّي أول تثبيت.
    - books.json و search-index.json وصورة قديس اليوم: البيت نفسه بيطلبهم، وكانوا
      مستثنيين من الكاش (مسارات تطبيقات تانية)، فكانوا بيضيعوا أوفلاين. */
-const FILES = ['/vcons.css?v=1','./', 'index.html', 'sw.js', 'icons/favicon-v2.ico', 'icons/hub-192-v2.png', 'icons/favicon-32-v2.png', 'icons/favicon-16-v2.png', 'icons/apple-touch-icon-v2.png', 'entry.css', '/dark-fix.css?v=20261217-dark1', 'fonts/plex400.woff2', 'fonts/plex700.woff2', 'fonts/amiri-display-700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'hdr.css', 'hdr.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-96-v2.png', 'icons/hub-mark-v2.webp', 'icons/card-saints.webp', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp', 'icons/card-bida3.webp', 'icons/q-saint.webp', '/chapter/books.json', '/search-index.json', 'icons/card-defa3iyat.webp', 'icons/card-tasbeh.webp', 'icons/cross-coptic.svg', 'icons/card-agpeya.webp', 'privacy/index.html', '/katamares/coptic.js', '/katamares/seasons.js', '/build-watch.js', '/icons/card-khoulagy.webp', '/icons/t-kapsula.webp', '/icons/favicon-48-v2.png', '/icons/hub-mark-v2.png', '/icons/card-part4.png', '/icons/card-aqida.png', '/icons/card-kitab-eldin.png', '/icons/card-tarbeya.png', '/icons/card-drasat.png', '/icons/card-nafsiya.png', '/boot-guard.js', '/update-pill.js'];
+const FILES = ['/vcons.css?v=1','./', 'index.html', 'sw.js', 'icons/favicon-v2.ico', 'icons/hub-192-v2.png', 'icons/favicon-32-v2.png', 'icons/favicon-16-v2.png', 'icons/apple-touch-icon-v2.png', 'entry.css', '/dark-fix.css?v=20261217-dark1', 'fonts/plex400.woff2', 'fonts/plex700.woff2', 'fonts/amiri-display-700.woff2', 'entry.js', 'appbar.css', 'appbar.js', 'hdr.css', 'hdr.js', 'apps.json', 'manifest.webmanifest', 'icons/hub-96-v2.png', 'icons/hub-mark-v2.webp', 'icons/card-saints.webp', 'icons/t-taamolat.webp', 'icons/t-chapter.webp', 'icons/t-men.webp', 'icons/t-women.webp', 'icons/t-occasions.webp', 'icons/1-t-kapsula.webp', 'icons/card-bida3.webp', 'icons/q-saint.webp', '/chapter/books.json', '/search-index.json', 'icons/card-defa3iyat.webp', 'icons/card-tasbeh.webp', 'icons/cross-coptic.svg', 'icons/card-agpeya.webp', 'privacy/index.html', '/katamares/coptic.js', '/katamares/seasons.js', '/build-watch.js', '/icons/card-khoulagy.webp', '/icons/t-kapsula.webp', '/icons/favicon-48-v2.png', '/icons/hub-mark-v2.png', '/icons/card-part4.png', '/icons/card-aqida.png', '/icons/card-kitab-eldin.png', '/icons/card-tarbeya.png', '/icons/card-drasat.png', '/icons/card-nafsiya.png', '/boot-guard.js', '/update-pill.js', '/offline-warm.js', '/offline-manifest.json'];
 
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/",P=["hub-shell-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 /* ملفات البيت اللي بتعيش جوه مسار تطبيق تاني (shield: ALLOW) */
-const CROSS = ['/chapter/books.json', 'icons/q-saint.webp', '/search-index.json', 'icons/card-defa3iyat.webp', 'icons/card-tasbeh.webp', '/katamares/coptic.js', '/katamares/seasons.js', '/sw.js'];
+const CROSS = ['/chapter/books.json', 'icons/q-saint.webp', '/search-index.json', 'icons/card-defa3iyat.webp', 'icons/card-tasbeh.webp', '/katamares/coptic.js', '/katamares/seasons.js'];
 const APP_NOTICE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق محتاج نت</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ده محتاج نت مرة واحدة</div><p style="margin:0 0 16px;font-size:.92rem;line-height:1.8;color:#6b5d4d">إنت أوفلاين والتطبيق ده لسه ما نزلش على جهازك. افتحه مرة واحدة والنت شغال، وبعدها هيشتغل أوفلاين معاك.</p><a href="/" style="display:inline-block;font:inherit;font-weight:700;padding:12px 26px;border-radius:12px;background:#0e3440;color:#fff;text-decoration:none">ارجع لبيت أبويا</a></div></body></html>';
 function appNotice() { return new Response(APP_NOTICE_HTML, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }); }
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+
+/* الكاش العام للتحميل الكامل: بيحمل مسارات التطبيقات لما عاملها ما يخدمهاش. */
+const OFF_CACHE = 'hub-offline-v1';
+let DUPMAP = null;
+async function dupTarget(pathname) {
+  if (DUPMAP === null) {
+    try {
+      const c = await caches.open(OFF_CACHE);
+      const r = await c.match('/offline-manifest.json');
+      DUPMAP = r ? ((await r.json()).dup || {}) : {};
+    } catch (e) { DUPMAP = {}; }
+  }
+  return DUPMAP[pathname] || null;
+}
+async function offlineApp(pathname) {
+  try {
+    const c = await caches.open(OFF_CACHE);
+    const direct = await c.match(pathname, { ignoreSearch: true });
+    if (direct) return direct;
+    const canon = await dupTarget(pathname);
+    if (canon) { const alt = await c.match(canon, { ignoreSearch: true }); if (alt) return alt; }
+    if (pathname.slice(-1) === '/') {
+      const idx = await c.match(pathname + 'index.html', { ignoreSearch: true });
+      if (idx) return idx;
+    } else if (pathname.indexOf('.') < 0) {
+      const idx2 = await c.match(pathname + '/index.html', { ignoreSearch: true });
+      if (idx2) return idx2;
+    }
+  } catch (e) { }
+  return null;
+}
 
 /* صفحة البيت جوه كاش معيّن: صفحة الخصوصية لو المطلوب هو هي، وإلا القشرة */
 async function shellOf(c, pth) {
@@ -346,11 +377,23 @@ function netUp() {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
   return (Date.now() - netDownAt) > 30000;
 }
+/* ٢١ ديسمبر ٢٠٢٦ (سبب حقيقي للتحديث المتوقّف): sw.js كان جوه CROSS وبيتخدم كاش-أول بلا شبكة،
+   فالمتصفح مايشوفش نسخة جديدة أبدًا. أي طلب لسكربت العامل بقى شبكة-أول، والكاش احتياطي فقط. */
+async function swScript(req) {
+  try {
+    const n = await fetch(new Request(req.url, { cache: 'no-store' }));
+    if (n && n.ok) return n;
+  } catch (e) { }
+  const hit = await fromCaches(req);
+  return hit || new Response('', { status: 504 });
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname === '/sw.js' || /\/sw\.js$/.test(url.pathname)) { e.respondWith(swScript(req)); return; }
   // Apps on this domain have their own workers (or manage their own caches); only serve the entry's own files.
   // كل مسارات التطبيقات بتتخطى هنا: كل تطبيق له عامله وكاشه. القايمة كانت ناقصة
   // kapsula-editor و kapsula و part4 و privacy، فلما عامل تطبيق لسه
@@ -362,13 +405,19 @@ self.addEventListener('fetch', e => {
   if (/^\/(agpeya|apps|aqida|ayat|bible-characters|bida3|chapter|defa3iyat|diag|drasat|kapsula-editor|kapsula|kapsulat|katamares|kitab-eldin|occasions|p-oudq13o7z7f966dgwofy5pig|part4|saints|tarbeya|tasbe7)(\/|$)/.test(url.pathname)) {
     /* ١٨ ديسمبر ٢٠٢٦: مسار تطبيق مالوش عامل شغّال (لسه ما اتسجّلش). أوفلاين بنعرض صفحة عربية
        بدل صفحة كروم ERR_INTERNET_DISCONNECTED. لو التطبيق مسجّل، عامله هو اللي بياخد الطلب قبلنا. */
+    /* ٢١ ديسمبر ٢٠٢٦: التحميل الكامل أوفلاين (قرار أبونا). كاش عام تحت إدارة البيت،
+       وبيتخدم مسارات التطبيقات اللي عاملها مش شغّال أو رجّع فشل. */
     if (req.mode === 'navigate') {
-      e.respondWith(Promise.race([
-        fetch(req).catch(function () { return appNotice(url.pathname); }),
-        new Promise(function (res) { setTimeout(function () { res(appNotice(url.pathname)); }, 2500); })
-      ]));
+      e.respondWith(offlineApp(url.pathname).then(function (hit) {
+        if (hit) return hit;
+        return Promise.race([
+          fetch(req).catch(function () { return appNotice(url.pathname); }),
+          new Promise(function (res) { setTimeout(function () { res(appNotice(url.pathname)); }, 2500); })
+        ]);
+      }));
       return;
     }
+    e.respondWith(offlineApp(url.pathname).then(function (hit) { return hit || fetch(req); }).catch(function () { return fetch(req); }));
     return;
   }
   /* التنقل: القشرة من الكاش فورًا (صفر طلبات)، والشبكة بس لو الكاش فاضي (بيلد جديد).

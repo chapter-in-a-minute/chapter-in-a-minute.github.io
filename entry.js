@@ -292,7 +292,9 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   function saveData() { var c = conn(); return c.saveData === true; }
   function goodNet() { var c = conn(); var t = c.effectiveType || ''; return !saveData() && (t === '' || t === '4g'); }
   function reg(app) {
-    return navigator.serviceWorker.register('/' + app + '/sw.js', { scope: '/' + app + '/' }).catch(function () { return null; });
+    /* ٢١ ديسمبر ٢٠٢٦: updateViaCache:'none' — كان المتصفح بيخدم sw.js التطبيق من كاش HTTP،
+       فأي إصلاح في عامل الخدمة ماكانش بيوصل، والتحميل الكامل كان بيفشل عند ناس عندها نسخة قديمة. */
+    return navigator.serviceWorker.register('/' + app + '/sw.js', { scope: '/' + app + '/', updateViaCache: 'none' }).catch(function () { return null; });
   }
   function regList(list, gap, done) {
     var i = 0;

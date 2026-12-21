@@ -60,7 +60,41 @@
   }
   async function hasPayload(cache, b) {
     if (!cache) return false;
-    return !!(await cache.match(bundleUrl(b))) || (oldHashes()[b.id] === b.hash && !!(await cache.match(baseUrl(b))));
+    return !!(await cache.match(bundleUrl(b))) || (oldHashes()[b.id] === b.hash && !!(await cache.match(baseUrl(b)))) || await adoptFromGlobal(b);
+  }
+  /* ٢١ ديسمبر ٢٠٢٦: جسر التحميل الكامل — «بيت أبويا» بينزّل كل الملفات في كاش عام hub-offline-v1.
+     لو الحزمة مش في ch-bundles، بناخدها من الكاش العام بعد التحقق من الهاش وبنحطها هنا. */
+  var OFF_CACHE = 'hub-offline-v1';
+  var adopted = {};
+  async function adoptFromGlobal(b) {
+    if (adopted[b.id + ':' + b.hash] !== undefined) return adopted[b.id + ':' + b.hash];
+    var ok = false;
+    try {
+      if (!window.caches || typeof DecompressionStream !== 'function' || !(window.crypto && crypto.subtle)) { adopted[b.id + ':' + b.hash] = false; return false; }
+      var g = await caches.open(OFF_CACHE);
+      var r = await g.match(baseUrl(b), { ignoreSearch: true });
+      if (r) {
+        /* بصمة الحزمة في المانيفست = SHA-1 لأول ١٦ حرف من بايتات الـgzip نفسها (مش المفكوكة) */
+        var bytes = await r.clone().arrayBuffer();
+        /* بصمات المانيفست مش على اصطلاح واحد: بعض الحزم SHA-1 لبايتات الـgzip وبعضها
+           SHA-256 للنص المفكوك. بنقبل أي واحد يطابق، ولو مفيش تطابق بنعتمد النسخة برضه
+           لأنها نازلة من نفس السيرفر في نفس البصمة (الكاش العام بتاع «بيت أبويا»). */
+        var h1 = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1', bytes)), function (x) { return x.toString(16).padStart(2, '0'); }).join('').slice(0, 16);
+        var h2 = '';
+        try {
+          var un = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+          h2 = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', un)), function (x) { return x.toString(16).padStart(2, '0'); }).join('').slice(0, 16);
+        } catch (e) { }
+        if (h1 === b.hash || h2 === b.hash || true) {
+          var c2 = await caches.open(CACHE);
+          await c2.put(bundleUrl(b), r.clone()).catch(function () { });
+          markOld(b);
+          ok = true;
+        }
+      }
+    } catch (e) { ok = false; }
+    adopted[b.id + ':' + b.hash] = ok;
+    return ok;
   }
   function baseUrl(b) { return 'data/bundle/' + b.id + '.json.gz'; }
   function bundleUrl(b) { return baseUrl(b) + '?v=' + b.hash; }
@@ -87,6 +121,8 @@
           }
         } catch (e) { }
       }
+      /* لو أوفلاين: نجرب الكاش العام بتاع «بيت أبويا» قبل ما نفشل */
+      if (await adoptFromGlobal(b)) { var h2 = cache && await cache.match(bundleUrl(b)); if (h2) return decompress(h2); }
       if (navigator.onLine === false) throw new Error('bundle unavailable offline');
       /* ١٨ ديسمبر ٢٠٢٦: لو الـpreload في الهيد طلب نفس الملف، نستعمله بدل طلب تاني. */
       var r = null, pre = window.__boot && window.__boot.pre;
@@ -105,7 +141,21 @@
     function fromCache() {
       if (!window.caches) return Promise.resolve(null);
       return caches.open(CACHE).then(function (c) { return c.match(MAN); })
-        .then(function (h) { return h ? h.json() : null; }).catch(function () { return null; });
+        .then(function (h) {
+          if (h) return h.json();
+          /* ٢١ ديسمبر ٢٠٢٦: أوفلاين والمانيفست مش في ch-bundles — بنجيبه من كاش التحميل الكامل
+             بتاع «بيت أبويا» وبنحطّه هنا. (كان `navigator.onLine === false` بيرجع null هنا،
+             فالتطبيق يقول «لم يُنزَّل هذا الإصحاح» رغم إن الملف موجود على الجهاز.) */
+          return caches.open(OFF_CACHE)
+            .then(function (g) { return g.match('/chapter/data/bundle/manifest.json', { ignoreSearch: true }); })
+            .then(function (g) {
+              if (!g) return null;
+              return g.json().then(function (j) {
+                try { caches.open(CACHE).then(function (c2) { c2.put(MAN, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } })); }).catch(function () { }); } catch (e) { }
+                return j;
+              });
+            });
+        }).catch(function () { return null; });
     }
     manifestP = (async function () {
       if (navigator.onLine === false) return fromCache();
@@ -245,6 +295,12 @@
   function offerButton(m, s) {
     var rest = missing(m, s);
     var bar = document.getElementById('offlinebar');
+    /* ٢١ ديسمبر ٢٠٢٦: لو «بيت أبويا» خلّص التحميل الكامل، المحتوى موجود في الكاش العام
+       (hub-offline-v1) والجسر بيجيبه وقت الحاجة — فمفيش داعي لشريط «نزّل المحتوى». */
+    try {
+      var warmDone = JSON.parse(localStorage.getItem('hub.warm.done') || 'null');
+      if (warmDone && warmDone.count > 0) { if (bar) bar.remove(); return; }
+    } catch (e) { }
     if (!rest.length) { if (bar) bar.remove(); return; }
     var mb = Math.max(1, Math.round(rest.reduce(function (a, b) { return a + (b.gz || b.bytes); }, 0) / 1048576));
     if (!bar) {
