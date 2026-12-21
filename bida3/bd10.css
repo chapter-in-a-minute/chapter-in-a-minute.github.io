@@ -37,3 +37,17 @@ html body #view#view#view#view#view#view#view#view .bd-cur .bk.hback:not(#zz9):n
   margin-left:-2px!important;
   flex:none!important;
 }
+
+/* 3) ٣٢٠px: الشريط بيزحم العنوان فيتقصّ لـ«بدع…».
+      أقل خسارة: زر النسبة «100%» يختفي على ٣٢٠ بس — A−/A+ والوضع والرجوع كلهم 44. */
+@media (max-width:359px){
+  html body #view#view#view#view#view#view#view#view .bd-cur .homebar .tbtn.zval:not(#zz9):not(#zz8):not(#zz7):not(#zz6){
+    display:none!important;
+  }
+}
+@media (max-width:359px){
+  /* مساحة العنوان: نقلّل حرف الشريط والفراغات مش الأزرار */
+  html body #view#view#view#view#view#view#view#view .bd-cur:not(#zz9):not(#zz8):not(#zz7):not(#zz6){
+    padding-left:2px!important;padding-right:2px!important;gap:0!important;
+  }
+}
