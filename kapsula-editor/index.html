@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-0108">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-0202">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -793,9 +793,18 @@ function capsuleHeight(d){
   const isEmpty=!(d.title||'').trim() && !(d.text||'').trim()
     && !(d.verses||[]).some(v=>v&&v.t&&v.t.trim());
   if(isEmpty) return H;
-  /* ٢١ ديسمبر ٢٠٢٦ (قرار أبونا): ارتفاع الكبسولة ثابت 800 مهما كان طول النص،
-     عشان الإطار ميضيقش والنص ميلزقش في الشريط الأسود. */
-  return H;
+  /* ٢١ ديسمبر ٢٠٢٦ (شكوى أبونا): فراغ كبير تحت الكبسولة لما النص قصير.
+     الحل: الارتفاع يتبع المحتوى — الكبسولة تقف عند آخر حبر في النص + الهامش المقصود
+     (٥٤ بكسل أبيض + ١٢ حد أزرق = ٦٦)، وبحد أدنى ٢٥٠ وبحد أقصى ٨٠٠ (مقاس القناة).
+     النص الطويل زي ما هو: ٨٠٠ → تصدير 1952×3200. */
+  const L=capsuleLayout(d);
+  let inkBottom=G.bodyTop;
+  if(L.lines&&L.lines.length){
+    const last=L.lines[L.lines.length-1];
+    inkBottom=lastBaseline(L.lines,L.fs,L.lh)+descOf(last,L.fs);
+  }
+  const H_MIN=250, BOTTOM_MARGIN=H-G.bodyBottom; /* 66 */
+  return Math.max(H_MIN, Math.min(H, Math.round((inkBottom+BOTTOM_MARGIN)*2)/2));
 }
 ;
 const PHOTO=new Image(); PHOTO.src='photos/abouna.29b9593d.webp';
