@@ -160,3 +160,14 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
 }
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .df-bar .tt i{font-style:normal!important;opacity:.9!important}
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .df-bar .appbar-in,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .df-bar > div{min-width:0!important}
+
+/* ---------- ١٠) إصلاح الزرار المقصوص في الشريط (كان بيطلع بره الشاشة ٢٣px) ---------- */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .df-bar{padding-inline:6px!important;overflow:visible!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .df-bar .df-tools{
+  width:auto!important;max-width:none!important;min-width:0!important;
+  flex:0 0 auto!important;gap:6px!important;padding:0!important;margin:0!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .df-bar .df-tools .tbtn{
+  flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;
+  padding:0!important;box-sizing:border-box!important;
+}
