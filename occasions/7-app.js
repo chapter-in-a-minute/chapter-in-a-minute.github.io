@@ -14,11 +14,11 @@
   let fav = ls('occ-fav.v1', []), read = ls('occ-read.v1', []);
   let done = ls('occ-done.v1', []);
   let fs = ls('occ-fs.v1', 1.05);
-  v7Sync(fs);
   const LM = [.7, .8, .9, 1, 1.15, 1.3], LD = 3; let lh = ls('occ-lh.v1', LD); if (!(lh >= 0 && lh < LM.length)) lh = LD;
   const pc = f => Math.round(f / 1.05 * 100) + '%';
   /* v7 بياخد التكبير من --fsn ومن localStorage['v7.fs'] — نكتب النسبة مع كل تغيير */
   const v7Sync = f => { try { const p = Math.round(f / 1.05 * 100); document.documentElement.style.setProperty('--fsn', String(p)); localStorage.setItem('v7.fs', String(p)); } catch (e) { } };
+  v7Sync(fs);
   const key = (a, b, c) => a + '.' + b + '.' + c;
   const total = t => t.s.length;
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
