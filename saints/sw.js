@@ -143,7 +143,7 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'saints-20261221-1231';
+const BUILD = 'saints-20261221-1440';
 const PREV = ['saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', ]; /* النسخ القديمة للصفحات المفتوحة */
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#1c2a2f;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e4dbc7;border-radius:18px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#5b6b70">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/saints/",P=["saints-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
@@ -154,7 +154,57 @@ const FILES = ['/vcons.css?v=1','./', 'index.html', 'sa8.css?v=1', 'sa9.css?v=1'
 /* البيانات الكاملة + الصور: بتتخزن بعد التثبيت بهدوء (٨ ميجا تقريبًا) */
 const REST = ["18-d-c1.json", "19-d-c2.json", "20-d-c3.json", "21-d-c4.json", "22-d-c5.json", "23-d-c6.json", "24-d-c7.json", "25-d-c8.json", "26-d-c9.json", "7-c014.jpg", "8-c028.jpg", "9-c033.jpg", "10-c052.jpg", "11-c057.jpg", "12-c061.jpg", "13-c071.jpg", "14-c074.jpg", "15-c322.jpg", "4-chars.json", "5-koiak.json"];
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => { await Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => 0))); setTimeout(() => REST.forEach(f => c.add(new Request(f, { cache: 'reload' })).catch(() => 0)), 4000); })); });
+/* ===== إصدارات الملفات (٢١ ديسمبر ٢٠٢٦) — زي البيت وإصحاح =====
+   الكاش كان اسمه = البصمة، فكل نشر بيمسح القديم وينزّل كل الملفات تاني.
+   دلوقتي: مانيفست بصمات، نقل الملفات المتطابقة من الكاش القديم بدون شبكة،
+   وتنزيل المتغيّر بس. المسح بيحصل بعد الترحيل. */
+const REV_FILE = 'revision-manifest.json';
+let __REV = null, __OLDS = null;
+async function revMap() {
+  if (__REV !== null) return __REV;
+  try {
+    const r = await fetch(REV_FILE + '?b=' + encodeURIComponent(BUILD), { cache: 'reload' });
+    __REV = (r && r.ok) ? (((await r.json()) || {}).files || null) : null;
+  } catch (e) { __REV = null; }
+  return __REV;
+}
+async function sha256Hex(buf) {
+  const d = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(d)).map(b => ('0' + b.toString(16)).slice(-2)).join('');
+}
+async function oldCaches(prefix) {
+  if (__OLDS) return __OLDS;
+  const out = [];
+  for (const k of await caches.keys()) {
+    if (k.indexOf(prefix) !== 0 || k === SHELL) continue;
+    try { out.push(await caches.open(k)); } catch (e) { }
+  }
+  __OLDS = out; return out;
+}
+async function revPut(c, f, prefix) {
+  const rev = await revMap();
+  let want = null;
+  if (rev) { try { want = rev[new URL(f, self.registration.scope).pathname]; } catch (e) { } }
+  if (want) {
+    for (const oc of await oldCaches(prefix)) {
+      try {
+        const hit = await oc.match(new Request(f), { ignoreSearch: true });
+        if (!hit || !hit.ok) continue;
+        const buf = await hit.clone().arrayBuffer();
+        if ((await sha256Hex(buf)) !== want) continue;
+        await c.put(new Request(f), new Response(buf, { status: 200, statusText: 'OK', headers: hit.headers }));
+        return 'kept';
+      } catch (e) { }
+    }
+  }
+  try {
+    const r = await fetch(new Request(f, { cache: 'reload' }));
+    if (r && r.ok) { await c.put(new Request(f), r.clone()); return 'net'; }
+  } catch (e) { }
+  return 'fail';
+}
+
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => { await Promise.all(FILES.map(f => revPut(c, f, 'saints-shell-'))); setTimeout(() => REST.forEach(f => revPut(c, f, 'saints-shell-')), 4000); })); });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 /* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
    لو الجديد فاضي (تثبيت والجهاز أوفلاين أو النت ضعيف) بينقل القشرة من أحدث كاش قديم الأول،

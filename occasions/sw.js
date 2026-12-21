@@ -143,7 +143,7 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'occasions-20261221-1322';
+const BUILD = 'occasions-20261221-1440';
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/occasions/",P=["occ-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
@@ -154,7 +154,57 @@ const PREV = ['occasions-20261212-2425', 'occasions-20261212-2400', 'occasions-2
 const FILES = ['/vcons.css?v=1','./', 'index.html', 'oc8.css?v=1', 'oc10.css?v=1', 'oc9.css?v=2', 'sakinah.css?v=occasions-20261220-2207', 'style.css', 'gold.css?v=occasions-20261218-1402', 'app.js', 'appbar.css', 'appbar.js', 'manifest.webmanifest', 'data/occ-lite.json', 'data/occ-sermons.json', 'data/occ-body-shabab.json', 'icons/icon-192-v5.png', 'icons/icon-512-v5.png', 'icons/maskable-512-v5.png', 'icons/apple-touch-icon-v5.png', 'icons/icon-48-v5.png', 'icons/favicon-32-v5.png', 'icons/favicon-16-v5.png', 'icons/favicon-v5.ico', 'fonts/cairo-arabic-700.woff2', 'fonts/elmessiri.woff2', 'fonts/arefruqaa-arabic-700.woff2', 'img/logo-eyad.svg', 'img/logo-shabab.svg', 'img/logo-afrah.svg', 'img/logo-khidma.svg', 'img/logo-ganayez.svg', 'img/logo-other.svg', '/boot-guard.js', '/update-pill.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   './data/occ-body-afrah-0.json', './data/occ-body-afrah-1.json', './data/occ-body-afrah-2.json', './data/occ-body-afrah-3.json', './data/occ-body-afrah-4.json', './data/occ-body-afrah-5.json', './data/occ-body-afrah-6.json', './data/occ-body-afrah-7.json', './data/occ-body-afrah-8.json', './data/occ-body-afrah-9.json', './data/occ-body-afrah.json', './data/occ-body-eyad-0.json', './data/occ-body-eyad-1.json', './data/occ-body-eyad-10.json', './data/occ-body-eyad-11.json', './data/occ-body-eyad-12.json', './data/occ-body-eyad-13.json', './data/occ-body-eyad-14.json', './data/occ-body-eyad-15.json', './data/occ-body-eyad-16.json', './data/occ-body-eyad-17.json', './data/occ-body-eyad-2.json', './data/occ-body-eyad-3.json', './data/occ-body-eyad-4.json', './data/occ-body-eyad-5.json', './data/occ-body-eyad-6.json', './data/occ-body-eyad-7.json', './data/occ-body-eyad-8.json', './data/occ-body-eyad-9.json', './data/occ-body-eyad.json', './data/occ-body-ganayez-0.json', './data/occ-body-ganayez-1.json', './data/occ-body-ganayez-2.json', './data/occ-body-ganayez-3.json', './data/occ-body-ganayez-4.json', './data/occ-body-ganayez-5.json', './data/occ-body-ganayez-6.json', './data/occ-body-ganayez-7.json', './data/occ-body-ganayez-8.json', './data/occ-body-ganayez-9.json', './data/occ-body-ganayez.json', './data/occ-body-khidma-0.json', './data/occ-body-khidma-1.json', './data/occ-body-khidma-2.json', './data/occ-body-khidma-3.json', './data/occ-body-khidma-4.json', './data/occ-body-khidma-5.json', './data/occ-body-khidma-6.json', './data/occ-body-khidma-7.json', './data/occ-body-khidma-8.json', './data/occ-body-khidma-9.json', './data/occ-body-khidma.json', './data/occ-body-other-0.json', './data/occ-body-other-1.json', './data/occ-body-other-2.json', './data/occ-body-other-3.json', './data/occ-body-other-4.json', './data/occ-body-other-5.json', './data/occ-body-other-6.json', './data/occ-body-other-7.json', './data/occ-body-other-8.json', './data/occ-body-other-9.json', './data/occ-body-other.json', './data/occ-body-shabab-0.json', './data/occ-body-shabab-1.json', './data/occ-body-shabab-2.json', './data/occ-body-shabab-3.json', './data/occ-body-shabab-4.json', './data/occ-body-shabab-5.json', './data/occ-body-shabab-6.json', './data/occ-body-shabab-7.json', './data/occ-body-shabab-8.json', './data/occ-body-shabab-9.json', './data/occ-body-shabab.json', './data/occ-lite.json', './data/occ-sermons.json', './data/occ.json', "/build-watch.js"];
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => { await Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => 0))); setTimeout(async () => { for (const f of ["data/occ-body-eyad.json", "data/occ-body-afrah.json", "data/occ-body-khidma.json", "data/occ-body-ganayez.json", "data/occ-body-other.json", "data/occ-body-shabab.json"]) { try { if (!(await c.match(f))) { const r = await fetch(f); if (r.ok) await c.put(f, r); } } catch (e) { } await new Promise(z => setTimeout(z, 1500)); } }, 8000); })); });
+/* ===== إصدارات الملفات (٢١ ديسمبر ٢٠٢٦) — زي البيت وإصحاح =====
+   الكاش كان اسمه = البصمة، فكل نشر بيمسح القديم وينزّل كل الملفات تاني.
+   دلوقتي: مانيفست بصمات، نقل الملفات المتطابقة من الكاش القديم بدون شبكة،
+   وتنزيل المتغيّر بس. المسح بيحصل بعد الترحيل. */
+const REV_FILE = 'revision-manifest.json';
+let __REV = null, __OLDS = null;
+async function revMap() {
+  if (__REV !== null) return __REV;
+  try {
+    const r = await fetch(REV_FILE + '?b=' + encodeURIComponent(BUILD), { cache: 'reload' });
+    __REV = (r && r.ok) ? (((await r.json()) || {}).files || null) : null;
+  } catch (e) { __REV = null; }
+  return __REV;
+}
+async function sha256Hex(buf) {
+  const d = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(d)).map(b => ('0' + b.toString(16)).slice(-2)).join('');
+}
+async function oldCaches(prefix) {
+  if (__OLDS) return __OLDS;
+  const out = [];
+  for (const k of await caches.keys()) {
+    if (k.indexOf(prefix) !== 0 || k === SHELL) continue;
+    try { out.push(await caches.open(k)); } catch (e) { }
+  }
+  __OLDS = out; return out;
+}
+async function revPut(c, f, prefix) {
+  const rev = await revMap();
+  let want = null;
+  if (rev) { try { want = rev[new URL(f, self.registration.scope).pathname]; } catch (e) { } }
+  if (want) {
+    for (const oc of await oldCaches(prefix)) {
+      try {
+        const hit = await oc.match(new Request(f), { ignoreSearch: true });
+        if (!hit || !hit.ok) continue;
+        const buf = await hit.clone().arrayBuffer();
+        if ((await sha256Hex(buf)) !== want) continue;
+        await c.put(new Request(f), new Response(buf, { status: 200, statusText: 'OK', headers: hit.headers }));
+        return 'kept';
+      } catch (e) { }
+    }
+  }
+  try {
+    const r = await fetch(new Request(f, { cache: 'reload' }));
+    if (r && r.ok) { await c.put(new Request(f), r.clone()); return 'net'; }
+  } catch (e) { }
+  return 'fail';
+}
+
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => { await Promise.all(FILES.map(f => revPut(c, f, 'occ-shell-'))); setTimeout(async () => { for (const f of ["data/occ-body-eyad.json", "data/occ-body-afrah.json", "data/occ-body-khidma.json", "data/occ-body-ganayez.json", "data/occ-body-other.json", "data/occ-body-shabab.json"]) { try { if (!(await c.match(f))) { const r = await fetch(f); if (r.ok) await c.put(f, r); } } catch (e) { } await new Promise(z => setTimeout(z, 1500)); } }, 8000); })); });
 /* حرس القشرة (١٤ ديسمبر): ممنوع نمسح كاش قديم قبل ما نتأكد إن الكاش الجديد فيه index.html.
    لو الجديد فاضي (تثبيت والجهاز أوفلاين/النت ضعيف) بننقل القشرة من أحدث كاش قديم بدل ما نمسحها،
    وإلا التنقّل بيرجّع «التطبيق ما فتحش صح» زي ما حصل فعلًا. */
