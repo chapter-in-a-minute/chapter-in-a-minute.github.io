@@ -27,7 +27,7 @@
      apolo-1..7 كانت ~٥ ميجا بتتنزّل في الخلفية على أي شبكة. */
   /* ٢٠ ديسمبر ٢٠٢٦: kjv كمان مبقتش تتنزّل تلقائي. القياس أثبت إن ١.٤ ميجا من حزم kjv
      بتشبع الخط فصورة الغلاف (hero.jpg) بتقف في الطابور لحد ١٣.٧ ثانية → LCP ١٥ ثانية. */
-  var AUTO = { meta: 1, chmeta: 1, apbook: 1 };
+  var AUTO = { meta: 1, chmeta: 1 };   /* ٢١ ديسمبر ٢٠٢٦: apbook (حزم الدفاعيات ~٥ ميجا) اتشال — مفيش تنزيل تلقائي غير فهرس الإصحاحات */
   var MEM_MAX = 3;                     /* أقصى عدد حزم مفكوكة في الذاكرة (حماية من نفاد الذاكرة على الموبايل) */
   var mem = {}, memOrder = [], MANIFEST = null, manifestP = null, running = false, queue = null, pending = {}, legacyChecked = {};
 
