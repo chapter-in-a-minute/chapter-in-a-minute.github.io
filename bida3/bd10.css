@@ -1,0 +1,39 @@
+/* bd10 — بدع وهرطقات: زر الوضع يلزق شمال جنب أدوات الزوم (كان في نص الشريط x=174)
+   بيدخل بعد آخر شيت في التطبيق (بعد bd9.css). الشريط flex + order، فالنقل بالـorder. */
+
+html body #view#view#view#view#view#view#view#view .bd-cur .hthm:not(#zz9):not(#zz8):not(#zz7):not(#zz6){
+  order:5!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+/* أدوات الزوم (A− / 100% / A+) تفضل قبلها = على الشمال برضه، من غير ما تتزحم */
+html body #view#view#view#view#view#view#view#view .bd-cur .homebar.htools:not(#zz9):not(#zz8):not(#zz7):not(#zz6){
+  order:4!important;
+  flex:0 0 auto!important;
+}
+/* العنوان ياخد المساحة الفاضلة ومايتقصّش */
+html body #view#view#view#view#view#view#view#view .bd-cur .bd-cur-t:not(#zz9):not(#zz8):not(#zz7):not(#zz6){
+  order:2!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+
+/* 2) تصحيح سهم الرجوع: gold.css بيعمل scaleX(-1) للـsvg في وضع النهار بس
+      (html[data-theme="day"] #view > .bk svg)، فالسهم بيطلع «‹» نهار و«›» ليل.
+      الحل: الـsvg يختفي والسهم يترسم بـ::after بحدّين — مش بيتقلب في RTL. */
+html body #view#view#view#view#view#view#view#view .bd-cur .bk.hback > svg:not(#zz9):not(#zz8):not(#zz7):not(#zz6){
+  display:none!important;
+}
+html body #view#view#view#view#view#view#view#view .bd-cur .bk.hback:not(#zz9):not(#zz8):not(#zz7):not(#zz6)::before{
+  content:none!important;display:none!important;
+}
+html body #view#view#view#view#view#view#view#view .bd-cur .bk.hback:not(#zz9):not(#zz8):not(#zz7):not(#zz6)::after{
+  content:""!important;display:block!important;
+  width:9px!important;height:9px!important;
+  border-top:2.2px solid currentColor!important;
+  border-right:2.2px solid currentColor!important;
+  border-radius:1px!important;
+  transform:rotate(45deg)!important;
+  margin-left:-2px!important;
+  flex:none!important;
+}
