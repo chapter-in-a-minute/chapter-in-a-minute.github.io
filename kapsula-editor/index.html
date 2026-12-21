@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-174613">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-175046">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -825,8 +825,8 @@ function capsuleHeight(d){
   return Math.max(H_MIN, Math.min(H, Math.round((inkBottom+BOTTOM_MARGIN)*2)/2));
 }
 ;
-/* 21 Dec 2026 5:40pm: background-free 1104x999 cut-out; the original stays in place for rollback */
-const PHOTO=new Image(); PHOTO.src='photos/abouna-cut.6512970c.webp';
+/* 21 Dec 2026 5:50pm: back to the photo state of commit a6c887be (276x250 transparent cut-out) */
+const PHOTO=new Image(); PHOTO.src='photos/abouna.29b9593d.webp';
 const SAMPLE=`القداس الإلهى هو ملاذ من له قريب قد رقد لذلك نصلى قداس فى ثالث يوم لكى نتناول جسد القيامة ونفرح بالقيامة لنغلب الموت كما فعل السيد المسيح لان بقيامته أنهى على سلطان الموت وفى ذكرى الأربعين ايضاً نصلى القداس الإلهى لكى نتذكر صعود ربنا يسوع المسيح من الارض إلى السماء لأنها مسكننا الأبدى الذي فى ملكوت السماوات **فوجودنا على الأرض مؤقتاً وسينتهى العمر وتذهب الروح إلى الفردوس الأعلى** وهى السماء الثالثة وفى يوم القيامة العامة نقوم بجسد ممجد نورانى روحانى يصعد للسماء إلى الملكوت الأبدى الذي نقيم فيه مع ربنا يسوع المسيح فى حياة تسبيح كالملائكة فى السماء **وكلنا نستعدّ لذلك بأن نعيش ونحن على الأرض فى طاعة الله وتنفيذ وصاياه فى حيّاتنا** وهكذا نكون قد أصبحنا فى معية الله نحبه ونحيا به لانه هو مصدر الحياة لذلك يقول الكتاب «لى الحياة هى المسيح والموت هو ربح» (فيلبي 1: 21) **ولذلك يجب أن تكون هذه الأمور فى فكرنا لا ننساها مطلقا بل نحيا بها** ونتعلم ما يقوله الكتاب المقدس عن محبة الله لنا فى كل ما قدمه المسيح لنا من حياة مقدسة دائما نتطلع للقداسة والحياة الصالحة التي بها ننال نعمة الحياة الكريمة فى السماء بما نلناه من الله من عطايا روحية ومقدسة`;
 
 const $=s=>document.querySelector(s);
