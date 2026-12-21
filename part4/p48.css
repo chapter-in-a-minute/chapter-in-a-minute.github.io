@@ -1,0 +1,19 @@
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view section.cover h1:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view section.cover h1:not(#zz9):not(#zz8):not(#zz7),
+body.dark #view#view#view#view#view#view#view#view#view section.cover h1:not(#zz9):not(#zz8):not(#zz7){color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view section.cover .sub:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view section.cover .sub:not(#zz9):not(#zz8):not(#zz7),
+body.dark #view#view#view#view#view#view#view#view#view section.cover .sub:not(#zz9):not(#zz8):not(#zz7){color:#D9CBB4!important;-webkit-text-fill-color:#D9CBB4!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view a.btn:not(.primary):not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view a.btn:not(.primary):not(#zz9):not(#zz8):not(#zz7),
+body.dark #view#view#view#view#view#view#view#view#view a.btn:not(.primary):not(#zz9):not(#zz8):not(#zz7){background:#241D17!important;background-image:none!important;border:1px solid rgba(232,201,138,.45)!important;
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view a.btn:not(.primary) *:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view a.btn:not(.primary) *:not(#zz9):not(#zz8):not(#zz7),
+body.dark #view#view#view#view#view#view#view#view#view a.btn:not(.primary) *:not(#zz9):not(#zz8):not(#zz7){color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view .stats:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view .stats:not(#zz9):not(#zz8):not(#zz7),
+body.dark #view#view#view#view#view#view#view#view#view .stats:not(#zz9):not(#zz8):not(#zz7){color:#B9A98F!important;-webkit-text-fill-color:#B9A98F!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view .tbtn .mico:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view .tbtn .mico:not(#zz9):not(#zz8):not(#zz7),
+body.dark #view#view#view#view#view#view#view#view#view .tbtn .mico:not(#zz9):not(#zz8):not(#zz7){color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
