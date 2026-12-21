@@ -1,0 +1,61 @@
+/* ==========================================================================
+   ch.css — بصمة «إصحاح» على كل القديسين — قرار أبونا ٢١ ديسمبر ٢٠٢٦
+   ذهبي #c9a227 · نبيتي #800020 · إطار hairline 1px · زوايا 16px
+   أزرار بيضاء بإطار ذهبي رفيع (قاعدة أبونا ١٤ ديسمبر)
+   بصري فقط: صفر تغيير في المحتوى أو الوظائف أو مفاتيح التخزين.
+   ========================================================================== */
+:root{
+  --ch-gold:#c9a227; --ch-hair:rgba(201,162,39,.55); --ch-hair-soft:rgba(201,162,39,.28);
+  --ch-maroon:#800020; --ch-ink:#1d2b2a; --ch-card:#fff; --ch-bg:#f7f4ee;
+  --ch-sh:0 2px 8px rgba(90,60,30,.10); --ch-r:16px; --ch-pill:999px; --ch-hair-w:1px;
+}
+html[data-theme="dark"],html[data-theme="night"]{
+  --ch-gold:#e3b45c; --ch-hair:rgba(227,180,92,.50); --ch-hair-soft:rgba(227,180,92,.26);
+  --ch-maroon:#e8a3ae; --ch-card:#1a2321; --ch-bg:#111716; --ch-ink:#ece4d8;
+  --ch-sh:0 2px 10px rgba(0,0,0,.42);
+}
+/* ===== ١) إطارات الكروت ===== */
+html body #app#app#app#app#app#app#app#app .card,
+html body #app#app#app#app#app#app#app#app .wrap,
+html body #app#app#app#app#app#app#app#app .ch-hero,
+html body #app#app#app#app#app#app#app#app .syn,
+html body #app#app#app#app#app#app#app#app .synitem,
+html body #app#app#app#app#app#app#app#app .box,
+html body #app#app#app#app#app#app#app#app .about-app,
+html body #app#app#app#app#app#app#app#app .sec,
+html body #app#app#app#app#app#app#app#app .fcard,
+html body #app#app#app#app#app#app#app#app .src{
+  background:var(--ch-card)!important;background-image:none!important;
+  border:var(--ch-hair-w) solid var(--ch-hair)!important;
+  border-radius:var(--ch-r)!important;box-shadow:var(--ch-sh)!important;
+}
+/* ===== ٢) الأزرار: أبيض + hairline + نص نبيتي ===== */
+html body #app#app#app#app#app#app#app#app button.tbtn,
+html body #app#app#app#app#app#app#app#app button.chip,
+html body #app#app#app#app#app#app#app#app button.pill,
+html body #app#app#app#app#app#app#app#app button.railb,
+html body #app#app#app#app#app#app#app#app button.fchip,
+html body #app#app#app#app#app#app#app#app .tbtn,
+html body #app#app#app#app#app#app#app#app .railb,
+html body #app#app#app#app#app#app#app#app .fchip{
+  background:var(--ch-card)!important;background-image:none!important;
+  border:var(--ch-hair-w) solid var(--ch-hair)!important;
+  border-radius:var(--ch-pill)!important;box-shadow:var(--ch-sh)!important;
+  color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+}
+/* ===== ٣) الأسماء والعناوين نبيتي ===== */
+html body #app#app#app#app#app#app#app#app .nm,
+html body #app#app#app#app#app#app#app#app .ttl,
+html body #app#app#app#app#app#app#app#app .synhead,
+html body #app#app#app#app#app#app#app#app .fnm,
+html body #app#app#app#app#app#app#app#app .lbl{
+  color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+}
+/* ===== ٤) الوسوم: كريمي + إطار ذهبي رفيع ===== */
+html body #app#app#app#app#app#app#app#app .tag,
+html body #app#app#app#app#app#app#app#app .chip,
+html body #app#app#app#app#app#app#app#app .pill{
+  background:var(--ch-bg)!important;
+  border:var(--ch-hair-w) solid var(--ch-hair)!important;
+  border-radius:var(--ch-pill)!important;box-shadow:none!important;
+}
