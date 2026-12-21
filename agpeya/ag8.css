@@ -128,3 +128,4 @@ html body .appbar .prog:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#z
 html body .appbar .bk .bkw:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){display:none!important}
 html body .appbar .bk .arr:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){display:none!important}
 html body .appbar .bk:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after{content:''!important;display:block!important;width:9px!important;height:9px!important;border-top:2.5px solid #E8C98A!important;border-right:2.5px solid #E8C98A!important;transform:rotate(45deg)!important}
+html body .bd-sec button.bd-sech:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){min-height:44px!important;display:inline-flex!important;align-items:center!important}
