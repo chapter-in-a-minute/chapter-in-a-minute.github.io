@@ -59,3 +59,16 @@ html body #app#app#app#app#app#app#app#app .pill{
   border:var(--ch-hair-w) solid var(--ch-hair)!important;
   border-radius:var(--ch-pill)!important;box-shadow:none!important;
 }
+
+/* ===== ٥) عنوان القديس جوه الكبسولة: نبيتي #800020 (قرار أبونا ٢١ ديسمبر) ===== */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app .ttl,
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app .synhead .ttl,
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app .ch-hero .ttl{
+  color:#800020!important;-webkit-text-fill-color:#800020!important;
+  background:none!important;background-image:none!important;border:0!important;
+  font-weight:800!important;
+}
+html[data-theme="dark"] body #app#app#app#app#app#app#app#app#app#app#app#app#app#app .ttl,
+html[data-theme="night"] body #app#app#app#app#app#app#app#app#app#app#app#app#app#app .ttl{
+  color:#e8a3ae!important;-webkit-text-fill-color:#e8a3ae!important;
+}
