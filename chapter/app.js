@@ -2032,14 +2032,18 @@ function vBundleUrl(id) {
     return Promise.resolve('data/bundle/' + id + '.json.gz');
 }
 function getVerseLinks(bid) {
+    /* ٢١ ديسمبر ٢٠٢٦: كان بيطلب vl-undefined.json.gz (٤٠٤) لما bid يبقى فاضي */
+    if (!bid) return Promise.resolve({ chapters: {} });
     if (VLCACHE[bid]) return Promise.resolve(VLCACHE[bid]);
     return vBundleUrl('vl-' + bid).then(u => fetchGzJSON(u)).then(d => (VLCACHE[bid] = d || { chapters: {} }));
 }
 function getXR(bid) {
+    if (!bid) return Promise.resolve({ chapters: {} });
     if (XRCACHE[bid]) return Promise.resolve(XRCACHE[bid]);
     return vBundleUrl('xr-' + bid).then(u => fetchGzJSON(u)).then(d => (XRCACHE[bid] = d || { chapters: {} }));
 }
 function getVX(bid) {
+    if (!bid) return Promise.resolve({ chapters: {} });
     if (VXCACHE[bid]) return Promise.resolve(VXCACHE[bid]);
     return vBundleUrl('vx-' + bid).then(u => fetchGzJSON(u)).then(d => (VXCACHE[bid] = d || { chapters: {} }));
 }
