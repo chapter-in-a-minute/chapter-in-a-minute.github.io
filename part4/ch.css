@@ -1,0 +1,53 @@
+/* ==========================================================================
+   ch.css — بصمة «إصحاح» على دراسات (قرار أبونا ٢١ ديسمبر ٢٠٢٦)
+   ذهبي #c9a227 · نبيتي #800020 · إطار hairline · زوايا 16px · معيّن للعناوين
+   بصري فقط — صفر تغيير في المحتوى أو الوظائف أو مفاتيح التخزين.
+   ========================================================================== */
+:root{
+  --ch-gold:#c9a227; --ch-hair:rgba(201,162,39,.55); --ch-hair-soft:rgba(201,162,39,.28);
+  --ch-maroon:#800020; --ch-ink:#1d2b2a; --ch-ink2:#5b4a3a; --ch-card:#fff; --ch-bg:#f7f4ee;
+  --ch-sh:0 2px 8px rgba(90,60,30,.10); --ch-sh-hover:0 10px 24px rgba(90,60,30,.18);
+  --ch-r:16px; --ch-pill:999px;
+}
+html[data-theme="dark"],html[data-theme="night"]{
+  --ch-gold:#e3b45c; --ch-hair:rgba(227,180,92,.50); --ch-hair-soft:rgba(227,180,92,.26);
+  --ch-maroon:#d98a97; --ch-card:#1a2321; --ch-bg:#111716;
+  --ch-sh:0 2px 10px rgba(0,0,0,.42); --ch-sh-hover:0 12px 28px rgba(0,0,0,.55);
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .card,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .pcard,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .plate,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .topicsec{
+  background:var(--ch-card)!important;background-image:none!important;
+  border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-r)!important;box-shadow:var(--ch-sh)!important;
+  transition:border-color .16s ease,box-shadow .16s ease,transform .12s ease!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .card .nm,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .pcard .ptitle,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .tctitle,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .h2line{
+  color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+}
+@media (hover:hover){
+  html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .card:hover,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .pcard:hover{border-color:var(--ch-gold)!important;box-shadow:var(--ch-sh-hover)!important}
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .sec-h{
+  color:var(--ch-gold)!important;-webkit-text-fill-color:var(--ch-gold)!important;
+  display:flex!important;align-items:center!important;gap:8px!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .sec-h::before{
+  content:""!important;width:7px!important;height:7px!important;flex:none!important;
+  background:var(--ch-gold)!important;transform:rotate(45deg)!important;border-radius:1px!important;display:block!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn{
+  background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-pill)!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+  box-shadow:var(--ch-sh)!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .notesbox{
+  background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-r)!important;box-shadow:var(--ch-sh)!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .notesbox .nb-h{
+  color:var(--ch-gold)!important;-webkit-text-fill-color:var(--ch-gold)!important;
+  display:flex!important;align-items:center!important;gap:8px!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .notesbox .nb-h::before{
+  content:""!important;width:7px!important;height:7px!important;background:var(--ch-gold)!important;
+  transform:rotate(45deg)!important;border-radius:1px!important;flex:none!important;display:block!important;
+}
