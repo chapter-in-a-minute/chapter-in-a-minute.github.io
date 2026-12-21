@@ -1,6 +1,6 @@
 {
- "version": "2a5772f6f0fb60c2",
- "generated": "2026-12-21T12:47:52Z",
+ "version": "4fe79ca20ee7949f",
+ "generated": "2026-12-21T13:18:14Z",
  "bundles": [
   {
    "id": "chapters-gen-1",
@@ -13149,9 +13149,9 @@
     "enc-zep-3",
     "map"
    ],
-   "bytes": 28238392,
-   "gz": 7611802,
-   "hash": "cbf3257c0391e6c9"
+   "bytes": 28240728,
+   "gz": 7612302,
+   "hash": "861b2299526dac93"
   },
   {
    "id": "khelfa-map",
