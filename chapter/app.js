@@ -301,7 +301,9 @@ function encBody(b, ch, cnum, chkey) {
   const mp = ENC_MAP.data;
   if (ENC_MAP.state !== 'ok') {
     if (ENC_MAP.state === undefined) {
-      getEncMap().then(() => { if (curTab === 'tafsir' && tfInterp === 'enc') viewChapter(b, chkey, true); });
+      /* ٢١ ديسمبر ٢٠٢٦: إعادة الرسم بعد وصول الفهرس مش شرط تكون شريحة «الموسوعة» هي المختارة —
+         الصندوق بيترسم في كل الحالات، فلازم يتشال في كل الحالات (كان بيفضل عالق للأبد). */
+      getEncMap().then(() => { if (curTab === 'tafsir') viewChapter(b, chkey, true); });
       return '<div class="box tfload"><b>بنحمّل الموسوعة الكنسية…</b></div>';
     }
     return '<div class="box">تعذّر تحميل فهرس الموسوعة الكنسية. حاول مرة أخرى بعد قليل.</div>';
@@ -318,7 +320,10 @@ function encBody(b, ch, cnum, chkey) {
   if (!rng) return isShownCh ? '<div class="box">لا يوجد مدخل لهذا الإصحاح في الموسوعة.</div>' : '';
   const key = b.id + '-' + rng.part;
   if (ENC_PSTATE[key] !== 'ok') {
-    if (ENC_PSTATE[key] === undefined) getEncPart(b.id, rng.part).then(() => { if (curTab === 'tafsir' && tfInterp === 'enc') viewChapter(b, ck(ch), true); });
+    /* ٢١ ديسمبر ٢٠٢٦: نفس السبب — الشرط `tfInterp === 'enc'` كان بيمنع إعادة الرسم لما تكون
+       المجموعة المختارة مجموعة تانية بتحتوي «enc» في مفاتيحها، فيفضل صندوق التحميل عالق
+       جنب محتوى جاهز (مار ١٥ · أعمال ١). */
+    if (ENC_PSTATE[key] === undefined) getEncPart(b.id, rng.part).then(() => { if (curTab === 'tafsir') viewChapter(b, ck(ch), true); });
     if (ENC_PSTATE[key] === 'missing') return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
     return '<div class="box tfload"><b>بنحمّل الموسوعة الكنسية…</b></div>';
   }
