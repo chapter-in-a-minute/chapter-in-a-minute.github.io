@@ -163,9 +163,19 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ---------------- blocks -> html ---------------- */
   /* Every cell that carries text (all but the row-label column) becomes a
      button that opens its own panel. The text itself is never altered. */
+  function cleanCell(x) {
+    /* 21 Dec 2026: source cells sometimes carry a leading bullet - never render it */
+    return String(x == null ? '' : x).replace(/^[\s\u2022\u00b7\u2219\u22c5\u25cf]+/, '').trim();
+  }
   function tableHTML(rows) {
     var cols = 0, i, j;
+    rows = rows.map(function (r) {
+      var a = r.map(cleanCell);
+      while (a.length && a[a.length - 1] === '') a.pop();
+      return a;
+    });
     for (i = 0; i < rows.length; i++) if (rows[i].length > cols) cols = rows[i].length;
+    for (i = 0; i < rows.length; i++) while (rows[i].length < cols) rows[i].push('');
     var h = '<colgroup>';
     for (j = 0; j < cols; j++) h += '<col>';
     h += '</colgroup><thead><tr>';
@@ -371,6 +381,30 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         var each = hs / heavy.length;
         for (q2 = 0; q2 < heavy.length; q2++) if (each < flo[heavy[q2]] - 0.5) ok = 0;
         if (ok) for (q2 = 0; q2 < heavy.length; q2++) px[heavy[q2]] = each;
+      }
+      /* 21 Dec 2026: numeric columns get one equal width; the text column takes the rest */
+      var isNum = [], numIdx = [], txtIdx = [];
+      for (j = 0; j < cols; j++) {
+        var nc = 0, tt = 0;
+        for (i = 1; i < trs.length; i++) {
+          var cc = trs[i].children[j];
+          if (!cc) continue;
+          var tx = (cc.textContent || '').trim();
+          if (!tx) continue;
+          tt++;
+          if (/^[\d\u0660-\u0669\s\-\u2013\u2014.:+\/%\u066b]+$/.test(tx) && tx.length <= 14) nc++;
+        }
+        isNum[j] = tt > 0 && nc === tt;
+      }
+      for (j = 0; j < cols; j++) (isNum[j] ? numIdx : txtIdx).push(j);
+      if (numIdx.length && txtIdx.length) {
+        var nw = Math.max(46, Math.min(cw * 0.24, 78));
+        if (nw * numIdx.length > cw * 0.62) nw = Math.max(38, (cw * 0.62) / numIdx.length);
+        for (j = 0; j < numIdx.length; j++) px[numIdx[j]] = nw;
+        var rest = Math.max(0, cw - nw * numIdx.length);
+        var tsum = 0;
+        for (j = 0; j < txtIdx.length; j++) tsum += (px[txtIdx[j]] || 1);
+        for (j = 0; j < txtIdx.length; j++) px[txtIdx[j]] = rest * ((px[txtIdx[j]] || 1) / tsum);
       }
       var tot2 = 0;
       for (j = 0; j < cols; j++) tot2 += px[j];
