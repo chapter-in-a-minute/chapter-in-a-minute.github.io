@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="day">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="part4-20261221-1153">
+<meta charset="utf-8"><meta name="app-build" content="part4-20261221-1237">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -242,14 +242,14 @@ html.at-home .appbar #btnBack.bkhub{visibility:hidden!important;pointer-events:n
  function place(){var idx=document.getElementById('btnIndex'),ti=bar.querySelector('.titles');
    var bk=document.getElementById('btnBack'),ni=document.getElementById('btnNight');
    /* ترتيب الشريط: الرجوع شمال · الأدوات يمين */
-   if(bk){bk.style.setProperty('left','10px','important');bk.style.setProperty('right','auto','important');
+   if(bk){bk.style.setProperty('left','auto','important');bk.style.setProperty('right','8px','important');
      bk.style.setProperty('width','44px','important');bk.style.setProperty('min-width','44px','important');bk.style.setProperty('max-width','44px','important');
      bk.style.setProperty('font-size','0','important');bk.style.setProperty('border-radius','999px','important');bk.style.setProperty('border-color','#d9b978','important');bk.style.setProperty('transform','translateY(-50%) scaleX(-1)','important');}
-   if(ni){ni.style.setProperty('left','auto','important');ni.style.setProperty('right','8px','important');}
-   if(idx){idx.style.setProperty('left','auto','important');idx.style.setProperty('right','56px','important');}
-   aa.style.setProperty('left','auto','important');aa.style.setProperty('right','104px','important');
-   if(ti&&bk)ti.style.setProperty('padding-left',Math.round(bk.getBoundingClientRect().right-bar.getBoundingClientRect().left+8)+'px','important');
-   if(ti&&aa)ti.style.setProperty('padding-right',Math.round(bar.getBoundingClientRect().right-aa.getBoundingClientRect().left+8)+'px','important');}
+   if(ni){ni.style.setProperty('left','8px','important');ni.style.setProperty('right','auto','important');}
+   if(idx){idx.style.setProperty('left','56px','important');idx.style.setProperty('right','auto','important');}
+   aa.style.setProperty('left','104px','important');aa.style.setProperty('right','auto','important');
+   if(ti&&bk)ti.style.setProperty('padding-right',Math.round(bar.getBoundingClientRect().right-bk.getBoundingClientRect().left+8)+'px','important');
+   if(ti&&aa)ti.style.setProperty('padding-left',Math.round(aa.getBoundingClientRect().right-bar.getBoundingClientRect().left+8)+'px','important');}
  place(); window.addEventListener('resize',place); setTimeout(place,400); setTimeout(place,1200);
  aa.onclick=function(e){e.preventDefault();e.stopPropagation();
    var on=bar.classList.toggle('tools-open'); aa.setAttribute('aria-expanded',on?'true':'false');};
