@@ -1,0 +1,19 @@
+html body .bd-bgrid .bd-btn .bd-bt:not(#zz9):not(#zz8):not(#zz7){padding-right:34px!important;
+  padding-left:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  line-height:1.35!important;
+  min-height:0!important}
+html body .bd-bgrid .bd-btn:not(#zz9):not(#zz8):not(#zz7){align-items:flex-start!important;
+  height:auto!important;
+  min-height:76px!important;
+  padding-bottom:12px!important}
+html body .bd-bgrid .bd-btn .bd-num:not(#zz9):not(#zz8):not(#zz7){position:absolute!important;
+  top:8px!important;
+  right:10px!important;
+  z-index:2!important;
+  flex:0 0 auto!important}
+@media(min-width:600px){
+html body .bd-bgrid .bd-btn .bd-bt:not(#zz9):not(#zz8):not(#zz7){padding-right:36px!important}
+}
