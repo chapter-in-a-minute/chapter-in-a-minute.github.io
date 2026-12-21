@@ -163,13 +163,15 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-const BUILD = 'dfa-20261221-0053';
+const BUILD = 'dfa-20261221-0344';
 var V = BUILD;
 var FILES = ['/vcons.css?v=1',
   './', 'index.html', 'app.css?v=v0340', 'gold.css?v=dfa-20261220-1040', 'df2.css?v=dfa-20261220-1040', 'df3.css?v=dfa-20261220-2308', 'sakinah.css?v=dfa-20261220-1040', 'dfidx.css?v=dfa-20261220-2308', 'dfis7.css?v=dfa-20261221-0055', 'dfis7.js?v=7', 'dfis8.css?v=15b', 'dfis8.js?v=9', 'data/add1.json', 'data/sproul.json', 'pascha.css?v=v0340', 'df.css?v=dfa-20261220-1040', 'app.js?v=dfa-20261220-1040',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-192-flat.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
   'data/axes.json', 'data/books.json', 'data/verses.json', 'data/build.json',
+  /* ٢١ ديسمبر ٢٠٢٦: أبواب العقيدة الـ١٥ (٥٨٥ بندًا) — منقولة من تاب العقيدة */
+  'data/aq1.json',
   /* محاور الدفاعيات (١١ ملف، ٦٨ كيلو) — من غيرها أول فتحة أوفلاين على محور بتفشل (١٧ ديسمبر ٢٠٢٦) */
   'data/axis/1.json', 'data/axis/2.json', 'data/axis/3.json', 'data/axis/4.json', 'data/axis/5.json',
   'data/axis/6.json', 'data/axis/7.json', 'data/axis/8.json', 'data/axis/9.json', 'data/axis/10.json',

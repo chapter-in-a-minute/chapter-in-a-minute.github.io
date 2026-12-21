@@ -129,7 +129,7 @@
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
     var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : 429;
     var ctn = (ADD && ADD.chapter_total) ? ADD.chapter_total : 4692;
-    h += '<p class="df-lead">' + ctn + ' شبهة على الإصحاحات، و ' + axn + ' شبهة في ' + (AXES ? AXES.length : 16) + ' محورًا، تُفتح كلها من مدخل «آيات».</p>';
+    h += '<p class="df-lead">4988 شبهة على الإصحاحات · 703 في المحاور — من مدخل «آيات»</p>';
     var last = null;
     try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
     if (last && last.id && BKC[last.b]) {
@@ -156,6 +156,9 @@
     /* ٢٠ ديسمبر ٢٠٢٦ (قرار أبونا): قسم منفصل «آر سي سبرول» */
     h += '<button class="df-ax df-ax-sp" type="button" data-sproul="1">' +
       '<span class="df-axn">33</span><span class="df-axt">آر سي سبرول</span></button>';
+    /* ٢١ ديسمبر ٢٠٢٦: قسم «العقيدة» — ٥٨٥ بندًا في ١٥ بابًا (منقولة من تاب العقيدة) */
+    h += '<button class="df-ax df-ax-aq" type="button" data-aq="1">' +
+      '<span class="df-axn">585</span><span class="df-axt">العقيدة · ١٥ بابًا</span></button>';
     h += '</div>';
     h += '<div id="dfpanel" class="df-panel"' + (OPEN_AXIS ? '' : ' hidden') + '></div>';
     h += '<div class="df-foot">تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span></div>';
@@ -174,6 +177,8 @@
       }
       var sp = e.target.closest('[data-sproul]');
       if (sp) { location.hash = '#/sproul'; return; }
+      var aq = e.target.closest('[data-aq]');
+      if (aq) { location.hash = '#/aq'; return; }
       var v = e.target.closest('[data-verse]');
       if (v) location.hash = '#/v';
     });
@@ -657,6 +662,139 @@
   var lastRoute = '';
   function redraw() { route(); }
 
+
+  /* ---------- قسم «العقيدة» (٢١ ديسمبر ٢٠٢٦) ----------
+     الـ٥٨٥ بندًا انتقلوا من تاب العقيدة في «بدع وهرطقات» إلى هنا: ١٥ بابًا كما هي،
+     وكل باب فوقه زر «المحور العقيدي» يفتح المحور المقابل في تطبيق بدع وهرطقات (رابط مطلق). */
+  var AQ = null, AQ_LOAD = null, BIDA3 = 'https://chapter-in-a-minute.github.io/bida3/';
+  function loadAq() {
+    if (AQ) return Promise.resolve(AQ);
+    if (AQ_LOAD) return AQ_LOAD;
+    AQ_LOAD = getJSON('data/aq1.json').then(function (j) { AQ = j; return j; });
+    return AQ_LOAD;
+  }
+  function aqBook(b) {
+    if (!AQ) return null;
+    for (var i = 0; i < AQ.books.length; i++) { if (String(AQ.books[i].b) === String(b)) return AQ.books[i]; }
+    return null;
+  }
+  function aqFail(back, msg) {
+    VIEW.innerHTML = appbar('العقيدة', '', back, toolsRow()) + '<div class="df-box">' + esc(msg) + '</div>';
+    bindChrome();
+  }
+  function aqHomeView() {
+    VIEW.innerHTML = appbar('العقيدة', '', '#/', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
+    bindChrome();
+    loadAq().then(function (j) {
+      var h = appbar('العقيدة', j.books.length + ' بابًا · ' + j.total + ' بندًا', '#/', toolsRow());
+      h += '<div class="df-panel-h"><span>أبواب العقيدة</span> · <span>' + j.total + ' بندًا</span></div>';
+      h += '<div class="df-btn-grid">';
+      j.books.forEach(function (bk) {
+        h += '<a class="df-bbtn" href="#/aq/' + bk.b + '">' +
+          '<span class="df-bbtn-t">' + esc(bk.title) + '</span>' +
+          '<span class="df-bbtn-m">' + bk.count + ' بندًا · الدفعة ' + bk.batch + '</span></a>';
+      });
+      h += '</div>';
+      VIEW.innerHTML = h; bindChrome();
+    }).catch(function () { aqFail('#/', 'تعذّر تحميل أبواب العقيدة. تأكد من الاتصال في أول فتح.'); });
+  }
+  function aqChapterView(b) {
+    VIEW.innerHTML = appbar('العقيدة', '', '#/aq', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
+    bindChrome();
+    loadAq().then(function () {
+      var bk = aqBook(b);
+      if (!bk) { aqFail('#/aq', 'الباب غير موجود.'); return; }
+      var h = appbar(bk.title, bk.count + ' بندًا', '#/aq', toolsRow());
+      var axes = bk.doctrineAxis || [], routes = bk.doctrineRoute || [];
+      if (axes.length) {
+        h += '<div class="df-quick">';
+        axes.forEach(function (ax, i) {
+          var route = routes[i] || ('#/aq/h/' + ax);
+          h += '<a class="df-qb" target="_blank" rel="noopener" href="' + BIDA3 + route + '">' +
+            '<span class="df-qi">' + I_BOOK + '</span><span>المحور العقيدي</span></a>';
+        });
+        h += '</div>';
+      }
+      if (bk.desc) h += '<p class="df-lead">' + esc(bk.desc) + '</p>';
+      h += '<div class="df-btn-grid">';
+      Object.keys(bk.items).forEach(function (k) {
+        var it = bk.items[k];
+        h += '<a class="df-bbtn" href="#/aq/' + bk.b + '/' + esc(k) + '">' +
+          '<span class="df-bbtn-t">' + esc(it.t) + '</span>' +
+          (it.k ? '<span class="df-bbtn-m">' + esc(it.k) + '</span>' : '') + '</a>';
+      });
+      h += '</div>';
+      VIEW.innerHTML = h; bindChrome();
+    }).catch(function () { aqFail('#/aq', 'تعذّر تحميل الباب.'); });
+  }
+  function aqItemView(b, k) {
+    VIEW.innerHTML = appbar('البند', '', '#/aq/' + b, toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
+    bindChrome();
+    loadAq().then(function () {
+      var bk = aqBook(b), it = bk && bk.items[k];
+      if (!it) { aqFail('#/aq', 'البند غير موجود.'); return; }
+      var h = appbar(it.t, bk.title + (it.k ? ' · ' + it.k : ''), '#/aq/' + b, toolsRow());
+      h += '<article class="df-art">';
+      var secs = [];
+      if (it.objection) secs.push({ k: 'obj', t: 'الشبهة', n: 1 });
+      if ((it.reply || []).length) secs.push({ k: 'reply', t: 'الرد', n: it.reply.length });
+      if ((it.verses || []).length) secs.push({ k: 'verses', t: 'الآيات', n: it.verses.length });
+      var sanad = [];
+      if (it.fathers) sanad.push(it.fathers);
+      if (it.coptic) sanad.push(it.coptic);
+      if (sanad.length) secs.push({ k: 'sanad', t: 'السند', n: sanad.length });
+      if ((it.more || []).length || (it.other || []).length) secs.push({ k: 'more', t: 'مزيد', n: (it.more || []).length + (it.other || []).length });
+      var seq = 0;
+      secs.forEach(function (x) { seq++; x.i = seq; });
+      if (secs.length > 1) {
+        h += '<nav class="df-idx" aria-label="فهرس البند"><span class="df-idx-h">فهرس البند</span>' +
+          '<div class="df-idx-row" style="grid-template-columns:repeat(' + secs.length + ',1fr)">';
+        secs.forEach(function (x) {
+          h += '<button class="df-idxb" type="button" data-goto="df-s' + x.i + '">' +
+            '<span>' + esc(x.t) + '</span><span class="df-idxb-n">' + x.n + '</span></button>';
+        });
+        h += '</div></nav>';
+      }
+      secs.forEach(function (x) {
+        h += '<section class="df-sec" id="df-s' + x.i + '">' + dfSech(x.i, x.t, '');
+        if (x.k === 'obj') {
+          h += '<p>' + esc(it.objection) + '</p>';
+        } else if (x.k === 'reply') {
+          (it.reply || []).forEach(function (par) { h += '<p class="df-pt">' + esc(par) + '</p>'; });
+        } else if (x.k === 'verses') {
+          h += '<div class="df-vs">';
+          (it.verses || []).forEach(function (v) {
+            h += '<div class="df-v"><span class="df-vref">' + esc(v.ref || '') + '</span><span class="df-vt">' + esc(v.text || '') + '</span>' +
+              (v.note ? '<span class="df-vn">' + esc(v.note) + '</span>' : '') + '</div>';
+          });
+          h += '</div>';
+        } else if (x.k === 'sanad') {
+          sanad.forEach(function (f) {
+            h += '<div class="df-father"><div class="df-fh">' + esc(f.who || '') +
+              (f.book ? ' — ' + esc(f.book) : '') + (f.loc ? ' · ' + esc(f.loc) : '') + '</div>';
+            if (f.quote) h += '<blockquote class="df-fq">' + esc(f.quote) + '</blockquote>';
+            if (f.src) h += '<a class="df-open" target="_blank" rel="noopener" href="' + esc(f.src) + '">المصدر</a>';
+            h += '</div>';
+          });
+        } else if (x.k === 'more') {
+          var mm = (it.more || []).concat(it.other || []);
+          h += '<ul class="df-more">';
+          mm.forEach(function (m) { h += '<li>' + esc(typeof m === 'string' ? m : (m.t || m.title || '')) + '</li>'; });
+          h += '</ul>';
+        }
+        h += '</section>';
+      });
+      h += '</article>';
+      VIEW.innerHTML = h; bindChrome();
+      Array.prototype.forEach.call(VIEW.querySelectorAll('[data-goto]'), function (btn) {
+        btn.onclick = function () {
+          var t = document.getElementById(btn.getAttribute('data-goto'));
+          if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      });
+    }).catch(function () { aqFail('#/aq', 'تعذّر تحميل البند.'); });
+  }
+
   /* ---------- router ---------- */
   function route() {
     var h = (location.hash || '#/').replace(/^#\/?/, '');
@@ -669,6 +807,11 @@
       if (p[0] === 's') { searchView(); return; }
       if (p[0] === 'about') { aboutView(); return; }
       if (p[0] === 'sproul') { sproulView(); return; }
+      if (p[0] === 'aq') {
+        if (p.length === 1) { aqHomeView(); return; }
+        if (p.length === 2) { aqChapterView(p[1]); return; }
+        aqItemView(p[1], p[2]); return;
+      }
       if (p[0] === 'v') {
         if (p.length === 1) verseBooksView();
         else if (p.length === 2) verseChaptersView(p[1]);
