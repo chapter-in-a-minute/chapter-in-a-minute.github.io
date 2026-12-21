@@ -121,7 +121,11 @@
     var h = '';
     if (b.mode === 'topical') {
       h += '<div class="bd-bgrid">';
-      topicsOf(bid).forEach(function (t, i) {
+      /* ٢١/١٢/٢٠٢٦ (أمر أبونا): الباب اللي عدد بنوده صفر مايتعرضش — العرض بس، مفيش محتوى بيتغيّر.
+         الفلترة قبل الترقيم عشان أرقام الأبواب تفضل متسلسلة بلا فراغات. */
+      topicsOf(bid).filter(function (t) {
+        return (IDX.items || []).some(function (x) { return x.topic === t.id; });
+      }).forEach(function (t, i) {
         var n = (IDX.items || []).filter(function (x) { return x.topic === t.id; }).length;
         h += btnHtml('#/t/' + t.id, i + 1, t.title, n + ' ' + pl(n,'عنصر','عنصران','عناصر','عنصرًا'), t.id);
       });

@@ -181,7 +181,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:1.5rem 0 0}
 
 <script>
 /* أوفلاين: تسجيل service worker خاص بالصفحة دي (نطاقه المجلد ده بس) */
-if('serviceWorker' in navigator){ window.addEventListener('load', function(){ try{ navigator.serviceWorker.register('./sw.js', {scope:'./'}); }catch(e){} }); }
+if('serviceWorker' in navigator){ window.addEventListener('load', function(){ try{ navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}); }catch(e){} }); }
 </script>
 </body>
 </html>
