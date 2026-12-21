@@ -735,18 +735,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     box.innerHTML = h;
   }
 
-  function pageHead(pg, i) {
-    if (!RD) return '';
-    var part = (RD.parts || [])[RD.pi] || { from: 0, to: RD.pages.length - 1 };
-    var pos = RD.sec === 'agpeya'
-      ? ((i + 1) + ' من ' + RD.pages.length)
-      : ((i - part.from + 1) + ' من ' + (part.to - part.from + 1));
-    var sub = (part.title && part.title !== pg.t) ? part.title : '';
-    return '<div class="bd-head"><div class="bd-dates">' +
-      '<div class="bd-dt"><b>' + escT(RD.partTitle || '') + '</b>' + (sub ? '<span>' + escT(sub) + '</span>' : '') + '</div>' +
-      '<div class="bd-dt"><b>' + esc(pos) + '</b><span>الصفحة</span></div>' +
-      '</div></div>';
-  }
+  /* pageHead اتشالت — قرار أبونا ٢١ ديسمبر ٢٠٢٦: العنوان فوق في الشريط، ورقم الصفحة مش محتاجه */
 
   function showPage(i) {
     if (!RD || !RD.pages.length) return;
@@ -790,7 +779,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       RD._pi = i;
       var old = document.querySelector('.rdghost');
       if (old && old.parentNode) old.parentNode.removeChild(old);
-      box.innerHTML = pageHead(pg, i) + html;
+      box.innerHTML = html;   /* قرار أبونا ٢١ ديسمبر ٢٠٢٦: شيل كارت العنوان/رقم الصفحة من شاشة الصلاة */
       box.classList.remove('turn', 'turnb', 'turninR', 'turninL');
       void box.offsetWidth;
       window.scrollTo(0, 0);
