@@ -1,0 +1,88 @@
+/* ==========================================================================
+   ch.css — بصمة «إصحاح» على تاب العقيدة في بدع وهرطقات (قرار أبونا ٢١ ديسمبر ٢٠٢٦)
+   ذهبي #c9a227 · نبيتي #800020 · إطار hairline · زوايا 16px · معيّن لعناوين الأقسام
+   ملاحظة: الطبقة دي CSS بس — مفيش أي لمس في aqtab.js ولا app.js ولا data/*.json
+   ========================================================================== */
+:root{
+  --ch-gold:#c9a227; --ch-hair:rgba(201,162,39,.55); --ch-hair-soft:rgba(201,162,39,.28);
+  --ch-maroon:#800020; --ch-red:#c62828; --ch-ink:#1d2b2a; --ch-ink2:#5b4a3a;
+  --ch-card:#fff; --ch-bg:#f7f4ee;
+  --ch-sh:0 2px 8px rgba(90,60,30,.10); --ch-sh-hover:0 10px 24px rgba(90,60,30,.18);
+  --ch-r:16px; --ch-pill:999px;
+}
+html[data-theme="dark"],html[data-theme="night"]{
+  --ch-gold:#e3b45c; --ch-hair:rgba(227,180,92,.50); --ch-hair-soft:rgba(227,180,92,.26);
+  --ch-maroon:#d98a97; --ch-ink:#e8efed; --ch-ink2:#b3a693; --ch-card:#1a2321; --ch-bg:#111716;
+  --ch-sh:0 2px 10px rgba(0,0,0,.42); --ch-sh-hover:0 12px 28px rgba(0,0,0,.55);
+}
+
+/* ---------- ١) كروت تاب العقيدة ---------- */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card{
+  background:var(--ch-card)!important;background-image:none!important;
+  border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-r)!important;box-shadow:var(--ch-sh)!important;
+  transition:border-color .16s ease,box-shadow .16s ease,transform .12s ease!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card .aqt-ct{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card .aqt-cm{color:var(--ch-ink2)!important;-webkit-text-fill-color:var(--ch-ink2)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card .aqt-num{
+  background:var(--ch-maroon)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-radius:var(--ch-pill)!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card:active{transform:scale(.985)!important}
+@media (hover:hover){ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card:hover{border-color:var(--ch-gold)!important;box-shadow:var(--ch-sh-hover)!important} }
+
+/* ---------- ٢) عناوين أقسام العقيدة: ذهبي + معيّن ---------- */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th{
+  color:var(--ch-gold)!important;-webkit-text-fill-color:var(--ch-gold)!important;
+  display:flex!important;align-items:center!important;gap:8px!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th::before{
+  content:""!important;width:7px!important;height:7px!important;flex:none!important;
+  background:var(--ch-gold)!important;transform:rotate(45deg)!important;border-radius:1px!important;display:block!important;
+}
+
+/* ---------- ٣) الأزرار السريعة والرجوع: pill بإطار hairline ---------- */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-qb,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-bk{
+  background:var(--ch-card)!important;background-image:none!important;
+  border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-pill)!important;
+  color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+  box-shadow:var(--ch-sh)!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-name{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important}
+
+/* ---------- ٤) صندوق «ملاحظاتي» ---------- */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox{
+  background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-r)!important;box-shadow:var(--ch-sh)!important;padding:14px!important;margin:18px 0 6px!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox .nb-h{
+  color:var(--ch-gold)!important;-webkit-text-fill-color:var(--ch-gold)!important;
+  font-weight:800!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 10px!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox .nb-h::before{
+  content:""!important;width:7px!important;height:7px!important;background:var(--ch-gold)!important;
+  transform:rotate(45deg)!important;border-radius:1px!important;flex:none!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox textarea{
+  width:100%!important;box-sizing:border-box!important;min-height:64px!important;
+  background:var(--ch-bg)!important;border:1.5px solid var(--ch-hair-soft)!important;
+  border-radius:12px!important;padding:10px 12px!important;color:var(--ch-ink)!important;font:inherit!important;resize:vertical!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox #noteAdd{
+  margin-top:8px!important;background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;
+  border-radius:var(--ch-pill)!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+  padding:8px 18px!important;font-weight:700!important;min-height:40px!important;cursor:pointer!important;
+}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox .noteitem{border-top:1px solid var(--ch-hair-soft)!important;padding-top:8px!important;margin-top:8px!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox .nh{display:flex!important;justify-content:space-between!important;align-items:center!important;color:var(--ch-ink2)!important;font-size:.8em!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox .xbtn{background:none!important;border:0!important;color:var(--ch-ink2)!important;cursor:pointer!important;font-size:1em!important;padding:2px 6px!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox .nb-empty{color:var(--ch-ink2)!important;font-size:.9em!important;margin-top:6px!important}
+
+/* ---------- ٥) الوضع الليلي ---------- */
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card,html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox,html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox{
+  background:var(--ch-card)!important;background-image:none!important;
+  border-color:var(--ch-hair)!important;box-shadow:var(--ch-sh)!important;
+}

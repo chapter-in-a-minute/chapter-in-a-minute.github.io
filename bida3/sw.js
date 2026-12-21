@@ -10,11 +10,11 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261221-155454';
+  var VERSION = 'bida3-20261221-214334';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
-    './', 'index.html', 'app.css', 'sakinah.css?v=bida3-20261220-2223', 'gold.css?v=bida3-20261220-2223', 'bid.css', 'aqtab.css', 'bid3.css', 'bd8.css?v=bida8-20261221-0600', 'bd9.css?v=bida3-20261221-154045', 'bd10.css?v=bida3-20261221-154045', 'aqtab.js', 'app.js', 'bd8.js?v=bida8-20261221-0600',
+    './', 'index.html', 'app.css', 'sakinah.css?v=bida3-20261220-2223', 'gold.css?v=bida3-20261220-2223', 'bid.css', 'aqtab.css', 'bid3.css', 'bd8.css?v=bida8-20261221-0600', 'bd9.css?v=bida3-20261221-154045', 'bd10.css?v=bida3-20261221-154045', 'aqtab.js', 'app.js', 'ch.css?v=bida3-20261221-214334', 'ch-notes.js?v=bida3-20261221-214334', 'bd8.js?v=bida8-20261221-0600',
     'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
     'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
     '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/fonts/amiri-display-700.woff2',
