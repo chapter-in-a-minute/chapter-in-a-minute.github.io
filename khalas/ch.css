@@ -51,3 +51,11 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
   content:""!important;width:7px!important;height:7px!important;background:var(--ch-gold)!important;
   transform:rotate(45deg)!important;border-radius:1px!important;flex:none!important;display:block!important;
 }
+
+/* ---------- ١١) تباين زر «ابدأ القراءة»: كان نصه كريمي #F2DFB4 على أبيض (1.32:1) ---------- */
+html body .btn.primary .stack,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack{
+  color:#800020!important;-webkit-text-fill-color:#800020!important;
+}
+html body .btn.primary .stack small,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack small{
+  color:rgba(128,0,32,.88)!important;-webkit-text-fill-color:rgba(128,0,32,.88)!important;opacity:1!important;
+}
