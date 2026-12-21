@@ -111,5 +111,12 @@ body.dark #view#view#view#view#view#view .doors .door .dt:not(#zz9):not(#zz8):no
 html[data-theme="night"] body #view#view#view#view#view#view .doors .door .dt *:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="dark"] body #view#view#view#view#view#view .doors .door .dt *:not(#zz9):not(#zz8):not(#zz7),
 body.dark #view#view#view#view#view#view .doors .door .dt *:not(#zz9):not(#zz8):not(#zz7){color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
-/* رابط المصدر: مساحة لمس ٤٤ (كان ٣٢٠×٢٦) */
-html body a.srclink:not(#zz9):not(#zz8):not(#zz7){display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:0 10px!important}
+html body #view#view#view#view#view#view a.srclink:not(#zz9):not(#zz8):not(#zz7){display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+  min-height:44px!important;padding:6px 8px!important;border-radius:12px!important;
+  color:#6D2230!important;-webkit-text-fill-color:#6D2230!important;text-decoration:none!important}
+html[data-theme="night"] body #view#view#view#view#view#view a.srclink:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="dark"] body #view#view#view#view#view#view a.srclink:not(#zz9):not(#zz8):not(#zz7),
+body.dark #view#view#view#view#view#view a.srclink:not(#zz9):not(#zz8):not(#zz7){color:#B9A98F!important;-webkit-text-fill-color:#B9A98F!important}
+html[data-theme="night"] body #view#view#view#view#view#view a.srclink *:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="dark"] body #view#view#view#view#view#view a.srclink *:not(#zz9):not(#zz8):not(#zz7),
+body.dark #view#view#view#view#view#view a.srclink *:not(#zz9):not(#zz8):not(#zz7){color:#B9A98F!important;-webkit-text-fill-color:#B9A98F!important}
