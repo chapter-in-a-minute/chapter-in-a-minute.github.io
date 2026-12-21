@@ -613,16 +613,16 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
             '<small>' + esc(resumeSub) + '</small></span></a>' +
           '<div class="btnrow">' +
             '<a class="btn" href="#/index">الفهرس</a>' +
-            '<a class="btn" href="#/search">بحث في الكتاب</a>' +
+            '<a class="btn" href="#/search">بحث في الدراسة</a>' +
           '</div>' +
         '</div>' +
-        '<div class="stats">' + (done ? 'قرأت ' + ar(done) + ' من ' + ar(TOTAL) + ' قسمًا' : secCount(TOTAL) + ' في ' + ar(BOOK.parts.length) + ' رسائل وأسفار') + '</div>' +
+        '<div class="stats">' + (done ? 'قرأت ' + ar(done) + ' من ' + ar(TOTAL) + ' قسمًا' : secCount(TOTAL) + ' في ' + ar(BOOK.parts.length) + ' محورًا وملحقًا') + '</div>' +
       '</section>';
   }
 
   function indexHTML() {
     var html = '<div class="wrap"><div class="h2line"><h2>الفهرس</h2><span>' +
-      ar(BOOK.parts.length) + ' رسائل وأسفار · ' + secCount(TOTAL) + '</span></div><div class="plist">';
+      ar(BOOK.parts.length) + ' محورًا وملحقًا · ' + secCount(TOTAL) + '</span></div><div class="plist">';
     BOOK.parts.forEach(function (p, i) {
       var done = partDone(p), n = p.sections.length;
       var pct = Math.round(done / n * 100);
@@ -770,9 +770,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
   function searchHTML(q) {
     var out = '<div class="searchwrap"><div class="searchbar">' +
-      '<input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في الكتاب..." value="' + esc(q || '') + '"></div>';
+      '<input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في الدراسة..." value="' + esc(q || '') + '"></div>';
     if (!q) {
-      return out + '<div class="reshint">اكتب كلمة أو عبارة، والبحث يشمل كل أقسام الكتاب.</div></div>';
+      return out + '<div class="reshint">اكتب كلمة أو عبارة، والبحث يشمل كل أقسام الدراسة.</div></div>';
     }
     var qn = normMap(q).s;
     if (!qn) return out + '<div class="reshint">اكتب كلمة أو عبارة.</div></div>';
