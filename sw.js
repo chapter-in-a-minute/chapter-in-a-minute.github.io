@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub-20261221-0939';
+const BUILD = 'hub-20261221-1300';
 const SHELL = 'hub-shell-' + BUILD;
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -310,10 +310,64 @@ async function cross(req) {
   } catch (e) { netDownAt = Date.now(); return offline(); }
 }
 
+/* ===== إصدارات الملفات (٢١ ديسمبر ٢٠٢٦) =====
+   المشكلة: اسم الكاش كان بيتغير مع كل بصمة، فكل نشر بيمسح الكاش القديم وينزّل الموقع كله تاني.
+   الحل: مانيفست بصمات (revision-manifest.json). عند التثبيت بنقارن بصمة كل ملف بالنسخة اللي
+   في الكاش القديم: لو زيها بننقلها للكاش الجديد من غير شبكة، وبننزّل بس اللي بصمته اتغيرت
+   أو مش موجود. مسح الكاش القديم بيحصل بعد الترحيل (في activate). */
+const REV_FILE = 'revision-manifest.json';
+let __REV = null, __OLDS = null;
+async function revMap() {
+  if (__REV !== null) return __REV;
+  try {
+    const r = await fetch(REV_FILE + '?b=' + encodeURIComponent(BUILD), { cache: 'reload' });
+    __REV = (r && r.ok) ? (((await r.json()) || {}).files || null) : null;
+  } catch (e) { __REV = null; }
+  return __REV;
+}
+async function sha256Hex(buf) {
+  const d = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(d)).map(b => ('0' + b.toString(16)).slice(-2)).join('');
+}
+async function oldCaches(prefix) {
+  if (__OLDS) return __OLDS;
+  const out = [];
+  for (const k of await caches.keys()) {
+    if (k.indexOf(prefix) !== 0 || k === SHELL) continue;
+    try { out.push(await caches.open(k)); } catch (e) { }
+  }
+  __OLDS = out;
+  return out;
+}
+async function revPut(c, f, prefix) {
+  const rev = await revMap();
+  let want = null;
+  if (rev) { try { want = rev[new URL(f, self.registration.scope).pathname]; } catch (e) { } }
+  if (want) {
+    for (const oc of await oldCaches(prefix)) {
+      try {
+        const hit = await oc.match(new Request(f), { ignoreSearch: true });
+        if (!hit || !hit.ok) continue;
+        const buf = await hit.clone().arrayBuffer();
+        if ((await sha256Hex(buf)) !== want) continue;
+        await c.put(new Request(f), new Response(buf, { status: 200, statusText: 'OK', headers: hit.headers }));
+        return 'kept';
+      } catch (e) { }
+    }
+  }
+  try {
+    const r = await fetch(new Request(f, { cache: 'reload' }));
+    if (r && r.ok) { await c.put(new Request(f), r.clone()); return 'net'; }
+  } catch (e) { }
+  return 'fail';
+}
+
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(SHELL);
-    await Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => 0)));
+    const __st = { kept: 0, net: 0, fail: 0 };
+    await Promise.all(FILES.map(f => revPut(c, f, 'hub-shell-').then(r => { __st[r] = (__st[r] || 0) + 1; }).catch(() => { __st.fail++; })));
+    try { console.log('[sw] install', JSON.stringify(__st)); } catch (e) { }
     /* متفعّلش نسخة ناقصة: لازم القشرة نفسها تكون اتخزنت */
     if (!(await shellOf(c))) throw new Error('shell incomplete');
     await self.skipWaiting();
