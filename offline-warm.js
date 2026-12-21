@@ -75,6 +75,7 @@
         else files = (m.files || []).filter(function (f) { return !dup[f.u] && f.u.indexOf('/' + here + '/') === 0; });
         state.skipped = (m.files || []).length - files.length;
         state.total = files.length;
+        if (!files.length) { state.running = false; return Promise.reject(new Error('nothing to warm')); }
         var prog = ls(progKey, { i: 0, bytes: 0 });
         state.done = prog.i || 0; state.bytes = prog.bytes || 0;
         return regApps(files).then(function () { return files; });
@@ -152,6 +153,11 @@
   window.hubOffline = api;
 
   function start() {
+    /* ٢١ ديسمبر ٢٠٢٦ (٤:٤٠ م): على الصفحة الرئيسية مفيش ملفات تتسخّن،
+       فالسكربت كان بيرسم شريط «تم التحميل الكامل — ٠ ملف · ٠.٠ م.ب» وزر «مسح التحميل»
+       لمدة ١٢ ثانية على البيت. ده اللي بيخلّي المستخدم يفتكر إن فيه تحميل شغال.
+       على البيت: مفيش تسخين ومفيش شريط خالص. التسخين لسه شغال جوّه كل تطبيق. */
+    if (!(location.pathname.split('/')[1] || '')) return;
     var done = ls(KEY + '.done', null);
     var build = (document.querySelector('meta[name="app-build"]') || {}).content;
     if (done && done.build === build && done.count) { state.done = done.count; state.bytes = done.bytes; state.finishedAt = done.ms; return; }
