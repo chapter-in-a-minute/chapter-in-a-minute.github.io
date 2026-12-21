@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var APP = 'bida3';
-  var VERSION = 'bida3-20261221-0146';
+  var VERSION = 'bida3-20261221-0331';
   var CACHE = APP + '-' + VERSION;
   var SCOPE = '/bida3/';
   var SHELL = ['/vcons.css?v=1',
@@ -21,6 +21,19 @@
     'data/index.json', 'data/search.json', 'aqtab.css', 'aqtab.js', 'data/aqtab-add.json', 'data/aq/index.json', 'data/aq/axes.json', 'data/aq/bab/1.json', 'data/aq/bab/2.json', 'data/aq/bab/3.json', 'data/aq/bab/4.json', 'data/aq/bab/5.json', 'data/aq/bab/6.json', 'data/aq/bab/7.json', 'data/aq/bab/8.json', 'data/aq/bab/9.json', 'data/aq/bab/10.json', 'data/aq/bab/11.json', 'data/aq/bab/12.json', 'data/aq/bab/13.json', 'data/aq/bab/14.json', 'data/aq/bab/15.json',
     './data/guide.json',
     './data/index.json',
+    './data/items/trinity-doctrine.json',
+    './data/items/god-doctrine.json',
+    './data/items/incarnation-doctrine.json',
+    './data/items/redemption-doctrine.json',
+    './data/items/resurrection-doctrine.json',
+    './data/items/spirit-doctrine.json',
+    './data/items/church-doctrine.json',
+    './data/items/sacraments-doctrine.json',
+    './data/items/eschata-doctrine.json',
+    './data/items/scripture-doctrine.json',
+    './data/items/creation-doctrine.json',
+    './data/items/saints-doctrine.json',
+    './data/items/mary-doctrine.json',
     './data/intro.json',
     './data/items/tome-of-leo.json', './data/items/peter-fuller.json', './data/items/apollonius-tyana.json',
     './data/items/elchasai.json', './data/items/barlaam.json',
