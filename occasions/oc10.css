@@ -1,0 +1,34 @@
+/* oc10 — مناسبات: تكملة الزوم على عناصر القراءة اللي لسه بأحجام ثابتة
+   بيدخل بعد oc9.css. كل أساس مقيس عند 100% — يعني صفر تغيير بصري في الحجم الطبيعي. */
+
+/* سطر المسار (الأعياد › البشارة › عظة ١) — 16.32px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon p.crumb,
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .crumb a{
+  font-size:calc(16.32px * var(--fsn,100) / 100)!important;
+}
+
+/* اسم البند داخل العظة (.is) — 20.736px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .is{
+  font-size:calc(20.736px * var(--fsn,100) / 100)!important;
+}
+
+/* اسم السفر (.ik) — 14.976px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .ik{
+  font-size:calc(14.976px * var(--fsn,100) / 100)!important;
+}
+
+/* مرجع الشاهد (.rf) — 16.896px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .rf{
+  font-size:calc(16.896px * var(--fsn,100) / 100)!important;
+}
+
+/* عنوان «شاهد تفسيري» (.withd) — 14.976px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .withd{
+  font-size:calc(14.976px * var(--fsn,100) / 100)!important;
+}
+
+/* نص العظة نفسه (.ix) — مكرر هنا عشان oc10 لوحده يكفي لو oc9 ما اتركبش */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .ix{
+  font-size:calc(22.5px * var(--fsn,100) / 100)!important;
+  line-height:var(--v7-lh,1.45)!important;
+}

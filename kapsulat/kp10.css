@@ -1,0 +1,23 @@
+/* kp10 — كبسولات: زر «أعلى» من 34 لعرض 44 (هدف لمس)
+   بيدخل بعد kp9.css. */
+
+html body .totop:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
+  min-width:44px!important;
+  width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+
+/* أزرار التكبير العائمة من v7 — كانت 46×34 */
+html body #v7fp:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb),
+html body #v7fm:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
+  min-height:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  box-sizing:border-box!important;
+}
