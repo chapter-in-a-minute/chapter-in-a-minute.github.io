@@ -1,0 +1,139 @@
+/* ==========================================================================
+   ch.css — بصمة «إصحاح» على عظات مناسبات (قرار أبونا ٢١ ديسمبر ٢٠٢٦ ٧:٤٣ م)
+   المرجع: /chapter/ — ذهبي #c9a227 · نبيتي #800020 · أحمر آيات #c62828
+   بصري فقط: صفر تغيير في المحتوى أو الوظائف. المفضلة بمفتاحها v7.fs زي ما هي.
+   ========================================================================== */
+:root{
+  --ch-gold:#c9a227; --ch-hair:rgba(201,162,39,.55); --ch-hair-soft:rgba(201,162,39,.28);
+  --ch-maroon:#800020; --ch-red:#c62828; --ch-ink:#1d2b2a; --ch-ink2:#5b4a3a;
+  --ch-card:#fff; --ch-bg:#f7f4ee;
+  --ch-sh:0 2px 8px rgba(90,60,30,.10); --ch-sh-hover:0 10px 24px rgba(90,60,30,.18);
+  --ch-r:16px; --ch-pill:999px;
+}
+html[data-theme="dark"],html[data-theme="night"]{
+  --ch-gold:#e3b45c; --ch-hair:rgba(227,180,92,.50); --ch-hair-soft:rgba(227,180,92,.26);
+  --ch-maroon:#d98a97; --ch-red:#ff8a80; --ch-ink:#e8efed; --ch-ink2:#b3a693;
+  --ch-card:#1a2321; --ch-bg:#111716;
+  --ch-sh:0 2px 10px rgba(0,0,0,.42); --ch-sh-hover:0 12px 28px rgba(0,0,0,.55);
+}
+
+/* ---------- ١) كروت الرئيسية ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid.two > a.card{
+  background:var(--ch-card)!important;background-image:none!important;
+  border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;border-radius:var(--ch-r)!important;
+  box-shadow:var(--ch-sh)!important;
+  transition:box-shadow .18s ease,border-color .18s ease,transform .12s ease!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid.two > a.card .nm{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid.two > a.card:active{transform:scale(.975)!important}
+@media (hover:hover){ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid.two > a.card:hover{border-color:var(--ch-gold)!important;box-shadow:var(--ch-sh-hover)!important} }
+
+/* ---------- ٢) صفوف القسم ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid > a.row{
+  background:var(--ch-card)!important;background-image:none!important;
+  border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;border-radius:var(--ch-r)!important;
+  box-shadow:var(--ch-sh)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid > a.row .tt{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid > a.row .no{
+  background:var(--ch-maroon)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-radius:var(--ch-pill)!important;font-weight:800!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid > a.row .sub{color:var(--ch-ink2)!important;-webkit-text-fill-color:var(--ch-ink2)!important}
+
+/* ---------- ٣) الآيات ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .item.verse{
+  background:var(--ch-card)!important;background-image:none!important;
+  border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;border-radius:var(--ch-r)!important;
+  box-shadow:var(--ch-sh)!important;padding:12px 14px!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .item.verse .vv{
+  color:var(--ch-red)!important;-webkit-text-fill-color:var(--ch-red)!important;font-weight:700!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .item.verse .in{
+  background:var(--ch-maroon)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-radius:var(--ch-pill)!important;
+}
+
+/* ---------- ٤) عناوين الأقسام: ذهبي + معيّن ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .item .is{
+  color:var(--ch-gold)!important;-webkit-text-fill-color:var(--ch-gold)!important;
+  display:flex!important;align-items:center!important;gap:8px!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .item .is::before{
+  content:""!important;width:7px!important;height:7px!important;flex:none!important;
+  background:var(--ch-gold)!important;transform:rotate(45deg)!important;border-radius:1px!important;display:block!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app h2{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important}
+
+/* ---------- ٥) الأزرار ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .ib{
+  flex:1 1 0!important;min-width:0!important;
+  background:var(--ch-card)!important;background-image:none!important;
+  border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;border-radius:var(--ch-pill)!important;
+  color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+  box-shadow:var(--ch-sh)!important;padding:8px 10px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  transition:border-color .16s ease,box-shadow .16s ease,transform .12s ease!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .ib:active{transform:scale(.97)!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .zb{
+  flex:1 1 100%!important;display:flex!important;gap:8px!important;background:none!important;border:0!important;box-shadow:none!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .zb > .ib{flex:1 1 0!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .ib.on{border-color:var(--ch-gold)!important;box-shadow:0 0 0 2px var(--ch-hair-soft)!important}
+@media (hover:hover){ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .ib:hover{border-color:var(--ch-gold)!important} }
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .nav > .ib{
+  flex:1 1 0!important;background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-pill)!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+  box-shadow:var(--ch-sh)!important;
+}
+
+/* ---------- ٦) النقاط ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .pt{
+  background:var(--ch-card)!important;border:1.5px solid var(--ch-hair-soft)!important;
+  border-radius:12px!important;box-shadow:var(--ch-sh)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .pt.on{border-color:var(--ch-gold)!important}
+
+/* ---------- ٧) صندوق «ملاحظاتي» ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox{
+  background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-r)!important;box-shadow:var(--ch-sh)!important;
+  padding:14px!important;margin:18px 0 6px!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox .nb-h{
+  color:var(--ch-gold)!important;-webkit-text-fill-color:var(--ch-gold)!important;
+  font-weight:800!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 10px!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox .nb-h::before{
+  content:""!important;width:7px!important;height:7px!important;background:var(--ch-gold)!important;
+  transform:rotate(45deg)!important;border-radius:1px!important;flex:none!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox textarea{
+  width:100%!important;box-sizing:border-box!important;min-height:64px!important;
+  background:var(--ch-bg)!important;border:1.5px solid var(--ch-hair-soft)!important;
+  border-radius:12px!important;padding:10px 12px!important;color:var(--ch-ink)!important;
+  font:inherit!important;resize:vertical!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox #noteAdd{
+  margin-top:8px!important;background:var(--ch-card)!important;border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
+  border-radius:var(--ch-pill)!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+  padding:8px 18px!important;font-weight:700!important;min-height:40px!important;cursor:pointer!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox .noteitem{border-top:1px solid var(--ch-hair-soft)!important;padding-top:8px!important;margin-top:8px!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox .nh{display:flex!important;justify-content:space-between!important;align-items:center!important;color:var(--ch-ink2)!important;font-size:.8em!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox .xbtn{background:none!important;border:0!important;color:var(--ch-ink2)!important;cursor:pointer!important;font-size:1em!important;padding:2px 6px!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox .nb-empty{color:var(--ch-ink2)!important;font-size:.9em!important;margin-top:6px!important}
+
+/* ---------- ٨) الوضع الليلي ---------- */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid.two > a.card,html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid.two > a.card,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid > a.row,html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .grid > a.row,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .item.verse,html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .item.verse,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox,html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox{
+  background:var(--ch-card)!important;background-image:none!important;
+  border-color:var(--ch-hair)!important;box-shadow:var(--ch-sh)!important;
+}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .ib,html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .ib{background:var(--ch-card)!important;border-color:var(--ch-hair)!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox textarea,html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox textarea{background:var(--ch-bg)!important;color:var(--ch-ink)!important}
