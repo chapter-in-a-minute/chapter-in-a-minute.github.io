@@ -311,7 +311,8 @@ function encBody(b, ch, cnum, chkey) {
   if (miss.indexOf(b.id) >= 0 || !info) return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
   /* ٢١ ديسمبر ٢٠٢٦: ممنوع fallback أعمى لأول نطاق — كان بيقرا نص كتاب/إصحاح تاني بصمت */
   const rng = (info.ranges || []).find(r => cnum >= r.from && cnum <= r.to) || null;
-  if (!rng) return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
+  /* ٢١ ديسمبر ٢٠٢٦: رسالتين مختلفتين — السفر مالوش مدخل خالص ≠ الإصحاح ده مالوش مدخل */
+  if (!rng) return '<div class="box">لا يوجد مدخل لهذا الإصحاح في الموسوعة.</div>';
   const key = b.id + '-' + rng.part;
   if (ENC_PSTATE[key] !== 'ok') {
     if (ENC_PSTATE[key] === undefined) getEncPart(b.id, rng.part).then(() => { if (curTab === 'tafsir' && tfInterp === 'enc') viewChapter(b, ck(ch), true); });
