@@ -183,9 +183,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     }
     return h + '</tbody>';
   }
-  function tblHTML(rows, i) {
+  function tblHTML(rows, i, cap) {
     return '<div class="tblwrap" data-i="' + i + '">' +
-      '<div class="tblbar"><span class="tblfs-ttl">الجدول</span>' +
+      '<div class="tblbar"><span class="tblfs-ttl">' + esc(cap || 'الجدول') + '</span>' +
       '<button class="tblfs" type="button" aria-label="عرض الجدول على الشاشة">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>' +
       '<span>عرض على الشاشة</span></button></div>' +
@@ -426,7 +426,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function blockItemHTML(b, i) {
     var t = b[0], x = b[1], html = '';
     if (t !== 'table' && t !== 'tree') html = boldify(x);
-    if (t === 'table') return tblHTML(x, i);
+    if (t === 'table') return tblHTML(x, i, b[2] || '');
     if (t === 'tree') return '<div class="treewrap" data-i="' + i + '">' + kinHTML(x) + '</div>';
     if (t === 'v') return '<div class="v" data-i="' + i + '">' + html + '</div>';
     if (t === 'li') return '<div class="li" data-i="' + i + '"><span>' + html + '</span></div>';
