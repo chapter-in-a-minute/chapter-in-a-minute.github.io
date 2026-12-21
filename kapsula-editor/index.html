@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-173000">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-173423">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -797,16 +797,30 @@ function capsuleHeight(d){
      الحل: الارتفاع يتبع المحتوى — الكبسولة تقف عند آخر حبر في النص + الهامش المقصود
      (٥٤ بكسل أبيض + ١٢ حد أزرق = ٦٦)، وبحد أدنى ٢٥٠ وبحد أقصى ٨٠٠ (مقاس القناة).
      النص الطويل زي ما هو: ٨٠٠ → تصدير 1952×3200. */
+  /* ٢١ ديسمبر ٢٠٢٦ (٥:٣٥ م، قرار المالك): الارتفاع من تخطيط النص نفسه، مش من البكسل.
+     بنكرّر نفس حلقة التقدّم اللي في renderCapsule (نفس الثوابت) وناخد آخر سطر حبر + الإطار بس. */
   const L=capsuleLayout(d);
   let inkBottom=G.bodyTop;
   if(L.lines&&L.lines.length){
+    const fs2=L.fs, lh2=L.lh;
+    const QPADT=fs2*1.05;
+    const QFIRST=(L.lines[0]&&L.lines[0].words&&L.lines[0].words[0]&&L.lines[0].words[0].qg!=null)?QPADT+20:0;
+    let y=BT+TBH+fs2*1.15+QFIRST;
+    let ink=y;
+    L.lines.forEach(function(l){
+      if(l.blank){ y+=lh2; return; }
+      ink=Math.max(ink,y);
+      if(l.kind==='ref'){ y+=lh2*0.86+(l.qNext?fs2*0.30:0)+(l.qStart?fs2*0.92+20:0); return; }
+      if(l.words&&l.words[0]&&l.words[0].kind==='verse'){ y+=lh2+(l.qStart?20:0); return; }
+      y+=lh2;
+    });
     const last=L.lines[L.lines.length-1];
-    inkBottom=lastBaseline(L.lines,L.fs,L.lh)+descOf(last,L.fs);
+    inkBottom=ink+descOf(last,fs2);
   }
   /* ٢١ ديسمبر ٢٠٢٦ (٥:١٠ م، شكوى أبونا تاني): الفراغ اللي تحت كان من حد أدنى ٢٥٠ وهامش ٦٦.
      القياس بالبكسل على صورة 1952×1000: آخر حبر عند ٤٨٨ بكسل، والفراغ الأبيض ٤٧٢ بكسل = ٤٧٪.
      دلوقتي: الحد الأدنى = نهاية الهيدر (١٢٦) + الهامش، والهامش ٣٤ (٢٢ أبيض + ١٢ حد أزرق). */
-  const H_MIN=140, BOTTOM_MARGIN=15;
+  const H_MIN=140, BOTTOM_MARGIN=14; /* ١٢ إطار + ٢ */
   return Math.max(H_MIN, Math.min(H, Math.round((inkBottom+BOTTOM_MARGIN)*2)/2));
 }
 ;
@@ -1602,7 +1616,7 @@ function makeCanvas(){
   }
   let h=capsuleHeight(d);
   let cv=paint(h);
-  try{
+  if(false) try{
     /* pad ٤٠ وحدة: الزوايا المدوّرة (نصف قطر ٣٢) كانت بتتحسب حبر وتمنع القص */
     const ctx=cv.getContext('2d'), pad=Math.round(40*S);
     /* بنقف قبل الإطار الأزرق بـ٤ وحدات عشان التنعيم (anti-alias) بتاع حرفه مايتحسبش حبر */
