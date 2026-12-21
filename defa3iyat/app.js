@@ -45,16 +45,60 @@
       return r.json();
     });
   }
+  /* ٢١/١٢/٢٠٢٦ (أداء، أمر أبونا): add1.json (١٩٢ ك) مكانش لازم يوقف الرسم الأول.
+     الرسم بيتم فورًا بأعداد محفوظة من آخر فتح (dfa.counts)، والملف بيتحمّل بعده
+     والأرقام بتتحدّث. لو مفيش أعداد محفوظة، الباب بيتعرض بلا رقم خالص —
+     مش صفر ومش «قيد الكتابة»، عشان ما يبانش رقم غلط ولو للحظة. */
+  var K_CNT = 'dfa.counts';
+  function cachedCounts() {
+    try { var v = JSON.parse(localStorage.getItem(K_CNT) || 'null'); return (v && v.axes) ? v : null; } catch (e) { return null; }
+  }
+  var CNT = cachedCounts(), ADD_P = null, COUNTS_KNOWN = !!CNT;
+  function mergeCounts(c) {
+    if (!c) return;
+    CNT = c; COUNTS_KNOWN = true;
+    (AXES || []).forEach(function (a) {
+      var x = (c.axes && c.axes[String(a.id)]) || 0;
+      a.n = (a.n0 || 0) + x;
+    });
+  }
   function loadCore() {
     if (AXES) return Promise.resolve();
     return Promise.all([getJSON('data/axes.json'), getJSON('data/books.json')]).then(function (r) {
       AXES = r[0].axes;
       BOOKS = r[1];
       BOOKS.forEach(function (b) { BKC[b.id] = b; BKN[b.name] = b.id; });
-      AXES.forEach(function (a) { AX[a.id] = a; });
-    }).then(function () { return loadAdd(); }).then(function () {
-      AXES.forEach(function (a) { if (ADD.counts && ADD.counts[String(a.id)]) a.n = (a.n || 0) + ADD.counts[String(a.id)]; });
+      AXES.forEach(function (a) { AX[a.id] = a; a.n0 = a.n || 0; });
+      mergeCounts(CNT);
+    }).then(function () { backgroundAdd(); });
+  }
+  function backgroundAdd() {
+    if (ADD) return Promise.resolve(ADD);
+    if (ADD_P) return ADD_P;
+    ADD_P = getJSON('data/add1.json').then(function (j) {
+      ADD = j;
+      var cnt = { axes: {}, chapter_total: j.chapter_total || null };
+      (AXES || []).forEach(function (a) {
+        var x = (j.counts && j.counts[String(a.id)]) || 0;
+        cnt.axes[String(a.id)] = x;
+        a.n = (a.n0 || 0) + x;
+      });
+      try { localStorage.setItem(K_CNT, JSON.stringify(cnt)); } catch (e) { }
+      CNT = cnt; COUNTS_KNOWN = true;
+      /* إعادة رسم الشاشة اللي فيها أرقام — الأعداد الحقيقية بتحل مكان المحفوظة */
+      try {
+        if (typeof route === 'function') {
+          var y = window.scrollY || 0;
+          route();
+          window.scrollTo(0, y);   /* ما نزحلقش الصفحة من تحت إيد القارئ */
+        }
+      } catch (e) { }
+      return j;
+    }).catch(function () {
+      ADD = { items: {}, chapters: {}, axes: {}, verses: {}, search: [], counts: {} };
+      return ADD;
     });
+    return ADD_P;
   }
   function axisData(id) {
     if (AX[id]._items) return Promise.resolve(AX[id]._items);
@@ -145,8 +189,9 @@
       '</div>';
     h += '<div class="df-axes" id="dfaxes">';
     AXES.forEach(function (a) {
-      var badge = a.n > 0 ? '<span class="df-axn">' + a.n + '</span>'
-        : '<span class="df-axn df-axn-soon">قيد الكتابة</span>';
+      var badge = !COUNTS_KNOWN ? ''
+        : (a.n > 0 ? '<span class="df-axn">' + a.n + '</span>'
+          : '<span class="df-axn df-axn-soon">قيد الكتابة</span>');
       h += '<button class="df-ax' + (OPEN_AXIS === a.id ? ' on' : '') + '" type="button" data-axis="' + a.id + '">' +
         badge +
         '<span class="df-axt">' + esc(a.title) + '</span></button>';
