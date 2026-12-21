@@ -283,9 +283,18 @@ async function getEncPart(code, part) {
 /* تاب الموسوعة يظهر بس للسفار اللي لسه ليها داتا في enc-map (قرار أبونا ١٧ ديسمبر ٢٠٢٦):
    السفار اللي اتنقلت للموسوعة الجديدة بتتشال من الفهرس القديم، فمينفعش يفضل تاب فاضي. */
 const encHasBook = b => !!(ENC_MAP.state === 'ok' && ENC_MAP.data && ENC_MAP.data.books && ENC_MAP.data.books[b.id]);
+/* تشغيل بعد أول رسم ووقت الخمول — عشان الباندلات التقيلة ما تزاحمش فتح الإصحاح */
+function afterPaintEnc(fn) {
+  const run = () => { try { fn(); } catch (e) { } };
+  if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 2500 });
+  else setTimeout(run, 1200);
+}
 const subTabBar = (b, cnum, key) => {
   const vk = (key != null ? key : cnum);
-  if (ENC_MAP.state === undefined) getEncMap().then(() => { if (curTab === 'tafsir') viewChapter(b, vk, true); });
+  /* ٢١ ديسمبر ٢٠٢٦ (أداء): فهرس الموسوعة/باندل enc (~٧.٦MB) كان بيتطلب وقت رسم الإصحاح نفسه،
+     فمرقس ١٥ كان بيقعد دقايق. دلوقتي بيتأجل لبعد أول رسم ووقت الخمول،
+     والتاب يظهر لما يوصل (إعادة رسم واحدة). المحتوى زي ما هو. */
+  if (ENC_MAP.state === undefined) afterPaintEnc(() => getEncMap().then(() => { if (curTab === 'tafsir') viewChapter(b, vk, true); }));
   if (KH_MAP.state === undefined) getKhMap().then(() => { if (curTab === 'tafsir') viewChapter(b, vk, true); });
   const hasEnc = encHasBook(b);
   if (!hasEnc && encSub === 'enc') encSub = 'tf';
@@ -301,10 +310,11 @@ function encBody(b, ch, cnum, chkey) {
   const mp = ENC_MAP.data;
   if (ENC_MAP.state !== 'ok') {
     if (ENC_MAP.state === undefined) {
-      /* ٢١ ديسمبر ٢٠٢٦: إعادة الرسم بعد وصول الفهرس مش شرط تكون شريحة «الموسوعة» هي المختارة —
-         الصندوق بيترسم في كل الحالات، فلازم يتشال في كل الحالات (كان بيفضل عالق للأبد). */
-      getEncMap().then(() => { if (curTab === 'tafsir') viewChapter(b, chkey, true); });
-      return '<div class="box tfload"><b>بنحمّل الموسوعة الكنسية…</b></div>';
+      /* ٢١ ديسمبر ٢٠٢٦ (أداء): encBody بيتنده مع كل رسم لتاب التفسير، فكان بيسحب enc.json.gz (~٧.٦MB)
+         قبل ما التفسير يظهر أصلًا. دلوقتي التحميل يتأجل لبعد أول رسم، والصندوق ما يظهرش
+         إلا لو المستخدم فتح شريحة «الموسوعة» بنفسه. إعادة رسم واحدة لما الفهرس يوصل. */
+      afterPaintEnc(() => getEncMap().then(() => { if (curTab === 'tafsir') viewChapter(b, chkey, true); }));
+      return encSub === 'enc' ? '<div class="box tfload"><b>بنحمّل الموسوعة الكنسية…</b></div>' : '';
     }
     return '<div class="box">تعذّر تحميل فهرس الموسوعة الكنسية. حاول مرة أخرى بعد قليل.</div>';
   }
@@ -2532,7 +2542,9 @@ async function viewChapter(b, kIn, keepTab) {
     const apD = Math.max((apCh && apCh.n && (apCh.doctrines || []).length) || 0, apIx ? apIx[1] : 0);
     const ap2ForCh = ((ap2 && ap2.book && ap2.book.objections) || []).filter(o => ap2InCh(o.title, cnum, b.ch.length));
     const aqForCh = (((aqData && aqData.byChapter) || {})[b.id + '.' + cnum] || []).length;
-    if (curTab === 'tafsir' && ENC_MAP.state === undefined) await getEncMap();
+    /* ٢١ ديسمبر ٢٠٢٦ (أداء): السطر ده كان بيستنى فهرس الموسوعة (وباندل enc ~٧.٦MB) قبل ما يرسم تاب التفسير.
+       بقى تأجيل بعد أول رسم — التفسير يظهر فورًا، والموسوعة توصل في الخلفية وتعيد الرسم مرة واحدة. */
+    if (curTab === 'tafsir' && ENC_MAP.state === undefined) afterPaintEnc(() => getEncMap().then(() => { if (curTab === 'tafsir' && current()) viewChapter(b, n, true); }));
     if (!current()) return;
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0 || (VLDEF[b.id + '.' + cnum] || 0) > 0, true, rinRows.length > 0, b.id, n);   /* تاب «عقيدة» في كل إصحاح (قرار ١٨ ديسمبر ٢٠٢٦) */
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'text') ? 'text' : (tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0]);   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
