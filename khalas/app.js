@@ -476,7 +476,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         return;
       }
       var item;
-      if (t === 'table') item = tblHTML(x, i);
+      if (t === 'table') item = tblHTML(x, i, b[2] || '');
       else if (t === 'tree') item = '<div class="treewrap" data-i="' + i + '">' + kinHTML(x) + '</div>';
       else if (t === 'v') item = '<div class="v" data-i="' + i + '">' + html + '</div>';
       else if (t === 'li') item = '<div class="li" data-i="' + i + '"><span>' + html + '</span></div>';
