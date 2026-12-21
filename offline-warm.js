@@ -65,7 +65,14 @@
       .then(function (m) {
         var dup = m.dup || {};
         /* المكرر بيتحمّل مرة واحدة بس — الـSW بيخدم باقي المسارات من النسخة الأصلية */
-        var files = (m.files || []).filter(function (f) { return !dup[f.u]; });
+        /* ٢١ ديسمبر ٢٠٢٦: ممنوع تسخين الموقع كله على الموبايل.
+           المانيفست فيه ٢٨٧٣ ملف = ٢٠٩.٨ ميجا، وكان بيتنزّل كله مع أول فتحة.
+           دلوقتي بنسخّن ملفات التطبيق اللي المستخدم واقف فيه بس، والباقي
+           بيتخزّن عند أول زيارة ليه (كل تطبيق له عامله وكاشه). */
+        var here = (location.pathname.split('/')[1] || '');
+        var files;
+        if (!here) files = [];                      /* البيت: قشرته محفوظة في كاش الـSW، مفيش تسخين جماعي */
+        else files = (m.files || []).filter(function (f) { return !dup[f.u] && f.u.indexOf('/' + here + '/') === 0; });
         state.skipped = (m.files || []).length - files.length;
         state.total = files.length;
         var prog = ls(progKey, { i: 0, bytes: 0 });
