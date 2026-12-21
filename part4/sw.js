@@ -12,7 +12,7 @@
   var APP = 'part4';
   var PREFIXES = ["part4-"];
   var SCOPE_PATH = '/part4/';
-  var DEPS = ["/boot-guard.js", "/update-pill.js", "/vcons.css?v=1", "/shared/pageturn.js", "/shared/pageturn.css", "is7.css?v=10", "is7.js?v=7", "is8.css?v=14", "is8.js?v=13"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/vcons.css?v=1", "/shared/pageturn.js", "/shared/pageturn.css", "is7.css?v=part4-20261221-154046", "is7.js?v=7", "is8.css?v=part4-20261221-154046", "is8.js?v=13"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'part4-20261221-1350';
+const BUILD = 'part4-20261221-154046';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -156,7 +156,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 var ASSETS = ['/vcons.css?v=1',
-  '/part4/p48.css?v=1','./', './index.html', './app.css', './app.js', './gold.css?v=part4-20261220-2321', './appbar.css', './appbar.js', './data.js',
+  '/part4/p48.css?v=part4-20261221-154046','./', './index.html', './app.css', './app.js', './gold.css?v=part4-20261220-2321', './appbar.css', './appbar.js', './data.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './sfx/turn12.webm', './sfx/turn12.ogg', './sfx/turn12.mp3', '/boot-guard.js', '/update-pill.js', "/build-watch.js"];

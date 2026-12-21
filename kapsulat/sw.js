@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kapsulat-20261221-152932';
+const BUILD = 'kapsulat-20261221-154045';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-const SHELL=['/vcons.css?v=1','./','index.html','kp8.css?v=1','kp10.css?v=kapsulat-20261221-153000', 'kp9.css?v=1','gold.css?v=kaps-20261220-1420','sw.js','fonts/amiri-400.woff2','fonts/amiri-700.woff2','fonts/plex400.woff2','fonts/plex700.woff2','appbar.css','appbar.js','data.json','manifest.json','icon-192.png','/boot-guard.js', '/update-pill.js', '/shared/datewheel.css', '/shared/datewheel.js', "/build-watch.js"];
+const SHELL=['/vcons.css?v=1','./','index.html','kp8.css?v=kapsulat-20261221-154045','kp10.css?v=kapsulat-20261221-153000', 'kp9.css?v=kapsulat-20261221-154045','gold.css?v=kaps-20261220-1420','sw.js','fonts/amiri-400.woff2','fonts/amiri-700.woff2','fonts/plex400.woff2','fonts/plex700.woff2','appbar.css','appbar.js','data.json','manifest.json','icon-192.png','/boot-guard.js', '/update-pill.js', '/shared/datewheel.css', '/shared/datewheel.js', "/build-watch.js"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0))))) });
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 /* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.

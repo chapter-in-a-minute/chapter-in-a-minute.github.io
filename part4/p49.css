@@ -42,3 +42,6 @@ html body #v7fm:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(
   min-height:44px!important;
   box-sizing:border-box!important;
 }
+
+/* ٢١ ديسمبر ٢٠٢٦: btnNight وbtnAa كانوا 44×40 على ٣٢٠ — توحيد 44×44 (هدف لمس) */
+html body #btnNight:not(#zz9):not(#zz8):not(#zz7),html body #btnAa:not(#zz9):not(#zz8):not(#zz7){height:44px!important;min-height:44px!important;min-width:44px!important;box-sizing:border-box!important}
