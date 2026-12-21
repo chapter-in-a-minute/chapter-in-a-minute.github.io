@@ -11,7 +11,7 @@ const build = get('--build', 'dev');
 const SKIP_DIRS = new Set(['.git', 'node_modules']);
 const SKIP_FILES = new Set(['offline-manifest.json']);
 /* استثناءات معتمدة من المنسّق ٢١ ديسمبر ٢٠٢٦: أدوات البناء مش بتتخدم للزائر */
-const SKIP_PATHS = [/^\/tools\//, /^\/chapter\/tools\//, /\.py$/, /\.sh$/, /\/chapter\/fonts\/almarai-700\.ttf$/];
+const SKIP_PATHS = [/^\/tools\//, /^\/chapter\/tools\//, /\.py$/, /\.sh$/, /\/chapter\/fonts\/almarai-700\.ttf$/, /^\/chapter\/data\/enc-[^/]+\.json$/];
 const out = [];
 function walk(d) {
   for (const name of readdirSync(d)) {
