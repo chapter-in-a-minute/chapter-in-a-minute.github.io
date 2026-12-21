@@ -37,7 +37,7 @@
     if ((location.pathname.split('/')[1] || '') !== 'chapter') return;  /* الستائر بتترسم بالجافاسكريبت — منلمسهاش غير في إصحاح */
     var hd = document.querySelector('header.top');
     if (!hd) return;
-    hd.style.setProperty('height', '52px', 'important');   /* ٢١ ديسمبر ٢٠٢٦: ٤٨ ← ٥٢ عشان أزرار ٤٤ ما تتقصّش بـoverflow:hidden */
+    hd.style.setProperty('height', '56px', 'important');   /* ٢١ ديسمبر ٢٠٢٦: ٤٨ ← ٥٢ عشان أزرار ٤٤ ما تتقصّش بـoverflow:hidden */
     hd.style.setProperty('min-height', '0', 'important');
     hd.style.setProperty('padding', '3px 0', 'important');
     hd.style.setProperty('overflow', 'hidden', 'important');
