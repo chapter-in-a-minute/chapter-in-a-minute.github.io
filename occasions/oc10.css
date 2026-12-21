@@ -32,3 +32,16 @@ html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .serm
   font-size:calc(22.5px * var(--fsn,100) / 100)!important;
   line-height:var(--v7-lh,1.45)!important;
 }
+
+/* v2 — زر «↑» (أعلى): 34×44 على اللايف ← 44×44 */
+html body .totop:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){
+  width:44px!important;
+  min-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
