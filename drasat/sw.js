@@ -12,10 +12,10 @@
   var APP = 'drasat';
   var PREFIXES = ["drasat-"];
   var SCOPE_PATH = '/drasat/';
-  var DEPS = ["/boot-guard.js", "/vcons.css?v=1"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/vcons.css?v=1", "/shared/pageturn.js", "/shared/pageturn.css", "is7.css?v=drasat-20261221-154046", "is7.js?v=7", "is8.css?v=drasat-20261221-154046", "is8.js?v=13"];
   var EXCLUDE = [];
 
-  var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data: https://api.web3forms.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
+  var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
   var SEC = {
     'Content-Security-Policy': CSP,
     'Referrer-Policy': 'no-referrer',
@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'drasat-20261221-175651';
+const BUILD = 'drasat-20261221-193058';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,89 +155,20 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-var ASSETS = ['/vcons.css?v=1','./gold.css?v=drasat-20261219-2030', './', './index.html', './app.css', './app.js', './data.core.js',
+var ASSETS = ['/vcons.css?v=1',
+  '/drasat/p48.css?v=drasat-20261221-0000','./', './index.html', './app.css', './app.js', './gold.css', './appbar.css', './appbar.js', './data.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './icons/icon-512-maskable.png', '/boot-guard.js', '/update-pill.js',
-  /* search indexes for offline search (8 files) */
-  './search/church.json',
-  './search/epistles.json',
-  './search/figures.json',
-  './search/panorama.json',
-  './search/program.json',
-  './search/psalms.json',
-  './search/salvation.json',
-  './search/ways.json',
-  /* content of all studies (52 files) so any study opens offline from the first time */
-  './content/church/church-01.json',
-  './content/epistles/epistles-01.json',
-  './content/epistles/epistles-02.json',
-  './content/epistles/epistles-03.json',
-  './content/figures/figures-01.json',
-  './content/panorama/panorama-01.json',
-  './content/panorama/panorama-02.json',
-  './content/panorama/panorama-03.json',
-  './content/panorama/panorama-04.json',
-  './content/panorama/panorama-05.json',
-  './content/panorama/panorama-06.json',
-  './content/panorama/panorama-07.json',
-  './content/panorama/panorama-08.json',
-  './content/panorama/panorama-09.json',
-  './content/program/program-01.json',
-  './content/psalms/psalms-01.json',
-  './content/psalms/psalms-02.json',
-  './content/psalms/psalms-03.json',
-  './content/psalms/psalms-04.json',
-  './content/psalms/psalms-05.json',
-  './content/psalms/psalms-06.json',
-  './content/psalms/psalms-07.json',
-  './content/psalms/psalms-08.json',
-  './content/psalms/psalms-09.json',
-  './content/psalms/psalms-10.json',
-  './content/psalms/psalms-11.json',
-  './content/psalms/psalms-12.json',
-  './content/psalms/psalms-13.json',
-  './content/psalms/psalms-14.json',
-  './content/psalms/psalms-15.json',
-  './content/psalms/psalms-16.json',
-  './content/psalms/psalms-17.json',
-  './content/psalms/psalms-18.json',
-  './content/psalms/psalms-19.json',
-  './content/psalms/psalms-20.json',
-  './content/psalms/psalms-21.json',
-  './content/psalms/psalms-22.json',
-  './content/psalms/psalms-23.json',
-  './content/psalms/psalms-24.json',
-  './content/psalms/psalms-25.json',
-  './content/psalms/psalms-26.json',
-  './content/psalms/psalms-27.json',
-  './content/psalms/psalms-28.json',
-  './content/psalms/psalms-29.json',
-  './content/psalms/psalms-30.json',
-  './content/psalms/psalms-31.json',
-  './content/salvation/salvation-01.json',
-  './content/salvation/salvation-02.json',
-  './content/salvation/salvation-03.json',
-  './content/salvation/salvation-04.json',
-  './content/salvation/salvation-05.json',
-  './content/ways/ways-01.json', "/build-watch.js"];
+  './sfx/turn12.webm', './sfx/turn12.ogg', './sfx/turn12.mp3', '/boot-guard.js', '/update-pill.js', "/build-watch.js"];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   /* بنحمّل كل ملف لوحده: لو ملف واحد ناقص على السيرفر، التثبيت مايفشلش كله
      والكاش مايفضلش فاضي (addAll كانت بتفشل كلها لو واحد رجع 404) */
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    var failed = [];
     return Promise.all(ASSETS.map(function (u) {
-      return c.add(new Request(u, { cache: 'reload' })).catch(function (err) {
-        failed.push(u);
-        try { console.warn('[drasat] precache failed: ' + u + ' - ' + (err && err.message)); } catch (e2) { }
-      });
-    })).then(function () {
-      if (failed.length) {
-        try { console.error('[drasat] precache incomplete: ' + failed.length + '/' + ASSETS.length + ' - ' + failed.join(' , ')); } catch (e3) { }
-      }
-    });
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () { });
+    }));
   }));
 });
 
@@ -285,7 +216,7 @@ async function healShell() {
     const has = (await c.match('index.html', { ignoreSearch: true })) || (await c.match('./', { ignoreSearch: true }));
     if (has) return;
     const fc = await caches.open('sw-heal');
-    const flag = 'drasat-drasat-v29';
+    const flag = 'drasat-drasat-v80';
     const prev = await fc.match(flag);
     const last = prev ? +(await prev.text() || 0) : 0;
     if (last && Date.now() - last < 6 * 3600e3) return;
@@ -320,7 +251,7 @@ self.addEventListener('fetch', function (e) {
     }
   var isNav = req.mode === 'navigate';
   if (isNav) healShell();
-  /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): القشرة والكود مربوطة بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
+  /* الكاش الأول لكل حاجة (١٧ ديسمبر ٢٠٢٦): القشرة والكود مربوطين بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل.
      الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
   e.respondWith((function () { var __cf = function () { return caches.match(isNav ? './index.html' : req, { ignoreSearch: true })
       .then(function (h) { return h || (isNav ? caches.match('./index.html', { ignoreSearch: true }) : null); })
