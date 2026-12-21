@@ -173,7 +173,7 @@
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
     var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : 429;
     var ctn = (ADD && ADD.chapter_total) ? ADD.chapter_total : 4692;
-    h += '<p class="df-lead">4988 شبهة على الإصحاحات · 1315 في المحاور والأبواب — من مدخل «آيات»</p>';
+    h += '<p class="df-lead">1315 بندًا · 5015 شبهة</p>';
     var last = null;
     try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
     if (last && last.id && BKC[last.b]) {
