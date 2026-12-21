@@ -175,3 +175,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
 /* ===== توحيد جولة أعمق شاشة ٢١ ديسمبر ===== */
 html body #app#app#app#app#app#app#app#app#app#app .top{border:1px solid var(--ch-hair)!important;border-radius:16px!important;}
 html body #app#app#app#app#app#app#app#app#app#app .df-ax{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
+
+/* ===== تثبيت جولة أعمق شاشة ٢١ ديسمبر (سلسلة #view — التطبيق ماعندوش #app) ===== */
+html body #view#view#view#view#view#view#view#view#view#view#view#view header.top{border:1px solid var(--ch-hair)!important;border-radius:16px!important;}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .df-ax{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}

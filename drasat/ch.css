@@ -54,3 +54,8 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
 
 /* ===== توحيد جولة أعمق شاشة ٢١ ديسمبر: إطار الشاشة الداخلية ===== */
 html body #app#app#app#app#app#app#app#app#app#app .wrap{border:1px solid var(--ch-hair)!important;border-radius:16px!important;}
+
+/* ===== تثبيت جولة أعمق شاشة ٢١ ديسمبر (سلسلة #view — التطبيق ماعندوش #app) ===== */
+html body #view#view#view#view#view#view#view#view#view#view#view#view .wrap{border:1px solid var(--ch-hair)!important;border-radius:16px!important;}
+html body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .ttl,
+html body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar #barTitle{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
