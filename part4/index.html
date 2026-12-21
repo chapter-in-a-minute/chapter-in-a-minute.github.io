@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="day">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="part4-20261221-1237">
+<meta charset="utf-8"><meta name="app-build" content="part4-20261221-1245">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -248,8 +248,12 @@ html.at-home .appbar #btnBack.bkhub{visibility:hidden!important;pointer-events:n
    if(ni){ni.style.setProperty('left','8px','important');ni.style.setProperty('right','auto','important');}
    if(idx){idx.style.setProperty('left','56px','important');idx.style.setProperty('right','auto','important');}
    aa.style.setProperty('left','104px','important');aa.style.setProperty('right','auto','important');
-   if(ti&&bk)ti.style.setProperty('padding-right',Math.round(bar.getBoundingClientRect().right-bk.getBoundingClientRect().left+8)+'px','important');
-   if(ti&&aa)ti.style.setProperty('padding-left',Math.round(aa.getBoundingClientRect().right-bar.getBoundingClientRect().left+8)+'px','important');}
+   /* الحشو بيتحسب من الأزرار الظاهرة بس: لو زر مخفي (btnBack على صفحات كتير display:none)
+      getBoundingClientRect بترجّع أصفار، والحساب ساعتها بيدفع العنوان لبرّه ويزاحمه */
+   if(ti){ if(bk&&bk.getBoundingClientRect().width>0) ti.style.setProperty('padding-right',Math.round(bar.getBoundingClientRect().right-bk.getBoundingClientRect().left+8)+'px','important');
+           else ti.style.removeProperty('padding-right');
+           if(aa&&aa.getBoundingClientRect().width>0) ti.style.setProperty('padding-left',Math.round(aa.getBoundingClientRect().right-bar.getBoundingClientRect().left+8)+'px','important');
+           else ti.style.removeProperty('padding-left'); }}
  place(); window.addEventListener('resize',place); setTimeout(place,400); setTimeout(place,1200);
  aa.onclick=function(e){e.preventDefault();e.stopPropagation();
    var on=bar.classList.toggle('tools-open'); aa.setAttribute('aria-expanded',on?'true':'false');};
