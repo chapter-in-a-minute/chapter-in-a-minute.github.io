@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-1228">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-170525">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -803,7 +803,10 @@ function capsuleHeight(d){
     const last=L.lines[L.lines.length-1];
     inkBottom=lastBaseline(L.lines,L.fs,L.lh)+descOf(last,L.fs);
   }
-  const H_MIN=250, BOTTOM_MARGIN=H-G.bodyBottom; /* 66 */
+  /* ٢١ ديسمبر ٢٠٢٦ (٥:١٠ م، شكوى أبونا تاني): الفراغ اللي تحت كان من حد أدنى ٢٥٠ وهامش ٦٦.
+     القياس بالبكسل على صورة 1952×1000: آخر حبر عند ٤٨٨ بكسل، والفراغ الأبيض ٤٧٢ بكسل = ٤٧٪.
+     دلوقتي: الحد الأدنى = نهاية الهيدر (١٢٦) + الهامش، والهامش ٣٤ (٢٢ أبيض + ١٢ حد أزرق). */
+  const H_MIN=160, BOTTOM_MARGIN=34;
   return Math.max(H_MIN, Math.min(H, Math.round((inkBottom+BOTTOM_MARGIN)*2)/2));
 }
 ;
