@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قرارات التغطية — العقيدة والدفاعيات</title>
+<style>:root{--gold:#b08d3f;--ink:#1d1a14;--paper:#fbf8f1;--line:#e3d9c3;--rec:#1f6b3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Naskh Arabic","Traditional Arabic",Amiri,serif;line-height:1.9;font-size:19px;padding-bottom:96px;overflow-wrap:anywhere}
+header{background:#141210;color:#f3e7c9;padding:22px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:24px;font-weight:700}
+header .sub{font-size:15px;color:#cbb98c}
+header .draft{display:inline-block;margin-top:10px;border:1px solid #b08d3f;border-radius:20px;padding:2px 14px;font-size:13px;color:#e8d7a8}
+main{max-width:820px;margin:0 auto;padding:16px 14px 30px}
+.lead{background:#fff;border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin:18px 0}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+nav.jump a{font-size:15px;text-decoration:none;color:#7a5f1f;background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 14px;min-height:36px;display:inline-flex;align-items:center}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+section>h2{font-size:19px;color:#7a5f1f;border-bottom:2px solid var(--gold);padding-bottom:6px;margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+section>h2 .num{flex:0 0 auto;background:#7a5f1f;color:#fff;border-radius:8px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.state{font-size:16px;color:#6d6047;background:#f6f1e4;border-radius:8px;padding:8px 12px;margin:8px 0 12px}
+label.opt{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 8px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer;background:#fffdf8}
+label.opt:hover{background:#fdf7ea}
+label.opt input{appearance:none;-webkit-appearance:none;flex:0 0 24px;width:24px;height:24px;margin:8px 0 0;border:2px solid #b9a679;border-radius:50%;background:#fff;position:relative}
+label.opt input:checked{border-color:var(--rec)}
+label.opt input:checked::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--rec)}
+label.opt.picked{background:#f0f7f1;border-color:#bcd9c5}
+.opt .letter{flex:0 0 22px;font-weight:700;color:#7a5f1f}
+.opt .body{flex:1 1 auto;font-size:18px}
+.opt .cost{display:block;font-size:15px;color:#7d7057;margin-top:2px}
+.badge{display:inline-block;background:#e8f3ec;color:var(--rec);border:1px solid #bcd9c5;border-radius:12px;padding:1px 10px;font-size:13px;margin-inline-start:6px;white-space:nowrap}
+.rec{margin:12px 0 4px;padding:10px 14px;border-right:4px solid var(--rec);background:#f2f8f4;border-radius:8px;font-size:17px;color:#245234}
+.warn{margin:10px 0;padding:10px 14px;border-right:4px solid #b0522f;background:#fdf1ec;border-radius:8px;font-size:16px;color:#7d2f14}
+.other{margin-top:10px}
+.other label{display:block;font-size:16px;color:#6d6047;margin-bottom:4px}
+textarea{width:100%;min-height:64px;font-family:inherit;font-size:17px;line-height:1.7;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf8;color:var(--ink);resize:vertical}
+details.ax{background:#fffdf8;border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 12px}
+details.ax>summary{cursor:pointer;padding:12px 2px;font-weight:700;font-size:17px;color:#5c4712;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px}
+details.ax>summary::-webkit-details-marker{display:none}
+details.ax>summary::after{content:"\FF0B";margin-inline-start:auto;color:#7a5f1f;font-weight:700}
+details.ax[open]>summary::after{content:"\FF0D"}
+details.ax .cnt{font-size:13px;color:#7d7057;font-weight:400}
+.topic{padding:10px 2px;border-top:1px dashed var(--line)}
+.topic .tn{font-weight:700;font-size:17px}
+.topic .tn .num{color:#7a5f1f;margin-inline-end:6px}
+.topic .tw{font-size:15px;color:#4b4335;margin-top:2px}
+.topic .tr{font-size:14px;color:#7a5f1f;margin-top:4px}
+.topic .tr.none{color:#8a4a2a}
+.note{font-size:15px;color:#6d6047;background:#f6f1e4;border-radius:8px;padding:8px 12px;margin:8px 0}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#141210;color:#f3e7c9;padding:10px 12px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:9}
+.bar button{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid #b08d3f;background:#b08d3f;color:#141210;cursor:pointer}
+.bar button.ghost{background:transparent;color:#e8d7a8}
+.bar button:active{transform:scale(.98)}
+.hint{position:fixed;inset-inline:0;bottom:76px;text-align:center;font-size:15px;color:#245234;z-index:9;pointer-events:none}
+.hint span{background:#e8f3ec;border:1px solid #bcd9c5;border-radius:12px;padding:4px 12px;display:inline-block}
+#out{max-width:820px;margin:14px auto 0;padding:0 14px}
+#out textarea{min-height:180px;font-size:16px;background:#fff;border-color:#b08d3f}
+footer{text-align:center;font-size:13px;color:#8a7340;padding:20px}
+.tag{display:inline-block;font-size:12px;border-radius:10px;padding:1px 9px;margin-inline-start:8px;vertical-align:middle;white-space:nowrap;font-weight:400}
+.tag.ok{background:#e8f3ec;color:#1f6b3a;border:1px solid #bcd9c5}
+.tag.mid{background:#fdf6e3;color:#8a6a12;border:1px solid #e6d08a}
+.tag.none{background:#fdf1ec;color:#8a4a2a;border:1px solid #e8c3b2}
+.tag.islam{background:#eef2fb;color:#2f4a7d;border:1px solid #c3d1ea}
+.v2{background:#fff;border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin:14px 0}
+.v2 h3{margin:0 0 6px;font-size:17px;color:#7a5f1f}
+.v2 ul{margin:6px 0 0;padding-inline-start:20px;font-size:15px;color:#4b4335}
+.v2 li{margin:3px 0}
+@media print{
+ body{padding-bottom:0;background:#fff}
+ .bar,.hint,#out,nav.jump{display:none}
+ section{break-inside:avoid}
+ details.ax{break-inside:auto}
+}</style>
+</head>
+<body>
+<header>
+  <h1>قرارات التغطية — العقيدة والدفاعيات</h1>
+  <div class="sub">الموضوعات الناقصة، وأثر كل اختيار قبل التنفيذ</div>
+  <div class="draft">النسخة ٢ — بعد الفحص على مستوى السؤال · اختياراتك بتتحفظ على الجهاز</div>
+</header>
+<main>
+<p class="lead">قرارين محتاجين رأي أبونا قبل أي كتابة: (١) هل نضيف محورين جداد للعقيدة، (٢) إيه نعمل في الموضوعات اللي مفيش لها رد آبائي متحقَّق. وتحتهم الجدولين كاملين — <b>العقيدة ٤١ موضوعًا في ١٣ محورًا</b>، و<b>الدفاعيات ٣٧ موضوعًا في ١٦ محورًا</b> — وفي الآخر خانة تكتب فيها أي موضوع شايفه ناقص.</p>
+
+<div class="v2">
+  <h3>اللي اتغير في النسخة ٢</h3>
+  <ul>
+    <li>النسخة الأولى كانت بتحيل على <b>فصل</b> في الكاتيكيزم. النسخة دي نزلت لمستوى <b>السؤال</b> في ١٤٤٥ سؤالًا، وقرأت الجواب بالحرف.</li>
+    <li><b>٤ موضوعات اتأكدوا كاملين</b> بسؤال بيجاوب عليهم: الروح والنفس والجسد · «أبي وأبوكم» · الجلوس عن يمين الآب · الحالة الوسطى.</li>
+    <li><b>٢ اتأكدوا جزئيًا:</b> الفن (الموسيقى لأ) · المرأة (الدور والكرامة، مش تغطية الرأس).</li>
+    <li><b>٨ فشلوا في الفحص</b> وبقوا «بلا مرجع متاح»: الشر والألم · إخوة يسوع · السبعينية · إشعياء ٥٣ · الزواج بغير المؤمن · الكهنوت النسائي · التنصير · كأس واحدة.</li>
+    <li>الإجمالي بقى <b>٢٧ موضوعًا بلا مرجع متاح</b> (مش ٢٨): «الكهنوت النسائي» كان محسوب في العشرين، وبقى في التمانية.</li>
+  </ul>
+</div>
+<nav class="jump">
+  <a href="#d1">القرار الأول</a>
+  <a href="#d2">القرار التاني</a>
+  <a href="#t1">جدول العقيدة</a>
+  <a href="#t2">جدول الدفاعيات</a>
+  <a href="#d3">خانة الإضافة</a>
+</nav>
+
+<section id="d1">
+  <h2><span class="num">١</span> القرار الأول: محوران جداد للعقيدة؟</h2>
+  <div class="state">العقيدة اليوم ١٣ محورًا · ٧٨ بندًا. اللي ناقص: «الحياة المسيحية والأخلاق» (الوصايا والتطويبات والفضائل) و«العبادة والصلاة» (الصلاة الربانية والأجبية والصوم).</div>
+  <label class="opt"><input type="radio" name="d1" value="أ) نضيف المحورين">
+    <span class="letter">أ</span><span class="body">نضيف المحورين الجداد للعقيدة
+      <span class="cost">العقيدة تبقى ١٥ محورًا. كل محور جديد بيتكتب بنفس الشكل الستة أجزاء (فكرة · سند · آباء · طقس · خلاصة · مصادر)، والمرجع جاهز في الكاتيكيزم: الجزء السادس للأخلاق، والجزء الرابع للعبادة.</span></span></label>
+  <label class="opt"><input type="radio" name="d1" value="ب) نكتفي بالثغرات جوه المحاور">
+    <span class="letter">ب</span><span class="body">نكتفي بالثغرات جوه الـ١٣ محور الموجودين
+      <span class="cost">العقيدة تفضل ١٣ محورًا. الأخلاق والعبادة يفضلوا في تطبيق الدفاعيات بس، والقارئ مش هيلاقي في العقيدة أساس حياتي.</span></span></label>
+  <label class="opt"><input type="radio" name="d1" value="ج) نضيف واحد بس">
+    <span class="letter">ج</span><span class="body">نضيف واحد بس — الأخلاق أولًا
+      <span class="cost">محور واحد جديد دلوقتي، والعبادة تتأجل لدفعة تانية.</span></span></label>
+  <div class="other"><label for="n1">رأي تاني في القرار الأول (لو تحب):</label>
+    <textarea id="n1" data-note="1" placeholder="اكتب رأيك هنا…"></textarea></div>
+</section>
+
+<section id="d2">
+  <h2><span class="num">٢</span> القرار التاني: الـ٢٧ موضوع اللي بلا مرجع في الدفاعيات؟</h2>
+  <div class="state">من ٣٧ موضوعًا ناقصًا في الدفاعيات، <b>٢٧ موضوعًا</b> مش لاقي لهم ردًّا آبائيًا متحقَّقًا في المراجع الخمسة المحددة — منهم ٨ فشلوا في الفحص على مستوى السؤال (زي إخوة يسوع · السبعينية · كأس واحدة) و١٩ بلا مرجع من الأصل (زي إنجيل برنابا · قمران · الفنج شوي). القاعدة المتفق عليها: صفر سند ملفّق.</div>
+  <label class="opt"><input type="radio" name="d2" value="أ) تتكتب بسند صريح «لا نجد سندًا آبائيًا صريحًا»">
+    <span class="letter">أ</span><span class="body">تتكتب بسند صريح: «لا نجد سندًا آبائيًا صريحًا»
+      <span class="cost">الـ٢٧ موضوعًا تدخل الخطة وتتعلم زي الـ٨٥ بند اللي بلا سند — القارئ يعرف إن السند مش موجود، والكنيسة مش بتدّعي ما ليس لها.</span></span></label>
+  <label class="opt"><input type="radio" name="d2" value="ب) تتأجل لحد ما نلاقي مرجع">
+    <span class="letter">ب</span><span class="body">تتأجل لحد ما نلاقي مرجع من بره المراجع الخمسة
+      <span class="cost">الخطة تتحرك في الـ١٠ الباقيين بس. محاور زي الروحيات المعاصرة تفضل شبه فاضية لأن أغلب فراغاتها من الـ٢٠.</span></span></label>
+  <label class="opt"><input type="radio" name="d2" value="ج) تتشال من الخطة خالص">
+    <span class="letter">ج</span><span class="body">تتشال من الخطة خالص
+      <span class="cost">الخطة تبقى ١٠ موضوعات في الدفاعيات، والأسئلة دي تفضل بلا رد في التطبيق.</span></span></label>
+  <div class="other"><label for="n2">رأي تاني في القرار التاني (لو تحب):</label>
+    <textarea id="n2" data-note="2" placeholder="اكتب رأيك هنا…"></textarea></div>
+</section>
+
+<section id="t1">
+  <h2><span class="num">٣</span> جدول العقيدة — ٤١ موضوعًا</h2>
+  <div class="state">١٣ محورًا · ٧٨ بندًا على اللايف · ٤١ موضوعًا ناقصًا (منها محوران مقترحان). دوس على أي محور يفتح.</div>
+  <details class="ax"><summary>١. الله <span class="cnt">٦ بندًا على اللايف · ٣ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">١</span>الإعلان: كيف يعرف الإنسان الله (عام وخاص)</div><div class="tw">المحور بيشرح الوجود والصفات والأسماء، لكن من غير بند «إزاي الله أعلن نفسه» القارئ بيقف عند البرهان ومش بيوصل للإعلان — وده مدخل العقيدة كلها</div><div class="tr">الكاتيكيزم ج٢ ف٣ «الإيمان بالله ومعرفتنا له» (٣١ سؤالًا)</div></div><div class="topic"><div class="tn"><span class="num">٢</span>«الله محبة» (١يو ٤: ٨)</div><div class="tw">بند «صفات الله» كمال بلا نقص، لكن «الله محبة» هي اللي بتوصل للثالوث والفداء؛ غيابها بتخلّي الصفات فلسفية</div><div class="tr">ج٢ ف٣ (٣١) + ج٣ ف١ «الكنيسة ملكوت الله» (٣٥)</div></div><div class="topic"><div class="tn"><span class="num">٣</span>الله والزمن: قبل الزمن وبلا تغيّر</div><div class="tw">«مين خلق الله» و«ليه استنى» أسئلة بتتكرر، وجوابها من لامحدودية الله</div><div class="tr">ج٢ ف٥ «الخالق العجيب حافظ المسكونة» (٢٦)</div></div></details>
+<details class="ax"><summary>٢. الخلق والإنسان <span class="cnt">٥ بندًا على اللايف · ٦ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">٤</span>الروح والنفس والجسد</div><div class="tw">«الإنسان روح ولا نفس ولا جسد؟» سؤال خدمة يومي، ومحور الخلق بيقف عند الصورة والسقوط</div><div class="tr">ج٢ ف٦ «سمو الإنسان عند خلقته» (٢٩)</div></div><div class="topic"><div class="tn"><span class="num">٥</span>حرية الإنسان: مخيّر لا مسيّر</div><div class="tw">فيه السقوط، ومفيش بند عن الحرية؛ فسؤال «لو الله عارف إن آدم هيخطئ ليه خلقه» بلا جواب</div><div class="tr">ج٢ ف٦ (٢٩) + ف٩ «سقوط الإنسان» (٣٠)</div></div><div class="topic"><div class="tn"><span class="num">٦</span>الملائكة والطغمات السمائية</div><div class="tw">الإيمان بالملائكة بند في قانون الإيمان، والناس بتسأل عن رؤساء الملائكة وحرس المذبح</div><div class="tr">ج٥ ف١–٣ (١٣ + ١٢ + ٣٠)</div></div><div class="topic"><div class="tn"><span class="num">٧</span>أصل الشر والشيطان</div><div class="tw">«من خلق الشر» أول اعتراض على وجود الله، ومكانه الطبيعي هنا مش في الدفاعيات بس</div><div class="tr">ج٥ ف٤ «ليس للشيطان سلطان علينا؟» (١٧)</div></div><div class="topic"><div class="tn"><span class="num">٨</span>الزواج في قصد الخلق</div><div class="tw">سرّ الزواج موجود في محور الأسرار، لكن «واحد لجسده» في الخلق مش موجود — وهو أساس كل كلام عن الطلاق</div><div class="tr">ج٣ ف٢١ «سرّ الزواج» (٢٥)</div></div><div class="topic"><div class="tn"><span class="num">٩</span>العلم والخلق</div><div class="tw">سؤال الشباب الأول، ومحور الخلق مذكور فيه «من العدم وبالكلمة» بلا مواجهة العلم</div><div class="tr">ج٦ ف١٤ «العلم والإيمان» (٩)</div></div></details>
+<details class="ax"><summary>٣. الثالوث القدوس <span class="cnt">٧ بندًا على اللايف · ٣ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">١٠</span>الخصائص الأقنومية</div><div class="tw">المحور بيقول «ثلاثة أقانيم» من غير ما يشرح إيه اللي بيميّز كل أقنوم بلا انفصال</div><div class="tr">ج٢ ف٤ «الثالوث القدوس» (٣١)</div></div><div class="topic"><div class="tn"><span class="num">١١</span>الثالوث في العهد القديم</div><div class="tw">«العهد القديم ما يعرفش الثالوث» اعتراض متكرر، والجواب لازم يبقى في العقيدة</div><div class="tr">ج٢ ف٤ (٣١)</div></div><div class="topic"><div class="tn"><span class="num">١٢</span>الفلبوك: لماذا «من الآب» فقط</div><div class="tw">فرق حقيقي مع الغرب، ولازم يبان في العقيدة مش في الدفاعيات بس</div><div class="tr">ج٢ ف٢(ب) (٥) + ف٢(ج) تفسير قانون الإيمان (٤١)</div></div></details>
+<details class="ax"><summary>٤. التجسد <span class="cnt">٧ بندًا على اللايف · ٣ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">١٣</span>ألقاب المخلص وأسماؤه</div><div class="tw">الألقاب (ابن الله، ابن الإنسان، كلمة الله، الحمل) مفتاح فهم التجسد، والمحور مش فيه غير «شهادات الإنجيل»</div><div class="tr">ج٢ ف١١ «ألقاب المخلص وأسماؤه» (٣٩)</div></div><div class="topic"><div class="tn"><span class="num">١٤</span>الصعود والجلوس عن يمين الآب</div><div class="tw">قانون الإيمان بيذكرهم، والمحور واقف عند الميلاد والاتحاد</div><div class="tr">ج٢ ف٢(ج) (٤١)</div></div><div class="topic"><div class="tn"><span class="num">١٥</span>المسيح رئيس الكهنة الشفيع</div><div class="tw">عمل المسيح مش خلص بالصليب؛ فيه شفاعة مستمرة، وغيابها بيخلّي الفداء حدث ماضي</div><div class="tr">ج٣ ف٢ «رئيس الكهنة السماوي والكنيسة» (٩)</div></div></details>
+<details class="ax"><summary>٥. القديسة مريم والدة الإله <span class="cnt">٤ بندًا على اللايف · ٣ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">١٦</span>مريم في قرار أفسس ولقب ثيوتوكوس</div><div class="tw">اللقب موجود في محور التجسد، لكن أساسه المجمعي مش مشروح في محورها</div><div class="tr">قانون الإيمان النيقاوي القسطنطيني + ج٢ ف٢(ج) (٤١)</div></div><div class="topic"><div class="tn"><span class="num">١٧</span>مريم في الليتورجيا والتسبحة</div><div class="tw">مكانة العذراء عندنا طقسية مش نظرية، والمحور كله نظري</div><div class="tr">coptology.com/Theology — «العذراء في التسبحة»</div></div><div class="topic"><div class="tn"><span class="num">١٨</span>مريم رمز الكنيسة</div><div class="tw">«حواء الجديدة» موجود، لكن «مريم أيقونة الكنيسة» مش موجود</div><div class="tr">ج٣ ف١ (٣٥)</div></div></details>
+<details class="ax"><summary>٦. الفداء والخلاص <span class="cnt">٨ بندًا على اللايف · ٣ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">١٩</span>التأله: الشركة في الطبيعة الإلهية</div><div class="tw">الفداء عندنا مش صفقة، غايته التأله؛ غيابه بيخلّي الخلاص قانوني</div><div class="tr">coptology.com/Theology — «الشركة في الطبيعة الإلهية» (دراسة ١٦٠ صفحة)</div></div><div class="topic"><div class="tn"><span class="num">٢٠</span>الفداء في العهد القديم: الذبائح والرموز</div><div class="tw">المحور بيبدأ من الصليب، ومش بيورّي إن الفداء ممتد في الناموس</div><div class="tr">ج٢ ف١٠ «ربنا يسوع المسيح مخلص العالم» (٣٢)</div></div><div class="topic"><div class="tn"><span class="num">٢١</span>يقين الخلاص والرجاء</div><div class="tw">التبرير والتقديس موجودين، لكن «هل أنا متأكد إني خالص؟» سؤال رعوي بلا بند</div><div class="tr">ج٢ ف١٢ «الروح القدس والخلاص الإلهي» (٤٠)</div></div></details>
+<details class="ax"><summary>٧. القيامة <span class="cnt">٤ بندًا على اللايف · موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">٢٢</span>أدلة القيامة التاريخية</div><div class="tw">المحور كله شرح نصي؛ البرهان التاريخي (القبر الفارغ، الشهود، تغيّر التلاميذ) مش بند</div><div class="tr">ج٧ ف٦ «الجسد المُقام» (١٩)</div></div><div class="topic"><div class="tn"><span class="num">٢٣</span>القيامة والأحد: يوم الرب</div><div class="tw">«ليه الأحد مش السبت؟» سؤال بيتكرر، وأصله القيامة</div><div class="tr">ج٤ ف١٥ «التقويم الكنسي القبطي» (٣٧)</div></div></details>
+<details class="ax"><summary>٨. الأسرار <span class="cnt">١٠ بندًا على اللايف · ٣ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">٢٤</span>الأساس الكتابي للأسرار السبعة</div><div class="tw">المحور فيه السبعة واحد واحد، ومفيهوش بند «منين جت السبعة»</div><div class="tr">ج٣ ف١٦ «الأسرار المقدسة» (٤٣)</div></div><div class="topic"><div class="tn"><span class="num">٢٥</span>المناولة: الاستعداد والتكرار</div><div class="tw">الاستعداد موجود في الدفاعيات، والعقيدة لازم تحمله كأصل</div><div class="tr">ج٣ ف١٩ «سرّ الإفخارستيّا» (٤٤)</div></div><div class="topic"><div class="tn"><span class="num">٢٦</span>درجات الكهنوت</div><div class="tw">«الكهنوت» بند واحد؛ الأسقف والقس والشماس ودرجاتهم مش مشروحة</div><div class="tr">ج٣ ف٢٠ «سرّ الكهنوت» (٣٤)</div></div></details>
+<details class="ax"><summary>٩. القديسون والراقدون <span class="cnt">٤ بندًا على اللايف · موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">٢٧</span>تكريم رفات القديسين</div><div class="tw">شفاعة القديسين والأيقونات موجودين، والرفات لأ — وهي أكتر نقطة بيتشنّع عليها</div><div class="tr">st-takla.org/faith/patristics — «الإيمان الأرثوذكسي حسب الآباء»</div></div><div class="topic"><div class="tn"><span class="num">٢٨</span>القديسون في الليتورجيا (المجمع)</div><div class="tw">الشفاعة بند نظري؛ والقديسون حاضرون في القداس بأسمائهم، فالمحور ناقص حلقة الطقس</div><div class="tr">ج٤ ف١ «العبادة الكنسية» (١٨)</div></div></details>
+<details class="ax"><summary>١٠. الكتاب والتقليد <span class="cnt">٤ بندًا على اللايف · ٤ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">٢٩</span>الأسفار القانونية الثانية</div><div class="tw">سؤال متكرر من الطوائف ومن المسلم، وغيابه بيخلّي «الكتاب محرّف» بلا جواب</div><div class="tr">ج١ ف٤ «الكتاب المقدس» (٢٢)</div></div><div class="topic"><div class="tn"><span class="num">٣٠</span>الترجمة السبعينية</div><div class="tw">أساس اقتباسات العهد الجديد، وبدونها الاقتباسات بتبان أخطاء</div><div class="tr">ج١ ف٤ (٢٢)</div></div><div class="topic"><div class="tn"><span class="num">٣١</span>المجامع المسكونية وقانون الإيمان</div><div class="tw">«قانون الإيمان» موجود في محور الثالوث، لكن المجامع نفسها وسلطانها مش موجود</div><div class="tr">ج٢ ف٢(أ) «قانون الإيمان وبدء القوانين» (٣) + ف٢(ج) (٤١)</div></div><div class="topic"><div class="tn"><span class="num">٣٢</span>سلطة الكنيسة في تفسير الكتاب</div><div class="tw">«كل واحد يفهم الكتاب لوحده» اعتراض بروتستانتي، وجوابه التقليد</div><div class="tr">ج١ ف٥ «التقليد المقدس» (٣٢)</div></div></details>
+<details class="ax"><summary>١١. الروح القدس <span class="cnt">٧ بندًا على اللايف · موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">٣٣</span>المواهب الروحية وترتيبها في الكنيسة</div><div class="tw">«أعمال الروح» بند عام؛ المواهب وتوزيعها مش موجودة، والسؤال بييجي من الطوائف</div><div class="tr">ج٢ ف١٢ (٤٠)</div></div><div class="topic"><div class="tn"><span class="num">٣٤</span>التجديف على الروح القدس</div><div class="tw">نص صعب بيتسأل عنه كتير، ومكانه العقيدة</div><div class="tr">ج٢ ف١٢ (٤٠)</div></div></details>
+<details class="ax"><summary>١٢. الكنيسة <span class="cnt">٧ بندًا على اللايف · موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">٣٥</span>الكنيسة بيت الخلاص</div><div class="tw">«خارج الكنيسة لا خلاص» بند كنسي أصيل؛ غيابه بيخلّي الكنيسة نادي اجتماعي</div><div class="tr">ج٣ ف٥ «الكنيسة بيت الخلاص» (١٤)</div></div><div class="topic"><div class="tn"><span class="num">٣٦</span>الكنيسة والخط الاجتماعي</div><div class="tw">الكنيسة في المجتمع (الفقر، التمييز، الفساد) مش موجود في محورها</div><div class="tr">ج٣ ف٨ «الكنيسة والخط الاجتماعي» (٢٣)</div></div></details>
+<details class="ax"><summary>١٣. الأزمنة الأخيرة <span class="cnt">٥ بندًا على اللايف · ٣ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">٣٧</span>الملك الألفي</div><div class="tw">تفسير رؤيا ٢٠ بيفرق بين الطوائف، ومحتاج بند عقيدي مش دفاعي</div><div class="tr">ج٧ ف٣ «المُلك الألفي» (٨)</div></div><div class="topic"><div class="tn"><span class="num">٣٨</span>الاختطاف والمجيئان</div><div class="tw">تعليم دخل الشارع من البروتستانت، ولازم يتقال رأي الكنيسة فيه</div><div class="tr">ج٧ ف٤ «المجيئان والاختطاف» (٢٩)</div></div><div class="topic"><div class="tn"><span class="num">٣٩</span>الحالة الوسطى: أين الراقدون بين الموت والقيامة</div><div class="tw">سؤال رعوي مباشر، والمحور بيقفز من الموت للدينونة</div><div class="tr">ج٧ ف١–٢ (١٣ + ٢)</div></div></details>
+<details class="ax"><summary>محوران مقترحان (مش موجودين خالص) <span class="cnt">موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">٤٠</span>**الحياة المسيحية والأخلاق**: الوصايا العشر، التطويبات، الفضائل والرذائل</div><div class="tw">تطبيق عقيدة بلا أخلاق ناقص نصفه — الكاتيكيزم نفسه بيخصّص له الجزء السادس كله (١٧٢ سؤالًا)</div><div class="tr">ج٦ ف١–٥ (٣ + ١١ + ٢٤ + ٢٠ + ١٢) + ج١ ف٣ «الإيمان العامل بالمحبة» (٣٢)</div></div><div class="topic"><div class="tn"><span class="num">٤١</span>**العبادة والصلاة**: الصلاة الربانية، الأجبية، الصوم، معاني الطقس</div><div class="tw">العبادة موجودة في الدفاعيات بس، والعقيدة محتاجة أساسها قبل الرد</div><div class="tr">ج٤ كله — ٢٣٢ سؤالًا في ١٥ فصلًا</div></div></details>
+</section>
+
+<section id="t2">
+  <h2><span class="num">٤</span> جدول الدفاعيات — ٣٧ موضوعًا</h2>
+  <div class="state">١٦ محورًا · ٧٣٠ بندًا + ٥٨٥ بابًا منقولًا = ١٣١٥ · ٣٧ موضوعًا ناقصًا. المحورين اللي مفيهمش فراغ متحقَّق مكتوب فيهم كده صريح.</div>
+  <details class="ax"><summary>١. وجود الله والخلق <span class="cnt">٦٨ بندًا على اللايف · موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">١</span>الاعتراض الفلسفي على وجود الله بسبب الشر والألم<span class="tag none">بلا مرجع متاح</span></div><div class="tw">الموجود بيتكلم عن «الشيطان والشر» وعن الاضطهاد، لكن صيغة الإلحاد نفسها (إبيكورس/هيوم) مش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة — فُحص على مستوى السؤال: صفر</div></div><div class="topic"><div class="tn"><span class="num">٢</span>الروح والنفس والجسد<span class="tag ok">مؤكَّد على مستوى السؤال</span></div><div class="tw">بيتسأل في الخدمة ومن الملحد، ومفيش بند ليه</div><div class="tr">ج٢ ف٦ — سؤال ٧ (ص ٨٨) · سؤال ١٩ (ص ٩٤) · سؤال ٢٠ (ص ٩٤)</div></div></details>
+<details class="ax"><summary>٢. لاهوت المسيح <span class="cnt">٤٠ بندًا على اللايف · موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">٣</span>«أبي وأبوكم» (يو ٢٠: ١٧) — هل نفي المسيح بنوته؟<span class="tag ok">مؤكَّد على مستوى السؤال</span></div><div class="tw">أشهر نص بيستخدمه شهود يهوه والمسلم، ومش موجود بند له</div><div class="tr">ج٢ ف٢(ج) — سؤال ٦ (ص ١٧–١٩)</div></div><div class="topic"><div class="tn"><span class="num">٤</span>الجلوس عن يمين الآب: ماذا يعني؟<span class="tag ok">مؤكَّد على مستوى السؤال</span></div><div class="tw">بيتسأل كدليل على أن المسيح مخلوق/أقل</div><div class="tr">ج٢ ف١٠ — سؤال ٢٩ (ص ١٦٥) · وسؤال ٢٧ عن الأربعين يومًا (ص ١٦٥)</div></div></details>
+<details class="ax"><summary>٣. الثالوث <span class="cnt">٤١ بندًا على اللايف</span></summary><div class="note">لا فراغ متحقَّق بالعنوان؛ التغطية كثيفة (الوحدانية، «باسم الآب والابن»، لماذا ثلاثة، الفلبوك، آباء ما قبل نيقية). أقرب مرشح يحتاج فحصًا في نص الاعتراضات: «الخصائص الأقنومية».</div></details>
+<details class="ax"><summary>٤. التجسد والعذراء <span class="cnt">٥٠ بندًا على اللايف · موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">٥</span>«إخوة يسوع» (مت ١٣: ٥٥)<span class="tag none">بلا مرجع متاح</span></div><div class="tw">نص بيتسأل عنه دايمًا كدليل على أن مريم ولدت بعد المسيح</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة — فُحص على مستوى السؤال: صفر</div></div><div class="topic"><div class="tn"><span class="num">٦</span>«يا مريم أخت هارون» (القرآن ١٩: ٢٨)<span class="tag islam">مصدر إسلامي فقط</span></div><div class="tw">شبهة مشهورة عند المسلم، ومكانها هنا وفي محور الإسلام</div><div class="tr none">القرآن ١٩: ٢٨ (مصدر إسلامي معروف) · الرد الآبائي: بلا مرجع متاح</div></div></details>
+<details class="ax"><summary>٥. الصليب والفداء <span class="cnt">٧٤ بندًا على اللايف · موضوع واحد</span></summary><div class="topic"><div class="tn"><span class="num">٧</span>الصلب في المصادر غير المسيحية (تاسيتس، يوسيفوس)</div><div class="tw">المحور كله تفسير لاهوتي؛ الدليل الخارجي على الصلب مش موجود</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div></details>
+<details class="ax"><summary>٦. القيامة والدهر الآتي <span class="cnt">٤٢ بندًا على اللايف · موضوع واحد</span></summary><div class="topic"><div class="tn"><span class="num">٨</span>الحالة الوسطى: أين الراقدون بين الموت والقيامة<span class="tag ok">مؤكَّد على مستوى السؤال</span></div><div class="tw">الموجود عن الفردوس والسماء الجديدة، لكن «فين راقدنا من ساعة الموت للقيامة» مش بند</div><div class="tr">ج٧ — سؤال ١٣ (ص ١٣–١٤) · ف٤ سؤال ١١ (ص ٤٣) · سؤال ١٨ (ص ٤٥)</div></div></details>
+<details class="ax"><summary>٧. سلامة الكتاب المقدس <span class="cnt">٧٣ بندًا على اللايف · ٥ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">٩</span>إنجيل برنابا</div><div class="tw">أشهر كتاب بيستخدمه المسلم، ومفيش بند له في التطبيق</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">١٠</span>الترجمة السبعينية<span class="tag none">بلا مرجع متاح</span></div><div class="tw">بدونها «اقتباسات العهد الجديد غلط» بلا جواب</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة — فُحص على مستوى السؤال: صفر</div></div><div class="topic"><div class="tn"><span class="num">١١</span>مخطوطات قمران</div><div class="tw">دليل قوي على سلامة النص، ومش مستخدم</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">١٢</span>«قيل بالنبي أرميا» (مت ٢٧: ٩)</div><div class="tw">خطأ ظاهري في الإسناد بيتكرر كدليل على التحريف</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">١٣</span>نهاية إنجيل مرقس ١٦: ٩–٢٠</div><div class="tw">أشهر نص مشكوك فيه، وغيابه بيخلّي الشبهة بلا رد</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div></details>
+<details class="ax"><summary>٨. شبهات العهد القديم <span class="cnt">٤٤ بندًا على اللايف · ٥ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">١٤</span>داود وأوريا الحثي</div><div class="tw">أشهر «خطية في الكتاب» عند المسلم</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">١٥</span>لوط وبناته</div><div class="tw">قصة بتتسأل عنها دايمًا، ومفيش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">١٦</span>نوح وسكره</div><div class="tw">الموجود عن نوح هو «فساد الجيل ودعوته»، مش سكره</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">١٧</span>يفتاح وابنته (قض ١١)</div><div class="tw">من أقسى النصوص، ومفيش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">١٨</span>«العين بالعين» (خر ٢١)</div><div class="tw">بيتقدم كدليل على قسوة الناموس</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div></details>
+<details class="ax"><summary>٩. النبوات <span class="cnt">٣٩ بندًا على اللايف · موضوع واحد</span></summary><div class="topic"><div class="tn"><span class="num">١٩</span>إشعياء ٥٣: نبوة أم رثاء<span class="tag none">بلا مرجع متاح</span></div><div class="tw">النبوة الأقوى على الصلب، والموجود عنها بند في محور الفداء مش في النبوات</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة — فُحص على مستوى السؤال: صفر</div></div></details>
+<details class="ax"><summary>١٠. الأيقونات والقديسون <span class="cnt">٤٩ بندًا على اللايف</span></summary><div class="note">لا فراغ متحقَّق بالعنوان؛ التغطية كثيفة (الوصية الثانية، نيقية الثاني، الشفاعة، التحذير من عبادة الأيقونة). المرشح الوحيد: «تكريم الرفات»، وهو موجود في محور العقيدة كفراغ لا هنا.</div></details>
+<details class="ax"><summary>١١. الأسرار والكنيسة <span class="cnt">٥٠ بندًا على اللايف · موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">٢٠</span>الزواج بغير المؤمن<span class="tag none">بلا مرجع متاح</span></div><div class="tw">موجود في محور العقيدة (بند ٩)، ومش موجود في الدفاعيات كرد على سؤال عملي</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة — فُحص على مستوى السؤال: صفر</div></div><div class="topic"><div class="tn"><span class="num">٢١</span>الكهنوت النسائي<span class="tag none">بلا مرجع متاح</span></div><div class="tw">سؤال بيتطرح في الإعلام، ومفيش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة — فُحص على مستوى السؤال: صفر</div></div></details>
+<details class="ax"><summary>١٢. الإسلام والأديان <span class="cnt">٤٤ بندًا على اللايف · ٤ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">٢٢</span>«الإعجاز العلمي» في القرآن</div><div class="tw">من أقوى ما يُحتج به علينا في الشارع، ومفيش بند</div><div class="tr none">أدبيات الإعجاز (مصدر إسلامي معروف)؛ الرد الآبائي: بلا مرجع متاح</div></div><div class="topic"><div class="tn"><span class="num">٢٣</span>علم الحديث: البخاري والجرح والتعديل</div><div class="tw">المنهج النقدي عندهم لازم يتعرض بأمانة ومرجعه</div><div class="tr">مقدمة ابن الصلاح / علوم الحديث (مصدر إسلامي معروف)</div></div><div class="topic"><div class="tn"><span class="num">٢٤</span>زواج النبي بعائشة وعمرها</div><div class="tw">بيتسأل كطَعن، ومحتاج بند بأمانة في النقل وبضبط رعوي — مش تهويل ولا اقتباس مبتور</div><div class="tr none">صحيح البخاري (مصدر إسلامي معروف)؛ الرد الآبائي: بلا مرجع متاح</div></div><div class="topic"><div class="tn"><span class="num">٢٥</span>التنصير: الرد على اتهام الكنيسة بالتنصير<span class="tag none">بلا مرجع متاح</span></div><div class="tw">تهمة يومية في الإعلام، ومفيش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة — فُحص على مستوى السؤال: صفر</div></div></details>
+<details class="ax"><summary>١٣. الأخلاق والمجتمع <span class="cnt">٥٤ بندًا على اللايف · موضوعان</span></summary><div class="topic"><div class="tn"><span class="num">٢٦</span>تنظيم النسل</div><div class="tw">سؤال أسري بيتكرر، ومفيش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">٢٧</span>الموسيقى والفن في المسيحية<span class="tag mid">مؤكَّد جزئيًا</span></div><div class="tw">بيتسأل من المتدينين، ومفيش بند</div><div class="tr none">الفن: ج٣ ف١٢ — سؤال ٢١ (ص ١٣٨) · الموسيقى: بلا مرجع متاح</div></div></details>
+<details class="ax"><summary>١٤. الطوائف والشهود <span class="cnt">٣١ بندًا على اللايف · موضوع واحد</span></summary><div class="topic"><div class="tn"><span class="num">٢٨</span>الكنائس الأرثوذكسية الشرقية (الأرمن، السريان، الأثيوبية)</div><div class="tw">المحور كله رد على الطوائف الغربية؛ العلاقة بالأرثوذكسية الشرقية مش موجودة</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div></details>
+<details class="ax"><summary>١٥. الروحيات المعاصرة <span class="cnt">٦ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">٢٩</span>المانيفستيشن والتأكيدات اليومية</div><div class="tw">موجة منتشرة على السوشيال ميديا، ومفيش بند — والموجود «قانون الجذب» أقرب فلسفة مش نفس التطبيق</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">٣٠</span>البرانا والهالة والطاقة الكونية</div><div class="tw">الموجود «الريكي» و«الطاقة السلبية»، لكن البرانا/الهالة/العلاج بالطاقة مش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">٣١</span>«روحاني بلا دين»</div><div class="tw">الشكل الأكثر انتشارًا عند الشباب: روحانية بلا كنيسة ولا عقيدة</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">٣٢</span>الفنج شوي والطاقة المكانية</div><div class="tw">بيتسأل في ديكور البيوت وترتيبها، ومفيش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">٣٣</span>الأرقام والحظ (٧، ١٣، تاريخ الميلاد)</div><div class="tw">الموجود «الأبراج»، ومفيش بند عن الأرقام نفسها</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div><div class="topic"><div class="tn"><span class="num">٣٤</span>الأوشو والروحانية الشرقية الحديثة</div><div class="tw">الموجة اللي بعد اليوغا، ومفيش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div></details>
+<details class="ax"><summary>١٦. الليتورجيا والحياة الكنسية <span class="cnt">٣ موضوعات</span></summary><div class="topic"><div class="tn"><span class="num">٣٥</span>الست في الكنيسة: الوقوف في الخلف وتغطية الرأس<span class="tag mid">مؤكَّد جزئيًا</span></div><div class="tw">من أكتر أسئلة الشارع، ومفيش بند في المحور كله</div><div class="tr none">ج٣ ف٨ — سؤال ١٧ (ص ١٠٥) · سؤال ٢٢ (ص ١٠٨) — للدور والكرامة · تغطية الرأس: بلا مرجع متاح</div></div><div class="topic"><div class="tn"><span class="num">٣٦</span>التناول من كأس واحدة والصحة<span class="tag none">بلا مرجع متاح</span></div><div class="tw">بيتسأل من غير المسيحيين ومن المتخوفين، ومفيش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة — فُحص على مستوى السؤال: صفر</div></div><div class="topic"><div class="tn"><span class="num">٣٧</span>الملابس الكنسية والطغمات (الطاقية، الإسكيم، ألوان الكهنوت)</div><div class="tw">بيتسأل عنه كتير، ومفيش بند</div><div class="tr none">بلا مرجع متاح في المراجع الخمسة</div></div></details>
+</section>
+
+<section id="d3">
+  <h2><span class="num">٥</span> أي حاجة تحب تضيفها</h2>
+  <div class="state">لو شايف موضوعًا ناقصًا مش في الجدولين، أو محورًا لازم يتعمل، اكتبه هنا — بيتحفظ مع إجاباتك ويتنسخ معاهم.</div>
+  <textarea id="n3" data-note="3" style="min-height:150px" placeholder="اكتب هنا…"></textarea>
+</section>
+
+<div id="out"><textarea id="outbox" readonly placeholder="إجاباتك هتظهر هنا لما تدوس «انسخ إجاباتي»"></textarea></div>
+</main>
+<div id="hint" class="hint" hidden><span id="hintText"></span></div>
+<div class="bar">
+  <button id="copy">انسخ إجاباتي</button>
+  <button id="print" class="ghost">طباعة</button>
+  <button id="clear" class="ghost">مسح</button>
+</div>
+<footer>مسودة مراجعة — مش منشورة في التطبيق. الاختيارات بتتحفظ على جهازك بس.</footer>
+<script>(function () {
+  var KEY = 'taghtiya.v1';
+  var TITLES = {1:'محوران جداد للعقيدة',2:'الموضوعات بلا مرجع في الدفاعيات',3:'أي حاجة تحب تضيفها'};
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function save(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+  var data = load();
+  data.pick = data.pick || {}; data.note = data.note || {};
+
+  function paint(){
+    for (var i=1;i<=2;i++){
+      var v = data.pick[i];
+      var labels = document.querySelectorAll('#d'+i+' label.opt');
+      for (var k=0;k<labels.length;k++){
+        var inp = labels[k].querySelector('input');
+        var on = !!v && inp.value === v;
+        inp.checked = on;
+        labels[k].classList.toggle('picked', on);
+      }
+    }
+    for (var j=1;j<=3;j++){
+      var ta = document.getElementById('n'+j);
+      if (ta && data.note[j] && ta.value !== data.note[j]) ta.value = data.note[j];
+    }
+  }
+
+  function build(){
+    var lines = [];
+    lines.push('قرارات التغطية — العقيدة والدفاعيات');
+    lines.push('');
+    for (var i=1;i<=3;i++){
+      var v = data.pick[i];
+      if (i<3){
+        lines.push(i + ') ' + TITLES[i] + ': ' + (v || '—'));
+        var n = (data.note[i]||'').trim();
+        if (n) lines.push('   رأي: ' + n.replace(/\s*\n\s*/g,' / '));
+      } else {
+        var f = (data.note[3]||'').trim();
+        lines.push('3) ' + TITLES[3] + ': ' + (f ? f.replace(/\s*\n\s*/g,' / ') : '—'));
+      }
+    }
+    return lines.join('\n');
+  }
+
+  function showHint(msg){
+    var h = document.getElementById('hint'), t = document.getElementById('hintText');
+    t.textContent = msg; h.hidden = false;
+    setTimeout(function(){ h.hidden = true; }, 3500);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok=false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function doCopy(){
+    var text = build();
+    document.getElementById('outbox').value = text;
+    function manual(msg){
+      var box = document.getElementById('outbox');
+      box.focus(); box.select(); box.setSelectionRange(0, box.value.length);
+      showHint(msg); box.scrollIntoView({block:'center'});
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showHint('اتنسخ — ابعته زي ما هو'); })
+        .catch(function(){ if (legacyCopy(text)) showHint('اتنسخ — ابعته زي ما هو'); else manual('مقدرتش أنسخ لوحده — النص تحت، اضغط عليه طويل وانسخه'); });
+    } else {
+      if (legacyCopy(text)) showHint('اتنسخ — ابعته زي ما هو'); else manual('مقدرتش أنسخ لوحده — النص تحت، اضغط عليه طويل وانسخه');
+    }
+  }
+
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (t && t.type === 'radio' && /^d[1-2]$/.test(t.name)){
+      data.pick[t.name.slice(1)] = t.value; save(data); paint();
+    }
+  });
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if (t && t.tagName === 'TEXTAREA' && t.dataset && t.dataset.note){
+      data.note[t.dataset.note] = t.value; save(data);
+    }
+  });
+  document.getElementById('copy').addEventListener('click', doCopy);
+  document.getElementById('print').addEventListener('click', function(){
+    var ds = document.querySelectorAll('details.ax'), was = [];
+    for (var i=0;i<ds.length;i++){ was.push(ds[i].open); ds[i].open = true; }
+    window.print();
+    setTimeout(function(){ for (var i=0;i<ds.length;i++) ds[i].open = was[i]; }, 500);
+  });
+  document.getElementById('clear').addEventListener('click', function(){
+    if (!confirm('تمسح كل الاختيارات والآراء؟')) return;
+    data = {pick:{}, note:{}}; save(data);
+    var tas = document.querySelectorAll('textarea[data-note]');
+    for (var i=0;i<tas.length;i++) tas[i].value='';
+    document.getElementById('outbox').value='';
+    paint(); showHint('اتمسح');
+  });
+  paint();
+})();</script>
+</body>
+</html>
