@@ -78,6 +78,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     document.documentElement.style.setProperty('--fsn', String(s.fs || 100));
     try { localStorage.setItem('v7.fs', String(s.fs || 100)); } catch (e) { }
     document.documentElement.style.setProperty('--lh', String(lhOf(s).v));
+    /* ٢١ ديسمبر ٢٠٢٦: v7.css بيعرّف ‎--lh: var(--v7-lh)!important‎ — فكتابة ‎--lh‎ لوحدها كانت بتضيع،
+       وزر «التباعد» كان بيغيّر نصه بس والنص ما بيتحركش. بنكتب ‎--v7-lh‎ كمان (المتغيّر الحقيقي). */
+    document.documentElement.style.setProperty('--v7-lh', String(lhOf(s).v));
     /* لافتة النسبة في شريط الأدوات تتحدّث فورًا مع كل تغيير */
     var pct = (s.fs || 100) + '%';
     document.querySelectorAll('.zval').forEach(function (e) { if (e.textContent !== pct) e.textContent = pct; });
