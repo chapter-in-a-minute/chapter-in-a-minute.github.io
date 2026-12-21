@@ -49,6 +49,10 @@
   function applySettings(s) {
     document.documentElement.setAttribute('data-theme', s.night ? 'night' : 'day');
     document.documentElement.style.setProperty('--fs', String(s.fs || 100));
+    /* v7 بياخد التكبير من --fsn ومن localStorage['v7.fs'] — من غير السطرين دول
+       A+ بيحرّك اللافتة بس ونص القراءة اللي بيحكمه v7 بيفضل زي ما هو */
+    document.documentElement.style.setProperty('--fsn', String(s.fs || 100));
+    try { localStorage.setItem('v7.fs', String(s.fs || 100)); } catch (e) { }
     document.documentElement.style.setProperty('--lh', String(lhOf(s).v));
     try { var _p=(s.fs||100)+'%'; document.querySelectorAll('.zval').forEach(function(e){ if(e.textContent!==_p) e.textContent=_p; }); } catch(e){}
   }
