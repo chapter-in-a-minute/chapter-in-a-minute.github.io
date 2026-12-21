@@ -73,6 +73,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function applySettings(s) {
     document.documentElement.setAttribute('data-theme', s.night ? 'dark' : 'day');
     document.documentElement.style.setProperty('--fs', String(s.fs || 100));   /* رقم مش نسبة: عشان calc() يبقى صالح */
+    /* v7 بياخد التكبير من --fsn ومن localStorage['v7.fs'] — من غير السطرين دول
+       A+ بيحرّك اللافتة والحاوية بس، ونص القراءة نفسه بيفضل زي ما هو */
+    document.documentElement.style.setProperty('--fsn', String(s.fs || 100));
+    try { localStorage.setItem('v7.fs', String(s.fs || 100)); } catch (e) { }
     document.documentElement.style.setProperty('--lh', String(lhOf(s).v));
     /* لافتة النسبة في شريط الأدوات تتحدّث فورًا مع كل تغيير */
     var pct = (s.fs || 100) + '%';
