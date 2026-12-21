@@ -171,3 +171,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
   flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;
   padding:0!important;box-sizing:border-box!important;
 }
+
+/* ===== توحيد جولة أعمق شاشة ٢١ ديسمبر ===== */
+html body #app#app#app#app#app#app#app#app#app#app .top{border:1px solid var(--ch-hair)!important;border-radius:16px!important;}
+html body #app#app#app#app#app#app#app#app#app#app .df-ax{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}

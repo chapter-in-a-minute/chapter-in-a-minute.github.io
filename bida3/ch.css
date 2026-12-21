@@ -86,3 +86,7 @@ html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#
   background:var(--ch-card)!important;background-image:none!important;
   border-color:var(--ch-hair)!important;box-shadow:var(--ch-sh)!important;
 }
+
+/* ===== توحيد جولة أعمق شاشة ٢١ ديسمبر ===== */
+html body #app#app#app#app#app#app#app#app#app#app .top, html body #app#app#app#app#app#app#app#app#app#app .bd-head{border:1px solid var(--ch-hair)!important;border-radius:16px!important;}
+html body #app#app#app#app#app#app#app#app#app#app .bd-btn{border:1px solid var(--ch-hair)!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}

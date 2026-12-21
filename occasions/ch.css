@@ -137,3 +137,7 @@ html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#v
 }
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .ib,html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #app .tools > .ib{background:var(--ch-card)!important;border-color:var(--ch-hair)!important}
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox textarea,html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #notesBox textarea{background:var(--ch-bg)!important;color:var(--ch-ink)!important}
+
+/* ===== توحيد جولة أعمق شاشة ٢١ ديسمبر: أزرار وكبسولة الاسم ===== */
+html body #app#app#app#app#app#app#app#app#app#app .ib, html body #app#app#app#app#app#app#app#app#app#app .hd{background:var(--ch-card)!important;background-image:none!important;border:1px solid var(--ch-hair)!important;border-radius:999px!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
+html body #app#app#app#app#app#app#app#app#app#app .credit-name{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
