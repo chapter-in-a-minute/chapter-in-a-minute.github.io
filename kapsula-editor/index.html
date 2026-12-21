@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-172648">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-173000">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -1614,7 +1614,10 @@ function makeCanvas(){
       const base=y*wpx*4; let cnt=0;
       for(let x=0;x<wpx;x+=2){
         const i=base+x*4;
-        if(A[i+3]>8 && !(A[i]>246&&A[i+1]>246&&A[i+2]>246)){ if(++cnt>=4){ last=y; break; } }
+        const R=A[i],G2=A[i+1],B2=A[i+2];
+        const isWhite=(R>246&&G2>246&&B2>246);
+        const isFrame=(Math.abs(R-60)<34&&Math.abs(G2-132)<34&&Math.abs(B2-196)<34);
+        if(A[i+3]>8 && !isWhite && !isFrame){ if(++cnt>=4){ last=y; break; } }
       }
     }
     if(last>0){
