@@ -375,7 +375,10 @@
     h += '<div id="sres"></div>';
     h += '<div class="bd-tabs" id="btabs">';
     (IDX.branches || []).forEach(function (b) {
-      var n = b.mode === 'topical' ? topicsOf(b.id).length : countItems(b.id);
+      /* ٢١/١٢/٢٠٢٦: العدّاد يعكس اللي بيتعرض فعلًا — الأبواب اللي فيها بنود بس */
+      var n = b.mode === 'topical' ? topicsOf(b.id).filter(function (t) {
+        return (IDX.items || []).some(function (x) { return x.topic === t.id; });
+      }).length : countItems(b.id);
       h += '<button class="bd-tab" type="button" data-b="' + b.id + '" aria-expanded="false">' +
         '<span>' + esc(b.title) + '</span>' +
         '<small>' + n + ' ' + (b.mode === 'topical' ? pl(n,'باب','بابان','أبواب','بابًا') : pl(n,'عنصر','عنصران','عناصر','عنصرًا')) + '</small></button>';
@@ -468,6 +471,12 @@
     }
     var b = branchOf(t.branch) || {};
     OPENB = t.branch; LASTITEM = t.id; saveLast(t.branch, t.id);
+    if (!list.length) {
+      /* ٢١/١٢/٢٠٢٦ (أمر أبونا): الباب الفاضي مايتعرضش كصفحة فاضية — رسالة ورجوع للباب الأب */
+      return bar(t.title, b.title || '', '#/') +
+        '<div class="empty">الباب ده لسه فاضي — محتواه تحت الإعداد.<br>' +
+        '<button class="bd-x" type="button" onclick="location.hash=\'#/b/' + (t.branch || 'aqida') + '\'">ارجع لـ' + esc(b.title || 'العقيدة') + '</button></div>';
+    }
     var h = bar(t.title, b.title || '', '#/');
     if (t.desc) h += '<div class="bd-head"><p class="bd-lead" style="border:0;padding:0;margin:0">' + esc(t.desc) + '</p></div>';
     h += '<p class="sec-h">عناصر الباب</p>';
