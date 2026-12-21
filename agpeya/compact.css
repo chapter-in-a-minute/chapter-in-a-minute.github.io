@@ -1,0 +1,57 @@
+/* ==========================================================================
+   compact.css — تصغير الستارتين العلويتين في الأجبية (أمر أبونا ٢١ ديسمبر ٢٠٢٦ ١٠:٥٧ م)
+   الهدف: مجموع المنطقتين الثابتتين ≤ ١٧٪ من ارتفاع الشاشة (٣٩٠×٨٤٤ و٣٢٠×٥٦٨).
+   القاعدة: مفيش شيل لأي زرار ولا تغيير وظيفة — مقاسات وحشو وخط وأشكال بس.
+   ========================================================================== */
+
+/* ---------- ١) شريط العنوان ---------- */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar{
+  padding:3px 6px!important;
+  gap:6px!important;
+  min-height:0!important;
+}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .bk{
+  width:36px!important;min-width:36px!important;height:34px!important;min-height:34px!important;
+  padding:0!important;
+}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tt{flex:1 1 auto!important;min-width:0!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tt b{
+  display:block!important;font-size:15px!important;line-height:1.25!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tt i{
+  display:block!important;font-size:11px!important;line-height:1.2!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+  margin-top:1px!important;
+}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tools{gap:4px!important;flex:0 0 auto!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tools .tbtn{
+  width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  padding:0!important;font-size:12px!important;line-height:1!important;border-radius:999px!important;min-height:34px!important;
+  box-sizing:border-box!important;
+}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tools .tbtn.zval{font-size:11px!important}
+
+/* ---------- ٢) صف أزرار الأجزاء تحت العنوان ---------- */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdtop{padding:3px 6px!important;gap:3px!important;min-height:0!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdpartrow{gap:4px!important;margin:0!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdpart{
+  font-size:11px!important;line-height:1.1!important;
+  padding:2px 8px!important;min-height:26px!important;max-height:26px!important;height:26px!important;
+  border-radius:999px!important;box-sizing:border-box!important;
+}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdidx, #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdtop .tbtn{
+  min-height:26px!important;max-height:26px!important;height:26px!important;font-size:11px!important;padding:2px 8px!important;
+}
+
+@media (max-width:359px){
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar{padding:2px 4px!important;gap:4px!important}
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .bk{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important}
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tt b{font-size:13.5px!important}
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tt i{font-size:10px!important}
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tools .tbtn{width:32px!important;min-width:32px!important;max-width:32px!important;height:30px!important;min-height:30px!important;max-height:30px!important;font-size:11px!important}
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdtop{padding:3px 4px!important;gap:3px!important}
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdpart{font-size:10px!important;padding:1px 6px!important;min-height:23px!important;max-height:23px!important;height:23px!important}
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdidx,#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdtop .tbtn{min-height:24px!important;max-height:24px!important;height:24px!important;font-size:10.5px!important}
+}

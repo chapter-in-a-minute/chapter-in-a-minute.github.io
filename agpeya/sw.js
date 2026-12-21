@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'agpeya-20261221-1228';
+const BUILD = 'agpeya-20261221-230224';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -159,7 +159,7 @@ var ASSETS = ['/vcons.css?v=1',
   '/agpeya/ag8.css?v=5',
   './',
   './index.html',
-  './app.css', 'gold.css?v=agpeya-20261220-2203',
+  './app.css', 'gold.css?v=agpeya-20261220-2203', 'compact.css', 'compact.js',
   './app.js',
   './manifest.webmanifest',
   './fonts/amiri400.woff2',
