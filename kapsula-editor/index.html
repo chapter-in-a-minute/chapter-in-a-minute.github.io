@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-172257">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261221-172332">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -996,6 +996,8 @@ function applyRules(out,list,fs){
   return out;
 }
 /* علامة ترقيم لوحدها بتلزق في الكلمة اللي قبلها — مستحيل تطلع في سطر لوحدها */
+/* عبارات قيادة قبل الاقتباس — تبقى بلون المتن مش بلون الآية */
+const LEADIN=/^(كما يقول الكتاب|كما يقول المزمور|كما يقول الرب|كما يقول|كما ورد|كما قال|يقول الكتاب|الكتاب يقول|يقول الرسول|يقول المزمور|يقول القديس[^»]{0,25}|يقول الآب|قال الكتاب)\s*[:،,]?\s*/;
 const PUNCT_ONLY=/^[.،,؛;:؟?!…«»"'\(\)\[\]\{\}\-–—ـ\u064B-\u0652]+$/;
 function gluePunct(toks){
   const out=[];
@@ -1034,6 +1036,18 @@ function itemsOf(text,verses,fs){
       if(head==='**'){ pushWords(m[0].slice(2,-2),true,'navy'); last=re.lastIndex; }
       else if(head==='!!'){ pushWords(m[0].slice(2,-2),true,'quote'); last=re.lastIndex; }
       else {
+        /* ٢١ ديسمبر ٢٠٢٦ (٥:٢٤ م، أبونا): «كلمة كما يقول الكتاب تُكتب زي متن النص ولا تُلوَّن».
+           عبارة القيادة قبل الاقتباس = متن (أسود)، والاقتباس بعدها = آية (نبيتي). */
+        const inner=m[0].slice(1,-1);
+        const lm=LEADIN.exec(inner);
+        if(lm){
+          const leadTxt=lm[0].trim();
+          const restQ=inner.slice(lm[0].length).trim();
+          pushWords(leadTxt,false,null);
+          if(restQ) pushWords(restQ,true,'verse');
+          last=re.lastIndex;
+          continue;
+        }
         last=re.lastIndex;
         const rm=/^\s*\([^)]*\)/.exec(p.slice(last));
         const vref=rm?rm[0].trim():'';
@@ -1477,7 +1491,7 @@ function renderCapsule(ctx,data,S,Hx){
     }
     l.words.forEach(wd=>{
       ctx.font=wFont(wd,fs);
-      ctx.fillStyle=(wd.color&&wd.color.charAt(0)==='#')?wd.color:(wd.pq?C.quoteBlue:(wd.color==='quote'?C.quoteBlue:(wd.color==='navy'?C.navy:'#000')));
+      ctx.fillStyle=(wd.color&&wd.color.charAt(0)==='#')?wd.color:(wd.pq?C.quoteBlue:(wd.color==='quote'?C.quoteBlue:(wd.color==='navy'?C.navy:(wd.color==='verse'?C.verseRed:'#000'))));
       ctx.textAlign='right'; ctx.fillText(wd.text,x,y);
       x-=wd.w+gwd;
     });
