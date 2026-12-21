@@ -309,7 +309,8 @@ function encBody(b, ch, cnum, chkey) {
   const miss = Array.isArray(mp.missing_from_source) ? mp.missing_from_source : [];
   const info = (mp.books || {})[b.id];
   if (miss.indexOf(b.id) >= 0 || !info) return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
-  const rng = (info.ranges || []).find(r => cnum >= r.from && cnum <= r.to) || (info.ranges || [])[0];
+  /* ٢١ ديسمبر ٢٠٢٦: ممنوع fallback أعمى لأول نطاق — كان بيقرا نص كتاب/إصحاح تاني بصمت */
+  const rng = (info.ranges || []).find(r => cnum >= r.from && cnum <= r.to) || null;
   if (!rng) return '<div class="box">هذا السفر غير متوفر في المصدر.</div>';
   const key = b.id + '-' + rng.part;
   if (ENC_PSTATE[key] !== 'ok') {
