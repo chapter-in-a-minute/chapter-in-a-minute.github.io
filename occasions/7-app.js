@@ -2,7 +2,7 @@
 (async () => {
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const ar = n => String(n); /* أرقام إنجليزية (قرار أبونا) */
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   $app.innerHTML = `<div class="wrap"><header class="top"><a class="ib" href="/" aria-label="بيت أبويا">بيت أبويا</a><h1>عظات مناسبات<small>الأعياد والمناسبات</small></h1></header><div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(4)}</div></div>`;

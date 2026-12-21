@@ -12,7 +12,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   var K_SET = 'part4.v1.settings', K_READ = 'part4.v1.read', K_POS = 'part4.v1.pos';
   var TOTAL = 0;
 
-  function ar(n) { return String(n).replace(/\d/g, function (d) { return D[+d]; }); }
+  function ar(n) { return String(n); } /* أرقام إنجليزية (قرار أبونا) */
   function cnt(n, one, two, few, many) {
     if (n === 1) return one;
     if (n === 2) return two;

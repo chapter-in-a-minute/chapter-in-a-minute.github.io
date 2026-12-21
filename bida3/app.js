@@ -633,7 +633,7 @@
     var href = '/chapter/#/b/' + encodeURIComponent(ctx.b) + '/' + encodeURIComponent(ctx.c);
     return '<a class="bd-chback" href="' + ea(href) + '">' +
       '<span class="ic">↩</span><span>رجوع لإصحاح</span>' +
-      '<small>الإصحاح ' + esc(String(ctx.c).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; })) + '</small></a>';
+      '<small>الإصحاح ' + esc(String(ctx.c)) + '</small></a>';
   }
 
   function itemView(id) {

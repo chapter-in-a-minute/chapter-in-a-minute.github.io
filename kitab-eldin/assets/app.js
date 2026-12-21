@@ -199,7 +199,7 @@
   });
 
   var AR = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
-  function toAr(s){ return String(s||'').replace(/[0-9]/g, function(d){ return AR[d]; }); }
+  function toAr(s){ return String(s||''); } /* أرقام إنجليزية (قرار أبونا) */
   function norm(s){
     return String(s||'')
       .replace(/[\u064B-\u0652\u0670\u0640]/g,'')

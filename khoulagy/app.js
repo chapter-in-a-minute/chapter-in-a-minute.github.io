@@ -308,7 +308,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (n >= 3 && n <= 10) return f[2];
     return f[3];
   }
-  function arDigits(x) { return String(x).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function arDigits(x) { return String(x); } /* أرقام إنجليزية (قرار أبونا) */
   function arCount(n, f) {
     n = Math.abs(Math.round(+n || 0));
     if (n === 2) return f[1];
