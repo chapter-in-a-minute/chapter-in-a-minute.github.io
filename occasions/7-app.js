@@ -122,7 +122,7 @@
   addEventListener('scroll', () => { const d = document.documentElement, m = d.scrollHeight - d.clientHeight; pg.style.transform = 'scaleX(' + (m > 0 ? Math.min(1, d.scrollTop / m) : 0) + ')'; }, { passive: true });
   window.addEventListener('hashchange', route);
   route();
-  if ('serviceWorker' in navigator) { try { await navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  if ('serviceWorker' in navigator) { try { await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); } catch (e) {} }
 })();
 
 /* زر «أعلى» للصفحات الطويلة — يظهر بعد التمرير ويرجع لأول الصفحة */

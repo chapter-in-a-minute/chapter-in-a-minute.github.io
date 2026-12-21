@@ -1105,7 +1105,8 @@
     }, true);
 
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').then(function (reg) {
+      /* ٢١ ديسمبر ٢٠٢٦: updateViaCache:'none' — ملف التحكّم مايتخدش من كاش HTTP */
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
         if (reg.waiting) arm();
         reg.addEventListener('updatefound', function () {
           var w = reg.installing;
