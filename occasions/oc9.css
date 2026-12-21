@@ -1,17 +1,67 @@
-html body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){left:auto!important;right:12px!important;font-size:0!important;line-height:0!important}
-html body header.top #tb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){right:auto!important;left:12px!important}
-html body header.top #backPill svg.bkar:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2),
-html body header.top #backPill svg:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){display:none!important}
-html body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after{content:''!important;display:block!important;position:static!important;
-  width:9px!important;height:9px!important;border-radius:0!important;margin:0!important;background:none!important;
-  border:0!important;border-top:2.5px solid currentColor!important;border-right:2.5px solid currentColor!important;
-  transform:rotate(45deg)!important}
-html body a.appbar-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){display:none!important}
-html body .totop:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
-html[data-theme="dark"] body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2),
-html[data-theme="night"] body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2),
-body.dark header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){font-size:0!important;line-height:0!important}
-html[data-theme="dark"] body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after,
-html[data-theme="night"] body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after,
-body.dark header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after{content:''!important;display:block!important;width:9px!important;height:9px!important;position:static!important;
-  border:0!important;border-top:2.5px solid currentColor!important;border-right:2.5px solid currentColor!important;transform:rotate(45deg)!important}
+/* oc9 — مناسبات: زر الرجوع يمين · الأدوات شمال · نص القراءة يتكبّر مع A+
+   بيدخل بعد آخر شيت في التطبيق. مبني على قياس حيّ (390/768/1024 · نهار وليل). */
+
+/* 1) زر الرجوع: يمين، دايرة 44×44، سهم › (::after بحدين — مش svg بيتقلب في RTL) */
+html body #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
+  position:absolute!important;
+  right:12px!important;left:auto!important;
+  top:10px!important;transform:none!important;
+  width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  padding:0!important;border-radius:999px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  font-size:0!important;line-height:0!important;letter-spacing:0!important;
+  text-indent:0!important;overflow:hidden!important;z-index:61!important;
+}
+html body #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb) > svg,
+html body #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb) > img{
+  display:none!important;
+}
+html body #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb)::before{
+  content:none!important;display:none!important;
+}
+html body #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb)::after{
+  content:""!important;display:block!important;
+  width:9px!important;height:9px!important;
+  border-top:2.2px solid currentColor!important;
+  border-right:2.2px solid currentColor!important;
+  border-radius:1px!important;
+  transform:rotate(45deg)!important;
+  margin-left:-2px!important;
+  flex:none!important;
+}
+
+/* 2) زر الوضع على الشمال */
+html body header.top #tb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb),
+html body #tb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
+  position:absolute!important;
+  left:12px!important;right:auto!important;
+  top:10px!important;transform:none!important;
+  width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  padding:0!important;z-index:61!important;
+}
+
+/* 3) شريط الشيب العلوي: زر الرجوع المكرر يختفي (كان 80×36 ويتراكب) */
+html body .appbar-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb),
+html body a.appbar-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+
+/* 4) الزوم: v7.css بيثبّت .sermon .item .ix على 22.5px من غير معامل --fsn،
+      فالنسبة بتتغيّر والنص ما بيكبرش. الأساس المقيس عند 100% = 22.5px بالظبط. */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb)
+  .sermon .item .ix{
+  font-size:calc(22.5px * var(--fsn,100) / 100)!important;
+  line-height:var(--v7-lh,1.45)!important;
+}
+/* الاقتباسات الآبائية داخل العظة بنفس الأساس */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb)
+  .sermon .wit p{
+  font-size:calc(22.5px * var(--fsn,100) / 100)!important;
+}
+
+/* 5) هدف لمس 44×44 لأزرار القراءة الصغيرة (A− / A+ / التباعد / المفضلة) */
+html body .sermon .tools .ib:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
+  min-width:44px!important;min-height:44px!important;
+}
