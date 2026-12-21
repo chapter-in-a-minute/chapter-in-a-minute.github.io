@@ -111,7 +111,7 @@
     h += '<div class="aqt-head">' +
       '<img src="icons/icon-192.png" alt="" width="72" height="72">' +
       '<h1>عقيدتنا الأرثوذكسية</h1>' +
-      '<p>محاور العقيدة القبطية الأرثوذكسية — من الكتاب والآباء وكتّاب كنيستنا. وأبواب العقيدة الـ١٥ (٥٨٥ بندًا) بقت في تطبيق الدفاعيات.</p>' +
+      '<p>محاور العقيدة القبطية الأرثوذكسية — من الكتاب والآباء وكتّاب كنيستنا. وأبواب العقيدة الـ15 (585 بندًا) بقت في تطبيق الدفاعيات.</p>' +
       '</div>';
     if (last && last.t && (last.b || last.id)) {
       var href = last.b ? ('#/aq/i/' + last.b + '/' + ea(last.k)) : ('#/aq/h/' + ea(last.id));
@@ -147,7 +147,7 @@
     });
     h += '</div>';
     h += '<a class="aqt-card aqt-moved" href="https://chapter-in-a-minute.github.io/defa3iyat/#/aq">' +
-      '<span class="aqt-num">585</span><span class="aqt-ct">أبواب العقيدة الـ١٥</span>' +
+      '<span class="aqt-num">585</span><span class="aqt-ct">أبواب العقيدة الـ15</span>' +
       '<span class="aqt-cm">انتقلت إلى تطبيق الدفاعيات — افتحها من هناك</span></a>';
     h += '<a class="aqt-card aqt-spcard" href="#/aq/sproul"><span class="aqt-num">RC</span><span class="aqt-ct">آر سي سبرول</span><span class="aqt-cm">18 اقتباسًا مشتركة</span></a>';
     h += '<div class="aqt-foot">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</div>';
