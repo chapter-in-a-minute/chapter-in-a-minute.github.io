@@ -1,0 +1,17 @@
+html body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){left:auto!important;right:12px!important;font-size:0!important;line-height:0!important}
+html body header.top #tb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){right:auto!important;left:12px!important}
+html body header.top #backPill svg.bkar:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2),
+html body header.top #backPill svg:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){display:none!important}
+html body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after{content:''!important;display:block!important;position:static!important;
+  width:9px!important;height:9px!important;border-radius:0!important;margin:0!important;background:none!important;
+  border:0!important;border-top:2.5px solid currentColor!important;border-right:2.5px solid currentColor!important;
+  transform:rotate(45deg)!important}
+html body a.appbar-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){display:none!important}
+html body .totop:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+html[data-theme="dark"] body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2),
+html[data-theme="night"] body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2),
+body.dark header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){font-size:0!important;line-height:0!important}
+html[data-theme="dark"] body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after,
+html[data-theme="night"] body header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after,
+body.dark header.top #backPill:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after{content:''!important;display:block!important;width:9px!important;height:9px!important;position:static!important;
+  border:0!important;border-top:2.5px solid currentColor!important;border-right:2.5px solid currentColor!important;transform:rotate(45deg)!important}
