@@ -1,6 +1,6 @@
 {
- "version": "4fe79ca20ee7949f",
- "generated": "2026-12-21T13:18:14Z",
+ "version": "0e4aca818e67986f",
+ "generated": "2026-12-21T22:15:27Z",
  "bundles": [
   {
    "id": "chapters-gen-1",
@@ -11697,9 +11697,9 @@
     "num",
     "de"
    ],
-   "bytes": 656966,
-   "gz": 139660,
-   "hash": "1bd78397cb137895"
+   "bytes": 632850,
+   "gz": 136054,
+   "hash": "5f390633045feb96"
   },
   {
    "id": "khelfa-1",
@@ -11880,9 +11880,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 1058569,
-   "gz": 206186,
-   "hash": "4beba5568576b44e"
+   "bytes": 1017259,
+   "gz": 203504,
+   "hash": "8820544e94b72cd4"
   },
   {
    "id": "khelfa-2",
@@ -12023,9 +12023,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 790317,
-   "gz": 161108,
-   "hash": "cd4b3e8443a7fce2"
+   "bytes": 757666,
+   "gz": 157872,
+   "hash": "bc3e6a48bf21e307"
   },
   {
    "id": "khelfa-3",
@@ -12250,9 +12250,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 940989,
-   "gz": 207325,
-   "hash": "74f7899d4df705e7"
+   "bytes": 901492,
+   "gz": 203767,
+   "hash": "f60d043e4a57e8a9"
   },
   {
    "id": "khelfa-4",
@@ -12378,9 +12378,9 @@
     "luk",
     "joh"
    ],
-   "bytes": 362651,
-   "gz": 101706,
-   "hash": "1cb792dcbc1592ef"
+   "bytes": 351571,
+   "gz": 99327,
+   "hash": "05f73413aa6448bb"
   },
   {
    "id": "khelfa-5",
@@ -12567,9 +12567,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 461932,
-   "gz": 70148,
-   "hash": "c2a7fe6e94846c9b"
+   "bytes": 437206,
+   "gz": 68101,
+   "hash": "2dd2cf23542663e6"
   },
   {
    "id": "khelfa-6",
@@ -12718,9 +12718,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 85215,
-   "gz": 24746,
-   "hash": "9bd8bbd6355f0d51"
+   "bytes": 80803,
+   "gz": 23597,
+   "hash": "f70c8776c6725c1f"
   },
   {
    "id": "khelfa-7",
