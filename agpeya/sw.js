@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'agpeya-20261221-1031';
+const BUILD = 'agpeya-20261221-1053';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -156,7 +156,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 var ASSETS = ['/vcons.css?v=1',
-  '/agpeya/ag8.css?v=3',
+  '/agpeya/ag8.css?v=4',
   './',
   './index.html',
   './app.css', 'gold.css?v=agpeya-20261220-2203',
