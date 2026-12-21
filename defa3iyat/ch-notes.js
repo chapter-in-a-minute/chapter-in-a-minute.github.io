@@ -39,8 +39,8 @@
 
   /* مفتاح العظة من الهاش: #/d/<sec>/<ti>/<i> */
   function key() {
-    var m = String(location.hash || '').match(/^#\/aq\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)/);
-    return m ? m[1] + '/' + m[2] : null;
+    var m = String(location.hash || '').match(/^#\/(aq|i)\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)/);
+    return m ? m[1] + '/' + m[2] + '/' + m[3] : null;
   }
 
   function wire(k) {
