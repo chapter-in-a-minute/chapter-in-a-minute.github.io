@@ -23,10 +23,21 @@ if (bumpIdx >= 0) {
   if (!prefix || prefix.startsWith('--')) { console.error('stamp: --bump محتاج اسم التطبيق، مثال: --bump chapter'); process.exit(2); }
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hour12: false
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
   }).formatToParts(new Date());
   const g = (t) => (parts.find((x) => x.type === t) || {}).value;
-  const stamp = `${prefix}-${g('year')}${g('month')}${g('day')}-${g('hour')}${g('minute')}`;
+  /* ٢١ ديسمبر ٢٠٢٦: الثواني + حارس ضد التكرار.
+     البصمة داخلة في اسم كاش القشرة (sw.js: SHELL='ekhah-shell-'+BUILD) وفي مفتاح كل طلب،
+     فنشرين في نفس الدقيقة كانوا بيدّوا نفس المفتاح والعميل يفضل على القشرة القديمة. */
+  let stamp = `${prefix}-${g('year')}${g('month')}${g('day')}-${g('hour')}${g('minute')}${g('second')}`;
+  {
+    const swNow = fs.existsSync(root + '/sw.js') ? fs.readFileSync(root + '/sw.js', 'utf8') : '';
+    const cur = (swNow.match(/const BUILD = '([^']+)';/) || swNow.match(/const V='([^']+)';/) || [])[1];
+    const seen = /const PREV = \[([^\]]*)\]/.test(swNow) ? swNow.match(/const PREV = \[([^\]]*)\]/)[1] : '';
+    if (cur === stamp || seen.indexOf("'" + stamp + "'") >= 0) {
+      stamp = stamp + '-' + Date.now().toString(36).slice(-4);
+    }
+  }
   const swP = root + '/sw.js';
   const htmlP = root + '/index.html';
   let wrote = [];
