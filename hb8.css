@@ -94,3 +94,8 @@ html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(
 html[data-theme="dark"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name,
 html[data-theme="night"] body :not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name{
   color:#D9B978!important;-webkit-text-fill-color:#D9B978!important}
+
+
+/* ٢١ ديسمبر ٢٠٢٦: خلفية html في الوضع الليلي — كانت فاضلة فاتحة (#F5EFE3) والجسم غامق،
+   فكان ممكن يبان شريط فاتح مع السحب (overscroll) على iOS. */
+html[data-theme="dark"], html[data-theme="night"]{background:#171310!important}
