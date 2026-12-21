@@ -23,11 +23,23 @@
       document.addEventListener('visibilitychange', function () { if (!document.hidden) upd(r); });
       setInterval(function () { upd(r); }, 5 * 60 * 1000);
     }
-    navigator.serviceWorker.getRegistration().then(function (reg) {
+    /* ٢١ ديسمبر ٢٠٢٦ (٧:٢٨ م): السبب الجذري لأعطال «أزرار وتابات مش شغالة».
+       getRegistration() المجرّدة بترجّع أي تسجيل بيغطي الصفحة — ولو الروت (scope /) كان
+       مغطّيها، كنا بنعمل update() عليه وننسى نسجّل sw.js بتاع التطبيق، فيفضل المستخدم
+       على كاش الروت ونسخة قديمة من التطبيق. دلوقتي: بنقبل بس التسجيل اللي scope بتاعه
+       هو مجلد التطبيق نفسه، وإلا بنسجّل sw.js بتاعه. */
+    var scopeUrl = new URL('./', location.href).href;
+    function own() {
+      return navigator.serviceWorker.getRegistration(scopeUrl).then(function (reg) {
+        return (reg && reg.scope === scopeUrl) ? reg : null;
+      });
+    }
+    own().then(function (reg) {
       if (reg) { wire(reg); return; }
-      navigator.serviceWorker.register(url, { updateViaCache: 'none' }).then(wire).catch(function () { });
+      return navigator.serviceWorker.register(url, { scope: './', updateViaCache: 'none' })
+        .then(wire).catch(function () { });
     }).catch(function () {
-      navigator.serviceWorker.register(url, { updateViaCache: 'none' }).then(wire).catch(function () { });
+      navigator.serviceWorker.register(url, { scope: './', updateViaCache: 'none' }).then(wire).catch(function () { });
     });
   } catch (e) { }
 })();

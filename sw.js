@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hub-20261221-164535';
+const BUILD = 'hub-20261221-192800';
 const SHELL = 'hub-shell-' + BUILD;
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -185,7 +185,7 @@ function appNotice() { return new Response(APP_NOTICE_HTML, { status: 200, heade
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
 /* الكاش العام للتحميل الكامل: بيحمل مسارات التطبيقات لما عاملها ما يخدمهاش. */
-const OFF_CACHE = 'hub-offline-v1';
+const OFF_CACHE = 'hub-offline-' + BUILD; /* 21 Dec 2026: tied to the build, was a fixed name that never refreshed */
 let DUPMAP = null;
 async function dupTarget(pathname) {
   if (DUPMAP === null) {
