@@ -1528,6 +1528,7 @@ function viewIndex() {
   <p class="cap">نص الآيات بترجمة فان دايك: ${ar(canon().length)} سفرًا و${ar(totalCh())} إصحاحًا.</p>
   <p class="cap">مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتفاسير متعددة لكل إصحاح.</p>
   <p class="cap" id="editionNote">نصوص الأسفار القانونية الثانية والمزمور ١٥١ مأخوذة من الترجمات الكاثوليكية العربية للكتاب المقدس (الترجمة اليسوعية)، عدا نص الآيات الأساسي فمن ترجمة فان دايك (ebible.org). سيراخ والحكمة: الترجمة اليسوعية القديمة (١٨٧٧م). يهوديت والمزمور ١٥١: الترجمة اليسوعية.</p>
+  <p class="cap" id="editionNoteEn">الترجمة الإنجليزية: KJV (ملك عام). طوبيا: Douay-Rheims (Challoner). مزمور ١٥١: Brenton (السبعينية الإنجليزية).</p>
   <div class="actions"><button class="btn" id="aboutBtn" type="button">عن التطبيق</button></div>`, null, true);
     /* ١٩ ديسمبر ٢٠٢٦ (أبونا): السهمين أزرار فعلية تفتح كارطة العهد بتاعتها */
     document.querySelectorAll('#dtDeep .darb').forEach(function (b) {
