@@ -394,7 +394,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
           tt++;
           if (/^[\d\u0660-\u0669\s\-\u2013\u2014.:+\/%\u066b]+$/.test(tx) && tx.length <= 14) nc++;
         }
-        isNum[j] = tt > 0 && nc === tt;
+        /* 80% of the non-empty cells are numeric -> treat the column as numeric */
+        isNum[j] = tt > 0 && (nc / tt) >= 0.8;
       }
       for (j = 0; j < cols; j++) (isNum[j] ? numIdx : txtIdx).push(j);
       if (numIdx.length && txtIdx.length) {

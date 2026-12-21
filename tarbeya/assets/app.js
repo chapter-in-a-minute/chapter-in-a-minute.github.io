@@ -201,11 +201,25 @@
     store('td3-z', String(z));
     syncTools();
   }
-  function lh(){ var v = parseFloat(getComputedStyle(root).getPropertyValue('--lh')); return (v && v>1 && v<3) ? v : 1.4; }
+  /* 21 Dec 2026 (أبونا): /v7.css بيحط --lh: var(--v7-lh)!important فالكتابة على --lh بتضيع،
+     وlh() كانت بتقرا 1.45 المحسوبة فـindexOf بترجّع -1 → الزر بيلف على نفس الرقم.
+     الحل: نقرا ونكتب --v7-lh (اللي بيكسب) وكمان --lh احتياطي. */
+  function lh(){
+    var v = parseFloat(getComputedStyle(root).getPropertyValue('--v7-lh'));
+    if (!(v && v > 1 && v < 3)) v = parseFloat(getComputedStyle(root).getPropertyValue('--lh'));
+    return (v && v > 1 && v < 3) ? v : 1.4;
+  }
   var LHS = [1.4, 1.7, 2.0];
-  function cycleLH(){
-    var i = LHS.indexOf(lh()); var n = LHS[(i+1) % LHS.length];
+  function applyLH(n){
+    root.style.setProperty('--v7-lh', n);
     root.style.setProperty('--lh', n);
+  }
+  try { var _slh = parseFloat(localStorage.getItem('td3-lh')); if (_slh > 1 && _slh < 3) applyLH(_slh); } catch (e) { }
+  function cycleLH(){
+    var cur = lh(), i = LHS.indexOf(cur);
+    if (i < 0) { var best = 0; LHS.forEach(function (x, k) { if (Math.abs(x - cur) < Math.abs(LHS[best] - cur)) best = k; }); i = best; }
+    var n = LHS[(i + 1) % LHS.length];
+    applyLH(n);
     store('td3-lh', String(n));
     syncTools();
   }
