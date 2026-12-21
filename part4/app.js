@@ -46,6 +46,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   if (typeof st.snd !== 'boolean') st.snd = true;
   function applySettings() {
     document.documentElement.style.setProperty('--fs', st.fs + 'px');
+    /* v7 بياخد التكبير من --fsn ومن localStorage['v7.fs'] — النسبة مش البكسل */
+    var fsPct = Math.round(st.fs / BASE * 100);
+    document.documentElement.style.setProperty('--fsn', String(fsPct));
+    try { localStorage.setItem('v7.fs', String(fsPct)); } catch (e) { }
     document.documentElement.style.setProperty('--lh', String(st.lh));
     try{if(JSON.parse(localStorage.getItem(K_SET)||'{}').night==null) st.night = !!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);}catch(e){} /* ١٧ ديسمبر ٢٠٢٦: اتباع النظام لو مفيش اختيار متخزّن */
     document.documentElement.setAttribute('data-theme', st.night ? 'night' : 'day');
