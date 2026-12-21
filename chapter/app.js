@@ -312,7 +312,10 @@ function encBody(b, ch, cnum, chkey) {
   /* ٢١ ديسمبر ٢٠٢٦: ممنوع fallback أعمى لأول نطاق — كان بيقرا نص كتاب/إصحاح تاني بصمت */
   const rng = (info.ranges || []).find(r => cnum >= r.from && cnum <= r.to) || null;
   /* ٢١ ديسمبر ٢٠٢٦: رسالتين مختلفتين — السفر مالوش مدخل خالص ≠ الإصحاح ده مالوش مدخل */
-  if (!rng) return '<div class="box">لا يوجد مدخل لهذا الإصحاح في الموسوعة.</div>';
+  /* ٢١ ديسمبر ٢٠٢٦: الصندوق يظهر بس لما الإصحاح المعروض هو نفسه اللي مالوش مدخل —
+     قبل كده كان بيطلع صندوق «لا يوجد مدخل» جوه إصحاح فيه أقسام فعلًا (مار ١٥) */
+  const isShownCh = String(cnum) === String(chkey);
+  if (!rng) return isShownCh ? '<div class="box">لا يوجد مدخل لهذا الإصحاح في الموسوعة.</div>' : '';
   const key = b.id + '-' + rng.part;
   if (ENC_PSTATE[key] !== 'ok') {
     if (ENC_PSTATE[key] === undefined) getEncPart(b.id, rng.part).then(() => { if (curTab === 'tafsir' && tfInterp === 'enc') viewChapter(b, ck(ch), true); });
@@ -322,7 +325,7 @@ function encBody(b, ch, cnum, chkey) {
   const part = ENC_PARTS[key] || [];
   const entry = part.find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || part.find(x => String(x.n) === String(cnum));
   const SEC = (entry && entry.sections) || [];
-  if (!SEC.length) return '<div class="box">لا يوجد مدخل للموسوعة في هذا الإصحاح.</div>';
+  if (!SEC.length) return isShownCh ? '<div class="box">لا يوجد مدخل للموسوعة في هذا الإصحاح.</div>' : '';
   return '<div class="encwrap"><input class="find" data-find="enc" placeholder="ابحث في الموسوعة الكنسية" aria-label="بحث في الموسوعة الكنسية"><div class="tfs">'
     + SEC.map(sc => {
       const h = String(sc.h || '').trim();
