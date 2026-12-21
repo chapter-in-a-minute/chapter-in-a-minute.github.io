@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'khoulagy-20261220-2203';
+const BUILD = 'khoulagy-20261221-1032';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -156,6 +156,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 var ASSETS = ['/vcons.css?v=1',
+  '/khoulagy/kh8.css?v=1',
   './',
   './index.html',
   './app.css','./gold.css?v=khoulagy-20261220-1335','./fonts/noto-coptic-400.woff2',
