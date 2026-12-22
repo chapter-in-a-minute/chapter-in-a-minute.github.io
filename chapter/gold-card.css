@@ -22,14 +22,11 @@
 
 /* ---------- ١) الألوان: نهاري ---------- */
 
-
 /* ---------- ٢) الألوان: ليلي (نفس الاتجاه بدرجة أهدى) ---------- */
-
 
 /* ---------- ٣) الورق ---------- */
 html{background:var(--gc-paper)}
 html body{background:var(--gc-paper)!important;color:var(--gc-ink)!important}
-::selection{background:rgba(217,185,120,.35)}
 
 /* ---------- ٤) الستارة: نبيتي بحرف ذهبي ---------- */
 html body #app#app#app#app#app#app > header.top[data-appbar]{
@@ -72,7 +69,6 @@ html body #app#app#app#app#app#app header.top[data-appbar] #backPill{
   border-radius:999px!important;
   font-weight:700;
 }
-html body #app#app#app#app#app#app header.top[data-appbar] .tbtn:active{background:rgba(232,201,138,.18)!important}
 html body #app#app#app#app#app#app header.top[data-appbar] .ib img{border-color:rgba(232,201,138,.75)!important}
 /* «اسمع العظة»: كارت كريمي صغير جوه الستارة */
 html body #app#app#app#app#app#app header.top[data-appbar] .ytb{
@@ -81,12 +77,6 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb{
   border:1px solid var(--gc-btn-line)!important;
   color:var(--gc-btn-ink)!important;
   box-shadow:0 2px 8px rgba(0,0,0,.22)!important;
-}
-html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytlbl,
-html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd,
-html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytt{
-  color:var(--gc-btn-ink)!important;
-  -webkit-text-fill-color:var(--gc-btn-ink)!important;
 }
 
 /* ---------- ٥) الأزرار: بيضاوية، بنفس العرض، في صف واحد ---------- */
@@ -168,12 +158,6 @@ html body #app#app#app#app#app#app .rrow2 .btn{
   box-shadow:var(--gc-card-shadow)!important;
   font-size:calc(13.5px*var(--z))!important;
 }
-html body #app#app#app#app#app#app .rrow2 .btn.on{
-  background:var(--gc-btn-on-bg)!important;
-  border-color:var(--gc-btn-on-bg)!important;
-  color:var(--gc-btn-on-ink)!important;
-  -webkit-text-fill-color:currentColor!important;
-}
 html body #app#app#app#app#app#app .rrow2 .btn .ti{width:16px!important;height:16px!important}
 
 html body #app#app#app#app#app#app .rnav{gap:6px!important}
@@ -243,12 +227,6 @@ html body #app#app#app#app#app#app #vlist .v > b{
   -webkit-text-fill-color:currentColor!important;
   font-size:calc(14.4px*var(--z))!important;
 }
-html body #app#app#app#app#app#app #vlist .v:hover{background:var(--gc-card-bg)!important}
-html body #app#app#app#app#app#app #vlist .v.sel{
-  background:var(--gc-card-bg)!important;
-  border-color:var(--gc-btn-line)!important;
-  box-shadow:inset 3px 0 0 var(--gc-title),var(--gc-verse-shadow,var(--gc-card-shadow))!important;
-}
 
 /* ---------- ٨) باقي أسطح الصفحة: نفس الورق والإطار ---------- */
 html body #app#app#app#app#app#app .pcard.chpc,
@@ -287,7 +265,6 @@ html body #app#app#app#app#app#app input[type=search]{
   -webkit-text-fill-color:currentColor!important;
   box-shadow:var(--gc-card-shadow)!important;
 }
-html body #app#app#app#app#app#app .find::placeholder{color:var(--ink2)!important;opacity:.8}
 
 /* ---------- ٩) العناوين والفوتر ---------- */
 html body #app#app#app#app#app#app h2.ch-title,
@@ -296,8 +273,6 @@ html body #app#app#app#app#app#app h3{
   color:var(--gc-title)!important;
   -webkit-text-fill-color:currentColor!important;
 }
-html body #app#app#app#app#app#app footer.appcredit p{color:var(--ink2)!important}
-html body #app#app#app#app#app#app footer.appcredit .credit-name{color:var(--gc-title)!important}
 
 /* ---------- ١٠) شريط التنزيل وزر الطلوع ---------- */
 #syncbar{background:var(--gc-curtain)!important;color:var(--gc-curtain-ink)!important;box-shadow:0 8px 24px rgba(60,20,25,.28)!important}
@@ -360,7 +335,6 @@ html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ib.bk im
   width:44px!important;height:44px!important;border-radius:12px!important;
   border:1px solid rgba(232,201,138,.75)!important;display:block!important;
 }
-html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ib.bk .bl{display:none!important}
 html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .zsb{
   order:4!important;flex:0 0 auto!important;
   width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
@@ -377,10 +351,6 @@ html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ttlwrap 
 html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ttlwrap p{
   text-align:center!important;
 }
-html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ytb{
-  order:7!important;flex:0 0 auto!important;width:auto!important;max-width:100%!important;
-  margin:0 auto!important;
-}
 
 /* ---------- ١٣) تابات المفسّرين: نفس شكل التابات الستة، صفّين بالكتير ----------
    قرار أبونا ١٨ ديسمبر ٢٠٢٦: اسم مفرد مختصر في التاب، والاسم الكامل في المتن،
@@ -395,50 +365,10 @@ html body #app#app#app#app#app#app .tfwho{
   background:transparent!important;
   align-items:stretch!important;
 }
-html body #app#app#app#app#app#app .tfwho .who{
-  min-width:0!important;
-  min-height:var(--tf-minh,44px)!important;
-  height:100%!important;
-  padding:5px 3px!important;
-  display:grid!important;
-  place-items:center!important;
-  text-align:center!important;
-  overflow-wrap:normal!important;
-  word-break:normal!important;
-  hyphens:none!important;
-  border-radius:999px!important;
-  border:1px solid var(--gc-btn-line)!important;
-  background:var(--gc-btn-bg)!important;
-  background-image:none!important;
-  color:var(--gc-btn-ink)!important;
-  -webkit-text-fill-color:currentColor!important;
-  font-family:var(--font-pt)!important;
-  font-weight:700!important;
-  font-size:min(calc(12.5px*var(--z)),13.5px)!important;
-  line-height:1.2!important;
-  box-shadow:var(--gc-card-shadow)!important;
-  white-space:normal!important;
-  overflow:hidden!important;
-  line-height:1.15!important;
-}
 /* نسخة (ب): سطر واحد */
 html body #app#app#app#app#app#app .tfwho.tfnowrap .who{
   white-space:normal!important;
   overflow-wrap:anywhere;
-}
-html body #app#app#app#app#app#app .tfwho .who.on{
-  background:var(--gc-btn-on-bg)!important;
-  border-color:var(--gc-btn-on-bg)!important;
-  color:var(--gc-btn-on-ink)!important;
-  -webkit-text-fill-color:currentColor!important;
-  box-shadow:0 4px 12px rgba(109,34,48,.26)!important;
-}
-html body #app#app#app#app#app#app .tfwho .who[hidden]{display:none!important}
-html body #app#app#app#app#app#app .tfwho .who[data-tfmore]{
-  grid-column:1 / -1!important;
-  border-style:dashed!important;
-  padding:6px 10px!important;
-  font-size:min(calc(13px*var(--z)),14px)!important;
 }
 
 /* سطر المصدر تحت كل سكشن: الاسم الكامل زي ما هو في النص */
@@ -484,22 +414,6 @@ html body #app#app#app#app#app#app .tfwrap p.cap.tfsrclink{
   color:var(--ink2)!important;
   -webkit-text-fill-color:currentColor!important;
 }
-html body #app#app#app#app#app#app .tfwrap p.cap.tfsrclink a{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  min-height:44px!important;
-  padding:0 18px!important;
-  border:1px solid var(--gc-btn-line)!important;
-  border-radius:999px!important;
-  background:var(--gc-card-bg)!important;
-  color:var(--gc-title)!important;
-  -webkit-text-fill-color:currentColor!important;
-  font-weight:700!important;
-  font-size:calc(14px*var(--z))!important;
-  text-decoration:none!important;
-  box-shadow:var(--gc-card-shadow)!important;
-}
 
 /* شيت «كل المفسّرين» */
 #tfwsh .tfws{
@@ -511,30 +425,6 @@ html body #app#app#app#app#app#app .tfwrap p.cap.tfsrclink a{
   margin:6px 0 10px;
   padding:2px;
 }
-#tfwsh .tfws .who{
-  flex:0 1 auto!important;
-  min-height:44px!important;
-  display:inline-flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:1px!important;
-  padding:6px 10px!important;
-  border-radius:14px!important;
-  border:1px solid var(--gc-btn-line)!important;
-  background:var(--gc-btn-bg)!important;
-  color:var(--gc-btn-ink)!important;
-  -webkit-text-fill-color:currentColor!important;
-  font-family:var(--font-pt)!important;
-  font-size:calc(13.5px*var(--z))!important;
-  font-weight:700!important;
-}
-#tfwsh .tfws .who.on{
-  background:var(--gc-btn-on-bg)!important;
-  color:var(--gc-btn-on-ink)!important;
-  border-color:var(--gc-btn-on-bg)!important;
-}
-#tfwsh .tfwn{font-size:calc(10.5px*var(--z))!important;font-weight:400!important;opacity:.75}
 
 /* ---------- ١٤) نفس الإخراج في بقية شاشات إصحاح ---------- */
 /* كروت الفهرس والنتائج والأقسام: ظل ورقي هادئ، مع إبقاء ألوان الحالات وعلامات الأقسام. */
@@ -551,12 +441,6 @@ html body #app#app#app#app#app#app :is(.card .nm,.bcard .bn,.cd-h .cd-t,.aqcard 
   white-space:normal!important;
   overflow-wrap:anywhere;
   text-overflow:clip!important;
-}
-html body #app#app#app#app#app#app .grid > a.card .nm{
-  display:block!important;
-  -webkit-line-clamp:unset!important;
-  max-block-size:none!important;
-  overflow:visible!important;
 }
 /* الأزرار النظيرة في صف واحد وبمقاس متساوٍ، من غير تغيير وظائف الأزرار أو ترتيبها. */
 html body #app#app#app#app#app#app main > .actions{
@@ -581,15 +465,7 @@ html body #app#app#app#app#app#app .khchips{
   grid-template-columns:repeat(5,minmax(0,1fr));
   gap:5px!important;
 }
-html body #app#app#app#app#app#app .khchips .kfc{
-  min-inline-size:0!important;
-  height:auto!important;
-  padding-inline:3px!important;
-  white-space:normal!important;
-  overflow-wrap:anywhere;
-}
 @media(min-width:700px){
-  html body #app#app#app#app#app#app .khchips{grid-template-columns:repeat(10,minmax(0,1fr))}
 }
 
 /* نافذة الآية: نفس الكارت، مع إبقاء التظليل والإرسال والنسخ كما هي. */
@@ -600,18 +476,7 @@ html body .shw .sh .shv{
   border-radius:var(--gc-r-inner)!important;
   box-shadow:var(--gc-verse-shadow,var(--gc-card-shadow));
 }
-html body .shw .sh .vacts{display:flex;flex-wrap:nowrap;gap:5px}
-html body .shw .sh .vacts .btn{
-  flex:1 1 0;
-  min-inline-size:0;
-  padding-inline:5px;
-  border-radius:999px!important;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  text-align:center;
-}
 @media(max-width:480px){
-  html body .shw .sh .vacts .btn{flex-direction:column;gap:3px;padding-block:6px}
 }
 
 /* أسماء الغلاف والستارة الصغيرة تظل مقروءة بالكامل عند العرض الضيق. */
@@ -653,15 +518,6 @@ html body #zsh .pn .zrow .btn{
   padding-inline:5px!important;
   white-space:normal!important;
 }
-html body #zsh .pn .btn.zdone{
-  border-radius:999px!important;
-  color:var(--gc-curtain-ink)!important;
-  -webkit-text-fill-color:var(--gc-curtain-ink)!important;
-}
-html body #zsh .pn .zrow:has(> [data-zz]){
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-}
 /* شريط التنزيل لا يغطي زر «تم» أو أي تحكم داخل النافذة المفتوحة. */
 html body:has(.zsh.open,.shw.open,.pshw.open,#tfwsh.open,#aboutOverlay:not([hidden])) #syncbar{
   visibility:hidden!important;
@@ -679,8 +535,6 @@ html body:has(.zsh.open,.shw.open,.pshw.open,#tfwsh.open,#aboutOverlay:not([hidd
     justify-content:flex-start!important;scroll-snap-type:none!important;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
   }
-  html body #app#app#app#app#app#app#app main > .tabs::-webkit-scrollbar,
-  html body #app#app#app#app#app#app#app .tabs:not(.booktabs)::-webkit-scrollbar{display:none}
   html body #app#app#app#app#app#app#app main > .tabs .btn.tabt,
   html body #app#app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt{
     flex:0 0 auto!important;width:auto!important;min-width:max-content!important;max-width:none!important;
