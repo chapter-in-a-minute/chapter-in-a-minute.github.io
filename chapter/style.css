@@ -1513,9 +1513,10 @@ html[data-theme=dark] body .zsh .zrow .btn.val{color:var(--ink)!important}
 html body .zfab{border:1px solid var(--hair)!important;background:var(--paper)!important;color:var(--wine)!important;box-shadow:0 8px 18px -12px rgba(60,40,18,.5)!important}
 html[data-theme=dark] body .zfab{background:var(--paper2)!important;color:var(--goldl)!important}
 /* «تم» في لوحة ضبط الكتابة: نبيتي صريح، مفيش لمعة بيضا فوقه */
-html body .zsh .btn.zdone{background-image:none!important;background-color:#7a1f2b!important;border:0!important;color:#fff8ee!important;box-shadow:0 10px 20px -14px rgba(96,22,34,.75)!important}
-html body .zsh .btn.zdone:active{background-color:#6c1a26!important}
-html[data-theme=dark] body .zsh .btn.zdone{background-color:#8f2c39!important;color:#fff8ee!important}
+/* ٢٢ ديسمبر ٢٠٢٦ (قاعدة أبونا ١٤ ديسمبر ٢٠:٠٢): «تم» في الشيتات أبيض بإطار ذهبي hairline ونص نبيتي — ممنوع تعبئة عنابي */
+html body .zsh .btn.zdone{background-image:none!important;background-color:var(--paper)!important;border:1px solid var(--goldline)!important;color:#800020!important;font-weight:800!important;box-shadow:0 6px 16px -14px rgba(60,40,18,.45)!important}
+html body .zsh .btn.zdone:active{background-color:var(--paper2)!important}
+html[data-theme=dark] body .zsh .btn.zdone{background-color:var(--paper)!important;border-color:var(--goldline)!important;color:var(--goldl)!important}
 
 /* ===== المرحلة ٢: طبقة الحركة (شريط تقدّم + زر أعلى الصفحة + دخول ناعم) ===== */
 #p2bar{position:fixed;top:0;inset-inline:0;height:3px;z-index:80;pointer-events:none;display:none}
