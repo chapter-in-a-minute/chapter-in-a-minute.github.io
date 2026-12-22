@@ -163,7 +163,7 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-const BUILD = 'defa3iyat-20261222-092240';
+const BUILD = 'defa3iyat-20261222-104307';
 var V = BUILD;
 var FILES = ['/vcons.css?v=1',
   './', 'index.html', 'app.css?v=v0340', 'gold.css?v=dfa-20261220-1040', 'df2.css?v=dfa-20261220-1040', 'df3.css?v=dfa-20261220-2308', 'sakinah.css?v=dfa-20261220-1040', 'dfidx.css?v=dfa-20261220-2308', 'dfis7.css?v=dfa-20261221-0055', 'dfis7.js?v=7', 'dfis8.css?v=15b', 'dfis8.js?v=9', 'data/add1.json', 'data/sproul.json', 'pascha.css?v=v0340', 'df.css?v=dfa-20261220-1040', 'app.js?v=dfa-20261220-1040', 'ch.css?v=defa3iyat-20261221-214119', 'ch-notes.js?v=defa3iyat-20261221-214119',
