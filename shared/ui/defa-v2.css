@@ -281,7 +281,6 @@ html[data-ui="v2"][data-theme="night"] {
   --ch-hair-soft: var(--c-divider);
   --ch-maroon: var(--c-action);
   --ch-red: var(--c-error);
-  --ch-pill: var(--c-selected);
 }
 
 /* ملاحظة الآية: شرِيحة v2 (خلفية مختارة ونص أساسي) — بتتغلّب على سلسلة الثيم القديمة */
@@ -294,11 +293,9 @@ html[data-ui="v2"] .df-vs .df-vn {
 /* الوضع الليلي: شرِيحة الملاحظة عنابي غامق عشان النص الأبيض يبان (كان وردي فاتح) */
 html[data-ui="v2"][data-theme="night"] {
   --ch-maroon: var(--c-masthead);
-  --ch-pill: var(--c-masthead);
 }
 
 /* الوضع الليلي: نسيب لون شريحة الملاحظة زي ما التطبيق محدّده (عيب قديم، مش من هنا) */
 html[data-ui="v2"][data-theme="night"] {
   --ch-maroon: #d98a97;
-  --ch-pill: #412832;
 }

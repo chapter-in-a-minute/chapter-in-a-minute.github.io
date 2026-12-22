@@ -59,7 +59,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .df-v .df-vt{color:var(--ch-red)!important;-webkit-text-fill-color:var(--ch-red)!important;font-weight:700!important}
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .df-v .df-vref{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;font-weight:700!important}
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .df-v .df-vn{
-  background:var(--ch-maroon)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:var(--c-selected)!important;color:var(--c-text)!important;-webkit-text-fill-color:var(--c-text)!important;
   border-radius:var(--ch-pill)!important;
 }
 
