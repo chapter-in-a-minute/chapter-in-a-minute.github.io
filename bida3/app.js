@@ -842,7 +842,8 @@
           ITEM = d; paintItem(d);
         }).catch(function () {
           if (location.hash.indexOf('/h/' + wantId) === -1) return;
-          var box = document.getElementById('bd');
+          /* B5: مسار #/aq/h/... بيرسم في .aqt-art مش #bd */
+          var box = document.getElementById('bd') || document.querySelector('.aqt-art') || document.getElementById('view');
           if (!box) return;
           box.innerHTML = '<div class="empty bd-err">'
             + '<p class="bd-err-t">تعذّر تحميل الموضوع</p>'
