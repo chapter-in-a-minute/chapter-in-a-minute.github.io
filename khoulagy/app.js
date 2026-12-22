@@ -712,7 +712,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function flowUnits(blocks, copBlocks, trMark) {
     var units = [];
     (blocks || []).forEach(function (p, pi) {
-      if (trMark && trMark[pi]) { units.push({ k: 'trbox' }); return; }
+      if (trMark && trMark[pi]) { units.push({ k: 'trbox', p: trMark[pi] - 1 }); return; }
       roleSegs(p).forEach(function (seg) {
         var txt = seg.text, role = seg.role;
         if (role) txt = txt.replace(RROLE_HEAD, '');
@@ -759,7 +759,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   var COPMODE = (function () { try { var v = localStorage.getItem('khoulagy.copmode'); return v === 'arabic' ? 'arabic' : 'script'; } catch (e) { return 'script'; } })();
   function colsHTML(blocks, title, copBlocks, tr) {
     var units = flowUnits(stripLeadNum(blocks, title), copBlocks, tr && tr.mark);
-    var h = '', row = { ar: [], cop: [], copScript: [] }, hasCop = false, hasScript = false, hasArCop = false, two = false, boxDone = false;
+    var h = '', row = { ar: [], cop: [], copScript: [] }, hasCop = false, hasScript = false, hasArCop = false, two = false, boxDone = {};
     var pend = { role: null, parts: [] };
     function flushSpeech() {
       if (!pend.parts.length) {
@@ -799,9 +799,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         flushSpeech(); row.copScript.push(u.t); hasScript = true; hasCop = true; flush(); return;
       }
       if (u.k === 'trbox') {
-        /* الصندوق بيقف مكان أول بلوك من القسم، وبيلمّ كل بلوكات القسم مرة واحدة */
+        /* كل صندوق بيقف مكان أول بلوك من مجموعته، وبيلمّ بلوكات مجموعته مرة واحدة */
         flushSpeech(); flush();
-        if (!boxDone) { h += trBoxHTML(tr.blocks, tr.label); boxDone = true; }
+        var tpn = (tr && tr.plans) ? tr.plans[u.p] : null;
+        if (tpn && !boxDone[u.p]) { h += trBoxHTML(tpn.blocks, tpn.label); boxDone[u.p] = true; }
         return;
       }
       if (pend.role !== u.role) { flushSpeech(); pend.role = u.role; }
@@ -816,7 +817,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         : 'القبطي';
       h = '<div class="c2cap"><span>العربي</span><span>' + tg + '</span></div>' + h;
     }
-    if (tr && tr.blocks && tr.blocks.length && !boxDone) h += trBoxHTML(tr.blocks, tr.label);
+    if (tr && tr.plans) tr.plans.forEach(function (p, pi) {
+      if (!boxDone[pi] && p.blocks && p.blocks.length) { h += trBoxHTML(p.blocks, p.label); boxDone[pi] = true; }
+    });
     return h;
   }
 
@@ -1333,23 +1336,36 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
      جاية منه: s.trSet = لستة فهارس (أو s.trAt = فهرس أول بلوك، حالة قديمة).
      البلوكات دي بتتلم في صندوق مقفول في مكانها، بترتيبها. النص ما بيتغيّرش ولا كلمة. */
   function trPlan(sec) {
-    var b = (sec && sec.b) || [], n = b.length, idx = [], mark = {}, seen = {}, i, k;
-    var set = sec && sec.trSet;
-    if (Object.prototype.toString.call(set) === '[object Array]') {
-      for (i = 0; i < set.length; i++) {
-        k = set[i];
-        if (typeof k === 'number' && k >= 0 && k < n && k === Math.floor(k) && !seen[k]) { seen[k] = 1; idx.push(k); }
+    var b = (sec && sec.b) || [], n = b.length, plans = [], i, k;
+    function add(set, label) {
+      var idx = [], seen = {}, j;
+      if (Object.prototype.toString.call(set) === '[object Array]') {
+        for (j = 0; j < set.length; j++) {
+          k = set[j];
+          if (typeof k === 'number' && k >= 0 && k < n && k === Math.floor(k) && !seen[k]) { seen[k] = 1; idx.push(k); }
+        }
+        idx.sort(function (x, y) { return x - y; });
       }
-      idx.sort(function (x, y) { return x - y; });
+      if (!idx.length) return;
+      plans.push({ idx: idx, blocks: idx.map(function (q) { return b[q]; }), label: label || '' });
     }
-    if (!idx.length) {
+    add(sec && sec.trSet, (sec && typeof sec.trLabel === 'string' && sec.trLabel.trim()) ? sec.trLabel.trim() : '');
+    add(sec && sec.dupSet, (sec && typeof sec.dupLabel === 'string' && sec.dupLabel.trim()) ? sec.dupLabel.trim() : 'نسخة أخرى من نفس الصلاة');
+    if (!plans.length) {
       var at = sec && sec.trAt;
-      if (typeof at === 'number' && at > 0 && at < n) { for (i = at; i < n; i++) idx.push(i); }
+      if (typeof at === 'number' && at > 0 && at < n) {
+        var idx2 = [];
+        for (i = at; i < n; i++) idx2.push(i);
+        plans.push({ idx: idx2, blocks: idx2.map(function (q) { return b[q]; }), label: '' });
+      }
     }
-    if (!idx.length) return null;
-    for (i = 0; i < idx.length; i++) mark[idx[i]] = 1;
-    var lbl = (sec && typeof sec.trLabel === 'string' && sec.trLabel.trim()) ? sec.trLabel.trim() : '';
-    return { mark: mark, blocks: idx.map(function (j) { return b[j]; }), label: lbl };
+    if (!plans.length) return null;
+    var mark = {}, total = 0;
+    plans.forEach(function (p, pi) {
+      total += p.idx.length;
+      for (i = 0; i < p.idx.length; i++) mark[p.idx[i]] = pi + 1;
+    });
+    return { plans: plans, mark: mark, n: total };
   }
   function trBoxHTML(blocks, label) {
     if (!blocks || !blocks.length) return '';
@@ -1382,7 +1398,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       (s.b || []).forEach(function (p) { allB.push(p); });
       var t = (s.t && s.t !== item.title) ? s.t : (multi ? '' : (s.t || item.title));
       var tp = trPlan(s);
-      var nShow = (s.b || []).length - (tp ? tp.blocks.length : 0);
+      var nShow = (s.b || []).length - (tp ? tp.n : 0);
       if (t) h += secBar(t, nShow, colsHTML(s.b, t, s.cop, tp));
       else h += '<div class="bd-plain">' + colsHTML(s.b, null, s.cop, tp) + '</div>';
     });
