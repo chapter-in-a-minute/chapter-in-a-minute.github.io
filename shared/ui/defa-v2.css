@@ -1,0 +1,304 @@
+/* shared/ui/defa-v2.css — شاشة بند الدفاعيات على نظام v2
+   نفس بنية الشاشة، بس على توكنز v2: الشريط العلوي، فهرس البند،
+   عناوين الأقسام، نص الرد، الآيات، والسند. صفر تغيير في المحتوى أو المسارات. */
+
+  html[data-ui="v2"] {
+    --font-pt: var(--font-ui);
+  }
+
+  html[data-ui="v2"] body,
+  html[data-ui="v2"] .df-wrap {
+    background: var(--c-canvas);
+    color: var(--c-text);
+    font-family: var(--font-ui);
+  }
+
+  /* ---------- الشريط العلوي ---------- */
+  html[data-ui="v2"] .appbar.df-bar {
+    background: var(--c-masthead);
+    color: var(--c-on-masthead);
+    border-block-end: 0;
+  }
+
+  html[data-ui="v2"] .appbar.df-bar .tt b,
+  html[data-ui="v2"] .appbar.df-bar .tt i,
+  html[data-ui="v2"] .appbar.df-bar .bk,
+  html[data-ui="v2"] .appbar.df-bar .tbtn {
+    color: var(--c-on-masthead);
+  }
+
+  html[data-ui="v2"] .appbar.df-bar .tt b {
+    font-size: var(--fs-row);
+    line-height: var(--lh-row);
+    font-weight: 700;
+  }
+
+  html[data-ui="v2"] .appbar.df-bar .tt i {
+    font-style: normal;
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+  }
+
+  html[data-ui="v2"] .appbar.df-bar .bk,
+  html[data-ui="v2"] .appbar.df-bar .tbtn {
+    min-block-size: var(--hit-min);
+    min-inline-size: var(--hit-min);
+    padding-inline: var(--sp-3);
+    border: var(--border) solid color-mix(in srgb, var(--c-on-masthead) 45%, transparent);
+    border-radius: var(--r-field);
+    background: transparent;
+  }
+
+  /* ---------- فهرس البند ---------- */
+  html[data-ui="v2"] .df-idx {
+    border: var(--border) solid var(--c-divider);
+    border-radius: var(--r-group);
+    background: var(--c-surface);
+  }
+
+  html[data-ui="v2"] .df-idx-h {
+    color: var(--c-bronze);
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+    font-weight: 700;
+  }
+
+  html[data-ui="v2"] .df-idxb {
+    min-block-size: var(--hit-min);
+    border: var(--border) solid var(--c-divider);
+    border-radius: var(--r-field);
+    background: var(--c-surface);
+    color: var(--c-secondary);
+    font-family: var(--font-ui);
+    font-size: var(--fs-meta);
+    font-weight: 600;
+  }
+
+  html[data-ui="v2"] .df-idxb.on {
+    background: var(--c-selected);
+    border-color: transparent;
+    color: var(--c-action);
+  }
+
+  html[data-ui="v2"] .df-idxb-n {
+    color: inherit;
+  }
+
+  /* ---------- الأقسام ---------- */
+  html[data-ui="v2"] .df-sec {
+    border-block-start: var(--border) solid var(--c-divider);
+  }
+
+  html[data-ui="v2"] .df-secn {
+    background: var(--c-selected);
+    color: var(--c-action);
+    border-radius: 50%;
+    inline-size: 26px;
+    block-size: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-meta);
+    font-weight: 700;
+  }
+
+  html[data-ui="v2"] .df-sect {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    font-weight: 700;
+    color: var(--c-text);
+  }
+
+  html[data-ui="v2"] .df-secm {
+    font-style: normal;
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+    color: var(--c-secondary);
+  }
+
+  /* ---------- نص الرد ---------- */
+  html[data-ui="v2"] .df-pt,
+  html[data-ui="v2"] .df-sec > p {
+    font-family: var(--font-read);
+    font-size: calc(var(--fs-read) * var(--read-scale, 1));
+    line-height: var(--lh-read);
+    color: var(--c-text);
+    max-inline-size: var(--measure);
+  }
+
+  /* ---------- الآيات ---------- */
+  html[data-ui="v2"] .df-v {
+    border: var(--border) solid var(--c-divider);
+    border-radius: var(--r-group);
+    background: var(--c-surface);
+  }
+
+  html[data-ui="v2"] .df-vref {
+    color: var(--c-bronze);
+    font-family: var(--font-ui);
+    font-size: var(--fs-meta);
+    font-weight: 600;
+  }
+
+  html[data-ui="v2"] .df-vt {
+    font-family: var(--font-read);
+    font-size: calc(var(--fs-ui) * var(--read-scale, 1));
+    line-height: var(--lh-ui);
+    color: var(--c-text);
+  }
+
+  html[data-ui="v2"] .df-vn {
+    color: var(--c-secondary);
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+  }
+
+  /* ---------- السند ---------- */
+  html[data-ui="v2"] .df-fq,
+  html[data-ui="v2"] .df-sec blockquote {
+    border-inline-start: 3px solid var(--c-divider);
+    padding-inline-start: var(--sp-3);
+    color: var(--c-text);
+  }
+
+  /* ---------- الفوكس ---------- */
+  html[data-ui="v2"] :focus-visible {
+    outline: 3px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+
+  html[data-ui="v2"] .appbar.df-bar :focus-visible {
+    box-shadow: inset 0 0 0 2px var(--c-focus-keyline);
+  }
+
+/* ---------- قاموس الثيم عند الدفاعيات: day / night ---------- */
+  html[data-ui="v2"][data-theme="day"] {
+    color-scheme: light;
+    --c-canvas: #faf7f1;
+    --c-surface: #ffffff;
+    --c-text: #241c1a;
+    --c-secondary: #655852;
+    --c-action: #76263a;
+    --c-on-action: #ffffff;
+    --c-masthead: #672035;
+    --c-on-masthead: #fff9f2;
+    --c-bronze: #795514;
+    --c-selected: #f4e6e9;
+    --c-divider: #e5dbd2;
+    --c-field-edge: #887870;
+    --c-focus: #005d89;
+    --c-focus-keyline: #ffffff;
+    --c-error: #a02332;
+  }
+
+  html[data-ui="v2"][data-theme="night"] {
+    color-scheme: dark;
+    --c-canvas: #171514;
+    --c-surface: #24201e;
+    --c-text: #faf4e9;
+    --c-secondary: #d0c3b8;
+    --c-action: #ffb5c4;
+    --c-on-action: #35101a;
+    --c-masthead: #421a26;
+    --c-on-masthead: #fff9f2;
+    --c-bronze: #eac77d;
+    --c-selected: #412832;
+    --c-divider: #493f39;
+    --c-field-edge: #a4948a;
+    --c-focus: #86d7ff;
+    --c-focus-keyline: #171514;
+    --c-error: #ffadb2;
+  }
+
+/* ---------- قاموس متغيرات الدفاعيات ← توكنز v2 ---------- */
+html[data-ui="v2"][data-theme="day"],
+html[data-ui="v2"][data-theme="night"] {
+  --acc: var(--c-action);
+  --wine: var(--c-masthead);
+  --wine-d: var(--c-masthead);
+  --gold: var(--c-bronze);
+  --gold-l: var(--c-bronze);
+  --bg: var(--c-canvas);
+  --body: var(--c-canvas);
+  --card: var(--c-surface);
+  --ink: var(--c-text);
+  --mut: var(--c-secondary);
+  --lite: var(--c-secondary);
+  --line: var(--c-divider);
+  --ring: var(--c-focus);
+  --head: var(--c-text);
+  --g-card: var(--c-surface);
+  --g-gold: var(--c-divider);
+  --g-goldl: var(--c-bronze);
+  --g-ink: var(--c-text);
+  --g-ink2: var(--c-secondary);
+  --g-line: var(--c-divider);
+  --g-line-soft: var(--c-divider);
+  --g-paper: var(--c-canvas);
+  --g-wine: var(--c-action);
+  --gb-edge: var(--c-divider);
+  --gb-edge-hair: var(--c-divider);
+  --gb-edge2: var(--c-divider);
+  --gb-gold: var(--c-bronze);
+  --gb-gold-on: var(--c-bronze);
+  --gb-plate-on: var(--c-selected);
+  --gb-wine: var(--c-action);
+  --gb-wine-d: var(--c-masthead);
+  --d2-card: var(--c-surface);
+  --d2-gold: var(--c-bronze);
+  --d2-gold2: var(--c-bronze);
+  --d2-gold3: var(--c-bronze);
+  --d2-ink: var(--c-text);
+  --d2-line: var(--c-divider);
+  --d2-line2: var(--c-divider);
+  --d2-mut: var(--c-secondary);
+  --d2-paper: var(--c-canvas);
+  --d2-wine: var(--c-action);
+  --bd-goldbg: var(--c-selected);
+  --bd-goldink: var(--c-bronze);
+  --bd-goldline: var(--c-divider);
+  --bd-quotebg: var(--c-surface);
+  --bd-vbg: var(--c-surface);
+}
+
+/* ---------- ملاحظة الآية: خلفية مختارة ونص مقروء في الوضعين ---------- */
+html[data-ui="v2"] .df-vn {
+  background: var(--c-selected);
+  color: var(--c-text);
+  padding-inline: var(--sp-2);
+  border-radius: 6px;
+}
+
+/* ---------- قاموس ch.css ← توكنز v2 ---------- */
+html[data-ui="v2"][data-theme="day"],
+html[data-ui="v2"][data-theme="night"] {
+  --ch-bg: var(--c-canvas);
+  --ch-card: var(--c-surface);
+  --ch-ink: var(--c-text);
+  --ch-ink2: var(--c-secondary);
+  --ch-gold: var(--c-bronze);
+  --ch-hair: var(--c-divider);
+  --ch-hair-soft: var(--c-divider);
+  --ch-maroon: var(--c-action);
+  --ch-red: var(--c-error);
+  --ch-pill: var(--c-selected);
+}
+
+/* ملاحظة الآية: شرِيحة v2 (خلفية مختارة ونص أساسي) — بتتغلّب على سلسلة الثيم القديمة */
+html[data-ui="v2"] .df-v .df-vn,
+html[data-ui="v2"] .df-vs .df-vn {
+  background: var(--c-selected);
+  color: var(--c-text);
+}
+
+/* الوضع الليلي: شرِيحة الملاحظة عنابي غامق عشان النص الأبيض يبان (كان وردي فاتح) */
+html[data-ui="v2"][data-theme="night"] {
+  --ch-maroon: var(--c-masthead);
+  --ch-pill: var(--c-masthead);
+}
+
+/* الوضع الليلي: نسيب لون شريحة الملاحظة زي ما التطبيق محدّده (عيب قديم، مش من هنا) */
+html[data-ui="v2"][data-theme="night"] {
+  --ch-maroon: #d98a97;
+  --ch-pill: #412832;
+}

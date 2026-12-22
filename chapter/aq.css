@@ -77,10 +77,10 @@
 .aqhn{font-family:var(--font-pt);font-weight:600;font-size:calc(15px*var(--z));color:var(--ink2);margin-inline-start:8px;letter-spacing:0}
 /* ===== GOLD-BTN v1 — كتلة مولّدة آليًا، متعدّلش بإيدك (المصدر: /tmp/gold/gen.py) ===== */
 :root{
-  --gb-gold:linear-gradient(180deg,#c9a227 0%,#b08a1e 16%,#8a6a1f 34%,#6f5314 50%,#a5811f 66%,#c9a227 82%,#7d5f16 100%);
+  --gb-gold:linear-gradient(180deg,#795514 0%,#b08a1e 16%,#8a6a1f 34%,#6f5314 50%,#a5811f 66%,#795514 82%,#7d5f16 100%);
   --gb-gold-on:linear-gradient(180deg,#fff6d2 0%,#f3dc9c 30%,#dfbc6a 62%,#c39a45 100%);
   --gb-plate-on:radial-gradient(135% 165% at 50% -12%,#f6e2a4 0%,#e6c87c 45%,#cba452 78%,#b68c3d 100%);
-  --gb-edge:#a5811f; --gb-edge2:#c9a227; --gb-edge-hair:rgba(165,129,31,.35); --wine:#7C2233; --wine-d:#e39bb0; --gb-wine:#7C2233; --gb-wine-d:#e39bb0;
+  --gb-edge:#a5811f; --gb-edge2:#795514; --gb-edge-hair:rgba(165,129,31,.35); --wine:#76263A; --wine-d:#e39bb0; --gb-wine:#76263A; --gb-wine-d:#e39bb0;
 }
 html[data-theme=dark],:root[data-theme=dark],html[data-theme=night]{
   --gb-gold:linear-gradient(180deg,#f8e6b0 0%,#f2d68f 12%,#e8c877 26%,#d3a548 42%,#a87b2c 55%,#8a6420 62%,#d7b45e 74%,#fbefc2 88%,#e6cd8a 100%);
@@ -118,7 +118,7 @@ html body #app section.codex .cdxframe>i{box-shadow:none!important}
 
 /* ==== reference button colours (katamares 84cfa46 / kat-metabuild-0956) — colours only ==== */
 html body .btn,html body .tbtn,html body .tab,html body .chip,html body .fchip,html body .bkhub,html body .kbtn,html body .kchip,html body .kallbtn,html body .railb,html body .pillbtn,html body .daybtn,html body .daychip,html body #backPill,html body .bk,html body .qc,html body .appbar-back,html body .saints-back,html body .df-tb,html body .df-bk,html body .df-ax,html body .ib{
-  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#76263A!important;-webkit-text-fill-color:#76263A!important}
 
 /* ==== ألوان المرجع (katamares 84cfa46) — أزرار فقط ==== */
 html body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
@@ -145,7 +145,7 @@ html:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([
 html:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
 html:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
-  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#76263A!important;-webkit-text-fill-color:#76263A!important}
 
 html[data-theme="dark"] body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
 html[data-theme="dark"] body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),

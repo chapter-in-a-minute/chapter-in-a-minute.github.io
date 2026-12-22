@@ -428,7 +428,7 @@ html body header.top .ttlwrap{padding-inline:46px!important}
    ٢) حبر دافئ  → الشرح: أغلب النص، أعلى تباين وأريح للقراءة الطويلة
    ٣) ذهبي غامق → مراجع الآيات والشاهد + مدى الآيات في الوسم
    ٤) تركواز    → المصدر (تفسير/أقوال الآباء) — آخر سطر، أقل وزن بصري
-   التباين على #f5efe3 (والكارت #fffdf7):
+   التباين على #FAF7F1 (والكارت #FAF7F1):
      نبيتي 8.91 (10.03) · حبر 11.45 (12.89) · ذهبي 5.22 (5.87) · تركواز 7.59 (8.54)
    كله فوق ٤.٥:١. مفيش أحمر هنا — الأحمر محجوز للآيات. الليلي بنفس المنطق وفوق ٧:١.
    ═══════════════════════════════════════════════════════════════════ */
@@ -441,14 +441,14 @@ html body header.top .ttlwrap{padding-inline:46px!important}
 :root[data-theme=dark]{
   --p-pt-quote:#e8a3ac;
   --p-pt-body:#ece3d2;
-  --p-pt-ref:#e3b45c;
+  --p-pt-ref:#795514;
   --p-pt-src:#7fc7bd;
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme=light]){
     --p-pt-quote:#e8a3ac;
     --p-pt-body:#ece3d2;
-    --p-pt-ref:#e3b45c;
+    --p-pt-ref:#795514;
     --p-pt-src:#7fc7bd;
   }
 }
@@ -469,7 +469,7 @@ html body #app#app#app#app #ptbox .pt.read .top .badge{
 /* ═══════════════════════════════════════════════════════════════════
    ٢٢) كل الأزرار سطحها أبيض (قاعدة أبونا ١٤ ديسمبر ٢٠٢٦، ٨:٠٢ م)
    نهاري: #ffffff + مفيش تدرّج + hairline ذهبي + نص نبيتي
-   ليلي:  #2a2119 + ذهبي #d9b36a + نفس الـhairline بشفافية أعلى
+   ليلي:  #2a2119 + ذهبي #795514 + نفس الـhairline بشفافية أعلى
    الحالات المختارة (.on / aria-pressed=true / التبويب النشط) ما تتغيّرش.
    كل القيم من متغيرات بتتبدّل مع الثيم، فمستحيل يطلع سطح أبيض على خلفية غامقة.
    ═══════════════════════════════════════════════════════════════════ */
@@ -482,14 +482,14 @@ html body #app#app#app#app #ptbox .pt.read .top .badge{
 :root[data-theme=dark]{
   --p-btn-bg:#2a2119;
   --p-btn-line:rgba(217,179,106,.42);
-  --p-btn-ink:#d9b36a;
+  --p-btn-ink:#795514;
   --p-btn-sh:0 2px 10px rgba(0,0,0,.45);
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme=light]){
     --p-btn-bg:#2a2119;
     --p-btn-line:rgba(217,179,106,.42);
-    --p-btn-ink:#d9b36a;
+    --p-btn-ink:#795514;
     --p-btn-sh:0 2px 10px rgba(0,0,0,.45);
   }
 }
@@ -601,12 +601,12 @@ html body #app#app#app#app #backPill{
 }
 :root[data-theme=dark] .p-hero .p-h-orn-l{opacity:.05;filter:none}
 :root[data-theme=dark] .p-hero .p-h-halo{background:radial-gradient(circle at 50% 45%,rgba(217,179,106,.14),transparent 62%)}
-:root[data-theme=dark] .p-hero .p-h-k{color:#d9b36a;border-color:rgba(239,215,154,.42);background:rgba(42,33,25,.6)}
+:root[data-theme=dark] .p-hero .p-h-k{color:#795514;border-color:rgba(239,215,154,.42);background:rgba(42,33,25,.6)}
 :root[data-theme=dark] .p-hero .p-h-n{color:#e6aab2;text-shadow:0 2px 0 rgba(239,215,154,.12)}
 :root[data-theme=dark] .p-hero .p-h-of{color:#b9a985}
 :root[data-theme=dark] .p-hero .p-h-t{color:#e6aab2!important}
 :root[data-theme=dark] .p-hero .p-h-prog{background:rgba(239,215,154,.16)}
-:root[data-theme=dark] .p-hero .p-h-prog i{background:#d9b36a}
+:root[data-theme=dark] .p-hero .p-h-prog i{background:#795514}
 @media(prefers-color-scheme:dark){
   :root:not([data-theme=light]) .p-hero{
     background:linear-gradient(160deg,#2f261c 0%,#2a2119 55%,#241c15 100%);
@@ -614,12 +614,12 @@ html body #app#app#app#app #backPill{
   }
   :root:not([data-theme=light]) .p-hero .p-h-orn-l{opacity:.05;filter:none}
   :root:not([data-theme=light]) .p-hero .p-h-halo{background:radial-gradient(circle at 50% 45%,rgba(217,179,106,.14),transparent 62%)}
-  :root:not([data-theme=light]) .p-hero .p-h-k{color:#d9b36a;border-color:rgba(239,215,154,.42);background:rgba(42,33,25,.6)}
+  :root:not([data-theme=light]) .p-hero .p-h-k{color:#795514;border-color:rgba(239,215,154,.42);background:rgba(42,33,25,.6)}
   :root:not([data-theme=light]) .p-hero .p-h-n{color:#e6aab2;text-shadow:0 2px 0 rgba(239,215,154,.12)}
   :root:not([data-theme=light]) .p-hero .p-h-of{color:#b9a985}
   :root:not([data-theme=light]) .p-hero .p-h-t{color:#e6aab2!important}
   :root:not([data-theme=light]) .p-hero .p-h-prog{background:rgba(239,215,154,.16)}
-  :root:not([data-theme=light]) .p-hero .p-h-prog i{background:#d9b36a}
+  :root:not([data-theme=light]) .p-hero .p-h-prog i{background:#795514}
 }
 @media (prefers-reduced-motion: reduce){.p-hero,.p-hero *{transition:none!important}}
 /* الشريط القديم اللي كان بره اللوحة بيتشال */
@@ -636,13 +636,13 @@ html body #app#app#app#app #ptbox .pt .ptx .p-q{color:#800020!important;font-siz
 html body #app#app#app#app #ptbox .pt .ptx .p-q::first-letter{font-size:31.2px;color:rgba(165,129,31,.35);font-weight:700}
 html body #app#app#app#app #ptbox .pt .ptsrc{display:block!important;border-top:1px solid rgba(165,129,31,.15);margin-top:10px!important;padding-top:10px!important;font-size:14.4px!important;color:#17544f!important;font-weight:600!important}
 :root[data-theme=dark] #app#app#app#app #ptbox .pt{background:#2a2119!important;border-color:rgba(239,215,154,.42)!important;box-shadow:0 1px 0 rgba(239,215,154,.18)!important}
-:root[data-theme=dark] #app#app#app#app #ptbox .pt .top .badge{color:#d9b36a!important;border-color:rgba(239,215,154,.42)!important}
+:root[data-theme=dark] #app#app#app#app #ptbox .pt .top .badge{color:#795514!important;border-color:rgba(239,215,154,.42)!important}
 :root[data-theme=dark] #app#app#app#app #ptbox .pt .ptx{color:#efe3cf!important}
 :root[data-theme=dark] #app#app#app#app #ptbox .pt .ptx .p-q{color:#e0a0a8!important}
 :root[data-theme=dark] #app#app#app#app #ptbox .pt .ptsrc{color:#7fc3ba!important;border-top-color:rgba(239,215,154,.18)}
 @media(prefers-color-scheme:dark){
   :root:not([data-theme=light]) #app#app#app#app #ptbox .pt{background:#2a2119!important;border-color:rgba(239,215,154,.42)!important;box-shadow:0 1px 0 rgba(239,215,154,.18)!important}
-  :root:not([data-theme=light]) #app#app#app#app #ptbox .pt .top .badge{color:#d9b36a!important;border-color:rgba(239,215,154,.42)!important}
+  :root:not([data-theme=light]) #app#app#app#app #ptbox .pt .top .badge{color:#795514!important;border-color:rgba(239,215,154,.42)!important}
   :root:not([data-theme=light]) #app#app#app#app #ptbox .pt .ptx{color:#efe3cf!important}
   :root:not([data-theme=light]) #app#app#app#app #ptbox .pt .ptx .p-q{color:#e0a0a8!important}
   :root:not([data-theme=light]) #app#app#app#app #ptbox .pt .ptsrc{color:#7fc3ba!important;border-top-color:rgba(239,215,154,.18)}
@@ -794,7 +794,7 @@ html:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([
 html:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
 html:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
 html:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
-  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#76263A!important;-webkit-text-fill-color:#76263A!important}
 
 html[data-theme="dark"] body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
 html[data-theme="dark"] body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
@@ -858,7 +858,7 @@ html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not(
 
 /* ---- تاب التفسير ---- */
 html body #app#app#app#app .tfs .tfsec p{ color:var(--tf-ink)!important }
-.tfs .tfsec p.tff{ color:#7C2233!important }          /* سطر اسم الأب زي ما هو */
+.tfs .tfsec p.tff{ color:#76263A!important }          /* سطر اسم الأب زي ما هو */
 .tfs .ref,.tfs .ref *{ color:var(--tf-verse)!important }
 html body #app#app#app#app .tfs .tfh{ color:var(--tf-head)!important }
 
@@ -963,7 +963,7 @@ html body #app#app#app#app .apw .apnote p{ color:var(--tf-ink)!important }
   border-color:var(--tf-head,#5E1226)!important;box-shadow:0 2px 8px rgba(94,18,38,.25)!important
 }
 html body #app#app#app#app .tfs .tfsec p.encsrc{
-  color:#7C2233!important;font-size:calc(13.5px*var(--z))!important;font-weight:600!important;
+  color:#76263A!important;font-size:calc(13.5px*var(--z))!important;font-weight:600!important;
   margin:10px 0 0!important;padding-top:7px!important;
   border-top:1px solid rgba(94,18,38,.14);line-height:1.5!important
 }

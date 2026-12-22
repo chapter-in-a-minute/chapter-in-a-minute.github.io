@@ -1,0 +1,242 @@
+/* shared/ui/chapter-v2.css — شاشة قراءة الإصحاح على نظام v2
+   بتحوّل لوحة ألوان التطبيق لمتغيرات v2، وبتعيد شكل الهيدر والتبويبات
+   وأدوات القراءة والنص على مكوّنات v2 — من غير لمس أي تخطيط أو بيانات. */
+
+  /* ---------- لوحة الألوان: متغيرات التطبيق ← توكنز v2 ---------- */
+  html[data-ui="v2"] {
+    --bg: var(--c-canvas);
+    --card: var(--c-surface);
+    --ink: var(--c-text);
+    --ink2: var(--c-secondary);
+    --line: var(--c-divider);
+    --teal: var(--c-action);
+    --tealbg: var(--c-selected);
+    --gold: var(--c-bronze);
+    --red: var(--c-error);
+    --font-pt: var(--font-ui);
+  }
+
+  html[data-ui="v2"]:not([data-theme="light"]) {
+    --bg: var(--c-canvas);
+    --card: var(--c-surface);
+    --ink: var(--c-text);
+    --ink2: var(--c-secondary);
+    --line: var(--c-divider);
+    --teal: var(--c-action);
+    --tealbg: var(--c-selected);
+    --gold: var(--c-bronze);
+    --red: var(--c-error);
+  }
+
+  /* ---------- الصفحة ---------- */
+  html[data-ui="v2"] body {
+    background: var(--c-canvas);
+    color: var(--c-text);
+    font-family: var(--font-ui);
+  }
+
+  /* ---------- شريط علوي ---------- */
+  html[data-ui="v2"] #app > header.top {
+    background: var(--c-masthead);
+    color: var(--c-on-masthead);
+    border-block-end: 0;
+  }
+
+  html[data-ui="v2"] #app > header.top h1,
+  html[data-ui="v2"] #app > header.top p,
+  html[data-ui="v2"] #app > header.top .p-bkn {
+    color: var(--c-on-masthead);
+  }
+
+  html[data-ui="v2"] #app > header.top .tbtn {
+    min-inline-size: var(--hit-min);
+    min-block-size: var(--hit-min);
+    border: var(--border) solid color-mix(in srgb, var(--c-on-masthead) 45%, transparent);
+    border-radius: var(--r-field);
+    background: transparent;
+    color: var(--c-on-masthead);
+  }
+
+  html[data-ui="v2"] #app > header.top .bkhub {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--hit-min);
+    padding-inline: var(--sp-3);
+    border: var(--border) solid color-mix(in srgb, var(--c-on-masthead) 45%, transparent);
+    border-radius: var(--r-field);
+    color: var(--c-on-masthead);
+    text-decoration: none;
+  }
+
+  /* ---------- بطاقة اختيار الإصحاح ---------- */
+  html[data-ui="v2"] .pcard {
+    border: var(--border) solid var(--c-divider);
+    border-radius: var(--r-group);
+    background: var(--c-surface);
+    color: var(--c-text);
+  }
+
+  html[data-ui="v2"] .pcard .pcn {
+    font-size: var(--fs-row);
+    line-height: var(--lh-row);
+    font-weight: 600;
+  }
+
+  html[data-ui="v2"] .pcard .pcgo {
+    color: var(--c-action);
+    font-weight: 700;
+  }
+
+  /* ---------- عنوان الإصحاح ---------- */
+  html[data-ui="v2"] .ch-title {
+    font-size: var(--fs-title);
+    line-height: var(--lh-title);
+    font-weight: 700;
+    color: var(--c-text);
+    letter-spacing: 0;
+  }
+
+  /* ---------- التبويبات ---------- */
+  html[data-ui="v2"] .tabs {
+    border-block-end: var(--border) solid var(--c-divider);
+  }
+
+  html[data-ui="v2"] .tabs .tabt {
+    min-block-size: var(--hit-min);
+    padding-inline: var(--sp-3);
+    border: var(--border) solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--c-secondary);
+    font-family: var(--font-ui);
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+    font-weight: 600;
+  }
+
+  html[data-ui="v2"] .tabs .tabt.on {
+    background: var(--c-selected);
+    color: var(--c-action);
+    border-color: transparent;
+  }
+
+  /* ---------- أدوات القراءة ---------- */
+  html[data-ui="v2"] .rtools,
+  html[data-ui="v2"] .rrow2 {
+    background: transparent;
+  }
+
+  html[data-ui="v2"] .rtools .btn,
+  html[data-ui="v2"] .rrow2 .btn {
+    min-block-size: var(--hit-min);
+    padding-inline: var(--sp-3);
+    border: var(--border) solid var(--c-field-edge);
+    border-radius: var(--r-field);
+    background: var(--c-surface);
+    color: var(--c-text);
+    font-family: var(--font-ui);
+    font-size: var(--fs-meta);
+    font-weight: 600;
+  }
+
+  html[data-ui="v2"] .rtools .btn.t-teal,
+  html[data-ui="v2"] .rrow2 .btn.t-teal {
+    background: var(--c-action);
+    border-color: var(--c-action);
+    color: var(--c-on-action);
+  }
+
+  /* ---------- التنقل بين الإصحاحات ---------- */
+  html[data-ui="v2"] .rnav .nav {
+    min-block-size: var(--hit-min);
+    border: var(--border) solid var(--c-field-edge);
+    border-radius: var(--r-field);
+    background: var(--c-surface);
+    color: var(--c-action);
+    font-family: var(--font-ui);
+    font-weight: 600;
+  }
+
+  /* ---------- النص ---------- */
+  html[data-ui="v2"] .v,
+  html[data-ui="v2"] .verses .v {
+    font-family: var(--font-read);
+    font-size: calc(var(--fs-read) * var(--read-scale, 1));
+    line-height: var(--lh-read);
+    color: var(--c-text);
+    max-inline-size: var(--measure);
+  }
+
+  html[data-ui="v2"] .v .vn,
+  html[data-ui="v2"] .v b {
+    color: var(--c-bronze);
+    font-family: var(--font-ui);
+    font-size: var(--fs-meta);
+    font-weight: 600;
+  }
+
+  /* ---------- شرائح الآية ---------- */
+  html[data-ui="v2"] .vchip {
+    border: var(--border) solid var(--c-divider);
+    border-radius: 999px;
+    background: var(--c-surface);
+    color: var(--c-secondary);
+    font-family: var(--font-ui);
+    font-size: var(--fs-meta);
+    font-weight: 500;
+  }
+
+  /* ---------- حلقة الفوكس ---------- */
+  html[data-ui="v2"] :focus-visible {
+    outline: 3px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+
+  html[data-ui="v2"] header.top :focus-visible,
+  html[data-ui="v2"] .tabs :focus-visible {
+    box-shadow: inset 0 0 0 2px var(--c-focus-keyline);
+  }
+
+  /* ---------- شريط التقدم ---------- */
+  html[data-ui="v2"] .rprog {
+    background: var(--c-divider);
+  }
+
+/* ---------- متغيرات طبقة «الكارت المذهّب» ← توكنز v2 ---------- */
+html[data-ui="v2"] {
+  --gc-curtain: #672035;
+  --gc-curtain-ink: #FFF9F2;
+  --gc-card-bg: #FFFFFF;
+  --gc-card-line: #E5DBD2;
+  --gc-card-shadow: 0 1px 2px rgba(36, 28, 26, .06);
+  --gc-ink: #241C1A;
+  --gc-title: #672035;
+  --gc-paper: #FAF7F1;
+  --gc-btn-bg: #FFFFFF;
+  --gc-btn-line: #887870;
+  --gc-btn-ink: #76263A;
+  --gc-btn-on-bg: #76263A;
+  --gc-btn-on-ink: #FFFFFF;
+  --gc-r-card: 12px;
+  --gc-r-inner: 8px;
+  --gc-verse-shadow: none;
+}
+
+html[data-ui="v2"][data-theme="dark"] {
+  --gc-curtain: #421A26;
+  --gc-curtain-ink: #FFF9F2;
+  --gc-card-bg: #24201E;
+  --gc-card-line: #493F39;
+  --gc-card-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  --gc-ink: #FAF4E9;
+  --gc-title: #FFB5C4;
+  --gc-paper: #171514;
+  --gc-btn-bg: #24201E;
+  --gc-btn-line: #A4948A;
+  --gc-btn-ink: #FFB5C4;
+  --gc-btn-on-bg: #FFB5C4;
+  --gc-btn-on-ink: #35101A;
+  --gc-r-card: 12px;
+  --gc-r-inner: 8px;
+  --gc-verse-shadow: none;
+}

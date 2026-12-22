@@ -22,115 +22,32 @@
 
 /* ---------- ١) الألوان: نهاري ---------- */
 :root{
-  /* لوحة التطبيق */
-  --bg:#fbf5e9;              /* الورق الكريمي */
-  --card:#ffffff;            /* كارت أبيض */
-  --ink:#3b2a22;             /* الحبر البني الغامق */
-  --ink2:#6b5c53;            /* حبر ثانوي: ٧٥٪ من الحبر على الكريمي */
-  --line:rgba(227,201,138,.85);
-  --gold:#d9b978;            /* إطار الأزرار */
-  --goldl:#e8c98a;           /* الحرف الذهبي */
-  --teal:#6d2230;            /* لهجة التطبيق = النبيتي */
-  --tealbg:#f4e7d6;
-  --hair:rgba(227,201,138,.85);
-  --hair2:rgba(227,201,138,.55);
-  --paper:#ffffff;
-  --paper2:#fbf5e9;
-  --goldline:rgba(227,201,138,.85);
-  --wine:#6d2230;
-  --wine2:#7d2a3a;
-  --wine-ink:#fff8ee;
-
-  /* نصوص التفسير والنقاط */
-  --tf-ink:#3b2a22;
-  --tf-verse:#3b2a22;
-  --tf-head:#6d2230;
-
-  /* طبقة polish */
-  --p-hair:rgba(227,201,138,.85);
-  --p-hair-soft:rgba(227,201,138,.5);
-  --p-gold-ring:rgba(217,185,120,.55);
-  --p-btn-bg:#ffffff;
-  --p-btn-line:#d9b978;
-  --p-btn-ink:#6d2230;
-  --p-sh-sm:0 2px 6px rgba(90,60,30,.10);
-  --p-sh-md:0 6px 16px rgba(90,60,30,.14);
-
-  /* الستارة */
-  --appbar-bg:#6d2230;
-  --appbar-line:#d9b978;
-  --appbar-shadow:0 10px 22px -14px rgba(60,20,25,.55);
-
-  /* قيم الاتجاه */
-  --gc-paper:#fbf5e9;
-  --gc-ink:#3b2a22;
-  --gc-curtain:#6d2230;
-  --gc-curtain-ink:#e8c98a;
-  --gc-card-bg:#ffffff;
-  --gc-card-line:#e3c98a;
-  --gc-card-shadow:0 2px 6px rgba(90,60,30,.10);
-  --gc-verse-shadow:0 1px 2px rgba(77,53,51,.06);
-  --gc-btn-bg:#ffffff;
-  --gc-btn-line:#d9b978;
-  --gc-btn-ink:#6d2230;
-  --gc-btn-on-bg:#6d2230;
-  --gc-btn-on-ink:#e8c98a;
-  --gc-title:#6d2230;
-  --gc-r-card:16px;
-  --gc-r-inner:12px;
+  /* لوحة v2 */
+  --bg:#FAF7F1; --card:#FFFFFF; --ink:#241C1A; --ink2:#655852;
+  --line:#E5DBD2; --gold:#887870; --goldl:#795514; --teal:#76263A; --tealbg:#F4E6E9;
+  --hair:#E5DBD2; --hair2:#EFE8E1; --paper:#FFFFFF; --paper2:#FAF7F1; --goldline:#E5DBD2;
+  --wine:#672035; --wine2:#76263A; --wine-ink:#FFF9F2;
+  --tf-ink:#241C1A; --tf-verse:#241C1A; --tf-head:#672035;
+  --p-hair:#E5DBD2; --p-hair-soft:#EFE8E1; --p-gold-ring:rgba(0,93,137,.35);
+  --p-btn-bg:#FFFFFF; --p-btn-line:#887870; --p-btn-ink:#76263A;
+  --p-sh-sm:0 1px 2px rgba(36,28,26,.06); --p-sh-md:0 8px 28px rgba(36,28,26,.12);
+  --appbar-bg:#672035; --appbar-line:#672035;
 }
+
 
 /* ---------- ٢) الألوان: ليلي (نفس الاتجاه بدرجة أهدى) ---------- */
 :root[data-theme=dark]{
-  --bg:#17120f;
-  --card:#241d17;
-  --ink:#f1e3d0;
-  --ink2:#b6a48f;
-  --line:rgba(227,201,138,.30);
-  --gold:#c9a86a;
-  --goldl:#e8c98a;
-  --teal:#e8c98a;
-  --tealbg:rgba(232,201,138,.10);
-  --hair:rgba(227,201,138,.30);
-  --hair2:rgba(227,201,138,.16);
-  --paper:#241d17;
-  --paper2:#2b221b;
-  --goldline:rgba(227,201,138,.30);
-  --wine:#e8c98a;
-  --wine2:#c9a86a;
-  --wine-ink:#1a1310;
-
-  --tf-ink:#f1e3d0;
-  --tf-verse:#f1e3d0;
-  --tf-head:#e8c98a;
-
-  --p-hair:rgba(227,201,138,.30);
-  --p-hair-soft:rgba(227,201,138,.16);
-  --p-gold-ring:rgba(232,201,138,.40);
-  --p-btn-bg:#241d17;
-  --p-btn-line:rgba(232,201,138,.38);
-  --p-btn-ink:#e8c98a;
-  --p-sh-sm:0 2px 10px rgba(0,0,0,.45);
-  --p-sh-md:0 8px 22px rgba(0,0,0,.5);
-
-  --appbar-bg:#3d1219;
-  --appbar-line:#c9a86a;
-  --appbar-shadow:0 10px 22px -14px rgba(0,0,0,.7);
-
-  --gc-paper:#17120f;
-  --gc-ink:#f1e3d0;
-  --gc-curtain:#3d1219;
-  --gc-curtain-ink:#e8c98a;
-  --gc-card-bg:#241d17;
-  --gc-card-line:rgba(227,201,138,.34);
-  --gc-card-shadow:0 2px 10px rgba(0,0,0,.45);
-  --gc-btn-bg:#241d17;
-  --gc-btn-line:rgba(232,201,138,.40);
-  --gc-btn-ink:#e8c98a;
-  --gc-btn-on-bg:#e8c98a;
-  --gc-btn-on-ink:#2a1a12;
-  --gc-title:#e8c98a;
+  --bg:#171514; --card:#24201E; --ink:#FAF4E9; --ink2:#D0C3B8;
+  --line:#493F39; --gold:#A4948A; --goldl:#EAC77D; --teal:#FFB5C4; --tealbg:#412832;
+  --hair:#493F39; --hair2:#3B332F; --paper:#24201E; --paper2:#2A2523; --goldline:#493F39;
+  --wine:#FFB5C4; --wine2:#EAC77D; --wine-ink:#35101A;
+  --tf-ink:#FAF4E9; --tf-verse:#FAF4E9; --tf-head:#EAC77D;
+  --p-hair:#493F39; --p-hair-soft:#3B332F; --p-gold-ring:rgba(134,215,255,.35);
+  --p-btn-bg:#24201E; --p-btn-line:#A4948A; --p-btn-ink:#FFB5C4;
+  --p-sh-sm:0 1px 2px rgba(0,0,0,.4); --p-sh-md:0 8px 28px rgba(0,0,0,.5);
+  --appbar-bg:#421A26; --appbar-line:#421A26;
 }
+
 
 /* ---------- ٣) الورق ---------- */
 html{background:var(--gc-paper)}
