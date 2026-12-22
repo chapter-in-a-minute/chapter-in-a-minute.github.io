@@ -234,10 +234,10 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   const tb = document.getElementById('tb'); if (tb) tb.onclick = cycleTheme;
   applyPrefs();
 
-  /* ٢٢ ديسمبر ٢٠٢٦ (قرار: البيت مايسجّلش عامل جذري): التسجيل بيتخطّى على مسار الجذر،
-     وكل تطبيق بيسجّل عامله هو. الهدف: زيارة واحدة للرئيسية = صفر عامل. */
-  const __isRoot = (location.pathname.replace(/index\.html$/, '') === '/');
-  if ('serviceWorker' in navigator && !__isRoot) {
+  /* ٢٣ ديسمبر ٢٠٢٦ (قرار المنسّق): البيت رجع له عامل خدمة جذري.
+     السبب: أبونا بيقرأ أوفلاين كتير، وكان / بيعتمد على كاش المتصفح بس (بيتشال بمسح البيانات).
+     العامل بيسخّن هيكل البيت + shared/ui بس (٥٨ ملف)، مفيش أي تنزيل تقيل. */
+  if ('serviceWorker' in navigator) {
     try {
       // أول زيارة: مفيش SW مسيطر، والـSW الجديد بياخد السيطرة بعد التثبيت.
       // الـreload هنا كان بيخلي الصفحة تنزّل نفسها كلها مرتين وتفضى الشاشة في النص.
