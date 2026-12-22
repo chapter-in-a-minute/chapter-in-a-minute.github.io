@@ -190,15 +190,16 @@
    "tiles": [
     {
      "k": "القديس قبرصيان أسقف قرطاجنة",
-     "ref": "وحدانية الكنيسة الكاثوليكية، الفصل ٤",
+     "ref": "في وحدة الكنيسة — الفصل ٥",
      "father": "القديس قبرصيان أسقف قرطاجنة",
-     "work": "وحدانية الكنيسة الكاثوليكية",
-     "range": "الفصل ٤",
-     "quote": "بالتأكيد كان باقي الرسل مثل بطرس أيضًا، وشركاء له في الكرامة والسلطان بالسوية؛ لكن البدء يصدر من الوحدة.",
+     "work": "في وحدة الكنيسة",
+     "range": "الفصل ٥",
+     "quote": "«وهذه الوحدة يجب أن نتمسك بها ونؤكدها، ونحن خاصة الأساقفة الذين نرأس الكنيسة، حتى نُبرهن أن الأسقفية نفسها واحدة غير منقسمة»",
      "src": "https://www.newadvent.org/fathers/050701.htm",
-     "srcName": "القديس قبرصيان، وحدانية الكنيسة الكاثوليكية (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "srcName": "القديس قبرصيان، في وحدة الكنيسة، الفصل ٥ — النص الإنجليزي (ANF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
      "tier": "fathers",
-     "orig": "Assuredly the rest of the apostles were also the same as was Peter, endowed with a like partnership both of honour and power; but the beginning proceeds from unity."
+     "orig": "And this unity we ought firmly to hold and assert, especially those of us that are bishops who preside in the Church, that we may also prove the episcopate itself to be one and undivided.",
+     "translated": true
     },
     {
      "k": "القديس إيرينيؤس أسقف ليون",

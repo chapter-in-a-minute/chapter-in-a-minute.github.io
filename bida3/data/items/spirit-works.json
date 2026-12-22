@@ -210,15 +210,16 @@
    "tiles": [
     {
      "k": "القديس باسيليوس الكبير",
-     "ref": "عن الروح القدس، الفصل ١٦",
+     "ref": "عن الروح القدس — الفصل ١٢",
      "father": "القديس باسيليوس الكبير",
-     "work": "عن الروح القدس",
-     "range": "الفصل ١٦",
-     "quote": "حينما نتذكر عطيته لنا بالخيرات الصالحة، واقترابنا ودخولنا إلى بيت الله، نعترف أن هذه النعمة تُصنع لنا به وفيه.",
+     "work": "عن الروح القدس (De Spiritu Sancto)",
+     "range": "الفصل ١٢",
+     "quote": "«إذ يقول: «الذي به نلنا نعمة ورسالة» (رو ١: ٥)، فهو يُعلن أن مواهب الخيرات الصالحة تصدر من ذلك المصدر؛ وإذ يقول أيضًا: «الذي به لنا الدخول» (رو ٥: ٢)، يُبيّن قبولنا وصيرورتنا من أهل بيت الله بالمسيح»",
      "src": "https://www.newadvent.org/fathers/3203.htm",
-     "srcName": "القديس باسيليوس الكبير، عن الروح القدس (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "srcName": "القديس باسيليوس الكبير، عن الروح القدس، الفصل ١٢ — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
      "tier": "fathers",
-     "orig": "whenever we bethink us of His bestowal on us of good gifts, and of our access to, and admission into, the household of God, we confess that this grace is effected for us through Him and by Him."
+     "orig": "For by saying through whom we have received grace and apostleship, Romans 1:5 he declares the supply of the good gifts to proceed from that source; and again in saying through whom we have had access, Romans 5:2 he sets forth our acceptance and being made of the household of God through Christ.",
+     "translated": true
     },
     {
      "k": "القديس ديديموس السكندري",
