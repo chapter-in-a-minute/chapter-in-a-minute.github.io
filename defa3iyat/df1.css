@@ -37,3 +37,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
   align-items:center!important;
   justify-content:center!important;
 }
+
+/* ٢٢ ديسمبر ٢٠٢٦ (قرار أبونا ١:٢٩): عرض المحتوى ٨٥٪ من عرض الشاشة — ٧٫٥٪ هامش كل ناحية (defa3iyat).
+   عرض بس وحشو أفقي — مفيش لمس خط ولا ألوان ولا حدود. */
+html body #view#view.df-wrap{width:85vw!important;padding-inline:0!important;margin-inline:auto!important}
