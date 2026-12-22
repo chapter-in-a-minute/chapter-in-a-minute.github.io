@@ -838,10 +838,10 @@
       /* B5: إعادة المحاولة تخصّ الطلب الفاشل وحده، والردود القديمة بعد التنقّل بتترمي */
       var loadItem = function () {
         getJSON('data/items/' + wantId + '.json').then(function (d) {
-          if (location.hash.indexOf('#/h/' + wantId) !== 0) return;
+          if (location.hash.indexOf('/h/' + wantId) === -1) return;
           ITEM = d; paintItem(d);
         }).catch(function () {
-          if (location.hash.indexOf('#/h/' + wantId) !== 0) return;
+          if (location.hash.indexOf('/h/' + wantId) === -1) return;
           var box = document.getElementById('bd');
           if (!box) return;
           box.innerHTML = '<div class="empty bd-err">'
