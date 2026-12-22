@@ -171,7 +171,9 @@
   /* ---------- home ---------- */
   function homeView() {
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
-    var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : 429;
+    /* ٢٢ ديسمبر ٢٠٢٦: نستخدم n0 (عدد بنود المحور وقت التحميل من axes.json) مش a.n،
+       لأن a.n بيتزوّد بعد كده بمداخل تانية فكان بيعطي ٨٠٩ بدل ٧٣٠. */
+    var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n0 != null ? a.n0 : (a.n || 0)); }, 0) : 0;
     var ctn = (ADD && ADD.chapter_total) ? ADD.chapter_total : 4692;
     /* ٢٢ ديسمبر ٢٠٢٦: الرقم بقى محسوب من البيانات وقت الرسم (كان 1315/5015 مكتوبين بالإيد ومش مطابقين).
        axn = مجموع بنود المحاور من data/axis/*.json · ctn = مداخل add1.json المرتبطة بالإصحاحات. */
