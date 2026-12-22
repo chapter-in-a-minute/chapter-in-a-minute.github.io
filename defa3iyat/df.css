@@ -238,10 +238,10 @@ html[data-theme=dark] body #view#view#view#view#view .credit-name,html[data-them
 html body #view#view#view#view#view .df-lbl{background-color:#ffffff!important;color:#3A332C!important;-webkit-text-fill-color:#3A332C!important;border-color:#E5DED2!important}
 html body #view#view#view#view#view .df-vref,html body #view#view#view#view#view .df-vn{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
 html body #view#view#view#view#view .bk svg{stroke:#1F1B18!important}
-html body #view#view#view#view#view .df-bar b,html body #view#view#view#view#view .df-bar .tt b{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+html body #view#view#view#view#view .df-bar b,html body #view#view#view#view#view .df-bar .tt b,html body #view#view#view#view#view .df-bar .tt i{color:#FFF9F2!important;-webkit-text-fill-color:#FFF9F2!important}
 html[data-theme=dark] body #view#view#view#view#view .df-lbl,html[data-theme=night] body #view#view#view#view#view .df-lbl{background-color:#241d17!important;color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important;border-color:#3A332C!important}
 html[data-theme=dark] body #view#view#view#view#view .df-vref,html[data-theme=night] body #view#view#view#view#view .df-vref,html[data-theme=dark] body #view#view#view#view#view .df-vn,html[data-theme=night] body #view#view#view#view#view .df-vn{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
-html[data-theme=dark] body #view#view#view#view#view .df-bar b,html[data-theme=night] body #view#view#view#view#view .df-bar b{color:#EDE6DC!important;-webkit-text-fill-color:#EDE6DC!important}
+html[data-theme=dark] body #view#view#view#view#view .df-bar b,html[data-theme=night] body #view#view#view#view#view .df-bar b{color:#FFF9F2!important;-webkit-text-fill-color:#FFF9F2!important}
 
 /* body copy in item screen: charcoal instead of muted brown (4.41 -> 11+) */
 html body #view#view#view#view#view .df-sec p,html body #view#view#view#view#view .df-sec li,html body #view#view#view#view#view .df-sec b{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}

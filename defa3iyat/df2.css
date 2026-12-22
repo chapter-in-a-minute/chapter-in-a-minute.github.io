@@ -39,15 +39,15 @@ html[data-theme="night"] .df-bk{background:#2a2219!important}
 /* شريط الصفحات الداخلية يثبت كذلك */
 #view .df-bar{
   position:sticky; top:0; z-index:80;
-  background:#f5efe3;
-  background:color-mix(in srgb, var(--d2-paper) 94%, transparent);
+  /* B2: كان كريمي #f5efe3 والنص عليه كريمي #F2DFB4 = 1.21:1 */
+  background:#672035;
   -webkit-backdrop-filter:saturate(150%) blur(14px);
   backdrop-filter:saturate(150%) blur(14px);
   border-bottom:1px solid var(--d2-line2);
 }
 
-html[data-theme="night"] #view .df-toprow,html[data-theme="night"] #view .df-bar{background:#171310}
-html[data-theme="dark"] #view .df-toprow,html[data-theme="dark"] #view .df-bar{background:#171310}
+html[data-theme="night"] #view .df-toprow,html[data-theme="night"] #view .df-bar{background:#421A26}
+html[data-theme="dark"] #view .df-toprow,html[data-theme="dark"] #view .df-bar{background:#421A26}
 
 /* ---------- ٢) الرئيسية: عنوان أخف مساحة وأبهى ---------- */
 html body #view#view header.top.df-top{min-height:150px!important;padding:10px 14px 14px!important}
