@@ -95,3 +95,7 @@ html body #app#app#app#app#app#app#app#app#app#app .bd-btn{border:1px solid var(
 html body #app#app#app#app#app#app#app#app#app#app .bd-num{background:var(--ch-card)!important;background-image:none!important;
   border:1px solid var(--ch-hair)!important;box-sizing:border-box!important;
   color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
+
+/* ٢٢ ديسمبر ٢٠٢٦ (قرار أبونا ١:٢٩): عرض المحتوى ٨٥٪ من عرض الشاشة — ٧٫٥٪ هامش كل ناحية (bida3 — تاب العقيدة فقط).
+   عرض بس وحشو أفقي — مفيش لمس خط ولا ألوان ولا حدود. */
+html body #view.aqt{width:85vw!important;padding-inline:0!important;margin-inline:auto!important}
