@@ -142,3 +142,7 @@ html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view
 html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-lead, html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-lead{color:#D9B978!important;-webkit-text-fill-color:#D9B978!important;background-image:none!important}
 html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-foot, html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-foot{color:#C9B99B!important;-webkit-text-fill-color:#C9B99B!important}
 html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-foot .credit-name, html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .df-foot .credit-name{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;background-image:none!important}
+
+/* عيب قديم ٣: «فهرس البند» ليلًا #7A5C15 على #1A2321 = 2.58 → #E4C784 = 9.8 */
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view nav.df-idx .df-idx-h,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view nav.df-idx .df-idx-h{color:#E4C784!important;-webkit-text-fill-color:#E4C784!important}

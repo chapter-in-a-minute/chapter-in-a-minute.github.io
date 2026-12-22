@@ -5,14 +5,14 @@
    ========================================================================== */
 :root{
   --ch-gold:#c9a227; --ch-hair:rgba(201,162,39,.55); --ch-hair-soft:rgba(201,162,39,.28);
-  --ch-maroon:#800020; --ch-red:#c62828; --ch-ink:#1d2b2a; --ch-ink2:#5b4a3a;
+  --ch-maroon:#800020; --ch-red:#c62828; --ch-ink:#1d2b2a; --ch-ink2:#5b4a3a; --ch-onmaroon:#fff;
   --ch-card:#fff; --ch-bg:#f7f4ee;
   --ch-sh:0 2px 8px rgba(90,60,30,.10); --ch-sh-hover:0 10px 24px rgba(90,60,30,.18);
   --ch-r:16px; --ch-pill:999px;
 }
 html[data-theme="dark"],html[data-theme="night"]{
   --ch-gold:#e3b45c; --ch-hair:rgba(227,180,92,.50); --ch-hair-soft:rgba(227,180,92,.26);
-  --ch-maroon:#d98a97; --ch-ink:#e8efed; --ch-ink2:#b3a693; --ch-card:#1a2321; --ch-bg:#111716;
+  --ch-maroon:#d98a97; --ch-ink:#e8efed; --ch-ink2:#b3a693; --ch-card:#1a2321; --ch-bg:#111716; --ch-onmaroon:#421A26;
   --ch-sh:0 2px 10px rgba(0,0,0,.42); --ch-sh-hover:0 12px 28px rgba(0,0,0,.55);
 }
 
@@ -26,7 +26,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card .aqt-ct{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important}
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card .aqt-cm{color:var(--ch-ink2)!important;-webkit-text-fill-color:var(--ch-ink2)!important}
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card .aqt-num{
-  background:var(--ch-maroon)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:var(--ch-maroon)!important;color:var(--ch-onmaroon,#fff)!important;-webkit-text-fill-color:var(--ch-onmaroon,#fff)!important;
   border-radius:var(--ch-pill)!important;
 }
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card:active{transform:scale(.985)!important}
@@ -34,7 +34,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
 
 /* ---------- ٢) عناوين أقسام العقيدة: ذهبي + معيّن ---------- */
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th{
-  color:var(--ch-gold)!important;-webkit-text-fill-color:var(--ch-gold)!important;
+  color:#7A5C15!important;-webkit-text-fill-color:#7A5C15!important; /* عيب قديم ١: كان #c9a227 على كريمي = 2.23 → 5.74 */
   display:flex!important;align-items:center!important;gap:8px!important;
 }
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th::before{
@@ -50,7 +50,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
   color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
   box-shadow:var(--ch-sh)!important;
 }
-html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-name{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important}
+/* B2: اتشال — كان بيفرض #800020 على عنوان الستارة فوق خلفية عنابية (1.01:1) */
 
 /* ---------- ٤) صندوق «ملاحظاتي» ---------- */
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox{
@@ -99,3 +99,16 @@ html body #app#app#app#app#app#app#app#app#app#app .bd-num{background:var(--ch-c
 /* ٢٢ ديسمبر ٢٠٢٦ (قرار أبونا ١:٢٩): عرض المحتوى ٨٥٪ من عرض الشاشة — ٧٫٥٪ هامش كل ناحية (bida3 — تاب العقيدة فقط).
    عرض بس وحشو أفقي — مفيش لمس خط ولا ألوان ولا حدود. */
 html body #view.aqt{width:85vw!important;padding-inline:0!important;margin-inline:auto!important}
+
+/* B5 — حالة فشل تحميل الموضوع: رسالة + إعادة المحاولة + العودة للفهرس */
+.bd-err{text-align:center;padding:22px 14px}
+.bd-err .bd-err-t{margin:0 0 14px;font-family:"Aref Ruqaa","Amiri",serif;font-size:1.15rem;color:var(--ch-maroon,#800020)}
+.bd-err .bd-err-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bd-err .bd-retry,.bd-err .bd-err-idx{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;
+  border-radius:999px;border:1.5px solid rgba(176,141,63,.55);background:#fff;color:#800020;
+  font:inherit;font-size:.95rem;font-weight:700;text-decoration:none;cursor:pointer}
+.bd-err .bd-retry[disabled]{opacity:.6;cursor:default}
+html[data-theme="night"] .bd-err .bd-retry,html[data-theme="dark"] .bd-err .bd-retry,
+html[data-theme="night"] .bd-err .bd-err-idx,html[data-theme="dark"] .bd-err .bd-err-idx{
+  background:#241c15;border-color:rgba(217,179,106,.5);color:#E4C784}

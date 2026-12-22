@@ -59,13 +59,18 @@ html body #view#view#view#view#view#view#view .aqt-cur{
   position:sticky!important;top:0!important;z-index:60!important;
   display:flex!important;align-items:center!important;gap:8px!important;
   height:60px!important;min-height:60px!important;padding:0 10px!important;margin:0 0 12px!important;
-  background:#6D2230!important;background-image:linear-gradient(180deg,#772639,#5E1D29)!important;
+  background:#672035!important;background-image:none!important;
   border:0!important;border-bottom:1px solid rgba(232,201,138,.38)!important;border-radius:0!important;
   box-shadow:0 2px 12px rgba(109,34,48,.22)!important}
 html body #view#view#view#view#view#view#view .aqt-cur .aqt-name{
   flex:1 1 auto!important;min-width:0!important;text-align:center!important;margin:0!important;
-  font-size:16px!important;font-weight:800!important;color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
+  font-size:16px!important;font-weight:800!important;color:#FFF9F2!important;-webkit-text-fill-color:#FFF9F2!important;
   white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;line-height:1!important}
+/* B2: لون واحد على الترويسة الفعلية والأبناء يورثوه — كان #800020 على #6D2230 = 1.01:1 */
+html body #view#view#view#view#view#view#view .aqt-cur .aqt-name,
+html body #view#view#view#view#view#view#view .aqt-cur .aqt-name *{color:#FFF9F2!important;-webkit-text-fill-color:#FFF9F2!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view .aqt-cur,
+html[data-theme="dark"] body #view#view#view#view#view#view#view .aqt-cur{background:#421A26!important;background-image:none!important}
 html body #view#view#view#view#view#view#view .aqt-cur .aqt-bk,
 html body #view#view#view#view#view#view#view .aqt-cur .aqt-tb{
   flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
@@ -577,3 +582,7 @@ html[data-theme="dark"] body #view#view#view#view#view#view#view .aqt-chip{
 html[data-theme="night"] body #view#view#view#view#view#view#view .foot .credit-name,
 html[data-theme="dark"] body #view#view#view#view#view#view#view .foot .credit-name{
   color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+/* عيب قديم ٢: رقم المحور أبيض على وردي #D98A97 = 2.61 → #421A26 = 5.71 */
+html[data-theme="night"] body #view#view#view#view#view#view#view .aqt-num,
+html[data-theme="dark"] body #view#view#view#view#view#view#view .aqt-num{color:#421A26!important;-webkit-text-fill-color:#421A26!important}
