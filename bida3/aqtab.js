@@ -25,6 +25,26 @@
     document.documentElement.style.setProperty('--fs', String(s.fs || 100));
   }
   function setSettings(s) { save(K_SET, s); applySettings(s); }
+
+  /* B5: بلوك خطأ موحّد — إعادة المحاولة تخصّ البند الفاشل وحده */
+  function errBox() {
+    return '<div class="empty bd-err">'
+      + '<p class="bd-err-t">تعذّر تحميل الموضوع</p>'
+      + '<div class="bd-err-btns">'
+      + '<button type="button" class="bd-retry">إعادة المحاولة</button>'
+      + '<a class="bd-err-idx" href="#/aq">العودة للفهرس</a>'
+      + '</div></div>';
+  }
+  function wireErr(retry) {
+    var rb = VIEW.querySelector('.bd-retry');
+    if (!rb) return;
+    rb.onclick = function () {
+      if (rb.disabled) return;
+      rb.disabled = true; rb.textContent = 'جارٍ المحاولة…';
+      retry();
+    };
+  }
+
   function getJSON(url) {
     return fetch(url, { cache: 'default' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
@@ -250,7 +270,8 @@
       bindChrome();
       save(K_LAST, { b: n, k: key, t: it.t, bn: info ? info.title : '' });
     }).catch(function () {
-      VIEW.innerHTML = curtain('#/aq') + '<div class="aqt-empty">تعذّر تحميل البند. أعد المحاولة.</div>';
+      VIEW.innerHTML = curtain('#/aq') + errBox();
+      wireErr(function () { aqItemView(n, key); });
       bindChrome();
     });
   }
@@ -324,7 +345,8 @@
       bindChrome();
       save(K_LAST, { id: id, t: d.short || d.title });
     }).catch(function () {
-      VIEW.innerHTML = curtain('#/aq') + '<div class="aqt-empty">تعذّر تحميل البند.</div>';
+      VIEW.innerHTML = curtain('#/aq') + errBox();
+      wireErr(function () { b3ItemView(id); });
       bindChrome();
     });
   }
