@@ -21,32 +21,9 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ---------- ١) الألوان: نهاري ---------- */
-:root{
-  /* لوحة v2 */
-  --bg:#FAF7F1; --card:#FFFFFF; --ink:#241C1A; --ink2:#655852;
-  --line:#E5DBD2; --gold:#887870; --goldl:#795514; --teal:#76263A; --tealbg:#F4E6E9;
-  --hair:#E5DBD2; --hair2:#EFE8E1; --paper:#FFFFFF; --paper2:#FAF7F1; --goldline:#E5DBD2;
-  --wine:#672035; --wine2:#76263A; --wine-ink:#FFF9F2;
-  --tf-ink:#241C1A; --tf-verse:#241C1A; --tf-head:#672035;
-  --p-hair:#E5DBD2; --p-hair-soft:#EFE8E1; --p-gold-ring:rgba(0,93,137,.35);
-  --p-btn-bg:#FFFFFF; --p-btn-line:#887870; --p-btn-ink:#76263A;
-  --p-sh-sm:0 1px 2px rgba(36,28,26,.06); --p-sh-md:0 8px 28px rgba(36,28,26,.12);
-  --appbar-bg:#672035; --appbar-line:#672035;
-}
 
 
 /* ---------- ٢) الألوان: ليلي (نفس الاتجاه بدرجة أهدى) ---------- */
-:root[data-theme=dark]{
-  --bg:#171514; --card:#24201E; --ink:#FAF4E9; --ink2:#D0C3B8;
-  --line:#493F39; --gold:#A4948A; --goldl:#EAC77D; --teal:#FFB5C4; --tealbg:#412832;
-  --hair:#493F39; --hair2:#3B332F; --paper:#24201E; --paper2:#2A2523; --goldline:#493F39;
-  --wine:#FFB5C4; --wine2:#EAC77D; --wine-ink:#35101A;
-  --tf-ink:#FAF4E9; --tf-verse:#FAF4E9; --tf-head:#EAC77D;
-  --p-hair:#493F39; --p-hair-soft:#3B332F; --p-gold-ring:rgba(134,215,255,.35);
-  --p-btn-bg:#24201E; --p-btn-line:#A4948A; --p-btn-ink:#FFB5C4;
-  --p-sh-sm:0 1px 2px rgba(0,0,0,.4); --p-sh-md:0 8px 28px rgba(0,0,0,.5);
-  --appbar-bg:#421A26; --appbar-line:#421A26;
-}
 
 
 /* ---------- ٣) الورق ---------- */
