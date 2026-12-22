@@ -1,0 +1,212 @@
+/* shared/ui/tokens.css — بيت أبويا · v2 tokens
+   Theme variables, spacing, type scale, radii, motion and focus colours.
+   Loaded only by roots that opt in with data-ui="v2". */
+
+@layer tokens {
+  /* ---------- faces: existing bundled files only, no network requests ---------- */
+  @font-face {
+    font-family: "HubPlex";
+    src: url("/fonts/plex400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "HubPlex";
+    src: url("/fonts/plex700.woff2") format("woff2");
+    font-weight: 600 800;
+    font-display: swap;
+  }
+  /* Amiri (OFL) already bundled with the apologetics app; used here as the reading face. */
+  @font-face {
+    font-family: "AmiriRead";
+    src: url("/defa3iyat/fonts/amiri400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "AmiriRead";
+    src: url("/defa3iyat/fonts/amiri700.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  /* Noto Naskh Arabic (OFL), bundled with the chapter app, is the tested fallback reading face. */
+  @font-face {
+    font-family: "NaskhFallback";
+    src: url("/chapter/fonts/naskh.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+  }
+
+  :root {
+    /* ---------- spacing (4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 px) ---------- */
+    --sp-1: 0.25rem;
+    --sp-2: 0.5rem;
+    --sp-3: 0.75rem;
+    --sp-4: 1rem;
+    --sp-5: 1.25rem;
+    --sp-6: 1.5rem;
+    --sp-8: 2rem;
+    --sp-10: 2.5rem;
+    --sp-12: 3rem;
+    --sp-16: 4rem;
+
+    /* ---------- type ---------- */
+    --font-ui: "HubPlex", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
+    --font-read: "AmiriRead", "Amiri", "NaskhFallback", "Noto Naskh Arabic", serif;
+    --font-cop: "Noto Sans Coptic", "Antinoou", "Segoe UI Historic", "FreeSerif", serif;
+
+    --fs-title: 1.625rem;
+    --lh-title: 1.5;
+    --fs-h2: 1.3125rem;
+    --lh-h2: 1.571;
+    --fs-row: 1.0625rem;
+    --lh-row: 1.647;
+    --fs-ui: 1rem;
+    --lh-ui: 1.625;
+    --fs-meta: 0.875rem;
+    --lh-meta: 1.643;
+    --fs-read: 1.375rem;
+    --lh-read: 1.909;
+    --fs-cop: 1.375rem;
+    --lh-cop: 1.818;
+
+    --w-title: 700;
+    --w-h2: 700;
+    --w-row: 600;
+    --w-ui: 400;
+    --w-meta: 500;
+
+    /* ---------- radii, borders, shadow ---------- */
+    --r-field: 8px;
+    --r-group: 12px;
+    --r-sheet: 20px;
+    --border: 1px;
+    --shadow-overlay: 0 8px 28px rgba(36, 28, 26, 0.12);
+
+    /* ---------- motion ---------- */
+    --t-press: 120ms;
+    --t-color: 160ms;
+    --t-sheet-in: 200ms;
+    --t-sheet-out: 160ms;
+    --ease: cubic-bezier(0.2, 0.75, 0.3, 1);
+
+    /* ---------- layout ---------- */
+    --tracks: 4;
+    --gutter: 16px;
+    --gap: 12px;
+    --shell-max: 1360px;
+    --measure: 44rem; /* 704px: inside the 680–760px reading band */
+    --sidebar: 0px;
+    --context: 0px;
+    --row-min: 56px;
+    --hit-min: 44px;
+    --control-h: 48px;
+
+    /* ---------- colour · light ---------- */
+    color-scheme: light;
+    --c-canvas: #faf7f1;
+    --c-surface: #ffffff;
+    --c-text: #241c1a;
+    --c-secondary: #655852;
+    --c-action: #76263a;
+    --c-on-action: #ffffff;
+    --c-masthead: #672035;
+    --c-on-masthead: #fff9f2;
+    --c-bronze: #795514;
+    --c-selected: #f4e6e9;
+    --c-divider: #e5dbd2;
+    --c-field-edge: #887870;
+    --c-focus: #005d89;
+    --c-success: #236344;
+    --c-warning: #815000;
+    --c-error: #a02332;
+    /* tinted-surface keyline for focus (contrasts against --c-selected / --c-surface) */
+    --c-focus-keyline: #ffffff;
+  }
+
+  /* ---------- colour · dark ---------- */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --c-canvas: #171514;
+    --c-surface: #24201e;
+    --c-text: #faf4e9;
+    --c-secondary: #d0c3b8;
+    --c-action: #ffb5c4;
+    --c-on-action: #35101a;
+    --c-masthead: #421a26;
+    --c-on-masthead: #fff9f2;
+    --c-bronze: #eac77d;
+    --c-selected: #412832;
+    --c-divider: #493f39;
+    --c-field-edge: #a4948a;
+    --c-focus: #86d7ff;
+    --c-success: #8ce1ad;
+    --c-warning: #f3c879;
+    --c-error: #ffadb2;
+    --c-focus-keyline: #171514;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --c-canvas: #171514;
+      --c-surface: #24201e;
+      --c-text: #faf4e9;
+      --c-secondary: #d0c3b8;
+      --c-action: #ffb5c4;
+      --c-on-action: #35101a;
+      --c-masthead: #421a26;
+      --c-on-masthead: #fff9f2;
+      --c-bronze: #eac77d;
+      --c-selected: #412832;
+      --c-divider: #493f39;
+      --c-field-edge: #a4948a;
+      --c-focus: #86d7ff;
+      --c-success: #8ce1ad;
+      --c-warning: #f3c879;
+      --c-error: #ffadb2;
+      --c-focus-keyline: #171514;
+    }
+  }
+
+  /* ---------- breakpoints ---------- */
+  @media (max-width: 359px) {
+    :root {
+      --gutter: 12px;
+    }
+  }
+
+  @media (min-width: 600px) {
+    :root {
+      --tracks: 8;
+      --gutter: 24px;
+      --gap: 16px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --gutter: 32px;
+      --sidebar: 240px;
+      --fs-title: 2rem;
+      --lh-title: 1.5;
+      --fs-h2: 1.5rem;
+      --lh-h2: 1.583;
+      --fs-row: 1.125rem;
+      --lh-row: 1.667;
+      --fs-meta: 0.9375rem;
+      --lh-meta: 1.6;
+      --fs-read: 1.5rem;
+      --lh-read: 1.917;
+      --fs-cop: 1.5rem;
+      --lh-cop: 1.833;
+    }
+  }
+
+  /* context column only when the reading column keeps its 560px */
+  @media (min-width: 1280px) {
+    :root {
+      --context: 280px;
+    }
+  }
+}
