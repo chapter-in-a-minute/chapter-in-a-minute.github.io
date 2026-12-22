@@ -1,0 +1,1247 @@
+/* ═══════════════════════════════════════════════════════════════════
+   الدفاعيات — طبقة العرض على نظام التصميم v2
+   ملف واحد بديل لكل ستايلات الشاشة القديمة (app.css · pascha.css · df.css ·
+   gold.css · df2/df3 · sakinah · dfidx · dfis7 · dfis8 · df1 · ch.css والبلوك المضمّن).
+   كل قاعدة هنا مبنية على توكنز shared/ui/tokens.css — مفيش سلسلة #view#view
+   ومفيش خرائط متغيرات قديمة. صفر لمس للنص أو للمنطق أو للأوفلاين.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ---------- ٠) الجسر: التطبيق بيستخدم data-theme="day"|"night" ---------- */
+/* tokens.css بيعرّف الوضع الليلي على [data-theme="dark"]، والتطبيق بيكتب "night"،
+   فبنكرّر نفس القيم هنا على "night" عشان توكنز v2 تشتغل في الوضعين. */
+html[data-theme="night"] {
+  color-scheme: dark;
+  --c-canvas: #171514;
+  --c-surface: #24201e;
+  --c-text: #faf4e9;
+  --c-secondary: #d0c3b8;
+  --c-action: #ffb5c4;
+  --c-on-action: #35101a;
+  --c-masthead: #421a26;
+  --c-on-masthead: #fff9f2;
+  --c-bronze: #eac77d;
+  --c-selected: #412832;
+  --c-divider: #493f39;
+  --c-field-edge: #a4948a;
+  --c-focus: #86d7ff;
+  --c-success: #8ce1ad;
+  --c-warning: #f3c879;
+  --c-error: #ffadb2;
+  --c-focus-keyline: #171514;
+}
+
+/* ---------- ١) توكنز الشاشة ---------- */
+html[data-ui="v2"] {
+  /* التكبير: التطبيق بيحط --fs كنسبة مئوية على html، وكل المقاسات هنا rem
+     فالتكبير بيسري على النص كله (كان قبل كده على px فمكانش بيسري على نص القراءة) */
+  font-size: var(--fs, 100%);
+
+  --df-canvas: var(--c-canvas);
+  --df-card: var(--c-surface);
+  --df-ink: var(--c-text);
+  --df-mute: var(--c-secondary);
+  --df-line: var(--c-divider);
+  --df-head: var(--c-masthead);          /* عنوان نبيتي في النهاري */
+  --df-verse: var(--c-action);           /* الآيات نبيتي في كل التطبيقات */
+  --df-verse-soft: color-mix(in srgb, var(--c-action) 78%, var(--c-text));
+  --df-gold: var(--c-bronze);
+  --df-hair: color-mix(in srgb, var(--c-bronze) 42%, transparent);
+  --df-hair-soft: color-mix(in srgb, var(--c-bronze) 26%, transparent);
+  --df-tint: color-mix(in srgb, var(--c-bronze) 10%, var(--c-surface));
+  --df-shadow: 0 1px 2px rgba(90, 60, 30, .06), 0 6px 18px rgba(90, 60, 30, .07);
+  --df-shadow-lift: 0 10px 26px -14px rgba(74, 50, 24, .40);
+  --df-r: var(--r-group);
+  --df-r-sm: var(--r-field);
+}
+
+html[data-ui="v2"][data-theme="night"] {
+  --df-head: var(--c-bronze);            /* في الليلي العناوين ذهبي فاتح */
+  --df-verse-soft: color-mix(in srgb, var(--c-action) 72%, var(--c-secondary));
+  --df-hair: color-mix(in srgb, var(--c-bronze) 34%, transparent);
+  --df-hair-soft: color-mix(in srgb, var(--c-bronze) 20%, transparent);
+  --df-tint: color-mix(in srgb, var(--c-bronze) 8%, var(--c-surface));
+  --df-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 6px 18px rgba(0, 0, 0, .30);
+  --df-shadow-lift: 0 10px 26px -14px rgba(0, 0, 0, .70);
+}
+
+/* ---------- ٢) الصفحة ---------- */
+html[data-ui="v2"] body {
+  margin: 0;
+  background: var(--df-canvas);
+  color: var(--df-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-ui="v2"] .df-wrap {
+  display: block;
+  max-inline-size: 46rem;
+  margin-inline: auto;
+  padding-block-end: var(--sp-10);
+  overflow-wrap: break-word;
+}
+
+html[data-ui="v2"] .df-wrap :where(a) { color: var(--c-action); }
+
+/* نص القراءة: أميري، مقاس v2، والنص العربي مشدود من أوله */
+html[data-ui="v2"] .df-art,
+html[data-ui="v2"] .df-sres,
+html[data-ui="v2"] .df-sproul { font-family: var(--font-read); }
+
+/* ---------- ٣) الستارة العلوية (الرئيسية) ---------- */
+html[data-ui="v2"] .df-toprow {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--gutter);
+  background: var(--c-masthead);
+  color: var(--c-on-masthead);
+  min-block-size: 3.25rem;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .06);
+}
+
+html[data-ui="v2"] .df-toprow.is-stuck { box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+
+html[data-ui="v2"] .df-bk {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--hit-min);
+  block-size: var(--hit-min);
+  border: var(--border) solid color-mix(in srgb, var(--c-on-masthead) 45%, transparent);
+  border-radius: 50%;
+  color: var(--c-on-masthead);
+  text-decoration: none;
+}
+
+html[data-ui="v2"] .df-bk:hover { background: color-mix(in srgb, var(--c-on-masthead) 14%, transparent); }
+
+html[data-ui="v2"] .df-cur {
+  font-size: var(--fs-row);
+  font-weight: var(--w-title);
+  letter-spacing: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* صف الأدوات — أزرار متجاورة، هدف لمس 44 */
+html[data-ui="v2"] .df-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+}
+
+html[data-ui="v2"] .df-tb {
+  min-inline-size: var(--hit-min);
+  min-block-size: var(--hit-min);
+  display: inline-grid;
+  place-items: center;
+  padding-inline: var(--sp-2);
+  border: var(--border) solid color-mix(in srgb, var(--c-on-masthead) 42%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-on-masthead);
+  font-family: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--t-color) var(--ease);
+}
+
+html[data-ui="v2"] .df-tb:hover { background: color-mix(in srgb, var(--c-on-masthead) 16%, transparent); }
+html[data-ui="v2"] .df-tb:active { transform: translateY(1px); }
+html[data-ui="v2"] .df-tb.zval { font-variant-numeric: tabular-nums; padding-inline: var(--sp-2); }
+html[data-ui="v2"] .df-tb svg { inline-size: 1.25rem; block-size: 1.25rem; }
+
+/* ---------- ٤) ترويسة الرئيسية ---------- */
+html[data-ui="v2"] header.df-top {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  padding-block: var(--sp-6) var(--sp-4);
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+html[data-ui="v2"] header.df-top .df-flaticon {
+  inline-size: 5.25rem;
+  block-size: 5.25rem;
+  border-radius: var(--r-sheet);
+  box-shadow: var(--df-shadow);
+}
+
+html[data-ui="v2"] header.df-top h1 {
+  margin: 0;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--w-title);
+  color: var(--df-head);
+}
+
+html[data-ui="v2"] header.df-top p {
+  margin: 0;
+  max-inline-size: 32rem;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-mute);
+}
+
+html[data-ui="v2"] .df-lead {
+  margin: 0;
+  padding: 0 var(--gutter) var(--sp-4);
+  text-align: center;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+/* متابعة القراءة */
+html[data-ui="v2"] .df-last {
+  display: grid;
+  gap: 2px;
+  margin: 0 var(--gutter) var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+  text-decoration: none;
+  color: inherit;
+}
+
+html[data-ui="v2"] .df-last-k {
+  font-size: var(--fs-meta);
+  font-weight: var(--w-meta);
+  color: var(--df-gold);
+}
+
+html[data-ui="v2"] .df-last-t {
+  font-size: var(--fs-row);
+  line-height: var(--lh-row);
+  font-weight: var(--w-row);
+  color: var(--df-head);
+}
+
+html[data-ui="v2"] .df-last-m { font-size: var(--fs-meta); color: var(--df-mute); }
+
+/* الأزرار السريعة: ٣ متجاورة */
+html[data-ui="v2"] .df-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  padding-inline: var(--gutter);
+  margin-block-end: var(--sp-4);
+}
+
+html[data-ui="v2"] .df-qb {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--sp-1);
+  min-block-size: 4.25rem;
+  padding: var(--sp-2);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+  color: var(--df-head);
+  font-family: inherit;
+  font-size: var(--fs-meta);
+  font-weight: var(--w-row);
+  line-height: var(--lh-meta);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html[data-ui="v2"] .df-qb:hover { box-shadow: var(--df-shadow-lift); }
+html[data-ui="v2"] .df-qb .df-qi { display: grid; place-items: center; color: var(--df-gold); }
+html[data-ui="v2"] .df-qb .df-qi svg { inline-size: 1.375rem; block-size: 1.375rem; }
+
+/* ---------- ٥) شبكة المحاور ---------- */
+html[data-ui="v2"] .df-axes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  padding-inline: var(--gutter);
+}
+
+html[data-ui="v2"] .df-ax {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--sp-1);
+  min-block-size: 4.5rem;
+  padding: var(--sp-2);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+  color: var(--df-head);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+html[data-ui="v2"] .df-ax:hover { box-shadow: var(--df-shadow-lift); }
+html[data-ui="v2"] .df-ax.on {
+  border-color: var(--c-action);
+  box-shadow: inset 0 0 0 1px var(--c-action), var(--df-shadow);
+  background: var(--c-selected);
+}
+
+html[data-ui="v2"] .df-axn {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--df-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="v2"] .df-axn-soon { font-size: 0.75rem; color: var(--df-mute); font-weight: 600; }
+
+html[data-ui="v2"] .df-axt {
+  font-size: var(--fs-meta);
+  font-weight: var(--w-row);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* ---------- ٦) لوح المحور وشرائحه ---------- */
+html[data-ui="v2"] .df-panel,
+html[data-ui="v2"] .dfx {
+  margin: var(--sp-3) var(--gutter) 0;
+  padding: var(--sp-3);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+}
+
+html[data-ui="v2"] .df-panel-h,
+html[data-ui="v2"] .dfx-h {
+  display: block;
+  margin-block-end: var(--sp-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--w-row);
+  color: var(--df-gold);
+}
+
+html[data-ui="v2"] .df-newline {
+  margin-block: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--df-tint);
+  border-radius: var(--df-r-sm);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-head);
+}
+
+/* شرائح dfis8: شبهات المحور تحت الكارت */
+html[data-ui="v2"] .dfx-l { display: grid; gap: var(--sp-1); }
+
+html[data-ui="v2"] .dfx-l a {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--df-r-sm);
+  color: var(--df-ink);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  text-decoration: none;
+}
+
+html[data-ui="v2"] .dfx-l a + a { border-block-start: var(--border) solid var(--df-line); }
+html[data-ui="v2"] .dfx-l a:hover { background: var(--df-tint); }
+html[data-ui="v2"] .dfx-m { font-size: var(--fs-meta); color: var(--df-gold); font-weight: var(--w-meta); }
+
+/* كروت البنود (الشبكة) */
+html[data-ui="v2"] .df-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+html[data-ui="v2"] .df-bbtn {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r-sm);
+  color: var(--df-head);
+  font-family: inherit;
+  text-decoration: none;
+}
+
+html[data-ui="v2"] .df-bbtn:hover { box-shadow: var(--df-shadow); }
+html[data-ui="v2"] .df-bbtn-t { font-size: var(--fs-meta); font-weight: var(--w-row); line-height: 1.45; }
+html[data-ui="v2"] .df-bbtn-m { font-size: 0.75rem; line-height: 1.4; color: var(--df-mute); }
+
+html[data-ui="v2"] .df-bbtn-k {
+  display: inline-block;
+  margin-inline-start: .35em;
+  padding: 0 .45em;
+  border: var(--border) solid var(--df-hair);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--df-gold);
+}
+
+html[data-ui="v2"] .df-bbtn-doc { border-style: dashed; }
+
+html[data-ui="v2"] .df-foot {
+  margin-block-start: var(--sp-6);
+  padding: var(--sp-4) var(--gutter);
+  border-block-start: var(--border) solid var(--df-line);
+  text-align: center;
+  font-size: var(--fs-meta);
+  color: var(--df-mute);
+}
+
+/* اسم أبونا نبيتي في كل مكان */
+html[data-ui="v2"] .credit-name { color: var(--c-masthead); font-weight: 700; }
+html[data-ui="v2"][data-theme="night"] .credit-name { color: var(--c-action); }
+
+/* ---------- ٧) الشريط العلوي الداخلي ---------- */
+html[data-ui="v2"] .appbar.df-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--gutter);
+  min-block-size: 3.5rem;
+  background: var(--c-masthead);
+  color: var(--c-on-masthead);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .06);
+}
+
+html[data-ui="v2"] .df-bar .bk {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--hit-min);
+  block-size: var(--hit-min);
+  border: var(--border) solid color-mix(in srgb, var(--c-on-masthead) 45%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-on-masthead);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+html[data-ui="v2"] .df-bar .bk:hover { background: color-mix(in srgb, var(--c-on-masthead) 14%, transparent); }
+
+html[data-ui="v2"] .df-bar .tt {
+  display: grid;
+  gap: 1px;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+
+html[data-ui="v2"] .df-bar .tt b {
+  font-size: var(--fs-row);
+  line-height: 1.35;
+  font-weight: var(--w-title);
+  color: var(--c-on-masthead);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+html[data-ui="v2"] .df-bar .tt i {
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--c-on-masthead) 82%, transparent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-ui="v2"] .df-tools-in { flex: 0 0 auto; margin-inline-start: 0; }
+html[data-ui="v2"] .df-bar .df-mk { border-color: color-mix(in srgb, var(--c-on-masthead) 45%, transparent); }
+html[data-ui="v2"] .df-bar .df-mk.on {
+  background: var(--c-on-masthead);
+  color: var(--c-masthead);
+  border-color: var(--c-on-masthead);
+}
+
+/* ---------- ٨) شاشة البند ---------- */
+html[data-ui="v2"] .df-art {
+  display: block;
+  padding: var(--sp-4) var(--gutter) var(--sp-8);
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+  color: var(--df-ink);
+  font-size: var(--fs-read);
+  line-height: var(--lh-read);
+}
+
+/* فهرس البند */
+html[data-ui="v2"] nav.df-idx {
+  margin-block: 0 var(--sp-4);
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+}
+
+html[data-ui="v2"] .df-idx-h {
+  display: block;
+  margin-block-end: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--w-meta);
+  color: var(--df-gold);
+}
+
+html[data-ui="v2"] .df-idx-row { display: grid; gap: var(--sp-1); }
+
+html[data-ui="v2"] .df-idxb {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-block-size: var(--hit-min);
+  padding: var(--sp-1);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r-sm);
+  color: var(--df-head);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+html[data-ui="v2"] .df-idxb.on {
+  border-color: var(--c-action);
+  box-shadow: inset 0 0 0 1px var(--c-action);
+  background: var(--c-selected);
+}
+
+html[data-ui="v2"] .df-idxb-n {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--df-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* أقسام البند */
+html[data-ui="v2"] .df-sec { display: block; }
+html[data-ui="v2"] .df-sec + .df-sec { margin-block-start: var(--sp-6); }
+
+html[data-ui="v2"] .df-sech {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block: 0 var(--sp-3);
+  padding-block-end: var(--sp-2);
+  border-block-end: var(--border) solid var(--df-hair-soft);
+  font-family: var(--font-ui);
+}
+
+html[data-ui="v2"] .df-secn {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  background: var(--c-masthead);
+  color: var(--c-on-masthead);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="v2"][data-theme="night"] .df-secn { background: var(--c-bronze); color: #241c1a; }
+
+html[data-ui="v2"] .df-sect {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--w-h2);
+  color: var(--df-head);
+}
+
+html[data-ui="v2"] .df-secm {
+  margin-inline-start: auto;
+  font-style: normal;
+  font-size: var(--fs-meta);
+  color: var(--df-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="v2"] .df-art p {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-read);
+  line-height: var(--lh-read);
+  text-align: start;
+  text-wrap: pretty;
+}
+
+/* نقاط الرد */
+html[data-ui="v2"] .df-art p.df-pt {
+  padding: var(--sp-3);
+  margin-block-end: var(--sp-2);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r-sm);
+  box-shadow: var(--df-shadow);
+}
+
+/* الآيات */
+html[data-ui="v2"] .df-vs { display: grid; gap: var(--sp-2); margin-block-end: var(--sp-3); }
+
+html[data-ui="v2"] .df-v {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+}
+
+html[data-ui="v2"] .df-vref {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--df-gold);
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
+html[data-ui="v2"] .df-vt {
+  font-family: var(--font-read);
+  font-size: 1.05em;
+  line-height: 1.75;
+  font-weight: 700;
+  color: var(--df-verse);
+}
+
+html[data-ui="v2"] .df-vt[data-vlong] { color: var(--df-verse-soft); font-weight: 400; }
+
+html[data-ui="v2"] .df-vn {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-mute);
+}
+
+/* رابط الإصحاح */
+html[data-ui="v2"] .df-open {
+  display: block;
+  margin-block: var(--sp-3) 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+  color: var(--df-head);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--w-row);
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ---------- ٩) السند: الاقتباسات والمصادر ---------- */
+html[data-ui="v2"] .df-lbl {
+  margin-block: var(--sp-4) var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--df-gold);
+}
+
+html[data-ui="v2"] .df-sec-fq > .df-lbl:first-child,
+html[data-ui="v2"] .df-sec > .df-lbl:first-child { margin-block-start: 0; }
+
+html[data-ui="v2"] .df-fq {
+  margin: 0 0 var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-inline-start: 3px solid var(--df-gold);
+  border-radius: var(--df-r-sm);
+  box-shadow: var(--df-shadow);
+}
+
+html[data-ui="v2"] .df-fq p {
+  margin: 0 0 var(--sp-2);
+  font-size: 1.05rem;
+  line-height: 1.95;
+  color: var(--df-ink);
+}
+
+html[data-ui="v2"] .df-fq cite {
+  display: block;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-head);
+  font-weight: 700;
+}
+
+html[data-ui="v2"] .df-fq .df-fnote,
+html[data-ui="v2"] .df-fq .df-unvnote {
+  margin-block: var(--sp-2) 0;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: var(--lh-meta);
+  color: var(--df-mute);
+}
+
+html[data-ui="v2"] .df-fq .df-fsrc {
+  display: inline-block;
+  margin-block-start: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--c-action);
+}
+
+html[data-ui="v2"] .df-fq-other { border-inline-start-style: dashed; border-inline-start-color: var(--df-line); }
+html[data-ui="v2"] .df-fq-unv { border-inline-start-color: var(--c-warning); }
+
+html[data-ui="v2"] .df-unv {
+  display: inline-block;
+  margin-inline-start: .4em;
+  padding: 0 .5em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c-warning) 18%, transparent);
+  color: var(--c-warning);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+html[data-ui="v2"] .df-srcs { display: grid; gap: var(--sp-1); }
+
+html[data-ui="v2"] .df-src {
+  display: grid;
+  gap: 1px;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r-sm);
+  font-family: var(--font-ui);
+  text-decoration: none;
+}
+
+html[data-ui="v2"] .df-src-n { font-size: var(--fs-meta); font-weight: var(--w-row); color: var(--df-head); line-height: 1.5; }
+html[data-ui="v2"] .df-src-t { font-size: 0.75rem; color: var(--df-mute); line-height: 1.5; }
+
+html[data-ui="v2"] .df-src-h {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  color: var(--df-mute);
+}
+
+html[data-ui="v2"] .df-note {
+  margin-block: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--df-tint);
+  border-radius: var(--df-r-sm);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-ink);
+}
+
+html[data-ui="v2"] .df-refsec { margin-block-start: var(--sp-3); }
+
+html[data-ui="v2"] .df-refs {
+  margin: 0;
+  padding-inline-start: 1.1em;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-mute);
+}
+
+html[data-ui="v2"] .df-refs li::marker { color: var(--df-gold); }
+
+html[data-ui="v2"] .df-who {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  color: var(--df-mute);
+  margin-block-end: var(--sp-2);
+}
+
+/* تنقّل وملاحظات عامة */
+html[data-ui="v2"] .df-next {
+  display: grid;
+  gap: 2px;
+  margin-block-start: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+  text-decoration: none;
+}
+
+html[data-ui="v2"] .df-next-l { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--df-gold); font-weight: var(--w-meta); }
+html[data-ui="v2"] .df-next-t { font-family: var(--font-ui); font-size: var(--fs-row); line-height: var(--lh-row); color: var(--df-head); font-weight: var(--w-row); }
+
+html[data-ui="v2"] .df-cross {
+  margin-block-start: var(--sp-4);
+  padding: var(--sp-3);
+  border: 1px dashed var(--df-line);
+  border-radius: var(--df-r-sm);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-mute);
+  text-align: center;
+}
+
+html[data-ui="v2"] .df-box {
+  margin-block: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-line);
+  border-radius: var(--df-r-sm);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-mute);
+  text-align: center;
+}
+
+html[data-ui="v2"] .df-load {
+  padding: var(--sp-8) var(--gutter);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  color: var(--df-mute);
+}
+
+html[data-ui="v2"] .df-sup {
+  margin: 0 0 var(--sp-4);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-mute);
+}
+
+/* ---------- ١٠) ملاحظاتي (ch-notes.js) ---------- */
+html[data-ui="v2"] .notesbox {
+  margin-block-start: var(--sp-6);
+  padding: var(--sp-3);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+  font-family: var(--font-ui);
+}
+
+html[data-ui="v2"] .nb-h {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-end: var(--sp-2);
+  font-size: var(--fs-row);
+  font-weight: var(--w-row);
+  color: var(--df-head);
+}
+
+html[data-ui="v2"] .notesbox .ib {
+  margin-inline-start: auto;
+  min-block-size: 2.25rem;
+  padding-inline: var(--sp-3);
+  border: var(--border) solid var(--df-hair);
+  border-radius: 999px;
+  background: var(--df-card);
+  color: var(--df-head);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+html[data-ui="v2"] .notesbox .ib.on { border-color: var(--c-action); color: var(--c-action); }
+
+html[data-ui="v2"] #noteIn {
+  display: block;
+  inline-size: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--border) solid var(--df-line);
+  border-radius: var(--df-r-sm);
+  background: var(--df-canvas);
+  color: var(--df-ink);
+  font-family: inherit;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  resize: vertical;
+}
+
+html[data-ui="v2"] #noteIn:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 1px; }
+
+html[data-ui="v2"] .btn {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: var(--hit-min);
+  margin-block: var(--sp-2);
+  padding-inline: var(--sp-4);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: 999px;
+  color: var(--df-head);
+  font-family: inherit;
+  font-size: var(--fs-meta);
+  font-weight: var(--w-row);
+  cursor: pointer;
+}
+
+html[data-ui="v2"] .nb-empty { font-size: var(--fs-meta); color: var(--df-mute); }
+
+html[data-ui="v2"] .noteitem {
+  padding: var(--sp-2) var(--sp-3);
+  margin-block-end: var(--sp-2);
+  background: var(--df-tint);
+  border-radius: var(--df-r-sm);
+}
+
+html[data-ui="v2"] .noteitem .nh {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.75rem;
+  color: var(--df-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="v2"] .noteitem .xbtn {
+  margin-inline-start: auto;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--df-mute);
+  font-family: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+html[data-ui="v2"] .noteitem .nx {
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  color: var(--df-ink);
+  white-space: pre-wrap;
+}
+
+/* ---------- ١١) البحث ---------- */
+html[data-ui="v2"] .df-sbox {
+  position: relative;
+  margin: 0 var(--gutter) var(--sp-3);
+}
+
+html[data-ui="v2"] .df-sbox input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--control-h);
+  padding: var(--sp-2) 2.75rem var(--sp-2) var(--sp-4);
+  border: var(--border) solid var(--df-line);
+  border-radius: var(--r-sheet);
+  background: var(--df-card);
+  color: var(--df-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+}
+
+html[data-ui="v2"] .df-sbox input:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 1px; }
+
+html[data-ui="v2"] .df-sclr {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--sp-2);
+  transform: translateY(-50%);
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--df-mute);
+  font-family: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+html[data-ui="v2"] .df-sn {
+  padding-inline: var(--gutter);
+  margin-block-end: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  color: var(--df-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="v2"] .df-sres {
+  display: grid;
+  gap: var(--sp-1);
+  padding-inline: var(--gutter);
+}
+
+html[data-ui="v2"] .df-sr {
+  display: grid;
+  gap: 1px;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r-sm);
+  text-decoration: none;
+}
+
+html[data-ui="v2"] .df-sr b {
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+  font-weight: var(--w-row);
+  color: var(--df-head);
+}
+
+html[data-ui="v2"] .df-sr span {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--df-mute);
+}
+
+/* ---------- ١٢) الآيات بحسب الأسفار ---------- */
+html[data-ui="v2"] .df-books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  padding-inline: var(--gutter);
+}
+
+html[data-ui="v2"] .df-book {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-block-size: 4rem;
+  padding: var(--sp-2);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r-sm);
+  box-shadow: var(--df-shadow);
+  text-align: center;
+  text-decoration: none;
+}
+
+html[data-ui="v2"] .df-bn { font-size: var(--fs-meta); font-weight: var(--w-row); line-height: 1.35; color: var(--df-head); }
+html[data-ui="v2"] .df-bc { font-size: 0.75rem; color: var(--df-mute); font-variant-numeric: tabular-nums; }
+
+html[data-ui="v2"] .df-chs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-2);
+  padding-inline: var(--gutter);
+}
+
+html[data-ui="v2"] .df-ch {
+  display: grid;
+  place-content: center;
+  gap: 1px;
+  min-block-size: 3.5rem;
+  padding: var(--sp-1);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r-sm);
+  box-shadow: var(--df-shadow);
+  text-align: center;
+  text-decoration: none;
+  color: var(--df-head);
+}
+
+html[data-ui="v2"] .df-ch b { font-size: var(--fs-row); font-weight: 700; font-variant-numeric: tabular-nums; }
+html[data-ui="v2"] .df-ch span { font-size: 0.7rem; color: var(--df-mute); font-variant-numeric: tabular-nums; }
+
+html[data-ui="v2"] .df-ch-off {
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  color: var(--df-mute);
+}
+
+html[data-ui="v2"] .df-chap { padding-inline: var(--gutter); }
+html[data-ui="v2"] .df-chap .df-btn-grid { grid-template-columns: 1fr; }
+html[data-ui="v2"] .df-miss { margin-inline: var(--gutter); }
+
+/* ---------- ١٣) سبرول ---------- */
+html[data-ui="v2"] .df-sp-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-end: var(--sp-2);
+}
+
+html[data-ui="v2"] .df-sp-name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  color: var(--df-head);
+}
+
+html[data-ui="v2"] .df-sp-badge {
+  padding: 0 .5em;
+  border: var(--border) solid var(--df-hair);
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--df-mute);
+  direction: ltr;
+}
+
+html[data-ui="v2"] .df-sp-note,
+html[data-ui="v2"] .df-sp-meta {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--df-mute);
+}
+
+html[data-ui="v2"] .df-sp-sec { margin-block-start: var(--sp-5); }
+
+html[data-ui="v2"] .df-sp-q {
+  margin-block-end: var(--sp-2);
+  padding: var(--sp-3);
+  background: var(--df-card);
+  border: var(--border) solid var(--df-hair);
+  border-radius: var(--df-r-sm);
+  box-shadow: var(--df-shadow);
+}
+
+html[data-ui="v2"] .df-sp-q p { margin: 0 0 var(--sp-2); }
+html[data-ui="v2"] .df-sp-q p:last-child { margin-block-end: 0; }
+
+html[data-ui="v2"] .df-sp-t {
+  font-family: var(--font-ui) !important;
+  font-size: var(--fs-row) !important;
+  line-height: var(--lh-row) !important;
+  font-weight: var(--w-row);
+  color: var(--df-head);
+}
+
+html[data-ui="v2"] .df-sp-ar { font-size: 1.05rem !important; line-height: 1.95 !important; }
+
+html[data-ui="v2"] .df-sp-en {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  color: var(--df-mute);
+  text-align: left;
+}
+
+html[data-ui="v2"] .df-sp-ref {
+  font-family: var(--font-ui) !important;
+  font-size: 0.75rem !important;
+  color: var(--df-gold);
+  text-align: left;
+}
+
+html[data-ui="v2"] .df-sp-why {
+  font-family: var(--font-ui) !important;
+  font-size: var(--fs-meta) !important;
+  line-height: var(--lh-meta) !important;
+  color: var(--df-mute);
+}
+
+/* ---------- ١٤) عن التطبيق ---------- */
+html[data-ui="v2"] .df-about .df-sec { margin-block-start: var(--sp-5); }
+html[data-ui="v2"] .df-about .df-sec p { font-size: 1.125rem; line-height: 1.9; }
+html[data-ui="v2"] .df-about .df-refs li { margin-block-end: var(--sp-1); }
+
+/* ---------- ١٥) أزرار v7 العائمة (v7.js) ---------- */
+html[data-ui="v2"] #v7top {
+  position: fixed;
+  inset-inline-start: 14px;
+  inset-block-end: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  inline-size: var(--hit-min);
+  block-size: var(--hit-min);
+  display: none;
+  place-items: center;
+  border: var(--border) solid var(--df-hair);
+  border-radius: 50%;
+  background: var(--df-card);
+  color: var(--df-head);
+  font-family: inherit;
+  font-size: 1.125rem;
+  box-shadow: var(--df-shadow-lift);
+  cursor: pointer;
+  padding: 0;
+}
+
+html[data-ui="v2"] #v7top.on { display: grid; }
+
+html[data-ui="v2"] #v7z {
+  position: fixed;
+  inset-inline-end: 14px;
+  inset-block-end: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  gap: 6px;
+}
+
+html[data-ui="v2"] #v7z button {
+  min-inline-size: 2.5rem;
+  block-size: 2.25rem;
+  border: var(--border) solid var(--df-hair);
+  border-radius: 999px;
+  background: var(--df-card);
+  color: var(--df-head);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: var(--df-shadow);
+  cursor: pointer;
+}
+
+/* ---------- ١٦) الشاشات الأوسع ---------- */
+@media (min-width: 600px) {
+  html[data-ui="v2"] .df-axes,
+  html[data-ui="v2"] .df-books,
+  html[data-ui="v2"] .df-btn-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  html[data-ui="v2"] .df-chs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  html[data-ui="v2"] .df-chap .df-btn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-ui="v2"] .df-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  html[data-ui="v2"] .df-axes,
+  html[data-ui="v2"] .df-books,
+  html[data-ui="v2"] .df-btn-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  html[data-ui="v2"] .df-chs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+@media (max-width: 359px) {
+  html[data-ui="v2"] .df-tb { min-inline-size: 2.5rem; }
+  html[data-ui="v2"] .df-bar .tt b { font-size: 1rem; }
+}
