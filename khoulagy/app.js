@@ -756,9 +756,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return b;
   }
   var COPMODE = (function () { try { var v = localStorage.getItem('khoulagy.copmode'); return v === 'arabic' ? 'arabic' : 'script'; } catch (e) { return 'script'; } })();
-  function colsHTML(blocks, title, copBlocks) {
+  function colsHTML(blocks, title, copBlocks, trBlocks) {
     var units = flowUnits(stripLeadNum(blocks, title), copBlocks);
-    var h = '', row = { ar: [], cop: [], copScript: [] }, hasCop = false, hasScript = false, two = false;
+    var h = '', row = { ar: [], cop: [], copScript: [] }, hasCop = false, hasScript = false, hasArCop = false, two = false;
     var pend = { role: null, parts: [] };
     function flushSpeech() {
       if (!pend.parts.length) {
@@ -792,7 +792,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         h += '<p class="rub">' + renderPara(u.t) + '</p>';
         return;
       }
-      if (u.k === 'cop') { flushSpeech(); row.cop.push(u.t); hasCop = true; return; }
+      if (u.k === 'cop') { flushSpeech(); row.cop.push(u.t); hasCop = true; hasArCop = true; return; }
       if (u.k === 'brk') { flushSpeech(); flush(); return; }
       if (u.k === 'copScript') {
         flushSpeech(); row.copScript.push(u.t); hasScript = true; hasCop = true; flush(); return;
@@ -802,12 +802,15 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     });
     flushSpeech(); flush();
     if (hasCop && two) {
-      var tg = hasScript
+      /* الزرار بيظهر بس لو فيه فعلاً نسخة تانية يعرضها العمود (قبطي بحروف عربية) */
+      var tg = (hasScript && hasArCop)
         ? '<span class="c2tg"><button type="button" data-copmode="script" class="' + (COPMODE === 'script' ? 'on' : '') + '">قبطي</button>' +
           '<button type="button" data-copmode="arabic" class="' + (COPMODE !== 'script' ? 'on' : '') + '">عربي</button></span>'
         : 'القبطي';
       h = '<div class="c2cap"><span>العربي</span><span>' + tg + '</span></div>' + h;
     }
+    /* صندوق «النطق العربي» في آخر القسم — النص موجود كله، بس مقفول */
+    if (trBlocks && trBlocks.length) h += trBoxHTML(trBlocks);
     return h;
   }
 
@@ -1319,10 +1322,30 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     }
     return copticFirst(wrapLatin(p));
   }
+  /* ---- «تنسيق مختلف»: نفس الصلاة مكتوبة بالحروف العربية ----
+     المصدر (St-Takla) بيحط النطق في قسم منفصل في آخر الصفحة، والـbuild بيسجّل
+     مكان بدايته في s.trAt (فهرس أول بلوك من القسم ده).
+     القاعدة: النص ما بيتغيّرش ولا كلمة — بيتنقل من آخر الصفحة لصندوق مقفول في آخرها. */
+  function trParts(sec) {
+    var b = (sec && sec.b) || [], c = (sec && sec.cop) || [], k = sec && sec.trAt;
+    if (typeof k !== 'number' || k <= 0 || k >= b.length) return { b: b, cop: c, tr: [] };
+    return { b: b.slice(0, k), cop: c.slice(0, k), tr: b.slice(k) };
+  }
+  function trBoxHTML(blocks) {
+    if (!blocks || !blocks.length) return '';
+    return '<details class="trbox"><summary><b>النطق العربي</b>' +
+      '<span>نفس الصلاة بالحروف العربية — اضغط لعرضها</span></summary>' +
+      '<div class="trbody">' + blocks.map(function (p) { return '<p>' + renderPara(p) + '</p>'; }).join('') +
+      '</div></details>';
+  }
   function renderItem(item, meta) {
     var secs = (item.sections || []).slice();
     if (secs.length && secs[0].b && secs[0].b.length && String(secs[0].b[0]).trim() === String(item.title).trim()) {
       secs[0] = { t: secs[0].t, b: secs[0].b.slice(1) };
+      /* عنوان الصفحة المكرر في أول بلوك بيتشال من العرض: ننقل trAt معاه لو موجود */
+      if (typeof secs[0].trAt !== 'number' && typeof arguments[0].sections[0].trAt === 'number') {
+        var k0 = arguments[0].sections[0].trAt; secs[0].trAt = k0 > 1 ? k0 - 1 : undefined;
+      }
       if (!secs[0].b.length) secs = secs.slice(1);
     }
     var multi = secs.length > 1;
@@ -1338,10 +1361,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     }
     var allB = [];
     secs.forEach(function (s) {
-      (s.b || []).forEach(function (p) { allB.push(p); });
+      var tp = trParts(s);
+      tp.b.forEach(function (p) { allB.push(p); });
       var t = (s.t && s.t !== item.title) ? s.t : (multi ? '' : (s.t || item.title));
-      if (t) h += secBar(t, (s.b || []).length, colsHTML(s.b, t, s.cop));
-      else h += '<div class="bd-plain">' + colsHTML(s.b, null, s.cop) + '</div>';
+      if (t) h += secBar(t, tp.b.length, colsHTML(tp.b, t, tp.cop, tp.tr));
+      else h += '<div class="bd-plain">' + colsHTML(tp.b, null, tp.cop, tp.tr) + '</div>';
     });
     if (item.src) h += srcBox(item.src, item.title, allB);
     return h;
