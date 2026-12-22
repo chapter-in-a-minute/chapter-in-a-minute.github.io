@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261221-222627">
+<meta name="app-build" content="kapsulat-20261222-160613">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -622,7 +622,7 @@ html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="
 <link rel="stylesheet" href="gold.css?v=kaps-20261220-1420">
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1420">
 <link rel="stylesheet" href="/kapsulat/kp8.css?v=kapsulat-20261221-154045">
-<link rel="stylesheet" href="/kapsulat/kp9.css?v=kapsulat-20261221-154045"><link rel="stylesheet" href="/kapsulat/kp10.css?v=kapsulat-20261221-153000">
+<link rel="stylesheet" href="/kapsulat/kp9.css?v=kapsulat-20261221-154045"><link rel="stylesheet" href="/kapsulat/kp10.css?v=kapsulat-20261222-160613">
 
 </head><body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
@@ -912,17 +912,24 @@ function cap(id){
    <button class="btn s" onclick="toggleFav('${x.id}')">${on?'★ في المفضلة':'☆ ضيف للمفضلة'}</button>
    <a class="btn l s" href="${MB}img/${x.id}.webp" download="كبسولة-${x.id}.webp">⤓ تنزيل</a>
    <button class="btn l s" onclick="share('${x.id}')">↗ مشاركة</button>
-   <button class="btn l s" onclick="full()">⛶ عرض كامل</button>
+   <button class="btn l s" id="fvbtn" onclick="full()">⛶ عرض كامل</button>
   </div>
   <div class="bar row"><button type="button" class="btn l s${zoom<=70?' dis':''}" data-z="m" aria-label="تصغير الصورة" onclick="z(-5)">A−</button><button type="button" class="btn l s" id="zp" aria-label="إعادة حجم الصورة إلى 100%" onclick="z(0)">${zoom}%</button><button type="button" class="btn l s${zoom>=250?' dis':''}" data-z="p" aria-label="تكبير الصورة" onclick="z(5)">A+</button></div>
   <div class="view" id="vw"><div class="box"><img id="im" src="${MB}img/${x.id}.webp" alt="" style="--w:${zoom}%"></div></div>
+  <button type="button" class="fvx" id="fvx" aria-label="إغلاق العرض الكامل" onclick="full(false)">إغلاق العرض الكامل</button>
   <div class="bar row">${next?`<a class="btn" href="#/c/${next.id}">التالية ›</a>`:''}${prev?`<a class="btn l" href="#/c/${prev.id}">‹ السابقة</a>`:''}</div>`;
   scrollTo(0,0);
 }
 function go(id){location.hash='#/c/'+id;}
 function toggleFav(id){fav.has(id)?fav.delete(id):fav.add(id);saveFav();cap(id);}
 function z(d){if(d===0)zoom=100;else zoom=Math.max(70,Math.min(250,zoom+d));localStorage.kapsZoom=zoom;const im=document.getElementById('im');if(im)im.style.setProperty('--w',zoom+'%');const b=document.getElementById('zp');if(b)b.textContent=zoom+'%';const bm=document.querySelector('[data-z="m"]'),bp=document.querySelector('[data-z="p"]');if(bm)bm.classList.toggle('dis',zoom<=70);if(bp)bp.classList.toggle('dis',zoom>=250);}
-function full(){document.body.classList.toggle('full');}
+function full(force){
+  /* B4: زر إغلاق ظاهر دايمًا في العرض الكامل، والتركيز بيرجع لمكانه */
+  const on = (force===false) ? false : !document.body.classList.contains('full');
+  document.body.classList.toggle('full', on);
+  const x = document.getElementById('fvx'), b = document.getElementById('fvbtn');
+  if(on){ if(x) x.focus(); } else { if(b) b.focus(); }
+}
 async function share(id){
   const url=MB+'img/'+id+'.webp';
   try{
@@ -961,7 +968,7 @@ addEventListener('keydown',e=>{
   const S=x.d?D:ALL.filter(y=>!y.d),i=S.indexOf(x);
   if(e.key==='ArrowLeft'&&S[i+1])go(S[i+1].id);
   if(e.key==='ArrowRight'&&S[i-1])go(S[i-1].id);
-  if(e.key==='Escape')document.body.classList.remove('full');
+  if(e.key==='Escape'){if(document.body.classList.contains('full')){document.body.classList.remove('full');const b=document.getElementById('fvbtn');if(b)b.focus();}}
 });
 let tx=0;
 addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});

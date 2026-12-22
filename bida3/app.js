@@ -834,12 +834,31 @@
     bindIntro();
     bindGuide();
     if (parts[0] === 'h') {
-      getJSON('data/items/' + parts[1] + '.json').then(function (d) {
-        ITEM = d; paintItem(d);
-      }).catch(function () {
-        var box = document.getElementById('bd');
-        if (box) box.innerHTML = '<div class="empty">تعذّر تحميل العنصر. أعد المحاولة.</div>';
-      });
+      var wantId = parts[1];
+      /* B5: إعادة المحاولة تخصّ الطلب الفاشل وحده، والردود القديمة بعد التنقّل بتترمي */
+      var loadItem = function () {
+        getJSON('data/items/' + wantId + '.json').then(function (d) {
+          if (location.hash.indexOf('#/h/' + wantId) !== 0) return;
+          ITEM = d; paintItem(d);
+        }).catch(function () {
+          if (location.hash.indexOf('#/h/' + wantId) !== 0) return;
+          var box = document.getElementById('bd');
+          if (!box) return;
+          box.innerHTML = '<div class="empty bd-err">'
+            + '<p class="bd-err-t">تعذّر تحميل الموضوع</p>'
+            + '<div class="bd-err-btns">'
+            + '<button type="button" class="bd-retry">إعادة المحاولة</button>'
+            + '<a class="bd-err-idx" href="#/">العودة للفهرس</a>'
+            + '</div></div>';
+          var rb = box.querySelector('.bd-retry');
+          if (rb) rb.onclick = function () {
+            if (rb.disabled) return;
+            rb.disabled = true; rb.textContent = 'جارٍ المحاولة…';
+            loadItem();
+          };
+        });
+      };
+      loadItem();
     }
   }
   window.__bida3Rerender = function () { try { route(); } catch (e) { } };

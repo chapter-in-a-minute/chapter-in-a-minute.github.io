@@ -24,3 +24,16 @@ html body #v7fm:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(
   min-width:44px!important;
   box-sizing:border-box!important;
 }
+
+/* B4 — زر «إغلاق العرض الكامل» ظاهر طول ما العرض الكامل شغال، مساحة لمس ٤٤px */
+.fvx{display:none}
+body.full .fvx{
+  display:inline-flex;align-items:center;justify-content:center;
+  position:fixed;inset-block-end:16px;inset-inline-start:50%;transform:translateX(-50%);
+  min-height:44px;min-width:44px;padding:0 18px;z-index:120;
+  border-radius:999px;border:1.5px solid rgba(176,141,63,.55);
+  background:#fff;color:#800020;font:inherit;font-size:.95rem;font-weight:700;
+  box-shadow:0 6px 18px rgba(60,30,10,.28);cursor:pointer}
+body.full .fvx:focus-visible{outline:2px solid #800020;outline-offset:2px}
+html[data-theme="night"] body.full .fvx,html[data-theme="dark"] body.full .fvx{
+  background:#241c15;color:#E4C784;border-color:rgba(217,179,106,.5)}

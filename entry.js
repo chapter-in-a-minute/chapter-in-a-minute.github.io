@@ -265,17 +265,64 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     app.appendChild(b);
     var o = document.createElement('div');
     o.id = 'about'; o.hidden = true;
-    o.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-label="عن التطبيق">'
-      + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2>عن التطبيق</h2></div>'
+    o.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">'
+      + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2 id="aboutTitle">عن التطبيق</h2></div>'
       + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
       + '<h3>التطبيق</h3><p>بيت أبويا: بوابة تجمع تطبيقات الخدمة في مكان واحد — إصحاح X دقيقة، عظات يومية، عظات مناسبات، كبسولات روحية، كل القديسين، الأجبية، الخولاجي، تسبيح، الدفاعيات، وبدع وهرطقات. وكل تطبيق يعمل بدون إنترنت بعد أول فتحة.</p>'
       + '<h3>المصادر</h3><p>كل تطبيق فيه مصادره وموادّه في شاشة «عن التطبيق» الخاصة به.</p>'
       + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">hub56adc5c7f7</p>'
       + '</div>';
     document.body.appendChild(o);
-    b.onclick = function () { o.hidden = false; o.scrollTop = 0; };
-    o.addEventListener('click', function (e) { if (e.target && e.target.id === 'aboutClose') o.hidden = true; });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape' && !o.hidden) o.hidden = true; });
+    /* B4: حصر التركيز داخل «عن التطبيق» — كان Tab بيوصل لـ«الخصوصية» اللي تحتها */
+    var aboutBg = [], aboutOpen = false;
+    function setBgInert(on) {
+      if (on) {
+        aboutBg = [];
+        [].slice.call(document.body.children).forEach(function (el) {
+          if (el === o || el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'LINK') return;
+          aboutBg.push([el, el.hasAttribute('inert'), el.getAttribute('aria-hidden')]);
+          try { el.setAttribute('inert', ''); } catch (e) { }
+          el.setAttribute('aria-hidden', 'true');
+        });
+      } else {
+        aboutBg.forEach(function (t) {
+          if (!t[1]) t[0].removeAttribute('inert');
+          if (t[2] === null) t[0].removeAttribute('aria-hidden'); else t[0].setAttribute('aria-hidden', t[2]);
+        });
+        aboutBg = [];
+      }
+    }
+    function focusables() {
+      return [].slice.call(o.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) { return el.offsetWidth || el.offsetHeight || el.getClientRects().length; });
+    }
+    function openAbout() {
+      if (aboutOpen) return;
+      aboutOpen = true; aboutLast = document.activeElement;
+      o.hidden = false; o.scrollTop = 0;
+      setBgInert(true);
+      var c = document.getElementById('aboutClose');
+      if (c) c.focus();
+    }
+    function closeAbout() {
+      if (!aboutOpen) return;
+      aboutOpen = false;
+      o.hidden = true;
+      setBgInert(false);
+      if (aboutLast && aboutLast.focus) { try { aboutLast.focus(); } catch (e) { } }
+    }
+    var aboutLast = null;
+    b.onclick = openAbout;
+    o.addEventListener('click', function (e) { if (e.target && e.target.id === 'aboutClose') closeAbout(); });
+    o.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !o.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && aboutOpen) { e.preventDefault(); closeAbout(); } });
     fetch('sw.js').then(function (r) { return r.text(); }).then(function (t) { var m = t.match(/BUILD\s*=\s*'([^']+)'/); var v = document.getElementById('aboutVer'); if (m && v) v.textContent = m[1]; }).catch(function () {});
   }
   addEventListener('load', function () { setTimeout(mount, 200); });
