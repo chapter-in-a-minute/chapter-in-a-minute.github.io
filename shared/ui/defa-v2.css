@@ -299,3 +299,25 @@ html[data-ui="v2"][data-theme="night"] {
 html[data-ui="v2"][data-theme="night"] {
   --ch-maroon: #d98a97;
 }
+
+/* الستارة على الموبايل: العنوان سطر والأدوات سطر تحته.
+   عيب قديم (موجود قبل v2 كمان): على ٣٢٠ و٣٩٠ كان سطر العنوان بياخد ٨٢ بكسل بس
+   وهو محتاج ٩٤، فآخر حرف من «الدفاعيات» كان بيدخل تحت زر «−A».
+   فوق ٤٨٠ بكسل السطر بيرجع واحد زي الأصل بالحرف. */
+@media (max-width: 480px) {
+  html[data-ui="v2"] body #view#view#view#view#view#view#view#view .df-toprow {
+    flex-wrap: wrap !important;
+    row-gap: 6px !important;
+  }
+
+  html[data-ui="v2"] body #view#view#view#view#view#view#view#view .df-toprow .df-cur {
+    flex: 1 1 auto !important;
+    min-inline-size: 0 !important;
+  }
+
+  html[data-ui="v2"] body #view#view#view#view#view#view#view#view .df-toprow .df-tools {
+    order: 3 !important;
+    flex: 1 1 100% !important;
+    justify-content: flex-start !important;
+  }
+}
