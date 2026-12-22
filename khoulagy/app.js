@@ -801,7 +801,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       if (u.k === 'trbox') {
         /* الصندوق بيقف مكان أول بلوك من القسم، وبيلمّ كل بلوكات القسم مرة واحدة */
         flushSpeech(); flush();
-        if (!boxDone) { h += trBoxHTML(tr.blocks); boxDone = true; }
+        if (!boxDone) { h += trBoxHTML(tr.blocks, tr.label); boxDone = true; }
         return;
       }
       if (pend.role !== u.role) { flushSpeech(); pend.role = u.role; }
@@ -816,7 +816,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         : 'القبطي';
       h = '<div class="c2cap"><span>العربي</span><span>' + tg + '</span></div>' + h;
     }
-    if (tr && tr.blocks && tr.blocks.length && !boxDone) h += trBoxHTML(tr.blocks);
+    if (tr && tr.blocks && tr.blocks.length && !boxDone) h += trBoxHTML(tr.blocks, tr.label);
     return h;
   }
 
@@ -1348,12 +1348,15 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     }
     if (!idx.length) return null;
     for (i = 0; i < idx.length; i++) mark[idx[i]] = 1;
-    return { mark: mark, blocks: idx.map(function (j) { return b[j]; }) };
+    var lbl = (sec && typeof sec.trLabel === 'string' && sec.trLabel.trim()) ? sec.trLabel.trim() : '';
+    return { mark: mark, blocks: idx.map(function (j) { return b[j]; }), label: lbl };
   }
-  function trBoxHTML(blocks) {
+  function trBoxHTML(blocks, label) {
     if (!blocks || !blocks.length) return '';
-    return '<details class="trbox"><summary><b>النطق العربي</b>' +
-      '<span>نفس الصلاة بالحروف العربية — اضغط لعرضها</span></summary>' +
+    var ttl = (typeof label === 'string' && label.trim()) ? label.trim() : 'النطق العربي';
+    var sub = (ttl === 'النطق العربي') ? 'نفس الصلاة بالحروف العربية — اضغط لعرضها' : 'نسخة أخرى من نفس النص — اضغط لعرضها';
+    return '<details class="trbox"><summary><b>' + escT(ttl) + '</b>' +
+      '<span>' + sub + '</span></summary>' +
       '<div class="trbody">' + blocks.map(function (p) { return '<p>' + renderPara(p) + '</p>'; }).join('') +
       '</div></details>';
   }
