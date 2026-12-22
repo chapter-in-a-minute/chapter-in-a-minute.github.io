@@ -78,7 +78,7 @@
         if (!files.length) { state.running = false; return Promise.reject(new Error('nothing to warm')); }
         var prog = ls(progKey, { i: 0, bytes: 0 });
         state.done = prog.i || 0; state.bytes = prog.bytes || 0;
-        return regApps(files).then(function () { return files; });
+        return files;   /* ٢٢ ديسمبر ٢٠٢٦: ممنوع تسجيل عوامل التطبيقات من الرئيسية — كل تطبيق بيسجّل عامله */
       })
       .then(function (files) {
         state.startedAt = Date.now();

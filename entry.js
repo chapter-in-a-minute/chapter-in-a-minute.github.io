@@ -234,7 +234,10 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   const tb = document.getElementById('tb'); if (tb) tb.onclick = cycleTheme;
   applyPrefs();
 
-  if ('serviceWorker' in navigator) {
+  /* ٢٢ ديسمبر ٢٠٢٦ (قرار: البيت مايسجّلش عامل جذري): التسجيل بيتخطّى على مسار الجذر،
+     وكل تطبيق بيسجّل عامله هو. الهدف: زيارة واحدة للرئيسية = صفر عامل. */
+  const __isRoot = (location.pathname.replace(/index\.html$/, '') === '/');
+  if ('serviceWorker' in navigator && !__isRoot) {
     try {
       // أول زيارة: مفيش SW مسيطر، والـSW الجديد بياخد السيطرة بعد التثبيت.
       // الـreload هنا كان بيخلي الصفحة تنزّل نفسها كلها مرتين وتفضى الشاشة في النص.
