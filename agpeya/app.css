@@ -481,8 +481,9 @@ html[data-theme="night"] .appbar .tbtn.on,html[data-theme="dark"] .appbar .tbtn.
 html[data-theme="night"] .rdsheet-h b,html[data-theme="dark"] .rdsheet-h b{color:#e8c07a}
 .rdsheet .rdtoc{border:0;padding:0;max-height:none;box-shadow:none;background:none}
 
-.rdfind{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
-.rdfind input{flex:1 1 160px;min-height:44px;border-radius:999px;border:1.5px solid var(--gold-l);background:var(--card);padding:0 16px;font-family:var(--body);font-size:1rem;color:var(--ink)}
+.rdfind{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap;max-inline-size:100%}
+/* B3: البحث داخل الصفحة كان يمدّ المستند لـ450px على شاشة 390 — الحقل كان min-width:auto */
+.rdfind input{flex:1 1 0;min-inline-size:0;inline-size:100%;box-sizing:border-box;max-inline-size:100%;min-height:44px;border-radius:999px;border:1.5px solid var(--gold-l);background:var(--card);padding:0 16px;font-family:var(--body);font-size:1rem;color:var(--ink)}
 .rdfind #rdfn{font-size:.82rem;color:var(--mut)}
 mark.hl{background:var(--gold);color:#2b2118;border-radius:4px;padding:0 2px}
 

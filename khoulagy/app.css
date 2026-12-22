@@ -481,8 +481,9 @@ html[data-theme="night"] .appbar .tbtn.on,html[data-theme="dark"] .appbar .tbtn.
 html[data-theme="night"] .rdsheet-h b,html[data-theme="dark"] .rdsheet-h b{color:#e8c07a}
 .rdsheet .rdtoc{border:0;padding:0;max-height:none;box-shadow:none;background:none}
 
-.rdfind{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
-.rdfind input{flex:1 1 160px;min-height:44px;border-radius:999px;border:1.5px solid var(--gold-l);background:var(--card);padding:0 16px;font-family:var(--body);font-size:1rem;color:var(--ink)}
+.rdfind{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap;max-inline-size:100%}
+/* B3: البحث داخل الصفحة كان يمدّ المستند لـ450px على شاشة 390 — الحقل كان min-width:auto */
+.rdfind input{flex:1 1 0;min-inline-size:0;inline-size:100%;box-sizing:border-box;max-inline-size:100%;min-height:44px;border-radius:999px;border:1.5px solid var(--gold-l);background:var(--card);padding:0 16px;font-family:var(--body);font-size:1rem;color:var(--ink)}
 .rdfind #rdfn{font-size:.82rem;color:var(--mut)}
 mark.hl{background:var(--gold);color:#2b2118;border-radius:4px;padding:0 2px}
 
@@ -743,7 +744,9 @@ html[data-theme="night"] button.rdpart.on,html[data-theme="dark"] button.rdpart.
 html[data-theme="night"] .rdsvcrow button.rdpart,html[data-theme="dark"] .rdsvcrow button.rdpart{background:transparent;color:#c8a97a;border-color:#5a4530}
 
 /* أدوات القارئ: أزرار الشريط الذهبي — تلات في الصف */
-.rdtools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;justify-content:stretch;margin:18px 0 12px}
+.rdtools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;justify-content:stretch;margin:18px 0 12px}
+/* عيب قديم ٦: عناوين أزرار القارئ كانت بتتكسّر على سطرين */
+.rdtools .rdidx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:.78rem;padding:8px 4px}
 .rdtools .rdidx{min-height:48px;padding:8px 6px;border:1px solid var(--bd-goldline);border-radius:14px;background:var(--bd-goldbg);
   color:var(--bd-goldink);font-family:var(--body);font-size:calc(15.6px * var(--fs) / 100);font-weight:700;line-height:1.3;box-shadow:none}
 .rdtools .rdidx.on{background:var(--acc);border-color:var(--acc);color:#fff}
