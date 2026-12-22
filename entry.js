@@ -299,7 +299,11 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
        فأي إصلاح في عامل الخدمة ماكانش بيوصل، والتحميل الكامل كان بيفشل عند ناس عندها نسخة قديمة. */
     return navigator.serviceWorker.register('/' + app + '/sw.js', { scope: '/' + app + '/', updateViaCache: 'none' }).catch(function () { return null; });
   }
+  /* ٢٢ ديسمبر ٢٠٢٦ (قرار: البيت مايسجّلش): تسجيل عوامل التطبيقات من الرئيسية اتقفل.
+     كل تطبيق بيسجّل عامله هو أول ما يفتح. */
+  var __homeNoReg = (location.pathname.replace(/index\.html$/, '') === '/');
   function regList(list, gap, done) {
+    if (__homeNoReg) { if (done) done(); return; }
     var i = 0;
     (function next() {
       if (i >= list.length) { if (done) done(); return; }

@@ -28,7 +28,9 @@
        مغطّيها، كنا بنعمل update() عليه وننسى نسجّل sw.js بتاع التطبيق، فيفضل المستخدم
        على كاش الروت ونسخة قديمة من التطبيق. دلوقتي: بنقبل بس التسجيل اللي scope بتاعه
        هو مجلد التطبيق نفسه، وإلا بنسجّل sw.js بتاعه. */
-    var scopeUrl = new URL('./', location.href).href;
+    /* ٢٢ ديسمبر ٢٠٢٦: على مسار الجذر مفيش تسجيل لعامل — البيت مايسجّلش. */
+  if (location.pathname.replace(/index\.html$/, '') === '/') return;
+  var scopeUrl = new URL('./', location.href).href;
     function own() {
       return navigator.serviceWorker.getRegistration(scopeUrl).then(function (reg) {
         return (reg && reg.scope === scopeUrl) ? reg : null;
