@@ -352,7 +352,7 @@ html body .rdnote{font-family:"HubPlex",sans-serif;
 html[data-theme="night"] body .rdnote,html[data-theme="dark"] body .rdnote{color:#cfc4b0;background:rgba(217,179,106,.10);border-color:rgba(217,179,106,.30)}
 
 
-/* صندوق «النطق العربي»: نفس الصلاة بالحروف العربية، مقفول في آخر القسم */
+/* صندوق «النطق العربي»: نفس الصلاة بالحروف العربية، مقفول في مكانه في الصفحة */
 html body .reading .trbox{margin:20px 0 10px;border:1px solid var(--gold);border-radius:14px;
   background:var(--card);padding:0 12px;break-inside:avoid}
 html body .reading .trbox>summary{cursor:pointer;padding:15px 10px;list-style:none;text-align:center}
