@@ -141,3 +141,7 @@ html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#v
 /* ===== توحيد جولة أعمق شاشة ٢١ ديسمبر: أزرار وكبسولة الاسم ===== */
 html body #app#app#app#app#app#app#app#app#app#app .ib, html body #app#app#app#app#app#app#app#app#app#app .hd{background:var(--ch-card)!important;background-image:none!important;border:1px solid var(--ch-hair)!important;border-radius:999px!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
 html body #app#app#app#app#app#app#app#app#app#app .credit-name{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
+
+/* ٢٢ ديسمبر ٢٠٢٦ (قرار أبونا ١:٢٩): عرض المحتوى ٨٥٪ من عرض الشاشة — ٧٫٥٪ هامش كل ناحية (occasions).
+   عرض بس وحشو أفقي — مفيش لمس خط ولا ألوان ولا حدود. */
+html body .wrap{width:85vw!important;padding-inline:0!important;margin-inline:auto!important}
