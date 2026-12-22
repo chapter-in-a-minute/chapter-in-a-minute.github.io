@@ -72,3 +72,7 @@ html[data-theme="dark"] body #app#app#app#app#app#app#app#app#app#app#app#app#ap
 html[data-theme="night"] body #app#app#app#app#app#app#app#app#app#app#app#app#app#app .ttl{
   color:#e8a3ae!important;-webkit-text-fill-color:#e8a3ae!important;
 }
+
+/* ٢٢ ديسمبر ٢٠٢٦ (قرار أبونا ١:٢٩): عرض المحتوى ٨٥٪ من عرض الشاشة — ٧٫٥٪ هامش كل ناحية (saints).
+   عرض بس وحشو أفقي — مفيش لمس خط ولا ألوان ولا حدود. */
+html body .wrap{width:85vw!important;padding-inline:0!important;margin-inline:auto!important}
