@@ -173,7 +173,9 @@
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
     var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : 429;
     var ctn = (ADD && ADD.chapter_total) ? ADD.chapter_total : 4692;
-    h += '<p class="df-lead">1315 بندًا · 5015 شبهة</p>';
+    /* ٢٢ ديسمبر ٢٠٢٦: الرقم بقى محسوب من البيانات وقت الرسم (كان 1315/5015 مكتوبين بالإيد ومش مطابقين).
+       axn = مجموع بنود المحاور من data/axis/*.json · ctn = مداخل add1.json المرتبطة بالإصحاحات. */
+    if (axn || ctn) h += '<p class="df-lead">' + axn + ' بندًا في المحاور · ' + ctn + ' مدخل مرتبط بالإصحاحات</p>';
     var last = null;
     try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
     if (last && last.id && BKC[last.b]) {

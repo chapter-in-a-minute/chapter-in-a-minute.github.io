@@ -125,23 +125,8 @@ if (fs.existsSync(dfDir + '/app.js')) {
       if (it && it.objection && !it.doctrine) objTotal++;
     }
   }
-  const appPath = dfDir + '/app.js';
-  let app = fs.readFileSync(appPath, 'utf8');
-  const leadRe = /(h \+= '<p class="df-lead">)([^<]*)(<\/p>';)/;
-  const lm = app.match(leadRe);
-  if (!lm) { console.error('stamp: df-lead line not found in defa3iyat/app.js'); process.exit(2); }
-  /* أرقام لاتينية (قاعدة أبونا: كل الأرقام إنجليزي إلا أرقام الآيات) — ١٧ ديسمبر ٢٠٢٦ */
-  const want = `${objTotal} شبهة على الإصحاحات · ${axisTotal} في المحاور — من مدخل «آيات»`;
-  if (lm[2] === want) {
-    console.log('stamp: defa3iyat counts in sync — ' + objTotal + ' / ' + axisTotal);
-  } else if (checkOnly) {
-    console.error(`stamp: DEFAIYAT COUNT MISMATCH — page="${lm[2]}" actual="${want}"`);
-    failed = true;
-  } else {
-    app = app.replace(leadRe, lm[1] + want + lm[3]);
-    fs.writeFileSync(appPath, app);
-    console.log('stamp: defa3iyat counts -> ' + want);
-  }
+  /* ٢٢ ديسمبر ٢٠٢٦: بلوك كان بيكتب نص «df-lead» في defa3iyat/app.js (سكربت بصمة بيعدّل محتوى).
+     الرقم بقى محسوب من البيانات وقت الرسم جوه app.js، فالسكربت ممنوع يلمس النص. */
 }
 
 // ===== ٣) عدد بنود كل محور على الكروت (data/axes.json) =====
