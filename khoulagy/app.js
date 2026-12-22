@@ -1570,7 +1570,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         if (!/^#\/r\//.test(location.hash)) return;
         if (Date.now() - tzt > 700) return;
         var t = e.target;
-        if (t && t.closest && t.closest('a,button,input,textarea,select,.appbar,.rdtop,.rdpager,.rdtools,.rdfind,.rdsheet,footer')) return;
+        if (t && t.closest && t.closest('a,button,input,textarea,select,.appbar,.rdtop,.rdpager,.rdtools,.rdfind,.rdsheet,summary,.trbox,footer')) return;
         var sel = window.getSelection && window.getSelection();
         if (sel && String(sel).length > 1) return;
         var x = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : tzx;
@@ -1587,7 +1587,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         if (e.pointerType === 'touch') return;
         if (e.button) return;
         var t = e.target;
-        if (t && t.closest && t.closest('a,button,input,textarea,select,label,.appbar,.rdtop,.rdpager,.rdtools,.rdfind,.rdsheet,.chip,.pn,footer')) return;
+        if (t && t.closest && t.closest('a,button,input,textarea,select,label,.appbar,.rdtop,.rdpager,.rdtools,.rdfind,.rdsheet,.chip,.pn,summary,.trbox,footer')) return;
         var sel = window.getSelection && window.getSelection();
         if (sel && String(sel).length > 1) return;
         readerGo(e.clientX < window.innerWidth / 2 ? 1 : -1);
