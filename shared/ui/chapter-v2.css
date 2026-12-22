@@ -240,3 +240,75 @@ html[data-ui="v2"][data-theme="dark"] {
   --gc-r-inner: 8px;
   --gc-verse-shadow: none;
 }
+
+/* ==========================================================================
+   المرحلة (أ) — لوحة المتغيرات القديمة انتقلت هنا بقيمها الفعلية الحرفية.
+   المصدر: القيم المحسوبة (computed) على :root في اللايف، نهار وليل — مش من ملف
+   gold-card.css وحده، لأن ملفات تانية بتعيد تعريف نفس المتغيرات بعده.
+   عدد المتغيرات: 30. الهدف: صفر تغيير بصري.
+   ========================================================================== */
+html[data-ui="v2"] {
+  --card: #ffffff;
+  --ink: #76263A;
+  --ink2: #655852;
+  --line: #e5dbd2;
+  --gold: #795514;
+  --goldl: #795514;
+  --teal: #76263A;
+  --tealbg: #f4e6e9;
+  --hair: #E5DBD2;
+  --hair2: #EFE8E1;
+  --paper: #FFFFFF;
+  --paper2: #FAF7F1;
+  --goldline: #E5DBD2;
+  --wine: #76263A;
+  --wine2: #76263A;
+  --wine-ink: #FFF9F2;
+  --tf-ink: #241C1A;
+  --tf-verse: #c62828;
+  --tf-head: #672035;
+  --p-hair: #E5DBD2;
+  --p-hair-soft: #EFE8E1;
+  --p-gold-ring: rgba(0,93,137,.35);
+  --p-btn-bg: #ffffff;
+  --p-btn-line: rgba(165,129,31,.35);
+  --p-btn-ink: #800020;
+  --p-sh-sm: 0 1px 2px rgba(36,28,26,.06);
+  --p-sh-md: 0 8px 28px rgba(36,28,26,.12);
+  --appbar-bg: #672035;
+  --appbar-line: #672035;
+  --bg: #faf7f1;
+}
+
+html[data-ui="v2"][data-theme="dark"] {
+  --card: #24201e;
+  --ink: #e39bb0;
+  --ink2: #d0c3b8;
+  --line: #493f39;
+  --gold: #eac77d;
+  --goldl: #EAC77D;
+  --teal: #e39bb0;
+  --tealbg: #412832;
+  --hair: #493F39;
+  --hair2: #3B332F;
+  --paper: #24201E;
+  --paper2: #2A2523;
+  --goldline: #493F39;
+  --wine: #e39bb0;
+  --wine2: #EAC77D;
+  --wine-ink: #35101A;
+  --tf-ink: #FAF4E9;
+  --tf-verse: #c62828;
+  --tf-head: #EAC77D;
+  --p-hair: #493F39;
+  --p-hair-soft: #3B332F;
+  --p-gold-ring: rgba(134,215,255,.35);
+  --p-btn-bg: #24201E;
+  --p-btn-line: #A4948A;
+  --p-btn-ink: #FFB5C4;
+  --p-sh-sm: 0 1px 2px rgba(0,0,0,.4);
+  --p-sh-md: 0 8px 28px rgba(0,0,0,.5);
+  --appbar-bg: #421A26;
+  --appbar-line: #421A26;
+  --bg: #171514;
+}
