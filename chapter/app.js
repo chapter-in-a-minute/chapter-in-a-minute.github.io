@@ -259,15 +259,21 @@ async function getTafsirFull(b) {
 let encSub = 'tf';
 const ENC_MAP = { state: undefined, data: null };
 const ENC_PARTS = {}, ENC_PSTATE = {};
+/* ٢٢ ديسمبر ٢٠٢٦: وعد واحد للتحميل الجاري — أي نداء أثناء التحميل يستنى نفس الوعد
+   بدل ما يرجع فاضي فورًا، عشان إعادة الرسم بعد وصول الفهرس متتسجلهاش رسمة قديمة. */
+let ENC_MAP_P = null;
 async function getEncMap() {
   if (ENC_MAP.state === 'ok' || ENC_MAP.state === 'missing') return ENC_MAP.data;
-  if (ENC_MAP.state === 'loading') return undefined;
+  if (ENC_MAP_P) return ENC_MAP_P;
   ENC_MAP.state = 'loading';
-  try {
-    const j = await bundleGet('enc', 'map');
-    if (!j) throw new Error('encyclopedia index unavailable');
-    ENC_MAP.data = j; ENC_MAP.state = 'ok'; return j;
-  } catch (e) { ENC_MAP.state = 'missing'; return undefined; }
+  ENC_MAP_P = (async () => {
+    try {
+      const j = await bundleGet('enc', 'map');
+      if (!j) throw new Error('encyclopedia index unavailable');
+      ENC_MAP.data = j; ENC_MAP.state = 'ok'; return j;
+    } catch (e) { ENC_MAP.state = 'missing'; return undefined; }
+  })();
+  return ENC_MAP_P;
 }
 async function getEncPart(code, part) {
   const key = code + '-' + part;
@@ -309,7 +315,7 @@ const subTabBar = (b, cnum, key) => {
 function encBody(b, ch, cnum, chkey) {
   const mp = ENC_MAP.data;
   if (ENC_MAP.state !== 'ok') {
-    if (ENC_MAP.state === undefined) {
+    if (ENC_MAP.state === undefined || ENC_MAP.state === 'loading') {
       /* ٢١ ديسمبر ٢٠٢٦ (أداء): encBody بيتنده مع كل رسم لتاب التفسير، فكان بيسحب enc.json.gz (~٧.٦MB)
          قبل ما التفسير يظهر أصلًا. دلوقتي التحميل يتأجل لبعد أول رسم، والصندوق ما يظهرش
          إلا لو المستخدم فتح شريحة «الموسوعة» بنفسه. إعادة رسم واحدة لما الفهرس يوصل. */
@@ -2544,7 +2550,7 @@ async function viewChapter(b, kIn, keepTab) {
     const aqForCh = (((aqData && aqData.byChapter) || {})[b.id + '.' + cnum] || []).length;
     /* ٢١ ديسمبر ٢٠٢٦ (أداء): السطر ده كان بيستنى فهرس الموسوعة (وباندل enc ~٧.٦MB) قبل ما يرسم تاب التفسير.
        بقى تأجيل بعد أول رسم — التفسير يظهر فورًا، والموسوعة توصل في الخلفية وتعيد الرسم مرة واحدة. */
-    if (curTab === 'tafsir' && ENC_MAP.state === undefined) afterPaintEnc(() => getEncMap().then(() => { if (curTab === 'tafsir' && current()) viewChapter(b, n, true); }));
+    if (curTab === 'tafsir' && (ENC_MAP.state === undefined || ENC_MAP.state === 'loading')) afterPaintEnc(() => getEncMap().then(() => { if (curTab === 'tafsir' && current()) viewChapter(b, n, true); }));
     if (!current()) return;
     const tabs = tabsFor(ch, apO > 0 || ap2ForCh.length > 0 || (VLDEF[b.id + '.' + cnum] || 0) > 0, true, rinRows.length > 0, b.id, n);   /* تاب «عقيدة» في كل إصحاح (قرار ١٨ ديسمبر ٢٠٢٦) */
     if (!tabs.some(t => t[0] === curTab)) curTab = tabs.some(t => t[0] === 'text') ? 'text' : (tabs.some(t => t[0] === 'sum') ? 'sum' : tabs[0][0]);   /* الافتراضي «ملخص»، ولو مش موجود أول تاب */
