@@ -12,6 +12,10 @@ const SKIP_DIRS = new Set(['.git', 'node_modules']);
 const SKIP_FILES = new Set(['offline-manifest.json']);
 /* استثناءات معتمدة من المنسّق ٢١ ديسمبر ٢٠٢٦: أدوات البناء مش بتتخدم للزائر */
 const SKIP_PATHS = [/^\/tools\//, /^\/chapter\/tools\//, /\.py$/, /\.sh$/, /\/chapter\/fonts\/almarai-700\.ttf$/, /^\/chapter\/data\/enc-[^/]+\.json$/];
+/* ٢٣ ديسمبر ٢٠٢٦: المانيفست لازم يطابق اللي بيتنشر بالظبط — أي ملف مش متتبَّع في git
+   بيرجع ٤٠٤ من الدومين (زي chapter/data/verse-links.json)، فبنستبعد أي حاجة مش في git. */
+import { execSync } from 'node:child_process';
+const TRACKED = new Set(execSync('git ls-files -z', { cwd: dir, encoding: 'utf8' }).split('\0').filter(Boolean).map((f) => '/' + f));
 const out = [];
 function walk(d) {
   for (const name of readdirSync(d)) {
@@ -21,6 +25,7 @@ function walk(d) {
     const rel = '/' + relative(dir, p).split(sep).join('/');
     if (SKIP_FILES.has(rel.slice(1))) continue;
     if (SKIP_PATHS.some((re) => re.test(rel))) continue;
+    if (!TRACKED.has(rel)) continue;
     out.push({ u: rel, s: st.size });
   }
 }
