@@ -148,7 +148,6 @@ html body #app#app#app#app#app#app .tabs .btn.tabt{
 html body #app#app#app#app#app#app .rrow2{gap:6px!important}
 html body #app#app#app#app#app#app .rrow2 .btn{
   flex:1 1 0!important;
-  min-height:44px!important;
   border-radius:999px!important;
   border:1px solid var(--gc-btn-line)!important;
   background:var(--gc-btn-bg)!important;
@@ -223,7 +222,6 @@ html body #app#app#app#app#app#app #vlist .v{
 html body #app#app#app#app#app#app #vlist .v > b{
   background:var(--gc-paper)!important;
   border:1px solid var(--gc-card-line)!important;
-  color:var(--gc-title)!important;
   -webkit-text-fill-color:currentColor!important;
   font-size:calc(14.4px*var(--z))!important;
 }
@@ -331,8 +329,7 @@ html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ib.bk{
   display:flex!important;align-items:center!important;justify-content:center!important;
   width:44px!important;height:44px!important;
 }
-html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ib.bk img{
-  width:44px!important;height:44px!important;border-radius:12px!important;
+html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ib.bk img{height:44px!important;border-radius:12px!important;
   border:1px solid rgba(232,201,138,.75)!important;display:block!important;
 }
 html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .zsb{
@@ -344,7 +341,7 @@ html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .thm{
   width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
 }
 html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ttlwrap{
-  order:6!important;flex:0 0 100%!important;width:100%!important;
+  order:6!important;flex:0 0 100%!important;
   text-align:center!important;min-width:0!important;max-width:100%!important;
 }
 html body #app#app#app#app#app#app > header.top[data-appbar] > .wrap > .ttlwrap h1,
@@ -452,7 +449,6 @@ html body #app#app#app#app#app#app main > .actions > .btn{
   flex:1 1 0!important;
   min-inline-size:0!important;
   height:auto!important;
-  min-block-size:44px;
   padding-inline:5px!important;
   border-radius:999px!important;
   white-space:normal!important;
@@ -530,7 +526,7 @@ html body:has(.zsh.open,.shw.open,.pshw.open,#tfwsh.open,#aboutOverlay:not([hidd
 @media(max-width:699px){
   html body #app#app#app#app#app#app#app main > .tabs,
   html body #app#app#app#app#app#app#app .tabs:not(.booktabs){
-    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;
     grid-template-columns:none!important;gap:8px!important;padding:4px 2px 8px!important;margin:8px -2px 2px!important;
     justify-content:flex-start!important;scroll-snap-type:none!important;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
