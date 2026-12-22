@@ -210,28 +210,39 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "القديس أغسطينوس",
-     "ref": "الصورة في النفس العاقلة",
-     "father": "أغسطينوس",
-     "work": "عن الثالوث القدوس",
-     "range": "الكتاب الرابع عشر، الفصل 4",
-     "quote": "«يجب أن نطلب في نفس الإنسان، أي في النفس العاقلة أو الذهنية، صورة الخالق المغروسة في خلودها... فإنها على صورة الله من هذه الجهة: أنها قادرة أن تستخدم العقل والذهن لتفهم الله وتنظر إليه.»",
-     "orig": "we must find in the soul of man, i.e., the rational or intellectual soul, that image of the Creator which is immortally implanted in its immortality... if it is made after the image of God in respect to this, that it is able to use reason and intellect in order to understand and behold God.",
-     "src": "https://www.newadvent.org/fathers/130114.htm",
-     "srcName": "NPNF Ser. I, Vol. 3 — On the Trinity XIV.4",
+     "k": "العلامة أوريجينوس",
+     "ref": "العظات على لوقا، العظة ٣٩: ٥",
+     "father": "العلامة أوريجينوس",
+     "work": "العظات على لوقا",
+     "range": "العظة ٣٩: ٥",
+     "quote": "يحمل الإنسان صورتين؛ الأولى استلمها من الله عند الخلقة... والأخرى صورة الإنسان الترابي (١ كو ١٥: ٤٩) التي أخذها بسبب عصيانه وخطيّته عند طرده من الفردوس وقد أغراه \"رئيس هذا العالم\" (يو ١٢: ٣١). كما أن العُملة أو الفلس بها صورة لسلطان هذا العالم، هكذا من يتمّم أعمال رئيس الظلمة (أف ٦: ١٢) يحمل صورته.",
+     "src": "https://spsa.church/questions/fr-tadros-malaty/ar/part-2/149/",
+     "srcName": "القمص تادرس يعقوب ملطي والشماس بيشوي بشرى فايز، كاتيكيزم الكنيسة القبطية الأرثوذكسية، الجزء الثاني، ص ٨٨–٨٩ — نقلًا عن العلامة أوريجينوس، In Luc. hom. 39:5",
+     "tier": "fathers"
+    },
+    {
+     "k": "مار يعقوب السروجي",
+     "ref": "الجزء الثاني: العقائد المسيحية، الطبعة الثانية ٢٠١٨م، ص ٨٨–٨٩",
+     "father": "مار يعقوب السروجي",
+     "work": "كاتيكيزم الكنيسة القبطية الأرثوذكسية — القمص تادرس يعقوب ملطي",
+     "range": "الجزء الثاني: العقائد المسيحية، الطبعة الثانية ٢٠١٨م، ص ٨٨–٨٩",
+     "quote": "كل واحدٍ منا نفسه هي وزنته، تحمل فيها صورة اللاهوت العظمى.\n\nلا تطمرها في أهواء الشهوات السمجة، فتفسد الصورة العظمى الموجودة على النفس.\n\nذاك الديان يطالب بصورته منك، فأخرج وأعطه، لئلا تُشوه صورته من قبلك.\n\nلو لم تكسب ربحًا مثل الوكيل (لو ١٦: ٢)، فأعِد إليه الشيء الذي أعطاك ولا توسخه.\n\nكما أن صورة الملك مطبوعة جيدًا على الدينار، النفس مطبوعة بصورة اللاهوت العظمى.\n\nولو فسدت الصورة البهية الموجودة على النفس، ستُرذل من قبل الله ولن تُقبل.\n\nالرب الذي صوّر فينا صورته العظمى، ليدافع حنانه العظيم عنا في اليوم الأخير، وينجّنا.",
+     "src": "https://spsa.church/questions/fr-tadros-malaty/ar/part-2/149/",
+     "srcName": "القمص تادرس يعقوب ملطي والشماس بيشوي بشرى فايز، كاتيكيزم الكنيسة القبطية الأرثوذكسية، الجزء الثاني: العقائد المسيحية، الطبعة الثانية ٢٠١٨م، ص ٨٨–٨٩ — نقلًا عن مار يعقوب السروجي",
      "tier": "fathers"
     },
     {
      "k": "القديس أثناسيوس الرسولي",
-     "ref": "الصورة الممحاة تُجدَّد بأصلها",
-     "quote": "«فكما أن الصورة المرسومة على لوح إذا مُحيت ببقع من الخارج، فلا بد أن يأتي صاحب تلك الصورة مرة أخرى ليمكن تجديد الصورة على الخشب نفسه… هكذا أيضًا ابن الآب القدوس، إذ هو صورة الآب، جاء إلى منطقتنا ليجدّد الإنسان.»",
-     "father": "أثناسيوس الرسولي",
-     "work": "تجسد الكلمة",
-     "range": "الفصل 14",
-     "orig": "For as, when the likeness painted on a panel has been effaced by stains from without, he whose likeness it is must needs come once more to enable the portrait to be renewed on the same wood... in the same way also the most holy Son of the Father, being the Image of the Father, came to our region to renew man.",
+     "ref": "تجسد الكلمة — الفصل ١٣",
+     "father": "القديس أثناسيوس الرسولي",
+     "work": "تجسد الكلمة (De Incarnatione)",
+     "range": "تجسد الكلمة — الفصل ١٣",
+     "quote": "«ولذلك أخذ، بحسب ما يليق، جسدًا فانيًا، لكي إذ يُبطل الموت فيه مرة واحدة، يُجدَّد البشر المخلوقون على صورته مرة أخرى»",
      "src": "https://www.newadvent.org/fathers/2802.htm",
-     "srcName": "New Advent — Nicene and Post-Nicene Fathers, Ser. II, Vol. 4",
-     "tier": "fathers"
+     "srcName": "القديس أثناسيوس، تجسد الكلمة، الفصل ١٣ — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Whence He took, in natural fitness, a mortal body, that while death might in it be once for all done away, men made after His Image might once more be renewed.",
+     "translated": true
     }
    ]
   },

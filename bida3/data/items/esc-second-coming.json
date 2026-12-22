@@ -198,6 +198,30 @@
      "src": "https://www.newadvent.org/fathers/120120.htm",
      "srcName": "NPNF Ser. I, Vol. 2 — Augustine, City of God, Book XX",
      "tier": "fathers"
+    },
+    {
+     "k": "القديس أغسطينوس أسقف هيبو",
+     "ref": "مدينة الله، الكتاب العشرون، الفصل ١",
+     "father": "القديس أغسطينوس أسقف هيبو",
+     "work": "مدينة الله",
+     "range": "الكتاب العشرون، الفصل ١",
+     "quote": "فما تحمله كنيسة الله الحقيقية كلها وتعترف به في قانون إيمانها، من أن المسيح سيأتي من السماء ليدين الأحياء والأموات، هذا نسميه اليوم الأخير أو الزمان الأخير للدينونة الإلهية.",
+     "src": "https://www.newadvent.org/fathers/120120.htm",
+     "srcName": "القديس أغسطينوس، مدينة الله، الكتاب العشرون (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "That, therefore, which the whole Church of the true God holds and professes as its creed, that Christ shall come from heaven to judge quick and dead, this we call the last day, or last time, of the divine judgment."
+    },
+    {
+     "k": "القديس أغسطينوس أسقف هيبو",
+     "ref": "مدينة الله، الكتاب العشرون، الفصل ٧",
+     "father": "القديس أغسطينوس أسقف هيبو",
+     "work": "مدينة الله",
+     "range": "الكتاب العشرون، الفصل ٧",
+     "quote": "من المجيء الأول للمسيح إلى انقضاء العالم، حين يأتي في المرة الثانية.",
+     "src": "https://www.newadvent.org/fathers/120120.htm",
+     "srcName": "القديس أغسطينوس، مدينة الله، الكتاب العشرون (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "from the first coming of Christ to the end of the world, when He shall come the second time"
     }
    ]
   },

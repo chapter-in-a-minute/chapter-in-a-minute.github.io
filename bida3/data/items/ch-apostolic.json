@@ -189,16 +189,42 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "القديس إغناطيوس الأنطاكي",
-     "ref": "لا شيء بدون الأسقف",
-     "father": "إغناطيوس الأنطاكي",
-     "work": "الرسالة إلى أهل سميرنا",
-     "range": "الفصل 8",
-     "quote": "«انظروا أن تتبعوا جميعًا الأسقف كما تبع يسوع المسيح الآب، والقسيسية كما تتبع الرسل... لا يفعل أحد شيئًا مما يخصّ الكنيسة بدون الأسقف.»",
-     "orig": "See that you all follow the bishop, even as Jesus Christ does the Father, and the presbytery as you would the apostles... Let no man do anything connected with the Church without the bishop.",
-     "src": "https://www.newadvent.org/fathers/0109.htm",
-     "srcName": "ANF Vol. 1 — Ignatius, Epistle to the Smyrnaeans, ch. 8",
-     "tier": "fathers"
+     "k": "القديس قبرصيان أسقف قرطاجنة",
+     "ref": "وحدانية الكنيسة الكاثوليكية، الفصل ٤",
+     "father": "القديس قبرصيان أسقف قرطاجنة",
+     "work": "وحدانية الكنيسة الكاثوليكية",
+     "range": "الفصل ٤",
+     "quote": "بالتأكيد كان باقي الرسل مثل بطرس أيضًا، وشركاء له في الكرامة والسلطان بالسوية؛ لكن البدء يصدر من الوحدة.",
+     "src": "https://www.newadvent.org/fathers/050701.htm",
+     "srcName": "القديس قبرصيان، وحدانية الكنيسة الكاثوليكية (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Assuredly the rest of the apostles were also the same as was Peter, endowed with a like partnership both of honour and power; but the beginning proceeds from unity."
+    },
+    {
+     "k": "القديس إيرينيؤس أسقف ليون",
+     "ref": "ضد الهرطقات — الكتاب الثالث، الفصل ٣",
+     "father": "القديس إيرينيؤس أسقف ليون",
+     "work": "ضد الهرطقات",
+     "range": "ضد الهرطقات — الكتاب الثالث، الفصل ٣",
+     "quote": "«يمكن لكل من يشاء أن يرى الحق، في كل كنيسة، أن يتأمل تقليد الرسل ظاهرًا في العالم كله؛ ونحن قادرون أن نُحصي الذين أقامهم الرسل أساقفة في الكنائس»",
+     "src": "https://www.newadvent.org/fathers/0103303.htm",
+     "srcName": "القديس إيرينيؤس، ضد الهرطقات III: ٣ — النص الإنجليزي (ANF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "It is within the power of all, therefore, in every Church, who may wish to see the truth, to contemplate clearly the tradition of the apostles manifested throughout the whole world; and we are in a position to reckon up those who were by the apostles instituted bishops in the Churches",
+     "translated": true
+    },
+    {
+     "k": "العلامة ترتليان",
+     "ref": "في وصف الهراطقة — الفصل ٢٠",
+     "father": "العلامة ترتليان",
+     "work": "في وصف الهراطقة",
+     "range": "في وصف الهراطقة — الفصل ٢٠",
+     "quote": "«المسيح أولًا سلّم الإيمان، والرسل نشروه، وأسسوا الكنائس خزائنَ له. فالإيمان إذن رسولي، لأنه انحدر من الرسل، خلال الكنائس الرسولية»",
+     "src": "https://www.newadvent.org/fathers/0311.htm",
+     "srcName": "ترتليان، في وصف الهراطقة، الفصل ٢٠ — النص الإنجليزي (ANF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Christ First Delivered the Faith. The Apostles Spread It; They Founded Churches as the Depositories Thereof. That Faith, Therefore, is Apostolic, Which Descended from the Apostles, Through Apostolic Churches.",
+     "translated": true
     }
    ]
   },

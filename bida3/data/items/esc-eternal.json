@@ -199,6 +199,30 @@
      "src": "https://www.newadvent.org/fathers/120120.htm",
      "srcName": "NPNF Ser. I, Vol. 2 — Augustine, City of God, Book XX",
      "tier": "fathers"
+    },
+    {
+     "k": "الديداخي (تعليم الرسل الاثني عشر)",
+     "ref": "تعليم الرب للأمم، الفصل ١٠ — الشكر",
+     "father": "الديداخي (تعليم الرسل الاثني عشر)",
+     "work": "تعليم الرب للأمم",
+     "range": "الفصل ١٠ — الشكر",
+     "quote": "وأما لنا فقد أعطيتنا مجانًا طعامًا وشرابًا روحيًّا وحياة أبدية بواسطة عبدك.",
+     "src": "https://www.newadvent.org/fathers/0714.htm",
+     "srcName": "الدياخي، تعليم الرب للأمم (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "but to us You freely gave spiritual food and drink and life eternal through Your Servant"
+    },
+    {
+     "k": "القديس أغسطينوس أسقف هيبو",
+     "ref": "مدينة الله، الكتاب الحادي والعشرون، الفصل ١",
+     "father": "القديس أغسطينوس أسقف هيبو",
+     "work": "مدينة الله",
+     "range": "الكتاب الحادي والعشرون، الفصل ١",
+     "quote": "«حينئذٍ يشرق الأبرار كالشمس في ملكوت أبيهم»... «فيمضي هؤلاء إلى عذاب أبدي والأبرار إلى حياة أبدية».",
+     "src": "https://www.newadvent.org/fathers/120121.htm",
+     "srcName": "القديس أغسطينوس، مدينة الله، الكتاب الحادي والعشرون (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Then shall the righteous shine forth as the sun in the kingdom of His Father; Matthew 13:41-43 and that, These shall go away into eternal punishment, but the righteous into life eternal."
     }
    ]
   },

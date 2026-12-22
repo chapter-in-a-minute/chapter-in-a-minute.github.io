@@ -192,16 +192,42 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "القديس قبرصيان",
-     "ref": "الوحدة تبدأ من واحد",
-     "father": "قبرصيان",
-     "work": "في وحدة الكنيسة (De unitate Ecclesiae)",
-     "range": "الفصل 4",
-     "quote": "«لكي يُظهر الوحدة، رتّب بسلطانه أصل تلك الوحدة، مبتدئًا من واحد... وهذه الكنيسة الواحدة هي التي أشار إليها الروح القدس في سفر النشيد، قائلًا: حمامتي، الوحيدة لي، هي واحدة.»",
-     "orig": "yet, that He might set forth unity, He arranged by His authority the origin of that unity, as beginning from one... Which one Church, also, the Holy Spirit in the Song of Songs designated in the person of our Lord, and says, My dove, my spotless one, is but one.",
+     "k": "القديس إغناطيوس الأنطاكي",
+     "ref": "الرسالة إلى أهل أفسس، الفصل ٢",
+     "father": "القديس إغناطيوس الأنطاكي",
+     "work": "الرسالة إلى أهل أفسس",
+     "range": "الفصل ٢",
+     "quote": "كونوا مجتمعين معًا في فكر واحد وحكم واحد، وتكلموا جميعًا بالشيء الواحد؛ وكونوا خاضعين للأسقف والقسيسية، فتتقدسوا في كل شيء.",
+     "src": "https://www.newadvent.org/fathers/0104.htm",
+     "srcName": "القديس إغناطيوس الأنطاكي، الرسالة إلى أهل أفسس (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "perfectly joined together in the same mind, and in the same judgment, and may all speak the same thing concerning the same thing, 1 Corinthians 1:10 and that, being subject to the bishop and the presbytery, you may in all respects be sanctified."
+    },
+    {
+     "k": "القديس يوحنا ذهبي الفم",
+     "ref": "العظات على أفسس — العظة ١٠",
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "العظات على أفسس",
+     "range": "العظات على أفسس — العظة ١٠",
+     "quote": "«فما هو هذا الجسد الواحد؟ هم المؤمنون في العالم كله، الذين هم الآن، والذين كانوا، والذين سيكونون»",
+     "src": "https://www.newadvent.org/fathers/230110.htm",
+     "srcName": "القديس يوحنا ذهبي الفم، العظة ١٠ على أفسس — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Now what is this one body? The faithful throughout the whole world, both which are, and which have been, and which shall be.",
+     "translated": true
+    },
+    {
+     "k": "القديس قبرصيان أسقف قرطاجنة",
+     "ref": "في وحدة الكنيسة — الفصل ٨",
+     "father": "القديس قبرصيان أسقف قرطاجنة",
+     "work": "في وحدة الكنيسة",
+     "range": "في وحدة الكنيسة — الفصل ٨",
+     "quote": "«هو نفسه يحذرنا ويعلّمنا في إنجيله قائلًا: «تكون رعية واحدة وراعٍ واحد». فهل يعتقد أحد أنه في موضع واحد يمكن أن يكون رعاة كثيرون أو رعايا كثيرة؟»",
      "src": "https://www.newadvent.org/fathers/050701.htm",
-     "srcName": "ANF Vol. 5 — Cyprian, On the Unity of the Church, ch. 4",
-     "tier": "fathers"
+     "srcName": "القديس قبرصيان، في وحدة الكنيسة، الفصل ٨ — النص الإنجليزي (ANF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "And there shall be one flock and one shepherd. John 10:16 And does any one believe that in one place there can be either many shepherds or many flocks?",
+     "translated": true
     }
    ]
   },

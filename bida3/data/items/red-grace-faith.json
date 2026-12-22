@@ -193,16 +193,41 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "القديس أغسطينوس",
-     "ref": "لا بأعمالهم",
-     "father": "أغسطينوس",
-     "work": "الإرشاد (الإنخيريديون)",
-     "range": "الفصل 30",
-     "quote": "«فهل يستطيعون أن يُردّوا إلى الحياة بمزايا أعمالهم؟ حاشا لله... فهل يستطيعون أن يفعلوا شيئًا بتصميم إرادتهم الحرة؟ أقول أيضًا: حاشا لله. لأنه بالإساءة إلى استخدام إرادته الحرة أهلك الإنسان نفسه وإرادته.»",
-     "orig": "But this part of the human race... can they be restored through the merit of their own works? God forbid... Can they do anything by the free determination of their own will? Again I say, God forbid. For it was by the evil use of his free-will that man destroyed both it and himself.",
-     "src": "https://www.newadvent.org/fathers/1302.htm",
-     "srcName": "NPNF Ser. I, Vol. 3 — Enchiridion, ch. 30",
-     "tier": "fathers"
+     "k": "القديس يوحنا ذهبي الفم",
+     "ref": "العظات على الرسالة إلى رومية، العظة ١٠ — على رومية ٥",
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "العظات على الرسالة إلى رومية",
+     "range": "العظة ١٠ — على رومية ٥",
+     "quote": "فإن كان بخطية واحد مات الكثيرون، فبالأولى كثيرًا نعمة الله والعطية بالنعمة التي بإنسان واحد يسوع المسيح تزيد للكثيرين.",
+     "src": "https://www.newadvent.org/fathers/210210.htm",
+     "srcName": "القديس يوحنا ذهبي الفم، العظات على رومية، العظة ١٠ (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "For if through the offense of one many be dead, much more the grace of God, and the gift by grace, which is by one man, Jesus Christ, has abounded unto the many."
+    },
+    {
+     "k": "القديس أغسطينوس أسقف هيبو",
+     "ref": "عن الطبيعة والنعمة، الفصل ١",
+     "father": "القديس أغسطينوس أسقف هيبو",
+     "work": "عن الطبيعة والنعمة",
+     "range": "الفصل ١",
+     "quote": "فبرّ الله هذا ليس في وصية الناموس التي تُهيج الخوف، بل في العون الذي تقدمه نعمة المسيح.",
+     "src": "https://www.newadvent.org/fathers/1503.htm",
+     "srcName": "القديس أغسطينوس، عن الطبيعة والنعمة (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "This righteousness of God, therefore, lies not in the commandment of the law, which excites fear, but in the aid afforded by the grace of Christ"
+    },
+    {
+     "k": "القديس أمبروسيوس أسقف ميلان",
+     "ref": "في التوبة — المقالة الأولى",
+     "father": "القديس أمبروسيوس",
+     "work": "في التوبة (De Paenitentia)",
+     "range": "المقالة الأولى",
+     "quote": "«لا تقل عائلتك: أنا صحيح، ولست محتاجًا إلى الطبيب، بل تقول: اشفني يا رب فأُشفى، وخلّصني فأخلص»",
+     "src": "https://www.newadvent.org/fathers/34061.htm",
+     "srcName": "القديس أمبروسيوس، في التوبة، المقالة الأولى — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Your family says not, I am whole, I need not the physician, but it says: Heal me, O Lord, and I shall be healed; save me, and I shall be saved.",
+     "translated": true
     }
    ]
   },

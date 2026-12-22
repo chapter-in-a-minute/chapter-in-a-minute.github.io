@@ -207,6 +207,30 @@
      "src": "https://www.newadvent.org/fathers/310118.htm",
      "srcName": "NPNF Ser. II, Vol. 7 — Catechetical Lecture 18, §3",
      "tier": "fathers"
+    },
+    {
+     "k": "القديس يوحنا ذهبي الفم",
+     "ref": "العظات على الرسالة الأولى إلى كورنثوس، العظة ٤١ — على ١ كو ١٥",
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "العظات على الرسالة الأولى إلى كورنثوس",
+     "range": "العظة ٤١ — على ١ كو ١٥",
+     "quote": "ليست مادة تُزرع وأخرى تُقام، بل المادة نفسها في حال أفضل.",
+     "src": "https://www.newadvent.org/fathers/220141.htm",
+     "srcName": "القديس يوحنا ذهبي الفم، العظات على كورنثوس الأولى، العظة ٤١ (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "it is not one substance that is sown, and another that is raised, but the same substance improved."
+    },
+    {
+     "k": "القديس يوحنا ذهبي الفم",
+     "ref": "العظات على الرسالة الأولى إلى كورنثوس، العظة ٤١ — على ١ كو ١٥",
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "العظات على الرسالة الأولى إلى كورنثوس",
+     "range": "العظة ٤١ — على ١ كو ١٥",
+     "quote": "أيها الجاهل، الذي تزرعه أنت لا يُحيا إلا إذا مات.",
+     "src": "https://www.newadvent.org/fathers/220141.htm",
+     "srcName": "القديس يوحنا ذهبي الفم، العظات على كورنثوس الأولى، العظة ٤١ (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Thou foolish one, that which you yourself sowest is not quickened, except it die."
     }
    ]
   },

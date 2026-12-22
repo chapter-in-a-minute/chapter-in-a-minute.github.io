@@ -205,28 +205,42 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "القديس يوستينوس الشهيد",
-     "ref": "ليس خبزًا عاديًا",
-     "father": "يوستينوس الشهيد",
-     "work": "الدفاع الأول (Apologia I)",
-     "range": "الفصل 66",
-     "quote": "«فإننا لا نتناول هذه كخبز وشراب عاديين؛ بل كما أن يسوع المسيح مخلّصنا، إذ صار جسدًا بكلمة الله، كان له لحم ودم لخلاصنا، كذلك نُعلِّم أن الطعام الذي يُبارَك بصلاة كلمته، والذي يتغذى منه دمنا ولحمنا بالتحويل، هو جسد ودم ذلك يسوع الذي صار جسدًا.»",
-     "orig": "For not as common bread and common drink do we receive these; but in like manner as Jesus Christ our Saviour, having been made flesh by the Word of God, had both flesh and blood for our salvation, so likewise have we been taught that the food which is blessed by the prayer of His word... is the flesh and blood of that Jesus who was made flesh.",
-     "src": "https://www.newadvent.org/fathers/0126.htm",
-     "srcName": "ANF Vol. 1 — Justin Martyr, First Apology, ch. 66",
-     "tier": "fathers"
+     "k": "القديس كيرلس أسقف أورشليم",
+     "ref": "العظات التعليمية (الكاتيكيزم)، العظة ٢٢ — الميستاجوجية ٤",
+     "father": "القديس كيرلس أسقف أورشليم",
+     "work": "العظات التعليمية (الكاتيكيزم)",
+     "range": "العظة ٢٢ — الميستاجوجية ٤",
+     "quote": "تعليم بولس المبارك وحده كافٍ ليعطيكم يقينًا تامًّا عن هذه الأسرار الإلهية، التي إذ صرتم مستحقين لها صرتم جسدًا ودمًا واحدًا مع المسيح.",
+     "src": "https://www.newadvent.org/fathers/310122.htm",
+     "srcName": "القديس كيرلس أسقف أورشليم، العظات التعليمية، العظة ٢٢ (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "the teaching of the Blessed Paul is sufficient to give you a full assurance concerning those Divine Mysteries, of which having been deemed worthy, you have become of the same body and blood with Christ."
     },
     {
-     "k": "القديس أمبروسيوس",
-     "ref": "البركة تغيّر الطبيعة",
-     "father": "أمبروسيوس أسقف ميلانو",
+     "k": "القديس أمبروسيوس أسقف ميلان",
+     "ref": "في الأسرار — الفصل ٩ (٥٤)",
+     "father": "القديس أمبروسيوس",
      "work": "في الأسرار (De Mysteriis)",
-     "range": "الفصل 9، الفقرة 50",
-     "quote": "«ربما تقول: أرى شيئًا آخر، فكيف تقول إنني أتناول جسد المسيح؟ وهذا ما يبقى علينا أن نُثبته. وبأي دليل نستعمل؟ لنُثبت أن هذا ليس ما صنعته الطبيعة، بل ما قدّسته البركة، وأن قوة البركة أعظم من الطبيعة، لأن البركة تُغيّر الطبيعة نفسها.»",
-     "orig": "Perhaps you will say, I see something else, how is it that you assert that I receive the Body of Christ?... Let us prove that this is not what nature made, but what the blessing consecrated, and the power of blessing is greater than that of nature, because by blessing nature itself is changed.",
+     "range": "الفصل ٩: ٥٤",
+     "quote": "«قبل بركة الكلمات السماوية يُسمّى طبيعة أخرى؛ وبعد التقديس يُشار إلى الجسد. وهو نفسه يتكلم عن دمه: قبل التقديس له اسم آخر، وبعده يُسمى دمًا».",
      "src": "https://www.newadvent.org/fathers/3405.htm",
-     "srcName": "NPNF Ser. II, Vol. 10 — Ambrose, On the Mysteries, ch. 9, §50",
-     "tier": "fathers"
+     "srcName": "القديس أمبروسيوس، في الأسرار، الفصل ٩: ٥٤ — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Before the blessing of the heavenly words another nature is spoken of, after the consecration the Body is signified. He Himself speaks of His Blood. Before the consecration it has another name, after it is called Blood.",
+     "translated": true
+    },
+    {
+     "k": "القديس يوحنا ذهبي الفم",
+     "ref": "العظات على كورنثوس الأولى — العظة ٢٤",
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "العظات على كورنثوس الأولى",
+     "range": "العظات على كورنثوس الأولى — العظة ٢٤",
+     "quote": "«فليس لك جسدٌ ولجسدِ قريبك، بل الجسد نفسه للجميع. ولذلك يقول أيضًا: «فإننا جميعًا نشترك في الخبز الواحد»»",
+     "src": "https://www.newadvent.org/fathers/220124.htm",
+     "srcName": "القديس يوحنا ذهبي الفم، العظة ٢٤ على كورنثوس الأولى — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "there not being one body for you, and another for your neighbor to be nourished by, but the very same for all. Wherefore also he adds, For we all partake of the one bread.",
+     "translated": true
     }
    ]
   },

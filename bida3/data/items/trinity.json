@@ -200,28 +200,43 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "القديس ترتليان",
-     "ref": "الآب واحد والابن واحد والروح واحد وهم متميزون",
-     "quote": "«تذكّر دائمًا أن الآب والابن والروح غير منفصلين بعضهم عن بعض… فقولي هو أن الآب واحد، والابن واحد، والروح واحد، وأنهم متميزون بعضهم عن بعض.»",
-     "father": "ترتليان",
-     "work": "ضد براكسياس",
-     "range": "الفصل 9",
-     "orig": "Bear always in mind that this is the rule of faith which I profess; by it I testify that the Father, and the Son, and the Spirit are inseparable from each other, and so will you know in what sense this is said. Now, observe, my assertion is that the Father is one, and the Son one, and the Spirit one, and that They are distinct from Each Other.",
-     "src": "https://www.newadvent.org/fathers/0317.htm",
-     "srcName": "ANF Vol. 3 — Tertullian, Against Praxeas",
-     "tier": "fathers"
+     "k": "القديس أغسطينوس أسقف هيبو",
+     "ref": "في الثالوث — الكتاب الخامس عشر",
+     "father": "القديس أغسطينوس أسقف هيبو",
+     "work": "في الثالوث (De Trinitate)",
+     "range": "الكتاب ١٥",
+     "quote": "«وكل ما يُقال عن الله على هذا النحو من الكلام البشري جديرًا به، إنما يُحمَل على الثالوث كله، الذي هو إله واحد، وعلى كل أقنوم على حدة في ذلك الثالوث».",
+     "src": "https://www.newadvent.org/fathers/130115.htm",
+     "srcName": "القديس أغسطينوس، في الثالوث، الكتاب ١٥ — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "whatever else seems to be worthily said of God after the like fashion of human speech, applies to the whole Trinity, which is one God, and to the several Persons in that Trinity.",
+     "translated": true
+    },
+    {
+     "k": "القديس غريغوريوس النزينزي",
+     "ref": "الخطبة اللاهوتية ٣١ — الفصل ١٤",
+     "father": "القديس غريغوريوس النزينزي",
+     "work": "الخطب اللاهوتية",
+     "range": "الخطبة اللاهوتية ٣١ — الفصل ١٤",
+     "quote": "«كان وكان وكان، لكنه كان واحدًا. نور مكرّر ثلاث مرات، لكنه نور واحد وإله واحد. هذا ما تصوّره داود قبلاً إذ قال: «بنورك نرى نورًا»»",
+     "src": "https://www.newadvent.org/fathers/310231.htm",
+     "srcName": "القديس غريغوريوس النزينزي، الخطبة ٣١: ١٤ — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Was and Was and Was, but Was One Thing. Light thrice repeated; but One Light and One God. This was what David represented to himself long before when he said, In Your Light shall we see Light.",
+     "translated": true
     },
     {
      "k": "القديس أثناسيوس الرسولي",
-     "ref": "§4",
-     "quote": "«فكما أن نور الشمس الذي ينير العالم لا يمكن أن يُظن — عند ذوي العقل السليم — أنه يفعل ذلك بدون الشمس، لأن نور الشمس متحد بالشمس بالطبيعة… هكذا يقتضي التقوى أن ندرك أن الجوهر الإلهي للكلمة متحد بالطبيعة بآبيه.»",
-     "father": "أثناسيوس الرسولي",
-     "work": "في لوقا 10: 22 ومتى 11: 27",
-     "range": "§4",
-     "orig": "As then the light from the Sun which illumines the world could never be supposed, by men of sound mind, to do so without the Sun, since the Sun's light is united to the Sun by nature… so piety would have us perceive that the Divine Essence of the Word is united by nature to His own Father.",
-     "src": "https://www.newadvent.org/fathers/2805.htm",
-     "srcName": "NPNF Ser. II, Vol. 4 — Athanasius, On Luke 10:22",
-     "tier": "fathers"
+     "ref": "المقالات ضد الأريوسيين — المقالة ٣ (١٥)",
+     "father": "القديس أثناسيوس الرسولي",
+     "work": "المقالات ضد الأريوسيين",
+     "range": "المقالات ضد الأريوسيين — المقالة ٣ (١٥)",
+     "quote": "«فبهذا نعترف أن الله واحد خلال الثالوث، ونقول إنه أتقى بكثير من لاهوت الهراطقة ذي الأنواع والأجزاء الكثيرة، أن نعتقد بلاهوت واحد في ثالوث»",
+     "src": "https://www.newadvent.org/fathers/28163.htm",
+     "srcName": "القديس أثناسيوس، المقالة الثالثة ضد الأريوسيين ١٥ — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "For thus we confess God to be one through the Triad, and we say that it is much more religious than the godhead of the heretics with its many kinds , and many parts, to entertain a belief of the One Godhead in a Triad.",
+     "translated": true
     }
    ]
   },

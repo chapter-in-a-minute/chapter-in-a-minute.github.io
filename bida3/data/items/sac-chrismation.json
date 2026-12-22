@@ -209,16 +209,40 @@
    "title": "شواهد الآباء",
    "tiles": [
     {
-     "k": "القديس أمبروسيوس",
-     "ref": "صعدت من الجب لتُمسح",
-     "father": "أمبروسيوس أسقف ميلانو",
-     "work": "في الأسرار (De Mysteriis)",
-     "range": "الفصل 6، الفقرتان 29-30",
-     "quote": "«بعد هذا صعدت إلى الكاهن، فتأمل ما تلا ذلك. ألم يكن ذلك الذي يتكلم عنه داود: كالميبون على الرأس النازل على اللحية، لحية هرون؟... لأننا جميعًا مُمسوحون بنعمة روحية لنصيب في ملكوت الله وفي الكهنوت.»",
-     "orig": "After this, you went up to the priest, consider what followed. Was it not that of which David speaks: Like the ointment upon the head, which went down to the beard, even Aaron's beard?... for we are all anointed with spiritual grace for a share in the kingdom of God and in the priesthood.",
-     "src": "https://www.newadvent.org/fathers/3405.htm",
-     "srcName": "NPNF Ser. II, Vol. 10 — Ambrose, On the Mysteries, ch. 6, §29-30",
+     "k": "القديس كيرلس أسقف أورشليم",
+     "ref": "العظات التعليمية (الكاتيكيزم)، العظة ٢١ — الميستاجوجية ٣",
+     "father": "القديس كيرلس أسقف أورشليم",
+     "work": "العظات التعليمية (الكاتيكيزم)",
+     "range": "العظة ٢١ — الميستاجوجية ٣",
+     "quote": "فكما أن خبز الإفخارستيا، بعد استدعاء الروح القدس، لم يبقَ خبزًا بسيطًا بل جسد المسيح، هكذا هذا الميرون المقدس لم يبقَ دهنًا بسيطًا بعد الاستدعاء، بل هو عطية المسيح ونعمته، ويصير بالحلول الروحي قادرًا على منح الطبيعة الإلهية.",
+     "src": "https://www.newadvent.org/fathers/310121.htm",
+     "srcName": "القديس كيرلس أسقف أورشليم، العظات التعليمية، العظة ٢١ (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "For as the Bread of the Eucharist, after the invocation of the Holy Ghost, is mere bread no longer , but the Body of Christ, so also this holy ointment is no more simple ointment, nor (so to say) common, after invocation, but it is Christ's gift of grace, and, by the advent of the Holy Ghost, is made fit to impart His Divine Nature."
+    },
+    {
+     "k": "القديس يوحنا ذهبي الفم",
+     "ref": "الجزء الثالث: الكنيسة ملكوت الله على الأرض، طبعة تمهيدية ٢٠١٨م، ص ٢٠٨–٢١١",
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "كاتيكيزم الكنيسة القبطية الأرثوذكسية — القمص تادرس يعقوب ملطي",
+     "range": "الجزء الثالث: الكنيسة ملكوت الله على الأرض، طبعة تمهيدية ٢٠١٨م، ص ٢٠٨–٢١١",
+     "quote": "ليتنا لا ننزع عنا الختم الملوكي والعلامة الملوكية لئلا نُحسب مع غير المختومين، فلا نكون أصحاء، إنما يليق بنا أن نكون متأسسين بثبات على الأساس، فلا نُحمل إلى هنا وهناك.",
+     "src": "https://spsa.church/questions/fr-tadros-malaty/ar/part-3/278/",
+     "srcName": "القمص تادرس يعقوب ملطي والشماس بيشوي بشرى فايز، كاتيكيزم الكنيسة القبطية الأرثوذكسية، الجزء الثالث: الكنيسة ملكوت الله على الأرض، طبعة تمهيدية ٢٠١٨م، ص ٢٠٨–٢١١ — نقلًا عن القديس يوحنا ذهبي الفم",
      "tier": "fathers"
+    },
+    {
+     "k": "القديس أمبروسيوس أسقف ميلان",
+     "ref": "في الأسرار — الفصل ٧ (٤٢)",
+     "father": "القديس أمبروسيوس أسقف ميلان",
+     "work": "في الأسرار",
+     "range": "في الأسرار — الفصل ٧ (٤٢)",
+     "quote": "«ثم اذكر أنك قبلت ختم الروح: روح الحكمة والفهم، روح المشورة والقوة، روح المعرفة والتقوى، وروح مخافة الله، وحفظت ما قبلته. ختمك الله الآب، وقوّاك المسيح الرب، وأعطى عربون الروح في قلبك»",
+     "src": "https://www.newadvent.org/fathers/3405.htm",
+     "srcName": "القديس أمبروسيوس، في الأسرار ٧: ٤٢ — النص الإنجليزي (NPNF) على newadvent.org — (ترجمة عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "And then remember that you received the seal of the Spirit; the spirit of wisdom and understanding, the spirit of counsel and strength, the spirit of knowledge and godliness, and the spirit of holy fear, Isaiah 11:2 and preserved what you received. God the Father sealed you, Christ the Lord strengthened you, and gave the earnest of the Spirit in your heart",
+     "translated": true
     }
    ]
   },

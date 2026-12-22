@@ -207,6 +207,30 @@
      "src": "https://www.newadvent.org/fathers/33044.htm",
      "srcName": "NPNF Ser. II, Vol. 9 — John of Damascus, Exposition, Book IV, ch. 26",
      "tier": "other"
+    },
+    {
+     "k": "القديس أغسطينوس أسفف هيبو",
+     "ref": "مدينة الله، الكتاب العشرون، الفصل ٦",
+     "father": "القديس أغسطينوس أسفف هيبو",
+     "work": "مدينة الله",
+     "range": "الكتاب العشرون، الفصل ٦",
+     "quote": "«تأتي ساعة وهي الآن، حين يسمع الأموات صوت ابن الله، والذين يسمعون يحيون».",
+     "src": "https://www.newadvent.org/fathers/120120.htm",
+     "srcName": "القديس أغسطينوس، مدينة الله، الكتاب العشرون (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "The hour is coming, and now is, when the dead shall hear the voice of the Son of God; and they that hear shall live."
+    },
+    {
+     "k": "القديس أغسطينوس أسقف هيبو",
+     "ref": "مدينة الله، الكتاب العشرون، الفصل ٨",
+     "father": "القديس أغسطينوس أسقف هيبو",
+     "work": "مدينة الله",
+     "range": "الكتاب العشرون، الفصل ٨",
+     "quote": "فإبليس إذًا ليس مربوطًا طوال الزمان الذي يشمل هذا الكتاب — أي من المجيء الأول للمسيح إلى انقضاء العالم — مربوطًا بمعنى أنه في هذه الفترة، المسماة ألف سنة، لا يضلّ الكنيسة.",
+     "src": "https://www.newadvent.org/fathers/120120.htm",
+     "srcName": "القديس أغسطينوس، مدينة الله، الكتاب العشرون (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "The devil, then, is not bound during the whole time which this book embraces — that is, from the first coming of Christ to the end of the world, when He shall come the second time — not bound in this sense, that during this interval, which goes by the name of a thousand years, he shall not seduce the Church"
     }
    ]
   },

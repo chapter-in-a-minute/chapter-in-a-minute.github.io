@@ -207,6 +207,30 @@
      "src": "https://www.newadvent.org/fathers/33041.htm",
      "srcName": "NPNF Ser. II, Vol. 9 — Exposition I.9",
      "tier": "other"
+    },
+    {
+     "k": "القديس غريغوريوس النزينزي",
+     "ref": "الخطبة اللاهوتية ٣٠، الفصل ١٧",
+     "father": "القديس غريغوريوس النزينزي",
+     "work": "الخطب اللاهوتية",
+     "range": "الخطبة ٣٠ — عن أسماء الابن",
+     "quote": "لا يمكن التعبير عن اللاهوت بكلمات. وهذا يثبته لنا لا البرهان فقط، بل أحكم العبرانيين وأقدمهم.",
+     "src": "https://www.newadvent.org/fathers/310230.htm",
+     "srcName": "القديس غريغوريوس النزينزي، الخطبة اللاهوتية ٣٠ (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "The Deity cannot be expressed in words. And this is proved to us, not only by argument, but by the wisest and most ancient of the Hebrews"
+    },
+    {
+     "k": "القديس أغسطينوس أسقف هيبو",
+     "ref": "في الثالوث، الكتاب الخامس، الفصل ٨",
+     "father": "القديس أغسطينوس أسقف هيبو",
+     "work": "في الثالوث (De Trinitate)",
+     "range": "الكتاب الخامس — الأسماء الإضافية",
+     "quote": "ليس كل ما يُقال عن الله يُقال بحسب الجوهر، بل بعض ما يُقال عنه يُقال بالإضافة: كما يُدعى الآب بالنسبة إلى الابن، والرب بالنسبة إلى الخليقة التي تخدمه.",
+     "src": "https://www.newadvent.org/fathers/130105.htm",
+     "srcName": "القديس أغسطينوس، في الثالوث، الكتاب الخامس (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "not everything predicated of God is predicated according to substance, in such manner as He is called good and great according to substance, or anything else that is predicated of Him in respect to Himself; but that some things are also predicated of Him relatively, i.e. not in respect to Himself, but to something not Himself, as He is called Father in respect to the Son, and Lord in respect to the creature that serves Him"
     }
    ]
   },

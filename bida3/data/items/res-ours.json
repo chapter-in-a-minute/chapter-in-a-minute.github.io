@@ -203,6 +203,30 @@
      "src": "https://www.newadvent.org/fathers/1010.htm",
      "srcName": "ANF Vol. 1 — First Epistle of Clement, ch. 24",
      "tier": "fathers"
+    },
+    {
+     "k": "القديس أغسطينوس أسقف هيبو",
+     "ref": "مدينة الله، الكتاب العشرون، الفصل ٦",
+     "father": "القديس أغسطينوس أسقف هيبو",
+     "work": "مدينة الله",
+     "range": "الكتاب العشرون، الفصل ٦",
+     "quote": "إذ لم يتكلم بعد عن القيامة الثانية، أي قيامة الجسد التي تكون في الانقضاء.",
+     "src": "https://www.newadvent.org/fathers/120120.htm",
+     "srcName": "القديس أغسطينوس، مدينة الله، الكتاب العشرون (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "As yet He does not speak of the second resurrection, that is, the resurrection of the body, which shall be in the end"
+    },
+    {
+     "k": "القديس يوحنا ذهبي الفم",
+     "ref": "العظات على الرسالة الأولى إلى كورنثوس، العظة ٤١ — على ١ كو ١٥",
+     "father": "القديس يوحنا ذهبي الفم",
+     "work": "العظات على الرسالة الأولى إلى كورنثوس",
+     "range": "العظة ٤١ — على ١ كو ١٥",
+     "quote": "«فإنه إذ كان الموت بإنسان، فبإنسان أيضًا قيامة الأموات».",
+     "src": "https://www.newadvent.org/fathers/220141.htm",
+     "srcName": "القديس يوحنا ذهبي الفم، العظات على كورنثوس الأولى، العظة ٤١ (نص إنجليزي في newadvent.org؛ الترجمة العربية عن النص الإنجليزي)",
+     "tier": "fathers",
+     "orig": "Since by man came death, by man came also the resurrection of the dead;"
     }
    ]
   },
