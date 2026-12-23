@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261223-083424">
+<meta name="app-build" content="kapsulat-20261223-084115">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -919,6 +919,7 @@ function cap(id){
   <button type="button" class="fvx" id="fvx" aria-label="إغلاق العرض الكامل" onclick="full(false)">إغلاق العرض الكامل</button>
   <div class="bar row">${next?`<a class="btn" href="#/c/${next.id}">التالية ›</a>`:''}${prev?`<a class="btn l" href="#/c/${prev.id}">‹ السابقة</a>`:''}</div>`;
   scrollTo(0,0);
+  try{cacheOne(x.id);}catch(e){}
 }
 function go(id){location.hash='#/c/'+id;}
 function toggleFav(id){fav.has(id)?fav.delete(id):fav.add(id);saveFav();cap(id);}
@@ -937,6 +938,25 @@ async function share(id){
     if(navigator.share){await navigator.share({title:'كبسولة روحية',url});return}
   }catch(e){}
   try{await navigator.clipboard.writeText(url);alert('اتنسخ لينك الصورة')}catch(e){alert(url)}
+}
+/* ٢٣ ديسمبر ٢٠٢٦: تخزين صورة الكبسولة المفتوحة بس (اللي المستخدم شافها فعلًا) عشان تفضل أوفلاين.
+   الصورة بتظهر الأول والتخزين بيحصل بعدها في الخلفية؛ أي فشل بيتبلع ومالوش أثر على العرض.
+   نفس كاش العامل media-kapsulat-2، وسقف ٤٠٠ صورة (الأقدم بيتشال). مفيش أي تحميل مسبق. */
+const MEDIA_CACHE='media-kapsulat-2', MEDIA_MAX=400;
+function cacheOne(id){
+  if(!window.caches||!id) return;
+  const urls=[MB+'img/'+id+'.webp', MB+'th/'+id+'.webp'];
+  caches.open(MEDIA_CACHE).then(async function(c){
+    for(const u of urls){
+      try{
+        if(await c.match(u)) continue;
+        const r=await fetch(u,{mode:'cors'});
+        if(!r||!(r.ok||r.type==='opaque')) continue;
+        await c.put(u,r.clone());
+      }catch(e){}
+    }
+    try{const ks=await c.keys();if(ks.length>MEDIA_MAX)await Promise.all(ks.slice(0,ks.length-MEDIA_MAX).map(function(k){return c.delete(k)}));}catch(e){}
+  }).catch(function(){});
 }
 async function saveAll(){
   const p=document.getElementById('prog2')||document.getElementById('prog'),c=await caches.open('kaps-v109');let n=0;
