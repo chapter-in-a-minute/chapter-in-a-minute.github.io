@@ -331,6 +331,82 @@ if (urlIdx >= 0) {
     ok('pill: مفيش مورد خارجي', !/https?:\/\//.test(pill));
   }
 }
+// ---------- بوابة CSS: توازن الأقواس في كل ملف لوحده + قاعدة من غير محدِّد ----------
+/* ٢٣ ديسمبر ٢٠٢٦: إصحاح ٦:١٧–٢٦ طلع ٣ أزرار بدل ٤ بسبب `}` ناقصة في CSS،
+   والصفحة كانت بتحمّل عادي فمفيش فحص لقطها. المنطق متاخد من بوابة الريبوهات التانية. */
+function cssStrip(src) {
+  let out = ''; let i = 0; const n = src.length;
+  while (i < n) {
+    const c = src[i];
+    if (c === '/' && src[i + 1] === '*') {
+      const end = src.indexOf('*/', i + 2);
+      const stop = end === -1 ? n : end + 2;
+      out += ' '.repeat(stop - i); i = stop; continue;
+    }
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < n) { if (src[j] === '\\') { j += 2; continue; } if (src[j] === c) break; if (src[j] === '\n') break; j++; }
+      out += c + c; i = j + 1; continue;
+    }
+    out += c; i++;
+  }
+  return out;
+}
+function cssProblems(file) {
+  const clean = cssStrip(fs.readFileSync(file, 'utf8'));
+  const problems = [];
+  const opens = (clean.match(/\{/g) || []).length;
+  const closes = (clean.match(/\}/g) || []).length;
+  if (opens !== closes) problems.push(`أقواس مش متوازنة: ${opens} { · ${closes} }`);
+  let depth = 0, extraClose = 0;
+  for (const ch of clean) { if (ch === '{') depth++; else if (ch === '}') { depth--; if (depth < 0) { extraClose++; depth = 0; } } }
+  if (extraClose) problems.push(`${extraClose} قوس قافل زيادة`);
+  const bare = [];
+  for (let i = 0; i < clean.length; i++) {
+    if (clean[i] !== '{') continue;
+    let j = i - 1;
+    while (j >= 0 && /\s/.test(clean[j])) j--;
+    const prev = j >= 0 ? clean[j] : '';
+    if (prev === '' || prev === '{' || prev === '}' || prev === ';') {
+      bare.push(`سطر ${clean.slice(0, i).split('\n').length}`);
+    }
+  }
+  if (bare.length) problems.push(`قاعدة من غير محدِّد (اسم كلاس ناقص): ${bare.slice(0, 5).join(' · ')}`);
+  const q1 = (clean.match(/"/g) || []).length, q2 = (clean.match(/'/g) || []).length;
+  if (q1 % 2 || q2 % 2) problems.push('علامة تنصيص مش مقفولة');
+  let par = 0;
+  for (const ch of clean) { if (ch === '(') par++; else if (ch === ')') par--; }
+  if (par !== 0) problems.push('أقواس عادية مش متوازنة');
+  return problems;
+}
+{
+  const walkCss = (dir, out) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === '.git' || e.name === 'node_modules') continue;
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walkCss(p, out);
+      else if (e.name.toLowerCase().endsWith('.css')) out.push(p);
+    }
+    return out;
+  };
+  const cssFiles = walkCss('.', []).sort();
+  ok('css: فيه ملفات CSS', cssFiles.length > 0, `${cssFiles.length} ملف`);
+  /* عيوب معروفة ومقاسة بالحرف — تحذير مش فشل. أي تغيّر في البصمة (زيادة أو شكل مختلف) بيرجّعها فشل.
+     drasat/khalas/part4 gold.css: `}` لوحده سطر ٦ + كتلة .btn من غير قوس قافل — محتاجة قرار أبونا قبل اللمس. */
+  const CSS_KNOWN = {
+    'drasat/gold.css': '1 قوس قافل زيادة',
+    'khalas/gold.css': '1 قوس قافل زيادة',
+    'part4/gold.css': '1 قوس قافل زيادة',
+  };
+  for (const f of cssFiles) {
+    const rel = path.relative('.', f).split(path.sep).join('/');
+    const probs = cssProblems(f);
+    const sig = probs.join(' | ');
+    if (!probs.length) { ok(`css: ${rel}`, true); continue; }
+    if (CSS_KNOWN[rel] && CSS_KNOWN[rel] === sig) { ok(`css: ${rel}`, true); console.log(`  · تحذير (معروف، مش فشل): ${rel} — ${sig}`); continue; }
+    ok(`css: ${rel}`, false, sig);
+  }
+}
 console.log('\n— لكل تطبيق —');
 for (const r of perApp) console.log(`  ${r.app}: ${r.pass} نجح · ${r.fail} فشل`);
 console.log(`\n${pass} نجح · ${fail} فشل`);
