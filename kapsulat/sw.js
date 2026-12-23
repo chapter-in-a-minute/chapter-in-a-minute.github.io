@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kapsulat-20261223-082242';
+const BUILD = 'kapsulat-20261223-083424';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -245,8 +245,30 @@ self.addEventListener('fetch',e=>{
      الشبكة بس لو الكاش فاضي — كده مفيش محاولة شبكة تفشل أوفلاين ولا على واي فاي من غير نت. */
   /* ١٨ ديسمبر ٢٠٢٦: صور المصغّرات من /kapsulat-media/ (مسار بره نطاق التطبيق) بتتخزّن في كاش مستقل
      عشان تفضل شغالة أوفلاين؛ الاسم مش بيبدأ بـkaps- فمش بيتمسح مع تغيير البيلد. */
+  /* ٢٣ ديسمبر ٢٠٢٦: صور الكبسولات (/kapsulat-media/) بتتخزّن وقت الطلب بس — مفيش تنزيل مسبق.
+     الرد الـopaque مقبول (نفس-الأوريجن بيرجّع basic، وبره الأوريجن بيرجّع opaque) عشان الصورة تفضل أوفلاين.
+     سقف ٤٠٠ صورة: الأقدم بيتشال لما نعدّيه، عشان مايكلّفش مساحة على الموبايل. */
   if(u.pathname.indexOf('/kapsulat-media/')===0){
-    e.respondWith(caches.open('media-kapsulat-1').then(function(c){return c.match(e.request,{ignoreSearch:true}).then(function(h){return h||fetch(e.request).then(function(res){try{if(res&&res.ok)c.put(e.request,res.clone());}catch(x){}return res;}).catch(function(){return h||Response.error();});});}));
+    var MEDIA='media-kapsulat-2', MEDIA_MAX=400;
+    e.respondWith(caches.open(MEDIA).then(function(c){
+      return c.match(e.request,{ignoreSearch:true}).then(function(h){
+        if(h) return h;
+        var req = (u.origin!==location.origin) ? new Request(e.request.url,{mode:'no-cors'}) : e.request;
+        return fetch(req).then(function(res){
+          try{
+            if(res && (res.ok || res.type==='opaque')){
+              c.put(e.request, res.clone()).then(function(){
+                return c.keys().then(function(ks){
+                  if(ks.length<=MEDIA_MAX) return;
+                  return Promise.all(ks.slice(0,ks.length-MEDIA_MAX).map(function(k){return c.delete(k);}));
+                });
+              }).catch(function(){});
+            }
+          }catch(x){}
+          return res;
+        }).catch(function(){ return h || Response.error(); });
+      });
+    }));
     return;
   }
   if(e.request.mode==='navigate'){
