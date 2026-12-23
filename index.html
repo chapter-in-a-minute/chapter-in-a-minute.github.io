@@ -158,11 +158,19 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 
 <script src="/sw-boot.js?v=hub-20261222-113740" defer></script>
 <script>/* v2 — ستارة الرئيسية تبدأ متقلّصة */
-(function(){var r=document.documentElement,last=window.pageYOffset||0,t=0;
-r.setAttribute("data-reading","1");
+(function(){var r=document.documentElement,last=window.pageYOffset||0,t=0,us=0;
+function canScroll(){var el=document.scrollingElement||r;return el.scrollHeight>window.innerHeight+40;}
+function sync(){if(us)return;
+ if(canScroll()){r.removeAttribute("data-curtain");r.setAttribute("data-reading","1");}
+ else{r.removeAttribute("data-reading");r.setAttribute("data-curtain","compact");}}
+sync();
+document.addEventListener("DOMContentLoaded",sync);
+window.addEventListener("load",sync);
+setTimeout(sync,700);setTimeout(sync,1800);
+window.addEventListener("resize",sync);
 function upd(){t=0;var y=window.pageYOffset||0,d=y-last;
- if(d>6){r.setAttribute("data-reading","1");}
- else if(d<-6){r.removeAttribute("data-reading");}
+ if(d>6){us=1;r.removeAttribute("data-curtain");r.setAttribute("data-reading","1");}
+ else if(d<-6){us=1;r.removeAttribute("data-curtain");r.removeAttribute("data-reading");}
  last=y;}
 window.addEventListener("scroll",function(){if(!t){t=1;(window.requestAnimationFrame||function(f){setTimeout(f,16)})(upd);}},{passive:true});
 })();</script>
