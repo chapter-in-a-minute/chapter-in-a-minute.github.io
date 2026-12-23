@@ -37,10 +37,11 @@
     if ((location.pathname.split('/')[1] || '') !== 'chapter') return;  /* الستائر بتترسم بالجافاسكريبت — منلمسهاش غير في إصحاح */
     var hd = document.querySelector('header.top');
     if (!hd) return;
-    hd.style.setProperty('height', '56px', 'important');   /* ٢١ ديسمبر ٢٠٢٦: ٤٨ ← ٥٢ عشان أزرار ٤٤ ما تتقصّش بـoverflow:hidden */
-    hd.style.setProperty('min-height', '0', 'important');
+    /* ٢٣ ديسمبر ٢٠٢٦: الشريط بقى من محتواه (min-height) ومفيش قص — عشان البكرتين يظهروا كاملين */
+    hd.style.setProperty('height', 'auto', 'important');
+    hd.style.setProperty('min-height', '56px', 'important');
     hd.style.setProperty('padding', '3px 0', 'important');
-    hd.style.setProperty('overflow', 'hidden', 'important');
+    hd.style.setProperty('overflow', 'visible', 'important');
     var im = hd.querySelector('.ib img');
     if (im) { im.style.setProperty('width', '26px', 'important'); im.style.setProperty('height', '26px', 'important'); }
     var h1 = hd.querySelector('h1');

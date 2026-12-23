@@ -1,0 +1,5 @@
+/* wheels.css — البكرتين جوّه شريط إصحاح (أبونا ٢٣ ديسمبر ٢٠٢٦) */
+header.top .barwhl{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+header.top .barwhl .whl{height:72px;width:54px;min-width:54px;max-width:54px;color:#f7e6c2}
+html[data-theme="light"] header.top .barwhl .whl{color:#7a1f2b}
+header.top .barwhl .whl .whl-in > span{font-size:12px}
