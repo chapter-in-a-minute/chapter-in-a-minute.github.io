@@ -239,7 +239,9 @@ function syncSections(){
   var isB = /^#\/b/.test(location.hash || '');
   var a = document.getElementById('app'), b = document.getElementById('bcsec'), sw = document.getElementById('secswitch');
   if (!a || !b) return isB;
-  a.hidden = isB; b.hidden = !isB;
+  var isS = /^#\/s/.test(location.hash || '');
+  a.hidden = isB || isS; b.hidden = !isB;
+  var syn = document.getElementById('synsec'); if (syn) syn.hidden = !isS;
   document.body.classList.toggle('bc-mode', isB);
   var isPage = isB && /^#\/b\/c\//.test(location.hash||'');
   document.body.classList.toggle('bc-page', isPage);
