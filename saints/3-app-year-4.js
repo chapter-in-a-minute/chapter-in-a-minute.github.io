@@ -136,7 +136,7 @@
   function seg(k, v, label) { return '<button class="chip" type="button" data-seg="' + k + '" data-v="' + v + '" aria-pressed="' + (state[k] === v ? 'true' : 'false') + '">' + label + '</button>'; }
   function fseg(k, v, label) { return '<button class="fchip" type="button" data-seg="' + k + '" data-v="' + v + '" aria-pressed="' + (state[k] === v ? 'true' : 'false') + '">' + label + '</button>'; }
   function zoomBtns() {
-    return '<span class="bawwhl" role="group" aria-label="حجم الخط">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round(getZoom() * 140)) : '') + '</span>';
+    return '';
   }
   function topHtml(withSearch, fallback) {
     var previous = history.state && history.state.saintsFrom;
@@ -151,7 +151,7 @@
         '<input id="q" type="search" inputmode="search" placeholder="ابحث باسم القديس أو الاسم البديل" value="' + esc(state.q) + '" aria-label="بحث">' +
         '<button class="clr" id="clr" type="button" aria-label="مسح البحث">×</button></div>';
     }
-    return h + '</div></header>';
+    return h + '</div></header><div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round(getZoom() * 140)) : '') + '</div>';
   }
   function railHtml() {
     var counts = {};

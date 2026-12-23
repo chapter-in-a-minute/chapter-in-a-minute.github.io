@@ -141,14 +141,15 @@
       '<a class="df-bk" href="/" aria-label="رجوع إلى بيت أبويا">' + I_BACK + '</a>' +
       '<span class="df-cur">الدفاعيات</span>' +
       '<div class="df-tools">' +
-      '<span class="bawwhl" role="group" aria-label="حجم الخط">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</span>' +
+      
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
       '</div></div>' +
       '<header class="top df-top">' +
       '<img class="df-flaticon" src="icons/icon-192-flat.png" alt="" width="84" height="84">' +
       '<h1>الدفاعيات</h1>' +
       (sub ? '<p>' + esc(sub) + '</p>' : '') +
-      '</header>';
+      '</header>' +
+      '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</div>';
   }
   function appbar(title, sub, backHref, extra) {
     return '<div class="appbar df-bar">' +
@@ -160,9 +161,10 @@
   function toolsRow() {
     var s = settings();
     return '<div class="df-tools df-tools-in">' +
-      '<span class="bawwhl" role="group" aria-label="حجم الخط">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</span>' +
+      
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
-      '</div>';
+      '</div>' +
+      '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</div>';
   }
 
   /* ---------- home ---------- */
