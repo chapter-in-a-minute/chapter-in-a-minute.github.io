@@ -104,9 +104,7 @@
       '<h1>بدع وهرطقات</h1>' +
       '<p>العقيدة والبدع والهرطقات والرد الأرثوذكسي</p><span class="rule"></span>' +
       '</header>' +
-      '<div class="homebar htools">' +
-      '<span class="bawwhl" role="group" aria-label="حجم الخط">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</span>' +
-      '</div>';
+      '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((settings().fs || 100) * 1.4)) : '') + '</div>';
   }
 
   /* ---------------- home ---------------- */

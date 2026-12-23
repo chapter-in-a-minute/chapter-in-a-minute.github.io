@@ -715,3 +715,5 @@ header.top,header.top .wrap,header.top .row,header.top .tools,.df-tools,.df-tool
 header.top .row{height:auto!important;min-height:52px!important;flex-wrap:nowrap!important}
 @media (max-width:360px){.bawwhl,.bawwhlrow{min-height:26px!important}}
 .homebar.htools{display:flex!important;align-items:center!important;justify-content:center!important;min-height:72px!important;overflow:visible!important}
+.bawwhlrow{display:flex!important;align-items:center!important;justify-content:center!important;min-height:72px!important;width:100%!important;overflow:visible!important}
+@media (max-width:360px){.bawwhlrow{min-height:26px!important}}
