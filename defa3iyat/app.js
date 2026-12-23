@@ -169,7 +169,6 @@
   /* ---------- home ---------- */
   function homeView() {
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
-    h += '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((settings().fs || 100) * 1.4)) : '') + '</div>';
     /* ٢٢ ديسمبر ٢٠٢٦: نستخدم n0 (عدد بنود المحور وقت التحميل من axes.json) مش a.n،
        لأن a.n بيتزوّد بعد كده بمداخل تانية فكان بيعطي ٨٠٩ بدل ٧٣٠. */
     var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n0 != null ? a.n0 : (a.n || 0)); }, 0) : 0;
@@ -177,6 +176,8 @@
     /* ٢٢ ديسمبر ٢٠٢٦: الرقم بقى محسوب من البيانات وقت الرسم (كان 1315/5015 مكتوبين بالإيد ومش مطابقين).
        axn = مجموع بنود المحاور من data/axis/*.json · ctn = مداخل add1.json المرتبطة بالإصحاحات. */
     if (axn || ctn) h += '<p class="df-lead">' + axn + ' بندًا في المحاور · ' + ctn + ' مدخل مرتبط بالإصحاحات</p>';
+    h += '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((settings().fs || 100) * 1.4)) : '') + '</div>';
+
     var last = null;
     try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
     if (last && last.id && BKC[last.b]) {
