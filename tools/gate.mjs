@@ -391,19 +391,26 @@ function cssProblems(file) {
   };
   const cssFiles = walkCss('.', []).sort();
   ok('css: فيه ملفات CSS', cssFiles.length > 0, `${cssFiles.length} ملف`);
-  /* عيوب معروفة ومقاسة بالحرف — تحذير مش فشل. أي تغيّر في البصمة (زيادة أو شكل مختلف) بيرجّعها فشل.
-     drasat/khalas/part4 gold.css: `}` لوحده سطر ٦ + كتلة .btn من غير قوس قافل — محتاجة قرار أبونا قبل اللمس. */
-  const CSS_KNOWN = {
-    'drasat/gold.css': '1 قوس قافل زيادة',
-    'khalas/gold.css': '1 قوس قافل زيادة',
-    'part4/gold.css': '1 قوس قافل زيادة',
-  };
+  /* عيوب معروفة: بتتقرا من gate.config.json (ملف → بصمة المشكلة بالحرف + سبب).
+     مطابقة البصمة بالحرف = تحذير مش فشل، والسبب بيطلع في المخرَج.
+     أي اختلاف في الشكل، أو ملف جديد فيه نفس العيب = فشل عادي.
+     drasat/khalas/part4 gold.css: سطر ٦ قوس زيادة — سِيبوا زي ما هو بقرار أبونا (٢٣ ديسمبر ٢٠٢٦). */
+  const CSS_KNOWN = {};
+  {
+    const cands = [path.resolve('gate.config.json')];
+    if (process.argv[1]) cands.push(path.resolve(path.dirname(process.argv[1]), '..', 'gate.config.json'));
+    let cfg = null, used = null;
+    for (const c of cands) { try { cfg = JSON.parse(fs.readFileSync(c, 'utf8')); used = c; break; } catch (e) { } }
+    if (cfg && cfg.cssKnown && typeof cfg.cssKnown === 'object') Object.assign(CSS_KNOWN, cfg.cssKnown);
+    console.log(`  · قائمة العيوب المعروفة: ${Object.keys(CSS_KNOWN).length}${used ? '' : ' — مفيش gate.config.json، فالقائمة فاضية'}`);
+  }
   for (const f of cssFiles) {
     const rel = path.relative('.', f).split(path.sep).join('/');
     const probs = cssProblems(f);
     const sig = probs.join(' | ');
     if (!probs.length) { ok(`css: ${rel}`, true); continue; }
-    if (CSS_KNOWN[rel] && CSS_KNOWN[rel] === sig) { ok(`css: ${rel}`, true); console.log(`  · تحذير (معروف، مش فشل): ${rel} — ${sig}`); continue; }
+    const known = CSS_KNOWN[rel];
+    if (known && known.signature === sig) { ok(`css: ${rel}`, true); console.log(`  · تحذير (معروف، مش فشل): ${rel} — ${sig}\n     السبب: ${known.reason || '—'}`); continue; }
     ok(`css: ${rel}`, false, sig);
   }
 }
