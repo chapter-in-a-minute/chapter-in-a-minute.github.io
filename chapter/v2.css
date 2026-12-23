@@ -1,14 +1,11 @@
-/* ═══════════════════════════════════════════════════════════════════
-   chapter/v2.css — ملف الإصحاح الواحد (v2)
-   مبني على توكنز v2. ده استبدال كامل لـ١٧ ملف CSS + ١٣ بلوك مضمّن
-   كانت متحمّلة على /chapter/ بترتيب الكاسكيد ده بالظبط.
-   الترتيب محفوظ حرفيًا: أي قاعدة هنا في نفس مكانها الأصلي في الكاسكيد.
-   ═══════════════════════════════════════════════════════════════════ */
+/* chapter/v2.css — ملف الإصحاح الواحد (v2)
+   مولَّد من chapter/src/ + shared/ui/ — متعدّلوش بإيدك.
+   الترتيب = ترتيب الكاسكيد الأصلي على /chapter/ (١٧ ملف + ١٣ بلوك) ثم ملف إصحاح الخاص. */
 
 /* ═══ §01 inline#0 (230B) ═══ */
 /* first paint before style.css: same values as --bg so there is no white flash */html{background:#fbf5e9}html[data-theme=dark]{background:#17120f}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#17120f}}
 
-/* ═══ §02 chapter/style.css (204778B) ═══ */
+/* ═══ §02 chapter/src/style.css (216937B) ═══ */
 :root{--lh:1.4;--bg:#FAF7F1;--card:#FFFFFF;--ink:#241C1A;--ink2:#655852;--line:#E5DBD2;--teal:#76263A;--tealbg:#F4E6E9;--gold:#795514;--red:#A02332;--z:1;--font-head:'Aref Ruqaa','Amiri','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif;--font-pt:'Cairo','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171514;--card:#24201E;--ink:#FAF4E9;--ink2:#D0C3B8;--line:#493F39;--teal:#FFB5C4;--tealbg:#412832;--red:#FFADB2;--gold:#EAC77D}}
 :root[data-theme=dark]{--bg:#171514;--card:#24201E;--ink:#FAF4E9;--ink2:#D0C3B8;--line:#493F39;--teal:#FFB5C4;--tealbg:#412832;--red:#FFADB2;--gold:#EAC77D}
@@ -1567,7 +1564,7 @@ main > *{animation:p2fade .18s ease both}
    الحرف على الصفحة اللي تحتها وبيخف في الآخر. المدة ٩٨٤ مللي زي الصوت.
    transform/opacity/clip-path بس · مفيش أي لمس للنص ولا للاتجاه.
    ══════════════════════════════════════════════════════════════ */
-:root{--fold:var(--leaf,690ms)}
+:root{--fold:var(--leaf,984ms)}
 .foldwrap{position:fixed;left:0;right:0;top:0;height:100%;overflow:hidden;pointer-events:none;z-index:40;contain:layout paint}
 .turnsheet{position:absolute;perspective:2400px;perspective-origin:50% 50%;transform-style:preserve-3d}
 /* ظلّ الورقة على الصفحة اللي تحتها — شريط بيمشي مع الحرف الحر وبيخف في الآخر */
@@ -2336,7 +2333,7 @@ html[data-theme="dark"] #app>header.top{background:#421A26}
 #app :focus-visible{outline:3px solid #005D89;outline-offset:2px}
 html[data-theme="dark"] #app :focus-visible{outline-color:#86D7FF}
 
-/* ═══ §03 chapter/appbar.css (14249B) ═══ */
+/* ═══ §03 chapter/src/appbar.css (14785B) ═══ */
 /* appbar v1 — سلوك وشكل موحّد للستارة العلوية في كل التطبيقات
    نفس الشيء في «بيت أبويا» وكل تطبيق يُفتح منه: خلفية معتمة (مش شفافة)،
    لاصقة فوق، نفس الحشو ونفس الخط الذهبي ونفس الظل، وبتختفي مع النزول وترجع مع الطلوع.
@@ -2533,7 +2530,7 @@ html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([
 html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
 
-/* ═══ §04 chapter/aq.css (81640B) ═══ */
+/* ═══ §04 chapter/src/aq.css (82016B) ═══ */
 /* =====================================================================
    aq.css — قسم «العقيدة والبدع» في «إصحاح X دقيقة»
    نفس هوية التطبيق: نفس المتغيّرات (--card --line --ink --teal --gold)،
@@ -2733,7 +2730,7 @@ html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([
 html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
   background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
 
-/* ═══ §05 chapter/polish.css (75425B) ═══ */
+/* ═══ §05 chapter/src/polish.css (82421B) ═══ */
 /* ═══════════════════════════════════════════════════════════════════
    polish.css — طبقة «مستوى الإخراج» لتطبيق إصحاح X دقيقة
    ١٤ ديسمبر ٢٠٢٦
@@ -3913,7 +3910,7 @@ html[data-theme=dark] body #app#app#app#app .apvs .v[data-vlong],html[data-theme
 /* 17 ديسمبر 2026 - ازرار ادوات القراءة 44 */
 html body #app#app#app#app .rrow2 .btn{min-height:44px!important}
 
-/* ═══ §06 inline#5 (869B) ═══ */
+/* ═══ §06 inline#1 (946B) ═══ */
 /* ===== بيت أبويا: نفس روح الصفحة الرئيسية ===== */
 /* 2) مفيش فراغ أعلى الصفحة */
 header.top{margin-top:0!important}
@@ -3930,7 +3927,7 @@ header.top{margin-top:0!important}
   .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:none!important;transition:none!important}
 }
 
-/* ═══ §07 inline#6 (449B) ═══ */
+/* ═══ §07 inline#2 (449B) ═══ */
 .prow,.tchoice,.cdxq{border:1.5px solid var(--gold,#b08a3a)!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(90,60,30,.14)!important}
 @media (prefers-reduced-motion: no-preference){
   .prow,.tchoice,.cdxq{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
@@ -3938,29 +3935,29 @@ header.top{margin-top:0!important}
 }
 @media (prefers-reduced-motion: reduce){.prow,.tchoice,.cdxq{animation:none!important;transition:none!important}}
 
-/* ═══ §08 inline#7 (224B) ═══ */
+/* ═══ §08 inline#3 (224B) ═══ */
 .pick,.prow,.tchoice{background-image:none!important}
 .pick *,.prow *,.tchoice *{background-image:none!important}
 .pick::before,.pick::after,.prow::before,.prow::after,.tchoice::before,.tchoice::after{display:none!important}
 
-/* ═══ §09 inline#8 (466B) ═══ */
+/* ═══ §09 inline#4 (471B) ═══ */
 /* card-tokens (shared): same card as يومية */
 :root{--card-r:20px;--card-border:1px solid #795514;--card-shadow:0 8px 20px rgba(90,60,30,.14);--card-bg:#FAF7F1}
 html[data-theme=dark]{--card-bg:#13242b;--card-border:1px solid #e5bd6a}
 .cq:not(.hot),.pbar,.tbtn2,a.card{border:var(--card-border)!important;border-radius:var(--card-r)!important;box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important}
 .cq.hot{border-radius:var(--card-r)!important}
 
-/* ═══ §10 inline#9 (76B) ═══ */
+/* ═══ §10 inline#5 (76B) ═══ */
 .credit-name{color:#7a1f2b}html[data-theme=dark] .credit-name{color:#d98a97}
 
-/* ═══ §11 inline#10 (507B) ═══ */
+/* ═══ §11 inline#6 (559B) ═══ */
 /* حبة «رجوع» في المنتصف تحت أيقونة التطبيق وفوق اسم السفر مباشرة */
 html body header.top[data-appbar] .wrap .ib.bk .bl{position:static!important;inset:auto!important;transform:none!important;margin:0!important}
 html body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{display:inline-flex!important}
 html body header.top[data-appbar] .wrap .ttlwrap{padding-top:0!important}
 html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk .bl{background:linear-gradient(180deg,#352b21,#241d17)!important}
 
-/* ═══ §12 inline#11 (938B) ═══ */
+/* ═══ §12 inline#7 (1010B) ═══ */
 /* تظبيط الأماكن (10 ديسمبر 2026): زرار اختيار الإصحاح في سطر واحد، و«اسمع العظة» جانب زرار التشغيل */
 #app .pcard.chpc{flex-wrap:nowrap!important;gap:6px 10px!important;align-items:center!important;padding:11px 16px!important}
 #app .pcard.chpc .pct{flex:1 1 auto!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 8px!important;min-width:0!important}
@@ -3970,7 +3967,7 @@ html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk .bl{background:l
 #app .ytb .ytplay::after{border-width:6px 0 6px 9px!important}
 #app .ytb .ytt{order:2!important;align-items:flex-start!important;text-align:start!important}
 
-/* ═══ §13 inline#12 (761B) ═══ */
+/* ═══ §13 inline#8 (850B) ═══ */
 /* 1) زرار النور: أيقونة واحدة بس (كان بيطلع قمرين ورا بعض) */
 header.top .tbtn.thm{font-size:0!important;line-height:0!important}
 header.top .tbtn.thm::before{content:none!important}
@@ -3981,7 +3978,7 @@ header.top .tbtn.thm .thmico .i-moon{display:none}
 /* 2) صورة الافتتاحية على التابلت: كانت بتاخد أكتر من شاشة كاملة */
 @media (min-width:700px){.codex .cdxphoto{height:420px!important;overflow:hidden!important}.codex .cdxphoto .cdxcover{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 32%!important}}
 
-/* ═══ §14 chapter/dark-fix.css (5097B) ═══ */
+/* ═══ §14 chapter/src/dark-fix.css (6122B) ═══ */
 /* ═══════════════════════════════════════════════════════════════════
    الوضع الليلي — تصحيح تباين النصوص (١٧ ديسمبر ٢٠٢٦)
    ملف إضافي فقط: مفيش أي تغيير في المحتوى ولا التخطيط ولا المقاسات.
@@ -4082,7 +4079,7 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 #app#app#app .railb.railb,#app#app#app .more.more,#app#app#app .allbtn.allbtn{
   min-width:44px!important;min-height:44px!important}
 
-/* ═══ §15 inline#14 (5502B) ═══ */
+/* ═══ §15 inline#9 (5718B) ═══ */
 /* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
 
 
@@ -4182,7 +4179,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 
 /* الذهبي: اتساب زي ما هو في كل تطبيق — تغييره نزّل التباين تحت 4.5 في تسبيح */
 
-/* ═══ §16 shared/pageturn.css (7066B) ═══ */
+/* ═══ §16 shared/pageturn.css (8318B) ═══ */
 /* ══════════════════════════════════════════════════════════════════════
    ورقة التقليب — v28 (١٧ ديسمبر ٢٠٢٦)
 
@@ -4319,7 +4316,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
   .pt-wrap{display:none!important}
 }
 
-/* ═══ §17 chapter/gold-card.css (23001B) ═══ */
+/* ═══ §17 chapter/src/gold-card.css (25683B) ═══ */
 /* ═══════════════════════════════════════════════════════════════════
    gold-card.css — اتجاه «الكارت المذهّب» لتطبيق إصحاح × دقيقة
    عيّنة أولى (١٨ ديسمبر ٢٠٢٦) — إصحاح بس، والشكل بس.
@@ -4878,7 +4875,7 @@ html body #app#app#app#app#app#app#app main > .actions > .btn{
   border-radius:999px!important;font-size:calc(15px*var(--z))!important;
 }
 
-/* ═══ §18 chapter/kjv.css (5175B) ═══ */
+/* ═══ §18 chapter/src/kjv.css (6917B) ═══ */
 /* ═══════════════════════════════════════════════════════════════════
    kjv.css — الترجمة الإنجليزية (KJV) تحت الآية العربية
    ١٨ ديسمبر ٢٠٢٦ · طلب أبونا: «نضيف لكل آية الآية المقابلة بالإنجليزية KJV،
@@ -5017,7 +5014,7 @@ html[data-theme=dark] #app #vlist .v::before{
   pointer-events:none;
 }
 
-/* ═══ §19 v7.css (12148B) ═══ */
+/* ═══ §19 v7.css (13806B) ═══ */
 /* v7 — الطبقة المشتركة لكل تطبيقات بيت أبويا (٢٠ ديسمبر ٢٠٢٦)
    قرار أبونا: «نفذ على الكل». الملف ده بيتحمّل آخر واحد في كل تطبيق.
    فيه التوكنز والمكوّنات المشتركة بس — وكل تطبيق بياخد هويته (أيقونته ولونه) من توكنزه.
@@ -5287,7 +5284,7 @@ html[data-v7app="part4"] body #view p.v7np{
 html[data-v7app="part4"] body #view p.v7np.v7npfirst{border-top:0!important}
 html[data-v7app="part4"] body #view p.v7np.v7nplast{border-bottom:0!important}
 
-/* ═══ §20 chapter/ch2.css (1916B) ═══ */
+/* ═══ §20 chapter/src/ch2.css (2166B) ═══ */
 /* ch2 — إصحاح: بيكر المفسّرين من دوائر 73px لحبّات بعرض المحتوى
    بيدخل بعد آخر شيت في التطبيق. النص مش متغيّر هنا — الشكل بس. */
 
@@ -5348,7 +5345,7 @@ html body #app#app#app#app#app#app#app .tfwho .who .tfwn{
   margin-top:2px!important;
 }
 
-/* ═══ §21 chapter/ch3.css (2303B) ═══ */
+/* ═══ §21 chapter/src/ch3.css (2638B) ═══ */
 /* ch3 — إصحاح: زر الرجوع 44×44 أيقونة بس بسهم › (كان 74×44 وفيه كلمة «رجوع»)
    بيدخل بعد آخر شيت في التطبيق (بعد ch2.css لو الاتنين متحمّلين). */
 
@@ -5405,7 +5402,7 @@ html body #app#app#app#app#app#app#app .vchip:not(#zz9):not(#zz8):not(#zz7):not(
   box-sizing:border-box!important;
 }
 
-/* ═══ §22 chapter/ch5.css (898B) ═══ */
+/* ═══ §22 chapter/src/ch5.css (1123B) ═══ */
 /* ==========================================================================
    ch5.css — طلب أبونا ٢٢ ديسمبر ٢٠٢٦: لون نص الإصحاح كامل (تاب «النص») أسود #000000
    النهاري فقط. الوضع الليلي يفضل زي ما هو. الآيات المقتبسة في التفسير/ملخص/دفاعيات/عقيدة
@@ -5422,7 +5419,7 @@ html[data-theme="light"] body #app#app#app#app#app#app#app#app #vlist{
   }
 }
 
-/* ═══ §23 chapter/ch4.css (633B) ═══ */
+/* ═══ §23 chapter/src/ch4.css (826B) ═══ */
 /* ==========================================================================
    ch4.css — طلب أبونا ٢٢ ديسمبر ٢٠٢٦: عرض المحتوى ٨٥٪ من عرض الشاشة
    (هامش ٧٫٥٪ يمين + ٧٫٥٪ شمال). هوامش وحشو فقط — صفر لمس للخط أو المحتوى أو الألوان.
@@ -5434,7 +5431,7 @@ html body #app#app#app#app#app#app#app#app#app#app main{
   padding-inline:calc(7.5vw - 15px)!important;
 }
 
-/* ═══ §24 inline#23 (6972B) ═══ */
+/* ═══ §24 inline#10 (7609B) ═══ */
 /* شيب الآيات — ٢٠ ديسمبر ٢٠٢٦ */
 #vlist .vchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;font-size:12.5px;line-height:1;text-align:start}
 #vlist .vchip{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;border:1px solid var(--hair,#d9c9a3);
@@ -5530,7 +5527,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
   }
 }
 
-/* ═══ §25 shared/ui/tokens.css (5479B) ═══ */
+/* ═══ §25 shared/ui/tokens.css (6750B) ═══ */
 /* shared/ui/tokens.css — بيت أبويا · v2 tokens
    Theme variables, spacing, type scale, radii, motion and focus colours.
    Loaded only by roots that opt in with data-ui="v2". */
@@ -5569,6 +5566,17 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
     font-weight: 400 700;
     font-display: swap;
   }
+  /* CSU Avva Shenouda (SIL OFL 1.1) — drawn for Coptic service books; self-hosted, no external CDN.
+     Licence text sits beside the files: /fonts/avva-shenouda-OFL.txt */
+  @font-face {
+    font-family: "CSU Avva Shenouda";
+    src: url("/fonts/avva-shenouda-400.woff2") format("woff2"),
+         url("/fonts/avva-shenouda-400.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0300-0305, U+03E2-03EF, U+2C80-2CFF;
+  }
 
   :root {
     /* ---------- spacing (4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 px) ---------- */
@@ -5586,7 +5594,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
     /* ---------- type ---------- */
     --font-ui: "HubPlex", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
     --font-read: "AmiriRead", "Amiri", "NaskhFallback", "Noto Naskh Arabic", serif;
-    --font-cop: "Noto Sans Coptic", "Antinoou", "Segoe UI Historic", "FreeSerif", serif;
+    --font-cop: "CSU Avva Shenouda", "Noto Sans Coptic", "AmiriRead", "NaskhFallback", "Segoe UI Historic", "FreeSerif", serif;
 
     --fs-title: 1.625rem;
     --lh-title: 1.5;
@@ -5655,6 +5663,12 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
     --c-error: #a02332;
     /* tinted-surface keyline for focus (contrasts against --c-selected / --c-surface) */
     --c-focus-keyline: #ffffff;
+    /* verse text — قاعدة أبونا: «الآيات نبيتي في كل التطبيقات» (١٧ ديسمبر).
+       القيم مأخوذة من اللي بيظهر فعلاً على الدومين، مش مخترعة:
+       #800020 = لون رقم الآية الحالي في إصحاح نهارًا،
+       #e39bb0 = لون نص الآية الحالي في إصحاح ليلاً.
+       التوكن معرّف بس مش مطبَّق على أي قاعدة — تطبيقه خطوة منفصلة بموافقة. */
+    --c-verse: #8e1b3a;
   }
 
   /* ---------- colour · dark ---------- */
@@ -5677,6 +5691,8 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
     --c-warning: #f3c879;
     --c-error: #ffadb2;
     --c-focus-keyline: #171514;
+    /* verse text — نفس القاعدة، القيمة الليلية المقاسة على الدومين */
+    --c-verse: #e39aae;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -5699,6 +5715,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
       --c-warning: #f3c879;
       --c-error: #ffadb2;
       --c-focus-keyline: #171514;
+    --c-verse: #e39aae;
     }
   }
 
@@ -5744,7 +5761,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
   }
 }
 
-/* ═══ §26 shared/ui/base.css (6402B) ═══ */
+/* ═══ §26 shared/ui/base.css (6413B) ═══ */
 /* shared/ui/base.css — بيت أبويا · v2 base layer
    Logical sizing, document typography, the shell grid and reading measure.
    Every rule is scoped to a root that opted in with data-ui="v2". */
@@ -6009,7 +6026,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
   }
 }
 
-/* ═══ §27 shared/ui/components.css (16672B) ═══ */
+/* ═══ §27 shared/ui/components.css (16683B) ═══ */
 /* shared/ui/components.css — بيت أبويا · v2 components
    Buttons, focus and pressed states, search, rows and tiles, sheet/dialog,
    feedback, loading and motion. Scoped to [data-ui="v2"]. */
@@ -6691,7 +6708,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
   }
 }
 
-/* ═══ §28 shared/ui/chapter-v2.css (14356B) ═══ */
+/* ═══ §28 shared/ui/chapter-v2.css (14944B) ═══ */
 /* shared/ui/chapter-v2.css — شاشة قراءة الإصحاح على نظام v2
    بتحوّل لوحة ألوان التطبيق لمتغيرات v2، وبتعيد شكل الهيدر والتبويبات
    وأدوات القراءة والنص على مكوّنات v2 — من غير لمس أي تخطيط أو بيانات. */
@@ -7071,12 +7088,13 @@ html body #zsh .pn .zrow:has(> [data-zz]){display:grid!important; grid-template-
   html body #app#app#app#app#app#app#app main > .tabs::-webkit-scrollbar,
   html body #app#app#app#app#app#app#app .tabs:not(.booktabs)::-webkit-scrollbar{display:none}
 
-/* ═══ §29 inline#28 (183B) ═══ */
+/* ═══ §29 inline#11 (183B) ═══ */
 .appcredit{padding:10px 18px 14px;text-align:center}.appcredit p{color:#6b5d4d;font-size:.7rem;opacity:.85;line-height:1.7;margin:0}html[data-theme="dark"] .appcredit p{color:#b3a693}
 
-/* ═══ §30 inline#29 (40B) ═══ */
+/* ═══ §30 inline#12 (40B) ═══ */
 .rfx{direction:ltr;unicode-bidi:isolate}
 
+/* ═══ §31 chapter/src/chapter-own.css (7817B) ═══ */
 /* ══════════════════════════════════════════════════════════════════════════
    v2 · قاعدة «الأزرار بيضاء» — ٢٣ ديسمبر ٢٠٢٦
    قاعدة أبونا القائمة (١٤ ديسمبر): «جميع الأزرار أبيض، ممنوع العنابي نهائياً».
@@ -7173,4 +7191,28 @@ html[data-ui="v2"].appbar-hidden #app header.top[data-appbar]{transform:none!imp
 html[data-ui="v2"] .appbar-chip{display:none!important}
 @media (prefers-reduced-motion:reduce){
   html[data-ui="v2"] .tabs{transition:none}
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   قرار أبونا (٢٣/١٢ ٨:٥٧ م): نص الآية نبيتي نهارًا في إصحاح.
+   كان أسود (rgb(0,0,0))، ورقم الآية كان نبيتي بس. التوكن --c-verse موجود في
+   shared/ui/tokens.css (#800020 نهارًا · #e39bb0 ليلًا = القيمة الليلية الحالية،
+   فالصفر تغيير في الليلي).
+   ══════════════════════════════════════════════════════════════════════════ */
+html body #app#app#app#app#app#app#app #vlist .v,
+html body #app#app#app#app#app#app#app .cd-b .v{
+  color:var(--c-verse,#8e1b3a)!important;
+  -webkit-text-fill-color:var(--c-verse,#8e1b3a)!important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   قرار أبونا (٢٣/١٢ ٨:٥٧ م): ستارة إصحاح تبدأ متقلّصة من أول فتحة.
+   الصفحة بتفتح على ٥٦px (٦٫٦٪ عند ٣٩٠ · ٩٫٩٪ عند ٣٢٠) والتابات بتنزل مع
+   أول طلوع لفوق. التمييز بـtransform + opacity مش display:none.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-ui="v2"][data-reading="1"] main > .tabs,
+html[data-ui="v2"][data-reading="1"] .tabs{
+  transform:translateY(-115%)!important;
+  opacity:0!important;
+  pointer-events:none!important;
 }

@@ -1,0 +1,80 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   curtain.css — معيار الستارة الموحّد (قرار أبونا ٤)
+   الشريط العلوي بيتقلّص لـ٤٤px وهو بيتحرّك مع القراءة، وبيرجع مع الطلوع.
+   بيتفعّل بس لما <html> ياخد data-curtain-min="1" — من curtain.js.
+   مفيش أي أثر لو السمة مش موجودة.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-curtain-min="1"] [data-curtain-bar]{
+  padding-block:0!important;
+  align-items:center!important;
+}
+html[data-curtain-min="1"] [data-curtain-bar] .tt i:not([data-curtain-keep]),
+html[data-curtain-min="1"] [data-curtain-bar] .tt small:not([data-curtain-keep]),
+html[data-curtain-min="1"] [data-curtain-bar] .tt em:not([data-curtain-keep]){display:none!important}
+/* لو الشريط فيه سطر إشراف: ارتفاع يسمح بشعار + عنوان + السطر كامل، ولسه تحت ١٦٪ */
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-has-keep]{
+  block-size:auto!important;
+  min-block-size:0!important;
+  max-block-size:none!important;
+  padding-block:6px!important;
+  overflow:visible!important;
+}
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-has-keep] .tt b{-webkit-line-clamp:1!important;font-size:.95rem!important}
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-has-keep] .tt i[data-curtain-keep]{font-size:.72rem!important;line-height:1.25!important}
+html[data-curtain-min="1"] [data-curtain-bar] .tt b{
+  -webkit-line-clamp:1!important;
+  font-size:1rem!important;
+  line-height:1.2!important;
+}
+html[data-curtain-min="1"] [data-curtain-bar] .bk,
+html[data-curtain-min="1"] [data-curtain-bar] .tbtn,
+html[data-curtain-min="1"] [data-curtain-bar] .appbar-back{
+  inline-size:36px!important;
+  block-size:36px!important;
+  min-inline-size:36px!important;
+  font-size:1rem!important;
+}
+html[data-curtain-min="1"] [data-curtain-bar] img{
+  max-block-size:28px!important;
+  block-size:28px!important;
+  inline-size:auto!important;
+}
+/* أدوات الشريط في الحالة المضغوطة: ٣٦px جوه ٤٤px من غير أي قص */
+html[data-curtain-min="1"] [data-curtain-bar] .df-tools,
+html[data-curtain-min="1"] [data-curtain-bar] .tools,
+html[data-curtain-min="1"] [data-curtain-bar] > div{
+  max-block-size:44px!important;
+  overflow:hidden!important;
+  align-items:center!important;
+}
+html[data-curtain-min="1"] [data-curtain-bar] .tbtn,
+html[data-curtain-min="1"] [data-curtain-bar] .df-tb{
+  block-size:40px!important;
+  min-block-size:40px!important;
+  max-block-size:40px!important;
+  min-inline-size:40px!important;
+  padding-inline:5px!important;
+  font-size:.82rem!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+html[data-curtain-min="1"] [data-curtain-bar] .df-tb.zval{min-inline-size:56px!important}
+/* في التقلّص: بلوك الشعار الكبير والسطر الصغير يختفوا، والعنوان والأزرار يفضلوا في صف واحد */
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] > .bar,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] > .hd > small,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] > small,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] .hd small{display:none!important}
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] .tbtn,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] .tbk img,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] > .bar img{
+  inline-size:40px!important;block-size:40px!important;min-inline-size:40px!important;min-block-size:40px!important;max-block-size:40px!important;
+}
+html[data-curtain-min="1"] [data-curtain-bar] > .hd h1,
+html[data-curtain-min="1"] [data-curtain-bar] .hd h1{
+  font-size:1.05rem!important;
+  line-height:1.2!important;
+  margin:0!important;
+}

@@ -1,0 +1,195 @@
+/* appbar v1 — سلوك وشكل موحّد للستارة العلوية في كل التطبيقات
+   نفس الشيء في «بيت أبويا» وكل تطبيق يُفتح منه: خلفية معتمة (مش شفافة)،
+   لاصقة فوق، نفس الحشو ونفس الخط الذهبي ونفس الظل، وبتختفي مع النزول وترجع مع الطلوع.
+   أي شريط أدوات لاصق تحتها بيتحرك معاها بدل ما يفضل معلّق فوق النص. */
+
+:root{
+  --appbar-h:0px;
+  --appbar-bg:var(--bg, var(--page, var(--paper, #f5efe3)));
+  --appbar-line:var(--gold, #b08d3f);
+  --appbar-shadow:0 10px 22px -16px rgba(60,35,10,.55);
+}
+
+header[data-appbar],
+#app header[data-appbar],
+#app .wrap header[data-appbar],
+#root header[data-appbar],
+#root .wrap header[data-appbar]{
+  position:sticky!important;
+  top:0!important;
+  z-index:60!important;
+  background:var(--appbar-bg)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border:0!important;
+  border-bottom:1.5px solid var(--appbar-line)!important;
+  border-radius:0!important;
+  box-shadow:0 1px 0 rgba(176,141,63,.18)!important;
+  padding-top:calc(env(safe-area-inset-top) + 8px)!important;
+  padding-bottom:8px!important;
+  transform:translateY(0)!important;
+  transition:transform .24s cubic-bezier(.2,.7,.3,1), box-shadow .24s ease!important;
+  will-change:transform;
+}
+header[data-appbar].appbar-scrolled,
+#app header[data-appbar].appbar-scrolled,
+#app .wrap header[data-appbar].appbar-scrolled,
+#root header[data-appbar].appbar-scrolled,
+#root .wrap header[data-appbar].appbar-scrolled{
+  box-shadow:var(--appbar-shadow)!important;
+}
+
+html.appbar-hidden header[data-appbar],
+html.appbar-hidden #app header[data-appbar],
+html.appbar-hidden #app .wrap header[data-appbar],
+html.appbar-hidden #root header[data-appbar],
+html.appbar-hidden #root .wrap header[data-appbar]{
+  transform:translateY(-100%)!important;
+}
+
+/* الأشرطة اللاصقة تحت الستارة (تبويبات / حروف / شريط تقدم) تلتصق تحتها بالظبط
+   وتختفي معاها */
+[data-subbar],
+#app [data-subbar],
+#root [data-subbar]{
+  position:sticky!important;
+  top:var(--appbar-h)!important;
+  transition:transform .24s cubic-bezier(.2,.7,.3,1)!important;
+  will-change:transform;
+}
+html.appbar-hidden [data-subbar],
+html.appbar-hidden #app [data-subbar],
+html.appbar-hidden #root [data-subbar]{
+  transform:translateY(calc(-1 * (var(--appbar-h) + 100%)))!important;
+}
+
+@media (prefers-reduced-motion: reduce){
+  header[data-appbar],[data-subbar]{transition:none!important}
+}
+
+
+/* ===== شريط رفيع وقت اختفاء الستارة: زر «رجوع» ثابت + اسم الشاشة =====
+   بيظهر بس لما الستارة الكبيرة تختفي مع النزول، وبيفضل ثابت فوق فوق المحتوى،
+   فالرجوع ما يغيبش أبدًا ولو الصفحة طويلة. نفس ألوان الستارة ونفس الخط. */
+html .appbar-chip{
+  position:fixed!important;top:0!important;inset-inline:0!important;z-index:70!important;
+  height:auto!important;min-height:calc(env(safe-area-inset-top) + 46px)!important;
+  padding:env(safe-area-inset-top) 10px 0!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+  background:var(--appbar-bg)!important;
+  border-bottom:1.5px solid var(--appbar-line)!important;
+  box-shadow:var(--appbar-shadow)!important;
+  transform:translateY(-110%);transition:transform .24s cubic-bezier(.2,.7,.3,1)!important;
+  pointer-events:none;white-space:nowrap;overflow:hidden;
+}
+html.appbar-hidden .appbar-chip{transform:none!important;pointer-events:auto}
+html .appbar-chip .appbar-chip-t{
+  flex:1 1 auto;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-weight:700;font-size:18px;color:var(--acc,var(--gold,#7c2233));
+}
+html .appbar-chip .appbar-back{
+  display:none;align-items:center;justify-content:center;gap:4px;
+  min-height:44px;min-width:44px;padding:0 14px 0 12px;
+  border:1.5px solid var(--appbar-line);border-radius:999px;
+  background:var(--card,var(--surface,#fffdf8));color:var(--acc,#7c2233);
+  font-family:inherit;font-weight:700;font-size:16.8px;line-height:1;text-decoration:none;
+  box-shadow:0 2px 8px -4px rgba(60,35,10,.4);
+  -webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+html .appbar-chip .appbar-back::before{content:"\2039";font-size:20.4px;line-height:1;color:var(--appbar-line)}
+html .appbar-chip.has-back .appbar-back{display:inline-flex}
+html .appbar-chip .appbar-back:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){html .appbar-chip{transition:none!important}}
+
+
+/* ===== توحيد الشكل مع يومية: رأس (قمر 44، رجوع 78×34 تحته)، كروت وأزرار بحد ذهبي 1.5 وتدرج وظل، فراغات 12 ===== */
+html body header.top .wrap{position:relative!important}
+html body header.top[data-appbar] .ttlwrap{padding-top:32px!important}
+html body header.top .ib.bk{position:static!important}
+html body header.top[data-appbar] .wrap .ib.bk .bl{position:absolute!important;top:54px!important;right:12px!important;left:auto!important;margin:0!important;min-width:78px!important;height:34px!important;min-height:34px!important;max-height:none!important;box-sizing:border-box!important;line-height:1!important;padding:0 16px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;font-size:16.8px!important;font-weight:700!important;border:1.5px solid #b08d3f!important;border-radius:999px!important;background:linear-gradient(180deg,#fffdf7,#f6ead0)!important;color:#7c2233!important;box-shadow:0 3px 9px rgba(90,60,30,.18),inset 0 1px 0 rgba(255,255,255,.8)!important;z-index:4}
+html body header.top[data-appbar] .wrap .ib.bk .bl::before{font-size:19.2px!important}
+html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk .bl{background:linear-gradient(180deg,#352b21,#241d17)!important;color:#f2e8d4!important;border-color:#d9b36a!important;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{display:none!important}
+html body header.top button.thm{width:44px!important;height:44px!important;min-width:44px!important;flex:none!important}
+html body a.card,html body a.pt,html body .chend,html body .btn:not(.nav),html body .tabt {border:1.5px solid #b08d3f!important;box-shadow:0 6px 16px rgba(90,60,30,.14)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 60%)!important}
+html body a.card,html body a.pt,html body .chend{border-radius:20px!important}
+html body .btn.tabt.on,html body .btn.t-teal,html body .btn.pri,html body .btn.primary{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)!important}
+html body .btn:not(.nav),html body .tabt{min-height:46px!important}
+html[data-theme=dark] body a.card,html[data-theme=dark] body a.pt,html[data-theme=dark] body .chend,html[data-theme=dark] body .btn:not(.nav),html[data-theme=dark] body .tabt {border-color:#d9b36a!important;box-shadow:0 6px 16px rgba(0,0,0,.5)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)!important}
+
+/* ==== ألوان المرجع (katamares 84cfa46) — أزرار فقط ==== */
+html body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .bk:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .bkhub:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .cdxfind:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .chip:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .cq:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .fchip:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .ib:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .more:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .qc:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .tab:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .tbtn:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .tbtn2:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .totop:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body #aboutBtn:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body #backPill:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
+  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+
+html[data-theme="dark"] body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .bk:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .cdxfind:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .chip:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .cq:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .fchip:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .ib:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .qc:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .tab:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .tbtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .tbtn2:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .totop:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body #aboutBtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .bk:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .cdxfind:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .chip:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .cq:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .fchip:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .ib:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .qc:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .tab:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .tbtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .tbtn2:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .totop:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body #aboutBtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
+  background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}

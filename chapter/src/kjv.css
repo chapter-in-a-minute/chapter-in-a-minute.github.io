@@ -1,0 +1,137 @@
+/* ═══════════════════════════════════════════════════════════════════
+   kjv.css — الترجمة الإنجليزية (KJV) تحت الآية العربية
+   ١٨ ديسمبر ٢٠٢٦ · طلب أبونا: «نضيف لكل آية الآية المقابلة بالإنجليزية KJV،
+   لكن تظل مخفية داخل التطبيق، ووضع زر داخل الصفحة إظهار الترجمة».
+
+   القواعد:
+   ١) النص الإنجليزي مخفي افتراضيًا، وبيظهر بس لما #vlist ياخد .kjv-on.
+   ٢) تحت الآية العربية مباشرة، أصغر منها، لاتيني LTR، محاذاة شمال،
+      من غير ما يكسر اتجاه الصفحة العربي (isolate + grid-column:2).
+   ٣) المقاسات كلها مضروبة في --z (تكبير الخط) وسطورها في --lh (تباعد الأسطر).
+   ٤) نهاري وليلي من نفس متغيّرات التطبيق.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ---------- النص الإنجليزي جوه كارت الآية ---------- */
+#app #vlist .kjvt,
+html body #app#app#app#app#app#app #vlist .v .kjvt{
+  grid-column:2!important;
+  display:block!important;
+  direction:ltr!important;
+  unicode-bidi:isolate!important;
+  text-align:left!important;
+  margin:8px 0 0!important;
+  padding:3px 8px 3px 9px!important;
+  border-left:2px solid var(--kjv-rule,#c08a3e)!important;
+  border-radius:0 3px 3px 0!important;
+  background:var(--kjv-tint,rgba(138,90,22,.05))!important;
+  font-family:Georgia,'Times New Roman','Noto Serif',serif!important;
+  font-size:calc(14.4px*var(--z))!important;
+  font-weight:400!important;
+  line-height:calc(var(--lh,1.4)*1.06)!important;
+  letter-spacing:.15px!important;
+  color:var(--kjv-ink,#8a5a16)!important;
+  -webkit-text-fill-color:currentColor!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  max-width:100%!important;
+}
+
+/* مخفي لحد ما المستخدم يضغط «إظهار الترجمة» — بنفس أولوية قاعدة الإظهار وبعدها في الملف،
+   عشان تكسب في الترتيب (الملف مليان قواعد بـ٦ تكرارات و!important) */
+html body #app#app#app#app#app#app #vlist:not(.kjv-on) .v .kjvt,
+html body #app#app#app#app#app#app #vlist:not(.kjv-on) .kjvt{display:none!important}
+
+/* ليلي: حبر أفتح شوية عشان يبان على الكارت الغامق */
+html[data-theme=dark] #app #vlist .kjvt,
+html[data-theme=dark] body #app#app#app#app#app#app #vlist .v .kjvt{
+  color:var(--kjv-ink-d,#e8c98a)!important;
+  border-left-color:var(--kjv-rule-d,#8a6a3a)!important;
+  background:var(--kjv-tint-d,rgba(232,201,138,.07))!important;
+}
+
+/* لوحة لون الترجمة — اختارها أبونا: ذهبي غامق/نحاسي (ب) */
+:root{
+  --kjv-ink:#8a5a16;
+  --kjv-ink-d:#e8c98a;
+  --kjv-rule:#c08a3e;
+  --kjv-rule-d:#8a6a3a;
+  --kjv-tint:rgba(138,90,22,.05);
+  --kjv-tint-d:rgba(232,201,138,.07);
+}
+
+/* الآية اللي فيها ترجمة: مسافة تحتية أوسع شوية عشان السطرين ما يلزقوش */
+#app #vlist.kjv-on .v{padding-bottom:14px!important}
+
+/* أدوات القراءة: زرّان أو ثلاثة متساوية في صف واحد. لا يتغيّر ترتيب الأزرار أو عملها. */
+html body #app#app#app#app#app#app .rtools{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  column-gap:6px!important;
+  width:100%;
+  max-width:none;
+}
+html body #app#app#app#app#app#app .rtools .rrow2{display:contents!important}
+html body #app#app#app#app#app#app .rtools .rrow2 .btn{
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:46px!important;
+  height:auto!important;
+  padding:5px 6px!important;
+  gap:4px!important;
+  white-space:normal!important;
+  text-align:center;
+  line-height:1.25!important;
+  overflow:visible!important;
+}
+html body #app#app#app#app#app#app .rtools .rrow2 .btn span{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+html body #app#app#app#app#app#app .rtools .rrow2 .btn .ti{flex:none!important}
+
+/* على الشاشات الضيقة: مفيش سكرول أفقي، والنص بيلف */
+@media (max-width:400px){
+  #app #vlist .kjvt{font-size:calc(15px*var(--z))!important}
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢١ ديسمبر ٢٠٢٦ — إصلاح «كلمات متداخلة»
+   السبب: الملف ده كان بيتحمّل async (media="print" + onload). لو الـonload
+   ما اشتغلش، قاعدة grid-column:2 ما بتتطبّقش، والسبان الإنجليزي بينزل في
+   عمود رقم الآية، وmax-content بتاعه (الجملة كلها في سطر) بيسحب عرض
+   الـauto track فيبقى عمود النص العربي صفر — الحروف تتراكم فوق بعضها
+   والإنجليزي يتراكب عليها. تثبيت المكان هنا + في style.css كضمان.
+   ═══════════════════════════════════════════════════════════════════ */
+#app #vlist .kjvt,
+html body #app#app#app#app#app#app #vlist .v .kjvt{
+  grid-column:2!important;
+  grid-row:2!important;
+  min-width:0!important;
+  max-width:100%!important;
+  width:auto!important;
+}
+
+/* ليلي: كارت الآية كان بيفضل فاتح (تدرّج فاتح محقون inline من v7.js بـ!important،
+   فمفيش قاعدة CSS تقدر تلغيه). الحل: طبقة ::before غامقة بنفس لون كروت التطبيق
+   الليلي، فالكارت يبقى زي باقي الصفحة، وحبر الترجمة يفضل ذهبي زي ما أبونا اختار.
+   قياس التباين: الذهبي #e8c98a على #241d17 = 10.41:1. */
+html[data-theme=dark] #app #vlist .v{
+  position:relative!important;
+  isolation:isolate;
+  --v7-verse:#e39bb0;   /* آية ليلية فاتحة بدل النبيتي الغامق (7.59:1 على الكارت الغامق) */
+  --v7-ink:#e8c98a;     /* رقم الآية ذهبي */
+}
+html[data-theme=dark] #app #vlist .v::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:var(--paper,#241d17);
+  z-index:-1;
+  pointer-events:none;
+}

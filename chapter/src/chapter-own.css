@@ -1,0 +1,121 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   v2 · قاعدة «الأزرار بيضاء» — ٢٣ ديسمبر ٢٠٢٦
+   قاعدة أبونا القائمة (١٤ ديسمبر): «جميع الأزرار أبيض، ممنوع العنابي نهائياً».
+   مفيش تعبئة عنابي على أي عنصر بيتضغط. النص نبيتي، والحد ذهبي hairline.
+   الحالة المختارة تتفرّق بالحد: العادي ١px، المختار ٢px — مفيش تغيير تعبئة.
+   المقاسات ما بتتغيّرش: كلهم box-sizing:border-box، فزيادة الحد ١px بتتقاصّ
+   من الحشو (padding بيقلّ ٠٫٥px من كل ناحية) عشان الارتفاع يفضل ٤٤px+.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ١) التاب المختار — كان تعبئة عنابي كاملة */
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs .btn.tabt.on,
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs.booktabs .btn.tabt.on,
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt.on{
+  background:var(--paper,#FFFFFF)!important;
+  background-image:none!important;
+  color:var(--wine,#672035)!important;
+  -webkit-text-fill-color:var(--wine,#672035)!important;
+  border:2px solid var(--gold,#795514)!important;
+  box-shadow:none!important;
+  padding:3px 7px!important;
+}
+/* التاب العادي: حد ذهبي hairline ١px (كان --hair الرمادي) */
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs .btn.tabt:not(.on),
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs.booktabs .btn.tabt:not(.on){
+  border:1px solid var(--gold,#795514)!important;
+  background:var(--paper,#FFFFFF)!important;
+  color:var(--wine,#672035)!important;
+  -webkit-text-fill-color:var(--wine,#672035)!important;
+}
+
+/* ٢) زرار «التالي / السابق» — كان تعبئة عنابي كاملة على .nx */
+html[data-ui="v2"] body #app#app#app#app#app#app .btn.nav.navc,
+html[data-ui="v2"] body #app#app#app#app#app#app .btn.nav.navc.nx{
+  background:var(--paper,#FFFFFF)!important;
+  background-image:none!important;
+  color:var(--wine,#672035)!important;
+  -webkit-text-fill-color:var(--wine,#672035)!important;
+  border:1.5px solid var(--gold,#795514)!important;
+  box-shadow:none!important;
+}
+
+/* ٣) شيب المفسّر المختار (.who.on) — عبر توكناته */
+html[data-ui="v2"]{
+  --gc-btn-on-bg:#FFFFFF;
+  --gc-btn-on-ink:#672035;
+}
+html[data-ui="v2"][data-theme="dark"]{
+  --gc-btn-on-bg:#24201E;
+  --gc-btn-on-ink:#FFB5C4;
+}
+html[data-ui="v2"] body #app#app#app#app#app#app .tfwho .who.on,
+html[data-ui="v2"] body #app#app#app#app#app#app #tfwsh .tfws .who.on,
+html[data-ui="v2"] body #app#app#app#app#app#app .who.on{
+  background:var(--gc-btn-on-bg)!important;
+  color:var(--gc-btn-on-ink)!important;
+  -webkit-text-fill-color:var(--gc-btn-on-ink)!important;
+  border:2px solid var(--gold,#795514)!important;
+  box-shadow:none!important;
+}
+
+/* ٤) شيب الإصحاح المقروء (a.chchip.r) — كان تعبئة عنابي */
+html[data-ui="v2"] body #app#app#app#app#app#app a.chchip.r,
+html[data-ui="v2"] body #app#app#app#app#app#app a.chchip.r:visited{
+  background:var(--paper,#FFFFFF)!important;
+  color:var(--wine,#672035)!important;
+  -webkit-text-fill-color:var(--wine,#672035)!important;
+  border:1px solid var(--gold,#795514)!important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v2 · الستارة وقت القراءة — ٢٣ ديسمبر ٢٠٢٦ (اختيار أبونا: ٢)
+   وقت القراءة: التابات تنزلق بره ويفضل الشريط النبيتي ٥٦px (٦٫٦٪ عند ٣٩٠،
+   ٩٫٩٪ عند ٣٢٠ — تحت ١٦٪). وقت السكون أو الطلوع لفوق: الكتلة كاملة ١٥٨px.
+   الحركة transform مش display:none، فمفيش إعادة تخطيط ولا قفزة في المحتوى.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-ui="v2"] main > .tabs,
+html[data-ui="v2"] .tabs{
+  transition:transform .18s ease,opacity .18s ease!important;
+  will-change:transform;
+}
+/* النزول للقراءة: appbar.js بيحط .appbar-hidden على html — التابات بتنزلق بره */
+html[data-ui="v2"].appbar-hidden main > .tabs,
+html[data-ui="v2"].appbar-hidden .tabs{
+  transform:translateY(-115%)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+/* الشريط النبيتي ما بيختفيش وقت القراءة — بيفضل ٥٦px */
+html[data-ui="v2"] header.top[data-appbar],
+html[data-ui="v2"].appbar-hidden header[data-appbar],
+html[data-ui="v2"].appbar-hidden #app header[data-appbar],
+html[data-ui="v2"].appbar-hidden #app header.top[data-appbar]{transform:none!important}
+/* شريط الرجوع الرفيع مكانه كان لما الستارة تختفي كلها؛ دلوقتي مبتختفيش */
+html[data-ui="v2"] .appbar-chip{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  html[data-ui="v2"] .tabs{transition:none}
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   قرار أبونا (٢٣/١٢ ٨:٥٧ م): نص الآية نبيتي نهارًا في إصحاح.
+   كان أسود (rgb(0,0,0))، ورقم الآية كان نبيتي بس. التوكن --c-verse موجود في
+   shared/ui/tokens.css (#800020 نهارًا · #e39bb0 ليلًا = القيمة الليلية الحالية،
+   فالصفر تغيير في الليلي).
+   ══════════════════════════════════════════════════════════════════════════ */
+html body #app#app#app#app#app#app#app #vlist .v,
+html body #app#app#app#app#app#app#app .cd-b .v{
+  color:var(--c-verse,#8e1b3a)!important;
+  -webkit-text-fill-color:var(--c-verse,#8e1b3a)!important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   قرار أبونا (٢٣/١٢ ٨:٥٧ م): ستارة إصحاح تبدأ متقلّصة من أول فتحة.
+   الصفحة بتفتح على ٥٦px (٦٫٦٪ عند ٣٩٠ · ٩٫٩٪ عند ٣٢٠) والتابات بتنزل مع
+   أول طلوع لفوق. التمييز بـtransform + opacity مش display:none.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-ui="v2"][data-reading="1"] main > .tabs,
+html[data-ui="v2"][data-reading="1"] .tabs{
+  transform:translateY(-115%)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
