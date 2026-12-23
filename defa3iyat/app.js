@@ -148,8 +148,7 @@
       '<img class="df-flaticon" src="icons/icon-192-flat.png" alt="" width="84" height="84">' +
       '<h1>الدفاعيات</h1>' +
       (sub ? '<p>' + esc(sub) + '</p>' : '') +
-      '</header>' +
-      '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</div>';
+      '</header>';
   }
   function appbar(title, sub, backHref, extra) {
     return '<div class="appbar df-bar">' +
@@ -170,6 +169,7 @@
   /* ---------- home ---------- */
   function homeView() {
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
+    h += '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((settings().fs || 100) * 1.4)) : '') + '</div>';
     /* ٢٢ ديسمبر ٢٠٢٦: نستخدم n0 (عدد بنود المحور وقت التحميل من axes.json) مش a.n،
        لأن a.n بيتزوّد بعد كده بمداخل تانية فكان بيعطي ٨٠٩ بدل ٧٣٠. */
     var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n0 != null ? a.n0 : (a.n || 0)); }, 0) : 0;
