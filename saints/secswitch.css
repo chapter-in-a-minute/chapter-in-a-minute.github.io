@@ -24,5 +24,5 @@ body.bc-mode header.top,body.bc-mode #app{display:none!important}
 
 /* زر الرجوع لفوق بتاع كل القديسين ما يغطّيش محتوى قسم الكتاب المقدس */
 /* زر ↑: مخفي في صفحات الشخصيات (فيها شريط تابات)، وظاهر في الفهرس/القوايم بمساحة آمنة */
-body.bc-mode.bc-page #v7top{display:none!important}
-body.bc-mode:not(.bc-page) #v7top{bottom:24px}
+body.bc-mode.bc-page #v7top:not(#zz9):not(#zz8):not(#zz7){display:none!important}
+body.bc-mode:not(.bc-page) #v7top:not(#zz9):not(#zz8):not(#zz7){bottom:24px}
