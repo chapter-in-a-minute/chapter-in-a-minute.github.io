@@ -1,5 +1,5 @@
 {
- "version": "6601dc3b9122eaa9",
+ "version": "bd50d157c1943f2e",
  "generated": "2026-12-22T06:24:22Z",
  "bundles": [
   {
@@ -10030,9 +10030,9 @@
    "books": [
     "luk"
    ],
-   "bytes": 1330474,
-   "gz": 334617,
-   "hash": "dc36680a4545cacc"
+   "bytes": 1330540,
+   "gz": 334646,
+   "hash": "d3999d13d34b86df"
   },
   {
    "id": "chapter-luk-1",
@@ -10096,9 +10096,9 @@
    "books": [
     "luk"
    ],
-   "bytes": 55617,
-   "gz": 15452,
-   "hash": "fbedc0ca6dac27ad"
+   "bytes": 55683,
+   "gz": 15476,
+   "hash": "172ed8277cbe6b26"
   },
   {
    "id": "chapter-luk-7",
