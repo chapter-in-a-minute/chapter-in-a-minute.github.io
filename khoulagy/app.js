@@ -763,11 +763,37 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return [{ k: 'rub', t: m[1] + ':' }, { k: 'pray', t: m[2] }];
   }
   /* الصفحة بتبقى سلسلة وحدات: توجيه طقسي · عربي · قبطي — كل وحدة عارفة صاحبها */
+  /* حواشي المحرّر واسم الموقع مش صلاة: التطبيق ده بيقرأ منه كاهن أو شماس في القداس.
+     بنشيل «الحواشي والمراجع…» واللي بعدها، وإحالات «انظر أيضًا»، وأي سطر فيه اسم الموقع.
+     ده مش نص صلاة، فشيله مش مساس بالصلوات. */
+  var NOTE_HEAD = /(الحواشي والمراجع|الحواشي|حواشي)/;
+  var SITE_NAME = /(موقع\s+الأنبا\s+تكلا|تكلاهيمانوت|الأنبا\s+تكلا)/;
+  var XREF = /^\s*[\*•\-–]?\s*انظر\s*(أيضًا|ايضا)/;
+  /* بلوك حواشي محرّر: مش صلاة، وبيتشال من الصفحة بالكامل */
+  function isNoteBlock(b) {
+    var t = String(b == null ? '' : b).trim();
+    if (!t) return false;
+    if (SITE_NAME.test(t)) return true;
+    if (/^[\(\*]?\s*\(\d+\)/.test(t)) return true;
+    if (XREF.test(t)) return true;
+    if (/^(ربما|لم يتم مراجعة|ملاحظة|هوامش|الحواشي)/.test(t)) return true;
+    if (/^يقول الأب .{0,90}عن هذه (القسمة|الصلاة|القداس)/.test(t)) return true;
+    if (/الطبعة (الأولى|الثانية|الثالثة)|ص\.\s*\d/.test(t)) return true;
+    if (/^.{0,40}\(\d\)\s/.test(t) && t.length > 60 && !/^(الكاهن|الشماس|الشعب)/.test(t)) return true;
+    return false;
+  }
   function flowUnits(blocks, copBlocks, trMark) {
     var units = [];
     (blocks || []).forEach(function (p, pi) {
+      var raw = String(p == null ? '' : p);
+      if (isNoteBlock(raw)) return;
+      var h = raw.search(NOTE_HEAD);
+      if (h >= 0) {
+        raw = raw.slice(0, h).replace(/[\s.،:؛\-]+$/, '');
+        if (!raw.trim()) return;
+      }
       if (trMark && trMark[pi]) { units.push({ k: 'trbox', p: trMark[pi] - 1 }); return; }
-      roleSegs(p).forEach(function (seg) {
+      roleSegs(raw).forEach(function (seg) {
         var txt = seg.text, role = seg.role;
         if (role) txt = txt.replace(RROLE_HEAD, '');
         sentencesOf(txt).forEach(function (s) {
