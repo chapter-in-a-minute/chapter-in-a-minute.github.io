@@ -1,0 +1,16 @@
+/* wheel.css — بكرة الأرقام المشتركة (٢٣ ديسمبر ٢٠٢٦). لون-مستقل: بتاخد لون النص من الحاوية. */
+.whl{
+  height:72px;width:60px;min-width:60px;max-width:60px;
+  overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+  border:0;background:transparent;box-shadow:none;
+}
+.whl::-webkit-scrollbar{display:none}
+.whl .whl-in{display:block;padding:24px 0}
+.whl .whl-in > span{
+  display:flex;align-items:center;justify-content:center;
+  height:24px;line-height:24px;scroll-snap-align:center;
+  font-size:12.5px;font-weight:700;color:inherit;
+  opacity:.42;transition:opacity .12s ease,transform .12s ease;
+}
+.whl .whl-in > span.on{opacity:1;transform:scale(1.12)}

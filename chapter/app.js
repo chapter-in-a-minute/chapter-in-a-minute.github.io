@@ -650,6 +650,7 @@ let read = store.get('ekhah-read.v2', {});
 let fav = store.get('ekhah-fav.v1', {});
 let ptread = store.get('ekhah-ptread.v2', {});
 let zoom = store.get('ekhah-zoom.v1', 100);
+let lhVal = Number(store.get('ekhah-lh.v3', 1.55)) || 1.55;   /* تباعد متصل ١٫٠ → ٢٫٠ (بكرة) */
 let pos = store.get('ekhah-pos.v2', {});
 let ptMode = store.get('ekhah-ptmode.v1', 'one');
 /* الترجمة الإنجليزية (KJV): مخفية افتراضيًا، وحالتها بتتحفظ (قرار أبونا ١٨ ديسمبر ٢٠٢٦) */
@@ -717,8 +718,9 @@ function readTotals() { const t = totalCh(); return { r: readCount(), t, pct: t 
 const posKey = (b, n) => b.id + '.' + n;
 const getPos = k => pos[k] || {};
 function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); store.set('ekhah-pos.v2', pos); }
-const applyZoom = () => { zoom = Math.min(220, Math.max(70, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = zoom + '%'; };
+const applyZoom = () => { zoom = Math.min(200, Math.max(50, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = zoom + '%'; };
 applyZoom();
+applyLh();   /* ٢٣ ديسمبر ٢٠٢٦: التباعد المحفوظ يتطبق مع أول رسم */
 
 // ---------- theme (auto / light / dark) ----------
 let theme = store.get('ekhah-theme.v1', 'auto');
@@ -1075,11 +1077,14 @@ function shell(title, body, back, home) {
 
 // ---------- reading-tools sheet (font size + line spacing) ----------
 function applyLh() {
-    lhIdx = Math.min(LHS.length - 1, Math.max(0, lhIdx));
-    document.documentElement.style.setProperty('--lh', LHS[lhIdx]);
-    store.set('ekhah-lh.v2', lhIdx);
+    /* ٢٣ ديسمبر ٢٠٢٦: التباعد بقى بكرة متصلة ١٫٠ → ٢٫٠ (خطوة ٠٫١) بدل سبع درجات */
+    lhVal = Math.min(2, Math.max(1, Math.round(lhVal * 10) / 10));
+    document.documentElement.style.setProperty('--lh', String(lhVal));
+    /* v7.css بيعرّف --lh: var(--v7-lh)!important — فلازم نكتب المتغيّر الحقيقي كمان */
+    document.documentElement.style.setProperty('--v7-lh', String(lhVal));
+    store.set('ekhah-lh.v3', lhVal);
     const v = document.getElementById('lhval');
-    if (v) v.textContent = ar(lhIdx + 1) + ' / ' + ar(LHS.length);
+    if (v) v.textContent = lhVal.toFixed(1);
 }
 function syncZSheet() {
     const v = document.getElementById('zval');
@@ -1182,16 +1187,15 @@ function openZSheet() {
         d.innerHTML = '<div class="bd" data-zclose></div><div class="pn" role="dialog" aria-modal="true" aria-label="ضبط الكتابة">'
             + '<div class="gr"></div>'
             + '<p class="ttl">حجم الخط</p>'
-            + '<div class="zrow"><button class="btn" data-zz="-5" aria-label="تصغير الخط">A−</button><button class="btn val" id="zval" data-zreset aria-label="إعادة الحجم الأصلي"></button><button class="btn" data-zz="5" aria-label="تكبير الخط">A+</button></div>'
+            + '<div class="zrow zwhl">' + BAWWhl.html('fs', zoom) + '</div>'
             + '<p class="ttl zttl2">تباعد الأسطر</p>'
-            + '<div class="zrow"><button class="btn lhb" data-lhcyc aria-label="تباعد الأسطر">' + IC_LH + '<span>تباعد الأسطر</span></button></div>'
+            + '<div class="zrow zwhl">' + BAWWhl.html('lh', lhVal) + '</div>'
             + '<button class="btn zdone" data-zclose>تم</button>'
             + '</div>';
         document.body.appendChild(d);
         d.querySelectorAll('[data-zclose]').forEach(x => x.onclick = closeZSheet);
-        d.querySelectorAll('[data-zz]').forEach(x => x.onclick = () => { zoom = Math.min(220, Math.max(70, zoom + (+x.dataset.zz))); applyZoom(); syncZSheet(); });
-        d.querySelectorAll('[data-lhcyc]').forEach(x => x.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; applyLh(); });
-        d.querySelectorAll('[data-zreset]').forEach(x => x.onclick = () => { zoom = 100; applyZoom(); syncZSheet(); });
+        /* البكرتين المشتركتين — نفس مكوّن كل التطبيقات */
+        if (window.BAWWhl) BAWWhl.init(d, (kind, v) => { if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
     }
     syncZSheet();
     d.classList.add('open');

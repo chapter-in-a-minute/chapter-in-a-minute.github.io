@@ -64,7 +64,7 @@
   function zoom(delta) { FS = Math.min(220, Math.max(70, FS + delta)); sync(); }
 
   var NOFLOAT = { saints: 1, occasions: 1 };
-  var FORCEZOOM = { chapter: 1, drasat: 1, part4: 1, kapsulat: 1 };  /* إصحاح: الزوم بتاعه بيحط --z ومش ظاهر في شاشة القراءة — بنحط بتوعنا */  /* دول عندهم تكبير جوه شاشة القراءة نفسها */  /* تطبيقات عندها تكبيرها — مفيش أزرار عائمة فوق النص */
+  var FORCEZOOM = { drasat: 1, part4: 1, kapsulat: 1 };  /* chapter اتشال ٢٣ ديسمبر ٢٠٢٦: بقى عنده بكرة تكبير */  /* إصحاح: الزوم بتاعه بيحط --z ومش ظاهر في شاشة القراءة — بنحط بتوعنا */  /* دول عندهم تكبير جوه شاشة القراءة نفسها */  /* تطبيقات عندها تكبيرها — مفيش أزرار عائمة فوق النص */
   /* التكبير في شاشة القراءة: لو التطبيق عنده زراره جوه الشاشة دي نفسها منحطش بتوعنا */
   function hasOwnZoom() {
     if (document.querySelector('#zsb,[data-z],[data-zz],.kbtn,.v7nozoom')) return true;
