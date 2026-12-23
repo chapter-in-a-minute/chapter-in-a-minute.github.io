@@ -746,7 +746,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       var head = t.slice(0, m.index), rest = t.slice(m.index);
       if (rest.length < 100 || !SAY_END.test(head)) continue;
       if (!PRAY_MARK.test(rest.slice(0, 120))) continue;
-      if (/(?:^|\s)(?:ثم|و)(?:ي|ت)[\u0621-\u064A]{2,}/.test(rest.slice(0, 80))) continue;
+      /* لو التوجيه بيكمّل بعد الصلاة («ثم يصافح…»)، بنرجع نص الصلاة وبعده التوجيه تاني */
+      var cut = rest.search(/(?:^|\s)ثم\s+(?:ي|ت)[\u0621-\u064A]{2,}/);
+      if (cut > 20) return [{ k: 'rub', t: head }, { k: 'pray', t: rest.slice(0, cut) }, { k: 'rub', t: rest.slice(cut) }];
       return [{ k: 'rub', t: head }, { k: 'pray', t: rest }];
     }
     return null;
@@ -771,9 +773,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         sentencesOf(txt).forEach(function (s) {
           var sp = splitAction(s) || (isRubricSentence(s) ? splitPrayerInRubric(s) : null);
           if (sp) {
-            units.push({ k: 'rub', t: sp[0].t });
-            langRuns(sp[1].t).forEach(function (r) {
-              units.push({ k: r.v === 1 ? 'cop' : 'ar', t: r.t, role: role });
+            sp.forEach(function (u) {
+              if (u.k === 'rub') { units.push({ k: 'rub', t: u.t }); return; }
+              langRuns(u.t).forEach(function (r) {
+                units.push({ k: r.v === 1 ? 'cop' : 'ar', t: r.t, role: role });
+              });
             });
             return;
           }
