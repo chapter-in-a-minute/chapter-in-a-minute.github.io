@@ -3,7 +3,7 @@
 <head>
 <script src="/shared/sfx-flag.js"></script>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-20261223-103031">
+<meta name="app-build" content="chapter-20261223-122341">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -31,7 +31,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>إصحاح X دقيقة</title>
 <meta name="theme-color" content="#6d2230">
-<style>/* first paint before style.css: same values as --bg so there is no white flash */html{background:#fbf5e9}html[data-theme=dark]{background:#17120f}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#17120f}}</style>
+<style>/* first paint before v2.css: same values as --bg so there is no white flash */html{background:#fbf5e9}html[data-theme=dark]{background:#17120f}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#17120f}}</style>
 <script>/* set the theme before the first paint */try{var _t=JSON.parse(localStorage.getItem('ekhah-theme.v1')||'"auto"');var _d=_t==='dark'||(_t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);var _r=document.documentElement;_r.dataset.theme=_d?'dark':'light';_r.dataset.pref=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_d?'#17120f':'#6d2230');}catch(e){}</script>
 <meta name="description" content="إصحاح X دقيقة: الكتاب المقدس بنص فان دايك مع نقاط وتفسير وأقوال الآباء، يعمل دون إنترنت.">
 <script>/* الفتح البارد (18 ديسمبر 2026): نبدأ طلبات الفهرس وبيان الحزم مع تحميل app.js
@@ -68,283 +68,28 @@ window.__boot = {
 <link rel="preload" as="script" href="app.js?v=chapter-20261223-095337">
 <link rel="preload" as="script" href="sync.js?v=chapter-20261221-0830">
 <link rel="preload" as="script" href="aq.js">
-<link rel="preload" as="style" href="style.css">
-<link rel="preload" as="style" href="gold-card.css?v=chapter-20261223-011936">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="style.css">
-
-<link rel="stylesheet" href="appbar.css">
-<link rel="stylesheet" href="aq.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="polish.css">
-<style id="aerf-soul">
-
-/* ===== بيت أبويا: نفس روح الصفحة الرئيسية ===== */
-/* 2) مفيش فراغ أعلى الصفحة */
-header.top{margin-top:0!important}
-/* 3) حركة دخول ناعمة واحترام تقليل الحركة */
-@keyframes aerfRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: no-preference){
-  .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
-  .grid .card:nth-child(2),.picks .pick:nth-child(2){animation-delay:.07s}
-  .grid .card:nth-child(3),.picks .pick:nth-child(3){animation-delay:.14s}
-  .grid .card:nth-child(4){animation-delay:.21s}
-  a.card:hover,.pick:hover,.tiles .rd:hover{transform:translateY(-4px)}
-}
-@media (prefers-reduced-motion: reduce){
-  .grid .card,.picks .pick,.tiles .rd,.sermgrid .sermcard,.codex{animation:none!important;transition:none!important}
-}
+<link rel="stylesheet" href="v2.css?v=chapter-20261223-122341">
 
 
-</style><style>
-.prow,.tchoice,.cdxq{border:1.5px solid var(--gold,#b08a3a)!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(90,60,30,.14)!important}
-@media (prefers-reduced-motion: no-preference){
-  .prow,.tchoice,.cdxq{animation:aerfRise .5s cubic-bezier(.2,.75,.3,1) both}
-  .prow:hover,.tchoice:hover{transform:translateY(-3px)}
-}
-@media (prefers-reduced-motion: reduce){.prow,.tchoice,.cdxq{animation:none!important;transition:none!important}}
-</style><style>
-.pick,.prow,.tchoice{background-image:none!important}
-.pick *,.prow *,.tchoice *{background-image:none!important}
-.pick::before,.pick::after,.prow::before,.prow::after,.tchoice::before,.tchoice::after{display:none!important}
-</style><style id="card-tokens">
-/* card-tokens (shared): same card as يومية */
-:root{--card-r:20px;--card-border:1px solid #795514;--card-shadow:0 8px 20px rgba(90,60,30,.14);--card-bg:#FAF7F1}
-html[data-theme=dark]{--card-bg:#13242b;--card-border:1px solid #e5bd6a}
-.cq:not(.hot),.pbar,.tbtn2,a.card{border:var(--card-border)!important;border-radius:var(--card-r)!important;box-shadow:var(--card-shadow)!important;background:var(--card-bg)!important}
-.cq.hot{border-radius:var(--card-r)!important}
-</style>
-<style id="credit-name-fix">.credit-name{color:#7a1f2b}html[data-theme=dark] .credit-name{color:#d98a97}</style><style id="chapter-back-pill">/* حبة «رجوع» في المنتصف تحت أيقونة التطبيق وفوق اسم السفر مباشرة */
-html body header.top[data-appbar] .wrap .ib.bk .bl{position:static!important;inset:auto!important;transform:none!important;margin:0!important}
-html body header.top[data-appbar] .wrap .ib.bk[href="/"] .bl{display:inline-flex!important}
-html body header.top[data-appbar] .wrap .ttlwrap{padding-top:0!important}
-html[data-theme=dark] body header.top[data-appbar] .wrap .ib.bk .bl{background:linear-gradient(180deg,#352b21,#241d17)!important}
-</style>
-<style id="chapter-layout-2026-12-10">/* تظبيط الأماكن (10 ديسمبر 2026): زرار اختيار الإصحاح في سطر واحد، و«اسمع العظة» جانب زرار التشغيل */
-#app .pcard.chpc{flex-wrap:nowrap!important;gap:6px 10px!important;align-items:center!important;padding:11px 16px!important}
-#app .pcard.chpc .pct{flex:1 1 auto!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 8px!important;min-width:0!important}
-#app .pcard.chpc .pcgo{flex:0 0 auto!important;white-space:nowrap!important}
-#app .ytb{flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:8px!important;padding:8px 12px!important}
-#app .ytb .ytplay{order:1!important;width:34px!important;height:34px!important;min-width:34px!important;box-shadow:0 2px 8px rgba(255,0,0,.28)!important}
-#app .ytb .ytplay::after{border-width:6px 0 6px 9px!important}
-#app .ytb .ytt{order:2!important;align-items:flex-start!important;text-align:start!important}
-</style>
-<style id="fix-2026-12-10-ui">
-/* 1) زرار النور: أيقونة واحدة بس (كان بيطلع قمرين ورا بعض) */
-header.top .tbtn.thm{font-size:0!important;line-height:0!important}
-header.top .tbtn.thm::before{content:none!important}
-header.top .tbtn.thm .thmico{width:21px;height:21px;display:block;pointer-events:none}
-header.top .tbtn.thm .thmico .i-moon{display:none}
-:root[data-theme=dark] header.top .tbtn.thm .thmico .i-sun{display:none}
-:root[data-theme=dark] header.top .tbtn.thm .thmico .i-moon{display:block}
-/* 2) صورة الافتتاحية على التابلت: كانت بتاخد أكتر من شاشة كاملة */
-@media (min-width:700px){.codex .cdxphoto{height:420px!important;overflow:hidden!important}.codex .cdxphoto .cdxcover{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 32%!important}}
-</style>
-<link rel="stylesheet" href="dark-fix.css?v=20261217-dark1"><style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
 
 
-:root{
-  --vc-r-card:18px;
-  --vc-r-icon:24px;
-  --vc-r-icon-sm:18px;
-  --vc-sh-card:0 1px 2px rgba(90,60,30,.06),0 6px 18px rgba(90,60,30,.08);
-  --vc-sh-card-hover:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);
-  --vc-sh-hero:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);
-  --vc-ring:0 0 0 4px rgba(176,141,63,.40),0 8px 20px rgba(90,60,30,.28);
-  --vc-gold:#795514;
-}
-html[data-theme="dark"],html[data-theme="night"],html.dark,html.dark-mode{
-  --vc-sh-card:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);
-  --vc-sh-card-hover:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
-  --vc-sh-hero:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
-  --vc-ring:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.50);
-  --vc-gold:#795514;
-}
-@media (prefers-color-scheme:dark){
-  html:not([data-theme="light"]):not([data-theme="day"]){
-    --vc-sh-card:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);
-    --vc-sh-card-hover:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
-    --vc-sh-hero:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
-    --vc-ring:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.50);
-    --vc-gold:#795514;
-  }
-}
 
-/* ---------- 1) الزوايا والظلال: الكروت والألواح ---------- */
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .box,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bcard,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pcard,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fcard,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .skelcard,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .notecard,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .aqcard,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .aqentry,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chchip,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pt,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bd-card,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bd-gcard,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .df-item-card,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .df-box,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.row,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.cont,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .item,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .synitem,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .dlrow,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.tile,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.hcell,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .srcbox,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ptbox .pt{
-  border-radius:var(--vc-r-card)!important;
-  box-shadow:var(--vc-sh-card)!important;
-}
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card:hover,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card:hover,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bcard:hover,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pcard:hover,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fcard:hover,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.row:hover,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.cont:hover,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.tile:hover,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.hcell:hover{
-  box-shadow:var(--vc-sh-card-hover)!important;
-}
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hcard,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pcard.chpc,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card.hcard,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .cdxphoto,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ytbox{
-  border-radius:var(--vc-r-card)!important;
-  box-shadow:var(--vc-sh-hero)!important;
-}
 
-/* ---------- 2) الأيقونات: نفس الشكل في كل تطبيق ---------- */
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) img[src*="icon-192"],
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) img[src*="hub-mark"]{
-  border-radius:var(--vc-r-icon)!important;
-  box-shadow:var(--vc-ring)!important;
-}
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card img,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.tile img,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.hcell img,
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .tile img{
-  border-radius:var(--vc-r-icon)!important;
-}
-/* الأيقونات الصغيرة داخل كروت المناسبات (52px) */
-html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card img.ph{
-  border-radius:var(--vc-r-icon-sm)!important;
-}
 
-/* الذهبي: اتساب زي ما هو في كل تطبيق — تغييره نزّل التباين تحت 4.5 في تسبيح */
 
-</style><link rel="stylesheet" href="/shared/pageturn.css?v=20261217-pt1"><link rel="stylesheet" href="gold-card.css?v=chapter-20261223-011936"><link rel="stylesheet" href="kjv.css?v=20261221-1"><link rel="stylesheet" href="/v7.css?v=v7-20261220-1135"><link rel="stylesheet" href="/chapter/ch2.css?v=chapter-20261221-154046"><link rel="stylesheet" href="/chapter/ch3.css?v=chapter-20261221-154046">
-<link rel="stylesheet" href="ch5.css?v=chapter-20261222-010622">
-<link rel="stylesheet" href="ch4.css?v=chapter-20261222-010622">
-<style>
-/* شيب الآيات — ٢٠ ديسمبر ٢٠٢٦ */
-#vlist .vchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;font-size:12.5px;line-height:1;text-align:start}
-#vlist .vchip{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;border:1px solid var(--hair,#d9c9a3);
-  background:var(--paper,#FAF7F1);color:var(--wine,#672035);font-weight:700;text-decoration:none;white-space:nowrap;
-  font-family:var(--font-pt),inherit}
-#vlist .vchip:active{transform:scale(.97)}
-#vlist .vchip-aq{border-color:rgba(176,141,63,.55);background:rgba(176,141,63,.12)}
-#vlist .vchip-def{border-color:rgba(108,26,38,.35);background:rgba(108,26,38,.07)}
-#vlist .vchip-bg{border-color:rgba(15,118,110,.35);background:rgba(15,118,110,.07)}
-#vlist .vchip-sh{border-color:rgba(56,102,158,.38);background:rgba(56,102,158,.08)}
-#vlist .vchip-fa{border-color:rgba(120,80,160,.38);background:rgba(120,80,160,.08)}
-#vlist .vchip-tf{border-color:rgba(176,141,63,.55);background:rgba(176,141,63,.14)}
-#vlist .vchip-kat{border-color:rgba(40,120,90,.38);background:rgba(40,120,90,.08)}
-#vlist .vchip-more{border-style:dashed;opacity:.92}
-.vslist .vattr{font-size:11.5px;color:var(--mut,#6b6257);margin:10px 4px 2px;text-align:center}
-html[data-theme=dark] #vlist .vchip{background:rgba(255,255,255,.06);color:#f0d79a;border-color:rgba(240,215,154,.35)}
-/* سطر المعنى في كارت الكلمة — ٢٠ ديسمبر ٢٠٢٦ */
-.kfgloss{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:nowrap;
-  margin:6px 0 10px;padding:7px 11px;border-radius:12px;background:rgba(176,141,63,.10);
-  border:1px solid rgba(176,141,63,.30)}
-.kfgloss .kfg-ar{font-family:var(--font-pt),inherit;font-weight:700;font-size:17px;color:var(--wine,#672035);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.kfgloss .kfg-en{font-family:"Noto Serif","Georgia",serif;font-style:italic;font-size:15.5px;color:var(--mut,#6b6257);
-  direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
-html[data-theme=dark] .kfgloss{background:rgba(240,215,154,.10);border-color:rgba(240,215,154,.28)}
-html[data-theme=dark] .kfgloss .kfg-ar{color:#f0d79a}
-html[data-theme=dark] .kfgloss .kfg-en{color:#cbbfa8}
-/* شيب فلتر الخلفية وشيب الآيات: الكلمة ما تتقسمش (٢٠ ديسمبر ٢٠٢٦) */
-.khchips .kfc,.vchips .vchip{white-space:nowrap!important;min-width:max-content!important;word-break:normal!important;overflow-wrap:normal!important}
-.khchips .kfc span{white-space:nowrap}
-/* عزل الاتيني/الأرقام في سطر المصدر (bidi) — ٢٠ ديسمبر ٢٠٢٦ */
-.kfsrc bdi.ltr{unicode-bidi:isolate;direction:ltr}
-/* زرار «أعلى الصفحة» مرة واحدة: التطبيق عنده #p2top، فبنشيل بتاع v7 — ٢٠ ديسمبر ٢٠٢٦ */
-#v7top{display:none!important}
-/* قايمة بنود الآية (شيب) — ٢٠ ديسمبر ٢٠٢٦ */
-.vsheetov{position:fixed;inset:0;z-index:9999;background:rgba(30,18,10,.45);display:flex;align-items:flex-end;justify-content:center}
-.vsheet{width:100%;max-width:560px;max-height:72vh;overflow:auto;background:var(--paper,#FAF7F1);
-  border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(60,30,10,.25);padding:14px 14px 18px;
-  border-top:1.5px solid rgba(176,141,63,.45)}
-.vsheeth{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.vsheeth b{font-size:15px;color:var(--wine,#672035)}
-.vsclose{border:1px solid var(--hair,#d9c9a3);background:transparent;border-radius:999px;width:34px;height:34px;
-  font-size:15px;line-height:1;color:var(--wine,#672035);cursor:pointer}
-.vslist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.vslist .vsrow{display:block;width:100%;text-align:start;padding:11px 13px;border-radius:12px;
-  border:1px solid rgba(176,141,63,.35);background:rgba(176,141,63,.07);color:var(--ink,#2a2018);
-  font-size:14.5px;line-height:1.45;text-decoration:none;cursor:pointer;font-family:inherit}
-.vslist .vsrow:active{transform:scale(.99)}
-html[data-theme=dark] .vsheet{background:#1d1712;border-top-color:rgba(240,215,154,.35)}
-html[data-theme=dark] .vsheeth b,html[data-theme=dark] .vslist .vsrow{color:#f0d79a}
-html[data-theme=dark] .vslist .vsrow{background:rgba(240,215,154,.08);border-color:rgba(240,215,154,.28)}
-/* الشيب جوه آية display:grid: ياخد صف كامل، ما يضغطش نص الآية — ٢٠ ديسمبر ٢٠٢٦ */
-#vlist .v .vchips{grid-column:1/-1;justify-self:start;width:100%;margin-top:8px}
-/* تابات الإصحاح: ٣×٢ كلها ظاهرة من غير قص — ٢٠ ديسمبر ٢٠٢٦ */
-@media(max-width:699px){
-  html body #app#app#app#app#app#app#app main > .tabs,
-  html body #app#app#app#app#app#app#app .tabs:not(.booktabs){
-    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    flex-wrap:wrap!important;overflow:visible!important;gap:7px!important;padding:2px 0 4px!important;
-  }
-  html body #app#app#app#app#app#app#app main > .tabs .btn.tabt,
-  html body #app#app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt{
-    width:100%!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;
-    height:42px!important;min-height:42px!important;padding:0 6px!important;border-radius:999px!important;
-    flex-direction:row!important;justify-content:center!important;gap:5px!important;
-    font-size:calc(14px*var(--z))!important;white-space:nowrap!important;overflow:visible!important;
-  }
-}
-/* زرار واحد بس «أعلى الصفحة»: #p2top، و#toTop المخفي — ٢٠ ديسمبر ٢٠٢٦ */
-#toTop{display:none!important}
-/* مساحة سفلية بقدر الشريط العائم عشان مفيش نص يقع تحته — ٢٠ ديسمبر ٢٠٢٦ */
-/* المساحة تبقى بره الكارت (main هو الكارت المحدّد بالذهب) — ٢٠ ديسمبر ٢٠٢٦ */
-#app main{padding-bottom:0!important}
-footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!important}
-.appcredit p{display:block}
-.appcredit a[href="/privacy/"],.appcredit a[href*="privacy"]{display:block;margin-top:6px}
-/* آخر الصفحة: مساحة تحت سطر الإشراف بقدر الشريط العائم — ٢٠ ديسمبر ٢٠٢٦ */
-.appcredit{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
-/* آخر الصفحة: أزرار عراض بتلف بدل دواير ضيقة — ٢٠ ديسمبر ٢٠٢٦ */
-.actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
-.actions .btn{flex:1 1 46%!important;min-width:46%!important;max-width:none!important;white-space:nowrap!important;
-  overflow:hidden!important;text-overflow:ellipsis!important;height:50px!important;min-height:50px!important;
-  border-radius:999px!important;font-size:calc(15px*var(--z))!important}
-/* تابات الإصحاح: تتمدد وتملأ الصف من غير خانة فاضية */
-@media(max-width:699px){
-  html body #app#app#app#app#app#app#app main > .tabs,
-  html body #app#app#app#app#app#app#app .tabs:not(.booktabs){
-    display:flex!important;flex-wrap:wrap!important;grid-template-columns:none!important;gap:7px!important;
-  }
-  html body #app#app#app#app#app#app#app main > .tabs .btn.tabt,
-  html body #app#app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt{
-    flex:1 1 calc(33.333% - 7px)!important;min-width:calc(33.333% - 7px)!important;max-width:none!important;width:auto!important;
-  }
-}
-</style>
-<link rel="stylesheet" href="/shared/ui/tokens.css">
-<link rel="stylesheet" href="/shared/ui/base.css">
-<link rel="stylesheet" href="/shared/ui/components.css">
-<link rel="stylesheet" href="/shared/ui/chapter-v2.css">
+
+
+
+
+
+
+
+
 </head>
 <body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
@@ -409,13 +154,13 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
  /* 19 ديسمبر 2026 (قرار المالك 12:20): اتشال الـreload التلقائي — الاستقرار أهم */
 }catch(e){}})();
 </script>
-<style>.appcredit{padding:10px 18px 14px;text-align:center}.appcredit p{color:#6b5d4d;font-size:.7rem;opacity:.85;line-height:1.7;margin:0}html[data-theme="dark"] .appcredit p{color:#b3a693}</style><footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم<a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer>
+<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم<a href="/privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">الخصوصية</a></p></footer>
 <script src="appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
 <script src="polish.js?v=chapter-20261221-0756" defer></script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;if((t.classList&&t.classList.contains('bkhub'))||(u.pathname==='/'&&!u.search&&!u.hash))return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
-<style id="latin-verse-refs-css">.rfx{direction:ltr;unicode-bidi:isolate}</style>
+
 <script id="latin-verse-refs">/* مراجع الآيات باللاتينية: 13:4 ← 13:4 (بقية الأرقام والنصوص ما تتلمسش) */
 (function(){
   var MAP = {'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9'};
