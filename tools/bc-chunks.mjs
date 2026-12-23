@@ -20,11 +20,22 @@ const DATA = JSON.parse(html.slice(from, to));
 
 /* اشتقاق حقل الأسفار من مرجع الآية حين يكون الحقل فاضيًا (عيب بيانات في المصدر: ٢٠٢١ من ٢١٨٤ صفحة حقلها فاضي) */
 const AB = {'تك':'التكوين','خر':'الخروج','لا':'اللاويين','عد':'العدد','تث':'التثنية','يش':'يشوع','قض':'القضاة','را':'راعوث','1 صم':'صموئيل الأول','2 صم':'صموئيل الثاني','1 مل':'الملوك الأول','2 مل':'الملوك الثاني','1 أخ':'أخبار الأيام الأول','2 أخ':'أخبار الأيام الثاني','عز':'عزرا','نح':'نحميا','أس':'أستير','طو':'طوبيا','يهو':'يهوديت','1 مك':'المكابيين الأول','2 مك':'المكابيين الثاني','أي':'أيوب','مز':'المزامير','أم':'الأمثال','جا':'الجامعة','نش':'نشيد الأنشاد','حك':'الحكمة','سي':'يشوع بن سيراخ','إش':'إشعياء','إر':'إرميا','مرا':'مراثي إرميا','با':'باروك','حز':'حزقيال','دا':'دانيال','هو':'هوشع','يؤ':'يوئيل','عا':'عاموس','عو':'عوبديا','يون':'يونان','مي':'ميخا','نا':'ناحوم','حب':'حبقوق','صف':'صفنيا','حج':'حجي','زك':'زكريا','ملا':'ملاخي','مت':'متى','مر':'مرقس','لو':'لوقا','يو':'يوحنا','أع':'أعمال الرسل','رو':'رومية','1 كو':'كورنثوس الأولى','2 كو':'كورنثوس الثانية','غل':'غلاطية','أف':'أفسس','في':'فيلبي','كو':'كولوسي','1 تس':'تسالونيكي الأولى','2 تس':'تسالونيكي الثانية','1 تي':'تيموثاوس الأولى','2 تي':'تيموثاوس الثانية','تي':'تيطس','فل':'فليمون','عب':'العبرانيين','يع':'يعقوب','1 بط':'بطرس الأولى','2 بط':'بطرس الثانية','1 يو':'يوحنا الأولى','2 يو':'يوحنا الثانية','3 يو':'يوحنا الثالثة','يه':'يهوذا','رؤ':'الرؤيا'};
+
+/* ربط الأسفار بأصحابها حين لا يذكرها مرجع آية (قرار أبونا ٢٣/١٢): الكاتب الحقيقي للسفر */
+const AUTHOR_BOOKS = {
+  solomon:  ['الجامعة', 'نشيد الأنشاد', 'الحكمة'],
+  jeremiah: ['مراثي إرميا'],
+  paul:     ['أفسس', 'تسالونيكي الأولى', 'تسالونيكي الثانية'],
+  john_q2:  ['يوحنا الثانية']
+};
 function refBook(ref){ const m = String(ref||'').match(/^\s*(\d\s*[\u0621-\u064A]+|[\u0621-\u064A]+)/); return m ? m[1].trim() : ''; }
 function booksOf(p){
   const own = String(p.books||'').split('·').map(x=>x.trim()).filter(Boolean);
   const got = new Set(own);
   for (const v of (p.verses||[])) { const b = AB[refBook(v[0])]; if (b) got.add(b); }
+  for (const b of (AUTHOR_BOOKS[p.__k]||[])) got.add(b);
+  /* احتياطي أخير: اسم السفر مذكور في سطر التصنيف بعد «·» */
+  if (!got.size) { const tail = String(p.kick||'').split('·').pop().trim(); if (tail && Object.values(AB).includes(tail)) got.add(tail); }
   return [...got];
 }
 
@@ -41,7 +52,7 @@ const index = {
   meta: { head: DATA.head, orn: DATA.orn, books_n: DATA.books_n, kico: DATA.kico, clock: DATA.clock, list: DATA.list, featured: DATA.featured },
   items: keys.map((k, i) => {
     const p = pages[k];
-    return { k, n: p.name, k2: p.kick || '', e: p.epi || '', g: p.g || '', c: Math.floor(i / PER) + 1, b: booksOf(p) };
+    return { k, n: p.name, k2: p.kick || '', e: p.epi || '', g: p.g || '', c: Math.floor(i / PER) + 1, b: booksOf(Object.assign({__k:k}, p)) };
   })
 };
 
@@ -50,7 +61,7 @@ fs.writeFileSync(path.join(OUT, 'bc-index.json'), JSON.stringify(index));
 for (let c = 1; c <= chunks; c++) {
   const slice = keys.slice((c - 1) * PER, c * PER);
   const part = {};
-  for (const k of slice) { const pg = Object.assign({}, pages[k]); const bb = booksOf(pg); if (!String(pg.books||'').trim() && bb.length) pg.books = bb.join(' · '); part[k] = pg; }
+  for (const k of slice) { const pg = Object.assign({}, pages[k]); pg.__k = k; const bb = booksOf(pg); if (!String(pg.books||'').trim() && bb.length) pg.books = bb.join(' · '); part[k] = pg; }
   const name = 'bc-c' + String(c).padStart(2, '0') + '.json';
   fs.writeFileSync(path.join(OUT, name), JSON.stringify(part));
 }
