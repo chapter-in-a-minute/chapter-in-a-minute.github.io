@@ -68,7 +68,7 @@
   var FORCEZOOM = { drasat: 1, part4: 1, kapsulat: 1 };  /* chapter اتشال ٢٣ ديسمبر ٢٠٢٦: بقى عنده بكرة تكبير */  /* إصحاح: الزوم بتاعه بيحط --z ومش ظاهر في شاشة القراءة — بنحط بتوعنا */  /* دول عندهم تكبير جوه شاشة القراءة نفسها */  /* تطبيقات عندها تكبيرها — مفيش أزرار عائمة فوق النص */
   /* التكبير في شاشة القراءة: لو التطبيق عنده زراره جوه الشاشة دي نفسها منحطش بتوعنا */
   function hasOwnZoom() {
-    if (document.querySelector('#zsb,[data-z],[data-zz],.kbtn,.v7nozoom')) return true;
+    if (document.querySelector('#zsb,[data-z],[data-zz],.kbtn,.v7nozoom,.whl')) return true;
     var bs = document.querySelectorAll('button,a,[role="button"]');
     for (var i = 0; i < bs.length; i++) {
       if (bs[i].closest && bs[i].closest('#v7z')) continue;
