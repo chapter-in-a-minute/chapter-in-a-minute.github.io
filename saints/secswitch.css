@@ -1,0 +1,19 @@
+/* مفتاح قسمَي «كل القديسين» + تحييد ستايلات saints العامة داخل قسم الكتاب المقدس */
+#secswitch{display:flex;gap:8px;padding:10px 12px;background:#f5efe3;border-bottom:1px solid #e4dbc7;
+  font-family:"BCX Markazi",system-ui,Tahoma,Arial,sans-serif;direction:rtl;position:relative;z-index:20}
+#secswitch a{flex:1 1 0;text-align:center;text-decoration:none;padding:9px 10px;border-radius:999px;
+  border:1px solid #d9cbb0;background:#fff;color:#7a1f2b;font-size:16px;line-height:1.4;font-weight:600}
+#secswitch a[aria-current="true"]{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
+body[data-theme="dark"] #secswitch{background:#1b1b1b;border-bottom-color:#333}
+body[data-theme="dark"] #secswitch a{background:#242424;color:#e9c9cf;border-color:#3a3a3a}
+body[data-theme="dark"] #secswitch a[aria-current="true"]{background:#8d2434;color:#fff;border-color:#8d2434}
+/* حجب صريح — قاعدة display في saints بتتغلّب على [hidden] */
+#app[hidden],#bcsec[hidden]{display:none!important}
+#bcsec{background:#f5efe3;min-height:100dvh}
+/* تحييد ستايلات saints العامة اللي بتتسرّب على محتوى القسم */
+#bcsec .hero{border:0!important;box-shadow:none!important;background:transparent!important}
+#bcsec .wrap{max-width:1080px;padding:0 14px}
+body[data-theme="dark"] #bcsec{background:#161616}
+
+/* هيدر كل القديسين ما يظهرش في وضع قسم الكتاب المقدس */
+body.bc-mode header.top,body.bc-mode #app{display:none!important}

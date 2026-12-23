@@ -1,6 +1,21 @@
 /* قسم الكتاب المقدس داخل كل القديسين — ريندرر bible-characters متوصّل بالفهرس والأجزاء */
 (function(){
   var D = {}, K = [], P = {}, HEAD = '', IX = {}, loaded = {}, BASE = '';
+  var HOST = null, ROOT = null;
+  function mount(){
+    if (ROOT) return ROOT;
+    var host = document.getElementById('bcsec');
+    if (!host) return null;
+    HOST = host;
+    ROOT = host.shadowRoot || host.attachShadow({mode:'open'});
+    if (!ROOT.querySelector('.bcroot')) {
+      ROOT.innerHTML = '<link rel="stylesheet" href="' + BASE + 'bc.css">'
+        + '<style>:host{display:block;background:#f5efe3;min-height:100dvh}</style>'
+        + '<div class="bcroot" id="bcsec"></div>';
+    }
+    return ROOT;
+  }
+  function box(){ var r = mount(); return r ? r.getElementById('bcsec') : null; }
   var ready = fetch(BASE + 'bc-index.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(j){
     D = j.meta || {}; D.books_n = D.books_n; HEAD = D.head || '';
     K = j.keys || [];
@@ -100,8 +115,8 @@
     var ks = order(mode), g = document.getElementById('lg'); if(!g) return;
     var next = ks.slice(shown, shown+CHUNK); shown += next.length;
     g.insertAdjacentHTML('beforeend', cards(next));
-    if (shown >= ks.length){ var b = document.getElementById('more'); if(b) b.parentNode.remove(); }
-    else { var b2 = document.getElementById('more'); if(b2) b2.textContent = 'المزيد · '+ks.length+' شخصية'; }
+    if (shown >= ks.length){ var b = (ROOT||document).getElementById('more'); if(b) b.parentNode.remove(); }
+    else { var b2 = (ROOT||document).getElementById('more'); if(b2) b2.textContent = 'المزيد · '+ks.length+' شخصية'; }
   }
 
   function ltrn(s){ return String(s).replace(/([0-9\u0660-\u0669]+)\s*:\s*([0-9\u0660-\u0669]+)/g,
@@ -170,24 +185,24 @@
   }
 
   function bind(mode){
-    var tabs = document.querySelectorAll('#tabs .tab');
+    var root = ROOT || document; var tabs = root.querySelectorAll('#tabs .tab');
     Array.prototype.forEach.call(tabs, function(t){ t.addEventListener('click', function(){
       Array.prototype.forEach.call(tabs, function(x){ x.setAttribute('aria-current', x===t?'true':'false'); });
       Array.prototype.forEach.call(document.querySelectorAll('section.sec'), function(s){
         s.hidden = (s.getAttribute('data-sec') !== t.getAttribute('data-t'));
       });
     });});
-    var m = document.querySelector('.moon');
+    var m = (ROOT||document).querySelector('.moon');
     if (m) m.addEventListener('click', function(){
       var d = document.documentElement;
       if (d.getAttribute('data-theme')==='dark') d.removeAttribute('data-theme'); else d.setAttribute('data-theme','dark');
     });
-    var moreBtn = document.getElementById('more');
+    var moreBtn = (ROOT||document).getElementById('more');
     if (moreBtn) moreBtn.addEventListener('click', function(){ more(mode); });
   }
 
   function show(){
-    var h = location.hash || '#/b/', host = document.getElementById('bcsec');
+    var h = location.hash || '#/b/', host = box();
     if (!host) return;
     var m = h.match(/^#\/b\/c\/(.+)$/);
     if (m) {
@@ -212,6 +227,7 @@ function syncSections(){
   var a = document.getElementById('app'), b = document.getElementById('bcsec'), sw = document.getElementById('secswitch');
   if (!a || !b) return isB;
   a.hidden = isB; b.hidden = !isB;
+  document.body.classList.toggle('bc-mode', isB);
   if (sw) Array.prototype.forEach.call(sw.querySelectorAll('a'), function(x){
     x.setAttribute('aria-current', x.getAttribute('data-s') === (isB ? 'b' : 's') ? 'true' : 'false');
   });
