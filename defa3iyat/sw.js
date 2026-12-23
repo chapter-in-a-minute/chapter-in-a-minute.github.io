@@ -163,7 +163,7 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-const BUILD = 'defa3iyat-20261223-0030';
+const BUILD = 'defa3iyat-20261223-081201';
 var V = BUILD;
 var FILES = ['/vcons.css?v=1',
   './', 'index.html',
@@ -253,9 +253,11 @@ self.addEventListener('install', function (e) {
 self.addEventListener('message', function (e) { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    /* كاشات «dfa-» بس. قبل ١٧ ديسمبر ٢٠٢٦ كان بيمسح كل كاشات الأصل — يعني فتح الدفاعيات
-       كان بيمسح كاش بيت أبويا وإصحاح والقطمارس وتسبيح كلهم، وده كان بيكسر الأوفلاين في كل التطبيقات. */
-    return Promise.all(ks.filter(function (k) { return k.indexOf('dfa-') === 0 && k !== V; }).map(function (k) { return caches.delete(k); }));
+    /* كاشات الدفاعيات بس. قبل ١٧ ديسمبر ٢٠٢٦ كان بيمسح كل كاشات الأصل — يعني فتح الدفاعيات
+       كان بيمسح كاش بيت أبويا وإصحاح والقطمارس وتسبيح كلهم، وده كان بيكسر الأوفلاين في كل التطبيقات.
+       ٢٣ ديسمبر ٢٠٢٦: الفلتر كان بيدوّر على «dfa-» والكاش اسمه «defa3iyat-<البناء>»،
+       فمكانش بيمسح أي كاش قديم أبدًا. دلوقتي البادئة صح، والكاش الحالي مستثنى. */
+    return Promise.all(ks.filter(function (k) { return k.indexOf('defa3iyat-') === 0 && k !== V; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return sweep(); }).then(function () { return self.clients.claim(); })
     .then(function () { warmBooks(); }));
 
