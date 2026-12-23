@@ -157,7 +157,7 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 var ASSETS = ['./sfx/turn12.mp3', './sfx/turn12.ogg', './sfx/turn12.webm',
   '/vcons.css?v=1',
-  '/drasat/p48.css?v=drasat-20261221-0000','./', './index.html', './app.css', './app.js', './gold.css', './appbar.css', './appbar.js', './data.js',
+  '/drasat/p48.css?v=drasat-20261221-0000','./', './index.html', './app.css', './app.js', './gold.css', './appbar.css', './appbar.js', 
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   '/boot-guard.js', '/update-pill.js', "/build-watch.js"];

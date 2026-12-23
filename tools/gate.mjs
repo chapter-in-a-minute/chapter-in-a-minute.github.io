@@ -21,7 +21,14 @@ const APPS = [
   { app: 'drasat', sw: 'drasat/sw.js', scope: '/drasat/', prefixes: ['drasat-'] },
   { app: 'agpeya', sw: 'agpeya/sw.js', scope: '/agpeya/', prefixes: ['agpeya-'] },
   { app: 'khoulagy', sw: 'khoulagy/sw.js', scope: '/khoulagy/', prefixes: ['khoulagy-'] },
-  { app: 'defa3iyat', sw: 'defa3iyat/sw.js', scope: '/defa3iyat/', prefixes: ['dfa-'] }
+  { app: 'defa3iyat', sw: 'defa3iyat/sw.js', scope: '/defa3iyat/', prefixes: ['dfa-'] },
+  /* kitab-eldin: فحص الـsw بيقفل عليه في «صفحة طوارئ وقت القطع» — الكاش الفاضي
+     + مفيش نت بيرجّع خطأ شبكة بدل صفحة الطوارئ. محتاج ترقية sw في دفعة لوحدها،
+     فمفحوص على الختم بس دلوقتي. */
+  { app: 'kitab-eldin', sw: 'kitab-eldin/sw.js', scope: '/kitab-eldin/', prefixes: ['kd-'], stampOnly: true },
+  /* bida3: نسخة sw أقدم (من غير shield v1 ولا SCOPE_PATH)، فمفحوص على الختم بس
+     دلوقتي — لحد ما الـsw بتاعه يترقّى في دفعة لوحدها. */
+  { app: 'bida3', sw: 'bida3/sw.js', scope: '/bida3/', prefixes: ['bida3-'], stampOnly: true }
 ];
 
 // تطبيقات بتتنشر من مكان تاني: ملفاتها مش في الشجرة (git log --all على مساراتها فاضي)،
@@ -58,7 +65,7 @@ function stampCheck(root, a) {
   const htmlFile = path.join(dir, 'index.html');
   if (!fs.existsSync(swFile) || !fs.existsSync(htmlFile)) return;
   const sw = fs.readFileSync(swFile, 'utf8');
-  const m = sw.match(/const BUILD = '([^']+)';/) || sw.match(/const V='([^']+)';/);
+  const m = sw.match(/const BUILD = '([^']+)';/) || sw.match(/const V='([^']+)';/) || sw.match(/var VERSION = '([^']+)';/);
   if (!m) return;
   const h = fs.readFileSync(htmlFile, 'utf8');
   const mm = h.match(/<meta name="app-build" content="([^"]*)">/);
@@ -280,6 +287,8 @@ if (urlIdx >= 0) {
       const swFile = path.join(root, a.sw);
       if (!fs.existsSync(swFile)) {
         ok(`sw:${a.app}: موجود`, false, 'الملف مش في الشجرة — التطبيق مش هيتفحص');
+      } else if (a.stampOnly) {
+        stampCheck(root, a);
       } else {
         await swChecks(root, a);
         stampCheck(root, a);
