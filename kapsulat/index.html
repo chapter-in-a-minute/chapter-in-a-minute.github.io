@@ -622,7 +622,7 @@ html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="
 <link rel="stylesheet" href="gold.css?v=kaps-20261220-1420">
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1420">
 <link rel="stylesheet" href="/kapsulat/kp8.css?v=kapsulat-20261221-154045">
-<link rel="stylesheet" href="/kapsulat/kp9.css?v=kapsulat-20261221-154045"><link rel="stylesheet" href="/kapsulat/kp10.css?v=kapsulat-20261224-w3">
+<link rel="stylesheet" href="/kapsulat/kp9.css?v=kapsulat-20261221-154045"><link rel="stylesheet" href="/kapsulat/kp10.css?v=kapsulat-20261224-w5">
 
 </head><body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
@@ -888,7 +888,7 @@ function allCaps(){
   const f=D[0],l=D[D.length-1];
   let out=`<div class="topbar"><div class="crumb"><a href="#/">الفهرس</a> › كل الكبسولات</div></div>`+
     `<p class="allsum">${A(D.length)} كبسولة · من ${mName(f.d)} ${A(f.d.slice(0,4))} لـ ${mName(l.d)} ${A(l.d.slice(0,4))}</p>`+
-    `<div class="tzrow" role="group" aria-label="حجم الخط"><button class="tzbtn" type="button" onclick="tzStep(-5)" aria-label="تصغير الخط">A−</button><button class="tzbtn tzv" type="button" onclick="tzReset()" aria-label="إعادة الحجم الأصلي">${tz}%</button><button class="tzbtn" type="button" onclick="tzStep(5)" aria-label="تكبير الخط">A+</button></div>`;
+    `<div class="tzrow bawwhlrow" role="group" aria-label="حجم الخط">${window.BAWWhl?BAWWhl.html('fs',Math.round(tz*1.4)):''}</div>`;
   out+=yrs.map(y=>{
     const keys=Object.keys(by).filter(k=>k.slice(0,4)===A(y)).sort();
     const total=keys.reduce((s,k)=>s+by[k].length,0),months={};
@@ -900,6 +900,7 @@ function allCaps(){
         `</div></div>`).join('')+`</section>`;
   }).join('');
   m.innerHTML=out;scrollTo(0,0);
+  if(window.BAWWhl) BAWWhl.init(m,function(k,v){ tz=Math.max(50,Math.min(200,Math.round(v/1.4))); try{localStorage.kapsTxt=tz}catch(e){} applyTz(); });
 }
 function cap(id){
   const x0=ALL.find(x=>x.id===id);if(!x0){home();return}
@@ -915,11 +916,12 @@ function cap(id){
    <button class="btn l s" onclick="share('${x.id}')">↗ مشاركة</button>
    <button class="btn l s" id="fvbtn" onclick="full()">⛶ عرض كامل</button>
   </div>
-  <div class="bar row"><button type="button" class="btn l s${zoom<=70?' dis':''}" data-z="m" aria-label="تصغير الصورة" onclick="z(-5)">A−</button><button type="button" class="btn l s" id="zp" aria-label="إعادة حجم الصورة إلى 100%" onclick="z(0)">${zoom}%</button><button type="button" class="btn l s${zoom>=250?' dis':''}" data-z="p" aria-label="تكبير الصورة" onclick="z(5)">A+</button></div>
+  <div class="bar row bawwhlrow"><span class="bawwhl" role="group" aria-label="حجم الكبسولة">${window.BAWWhl?BAWWhl.html('fs',Math.round(zoom*1.4)):''}</span></div>
   <div class="view" id="vw"><div class="box"><img id="im" src="${MB}img/${x.id}.webp" alt="" style="--w:${zoom}%"></div></div>
   <button type="button" class="fvx" id="fvx" aria-label="إغلاق العرض الكامل" onclick="full(false)">إغلاق العرض الكامل</button>
   <div class="bar row">${next?`<a class="btn" href="#/c/${next.id}">التالية ›</a>`:''}${prev?`<a class="btn l" href="#/c/${prev.id}">‹ السابقة</a>`:''}</div>`;
   scrollTo(0,0);
+  if(window.BAWWhl) BAWWhl.init(m,function(k,v){ zoom=Math.max(50,Math.min(200,Math.round(v/1.4))); try{localStorage.kapsZoom=zoom}catch(e){} const im=document.getElementById('im'); if(im) im.style.setProperty('--w',zoom+'%'); });
   try{cacheOne(x.id);}catch(e){}
   try{useCachedImage(x.id);}catch(e){}
 }

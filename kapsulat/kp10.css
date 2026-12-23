@@ -41,3 +41,7 @@ html[data-theme="night"] body.full .fvx,html[data-theme="dark"] body.full .fvx{
 /* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦): بكرة الحجم في صف الأدوات */
 .ktools .bawwhl{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
 .ktools .bawwhl .whl{flex:0 0 auto}
+.bawwhlrow{display:flex!important;justify-content:center!important;align-items:center!important}
+.bawwhlrow .whl{flex:0 0 auto}
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة بدل أزرار + و− — أزرار v7 العائمة ما تظهرش هنا */
+#v7z{display:none!important}
