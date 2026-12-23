@@ -9,7 +9,8 @@
     HOST = host;
     ROOT = host.shadowRoot || host.attachShadow({mode:'open'});
     if (!ROOT.querySelector('.bcroot')) {
-      ROOT.innerHTML = '<link rel="stylesheet" href="' + BASE + 'bc.css">'
+      var V = (document.querySelector('meta[name="app-build"]') || {}).content || '';
+      ROOT.innerHTML = '<link rel="stylesheet" href="' + BASE + 'bc.css?v=' + V + '">'
         + '<style>:host{display:block;background:#f5efe3;min-height:100dvh}</style>'
         + '<div class="bcroot" id="bcsec"></div>';
     }
@@ -28,6 +29,8 @@
     var el = r.getElementById('bcsec'); if (!el) return;
     var t = document.documentElement.getAttribute('data-theme') || document.body.getAttribute('data-theme') || '';
     if (t) el.setAttribute('data-theme', t); else el.removeAttribute('data-theme');
+    /* خلفية القسم: الـ:host مكتوب عليها #f5efe3 inline، فليل كانت بتفضل كريمي والنص الفاتح عليها مش مقروء */
+    if (HOST) HOST.style.background = (t === 'dark' || t === 'night') ? '#0c171c' : '#f5efe3';
   }
   var ready = fetch(BASE + 'bc-index.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(j){
     D = j.meta || {}; D.books_n = D.books_n; HEAD = D.head || '';
