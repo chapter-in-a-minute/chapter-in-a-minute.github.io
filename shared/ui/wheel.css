@@ -14,3 +14,10 @@
   opacity:.42;transition:opacity .12s ease,transform .12s ease;
 }
 .whl .whl-in > span.on{opacity:1;transform:scale(1.12)}
+
+/* شاشات ضيقة (≤٣٦٠): البكرة صف واحد بس — القيمة الحالية ظاهرة ولسه بتتسحب باللمس
+   (أبونا ٢٣ ديسمبر ٢٠٢٦: الشريط ما يعدّيش ١٦٪ على ٣٢٠) */
+@media (max-width:360px){
+  .whl{height:26px}
+  .whl .whl-in{padding:0}
+}

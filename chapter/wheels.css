@@ -2,3 +2,20 @@
 header.top .barwhl{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
 header.top .barwhl .whl{height:72px;width:54px;min-width:54px;max-width:54px;color:#f7e6c2}
 header.top .barwhl .whl .whl-in > span{font-size:12px}
+/* شاشات ضيقة (≤٣٦٠): البكرة صف واحد بس — القيمة الحالية ظاهرة ولسه بتتسحب باللمس */
+@media (max-width:360px){
+  header.top .barwhl .whl{height:26px}
+  header.top .barwhl .whl .whl-in{padding:0}
+}
+/* ≤٣٦٠: كل عناصر الشريط في سطر واحد والبكرتين معاهم، والعنوان سطر تحته — الشريط ≤١١٥px */
+@media (max-width:360px){
+  header.top .wrap{flex-wrap:wrap!important;gap:4px!important;padding:2px 4px!important}
+  header.top .tbtn{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
+  header.top .ib,header.top .ib img{width:34px!important;height:34px!important}
+  header.top .bkhub{width:52px!important;min-width:52px!important;height:34px!important;min-height:34px!important;font-size:13px!important}
+  header.top .barwhl{gap:0!important}
+  header.top .barwhl .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important}
+  header.top .barwhl .whl .whl-in>span{font-size:11px!important}
+  header.top .ttlwrap{flex:1 1 100%!important;order:9!important;padding:0!important;margin:0!important}
+  header.top .ttlwrap h1{font-size:14px!important;line-height:1.15!important}
+}
