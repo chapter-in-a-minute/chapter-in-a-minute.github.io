@@ -12,7 +12,12 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   var K_SET = 'tasbe7.settings', K_RESUME = 'tasbe7.resume2', K_MARKS = 'tasbe7.marks';
   /* تباعد السطور: تلات مستويات — القيمة بتتطبق على النص فعلاً عن طريق --lh */
   var LH_LEVELS = [{ v: 1.62, n: 'ضيق' }, { v: 1.88, n: 'عادي' }, { v: 2.25, n: 'واسع' }];
-  function lhOf(s) { var k = (s && s.lh != null) ? s.lh : 1; return LH_LEVELS[k] || LH_LEVELS[1]; }
+  function lhOf(s) {
+    /* ٢٣ ديسمبر ٢٠٢٦: التباعد بقى بكرة متصلة ١٫٠ → ٢٫٠ (خطوة ٠٫١). القيمة بتتحفظ في s.lhv.
+       الإعدادات القديمة (s.lh = 0/1/2 فهرس) بتتقرا زي ما هي عشان محدش يفقد إعداده. */
+    if (s && s.lhv != null) { var v = Number(s.lhv); if (v >= 1 && v <= 2) return { v: v, n: v.toFixed(1) }; }
+    var k = (s && s.lh != null) ? s.lh : 1; return LH_LEVELS[k] || LH_LEVELS[1];
+  }
   var view = document.getElementById('view');
   var IDX = null, SEARCH = null;
   var pendingItem = null, pendingHour = null;
@@ -173,8 +178,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function getResume() { return load(K_RESUME, null); }
 
   /* ---------------- header bits ---------------- */
-  function bar(title, sub, backHref, tools) {
-    return '<div class="appbar">' +
+  function bar(title, sub, backHref, tools, cls) {
+    return '<div class="appbar' + (cls ? ' ' + cls : '') + '">' +
       '<a class="bk" href="' + backHref + '" aria-label="رجوع"><span class="bkw">رجوع</span><span class="arr" aria-hidden="true">›</span></a>' +
       '<div class="tt"><b>' + esc(title) + '</b>' + (sub ? '<i>' + esc(sub) + '</i>' : '') + '</div>' +
       (tools || '') +
@@ -190,12 +195,22 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       toolButtons(null) +
       '</div>';
   }
+  /* بكرة أرقام: صفوف قريبة، من غير صناديق — نفس فكرة بكرة التاريخ المتفق عليها */
+  function wheelHTML(kind, min, max, step, val, suffix) {
+    var h = '<div class="whl" data-whl="' + kind + '" tabindex="0" role="spinbutton" aria-valuemin="' + min +
+      '" aria-valuemax="' + max + '" aria-valuenow="' + val + '"><div class="whl-in">';
+    for (var v = min; v <= max + 1e-9; v += step) {
+      var num = step < 1 ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v));
+      h += '<span data-v="' + num + '">' + num + (suffix || '') + '</span>';
+    }
+    return h + '</div></div>';
+  }
   function toolButtons(marked, skipNight) {
     var s = settings();
+    var lhv = lhOf(s).v;
     return '<div class="tools">' +
-      '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
-      '<button class="tbtn zval" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
-      '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
+      wheelHTML('fs', 50, 200, 1, (s.fs || 100), '%') +
+      wheelHTML('lh', 1, 2, 0.1, Math.round(lhv * 10) / 10, '') +
       (skipNight ? '' : '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="تغيير الوضع">' + (s.night ? '☀' : '☾') + '</button>') +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
       '</div>';
@@ -208,13 +223,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
   function curtain(title, sub, backHref, withZoom) {
     /* طلب أبونا ١٤ ديسمبر: التكبير/التصغير جوّه الشريط العلوي تحت الستارة — مفيش صف فاضي لوحده */
-    var zoom = withZoom
-      ? '<div class="hzoom">' +
-        '<button class="tbtn" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
-        '<button class="tbtn zval" type="button" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
-        '<button class="tbtn" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-        '</div>'
-      : '';
+    /* أبونا ٢٣ ديسمبر ٢٠٢٦: أزرار التكبير (A+/A−/النسبة) اتشالت من كل مكان في الأجبية —
+       التكبير بقى بكرة في شريط القارئ. الستارة هنا مالهاش أزرار تكبير خلاص. */
+    var zoom = '';
     return '<a class="bk hback" href="' + (backHref || '#/') + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' +
       '<header class="top">' +
       '<button class="tbtn hthm" type="button" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>' +
@@ -532,7 +543,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function secBar(title, n, body) {
     return '<section class="bd-sec"' + (SCR.test(String(title || '')) ? ' data-scr="1"' : '') + '><button class="bd-sech" type="button" data-bdsec aria-expanded="true">' +
       '<span class="bd-sh">' + escT(title) + '</span>' +
-      (n ? '<span class="bd-sc">' + arCount(n, ['فقرة', 'فقرتين', 'فقرات', 'فقرة']) + '</span>' : '') +
+      /* أبونا ٢٣ ديسمبر ٢٠٢٦: عدّاد الفقرات (زي «٦ فقرات») اتشال من كل العناوين — العنوان لوحده ومتوسّط */
       '<span class="bd-chev">▾</span></button>' +
       '<div class="bd-secb">' + body + '</div></section>';
   }
@@ -692,7 +703,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function readerView(secId, partId, idx) {
     var sec = sectionOf(secId), p = partOf(secId, partId);
     if (!sec || !p) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
-    var h = bar(p.title, p.sub || '', '#/', toolButtons(null));
+    var h = bar(p.title, '', '#/', toolButtons(null), 'rdbar');   /* Phase 2: السطر التاني اتشال + عنوان أكبر (طلب أبونا ٢٣/١٢) */
     var navLbl = 'الساعات';
     h += '<div class="rdtop"><div class="rdparts" id="rdparts"></div></div>';
     h += '<div class="reading" id="reading"><div class="loading">بنجهّز الصفحة…</div></div>';
@@ -700,13 +711,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '<button class="rdidx" type="button" data-rd="toc">الفهرس</button>' +
       '<button class="rdidx" type="button" data-rd="find">بحث في الصفحة</button>' +
       '<button class="rdidx" type="button" data-rd="share">مشاركة</button>' +
-      '<button class="rdidx" type="button" data-rd="lh" id="rdlh">تباعد: ' + lhOf(settings()).n + '</button>' +
       '<button class="rdidx' + (settings().snd ? ' on' : '') + '" type="button" data-rd="snd" id="rdsnd">' + (settings().snd ? 'الصوت: مفتوح' : 'الصوت: مسكوت') + '</button></div>' +
       '<div class="rdfind" id="rdfind" hidden><input id="rdfq" type="search" placeholder="دوّر في الصفحة دي…" aria-label="بحث في الصفحة"><button type="button" class="rdidx" data-rd="findgo">دوّر</button><span id="rdfn"></span></div>';
     h += '<div class="rdsheet" id="rdsheet" hidden><div class="rdsheet-in"><div class="rdsheet-h"><b>الفهرس</b><button class="inl-x" type="button" data-rd="toc">إغلاق</button></div><div id="rdtoc"></div></div></div>';
-    h += '<div class="pager rdpager">' +
-      '<button class="rdbtn" type="button" data-rd="prev">‹ السابق</button>' +
-      '<button class="rdbtn" type="button" data-rd="next">التالي ›</button></div>';
+    /* أبونا ٢٣ ديسمبر ٢٠٢٦: «السابق» و«التالي» اتشالوا من التطبيق خلاص — مفيش مساحة ميتة مكانهم */
     pendingReader = { sec: secId, part: partId, idx: idx || 0 };
     return h;
   }
@@ -1003,13 +1011,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var h = bar(title, p ? p.title : '', backHref, toolButtons(marked));
     if (pos < 0) return h + '<div class="empty">الصفحة غير موجودة.</div>';
     h += '<div class="reading" id="reading"><div class="loading">بنجهّز النص…</div></div>';
-    var prev = flat[pos - 1], next = flat[pos + 1];
-    h += '<div class="pager">';
-    h += prev ? '<a href="' + itemHref(prev.file, prev.id, secId, partId) + '"><span>السابق</span><b>' + esc(prev.title) + '</b></a>'
-      : '<a class="dis"><span>السابق</span><b>—</b></a>';
-    h += next ? '<a href="' + itemHref(next.file, next.id, secId, partId) + '"><span>التالي</span><b>' + esc(next.title) + '</b></a>'
-      : '<a class="dis"><span>التالي</span><b>—</b></a>';
-    h += '</div>';
+    /* أبونا ٢٣ ديسمبر ٢٠٢٦: كارتات «السابق»/«التالي» اتشالت من التطبيق خلاص */
     return h;
   }
 
@@ -1086,7 +1088,50 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (pendingReader) { var pr = pendingReader; pendingReader = null; readerBoot(pr); }
     if (pendingItem) { var pi = pendingItem; pendingItem = null; loadItem(pi.file, pi.id, pi.sec, pi.part); }
     if (pendingHour) { var ph = pendingHour; pendingHour = null; loadItem(ph.file, ph.id, ph.sec, ph.part); }
+    initWheels();
     afterRender(parts);
+  }
+
+  /* البكرتين: تكبير ٥٠→٢٠٠ (خطوة ١) · تباعد ١٫٠→٢٫٠ (خطوة ٠٫١) — أبونا ٢٣ ديسمبر ٢٠٢٦.
+     البكرة بتتسحب باللمس، بتقف على قيمة صحيحة، والقيمة بتتحفظ في نفس إعدادات التطبيق. */
+  function initWheels() {
+    var all = view.querySelectorAll('.whl');
+    for (var w = 0; w < all.length; w++) {
+      (function (box) {
+        if (box.__wired) return;
+        box.__wired = 1;
+        var inner = box.querySelector('.whl-in');
+        if (!inner) return;
+        var items = [].slice.call(inner.children);
+        if (!items.length) return;
+        var kind = box.getAttribute('data-whl');
+        var step = kind === 'fs' ? 1 : 0.1;
+        var min = kind === 'fs' ? 50 : 1;
+        var H = items[0].offsetHeight || 24;
+        var pad = Math.max(0, Math.round((box.clientHeight - H) / 2));
+        var s0 = settings();
+        var val0 = kind === 'fs' ? (s0.fs || 100) : lhOf(s0).v;
+        var idx0 = Math.max(0, Math.min(items.length - 1, Math.round((val0 - min) / step)));
+        var mark = function (i) {
+          for (var k = 0; k < items.length; k++) items[k].classList.toggle('on', k === i);
+        };
+        box.scrollTop = idx0 * H;
+        mark(idx0);
+        var tmr = null;
+        box.addEventListener('scroll', function () {
+          if (tmr) clearTimeout(tmr);
+          tmr = setTimeout(function () {
+            var i = Math.max(0, Math.min(items.length - 1, Math.round(box.scrollTop / H)));
+            mark(i);
+            var st = settings();
+            if (kind === 'fs') st.fs = Math.round(min + i * step);
+            else st.lhv = Math.round((min + i * step) * 10) / 10;
+            setSettings(st);
+            box.setAttribute('aria-valuenow', String(kind === 'fs' ? st.fs : st.lhv));
+          }, 110);
+        }, { passive: true });
+      })(all[w]);
+    }
   }
 
   function syncBarH() {
