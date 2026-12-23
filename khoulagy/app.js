@@ -732,6 +732,25 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
      («… يرتل الشعب لحن البركة: نسجد لآب النور…» · «يقول الشماس: إبروس إفئكساستي…»):
      بنفصلها لقطعتين — التوجيه شريط طقسي، والباقي كلام صلاة — والنص نفسه ما بيتغيّرش حرف. */
   var RACT_SPLIT = /^(.{0,220}?(?:يرتل|يقرأ|يقول|يبدأ|يقدم|يأخذ)\s+(?:الكاهن|الشماس|الشعب|الشمامسة|الكهنة|الخديم)[^:]{0,60}):\s*(.+)$/;
+  /* حالة تانية: التوجيه فيه نص صلاة كامل جواه («يقول الكاهن: "أنت يا سيدي…"»).
+     بنطلع نص الصلاة من صندوق التوجيه — بس لما تكون الحالة واضحة:
+     التوجيه ينتهي بصيغة قول + الصلاة تبدأ بقوس/تنصيص + مفيش أفعال حركة بعدها. */
+  var PRAY_MARK = /(نسجد لك|نطلب منك|نشكرك|نعظمك|لك القوة|السلام لك|يا رب ارحم|كيري|أبانا الذي|فلنشكر|إليك نرفع|أعظمك يا رب|بارك يا رب|آمين|وإجعلنا|واجعلنا|أنت يا سيدي|يا رب المعرفة|نشكرك أيها)/;
+  var SAY_END = /(يقول|قائل[ًا]?|يقولون|سرً[ا]|سرا)\s*(?:الشعب|الكاهن|الشماس|الخديم)?\s*[:：]?\s*$/;
+  function splitPrayerInRubric(s) {
+    var t = String(s), m;
+    var col = t.match(/^(.{15,}?(?:يقول|قائل[ًا]?|يقولون)\s*[:：])\s*(.{100,})$/);
+    if (col && PRAY_MARK.test(col[2])) return [{ k: 'rub', t: col[1] }, { k: 'pray', t: col[2] }];
+    var re = /[«"(]/g;
+    while ((m = re.exec(t))) {
+      var head = t.slice(0, m.index), rest = t.slice(m.index);
+      if (rest.length < 100 || !SAY_END.test(head)) continue;
+      if (!PRAY_MARK.test(rest.slice(0, 120))) continue;
+      if (/(?:^|\s)(?:ثم|و)(?:ي|ت)[\u0621-\u064A]{2,}/.test(rest.slice(0, 80))) continue;
+      return [{ k: 'rub', t: head }, { k: 'pray', t: rest }];
+    }
+    return null;
+  }
   function splitAction(s) {
     var m = String(s).match(RACT_SPLIT);
     if (!m) return null;
@@ -750,7 +769,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         var txt = seg.text, role = seg.role;
         if (role) txt = txt.replace(RROLE_HEAD, '');
         sentencesOf(txt).forEach(function (s) {
-          var sp = splitAction(s);
+          var sp = splitAction(s) || (isRubricSentence(s) ? splitPrayerInRubric(s) : null);
           if (sp) {
             units.push({ k: 'rub', t: sp[0].t });
             langRuns(sp[1].t).forEach(function (r) {
