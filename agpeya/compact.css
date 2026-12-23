@@ -118,13 +118,13 @@ html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#vie
    صفوف قريبة من غير صناديق، الرقم الحالي واضح، ومفيش قص ولا خروج عن الشاشة. */
 #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tools{gap:5px!important;align-items:center!important}
 #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl{
-  height:26px!important;width:60px!important;min-width:60px!important;max-width:60px!important;
+  height:72px!important;width:60px!important;min-width:60px!important;max-width:60px!important;
   overflow-y:auto!important;overflow-x:hidden!important;scroll-snap-type:y mandatory!important;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
   border:0!important;background:transparent!important;box-shadow:none!important;
 }
 #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl::-webkit-scrollbar{display:none}
-#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl .whl-in{display:block!important;padding:0!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl .whl-in{display:block!important;padding:24px 0!important}
 #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl .whl-in > span{
   display:flex!important;align-items:center!important;justify-content:center!important;
   height:24px!important;line-height:24px!important;scroll-snap-align:center!important;
@@ -174,3 +174,16 @@ html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view
   white-space:normal!important;overflow:visible!important;font-size:12.5px!important;line-height:1.2!important;
   padding:8px 4px!important;display:flex!important;align-items:center!important;justify-content:center!important;
   text-align:center!important;min-width:0!important}
+
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: بكرة الأجبية بنفس شكل بكرة الإصحاح — ٧٢px (٣ صفوف) على ٣٩٠،
+   وتنضغط صف واحد على ≤٣٦٠ عشان الشريط ما يعدّيش ١٦٪ */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl{
+  height:72px!important;
+}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl .whl-in{
+  padding:24px 0!important;
+}
+@media (max-width:360px){
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl{height:26px!important}
+  #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl .whl-in{padding:0!important}
+}
