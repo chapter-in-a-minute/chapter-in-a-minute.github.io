@@ -133,6 +133,12 @@
     --c-error: #a02332;
     /* tinted-surface keyline for focus (contrasts against --c-selected / --c-surface) */
     --c-focus-keyline: #ffffff;
+    /* verse text — قاعدة أبونا: «الآيات نبيتي في كل التطبيقات» (١٧ ديسمبر).
+       القيم مأخوذة من اللي بيظهر فعلاً على الدومين، مش مخترعة:
+       #800020 = لون رقم الآية الحالي في إصحاح نهارًا،
+       #e39bb0 = لون نص الآية الحالي في إصحاح ليلاً.
+       التوكن معرّف بس مش مطبَّق على أي قاعدة — تطبيقه خطوة منفصلة بموافقة. */
+    --c-verse: #800020;
   }
 
   /* ---------- colour · dark ---------- */
@@ -155,6 +161,8 @@
     --c-warning: #f3c879;
     --c-error: #ffadb2;
     --c-focus-keyline: #171514;
+    /* verse text — نفس القاعدة، القيمة الليلية المقاسة على الدومين */
+    --c-verse: #e39bb0;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -177,6 +185,7 @@
       --c-warning: #f3c879;
       --c-error: #ffadb2;
       --c-focus-keyline: #171514;
+    --c-verse: #e39bb0;
     }
   }
 

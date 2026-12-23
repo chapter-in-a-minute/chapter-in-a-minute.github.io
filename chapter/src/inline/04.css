@@ -1,0 +1,3 @@
+.pick,.prow,.tchoice{background-image:none!important}
+.pick *,.prow *,.tchoice *{background-image:none!important}
+.pick::before,.pick::after,.prow::before,.prow::after,.tchoice::before,.tchoice::after{display:none!important}
