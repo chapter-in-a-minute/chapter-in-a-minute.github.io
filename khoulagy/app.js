@@ -184,6 +184,26 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function applyRub(on) {
     document.documentElement.classList.toggle('rub-off', !on);
   }
+  /* ٢٣ ديسمبر ٢٠٢٦ — «وضع الخدّام»: حبة تختار صاحب الكلام، والباقي يهدى مكانه.
+     الشكل بس — مفيش حرف واحد بيتغيّر أو بيتشال من نص الصلاة. */
+  function applyRoleFocus(f) {
+    if (f) document.documentElement.setAttribute('data-rf', f);
+    else document.documentElement.removeAttribute('data-rf');
+  }
+  function applyCols(mode) {
+    document.documentElement.classList.toggle('c2stack', mode === 'one');
+  }
+  function legendHTML() {
+    var f = settings().rf || '';
+    var one = function (cls, role, label) {
+      var on = f === role;
+      return '<button type="button" class="lg ' + cls + (on ? ' on' : '') + '" data-role="' + role +
+        '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>';
+    };
+    return '<div class="legend" id="rlegend" role="group" aria-label="وضع الخدّام">' +
+      one('pr', 'pr', 'الكاهن') + one('dk', 'dk', 'الشماس') + one('pp', 'pp', 'الشعب') +
+      one('ru', 'rub', 'توجيه طقسي') + '</div>';
+  }
 
   function toolButtons(marked, skipNight) {
     var s = settings();
@@ -1032,6 +1052,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '<button class="rdidx" type="button" data-rd="find">بحث في الصفحة</button>' +
       '<button class="rdidx" type="button" data-rd="share">مشاركة</button>' +
       '<button class="rdidx" type="button" data-rd="lh" id="rdlh">تباعد: ' + lhOf(settings()).n + '</button>' +
+      '<button class="rdidx' + (settings().cols === 'one' ? '' : ' on') + '" type="button" data-rd="cols" id="rdcols">' + (settings().cols === 'one' ? 'عمود واحد' : 'عمودان') + '</button>' +
       '<button class="rdidx' + (settings().snd ? ' on' : '') + '" type="button" data-rd="snd" id="rdsnd">' + (settings().snd ? 'الصوت: مفتوح' : 'الصوت: مسكوت') + '</button></div>' +
       '<div class="rdfind" id="rdfind" hidden><input id="rdfq" type="search" placeholder="دوّر في الصفحة دي…" aria-label="بحث في الصفحة"><button type="button" class="rdidx" data-rd="findgo">دوّر</button><span id="rdfn"></span></div>';
     h += '<div class="rdsheet" id="rdsheet" hidden><div class="rdsheet-in"><div class="rdsheet-h"><b>الفهرس</b><button class="inl-x" type="button" data-rd="toc">إغلاق</button></div><div id="rdtoc"></div></div></div>';
@@ -1079,12 +1100,24 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       ? ((i + 1) + ' من ' + RD.pages.length)
       : ((i - part.from + 1) + ' من ' + (part.to - part.from + 1));
     var sub = (part.title && part.title !== pg.t) ? part.title : '';
-    return '<div class="legend"><span class="lg pr" style="border-radius:999px!important">الكاهن</span><span class="lg dk" style="border-radius:999px!important">الشماس</span>' +
-      '<span class="lg pp" style="border-radius:999px!important">الشعب</span><span class="lg ru" style="border-radius:999px!important">توجيه طقسي</span></div>' +
-      '<div class="bd-head"><div class="bd-dates">' +
-      '<div class="bd-dt"><b>' + escT(RD.partTitle || '') + '</b>' + (sub ? '<span>' + escT(sub) + '</span>' : '') + '</div>' +
-      '<div class="bd-dt"><b>' + esc(pos) + '</b><span>الصفحة</span></div>' +
-      '</div></div>';
+    /* رأس صفحة الكتاب: اسم القداس والمرحلة يمين، ورقم الصفحة شمال، وسطر رفيع تحته */
+    return '<div class="pghead"><b>' + escT(RD.partTitle || '') + '</b>' +
+      (sub ? '<i>' + escT(sub) + '</i>' : '') +
+      '<span class="pgno">' + esc(pos) + '</span></div>' + legendHTML();
+  }
+
+  /* «اللي جاي» تحت الصفحة: اسم القطعة اللي بعدها ومين بيتكلم فيها —
+     عشان الكاهن واقف بيخدم، وأي لفّة زيادة معناها إنه ضاع. */
+  function pageFoot(pg, i) {
+    if (!RD) return '';
+    var part = (RD.parts || [])[RD.pi] || { from: 0, to: RD.pages.length - 1 };
+    if (i >= part.to || !RD.pages[i + 1]) {
+      return '<div class="pgfoot end"><span class="nxl">آخر «' + escT(part.title || RD.partTitle || '') + '»</span></div>';
+    }
+    var nx = RD.pages[i + 1];
+    var chips = (nx.id && ROLES && ROLES[nx.id]) ? chipsOf(ROLES[nx.id], true) : '';
+    return '<div class="pgfoot"><button type="button" class="nxbtn" data-rd="next">' +
+      '<span class="nxl">اللي جاي</span><span class="nxt">' + escT(nx.t) + '</span>' + chips + '</button></div>';
   }
 
 
@@ -1130,7 +1163,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       RD._pi = i;
       var old = document.querySelector('.rdghost');
       if (old && old.parentNode) old.parentNode.removeChild(old);
-      box.innerHTML = pageHead(pg, i) + html;
+      box.innerHTML = pageHead(pg, i) + html + pageFoot(pg, i);
       box.classList.remove('turn', 'turnb', 'turninR', 'turninL');
       void box.offsetWidth;
       window.scrollTo(0, 0);
@@ -1715,6 +1748,22 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
   /* ---------------- global actions ---------------- */
   document.addEventListener('click', function (e) {
+    var rg = e.target.closest ? e.target.closest('[data-role]') : null;
+    if (rg) {
+      e.preventDefault();
+      var rv = rg.getAttribute('data-role');
+      var s3 = settings();
+      s3.rf = (s3.rf === rv) ? null : rv;     /* نفس الحبة تاني = رجوع للكل */
+      setSettings(s3);
+      applyRoleFocus(s3.rf);
+      var lg = document.querySelectorAll('[data-role]');
+      for (var li = 0; li < lg.length; li++) {
+        var onl = lg[li].getAttribute('data-role') === s3.rf;
+        lg[li].classList.toggle('on', onl);
+        lg[li].setAttribute('aria-pressed', onl ? 'true' : 'false');
+      }
+      return;
+    }
     var rd = e.target.closest ? e.target.closest('[data-rd]') : null;
     if (rd) {
       e.preventDefault();
@@ -1733,6 +1782,14 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
           RD.pi = 0;
           readerJump(RD.parts[0].from);
         }
+      } else if (act2 === 'cols') {
+        var s4 = settings();
+        s4.cols = (s4.cols === 'one') ? 'two' : 'one';
+        setSettings(s4);
+        applyCols(s4.cols);
+        rd.classList.toggle('on', s4.cols === 'two');
+        rd.textContent = (s4.cols === 'one') ? 'عمود واحد' : 'عمودان';
+        if (RD) showPage(RD.i);
       }
       else if (act2 === 'toc') {
         var sh = document.getElementById('rdsheet');
@@ -1854,6 +1911,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (fm) { s0.fs = Math.max(80, Math.min(170, parseInt(fm[1], 10) || 100)); save(K_SET, s0); }
     applySettings(s0);
     applyRub(s0.rub !== false);
+    applyRoleFocus(s0.rf || null);
+    applyCols(s0.cols === 'one' ? 'one' : 'two');
     view.innerHTML = '<div class="loading">بنجهّز الخولاجي…</div>';
     Promise.all([
       getJSON('data/index.json'),

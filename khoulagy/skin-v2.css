@@ -364,3 +364,104 @@ html body .reading .trbody{padding:2px 2px 12px}
 html body .reading .trbody p{font-size:calc(19px * var(--fs)/100);line-height:1.95;margin:0 0 .7em}
 html[data-theme="night"] body .reading .trbox,html[data-theme="dark"] body .reading .trbox{background:rgba(217,179,106,.07);border-color:rgba(217,179,106,.45)}
 html[data-theme="night"] body .reading .trbox>summary b,html[data-theme="dark"] body .reading .trbox>summary b{color:#d9b36a}
+
+/* ===== ٢٣ ديسمبر ٢٠٢٦ — إخراج «صفحة الكتاب» في القارئ =====
+   الشكل والإخراج بس: مفيش أي تغيير في نص الصلوات ولا في ترتيبه. */
+
+/* الورقة: صفحة ورق بإطار ذهبي رفيع وهوامش داخلية */
+html body .reading#reading{background:#FFFDF8;border:1px solid rgba(176,141,63,.55);
+  border-radius:20px;box-shadow:0 10px 26px rgba(90,60,30,.10),0 0 0 1px rgba(255,255,255,.85) inset;
+  padding:12px 12px 10px;margin:8px 0 14px;position:relative}
+html[data-theme="night"] body .reading#reading,html[data-theme="dark"] body .reading#reading{
+  background:#241D17;border-color:rgba(232,201,138,.38);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+
+/* رأس الصفحة: سطر رفيع زي رأس صفحة الكتاب */
+html body .reading .pghead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  font-family:"HubPlex",sans-serif;font-size:11px;line-height:1.7;color:#8a6a1f;
+  padding:0 2px 7px;margin:0 0 9px;border-bottom:1px solid rgba(176,141,63,.35)}
+html body .reading .pghead b{font-weight:700;color:#7c2233;font-size:12px}
+html body .reading .pghead i{font-style:normal;color:#6b5d4d;font-size:11px}
+html body .reading .pghead i::before{content:"· ";color:#b08d3f}
+html body .reading .pghead .pgno{margin-inline-start:auto;font-variant-numeric:tabular-nums;color:#8a6a1f}
+html[data-theme="night"] body .reading .pghead,html[data-theme="dark"] body .reading .pghead{color:#d9b36a;border-bottom-color:rgba(217,179,106,.32)}
+html[data-theme="night"] body .reading .pghead b,html[data-theme="dark"] body .reading .pghead b{color:#e8c07a}
+html[data-theme="night"] body .reading .pghead i,html[data-theme="dark"] body .reading .pghead i{color:#b3a693}
+
+/* التوجيه الطقسي: شريط بعرض الصفحة، مفرّق عن كلمات الصلاة */
+html body .reading p.rub{--v7-fs:14.5px;border-inline-start:0;border:1px solid rgba(176,141,63,.32);
+  background:linear-gradient(180deg,rgba(176,141,63,.10),rgba(176,141,63,.055));
+  border-radius:12px;padding:7px 11px;margin:0 0 12px;color:#7a4436;
+  font-size:calc(13.5px * var(--fs) / 100);line-height:1.9}
+html body .reading p.rub::before{content:"◇ توجيه طقسي";display:inline-block;
+  font-family:"HubPlex",sans-serif;font-size:10px;font-weight:700;letter-spacing:.2px;
+  color:#8a6a1f;background:#fff;border:1px solid rgba(176,141,63,.45);border-radius:999px;
+  padding:0 7px;line-height:1.9;margin-inline-end:7px;vertical-align:2px}
+html[data-theme="night"] body .reading p.rub,html[data-theme="dark"] body .reading p.rub{
+  color:#d8c3a8;background:rgba(217,179,106,.09);border-color:rgba(217,179,106,.35)}
+html[data-theme="night"] body .reading p.rub::before,html[data-theme="dark"] body .reading p.rub::before{
+  background:#241D17;color:#d9b36a;border-color:rgba(217,179,106,.45)}
+
+/* قدم الصفحة: «اللي جاي» */
+html body .reading .pgfoot{margin:14px 0 0;padding:9px 0 0;border-top:1px solid rgba(176,141,63,.35)}
+html body .reading .pgfoot .nxbtn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;
+  background:#fff;border:1px solid rgba(176,141,63,.45);border-radius:14px;padding:7px 11px;min-height:44px;
+  font-family:"HubPlex",sans-serif;font-size:12px;color:#2A211A;text-align:start;cursor:pointer}
+html body .reading .pgfoot .nxl{color:#8a6a1f;font-weight:700;font-size:11px;flex:none}
+html body .reading .pgfoot .nxt{flex:1 1 auto;min-width:0;color:#7c2233;font-weight:700;font-size:12.5px}
+html body .reading .pgfoot.end{text-align:center}
+html body .reading .pgfoot.end .nxl{display:inline-block;padding:6px 0;color:#8a6a1f;font-weight:700;font-size:11.5px}
+html[data-theme="night"] body .reading .pgfoot,html[data-theme="dark"] body .reading .pgfoot{border-top-color:rgba(217,179,106,.32)}
+html[data-theme="night"] body .reading .pgfoot .nxbtn,html[data-theme="dark"] body .reading .pgfoot .nxbtn{
+  background:#2b231b;border-color:rgba(217,179,106,.42);color:#f0e6d2}
+html[data-theme="night"] body .reading .pgfoot .nxt,html[data-theme="dark"] body .reading .pgfoot .nxt{color:#e8c07a}
+
+/* «وضع الخدّام»: حبات قابلة للضغط — تدوس واحدة يهدى الباقي ويفتح مكانه */
+html body .reading .legend{margin:0 0 10px;gap:6px}
+html body .reading .legend .lg{min-height:36px;padding:0 11px;border-radius:999px;
+  border:1px solid rgba(176,141,63,.55);background:#fff;font-family:"HubPlex",sans-serif;
+  font-size:11.5px;font-weight:700;line-height:1.6;cursor:pointer;display:inline-flex;align-items:center;
+  transition:background .15s ease,color .15s ease}
+html body .reading .legend .lg.on{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .reading .legend .lg.pr.on{background:#7c2233;border-color:#7c2233}
+html body .reading .legend .lg.dk.on{background:#8a6a1f;border-color:#8a6a1f}
+html body .reading .legend .lg.pp.on{background:#1f4a5c;border-color:#1f4a5c}
+html body .reading .legend .lg.ru.on{background:#6b5d4d;border-color:#6b5d4d}
+html[data-theme="night"] body .reading .legend .lg,html[data-theme="dark"] body .reading .legend .lg{
+  background:#2b231b;border-color:rgba(217,179,106,.42)}
+
+/* التركيز على صاحب واحد: الباقي يهدى — النص كله فاضل مكانه */
+html body .reading .rl{transition:opacity .18s ease}
+html[data-rf="pr"] body .reading .rl:not(.rl-pr){opacity:.30}
+html[data-rf="dk"] body .reading .rl:not(.rl-dk){opacity:.30}
+html[data-rf="pp"] body .reading .rl:not(.rl-pp){opacity:.30}
+html[data-rf="rub"] body .reading .rl{opacity:.30}
+html[data-rf="rub"] body .reading p.rub{border-color:#b08d3f;background:rgba(176,141,63,.17)}
+
+/* حجم خط العمودين: v7 بيحط خط القراءة بـ!important على .reading p،
+   فبنغيّر المتغيّر نفسه (--v7-fs) جوه العمود — من غير أي !important ومن غير مساس بـv7.css */
+html body .reading .c2col{--v7-fs:20px}
+html body .reading .c2.one .c2col{--v7-fs:24px}
+html body .reading .c2cp.cop{--v7-fs:18px}
+html body .reading .c2.one .c2cp.cop{--v7-fs:22px}
+
+/* الموبايل: العمودين جنب بعض زي الكتاب المطبوع — والقبطي بخط أصغر شوية */
+@media (max-width:640px){
+  html body .reading .c2{grid-template-columns:1fr 1fr}
+  html body .reading .c2col{padding:0 4px}
+  html body .reading .c2ar{padding-inline-start:0}
+  html body .reading .c2cp{border-inline-start:1px solid rgba(176,141,63,.30);border-top:0;
+    margin-top:0;padding-top:0;padding-inline-start:6px}
+  html body .reading .c2col{--v7-fs:17px}
+  html body .reading .c2.one .c2col{--v7-fs:21px}
+  html body .reading .c2cp.cop{--v7-fs:14px}
+  html body .reading p.rub{--v7-fs:13.5px}
+  html body .reading .c2.one .c2cp.cop{--v7-fs:18px}
+  html body .reading .c2col .rl{padding:5px 7px 5px 6px;margin:0 0 8px}
+  html body .reading .c2col .rl .rt{font-size:.52em;padding:0 6px}
+  /* اختيار «عمود واحد» من أدوات القارئ */
+  html.c2stack body .reading .c2{grid-template-columns:1fr}
+  html.c2stack body .reading .c2cp{border-inline-start:0;border-top:1px solid rgba(176,141,63,.30);
+    margin-top:8px;padding-top:8px;padding-inline-start:0}
+  html.c2stack body .reading .c2col{--v7-fs:21px}
+  html.c2stack body .reading .c2cp.cop{--v7-fs:19px}
+}
