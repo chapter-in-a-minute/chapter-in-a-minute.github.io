@@ -550,6 +550,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ٢٣ ديسمبر ٢٠٢٦ (أبونا): القبطي بحروفه الأصلية يتحرك بعد الصلاة ويبقى نبيتي.
      العربي ما بيتغيّرش منه حرف. */
   var COP_RUN = /[\u2C80-\u2CFF][\u2C80-\u2CFF\u0300-\u036F\s\u060C,.;:\-]*/g;
+  /* أبونا ٢٤ ديسمبر ٢٠٢٦: في المزامير القبطي («ذوكسا سي فيلانثروبي») بيتقال بعد كل مقطع،
+     مش كتلة في آخر القسم. في باقي الأقسام (القطع) القاعدة زي ما هي: القبطي بعد الصلاة. */
+  var COP_INLINE = false;
   function parasHTML(blocks) {
     var h = '', cop = [];
     (blocks || []).forEach(function (p) {
@@ -562,12 +565,17 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       var runs = txt.match(COP_RUN) || [];
       var rest = txt.replace(COP_RUN, '').replace(/\s{2,}/g, ' ').replace(/^[\s،,.:\-]+|[\s،,.:\-]+$/g, '').trim();
       if (rest) { var cls1 = /^[+٭]/.test(rest) ? ' class="verse"' : ''; h += '<p' + cls1 + '>' + renderPara(rest) + '</p>'; }
+      if (COP_INLINE) {
+        runs.forEach(function (r) { var t = r.trim(); if (t) h += '<p class="cop">' + escT(t) + '</p>'; });
+        return;
+      }
       runs.forEach(function (r) { var t = r.trim(); if (t) cop.push(t); });
     });
     cop.forEach(function (r) { h += '<p class="cop">' + escT(r) + '</p>'; });
     return h;
   }
   function renderBlocks(title, blocks, src, ctxTitle) {
+    COP_INLINE = /مزمور/.test(String(title || ''));
     var h = '';
     if (title) h += secBar(title, (blocks || []).length, parasHTML(blocks));
     else h += '<div class="bd-plain">' + parasHTML(blocks) + '</div>';
