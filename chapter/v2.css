@@ -7216,3 +7216,13 @@ html[data-ui="v2"][data-reading="1"] .tabs{
   opacity:0!important;
   pointer-events:none!important;
 }
+
+/* ══ ٢٣ ديسمبر ٢٠٢٦ (أبونا): الكلمة ما تتكسرش في نصها في أزرار القراءة ══
+   الكسر كان من overflow-wrap:anywhere. بنمنع الكسر جوّه الكلمة، ونسمح باللف بين الكلمات،
+   ولو المساحة ضاقت (≤٣٦٠) الخط يصغر شوية والزرار يفضل متماسك. */
+.rtools .rrow2 .btn span{overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none!important}
+@media (max-width:360px){
+  .rtools .rrow2{gap:6px!important}
+  .rtools .rrow2 .btn{font-size:11px!important;padding:5px 7px!important;line-height:1.15!important;min-width:0!important}
+  .rtools .rrow2 .btn span{font-size:11px!important;line-height:1.15!important}
+}
