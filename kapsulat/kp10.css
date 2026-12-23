@@ -45,3 +45,6 @@ html[data-theme="night"] body.full .fvx,html[data-theme="dark"] body.full .fvx{
 .bawwhlrow .whl{flex:0 0 auto}
 /* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة بدل أزرار + و− — أزرار v7 العائمة ما تظهرش هنا */
 #v7z{display:none!important}
+
+/* ٢٤ ديسمبر ٢٠٢٦: أزرار v7 العائمة (+A/−A) ما تظهرش في كبسولات — التكبير بقى ببكرة ٧٢px */
+#v7z{display:none!important}
