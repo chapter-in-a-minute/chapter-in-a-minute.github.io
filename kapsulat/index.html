@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light"><head><meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261223-084115">
+<meta name="app-build" content="kapsulat-20261223-084501">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -920,6 +920,7 @@ function cap(id){
   <div class="bar row">${next?`<a class="btn" href="#/c/${next.id}">التالية ›</a>`:''}${prev?`<a class="btn l" href="#/c/${prev.id}">‹ السابقة</a>`:''}</div>`;
   scrollTo(0,0);
   try{cacheOne(x.id);}catch(e){}
+  try{useCachedImage(x.id);}catch(e){}
 }
 function go(id){location.hash='#/c/'+id;}
 function toggleFav(id){fav.has(id)?fav.delete(id):fav.add(id);saveFav();cap(id);}
@@ -943,6 +944,24 @@ async function share(id){
    الصورة بتظهر الأول والتخزين بيحصل بعدها في الخلفية؛ أي فشل بيتبلع ومالوش أثر على العرض.
    نفس كاش العامل media-kapsulat-2، وسقف ٤٠٠ صورة (الأقدم بيتشال). مفيش أي تحميل مسبق. */
 const MEDIA_CACHE='media-kapsulat-2', MEDIA_MAX=400;
+let __mediaURL=null;
+/* ٢٣ ديسمبر ٢٠٢٦: صورة الكبسولة المفتوحة بتتقدّم من الكاش لو موجودة (blob) عشان تفتح أوفلاين.
+   السبب: نطاق العامل /kapsulat/ بس، فمابيشوفش طلبات /kapsulat-media/ أبدًا.
+   أي فشل هنا بيتبلع والصورة بترجع للتحميل العادي. */
+async function useCachedImage(id){
+  const im=document.getElementById('im');
+  if(!im||!id||!window.caches) return;
+  try{
+    const c=await caches.open(MEDIA_CACHE);
+    const r=await c.match(MB+'img/'+id+'.webp');
+    if(!r) return;
+    const b=await r.blob();
+    if(__mediaURL){try{URL.revokeObjectURL(__mediaURL);}catch(e){}}
+    __mediaURL=URL.createObjectURL(b);
+    im.src=__mediaURL;
+  }catch(e){}
+}
+try{addEventListener('pagehide',function(){if(__mediaURL){try{URL.revokeObjectURL(__mediaURL);}catch(e){}}});}catch(e){}
 function cacheOne(id){
   if(!window.caches||!id) return;
   const urls=[MB+'img/'+id+'.webp', MB+'th/'+id+'.webp'];
