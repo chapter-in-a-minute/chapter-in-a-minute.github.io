@@ -16,6 +16,12 @@
     return ROOT;
   }
   function box(){ var r = mount(); return r ? r.getElementById('bcsec') : null; }
+  function syncTheme(){
+    var r = ROOT; if (!r) return;
+    var el = r.getElementById('bcsec'); if (!el) return;
+    var t = document.documentElement.getAttribute('data-theme') || document.body.getAttribute('data-theme') || '';
+    if (t) el.setAttribute('data-theme', t); else el.removeAttribute('data-theme');
+  }
   var ready = fetch(BASE + 'bc-index.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(j){
     D = j.meta || {}; D.books_n = D.books_n; HEAD = D.head || '';
     K = j.keys || [];
@@ -234,11 +240,14 @@ function syncSections(){
   return isB;
 }
 window.addEventListener('hashchange', function(){
-  if (syncSections() && /^#\/b/.test(location.hash||'')) show();
+  if (syncSections() && /^#\/b/.test(location.hash||'')) { show(); syncTheme(); }
 });
 ready.then(function(){
   if (!location.hash) { location.hash = '#/b/'; }
   var isB = syncSections();
+  syncTheme();
+  try { new MutationObserver(syncTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','class']}); } catch(e){}
+  try { new MutationObserver(syncTheme).observe(document.body, {attributes:true, attributeFilter:['data-theme','class']}); } catch(e){}
   if (isB) show();
 });
 

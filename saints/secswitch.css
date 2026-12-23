@@ -17,3 +17,10 @@ body[data-theme="dark"] #bcsec{background:#161616}
 
 /* هيدر كل القديسين ما يظهرش في وضع قسم الكتاب المقدس */
 body.bc-mode header.top,body.bc-mode #app{display:none!important}
+/* مساحة آمنة لزر الرجوع لفوق: ما يغطّيش المحتوى ولا التبويبات */
+#bcsec .col{padding-bottom:104px}
+#bcsec main.view{padding-bottom:24px}
+@media (max-width:360px){#bcsec .col{padding-bottom:120px}}
+
+/* زر الرجوع لفوق بتاع كل القديسين ما يغطّيش محتوى قسم الكتاب المقدس */
+body.bc-mode #v7top{display:none!important}
