@@ -16,6 +16,13 @@
     return ROOT;
   }
   function box(){ var r = mount(); return r ? r.getElementById('bcsec') : null; }
+  function hideUp(){
+    var all = document.querySelectorAll('body *');
+    for (var i=0;i<all.length;i++){
+      var e = all[i];
+      if (e.children.length===0 && e.textContent && e.textContent.trim()==='\u2191') e.style.display='none';
+    }
+  }
   function syncTheme(){
     var r = ROOT; if (!r) return;
     var el = r.getElementById('bcsec'); if (!el) return;
@@ -234,13 +241,18 @@ function syncSections(){
   if (!a || !b) return isB;
   a.hidden = isB; b.hidden = !isB;
   document.body.classList.toggle('bc-mode', isB);
+  var isPage = isB && /^#\/b\/c\//.test(location.hash||'');
+  document.body.classList.toggle('bc-page', isPage);
+  if (isPage) hideUp();
   if (sw) Array.prototype.forEach.call(sw.querySelectorAll('a'), function(x){
     x.setAttribute('aria-current', x.getAttribute('data-s') === (isB ? 'b' : 's') ? 'true' : 'false');
   });
   return isB;
 }
 window.addEventListener('hashchange', function(){
-  if (syncSections() && /^#\/b/.test(location.hash||'')) { show(); syncTheme(); }
+  var inB = syncSections();
+  document.body.classList.toggle('bc-page', inB && /^#\/b\/c\//.test(location.hash||''));
+  if (inB && /^#\/b/.test(location.hash||'')) { show(); syncTheme(); }
 });
 ready.then(function(){
   if (!location.hash) { location.hash = '#/b/'; }
@@ -248,7 +260,12 @@ ready.then(function(){
   syncTheme();
   try { new MutationObserver(syncTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','class']}); } catch(e){}
   try { new MutationObserver(syncTheme).observe(document.body, {attributes:true, attributeFilter:['data-theme','class']}); } catch(e){}
-  if (isB) show();
+  try {
+    var mo = new MutationObserver(function(){ if (document.body.classList.contains('bc-page')) hideUp(); });
+    mo.observe(document.body, {childList:true, subtree:true});
+    if (document.body.classList.contains('bc-page')) hideUp();
+  } catch(e){}
+  if (isB) { show(); setTimeout(function(){ if (document.body.classList.contains('bc-page')) hideUp(); }, 400); }
 });
 
 })();
