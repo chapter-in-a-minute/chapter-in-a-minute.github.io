@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'part4-20261223-140442';
+const BUILD = 'part4-20261223-141858';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -155,7 +155,8 @@ const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 't
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-var ASSETS = ['/vcons.css?v=1',
+var ASSETS = ['./sfx/turn12.mp3', './sfx/turn12.ogg', './sfx/turn12.webm',
+  '/vcons.css?v=1',
   '/part4/p48.css?v=part4-20261221-154046','./', './index.html', './app.css', './app.js', './gold.css?v=part4-20261220-2321', './appbar.css', './appbar.js', './data.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',

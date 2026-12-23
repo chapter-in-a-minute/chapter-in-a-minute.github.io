@@ -22,7 +22,7 @@
   'use strict';
   if (w.PageTurn) return;
 
-  var DUR = 984;                       /* = مدة صوت التقليب بالظبط */
+  var DUR = 690;                       /* = مدة صوت التقليب بالظبط */
   var STAT = { cloneMs: 0, pinMs: 0, backMs: 0, turns: 0 };
   var shot = null, wrap = null, backDone = 0;
 

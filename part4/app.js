@@ -3,7 +3,7 @@
 
 /* ثوابت التقليب — أي تعديل جاي في سطر واحد (أبونا ١٤ ديسمبر ٢٠٢٦):
    المدة ١٢٠٠ms · الصوت ٥٥٪ من صوت الجهاز */
-const FLIP_DURATION = 984;
+const FLIP_DURATION = 690;
 const FLIP_VOLUME = 0.55;
 try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms'); } catch (e) { }
 

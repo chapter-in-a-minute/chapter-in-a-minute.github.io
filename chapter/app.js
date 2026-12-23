@@ -1925,8 +1925,8 @@ let lhIdx = store.get('ekhah-lh.v2', null);
 if (lhIdx === null) { const o = store.get('ekhah-lh.v1', 1); lhIdx = Math.min(3, Math.max(0, o)) + 3; }
 lhIdx = Math.min(LHS.length - 1, Math.max(0, lhIdx));
 let rmode = !!store.get('ekhah-rmode.v1', false);
-let sndOn = !!store.get('ekhah-snd.v1', false);   /* صوت تقليب الورق — مقفول افتراضيًا */
-const LEAF_MS = 984;                              /* = مدة sfx/turn.mp3 الأصلية بالظبط (0.984 ثانية) */
+let sndOn = !!store.get('ekhah-snd.v1', true);    /* صوت تقليب الورق — شغّال افتراضيًا زي باقي التطبيقات */
+const LEAF_MS = 690;                              /* = مدة sfx/turn.mp3 الحالية بالظبط (0.690 ثانية) */
 let selVerses = {};
 function applyRead() {
     document.documentElement.style.setProperty('--lh', LHS[lhIdx]);

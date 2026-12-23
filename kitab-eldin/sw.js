@@ -140,7 +140,7 @@
 })();
 
 /* ===== كود التطبيق ===== */
-const BUILD = 'kitab-eldin-20261223-095337';
+const BUILD = 'kitab-eldin-20261223-141858';
 
 /* طلب متجاوز لكاش المتصفح والـCDN — للشبكة بس، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -152,7 +152,8 @@ const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="ut
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
 /* كل ملفات التطبيق — ١٩ ملف، مفيش أي طلب شبكة وقت الفتح */
-var ASSETS = ['/vcons.css?v=1',
+var ASSETS = ['./sfx/turn12.mp3', './sfx/turn12.ogg', './sfx/turn12.webm',
+  '/vcons.css?v=1',
   './',
   './index.html',
   './assets/app.css', './gold.css?v=kd-20261220-2203',

@@ -734,7 +734,7 @@ html[data-theme="dark"]{--ayah-long:#C9A2AB}
    الورقة الحالية بتتقلب على حافة المفصلة (يمين للتقليب لقدام، شمال للرجوع)
    مع حافة مدوّرة وظل بيتحرك مع الطيّة، والصفحة الجديدة بتستقر من تحت الورقة.
    المدة = --fold (٩٨٤ms) = مدة صوت التقليب. transform/opacity بس. */
-:root{--fold:984ms}
+:root{--fold:690ms}
 .reader{backface-visibility:hidden}
 .foldwrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90;contain:layout paint}
 .foldwrap .rdghost{animation:none!important;box-shadow:0 26px 54px rgba(60,40,20,.3);will-change:transform,opacity;transform-style:preserve-3d;pointer-events:none}

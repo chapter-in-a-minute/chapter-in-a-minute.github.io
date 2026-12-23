@@ -15,7 +15,7 @@
 
   var K_SET = 'kd.v1.settings', K_HIST = 'kd.v1.hist';
   var FLIP_VOLUME = 0.55;          /* نفس مستوى صوت التقليب في «تسبيح» */
-  var FLIP_DURATION = 984;         /* نفس مدة الحركة/الصوت في «تسبيح» (ms) */
+  var FLIP_DURATION = 690;         /* نفس مدة الحركة/الصوت في «تسبيح» (ms) */
   try{ document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms'); }catch(e){}
   var APPNAME = 'كتاب الدين';
   var INTRO = 'مقدمة الفصل';

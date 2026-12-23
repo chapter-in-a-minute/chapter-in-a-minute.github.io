@@ -212,7 +212,7 @@ a.tile .cv{position:absolute;top:6px;inset-inline-end:8px;font-size:.62rem;color
    الحرف على الصفحة اللي تحتها وبيخف في الآخر. المدة ٩٨٤ مللي زي الصوت.
    transform/opacity/clip-path بس · مفيش أي لمس للنص ولا للاتجاه.
    ══════════════════════════════════════════════════════════════ */
-:root{--fold:984ms}
+:root{--fold:690ms}
 .foldwrap{position:fixed;left:0;right:0;top:0;height:100%;overflow:hidden;pointer-events:none;z-index:40;contain:layout paint}
 .turnsheet{position:absolute;perspective:2400px;perspective-origin:50% 50%;transform-style:preserve-3d}
 /* ظلّ الورقة على الصفحة اللي تحتها — شريط بيمشي مع الحرف الحر وبيخف في الآخر */
