@@ -1,0 +1,229 @@
+/* قسم الكتاب المقدس داخل كل القديسين — ريندرر bible-characters متوصّل بالفهرس والأجزاء */
+(function(){
+  var D = {}, K = [], P = {}, HEAD = '', IX = {}, loaded = {}, BASE = '';
+  var ready = fetch(BASE + 'bc-index.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(j){
+    D = j.meta || {}; D.books_n = D.books_n; HEAD = D.head || '';
+    K = j.keys || [];
+    (j.items||[]).forEach(function(it){ IX[it.k] = it; });
+    (j.keys||[]).forEach(function(k){ var it = IX[k]; P[k] = { name: it.n, kick: it.k2, epi: it.e, g: it.g, __c: it.c }; });
+    return j;
+  });
+  function chunkOf(k){ return IX[k] ? IX[k].c : 0; }
+  function loadChunk(c){
+    if (!c) return Promise.reject(new Error('no chunk'));
+    if (loaded[c]) return loaded[c];
+    var name = BASE + 'bc-c' + String(c).padStart(2, '0') + '.json';
+    loaded[c] = fetch(name, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(part){ Object.keys(part).forEach(function(k){ P[k] = part[k]; }); return part; });
+    return loaded[c];
+  }
+  function full(k){ return P[k] && P[k].about ? Promise.resolve(P[k]) : loadChunk(chunkOf(k)).then(function(){ return P[k]; }); }
+  var CHUNK = 120;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function head(chip){ return HEAD.replace('data-chip=""','data-chip="'+esc(chip||'')+'"'); }
+  function fig(verse, epi){
+    var t = verse || '';
+    var m = t.match(/^«([\s\S]*)»\s*\((.*)\)\s*$/);
+    var body = m ? m[1] : t, ref = m ? m[2] : '';
+    var isVerse = !!m;
+    if (!isVerse) { body = epi || ''; }
+    return '<figure class="pt"><div style="aspect-ratio:2/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 22px;text-align:center;background:var(--es)">'
+      +'<span style="color:var(--gold,#b08a3a);opacity:.85;line-height:0">'+D.orn.replace('width="92" height="92"','width="46" height="46"')+'</span>'
+      +'<p style="margin:0;font-family:var(--head);font-size:16px;line-height:1.75;color:var(--ink);max-width:34em">'+(isVerse?'«'+esc(body)+'»':esc(body))+'</p>'
+      +(ref?'<span style="font-family:var(--head);font-size:12.5px;color:var(--ink2)">'+esc(ref)+'</span>':'')
+      +'</div></figure>';
+  }
+
+  function home(){
+    var feat = (D.featured||[]).map(function(f){
+      return '<a class="card" href="#/c/'+f[0]+'"><span class="av">'+esc(f[1].charAt(0))+'</span>'
+        +'<span class="nm">'+esc(f[1])+'</span><span class="bk">'+esc(f[2])+'</span></a>';
+    }).join('');
+    return head('')+'<main class="wrap tn view" id="v-home" style="--h:40"><div class="col">'
+    +'<div class="hero"><div class="wrap">'
+    +'<div class="kick">دليل الكتاب المقدس</div>'
+    +'<p>سيرة كل شخصية بمراجعها: معنى الاسم، القصة، الأحداث، والدرس. اختر طريقة العرض:</p>'
+    +'<div class="stats"><span class="pill">'+K.length+' شخصية</span><span class="pill">'+(D.books_n||73)+' سفرًا</span><span class="pill">0 مقروءة</span></div>'
+    +'<p style="margin:12px 0 0;font-family:var(--head);font-size:13.5px;line-height:1.9;color:var(--ink2)">العهد القديم · العهد الجديد · الأسفار القانونية الثانية</p>'
+    +'</div></div>'
+    +'<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:18px">'
+    +'<a class="card" href="#/b/time"><span class="av">'+D.clock+'</span><span class="nm">ترتيب زمني</span></a>'
+    +'<a class="card" href="#/b/alpha"><span class="av">'+D.list+'</span><span class="nm">ترتيب أبجدي</span></a>'
+    +'</div>'
+    +'<p class="lead">يكبر الدليل مع استمرار البحث، وتُضاف الشخصيات الجديدة تلقائيًا عند التحديث.</p>'
+    +(feat?'<section class="sec" data-open="1"><h2><button class="sech"><span class="st">شخصيات يبدأ بها</span>'
+      +'<small class="si">'+D.featured.length+' صفحات مختارة</small><i class="chev" aria-hidden="true"></i></button></h2>'
+      +'<div class="secb"><div class="grid" style="margin:12px 0 6px">'+feat+'</div></div></section>':'')
+    +'</div></main>';
+  }
+
+  function order(mode){
+    if (mode==='alpha') return K.slice().sort(function(a,b){return ((IX[a]&&IX[a].n)||'').localeCompare((IX[b]&&IX[b].n)||'','ar');});
+    return K;
+  }
+  var shown = 0;
+  function cards(ks){
+    return ks.map(function(k){
+      var p = IX[k] || {};
+      return '<a class="card" href="#/b/c/'+k+'"><span class="av">'+esc((p.n||'?').charAt(0))+'</span>'
+        +'<span class="nm">'+esc(p.n)+'</span><span class="bk">'+esc(p.k2)+'</span></a>';
+    }).join('');
+  }
+  function privacy(){
+    return head('الخصوصية')+'<main class="wrap tn view" style="--h:40"><div class="col">'
+    +'<a class="back" href="#/b/">→ الرئيسية</a>'
+    +'<div class="hero"><div class="wrap"><div class="kick">الخصوصية</div>'
+    +'<p>هذا الدليل يعمل كملف واحد على جهازك، ولا يجمع شيئًا عنك.</p></div></div>'
+    +'<section class="sec" data-open="1"><h2><button class="sech"><span class="st">ما لا يفعله التطبيق</span>'
+    +'<small class="si">بلا حساب · بلا تتبّع</small><i class="chev" aria-hidden="true"></i></button></h2>'
+    +'<div class="secb"><div class="facts">'
+    +'<div class="fact f-other"><div class="fl"><span>لا حساب ولا تسجيل</span></div><div class="v">لا يطلب التطبيق بريدًا ولا رقمًا ولا كلمة سر، ولا يرسل شيئًا إلى أي جهة.</div></div>'
+    +'<div class="fact f-other"><div class="fl"><span>لا تتبّع ولا إعلانات</span></div><div class="v">لا تحليلات ولا إعلانات ولا مشاركة لأي معلومة مع طرف ثالث.</div></div>'
+    +'<div class="fact f-other"><div class="fl"><span>يعمل بدون إنترنت</span></div><div class="v">كل النصوص والمراجع داخل الملف نفسه، ويُفتح دون اتصال.</div></div>'
+    +'<div class="fact f-other"><div class="fl"><span>ما يُحفظ على جهازك</span></div><div class="v">تفضيل الوضع الليلي وحجم الخط فقط، ويبقى في متصفحك.</div></div>'
+    +'</div></div></section>'
+    +'</div></main>';
+  }
+
+  function list(mode){
+    var ks = order(mode); shown = Math.min(CHUNK, ks.length);
+    return head(mode==='alpha'?'ترتيب أبجدي':'ترتيب زمني')
+      +'<main class="wrap tn view" id="v-list" style="--h:40"><div class="col">'
+      +'<a class="back" href="#/b/">→ الرئيسية</a>'
+      +'<div class="hero"><div class="wrap"><div class="kick">'+(mode==='alpha'?'ترتيب أبجدي':'ترتيب زمني')+'</div>'
+      +'<p>'+ks.length+' شخصية · اضغط الاسم لصفحته</p></div></div>'
+      +'<div class="grid" id="lg" style="margin-top:16px">'+cards(ks.slice(0,shown))+'</div>'
+      +(ks.length>shown?'<div class="acts"><button class="act" id="more">المزيد · '+ks.length+' شخصية</button></div>':'')
+      +'</div></main>';
+  }
+  function more(mode){
+    var ks = order(mode), g = document.getElementById('lg'); if(!g) return;
+    var next = ks.slice(shown, shown+CHUNK); shown += next.length;
+    g.insertAdjacentHTML('beforeend', cards(next));
+    if (shown >= ks.length){ var b = document.getElementById('more'); if(b) b.parentNode.remove(); }
+    else { var b2 = document.getElementById('more'); if(b2) b2.textContent = 'المزيد · '+ks.length+' شخصية'; }
+  }
+
+  function ltrn(s){ return String(s).replace(/([0-9\u0660-\u0669]+)\s*:\s*([0-9\u0660-\u0669]+)/g,
+      '<span dir="ltr" style="unicode-bidi:isolate">$1:$2</span>'); }
+  function fact(cls, title, body, open){
+    var h = title ? '<div class="fl"'+(open===false?' aria-expanded="false"':'')+'><span>'+esc(title)+'</span></div>' : '';
+    return '<div class="fact '+cls+'">'+h+'<div class="v">'+body+'</div></div>';
+  }
+  function page(k){
+    var p = P[k]; if(!p || !p.about) return home();
+    var idx = K.indexOf(k), nx = idx>=0 && idx+1<K.length ? K[idx+1] : null;
+    var scr = (p.pills&&p.pills[1]) ? String(p.pills[1]).replace('أول ذكر: ','') : '';
+    var mScr = scr.match(/^(.*?)\s*([0-9\u0660-\u0669]+\s*[\u2013\u2014\-]\s*[0-9\u0660-\u0669]+)$/);
+    var scrBook = mScr ? mScr[1] : scr, scrRange = mScr ? mScr[2].replace(/\s*[\u2014\-]\s*/,'–') : '';
+    var pills = (p.pills||[]).filter(function(x){return x!==scr;}).map(function(x){var t=String(x); if(p.g==='f') t=t.replace('باسمه','باسمها');return '<span class="cbchip">'+esc(t)+'</span>';}).join('');
+    var book = scr ? scr.split(' ')[0] : '';
+    var intro = fact('f-name','هويته', esc(p.epi))
+      + fact('f-time','موضعه في الكتاب', esc(p.kick))
+      + fact('f-refs','الآية المفتاح', esc(p.verse));
+    (p.about||[]).forEach(function(s,i){ intro += fact('f-other', i? 'من سيرته ('+(i+1)+')':'من سيرته', ltrn(esc(s))); });
+    var voice = (p.voice||[]).map(function(s){return '<p style="margin:0 0 10px">'+esc(s)+'</p>';}).join('');
+    var pts = (p.points||[]).map(function(x,i){
+      return fact('f-other', (i+1)+'. '+x[0], ltrn(esc(x[1]))+' <button class="rv" dir="ltr">('+esc(x[2])+')</button>');
+    }).join('');
+    var kin = (p.family||[]).map(function(f){return fact('f-other', f[0], ltrn(esc(f[1])));}).join('');
+    var qs = (p.quotes||[]).length
+      ? p.quotes.map(function(q){return fact('f-other','', '«'+esc(q[0])+'»<br><b>'+esc(q[1])+'</b>، '+esc(q[2]));}).join('')
+      : '<p class="kempty">لا يوجد قول لأب من الآباء في هذا الاسم؛ والكتاب نفسه سكت عنه بعد موضعه، فلم نُضف شيئًا من عندنا.</p>';
+    var vs = (p.verses||[]).map(function(v){return fact('f-refs', v[0], ltrn(esc(v[1])));}).join('');
+    var src = (p.sources||[]).map(function(s){return '<p style="margin:0 0 10px">'+ltrn(esc(s))+'</p>';}).join('');
+    var tabs = [['intro','التعريف'],['voice','بكلماته'],['points','النقاط'],['kin','العائلة'],['quotes','الأقوال'],['verses','الآيات'],['src','المصادر']];
+    var tabbar = tabs.map(function(t,i){return '<button class="tab" data-t="'+t[0]+'" aria-current="'+(i===0?'true':'false')+'">'+t[1]+'</button>';}).join('');
+    function sec(id, title, sub, inner){
+      return '<section class="sec" data-sec="'+id+'" data-open="1"'+(id==='intro'?'':' hidden')+'><h2><button class="sech">'
+        +'<span class="st">'+title+'</span><small class="si">'+esc(sub)+'</small><i class="chev" aria-hidden="true"></i></button></h2>'
+        +'<div class="secb">'+inner+'</div></section>';
+    }
+    var nv = (p.verses||[]).length;
+    var nvt = nv===1?'آية واحدة':nv===2?'آيتان':nv<=10?nv+' آيات':nv+' آية';
+    var pocc = (p.pills&&p.pills[0]) ? String(p.pills[0]).replace(p.g==='f'?' باسمها':' باسمه','') : '';
+    if (String((p.pills||[''])[0]).indexOf('له سفر باسمه')===0 || !/[0-9]/.test(pocc)) pocc='';
+    var kcard = '<button class="kcard" id="kcard" type="button">'+D.kico
+      +'<span class="ktx"><b>خريطة القراية</b><small>'+nvt+' كاملة بالنص'+(pocc?' · مختارة من '+pocc+(p.g==='f'?' باسمها':' باسمه'):'')+'</small></span>'
+      +'<i class="chev" aria-hidden="true"></i></button>';
+    return head(p.name)+'<main class="wrap tn view" style="--h:'+(p.h||168)+'"><div class="col">'
+      +'<a class="back" href="#/b/time">→ كل الشخصيات</a>'
+      + fig(p.verse, p.epi)
+      +'<div class="ch-hero"><div class="era-tag">'+esc(p.kick)+'</div><h1>'+esc(p.name)+'</h1>'
+      +''
+      +'<span class="cbl">'+(p.books?'<span class="cbchip">الأسفار: '+esc(p.books)+'</span>'+(p.other_books?'<span class="cbchip">مذكور في '+(p.other_books==1?'سفر آخر':p.other_books==2?'سفرين آخرين':p.other_books<=10?p.other_books+' أسفار أخرى':p.other_books+' سفرًا آخر')+'</span>':''):(book?'<a class="cbchip" href="#/b/time">'+esc(book)+'</a>':''))+pills+'</span>'
+      +'</div>'
+      +'<div class="acts"><button class="act" id="fv" aria-pressed="false">☆ مفضلة</button>'
+      +'<button class="act" id="rd" aria-pressed="false">علّم كمقروءة</button>'
+      +'<button class="act" id="cmpb">⇄ قارن</button></div>'
+      +'<nav class="tabs" id="tabs" aria-label="أقسام الصفحة" data-subbar="">'+tabbar+'</nav>'
+      + kcard
+      + sec('intro','التعريف','هويته · موضعه · آية مفتاحه','<div class="facts">'+intro+'</div>')
+      + sec('voice','بكلماته','ما يقوله الكتاب عنه','<div class="secb" style="border:0;background:none;box-shadow:none;padding:0">'+voice+'</div>')
+      + sec('points','النقاط',(p.points||[]).length+' مقطعًا من النص','<div class="facts">'+pts+'</div>')
+      + sec('kin','العائلة','القرابة','<div class="facts">'+kin+'</div>')
+      + sec('quotes','الأقوال','أقوال الآباء','<div class="facts">'+qs+'</div>')
+      + sec('verses','الآيات',(p.verses||[]).length+' آية','<div class="facts">'+vs+'</div>')
+      + sec('src','المصادر','النص والتفسير','<div class="secb" style="border:0;background:none;box-shadow:none;padding:0">'+src+'</div>')
+      +(nx?'<nav class="pn" aria-label="التنقل"><span></span><a class="nx" href="#/b/c/'+nx+'"><small>التالي ←</small><b>'+esc((IX[nx]||{}).n||'')+'</b></a></nav>':'')
+      +'</div></main>';
+  }
+
+  function bind(mode){
+    var tabs = document.querySelectorAll('#tabs .tab');
+    Array.prototype.forEach.call(tabs, function(t){ t.addEventListener('click', function(){
+      Array.prototype.forEach.call(tabs, function(x){ x.setAttribute('aria-current', x===t?'true':'false'); });
+      Array.prototype.forEach.call(document.querySelectorAll('section.sec'), function(s){
+        s.hidden = (s.getAttribute('data-sec') !== t.getAttribute('data-t'));
+      });
+    });});
+    var m = document.querySelector('.moon');
+    if (m) m.addEventListener('click', function(){
+      var d = document.documentElement;
+      if (d.getAttribute('data-theme')==='dark') d.removeAttribute('data-theme'); else d.setAttribute('data-theme','dark');
+    });
+    var moreBtn = document.getElementById('more');
+    if (moreBtn) moreBtn.addEventListener('click', function(){ more(mode); });
+  }
+
+  function show(){
+    var h = location.hash || '#/b/', host = document.getElementById('bcsec');
+    if (!host) return;
+    var m = h.match(/^#\/b\/c\/(.+)$/);
+    if (m) {
+      var k = m[1];
+      host.innerHTML = '<div class="wrap" style="padding:24px 16px;font-family:var(--head)">… جارٍ التحميل</div>';
+      full(k).then(function(p){
+        if (!p) { host.innerHTML = home(); bind(); return; }
+        host.innerHTML = page(k); bind();
+      }).catch(function(){ host.innerHTML = '<div class="wrap" style="padding:24px 16px">تعذّر تحميل الصفحة. جرّب تاني.</div>'; });
+      window.scrollTo(0,0); return;
+    }
+    if (h==='#/b/time') { host.innerHTML = list('time'); bind('time'); }
+    else if (h==='#/b/alpha') { host.innerHTML = list('alpha'); bind('alpha'); }
+    else if (h==='#/b/privacy') { host.innerHTML = privacy(); }
+    else { host.innerHTML = home(); }
+    window.scrollTo(0,0);
+  }
+
+/* ===== مفتاح القسمين: يبدّل بين #app (السنكسار) و#bcsec (الكتاب المقدس) ===== */
+function syncSections(){
+  var isB = /^#\/b/.test(location.hash || '');
+  var a = document.getElementById('app'), b = document.getElementById('bcsec'), sw = document.getElementById('secswitch');
+  if (!a || !b) return isB;
+  a.hidden = isB; b.hidden = !isB;
+  if (sw) Array.prototype.forEach.call(sw.querySelectorAll('a'), function(x){
+    x.setAttribute('aria-current', x.getAttribute('data-s') === (isB ? 'b' : 's') ? 'true' : 'false');
+  });
+  return isB;
+}
+window.addEventListener('hashchange', function(){
+  if (syncSections() && /^#\/b/.test(location.hash||'')) show();
+});
+ready.then(function(){
+  if (!location.hash) { location.hash = '#/b/'; }
+  var isB = syncSections();
+  if (isB) show();
+});
+
+})();

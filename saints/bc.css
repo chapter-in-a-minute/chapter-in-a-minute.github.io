@@ -212,3 +212,12 @@ html{font-size:120%!important}#bcsec /* ── tablet fix 2026-12-17: landing sc
 a:focus-visible, #bcsec button:focus-visible, #bcsec [tabindex]:focus-visible, #bcsec [role="button"]:focus-visible{
   outline:3px solid var(--gold,#b08a3a)!important;outline-offset:3px;border-radius:inherit}#bcsec html[data-theme="night"] a:focus-visible, #bcsec html[data-theme="night"] button:focus-visible, #bcsec html[data-theme="night"] [tabindex]:focus-visible, #bcsec html[data-theme="night"] [role="button"]:focus-visible, #bcsec html[data-theme="dark"] a:focus-visible, #bcsec html[data-theme="dark"] button:focus-visible, #bcsec html[data-theme="dark"] [tabindex]:focus-visible, #bcsec html[data-theme="dark"] [role="button"]:focus-visible{
   outline-color:var(--gold2,#e5bd6a)!important}
+
+/* ===== مفتاح القسمين ===== */
+#secswitch{display:flex;gap:8px;padding:10px 12px;background:var(--es,#f5efe3);border-bottom:1px solid #e4dbc7;font-family:var(--head,"BCX Markazi",system-ui);position:relative;z-index:5}
+#secswitch a{flex:1;text-align:center;text-decoration:none;padding:9px 10px;border-radius:999px;border:1px solid #d9cbb0;background:#fff;color:#7a1f2b;font-size:15px;line-height:1.4}
+#secswitch a[aria-current="true"]{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
+body[data-theme="dark"] #secswitch{background:#1b1b1b;border-bottom-color:#333}
+body[data-theme="dark"] #secswitch a{background:#242424;color:#e9c9cf;border-color:#3a3a3a}
+body[data-theme="dark"] #secswitch a[aria-current="true"]{background:#8d2434;color:#fff;border-color:#8d2434}
+#bcsec{background:var(--bg,#f5efe3);min-height:100dvh}
