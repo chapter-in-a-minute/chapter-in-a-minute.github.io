@@ -36,6 +36,17 @@
     font-weight: 400 700;
     font-display: swap;
   }
+  /* CSU Avva Shenouda (SIL OFL 1.1) — drawn for Coptic service books; self-hosted, no external CDN.
+     Licence text sits beside the files: /fonts/avva-shenouda-OFL.txt */
+  @font-face {
+    font-family: "CSU Avva Shenouda";
+    src: url("/fonts/avva-shenouda-400.woff2") format("woff2"),
+         url("/fonts/avva-shenouda-400.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0300-0305, U+03E2-03EF, U+2C80-2CFF;
+  }
 
   :root {
     /* ---------- spacing (4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 px) ---------- */
@@ -53,7 +64,7 @@
     /* ---------- type ---------- */
     --font-ui: "HubPlex", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
     --font-read: "AmiriRead", "Amiri", "NaskhFallback", "Noto Naskh Arabic", serif;
-    --font-cop: "Noto Sans Coptic", "Antinoou", "Segoe UI Historic", "FreeSerif", serif;
+    --font-cop: "CSU Avva Shenouda", "Noto Sans Coptic", "AmiriRead", "NaskhFallback", "Segoe UI Historic", "FreeSerif", serif;
 
     --fs-title: 1.625rem;
     --lh-title: 1.5;

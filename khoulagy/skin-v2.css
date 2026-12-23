@@ -323,7 +323,7 @@ html body .reading .c2.one .c2col .rl{margin:0 0 12px;padding:8px 12px 8px 10px}
 @font-face{font-family:"NotoCoptic";font-style:normal;font-weight:400;font-display:swap;
   src:url("fonts/noto-coptic-400.woff2") format("woff2")}
 html body .reading .c2cp.cop,html body .reading .c2cp.cop p{
-  font-family:"NotoCoptic","TasbehNaskh","HubPlex",serif;font-size:calc(20px * var(--fs) / 100);
+  font-family:"CSU Avva Shenouda","NotoCoptic","TasbehNaskh","HubPlex",serif;font-size:calc(20px * var(--fs) / 100);
   line-height:2.0;direction:ltr;text-align:left}
 html body .reading .c2.one .c2cp.cop p{font-size:calc(23px * var(--fs) / 100)}
 /* النص القبطي ما بيتقطعش في نص الكلمة */
