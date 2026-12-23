@@ -92,6 +92,10 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   let done = ls('occ-done.v1', []);
   let fs = ls('occ-fs.v1', 1.05);
   const LM = [.7, .8, .9, 1, 1.15, 1.3], LD = 3; let lh = ls('occ-lh.v1', LD); if (!(lh >= 0 && lh < LM.length)) lh = LD;
+  /* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦): بنخزّن القيمة الحقيقية — المعروض = الحقيقي ÷ ١٫٤ */
+  let fsR = ls('occ-fsr.v1', 140); if (!(fsR >= 70 && fsR <= 280)) fsR = 140;
+  let lhR = ls('occ-lhr.v1', 1.4); if (!(lhR >= 1.12 && lhR <= 2.1)) lhR = 1.4;
+  const fsCss = () => (fsR * 0.0075).toFixed(3);
   const pc = f => Math.round(f / 1.05 * 100) + '%';
   const key = (a, b, c) => a + '.' + b + '.' + c;
   const total = t => t.s.length;
@@ -102,7 +106,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const zbar = () => `<div class="zb zrow" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">A−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">A+</button></div>`;
   const applyZoom = () => {
     const sc = document.querySelector('.sermon');
-    if (sc) { sc.style.setProperty('--fs', fs + 'rem'); document.documentElement.style.removeProperty('--oz'); }
+    if (sc) { sc.style.setProperty('--fs', fsCss() + 'rem'); document.documentElement.style.removeProperty('--oz'); }
     else document.documentElement.style.setProperty('--oz', (fs / 1.05).toFixed(3));
     document.querySelectorAll('.zv').forEach(z => { z.textContent = pc(fs); });
   };
@@ -179,8 +183,8 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     sv('occ-last.v1', k);
     const isF = fav.includes(k);
     let h = head(t.n, s.name, '#/t/' + sid + '/' + ti);
-    h += `<div class="sermon" style="--fs:${fs}rem;--lm:${LM[lh]}"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p><h2>${esc(x.t)}</h2>
-    <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><span class="zb" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">A−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">A+</button></span><button class="ib lhb" data-a="lh" aria-label="تباعد الأسطر">↕ التباعد</button></div>`;
+    h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(2)}"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p><h2>${esc(x.t)}</h2>
+    <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><span class="bawwhl" role="group" aria-label="ضبط الكتابة">${window.BAWWhl ? BAWWhl.html('fs', fsR) + BAWWhl.html('lh', lhR) : ''}</span></div>`;
     let elN = 0;
     x.items.forEach((it, n) => {
       const cls = it.v ? 'verse' : (it.w ? 'fa' : (it.s === 'الهدف' ? 'aim' : (it.s === 'الاتجاه' ? 'dir' : '')));
@@ -206,6 +210,11 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     else h = home();
     $app.innerHTML = `<div class="wrap">${h}</div>`;
     applyZoom();
+    if (window.BAWWhl) BAWWhl.init($app, (kind, v) => {
+      const sc = document.querySelector('.sermon');
+      if (kind === 'fs') { fsR = v; sv('occ-fsr.v1', fsR); if (sc) sc.style.setProperty('--fs', fsCss() + 'rem'); }
+      else { lhR = v; sv('occ-lhr.v1', lhR); if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2)); }
+    });
     window.scrollTo(0, 0);
     document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       const a = b.dataset.a, k = key(p[1], p[2], p[3]);

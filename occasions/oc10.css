@@ -45,3 +45,7 @@ html body .totop:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not
   align-items:center!important;
   justify-content:center!important;
 }
+
+/* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦): البكرتين في صف واحد جوّه شريط العظة */
+.sermon .tools .bawwhl{flex:1 1 100%;display:flex;gap:10px;justify-content:center;align-items:center;min-width:0}
+.sermon .tools .bawwhl .whl{flex:0 0 auto}
