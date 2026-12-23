@@ -680,3 +680,42 @@
     display: none;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v2 · ستارة الرئيسية وقت القراءة — قرار أبونا (٢٣/١٢ ١٠:٢٩ م): التقلّص
+   الستارة تبدأ متقلّصة: شعار ٣٢px + العنوان في صف واحد، وسطر الإشراف
+   يظهر مع الطلوع لفوق مع الستارة الكاملة. مفيش حذف ومفيش تصغير خط.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-reading="1"] header.aerf-hdr.top{
+  min-height:0!important;
+  padding:0 14px!important;
+}
+html[data-reading="1"] header.aerf-hdr.top .hwrap{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:8px!important;
+  padding:0!important;
+}
+html[data-reading="1"] header.aerf-hdr.top .hwrap .ib,
+html[data-reading="1"] header.aerf-hdr.top .hwrap .ib img{
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+}
+html[data-reading="1"] header.aerf-hdr.top .hwrap #subline{display:none!important}
+html[data-reading="1"] header.aerf-hdr.top .hwrap h1{margin:0!important;line-height:1.1!important}
+html[data-reading="1"] header.aerf-hdr.top .hwrap .rule{display:none!important}
+/* ترتيب صف الستارة المتقلّصة: الشعار يمين، العنوان جنبه، زر الوضع في الطرف */
+html[data-reading="1"] header.aerf-hdr.top .hwrap .ib{order:0!important}
+html[data-reading="1"] header.aerf-hdr.top .hwrap h1{order:1!important}
+html[data-reading="1"] header.aerf-hdr.top .hwrap #subline{order:2!important}
+html[data-reading="1"] header.aerf-hdr.top .hwrap .thm{
+  position:static!important;
+  inset:auto!important;
+  order:3!important;
+  margin-inline-start:auto!important;
+  flex:0 0 auto!important;
+  inline-size:44px!important;
+  block-size:44px!important;
+}
