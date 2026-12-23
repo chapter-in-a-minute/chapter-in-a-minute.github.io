@@ -5,11 +5,7 @@
    مفيش أي أثر لو السمة مش موجودة.
    ══════════════════════════════════════════════════════════════════════════ */
 html[data-curtain-min="1"] [data-curtain-bar]{
-  min-block-size:44px!important;
-  block-size:44px!important;
-  max-block-size:44px!important;
   padding-block:0!important;
-  overflow:hidden!important;
   align-items:center!important;
 }
 html[data-curtain-min="1"] [data-curtain-bar] .tt i:not([data-curtain-keep]),
@@ -66,3 +62,19 @@ html[data-curtain-min="1"] [data-curtain-bar] .df-tb{
   justify-content:center!important;
 }
 html[data-curtain-min="1"] [data-curtain-bar] .df-tb.zval{min-inline-size:56px!important}
+/* في التقلّص: بلوك الشعار الكبير والسطر الصغير يختفوا، والعنوان والأزرار يفضلوا في صف واحد */
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] > .bar,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] > .hd > small,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] > small,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] .hd small{display:none!important}
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] .tbtn,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] .tbk img,
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-bar][data-curtain-bar] > .bar img{
+  inline-size:40px!important;block-size:40px!important;min-inline-size:40px!important;min-block-size:40px!important;max-block-size:40px!important;
+}
+html[data-curtain-min="1"] [data-curtain-bar] > .hd h1,
+html[data-curtain-min="1"] [data-curtain-bar] .hd h1{
+  font-size:1.05rem!important;
+  line-height:1.2!important;
+  margin:0!important;
+}
