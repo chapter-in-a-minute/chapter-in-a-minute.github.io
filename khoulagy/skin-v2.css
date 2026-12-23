@@ -493,3 +493,44 @@ html[data-theme="night"] body .sec>.sech .bd-sc,html[data-theme="dark"] body .se
   color:#e8c07a!important;-webkit-text-fill-color:#e8c07a!important}
 html[data-theme="night"] body .sec.open>.sech,html[data-theme="dark"] body .sec.open>.sech{
   border-color:#d9b36a!important;box-shadow:0 0 0 2px rgba(217,179,106,.45)!important}
+
+/* ===== ٢٣ ديسمبر ٢٠٢٦ — قرار أبونا: العربي التلت والقبطي التلتين ===== */
+html body .reading .c2{grid-template-columns:1fr 2fr!important}
+html body .reading .c2cap{grid-template-columns:1fr 2fr!important}
+html body .reading .c2.one .c2col{grid-column:1/-1}
+@media (max-width:640px){
+  html body .reading .c2{grid-template-columns:1fr 2fr!important}
+  html body .reading .c2cap{grid-template-columns:1fr 2fr!important}
+  html.c2stack body .reading .c2{grid-template-columns:1fr!important}
+}
+
+/* عنوان القسم: عنوان كتاب، مش زرار ذهبي في نص الصفحة */
+html body #app#app .reading .bd-sech{background:transparent!important;background-image:none!important;
+  border:0!important;border-bottom:1px solid rgba(176,141,63,.45)!important;border-radius:0!important;
+  box-shadow:none!important;min-height:0!important;padding:2px 2px 8px!important;margin:0 0 10px!important}
+html body #app#app .reading .bd-sh{font-size:19px!important;color:#7c2233!important}
+html body #app#app .reading .bd-sc{color:#8a6a1f!important;opacity:.9!important}
+html body #app#app .reading .bd-chev{display:none!important}
+html[data-theme="night"] body #app#app .reading .bd-sech,html[data-theme="dark"] body #app#app .reading .bd-sech{
+  background:transparent!important;border-bottom-color:rgba(217,179,106,.42)!important}
+html[data-theme="night"] body #app#app .reading .bd-sh,html[data-theme="dark"] body #app#app .reading .bd-sh{color:#e8c07a!important}
+
+/* حبات الأدوار بقت مفتاح صغير تحت العنوان، مش صف أزرار فوق العنوان */
+html body .reading .legend{margin:2px 0 10px!important;justify-content:flex-start;gap:5px}
+html body .reading .legend .lg{min-height:30px;padding:0 9px;font-size:10.5px}
+
+/* مقاسات الخط بعد نسبة التلت/التلتين: العربي أضيق فخطه أصغر، والقبطي أوسع فخطه أكبر */
+@media (max-width:640px){
+  html body .reading .c2col{--v7-fs:15px}
+  html body .reading .c2.one .c2col{--v7-fs:20px}
+  html body .reading .c2cp.cop{--v7-fs:16px}
+  html body .reading .c2.one .c2cp.cop{--v7-fs:18px}
+  html.c2stack body .reading .c2col{--v7-fs:20px}
+  html.c2stack body .reading .c2cp.cop{--v7-fs:19px}
+}
+@media (min-width:641px){
+  html body .reading .c2col{--v7-fs:19px}
+  html body .reading .c2.one .c2col{--v7-fs:23px}
+  html body .reading .c2cp.cop{--v7-fs:20px}
+  html body .reading .c2.one .c2cp.cop{--v7-fs:22px}
+}

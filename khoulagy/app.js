@@ -1246,6 +1246,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       var old = document.querySelector('.rdghost');
       if (old && old.parentNode) old.parentNode.removeChild(old);
       box.innerHTML = pageHead(pg, i) + html + pageFoot(pg, i);
+      /* مفتاح الأدوار بيتحط تحت عنوان القطعة، مش فوقه: العنوان الأول زي الكتاب */
+      var lg0 = box.querySelector('.legend'), bar0 = box.querySelector('.bd-sech');
+      if (lg0 && bar0 && bar0.parentNode) bar0.parentNode.insertBefore(lg0, bar0.nextSibling);
       box.classList.remove('turn', 'turnb', 'turninR', 'turninL');
       void box.offsetWidth;
       window.scrollTo(0, 0);
