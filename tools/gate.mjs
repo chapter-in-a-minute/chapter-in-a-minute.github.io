@@ -25,7 +25,8 @@ const APPS = [
   { app: 'kitab-eldin', sw: 'kitab-eldin/sw.js', scope: '/kitab-eldin/', prefixes: ['kd-'] },
   /* bida3: نسخة sw أقدم (من غير shield v1 ولا SCOPE_PATH)، فمفحوص على الختم بس
      دلوقتي — لحد ما الـsw بتاعه يترقّى في دفعة لوحدها. */
-  { app: 'bida3', sw: 'bida3/sw.js', scope: '/bida3/', prefixes: ['bida3-'] }
+  { app: 'bida3', sw: 'bida3/sw.js', scope: '/bida3/', prefixes: ['bida3-'] },
+  { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/', prefixes: ['bible-characters-'] }
 ];
 
 // تطبيقات بتتنشر من مكان تاني: ملفاتها مش في الشجرة (git log --all على مساراتها فاضي)،
@@ -33,7 +34,6 @@ const APPS = [
 // فشلناها من لستة البوابة وبنطبعها تحت كمعلومة — مش فحص ومش فشل.
 const EXTERNAL = [
   { app: 'katamares',        reason: 'بتتنشر من مكان تاني — sw.js مش في الشجرة' },
-  { app: 'bible-characters', reason: 'بتتنشر من مكان تاني — sw.js وصفحاتها مش في الشجرة' },
   { app: 'bc-men',           reason: 'بتتنشر من مكان تاني — sw.js مش في الشجرة' },
   { app: 'bc-women',         reason: 'بتتنشر من مكان تاني — sw.js مش في الشجرة' }
 ];
