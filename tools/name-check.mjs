@@ -15,8 +15,12 @@ import zlib from 'node:zlib';
 
 const FULL = 'القمص تادرس يعقوب ملطي';
 /* الحقول اللي الإسناد بيتكتب فيها — أي صيغة ناقصة هنا فشل */
-const ATTR = new Set(['via', 'work', 'note', 'name', 'father', 'who', 'c', 'o', 'more', 'summary',
-  'sourceNote', 'supc', 'body', 'title', 'srcs', 'short', 'label', 'by', 'author', 'interp_name']);
+const ATTR = new Set(['via', 'work', 'note', 'father', 'who', 'c', 'o', 'more', 'summary',
+  'sourceNote', 'supc', 'body', 'title', 'srcs', 'short', 'label', 'by', 'author', 'interp_name',
+  'source', 'ref', 'credit', 'quoted_from']);
+/* «name» اسم إسناد في محتوى التفسير/الكتاب المقدس، لكنه اسم قديس في ملفات السنكسار (syn-*.json).
+   قرار أبونا ٢٣/١٢: يُفحص في الأول ومستثنى في التاني — والفحص نفسه ما يتضعّفش. */
+const NAME_CHECKED_OUTSIDE = /^saints\/syn-[^/]*\.json$/;
 const SKIP_DIRS = new Set(['.git', 'node_modules']);
 
 function deficient(s) {
@@ -45,7 +49,8 @@ function checkString(s, file, where) {
   const hits = deficient(s);
   if (!hits.length) return;
   const key = String(where).split('/').pop().split('[')[0];
-  const isAttr = ATTR.has(key);
+  let isAttr = ATTR.has(key);
+  if (key === 'name') isAttr = !NAME_CHECKED_OUTSIDE.test(file);
   for (const i of hits) {
     const ctx = s.slice(Math.max(0, i - 40), i + 30).replace(/\s+/g, ' ');
     if (isAttr) { hard++; if (hardLines.length < 40) hardLines.push(`${file}${where} — ${ctx}`); }
