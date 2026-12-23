@@ -1,0 +1,58 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   curtain.css — معيار الستارة الموحّد (قرار أبونا ٤)
+   الشريط العلوي بيتقلّص لـ٤٤px وهو بيتحرّك مع القراءة، وبيرجع مع الطلوع.
+   بيتفعّل بس لما <html> ياخد data-curtain-min="1" — من curtain.js.
+   مفيش أي أثر لو السمة مش موجودة.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-curtain-min="1"] .appbar{
+  min-block-size:44px!important;
+  block-size:44px!important;
+  max-block-size:44px!important;
+  padding-block:0!important;
+  overflow:hidden!important;
+  align-items:center!important;
+}
+html[data-curtain-min="1"] .appbar .tt i,
+html[data-curtain-min="1"] .appbar .tt small,
+html[data-curtain-min="1"] .appbar .tt em{display:none!important}
+html[data-curtain-min="1"] .appbar .tt b{
+  -webkit-line-clamp:1!important;
+  font-size:1rem!important;
+  line-height:1.2!important;
+}
+html[data-curtain-min="1"] .appbar .bk,
+html[data-curtain-min="1"] .appbar .tbtn,
+html[data-curtain-min="1"] .appbar .appbar-back{
+  inline-size:36px!important;
+  block-size:36px!important;
+  min-inline-size:36px!important;
+  font-size:1rem!important;
+}
+html[data-curtain-min="1"] .appbar img{
+  max-block-size:28px!important;
+  block-size:28px!important;
+  inline-size:auto!important;
+}
+/* أدوات الشريط في الحالة المضغوطة: ٣٦px جوه ٤٤px من غير أي قص */
+html[data-curtain-min="1"] .appbar .df-tools,
+html[data-curtain-min="1"] .appbar .tools,
+html[data-curtain-min="1"] .appbar > div{
+  max-block-size:44px!important;
+  overflow:hidden!important;
+  align-items:center!important;
+}
+html[data-curtain-min="1"] .appbar .tbtn,
+html[data-curtain-min="1"] .appbar .df-tb{
+  block-size:40px!important;
+  min-block-size:40px!important;
+  max-block-size:40px!important;
+  min-inline-size:40px!important;
+  padding-inline:5px!important;
+  font-size:.82rem!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+html[data-curtain-min="1"] .appbar .df-tb.zval{min-inline-size:56px!important}
