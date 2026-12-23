@@ -3148,6 +3148,7 @@ function p2Mount() {
    الحركة (leafIn) مصمّمة على LEAF_MS، فالاتنين بيبدأوا ويخلصوا مع بعض. */
 let leafKey = '', leafLast = 0, LEAF_OUT = null, LEAF_DIR = 1;
 function leafSound(sample) {
+    if (window.SFX_TURN !== true) return;   /* مفتاح صوت التقليب — shared/sfx-flag.js */
     if (!sndOn) return;
     if (!sample && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const now = Date.now();

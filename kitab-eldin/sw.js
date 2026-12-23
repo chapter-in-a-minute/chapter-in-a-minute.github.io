@@ -140,7 +140,7 @@
 })();
 
 /* ===== كود التطبيق ===== */
-const BUILD = 'kd-20261221-1036';
+const BUILD = 'kitab-eldin-20261223-095337';
 
 /* طلب متجاوز لكاش المتصفح والـCDN — للشبكة بس، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -166,9 +166,6 @@ var ASSETS = ['/vcons.css?v=1',
   './manifest.webmanifest',
   './fonts/scheherazade.woff2',
   './fonts/aref-ruqaa.woff2',
-  './sfx/turn12.mp3',
-  './sfx/turn12.ogg',
-  './sfx/turn12.webm',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-180.png',

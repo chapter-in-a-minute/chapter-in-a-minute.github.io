@@ -289,6 +289,7 @@
   /* ---------- صوت تقليب الورق ---------- */
   var sfxEl = null, sfxLast = 0;
   function turnSound(){
+    if (window.SFX_TURN !== true) return;   /* مفتاح صوت التقليب — shared/sfx-flag.js */
     if(!st.snd) return;
     if(!sfxEl) sfxEl = document.getElementById('sfxTurn');
     if(!sfxEl) return;

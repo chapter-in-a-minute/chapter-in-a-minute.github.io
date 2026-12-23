@@ -926,6 +926,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
   function sfxGet() { if (!sfxEl) sfxEl = document.getElementById('sfxTurn'); return sfxEl; }
   function turnSound() {
+    if (window.SFX_TURN !== true) return;   /* مفتاح صوت التقليب — shared/sfx-flag.js */
     if (!settings().snd) return;
     var a = sfxGet();
     if (!a) return;

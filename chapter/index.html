@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl" style="color-scheme:light" data-ui="v2">
 <head>
+<script src="/shared/sfx-flag.js"></script>
 <meta charset="utf-8">
-<meta name="app-build" content="chapter-20261223-011936">
+<meta name="app-build" content="chapter-20261223-095337">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -64,7 +65,7 @@ window.__boot = {
   }).catch(function () { });
 })();
 </script>
-<link rel="preload" as="script" href="app.js?v=chapter-20261221-0830">
+<link rel="preload" as="script" href="app.js?v=chapter-20261223-095337">
 <link rel="preload" as="script" href="sync.js?v=chapter-20261221-0830">
 <link rel="preload" as="script" href="aq.js">
 <link rel="preload" as="style" href="style.css">
@@ -382,7 +383,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="sync.js?v=chapter-20261221-0830"></script>
-<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="app.js?v=chapter-20261221-0830"></script>
+<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="app.js?v=chapter-20261223-095337"></script>
 <script src="aq.js"></script>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{
@@ -476,7 +477,7 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
     }).observe(document.documentElement, { childList: true, subtree: true });
   } catch(e){}
 })();</script>
-<audio id="sfxTurn" preload="auto" playsinline aria-hidden="true">
+<audio id="sfxTurn" preload="none" playsinline aria-hidden="true">
   <source src="sfx/turn.mp3" type="audio/mpeg">
   <source src="sfx/turn.webm" type="audio/webm;codecs=opus">
   <source src="sfx/turn.ogg" type="audio/ogg;codecs=vorbis">

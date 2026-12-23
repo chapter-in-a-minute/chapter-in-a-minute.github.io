@@ -73,6 +73,7 @@
   /* ---------- صوت الورق ---------- */
   var sndOn = !!load(K_SND, false), au = null, lastPlay = 0;
   function leaf() {
+    if (window.SFX_TURN !== true) return;   /* مفتاح صوت التقليب — shared/sfx-flag.js */
     if (!sndOn) return;
     var now = Date.now(); if (now - lastPlay < 400) return; lastPlay = now;
     try {

@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'drasat-20261221-235133';
+const BUILD = 'drasat-20261223-095337';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -159,7 +159,7 @@ var ASSETS = ['/vcons.css?v=1',
   '/drasat/p48.css?v=drasat-20261221-0000','./', './index.html', './app.css', './app.js', './gold.css', './appbar.css', './appbar.js', './data.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './sfx/turn12.webm', './sfx/turn12.ogg', './sfx/turn12.mp3', '/boot-guard.js', '/update-pill.js', "/build-watch.js"];
+  '/boot-guard.js', '/update-pill.js', "/build-watch.js"];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();

@@ -74,6 +74,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return sfxEl;
   }
   function turnSound() {
+    if (window.SFX_TURN !== true) return;   /* مفتاح صوت التقليب — shared/sfx-flag.js */
     if (!st.snd) return;
     var a = sfxGet();
     if (!a) return;
