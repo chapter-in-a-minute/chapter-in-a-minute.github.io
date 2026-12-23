@@ -6,20 +6,27 @@
      BAWWhl.init(box, function(kind, value){ ... احفظ القيمة ... });
    الملف ده لون-مستقل: بياخد لون النص من الحاوية (currentColor). */
 (function () {
+  /* المعايرة (أبونا ٢٣ ديسمبر ٢٠٢٦): الحجم اللي كان بيتعرض ١٤٠٪ بقى ١٠٠٪،
+     والتباعد اللي كان ١٫٤ بقى ١٫٠٠. يعني المعروض = الحقيقي ÷ 1.4.
+     البكرة بتعرض أرقام المعايرة، والتطبيق بياخد القيمة الحقيقية. */
+  var BASE = 1.4;
   var SPEC = {
     fs: { min: 50, max: 200, step: 1, suffix: '%', label: 'حجم الخط' },
-    lh: { min: 1, max: 2, step: 0.1, suffix: '', label: 'التباعد' }
+    lh: { min: 0.8, max: 1.5, step: 0.1, suffix: '', label: 'التباعد' }
   };
   function fmt(kind, v) { return SPEC[kind].step < 1 ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v)); }
+  function toReal(kind, shown) { return kind === 'lh' ? Math.round(shown * BASE * 100) / 100 : Math.round(shown * BASE); }
+  function toShown(kind, real) { return kind === 'lh' ? Math.round((real / BASE) * 10) / 10 : Math.round(real / BASE); }
 
   function html(kind, value) {
     var sp = SPEC[kind];
     if (!sp) return '';
-    var cur = Number(value);
-    if (!isFinite(cur)) cur = kind === 'fs' ? 100 : 1.9;
-    cur = Math.min(sp.max, Math.max(sp.min, cur));
+    var real = Number(value);
+    if (!isFinite(real)) real = kind === 'fs' ? 140 : 1.4;   /* القيمة الحقيقية الافتراضية = ١٠٠٪ / ١٫٠ */
+    var cur = Math.min(sp.max, Math.max(sp.min, toShown(kind, real)));
+    real = toReal(kind, cur);                                 /* aria-valuenow = القيمة الحقيقية */
     var h = '<div class="whl" data-whl="' + kind + '" tabindex="0" role="spinbutton" aria-label="' + sp.label +
-      '" aria-valuemin="' + sp.min + '" aria-valuemax="' + sp.max + '" aria-valuenow="' + fmt(kind, cur) + '"><div class="whl-in">';
+      '" aria-valuemin="' + sp.min + '" aria-valuemax="' + sp.max + '" aria-valuenow="' + real + '"><div class="whl-in">';
     for (var v = sp.min; v <= sp.max + 1e-9; v += sp.step) {
       var num = fmt(kind, v);
       h += '<span data-v="' + num + '">' + num + sp.suffix + '</span>';
@@ -42,9 +49,9 @@
         var sp = SPEC[kind];
         if (!sp) return;
         var H = items[0].offsetHeight || 24;
-        var cur = Number(box.getAttribute('aria-valuenow'));
-        if (!isFinite(cur)) cur = sp.min;
-        var idx0 = Math.max(0, Math.min(items.length - 1, Math.round((cur - sp.min) / sp.step)));
+        var shown0 = toShown(kind, Number(box.getAttribute('aria-valuenow')));
+        if (!isFinite(shown0)) shown0 = sp.min;
+        var idx0 = Math.max(0, Math.min(items.length - 1, Math.round((shown0 - sp.min) / sp.step)));
         var mark = function (i) { for (var k = 0; k < items.length; k++) items[k].classList.toggle('on', k === i); };
         var setPos = function () {
           box.scrollTop = idx0 * H;
@@ -62,9 +69,10 @@
           tmr = setTimeout(function () {
             var i = Math.max(0, Math.min(items.length - 1, Math.round(box.scrollTop / H)));
             mark(i);
-            var val = Math.round((sp.min + i * sp.step) * (sp.step < 1 ? 10 : 1)) / (sp.step < 1 ? 10 : 1);
-            box.setAttribute('aria-valuenow', fmt(kind, val));
-            if (typeof onChange === 'function') onChange(kind, val);
+            var shown = Math.round((sp.min + i * sp.step) * (sp.step < 1 ? 10 : 1)) / (sp.step < 1 ? 10 : 1);
+            var real = toReal(kind, shown);
+            box.setAttribute('aria-valuenow', String(real));
+            if (typeof onChange === 'function') onChange(kind, real);
           }, 110);
         }, { passive: true });
       })(all[w]);

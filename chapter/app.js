@@ -649,8 +649,8 @@ const store = {
 let read = store.get('ekhah-read.v2', {});
 let fav = store.get('ekhah-fav.v1', {});
 let ptread = store.get('ekhah-ptread.v2', {});
-let zoom = store.get('ekhah-zoom.v1', 100);
-let lhVal = Number(store.get('ekhah-lh.v3', 1.55)) || 1.55;   /* تباعد متصل ١٫٠ → ٢٫٠ (بكرة) */
+let zoom = store.get('ekhah-zoom.v1', 140);   /* ١٤٠ = ١٠٠٪ بعد معايرة ٢٣ ديسمبر */
+let lhVal = Number(store.get('ekhah-lh.v3', 1.4)) || 1.4;   /* ١٫٤ = ١٫٠ بعد المعايرة */   /* تباعد متصل ١٫٠ → ٢٫٠ (بكرة) */
 let pos = store.get('ekhah-pos.v2', {});
 let ptMode = store.get('ekhah-ptmode.v1', 'one');
 /* الترجمة الإنجليزية (KJV): مخفية افتراضيًا، وحالتها بتتحفظ (قرار أبونا ١٨ ديسمبر ٢٠٢٦) */
@@ -718,7 +718,7 @@ function readTotals() { const t = totalCh(); return { r: readCount(), t, pct: t 
 const posKey = (b, n) => b.id + '.' + n;
 const getPos = k => pos[k] || {};
 function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); store.set('ekhah-pos.v2', pos); }
-const applyZoom = () => { zoom = Math.min(200, Math.max(50, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = zoom + '%'; };
+const applyZoom = () => { zoom = Math.min(280, Math.max(70, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = zoom + '%'; };
 applyZoom();
 applyLh();   /* ٢٣ ديسمبر ٢٠٢٦: التباعد المحفوظ يتطبق مع أول رسم */
 
@@ -1078,7 +1078,7 @@ function shell(title, body, back, home) {
 // ---------- reading-tools sheet (font size + line spacing) ----------
 function applyLh() {
     /* ٢٣ ديسمبر ٢٠٢٦: التباعد بقى بكرة متصلة ١٫٠ → ٢٫٠ (خطوة ٠٫١) بدل سبع درجات */
-    lhVal = Math.min(2, Math.max(1, Math.round(lhVal * 10) / 10));
+    lhVal = Math.min(2.1, Math.max(1.12, Math.round(lhVal * 10) / 10));
     document.documentElement.style.setProperty('--lh', String(lhVal));
     /* v7.css بيعرّف --lh: var(--v7-lh)!important — فلازم نكتب المتغيّر الحقيقي كمان */
     document.documentElement.style.setProperty('--v7-lh', String(lhVal));
