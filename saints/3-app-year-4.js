@@ -136,9 +136,7 @@
   function seg(k, v, label) { return '<button class="chip" type="button" data-seg="' + k + '" data-v="' + v + '" aria-pressed="' + (state[k] === v ? 'true' : 'false') + '">' + label + '</button>'; }
   function fseg(k, v, label) { return '<button class="fchip" type="button" data-seg="' + k + '" data-v="' + v + '" aria-pressed="' + (state[k] === v ? 'true' : 'false') + '">' + label + '</button>'; }
   function zoomBtns() {
-    return '<button class="tbtn" type="button" data-z="-1" aria-label="تصغير النص">A−</button>' +
-      '<button class="tbtn" type="button" data-z="0" aria-label="حجم النص الحالي" id="zp">' + Math.round(getZoom() * 100) + '%</button>' +
-      '<button class="tbtn" type="button" data-z="1" aria-label="تكبير النص">A+</button>';
+    return '<span class="bawwhl" role="group" aria-label="حجم الخط">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round(getZoom() * 140)) : '') + '</span>';
   }
   function topHtml(withSearch, fallback) {
     var previous = history.state && history.state.saintsFrom;
@@ -546,4 +544,10 @@
     route();
   });
   window.addEventListener('hashchange', route);
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة بدل أزرار + و− (بكرة مشتركة shared/ui/wheel.js) */
+(function(){ if(!window.BAWWhl) return; var t=null;
+  function run(){ if(t) return; t=setTimeout(function(){ t=null; BAWWhl.init(document, function(k,v){ setZoom(Math.max(0.36,Math.min(1.45, Math.round(v)/140))); var zp=document.getElementById('zp'); if(zp) zp.textContent = Math.round(getZoom()*100)+'%'; }); }, 60); }
+  try{ new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  run();
+})();
 })();

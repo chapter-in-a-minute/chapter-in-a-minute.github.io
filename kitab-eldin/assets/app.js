@@ -239,6 +239,7 @@
   }
   function setZ(v){ st.z = Math.round(Math.min(1.95, Math.max(0.9, v))*100)/100; saveSt(); applySettings(); }
   function setLH(v){ st.lh = Math.round(Math.min(2.4, Math.max(1.35, v))*100)/100; saveSt(); applySettings(); }
+  window.__bawApply = function(k,v){ if(k==='fs') setZ(v * BASE_Z / 140); else setLH(Math.round(v/1.4*10)/10); };
 
   /* ---------- قاعدة أبونا: الآية ≤ ٥ سطور حمرا، وأكتر من ٥ سطور سودة ---------- */
   function ayahLines(el){
@@ -339,13 +340,9 @@
     h += '<button class="tbtn aabtn" id="aaBtn" type="button" aria-label="أدوات العرض" aria-expanded="false">⚙</button>';
     h += '</div>';
     h += '<div class="tools" id="barTools">';
-    h += '<div class="toolgroup" role="group" aria-label="حجم الخط">'
-      +  '<button class="tbtn" id="zOut" type="button" aria-label="تصغير النص">A−</button>'
-      +  '<button class="tbtn pct" id="zPct" type="button" title="إعادة الحجم">130%</button>'
-      +  '<button class="tbtn" id="zIn" type="button" aria-label="تكبير النص">A+</button></div>';
-    h += '<div class="toolgroup" role="group" aria-label="تباعد الأسطر">'
-      +  '<button class="tbtn" id="lhMinus" type="button" aria-label="تقليل التباعد">↕−</button>'
-      +  '<button class="tbtn" id="lhPlus" type="button" aria-label="زيادة التباعد">↕+</button></div>';
+    h += '<div class="toolgroup bawwhlrow" role="group" aria-label="ضبط الكتابة">'
+      +  (window.BAWWhl ? BAWWhl.html('fs', Math.round(st.z / BASE_Z * 140)) + BAWWhl.html('lh', Math.round(st.lh * 1.4 * 10) / 10) : '')
+      +  '</div>';
     h += '<div class="toolgroup">'
       +  '<button class="tbtn" id="searchBtn" type="button">بحث</button>'
       +  '<button class="tbtn snd" id="sndBtn" type="button" aria-label="صوت تقليب الورق" aria-pressed="true">'+SNDICO+'</button>'
@@ -359,11 +356,11 @@
     /* ١٨ ديسمبر ٢٠٢٦: متابعة تغيير إعداد النظام والتطبيق مفتوح */
     try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ applySettings(); });}catch(e){}
     document.getElementById('indexBtn').addEventListener('click', function(){ turnSound(); nav('#/index'); });
-    document.getElementById('zIn').addEventListener('click', function(){ setZ(st.z + 0.08); });
-    document.getElementById('zOut').addEventListener('click', function(){ setZ(st.z - 0.08); });
-    document.getElementById('zPct').addEventListener('click', function(){ setZ(BASE_Z); });
-    document.getElementById('lhPlus').addEventListener('click', function(){ setLH(st.lh + 0.12); });
-    document.getElementById('lhMinus').addEventListener('click', function(){ setLH(st.lh - 0.12); });
+    var _zIn=document.getElementById('zIn'); if(_zIn) _zIn.addEventListener('click', function(){ setZ(st.z + 0.08); });
+    var _zOut=document.getElementById('zOut'); if(_zOut) _zOut.addEventListener('click', function(){ setZ(st.z - 0.08); });
+    var _zPct=document.getElementById('zPct'); if(_zPct) _zPct.addEventListener('click', function(){ setZ(BASE_Z); });
+    var _lhP=document.getElementById('lhPlus'); if(_lhP) _lhP.addEventListener('click', function(){ setLH(st.lh + 0.12); });
+    var _lhM=document.getElementById('lhMinus'); if(_lhM) _lhM.addEventListener('click', function(){ setLH(st.lh - 0.12); });
     document.getElementById('searchBtn').addEventListener('click', function(){ openSearch(); });
     function toggleSnd(){
       st.snd = !st.snd; saveSt(); applySettings();
@@ -943,4 +940,10 @@
   route();
   setTimeout(measureBar, 300);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) applySettings(); });
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة بدل أزرار + و− (بكرة مشتركة shared/ui/wheel.js) */
+(function(){ if(!window.BAWWhl) return; var t=null;
+  function run(){ if(t) return; t=setTimeout(function(){ t=null; BAWWhl.init(document, function(k,v){ if(window.__bawApply) window.__bawApply(k,v); }); }, 60); }
+  try{ new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  run();
+})();
 })();

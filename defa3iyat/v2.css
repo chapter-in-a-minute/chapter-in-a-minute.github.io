@@ -1245,3 +1245,7 @@ html[data-ui="v2"] #v7z button {
   html[data-ui="v2"] .df-tb { min-inline-size: 2.5rem; }
   html[data-ui="v2"] .df-bar .tt b { font-size: 1rem; }
 }
+
+/* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦) */
+.bawwhl{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.bawwhl .whl{flex:0 0 auto}

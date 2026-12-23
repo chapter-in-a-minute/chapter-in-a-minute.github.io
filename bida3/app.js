@@ -42,6 +42,8 @@
     if (s.lh == null) s.lh = 1;
     return s;
   }
+
+  window.__bawApply = function(k,v){ var s=settings(); s.fs=Math.max(50,Math.min(200,Math.round(v/1.4))); setSettings(s); zvalSync(s.fs); };
   function lhOf(s) { var k = (s && s.lh != null) ? s.lh : 1; return LH_LEVELS[k] || LH_LEVELS[1]; }
   function setSettings(s) { save(K_SET, s); applySettings(s); }
   /* لافتة النسبة: تتحدّث في نفس الضغطة */
@@ -103,9 +105,7 @@
       '<p>العقيدة والبدع والهرطقات والرد الأرثوذكسي</p><span class="rule"></span>' +
       '</header>' +
       '<div class="homebar htools">' +
-      '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
-      '<button class="tbtn zval" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
-      '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
+      '<span class="bawwhl" role="group" aria-label="حجم الخط">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</span>' +
       '</div>';
   }
 
@@ -909,4 +909,10 @@
   window.addEventListener('hashchange', later);
   document.addEventListener('click', later, true);
   try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة بدل أزرار + و− (بكرة مشتركة shared/ui/wheel.js) */
+(function(){ if(!window.BAWWhl) return; var t=null;
+  function run(){ if(t) return; t=setTimeout(function(){ t=null; BAWWhl.init(document, function(k,v){ if(window.__bawApply) window.__bawApply(k,v); }); }, 60); }
+  try{ new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  run();
+})();
 })();

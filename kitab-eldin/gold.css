@@ -29,3 +29,7 @@ html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar
 @media (max-width:430px){
 html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar .titles .kicker{display:none!important}
 }
+
+/* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦) */
+.bawwhlrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important}
+.bawwhlrow .whl{flex:0 0 auto}
