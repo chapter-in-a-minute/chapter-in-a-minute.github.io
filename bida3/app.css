@@ -704,3 +704,16 @@ html{font-size:120%!important}
 
 /* ── tablet fix 2026-12-17: use the landscape width instead of a narrow phone column ── */
 @media (min-width:900px){ #view{max-width:min(1100px,94vw)} }
+
+/* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦) */
+.bawwhl{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.bawwhl .whl{flex:0 0 auto}
+
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة ٧٢px — الحاوية تتوسّع وما تقصّش */
+.bawwhl,.bawwhlrow{min-height:72px!important;height:auto!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
+header.top,header.top .wrap,header.top .row,header.top .tools,.df-tools,.df-tools-in,.homebar,.zb,.ktools{overflow:visible!important}
+header.top .row{height:auto!important;min-height:52px!important;flex-wrap:nowrap!important}
+@media (max-width:360px){.bawwhl,.bawwhlrow{min-height:26px!important}}
+.homebar.htools{display:flex!important;align-items:center!important;justify-content:center!important;min-height:72px!important;overflow:visible!important}
+.bawwhlrow{display:flex!important;align-items:center!important;justify-content:center!important;min-height:72px!important;width:100%!important;overflow:visible!important}
+@media (max-width:360px){.bawwhlrow{min-height:26px!important}}

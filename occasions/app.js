@@ -103,7 +103,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const secRead = s => s.titles.reduce((n, t, ti) => n + t.s.filter((x, i) => read.includes(key(s.id, ti, i))).length, 0);
   const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
   /* شريط التكبير على كل شاشة (طلب أبونا: التكبير في كل صفحة) — نفس شكل شريط العظة */
-  const zbar = () => `<div class="zb zrow" role="group" aria-label="حجم الخط"><button class="ib" data-a="minus" aria-label="تصغير الخط">A−</button><button class="ib zv" data-a="zreset" aria-label="إعادة الحجم الأصلي">${pc(fs)}</button><button class="ib" data-a="plus" aria-label="تكبير الخط">A+</button></div>`;
+  const zbar = () => `<div class="zb zrow bawwhlrow" role="group" aria-label="حجم الخط">${window.BAWWhl ? BAWWhl.html('fs', fsR) : ''}</div>`;
   const applyZoom = () => {
     const sc = document.querySelector('.sermon');
     if (sc) { sc.style.setProperty('--fs', fsCss() + 'rem'); document.documentElement.style.removeProperty('--oz'); }
@@ -212,7 +212,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     applyZoom();
     if (window.BAWWhl) BAWWhl.init($app, (kind, v) => {
       const sc = document.querySelector('.sermon');
-      if (kind === 'fs') { fsR = v; sv('occ-fsr.v1', fsR); if (sc) sc.style.setProperty('--fs', fsCss() + 'rem'); }
+      if (kind === 'fs') { fsR = v; sv('occ-fsr.v1', fsR); if (sc) sc.style.setProperty('--fs', fsCss() + 'rem'); else document.documentElement.style.setProperty('--oz', (fsR / 140).toFixed(3)); }
       else { lhR = v; sv('occ-lhr.v1', lhR); if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2)); }
     });
     window.scrollTo(0, 0);

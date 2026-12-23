@@ -21,6 +21,7 @@
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   function settings() { return load(K_SET, { night: false, fs: 100 }); }
+  window.__bawApply = function(k,v){ var s=settings(); s.fs=Math.max(50,Math.min(200,Math.round(v/1.4))); setSettings(s); zvalSync(s.fs); };
   function applySettings() {
     var s = settings();
     /* ١٧ ديسمبر ٢٠٢٦: لو ما فيش اختيار متخزّن، نقرا إعداد النظام */
@@ -140,16 +141,15 @@
       '<a class="df-bk" href="/" aria-label="رجوع إلى بيت أبويا">' + I_BACK + '</a>' +
       '<span class="df-cur">الدفاعيات</span>' +
       '<div class="df-tools">' +
-      '<button class="tbtn df-tb" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
-      '<button class="tbtn df-tb zval" type="button" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
-      '<button class="tbtn df-tb" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
+      
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
       '</div></div>' +
       '<header class="top df-top">' +
       '<img class="df-flaticon" src="icons/icon-192-flat.png" alt="" width="84" height="84">' +
       '<h1>الدفاعيات</h1>' +
       (sub ? '<p>' + esc(sub) + '</p>' : '') +
-      '</header>';
+      '</header>' +
+      '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</div>';
   }
   function appbar(title, sub, backHref, extra) {
     return '<div class="appbar df-bar">' +
@@ -161,11 +161,10 @@
   function toolsRow() {
     var s = settings();
     return '<div class="df-tools df-tools-in">' +
-      '<button class="tbtn df-tb" type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
-      '<button class="tbtn df-tb zval" type="button" data-act="fsz" aria-label="إعادة حجم الخط الأصلي">' + (s.fs || 100) + '%</button>' +
-      '<button class="tbtn df-tb" type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
+      
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
-      '</div>';
+      '</div>' +
+      '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</div>';
   }
 
   /* ---------- home ---------- */
@@ -905,4 +904,10 @@
   window.addEventListener('hashchange', later);
   document.addEventListener('click', later, true);
   try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة بدل أزرار + و− (بكرة مشتركة shared/ui/wheel.js) */
+(function(){ if(!window.BAWWhl) return; var t=null;
+  function run(){ if(t) return; t=setTimeout(function(){ t=null; BAWWhl.init(document, function(k,v){ if(window.__bawApply) window.__bawApply(k,v); }); }, 60); }
+  try{ new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  run();
+})();
 })();
