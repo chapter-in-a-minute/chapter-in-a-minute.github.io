@@ -95,3 +95,15 @@ html[data-ui="v2"] .appbar-chip{display:none!important}
 @media (prefers-reduced-motion:reduce){
   html[data-ui="v2"] .tabs{transition:none}
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   قرار أبونا (٢٣/١٢ ٨:٥٧ م): نص الآية نبيتي نهارًا في إصحاح.
+   كان أسود (rgb(0,0,0))، ورقم الآية كان نبيتي بس. التوكن --c-verse موجود في
+   shared/ui/tokens.css (#800020 نهارًا · #e39bb0 ليلًا = القيمة الليلية الحالية،
+   فالصفر تغيير في الليلي).
+   ══════════════════════════════════════════════════════════════════════════ */
+html body #app#app#app#app#app#app#app #vlist .v,
+html body #app#app#app#app#app#app#app .cd-b .v{
+  color:var(--c-verse,#8e1b3a)!important;
+  -webkit-text-fill-color:var(--c-verse,#8e1b3a)!important;
+}
