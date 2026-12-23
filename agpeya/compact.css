@@ -137,3 +137,40 @@ html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view
 
 /* ٨) كلام التابات يبقى مقروء (أبونا: «الكلمة واضحة مش مضغوطة») — من غير تغيير في الارتفاع */
 #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view button.rdpart{font-size:13px!important}
+
+/* ٩) صندوق «المصدر»: سطر واحد مرتب، والفراغات الزايدة تتقفل، والصندوق على قد السطر
+   (أبونا ٢٣ ديسمبر ٢٠٢٦). لو السطر طويل: تصغير بسيط للخط ثم قصّ بـ«…» من غير كسر كلمة. */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox{
+  display:flex!important;flex-wrap:nowrap!important;align-items:baseline!important;gap:5px!important;
+  width:fit-content!important;max-width:100%!important;box-sizing:border-box!important;
+  margin:18px 0 8px!important;padding:6px 11px!important;border-radius:12px!important;
+  line-height:1.35!important;font-size:12px!important;overflow:hidden!important;
+}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox b{display:inline!important;margin:0!important;font-size:11.5px!important;color:var(--gold)!important;flex:0 0 auto!important;white-space:nowrap!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox b::after{content:':'}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox > span{display:inline!important;margin:0!important;font-size:12px!important;flex:0 1 auto!important;
+  min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox .srcv{display:inline!important;margin:0!important;font-size:11.5px!important;flex:0 1 auto!important;
+  min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox a.srclink{display:none!important}   /* رابط المصدر مش محتاج سطر تاني — النص نفسه فيه المصدر */
+@media (max-width:360px){#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox{font-size:11px!important}#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox > span,#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox .srcv{font-size:11px!important}}
+
+/* ١٠) تقفيل الفراغات الرأسية بين أقسام الصلاة وبين صندوق المصدر (أبونا ٢٣ ديسمبر ٢٠٢٦)
+   المسافة تبقى على قد الحاجة — مش صفر بين كل فقرة، ومفيش فراغ ميت قبل المصدر. */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox{margin:10px 0 6px!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec{margin:0 0 6px!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-secb{padding-top:0!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .reading > .bd-sec:last-of-type{margin-bottom:2px!important}
+
+/* ١١) القبطي بحروفه الأصلية: نبيتي نهارًا، فاتح ليلًا (أبونا ٢٣ ديسمبر ٢٠٢٦) */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .reading p.cop{color:#8E1B3A!important;font-weight:700!important;text-align:center!important}
+html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .reading p.cop,html[data-theme="dark"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .reading p.cop{color:#E39AAE!important}
+
+/* ١٢) أزرار آخر صفحة الأجبية (الفهرس · بحث · مشاركة · الصوت): صف واحد، ٤ أعمدة متساوية،
+   وارتفاع أعلى شوية — نفس شكل تابات القسم (أبونا ٢٣ ديسمبر ٢٠٢٦). */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdtools{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;
+  grid-auto-columns:minmax(0,1fr)!important;gap:6px!important;justify-content:stretch!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .rdtools .rdidx{min-height:52px!important;height:auto!important;max-height:none!important;
+  white-space:normal!important;overflow:visible!important;font-size:12.5px!important;line-height:1.2!important;
+  padding:8px 4px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;min-width:0!important}

@@ -547,12 +547,24 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '<span class="bd-chev">▾</span></button>' +
       '<div class="bd-secb">' + body + '</div></section>';
   }
+  /* ٢٣ ديسمبر ٢٠٢٦ (أبونا): القبطي بحروفه الأصلية يتحرك بعد الصلاة ويبقى نبيتي.
+     العربي ما بيتغيّرش منه حرف. */
+  var COP_RUN = /[\u2C80-\u2CFF][\u2C80-\u2CFF\u0300-\u036F\s\u060C,.;:\-]*/g;
   function parasHTML(blocks) {
-    var h = '';
+    var h = '', cop = [];
     (blocks || []).forEach(function (p) {
-      var cls = /^[+٭]/.test(p) ? ' class="verse"' : '';
-      h += '<p' + cls + '>' + renderPara(p) + '</p>';
+      var txt = String(p || '');
+      if (!/[\u2C80-\u2CFF]/.test(txt)) {
+        var cls0 = /^[+٭]/.test(txt) ? ' class="verse"' : '';
+        h += '<p' + cls0 + '>' + renderPara(txt) + '</p>';
+        return;
+      }
+      var runs = txt.match(COP_RUN) || [];
+      var rest = txt.replace(COP_RUN, '').replace(/\s{2,}/g, ' ').replace(/^[\s،,.:\-]+|[\s،,.:\-]+$/g, '').trim();
+      if (rest) { var cls1 = /^[+٭]/.test(rest) ? ' class="verse"' : ''; h += '<p' + cls1 + '>' + renderPara(rest) + '</p>'; }
+      runs.forEach(function (r) { var t = r.trim(); if (t) cop.push(t); });
     });
+    cop.forEach(function (r) { h += '<p class="cop">' + escT(r) + '</p>'; });
     return h;
   }
   function renderBlocks(title, blocks, src, ctxTitle) {
