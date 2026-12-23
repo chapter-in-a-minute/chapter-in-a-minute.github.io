@@ -174,3 +174,18 @@ html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view
   white-space:normal!important;overflow:visible!important;font-size:12.5px!important;line-height:1.2!important;
   padding:8px 4px!important;display:flex!important;align-items:center!important;justify-content:center!important;
   text-align:center!important;min-width:0!important}
+
+/* ١٤) تصليحات ٢٤ ديسمبر: (أ) قاعدة الصف الواحد على ≤٣٦٠ من غير تقييد #view —
+   بكرات الأجبية جوه .appbar .tools ومش دايمًا تحت #view.
+   (ب) صندوق المصدر: النص ما يتضغفش لعرض الكلمة الأولى — الصندوق نفسه اللي بيقصّ. */
+@media (max-width:360px){
+  .appbar .tools .whl,.tools .whl,.whl{height:26px!important;min-height:26px!important}
+  .appbar .tools .whl .whl-in,.tools .whl .whl-in,.whl .whl-in{padding:0!important}
+}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox > span,#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox .srcv{flex:0 0 auto!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .srcbox{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+/* ١٥) بكرة الأجبية صف واحد على كل المقاسات (أبونا ٢٤ ديسمبر): الشريط ما يعدّيش ١٦٪
+   القيمة الحالية ظاهرة ولسه بتتسحب وتقف على أي قيمة. */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tools .whl,.appbar .tools .whl{height:26px!important;min-height:26px!important;max-height:26px!important}
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tools .whl .whl-in,.appbar .tools .whl .whl-in{padding:0!important}
