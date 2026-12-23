@@ -20,12 +20,25 @@
     return best;
   }
 
+  /* قاعدة أبونا: أي سطر فيه «إشراف» أو «القس» أو اسمه مايتخفّاش أبدًا */
+  var KEEP = /إشراف|القس|تاوضروس|ربيع|ويصا/;
+
   function mark() {
     var b = pickBar();
     if (b === bar) return;
     if (bar) bar.removeAttribute("data-curtain-bar");
     bar = b;
-    if (bar) bar.setAttribute("data-curtain-bar", "");
+    if (!bar) return;
+    bar.setAttribute("data-curtain-bar", "");
+    var keep = 0, kids = bar.querySelectorAll("*");
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.children.length) continue;
+      var t = (el.textContent || "").trim();
+      if (t && KEEP.test(t)) { el.setAttribute("data-curtain-keep", ""); keep = 1; }
+    }
+    if (keep) bar.setAttribute("data-curtain-has-keep", "");
+    else bar.removeAttribute("data-curtain-has-keep");
   }
 
   function canScroll() {

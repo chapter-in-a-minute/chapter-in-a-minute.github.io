@@ -12,9 +12,19 @@ html[data-curtain-min="1"] [data-curtain-bar]{
   overflow:hidden!important;
   align-items:center!important;
 }
-html[data-curtain-min="1"] [data-curtain-bar] .tt i,
-html[data-curtain-min="1"] [data-curtain-bar] .tt small,
-html[data-curtain-min="1"] [data-curtain-bar] .tt em{display:none!important}
+html[data-curtain-min="1"] [data-curtain-bar] .tt i:not([data-curtain-keep]),
+html[data-curtain-min="1"] [data-curtain-bar] .tt small:not([data-curtain-keep]),
+html[data-curtain-min="1"] [data-curtain-bar] .tt em:not([data-curtain-keep]){display:none!important}
+/* لو الشريط فيه سطر إشراف: ارتفاع يسمح بشعار + عنوان + السطر كامل، ولسه تحت ١٦٪ */
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-has-keep]{
+  block-size:auto!important;
+  min-block-size:0!important;
+  max-block-size:none!important;
+  padding-block:6px!important;
+  overflow:visible!important;
+}
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-has-keep] .tt b{-webkit-line-clamp:1!important;font-size:.95rem!important}
+html[data-curtain-min="1"] [data-curtain-bar][data-curtain-has-keep] .tt i[data-curtain-keep]{font-size:.72rem!important;line-height:1.25!important}
 html[data-curtain-min="1"] [data-curtain-bar] .tt b{
   -webkit-line-clamp:1!important;
   font-size:1rem!important;
