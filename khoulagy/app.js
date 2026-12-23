@@ -728,6 +728,19 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return runs;
   }
   var RROLE_HEAD = /^(الكاهن|الشماس|الشعب)\s*(\([^)]{1,12}\))?\s*:\s*/;
+  /* جملة فيها توجيه عملي وبعده كلام الصلاة في نفس السطر
+     («… يرتل الشعب لحن البركة: نسجد لآب النور…» · «يقول الشماس: إبروس إفئكساستي…»):
+     بنفصلها لقطعتين — التوجيه شريط طقسي، والباقي كلام صلاة — والنص نفسه ما بيتغيّرش حرف. */
+  var RACT_SPLIT = /^(.{0,220}?(?:يرتل|يقرأ|يقول|يبدأ|يقدم|يأخذ)\s+(?:الكاهن|الشماس|الشعب|الشمامسة|الكهنة|الخديم)[^:]{0,60}):\s*(.+)$/;
+  function splitAction(s) {
+    var m = String(s).match(RACT_SPLIT);
+    if (!m) return null;
+    if (m[2].trim().length < 25) return null;
+    /* قوس مفتوح من غير قفل = إحنا جوه توضيح، مش نقطة فصل */
+    var op = (m[1].match(/\(/g) || []).length, cl = (m[1].match(/\)/g) || []).length;
+    if (op !== cl) return null;
+    return [{ k: 'rub', t: m[1] + ':' }, { k: 'pray', t: m[2] }];
+  }
   /* الصفحة بتبقى سلسلة وحدات: توجيه طقسي · عربي · قبطي — كل وحدة عارفة صاحبها */
   function flowUnits(blocks, copBlocks, trMark) {
     var units = [];
@@ -737,6 +750,14 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         var txt = seg.text, role = seg.role;
         if (role) txt = txt.replace(RROLE_HEAD, '');
         sentencesOf(txt).forEach(function (s) {
+          var sp = splitAction(s);
+          if (sp) {
+            units.push({ k: 'rub', t: sp[0].t });
+            langRuns(sp[1].t).forEach(function (r) {
+              units.push({ k: r.v === 1 ? 'cop' : 'ar', t: r.t, role: role });
+            });
+            return;
+          }
           /* التوجيه الطقسي بيتفصل عن نص الصلاة حتى لو جوه بلوك كاهن/شماس/شعب */
           if (isRubricSentence(s)) { units.push({ k: 'rub', t: s }); return; }
           langRuns(s).forEach(function (r) {

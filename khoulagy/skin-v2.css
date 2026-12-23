@@ -465,3 +465,10 @@ html body .reading .c2.one .c2cp.cop{--v7-fs:22px}
   html.c2stack body .reading .c2col{--v7-fs:21px}
   html.c2stack body .reading .c2cp.cop{--v7-fs:19px}
 }
+
+/* إشعار التحديث: شريط رفيع في آخر الشاشة — ما يغطّيش سطر من نص الصلاة */
+html body #up-toast{left:0!important;right:0!important;bottom:0!important;
+  transform:translateY(120%)!important;max-width:none!important;width:100%!important;
+  border-radius:14px 14px 0 0!important;padding:6px 12px!important;font-size:.78rem!important;
+  text-align:center;box-shadow:0 -4px 14px rgba(14,52,64,.20)!important}
+html body #up-toast.on{transform:translateY(0)!important}
