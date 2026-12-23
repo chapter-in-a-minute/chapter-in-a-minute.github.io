@@ -30,11 +30,4 @@ body.bc-mode header.top,body.bc-mode #app{display:none!important}
 /* زر ↑: مخفي في صفحات الشخصيات (فيها شريط تابات)، وظاهر في الفهرس/القوايم بمساحة آمنة */
 body.bc-mode.bc-page #v7top:not(#zz9):not(#zz8):not(#zz7){display:none!important}
 body.bc-mode:not(.bc-page) #v7top:not(#zz9):not(#zz8):not(#zz7){bottom:24px}
-/* ليل: الشريط يتبع القسم المعروض — قسم الكتاب المقدس غامق ليلًا، والسنكسار لسه بثيمه الفاتح،
-   فلو سبنا الشريط غامق فوق السنكسار يبقى مش متسق. القسم بيتحدد بـbody.syn-mode / body.bc-mode */
-html[data-theme="dark"] body.syn-mode #secswitch,html[data-theme="night"] body.syn-mode #secswitch{
-  background:#f5efe3;border-bottom-color:#e4dbc7}
-html[data-theme="dark"] body.syn-mode #secswitch a,html[data-theme="night"] body.syn-mode #secswitch a{
-  background:#fff;color:#7a1f2b;border-color:#d9cbb0}
-html[data-theme="dark"] body.syn-mode #secswitch a[aria-current="true"],html[data-theme="night"] body.syn-mode #secswitch a[aria-current="true"]{
-  background:#7a1f2b;color:#fff;border-color:#7a1f2b}
+/* ليل: الشريط غامق فوق القسمين (بعد ما بقى للسنكسار وضع ليلي) */

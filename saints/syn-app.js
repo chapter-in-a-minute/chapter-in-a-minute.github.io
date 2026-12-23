@@ -28,6 +28,26 @@
   .src{font-size:13px;color:#8a7a63;border-top:1px solid #e4dbc7;padding-top:10px;margin-top:14px}
   .empty{padding:24px;text-align:center;color:#6b5d4d}
   body.dark,:host([data-theme="dark"]){background:#161616}
+
+  /* ===== الوضع الليلي (٢٣ ديسمبر ٢٠٢٦) — نفس درجات saints الليلية ===== */
+  #synroot[data-theme="dark"],#synroot[data-theme="night"]{color:#ece8dc}
+  #synroot[data-theme="dark"] h1,#synroot[data-theme="night"] h1{color:#e07f93}
+  #synroot[data-theme="dark"] .sub,#synroot[data-theme="night"] .sub{color:#9fb1b6}
+  #synroot[data-theme="dark"] .box,#synroot[data-theme="night"] .box{background:#13242b;border-color:#243e48}
+  #synroot[data-theme="dark"] .q,#synroot[data-theme="night"] .q{background:#0f1f26;border-color:#2f4a55;color:#ece8dc}
+  #synroot[data-theme="dark"] .q::placeholder,#synroot[data-theme="night"] .q::placeholder{color:#7d9299}
+  #synroot[data-theme="dark"] .chip,#synroot[data-theme="night"] .chip{background:#13242b;border-color:#2f4a55;color:#ece8dc}
+  #synroot[data-theme="dark"] .chip[aria-pressed="true"],#synroot[data-theme="night"] .chip[aria-pressed="true"]{background:#8d2434;border-color:#8d2434;color:#fff}
+  #synroot[data-theme="dark"] a.card,#synroot[data-theme="night"] a.card{background:#13242b;border-color:#243e48;color:#ece8dc}
+  #synroot[data-theme="dark"] a.card .nm,#synroot[data-theme="night"] a.card .nm{color:#e07f93}
+  #synroot[data-theme="dark"] a.card .dy,#synroot[data-theme="night"] a.card .dy{color:#9fb1b6}
+  #synroot[data-theme="dark"] a.card .ct,#synroot[data-theme="night"] a.card .ct{color:#7d9299}
+  #synroot[data-theme="dark"] .more,#synroot[data-theme="night"] .more{background:#13242b;border-color:#8d2434;color:#f0c9d1}
+  #synroot[data-theme="dark"] .back,#synroot[data-theme="night"] .back{color:#7fc1d3}
+  #synroot[data-theme="dark"] .body p,#synroot[data-theme="night"] .body p{color:#ece8dc}
+  #synroot[data-theme="dark"] .src,#synroot[data-theme="night"] .src{color:#9fb1b6;border-top-color:#243e48}
+  #synroot[data-theme="dark"] .empty,#synroot[data-theme="night"] .empty{color:#9fb1b6}
+  #synroot[data-theme="dark"] .hero,#synroot[data-theme="night"] .hero{background:#123039}
   `;
   function host(){
     if (ROOT) return ROOT;
@@ -38,6 +58,18 @@
     return ROOT;
   }
   function box(){ var r = host(); return r ? r.getElementById('synroot') : null; }
+  /* الثيم على html مش body — أي قاعدة على body[data-theme] ميتة */
+  function syncTheme(){
+    var r = host(); if (!r) return;
+    var el = r.getElementById('synroot');
+    var t = document.documentElement.getAttribute('data-theme') || document.body.getAttribute('data-theme') || '';
+    if (el) { if (t) el.setAttribute('data-theme', t); else el.removeAttribute('data-theme'); }
+    var h = document.getElementById('synsec');
+    if (h) h.style.background = (t === 'dark' || t === 'night') ? '#0c171c' : '#f5efe3';
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(syncTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','class']});
+  }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function loadChunk(c){
     if (CACHE[c]) return Promise.resolve(CACHE[c]);
@@ -106,6 +138,7 @@
     }).catch(function(){ b.innerHTML = '<div class="wrap"><div class="empty">تعذّر تحميل النص. جرّب تاني.</div></div>'; });
   }
   function show(){
+    syncTheme();
     var h = location.hash || '';
     if (!/^#\/s/.test(h)) return false;
     index().then(function(){
@@ -133,6 +166,7 @@
   }
   window.addEventListener('hashchange', function(){ if (sync()) show(); });
   window.addEventListener('load', function(){
+    syncTheme();
     if (!location.hash) location.hash = '#/b/';
     if (sync()) show();
   });
