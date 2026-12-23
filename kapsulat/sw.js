@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'kapsulat-20261222-222807';
+const BUILD = 'kapsulat-20261223-082242';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -161,11 +161,13 @@ self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 /* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
    لو الجديد فاضي (تثبيت والجهاز أوفلاين أو النت ضعيف) بينقل القشرة من أحدث كاش قديم الأول،
    عشان التنقّل ما يقعش على صفحة «التطبيق ما فتحش صح» زي ما حصل فعلًا على أجهزة المستخدمين. */
+/* ٢٣ ديسمبر ٢٠٢٦: البادئة كانت «kaps-» والكاش اسمه «kapsulat-<البناء>»،
+   فمكانش بيمسح أي كاش قديم ومكانش بيلاقي قشرة قديمة يستعيدها. اتصلحت للبادئة الصح. */
 async function __shellGuard() {
   try {
     const cur = await caches.open(V);
     if ((await cur.match('index.html', { ignoreSearch: true })) || (await cur.match('./', { ignoreSearch: true }))) return true;
-    const olds = (await caches.keys()).filter(k => k.indexOf('kaps-') === 0 && k !== V);
+    const olds = (await caches.keys()).filter(k => k.indexOf('kapsulat-') === 0 && k !== V);
     for (const k of olds) {
       try {
         const oc = await caches.open(k);
@@ -176,7 +178,7 @@ async function __shellGuard() {
     return false;
   } catch (e) { return false; }
 }
-self.addEventListener('activate',e=>{e.waitUntil(__shellGuard().then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k.indexOf('kaps-')===0&&k!==V).map(k=>caches.delete(k)))).then(()=>clients.claim()))
+self.addEventListener('activate',e=>{e.waitUntil(__shellGuard().then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k.indexOf('kapsulat-')===0&&k!==V).map(k=>caches.delete(k)))).then(()=>clients.claim()))
   /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
   try { e.waitUntil(self.clients.claim()); } catch (err) { }
 });
