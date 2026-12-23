@@ -12,7 +12,7 @@
   var BASE = 1.4;
   var SPEC = {
     fs: { min: 50, max: 200, step: 1, suffix: '%', label: 'حجم الخط' },
-    lh: { min: 0.8, max: 1.5, step: 0.1, suffix: '', label: 'التباعد' }
+    lh: { min: 0.8, max: 2.0, step: 0.1, suffix: '', label: 'التباعد' }
   };
   function fmt(kind, v) { return SPEC[kind].step < 1 ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v)); }
   function toReal(kind, shown) { return kind === 'lh' ? Math.round(shown * BASE * 100) / 100 : Math.round(shown * BASE); }

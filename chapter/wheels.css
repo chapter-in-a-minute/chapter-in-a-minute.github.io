@@ -1,6 +1,7 @@
 /* wheels.css — البكرتين جوّه شريط إصحاح (أبونا ٢٣ ديسمبر ٢٠٢٦) */
 header.top .barwhl{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
-header.top .barwhl .whl{height:72px;width:54px;min-width:54px;max-width:54px;color:#f7e6c2}
+header.top .barwhl .whl{height:26px;width:54px;min-width:54px;max-width:54px;color:#f7e6c2}
+header.top .barwhl .whl .whl-in{padding:0}
 header.top .barwhl .whl .whl-in > span{font-size:12px}
 /* شاشات ضيقة (≤٣٦٠): البكرة صف واحد بس — القيمة الحالية ظاهرة ولسه بتتسحب باللمس */
 @media (max-width:360px){
