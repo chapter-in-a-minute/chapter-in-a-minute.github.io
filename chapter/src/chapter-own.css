@@ -107,3 +107,15 @@ html body #app#app#app#app#app#app#app .cd-b .v{
   color:var(--c-verse,#8e1b3a)!important;
   -webkit-text-fill-color:var(--c-verse,#8e1b3a)!important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   قرار أبونا (٢٣/١٢ ٨:٥٧ م): ستارة إصحاح تبدأ متقلّصة من أول فتحة.
+   الصفحة بتفتح على ٥٦px (٦٫٦٪ عند ٣٩٠ · ٩٫٩٪ عند ٣٢٠) والتابات بتنزل مع
+   أول طلوع لفوق. التمييز بـtransform + opacity مش display:none.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-ui="v2"][data-reading="1"] main > .tabs,
+html[data-ui="v2"][data-reading="1"] .tabs{
+  transform:translateY(-115%)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}

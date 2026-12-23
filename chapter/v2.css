@@ -7094,7 +7094,7 @@ html body #zsh .pn .zrow:has(> [data-zz]){display:grid!important; grid-template-
 /* ═══ §30 inline#12 (40B) ═══ */
 .rfx{direction:ltr;unicode-bidi:isolate}
 
-/* ═══ §31 chapter/src/chapter-own.css (6840B) ═══ */
+/* ═══ §31 chapter/src/chapter-own.css (7817B) ═══ */
 /* ══════════════════════════════════════════════════════════════════════════
    v2 · قاعدة «الأزرار بيضاء» — ٢٣ ديسمبر ٢٠٢٦
    قاعدة أبونا القائمة (١٤ ديسمبر): «جميع الأزرار أبيض، ممنوع العنابي نهائياً».
@@ -7203,4 +7203,16 @@ html body #app#app#app#app#app#app#app #vlist .v,
 html body #app#app#app#app#app#app#app .cd-b .v{
   color:var(--c-verse,#8e1b3a)!important;
   -webkit-text-fill-color:var(--c-verse,#8e1b3a)!important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   قرار أبونا (٢٣/١٢ ٨:٥٧ م): ستارة إصحاح تبدأ متقلّصة من أول فتحة.
+   الصفحة بتفتح على ٥٦px (٦٫٦٪ عند ٣٩٠ · ٩٫٩٪ عند ٣٢٠) والتابات بتنزل مع
+   أول طلوع لفوق. التمييز بـtransform + opacity مش display:none.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-ui="v2"][data-reading="1"] main > .tabs,
+html[data-ui="v2"][data-reading="1"] .tabs{
+  transform:translateY(-115%)!important;
+  opacity:0!important;
+  pointer-events:none!important;
 }

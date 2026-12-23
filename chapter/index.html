@@ -229,5 +229,14 @@ window.__boot = {
 </audio>
 <script src="/sw-boot.js?v=20261219-1325" defer></script>
 <script src="/v7.js?v=v7-20261220-1135" defer></script>
+<script>/* v2 — الستارة تبدأ متقلّصة */
+(function(){var r=document.documentElement,last=window.pageYOffset||0,t=0;
+r.setAttribute("data-reading","1");
+function upd(){t=0;var y=window.pageYOffset||0,d=y-last;
+ if(d>6){r.setAttribute("data-reading","1");}
+ else if(d<-6){r.removeAttribute("data-reading");}
+ last=y;}
+window.addEventListener("scroll",function(){if(!t){t=1;(window.requestAnimationFrame||function(f){setTimeout(f,16)})(upd);}},{passive:true});
+})();</script>
 </body>
 </html>
