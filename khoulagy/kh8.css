@@ -109,3 +109,31 @@ html[data-theme="night"] body header.top a.bk::after:not(#zz9):not(#zz8):not(#zz
 html[data-theme="dark"] body header.top a.bk::after:not(#zz9):not(#zz8):not(#zz7),
 body.dark header.top a.bk::after:not(#zz9):not(#zz8):not(#zz7){border-top-color:#E8C98A!important;border-right-color:#E8C98A!important}html body header.top a.bk::after{content:""!important;display:block!important;width:9px!important;height:9px!important;border-top:2.5px solid #6D2230!important;border-right:2.5px solid #6D2230!important;transform:rotate(45deg)!important}
 html[data-theme="night"] body header.top a.bk::after,html[data-theme="dark"] body header.top a.bk::after,body.dark header.top a.bk::after{border-top-color:#E8C98A!important;border-right-color:#E8C98A!important}
+
+/* ٢٣ ديسمبر ٢٠٢٦ — تابات الرئيسية زي «باكر/عشية» في عظات يومية:
+   حبة بيضا بإطار ذهبي، والمفتوحة عليها حلقة ذهبية وسهم لفوق (بدل التعبئة العنابية) */
+html body .sec>.sech:not(#zz9):not(#zz8):not(#zz7){
+  background:#FFFFFF!important;background-image:none!important;
+  border:1px solid rgba(176,141,63,.55)!important;border-radius:999px!important;
+  color:#7C2233!important;-webkit-text-fill-color:#7C2233!important;
+  min-height:52px!important;box-shadow:0 2px 8px rgba(90,60,30,.10)!important}
+html body .sec.open>.sech:not(#zz9):not(#zz8):not(#zz7){
+  background:#FFFFFF!important;background-image:none!important;
+  border-color:#B08D3F!important;
+  box-shadow:0 0 0 2px rgba(176,141,63,.45),0 6px 16px rgba(90,60,30,.14)!important;
+  color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+html body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-sh,
+html body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-sc{
+  color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+html body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-chev{color:#8A6A1F!important;transition:transform .2s ease}
+html body .sec.open>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-chev{transform:rotate(180deg)}
+html[data-theme="night"] body .sec>.sech:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="dark"] body .sec>.sech:not(#zz9):not(#zz8):not(#zz7),
+body.dark .sec>.sech:not(#zz9):not(#zz8):not(#zz7){
+  background:#2B231B!important;border-color:rgba(217,179,106,.45)!important;
+  color:#E8C07A!important;-webkit-text-fill-color:#E8C07A!important}
+html[data-theme="night"] body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-sh,
+html[data-theme="dark"] body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-sh,
+html[data-theme="night"] body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-sc,
+html[data-theme="dark"] body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-sc{
+  color:#E8C07A!important;-webkit-text-fill-color:#E8C07A!important}

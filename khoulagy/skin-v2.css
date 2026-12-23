@@ -472,3 +472,24 @@ html body #up-toast{left:0!important;right:0!important;bottom:0!important;
   border-radius:14px 14px 0 0!important;padding:6px 12px!important;font-size:.78rem!important;
   text-align:center;box-shadow:0 -4px 14px rgba(14,52,64,.20)!important}
 html body #up-toast.on{transform:translateY(0)!important}
+
+/* تابات الرئيسية زي «باكر/عشية» في عظات يومية: حبة بيضا بإطار ذهبي،
+   والمفتوحة عليها حلقة ذهبية وسهم لفوق — بدل التعبئة العنابية */
+html body .sec>.sech{background:#fff!important;background-image:none!important;
+  border:1px solid rgba(176,141,63,.55)!important;border-radius:999px!important;
+  color:#7c2233!important;-webkit-text-fill-color:#7c2233!important;
+  min-height:52px!important;box-shadow:0 2px 8px rgba(90,60,30,.10)!important}
+html body .sec.open>.sech{background:#fff!important;background-image:none!important;
+  border-color:#b08d3f!important;box-shadow:0 0 0 2px rgba(176,141,63,.45),0 6px 16px rgba(90,60,30,.14)!important;
+  color:#7c2233!important;-webkit-text-fill-color:#7c2233!important}
+html body .sec>.sech .bd-sh,html body .sec>.sech .bd-sc{color:#7c2233!important;-webkit-text-fill-color:#7c2233!important}
+html body .sec>.sech .bd-chev{color:#8a6a1f!important;transition:transform .2s ease}
+html body .sec.open>.sech .bd-chev{transform:rotate(180deg)}
+html[data-theme="night"] body .sec>.sech,html[data-theme="dark"] body .sec>.sech{
+  background:#2b231b!important;border-color:rgba(217,179,106,.45)!important;
+  color:#e8c07a!important;-webkit-text-fill-color:#e8c07a!important}
+html[data-theme="night"] body .sec>.sech .bd-sh,html[data-theme="dark"] body .sec>.sech .bd-sh,
+html[data-theme="night"] body .sec>.sech .bd-sc,html[data-theme="dark"] body .sec>.sech .bd-sc{
+  color:#e8c07a!important;-webkit-text-fill-color:#e8c07a!important}
+html[data-theme="night"] body .sec.open>.sech,html[data-theme="dark"] body .sec.open>.sech{
+  border-color:#d9b36a!important;box-shadow:0 0 0 2px rgba(217,179,106,.45)!important}
