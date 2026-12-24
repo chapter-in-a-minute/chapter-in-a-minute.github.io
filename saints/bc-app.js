@@ -312,7 +312,18 @@
       paintCompare();
     });
     var cb = host.querySelector('#cmpb'); if (cb) cb.setAttribute('aria-pressed','true');
-    try { bx.scrollIntoView({ block: 'start' }); } catch(e){}
+    try {
+      bx.scrollIntoView({ block: 'start' });
+      var stick = 0, els = document.querySelectorAll('body *');
+      for (var si = 0; si < els.length; si++) {
+        var se = els[si], sp = window.getComputedStyle(se).position;
+        if (sp !== 'sticky' && sp !== 'fixed') continue;
+        var sr = se.getBoundingClientRect();
+        if (sr.top <= stick + 2 && sr.bottom > stick) stick = sr.bottom;
+      }
+      var bt = bx.getBoundingClientRect().top;
+      if (bt < stick + 12) window.scrollBy(0, bt - stick - 12);
+    } catch(e){}
   }
   function openPick(k){
     var host = box(); if (!host) return;
