@@ -365,7 +365,10 @@
     }
     [data-reader] .br-head { grid-area: head; padding-inline: max(var(--br-gut), calc((100% - var(--br-max)) / 2)); }
     [data-reader] .br-orient { grid-area: orient; padding-inline: max(var(--br-gut), calc((100% - var(--br-max)) / 2)); }
-    [data-reader] .br-scroll { grid-area: scroll; max-height: calc(100dvh - 100px); padding-inline: max(var(--br-gut), calc((100% - var(--br-max)) / 2)); }
+    /* فاصل مضمون ≥24px بين عمود النص والريل */
+    [data-reader] .br-scroll { grid-area: scroll; max-height: calc(100dvh - 100px);
+      padding-inline: max(24px, calc((100% - var(--br-max)) / 2)) !important;
+      padding-inline-start: 24px !important; }
     [data-reader] .br-tools { grid-area: tools; position: static; max-width: var(--br-max); margin-inline: auto; width: 100%; }
     [data-reader] .br-index { grid-area: index; position: sticky; top: 112px; max-height: calc(100dvh - 130px); overflow-y: auto; }
     [data-reader] .br-sheet { inset: auto 24px 24px auto; width: 420px; border-radius: 16px; border: 1px solid var(--br-line); }

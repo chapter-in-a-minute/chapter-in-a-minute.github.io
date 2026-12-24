@@ -371,15 +371,35 @@
     }, { passive: true });
 
     /* ---------- reserved tools height ---------- */
+    function measureLift() {
+      var t = tools.getBoundingClientRect();
+      var lift = Math.max(0, Math.round(window.innerHeight - t.top + 12));
+      document.documentElement.style.setProperty('--up-toast-lift', lift + 'px');
+      /* التوست بيترسم من update-pill.js وبعض التطبيقات عندها قواعد bottom أعلى تخصيص
+         (gold.css · skin-v2.css)، فبنثبّت المسافة بأنماط مضمّنة !important على العنصر نفسه. */
+      var toast = document.getElementById('up-toast');
+      if (toast) toast.style.setProperty('bottom', 'calc(14px + ' + lift + 'px + env(safe-area-inset-bottom, 0px))', 'important');
+    }
     function reserve() {
       if (window.matchMedia('(min-width: 900px)').matches) indexPanel.hidden = false;
-      var h = Math.ceil(tools.getBoundingClientRect().height) || 56;
+      var tr = tools.getBoundingClientRect();
+      var h = Math.ceil(tr.height) || 56;
       scroll.style.paddingBottom = 'calc(' + h + 'px + var(--br-safe) + 24px)';
-      /* قاعدة عامة: أي توست ثابت يقعد فوق صف الأدوات بمسافة، مش فوقه */
-      document.documentElement.style.setProperty('--up-toast-lift', (h + 8) + 'px');
+      /* قاعدة عامة: أي توست ثابت يقعد فوق صف الأدوات بمسافة ≥١٢px — بنقيس من موضع الصف
+         نفسه (مش من تحت الشاشة) لأن الصف في الشاشة الواسعة مش ملزوق في القاع. */
+      measureLift();
     }
     if (window.ResizeObserver) new ResizeObserver(reserve).observe(tools);
-    window.addEventListener('resize', reserve);
+    requestAnimationFrame(measureLift);
+    if (window.MutationObserver) {
+      new MutationObserver(function () { measureLift(); })
+        .observe(document.body, { childList: true, subtree: false });
+    }
+    setTimeout(measureLift, 250);
+    setTimeout(measureLift, 1200);
+    window.addEventListener('resize', function () { reserve(); measureLift(); });
+    window.addEventListener('scroll', measureLift, { passive: true });
+    scroll.addEventListener('scroll', measureLift, { passive: true });
     window.addEventListener('orientationchange', function () { setTimeout(reserve, 150); });
 
     /* ---------- public api ---------- */
@@ -411,6 +431,7 @@
         if (next.prev !== undefined) setBound(prevBtn, next.prev);
         if (next.next !== undefined) setBound(nextBtn, next.next);
         if (next.actions) { opts.actions = next.actions; }
+        measureLift();
         return api;
       },
       go: function (dir) {
