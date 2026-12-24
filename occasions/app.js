@@ -14,7 +14,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const ORN = '<svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>';
   const head = (title, sub, back) => {
     const H = 'display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;padding:4px 8px!important;min-height:88px!important;box-sizing:border-box!important;direction:rtl!important';
-    const W = 'order:1!important;flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;overflow:visible!important;margin:0!important;padding:0!important';
+    const W = 'order:1!important;flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:26px!important;min-height:26px!important;max-height:26px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;overflow:visible!important;margin:0!important;padding:0!important';
     const BK = 'order:2!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;margin:0!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;position:static!important;inset:auto!important';
     const LG = 'order:3!important;flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;display:block!important;margin:0!important;padding:0!important;position:static!important;inset:auto!important';
     const HD = 'order:4!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;position:static!important;inset:auto!important;text-align:right!important';
@@ -149,7 +149,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   /* شريط التكبير على كل شاشة (طلب أبونا: التكبير في كل صفحة) — نفس شكل شريط العظة */
   const tuneBar = () => {
     const narrow = window.innerWidth <= 360;
-    const bw = narrow ? 84 : 110, bh = narrow ? 26 : 72, tw = narrow ? 40 : 44, fs2 = narrow ? 10 : 11, ww = narrow ? 42 : 54;
+    const bw = narrow ? 84 : 110, bh = 26, tw = narrow ? 40 : 44, fs2 = narrow ? 10 : 11, ww = narrow ? 42 : 54;
     const el = document.getElementById('bawWheelRow');
     if (el) {
       el.style.setProperty('flex', '0 0 ' + bw + 'px', 'important');
@@ -460,4 +460,3 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   document.addEventListener('click', later, true);
   try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
-
