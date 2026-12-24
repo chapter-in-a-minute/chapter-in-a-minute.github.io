@@ -798,6 +798,8 @@
     var hash = location.hash.replace(/^#/, '');
     /* ١٩ ديسمبر ٢٠٢٦: تاب العقيدة شاشته الخاصة بنفس شكل الدفاعيات */
     if (window.AQTAB && window.AQTAB.take(location.hash)) { ITEM = null; window.scrollTo(0, 0); return; }
+    /* D-02: من غير فهرس مفيش رسم — الحالة الظاهرة هي حالة الفشل نفسها */
+    if (!IDX) return;
     if (window.AQTAB && window.AQTAB.clear) window.AQTAB.clear();
     var _p = hash.split('/').filter(Boolean);
     if (window.AQTAB && _p[0] === 'h' && _p[1] && IDX) {
@@ -866,22 +868,54 @@
 
   /* ---------------- boot ---------------- */
   applySettings(settings());
-  getJSON('data/index.json').then(function (j) {
-    IDX = j;
-    return getJSON('data/intro.json').catch(function () { return null; });
-  }).then(function (inr) {
-    INTRO = inr;
-    return getJSON('data/guide.json').catch(function () { return null; });
-  }).then(function (gd) {
-    GUIDE = gd;
-    /* ٢٠/١٢/٢٠٢٦ (أداء): فهرس البحث (١٤١ ك) مكانش لازم يوقف الرسم الأول — كان بيأخّره ١.٤ ثانية.
-       بقى بيتحمّل في الخلفية، وrunSearch بيستناه لو المستخدم سبقه. */
-    SEARCHP = getJSON('data/search.json').then(function (s) { SEARCH = s || []; return SEARCH; })
-      .catch(function () { SEARCH = []; return SEARCH; });
-    route();
-  }).catch(function () {
-    view.innerHTML = '<div class="empty">تعذّر تحميل فهرس التطبيق. تأكد من الاتصال بالإنترنت أول مرة.</div>';
-  });
+  /* D-02 (٢٤ ديسمبر ٢٠٢٦): فشل تحميل بيانات التطبيق كان بيسيب الشاشة فاضية من غير
+     أي طريق للإعادة غير إعادة تحميل الصفحة. بقى فيه حالة فشل واضحة بالعربي، وزر
+     «إعادة المحاولة» بيعيد الطلب نفسه (مش reload)، وبيفضل ظاهر لو فشل تاني. */
+  function dataErrBox() {
+    /* رأس الصفحة بيفضل ظاهر عشان الشاشة تبان مقصودة مش مكسورة */
+    return bar('بدع وهرطقات', '', '/') + '<div class="empty bd-err" role="alert">'
+      + '<p class="bd-err-t">تعذّر تحميل البيانات</p>'
+      + '<div class="bd-err-btns">'
+      + '<button type="button" class="bd-retry">إعادة المحاولة</button>'
+      + '</div></div>';
+  }
+  function wireDataRetry() {
+    var rb = view.querySelector('.bd-retry');
+    if (!rb) return;
+    rb.onclick = function () {
+      if (rb.disabled) return;
+      rb.disabled = true;
+      rb.textContent = 'جارٍ المحاولة…';
+      var t = view.querySelector('.bd-err-t');
+      if (t) t.textContent = 'جارٍ تحميل البيانات…';
+      /* نفضّي الكاش عشان الطلب يروح للسيرفر من جديد — من غير إعادة تحميل الصفحة */
+      Object.keys(FILES).forEach(function (k) { delete FILES[k]; });
+      bootLoad(true);
+    };
+  }
+  function bootLoad(again) {
+    if (!again) view.innerHTML = bar('بدع وهرطقات', '', '/') + '<div class="empty" role="status">جارٍ تحميل البيانات…</div>';
+    return getJSON('data/index.json').then(function (j) {
+      IDX = j;
+      return getJSON('data/intro.json').catch(function () { return null; });
+    }).then(function (inr) {
+      INTRO = inr;
+      return getJSON('data/guide.json').catch(function () { return null; });
+    }).then(function (gd) {
+      GUIDE = gd;
+      /* ٢٠/١٢/٢٠٢٦ (أداء): فهرس البحث (١٤١ ك) مكانش لازم يوقف الرسم الأول — كان بيأخّره ١.٤ ثانية.
+         بقى بيتحمّل في الخلفية، وrunSearch بيستناه لو المستخدم سبقه. */
+      SEARCHP = getJSON('data/search.json').then(function (s) { SEARCH = s || []; return SEARCH; })
+        .catch(function () { SEARCH = []; return SEARCH; });
+      route();
+      return true;
+    }).catch(function () {
+      view.innerHTML = dataErrBox();
+      wireDataRetry();
+      return false;
+    });
+  }
+  bootLoad();
 })();
 
 /* آيات نبيتي موحّدة — وسم الآية اللي أكتر من ٣ أسطر مرسومة بـ data-vlong (١٧ ديسمبر) */
