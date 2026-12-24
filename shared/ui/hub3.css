@@ -26,7 +26,7 @@
   justify-content: space-between;
   gap: var(--sp-3);
   inline-size: 100%;
-  max-inline-size: 780px;
+  max-inline-size: 680px;
   min-block-size: 64px;
   margin-inline: auto;
   text-align: start;
@@ -366,7 +366,7 @@
   }
 }
 
-@media (min-width: 64em) {
+@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
   [data-ui="v2"] #app .mlist {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -673,12 +673,17 @@
 @media (min-width: 37.5em) and (max-width: 63.9375em) {
   [data-ui="v2"] .tabbar {
     max-inline-size: none;
-    padding-inline: max(var(--gutter), calc(50vw - 390px));
+    /* ٢٤ ديسمبر ٢٠٢٦: الشريط بيتوسّط على نفس عمود المحتوى (٦٨٠px) مش ٧٨٠ */
+    padding-inline: max(var(--gutter), calc(50vw - 340px));
   }
 }
 
-/* ---------- ديسكتوب: عمود تنقل على اليمين ---------- */
-@media (min-width: 64em) {
+/* ---------- ديسكتوب: عمود تنقل على اليمين ----------
+   ٢٤ ديسمبر ٢٠٢٦: التخطيط ده للماوس واللمس الدقيق بس. الآيباد بيبلّغ
+   (hover: none) و(pointer: coarse) حتى في الوضع الأفقي، فبياخد نفس توزيع
+   الموبايل بالحرف — نفس الترويسة، نفس عمودين الأقسام، ونفس شريط التنقل تحت.
+   قبل كده كان الآيباد الأفقي (١٠٢٤px) بينقلب على تخطيط تاني خالص. */
+@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
   [data-ui="v2"] #app {
     padding-block-end: 0;
   }
@@ -864,7 +869,7 @@
   z-index: 35 !important;
 }
 
-@media (min-width: 64em) {
+@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
   [data-ui="v2"] #hubWarmOffer {
     inset-block-end: 10px !important;
     inset-inline: auto 10px !important;
@@ -908,14 +913,15 @@
   z-index: 2147483100 !important;
 }
 
-@media (min-width: 64em) {
+@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
   [data-ui="v2"] #up-toast {
     inset-block-end: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
-/* ---------- شبكة الأقسام: تلاتة في الصف على الديسكتوب (نفس قاعدة البريف) ---------- */
-@media (min-width: 64em) {
+/* ---------- شبكة الأقسام: تلاتة في الصف على الديسكتوب (نفس قاعدة البريف) ----------
+   ٢٤ ديسمبر ٢٠٢٦: محصورة في الماوس/اللمس الدقيق. الآيباد بيفضل عمودين زي الموبايل. */
+@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
   [data-ui="v2"] #app .mlist.g2 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

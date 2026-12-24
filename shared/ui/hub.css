@@ -16,12 +16,14 @@
     flex-direction: column;
     gap: var(--sp-4);
     inline-size: 100%;
-    max-inline-size: 780px;
+    /* ٢٤ ديسمبر ٢٠٢٦: عمود واحد بعرض ٦٨٠ على كل المقاسات — كان ٧٨٠ فالمحتوى
+       كان بيتفرش على عرض الآيباد وكل بطاقة تبقى ضعف عرضها على الموبايل. */
+    max-inline-size: 680px;
     margin-inline: auto;
     padding: 0 var(--gutter) var(--sp-8);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
     [data-ui="v2"] #app .wrap {
       max-inline-size: var(--shell-max);
       gap: var(--sp-6);
@@ -47,7 +49,7 @@
     align-items: center;
     gap: var(--sp-2);
     inline-size: 100%;
-    max-inline-size: 780px;
+    max-inline-size: 680px;
     margin-inline: auto;
     text-align: center;
   }
@@ -509,7 +511,7 @@
     [data-ui="v2"] #app .sec-h,
     [data-ui="v2"] #app #reading,
     [data-ui="v2"] #app header.top .hwrap {
-      max-inline-size: 1180px;
+      max-inline-size: 680px;
       margin-inline: auto;
     }
 
