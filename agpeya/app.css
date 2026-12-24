@@ -941,3 +941,8 @@ html[data-theme="dark"] #app#app .tocn,
 html[data-theme="night"] #app#app .tocn{
   color:#e8c07a!important;-webkit-text-fill-color:#e8c07a!important;background-image:none!important;
 }
+
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: نص الصلاة في تاب «مزامير» أسود — وضع النهار بس.
+   القبطي (.cop) والعناوين والأرقام والوضع الليلي زي ما هما. */
+html[data-rdpart="psalm"]:not([data-theme=dark]):not([data-theme=night]) .reading .bd-sec[data-scr] p:not(.cop),
+html[data-rdpart="psalm"]:not([data-theme=dark]):not([data-theme=night]) .reading p.verse:not(.cop){color:#000!important;-webkit-text-fill-color:#000!important}

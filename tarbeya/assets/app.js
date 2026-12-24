@@ -148,13 +148,13 @@
     var isHome = !!opts.home;
     var h = '';
     h += '<div class="brow">';
+    h += '<div class="trow bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة"></div>';
     if(!isHome){ h += '<a class="bkpill" id="backBtn" href="#/">رجوع<span class="arr">›</span></a>'; }
     else { h += '<a class="bkpill" id="backBtn" href="/" aria-label="رجوع إلى بيت أبويا">رجوع<span class="arr">›</span></a>'; }
     h += '<button class="ico" id="searchBtn" type="button" aria-label="بحث في الكتاب" title="بحث">'+MAG+'</button>';
     h += '<span class="sp"></span>';
     h += '<button class="ico" id="themeBtn" type="button" aria-label="تغيير الوضع">'+SUN+'</button>';
     h += '</div>';
-    h += '<div class="trow bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة"></div>';
     if(opts.search){
       h += '<div class="srow"><span class="mag">'+MAG+'</span>'
         +  '<input id="q" type="search" enterkeyhint="search" autocomplete="off" '

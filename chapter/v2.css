@@ -385,16 +385,16 @@ header.top.home h1{flex:0 1 auto;min-width:0;font-size:calc(22.8px*min(var(--z),
 .cdxcover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.06);filter:saturate(.82) contrast(1.05) brightness(.62);z-index:-2}
 .cdxshade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,11,.42) 0%,rgba(10,14,12,.26) 24%,rgba(8,12,11,.84) 54%,#0d1413 78%),radial-gradient(420px 260px at 50% 88%,rgba(200,162,92,.16),transparent 70%)}
 .cdxhead{position:relative;text-align:center;color:#fff}
-.cdxname{position:relative;margin:0 0 10px;font-family:var(--font-head);font-weight:700;font-size:calc(45.6px*min(var(--z),1.5));line-height:1.3;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.cdxname{position:relative;margin:0 0 10px;font-family:var(--font-head);font-weight:700;font-size:calc(45.6px*var(--z));line-height:1.3;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.55)}
 .cdxname .x{font-size:.8em;color:#f0d79a}
-.cdxverse{position:relative;margin:0 auto;max-width:30ch;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:calc(19.8px*min(var(--z),1.5));line-height:1.4;color:#f4efe4;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.cdxverse{position:relative;margin:0 auto;max-width:30ch;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:calc(19.8px*var(--z));line-height:1.4;color:#f4efe4;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .cdxvref{position:relative;margin:8px 0 0;font-family:var(--font-pt);font-weight:700;font-size:calc(13.8px*min(var(--z),1.5));letter-spacing:.04em;color:#d9c79b}
 
 .cdxcta{position:relative;display:flex;align-items:center;gap:12px;margin:-34px 16px 0;padding:16px;border-radius:22px;background:linear-gradient(180deg,var(--wine),var(--wine2));color:var(--wine-ink);text-decoration:none;box-shadow:0 16px 30px rgba(109,31,43,.34),inset 0 0 0 1px rgba(255,255,255,.10);z-index:3}
 :root[data-theme=dark] .cdxcta{box-shadow:0 16px 34px rgba(0,0,0,.5),inset 0 0 0 1px rgba(224,178,92,.35)}
 .cdxcta .t{flex:1;min-width:0;text-align:start}
 .cdxcta .k{display:block;font-family:var(--font-pt);font-weight:700;font-size:calc(13.2px*min(var(--z),1.5));letter-spacing:.12em;opacity:.85}
-.cdxcta .n{display:block;font-family:var(--font-head);font-size:calc(22.8px*min(var(--z),1.5));line-height:1.5;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cdxcta .n{display:block;font-family:var(--font-head);font-size:calc(22.8px*var(--z));line-height:1.5;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdxcta .ring{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center}
 .cdxcta .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .cdxcta .ring b{font-family:var(--font-pt);font-size:calc(13.8px*min(var(--z),1.5));font-weight:800}
@@ -410,7 +410,7 @@ header.top.home h1{flex:0 1 auto;min-width:0;font-size:calc(22.8px*min(var(--z),
 .pbar .r b{font-size:calc(16.8px*min(var(--z),1.5));color:var(--ink);font-weight:800;white-space:nowrap}
 .seg{display:block;position:relative;height:9px;border-radius:6px;margin-top:9px;overflow:hidden;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12px),var(--paper2)}
 .seg i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:6px;background:linear-gradient(90deg,var(--goldd),var(--gold),var(--goldl))}
-.segcap{display:flex;justify-content:space-between;font-family:var(--font-pt);font-size:calc(12.6px*min(var(--z),1.5));color:var(--ink2);margin-top:5px}
+.segcap{display:flex;justify-content:space-between;font-family:var(--font-pt);font-size:calc(12.6px*var(--z));color:var(--ink2);margin-top:5px}
 
 .ctabs{display:flex;gap:6px;margin:16px 0 10px;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:4px}
 .ctabs button{flex:1;min-height:42px;border:0;background:transparent;border-radius:11px;font-family:var(--font-pt);font-size:calc(15.6px*min(var(--z),1.5));font-weight:700;color:var(--ink2);cursor:pointer}
@@ -427,25 +427,25 @@ header.top.home h1{flex:0 1 auto;min-width:0;font-size:calc(22.8px*min(var(--z),
 .zsh .zttl2{margin-top:16px}
 .zrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .zrow .btn{flex:1}
-.zrow .val{flex:1.1;text-align:center;font-family:var(--font-pt);font-weight:800;font-size:calc(20.4px*min(var(--z),1.5));background:var(--paper2);border-radius:12px;padding:9px 0;color:var(--ink)}
+.zrow .val{flex:1.1;text-align:center;font-family:var(--font-pt);font-weight:800;font-size:calc(20.4px*var(--z));background:var(--paper2);border-radius:12px;padding:9px 0;color:var(--ink)}
 .zrow2{display:flex;gap:8px}
 .zrow2 .btn{flex:1}
 
 @media(min-width:700px){
   .codex{min-height:clamp(470px,56vh,600px);padding:22px 30px 52px}
-  .cdxname{font-size:calc(52.8px*min(var(--z),1.5))}
-  .cdxverse{font-size:calc(22.8px*min(var(--z),1.5));max-width:34ch}
+  .cdxname{font-size:calc(52.8px*var(--z))}
+  .cdxverse{font-size:calc(22.8px*var(--z));max-width:34ch}
   .cdxcta{margin:-42px 26px 0;padding:15px 20px}
-  .cdxcta .n{font-size:calc(26.4px*min(var(--z),1.5))}
+  .cdxcta .n{font-size:calc(26.4px*var(--z))}
   .cdxq{gap:12px}
   #app main #bookgrid{grid-template-columns:repeat(3,1fr)}
 }
 @media(min-width:900px){
   .codex{padding:26px 40px 58px}
-  .cdxname{font-size:calc(67.2px*min(var(--z),1.5))}
-  .cdxverse{font-size:calc(25.2px*min(var(--z),1.5));max-width:44ch}
+  .cdxname{font-size:calc(67.2px*var(--z))}
+  .cdxverse{font-size:calc(25.2px*var(--z));max-width:44ch}
   .cdxcta{margin:-46px 60px 0;padding:17px 24px;border-radius:22px}
-  .cdxcta .n{font-size:calc(30px*min(var(--z),1.5))}
+  .cdxcta .n{font-size:calc(30px*var(--z))}
   .cdxq{gap:14px;margin-top:18px}
   .cdxq .cq{padding:12px 8px 11px}
   .cdxq .qi{width:40px;height:40px;font-size:20.4px}
@@ -529,9 +529,9 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @keyframes cdxSheen{0%{transform:translateX(-150%)}42%,100%{transform:translateX(150%)}}
 .cdxbody{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:24px 20px 44px;text-align:center}
 .cdxend{display:flex;flex-direction:column;align-items:center;width:100%}
-.cdxname{position:relative;margin:0;font-family:var(--font-head);font-weight:700;font-size:calc(50.4px*min(var(--z),1.5));line-height:1.3;background:linear-gradient(180deg,#fff 0%,#fdf5e3 52%,#f0dcae 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 16px rgba(0,0,0,.7))}
+.cdxname{position:relative;margin:0;font-family:var(--font-head);font-weight:700;font-size:calc(50.4px*var(--z));line-height:1.3;background:linear-gradient(180deg,#fff 0%,#fdf5e3 52%,#f0dcae 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 16px rgba(0,0,0,.7))}
 .cdxname .x{font-size:.76em;padding:0 .04em;color:#f2d79b;-webkit-text-fill-color:#f2d79b}
-.cdxverse{position:relative;margin:0 auto;padding:0 .1em;max-width:31ch;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:calc(19.8px*min(var(--z),1.5));line-height:1.62;color:#f8f2e6;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.cdxverse{position:relative;margin:0 auto;padding:0 .1em;max-width:31ch;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:calc(19.8px*var(--z));line-height:1.62;color:#f8f2e6;text-shadow:0 2px 16px rgba(0,0,0,.85)}
 .cdxverse::before{content:"\FD3F";position:absolute;inset-inline-start:-.62em;top:-.12em;font-size:1.35em;line-height:1;color:rgba(232,201,118,.85)}
 .cdxverse::after{content:"\FD3E";position:absolute;inset-inline-end:-.62em;top:-.12em;font-size:1.35em;line-height:1;color:rgba(232,201,118,.85)}
 .cdxvref{position:relative;margin:9px 0 0;font-family:var(--font-pt);font-weight:700;font-size:calc(13.8px*min(var(--z),1.5));letter-spacing:.03em;color:#e4cf9a;text-shadow:0 1px 8px rgba(0,0,0,.7)}
@@ -556,15 +556,15 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(min-width:700px){
   .codex{min-height:clamp(560px,76vh,720px)}
   .cdxbody{padding:28px 32px 50px}
-  .cdxname{font-size:calc(62.4px*min(var(--z),1.5))}
-  .cdxverse{font-size:calc(22.8px*min(var(--z),1.5));max-width:36ch}
+  .cdxname{font-size:calc(62.4px*var(--z))}
+  .cdxverse{font-size:calc(22.8px*var(--z));max-width:36ch}
   .cdxcta{margin:-34px 26px 0}
   .cdxq{margin:16px auto 0;max-width:720px;gap:12px}
   .codex,.pbar,#q,.pcl{max-width:720px;margin-inline:auto}
   .tchoice{max-width:720px;margin-inline:auto}
   .codex{border-radius:28px;margin-top:14px}
-  .cdxname{font-size:calc(69.6px*min(var(--z),1.5))}
-  .cdxverse{font-size:calc(25.2px*min(var(--z),1.5));max-width:42ch}
+  .cdxname{font-size:calc(69.6px*var(--z))}
+  .cdxverse{font-size:calc(25.2px*var(--z));max-width:42ch}
 }
 
 /* apologetics card: source badge, note, tags on their own line */
@@ -594,9 +594,9 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .cdxframe i:nth-child(4){bottom:-4px;inset-inline-end:-4px}
 .cdxbody{position:relative;z-index:3;display:block;padding:16px 20px 46px;text-align:center;background:var(--card);border-top:1px solid var(--line)}
 .cdxbody::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.55),transparent)}
-.cdxname{position:relative;margin:0;font-family:var(--font-head);font-weight:700;font-size:calc(48px*min(var(--z),1.5));line-height:1.34;background:linear-gradient(180deg,#2f2b1c 0%,#7d6415 60%,#a9841d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none;text-shadow:none}
+.cdxname{position:relative;margin:0;font-family:var(--font-head);font-weight:700;font-size:calc(48px*var(--z));line-height:1.34;background:linear-gradient(180deg,#2f2b1c 0%,#7d6415 60%,#a9841d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none;text-shadow:none}
 .cdxname .x{font-size:.76em;padding:0 .04em;background:none;-webkit-text-fill-color:#b58a1c;color:#b58a1c}
-.cdxverse{position:relative;margin:0 auto;padding:0 .55em;max-width:31ch;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:calc(19.2px*min(var(--z),1.5));line-height:1.65;color:var(--ink);text-shadow:none}
+.cdxverse{position:relative;margin:0 auto;padding:0 .55em;max-width:31ch;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:calc(19.2px*var(--z));line-height:1.65;color:var(--ink);text-shadow:none}
 .cdxverse::before,.cdxverse::after{color:rgba(201,162,39,.85)}
 .cdxvref{position:relative;margin:8px 0 0;font-family:var(--font-pt);font-weight:700;font-size:calc(13.8px*min(var(--z),1.5));letter-spacing:.03em;color:#8a6d12;text-shadow:none}
 :root[data-theme=dark] .cdxbody{border-top-color:rgba(232,201,118,.18)}
@@ -617,8 +617,8 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(min-width:700px){
   .codex{margin:14px auto 0;max-width:720px;border-radius:28px}
   .cdxbody{padding:20px 32px 52px}
-  .cdxname{font-size:calc(62.4px*min(var(--z),1.5))}
-  .cdxverse{font-size:calc(21.6px*min(var(--z),1.5));max-width:38ch}
+  .cdxname{font-size:calc(62.4px*var(--z))}
+  .cdxverse{font-size:calc(21.6px*var(--z));max-width:38ch}
 }
 .cdxcta{margin:14px 14px 0}
 .cdxq [data-act=upd] .qi{font-size:22.8px}
@@ -647,16 +647,16 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 /* ===== verse sits on the photo itself, no brackets, reference without the translation name ===== */
 .cdxphoto .cdxshade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,11,0) 32%,rgba(8,12,11,.22) 54%,rgba(8,12,11,.66) 78%,rgba(8,12,11,.93) 100%)}
 .cdxverse-wrap{position:absolute;inset-inline:14px;bottom:22px;z-index:3;text-align:center}
-.cdxverse-wrap .cdxverse{position:relative;margin:0 auto;padding:0;max-width:31ch;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:calc(18.6px*min(var(--z),1.4));line-height:1.6;color:#fff6e2;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.cdxverse-wrap .cdxverse{position:relative;margin:0 auto;padding:0;max-width:31ch;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:calc(18.6px*var(--z));line-height:1.6;color:#fff6e2;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 .cdxverse-wrap .cdxverse::before,.cdxverse-wrap .cdxverse::after{content:none;display:none}
-.cdxverse-wrap .cdxvref{margin:7px 0 0;font-family:var(--font-pt);font-weight:700;font-size:calc(13.2px*min(var(--z),1.4));letter-spacing:.04em;color:#f5d68e;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.cdxverse-wrap .cdxvref{margin:7px 0 0;font-family:var(--font-pt);font-weight:700;font-size:calc(13.2px*var(--z));letter-spacing:.04em;color:#f5d68e;text-shadow:0 1px 8px rgba(0,0,0,.85)}
 .cdxverse-wrap>*{opacity:0;animation:cdxUp .8s cubic-bezier(.2,.7,.2,1) forwards}
 .cdxverse-wrap .cdxverse{animation-delay:.34s}
 .cdxverse-wrap .cdxvref{animation-delay:.46s}
 @media (prefers-reduced-motion:reduce){.cdxverse-wrap>*{animation:none;opacity:1}}
 @media(min-width:700px){
   .cdxverse-wrap{inset-inline:26px;bottom:26px}
-  .cdxverse-wrap .cdxverse{font-size:calc(21.6px*min(var(--z),1.4));max-width:38ch}
+  .cdxverse-wrap .cdxverse{font-size:calc(21.6px*var(--z));max-width:38ch}
 }
 
 /* ===== home v4: no kicker chip, cover panel flush with the card below ===== */
@@ -666,7 +666,7 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 
 /* ===== home v5: embossed display title, no rule under it, tighter foot ===== */
 .cdxbody{padding:16px 20px 26px}
-.cdxname{font-family:'Cairo','Aref Ruqaa',var(--font-head);font-weight:700;letter-spacing:-.004em;font-size:calc(44.4px*min(var(--z),1.5));line-height:1.5;padding-block:.1em .16em;
+.cdxname{font-family:'Cairo','Aref Ruqaa',var(--font-head);font-weight:700;letter-spacing:-.004em;font-size:calc(44.4px*var(--z));line-height:1.5;padding-block:.1em .16em;
   background:linear-gradient(180deg,#fffdf6 0%,#f9e8ba 30%,#e8c877 52%,#c79a33 74%,#946a17 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   text-shadow:0 1px 0 rgba(255,255,255,.6),0 2px 0 rgba(255,255,255,.24),0 3px 0 rgba(158,114,22,.55),0 4px 0 rgba(120,84,12,.5),0 5px 1px rgba(70,48,4,.45),0 14px 22px rgba(0,0,0,.45)}
@@ -1983,14 +1983,14 @@ html body #app#app#app#app#app#app header.top[data-appbar] .ytb .ytd::before{con
 /* ١٩ ديسمبر ٢٠٢٦ (نص أبونا النهائي لزر القراءة): «اقرأ اليوم» هو العنوان البارز،
    وتحته سطر أصغر «ما يجب قراءته حسب الخطة السنوية». مفيش اسم سفر تحت الزر. */
 .cdxcta .k{font-family:var(--font-head)!important;font-size:calc(22.8px*min(var(--z),1.5))!important;font-weight:700!important;letter-spacing:0!important;opacity:1!important;line-height:1.45!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-.cdxcta .n{font-family:var(--font-pt)!important;font-size:calc(13.2px*min(var(--z),1.5))!important;font-weight:700!important;letter-spacing:.02em!important;opacity:.8!important;line-height:1.4!important;margin-top:3px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.cdxcta .n{font-family:var(--font-pt)!important;font-size:calc(13.2px*var(--z))!important;font-weight:700!important;letter-spacing:.02em!important;opacity:.8!important;line-height:1.4!important;margin-top:3px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 @media(min-width:700px){.cdxcta .k{font-size:calc(26.4px*min(var(--z),1.5))!important}.cdxcta .n{font-size:calc(14.4px*min(var(--z),1.5))!important}}
 @media(max-width:360px){.cdxcta .k{font-size:calc(20.4px*min(var(--z),1.45))!important}.cdxcta .n{font-size:calc(11.4px*min(var(--z),1.35))!important}}
 /* السطر التالت (العهد الجديد) في زر القراءة — نفس شكل السطر التاني، وبيختفي لو فاضي */
 .cdxcta .n.n2{margin-top:2px!important}
 .cdxcta .n:empty{display:none!important}
 /* سطور نصيب اليوم في زر القراءة: أصغر ومتناسقين، وبحد أقصى سطرين مع «…» */
-.cdxcta .n{font-size:calc(12px*min(var(--z),1.4))!important;font-weight:700!important;line-height:1.45!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.cdxcta .n{font-size:calc(12px*var(--z))!important;font-weight:700!important;line-height:1.45!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
 @media(min-width:700px){.cdxcta .n{font-size:calc(13.2px*min(var(--z),1.4))!important}}
 /* ١٩ ديسمبر ٢٠٢٦ (طلب أبونا): كارتا «اقرأ اليوم» و«تقدّمك في القراءة» مجموعة واحدة
    متوسّطة في الشاشة — نفس الهامش يمين وشمال، والنسبة بينهم محفوظة (التقدّم أكبر). */

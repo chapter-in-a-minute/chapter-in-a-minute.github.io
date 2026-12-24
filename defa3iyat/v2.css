@@ -1255,3 +1255,21 @@ html[data-ui="v2"] #v7z button {
 header.top,header.top .wrap,header.top .row,header.top .tools,.df-tools,.df-tools-in,.homebar,.zb,.ktools{overflow:visible!important}
 header.top .row{height:auto!important;min-height:52px!important;flex-wrap:nowrap!important}
 @media (max-width:360px){.bawwhl,.bawwhlrow{min-height:26px!important}}
+
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: هندسة البار الموحّدة (المرجع /chapter/)
+   من اليمين: بكرة ١١٠×٧٢ · (رجوع لو موجود) · لوجو ٢٦×٢٦ · عنوان · وضع */
+html body .df-toprow.bargrid{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding:8px 12px!important;min-height:88px!important;box-sizing:border-box!important}
+html body .df-toprow .bargrid-whl{flex:0 0 auto!important;width:110px!important;min-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+html body .df-toprow .bargrid-whl .whl{height:72px!important;width:54px!important;flex:0 0 auto!important}
+html body .df-toprow .bargrid-whl{display:flex!important;gap:2px!important}
+html body .df-toprow .df-flaticon{flex:0 0 auto!important;width:26px!important;height:26px!important;border-radius:6px!important;margin:0!important}
+html body .df-toprow .df-cur{flex:1 1 auto!important;min-width:0!important;text-align:right!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (max-width:360px){
+  html body .df-toprow.bargrid{min-height:60px!important;padding:6px 8px!important}
+  html body .df-toprow .bargrid-whl{width:84px!important;min-width:84px!important;height:26px!important;min-height:26px!important;max-height:26px!important;gap:0!important}
+  html body .df-toprow .bargrid-whl .whl{height:26px!important;width:42px!important;min-width:42px!important}
+}
+html body .df-toprow .bargrid-whl{justify-content:flex-start!important}
+html body .df-toprow .df-flaticon{width:26px!important;min-width:26px!important;height:26px!important;min-height:26px!important}
+html body .df-toprow.bargrid img.df-flaticon,html body .df-toprow.bargrid>.df-flaticon{width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;border-radius:6px!important}

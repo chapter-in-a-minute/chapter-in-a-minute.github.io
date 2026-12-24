@@ -99,8 +99,9 @@
   function bar(title, sub, backHref) {
     return '<a class="bk hback" href="' + (backHref || '/') + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' +
       '<header class="top">' +
+      '<span class="bargrid-whl bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((settings().fs || 100) * 1.4)) : '') + '</span>' +
       '<button class="tbtn hthm" type="button" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>' +
-      '<img src="icons/icon-192.png" alt="" width="84" height="84">' +
+      '<img class="bargrid-logo" src="icons/icon-192.png" alt="" width="26" height="26">' +
       '<h1>بدع وهرطقات</h1>' +
       '<p>العقيدة والبدع والهرطقات والرد الأرثوذكسي</p><span class="rule"></span>' +
       '</header>';
@@ -369,7 +370,7 @@
 
   function homeView() {
     var h = bar('بدع وهرطقات', '', '/');
-    h += '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((settings().fs || 100) * 1.4)) : '') + '</div>';
+    /* أبونا ٢٤ ديسمبر: البكرة بقت في البار بس — مفيش نسخة تانية بره البار */
     h += '<div class="sbox" id="sbox">' +
       '<svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>' +
       '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في العقيدة والبدع والهرطقات" aria-label="بحث">' +

@@ -137,15 +137,16 @@
 
   function curtain(sub) {
     var s = settings();
-    return '<div class="df-toprow">' +
+    return '<div class="df-toprow bargrid">' +
+      '<span class="bargrid-whl" id="bawWheelRow" role="group" aria-label="ضبط الكتابة">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</span>' +
       '<a class="df-bk" href="/" aria-label="رجوع إلى بيت أبويا">' + I_BACK + '</a>' +
+      '<img class="df-flaticon" src="icons/icon-192-flat.png" alt="" width="26" height="26">' +
       '<span class="df-cur">الدفاعيات</span>' +
       '<div class="df-tools">' +
       
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
       '</div></div>' +
       '<header class="top df-top">' +
-      '<img class="df-flaticon" src="icons/icon-192-flat.png" alt="" width="84" height="84">' +
       '<h1>الدفاعيات</h1>' +
       (sub ? '<p>' + esc(sub) + '</p>' : '') +
       '</header>';
@@ -162,8 +163,7 @@
     return '<div class="df-tools df-tools-in">' +
       
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
-      '</div>' +
-      '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</div>';
+      '</div>';
   }
 
   /* ---------- home ---------- */
@@ -176,8 +176,6 @@
     /* ٢٢ ديسمبر ٢٠٢٦: الرقم بقى محسوب من البيانات وقت الرسم (كان 1315/5015 مكتوبين بالإيد ومش مطابقين).
        axn = مجموع بنود المحاور من data/axis/*.json · ctn = مداخل add1.json المرتبطة بالإصحاحات. */
     if (axn || ctn) h += '<p class="df-lead">' + axn + ' بندًا في المحاور · ' + ctn + ' مدخل مرتبط بالإصحاحات</p>';
-    h += '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((settings().fs || 100) * 1.4)) : '') + '</div>';
-
     var last = null;
     try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
     if (last && last.id && BKC[last.b]) {
