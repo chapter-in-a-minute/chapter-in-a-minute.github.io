@@ -560,3 +560,19 @@ html{font-size:120%!important}
 .bawwhlrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:72px!important;overflow:visible!important}
 .bawwhlrow .whl{flex:0 0 auto}
 @media (max-width:360px){.bawwhlrow{min-height:26px!important}}
+
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: هندسة البار الموحّدة (المرجع /chapter/) — البكرة في أقصى يمين سطر البار */
+html body .hd-top{display:flex!important;align-items:center!important;gap:8px!important;min-height:88px!important;padding:0!important;box-sizing:border-box!important}
+html body .hd-top .tools.bawwhlrow{flex:0 0 auto!important;display:flex!important;align-items:center!important;width:110px!important;min-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important;margin:0!important;justify-content:center!important;gap:2px!important;overflow:visible!important}
+html body .hd-top .tools.bawwhlrow .whl{flex:0 0 auto!important;height:72px!important}
+html body .hd-top .hd-icon img{width:26px!important;height:26px!important;border-radius:6px!important}
+html body .hd-top .hd-icon{flex:0 0 auto!important}
+html body .hd-top .side{flex:0 0 auto!important}
+html body .hd-top .side.end{flex:0 0 auto!important}
+@media (max-width:360px){
+  html body .hd-top{min-height:60px!important}
+  html body .hd-top .tools.bawwhlrow{width:84px!important;min-width:84px!important;height:26px!important;min-height:26px!important;max-height:26px!important}
+  html body .hd-top .tools.bawwhlrow .whl{height:26px!important;max-height:26px!important}
+  html body .hd-top .tools.bawwhlrow .whl{width:42px!important;min-width:42px!important}
+  html body .hd-top .tools.bawwhlrow{gap:0!important}
+}
