@@ -131,7 +131,10 @@ html body #app#app#app#app .grid > .card{min-height:92px}
 /* R2: شريط التنزيل العايم تحت ما يغطّيش المحتوى — بنحجز مساحته */
 body:has(#syncbar.on){padding-bottom:88px!important}
 /* R2: شريط الأوفلاين تحت الهيدر اللاصق بمسافة */
-#offlinebar{position:sticky!important;z-index:9998!important}
+/* ٢٤ ديسمبر ٢٠٢٦ (CLS): الشريط كان sticky — يعني بياخد ٦٥px من التخطيط — فكل مرة يظهر
+   أو يختفي كان يزحّ كل اللي تحته. بقى fixed بنفس مكانه بالظبط على الشاشة، فما بقاش
+   بيأثر على التخطيط، وشكله ما اتغيّرش (نفس الإطار ونفس الموضع تحت الهيدر). */
+#offlinebar{position:fixed!important;inset-inline:0!important;z-index:9998!important}
 
 /* R2: سطر حالة اليوم ثابت الارتفاع — إخفاء زر التعليم ما يغيّرش المسافة بين الكارت وصف الأدوات */
 #planstrip .pstatus{min-height:26px;display:block;line-height:1.6}
@@ -197,3 +200,16 @@ html[data-chreader="1"] .kjv-on .kjvt{display:inline!important}
 #app .codex.cdx-foot + p.cap{margin-top:22px!important}
 /* كارت الصورة في الآخر بلا خلفية كارت — عشان ما يبانش إن سطر الإسناد جواه */
 #app .codex.cdx-foot{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+
+/* ═══ ٢٤ ديسمبر ٢٠٢٦ — CLS: حجز المساحة قبل ما المحتوى يوصل ═══ */
+/* ١) الفوتر ثابت بعد #app، و#app بيبدأ ارتفاعه ٠ ويتقفل بعدين، فالفوتر كان يظهر في أول
+   الشاشة وينزل مع أول رسم للمحتوى. حجز ارتفاع شاشة لـ#app بيخلي الفوتر تحت الشاشة من
+   أول لحظة، فمفيش إزاحة ظاهرة. نفس الحل المطبَّق في عظات يومية (٠٫٠١٤) والرئيسية (٠٫٠٠٨). */
+#app{min-block-size:100vh}
+/* ٢) هندسة الشريط العلوي النهائية (v7.js بيحطها بـJS بعد التحميل فكان الشريط ينزل من
+   ١٥٠px لـ٨٨px في نص التحميل ويزحّ الصفحة). نفس القيم بالظبط، بس من أول رسم. */
+html body #app#app#app#app#app#app header.top[data-appbar]{height:auto!important;min-height:56px!important;max-height:none!important;padding:3px 0!important;overflow:visible!important}
+html body #app#app#app#app#app#app header.top[data-appbar] .ib img{width:26px!important;height:26px!important}
+html body #app#app#app#app#app#app header.top[data-appbar] .ttlwrap h1{font-size:16px!important;line-height:1.2!important}
+html body #app#app#app#app#app#app header.top[data-appbar] .ttlwrap p{display:none!important}
+html body #app#app#app#app#app#app header.top[data-appbar] .tbtn{width:44px!important;min-width:44px!important;padding:0!important}

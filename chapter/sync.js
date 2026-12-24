@@ -382,7 +382,7 @@
       bar = document.createElement('div');
       bar.id = 'offlinebar';
       bar.setAttribute('role', 'status');
-      bar.style.cssText = 'position:sticky;top:0;z-index:9997;background:#0f766e;color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.4';
+      bar.style.cssText = 'position:fixed;inset-inline:0;top:0;z-index:9997;background:#0f766e;color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.4';
       /* R2: بعد الهيدر اللاصق نفسه، مش قبله — عشان ما يزحلقوش فوق بعض */
       var hdr0 = document.querySelector('header.top') || document.querySelector('#app header');
       try {
@@ -398,7 +398,7 @@
     if (!obEl()) {
       var bar = document.createElement('div');
       bar.id = 'offlinebar'; bar.setAttribute('role', 'status');
-      bar.style.cssText = 'position:sticky;top:0;z-index:9998;background:#0f766e;color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.4';
+      bar.style.cssText = 'position:fixed;inset-inline:0;top:0;z-index:9998;background:#0f766e;color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.4';
       var hdrT = document.querySelector('header.top') || document.querySelector('#app header');
       if (hdrT && hdrT.parentNode) hdrT.parentNode.insertBefore(bar, hdrT.nextSibling);
       else document.body.insertBefore(bar, document.body.firstChild);

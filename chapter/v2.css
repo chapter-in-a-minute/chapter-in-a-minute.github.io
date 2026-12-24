@@ -7094,7 +7094,7 @@ html body #zsh .pn .zrow:has(> [data-zz]){display:grid!important; grid-template-
 /* ═══ §30 inline#12 (40B) ═══ */
 .rfx{direction:ltr;unicode-bidi:isolate}
 
-/* ═══ §31 chapter/src/chapter-own.css (14002B) ═══ */
+/* ═══ §31 chapter/src/chapter-own.css (15428B) ═══ */
 /* ══════════════════════════════════════════════════════════════════════════
    v2 · قاعدة «الأزرار بيضاء» — ٢٣ ديسمبر ٢٠٢٦
    قاعدة أبونا القائمة (١٤ ديسمبر): «جميع الأزرار أبيض، ممنوع العنابي نهائياً».
@@ -7228,7 +7228,10 @@ html body #app#app#app#app .grid > .card{min-height:92px}
 /* R2: شريط التنزيل العايم تحت ما يغطّيش المحتوى — بنحجز مساحته */
 body:has(#syncbar.on){padding-bottom:88px!important}
 /* R2: شريط الأوفلاين تحت الهيدر اللاصق بمسافة */
-#offlinebar{position:sticky!important;z-index:9998!important}
+/* ٢٤ ديسمبر ٢٠٢٦ (CLS): الشريط كان sticky — يعني بياخد ٦٥px من التخطيط — فكل مرة يظهر
+   أو يختفي كان يزحّ كل اللي تحته. بقى fixed بنفس مكانه بالظبط على الشاشة، فما بقاش
+   بيأثر على التخطيط، وشكله ما اتغيّرش (نفس الإطار ونفس الموضع تحت الهيدر). */
+#offlinebar{position:fixed!important;inset-inline:0!important;z-index:9998!important}
 
 /* R2: سطر حالة اليوم ثابت الارتفاع — إخفاء زر التعليم ما يغيّرش المسافة بين الكارت وصف الأدوات */
 #planstrip .pstatus{min-height:26px;display:block;line-height:1.6}
@@ -7295,7 +7298,15 @@ html[data-chreader="1"] .kjv-on .kjvt{display:inline!important}
 /* كارت الصورة في الآخر بلا خلفية كارت — عشان ما يبانش إن سطر الإسناد جواه */
 #app .codex.cdx-foot{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible!important}
 
-/* فشل الحفظ: رسالة قصيرة واضحة بدل نجاح كاذب */
-#saveFailToast.savefail{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);max-width:min(92vw,420px);background:#7a1f2b;color:#fff;font-size:14px;font-weight:600;line-height:1.5;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:2147483000;text-align:center}
-#saveFailToast[hidden]{display:none!important}
-html[data-theme="dark"] #saveFailToast.savefail{background:#c2334a;color:#fff}
+/* ═══ ٢٤ ديسمبر ٢٠٢٦ — CLS: حجز المساحة قبل ما المحتوى يوصل ═══ */
+/* ١) الفوتر ثابت بعد #app، و#app بيبدأ ارتفاعه ٠ ويتقفل بعدين، فالفوتر كان يظهر في أول
+   الشاشة وينزل مع أول رسم للمحتوى. حجز ارتفاع شاشة لـ#app بيخلي الفوتر تحت الشاشة من
+   أول لحظة، فمفيش إزاحة ظاهرة. نفس الحل المطبَّق في عظات يومية (٠٫٠١٤) والرئيسية (٠٫٠٠٨). */
+#app{min-block-size:100vh}
+/* ٢) هندسة الشريط العلوي النهائية (v7.js بيحطها بـJS بعد التحميل فكان الشريط ينزل من
+   ١٥٠px لـ٨٨px في نص التحميل ويزحّ الصفحة). نفس القيم بالظبط، بس من أول رسم. */
+html body #app#app#app#app#app#app header.top[data-appbar]{height:auto!important;min-height:56px!important;max-height:none!important;padding:3px 0!important;overflow:visible!important}
+html body #app#app#app#app#app#app header.top[data-appbar] .ib img{width:26px!important;height:26px!important}
+html body #app#app#app#app#app#app header.top[data-appbar] .ttlwrap h1{font-size:16px!important;line-height:1.2!important}
+html body #app#app#app#app#app#app header.top[data-appbar] .ttlwrap p{display:none!important}
+html body #app#app#app#app#app#app header.top[data-appbar] .tbtn{width:44px!important;min-width:44px!important;padding:0!important}
