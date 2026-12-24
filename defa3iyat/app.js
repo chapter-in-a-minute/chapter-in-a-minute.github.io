@@ -21,6 +21,19 @@
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   /* ٢٤ ديسمبر ٢٠٢٦ (M6/٤): كل لينك بيفتح في تاب جديد بيبان موسوم بكلمة وعلامة */
   var DF_EXT = '<span class="df-ext" aria-hidden="true">↗</span>';
+  /* ---------- ٢٤ ديسمبر ٢٠٢٦ (D-03): الرجوع بيرجّع للمكان اللي المستخدم جه منه ----------
+     بنسجّل «أصل» البند (المحور أو نتيجة البحث) في مدخل التاريخ نفسه،
+     فزر الواجهة وزر المتصفح بيعملوا نفس الحاجة: history.back(). */
+  var DF_ORIGIN = null, AX_Y = 0;
+  function histMerge(obj) {
+    try {
+      var base = {}, st = history.state;
+      if (st && typeof st === 'object') { for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k)) base[k] = st[k]; }
+      for (var j in obj) if (Object.prototype.hasOwnProperty.call(obj, j)) base[j] = obj[j];
+      history.replaceState(base, '', location.hash || '#/');
+    } catch (e) { }
+  }
+  function curState() { try { return (history.state && typeof history.state === 'object') ? history.state : {}; } catch (e) { return {}; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   function settings() { return load(K_SET, { night: false, fs: 100 }); }
   window.__bawApply = function(k,v){ var s=settings(); s.fs=Math.max(50,Math.min(200,Math.round(v/1.4))); setSettings(s); zvalSync(s.fs); };
@@ -220,10 +233,12 @@
       var b = e.target.closest('[data-axis]');
       if (b) {
         var id = +b.getAttribute('data-axis');
-        OPEN_AXIS = (OPEN_AXIS === id) ? null : id;
+        /* المحور بقى له مدخل في التاريخ، عشان رجوع المتصفح من المحور يرجّع للرئيسية */
+        if (OPEN_AXIS === id) { location.hash = '#/'; return; }
         OPEN_BOOK = null;
-        homeView();
-        if (OPEN_AXIS) openAxisPanel();
+        AX_Y = Math.round(window.scrollY || 0);
+        location.hash = '#/a/' + id;
+        histMerge({ dfaAxis: { y: AX_Y } });
         return;
       }
       var sp = e.target.closest('[data-sproul]');
@@ -247,7 +262,8 @@
         return;
       }
       var ax = AX[OPEN_AXIS] || {};
-      var h = '<div class="df-panel-h"><span>' + esc(ax.title || '') + '</span> · <span>' + items.length + ' بندًا</span></div>';
+      var h = '<div class="df-panel-back"><button class="df-axback" type="button" data-axhome="1" aria-label="رجوع إلى الرئيسية">› رجوع</button></div>' +
+        '<div class="df-panel-h"><span>' + esc(ax.title || '') + '</span> · <span>' + items.length + ' بندًا</span></div>';
       if (items.some(function (it) { return it.new; })) h += '<div class="df-newline">★ البنود المعلَّمة «جديد» أُضيفت في آخر مراجعات التطبيق</div>';
       h += '<div class="df-btn-grid">';
       items.forEach(function (it) {
@@ -259,7 +275,17 @@
       panel.innerHTML = h;
       /* ٢١ ديسمبر ٢٠٢٦: نتذكّر المحور اللي اتفتح منه البند، عشان زر «التالي في المحور» */
       panel.onclick = function (e) {
-        if (e.target.closest && e.target.closest('a.df-bbtn')) { try { sessionStorage.setItem('dfa.ax', String(OPEN_AXIS)); } catch (err) { } }
+        if (e.target.closest && e.target.closest('a.df-bbtn')) {
+          try { sessionStorage.setItem('dfa.ax', String(OPEN_AXIS)); } catch (err) { }
+          /* أصل البند = المحور ده، وبموضعه الحالي */
+          DF_ORIGIN = { route: '#/a/' + OPEN_AXIS, y: Math.round(window.scrollY || 0), label: (AX[OPEN_AXIS] || {}).title || 'المحور' };
+        }
+      };
+      var ab = panel.querySelector('[data-axhome]');
+      if (ab) ab.onclick = function () {
+        /* الرجوع من المحور للرئيسية — نفس سلوك زر المتصفح */
+        if (curState().dfaAxis && history.length > 1) history.back();
+        else location.hash = '#/';
       };
     }).catch(function () {
       panel.innerHTML = '<div class="df-box">تعذّر تحميل البنود. تأكد من الاتصال في أول فتح.</div>';
@@ -329,7 +355,12 @@
       if (!it) throw new Error('missing');
       try { localStorage.setItem('dfa.last', JSON.stringify({ b: bid, id: id, t: it.title, bn: b.name })); } catch (e) { }
       var ref = b.name + (it.chapter ? ' · الإصحاح ' + it.chapter : '');
-      var h = appbar(it.title, ref, '#/', '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>');
+      var org = DF_ORIGIN;
+      if (!org) {
+        try { org = JSON.parse(sessionStorage.getItem('dfa.from') || 'null'); } catch (e) { org = null; }
+        if (org && org.item && org.item !== location.hash) org = null;
+      }
+      var h = appbar(it.title, ref, (org && org.route) ? org.route : '#/', '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>');
       h += '<article class="df-art">';
       if (it.new) h += '<div class="df-newline">★ بند جديد — أُضيف في مراجعة ' + esc(it.added || '17 ديسمبر 2026') + '</div>';
 
@@ -441,6 +472,21 @@
       h += '</article>';
       VIEW.innerHTML = h;
       bindChrome();
+      if (org && org.route) {
+        /* البند شايل أصله، فزر الرجوع (وكذلك زر المتصفح) بيرجّع للمحور/القائمة */
+        histMerge({ dfaFrom: org });
+        var bk = VIEW.querySelector('.df-bar a.bk');
+        if (bk) {
+          bk.setAttribute('data-back', '1');
+          bk.setAttribute('aria-label', 'رجوع إلى ' + (org.label || 'القائمة'));
+          bk.setAttribute('title', 'رجوع إلى ' + (org.label || 'القائمة'));
+          bk.onclick = function (e) {
+            e.preventDefault();
+            if (history.length > 1) history.back();
+            else location.hash = org.route;
+          };
+        }
+      }
       var mk = VIEW.querySelector('[data-mark]');
       if (mk) mk.onclick = function () { toggleMark(id); mk.classList.toggle('on'); };
       Array.prototype.forEach.call(VIEW.querySelectorAll('[data-goto]'), function (btn) {
@@ -744,8 +790,10 @@
     res.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a.df-sr');
       if (!a) return;
+      clearTimeout(inp.__t);   /* تشغيل مؤجل من الكتابة ما يمسحش الاختيار بعد الفتح */
       SQ.sel = a.getAttribute('data-sel') || '';
       rememberSearch();
+      DF_ORIGIN = { route: '#/s', y: Math.round(window.scrollY || 0), label: 'نتائج البحث' };
     });
     inp.addEventListener('input', function () { clearTimeout(inp.__t); inp.__t = setTimeout(function () { run(true); }, 140); });
     inp.addEventListener('keydown', function (e) {
@@ -1028,7 +1076,13 @@
     lastRoute = h;
     loadCore().then(function () {
       if (!p.length) { OPEN_AXIS = null; homeView(); return; }
-      if (p[0] === 'a' && p[1]) { OPEN_AXIS = +p[1]; OPEN_BOOK = null; homeView(); var pn = document.getElementById('dfpanel'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'start' }); return; }
+      if (p[0] === 'a' && p[1]) {
+        OPEN_AXIS = +p[1]; OPEN_BOOK = null; homeView();
+        var axy = curState().dfaAxis;
+        if (axy && typeof axy.y === 'number') { try { window.scrollTo(0, axy.y); } catch (e) { } }
+        else { var pn = document.getElementById('dfpanel'); if (pn && pn.scrollIntoView) pn.scrollIntoView({ block: 'start' }); }
+        return;
+      }
       if (p[0] === 'i' && p[1] && p[2]) { itemView(p[1], p[2]); return; }
       if (p[0] === 's') { searchView(); return; }
       if (p[0] === 'about') { aboutView(); return; }
@@ -1050,6 +1104,16 @@
     });
   }
   window.addEventListener('hashchange', function () { window.scrollTo(0, 0); route(); });
+  /* ٢٤ ديسمبر ٢٠٢٦ (D-03): رجوع المتصفح (أو زر الواجهة) من بند لصفحة الرئيسية
+     بيفتح نفس المحور تاني — بنقرا أصل البند من الشاشة اللي لسه معروضة. */
+  window.addEventListener('popstate', function () {
+    var h = location.hash || '#/';
+    var o = DF_ORIGIN;
+    if (!o) { try { o = JSON.parse(sessionStorage.getItem('dfa.from') || 'null'); } catch (e) { o = null; } }
+    if (o && o.axisId && (h === '#/' || h === '')) {
+      try { sessionStorage.setItem('dfa.axrestore', JSON.stringify({ axisId: String(o.axisId), y: o.y || 0 })); } catch (e) { }
+    }
+  });
   applySettings();
 
   /* ١٧ ديسمبر ٢٠٢٦: لو المستخدم غيّر وضع النظام والتطبيق مفتوح، نعيد التطبيق فورًا

@@ -1350,3 +1350,49 @@ html[data-ui="v2"] .df-qlbl {
 
 html[data-ui="v2"] .df-sres:focus { outline: none; }
 html[data-ui="v2"] .df-sres:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+/* ---------- ١٤) زر الرجوع من المحور للرئيسية (D-03 · ٢٤ ديسمبر ٢٠٢٦) ---------- */
+html[data-ui="v2"] .df-panel-back {
+  display: flex;
+  padding: var(--sp-3) var(--gutter) 0;
+}
+html[data-ui="v2"] .df-axback {
+  min-block-size: 2.75rem;
+  padding: 0 var(--sp-4);
+  border: var(--border) solid var(--df-hair);
+  border-radius: 999px;
+  background: var(--df-card);
+  color: var(--df-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--w-row);
+  line-height: 1.4;
+  cursor: pointer;
+}
+html[data-ui="v2"] .df-axback:hover { box-shadow: var(--df-shadow-lift); }
+html[data-ui="v2"] .df-axback:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+/* ---------- ١٥) صف عنوان المحور وزر الرجوع (D-03) ---------- */
+html[data-ui="v2"] .dfx-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3) 0;
+}
+html[data-ui="v2"] .dfx-back {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding: 0 var(--sp-4);
+  border: var(--border) solid var(--df-hair);
+  border-radius: 999px;
+  background: var(--df-card);
+  color: var(--df-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--w-row);
+  line-height: 1.4;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+html[data-ui="v2"] .dfx-back:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }

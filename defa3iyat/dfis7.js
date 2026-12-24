@@ -28,10 +28,17 @@
     var bk=document.querySelector('#view .df-bar a.bk, #view .df-bar .bk');
     if(!bk||!inside) return;
     bk.classList.add('df-idx');
-    if(bk.getAttribute('href')!=='#/') bk.setAttribute('href','#/');
-    if(!bk.querySelector('.i7bk')){var sp=document.createElement('span');sp.className='i7bk';sp.textContent='الفهرس';bk.appendChild(sp);}
-    bk.setAttribute('aria-label','رجوع للفهرس');
-    bk.setAttribute('title','رجوع للفهرس');
+    /* ٢٤ ديسمبر ٢٠٢٦ (D-03): لو البند شايل أصله (محور/بحث) الزر بيرجّع له — مانلمسش رابطه */
+    var back = bk.getAttribute('data-back')==='1';
+    if(!back){
+      if(bk.getAttribute('href')!=='#/') bk.setAttribute('href','#/');
+      bk.setAttribute('aria-label','رجوع للفهرس');
+      bk.setAttribute('title','رجوع للفهرس');
+    }
+    var sp=bk.querySelector('.i7bk');
+    if(!sp){sp=document.createElement('span');sp.className='i7bk';bk.appendChild(sp);}
+    var want= back ? 'رجوع' : 'الفهرس';
+    if(sp.textContent!==want) sp.textContent=want;
     styleBtn(bk);
   }
   document.addEventListener('DOMContentLoaded',paint);

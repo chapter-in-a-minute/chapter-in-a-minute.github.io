@@ -19,10 +19,26 @@
     var box = document.createElement('div');
     box.className = PANEL;
     box.setAttribute('role', 'region');
+    var head = document.createElement('div');
+    head.className = 'dfx-top';
     var h = document.createElement('span');
     h.className = 'dfx-h';
     h.textContent = ax.title + ' · ' + ax.items.length + ' شبهة';
-    box.appendChild(h);
+    head.appendChild(h);
+    /* ٢٤ ديسمبر ٢٠٢٦ (D-03): الرجوع من المحور للرئيسية */
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'dfx-back';
+    back.setAttribute('aria-label', 'رجوع إلى الرئيسية');
+    back.textContent = '\u203a رجوع';
+    back.onclick = function (e) {
+      e.preventDefault(); e.stopPropagation();
+      closePanels();
+      var ax2 = document.querySelector('.df-axes');
+      if (ax2 && ax2.scrollIntoView) ax2.scrollIntoView({ block: 'start' });
+    };
+    head.appendChild(back);
+    box.appendChild(head);
     var list = document.createElement('div');
     list.className = 'dfx-l';
     ax.items.forEach(function (it) {
@@ -54,6 +70,7 @@
 
     card.classList.add('on');
     card.setAttribute('aria-expanded', 'true');
+    try { sessionStorage.setItem('dfa.axopen', JSON.stringify({ id: String(id), y: Math.round(window.scrollY || 0) })); } catch (e) { }
 
     fetch('data/axis/' + id + '.json', { cache: 'force-cache' })
       .then(function (r) { return r.json(); })
@@ -71,6 +88,40 @@
         card.removeAttribute('aria-expanded');
       });
   }, true);
+
+  /* ٢٤ ديسمبر ٢٠٢٦ (D-03): بند اتفتح من محور — بنسجّل أصله وبموضعه،
+     عشان زر الرجوع (وزر المتصفح) يرجّعوا للمحور زي ما كان. */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('.dfx-l a');
+    if (!a) return;
+    var box = a.closest('.' + PANEL);
+    var head = box && box.querySelector('.dfx-h');
+    var label = head ? String(head.textContent || '').split(' · ')[0] : 'المحور';
+    var open = null;
+    try { open = JSON.parse(sessionStorage.getItem('dfa.axopen') || 'null'); } catch (err) { }
+    var org = { route: location.hash || '#/', y: Math.round(window.scrollY || 0), label: label,
+      axisId: open ? open.id : null, item: a.getAttribute('href') };
+    try { sessionStorage.setItem('dfa.from', JSON.stringify(org)); } catch (err) { }
+  }, true);
+
+  /* الرجوع لصفحة الرئيسية بعد بند: نفتح نفس المحور تاني ونرجّع الموضع */
+  function restoreAxis() {
+    var want = null;
+    try { want = JSON.parse(sessionStorage.getItem('dfa.axrestore') || 'null'); } catch (e) { }
+    if (!want || !want.axisId) return;
+    try { sessionStorage.removeItem('dfa.axrestore'); } catch (e) { }
+    var card = document.querySelector('.df-ax[data-axis="' + want.axisId + '"]');
+    if (!card) return;
+    card.click();
+    var y = typeof want.y === 'number' ? want.y : 0;
+    setTimeout(function () { try { window.scrollTo(0, y); } catch (e) { } }, 260);
+  }
+  window.addEventListener('hashchange', function () {
+    var h = location.hash || '#/';
+    if (h === '#/' || h === '' || h === '#') setTimeout(restoreAxis, 120);
+  });
 
   /* ---------- ٢) التاب النشط في فهرس البند ---------- */
   function tabs() { return [].slice.call(document.querySelectorAll('.df-idxb[data-goto]')); }
