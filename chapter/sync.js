@@ -292,9 +292,62 @@
   }
   /* سطر أوفلاين واضح في وش الصفحة (قرار ١٧ ديسمبر ٢٠٢٦): المستخدم لازم يشوف إن التطبيق
      محتاج ينزّل المحتوى مرة واحدة، مش أيقونة صغيرة في الركن. بيختفي أول ما التنزيل يخلص. */
+  /* R2 (الموجة الرابعة): الشريط اللاصق الكبير بقى حالة مدمجة + «إدارة التنزيلات».
+     الحالة بتعرض: المتبقي (لو معروف) · إجمالي الحزمة (لو معروف) · وحالات pending/completed/
+     interrupted/unavailable، والتنزيل يدوي دايمًا — مفيش تنزيل تلقائي للأرشيف كله. */
+  var OB = { state: 'idle', rest: 0, total: 0, msg: '' };
+  function obEl() { return document.getElementById('offlinebar'); }
+  function obRender() {
+    var bar = obEl();
+    if (!bar) return;
+    var stTxt = OB.state === 'pending' ? 'جارٍ التنزيل'
+      : OB.state === 'completed' ? 'مكتمل'
+      : OB.state === 'interrupted' ? 'اتوقف'
+      : OB.state === 'unavailable' ? 'غير متاح دلوقتي'
+      : (OB.rest > 0 ? 'أوفلاين · ' + num(Math.max(1, Math.round(OB.rest / 1048576))) + ' ميجا متبقية' : 'أوفلاين');
+    bar.innerHTML = '<span class="ob-t">' + stTxt + '</span>' +
+      '<button class="ob-b" id="offmgr" type="button">إدارة التنزيلات</button>';
+    var b = bar.querySelector('#offmgr');
+    if (b) b.onclick = obSheet;
+  }
+  function obSheet() {
+    var old = document.getElementById('obsheet');
+    if (old) { old.remove(); return; }
+    var box = document.createElement('div');
+    box.id = 'obsheet';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'إدارة التنزيلات');
+    var rows = [];
+    rows.push('<b>إدارة التنزيلات</b>');
+    rows.push('<span>الحالة: ' + (OB.state === 'pending' ? 'جارٍ التنزيل…'
+      : OB.state === 'completed' ? 'مكتمل — المحتوى كله على الجهاز'
+      : OB.state === 'interrupted' ? 'التنزيل اتوقف — جرّب تاني'
+      : OB.state === 'unavailable' ? 'مش متاح دلوقتي (محتاج اتصال)'
+      : 'لسه ما اتنزّلش') + '</span>');
+    if (OB.total) rows.push('<span>إجمالي الحزمة: ' + num(Math.max(1, Math.round(OB.total / 1048576))) + ' ميجا</span>');
+    if (OB.rest) rows.push('<span>المتبقي: ' + num(Math.max(1, Math.round(OB.rest / 1048576))) + ' ميجا</span>');
+    if (!OB.total && !OB.rest) rows.push('<span>المقاس مش معروف لحد ما يبدأ التنزيل.</span>');
+    box.innerHTML = rows.join('') + '<button class="ob-b" id="obgo" type="button">نزّل الباقي</button>' +
+      '<button class="ob-b" id="obclose" type="button">إغلاق</button>';
+    document.body.appendChild(box);
+    box.querySelector('#obclose').onclick = function () { box.remove(); };
+    box.querySelector('#obgo').onclick = function () {
+      var btn = box.querySelector('#obgo');
+      btn.disabled = true; btn.textContent = 'جارٍ التنزيل…';
+      OB.state = 'pending'; obRender();
+      sync({ all: true }).then(function () {
+        var m2 = OB._m, s2 = st();
+        var left = m2 ? missing(m2, s2) : [];
+        OB.rest = left.reduce(function (a, b) { return a + (b.gz || b.bytes); }, 0);
+        OB.state = left.length ? 'interrupted' : 'completed';
+        if (!left.length) { var bb = obEl(); if (bb) bb.remove(); }
+        box.remove();
+      }).catch(function () { OB.state = 'interrupted'; box.remove(); });
+    };
+  }
   function offerButton(m, s) {
     var rest = missing(m, s);
-    var bar = document.getElementById('offlinebar');
+    var bar = obEl();
     /* ٢١ ديسمبر ٢٠٢٦: لو «بيت أبويا» خلّص التحميل الكامل، المحتوى موجود في الكاش العام
        (hub-offline-v1) والجسر بيجيبه وقت الحاجة — فمفيش داعي لشريط «نزّل المحتوى». */
     try {
@@ -302,27 +355,31 @@
       if (warmDone && warmDone.count > 0) { if (bar) bar.remove(); return; }
     } catch (e) { }
     if (!rest.length) { if (bar) bar.remove(); return; }
-    var mb = Math.max(1, Math.round(rest.reduce(function (a, b) { return a + (b.gz || b.bytes); }, 0) / 1048576));
+    OB._m = m;
+    OB.rest = rest.reduce(function (a, b) { return a + (b.gz || b.bytes); }, 0);
+    OB.total = 0;
+    if (navigator.onLine === false) OB.state = 'unavailable';
     if (!bar) {
       bar = document.createElement('div');
       bar.id = 'offlinebar';
       bar.setAttribute('role', 'status');
-      bar.style.cssText = 'position:sticky;top:0;z-index:9997;background:#0f766e;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.55;box-shadow:0 4px 14px rgba(0,0,0,.16)';
-      bar.innerHTML = '<span style="flex:1">التطبيق يحتاج تنزيل المحتوى مرة واحدة ليعمل دون إنترنت.</span>';
-      var b = document.createElement('button');
-      b.id = 'syncoffer';
-      b.style.cssText = 'font-family:inherit;font-weight:700;padding:9px 14px;border:0;border-radius:10px;background:#fff;color:#0f766e;white-space:nowrap';
-      b.addEventListener('click', function () {
-        b.disabled = true; b.textContent = 'جارٍ التنزيل…';
-        sync({ all: true }).then(function () { if (!missing(m, st()).length) bar.remove(); else { b.disabled = false; offerButton(m, st()); } });
-      });
-      bar.appendChild(b);
+      bar.style.cssText = 'position:sticky;top:0;z-index:9997;background:#0f766e;color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.4';
       try { document.body.insertBefore(bar, document.body.firstChild); } catch (e) { document.body.appendChild(bar); }
     }
-    var btn = bar.querySelector('button');
-    btn.textContent = 'نزّل كل المحتوى (' + num(mb) + ' ميجا)';
-    btn.disabled = false;
+    obRender();
   }
+  /* خطّاف للاختبار: بيرسم الحالة بأرقام اصطناعية من غير ما ينزّل حاجة */
+  window.chapterOfflineStatus = function (state, rest, total) {
+    OB.state = state || 'idle'; OB.rest = rest || 0; OB.total = total || 0;
+    if (!obEl()) {
+      var bar = document.createElement('div');
+      bar.id = 'offlinebar'; bar.setAttribute('role', 'status');
+      bar.style.cssText = 'position:sticky;top:0;z-index:9997;background:#0f766e;color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.4';
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    obRender();
+    return true;
+  };
   /* 18 ديسمبر 2026: واجهة للصفحة عشان زرار «نزّل المحتوى» في رسالة السفر اللي لسه ما نزّلش */
   window.chapterSyncAll = function () { return sync({ all: true }); };
   window.chapterMissingCount = function () { return manifest().then(function (m) { return m ? missing(m, st()).length : 0; }).catch(function () { return 0; }); };

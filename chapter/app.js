@@ -1478,29 +1478,56 @@ function mountPlanStrip(b, n) {
     if (!plan || !plan.days) return;
     const main = document.querySelector('#app main');
     if (!main) return;
-    const day = planToday(plan), chs = planChapters(day);
+    const day = planToday(plan);
+    /* R2: عدّ الإصحاحات من الخطة النشطة نفسها، وبلا تكرار لو الإصحاح مذكور مرتين */
+    const seen = new Set();
+    const chs = planChapters(day).filter(c => {
+      const k = c.b.id + '.' + c.key;
+      if (seen.has(k)) return false;
+      seen.add(k); return true;
+    });
     if (!chs.some(c => c.b.id === b.id && c.key === String(n))) return;
     if (document.getElementById('planstrip')) return;
-    const done = chs.filter(isRead).length;
+    const total = chs.length;
+    const done0 = chs.filter(isRead).length;
     const chips = chs.map(c => `<a class="pchip${isRead(c) ? ' on' : ''}" href="#/b/${c.b.id}/${c.key}">${esc(c.b.name)} ${ar(c.n)}</a>`).join('');
     const el = document.createElement('div');
     el.className = 'planstrip'; el.id = 'planstrip';
     const MN = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
     const now = new Date();
     const stamp = ar(now.getDate()) + ' ' + MN[now.getMonth()];
+    /* الحالة غير فعل التعليم: سطر مستقل بيقرأ «قرأت ٠ من ٢»، والزرار اسمه «علّم كمقروء» */
     el.innerHTML = `<div class="ph"><b>خطة القراءة</b><span>يوم ${ar(day.d)} من ${ar(plan.days.length)} · ${stamp}</span></div>
       <div class="pchips">${chips}</div>
-      <button class="pbtn" id="plandone" type="button">${done === chs.length ? '✓ قراية اليوم اتعلّمت' : '✓ خلّصت قراية اليوم'} · ${ar(done)}/${ar(chs.length)}</button>`;
+      <div class="pstatus" id="planday" role="status" aria-live="polite">${done0 === total && total > 0 ? 'اكتملت قراءة اليوم' : `قرأت <b>${ar(done0)}</b> من <b>${ar(total)}</b> اليوم`}</div>
+      <button class="pbtn" id="plandone" type="button">علّم كمقروء</button>`;
     main.insertBefore(el, main.firstChild);
     const btn = document.getElementById('plandone');
+    const stat = document.getElementById('planday');
+    const paint = () => {
+      const done = chs.filter(isRead).length;
+      if (stat) stat.innerHTML = (done === total && total > 0 && planDayDone(day.d))
+        ? 'اكتملت قراءة اليوم'
+        : `قرأت <b>${ar(done)}</b> من <b>${ar(total)}</b> اليوم`;
+      el.querySelectorAll('.pchip').forEach((x, ix) => x.classList.toggle('on', isRead(chs[ix])));
+    };
     if (btn) btn.onclick = () => {
+      /* التعليم idempotent: لو الإصحاح متعلم ما بيتكررش */
       chs.forEach(c => { const a = read[c.b.id] || []; if (!a.some(x => String(x) === c.key)) read[c.b.id] = [...a, c.key]; });
       store.set('ekhah-read.v2', read);
-      if (!planDayDone(day.d)) { planDone = [...planDone, day.d]; store.set('ekhah-plan.v1', planDone); }
-      btn.textContent = '✓ تم — قراية اليوم اتعلّمت';
-      el.querySelectorAll('.pchip').forEach(x => x.classList.add('on'));
-      el.querySelector('.ph span').textContent = `يوم ${ar(day.d)} من ${ar(plan.days.length)} · ${ar(chs.length)}/${ar(chs.length)} إصحاح`;
+      /* «اكتملت قراءة اليوم» بتظهر بس لما الحفظ ينجح لكل الإصحاحات المطلوبة */
+      const allRead = chs.every(isRead);
+      if (allRead) {
+        if (!planDayDone(day.d)) planDone = [...planDone, day.d];
+        store.set('ekhah-plan.v1', planDone);
+        let saved = false;
+        try { saved = (JSON.parse(localStorage.getItem('ekhah-plan.v1') || '[]') || []).indexOf(day.d) >= 0; } catch (e) { saved = false; }
+        if (!saved) planDone = planDone.filter(x => x !== day.d);
+      }
+      paint();
+      if (allRead && planDayDone(day.d)) btn.textContent = 'علّم كمقروء';
     };
+    paint();
   });
 }
 /* لينكات قديمة كانت بتروح لسفر التتمة المستقل: تتحوّل للسفر الأصلي */

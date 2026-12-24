@@ -119,3 +119,11 @@ html[data-ui="v2"][data-reading="1"] .tabs{
   opacity:0!important;
   pointer-events:none!important;
 }
+
+/* ---- R2 (الموجة الرابعة): شبكة الإصحاحات ----
+   ٣ أعمدة على الموبايل، ومن ٣٦٠px auto-fit بحد أدنى ٩٢px للبلاطة. */
+html body #app#app#app#app .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (min-width:360px){
+  html body #app#app#app#app .grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))!important}
+}
+html body #app#app#app#app .grid > .card{min-height:92px}
