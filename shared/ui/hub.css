@@ -172,6 +172,8 @@
   [data-ui="v2"] #app .sbox input#q {
     flex: 1 1 auto;
     min-inline-size: 0;
+    /* ٢٤ ديسمبر ٢٠٢٦: كان ٤٢px — أقل من ٤٤ هدف اللمس في البريف */
+    min-block-size: var(--hit-min);
     border: 0;
     background: transparent;
     color: var(--c-text);
