@@ -19,7 +19,8 @@
   --fs:22px; --lh:1.7;
   --bar:58px; --tools:48px;
 }
-html[data-theme="night"]{
+/* ٢٤ ديسمبر ٢٠٢٦: التطبيق بيسيت data-theme="dark"، والتوكنات الليلية كانت مكتوبة على "night" بس — فالصفحة كانت تفضل فاتحة */
+html[data-theme="night"],html[data-theme="dark"]{
   --paper:#151210; --card:#1e1a15; --ink:#ecdfc8; --ink2:#d6c6ac;
   --muted:#9d8c74; --line:#372d23; --maroon:#e28b98; --verse:#E39AAE; --gold:#d8b06a;
   --gold-soft:rgba(216,176,106,.13); --ok:#7fca9b; --tbl-hi:rgba(255,244,222,.34); --tbl-lo:rgba(0,0,0,.88); --tbl-edge:rgba(216,176,106,.34); --tbl-in-lo:rgba(0,0,0,.62); --tbl-line:rgba(216,176,106,.30); --tbl-line2:rgba(216,176,106,.62); --tbl-sh1:rgba(0,0,0,.72); --tbl-sh2:rgba(0,0,0,.52);
@@ -803,3 +804,6 @@ html[data-theme="dark"] .v[data-vlong],html[data-theme="dark"] .vi[data-vlong]{c
 .noteitem .nx{margin-top:4px;line-height:1.6}
 .nb-empty{color:var(--muted);font-size:13px;padding:6px 0}
 .xbtn{background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer}
+
+/* ٢٤ ديسمبر ٢٠٢٦: زر .cta كان بلون نهار ثابت (#2b2117) على كارت غامق في الليل */
+html[data-theme="dark"] .cta,html[data-theme="night"] .cta{color:var(--gold)}
