@@ -200,11 +200,34 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
         h3focus: document.activeElement && document.activeElement.id ? document.activeElement.id : '',
         h3anchor: firstRowId(),
         h3limit: searchLimit,
+        /* لقطة من نفس اللي المستخدم شايفه: index.html بيرسمها قبل أي سكربت خارجي،
+           فالرجوع بيرجّع البحث فورًا بدل ما يستنى تحميل books.json */
+        h3html: (!sr.hidden && sr.innerHTML.length < 20000) ? sr.innerHTML : '',
         h3scroll: Math.round(window.scrollY),
         h3at: Date.now()
       });
       history.replaceState(st, '', location.href);
+      /* نسخة مرآة في مساحة الجلسة: مدخل التاريخ بيرجع فاضي بعد الروحة والرجوع من /chapter/،
+         والنسخة دي هي اللي بتخلي الاستعادة فورية. بتتمسح أول ما البحث يتقفل. */
+      try {
+        if (st.h3q && st.h3html) sessionStorage.setItem('hub3-last-search.v1', JSON.stringify({ q: st.h3q, html: st.h3html, at: st.h3at, focus: st.h3focus || '', anchor: st.h3anchor || '', limit: st.h3limit || 0 }));
+        else sessionStorage.removeItem('hub3-last-search.v1');
+      } catch (e) { }
     } catch (e) { }
+  };
+
+  /* لقطة الرجوع: من مدخل التاريخ، وإلا من مساحة الجلسة لو الرجوع back_forward */
+  const clearSnapshot = () => { try { sessionStorage.removeItem('hub3-last-search.v1'); } catch (e) { } };
+  const backSnapshot = () => {
+    try {
+      const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+      if (nav.type !== 'back_forward') return null;
+      const raw = sessionStorage.getItem('hub3-last-search.v1');
+      if (!raw) return null;
+      const s = JSON.parse(raw);
+      if (!s || !s.q || !s.html || Date.now() - (+s.at || 0) > 1800000) return null;
+      return { h3q: s.q, h3html: s.html, h3at: s.at, h3focus: s.focus || '', h3anchor: s.anchor || '', h3limit: s.limit || 0 };
+    } catch (e) { return null; }
   };
 
   const group = (title, count, body) => `<div class="sgroup"><p class="sgh">${esc(title)} <span class="sgc">${ar(count)}</span></p>${body}</div>`;
@@ -332,7 +355,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       return;
     }
     if (t2.closest('#sclear')) {
-      e.preventDefault(); q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus();
+      e.preventDefault(); q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; clearSnapshot(); q.focus();
       return;
     }
     const a = t2.closest('[data-v]');
@@ -341,32 +364,43 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       try { sessionStorage.setItem(RS().PENDING, JSON.stringify({ b: b, ch: ch, v: v, t: Date.now() })); } catch (er) { }
       if (window.hubAnnounce) window.hubAnnounce('بفتح ' + (a.querySelector('.st') ? a.querySelector('.st').textContent : 'المرجع') + '، والآية ' + v + ' في وسط الشاشة');
     }
-    if (t2.closest('.sact, .srow')) saveState();
+    if (t2.closest('a[href]')) saveState();
   });
   /* رجوع من قارئ: نرجّع البحث والتركيز والموضع زي ما كانوا */
+  let restoredSt = null;
+  const applyRestoredFocus = () => {
+    const st = restoredSt; if (!st) return;
+    const anchor = st.h3anchor && document.getElementById(st.h3anchor);
+    if (anchor) { try { anchor.scrollIntoView({ block: 'start' }); } catch (er) { } }
+    if (st.h3focus) { const el = document.getElementById(st.h3focus); if (el) { try { el.focus({ preventScroll: true }); } catch (er) { } } }
+    else if (st.h3scroll) window.scrollTo(0, st.h3scroll);
+  };
   const restoreState = () => {
-    const st = history.state;
+    const st = history.state && history.state.h3q ? history.state : backSnapshot();
     if (!st || !st.h3q) return false;
+    restoredSt = st;
     q.value = st.h3q; qc.hidden = !q.value;
     if (typeof st.h3limit === 'number' && st.h3limit >= STEP) searchLimit = st.h3limit;
     if (!charIdx) loadCharIdx();
-    runSearch();
-    setTimeout(() => {
-      const anchor = st.h3anchor && document.getElementById(st.h3anchor);
-      if (anchor) { try { anchor.scrollIntoView({ block: 'start' }); } catch (er) { } }
-      if (st.h3focus) { const el = document.getElementById(st.h3focus); if (el) { try { el.focus({ preventScroll: true }); } catch (er) { } } }
-      else if (st.h3scroll) window.scrollTo(0, st.h3scroll);
-    }, 60);
+    /* لو index.html رسم اللقطة قبل تحميل السكربتات، مفيش داعي نمسحها ونجيب «جارٍ البحث…» */
+    const painted = !!(st.h3html && sr.innerHTML);
+    if (!painted) runSearch();
+    setTimeout(applyRestoredFocus, painted ? 0 : 60);
     return true;
   };
-  restoreState();
-  /* أول ما بيانات الأسفار توصل، نعيد البحث لو الخانة فيها كلام */
-  readP.then(() => { if (q.value.trim().length >= 2) runSearch(); });
+  const restoredState = restoreState();
+  /* أول ما بيانات الأسفار توصل، نعيد البحث لو الخانة فيها كلام — من غير ما نضيّع التركيز */
+  readP.then(() => {
+    if (q.value.trim().length < 2) return;
+    runSearch();
+    if (restoredState && restoredSt && q.value === restoredSt.h3q) setTimeout(applyRestoredFocus, 0);
+  });
 
-  qc.addEventListener('click', () => { q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus(); });
+  qc.addEventListener('click', () => { q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; clearSnapshot(); q.focus(); });
   const goHome = (e) => {
     if (e) e.preventDefault();
     q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = '';
+    clearSnapshot();
     setSearchMode(false);
     /* الفوكس ما يسبقش الرجوع لفوق، وإلا الصفحة تفضل واقفة عند خانة البحث */
     try { q.focus({ preventScroll: true }); } catch (_) { q.focus(); }
