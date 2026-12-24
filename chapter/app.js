@@ -644,8 +644,26 @@ document.addEventListener('click', e => {
 // ---------- storage ----------
 const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
+/* رسالة فشل الحفظ: بتظهر بس لما الكتابة في localStorage تفشل فعلاً (مساحة/تخزين مقفول).
+   القاعدة: ممنوع نعلن نجاح قبل ما نتأكد إن الكتابة نجحت. */
+let saveFailT = null;
+function notifySaveFail() {
+    let el = document.getElementById('saveFailToast');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'saveFailToast';
+        el.className = 'savefail';
+        el.setAttribute('role', 'status');
+        el.setAttribute('aria-live', 'polite');
+        document.body.appendChild(el);
+    }
+    el.textContent = 'الحفظ مش ممكن دلوقتي — مساحة التخزين على الجهاز مليانة أو التخزين مقفول. جرّب تقفل تبويبات وكرّر.';
+    el.hidden = false;
+    clearTimeout(saveFailT);
+    saveFailT = setTimeout(function () { el.hidden = true; }, 7000);
+}
 let read = store.get('ekhah-read.v2', {});
 let fav = store.get('ekhah-fav.v1', {});
 let ptread = store.get('ekhah-ptread.v2', {});
@@ -1519,17 +1537,16 @@ function mountPlanStrip(b, n) {
       el.querySelectorAll('.pchip').forEach((x, ix) => x.classList.toggle('on', isRead(chs[ix])));
     };
     if (btn) btn.onclick = () => {
-      /* التعليم idempotent: لو الإصحاح متعلم ما بيتكررش */
-      chs.forEach(c => { const a = read[c.b.id] || []; if (!a.some(x => String(x) === c.key)) read[c.b.id] = [...a, c.key]; });
-      store.set('ekhah-read.v2', read);
-      /* «اكتملت قراءة اليوم» بتظهر بس لما الحفظ ينجح لكل الإصحاحات المطلوبة */
+      /* التعليم idempotent: لو الإصحاح متعلم ما بيتكررش — والكتابة لازم تنجح قبل أي إعلان نجاح */
+      const trial = Object.assign({}, read);
+      chs.forEach(c => { const a = trial[c.b.id] || []; if (!a.some(x => String(x) === c.key)) trial[c.b.id] = [...a, c.key]; });
+      if (!store.set('ekhah-read.v2', trial)) { notifySaveFail(); return; }
+      read = trial;
       const allRead = chs.every(isRead);
       if (allRead) {
-        if (!planDayDone(day.d)) planDone = [...planDone, day.d];
-        store.set('ekhah-plan.v1', planDone);
-        let saved = false;
-        try { saved = (JSON.parse(localStorage.getItem('ekhah-plan.v1') || '[]') || []).indexOf(day.d) >= 0; } catch (e) { saved = false; }
-        if (!saved) planDone = planDone.filter(x => x !== day.d);
+        const nextPlan = planDayDone(day.d) ? planDone : [...planDone, day.d];
+        if (!store.set('ekhah-plan.v1', nextPlan)) { notifySaveFail(); paint(); return; }
+        planDone = nextPlan;
       }
       paint();
       if (allRead && planDayDone(day.d)) btn.textContent = 'علّم كمقروء';
@@ -3156,10 +3173,27 @@ async function viewChapter(b, kIn, keepTab) {
     mountPlanStrip(b, n);
     /* كل التابّات جوّه سطح القراءة — مفيش تاب بيرجّع رأس التطبيق */
     mountChapterReader(b, n, cnum, data, i, ch);
-    const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
-    const fb = document.getElementById('fv'); if (fb) fb.onclick = () => { const a = fav[b.id] || []; fav[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-fav.v1', fav); viewChapter(b, n, true); };
+    const rb = document.getElementById('rd'); if (rb) rb.onclick = () => toggleReadDone();
+    function toggleReadDone() {
+        const a = read[b.id] || [];
+        const next = a.includes(n) ? a.filter(x => x !== n) : [...a, n];
+        const trial = Object.assign({}, read); trial[b.id] = next;
+        if (!store.set('ekhah-read.v2', trial)) { notifySaveFail(); return; }
+        read = trial;
+        viewChapter(b, n, true);
+    }
+    const fb = document.getElementById('fv');
+    if (fb) fb.onclick = () => {
+        const a = fav[b.id] || [];
+        const next = a.includes(n) ? a.filter(x => x !== n) : [...a, n];
+        const trial = Object.assign({}, fav); trial[b.id] = next;
+        /* الكتابة الأول — لو فشلت الزر يفضل «☆» وتظهر رسالة، والبيانات القديمة ما تتلمسش */
+        if (!store.set('ekhah-fav.v1', trial)) { notifySaveFail(); return; }
+        fav = trial;
+        viewChapter(b, n, true);
+    };
     const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);
-    const rd2 = document.getElementById('rd2'); if (rd2) rd2.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
+    const rd2 = document.getElementById('rd2'); if (rd2) rd2.onclick = () => toggleReadDone();
     if (curTab === 'text') {
         const mEl = $app.querySelector('main');
         mEl.dataset.pv = i > 0 ? ck(data[i - 1]) : '';
