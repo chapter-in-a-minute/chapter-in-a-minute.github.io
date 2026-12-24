@@ -122,6 +122,14 @@
             }).observe(items[0]);
           }
         } catch (e) { }
+        /* ٢٤ ديسمبر ٢٠٢٦: التطبيق بيعيد بناء محتوى البكرة بعد ما الستارة اتفتحت (innerHTML جديد)،
+           فـscrollTop بيرجع ٠ والبوكس بيفضل ظاهر. ResizeObserver مش بيحس باللي مش تغيّر حجم —
+           فبنراقب المحتوى نفسه كمان. (resync مش بيغيّر DOM، فمفيش لوب.) */
+        try {
+          if (window.MutationObserver) {
+            new MutationObserver(function () { resync(); }).observe(inner, { childList: true, subtree: true });
+          }
+        } catch (e) { }
         var tmr = null;
         box.addEventListener('scroll', function () {
           if (tmr) clearTimeout(tmr);
