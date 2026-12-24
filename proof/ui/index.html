@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ui="v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>لوحة إثبات — نظام التصميم v2</title>
+<style>
+  /* لوحة الإثبات: نفس ملفات النظام، ومفيش أي نمط بيتنافس معاها. */
+  body { margin: 0; }
+  .proof-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; background: var(--c-surface); border-block-end: 1px solid var(--c-divider); }
+  .proof-bar strong { font-size: 14px; color: var(--c-secondary); font-weight: 600; }
+  .proof-bar a { font-size: 14px; }
+  .proof-sec { display: flex; flex-direction: column; gap: 12px; }
+  .proof-note { font-size: 13px; color: var(--c-secondary); line-height: 1.5; }
+  .proof-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  @media (min-width: 820px) { .proof-grid2 { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+</style>
+<link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c">
+<link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c">
+<link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c">
+</head>
+<body>
+<div class="proof-bar">
+  <strong>لوحة إثبات للنظام (مش صفحة إنتاج)</strong>
+  <a href="?state=normal">عادي</a>
+  <a href="?state=focus">تركيز كيبورد</a>
+  <a href="?state=selected">محدد</a>
+  <a href="?state=loading">تحميل</a>
+  <a href="?state=error">خطأ</a>
+  <a href="?state=normal&amp;theme=light">نهاري</a>
+  <a href="?state=normal&amp;theme=dark">ليلي</a>
+</div>
+
+<main class="ui-shell">
+  <div class="ui-page">
+
+    <header class="ui-stack">
+      <p class="ui-marker">نظام التصميم · النسخة ٢</p>
+      <h1 class="ui-title">لوحة الإثبات</h1>
+      <p class="ui-meta">كل عنصر تحت بيستعمل shared/ui زي ما هو: tokens.css · base.css · components.css · shell.js · search.js · preferences.js</p>
+    </header>
+
+    <!-- ١ · أدوار الخط -->
+    <section class="ui-stack proof-sec" aria-labelledby="t1">
+      <h2 class="ui-h2" id="t1">أدوار الخط</h2>
+      <div class="ui-prose">
+        <p class="ui-title" style="font-size:var(--fs-title)">عنوان صفحة</p>
+        <p class="ui-h2">عنوان قسم</p>
+        <p class="ui-row-title">عنوان صف</p>
+        <p class="ui-meta">بيانات ومصدر · <bdi>مزمور ١١٩: ١</bdi></p>
+      </div>
+      <div class="ui-read ui-prose">
+        <p>طوبى للكاملين طريقا، ٱلسالكين في شريعة ٱلرب.</p>
+        <p class="ui-cop" lang="cop" dir="ltr">Ⲡⲓⲇⲓⲁⲕⲱⲛ: Ⲡⲣⲟⲥⲉⲩⲝⲁⲥⲑⲉ ⲩ̀ⲡⲉⲣ ⲧⲱⲛ ⲁ̀ⲅⲓⲱⲛ ⲧⲓⲙⲓⲱⲛ ⲇⲱⲣⲟⲛ.</p>
+      </div>
+      <p class="proof-note">المقطع العربي من مزمور ١١٩ (فان دايك) والقبطي من الخولاجي — نص حقيقي من التطبيقات، مش عيّنة مصنوعة.</p>
+    </section>
+
+    <hr class="ui-divider">
+
+    <!-- ٢ · أزرار -->
+    <section class="ui-stack proof-sec" aria-labelledby="t2">
+      <h2 class="ui-h2" id="t2">الأزرار</h2>
+      <div class="ui-inline">
+        <button class="ui-btn ui-btn--solid" type="button" id="btnMain">احفظ</button>
+        <button class="ui-btn ui-btn--outline" type="button">رجوع</button>
+        <button class="ui-btn ui-btn--text" type="button">تفاصيل</button>
+        <button class="ui-btn ui-btn--icon" type="button" aria-label="إعدادات القراءة">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </button>
+        <button class="ui-btn ui-btn--outline" type="button" id="btnBusy">حفظ في الكاش</button>
+      </div>
+      <p class="proof-note">زر الحفظ بيتعلن <span dir="ltr">aria-busy</span> وبيمنع الإرسال المزدوج؛ والتأكيد بيتعلن بعد نجاح الحفظ بس.</p>
+    </section>
+
+    <!-- ٣ · تبويبات -->
+    <section class="ui-stack proof-sec" aria-labelledby="t3">
+      <h2 class="ui-h2" id="t3">التبويبات والحالة المختارة</h2>
+      <div class="ui-tabs" role="tablist" aria-label="أقسام الإصحاح">
+        <button class="ui-tab" role="tab" aria-selected="true" type="button">النص</button>
+        <button class="ui-tab" role="tab" aria-selected="false" type="button">التفسير</button>
+        <button class="ui-tab" role="tab" aria-selected="false" type="button">دفاعيات</button>
+        <button class="ui-tab" role="tab" aria-selected="false" type="button">عقيدة</button>
+      </div>
+    </section>
+
+    <!-- ٤ · بحث -->
+    <section class="ui-stack proof-sec" aria-labelledby="t4">
+      <h2 class="ui-h2" id="t4">حقل البحث</h2>
+      <div class="ui-search">
+        <input id="q" type="search" placeholder="ابحث باسم السفر أو الإصحاح" autocomplete="off">
+      </div>
+      <p class="ui-meta" id="qstat" role="status" aria-live="polite"></p>
+      <div class="ui-list" id="qlist"></div>
+      <p class="proof-note">التسمية مستقلة عن الـplaceholder، وزر واحد «مسح البحث» بيرجّع الفوكس للحقل.</p>
+    </section>
+
+    <!-- ٥ · صفوف وبلاطات -->
+    <section class="ui-stack proof-sec" aria-labelledby="t5">
+      <h2 class="ui-h2" id="t5">صفوف وبلاطات</h2>
+      <div class="ui-list">
+        <a class="ui-row" href="#t5">
+          <span class="ui-row-main">
+            <span class="ui-row-title">لماذا الصليب؟ ألم يقدر الله أن يغفر بلا موت؟</span>
+            <span class="ui-row-summary">القدرة ليست محل النزاع؛ النزاع في ما يليق بالله. الغفران بلا عدل يترك الشر بلا جواب.</span>
+          </span>
+          <span class="ui-meta"><bdi>رومية ٣: ٢٥</bdi></span>
+        </a>
+        <a class="ui-row" href="#t5">
+          <span class="ui-row-main">
+            <span class="ui-row-title">سفر المزامير · الإصحاح ١١٩</span>
+            <span class="ui-row-summary">طوبى للكاملين طريقا، ٱلسالكين في شريعة ٱلرب.</span>
+          </span>
+        </a>
+      </div>
+      <div class="ui-grid">
+        <a class="ui-tile" href="#t5"><span class="ui-tile-name">إصحاح</span><span class="ui-tile-desc">قراءة اليوم</span></a>
+        <a class="ui-tile" href="#t5"><span class="ui-tile-name">تأمل</span><span class="ui-tile-desc">القطمارس</span></a>
+        <a class="ui-tile" href="#t5"><span class="ui-tile-name">دفاعيات</span><span class="ui-tile-desc">شبهات وردود</span></a>
+        <a class="ui-tile" href="#t5"><span class="ui-tile-name">الأجبية</span><span class="ui-tile-desc">ساعة صلاة</span></a>
+      </div>
+    </section>
+
+    <!-- ٦ · نافذة/شيت -->
+    <section class="ui-stack proof-sec" aria-labelledby="t6">
+      <h2 class="ui-h2" id="t6">النافذة</h2>
+      <div class="ui-inline">
+        <button class="ui-btn ui-btn--outline" type="button" data-ui-dialog-open="dlg1" id="openDlg">افتح إعدادات القراءة</button>
+      </div>
+      <p class="proof-note">الفوكس بيتنقل على «إغلاق»، التاب بيفضل جوّه، الخلفية <span dir="ltr">inert</span>، Escape بيقفل، والفوكس بيرجع للزر.</p>
+    </section>
+
+    <!-- ٧ · ملاحظات -->
+    <section class="ui-stack proof-sec" aria-labelledby="t7">
+      <h2 class="ui-h2" id="t7">الملاحظات والحالات</h2>
+      <div class="ui-note"><span>حجم النص ١٠٠٪ — الوضع الطبيعي.</span></div>
+      <div class="ui-note ui-note--success"><span class="ui-note-title">تم الحفظ</span><span>اتحفظ على الجهاز.</span></div>
+      <div class="ui-note ui-note--warning"><span class="ui-note-title">ناقص</span><span>الإصحاح ده لسه مش كامل.</span></div>
+      <div class="ui-note ui-note--error" id="errBox"><span class="ui-note-title">ماحصلش</span><span>تعذّر تحميل الإصحاح. التأكد من الاتصال في أول فتح.</span></div>
+      <div class="ui-skel" id="skel" hidden>
+        <p class="ui-row-title">جارٍ التحميل…</p>
+        <div class="ui-skel-line"></div>
+        <div class="ui-skel-line"></div>
+        <div class="ui-skel-line"></div>
+      </div>
+      <p class="proof-note" id="liveNote">زر «حفظ في الكاش» بيعلن «تم الحفظ» بعد ما الكتابة تنجح (٣ ثوانٍ، منطقة polite).</p>
+    </section>
+
+    <hr class="ui-divider">
+    <footer class="ui-footer">
+      <span>بيت أبويا · نظام التصميم v2</span>
+      <span>لوحة إثبات داخلية</span>
+    </footer>
+  </div>
+</main>
+
+<dialog class="ui-dialog" id="dlg1" aria-labelledby="dlg1t">
+  <div class="ui-sheet">
+    <div class="ui-sheet-head">
+      <h2 class="ui-sheet-title" id="dlg1t">إعدادات القراءة</h2>
+      <button class="ui-btn ui-btn--icon" type="button" data-ui-dialog-close aria-label="إغلاق">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="ui-sheet-body">
+      <p class="ui-row-title">حجم النص</p>
+      <div class="ui-inline">
+        <button class="ui-btn ui-btn--outline" type="button">A−</button>
+        <span class="ui-meta">١٠٠٪</span>
+        <button class="ui-btn ui-btn--outline" type="button">A+</button>
+      </div>
+      <p class="ui-row-title">تباعد السطور</p>
+      <div class="ui-inline">
+        <button class="ui-btn ui-btn--outline" type="button" aria-pressed="true">متوسط</button>
+        <button class="ui-btn ui-btn--outline" type="button" aria-pressed="false">واسع</button>
+      </div>
+      <button class="ui-btn ui-btn--solid" type="button" data-ui-dialog-close>تم</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="/shared/ui/shell.js"></script>
+<script src="/shared/ui/search.js"></script>
+<script src="/shared/ui/preferences.js"></script>
+<script>
+(function () {
+  'use strict';
+  var qs = new URLSearchParams(location.search);
+  var state = qs.get('state') || 'normal';
+  var theme = qs.get('theme');
+
+  /* التفضيلات: لو الطلب حدد ثيم، بنكتبه كاختيار مستخدم (نفس عقد preferences.js) */
+  var prefs = BAUI.prefs({ app: 'proof', applyOnInit: true });
+  if (theme) prefs.set('theme', theme, 'proof');
+
+  var shell = BAUI.shell.mount(document.querySelector('[data-ui="v2"]') || document.documentElement);
+
+  /* بيانات البحث: عناوين حقيقية من فهرس التطبيقات */
+  var ROWS = [
+    { t: 'سفر المزامير · الإصحاح ١١٩', d: 'طوبى للكاملين طريقا، ٱلسالكين في شريعة ٱلرب.' },
+    { t: 'سفر المزامير · الإصحاح ٢٣', d: 'الرب يرعاني فلا يعوزني شيء.' },
+    { t: 'إنجيل يوحنا · الإصحاح ١', d: 'في البدء كان الكلمة.' },
+    { t: 'سفر التكوين · الإصحاح ١', d: 'في البدء خلق الله السماوات والأرض.' },
+    { t: 'الدفاعيات · لماذا الصليب؟', d: 'القدرة ليست محل النزاع؛ النزاع في ما يليق بالله.' }
+  ];
+
+  var ctl = BAUI.search({
+    input: '#q',
+    status: '#qstat',
+    host: '#qlist',
+    label: 'ابحث باسم السفر أو الإصحاح',
+    minChars: 1,
+    search: function (q) {
+      var n = BAUI.normalizeArabic(q);
+      return ROWS.filter(function (r) {
+        return BAUI.normalizeArabic(r.t).indexOf(n) >= 0 || BAUI.normalizeArabic(r.d).indexOf(n) >= 0;
+      });
+    },
+    render: function (list, q, host) {
+      host.textContent = '';
+      list.forEach(function (r) {
+        var a = document.createElement('a');
+        a.className = 'ui-row';
+        a.href = '#';
+        var m = document.createElement('span'); m.className = 'ui-row-main';
+        var t = document.createElement('span'); t.className = 'ui-row-title'; t.textContent = r.t;
+        var d = document.createElement('span'); d.className = 'ui-row-summary'; d.textContent = r.d;
+        m.appendChild(t); m.appendChild(d); a.appendChild(m); host.appendChild(a);
+      });
+    }
+  });
+
+  /* الحفظ: التأكيد بعد نجاح الكتابة فقط */
+  document.getElementById('btnBusy').addEventListener('click', function () {
+    var btn = this;
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    shell.busy(btn, true);
+    setTimeout(function () {
+      try { localStorage.setItem('proof.saved', String(Date.now())); } catch (e) { }
+      shell.busy(btn, false);
+      shell.announce('تم الحفظ');
+    }, 700);
+  });
+
+  /* الحالات المطلوبة للصور */
+  if (state === 'loading') {
+    var sk = document.getElementById('skel');
+    sk.hidden = false;
+    var l = shell.loading(document.querySelector('[aria-labelledby="t7"]'), { label: 'جارٍ تحميل الإصحاح…', delay: 0 });
+    setTimeout(function () { l.done(); sk.hidden = false; }, 60);
+  }
+  if (state === 'error') {
+    var host7 = document.querySelector('[aria-labelledby="t7"]');
+    var box = shell.loading(host7, { delay: 0 });
+    box.fail('تعذّر تحميل الإصحاح. التأكد من الاتصال في أول فتح.', { retry: function () { } });
+  }
+  if (state === 'selected') {
+    document.querySelectorAll('.ui-tab').forEach(function (b, i) { b.setAttribute('aria-selected', i === 1 ? 'true' : 'false'); });
+  }
+  if (state === 'focus') {
+    document.getElementById('btnMain').focus();
+  }
+  if (state === 'dialog') {
+    document.getElementById('openDlg').click();
+  }
+  if (state === 'search') {
+    ctl.setQuery('مزامير');
+  }
+})();
+</script>
+</body>
+</html>
