@@ -5,7 +5,15 @@
 
 :root{
   --v7-ink:#800020;          /* نبيتي النص */
-  --v7-verse:#c62828;        /* أحمر الآيات */
+  /* ٢٤ ديسمبر ٢٠٢٦ (بريف المرحلة ٢ + قاعدة أبونا «الآيات نبيتي في كل التطبيقات»):
+     الآيات بقت على توكن v2 الدلالي --c-verse (#8e1b3a نهاري · #e39aae ليلي)
+     بدل الأحمر #c62828. القيمة الاحتياطية نفس النبيتي لو التوكن مش محمّل. */
+  --v7-verse:var(--c-verse,#8e1b3a);
+  /* ورق صندوق الآية: كان تدرّجًا زخرفيًا (#f0e7d4 → #fffdf7) ما بيتقلبش في الليلي،
+     فكان بيسيب مستطيل كريمي ساطع في الصفحة السودة ويكسر تباين شرائح الآية (١٫١٦:١).
+     بقى لونًا واحدًا مسطّحًا بيتقلب مع الثيم. */
+  --v7-paper:#f4ecdb;
+  --v7-paper-line:#b08d3f;
   --v7-gold:#c9a227;         /* الحد الذهبي hairline */
   --v7-gold2:#e6d3a3;
   --v7-card:#ffffff;
@@ -26,6 +34,8 @@
   box-shadow:var(--v7-shadow);
 }
 html[data-theme="dark"] .v7-card,html[data-theme="night"] .v7-card{background:#241d17;border-color:#3A332C}
+/* ورق الآية والحد في الليلي */
+html[data-theme="dark"],html[data-theme="night"]{--v7-paper:#24201e;--v7-paper-line:#5a4a32;--v7-ink:#eac77d}
 
 /* ===== مكوّن: نص القراءة ===== */
 .v7-read{
@@ -93,12 +103,12 @@ html body header.top .bkhub{padding:0 8px!important;font-size:12px!important}
 html body header.top .tbtn{width:32px!important;min-width:32px!important;padding:0!important}
 /* أزرار التكبير العائمة */
 #v7z{position:fixed;inset-inline-start:14px;bottom:68px;display:flex;gap:6px;z-index:60}
-#v7z button{width:44px;height:36px;border-radius:12px;border:1px solid var(--v7-gold);background:var(--v7-card);
+#v7z button{width:44px;height:44px;border-radius:12px;border:1px solid var(--v7-gold);background:var(--v7-card);
  color:var(--v7-ink);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0;box-shadow:var(--v7-shadow)}
 html[data-theme="dark"] #v7z button,html[data-theme="night"] #v7z button{background:#241d17;color:#e8dcc8}
 /* أزرار التكبير جوه صف أدوات القراءة بتاع التطبيق (مش عائمة فوق النص) */
 #v7z.v7zin{display:flex;gap:6px;flex:0 0 auto}
-#v7z.v7zin button{height:38px;min-width:46px;border-radius:999px;border:1px solid var(--v7-gold);
+#v7z.v7zin button{height:44px;min-width:46px;border-radius:999px;border:1px solid var(--v7-gold);
  background:var(--v7-card);color:var(--v7-ink);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;padding:0 10px}
 
 /* ===== جسر: كل القديسين ===== */
@@ -170,7 +180,7 @@ html body .aqt .aqt-q blockquote p{
 
 /* أزرار التكبير العائمة: تحت في الهامش، ومش بتغطي آخر سطر — وقاعدة أبونا: الزوم في كل صفحة قراءة */
 #v7z{inset-inline-start:auto!important;inset-inline-end:14px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
-#v7z button{width:40px!important;height:34px!important;font-size:13px!important}
+#v7z button{width:44px!important;height:44px!important;font-size:13px!important}  /* ٢٤ ديسمبر ٢٠٢٦: ٤٤×٤٤ هدف لمس */
 html body .df-art,html body .aqt .aqt-art{scroll-margin-bottom:56px}
 
 /* ===== جسر: الأجبية ===== */
@@ -189,8 +199,8 @@ html body #app#app#app#app#app#app#app #vlist .v .kjvt{
 
 /* صندوق الآية — شكل واحد في كل التطبيقات (أمر أبونا ٢٠ ديسمبر): نفس أرقام إصحاح */
 html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .item.verse{
-  background:linear-gradient(180deg,#f0e7d4,#fffdf7 70%)!important;
-  border:1.5px solid #b08d3f!important;
+  background:var(--v7-paper,#f4ecdb)!important;
+  border:1.5px solid var(--v7-paper-line,#b08d3f)!important;
   border-radius:18px!important;
   padding:14px 16px!important;
   box-shadow:0 2px 10px rgba(90,60,30,.10)!important;
@@ -199,8 +209,8 @@ html body #app:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sermon .it
 
 /* دراسات: سطر آية عادي = صندوق الآية الموحّد (و«الآية المفتاحية» .keyverse بشكل أبونا، ميتغيّرش) */
 html[data-v7app="drasat"] body p.verse{
-  background:linear-gradient(180deg,#f0e7d4,#fffdf7 70%)!important;
-  border:1.5px solid #b08d3f!important;
+  background:var(--v7-paper,#f4ecdb)!important;
+  border:1.5px solid var(--v7-paper-line,#b08d3f)!important;
   border-radius:18px!important;
   padding:14px 16px!important;
   box-shadow:0 2px 10px rgba(90,60,30,.10)!important;
@@ -213,8 +223,8 @@ html[data-v7app="drasat"] body p.verse{
 html[data-v7app="part4"] body .v{
   font-size:calc(var(--v7-fs) * var(--fsn,100) / 100)!important;
   line-height:var(--v7-lh)!important;
-  background:linear-gradient(180deg,#f0e7d4,#fffdf7 70%)!important;
-  border:1.5px solid #b08d3f!important;
+  background:var(--v7-paper,#f4ecdb)!important;
+  border:1.5px solid var(--v7-paper-line,#b08d3f)!important;
   border-radius:18px!important;
   padding:14px 16px!important;
   box-shadow:0 2px 10px rgba(90,60,30,.10)!important;
@@ -249,7 +259,7 @@ html[data-v7app="kapsulat"] body .aboutbox li{
 
 /* الجزء الرابع: علامة الآية جوّه الشرح (مش صندوق) */
 html[data-v7app="part4"] body #view .vi{
-  color:#c62828!important;
+  color:var(--v7-verse,#8e1b3a)!important;
   background:rgba(176,141,63,.10)!important;
   border-inline-start:2px solid rgba(176,141,63,.45)!important;
   border-radius:6px!important;
