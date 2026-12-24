@@ -759,6 +759,9 @@ function applyPrefs() {
     if (m) m.setAttribute('content', dark ? '#111716' : '#0f766e');
     const b = document.getElementById('tb');
     if (b) { b.textContent = ''; b.dataset.pref = theme; b.title = THEME_LBL[theme] || ''; b.setAttribute('aria-label', THEME_LBL[theme] || 'تغيير الوضع'); }
+    /* R2: سطح القراءة بيمشي على نفس وضع الصفحة (فاتح/داكن) */
+    const rh = document.querySelector('#brHost [data-reader]');
+    if (rh) rh.setAttribute('data-theme', dark ? 'dark' : 'light');
 }
 applyPrefs();
 if (window.matchMedia) { try { matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (theme === 'auto') applyPrefs(); }); } catch (e) { } }
@@ -1234,6 +1237,7 @@ document.addEventListener('focusout', e => { if (e.target && e.target.matches &&
 function route() {
     const h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (!BOOKS.length) return;
+    if (!(h[0] === 'b' && h[1] && h[2])) destroyChReader();
     if (h[0] === 'b' && h[1]) {
         if (LEGACY[h[1]]) {   // #/b/daa/13 و #/b/esa/10 → السفر الأصلي
             const L = LEGACY[h[1]];
@@ -2442,6 +2446,141 @@ function chapterTextBody(b, n, ch, data, i, kjvBook) {
     const sel = selVerses[b.id + '.' + n] || [];
     return `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button><button class="btn${sndOn ? ' on' : ''}" id="sndbtn" aria-pressed="${sndOn}" aria-label="صوت تقليب الورق">${sndOn ? IC_SND : IC_SNDOFF}<span>صوت التقليب</span></button></div>${kjvHas ? `<div class="rrow2 kjvrow"><button class="btn${kjvOn ? ' on' : ''}" id="kjvbtn" aria-pressed="${kjvOn}" aria-label="${kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية'}">${IC_KJV}<span>${kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة'}</span></button></div>` : ''}</div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير اللذان يشرحانها.</p><div id="vlist"${kjvOn ? ' class="kjv-on"' : ''}>${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}${kjvHas && kjvCh[v.n] ? `<span class="kjvt" dir="ltr" lang="en">${esc(kjvCh[v.n])}</span>` : ''}</p>`).join('')}</div>`;
 }
+
+/* ---------- R2 (الموجة الرابعة): صفحة الإصحاح على سطح القراءة المشترك ---------- */
+var CH_BR = null, CH_BR_MO = null, CH_BR_RES = null;
+function chReaderOld() { try { return /[?&]reader=old/.test(location.search); } catch (e) { return false; } }
+function destroyChReader() {
+  if (CH_BR_MO) { try { CH_BR_MO.disconnect(); } catch (e) { } CH_BR_MO = null; }
+  if (CH_BR_RES) { try { removeEventListener('resize', CH_BR_RES); } catch (e) { } CH_BR_RES = null; }
+  if (CH_BR) { try { CH_BR.destroy(); } catch (e) { } CH_BR = null; }
+  document.documentElement.removeAttribute('data-chreader');
+  document.documentElement.removeAttribute('data-chp-panes');
+}
+/* عمود التفسير الجانبي: ١٢٨٠px + ٤٤٠px لكل عمود (٢×٤٤٠ + فاصل ٢٤ = ٩٠٤، فالشرطين بيتحققوا مع بعض) */
+function companionFits() {
+  try {
+    if ((window.innerWidth || 0) < 1280) return false;
+    var sc = document.querySelector('.br-scroll');
+    if (!sc) return false;
+    /* القارئ بيحجز هامش الفهرس على جنب؛ في وضع العمودين بنصفّره لـ١٦px لكل ناحية (buildCompanion) */
+    var avail = sc.clientWidth - 32;
+    /* الشرط الحقيقي: كل عمود لازم يفضل ٤٤٠px على الأقل بعد الفاصل ٢٤px */
+    return (avail - 24) / 2 >= 440;
+  } catch (e) { return false; }
+}
+function buildCompanion(art, b, n, ch, data, i) {
+  if (!art || art.querySelector('.chp-panes')) return;
+  var tabs = art.querySelector('.tabs');
+  var wrap = document.createElement('div');
+  wrap.className = 'chp-panes';
+  var pT = document.createElement('section');
+  pT.className = 'chp-pane chp-pane-t';
+  pT.setAttribute('aria-label', 'نص الإصحاح ' + ar(n));
+  pT.setAttribute('tabindex', '0');
+  /* عمود النص للقراءة بس: من غير شرائح آيات ولا بحث ولا أدوات، ومفيش ids مكرّرة
+     عشان ما يبقاش فيه أي مؤشر تفاعل مش مربوط. */
+  var tmp = document.createElement('div');
+  tmp.innerHTML = chapterTextBody(b, n, ch, data, i, null);
+  ['.rtools', '.rnav', '.rprog', '.rhelp', '.fstatus', '.chend', '.actions', '.vchips', 'input.find'].forEach(function (sel) {
+    [].slice.call(tmp.querySelectorAll(sel)).forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
+  });
+  [].slice.call(tmp.querySelectorAll('[id]')).forEach(function (el) { el.removeAttribute('id'); });
+  pT.innerHTML = tmp.innerHTML;
+  var pX = document.createElement('section');
+  pX.className = 'chp-pane chp-pane-x';
+  pX.setAttribute('aria-label', 'التفسير');
+  pX.setAttribute('tabindex', '0');
+  [].slice.call(art.children).forEach(function (el) {
+    if (el === tabs || el === wrap) return;
+    if (String(el.className || '').indexOf('chp-panes') >= 0) return;
+    pX.appendChild(el);
+  });
+  wrap.appendChild(pT); wrap.appendChild(pX);
+  art.appendChild(wrap);
+  /* هامش الفهرس الجانبي بياخد ١٠٦px — في العمودين بناخد ١٦px بس لكل ناحية عشان كل عمود ياخد ٤٤٠px+ */
+  var sc = document.querySelector('.br-scroll');
+  if (sc) { sc.style.setProperty('padding-left', '16px', 'important'); sc.style.setProperty('padding-right', '16px', 'important'); }
+  document.documentElement.setAttribute('data-chp-panes', '1');
+}
+function mountChapterReader(b, n, cnum, data, i, ch) {
+  if (chReaderOld() || !window.BAReader) return;
+  var main = document.querySelector('#app main');
+  if (!main) return;
+  destroyChReader();
+  var host = document.createElement('div');
+  host.id = 'brHost';
+  /* الـhost بيتعلّق على body مش جوه main: أي شريط تطبيق ثابت جوه #app بيكسب فوق أي z-index للقارئ
+     طول ما القارئ جوه نفس الـstacking context. */
+  document.body.appendChild(host);
+  var art = document.createElement('div');
+  art.className = 'ch-art';
+  /* المحتوى اللي بيفضل: اختيار الإصحاح + تاب النص/الخلفية/… + النص + نهاية الإصحاح + الأزرار.
+     أدوات التطبيق القديمة (rtools/rnav/rprog/find) بتتشال — القارئ هو اللي بيعرضها. */
+  var drop = /rtools|rnav|rprog|(^|\s)find(\s|$)|fstatus|rhelp/;
+  function absorb(el) {
+    if (!el || el === host || el.parentNode !== main) return;
+    var cls = String(el.className || '');
+    if (drop.test(cls)) { el.style.display = 'none'; return; }
+    art.appendChild(el);
+  }
+  [].slice.call(main.children).forEach(absorb);
+  /* القارئ بياخد الرأس — نخفي رأس التطبيق بقاعدة CSS عشان ما ترجعش مع أي إعادة رسم */
+  document.documentElement.setAttribute('data-chreader', '1');
+  var prevN = i > 0 ? ck(data[i - 1]) : null;
+  var nextN = i < data.length - 1 ? ck(data[i + 1]) : null;
+  var items = b.ch.map(function (c) {
+    var k = ck(c);
+    return { title: 'الإصحاح ' + ar(c.n), href: '#/b/' + b.id + '/' + k, current: String(k) === String(n) };
+  });
+  CH_BR = window.BAReader.mount({
+    root: host,
+    appId: 'chapter',
+    initial: { theme: (document.documentElement.getAttribute('data-theme') === 'dark') ? 'dark' : 'light' },
+    captureScroll: true,
+    title: b.name + ' — الإصحاح ' + ar(cnum),
+    back: { href: '#/b/' + b.id, label: 'رجوع إلى ' + b.name },
+    section: { id: b.id, title: b.name },
+    position: { index: i, total: data.length, label: 'الإصحاح ' + ar(cnum) + ' من ' + ar(data.length) },
+    index: { href: '#/b/' + b.id, title: 'إصحاحات ' + b.name, items: items },
+    prev: { disabled: !prevN, href: prevN ? '#/b/' + b.id + '/' + prevN : null, label: 'الإصحاح السابق' },
+    next: { disabled: !nextN, href: nextN ? '#/b/' + b.id + '/' + nextN : null, label: 'الإصحاح التالي' },
+    actions: { search: true, share: true },
+    article: art,
+    onPrev: function () { if (prevN) location.hash = '#/b/' + b.id + '/' + prevN; },
+    onNext: function () { if (nextN) location.hash = '#/b/' + b.id + '/' + nextN; }
+  });
+  /* التابّات بقت محتوى جوه القارئ: نرفع شفافيتها بالـinline لأن قاعدة appbar.js
+     (html[data-ui] .tabs{opacity:0!important}) بتكسب على أي قاعدة في الورقة. */
+  var tbEl = art.querySelector('.tabs');
+  if (tbEl) { tbEl.style.setProperty('opacity', '1', 'important'); tbEl.style.setProperty('transform', 'none', 'important'); }
+  /* R2 (البند ٢): من ١٢٨٠px وطالع، التفسير جنب النص في عمودين — بعد التركيب عشان نقيس العرض المتاح فعليًا */
+  if (curTab === 'tafsir' && ch && companionFits()) buildCompanion(art, b, n, ch, data, i);
+  /* أي عنصر بيتضاف لـmain بعد التركيب (زي شريط الخطة) بيتنقل جوه المقال */
+  CH_BR_MO = new MutationObserver(function (muts) {
+    muts.forEach(function (m) { [].forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1) absorb(x); }); });
+  });
+  CH_BR_MO.observe(main, { childList: true });
+  /* القارئ بيلزم ياخد الشاشة بالظبط: أي زيادة بسيطة بتقصّ آخر شريط الأدوات */
+  function fitReader() {
+    /* position:fixed مش دايمًا بيسقط على الشاشة (أي transform/contain في سلف بيعمل containing block)،
+       فبنقيس الإزاحة الفعلية ونصحّحها بالـtop، وبعدها نظبط الارتفاع على الشاشة. */
+    host.style.top = '0px';
+    host.style.height = '';
+    var r0 = host.getBoundingClientRect();
+    var dy = Math.round(r0.top);
+    if (dy) host.style.top = (-dy) + 'px';
+    host.style.height = Math.round(window.innerHeight) + 'px';
+    var r = host.getBoundingClientRect();
+    var over = Math.round(r.bottom - window.innerHeight);
+    if (over > 0) host.style.height = Math.max(280, Math.round(r.height - over)) + 'px';
+  }
+  CH_BR_RES = fitReader;
+  requestAnimationFrame(fitReader);
+  setTimeout(fitReader, 350);
+  addEventListener('resize', fitReader);
+}
+
 function bindVerseReader(b, n) {
     applyRead();
     vChipsMount(b, n);
@@ -2482,6 +2621,9 @@ function afterLoadIdle(fn, delay) {
     if (document.readyState === 'complete') wait(); else window.addEventListener('load', wait, { once: true });
 }
 async function viewChapter(b, kIn, keepTab) {
+  /* القارئ بيراقب main وينقل أي حاجة بتتضاف له جوه مقاله — لازم نفصل المراقب
+     قبل أي إعادة رسم، وإلا محتوى التاب الجديد يتنقل لمقال القارئ القديم وmain يفضل فاضي. */
+  if (CH_BR_MO) { try { CH_BR_MO.disconnect(); } catch (e) { } CH_BR_MO = null; }
   if (!TIDX_READY) { try { await Promise.race([TIDX_P, new Promise(r => setTimeout(r, 350))]); } catch (e) { } }
     const h = location.hash;
     const r = h.replace(/^#\/?/, '').split('/');
@@ -3004,6 +3146,9 @@ async function viewChapter(b, kIn, keepTab) {
     updateRProg();
     p2Mount();
     mountPlanStrip(b, n);
+    if (curTab === 'text') mountChapterReader(b, n, cnum, data, i);
+    else if (curTab === 'tafsir') mountChapterReader(b, n, cnum, data, i, ch);
+    else destroyChReader();
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
     const fb = document.getElementById('fv'); if (fb) fb.onclick = () => { const a = fav[b.id] || []; fav[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-fav.v1', fav); viewChapter(b, n, true); };
     const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);

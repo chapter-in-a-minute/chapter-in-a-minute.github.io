@@ -7094,7 +7094,7 @@ html body #zsh .pn .zrow:has(> [data-zz]){display:grid!important; grid-template-
 /* ═══ §30 inline#12 (40B) ═══ */
 .rfx{direction:ltr;unicode-bidi:isolate}
 
-/* ═══ §31 chapter/src/chapter-own.css (8837B) ═══ */
+/* ═══ §31 chapter/src/chapter-own.css (11352B) ═══ */
 /* ══════════════════════════════════════════════════════════════════════════
    v2 · قاعدة «الأزرار بيضاء» — ٢٣ ديسمبر ٢٠٢٦
    قاعدة أبونا القائمة (١٤ ديسمبر): «جميع الأزرار أبيض، ممنوع العنابي نهائياً».
@@ -7232,3 +7232,30 @@ body:has(#syncbar.on){padding-bottom:88px!important}
 
 /* R2: سطر حالة اليوم ثابت الارتفاع — إخفاء زر التعليم ما يغيّرش المسافة بين الكارت وصف الأدوات */
 #planstrip .pstatus{min-height:26px;display:block;line-height:1.6}
+
+/* R2: في وضع القارئ، رأس التطبيق بيتشال والقارئ هو اللي بيحمل العنوان */
+html[data-chreader="1"] header.top{display:none!important}
+
+/* R2: في وضع القارئ، الـhost بياخد الشاشة كلها (main عنده ٢٦px فوق فـ100dvh كانت بتطلّع شريط الأدوات تحت الشاشة) */
+html[data-chreader="1"] #brHost{position:fixed;inset:0;z-index:2147481000;height:100dvh;overflow:hidden}
+html[data-chreader="1"] #brHost > .br-shell{height:100%!important}
+/* R2: تابّات النص/الخلفية/التفسير بقت محتوى جوه المقال، فما ينفعش appbar.js يخبّيها مع الـUI */
+html[data-chreader="1"] body .tabs{transform:none!important;opacity:1!important;pointer-events:auto!important;position:static!important}
+/* R2: main بيتحرّك ٩px (translateY) وده بيزحّ القارئ الثابت — بنصفّره في وضع القارئ */
+html[data-chreader="1"] #app main{transform:none!important}
+/* R2: تذييل الموقع بيتسرّب فوق سطح القراءة (position:sticky) — بنخفيه في وضع القارئ */
+html[data-chreader="1"] footer.appcredit{display:none!important}
+
+/* R2 (البند ٢): عمود التفسير الجانبي من ١٢٨٠px — كل عمود ٤٤٠px على الأقل */
+html[data-chp-panes="1"] .chp-panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:6px;width:100%}
+html[data-chp-panes="1"] .chp-pane{min-width:0;border-radius:18px;padding:4px 2px}
+html[data-chp-panes="1"] .chp-pane:focus-visible{outline:3px solid var(--br-accent,#76263A);outline-offset:4px}
+html[data-chp-panes="1"] .chp-pane-x{border-inline-start:1px solid var(--br-line,rgba(0,0,0,.12));padding-inline-start:24px}
+html[data-chreader="1"][data-chp-panes="1"] .br-scroll,html[data-chreader="1"][data-chp-panes="1"] [data-reader] .br-scroll{padding-left:16px!important;padding-right:16px!important}
+html[data-chreader="1"][data-chp-panes="1"] .br-article{max-width:none!important;width:100%!important;margin-inline:auto!important}
+@media (max-width:1279px){
+  /* تحت ١٢٨٠ بنرجع للمبدّل القديم: عمود النص بيتشال والتاب المختار بس هو اللي يظهر */
+  html[data-chp-panes="1"] .chp-panes{display:block}
+  html[data-chp-panes="1"] .chp-pane-t{display:none}
+  html[data-chp-panes="1"] .chp-pane-x{border:0;padding-inline-start:0}
+}
