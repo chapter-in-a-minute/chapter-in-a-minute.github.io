@@ -158,7 +158,7 @@ function bustReq(req) {
   var u = req.url, sep = u.indexOf('?') < 0 ? '?' : '&';
   return new Request(u + sep + 'b=' + encodeURIComponent(BUILD), { cache: 'no-store' });
 }
-const FILES = ['/vcons.css?v=1','./', 'index.html', 'v2.css?v=chapter-savefix', 'sync.js', 'app.js?v=chapter-savefix', 'aq.js', 'appbar.js', 'polish.js', '/shared/pageturn.js', '/shared/ui/reader.css?v=chapter-reader-6be04ae', '/shared/ui/reader.js?v=chapter-reader-6be04ae', 'sfx/turn.mp3', 'sfx/turn.ogg', 'sfx/turn.webm', 'books-index.json', 'manifest.webmanifest', 'icons/icon-192.png', '/boot-guard.js', '/update-pill.js', '/build-watch.js',
+const FILES = ['/vcons.css?v=1','./', 'index.html', 'v2.css?v=chapter-20261224', 'sync.js', 'app.js?v=chapter-savefix', 'aq.js', 'appbar.js', 'polish.js', '/shared/pageturn.js', '/shared/ui/reader.css?v=chapter-reader-6be04ae', '/shared/ui/reader.js?v=chapter-reader-6be04ae', 'sfx/turn.mp3', 'sfx/turn.ogg', 'sfx/turn.webm', 'books-index.json', 'manifest.webmanifest', 'icons/icon-192.png', '/boot-guard.js', '/update-pill.js', '/build-watch.js',
   /* ٢٢ ديسمبر ٢٠٢٦ (أوفلاين): ch4/ch5/pageturn والخطوط كانت بتفشل أوفلاين — التنسيق والتقليب والخطوط مش بتظهر */
   'fonts/naskh.woff2', 'fonts/cairo-arabic-700.woff2', 'fonts/cairo-latin-700.woff2', 'fonts/arefruqaa-arabic-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/noto-greek-700.woff2', 'fonts/noto-hebrew-700.woff2'];
 const LATE = ['fonts/cairo-arabic-700.woff2', 'fonts/naskh.woff2', 'fonts/arefruqaa-arabic-700.woff2', 'sermons.json', 'books.json', 'data/read-in.json', 'data/reading-plan.json', 'bida3-data/index.json', 'bida3-data/refs.json', 'data/aq-chapter-map.json'];
