@@ -819,6 +819,8 @@ header.top .ib.bk::before,header.top .ib.bk::after{content:none!important;displa
 /* ===== ١٦: كروت المحتوى على نموذج عظات ===== */
 #app .grid,#bookgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:18px!important}
 #app .card{position:relative!important;display:flex!important;flex-direction:column!important;gap:4px!important;background:#FFFFFF!important;border:2px solid #795514!important;border-top:2px solid #795514!important;border-radius:22px!important;padding:12px 10px!important;min-height:0!important;box-shadow:0 8px 20px rgba(90,60,30,.28)!important;background-image:none!important;overflow:hidden!important;text-align:start!important}
+/* ٢٤ ديسمبر ٢٠٢٦: نفس البطاقة بأسطح داكنة في الليلي */
+html[data-theme=dark] #app .card,html[data-theme=night] #app .card{background:#24201E!important;border-color:#493F39!important;box-shadow:0 8px 20px rgba(0,0,0,.45)!important}
 #app .card::before,#app .card::after{content:none!important}
 #app .card .nm{font-family:var(--font-head)!important;font-weight:700!important;font-size:calc(18.2px*min(var(--z),1.35))!important;line-height:1.45!important;color:#76263A!important}
 #app .card .dt{font-size:calc(13.8px*min(var(--z),1.35))!important;color:#6b5d4d!important;line-height:1.45!important;-webkit-line-clamp:3!important}
@@ -829,6 +831,7 @@ header.top .ib.bk::before,header.top .ib.bk::after{content:none!important;displa
 .cdxcta .n{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.35!important}
 /* كروت النقاط ونتائج البحث */
 #app .pt{background:#FFFFFF!important;border:2px solid #795514!important;border-inline-start:2px solid #795514!important;border-radius:20px!important;box-shadow:0 6px 16px rgba(90,60,30,.20)!important;padding:11px 13px 12px!important}
+html[data-theme=dark] #app .pt,html[data-theme=night] #app .pt{background:#24201E!important;border-color:#493F39!important;box-shadow:0 6px 16px rgba(0,0,0,.45)!important}
 #app .pt .badge{background:#f7ecd6!important;color:#76263A!important;border:1px solid #795514!important}
 #app .pt.read{border-color:#2f6b4f!important}
 #app .pt.cur{border-color:#76263A!important;box-shadow:0 8px 20px rgba(124,34,51,.22)!important}
@@ -1649,6 +1652,13 @@ html body #app main.leafin{animation:turnSettle var(--leaf) ease-out both}
 /* ==== reference button colours (katamares 84cfa46 / kat-metabuild-0956) — colours only ==== */
 html body .btn,html body .tbtn,html body .tab,html body .chip,html body .fchip,html body .bkhub,html body .kbtn,html body .kchip,html body .kallbtn,html body .railb,html body .pillbtn,html body .daybtn,html body .daychip,html body #backPill,html body .bk,html body .qc,html body .appbar-back,html body .saints-back,html body .df-tb,html body .df-bk,html body .df-ax,html body .ib{
   background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#76263A!important;-webkit-text-fill-color:#76263A!important}
+
+/* ٢٤ ديسمبر ٢٠٢٦ (بريف المرحلة ٢ — الوضع الليلي): قاعدة «الأزرار بيضا» فوق كانت بتسري
+   على الليلي كمان، فكانت بتسيب أزرار وكروت بيضا جوه صفحة سودا. نفس القاعدة، بأسطح v2 الداكنة. */
+html[data-theme=dark] body .btn,html[data-theme=dark] body .tbtn,html[data-theme=dark] body .tab,html[data-theme=dark] body .chip,html[data-theme=dark] body .fchip,html[data-theme=dark] body .bkhub,html[data-theme=dark] body .kbtn,html[data-theme=dark] body .kchip,html[data-theme=dark] body .kallbtn,html[data-theme=dark] body .railb,html[data-theme=dark] body .pillbtn,html[data-theme=dark] body .daybtn,html[data-theme=dark] body .daychip,html[data-theme=dark] body #backPill,html[data-theme=dark] body .bk,html[data-theme=dark] body .qc,html[data-theme=dark] body .appbar-back,html[data-theme=dark] body .saints-back,html[data-theme=dark] body .df-tb,html[data-theme=dark] body .df-bk,html[data-theme=dark] body .df-ax,html[data-theme=dark] body .ib{
+  background-color:#24201E!important;background-image:none!important;border:1px solid #493F39!important;color:#FFB5C4!important;-webkit-text-fill-color:#FFB5C4!important}
+html[data-theme=night] body .btn,html[data-theme=night] body .tbtn,html[data-theme=night] body .tab,html[data-theme=night] body .chip,html[data-theme=night] body .fchip,html[data-theme=night] body .bkhub,html[data-theme=night] body .kbtn,html[data-theme=night] body .kchip,html[data-theme=night] body .kallbtn,html[data-theme=night] body .railb,html[data-theme=night] body .pillbtn,html[data-theme=night] body .daybtn,html[data-theme=night] body .daychip,html[data-theme=night] body #backPill,html[data-theme=night] body .bk,html[data-theme=night] body .qc,html[data-theme=night] body .appbar-back,html[data-theme=night] body .saints-back,html[data-theme=night] body .df-tb,html[data-theme=night] body .df-bk,html[data-theme=night] body .df-ax,html[data-theme=night] body .ib{
+  background-color:#24201E!important;background-image:none!important;border:1px solid #493F39!important;color:#FFB5C4!important;-webkit-text-fill-color:#FFB5C4!important}
 
 /* ==== ألوان المرجع (katamares 84cfa46) — أزرار فقط ==== */
 html body #app#app#app#app#app #backPill:not(.on):not([aria-pressed="true"]),
