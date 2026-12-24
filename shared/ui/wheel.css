@@ -27,4 +27,6 @@
 /* البارات الملوّنة بس: مناسبات باره فاتح (header.top.bargrid) فالبكرة عنده تفضل بلون نص الصفحة. */
 header.top:not(.bargrid) .whl,header.appbar .whl,.barwhl .whl,#bar .whl{color:var(--c-on-masthead,inherit)}
 /* بدع: صف البكرة #bawWheelRow على البار النبيتي */
-#bawWheelRow .whl,.bawwhlrow .whl{color:var(--c-on-masthead,#f7e6c2)}
+#bawWheelRow .whl{color:var(--c-on-masthead,#f7e6c2)}
+/* مناسبات بيستخدم نفس الكلاس bawwhlrow على بار فاتح — البكرة عنده تاخد لون النص اللي جنبها */
+header.top.bargrid .whl{color:inherit}
