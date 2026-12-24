@@ -275,7 +275,7 @@
   gap: var(--sp-2);
 }
 
-[data-ui="v2"] #app .mrow {
+[data-ui="v2"] :is(#app, .sheet) .mrow {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
@@ -288,11 +288,11 @@
   text-decoration: none;
 }
 
-[data-ui="v2"] #app .mrow:hover {
+[data-ui="v2"] :is(#app, .sheet) .mrow:hover {
   border-color: var(--c-action);
 }
 
-[data-ui="v2"] #app .mrow img {
+[data-ui="v2"] :is(#app, .sheet) .mrow img {
   flex: 0 0 auto;
   inline-size: 40px;
   block-size: 40px;
@@ -301,19 +301,19 @@
 }
 
 @media (min-width: 37.5em) {
-  [data-ui="v2"] #app .mrow {
+  [data-ui="v2"] :is(#app, .sheet) .mrow {
     gap: var(--sp-3);
     padding: var(--sp-3);
   }
 
-  [data-ui="v2"] #app .mrow img {
+  [data-ui="v2"] :is(#app, .sheet) .mrow img {
     inline-size: 48px;
     block-size: 48px;
     border-radius: 12px;
   }
 }
 
-[data-ui="v2"] #app .mrow .mtxt {
+[data-ui="v2"] :is(#app, .sheet) .mrow .mtxt {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -321,21 +321,21 @@
   flex: 1 1 auto;
 }
 
-[data-ui="v2"] #app .mrow .nm {
+[data-ui="v2"] :is(#app, .sheet) .mrow .nm {
   font-size: var(--fs-ui);
   line-height: var(--lh-ui);
   font-weight: 700;
   color: var(--c-text);
 }
 
-[data-ui="v2"] #app .mrow .sd {
+[data-ui="v2"] :is(#app, .sheet) .mrow .sd {
   font-size: var(--fs-meta);
   line-height: var(--lh-meta);
   color: var(--c-secondary);
   overflow-wrap: anywhere;
 }
 
-[data-ui="v2"] #app .mrow .tag {
+[data-ui="v2"] :is(#app, .sheet) .mrow .tag {
   display: inline-block;
   margin-inline-start: 0.35em;
   padding: 1px 8px;
@@ -347,7 +347,7 @@
   vertical-align: middle;
 }
 
-[data-ui="v2"] #app .chev {
+[data-ui="v2"] :is(#app, .sheet) .chev {
   flex: 0 0 auto;
   font-size: 1.25rem;
   line-height: 1;
@@ -375,7 +375,7 @@
   padding-block: var(--sp-2) 0;
 }
 
-[data-ui="v2"] #app .slink {
+[data-ui="v2"] :is(#app, .sheet) .slink {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--hit-min);
@@ -392,7 +392,7 @@
   cursor: pointer;
 }
 
-[data-ui="v2"] #app .slink:hover {
+[data-ui="v2"] :is(#app, .sheet) .slink:hover {
   border-color: var(--c-action);
 }
 
@@ -825,7 +825,7 @@
   overflow-wrap: anywhere;
 }
 
-[data-ui="v2"] #app .mrow,
+[data-ui="v2"] :is(#app, .sheet) .mrow,
 [data-ui="v2"] #app .tcard,
 [data-ui="v2"] #app .resume,
 [data-ui="v2"] #app .mtxt {
@@ -837,10 +837,35 @@
   overflow-wrap: anywhere;
 }
 
+
+/* ---------- توست التحديث (update-pill.js) فوق شريط التنقل ---------- */
+[data-ui="v2"] #up-toast {
+  inset-block-end: calc(64px + env(safe-area-inset-bottom, 0px) + 64px) !important;
+  z-index: 2147483100 !important;
+}
+
+@media (min-width: 64em) {
+  [data-ui="v2"] #up-toast {
+    inset-block-end: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ---------- شبكة الأقسام: كل صف بياخد نفس حد القراءة ---------- */
+@media (min-width: 64em) {
+  [data-ui="v2"] #app .mlist.g2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* مسافة الرأس: البحث ← «النهارده» من غير فراغ كبير */
+[data-ui="v2"] #app #home > .today:first-of-type > .sec-h:first-child {
+  margin-block-start: 0;
+}
+
 /* ---------- تقليل الحركة ---------- */
 @media (prefers-reduced-motion: reduce) {
   [data-ui="v2"] #app .tcard,
-  [data-ui="v2"] #app .mrow,
+  [data-ui="v2"] :is(#app, .sheet) .mrow,
   [data-ui="v2"] #app .resume,
   [data-ui="v2"] .tabbar .tb,
   [data-ui="v2"] .sheet {
