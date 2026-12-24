@@ -1,12 +1,12 @@
 /* wheel.css — بكرة الأرقام المشتركة (٢٣ ديسمبر ٢٠٢٦). لون-مستقل: بتاخد لون النص من الحاوية. */
 .whl{
-  height:72px;width:60px;min-width:60px;max-width:60px;
+  height:26px;width:60px;min-width:60px;max-width:60px;
   overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
   border:0;background:transparent;box-shadow:none;
 }
 .whl::-webkit-scrollbar{display:none}
-.whl .whl-in{display:block;padding:24px 0}
+.whl .whl-in{display:block;padding:0}
 .whl .whl-in > span{
   display:flex;align-items:center;justify-content:center;
   height:24px;line-height:24px;scroll-snap-align:center;
@@ -15,12 +15,10 @@
 }
 .whl .whl-in > span.on{opacity:1;transform:scale(1.12)}
 
-/* شاشات ضيقة (≤٣٦٠): البكرة صف واحد بس — القيمة الحالية ظاهرة ولسه بتتسحب باللمس
-   (أبونا ٢٣ ديسمبر ٢٠٢٦: الشريط ما يعدّيش ١٦٪ على ٣٢٠) */
-@media (max-width:360px){
-  .whl{height:26px}
-  .whl .whl-in{padding:0}
-}
+/* ٣ صفوف (٧٢px) بقت اختيارية: .whl--tall — البكرة الافتراضية صف واحد في كل التطبيقات
+   (أبونا ٢٤ ديسمبر ٢٠٢٦: التوحيد على شكل الإصحاح) */
+.whl.whl--tall{height:72px}
+.whl.whl--tall .whl-in{padding:24px 0}
 
 /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): البكرة على البار النبيتي بتاخد لون النص المسموح على النبيتي،
    مش لون نص الصفحة (كانت بتطلع غامقة شبه الأسود على النبيتي في بدع وكبسولات وكتاب الدين). */
@@ -30,3 +28,23 @@ header.top:not(.bargrid) .whl,header.appbar .whl,.barwhl .whl,#bar .whl{color:va
 #bawWheelRow .whl{color:var(--c-on-masthead,#f7e6c2)}
 /* مناسبات بيستخدم نفس الكلاس bawwhlrow على بار فاتح — البكرة عنده تاخد لون النص اللي جنبها */
 header.top.bargrid .whl{color:inherit}
+/* مناسبات والخولاجي بيستخدموا #bawWheelRow على بار فاتح — لازم يغلّبوا قاعدة النبيتي فوق */
+header.top.bargrid #bawWheelRow .whl{color:inherit}
+
+/* ٢٤ ديسمبر ٢٠٢٦ — بكرة الهيدر بقت حبة واحدة بقيمة ظاهرة واحدة.
+   كانت ٧٢px بتعرض ٣ قيم (٩٩٪ · ١٠٠٪ · ١٠١٪) وبتتراكب مع عنوان الصفحة في كل التطبيقات.
+   التغيير على سياق الهيدر/شريط الأدوات بس — بكرة ورقة الإعدادات تفضل كبيرة زي ما هي. */
+header .whl,
+.barwhl .whl,
+.bawwhl .whl,
+.bawwhlrow .whl,
+.bargrid-whl .whl{
+  height:26px;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+header .whl .whl-in,
+.barwhl .whl .whl-in,
+.bawwhl .whl .whl-in,
+.bawwhlrow .whl .whl-in,
+.bargrid-whl .whl .whl-in{ padding:0 }
