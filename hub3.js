@@ -64,6 +64,13 @@
     var cp = copticOf(now);
     if (c && cp) c.textContent = ar(cp.d) + ' ' + (C_MONTHS[cp.m - 1] || '') + ' ' + ar(cp.y);
     var label = seasonOf(now);
+    /* ٢٤ ديسمبر ٢٠٢٦: «شهر كيهك» كان بيتكرر في سطر تحت «15 كيهك 1743».
+       لو المناسبة مجرد اسم الشهر القبطي اللي سطر التاريخ قاله، السطر بيتشال. */
+    if (label && cp) {
+      var mn = C_MONTHS[cp.m - 1] || '';
+      var plain = String(label).replace(/\s*·\s*الأسبوع.*$/, '').replace(/^شهر\s+/, '').trim();
+      if (mn && plain === mn) label = '';
+    }
     if (o) {
       if (label) { o.textContent = label; o.hidden = false; o.classList.add('dl-occ'); }
       else { o.hidden = true; o.textContent = ''; }
