@@ -1,0 +1,28 @@
+/* chapter/night-fix.css — إصلاح الوضع الليلي في إصحاح (٢٤ ديسمبر ٢٠٢٦)
+   ------------------------------------------------------------------
+   ليه الملف ده موجود: بلوك الليلي كان مضافًا في chapter/src/style.css وبيتولّد
+   جواه chapter/v2.css. وv2.css المولَّد (٢٦٢ ك.ب) مش قادر يتدفع على المحرر،
+   فالبلوك ده طلع لملف مستقل صغير يتدفّع لوحده.
+
+   شرط التحميل: بعده في الترتيب — <link> في chapter/index.html بعد v2.css.
+   مش بيمسّ النهاري: كل قاعدة هنا محجوزة بـ[data-theme=dark].
+   هيتشال لما البيلد يشتغل على الهاش أو لما المرحلة ٤ تعيد كتابة إصحاح. */
+
+/* ١) الأزرار والشرائح: قاعدة «الأزرار بيضا» في التطبيق كانت بتسري على الليلي كمان،
+   فكانت بتسيب أزرار بيضا جوه صفحة سودا. نفس القاعدة بأسطح v2 الداكنة. */
+html[data-theme=dark] body .btn,html[data-theme=dark] body .tbtn,html[data-theme=dark] body .tab,html[data-theme=dark] body .chip,html[data-theme=dark] body .fchip,html[data-theme=dark] body .bkhub,html[data-theme=dark] body .kbtn,html[data-theme=dark] body .kchip,html[data-theme=dark] body .kallbtn,html[data-theme=dark] body .railb,html[data-theme=dark] body .pillbtn,html[data-theme=dark] body .daybtn,html[data-theme=dark] body .daychip,html[data-theme=dark] body #backPill,html[data-theme=dark] body .bk,html[data-theme=dark] body .qc,html[data-theme=dark] body .appbar-back,html[data-theme=dark] body .saints-back,html[data-theme=dark] body .df-tb,html[data-theme=dark] body .df-bk,html[data-theme=dark] body .df-ax,html[data-theme=dark] body .ib{
+  background-color:#24201E!important;background-image:none!important;border:1px solid #493F39!important;color:#FFB5C4!important;-webkit-text-fill-color:#FFB5C4!important}
+
+/* ٢) الكروت: بطاقة السفر/الإصحاح (.card) والبلاطة (.pt) كانوا #FFFFFF مثبّتة. */
+html[data-theme=dark] #app .card{
+  background:#24201E!important;border-color:#493F39!important;box-shadow:0 8px 20px rgba(0,0,0,.45)!important}
+html[data-theme=dark] #app .pt{
+  background:#24201E!important;border-color:#493F39!important;box-shadow:0 6px 16px rgba(0,0,0,.45)!important}
+
+/* ٣) طبقة «الكارت المذهّب»: كانت بتثبّت النبيتي الغامق كنص في كل الثيمات،
+   فبطاقة «الإصحاح السابق» كانت ١٫٦٢:١ على خلفية سودا. */
+html[data-ui="v2"][data-theme="dark"]{
+  --ink: var(--c-text);
+  --gc-btn-ink: var(--c-action);
+  --gc-btn-on-bg: var(--c-on-action);
+}
