@@ -223,12 +223,12 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function curtain(title, sub, backHref, withZoom) {
     /* ١٨ ديسمبر ٢٠٢٦ — الستارة على بناء «عظات يومية»: أيقونة ٦٤ فوق، الاسم، الوصف،
        رجوع في طرف والوضع الليلي في الطرف التاني. مفيش صف أدوات زيادة جوه الستارة. */
-    return '<header class="top" data-appbar>' +
+    return '<header class="top bargrid" data-appbar>' +
+      '<span class="bargrid-whl" id="bawWheelRow" role="group" aria-label="ضبط الكتابة"></span>' +
       (backHref ? '<a class="bk" href="' + backHref + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' : '') +
-      '<button class="tbtn hthm" type="button" style="border-radius:50%!important" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>' +
-
-      '<img src="icons/icon-192.png" alt="" width="64" height="64">' +
+      '<img src="icons/icon-192.png" alt="" width="26" height="26">' +
       '<h1 style="font-family:TasbehDisplay,TasbehAmiri,serif">' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h1>' +
+      '<button class="tbtn hthm" type="button" style="border-radius:50%!important" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>' +
       '</header>';
   }
 
@@ -292,9 +292,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function zoomRow() {
     var s = settings();
     /* أبونا ٢٤ ديسمبر ٢٠٢٦: بكرة الحجم والتباعد بدل A−/A+ */
-    return '<div class="zoomrow bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة">' +
-      '</div>' +
-      '<div class="zoomrow"><button type="button" data-act="search" aria-label="بحث">بحث</button></div>';
+    return '<div class="zoomrow"><button type="button" data-act="search" aria-label="بحث">بحث</button></div>';
   }
 
   function chipsOf(agg, withRubric) {
