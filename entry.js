@@ -401,20 +401,27 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       return [].slice.call(o.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])'))
         .filter(function (el) { return el.offsetWidth || el.offsetHeight || el.getClientRects().length; });
     }
+    var aboutScroll = 0;
     function openAbout() {
       if (aboutOpen) return;
       aboutOpen = true; aboutLast = document.activeElement;
+      aboutScroll = window.scrollY || window.pageYOffset || 0;
+      /* B4: الصفحة اللي ورا الشيت ما تتحركش وهو مفتوح (كانت بتقفز ١٤٦px) */
+      try { document.documentElement.style.overflow = 'hidden'; } catch (e) { }
       o.hidden = false; o.scrollTop = 0;
       setBgInert(true);
       var c = document.getElementById('aboutClose');
-      if (c) c.focus();
+      if (c) { try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); } }
     }
     function closeAbout() {
       if (!aboutOpen) return;
       aboutOpen = false;
       o.hidden = true;
       setBgInert(false);
-      if (aboutLast && aboutLast.focus) { try { aboutLast.focus(); } catch (e) { } }
+      try { document.documentElement.style.overflow = ''; } catch (e) { }
+      /* B4 (المرحلة ١): رجوع التركيز من غير ما الصفحة تقفز — الموضع بيتحفظ ويتعاد */
+      if (aboutLast && aboutLast.focus) { try { aboutLast.focus({ preventScroll: true }); } catch (e) { try { aboutLast.focus(); } catch (e2) { } } }
+      try { window.scrollTo(0, aboutScroll); } catch (e) { }
     }
     var aboutLast = null;
     b.onclick = openAbout;
