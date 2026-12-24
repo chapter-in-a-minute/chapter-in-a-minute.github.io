@@ -797,3 +797,9 @@ html[data-theme="dark"] .v[data-vlong],html[data-theme="dark"] .vi[data-vlong]{c
 
 /* ٢٤ ديسمبر ٢٠٢٦: زر .cta كان بلون نهار ثابت (#2b2117) على كارت غامق في الليل */
 html[data-theme="dark"] .cta,html[data-theme="night"] .cta{color:var(--gold)}
+html[data-theme="dark"] .cta,html[data-theme="night"] .cta{-webkit-text-fill-color:var(--gold)}
+html[data-theme="dark"] .stack,html[data-theme="dark"] .stack small,html[data-theme="night"] .stack,html[data-theme="night"] .stack small{color:var(--gold)}
+
+/* ٢٤ ديسمبر ٢٠٢٦: ch.css بيثبّت #800020 على زر .primary .stack بـ!important — في الليل يبقى دهبي */
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack,html[data-theme="dark"] body .btn.primary .stack,html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack,html[data-theme="night"] body .btn.primary .stack{color:var(--gold)!important;-webkit-text-fill-color:var(--gold)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack small,html[data-theme="dark"] body .btn.primary .stack small,html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack small,html[data-theme="night"] body .btn.primary .stack small{color:var(--gold)!important;-webkit-text-fill-color:var(--gold)!important}
