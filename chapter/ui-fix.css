@@ -1,0 +1,26 @@
+/* chapter/ui-fix.css — إصلاحات إصحاح اللي مش ليليه (٢٤ ديسمبر ٢٠٢٦)
+   ------------------------------------------------------------------
+   الملف ده صغير ومستقل لأن chapter/v2.css المولَّد مش قادر يتدفع على المحرر،
+   فأي تعديل على مصادره (v7.css · chapter/src/appbar.css) كان هيقف معاه.
+   بيتحمّل بعد v2.css في chapter/index.html. النهاري بيتغيّر فيه حاجتين مقصودتين:
+   لون الآيات (أمر أبونا: نبيتي مش أحمر) وإزالة لمعان زخرفي. غير كده صفر تغيير.
+   هيتشال لما البيلد يشتغل على الهاش أو لما المرحلة ٤ تعيد كتابة إصحاح. */
+
+/* ١) صندوق الآية: v7.js بيكتب الستايل inline من المتغيرات دي. النسخة المولَّدة
+   جوه v2.css لسه فيها التدرج الزخرفي والأحمر #c62828، فبنعرّف المتغيرات هنا. */
+:root{
+  --v7-paper:#f4ecdb;
+  --v7-paper-line:#b08d3f;
+  --v7-verse:var(--c-verse,#8e1b3a);
+}
+html[data-theme=dark],html[data-theme=night]{
+  --v7-paper:#24201e;
+  --v7-paper-line:#5a4a32;
+  --v7-ink:#eac77d;
+}
+
+/* ٢) اللمعان الأبيض المتدرّج على الأزرار والكروت — زخرفة، اتشالت (البريف). */
+html body a.card,html body a.pt,html body .chend,html body .btn:not(.nav),html body .tabt{
+  background-image:none!important}
+html[data-theme=dark] body a.card,html[data-theme=dark] body a.pt,html[data-theme=dark] body .chend,html[data-theme=dark] body .btn:not(.nav),html[data-theme=dark] body .tabt{
+  background-image:none!important}
