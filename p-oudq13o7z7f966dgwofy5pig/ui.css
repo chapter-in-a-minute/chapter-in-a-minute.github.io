@@ -555,3 +555,8 @@ html[data-theme="dark"]:root:root:root:root:root:root body .ico:not(.on):not([ar
 html{font-size:120%!important}
 /* 17 ديسمبر 2026 - 44 */
 .pillbtn.sq{width:44px;height:44px}
+
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة في نص شريط الأدوات */
+.bawwhlrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:72px!important;overflow:visible!important}
+.bawwhlrow .whl{flex:0 0 auto}
+@media (max-width:360px){.bawwhlrow{min-height:26px!important}}

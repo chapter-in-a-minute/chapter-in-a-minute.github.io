@@ -56,6 +56,16 @@
     else if (a === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });
 
+  /* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة بدل +A/−A */
+  var bawBox = document.getElementById('bawTools');
+  if (bawBox && window.BAWWhl) {
+    bawBox.innerHTML = BAWWhl.html('fs', Math.round(zval() * 140)) + BAWWhl.html('lh', Math.round(lhval() * 1.4 * 10) / 10);
+    BAWWhl.init(bawBox, function (k, v) {
+      if (k === 'fs') applyZ(v / 140);
+      else applyLH(Math.round(v / 1.4 * 10) / 10);
+    });
+  }
+
   /* فتح الصفحة عند موضع معيّن: ?y=1200 (مفيد للمشاركة والمراجعة) */
   try {
     var qy = +new URLSearchParams(location.search).get('y');
