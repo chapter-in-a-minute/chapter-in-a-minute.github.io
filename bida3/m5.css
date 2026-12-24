@@ -1,0 +1,114 @@
+/* ═══ M5 · بدع وهرطقات — الموجة الخامسة (٢٤ ديسمبر ٢٠٢٦) ═══
+   البريف: البحث والأبواب الأربعة فوق المقدمة والدليل، والأبواب في صفوف مسطحة
+   بعنوان وعدد. وفهرس محتويات جانبي للمقال على الشاشات الواسعة، وإصلاح التباين
+   في الوضعين. كل التنسيق محصور تحت #app ومحمّل بعد بقية ملفات الستايل.
+   (البادئة الطويلة مقصودة: ملفات أقدم بتستخدم #view مكرر ٧ مرات بـ!important.) */
+
+/* ---------- ١) الأبواب الأربعة: صفوف مسطحة بعنوان + عدد ---------- */
+html body #app#app#app#app#app#app#app#app #btabs.bd-tabs{
+  display:flex!important;
+  flex-direction:column!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+  gap:8px!important;
+  margin:10px 0 14px!important;
+}
+html body #app#app#app#app#app#app#app#app #btabs .bd-tab{
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  width:100%!important;
+  min-height:52px!important;
+  padding:12px 16px!important;
+  border-radius:14px!important;
+  text-align:right!important;
+}
+html body #app#app#app#app#app#app#app#app #btabs .bd-tab>span{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  font-size:calc(17px * var(--fs,100) / 100)!important;
+  font-weight:700!important;
+  line-height:1.5!important;
+}
+html body #app#app#app#app#app#app#app#app #btabs .bd-tab small{
+  flex:0 0 auto!important;
+  order:-1!important;
+  margin:0!important;
+  padding:3px 10px!important;
+  border-radius:999px!important;
+  font-size:calc(13.5px * var(--fs,100) / 100)!important;
+  font-weight:600!important;
+  white-space:nowrap!important;
+  background:rgba(176,141,63,.14)!important;
+  color:#5C4A32!important;
+}
+html body #app#app#app#app#app#app#app#app #btabs .bd-tab.on small,
+html body #app#app#app#app#app#app#app#app #btabs .bd-tab[aria-expanded="true"] small{
+  background:rgba(255,255,255,.22)!important;
+  color:inherit!important;
+}
+html[data-theme="night"] body #app#app#app#app#app#app#app#app #btabs .bd-tab small,
+html[data-theme="dark"] body #app#app#app#app#app#app#app#app #btabs .bd-tab small{
+  background:rgba(217,179,106,.18)!important;
+  color:#EBDCC4!important;
+}
+
+/* ---------- ٢) فهرس محتويات المقال على الشاشات الواسعة ---------- */
+.aqt-toc{display:none}
+@media (min-width:1280px){
+  #view .aqt-art{position:relative}
+  #view .aqt-toc{
+    display:block;
+    position:sticky;
+    top:88px;
+    float:left;
+    width:190px;
+    margin:6px 0 0 calc((100vw - 820px) / 2 - 214px);
+    padding:10px 12px;
+    border-radius:14px;
+    background:rgba(176,141,63,.08);
+    border:1px solid rgba(176,141,63,.22);
+    font-size:14px;
+    line-height:1.6;
+  }
+  #view .aqt-toc b{display:block;margin:0 0 6px;font-size:13px;color:#6B5B49}
+  #view .aqt-toc a{display:block;padding:5px 0;color:inherit;text-decoration:none;border-radius:8px;min-height:32px}
+  #view .aqt-toc a[aria-current="true"]{font-weight:700;color:#76263A}
+  #view .aqt-toc a:focus-visible{outline:2px solid #76263A;outline-offset:2px}
+}
+html[data-theme="night"] #view .aqt-toc,
+html[data-theme="dark"] #view .aqt-toc{
+  background:rgba(217,179,106,.10);
+  border-color:rgba(217,179,106,.28);
+}
+html[data-theme="night"] #view .aqt-toc b,
+html[data-theme="dark"] #view .aqt-toc b{color:#D8C9B4}
+html[data-theme="night"] #view .aqt-toc a[aria-current="true"],
+html[data-theme="dark"] #view .aqt-toc a[aria-current="true"]{color:#FFB5C4}
+
+/* ---------- ٣) التباين في الوضعين ---------- */
+/* نص المقدمة في المقال كان غامق على خلفية غامقة في الوضع الليلي (1.02:1) */
+html[data-theme="night"] body .aqt .aqt-lead,
+html[data-theme="dark"] body .aqt .aqt-lead{color:#F2E9DA!important}
+/* وصف كارتَي المقدمة والدليل كان 4.15:1 على الأبيض */
+html body #app#app#app#app#app#app#app#app .bd-intro small{color:#6B5B49!important}
+html[data-theme="night"] body #app#app#app#app#app#app#app#app .bd-intro small,
+html[data-theme="dark"] body #app#app#app#app#app#app#app#app .bd-intro small{color:#D8C9B4!important}
+
+/* ---------- ٤) نص الصفحة في الوضع الليلي ----------
+   body كان لونه #241A16 على خلفية #171310 — نسبة 1.05:1، فكل نص بيورث اللون
+   من غير قاعدة ليلية كان بيختفي. الإصلاح من الجذر: لون نص الصفحة الفاتح. */
+html[data-theme="night"] body,
+html[data-theme="dark"] body{color:#FAF4E9!important}
+/* عناوين أبواب العقيدة كانت ذهبي غامق على الغامق (2.96:1) */
+html[data-theme="night"] body .aqt .aqt-th,
+html[data-theme="dark"] body .aqt .aqt-th{color:#EBD3A0!important}
+
+/* عناوين أبواب العقيدة: ch.css بيحط #7A5C15 بـ16 id و-webkit-text-fill-color،
+   فالذهبي الغامق كان بيفضل في الليلي (2.96:1) */
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th{
+  color:#EBD3A0!important;
+  -webkit-text-fill-color:#EBD3A0!important;
+}

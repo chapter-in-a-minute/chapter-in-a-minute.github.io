@@ -288,6 +288,48 @@
     if (t.src) h += '<p class="aqt-src">المصدر: <a href="' + ea(t.src) + '" target="_blank" rel="noopener noreferrer">' + ea(t.srcName || 'النص في مصدره') + '</a></p>';
     return h + '</div>';
   }
+
+  /* فهرس محتويات المقال — على الشاشات الواسعة بس، وبيتابع القسم الظاهر */
+  function tocBuild(root){
+    var art = root.querySelector('.aqt-art');
+    if (!art) return;
+    var secs = [].slice.call(art.querySelectorAll('.aqt-sec'));
+    if (secs.length < 2) return;
+    var nav = document.createElement('nav');
+    nav.className = 'aqt-toc';
+    nav.setAttribute('aria-label', 'محتويات المقال');
+    var h = '<b>المحتويات</b>';
+    secs.forEach(function (s, i) {
+      var id = 'aqsec-' + i;
+      s.id = id;
+      var t = (s.textContent || '').trim();
+      if (!t) return;
+      h += '<a href="#" data-sec="' + id + '">' + ea(t) + '</a>';
+    });
+    nav.innerHTML = h;
+    art.parentNode.insertBefore(nav, art);
+    nav.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      e.preventDefault();
+      var el = document.getElementById(a.getAttribute('data-sec'));
+      if (!el) return;
+      el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ behavior: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth', block: 'start' });
+    });
+    if ('IntersectionObserver' in window) {
+      var links = [].slice.call(nav.querySelectorAll('a'));
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-sec') === en.target.id ? 'true' : 'false'); });
+        });
+      }, { rootMargin: '-90px 0px -60% 0px', threshold: 0 });
+      secs.forEach(function (s) { io.observe(s); });
+    }
+  }
+
   function b3ItemView(id) {
     VIEW.classList.add('aqt');
     VIEW.innerHTML = curtain('#/aq') + '<div class="aqt-empty">جارٍ التحميل…</div>';
@@ -343,6 +385,7 @@
       h += '</article>';
       VIEW.innerHTML = h;
       bindChrome();
+      tocBuild(VIEW);
       save(K_LAST, { id: id, t: d.short || d.title });
     }).catch(function () {
       VIEW.innerHTML = curtain('#/aq') + errBox();
