@@ -127,3 +127,8 @@ html body #app#app#app#app .grid{grid-template-columns:repeat(3,minmax(0,1fr))!i
   html body #app#app#app#app .grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))!important}
 }
 html body #app#app#app#app .grid > .card{min-height:92px}
+
+/* R2: شريط التنزيل العايم تحت ما يغطّيش المحتوى — بنحجز مساحته */
+body:has(#syncbar.on){padding-bottom:88px!important}
+/* R2: شريط الأوفلاين تحت الهيدر اللاصق بمسافة */
+#offlinebar{position:sticky!important;z-index:9998!important}

@@ -204,6 +204,11 @@
      بتولّد mutation على شريط التنزيل، والمراقبات في الصفحة كانت بتشتغل عليها. */
   function paint(done, total, label) {
     var e = ui();
+    /* R2: الشريط العايم تحت ما يغطّيش الكارت/النص — بنحجز مساحته تحت الصفحة */
+    try {
+      var hh2 = Math.round(e.getBoundingClientRect().height) + 24;
+      document.body.style.paddingBottom = hh2 ? hh2 + 'px' : '';
+    } catch (err) { }
     var cls = 'syncbar on' + (done >= total ? ' ok' : '');
     if (e.className !== cls) e.className = cls;
     var t = e.querySelector('.sbtxt');
@@ -211,7 +216,7 @@
     var b = e.querySelector('.sbbar i');
     var w = total ? Math.round(done / total * 100) + '%' : '0%';
     if (b && b.style.width !== w) b.style.width = w;
-    if (done >= total) setTimeout(function () { e.className = 'syncbar'; }, 2500);
+    if (done >= total) setTimeout(function () { e.className = 'syncbar'; try { document.body.style.paddingBottom = ''; } catch (err) { } }, 2500);
   }
   /* تنزيل قائمة حزم بالترتيب: فشل حزمة مايوقفش الباقي، وبتتجرّب تاني في الفتحة الجاية */
   function download(list, label) {
@@ -297,6 +302,19 @@
      interrupted/unavailable، والتنزيل يدوي دايمًا — مفيش تنزيل تلقائي للأرشيف كله. */
   var OB = { state: 'idle', rest: 0, total: 0, msg: '' };
   function obEl() { return document.getElementById('offlinebar'); }
+  /* R2: الشريط يقعد تحت الهيدر اللاصق بمسافة ٨px، والتابات اللاصقة تنزل تحته —
+     عشان ما يغطّيش شريط الأيقونات ولا البحث. */
+  function obPlace() {
+    var bar = obEl();
+    if (!bar) return;
+    var hdr = document.querySelector('header.top') || document.querySelector('#app header');
+    var hh = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
+    bar.style.top = (hh + 8) + 'px';
+    var bh = Math.round(bar.getBoundingClientRect().height);
+    var tabs = document.querySelector('.tabs');
+    if (tabs) tabs.style.top = (hh + bh + 8) + 'px';
+    bar.dataset.hh = String(hh);
+  }
   function obRender() {
     var bar = obEl();
     if (!bar) return;
@@ -309,6 +327,7 @@
       '<button class="ob-b" id="offmgr" type="button">إدارة التنزيلات</button>';
     var b = bar.querySelector('#offmgr');
     if (b) b.onclick = obSheet;
+    obPlace();
   }
   function obSheet() {
     var old = document.getElementById('obsheet');
@@ -364,7 +383,12 @@
       bar.id = 'offlinebar';
       bar.setAttribute('role', 'status');
       bar.style.cssText = 'position:sticky;top:0;z-index:9997;background:#0f766e;color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.4';
-      try { document.body.insertBefore(bar, document.body.firstChild); } catch (e) { document.body.appendChild(bar); }
+      /* R2: بعد الهيدر اللاصق نفسه، مش قبله — عشان ما يزحلقوش فوق بعض */
+      var hdr0 = document.querySelector('header.top') || document.querySelector('#app header');
+      try {
+        if (hdr0 && hdr0.parentNode) hdr0.parentNode.insertBefore(bar, hdr0.nextSibling);
+        else document.body.insertBefore(bar, document.body.firstChild);
+      } catch (e) { document.body.appendChild(bar); }
     }
     obRender();
   }
@@ -374,8 +398,10 @@
     if (!obEl()) {
       var bar = document.createElement('div');
       bar.id = 'offlinebar'; bar.setAttribute('role', 'status');
-      bar.style.cssText = 'position:sticky;top:0;z-index:9997;background:#0f766e;color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.4';
-      document.body.insertBefore(bar, document.body.firstChild);
+      bar.style.cssText = 'position:sticky;top:0;z-index:9998;background:#0f766e;color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;font-family:inherit;font-size:14px;line-height:1.4';
+      var hdrT = document.querySelector('header.top') || document.querySelector('#app header');
+      if (hdrT && hdrT.parentNode) hdrT.parentNode.insertBefore(bar, hdrT.nextSibling);
+      else document.body.insertBefore(bar, document.body.firstChild);
     }
     obRender();
     return true;

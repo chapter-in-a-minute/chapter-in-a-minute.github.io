@@ -1506,9 +1506,12 @@ function mountPlanStrip(b, n) {
     const stat = document.getElementById('planday');
     const paint = () => {
       const done = chs.filter(isRead).length;
-      if (stat) stat.innerHTML = (done === total && total > 0 && planDayDone(day.d))
+      const complete = (done === total && total > 0 && planDayDone(day.d));
+      if (stat) stat.innerHTML = complete
         ? 'اكتملت قراءة اليوم'
         : `قرأت <b>${ar(done)}</b> من <b>${ar(total)}</b> اليوم`;
+      /* لما اليوم يكتمل، فعل التعليم بيتقفل — الحالة لوحدها هي اللي تفضل ظاهرة */
+      if (btn) { btn.hidden = complete; btn.disabled = complete; btn.style.display = complete ? 'none' : ''; }
       el.querySelectorAll('.pchip').forEach((x, ix) => x.classList.toggle('on', isRead(chs[ix])));
     };
     if (btn) btn.onclick = () => {
