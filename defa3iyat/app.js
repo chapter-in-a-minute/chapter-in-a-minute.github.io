@@ -18,6 +18,16 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  /* ٢٤ ديسمبر ٢٠٢٦ (بريف المرحلة ٢: «عزل المراجع الرقمية بـbdi، والحفاظ على ترتيب الترقيم»):
+     في نص عربي فيه «3:25» الأقواس والنقط كانوا بيتقلبوا لآخر السطر («) 25 : 3 .»).
+     بنغلّف الأرقام في bdi — النص نفسه ما بيتغيّرش حرف واحد. */
+  function bdi(html) {
+    var s2 = String(html);
+    /* الأول: القوس اللي جواه مرجع رقمي كامل — بيتعزل كوحدة واحدة عشان القوس ما يتفصلش عن الرقم */
+    s2 = s2.replace(/\(([^()]*\d[^()]*)\)/g, '<bdi>($1)</bdi>');
+    /* وبعدين أي أرقام لسه بره القوس */
+    return s2.replace(/(\d+(?:\s*[:：\-–]\s*\d+)?)/g, '<bdi>$1</bdi>');
+  }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   /* ٢٤ ديسمبر ٢٠٢٦ (M6/٤): كل لينك بيفتح في تاب جديد بيبان موسوم بكلمة وعلامة */
   var DF_EXT = '<span class="df-ext" aria-hidden="true">↗</span>';
@@ -166,10 +176,13 @@
       (sub ? '<p>' + esc(sub) + '</p>' : '') +
       '</header>';
   }
-  function appbar(title, sub, backHref, extra) {
+  function appbar(title, sub, backHref, extra, h1) {
+    /* ٢٤ ديسمبر ٢٠٢٦ (فحص العناوين): عنوان البند كان <b> فالصفحة كانت بلا h1 خالص.
+       لما h1 تتطلب، بنكتب <h1> بنفس الكلاس والمقاس — النص والمنظر زي ما هما. */
+    var tt = h1 ? ('<h1>' + esc(title) + '</h1>') : ('<b>' + esc(title) + '</b>');
     return '<div class="appbar df-bar">' +
       '<a class="bk" href="' + (backHref || '#/') + '" aria-label="رجوع">›</a>' +
-      '<div class="tt"><b>' + esc(title) + '</b>' + (sub ? '<i>' + esc(sub) + '</i>' : '') + '</div>' +
+      '<div class="tt">' + tt + (sub ? '<i>' + esc(sub) + '</i>' : '') + '</div>' +
       (extra || '') +
       '</div>';
   }
@@ -302,7 +315,7 @@
     return n + ' ' + (n >= 3 && n <= 10 ? few : many);
   }
   function dfSech(n, title, note) {
-    return '<div class="df-sech"><span class="df-secn">' + n + '</span><span class="df-sect">' + esc(title) + '</span>' +
+    return '<div class="df-sech"><span class="df-secn">' + n + '</span><h2 class="df-sect">' + esc(title) + '</h2>' +
       (note ? '<em class="df-secm">' + esc(note) + '</em>' : '') + '</div>';
   }
   /* خريطة «البند ← محوره» للتنقّل: من سياق المحور اللي جيت منه، وإلا خريطة محفوظة، وإلا بتُبنى مرة واحدة */
@@ -360,7 +373,7 @@
         try { org = JSON.parse(sessionStorage.getItem('dfa.from') || 'null'); } catch (e) { org = null; }
         if (org && org.item && org.item !== location.hash) org = null;
       }
-      var h = appbar(it.title, ref, (org && org.route) ? org.route : '#/', '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>');
+      var h = appbar(it.title, ref, (org && org.route) ? org.route : '#/', '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>', true);
       h += '<article class="df-art">';
       if (it.new) h += '<div class="df-newline">★ بند جديد — أُضيف في مراجعة ' + esc(it.added || '17 ديسمبر 2026') + '</div>';
 
@@ -393,13 +406,13 @@
       function openSec(s) { return '<section class="df-sec" id="df-s' + s.i + '">' + dfSech(s.i, s.t, s.note); }
 
       if (byk.obj) {
-        h += openSec(byk.obj) + '<div class="df-qlbl">نص الاعتراض كما يطرحه صاحبه</div><p>' + esc(it.objection) + '</p></section>';
+        h += openSec(byk.obj) + '<div class="df-qlbl">نص الاعتراض كما يطرحه صاحبه</div><p>' + bdi(esc(it.objection)) + '</p></section>';
       } else if (it.who) {
         h += '<div class="df-who">مَن يثيرها: ' + esc(it.who) + '</div>';
       }
       if (byk.reply) {
         h += openSec(byk.reply) + '<div class="df-qlbl">الجواب عليه</div>';
-        it.reply.forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
+        it.reply.forEach(function (p) { h += '<p class="df-pt">' + bdi(esc(p)) + '</p>'; });
         h += '</section>';
       }
       if (byk.verses) {
@@ -1032,9 +1045,9 @@
       secs.forEach(function (x) {
         h += '<section class="df-sec" id="df-s' + x.i + '">' + dfSech(x.i, x.t, '');
         if (x.k === 'obj') {
-          h += '<p>' + esc(it.objection) + '</p>';
+          h += '<p>' + bdi(esc(it.objection)) + '</p>';
         } else if (x.k === 'reply') {
-          (it.reply || []).forEach(function (par) { h += '<p class="df-pt">' + esc(par) + '</p>'; });
+          (it.reply || []).forEach(function (par) { h += '<p class="df-pt">' + bdi(esc(par)) + '</p>'; });
         } else if (x.k === 'verses') {
           h += '<div class="df-vs">';
           (it.verses || []).forEach(function (v) {
