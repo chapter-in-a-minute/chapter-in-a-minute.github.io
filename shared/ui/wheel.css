@@ -11,7 +11,9 @@
   display:flex;align-items:center;justify-content:center;
   height:24px;line-height:24px;scroll-snap-align:center;
   font-size:12.5px;font-weight:700;color:inherit;
-  opacity:.42;transition:opacity .12s ease,transform .12s ease;
+  /* ٢٤ ديسمبر ٢٠٢٦ (فحص التباين): ٠٫٤٢ كانت بتنزّل القيمة غير المختارة لـ٣٫١٦:١ على البار النبيتي.
+     ٠٫٦ بتوصل ٤٫٧:١ والتمييز باقي بالحجم (المختارة scale ١٫١٢). */
+  opacity:.6;transition:opacity .12s ease,transform .12s ease;
 }
 .whl .whl-in > span.on{opacity:1;transform:scale(1.12)}
 
