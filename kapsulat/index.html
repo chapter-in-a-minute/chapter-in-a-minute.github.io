@@ -372,6 +372,9 @@ header.top h1{font-size:1.75rem!important;line-height:1.25!important}
 header.top small{font-size:.95rem!important;margin-top:6px!important;line-height:1.5!important}
 header.top .rule{width:min(100%,300px)!important;height:1.5px!important;margin:12px auto 4px!important}
 main#m{padding:14px 14px 24px!important}
+/* M4: زر «أعلى» العائم (44x44 مثبّت تحت شمال) كان بيقعد فوق آخر صف كروت على ٣٢٠.
+   حشوة سفلية أكبر على الشاشات الضيقة تخلّي آخر محتوى فوق الزر. */
+@media (max-width:420px){main#m{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}}
 
 /* كارت «كبسولة اليوم» */
 .hero{max-width:320px!important;margin:4px auto 20px!important;padding:16px 14px 18px!important;border-radius:26px!important}
@@ -422,6 +425,8 @@ main{padding-top:6px!important}
 /* كارت كبسولة اليوم: التاريخ + الاسم + العنوان + الصورة بس */
 .hero .ph{aspect-ratio:440/108!important;height:auto!important}
 /* ===== صفحة كل الكبسولات ===== */
+.allh1{text-align:center;font-family:'KapsPlex',sans-serif;font-size:1.05rem;font-weight:700;color:var(--r);margin:6px 0 2px}
+html[data-theme=dark] .allh1{color:#e5bd6a}
 .allsum{text-align:center;color:var(--m);font-family:'KapsPlex',sans-serif;font-size:.8rem;margin:2px 0 12px}
 .ayr{background:var(--c);border:1.5px solid var(--gold);border-radius:20px;box-shadow:var(--sh);padding:10px 12px 12px;margin:0 0 14px}
 .ayr h2{margin:0 0 8px;font-family:'KapsPlex',sans-serif;font-size:1.05rem;font-weight:700;color:var(--r);display:flex;align-items:center;gap:8px}
@@ -667,7 +672,7 @@ html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="
 <div class="bawwhlrow" id="bawWheelRow" role="group" aria-label="حجم الكبسولة" style="order:1!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important"></div>
 <a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع" style="order:2!important;flex:0 0 auto!important;margin:0!important">رجوع</a>
 <img class="hicon" src="icon-192.png" alt="" style="order:3!important;width:26px!important;height:26px!important;min-width:26px!important;max-width:26px!important;border-radius:8px!important;margin:0!important;border-width:1px!important;box-shadow:none!important;flex:0 0 auto!important">
-<div class="hd" style="order:4!important;flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;text-align:right!important;margin:0!important"><h1 style="font-size:14px!important;line-height:1.2!important;margin:0!important;white-space:nowrap!important">كبسولات روحية</h1><small style="font-size:9px!important;line-height:1.2!important;white-space:nowrap!important;opacity:.75!important">نيافة الأنبا بنيامين مطران المنوفية</small></div>
+<div class="hd" style="order:4!important;flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;text-align:right!important;margin:0!important"><span class="hd-t" style="display:block!important;font-size:14px!important;line-height:1.2!important;margin:0!important;white-space:nowrap!important;color:inherit!important">كبسولات روحية</span><small style="font-size:9px!important;line-height:1.2!important;white-space:nowrap!important;opacity:.75!important">نيافة الأنبا بنيامين مطران المنوفية</small></div>
 <button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع" style="order:5!important;flex:0 0 auto!important;margin:0!important"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></g><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></g></svg></button>
 </header>
 <style id="barfix">
@@ -802,7 +807,7 @@ function yearView(y){
   curYear=y;
   const list=D.filter(x=>x.d&&x.d.startsWith(String(y)));
   const ms=new Set(list.map(x=>x.d.slice(5,7)));
-  m.innerHTML=`<div class="kyear"><span class="yr">${A(y)}</span><p class="kcnt"><b>${A(list.length)}</b> كبسولة · ${A(ms.size)} شهر</p></div>`+
+  m.innerHTML=`<div class="kyear"><h1 class="yr">${A(y)}</h1><p class="kcnt"><b>${A(list.length)}</b> كبسولة · ${A(ms.size)} شهر</p></div>`+
     toolsHtml()+`<div class="kgrid" id="mgrid">${mgridHtml(y)}</div>`+
     `<div class="kback"><a href="#/">→ رجوع للفهرس</a></div>`;
   scrollTo(0,0);
@@ -926,7 +931,7 @@ function allCaps(){
   const by={};D.forEach(x=>{(by[x.d]=by[x.d]||[]).push(x)});
   const f=D[0],l=D[D.length-1];
   let out=`<div class="topbar"><div class="crumb"><a href="#/">الفهرس</a> › كل الكبسولات</div></div>`+
-    `<p class="allsum">${A(D.length)} كبسولة · من ${mName(f.d)} ${A(f.d.slice(0,4))} لـ ${mName(l.d)} ${A(l.d.slice(0,4))}</p>`+
+    `<h1 class="allh1">كل الكبسولات</h1><p class="allsum">${A(D.length)} كبسولة · من ${mName(f.d)} ${A(f.d.slice(0,4))} لـ ${mName(l.d)} ${A(l.d.slice(0,4))}</p>`+
     `<div class="tzrow bawwhlrow" role="group" aria-label="حجم الخط">${window.BAWWhl?BAWWhl.html('fs',Math.round(tz*1.4)):''}</div>`;
   out+=yrs.map(y=>{
     const keys=Object.keys(by).filter(k=>k.slice(0,4)===A(y)).sort();
@@ -1013,7 +1018,7 @@ function cap(id){
   const ar=(x.w&&x.h)?('aspect-ratio:'+x.w+'/'+x.h+';'):'';
   const adj=(p,sign)=>p?('<a class="btn l s" href="#/c/'+p.id+'">'+sign+' '+(p.d?mdLabel(p.d):'صور أخرى')+'</a>'):'';
   m.innerHTML=`<div class="topbar"><a class="back" href="${back}">رجوع</a><div class="crumb">${x.d?mName(x.d)+' '+A(x.d.slice(0,4)):'صور أخرى'}</div></div>
-  <h2 class="capdate">${dstr}</h2>
+  <h1 class="capdate">${dstr}</h1>
   <div class="view" id="vw"><div class="box"><img id="im" src="${ph}" alt="${capAlt(x)}" class="${ph?'pending':''}" style="--w:${zoom}%;${ar}" onerror="this.style.visibility='hidden'">
    <div class="imgmsg" id="immsg" hidden><p>الصورة مش متاحة دلوقتي.</p><div class="row"><button type="button" class="btn s" onclick="retryImg()">إعادة المحاولة</button>${adj(prev,'‹')}${adj(next,'›')}</div></div></div></div>
   <div class="bar row zoomrow" role="group" aria-label="تكبير الصورة"><span class="zoomlbl">تكبير الصورة</span>${window.BAWWhl?BAWWhl.html('fs',Math.round(zoom*1.4)):''}</div>
@@ -1565,5 +1570,37 @@ body.full .cap-text{display:none}
     var hd=document.querySelector('header.top .hd');if(hd){hd.style.setProperty('width','auto','important');hd.style.setProperty('background','transparent','important');hd.style.setProperty('border','0','important');hd.style.setProperty('box-shadow','none','important');hd.style.setProperty('padding','0','important');hd.style.setProperty('flex','1 1 auto','important');hd.style.setProperty('min-width','0','important');hd.style.setProperty('margin','0 8px 0 6px','important');hd.style.setProperty('display','flex','important');hd.style.setProperty('flex-direction','column','important');hd.style.setProperty('text-align','right','important')}
     var h1=document.querySelector('header.top .hd h1');if(h1){h1.style.setProperty('font-size','13px','important');h1.style.setProperty('line-height','1.25','important');h1.style.setProperty('background','transparent','important');h1.style.setProperty('color','inherit','important');h1.style.setProperty('margin','0','important')}
     var sm=document.querySelector('header.top .hd small');if(sm){sm.style.setProperty('font-size','10px','important');sm.style.setProperty('opacity','1','important');sm.style.setProperty('color','inherit','important');sm.style.setProperty('line-height','1.25','important');sm.style.setProperty('background','transparent','important');sm.style.setProperty('margin','0','important')}var z0=100;try{z0=(typeof zoom==='number'?zoom:100)||100}catch(e){z0=100}wb.innerHTML=BAWWhl.html('fs',Math.round(z0*1.4));try{Array.prototype.forEach.call(wb.querySelectorAll('.whl-in>span'),function(sp){sp.style.setProperty('color','#1F1B18','important');sp.style.setProperty('-webkit-text-fill-color','#1F1B18','important');sp.style.setProperty('opacity','1','important')})}catch(e){}BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v/1.4)));if(window.setZoom){setZoom(nz);return}try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}document.documentElement.style.setProperty('--kz',(nz/100).toFixed(2));var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
+</script>
+<style id="darkcontrast-20261224">
+/* ٢٤ ديسمبر ٢٠٢٦ (أبونا): في الوضع الليلي كان رقم بكرة الحجم «١٠٠٪» غامق على غامق
+   (٣١٪… = ١٫٠٣:١) وشرطة زر «رجوع» نبيتي على غامق (١٫٨:١). القواعد دي بترجّعهم فاتحين. */
+html[data-theme="dark"] header.top #bawWheelRow .whl,
+html[data-theme="night"] header.top #bawWheelRow .whl{background:#241d17!important}
+/* السهم اللي باين هو ::after (gold.css بيدّي اللون --g-wine للنبيتي على أبيض).
+   في الليل الحبة بقت غامقة، فلازم السهم يبقى ذهبي. السلسلة بنفس قوة gold.css. */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill::after,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill::after{
+  color:#E5BD6A!important;-webkit-text-fill-color:#E5BD6A!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill{
+  background:#241d17!important;border-color:rgba(229,189,106,.6)!important}
+html[data-theme="dark"] #backPill::before,
+html[data-theme="night"] #backPill::before{color:#E5BD6A!important;-webkit-text-fill-color:#E5BD6A!important}
+</style>
+<script id="darkcontrast-js-20261224">
+/* ٢٤ ديسمبر ٢٠٢٦: سكربت البكرة بيكتب لون غامق inline بـ!important، فالورقة مش قادرة تغلبه.
+   هنا نعيد طلاء أرقام البكرة بلون مناسب للوضع، ونتابع تغيير الوضع وإعادة بناء البكرة. */
+(function(){
+  function dark(){var t=(document.documentElement.getAttribute('data-theme')||'').toLowerCase();return t==='dark'||t==='night';}
+  function paint(){
+    var c=dark()?'#E8C98A':'#1F1B18';
+    var sp=document.querySelectorAll('#bawWheelRow .whl-in>span');
+    for(var i=0;i<sp.length;i++){sp[i].style.setProperty('color',c,'important');sp[i].style.setProperty('-webkit-text-fill-color',c,'important');}
+  }
+  paint();
+  try{new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});}catch(e){}
+  try{new MutationObserver(paint).observe(document.getElementById('bawWheelRow')||document.body,{childList:true,subtree:true});}catch(e){}
+  addEventListener('hashchange',function(){setTimeout(paint,80);setTimeout(paint,400);});
+})();
 </script>
 </body></html>
