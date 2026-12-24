@@ -82,7 +82,13 @@
         /* ٢٤ ديسمبر ٢٠٢٦: شريط مستخبي وقت التخطيط (زي شريط أدوات عقيدة ورا ⚙)
            — نستنى لحد ما يظهر ونظبط المكان، وإلا البكرة تفضل على أول قيمة */
         (function waitShown(n) {
-          if (box.offsetHeight) { H = items[0].offsetHeight || H; box.scrollTop = idx0 * H; mark(idx0); box.style.visibility = 'visible'; return; }
+          if (box.offsetHeight && items[0].offsetHeight) {
+            H = items[0].offsetHeight;
+            box.scrollTop = idx0 * H;
+            mark(idx0);
+            box.style.visibility = 'visible';
+            return;
+          }
           if (n > 30) return;
           setTimeout(function () { waitShown(n + 1); }, 200);
         })(0);
