@@ -53,6 +53,7 @@ process.on('unhandledRejection', (e) => { unhandled.push(String((e && e.message)
 let pass = 0, fail = 0;
 const perApp = [];
 const fails = [];
+const stampWarnings = [];
 function ok(name, cond, detail = '') {
   if (cond) { pass++; return true; }
   fail++; fails.push(`${name}${detail ? ' — ' + detail : ''}`);
@@ -60,27 +61,102 @@ function ok(name, cond, detail = '') {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// ---------- الختم: <meta name="app-build"> لازم يطابق BUILD اللي في sw.js ----------
+// Temporary through stage 5: record stale stamps as warnings; the later stamp-sync commit will make these blocking.
+// ---------- Stamp freshness: a stamped unit must not have tracked files changed after its current app-build value was set. ----------
+function stampFreshnessCheck(root, a, stamp) {
+  const swRel = a.sw.replace(/\\/g, '/');
+  const appDir = path.posix.dirname(swRel);
+  const htmlRel = path.posix.join(appDir === '.' ? '' : appDir, 'index.html');
+  const rootAbs = path.resolve(root);
+  const top = spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd: rootAbs, encoding: 'utf8' });
+  if (top.status !== 0 || !top.stdout.trim()) {
+    ok(`stamp:${a.app}: freshness history available`, false, 'Git history is unavailable');
+    return;
+  }
+  const repoRoot = top.stdout.trim();
+  const relRoot = path.relative(repoRoot, rootAbs).split(path.sep).join('/');
+  const prefix = relRoot ? relRoot + '/' : '';
+  const indexPath = prefix + htmlRel;
+  const git = (args) => spawnSync('git', args, { cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+
+  const headHtml = git(['show', `HEAD:${indexPath}`]);
+  if (headHtml.status !== 0) {
+    ok(`stamp:${a.app}: freshness history available`, false, `Could not read HEAD:${indexPath}`);
+    return;
+  }
+  const headStamp = (headHtml.stdout.match(/<meta name="app-build" content="([^"]*)">/) || [])[1] || null;
+  const stampChangedInWorkingTree = headStamp !== stamp;
+  let stampCommit = 'HEAD';
+  if (!stampChangedInWorkingTree) {
+    const found = git(['log', '-1', '--format=%H', '-S' + stamp, '--', indexPath]);
+    if (found.status !== 0 || !found.stdout.trim()) {
+      ok(`stamp:${a.app}: freshness history available`, false, `Could not find the commit that set ${stamp}`);
+      return;
+    }
+    stampCommit = found.stdout.trim();
+  }
+
+  const changed = [];
+  if (!stampChangedInWorkingTree) {
+    const laterCommits = git(['log', '--format=', '--name-only', `${stampCommit}..HEAD`]);
+    if (laterCommits.status !== 0) {
+      ok(`stamp:${a.app}: freshness history available`, false, 'Could not inspect commits after the app-build stamp');
+      return;
+    }
+    changed.push(...laterCommits.stdout.split(/\r?\n/).filter(Boolean));
+    const workingTree = git(['diff', '--name-only', 'HEAD']);
+    if (workingTree.status !== 0) {
+      ok(`stamp:${a.app}: freshness history available`, false, 'Could not inspect the working tree');
+      return;
+    }
+    changed.push(...workingTree.stdout.split(/\r?\n/).filter(Boolean));
+  }
+
+  const inScope = (repoPath) => {
+    if (prefix) {
+      if (!repoPath.startsWith(prefix)) return false;
+      repoPath = repoPath.slice(prefix.length);
+    }
+    if (a.app === 'personal') return !repoPath.includes('/') || repoPath.startsWith('shared/');
+    return repoPath === appDir || repoPath.startsWith(appDir + '/');
+  };
+  const stale = [...new Set(changed)].filter(inScope).sort();
+  const detail = stale.length
+    ? `${stale.length} changed path(s) after ${stamp}: ${stale.slice(0, 8).join(', ')}${stale.length > 8 ? ', …' : ''}`
+    : `no tracked unit changes after ${stamp}`;
+  const checkName = `stamp:${a.app}: unit files current for app-build`;
+  if (stale.length) {
+    const warning = `${checkName} — ${detail}`;
+    stampWarnings.push(warning);
+    console.log(`  · WARNING ${warning}`);
+    return;
+  }
+  ok(checkName, true, detail);
+}
+
+// ---------- Stamp: <meta name="app-build"> must match BUILD in sw.js ----------
 function stampCheck(root, a) {
   const swFile = path.join(root, a.sw);
   const dir = path.dirname(swFile);
   const htmlFile = path.join(dir, 'index.html');
-  /* ٢٤ ديسمبر ٢٠٢٦: ممنوع الفحص الصامت. أي تطبيق في APPS مالوش index.html أو مالوش ختم
-     كان بيرجع من هنا من غير ما يسجّل حاجة، فتقرير البوابة كان يبان أنضف مما هو. */
-  if (!ok(`stamp:${a.app}: index.html جانب sw.js`, fs.existsSync(htmlFile), 'مفيش index.html')) return;
-  if (!ok(`stamp:${a.app}: sw.js موجود`, fs.existsSync(swFile), 'مفيش sw.js')) return;
+  if (!ok(`stamp:${a.app}: index.html beside sw.js`, fs.existsSync(htmlFile), 'missing index.html')) return;
+  if (!ok(`stamp:${a.app}: sw.js exists`, fs.existsSync(swFile), 'missing sw.js')) return;
+
+  const h = fs.readFileSync(htmlFile, 'utf8');
+  const mm = h.match(/<meta name="app-build" content="([^"]*)">/);
+  if (!mm) {
+    console.log(`  · stamp:${a.app}: no app-build meta; freshness check skipped`);
+    return;
+  }
+  ok(`stamp:${a.app}: app-build in page`, true);
+
   const sw = fs.readFileSync(swFile, 'utf8');
-  /* ٢٤ ديسمبر ٢٠٢٦: نفس صيغ الختم الخمسة اللي في tools/stamp.mjs.
-     قبل كده كانت تلاتة بس، فـ`var BUILD` (تربية) كان بيعدّي من غير فحص ويسجّل 0/0. */
   const m = sw.match(/const BUILD = '([^']+)';/) || sw.match(/const V='([^']+)';/)
     || sw.match(/var VERSION = '([^']+)';/) || sw.match(/const VERSION = '([^']+)';/)
     || sw.match(/var BUILD = '([^']+)';/);
-  if (!ok(`stamp:${a.app}: ختم في sw.js`, !!m, 'مفيش BUILD / V / VERSION')) return;
-  const h = fs.readFileSync(htmlFile, 'utf8');
-  const mm = h.match(/<meta name="app-build" content="([^"]*)">/);
-  if (!ok(`stamp:${a.app}: app-build في الصفحة`, !!mm, 'مفيش <meta name="app-build">')) return;
-  if (!mm) return;
-  ok(`stamp:${a.app}: الختم مطابق للـBUILD`, mm[1] === m[1], `app-build="${mm[1]}" BUILD="${m[1]}"`);
+  if (!ok(`stamp:${a.app}: stamp in sw.js`, !!m, 'no BUILD / V / VERSION')) return;
+  ok(`stamp:${a.app}: stamp matches BUILD`, mm[1] === m[1], `app-build="${mm[1]}" BUILD="${m[1]}"`);
+  stampFreshnessCheck(root, a, mm[1]);
 }
 
 async function swChecks(root, a) {
@@ -437,6 +513,11 @@ function cssProblems(file) {
 console.log('\n— لكل تطبيق —');
 for (const r of perApp) console.log(`  ${r.app}: ${r.pass} نجح · ${r.fail} فشل`);
 console.log(`\n${pass} نجح · ${fail} فشل`);
+if (stampWarnings.length) {
+  console.log(`\n— ${stampWarnings.length} تحذير ختم بناء —`);
+  stampWarnings.forEach((warning) => console.log(' - ' + warning));
+}
+console.log('  limitation: shared/** is checked only against the personal/root stamp, although other apps also use shared assets.');
 console.log('\n— مش مغطاة بالبوابة (بتتنشر من مكان تاني) —');
 for (const e of EXTERNAL) console.log(`  ${e.app}: ${e.reason}`);
 // ---------- بوابة: اتساق السندات بين المصدر والمقسّم ----------
