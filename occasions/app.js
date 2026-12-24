@@ -29,6 +29,31 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   };
 
   const ar = n => String(n); /* أرقام إنجليزية */
+  /* M2 · بحث بالعنوان فوق بيانات الفهرس المحلية، مع فلتر قسم اختياري وعدّادات.
+     التطبيع عربي: تشكيل وألف/همزة وى/ي وتاء مربوطة/هاء — عشان البحث يلاقي مهما كتب. */
+  const norm = s => String(s || '')
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\u0640/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  let sq = '', scat = '';            /* استعلام البحث + القسم المختار (فاضي = الكل) */
+  function findTitles(query, catId) {
+    const q = norm(query);
+    if (!q) return [];
+    const out = [];
+    for (const s of secs) {
+      if (catId && s.id !== catId) continue;
+      (s.titles || []).forEach((t, ti) => {
+        const hit = norm(t.n).includes(q) || (t.s || []).some(x => norm(x.t).includes(q));
+        if (!hit) return;
+        out.push({ s, ti, t, ref: (t.s || []).map(x => x.ref).filter(Boolean)[0] || '' });
+      });
+    }
+    return out;
+  }
   const tcnt = n => n === 1 ? 'عنوان واحد' : ar(n) + ' عناوين';
   const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
@@ -113,6 +138,10 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const fsCss = () => (fsR * 0.0075).toFixed(3);
   const pc = f => Math.round(f / 1.05 * 100) + '%';
   const key = (a, b, c) => a + '.' + b + '.' + c;
+  /* M2: تباعد الأسطر كأمر واضح جوّه أدوات العظة (زي البكرة بالظبط، بيوصل نفس المتغيّر) */
+  const SPC = [1.4, 1.7, 2.0];
+  const spcOf = v => SPC.reduce((p, c) => Math.abs(c - v) < Math.abs(p - v) ? c : p, SPC[0]);
+  const spcLab = () => ({ 1.4: 'عادي', 1.7: 'واسع', 2: 'أوسع' })[spcOf(lhR)] || 'عادي';
   const total = t => t.s.length;
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
   const secRead = s => s.titles.reduce((n, t, ti) => n + t.s.filter((x, i) => read.includes(key(s.id, ti, i))).length, 0);
@@ -168,6 +197,37 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     document.querySelectorAll('.zv').forEach(z => { z.textContent = pc(fs); });
   };
 
+  function searchPanel() {
+    const cats = `<div class="schips" role="group" aria-label="فلتر القسم"><button class="schip${scat ? '' : ' on'}" type="button" data-cat="">الكل</button>` +
+      secs.map(s => `<button class="schip${scat === s.id ? ' on' : ''}" type="button" data-cat="${esc(s.id)}">${esc(s.name)}</button>`).join('') + `</div>`;
+    return `<div class="searchbox" id="occsearch">` +
+      `<label class="sbl" for="occq">ابحث في عناوين المناسبات</label>` +
+      `<input id="occq" type="search" value="${esc(sq)}" placeholder="اكتب جزءًا من العنوان" autocomplete="off" enterkeyhint="search">` +
+      cats + `<div class="srchstat" id="occstat" role="status" aria-live="polite"></div>` +
+      `<div class="occres" id="occres"></div></div>`;
+  }
+  /* نتائج البحث: عنوان + القسم + عدد العظات + أول شاهد من البيانات نفسها */
+  function paintSearch() {
+    const box = document.getElementById('occres'), stat = document.getElementById('occstat');
+    if (!box || !stat) return;
+    const hits = findTitles(sq, scat);
+    if (!sq.trim()) { stat.textContent = ''; box.innerHTML = ''; return; }
+    const nsec = new Set(hits.map(z => z.s.id)).size;
+    stat.textContent = hits.length ? ar(hits.length) + ' عنوان في ' + ar(nsec) + (nsec === 1 ? ' قسم' : ' أقسام') : 'لا يوجد عنوان مطابق';
+    box.innerHTML = hits.length ? hits.map(z => `<a class="row" href="#/t/${esc(z.s.id)}/${z.ti}"><span class="no">${ar(z.t.s.length)}</span><span class="tx"><span class="tt">${esc(z.t.n)}</span><span class="sub">${esc(z.s.name)}${z.ref ? ' · ' + esc(isoNums(z.ref)) : ''}</span></span></a>`).join('') : '';
+  }
+  function bindSearch() {
+    const inp = document.getElementById('occq');
+    if (inp) {
+      inp.oninput = () => { sq = inp.value; paintSearch(); };
+      if (sq) paintSearch();
+    }
+    document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+      scat = b.dataset.cat || '';
+      document.querySelectorAll('[data-cat]').forEach(x => x.classList.toggle('on', (x.dataset.cat || '') === scat));
+      paintSearch();
+    });
+  }
   function home() {
     let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + ' · العناصر وشواهدها الآبائية', HUB_BACK);
     const lk = ls('occ-last.v1', null);
@@ -181,6 +241,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     if (LITE_PAGE) h = h.replace('<header class="top">', '<header class="top"><a class="bkhub" href="/" data-back aria-label="رجوع">رجوع</a><div class="hubbox">' + resume + '</div>');
     else h += resume;
     const f = fav.length;
+    h += searchPanel();
     h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card${c ? '' : ' soon'}" href="#/s/${s.id}"><img class="ph" src="${DB}img/logo-${s.id}.svg" alt="" width="96" height="96"><span class="nm">${esc(s.name)}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
     if (f) h += `<p class="sec-h">المفضلة ★</p><div class="grid">${fav.map(k => { const [sid, ti, i] = k.split('.'); const s = secs.find(x => x.id === sid); if (!s) return ''; const t = s.titles[+ti]; const x = t && t.s[+i]; return x ? row(s, +ti, +i, x, s.name + ' · ' + t.n) : ''; }).join('')}</div>`;
     h += `<p class="credit">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p><p class="credit">صور الأقسام من مصادر حرة الاستخدام.</p>`;
@@ -193,6 +254,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   function section(sid) {
     const s = secs.find(x => x.id === sid); if (!s) return home();
     let h = head(s.name, s.titles.length ? tcnt(s.titles.length) : 'قيد الإعداد', '#/');
+    h += `<p class="crumb"><a href="#/">الرئيسية</a> › ${esc(s.name)}</p>`;
     const mixed = s.titles.some(t => !t.s.length) && s.titles.some(t => t.s.length);
     h += s.titles.length ? `<div class="grid${mixed ? ' counted' : ''}">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? scnt(t.s.length) : 'قيد الإعداد'}</span></span></a>`).join('')}</div>` : `<p class="empty">عظات هذا القسم قيد الإعداد.<br>هنضيفها هنا قريبًا.</p>`;
     return h;
@@ -200,6 +262,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   function title(sid, ti) {
     const s = secs.find(x => x.id === sid), t = s && s.titles[ti]; if (!t) return home();
     let h = head(t.n, s.name, '#/s/' + sid);
+    h += `<p class="crumb"><a href="#/">الرئيسية</a> › <a href="#/s/${esc(sid)}">${esc(s.name)}</a> › ${esc(t.n)}</p>`;
     h += ytBlock(s.id, t.n);
     h += t.s.length ? `<div class="grid">${t.s.map((x, i) => row(s, ti, i, x, x.ref)).join('')}</div>` : '<p class="empty">عظات هذا العنوان قيد الإعداد.</p>';
     return h;
@@ -237,8 +300,14 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     sv('occ-last.v1', k);
     const isF = fav.includes(k);
     let h = head(t.n, s.name, '#/t/' + sid + '/' + ti);
-    h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(2)}"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p><h2>${esc(x.t)}</h2>
-    <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button></div>`;
+    /* M2: العنوان والمرجع فوق الهدف والعناصر، والمفضلة جنب العنوان */
+    const nCount = (function () { try { const J = JSON.parse(localStorage.getItem('v7.notes.occasions') || '{}'); return (J[k] || []).length; } catch (e) { return 0; } })();
+    const sndList = (YT.map && YT.map[sid + '|' + t.n]) || [];
+    const sndHref = sndList.length ? ytURL(sndList[0].i) : '';
+    h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(2)}"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p>
+    <div class="shead"><h2>${esc(x.t)}</h2><button class="ib favb${isF ? ' on' : ''}" data-a="fav" aria-pressed="${isF ? 'true' : 'false'}">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button></div>
+    ${x.ref ? `<p class="sref">${esc(isoNums(x.ref))}</p>` : ''}
+    <div class="tools"><div class="actgroup" role="group" aria-label="أدوات العظة"><p class="aglabel">أدوات العظة</p><div class="agrow"><button class="ib" data-a="copy">نسخ العظة</button><button class="ib" data-a="space">تباعد الأسطر: ${spcLab()}</button>${sndHref ? `<a class="ib" href="${sndHref}" target="_blank" rel="noopener noreferrer">اسمع العظة</a>` : ''}<button class="ib" data-a="notes">الملاحظات (${ar(nCount)})</button></div></div></div>`;
     let elN = 0;
     x.items.forEach((it, n) => {
       const cls = it.v ? 'verse' : (it.w ? 'fa' : (it.s === 'الهدف' ? 'aim' : (it.s === 'الاتجاه' ? 'dir' : '')));
@@ -255,7 +324,10 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const s = secs.find(x => x.id === sid), t = s.titles[ti], x = t.s[i];
     return [t.n + ' · ' + x.t, ''].concat(x.items.map((it, n) => ar(n + 1) + '. ' + it.s + ': ' + (it.l ? '\n' + it.l.map(z => '- ' + z).join('\n') : it.x) + (it.r ? ' (' + isoNums(it.r) + ')' : '') + (it.w ? ' (' + it.w + '، ' + it.c + ')' : ''))).join('\n');
   }
+  const scrollMem = {};
+  let lastHash = '';
   function route() {
+    if (lastHash) scrollMem[lastHash] = window.scrollY || 0;   /* موضع كل شاشة يترجع عند الرجوع */
     const p = location.hash.replace(/^#\/?/, '').split('/');
     let h;
     if (p[0] === 's') h = section(p[1]);
@@ -263,6 +335,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     else if (p[0] === 'd') h = sermon(p[1], +p[2], +p[3]);
     else h = home();
     $app.innerHTML = `<div class="wrap">${h}</div>`;
+    bindSearch();
     fillWheel();
     applyZoom();
     if (window.BAWWhl) BAWWhl.init($app, (kind, v) => {
@@ -270,7 +343,8 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
       if (kind === 'fs') { fsR = v; sv('occ-fsr.v1', fsR); if (sc) sc.style.setProperty('--fs', fsCss() + 'rem'); else document.documentElement.style.setProperty('--oz', (fsR / 140).toFixed(3)); }
       else { lhR = v; sv('occ-lhr.v1', lhR); if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2)); }
     });
-    window.scrollTo(0, 0);
+    window.scrollTo(0, scrollMem[location.hash] || 0);
+    lastHash = location.hash;
     document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       const a = b.dataset.a, k = key(p[1], p[2], p[3]);
       if (a === 'pt') {
@@ -282,7 +356,26 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
         const ck = b.querySelector('.ptck'); if (ck) ck.textContent = on ? '✓' : '';
         return;
       }
-      if (a === 'fav') { fav = fav.includes(k) ? fav.filter(z => z !== k) : fav.concat(k); sv('occ-fav.v1', fav); const on = fav.includes(k); b.classList.toggle('on', on); b.textContent = on ? '★ في المفضلة' : '☆ أضف للمفضلة'; }
+      if (a === 'fav') {
+        const on = !fav.includes(k);
+        const next = on ? fav.concat(k) : fav.filter(z => z !== k);
+        try { localStorage.setItem('occ-fav.v1', JSON.stringify(next)); } catch (e) { toast('تعذّر الحفظ على الجهاز'); return; }
+        fav = next;                                   /* الإعلان بعد نجاح التخزين بس */
+        document.querySelectorAll('[data-a="fav"]').forEach(el => { el.classList.toggle('on', on); el.setAttribute('aria-pressed', on ? 'true' : 'false'); el.textContent = on ? '★ في المفضلة' : '☆ أضف للمفضلة'; });
+        toast(on ? 'اتحفظت في المفضلة' : 'اتشالت من المفضلة');
+      }
+      else if (a === 'space') {
+        const cur2 = spcOf(lhR), next = SPC[(SPC.indexOf(cur2) + 1) % SPC.length];
+        lhR = next; sv('occ-lhr.v1', lhR);
+        const sc = document.querySelector('.sermon'); if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2));
+        document.querySelectorAll('[data-a="space"]').forEach(el => el.textContent = 'تباعد الأسطر: ' + spcLab());
+        toast('تباعد الأسطر: ' + spcLab());
+      }
+      else if (a === 'notes') {
+        const nb = document.getElementById('notesBox');
+        if (nb) { nb.scrollIntoView({ block: 'center' }); const f2 = nb.querySelector('textarea,input'); if (f2) f2.focus({ preventScroll: true }); }
+        else toast('الملاحظات بتحمّل مع العظة…');
+      }
       else if (a === 'copy') { const t = plain(p[1], +p[2], +p[3]); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ')); }
       else if (a === 'lh') { lh = (lh + 1) % LM.length; sv('occ-lh.v1', lh); document.querySelector('.sermon').style.setProperty('--lm', LM[lh]); toast('تباعد الأسطر: ' + (lh + 1) + ' من ' + LM.length + (lh === LD ? ' (الأصلي)' : '')); }
       else { fs = a === 'zreset' ? 1.05 : Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); applyZoom(); toast('حجم الخط: ' + pc(fs)); }

@@ -1042,3 +1042,37 @@ html[data-theme=dark] .sermon .item.verse .ix[data-vlong],html[data-theme=night]
 .wit .witq{margin:0;font-size:.95rem;line-height:1.95;color:#3b3226}
 .wit .witn{margin:8px 0 0;font-size:.82rem;color:#7a5c15;opacity:.9}
 @media (prefers-color-scheme:dark){.wit{background:#211a16;border-color:rgba(217,183,106,.26)}.wit .witq{color:#e8ddc9}.wit .withd,.wit .witn{color:#d9b76a}}
+
+
+/* ===== M2 · ٢٤ ديسمبر ٢٠٢٦ — بحث عناوين المناسبات + رأس العظة ===== */
+.searchbox{margin:0 0 14px;padding:12px;border:1.5px solid rgba(118,38,58,.22);border-radius:18px;background:#fff}
+.searchbox .sbl{display:block;font-size:14px;font-weight:700;color:#76263A;margin:0 0 8px}
+.searchbox input[type=search]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px solid #d9cbb6;background:#FAF7F1;color:#241C1A;font:inherit;font-size:16px}
+.searchbox input[type=search]:focus-visible{outline:3px solid #76263A;outline-offset:1px}
+.schips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.schip{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid #b08d3f;background:#fff;color:#76263A;font:inherit;font-size:14px;font-weight:700;cursor:pointer;line-height:1.3}
+.schip.on{background:#76263A;border-color:#76263A;color:#fff9f2}
+.srchstat{font-size:14px;color:#5d5347;margin-top:10px;min-height:1.2em}
+.occres{margin-top:6px}
+.occres:empty{display:none}
+.shead{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.shead h2{flex:1 1 auto;min-width:0;margin:0}
+.shead .favb{flex:0 0 auto;min-height:44px}
+.sref{font-size:16px;font-weight:700;color:#7a1f2b;margin:6px 0 14px;line-height:1.6}
+[data-theme=dark] .searchbox{background:#211d1b;border-color:#3a322c}
+[data-theme=dark] .searchbox .sbl,[data-theme=dark] .sref{color:#FFB5C4}
+[data-theme=dark] .searchbox input[type=search]{background:#171514;border-color:#4a4038;color:#FAF4E9}
+[data-theme=dark] .schip{background:#211d1b;border-color:#6b5a48;color:#FFB5C4}
+[data-theme=dark] .schip.on{background:#FFB5C4;border-color:#FFB5C4;color:#171514}
+[data-theme=dark] .srchstat{color:#c9bdae}
+@media(max-width:359px){.schip{font-size:13px;padding:6px 10px}.searchbox{padding:10px}}
+
+
+/* ===== M2 · أدوات العظة: نسخ · تباعد · الصوت · الملاحظات تحت عنوان واضح ===== */
+.actgroup{margin:0 0 14px;padding:10px 12px;border:1.5px solid rgba(118,38,58,.22);border-radius:16px;background:#fff}
+.aglabel{margin:0 0 8px;font-size:14px;font-weight:700;color:#76263A}
+.agrow{display:flex;flex-wrap:wrap;gap:8px}
+.agrow .ib{min-height:44px;display:inline-flex;align-items:center}
+[data-theme=dark] .actgroup{background:#211d1b;border-color:#3a322c}
+[data-theme=dark] .aglabel{color:#FFB5C4}
+@media(max-width:359px){.actgroup{padding:8px}.agrow .ib{font-size:13px;padding:6px 10px}}
