@@ -1323,7 +1323,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       if (!item) throw new Error('missing');
       paint(renderItem(item));
       buildToc();
-    }).catch(function () { box.innerHTML = '<div class="empty">النص ما اتحمّلش. جرّب تفتح الصفحة تاني.</div>'; });
+    }).catch(function () { errBox(box, 'النص ما اتحمّلش.', function () { showPage(RD ? RD.i : 0); }); });
   }
 
   /* ---------- R1: تركيب سطح القراءة المشترك في الخولاجي ---------- */
@@ -1350,6 +1350,16 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         c.style.setProperty('background', 'none', 'important');
       });
     });
+  }
+
+  /* R4: فشل تحميل الصفحة — رسالة + زرار «جرّب تاني» بدل ما المستخدم يقفل ويفتح التطبيق */
+  function errBox(box, msg, retry) {
+    if (!box) return;
+    box.innerHTML = '<div class="empty">' + msg +
+      '<div style="margin-top:10px"><button class="br-btn" type="button" id="brretry" ' +
+      'style="min-height:44px;padding:0 16px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer">جرّب تاني</button></div></div>';
+    var b = box.querySelector('#brretry');
+    if (b) b.onclick = function () { b.disabled = true; b.textContent = 'بيجرّب…'; retry(); };
   }
   function mountBR(spec) {
     var host = document.getElementById('brHost');
@@ -1932,7 +1942,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       if (st) st.classList.toggle('on', isMarked(file, itemId));
       window.scrollTo(0, 0);
     }).catch(function () {
-      box.innerHTML = '<div class="empty">النص ما اتحمّلش. جرّب تفتح الصفحة تاني بعد شوية.</div>';
+      errBox(box, 'النص ما اتحمّلش.', function () { if (RD) showPage(RD.i); });
     });
   }
 
