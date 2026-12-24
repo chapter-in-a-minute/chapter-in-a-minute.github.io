@@ -15,6 +15,8 @@
      @media (min-width: 64em) { html[data-wide] [data-ui="v2"] … { … } }
 */
 (function () {
+  if (window.__wideGateInit) return; /* الملف ممكن يتحمّل مرتين (وسم في الصفحة + boot-guard) — مرة واحدة كفاية */
+  window.__wideGateInit = true;
   var d = document.documentElement;
   if (!d) return;
 
