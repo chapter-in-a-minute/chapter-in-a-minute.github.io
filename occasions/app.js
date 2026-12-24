@@ -145,7 +145,48 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const total = t => t.s.length;
   const secCount = s => s.titles.reduce((n, t) => n + t.s.length, 0);
   const secRead = s => s.titles.reduce((n, t, ti) => n + t.s.filter((x, i) => read.includes(key(s.id, ti, i))).length, 0);
-  const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
+  /* M2: التوست بقى منطقة إعلان (role=status + aria-live) — عشان «اتحفظت في المفضلة»
+     و«تم النسخ» توصل لقارئ الشاشة زي ما البريف بيطلب، من غير أي تغيير في النص. */
+  const toast = m => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); t.setAttribute('aria-atomic', 'true'); document.body.appendChild(t); } t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600); };
+  /* M2: لو النسخ فشل (مفيش clipboard أو الإذن مرفوض) بنعرض النص نفسه في ورقة
+     قابلة للتحديد والنسخ اليدوي بدل رسالة «تعذّر النسخ» وخلاص. النص هو نفسه
+     اللي بيتنسخ — مفيش أي إعادة صياغة للمحتوى. */
+  const copyFallback = (text, label) => {
+    let d = document.getElementById('occCopyDlg');
+    if (d) { try { d.remove(); } catch (e) { } }
+    d = document.createElement('dialog');
+    d.id = 'occCopyDlg';
+    d.setAttribute('aria-label', label || 'نص العظة للنسخ');
+    /* خلفية صلبة من الثيم الحالي + تعتيم برا الورقة بـbox-shadow بدل ::backdrop
+       (مايحتاجش قاعدة CSS جديدة ولا style-src). */
+    let _bg = '#fffdf8', _fg = '#241C1A';
+    try {
+      const w2 = document.querySelector('.wrap') || document.body;
+      const cs = getComputedStyle(w2), cb = cs.backgroundColor, cf = cs.color;
+      if (cb && cb !== 'transparent' && cb !== 'rgba(0, 0, 0, 0)') _bg = cb;
+      if (cf) _fg = cf;
+    } catch (e) { }
+    d.style.cssText = 'position:fixed;inset:0;margin:auto;max-width:min(560px,92vw);width:92vw;max-height:88vh;border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:0;background:' + _bg + ';color:' + _fg + ';box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 18px 50px rgba(0,0,0,.35);overflow:hidden';
+    const ta = document.createElement('textarea');
+    ta.readOnly = true; ta.value = text;
+    ta.setAttribute('aria-label', label || 'نص العظة للنسخ');
+    ta.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-height:44vh;max-height:60vh;border:0;border-radius:14px 14px 0 0;padding:14px;font:inherit;line-height:1.8;background:transparent;color:inherit;resize:vertical';
+    const bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;gap:8px;justify-content:flex-start;padding:10px 12px;border-top:1px solid rgba(0,0,0,.12);flex-wrap:wrap';
+    const sel = document.createElement('button');
+    sel.type = 'button'; sel.className = 'ib'; sel.textContent = 'حدّد الكل';
+    sel.onclick = () => { try { ta.focus(); ta.select(); } catch (e) { } };
+    const cl = document.createElement('button');
+    cl.type = 'button'; cl.className = 'ib'; cl.textContent = 'إغلاق';
+    cl.onclick = () => { try { d.close(); } catch (e) { d.remove(); } };
+    bar.appendChild(sel); bar.appendChild(cl);
+    d.appendChild(ta); d.appendChild(bar);
+    document.body.appendChild(d);
+    try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+    d.addEventListener('close', () => { try { d.remove(); } catch (e) { } });
+    try { ta.focus(); ta.select(); } catch (e) { }
+    return d;
+  };
   /* شريط التكبير على كل شاشة (طلب أبونا: التكبير في كل صفحة) — نفس شكل شريط العظة */
   const tuneBar = () => {
     const narrow = window.innerWidth <= 360;
@@ -241,8 +282,15 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     if (LITE_PAGE) h = h.replace('<header class="top">', '<header class="top"><a class="bkhub" href="/" data-back aria-label="رجوع">رجوع</a><div class="hubbox">' + resume + '</div>');
     else h += resume;
     const f = fav.length;
+    /* M2: عمود الأقسام على الديسكتوب (البريف: Desktop keeps categories in the right column).
+       في RTL العمود الأول (يمين) هو اللي واخد ٢٤٠px، فالأقسام تبقى على اليمين والمحتوى جنبها.
+       على الموبايل العمود مخفي والشرايط جوه صندوق البحث هي الوسيلة. */
+    const catsRail = () => `<nav class="occ-cats" aria-label="أقسام المناسبات"><p class="occ-cats-h">الأقسام</p>` +
+      secs.map(s => `<a class="occ-cat${scat === s.id ? ' on' : ''}" href="#/s/${esc(s.id)}"${scat === s.id ? ' aria-current="true"' : ''}><span class="occ-cat-n">${esc(s.name)}</span><span class="occ-cat-c">${ar(secCount(s))}</span></a>`).join('') + `</nav>`;
+    h += `<div class="occ-lay">${catsRail()}<div class="occ-main">`;
     h += searchPanel();
     h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card${c ? '' : ' soon'}" href="#/s/${s.id}"><img class="ph" src="${DB}img/logo-${s.id}.svg" alt="" width="96" height="96"><span class="nm">${esc(s.name)}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
+    h += `</div></div>`;
     if (f) h += `<p class="sec-h">المفضلة ★</p><div class="grid">${fav.map(k => { const [sid, ti, i] = k.split('.'); const s = secs.find(x => x.id === sid); if (!s) return ''; const t = s.titles[+ti]; const x = t && t.s[+i]; return x ? row(s, +ti, +i, x, s.name + ' · ' + t.n) : ''; }).join('')}</div>`;
     h += `<p class="credit">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p><p class="credit">صور الأقسام من مصادر حرة الاستخدام.</p>`;
     return h;
@@ -376,7 +424,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
         if (nb) { nb.scrollIntoView({ block: 'center' }); const f2 = nb.querySelector('textarea,input'); if (f2) f2.focus({ preventScroll: true }); }
         else toast('الملاحظات بتحمّل مع العظة…');
       }
-      else if (a === 'copy') { const t = plain(p[1], +p[2], +p[3]); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('تم النسخ'), () => toast('تعذّر النسخ')); }
+      else if (a === 'copy') { const t = plain(p[1], +p[2], +p[3]); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('تم النسخ'), () => { toast('تعذّر النسخ — النص تحت جاهز للتحديد'); copyFallback(t, 'نص العظة للنسخ'); }); }
       else if (a === 'lh') { lh = (lh + 1) % LM.length; sv('occ-lh.v1', lh); document.querySelector('.sermon').style.setProperty('--lm', LM[lh]); toast('تباعد الأسطر: ' + (lh + 1) + ' من ' + LM.length + (lh === LD ? ' (الأصلي)' : '')); }
       else { fs = a === 'zreset' ? 1.05 : Math.max(.9, Math.min(1.5, +(fs + (a === 'plus' ? .1 : -.1)).toFixed(2))); sv('occ-fs.v1', fs); applyZoom(); toast('حجم الخط: ' + pc(fs)); }
     });
