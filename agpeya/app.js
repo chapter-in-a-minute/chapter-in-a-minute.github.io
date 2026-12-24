@@ -738,18 +738,21 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function readerView(secId, partId, idx) {
     var sec = sectionOf(secId), p = partOf(secId, partId);
     if (!sec || !p) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
-    var h = bar(p.title, '', '#/', toolButtons(null), 'rdbar');   /* Phase 2: السطر التاني اتشال + عنوان أكبر (طلب أبونا ٢٣/١٢) */
-    var navLbl = 'الساعات';
-    h += '<div class="rdtop"><div class="rdparts" id="rdparts"></div></div>';
-    h += '<div class="reading" id="reading"><div class="loading">بنجهّز الصفحة…</div></div>';
-    h += '<div class="rdtools">' +
-      '<button class="rdidx" type="button" data-rd="toc">الفهرس</button>' +
-      '<button class="rdidx" type="button" data-rd="find">بحث في الصفحة</button>' +
-      '<button class="rdidx" type="button" data-rd="share">مشاركة</button>' +
-      '<button class="rdidx' + (settings().snd ? ' on' : '') + '" type="button" data-rd="snd" id="rdsnd">' + (settings().snd ? 'الصوت: مفتوح' : 'الصوت: مسكوت') + '</button></div>' +
-      '<div class="rdfind" id="rdfind" hidden><input id="rdfq" type="search" placeholder="دوّر في الصفحة دي…" aria-label="بحث في الصفحة"><button type="button" class="rdidx" data-rd="findgo">دوّر</button><span id="rdfn"></span></div>';
-    h += '<div class="rdsheet" id="rdsheet" hidden><div class="rdsheet-in"><div class="rdsheet-h"><b>الفهرس</b><button class="inl-x" type="button" data-rd="toc">إغلاق</button></div><div id="rdtoc"></div></div></div>';
-    /* أبونا ٢٣ ديسمبر ٢٠٢٦: «السابق» و«التالي» اتشالوا من التطبيق خلاص — مفيش مساحة ميتة مكانهم */
+    /* R1 (الموجة الرابعة): سطح القراءة المشترك بيرسم الرأس وسطر التوجيه والأدوات،
+       والتطبيق بيسلّمه المقال والملاحة والتخزين. الرسم القديم محفوظ للرجوع بـ?reader=old */
+    if (brOld() || !window.BAReader) {
+      var ho = bar(p.title, '', '#/', toolButtons(null), 'rdbar');
+      ho += '<div class="rdtop"><div class="rdparts" id="rdparts"></div></div>';
+      ho += '<div class="reading" id="reading"><div class="loading">بنجهّز الصفحة…</div></div>';
+      ho += '<div class="rdtools"><button class="rdidx" type="button" data-rd="toc">الفهرس</button>' +
+        '<button class="rdidx" type="button" data-rd="find">بحث في الصفحة</button>' +
+        '<button class="rdidx" type="button" data-rd="share">مشاركة</button></div>';
+      ho += '<div class="rdfind" id="rdfind" hidden><input id="rdfq" type="search" placeholder="دوّر في الصفحة دي…" aria-label="بحث في الصفحة"><button type="button" class="rdidx" data-rd="findgo">دوّر</button><span id="rdfn"></span></div>';
+      ho += '<div class="rdsheet" id="rdsheet" hidden><div class="rdsheet-in"><div class="rdsheet-h"><b>الفهرس</b><button class="inl-x" type="button" data-rd="toc">إغلاق</button></div><div id="rdtoc"></div></div></div>';
+      pendingReader = { sec: secId, part: partId, idx: idx || 0 };
+      return ho;
+    }
+    var h = '<div id="brHost" class="brhost"></div>';
     pendingReader = { sec: secId, part: partId, idx: idx || 0 };
     return h;
   }
@@ -833,6 +836,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       }
       var st = document.querySelector('[data-act="mark"]');
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
+      brSync();
     };
     if (pg.b) {
       paint(renderBlocks(pg.t, pg.b, pg.src, pg.t));
@@ -847,6 +851,73 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       paint(renderItem(item));
       buildToc();
     }).catch(function () { box.innerHTML = '<div class="empty">النص ما اتحمّلش. جرّب تفتح الصفحة تاني.</div>'; });
+  }
+
+  /* ---------- R1: تركيب سطح القراءة المشترك ---------- */
+  var BR = null;
+  function brOld() { try { return /[?&]reader=old/.test(location.search); } catch (e) { return false; } }
+  function mountBR(spec) {
+    var host = document.getElementById('brHost');
+    if (!host || !window.BAReader || brOld()) return false;
+    var art = document.createElement('div');
+    art.className = 'reading';
+    art.id = 'reading';
+    var st0 = settings();
+    BR = window.BAReader.mount({
+      root: host,
+      appId: 'agpeya',
+      title: 'الأجبية',
+      back: { href: '#/', label: 'رجوع إلى الأجبية' },
+      section: { id: spec.sec, title: 'الأجبية' },
+      position: { index: 0, total: 0, label: '' },
+      index: { href: '#/', items: [] },
+      prev: { disabled: true },
+      next: { disabled: true },
+      actions: {
+        search: true, share: true,
+        sound: { on: !!st0.snd, onToggle: function () { var s2 = settings(); s2.snd = !s2.snd; setSettings(s2); } }
+      },
+      initial: { font: st0.fs || 100, spacing: lhOf(st0).v, theme: st0.night ? 'dark' : 'light' },
+      apply: {
+        font: function (pct) { var s2 = settings(); s2.fs = pct; setSettings(s2); },
+        spacing: function (v) { var s2 = settings(); s2.lhv = v; setSettings(s2); },
+        theme: function (m) {
+          var s2 = settings();
+          s2.night = (m === 'dark') || (m === 'auto' && sysDark());
+          setSettings(s2);
+        }
+      },
+      article: art,
+      onPrev: function () { readerGo(-1); },
+      onNext: function () { readerGo(1); }
+    });
+    return true;
+  }
+
+  function brSync() {
+    if (!BR || !RD) return;
+    var part = (RD.parts || [])[RD.pi] || { from: 0, to: RD.pages.length - 1 };
+    var hourFlow = (RD.sec === 'agpeya');
+    var lbl = hourFlow
+      ? (RD.i + 1) + ' من ' + RD.pages.length
+      : (RD.i - part.from + 1) + ' من ' + (part.to - part.from + 1);
+    var items = [];
+    (RD.parts || []).forEach(function (pt) {
+      for (var i = pt.from; i <= pt.to; i++) {
+        items.push({ title: (RD.pages[i] && RD.pages[i].t) || ('صفحة ' + (i + 1)), href: '#/r/' + RD.sec + '/' + RD.part + '/' + i, current: i === RD.i });
+      }
+    });
+    var prevOk = hourFlow ? RD.i > 0 : RD.i > part.from;
+    var nextOk = hourFlow ? RD.i < RD.pages.length - 1 : RD.i < part.to;
+    BR.update({
+      title: RD.partTitle || 'الأجبية',
+      section: { id: RD.sec, title: (RD.parts[RD.pi] || {}).title || RD.partTitle || 'الأجبية' },
+      position: { index: RD.i, total: RD.pages.length, label: lbl },
+      index: { href: '#/s/' + RD.sec, items: items },
+      prev: { disabled: !prevOk, href: '#/r/' + RD.sec + '/' + RD.part + '/' + Math.max(0, RD.i - 1), label: 'السابق' },
+      next: { disabled: !nextOk, href: '#/r/' + RD.sec + '/' + RD.part + '/' + Math.min(RD.pages.length - 1, RD.i + 1), label: 'التالي' },
+      actions: { search: true, share: true, sound: { on: !!settings().snd, onToggle: function () { var s2 = settings(); s2.snd = !s2.snd; setSettings(s2); } } }
+    });
   }
 
   function readerBoot(spec) {
@@ -870,6 +941,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       }
       RD.parts = RD.partsBySvc[RD.svc] || RD.partsBySvc[0];
       RD.pi = partIndexOf(RD.i);
+      mountBR(spec);
       showPage(RD.i);
     });
   }
