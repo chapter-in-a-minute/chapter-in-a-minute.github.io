@@ -208,9 +208,41 @@
       if (apply.theme) apply.theme(v);
     }
 
+    /* حبس الفوكس: الورقة (إعدادات/المزيد) لما تفتح، الخلفية تبقى خاملة والفوكس ما يخرجش منها. */
+    var inerted = [];
+    function inertBackground(on) {
+      if (on) {
+        if (inerted.length) return;
+        [].forEach.call(document.body.children, function (n) {
+          if (!n.tagName || n === host || n.contains(host)) return;
+          if (n.hasAttribute('inert')) return;
+          n.setAttribute('inert', '');
+          n.setAttribute('aria-hidden', 'true');
+          inerted.push(n);
+        });
+        if (shell && !shell.hasAttribute('inert')) {
+          shell.setAttribute('inert', '');
+          shell.setAttribute('aria-hidden', 'true');
+          inerted.push(shell);
+        }
+      } else {
+        inerted.forEach(function (n) { n.removeAttribute('inert'); n.removeAttribute('aria-hidden'); });
+        inerted = [];
+      }
+    }
+    function trapTab(box, e) {
+      var f = box.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+
     function openSheet() {
       sheet.hidden = false; scrim.hidden = false;
       setBtn.setAttribute('aria-expanded', 'true');
+      inertBackground(true);
       var first = sheet.querySelector('button');
       if (first) first.focus();
       document.addEventListener('keydown', escSheet, true);
@@ -219,17 +251,12 @@
       sheet.hidden = true; scrim.hidden = true;
       setBtn.setAttribute('aria-expanded', 'false');
       document.removeEventListener('keydown', escSheet, true);
+      inertBackground(false);
       setBtn.focus();
     }
     function escSheet(e) {
       if (e.key === 'Escape') { e.preventDefault(); closeSheet(); }
-      if (e.key === 'Tab') {
-        var f = sheet.querySelectorAll('button, [href], input');
-        if (!f.length) return;
-        var first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+      if (e.key === 'Tab') trapTab(sheet, e);
     }
 
     setBtn.addEventListener('click', openSheet);
@@ -275,9 +302,25 @@
         box.appendChild(b);
       });
     }
-    function openMenu() { buildMenu(); menu.hidden = false; moreBtn.setAttribute('aria-expanded', 'true'); document.addEventListener('keydown', escMenu, true); }
-    function closeMenu() { menu.hidden = true; moreBtn.setAttribute('aria-expanded', 'false'); document.removeEventListener('keydown', escMenu, true); }
-    function escMenu(e) { if (e.key === 'Escape') { e.preventDefault(); closeMenu(); moreBtn.focus(); } }
+    function openMenu() {
+      buildMenu();
+      menu.hidden = false;
+      moreBtn.setAttribute('aria-expanded', 'true');
+      inertBackground(true);
+      var first = menu.querySelector('button[data-m]');
+      if (first) first.focus();
+      document.addEventListener('keydown', escMenu, true);
+    }
+    function closeMenu() {
+      menu.hidden = true;
+      moreBtn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('keydown', escMenu, true);
+      inertBackground(false);
+    }
+    function escMenu(e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeMenu(); moreBtn.focus(); return; }
+      if (e.key === 'Tab') trapTab(menu, e);
+    }
     moreBtn.addEventListener('click', function () { menu.hidden ? openMenu() : closeMenu(); });
     menu.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-m]'); if (!b) return;
