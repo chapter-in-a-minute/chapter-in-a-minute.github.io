@@ -183,3 +183,10 @@ html[data-theme="dark"] .ssr-fb[aria-pressed="true"] b,
 html[data-theme="night"] .ssr-fb[aria-pressed="true"] b,
 html[data-theme="dark"] .all-lb[aria-pressed="true"] b,
 html[data-theme="night"] .all-lb[aria-pressed="true"] b{color:rgba(42,18,25,.82)}
+
+/* M3 · ٢٤ ديسمبر ٢٠٢٦: «الحروف الأبجدية» بتتفتح عند الطلب فعلاً.
+   قاعدة .all-letters{display:flex} كانت بتغلب إخفاء <details> الافتراضي،
+   فالحروف كانت ظاهرة على الموبايل وهي مقفولة (٣١٠px من غير ما تطلبها).
+   على الشاشات الواسعة تفضل ظاهرة زي ما البريف بيطلب (شريط كامل). */
+.all-alpha:not([open]) .all-letters{display:none}
+@media (min-width:1024px){.all-alpha:not([open]) .all-letters{display:flex}}
