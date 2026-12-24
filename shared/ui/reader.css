@@ -1,0 +1,374 @@
+/* reader.css — R1 · سطح القراءة المشترك (الموجة الرابعة)
+   مُقيَّد على [data-reader] فقط: أي تطبيق مش عامل opt-in ما بيتأثرش.
+   الرموز بتاخد قيمها من tokens.css لو موجودة، وإلا القيم الافتراضية المكتوبة في البريف. */
+
+@layer reader {
+  [data-reader] {
+    --br-bg: var(--canvas, #FAF7F1);
+    --br-fg: var(--ink, #241C1A);
+    --br-accent: var(--action, #76263A);
+    --br-line: color-mix(in srgb, var(--br-fg) 14%, transparent);
+    --br-soft: color-mix(in srgb, var(--br-fg) 6%, transparent);
+    --br-ui: 16px;
+    --br-meta: 14px;
+    --br-read: 22px;
+    --br-lh: 1.9;
+    --br-gut: 16px;
+    --br-tools-h: 56px;
+    --br-safe: env(safe-area-inset-bottom, 0px);
+    --br-max: 760px;
+    color: var(--br-fg);
+    background: var(--br-bg);
+    font-size: var(--br-ui);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  [data-reader][data-theme="dark"] {
+    --br-bg: #171514;
+    --br-fg: #FAF4E9;
+    --br-accent: #FFB5C4;
+    --br-line: color-mix(in srgb, var(--br-fg) 18%, transparent);
+    --br-soft: color-mix(in srgb, var(--br-fg) 8%, transparent);
+  }
+  @media (min-width: 600px) { [data-reader] { --br-gut: 24px; } }
+  @media (min-width: 1024px) { [data-reader] { --br-gut: 32px; } }
+
+  [data-reader] .br-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    background: var(--br-bg);
+    color: var(--br-fg);
+  }
+  [data-reader] .br-head,
+  [data-reader] .br-orient,
+  [data-reader] .br-find,
+  [data-reader] .br-tools { flex: 0 0 auto; }
+
+  /* ---------- header ---------- */
+  [data-reader] .br-head {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 6px var(--br-gut);
+    padding-top: calc(6px + env(safe-area-inset-top, 0px));
+    border-bottom: 1px solid var(--br-line);
+    background: var(--br-bg);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  [data-reader] .br-title {
+    margin: 0;
+    font: 600 16px/1.35 inherit;
+    text-align: start;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  /* على الموبايل زر الإعدادات أيقونة بس — العنوان بياخد المساحة */
+  @media (max-width: 599px) {
+    [data-reader] .br-set span {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0; border: 0;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  }
+  [data-reader] .br-iconbtn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    font: 600 var(--br-meta)/1 inherit;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  [data-reader] .br-iconbtn:hover { background: var(--br-soft); }
+  [data-reader] .br-iconbtn:focus-visible,
+  [data-reader] .br-btn:focus-visible,
+  [data-reader] .br-index a:focus-visible,
+  [data-reader] .br-input:focus-visible {
+    outline: 3px solid var(--br-accent);
+    outline-offset: 2px;
+  }
+  [data-reader] .br-set { padding-inline: 10px; }
+
+  /* ---------- orientation line ---------- */
+  [data-reader] .br-orient {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    min-height: 44px;
+    padding: 0 var(--br-gut);
+    border-bottom: 1px solid var(--br-line);
+    font-size: var(--br-meta);
+    color: color-mix(in srgb, var(--br-fg) 78%, transparent);
+  }
+  [data-reader] .br-orient .br-sec { font-weight: 600; color: var(--br-fg); }
+  [data-reader] .br-orient .br-count { font-variant-numeric: tabular-nums; }
+  [data-reader] .br-orient .br-idx {
+    margin-inline-start: auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--br-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  [data-reader] .br-orient .br-idx:hover { text-decoration: underline; }
+
+  /* ---------- the one scroll owner ---------- */
+  [data-reader] .br-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 var(--br-gut) calc(var(--br-tools-h) + var(--br-safe) + 24px);
+    scroll-padding-top: 12px;
+  }
+  [data-reader] .br-article {
+    max-width: var(--br-max);
+    margin-inline: auto;
+    padding-block: 12px 8px;
+    font-size: var(--br-read);
+    line-height: var(--br-lh);
+    color: var(--br-fg);
+    overflow-wrap: anywhere;
+  }
+  /* نص القراءة: مقال واحد، مش كارت جوه كارت */
+  [data-reader] .br-article .br-para,
+  [data-reader] .br-article p { margin: 0 0 .85em; }
+  [data-reader] .br-article h2,
+  [data-reader] .br-article h3 { font-size: 1.06em; margin: 1.2em 0 .4em; line-height: 1.5; }
+  [data-reader] .br-article a { color: var(--br-accent); }
+  [data-reader] .br-article bdi,
+  [data-reader] .br-article [lang="cop"] { unicode-bidi: isolate; }
+
+  /* ---------- tools row ---------- */
+  [data-reader] .br-tools {
+    position: relative;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    min-height: 56px;
+    padding: 6px var(--br-gut) calc(6px + var(--br-safe));
+    border-top: 1px solid var(--br-line);
+    background: var(--br-bg);
+  }
+  [data-reader] .br-btn {
+    min-height: 44px;
+    max-height: 56px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 6px;
+    border: 1px solid var(--br-line);
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    font: 600 var(--br-meta)/1.2 inherit;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+  }
+  [data-reader] .br-btn:hover:not([disabled]) { background: var(--br-soft); }
+  [data-reader] .br-btn[disabled],
+  [data-reader] .br-btn[aria-disabled="true"] {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+  [data-reader] .br-btn svg { width: 20px; height: 20px; }
+
+  /* ---------- index panel ---------- */
+  [data-reader] .br-index {
+    max-width: var(--br-max);
+    margin-inline: auto;
+    padding: 12px var(--br-gut) 8px;
+    font-size: var(--br-meta);
+  }
+  /* على الموبايل الفهرس ورقة من تحت؛ على الشاشة الواسعة عمود جانبي ثابت */
+  @media (max-width: 899px) {
+    [data-reader] .br-index {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 62;
+      max-height: 70dvh;
+      overflow-y: auto;
+      background: var(--br-bg);
+      border-top: 1px solid var(--br-line);
+      border-radius: 16px 16px 0 0;
+      padding-bottom: calc(16px + var(--br-safe));
+      box-shadow: 0 -8px 28px rgba(0,0,0,.18);
+    }
+  }
+  @media (min-width: 900px) {
+    [data-reader] .br-index[hidden] { display: block; }
+    [data-reader] .br-index [data-idx-close] { display: none; }
+  }
+  [data-reader] .br-index ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+  [data-reader] .br-index a {
+    display: block;
+    padding: 10px 8px;
+    min-height: 44px;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+  }
+  [data-reader] .br-index a:hover { background: var(--br-soft); }
+  [data-reader] .br-index a[aria-current="true"] {
+    background: var(--br-soft);
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--br-accent);
+  }
+
+  /* ---------- settings sheet ---------- */
+  [data-reader] .br-sheet {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    background: var(--br-bg);
+    color: var(--br-fg);
+    border-top: 1px solid var(--br-line);
+    border-radius: 16px 16px 0 0;
+    padding: 12px var(--br-gut) calc(16px + var(--br-safe));
+    max-height: 82dvh;
+    overflow-y: auto;
+    box-shadow: 0 -8px 28px rgba(0,0,0,.18);
+  }
+  [data-reader] .br-sheet[hidden] { display: none; }
+  [data-reader] .br-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(0,0,0,.35);
+  }
+  [data-reader] .br-scrim[hidden] { display: none; }
+  [data-reader] .br-sheet h2 { margin: 0 0 8px; font-size: 16px; }
+  [data-reader] .br-sample {
+    border: 1px solid var(--br-line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 0 0 12px;
+    font-size: var(--br-read);
+    line-height: var(--br-lh);
+    max-height: 5.6em;
+    overflow: hidden;
+  }
+  [data-reader] .br-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-block: 10px;
+    flex-wrap: wrap;
+  }
+  [data-reader] .br-row .br-lbl { font-size: var(--br-meta); font-weight: 600; min-width: 5.5em; }
+  [data-reader] .br-pct {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    min-width: 3.4em;
+    text-align: center;
+  }
+  [data-reader] .br-chip {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--br-line);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: 600 var(--br-meta)/1 inherit;
+    cursor: pointer;
+  }
+  [data-reader] .br-chip[aria-pressed="true"] {
+    border-color: var(--br-accent);
+    color: var(--br-accent);
+    box-shadow: inset 0 0 0 1px var(--br-accent);
+  }
+
+  /* ---------- in-page search ---------- */
+  [data-reader] .br-find {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px var(--br-gut);
+    border-bottom: 1px solid var(--br-line);
+    background: var(--br-bg);
+  }
+  [data-reader] .br-find[hidden] { display: none; }
+  [data-reader] .br-input {
+    flex: 1 1 8em;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--br-line);
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    font: 400 var(--br-ui)/1.2 inherit;
+  }
+  [data-reader] .br-findstatus { font-size: var(--br-meta); font-variant-numeric: tabular-nums; }
+  [data-reader] mark.br-hit { background: #FFE08A; color: #241C1A; border-radius: 3px; padding: 0 1px; }
+  [data-reader] mark.br-hit[data-cur="1"] { background: #FFB5C4; outline: 2px solid #76263A; }
+
+  /* ---------- reading mode ---------- */
+  [data-reader][data-reading="1"] .br-head,
+  [data-reader][data-reading="1"] .br-orient,
+  [data-reader][data-reading="1"] .br-tools { display: none; }
+  [data-reader][data-reading="1"] .br-scroll { padding-bottom: 96px; }
+  [data-reader] .br-exit {
+    position: fixed;
+    inset-inline-start: 12px;
+    bottom: calc(12px + var(--br-safe));
+    z-index: 40;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--br-line);
+    background: var(--br-bg);
+    color: var(--br-fg);
+    font: 600 var(--br-meta)/1 inherit;
+    cursor: pointer;
+  }
+  [data-reader] .br-exit[hidden] { display: none; }
+
+  /* ---------- wide layout ---------- */
+  @media (min-width: 900px) {
+    [data-reader] .br-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      grid-template-areas: "head head" "orient orient" "index scroll" "index tools";
+      align-items: start;
+    }
+    [data-reader] .br-head { grid-area: head; padding-inline: max(var(--br-gut), calc((100% - var(--br-max)) / 2)); }
+    [data-reader] .br-orient { grid-area: orient; padding-inline: max(var(--br-gut), calc((100% - var(--br-max)) / 2)); }
+    [data-reader] .br-scroll { grid-area: scroll; max-height: calc(100dvh - 100px); padding-inline: max(var(--br-gut), calc((100% - var(--br-max)) / 2)); }
+    [data-reader] .br-tools { grid-area: tools; position: static; max-width: var(--br-max); margin-inline: auto; width: 100%; }
+    [data-reader] .br-index { grid-area: index; position: sticky; top: 112px; max-height: calc(100dvh - 130px); overflow-y: auto; }
+    [data-reader] .br-sheet { inset: auto 24px 24px auto; width: 420px; border-radius: 16px; border: 1px solid var(--br-line); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reader] * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    [data-reader] .br-scroll { scroll-behavior: auto; }
+  }
+}
