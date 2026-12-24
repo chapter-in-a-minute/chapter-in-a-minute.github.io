@@ -586,3 +586,9 @@ html[data-theme="dark"] body #view#view#view#view#view#view#view .foot .credit-n
 /* عيب قديم ٢: رقم المحور أبيض على وردي #D98A97 = 2.61 → #421A26 = 5.71 */
 html[data-theme="night"] body #view#view#view#view#view#view#view .aqt-num,
 html[data-theme="dark"] body #view#view#view#view#view#view#view .aqt-num{color:#421A26!important;-webkit-text-fill-color:#421A26!important}
+
+/* M7 · ٢٤ ديسمبر ٢٠٢٦ (أبونا): سهم القسم كان لسه `position:absolute` من bid.css،
+   فكان بيقع فوق حبة «٣ عناصر» ويقصّها. bd8.css أصلًا بيقول flex:0 0 auto و22×22 —
+   يعني المقصود إنه عنصر عادي في الصف. رجّعناه للصف بدل ما نزوّد حشو. */
+html body #view#view#view#view#view#view#view .bd-sech .bd-chev{
+  position:static!important;inset:auto!important;margin:0!important}
