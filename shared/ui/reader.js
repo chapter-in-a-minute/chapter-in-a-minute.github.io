@@ -506,7 +506,7 @@
     /* أدوات عايمة على حرف الشاشة (زرار التكبير في v7) بتتشال في صفحات القراءة. */
     var hiddenChrome = [];
     function hideChrome() {
-      ['#v7z', '.top-btn'].forEach(function (sel) {
+      ['#v7z', '#v7fp', '#v7fm', '.top-btn', '.v7zin'].forEach(function (sel) {
         var n = document.querySelector(sel);
         if (!n || n.__brHidden) return;
         n.__brHidden = 1;
