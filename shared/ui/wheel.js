@@ -26,7 +26,7 @@
     var cur = Math.min(sp.max, Math.max(sp.min, toShown(kind, real)));
     real = toReal(kind, cur);                                 /* aria-valuenow = القيمة الحقيقية */
     var h = '<div class="whl" data-whl="' + kind + '" tabindex="0" role="spinbutton" aria-label="' + sp.label +
-      '" aria-valuemin="' + sp.min + '" aria-valuemax="' + sp.max + '" aria-valuenow="' + real + '"><div class="whl-in">';
+      '" aria-valuemin="' + sp.min + '" aria-valuemax="' + sp.max + '" aria-valuenow="' + real + '" style="visibility:hidden"><div class="whl-in">';
     for (var v = sp.min; v <= sp.max + 1e-9; v += sp.step) {
       var num = fmt(kind, v);
       h += '<span data-v="' + num + '">' + num + sp.suffix + '</span>';
@@ -65,21 +65,24 @@
         mark(idx0);
         /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): فلاش ٥٠٪ على التحميل البارد — نعيد الضبط بعد أول إطار،
            وبعد تحميل الصفحة كامل، وعند الرجوع من كاش الـback/forward. */
+        var reveal = function () { box.style.visibility = 'visible'; };
         var resync = function () {
           var h = items[0].offsetHeight || H;
           if (!h) return;
           box.scrollTop = idx0 * h;
           mark(idx0);
+          reveal();
         };
         try { requestAnimationFrame(function () { resync(); requestAnimationFrame(resync); }); } catch (e) { }
         try { window.addEventListener('load', resync, { once: true }); } catch (e) { }
         try { window.addEventListener('pageshow', resync); } catch (e) { }
         try { document.addEventListener('visibilitychange', function () { if (!document.hidden) resync(); }); } catch (e) { }
         setTimeout(resync, 700); setTimeout(resync, 1500);
+        setTimeout(function () { resync(); reveal(); }, 2500);
         /* ٢٤ ديسمبر ٢٠٢٦: شريط مستخبي وقت التخطيط (زي شريط أدوات عقيدة ورا ⚙)
            — نستنى لحد ما يظهر ونظبط المكان، وإلا البكرة تفضل على أول قيمة */
         (function waitShown(n) {
-          if (box.offsetHeight) { H = items[0].offsetHeight || H; box.scrollTop = idx0 * H; mark(idx0); return; }
+          if (box.offsetHeight) { H = items[0].offsetHeight || H; box.scrollTop = idx0 * H; mark(idx0); box.style.visibility = 'visible'; return; }
           if (n > 30) return;
           setTimeout(function () { waitShown(n + 1); }, 200);
         })(0);
