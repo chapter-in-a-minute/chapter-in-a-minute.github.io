@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="hub3-20261224-191436">
+<meta name="app-build" content="hub3-20261224-193706">
 <script src="/build-watch.js" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c">
 <link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c">
 <link rel="stylesheet" href="/shared/ui/hub.css?v=v2-20261224c">
-<link rel="stylesheet" href="/shared/ui/hub3.css?v=hub3-20261224-191436">
+<link rel="stylesheet" href="/shared/ui/hub3.css?v=hub3-20261224-193706">
 <style id="shield-footer-fix">
 /* تذييل البيت ولينك الخصوصية على توكنز v2 (البوابة بتتحقق من وجود البلوك ده) */
 html[data-ui="v2"] footer.appcredit p{color:var(--mut);font-size:var(--fs-meta);line-height:var(--lh-meta)}
@@ -137,6 +137,36 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
     </nav>
   </div>
 
+  <script>/* استعادة فورية لحالة البحث من مدخل الهيستوري — قبل أي سكربت خارجي.
+     كانت الحالة بترجع بعد ~٤ ثواني لأن entry.js بيستنى books.json؛ اللقطة هنا بترسم فورًا. */
+  (function () {
+    try {
+      var st = history.state, snap = null;
+      if (st && st.h3q && st.h3html) snap = st;
+      else {
+        /* مدخل التاريخ بيرجع فاضي بعد الروحة والرجوع من /chapter/، فالنسخة المرآة في
+           مساحة الجلسة هي المرجع — بس في حالة رجوع (back_forward)، ومش أقدم من نص ساعة. */
+        var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+        if (nav.type === 'back_forward') {
+          var raw = sessionStorage.getItem('hub3-last-search.v1');
+          if (raw) {
+            var m = JSON.parse(raw);
+            if (m && m.q && m.html && Date.now() - (+m.at || 0) < 1800000) snap = { h3q: m.q, h3html: m.html };
+          }
+        }
+      }
+      if (!snap) return;
+      var q = document.getElementById('q'), sr = document.getElementById('sr'), home = document.getElementById('home');
+      if (!q || !sr || !home) return;
+      q.value = snap.h3q;
+      var c = document.getElementById('qc'); if (c) c.hidden = !snap.h3q;
+      sr.innerHTML = snap.h3html;
+      sr.hidden = false; home.hidden = true;
+      document.documentElement.setAttribute('data-h3restored', '1');
+    } catch (e) { }
+  })();
+  </script>
+
   <nav class="tabbar" id="tabbar" aria-label="التنقل الرئيسي">
     <a class="tb" href="/" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.5 10v9h11v-9"/></svg><span>الرئيسية</span></a>
     <a class="tb" href="/chapter/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>الكتاب المقدس</span></a>
@@ -179,9 +209,9 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 </script>
 <script src="/katamares/coptic.js"></script>
 <script src="/katamares/seasons.js"></script>
-<script src="/refsearch.js?v=hub3-20261224-191436"></script>
-<script src="/entry.js?v=hub3-20261224-191436"></script>
-<script src="/hub3.js?v=hub3-20261224-191436" defer></script>
+<script src="/refsearch.js?v=hub3-20261224-193706"></script>
+<script src="/entry.js?v=hub3-20261224-193706"></script>
+<script src="/hub3.js?v=hub3-20261224-193706" defer></script>
 <script src="/appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
