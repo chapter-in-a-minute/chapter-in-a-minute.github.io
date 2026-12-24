@@ -333,7 +333,7 @@
     var h = '';
     h += '<div class="bar">';
     /* أبونا ٢٤ ديسمبر: البار = بكرة · لوجو/عنوان · وضع — والصوت والفهرس والأدوات في سطر الأدوات، وبلا رجوع */
-    h += '<div class="toolgroup bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة" style="flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important">'
+    h += '<div class="toolgroup bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة" style="flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important">'
       +  (window.BAWWhl ? BAWWhl.html('fs', Math.round(st.z / BASE_Z * 140)) + BAWWhl.html('lh', Math.round(st.lh * 1.4 * 10) / 10) : '')
       +  '</div>';
     h += '<div class="titles"><div class="kicker">'+esc(kicker)+'</div><div class="ttl">'+esc(title)+'</div></div>';
