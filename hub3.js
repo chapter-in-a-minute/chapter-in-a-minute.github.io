@@ -99,10 +99,17 @@
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
+  /* لينك محفوظ فيه تاريخ صريح (?d=YYYY-MM-DD) بيتحفظ زي ما هو — التاريخ بيتحسب من ساعة الجهاز
+     لما مفيش تاريخ صريح، ويوم المراجعة نفسه ما بيتثبّتش في الكود. */
+  function explicitDate() {
+    var m = (location.search || '').match(/[?&]d=(\d{4}-\d{2}-\d{2})/);
+    return m ? m[1] : '';
+  }
+
   function paintDaily() {
     var now = new Date();
     var tam = $('#t-tam');
-    if (tam) tam.setAttribute('href', '/katamares/?d=' + now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()));
+    if (tam) tam.setAttribute('href', '/katamares/?d=' + (explicitDate() || (now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()))));
     /* إصحاح اليوم: من كارت الخطة اللي entry.js بيرسمه في #reading (مصدر واحد للحقيقة) */
     var t = $('#reading .today'), chip = $('#q-chap'), chipV = $('#t-chap-v');
     if (t && chip) {
@@ -110,7 +117,9 @@
       if (href) {
         chip.setAttribute('href', href);
         var tt = t.querySelector('.tt');
-        if (chipV && tt) chipV.textContent = tt.textContent;
+        /* «سفر المكابيين الثاني · الإصحاح 1» كانت بتلفّ تلات سطور في البلاطة الضيقة،
+           و«1» يفضل لوحده في سطر. شيل «سفر » بيخليها سطرين نضيفين. */
+        if (chipV && tt) chipV.textContent = tt.textContent.replace(/^سفر\s+/, '');
       }
     }
     /* تابع القراءة: بس لو فيه وجهة محفوظة صالحة (entry.js مش بيرسمه غير كده) */
@@ -175,13 +184,23 @@
     w.hidden = false;
     doc.documentElement.style.overflow = 'hidden';
     setExpanded(id, true);
-    try { history.pushState({ h3sheet: id }, '', location.pathname + location.search); } catch (e) { }
+    /* بنحافظ على أي حالة موجودة في المدخل (بحث/تركيز/سكرول) بدل ما نمسحها */
+    try { history.pushState(Object.assign({}, history.state || {}, { h3sheet: id }), '', location.pathname + location.search); } catch (e) { }
     var f = focusables(w);
     if (f.length) { try { f[0].focus(); } catch (e) { } }
   }
 
+  /* الرجوع بيرجّع التركيز للزرار اللي فتح الصفيحة، سواء اتقفلت بـBack أو بـEsc أو بزرار الإغلاق.
+     قبل كده مسار Esc/الإغلاق كان بيعمل history.back() والـpopstate بيلاقي الصفيحة مقفولة فيسيب التركيز على BODY. */
+  var pendingFocus = false;
+  function restoreFocus() {
+    pendingFocus = false;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) { try { lastFocus.focus(); } catch (e2) { } } }
+    lastFocus = null;
+  }
+
   function closeSheet(fromPop) {
-    if (!openId) return;
+    if (!openId) { if (pendingFocus) restoreFocus(); return; }
     var w = doc.getElementById(openId);
     if (w) w.hidden = true;
     setExpanded(openId, false);
@@ -189,9 +208,9 @@
     doc.documentElement.style.overflow = '';
     if (!fromPop) {
       var st = history.state;
-      if (st && st.h3sheet) { history.back(); return; }
+      if (st && st.h3sheet) { pendingFocus = true; history.back(); return; }
     }
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { } }
+    restoreFocus();
   }
 
   var prayerBtn = $('#prayerBtn'), moreBtn = $('#moreBtn'), menuBtn = $('#menuBtn');
@@ -236,6 +255,7 @@
   /* مالك واحد لـpopstate: الرجوع بيقفل الصفيحة الأول (لأنها هي اللي ملكة مدخل التاريخ) */
   window.addEventListener('popstate', function () {
     if (openId) closeSheet(true);
+    else if (pendingFocus) restoreFocus();
   });
 
   /* ---------- إعلان الانتقال لقارئ (لغير المبصرين) ---------- */
