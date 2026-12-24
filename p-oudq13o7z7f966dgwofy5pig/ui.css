@@ -570,6 +570,8 @@ html body .hd-top .hd-icon{flex:0 0 auto!important}
 /* أبونا ٢٤ ديسمبر: اللوجو في البار مش على مربع أسود — خلفية البار هي خلفيته */
 html body .hd-top a.hd-icon.hd-icon.hd-icon{background:transparent!important;box-shadow:none!important}
 html body .hd-top a.hd-icon.hd-icon.hd-icon img{mix-blend-mode:screen!important}
+/* ٣px كان العنصر المختار بيطلعهم بره حافة البار — زحزحة ٤px */
+html body .hd-top .tools.bawwhlrow{margin-right:4px!important}
 html body .hd-top .side{flex:0 0 auto!important}
 html body .hd-top .side.end{flex:0 0 auto!important}
 @media (max-width:360px){
