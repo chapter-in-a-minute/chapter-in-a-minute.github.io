@@ -455,6 +455,7 @@
         });
       },
       destroy: function () {
+        if (api.releaseScroll) api.releaseScroll();
         root.innerHTML = '';
         hiddenChrome.forEach(function (p) { p[0].style.display = p[1]; });
         document.documentElement.style.removeProperty('--up-toast-lift');
@@ -515,6 +516,16 @@
       });
     }
     hideChrome();
+    /* اختياري: لو التطبيق بيحرّك الصفحة بـwindow.scrollTo، بنحوّله لمنطقة تمرير القارئ
+       عشان يفضل مالك تمرير واحد. */
+    if (opts.captureScroll) {
+      var _wst = window.scrollTo.bind(window);
+      window.scrollTo = function (a, b) {
+        var y = (a && typeof a === 'object') ? a.top : a;
+        if (typeof y === 'number') scroll.scrollTop = y;
+      };
+      api.releaseScroll = function () { window.scrollTo = _wst; };
+    }
     paint();
     api.update(opts);
     reserve();
