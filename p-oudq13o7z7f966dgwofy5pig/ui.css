@@ -576,3 +576,4 @@ html body .hd-top .side.end{flex:0 0 auto!important}
   html body .hd-top .tools.bawwhlrow .whl{width:42px!important;min-width:42px!important}
   html body .hd-top .tools.bawwhlrow{gap:0!important}
 }
+@media (min-width:361px){html body .hd-top .tools.bawwhlrow .whl{width:54px!important;min-width:54px!important}}
