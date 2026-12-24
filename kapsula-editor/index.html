@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261224-214342">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261224-221932">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -696,8 +696,24 @@ const G={left:7,right:11,top:12,bottom:12,redH:38,whiteH:34,blackH:37,ruleH:5,
 const incOf=(l,fs,lh)=> lh;
 /* خط القول الآبائي نازل تحت السطر، فبياخد هامش أكبر تحت */
 const descOf=(l,fs)=> fs*0.6;
+/* PATCH78 نزول الحبر الحقيقي تحت خط الأساس لسطر واحد — بيتقاس بالخط نفسه بدل تقدير ثابت */
+const __dscCtx=document.createElement('canvas').getContext('2d');
+function lineInkDescent(l,fs){
+  if(!l||l.blank) return fs*0.25;
+  if(l.kind==='ref'){ __dscCtx.font=fontOf(false,fs*0.74); return (__dscCtx.measureText(l.text||'').actualBoundingBoxDescent||0)||fs*0.25; }
+  let d=0;
+  (l.words||[]).forEach(wd=>{
+    if(wd.parts&&wd.parts.length){ wd.parts.forEach(pt=>{ __dscCtx.font=wFont(pt,fs); d=Math.max(d,__dscCtx.measureText(pt.text||'').actualBoundingBoxDescent||0); }); }
+    else { __dscCtx.font=(wd.kind==='verse')?fontOf(true,fs):wFont(wd,fs); d=Math.max(d,__dscCtx.measureText(wd.text||'').actualBoundingBoxDescent||0); }
+  });
+  return d||fs*0.25;
+}
 /* PATCH17 مساحة النص — بتبدأ من أول الإطار لو الهيدر مقفول */
 let BT=G.bodyTop, BB=G.bodyBottom, TBH=0, TITLE=null;
+/* PATCH78 (٢٤ ديسمبر ٢٠٢٦ — «النص محتاج يرتفع قليلا ليتناسب بين الإطارين»):
+   TEXT_RISE = مقدار رفع كتلة النص جوه الإطار، BOTTOM_PAD = الهامش الأبيض تحت آخر حبر.
+   الاتنين بوحدات الكبسولة (عرضها ٤٨٨)، مش بكسل الشاشة. */
+const TEXT_RISE=8, BOTTOM_PAD=8;
 /* قياسات العنوان بخط Noto Kufi Black — بيصغر لو طويل */
 function titleMetrics(t){
   t=(t||'').trim(); if(!t) return null;
@@ -805,24 +821,27 @@ function capsuleHeight(d){
     const fs2=L.fs, lh2=L.lh;
     const QPADT=fs2*1.05;
     const QFIRST=(L.lines[0]&&L.lines[0].words&&L.lines[0].words[0]&&L.lines[0].words[0].qg!=null)?QPADT+20:0;
-    let y=BT+TBH+fs2*1.15+QFIRST;
-    let ink=y;
+    let y=BT+TBH+fs2*1.15+QFIRST-TEXT_RISE;
+    let ink=y, lastInk=null;
     L.lines.forEach(function(l){
       if(l.blank){ y+=lh2; return; }
+      if(y>=ink) lastInk=l;
       ink=Math.max(ink,y);
       if(l.kind==='ref'){ y+=lh2*0.86+(l.qNext?fs2*0.30:0)+(l.qStart?fs2*0.92+20:0); return; }
       if(l.words&&l.words[0]&&l.words[0].kind==='verse'){ y+=lh2+(l.qStart?20:0); return; }
       y+=lh2;
     });
     const last=L.lines[L.lines.length-1];
-    /* 0.25 بدل 0.6: النزول الحقيقي للحروف أقل من كده، والفرق كان بيطلع فراغ أبيض */
-    inkBottom=ink+fs2*0.25;
+    /* PATCH78: الارتفاع بيتحسب من نزول الحبر الحقيقي لآخر سطر (مقيس بالخط) مش من 0.25 ثابتة —
+       الـ0.25 كانت بتخلّي حروف (ح ج خ ي) تخرج على الإطار السفلي. */
+    inkBottom=ink+lineInkDescent(lastInk,fs2);
   }
   /* ٢١ ديسمبر ٢٠٢٦ (٥:١٠ م، شكوى أبونا تاني): الفراغ اللي تحت كان من حد أدنى ٢٥٠ وهامش ٦٦.
      القياس بالبكسل على صورة 1952×1000: آخر حبر عند ٤٨٨ بكسل، والفراغ الأبيض ٤٧٢ بكسل = ٤٧٪.
      دلوقتي: الحد الأدنى = نهاية الهيدر (١٢٦) + الهامش، والهامش ٣٤ (٢٢ أبيض + ١٢ حد أزرق). */
   const H_MIN=140, BOTTOM_MARGIN=12; /* سمك الإطار بس */
-  return Math.max(H_MIN, Math.min(H, Math.round((inkBottom+BOTTOM_MARGIN)*2)/2));
+  /* PATCH78 الهامش الأبيض تحت آخر حبر = BOTTOM_PAD، عشان يقابل الهامش اللي فوق أول سطر */
+  return Math.max(H_MIN, Math.min(H, Math.round((inkBottom+BOTTOM_MARGIN+BOTTOM_PAD)*2)/2));
 }
 ;
 /* 21 Dec 2026 5:50pm: back to the photo state of commit a6c887be (276x250 transparent cut-out) */
@@ -1388,7 +1407,7 @@ function renderCapsule(ctx,data,S,Hx){
   /* PATCH35 حشو داخلي فوق جوه صندوق القول الآبائي */
   const QPADT=fs*1.05;
   const QFIRST=(lines[0]&&lines[0].words&&lines[0].words[0]&&lines[0].words[0].qg!=null)?QPADT+20:0;
-  let y0=BT+TBH+fs*1.15+QFIRST;
+  let y0=BT+TBH+fs*1.15+QFIRST-TEXT_RISE;
   let y=y0;
   const gapW=fs*0.28;
   ctx.direction='rtl';
