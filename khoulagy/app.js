@@ -224,7 +224,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     /* ١٨ ديسمبر ٢٠٢٦ — الستارة على بناء «عظات يومية»: أيقونة ٦٤ فوق، الاسم، الوصف،
        رجوع في طرف والوضع الليلي في الطرف التاني. مفيش صف أدوات زيادة جوه الستارة. */
     return '<header class="top bargrid" data-appbar>' +
-      '<span class="bargrid-whl" id="bawWheelRow" role="group" aria-label="ضبط الكتابة"></span>' +
+      '<span class="bargrid-whl bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة"></span>' +
       (backHref ? '<a class="bk" href="' + backHref + '" aria-label="رجوع">' + I_BKAR + 'رجوع</a>' : '') +
       '<img src="icons/icon-192.png" alt="" width="26" height="26">' +
       '<h1 style="font-family:TasbehDisplay,TasbehAmiri,serif">' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h1>' +

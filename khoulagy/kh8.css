@@ -176,3 +176,20 @@ html body #view#view#view#view header.top.bargrid a.bk{position:static!important
   html body #view header.top.bargrid .bargrid-whl .bawwhlpair .whl{width:42px!important;min-width:42px!important;height:26px!important}
   html body #view header.top.bargrid .bargrid-whl .bawwhlpair{width:84px!important;height:26px!important}
 }
+html body #view header.top.bargrid{gap:10px!important}
+html body #view header.top.bargrid h1{padding-inline-end:6px!important;max-width:100%!important}
+html body #view#view#view#view header.top.bargrid h1{padding-inline-end:12px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important}
+html body #view#view#view#view header.top.bargrid img{width:26px!important;height:26px!important;margin-inline-start:6px!important}
+html body #view#view#view#view header.top.bargrid h1{margin-inline-start:12px!important;margin-inline-end:0!important}
+html body #view#view#view#view header.top.bargrid h1{font-size:14px!important;letter-spacing:0!important}
+html body #view#view#view#view header.top.bargrid{gap:6px!important}
+html body #view#view#view#view header.top.bargrid h1{padding:0!important;margin-inline-start:6px!important;font-size:15px!important;width:auto!important;max-width:none!important;flex:1 1 auto!important}
+html body #view#view#view#view header.top.bargrid .hthm{width:40px!important;min-width:40px!important;height:40px!important}
+html body #view#view#view#view header.top.bargrid h1{position:static!important;inset:auto!important;transform:none!important;float:none!important;left:auto!important;right:auto!important;top:auto!important}
+/* الخولاجي: البار ضيّق على لوجو ٢٦px + بكرة + رجوع + عنوان + وضع على ٣٩٠ —
+   اللوجو الكبير بتاع التطبيق تحت البار، فبنشيل اللوجو الصغير من البار بدل التراكب */
+html body #view#view#view#view header.top.bargrid img{display:none!important}
+html body #view#view#view#view header.top.bargrid h1{font-size:16px!important;margin-inline-start:0!important}
+html body #view#view#view#view header.top.bargrid img{display:block!important;margin-inline-start:10px!important}
+html body #view#view#view#view header.top.bargrid img{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;outline:0!important;width:26px!important;height:26px!important;border-radius:6px!important}
+html body #view#view#view#view header.top.bargrid img{display:none!important}

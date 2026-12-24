@@ -1271,3 +1271,5 @@ html body .df-toprow .df-cur{flex:1 1 auto!important;min-width:0!important;text-
   html body .df-toprow .bargrid-whl .whl{height:26px!important;width:42px!important;min-width:42px!important}
 }
 html body .df-toprow .bargrid-whl{justify-content:flex-start!important}
+html body .df-toprow .df-flaticon{width:26px!important;min-width:26px!important;height:26px!important;min-height:26px!important}
+html body .df-toprow.bargrid img.df-flaticon,html body .df-toprow.bargrid>.df-flaticon{width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;border-radius:6px!important}
