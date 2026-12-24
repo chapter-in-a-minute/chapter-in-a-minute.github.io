@@ -140,7 +140,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   window.addEventListener('resize', () => { try { tuneBar(); } catch (e) { } });
   const fillWheel = () => {
     const el = document.getElementById('bawWheelRow');
-    if (el && !el.firstChild && window.BAWWhl) el.innerHTML = BAWWhl.html('fs', fsR);
+    if (el && !el.firstChild && window.BAWWhl) el.innerHTML = BAWWhl.html('fs', fsR) + BAWWhl.html('lh', lhR);
     tuneBar();
     if (window.BAWWhl) BAWWhl.init(document, (k, v) => { fsR = Math.max(70, Math.min(280, Math.round(v))); try { ls('occ-fsr.v1', fsR); } catch (e) { } if (window.applyOccFs) applyOccFs(); });
   };
@@ -222,7 +222,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const isF = fav.includes(k);
     let h = head(t.n, s.name, '#/t/' + sid + '/' + ti);
     h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(2)}"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p><h2>${esc(x.t)}</h2>
-    <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button><span class="bawwhl" role="group" aria-label="ضبط الكتابة">${window.BAWWhl ? BAWWhl.html('fs', fsR) + BAWWhl.html('lh', lhR) : ''}</span></div>`;
+    <div class="tools"><button class="ib${isF ? ' on' : ''}" data-a="fav">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><button class="ib" data-a="copy">نسخ العظة</button></div>`;
     let elN = 0;
     x.items.forEach((it, n) => {
       const cls = it.v ? 'verse' : (it.w ? 'fa' : (it.s === 'الهدف' ? 'aim' : (it.s === 'الاتجاه' ? 'dir' : '')));

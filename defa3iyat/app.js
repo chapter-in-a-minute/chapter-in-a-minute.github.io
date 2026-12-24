@@ -163,8 +163,7 @@
     return '<div class="df-tools df-tools-in">' +
       
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
-      '</div>' +
-      '<div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</div>';
+      '</div>';
   }
 
   /* ---------- home ---------- */
