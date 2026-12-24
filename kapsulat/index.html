@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=kapsulat-20261224-113236"><link rel="stylesheet" href="/shared/ui/base.css?v=kapsulat-20261224-113236"><link rel="stylesheet" href="/shared/ui/components.css?v=kapsulat-20261224-113236"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261224-134817">
+<meta name="app-build" content="kapsulat-20261224-1545">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -750,19 +750,24 @@ const mName=ym=>M[+ym.slice(5,7)-1];
 const ymd=x=>A(+x.d.slice(8))+' '+mName(x.d)+' '+A(x.d.slice(0,4));
 const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
 
+function capAlt(x){const d=(x&&x.d)?('كبسولة '+mdLabel(x.d)):'كبسولة';return d+' — نيافة الأنبا بنيامين مطران المنوفية'}
 function heroCard(){
   const t=todayStr();
   const x=D.find(y=>y.d===t)||D[D.length-1];
   if(!x)return '';
   const today=(x.d===t);
-  return `<a class="card hero" href="#/c/${x.id}"><span class="ph"><img loading="eager" src="${MB}th/${x.id}.webp" alt="" onerror="this.style.display='none'"></span>`+
-    `<span class="tx"><span class="nm">${today?'كبسولة اليوم':'آخر كبسولة'}</span><span class="hdate">${mdLabel(x.d)}</span></span><span class="go">افتح ←</span></a>`;
+  return `<a class="card khero" href="#/c/${x.id}" aria-label="${today?'كبسولة اليوم':'آخر كبسولة'} ${mdLabel(x.d)}">`+
+    `<span class="ph"><img loading="eager" src="${MB}th/${x.id}.webp" alt="${capAlt(x)}" onerror="this.style.display='none'"></span>`+
+    `<span class="attr"><img class="por" src="icon-192.png" width="34" height="34" alt="">`+
+    `<span class="who"><b>نيافة الأنبا بنيامين</b><span class="hdate">${today?'كبسولة اليوم · ':''}${mdLabel(x.d)}</span></span>`+
+    `<span class="go">افتح ←</span></span></a>`;
 }
 function home(y){
   const yrs=yearsList(),want=+y;
   if(want&&yrs.indexOf(want)>=0)return yearView(want);
   if(yrs.indexOf(curYear)<0)curYear=yrs[yrs.length-1];
-  m.innerHTML=coverHtml()+toolsHtml()+dateHtml()+heroCard()+yearsIdxHtml(yrs);
+  /* M4: كبسولة اليوم الأول، بعدها إحصائيات الأرشيف */
+  m.innerHTML=heroCard()+coverHtml()+dateHtml()+toolsHtml()+yearsIdxHtml(yrs);
   if(window.BAWWhl) BAWWhl.init(m,(k,v)=>{ zoom=Math.max(50,Math.min(200,Math.round(v/1.4))); localStorage.kapsZoom=zoom; const im=document.getElementById('im'); if(im) im.style.setProperty('--w',zoom+'%'); });
   scrollTo(0,0);
 }
@@ -849,7 +854,7 @@ function dpGo(){
 function monthCards(y){
   const ms={},last={};
   D.filter(x=>x.d.startsWith(y)).forEach(x=>{const k=x.d.slice(5,7);ms[k]=(ms[k]||0)+1;last[k]=x.id});
-  return Object.keys(ms).sort().map(k=>`<a class="card" href="#/m/${y}-${k}"><span class="ph"><img loading="lazy" src="${MB}th/${last[k]}.webp" alt="" onerror="this.style.display='none'"></span><span class="nm">${M[+k-1]}</span><span class="sd">${A(ms[k])} كبسولة</span></a>`).join('');
+  return Object.keys(ms).sort().map(k=>`<a class="card" href="#/m/${y}-${k}"><span class="ph"><img loading="lazy" src="${MB}th/${last[k]}.webp" alt="آخر كبسولة في ${M[+k-1]} ${A(y)}" onerror="this.style.display='none'"></span><span class="nm">${M[+k-1]}</span><span class="sd">${A(ms[k])} كبسولة</span></a>`).join('');
 }
 /* كروت شهور السنة، ولو السنة لسه مفيهاش كبسولات بنقولها بصراحة بدل شبكة فاضية */
 function mgridHtml(y){
@@ -908,13 +913,13 @@ function randomCap(){const x=D[Math.floor(Math.random()*D.length)];go(x.id);}
 function favList(){
   const L=D.filter(x=>fav.has(x.id));
   m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › ★ المفضلة</div>`+
-   (L.length?`<div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="${MB}th/${x.id}.webp" alt=""><span class="star">★</span></a>`).join('')+`</div>`
+   (L.length?`<div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="${MB}th/${x.id}.webp" alt="${capAlt(x)}"><span class="star">★</span></a>`).join('')+`</div>`
    :`<p style="text-align:center;color:#8a7f74">لا توجد كبسولات بعد في المفضلة. افتح أي كبسولة واضغط ★</p>`);
   scrollTo(0,0);
 }
 function other(){
   const L=ALL.filter(x=>!x.d);
-  m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › صور أخرى</div><div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="${MB}th/${x.id}.webp" alt=""></a>`).join('')+`</div>`;
+  m.innerHTML=`<div class="crumb"><a href="#/">الفهرس</a> › صور أخرى</div><div class="list">`+L.map(x=>`<a class="cap" href="#/c/${x.id}"><img loading="lazy" src="${MB}th/${x.id}.webp" alt="${capAlt(x)}"></a>`).join('')+`</div>`;
 }
 function allCaps(){
   const yrs=[...new Set(D.map(x=>+x.d.slice(0,4)))].sort((a,b)=>a-b);
@@ -936,29 +941,97 @@ function allCaps(){
   m.innerHTML=out;scrollTo(0,0);
   if(window.BAWWhl) BAWWhl.init(m,function(k,v){ tz=Math.max(50,Math.min(200,Math.round(v/1.4))); try{localStorage.kapsTxt=tz}catch(e){} applyTz(); });
 }
+let __curCap=null,__imgTok=0,__lastSrc='';
+function capText(x){const t=(x&&(x.t||x.txt))||'';return String(t).trim()}   /* نص موثّق بس — مفيش اختراع نص */
+function setZoom(v){
+  zoom=Math.max(50,Math.min(250,Math.round(v)));
+  try{localStorage.kapsZoom=zoom}catch(e){}
+  document.documentElement.style.setProperty('--kz',(zoom/100).toFixed(2));
+  const im=document.getElementById('im'); if(im)im.style.setProperty('--w',zoom+'%');
+  const b=document.getElementById('zpc'); if(b)b.textContent=zoom+'%';
+}
+function imgFail(id){
+  if(id!==__curCap)return;                       /* رد متأخر ما يلغيش اختيار أحدث */
+  const im=document.getElementById('im'); if(!im)return;
+  im.style.visibility='hidden';
+  const g=document.getElementById('immsg'); if(g)g.hidden=false;
+}
+function retryImg(){
+  const im=document.getElementById('im'); if(!im)return;
+  const id=im.getAttribute('data-cap')||__curCap; if(!id)return;
+  const g=document.getElementById('immsg'); if(g)g.hidden=true;
+  im.style.visibility=''; im.classList.add('pending');
+  const tok=++__imgTok, url=MB+'img/'+id+'.webp?r='+Date.now();
+  const pre=new Image();
+  pre.onload=function(){ if(tok!==__imgTok)return; im.src=url; im.classList.remove('pending'); __lastSrc=url; };
+  pre.onerror=function(){ if(tok!==__imgTok)return; imgFail(id); };
+  pre.src=url;
+}
+async function loadCapImg(x){
+  const im=document.getElementById('im'); if(!im)return;
+  const tok=++__imgTok, url=MB+'img/'+x.id+'.webp';
+  /* ١) الكاش المحلي (أوفلاين) — نفس كاش الصور اللي بيتخزن عند فتح الكبسولة */
+  try{
+    if(window.caches){
+      const c=await caches.open(MEDIA_CACHE);
+      const r=await c.match(url);
+      if(r){
+        const b=await r.blob();
+        if(tok!==__imgTok)return;                /* اختيار أحدث سبق الرد ده */
+        if(__mediaURL){try{URL.revokeObjectURL(__mediaURL)}catch(e){}}
+        __mediaURL=URL.createObjectURL(b);
+        im.src=__mediaURL; im.alt=capAlt(x); im.setAttribute('data-cap',x.id);
+        im.classList.remove('pending'); im.style.visibility=''; __lastSrc=__mediaURL;
+        const g=document.getElementById('immsg'); if(g)g.hidden=true;
+        return;
+      }
+    }
+  }catch(e){}
+  /* ٢) الشبكة: بنحمّل بره الشاشة، والصورة القديمة تفضل ظاهرة لحد ما الجديدة تجهز */
+  const pre=new Image();
+  pre.onload=function(){
+    if(tok!==__imgTok)return;
+    im.src=url; im.alt=capAlt(x); im.setAttribute('data-cap',x.id);
+    im.classList.remove('pending'); im.style.visibility=''; __lastSrc=url;
+    const g=document.getElementById('immsg'); if(g)g.hidden=true;
+  };
+  pre.onerror=function(){ if(tok!==__imgTok)return; imgFail(x.id); };
+  pre.src=url;
+}
 function cap(id){
   const x0=ALL.find(x=>x.id===id);if(!x0){home();return}
   const S=x0.d?D:ALL.filter(x=>!x.d),i=S.indexOf(x0),x=x0;
   const back=x.d?'#/m/'+x.d.slice(0,7):'#/o';
   const prev=S[i-1],next=S[i+1];
   seen.add(x.id);saveSeen();localStorage.kapsLast=x.id;
+  __curCap=x.id;
   const on=fav.has(x.id);
+  const ph=__lastSrc||'';
+  const txt=capText(x);
+  const dstr=x.d?mdLabel(x.d):'صور أخرى';
+  const ar=(x.w&&x.h)?('aspect-ratio:'+x.w+'/'+x.h+';'):'';
+  const adj=(p,sign)=>p?('<a class="btn l s" href="#/c/'+p.id+'">'+sign+' '+(p.d?mdLabel(p.d):'صور أخرى')+'</a>'):'';
   m.innerHTML=`<div class="topbar"><a class="back" href="${back}">رجوع</a><div class="crumb">${x.d?mName(x.d)+' '+A(x.d.slice(0,4)):'صور أخرى'}</div></div>
-  <div class="bar row">
-   <button class="btn s" onclick="toggleFav('${x.id}')">${on?'★ في المفضلة':'☆ ضيف للمفضلة'}</button>
-   <a class="btn l s" href="${MB}img/${x.id}.webp" download="كبسولة-${x.id}.webp">⤓ تنزيل</a>
-   <button class="btn l s" onclick="share('${x.id}')">↗ مشاركة</button>
-   <button class="btn l s" id="fvbtn" onclick="full()">⛶ عرض كامل</button>
+  <h2 class="capdate">${dstr}</h2>
+  <div class="view" id="vw"><div class="box"><img id="im" src="${ph}" alt="${ph?capAlt(x):''}" class="${ph?'pending':''}" style="--w:${zoom}%;${ar}" onerror="this.style.visibility='hidden'">
+   <div class="imgmsg" id="immsg" hidden><p>الصورة مش متاحة دلوقتي.</p><div class="row"><button type="button" class="btn s" onclick="retryImg()">إعادة المحاولة</button>${adj(prev,'‹')}${adj(next,'›')}</div></div></div></div>
+  <div class="bar row zoomrow" role="group" aria-label="تكبير الصورة"><span class="zoomlbl">تكبير الصورة</span>${window.BAWWhl?BAWWhl.html('fs',Math.round(zoom*1.4)):''}</div>
+  ${txt?`<div class="cap-text"><h3>النص</h3><p class="captxt">${escHtml(txt)}</p><div class="bar row" role="group" aria-label="حجم النص"><button class="btn l s" type="button" onclick="tzStep(-10)">أ−</button><b class="tzv">${tz}%</b><button class="btn l s" type="button" onclick="tzStep(10)">أ+</button></div></div>`:''}
+  <div class="capacts bar row">
+   <button class="btn s" type="button" onclick="toggleFav('${x.id}')" aria-pressed="${on?'true':'false'}">${on?'★ في المفضلة':'☆ ضيف للمفضلة'}</button>
+   <a class="btn l s" href="${MB}img/${x.id}.webp" download="كبسولة-${x.id}.webp" aria-label="تنزيل صورة كبسولة ${dstr}">⤓ تنزيل</a>
+   <button class="btn l s" type="button" onclick="share('${x.id}')">↗ مشاركة</button>
+   <button class="btn l s" type="button" id="fvbtn" onclick="full()">⛶ عرض كامل</button>
   </div>
-  <div class="bar row bawwhlrow"><span class="bawwhl" role="group" aria-label="حجم الكبسولة">${window.BAWWhl?BAWWhl.html('fs',Math.round(zoom*1.4)):''}</span></div>
-  <div class="view" id="vw"><div class="box"><img id="im" src="${MB}img/${x.id}.webp" alt="" style="--w:${zoom}%"></div></div>
+  <p class="capmsg" id="capmsg" role="status" aria-live="polite"></p>
   <button type="button" class="fvx" id="fvx" aria-label="إغلاق العرض الكامل" onclick="full(false)">إغلاق العرض الكامل</button>
   <div class="bar row">${next?`<a class="btn" href="#/c/${next.id}">التالية ›</a>`:''}${prev?`<a class="btn l" href="#/c/${prev.id}">‹ السابقة</a>`:''}</div>`;
   scrollTo(0,0);
-  if(window.BAWWhl) BAWWhl.init(m,function(k,v){ zoom=Math.max(50,Math.min(200,Math.round(v/1.4))); try{localStorage.kapsZoom=zoom}catch(e){} const im=document.getElementById('im'); if(im) im.style.setProperty('--w',zoom+'%'); });
+  if(window.BAWWhl) BAWWhl.init(m,function(k,v){ setZoom(v/1.4); });
+  try{loadCapImg(x);}catch(e){}
   try{cacheOne(x.id);}catch(e){}
-  try{useCachedImage(x.id);}catch(e){}
 }
+function escHtml(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function go(id){location.hash='#/c/'+id;}
 function toggleFav(id){fav.has(id)?fav.delete(id):fav.add(id);saveFav();cap(id);}
 function z(d){if(d===0)zoom=100;else zoom=Math.max(70,Math.min(250,zoom+d));localStorage.kapsZoom=zoom;const im=document.getElementById('im');if(im)im.style.setProperty('--w',zoom+'%');const b=document.getElementById('zp');if(b)b.textContent=zoom+'%';const bm=document.querySelector('[data-z="m"]'),bp=document.querySelector('[data-z="p"]');if(bm)bm.classList.toggle('dis',zoom<=70);if(bp)bp.classList.toggle('dis',zoom>=250);}
@@ -966,16 +1039,37 @@ function full(force){
   /* B4: زر إغلاق ظاهر دايمًا في العرض الكامل، والتركيز بيرجع لمكانه */
   const on = (force===false) ? false : !document.body.classList.contains('full');
   document.body.classList.toggle('full', on);
+  /* M4: الهيدر اللاصق شايل display:flex!important جوّه style، فقاعدة CSS مش بتحجبه —
+     بنحفظ الستايل الأصلي ونرجّعه زي ما كان عند الخروج. */
+  [['header.top','kd'],['#top','kd2']].forEach(function(sel){
+    const el=document.querySelector(sel[0]); if(!el)return;
+    const k=sel[1];
+    if(on && el.dataset[k]===undefined){ el.dataset[k]=el.getAttribute('style')||''; el.style.setProperty('display','none','important'); }
+    else if(!on && el.dataset[k]!==undefined){ el.setAttribute('style',el.dataset[k]); delete el.dataset[k]; }
+  });
   const x = document.getElementById('fvx'), b = document.getElementById('fvbtn');
   if(on){ if(x) x.focus(); } else { if(b) b.focus(); }
 }
 async function share(id){
   const url=MB+'img/'+id+'.webp';
-  try{
-    if(navigator.canShare&&navigator.canShare({url})){await navigator.share({title:'كبسولة روحية',url});return}
-    if(navigator.share){await navigator.share({title:'كبسولة روحية',url});return}
-  }catch(e){}
-  try{await navigator.clipboard.writeText(url);alert('اتنسخ لينك الصورة')}catch(e){alert(url)}
+  const st=document.getElementById('capmsg');
+  const say=function(t){if(st)st.textContent=t||''};
+  say('');
+  if(navigator.share){
+    try{ await navigator.share({title:'كبسولة روحية',url}); say('اتفتحت المشاركة'); return; }
+    catch(e){
+      /* إلغاء المشاركة مش نجاح ومش رسالة */
+      if(e&&(e.name==='AbortError'||e.name==='NotAllowedError')){ say(''); return; }
+    }
+  }
+  /* مفيش مشاركة أصلية → نعرض لينك للنسخ */
+  try{ await navigator.clipboard.writeText(url); say('اتنسخ لينك الصورة'); }
+  catch(e){
+    if(st){
+      st.innerHTML='<span>لينك الصورة: </span><input id="capurl" type="text" readonly value="'+url.replace(/"/g,'&quot;')+'">';
+      const inp=document.getElementById('capurl'); if(inp){ try{inp.focus();inp.select();}catch(x){} }
+    }
+  }
 }
 /* ٢٣ ديسمبر ٢٠٢٦: تخزين صورة الكبسولة المفتوحة بس (اللي المستخدم شافها فعلًا) عشان تفضل أوفلاين.
    الصورة بتظهر الأول والتخزين بيحصل بعدها في الخلفية؛ أي فشل بيتبلع ومالوش أثر على العرض.
@@ -1033,10 +1127,11 @@ function route(){
   m.classList.toggle('tzon',h[0]==='all');
   if(h[0]=='today'){const t=todayStr();if(!D.length)return;   /* البيانات لسه بتتحمّل: نستنى applyData ينادي route تاني */
     const x=D.find(y=>y.d===t);location.hash=x?('#/c/'+x.id):'#/';return;}
+  if(h[0]=='d'){if(!D.length)return;jumpTo(h[1]||'');return;}
   if(h[0]=='y')home(h[1]);else if(h[0]=='m')month(h[1]);else if(h[0]=='c')cap(h[1]);
   else if(h[0]=='o')other();else if(h[0]=='f')favList();else if(h[0]=='all')allCaps();else home();
 }
-addEventListener('scroll',()=>{document.getElementById('top').style.display=scrollY>600?'block':'none'});
+addEventListener('scroll',()=>{if(document.body.classList.contains('full'))return;document.getElementById('top').style.display=scrollY>600?'block':'none'});
 addEventListener('keydown',e=>{
   const h=location.hash;
   if(!h.startsWith('#/c/'))return;
@@ -1046,10 +1141,13 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'&&S[i-1])go(S[i-1].id);
   if(e.key==='Escape'){if(document.body.classList.contains('full')){document.body.classList.remove('full');const b=document.getElementById('fvbtn');if(b)b.focus();}}
 });
-let tx=0;
-addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+let tx=0,pinching=false;
+addEventListener('touchstart',e=>{pinching=!!(e.touches&&e.touches.length>1);if(e.touches&&e.touches[0])tx=e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{
+  if(pinching){pinching=false;return}
   const h=location.hash;if(!h.startsWith('#/c/'))return;
+  if(zoom!==100)return;                        /* السحب بيغيّر اليوم في المقاس الافتراضي بس — والتكبير له أزراره */
+  if(!e.changedTouches||!e.changedTouches[0])return;
   const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)<60)return;
   const x=idx[h.slice(4)];if(!x)return;
   const S=x.d?D:ALL.filter(y=>!y.d),i=S.indexOf(x);
@@ -1399,11 +1497,58 @@ html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#v
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ycard .ring{color:#EFE7DA!important;-webkit-text-fill-color:#EFE7DA!important;background:#241D17!important;border-color:rgba(232,201,138,.4)!important}
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ycard .cnt b{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
 </style>
+<style id="m4-20261224">
+/* M4 — كبسولات روحية (٢٤ ديسمبر ٢٠٢٦): كبسولة اليوم الأول، صف نسبة مضغوط، وترتيب العارض */
+/* 1) كارت كبسولة اليوم + صف النسبة (تاريخ · مؤلف · صورة شخصية) */
+#m .khero{max-width:340px;margin:0 auto 14px;padding:10px 10px 9px;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:flex-start}
+#m .khero .ph{display:block;width:100%!important;height:150px!important;aspect-ratio:auto!important;order:0!important;border-radius:14px!important;overflow:hidden;background:linear-gradient(160deg,#f7eeda,#ebdfc3);box-shadow:0 6px 16px rgba(90,60,30,.18),0 0 0 2px var(--ring)}
+#m .khero .ph img{display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:top center}
+#m .khero .attr{display:flex;align-items:center;gap:8px;margin-top:9px;width:100%;text-align:right;direction:rtl}
+#m .khero .attr .por{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1.5px solid var(--gold);object-fit:cover;background:var(--c)}
+#m .khero .attr .who{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.25}
+#m .khero .attr .who b{font-family:'KapsPlex',sans-serif!important;font-size:.8rem;color:var(--r)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#m .khero .attr .who .hdate{font-size:.72rem;color:var(--m)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#m .khero .go{font-size:.75rem;color:var(--r)!important;white-space:nowrap;flex:0 0 auto}
+html[data-theme=dark] #m .khero .attr .who b{color:#e5bd6a!important}
+/* 2) العارض: تاريخ، صورة، (نص)، ثم الحفظ والتنزيل والمشاركة والعرض الكامل */
+.capdate{font-family:'KapsPlex',sans-serif;font-size:1rem;font-weight:700;color:var(--r);text-align:center;margin:2px 0 10px}
+html[data-theme=dark] .capdate{color:#e5bd6a}
+#vw .box{overflow:auto;max-width:100%;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:14px;touch-action:pinch-zoom;-webkit-overflow-scrolling:touch}
+#vw img{display:block;margin:0 auto;height:auto;touch-action:pinch-zoom;background:transparent}
+#vw img.pending{opacity:.55}
+.imgmsg{margin:12px auto;max-width:420px;background:var(--c);border:1.5px solid var(--gold);border-radius:18px;padding:14px;text-align:center;color:var(--t)}
+.imgmsg[hidden]{display:none}
+.imgmsg p{margin:0 0 10px;font-size:.9rem;line-height:1.7}
+.imgmsg .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0}
+.imgmsg .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.zoomrow{gap:8px!important;margin:12px 0 4px!important;align-items:center}
+.zoomrow .zoomlbl{font-size:.78rem;color:var(--m)}
+.zoomrow .zpc{font-size:.78rem;color:var(--m);min-width:42px;text-align:center}
+.capacts{gap:8px!important;margin:12px 0 4px!important}
+.capacts .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.capmsg{min-height:22px;text-align:center;font-size:.82rem;color:var(--m);margin:4px 0 6px;line-height:1.6}
+.capmsg input{font:inherit;font-size:.78rem;width:min(100%,340px);margin-top:6px;padding:9px 12px;border:1.5px solid var(--gold);border-radius:999px;background:var(--c);color:var(--t)}
+.cap-text{margin:6px auto 4px;max-width:760px;padding:0 4px}
+.cap-text h3{margin:10px 0 6px;font-size:.95rem;color:var(--r)}
+.cap-text .captxt{margin:0 0 10px;font-size:calc(1rem * var(--tz,1));line-height:1.9;color:var(--t)}
+/* العرض الكامل: الشل كله يختفي، الصورة كاملة باينة، والتكبير بـ scale عشان ما يقصّش */
+body.full header.top,body.full .topbar,body.full #coverHero,body.full #aboutBtn,body.full #top,body.full .appbar-chip,body.full #m>.bar,body.full #m>.capacts,body.full .capdate{display:none!important}
+body.full #m{padding:0!important;max-width:none!important}
+body.full #vw .box{height:100dvh;max-height:100dvh;border-radius:0;display:flex;align-items:flex-start;justify-content:center;overflow:auto}
+body.full #vw img{width:auto;max-width:100vw;max-height:100dvh;object-fit:contain;border-radius:0;
+  transform:scale(var(--kz,1));transform-origin:top center}
+body.full .fvx{left:50%!important;right:auto!important;inset-inline-start:auto!important;transform:translateX(-50%)!important}
+body.full .cap-text{display:none}
+@media(max-width:360px){
+ #m .khero{max-width:none}
+ #m .khero .ph{height:132px}
+}
+</style>
 <script src="kapsulat-top.js?v=1" defer></script>
 <script>
 (function(){var t=0;function go(){var wb=document.getElementById('bawWheelRow');if(!wb)return;if(!window.BAWWhl){if(++t<40)return setTimeout(go,150);return;}if(wb.getAttribute('data-wired'))return;wb.setAttribute('data-wired','1');
     var hd=document.querySelector('header.top .hd');if(hd){hd.style.setProperty('width','auto','important');hd.style.setProperty('background','transparent','important');hd.style.setProperty('border','0','important');hd.style.setProperty('box-shadow','none','important');hd.style.setProperty('padding','0','important');hd.style.setProperty('flex','1 1 auto','important');hd.style.setProperty('min-width','0','important');hd.style.setProperty('margin','0 8px 0 6px','important');hd.style.setProperty('display','flex','important');hd.style.setProperty('flex-direction','column','important');hd.style.setProperty('text-align','right','important')}
     var h1=document.querySelector('header.top .hd h1');if(h1){h1.style.setProperty('font-size','13px','important');h1.style.setProperty('line-height','1.25','important');h1.style.setProperty('background','transparent','important');h1.style.setProperty('color','inherit','important');h1.style.setProperty('margin','0','important')}
-    var sm=document.querySelector('header.top .hd small');if(sm){sm.style.setProperty('font-size','10px','important');sm.style.setProperty('opacity','1','important');sm.style.setProperty('color','inherit','important');sm.style.setProperty('line-height','1.25','important');sm.style.setProperty('background','transparent','important');sm.style.setProperty('margin','0','important')}var z0=100;try{z0=(typeof zoom==='number'?zoom:100)||100}catch(e){z0=100}wb.innerHTML=BAWWhl.html('fs',Math.round(z0*1.4));BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v/1.4)));try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
+    var sm=document.querySelector('header.top .hd small');if(sm){sm.style.setProperty('font-size','10px','important');sm.style.setProperty('opacity','1','important');sm.style.setProperty('color','inherit','important');sm.style.setProperty('line-height','1.25','important');sm.style.setProperty('background','transparent','important');sm.style.setProperty('margin','0','important')}var z0=100;try{z0=(typeof zoom==='number'?zoom:100)||100}catch(e){z0=100}wb.innerHTML=BAWWhl.html('fs',Math.round(z0*1.4));BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v/1.4)));if(window.setZoom){setZoom(nz);return}try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}document.documentElement.style.setProperty('--kz',(nz/100).toFixed(2));var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
 </script>
 </body></html>
