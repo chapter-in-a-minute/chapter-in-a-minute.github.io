@@ -162,3 +162,38 @@ html[data-chreader="1"][data-chp-panes="1"] .br-article{max-width:none!important
   html[data-chp-panes="1"] .chp-pane-t{display:none}
   html[data-chp-panes="1"] .chp-pane-x{border:0;padding-inline-start:0}
 }
+
+/* ٣:٢٢م — تابّات الإصحاح على الموبايل: الستة كلهم باينين من أول فتحة، ٣×٢ من غير زحلقة.
+   (قاعدة التطبيق القديمة كانت بتعمل ده لـ#app، لكن تابّات القارئ بقت برّه #app.) */
+@media (max-width:600px){
+  html[data-chreader="1"] .tabs:not(.booktabs){
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;
+    overflow:visible!important;
+    overflow-x:visible!important;
+    max-height:none!important;
+    height:auto!important;
+    padding:0 0 2px!important;
+    margin:6px 0 8px!important;
+  }
+  html[data-chreader="1"] .tabs:not(.booktabs) > .btn.tabt{
+    width:auto!important;min-width:0!important;max-width:none!important;
+    height:auto!important;min-height:44px!important;
+    padding:6px 4px!important;font-size:.82em!important;
+  }
+}
+
+/* ٣:٢٥م — الترجمة الإنجليزية (kjvt) كانت بتظهر في القارئ لأن قاعدة الإخفاء متعلّقة بـ#app
+   و#vlist بقى جوه مقال القارئ برّه #app. بنعيد نفس القاعدة في نطاق القارئ. */
+html[data-chreader="1"] .kjvt{display:none!important}
+html[data-chreader="1"] .kjv-on .kjvt{display:inline!important}
+
+/* R2 (البند ٣): ترتيب الفهرس — الصورة المُعتمدة بقت عنصر ثانوي تحت الفهرس، قرب الإسناد */
+#app .codex.cdx-foot{margin-top:22px;margin-bottom:18px!important}
+#app .codex.cdx-foot .cdxphoto{aspect-ratio:16/6;min-height:0;max-height:200px;overflow:hidden}
+#app .codex.cdx-foot .cdxname{font-size:1.02em}
+/* الفاصل بين كارت الصورة وأول سطر إسناد تحته */
+#app .codex.cdx-foot + p.cap{margin-top:22px!important}
+/* كارت الصورة في الآخر بلا خلفية كارت — عشان ما يبانش إن سطر الإسناد جواه */
+#app .codex.cdx-foot{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible!important}
