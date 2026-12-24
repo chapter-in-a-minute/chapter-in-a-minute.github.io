@@ -53,9 +53,12 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   /* M3 (٢٤ ديسمبر): عنوان رأس القسم كان <h1> تاني جنب عنوان الصفحة — بقى عنصر
      عادي بنفس الشكل، فبقى في الصفحة h1 واحد بس (عنوان الشخصية أو القسم). */
-  function head(chip){
-    return HEAD.replace('data-chip=""','data-chip="'+esc(chip||'')+'"')
+  function head(chip, back){
+    var h = HEAD.replace('data-chip=""','data-chip="'+esc(chip||'')+'"')
       .replace('<h1>','<div class="tph1">').replace('</h1>','</div>');
+    /* ٢٤ ديسمبر ٢٠٢٦: زر «رجوع» كان بيوّدي لمسار التطبيق القديم (#/time) */
+    if (back) h = h.replace('href="#/time"', 'href="'+back+'"');
+    return h;
   }
   function fig(verse, epi){
     var t = verse || '';
@@ -77,7 +80,7 @@
       return '<a class="card" href="#/c/'+f[0]+'"><span class="av">'+esc(f[1].charAt(0))+'</span>'
         +'<span class="nm">'+esc(f[1])+'</span><span class="bk">'+esc(f[2])+'</span></a>';
     }).join('');
-    return head('')+'<main class="wrap tn view" id="v-home" style="--h:40"><div class="col">'
+    return head('', '#/b/')+'<main class="wrap tn view" id="v-home" style="--h:40"><div class="col">'
     +'<div class="hero"><div class="wrap">'
     +'<h1 class="kick">دليل الكتاب المقدس</h1>'
     +'<p>سيرة كل شخصية بمراجعها: معنى الاسم، القصة، الأحداث، والدرس. اختر طريقة العرض:</p>'
@@ -108,7 +111,7 @@
     }).join('');
   }
   function privacy(){
-    return head('الخصوصية')+'<main class="wrap tn view" style="--h:40"><div class="col">'
+    return head('الخصوصية','#/b/')+'<main class="wrap tn view" style="--h:40"><div class="col">'
     +'<a class="back" href="#/b/">→ الرئيسية</a>'
     +'<div class="hero"><div class="wrap"><div class="kick">الخصوصية</div>'
     +'<p>هذا الدليل يعمل كملف واحد على جهازك، ولا يجمع شيئًا عنك.</p></div></div>'
@@ -125,7 +128,7 @@
 
   function list(mode){
     var ks = order(mode); shown = Math.min(CHUNK, ks.length);
-    return head(mode==='alpha'?'ترتيب أبجدي':'ترتيب زمني')
+    return head(mode==='alpha'?'ترتيب أبجدي':'ترتيب زمني', '#/b/')
       +'<main class="wrap tn view" id="v-list" style="--h:40"><div class="col">'
       +'<a class="back" href="#/b/">→ الرئيسية</a>'
       +'<div class="hero"><div class="wrap"><div class="kick">'+(mode==='alpha'?'ترتيب أبجدي':'ترتيب زمني')+'</div>'
@@ -135,7 +138,7 @@
       +'</div></main>';
   }
   function more(mode){
-    var ks = order(mode), g = document.getElementById('lg'); if(!g) return;
+    var ks = order(mode), g = (ROOT||document).getElementById('lg'); if(!g) return;
     var next = ks.slice(shown, shown+CHUNK); shown += next.length;
     g.insertAdjacentHTML('beforeend', cards(next));
     if (shown >= ks.length){ var b = (ROOT||document).getElementById('more'); if(b) b.parentNode.remove(); }
@@ -154,11 +157,25 @@
     var scr = (p.pills&&p.pills[1]) ? String(p.pills[1]).replace('أول ذكر: ','') : '';
     var mScr = scr.match(/^(.*?)\s*([0-9\u0660-\u0669]+\s*[\u2013\u2014\-]\s*[0-9\u0660-\u0669]+)$/);
     var scrBook = mScr ? mScr[1] : scr, scrRange = mScr ? mScr[2].replace(/\s*[\u2014\-]\s*/,'–') : '';
-    var pills = (p.pills||[]).filter(function(x){return x!==scr;}).map(function(x){var t=String(x); if(p.g==='f') t=t.replace('باسمه','باسمها');return '<span class="cbchip">'+esc(t)+'</span>';}).join('');
+    /* ٢٤ ديسمبر ٢٠٢٦: رقم «N آية باسمه» بقى يتحسب من تاب الآيات نفسه، وعدد المواضع بيتقال لوحده */
+    var vN = (p.verses||[]).length;
+    var occN = 0;
+    var firstPill = String((p.pills||[''])[0] || '');
+    var m0 = firstPill.match(/^([0-9\u0660-\u0669]+)/);
+    if (m0 && firstPill.indexOf('باسم') > 0) {
+      occN = parseInt(m0[1].replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); }), 10) || 0;
+    }
+    var pills = (p.pills||[]).map(function(x,i){
+      var t = String(x);
+      if (i === 0 && occN && vN) t = vN + ' آية' + (p.g==='f' ? ' باسمها' : ' باسمه');
+      return t;
+    }).filter(function(x){return x!==scr;}).map(function(x){var t=String(x); if(p.g==='f') t=t.replace('باسمه','باسمها');return '<span class="cbchip">'+esc(t)+'</span>';}).join('');
     var book = scr ? scr.split(' ')[0] : '';
-    var intro = fact('f-name','هويته', esc(p.epi))
+    /* آية مفتاح: لو البيانات مافيهاش آية، نستخدم أول آية من تاب الآيات بدل سطر فاضي */
+    var kv = p.verse || ((p.verses&&p.verses[0]) ? ('«'+p.verses[0][1]+'» ('+p.verses[0][0]+')') : '');
+    var intro = (p.note ? fact('f-other','ملاحظة', esc(p.note)) : '') + fact('f-name','هويته', esc(p.epi))
       + fact('f-time','موضعه في الكتاب', esc(p.kick))
-      + fact('f-refs','الآية المفتاح', esc(p.verse));
+      + fact('f-refs','الآية المفتاح', esc(kv));
     (p.about||[]).forEach(function(s,i){ intro += fact('f-other', i? 'من سيرته ('+(i+1)+')':'من سيرته', ltrn(esc(s))); });
     var voice = (p.voice||[]).map(function(s){return '<p style="margin:0 0 10px">'+esc(s)+'</p>';}).join('');
     var pts = (p.points||[]).map(function(x,i){
@@ -179,22 +196,22 @@
     }
     var nv = (p.verses||[]).length;
     var nvt = nv===1?'آية واحدة':nv===2?'آيتان':nv<=10?nv+' آيات':nv+' آية';
-    var pocc = (p.pills&&p.pills[0]) ? String(p.pills[0]).replace(p.g==='f'?' باسمها':' باسمه','') : '';
-    if (String((p.pills||[''])[0]).indexOf('له سفر باسمه')===0 || !/[0-9]/.test(pocc)) pocc='';
+    var pocc = (occN && vN && occN > vN) ? (occN + ' موضعًا') : '';
     var kcard = '<button class="kcard" id="kcard" type="button">'+D.kico
-      +'<span class="ktx"><b>خريطة القراية</b><small>'+nvt+' كاملة بالنص'+(pocc?' · مختارة من '+pocc+(p.g==='f'?' باسمها':' باسمه'):'')+'</small></span>'
+      +'<span class="ktx"><b>خريطة القراية</b><small>'+nvt+' كاملة بالنص'+(pocc?' · من '+pocc+(p.g==='f'?' باسمها':' باسمه'):'')+'</small></span>'
       +'<i class="chev" aria-hidden="true"></i></button>';
     /* M3: العنوان مرة واحدة — كان في شريط القسم وفي h1. الشريط بقى فاضي والh1 هو العنوان. */
-    return head('')+'<main class="wrap tn view" style="--h:'+(p.h||168)+'"><div class="col">'
+    return head('', '#/b/time')+'<main class="wrap tn view" style="--h:'+(p.h||168)+'"><div class="col">'
       +'<a class="back" href="#/b/time">→ كل الشخصيات</a>'
-      + fig(p.verse, p.epi)
+      + fig(kv, p.epi)
       +'<div class="ch-hero"><div class="era-tag">'+esc(p.kick)+'</div><h1>'+esc(p.name)+'</h1>'
       +''
       +'<span class="cbl">'+(p.books?'<span class="cbchip">الأسفار: '+esc(p.books)+'</span>'+(p.other_books?'<span class="cbchip">مذكور في '+(p.other_books==1?'سفر آخر':p.other_books==2?'سفرين آخرين':p.other_books<=10?p.other_books+' أسفار أخرى':p.other_books+' سفرًا آخر')+'</span>':''):(book?'<a class="cbchip" href="#/b/time">'+esc(book)+'</a>':''))+pills+'</span>'
       +'</div>'
       +'<div class="acts"><button class="act" id="fv" aria-pressed="false">☆ مفضلة</button>'
       +'<button class="act" id="rd" aria-pressed="false">علّم كمقروءة</button>'
-      +'<button class="act" id="cmpb">⇄ قارن</button></div>'
+      /* «قارن» متخفي مؤقتًا: الكود بتاعه مش موجود في أي ملف، والستايل في bc.css لسه مكانه */
+      +'</div>'
       +'<nav class="tabs" id="tabs" aria-label="أقسام الصفحة" data-subbar="">'+tabbar+'</nav>'
       + kcard
       + sec('intro','التعريف','هويته · موضعه · آية مفتاحه','<div class="facts">'+intro+'</div>')
@@ -208,20 +225,73 @@
       +'</div></main>';
   }
 
-  function bind(mode){
-    var root = ROOT || document; var tabs = root.querySelectorAll('#tabs .tab');
+  /* الحفظ على الجهاز للمفضلة والمقروءة */
+  var FAV = 'saints.fav.v1', RD = 'saints.read.v1';
+  function storeRead(k){ try { var a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+  function storeHas(k, id){ return storeRead(k).indexOf(id) >= 0; }
+  function storeToggle(k, id){ var a = storeRead(k), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); try { localStorage.setItem(k, JSON.stringify(a)); } catch(e){} }
+
+  function bind(mode, key){
+    var root = ROOT || document;
+    var tabs = root.querySelectorAll('#tabs .tab');
     Array.prototype.forEach.call(tabs, function(t){ t.addEventListener('click', function(){
       Array.prototype.forEach.call(tabs, function(x){ x.setAttribute('aria-current', x===t?'true':'false'); });
-      Array.prototype.forEach.call(document.querySelectorAll('section.sec'), function(s){
-        s.hidden = (s.getAttribute('data-sec') !== t.getAttribute('data-t'));
+      /* ٢٤ ديسمبر ٢٠٢٦: كان document.querySelectorAll — والأقسام جوه shadow root، فماكانش بيتغيّر حاجة */
+      Array.prototype.forEach.call(root.querySelectorAll('section.sec'), function(s){
+        var on = s.getAttribute('data-sec') === t.getAttribute('data-t');
+        s.hidden = !on;
+        if (on) s.setAttribute('data-open', '1');
       });
+      try { t.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch(e){}
     });});
-    var m = (ROOT||document).querySelector('.moon');
+    /* فتح وقفل الأقسام */
+    Array.prototype.forEach.call(root.querySelectorAll('section.sec > h2 > .sech'), function(b){
+      var sec0 = b.closest('section.sec');
+      if (sec0) b.setAttribute('aria-expanded', sec0.getAttribute('data-open') !== '0' ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        var sec = b.closest('section.sec'); if (!sec) return;
+        var open = sec.getAttribute('data-open') !== '0';
+        sec.setAttribute('data-open', open ? '0' : '1');
+        b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+    });
+    /* فتح وقفل السطور جوه التعريف */
+    Array.prototype.forEach.call(root.querySelectorAll('.fact > .fl'), function(fl){
+      fl.addEventListener('click', function(){
+        var f = fl.parentElement; if (!f) return;
+        var open = f.getAttribute('data-open') !== '0';
+        f.setAttribute('data-open', open ? '0' : '1');
+        fl.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+    });
+    /* خريطة القراية: تفتح تاب الآيات */
+    var kc = root.getElementById('kcard');
+    if (kc) kc.addEventListener('click', function(){
+      var t = root.querySelector('#tabs .tab[data-t="verses"]');
+      if (t) t.click();
+      var sec = root.querySelector('section.sec[data-sec="verses"]');
+      if (sec) { try { sec.scrollIntoView({ block: 'start' }); } catch(e){} }
+    });
+    /* مفضلة ومقروءة */
+    if (key) {
+      var fv = root.getElementById('fv'), rd = root.getElementById('rd');
+      if (fv) {
+        var paintFv = function(){ var on = storeHas(FAV, key); fv.setAttribute('aria-pressed', on ? 'true' : 'false'); fv.textContent = (on ? '★' : '☆') + ' مفضلة'; };
+        paintFv();
+        fv.addEventListener('click', function(){ storeToggle(FAV, key); paintFv(); });
+      }
+      if (rd) {
+        var paintRd = function(){ var on = storeHas(RD, key); rd.setAttribute('aria-pressed', on ? 'true' : 'false'); rd.textContent = on ? '✓ مقروءة' : 'علّم كمقروءة'; };
+        paintRd();
+        rd.addEventListener('click', function(){ storeToggle(RD, key); paintRd(); });
+      }
+    }
+    var m = root.querySelector('.moon');
     if (m) m.addEventListener('click', function(){
       var d = document.documentElement;
       if (d.getAttribute('data-theme')==='dark') d.removeAttribute('data-theme'); else d.setAttribute('data-theme','dark');
     });
-    var moreBtn = (ROOT||document).getElementById('more');
+    var moreBtn = root.getElementById('more');
     if (moreBtn) moreBtn.addEventListener('click', function(){ more(mode); });
   }
 
@@ -234,7 +304,7 @@
       host.innerHTML = '<div class="wrap" style="padding:24px 16px;font-family:var(--head)">… جارٍ التحميل</div>';
       full(k).then(function(p){
         if (!p) { host.innerHTML = home(); bind(); return; }
-        host.innerHTML = page(k); bind();
+        host.innerHTML = page(k); bind(null, k);
       }).catch(function(){ host.innerHTML = '<div class="wrap" style="padding:24px 16px">تعذّر تحميل الصفحة. جرّب تاني.</div>'; });
       window.scrollTo(0,0); return;
     }
