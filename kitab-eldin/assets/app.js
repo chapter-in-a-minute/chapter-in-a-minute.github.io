@@ -332,18 +332,17 @@
     var title = o.title || o.chip || APPNAME;
     var h = '';
     h += '<div class="bar">';
-    h += '<button class="bkhub'+(home?' off':'')+'" id="backBtn" type="button"'+(home?' aria-hidden="true" tabindex="-1"':'')+'>رجوع</button>';
-    h += '<button class="tbtn modebtn" id="themeBtn" type="button" aria-label="تغيير الوضع">'+SUN+'</button>';
-    h += '<button class="tbtn snd top" id="sndTop" type="button" aria-label="صوت تقليب الورق" aria-pressed="true">'+SNDICO+'</button>';
-    h += '<button class="ico idx" id="indexBtn" type="button" aria-label="الفهرس" title="الفهرس">'+IDXICO+'<span class="idxword">الفهرس</span></button>';
-    h += '<div class="titles"><div class="kicker">'+esc(kicker)+'</div><div class="ttl">'+esc(title)+'</div></div>';
-    h += '<button class="tbtn aabtn" id="aaBtn" type="button" aria-label="أدوات العرض" aria-expanded="false">⚙</button>';
-    h += '</div>';
-    h += '<div class="tools" id="barTools">';
-    h += '<div class="toolgroup bawwhlrow" role="group" aria-label="ضبط الكتابة">'
+    /* أبونا ٢٤ ديسمبر: البار = بكرة · لوجو/عنوان · وضع — والصوت والفهرس والأدوات في سطر الأدوات، وبلا رجوع */
+    h += '<div class="toolgroup bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة" style="flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important">'
       +  (window.BAWWhl ? BAWWhl.html('fs', Math.round(st.z / BASE_Z * 140)) + BAWWhl.html('lh', Math.round(st.lh * 1.4 * 10) / 10) : '')
       +  '</div>';
+    h += '<div class="titles"><div class="kicker">'+esc(kicker)+'</div><div class="ttl">'+esc(title)+'</div></div>';
+    h += '<button class="tbtn modebtn" id="themeBtn" type="button" aria-label="تغيير الوضع">'+SUN+'</button>';
+    h += '</div>';
+    h += '<div class="tools" id="barTools">';
     h += '<div class="toolgroup">'
+      +  '<button class="ico idx" id="indexBtn" type="button" aria-label="الفهرس" title="الفهرس">'+IDXICO+'<span class="idxword">الفهرس</span></button>'
+      +  '<button class="tbtn aabtn" id="aaBtn" type="button" aria-label="أدوات العرض" aria-expanded="false">⚙</button>'
       +  '<button class="tbtn" id="searchBtn" type="button">بحث</button>'
       +  '<button class="tbtn snd" id="sndBtn" type="button" aria-label="صوت تقليب الورق" aria-pressed="true">'+SNDICO+'</button>'
       +  '<button class="tbtn" id="topBtn" type="button" aria-label="أعلى الصفحة">↑</button></div>';
@@ -351,7 +350,7 @@
     h += '<div class="scroller" id="barProgress"></div>';
     bar.innerHTML = MOON_CSS + h;
 
-    document.getElementById('backBtn').addEventListener('click', function(e){ e.preventDefault(); backStep(); });
+    var _bkBtn = document.getElementById('backBtn'); if(_bkBtn) _bkBtn.addEventListener('click', function(e){ e.preventDefault(); backStep(); });
     document.getElementById('themeBtn').addEventListener('click', function(){ st.night = document.documentElement.getAttribute('data-theme')!=='dark'; /* ١٧ ديسمبر ٢٠٢٦: العكس من المعروض */ saveSt(); applySettings(); });
     /* ١٨ ديسمبر ٢٠٢٦: متابعة تغيير إعداد النظام والتطبيق مفتوح */
     try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ applySettings(); });}catch(e){}

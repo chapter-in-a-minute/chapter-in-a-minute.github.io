@@ -180,6 +180,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ---------------- header bits ---------------- */
   function bar(title, sub, backHref, tools, cls) {
     return '<div class="appbar' + (cls ? ' ' + cls : '') + '">' +
+      wheelBox() +
       '<a class="bk" href="' + backHref + '" aria-label="رجوع"><span class="bkw">رجوع</span><span class="arr" aria-hidden="true">›</span></a>' +
       '<div class="tt"><b>' + esc(title) + '</b>' + (sub ? '<i>' + esc(sub) + '</i>' : '') + '</div>' +
       (tools || '') +
@@ -190,6 +191,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function homeBar() {
     var titles = (IDX.sections || []).length > 1 ? (IDX.sections || []).map(function (x) { return x.title; }).join(' · ') : '';
     return '<div class="appbar">' +
+      wheelBox() +
       '<a class="bk" href="/" aria-label="رجوع إلى بيت أبويا"><span class="bkw">رجوع</span><span class="arr" aria-hidden="true">›</span></a>' +
       '<div class="tt"><b>الأجبية</b>' + (titles ? '<i>' + esc(titles) + '</i>' : '') + '</div>' +
       toolButtons(null) +
@@ -205,12 +207,19 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     }
     return h + '</div></div>';
   }
+  /* أبونا ٢٤ ديسمبر: البكرة بقت في البار (أقصى اليمين) مش في سطر الأدوات */
+  function wheelBox(s) {
+    s = s || settings();
+    var lhv2 = lhOf(s).v;
+    return '<div class="bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة">' +
+      wheelHTML('fs', 50, 200, 1, (s.fs || 100), '%') +
+      wheelHTML('lh', 1, 2, 0.1, Math.round(lhv2 * 10) / 10, '') +
+      '</div>';
+  }
   function toolButtons(marked, skipNight) {
     var s = settings();
     var lhv = lhOf(s).v;
     return '<div class="tools">' +
-      wheelHTML('fs', 50, 200, 1, (s.fs || 100), '%') +
-      wheelHTML('lh', 1, 2, 0.1, Math.round(lhv * 10) / 10, '') +
       (skipNight ? '' : '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="تغيير الوضع">' + (s.night ? '☀' : '☾') + '</button>') +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
       '</div>';
