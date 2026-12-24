@@ -99,3 +99,8 @@ html body header#bar .brow .bkpill{flex:0 0 auto!important;width:44px!important;
   html body header#bar .brow .bawwhlrow{width:84px!important;min-width:84px!important;min-height:26px!important}
   html body header#bar .brow{min-height:60px!important}
 }
+/* ٣٢٠/٣٦٠: البكرتين لازم يدخلوا في ٨٤px — ٤٢px لكل بكرة من غير فراغ */
+@media (max-width:360px){
+  html body header#bar .brow .bawwhlrow .bawwhlpair{gap:0!important;justify-content:center!important;width:84px!important}
+  html body header#bar .brow .bawwhlrow .whl{width:42px!important;min-width:42px!important}
+}
