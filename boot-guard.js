@@ -144,3 +144,20 @@
   }, true);
   addEventListener('unhandledrejection', function () { setTimeout(fail, 1500); });
 })();
+
+/* ---- بوابة التخطيط الواسع (٢٤ ديسمبر ٢٠٢٦) ----
+   كل تطبيقات البيت بتحمّل الملف ده، فبنستخدمه يحمّل /shared/ui/wide.js مرة واحدة.
+   الملف ده بيحط data-wide على <html> للأجهزة اللي مفيهاش لمس خالص بس، فالتخطيط
+   الواسع (عمود تنقل، ٣ أعمدة) بيتفعّل على الديسكتوب، والآيباد — باللمس أو بكيبورد
+   ماجيك/تراكباد — بيفضل على تخطيط الموبايل. لو الملف ما اتحمّلش، مفيش data-wide،
+   والتخطيط بيفضل تخطيط الموبايل — أأمن ناحية اللي أبونا طلبه. */
+(function () {
+  try {
+    if (window.__wideGate) return;
+    window.__wideGate = true;
+    var s = document.createElement('script');
+    s.src = '/shared/ui/wide.js';
+    s.async = false;
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) { }
+})();
