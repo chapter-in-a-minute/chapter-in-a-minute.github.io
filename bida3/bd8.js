@@ -22,7 +22,12 @@
     cur.className = 'bd-cur';
     cur.setAttribute('role', 'banner');
 
+    /* ٢٤ ديسمبر ٢٠٢٦: من اليمين — بكرة · رجوع · لوجو · عنوان · وضع */
+    var whl = view.querySelector('.bargrid-whl');
+    if (whl) cur.appendChild(whl);
     if (back) cur.appendChild(back);
+    var logo = hdr.querySelector('img.bargrid-logo');
+    if (logo) cur.appendChild(logo);
 
     var t = document.createElement('span');
     t.className = 'bd-cur-t';

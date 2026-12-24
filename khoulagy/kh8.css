@@ -193,3 +193,18 @@ html body #view#view#view#view header.top.bargrid h1{font-size:16px!important;ma
 html body #view#view#view#view header.top.bargrid img{display:block!important;margin-inline-start:10px!important}
 html body #view#view#view#view header.top.bargrid img{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;outline:0!important;width:26px!important;height:26px!important;border-radius:6px!important}
 html body #view#view#view#view header.top.bargrid img{display:none!important}
+/* ٢٤ ديسمبر ٢٠٢٦: اللوجو يرجع ٢٦×٢٦ والعنوان يتظبط على المساحة (مفيش حذف) */
+html body #view#view#view#view header.top.bargrid{gap:8px!important;padding:6px 12px!important}
+html body #view#view#view#view header.top.bargrid img{display:block!important;flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;margin:0!important;border-radius:6px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;transform:none!important;position:static!important}
+html body #view#view#view#view header.top.bargrid h1{flex:1 1 auto!important;min-width:0!important;margin:0!important;padding:0!important;font-size:14px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:right!important;position:static!important;inset:auto!important}
+html body #view#view#view#view header.top.bargrid h1{font-size:12.5px!important;max-width:114px!important}
+html body #view#view#view#view header.top.bargrid{margin:0!important;width:100%!important;max-width:none!important;border-radius:0!important;box-sizing:border-box!important}
+html body #view#view#view#view header.top.bargrid h1{max-width:none!important;font-size:13px!important}
+html[data-theme="day"] body #view#view#view#view header.top.bargrid img,html body #view#view#view#view header.top.bargrid img{border:0!important;box-shadow:none!important;outline:0!important;background:none!important}
+html body #view#view#view#view header.top.bargrid{direction:rtl!important}
+html body #view#view#view#view header.top.bargrid .bargrid-whl{order:1!important}
+html body #view#view#view#view header.top.bargrid .bk{order:2!important}
+html body #view#view#view#view header.top.bargrid img{order:3!important}
+html body #view#view#view#view header.top.bargrid h1{order:4!important}
+html body #view#view#view#view header.top.bargrid .hthm{order:5!important}
+html body #view#view#view#view header.top.bargrid h1{font-size:11px!important;line-height:1.1!important}
