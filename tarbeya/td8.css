@@ -87,3 +87,6 @@ html body #backBtn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):n
 .bawwhlrow{color:#f7e6c2!important}
 .bawwhlrow .whl{color:inherit!important}
 html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .trow.bawwhlrow{justify-content:center!important}
+
+/* البكرة: عنصر ثابت واحد بيتنقل بين الرسمات — لازم يفضل صف أفقي */
+.bawwhlrow .bawwhlpair{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important}

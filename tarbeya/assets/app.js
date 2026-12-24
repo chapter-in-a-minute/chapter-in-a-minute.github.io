@@ -154,15 +154,14 @@
     h += '<span class="sp"></span>';
     h += '<button class="ico" id="themeBtn" type="button" aria-label="تغيير الوضع">'+SUN+'</button>';
     h += '</div>';
-    h += '<div class="trow bawwhlrow" role="group" aria-label="ضبط الكتابة">';
-    h += (window.BAWWhl ? BAWWhl.html('fs', Math.round(zoom() / 1.3 * 140)) + BAWWhl.html('lh', Math.round(lh() * 1.4 * 10) / 10) : '');
-    h += '</div>';
+    h += '<div class="trow bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة"></div>';
     if(opts.search){
       h += '<div class="srow"><span class="mag">'+MAG+'</span>'
         +  '<input id="q" type="search" enterkeyhint="search" autocomplete="off" '
         +  'placeholder="ابحث في كل الكتاب: درس، عنوان، آية…" aria-label="ابحث في كل الكتاب" value="'+esc(opts.q||'')+'"></div>';
     }
     bar.innerHTML = MOON_CSS + h;
+    mountWheel();
     document.getElementById('themeBtn').addEventListener('click', toggleTheme);
     document.getElementById('searchBtn').addEventListener('click', function(){
       if(location.hash === '#/' ){ var q=document.getElementById('q'); if(q){ q.focus(); q.select(); } }
@@ -176,17 +175,6 @@
     }
     if(lhB) lhB.addEventListener('click', cycleLH);
     syncTools();
-    /* البكرة: نداء init واحد بس (حارس window.__tw) — أبونا ٢٤ ديسمبر ٢٠٢٦ */
-    (function wireWheel(n){
-      if (window.__tw) return;
-      var w0x = document.querySelector('.whl');
-      if (!window.BAWWhl || !w0x) { if (n < 20) setTimeout(function(){ wireWheel(n+1); }, 150); return; }
-      window.__tw = 1;
-      try {
-        BAWWhl.init(document, function(k,v){ if (window.__bawApply) window.__bawApply(k,v); });
-        window.__tst = w0x.scrollTop;
-      } catch (e) { window.__terr = e.message; }
-    })(0);
     var q = document.getElementById('q');
     if(q){ q.addEventListener('input', function(){ onSearch(q.value); }); }
     chipT.textContent = opts.chip || '';
@@ -237,9 +225,48 @@
     if (k === 'fs') setZoom(v / 140 * 1.3);
     else { var n = Math.round(v / 1.4 * 10) / 10; applyLH(n); store('td3-lh', String(n)); syncTools(); }
   };
+  /* ---------- البكرة: عنصر واحد ثابت، init مرة واحدة ---------- */
+  var __wheelNode = null, __wsync = false;
+  function mountWheel(){
+    var row = document.getElementById('bawWheelRow');
+    if (!row || !window.BAWWhl) return;
+    if (!__wheelNode){
+      __wheelNode = document.createElement('div');
+      __wheelNode.className = 'bawwhlpair';
+      __wheelNode.innerHTML = BAWWhl.html('fs', Math.round(zoom() / 1.3 * 140)) + BAWWhl.html('lh', Math.round(lh() * 1.4 * 10) / 10);
+      window.__tw = (window.__tw || 0) + 1;
+      try { BAWWhl.init(__wheelNode, function(k,v){ if (window.__bawApply) window.__bawApply(k,v); }); }
+      catch (e) { window.__terr = e.message; }
+      var w0 = __wheelNode.querySelector('.whl'); window.__tst = w0 ? w0.scrollTop : -1;
+    }
+    row.appendChild(__wheelNode);
+    syncWheel();
+  }
+  function syncWheel(){
+    if (!__wheelNode || __wsync) return;
+    __wsync = true;
+    try {
+      putW('fs', Math.round(zoom() / 1.3 * 140));
+      putW('lh', Math.round(lh() * 1.4 * 10) / 10);
+    } finally { __wsync = false; }
+  }
+  function putW(kind, real){
+    var b = __wheelNode.querySelector('.whl[data-whl="' + kind + '"]');
+    if (!b) return;
+    var inner = b.querySelector('.whl-in');
+    if (!inner || !inner.children.length) return;
+    var H = inner.children[0].offsetHeight;
+    if (!H) return;
+    var shown = kind === 'lh' ? Math.round((real / 1.4) * 10) / 10 : Math.round(real / 1.4);
+    var min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+    var idx = Math.max(0, Math.min(inner.children.length - 1, Math.round((shown - min) / step)));
+    b.setAttribute('aria-valuenow', String(real));
+    if (Math.abs(b.scrollTop - idx * H) > 1) b.scrollTop = idx * H;
+  }
   function syncTools(){
     var p = document.getElementById('zPct'); if(p) p.textContent = Math.round(zoom()*100)+'%';
     var b = document.getElementById('lhBtn'); if(b) b.textContent = '↕ ' + lh().toFixed(2).replace(/0$/,'').replace(/\.$/,'');
+    syncWheel();
   }
 
   /* ---------- رسم الشاشات ---------- */
