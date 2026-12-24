@@ -50,9 +50,16 @@
   flex: 0 0 auto;
 }
 
-[data-ui="v2"] #app header.top .btxt {
+[data-ui="v2"] #app header.top .btxt,
+[data-ui="v2"] #app header.top .htxt {
   display: block;
   min-inline-size: 0;
+}
+
+/* ٢٤ ديسمبر ٢٠٢٦ (المرحلة ٣): العنوان بقى أخو العلامة مش جواها، عشان على الديسكتوب
+   ينتقل هو والأدوات لهيدر المحتوى والعلامة وسطر الإشراف يفضلوا في العمود اليمين. */
+[data-ui="v2"] #app header.top .htxt {
+  flex: 1 1 auto;
 }
 
 [data-ui="v2"] #app header.top h1 {
@@ -117,8 +124,7 @@
   display: none;
 }
 
-/* ---------- ٢ · سطر التاريخ ---------- */
-[data-ui="v2"] #app .dateline {
+/* ---------- ٢ · سطر التاريخ ---------- */[data-ui="v2"] #app .dateline {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -456,8 +462,13 @@
 
 [data-ui="v2"] #sr .srow {
   display: flex;
+  /* hub.css كان بيحطها column، وhub3 بتحط align-items:center — فالسطر كان بيطلع
+     الاسم فوق والعدد تحته، والاتنين في نص الشاشة. صف واحد: الاسم يمين والعدد شمال. */
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: var(--sp-3);
+  gap: var(--sp-2) var(--sp-3);
   min-block-size: var(--row-min);
   padding: var(--sp-2) var(--sp-3);
   border-block-end: var(--border) solid var(--c-divider);
@@ -472,6 +483,8 @@
 
 [data-ui="v2"] #sr .sn {
   display: block;
+  flex: 1 1 60%;
+  min-inline-size: 0;
   font-size: var(--fs-ui);
   line-height: var(--lh-ui);
   font-weight: 600;
@@ -479,6 +492,8 @@
 
 [data-ui="v2"] #sr .sd {
   display: block;
+  flex: 0 1 auto;
+  max-inline-size: 45%;
   font-size: var(--fs-meta);
   line-height: var(--lh-meta);
   color: var(--c-secondary);
@@ -519,6 +534,13 @@
   font-size: var(--fs-meta);
   line-height: var(--lh-meta);
   color: var(--c-secondary);
+}
+
+/* زر «عرض المزيد»: فعل واحد تحت النتايح، بارتفاع هدف لمس ٤٤px */
+[data-ui="v2"] #sr .smore {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--sp-2) var(--sp-4);
 }
 
 /* ---------- شريط التنقل ٦٤px ---------- */
@@ -681,13 +703,41 @@
     color: var(--c-text);
   }
 
+  /* ٢٤ ديسمبر ٢٠٢٦ (المرحلة ٣ · H1): على الديسكتوب الترويسة بتمتد على العمودين —
+     العلامة وسطر الإشراف في العمود اليمين، والعنوان والأدوات في هيدر المحتوى،
+     وسطر التاريخ تحت العنوان في نفس عمود القراءة. */
+  [data-ui="v2"] #app header.top {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    column-gap: var(--sp-8);
+    row-gap: var(--sp-1);
+    align-items: start;
+    inline-size: auto;
+    margin-inline: 0;
+    padding: var(--sp-4) 0 0;
+    background: transparent;
+    color: var(--c-text);
+  }
+
   [data-ui="v2"] #app header.top .hwrap {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: var(--sp-2);
-    min-block-size: 0;
-    text-align: start;
+    display: contents;
+  }
+
+  [data-ui="v2"] #app header.top .brand {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  [data-ui="v2"] #app header.top .htxt {
+    grid-column: 2;
+    grid-row: 1;
+    inline-size: 100%;
+    max-inline-size: 680px;
+    margin-inline: auto;
+    padding-inline-end: calc(var(--hit-min) * 2 + var(--sp-2));
   }
 
   [data-ui="v2"] #app header.top h1 {
@@ -696,6 +746,8 @@
   }
 
   [data-ui="v2"] #app header.top p#subline {
+    grid-column: 1;
+    grid-row: 2;
     text-align: start;
     color: var(--c-secondary);
     padding-block: 0;
@@ -712,20 +764,29 @@
   }
 
   [data-ui="v2"] #app header.top .tools {
-    order: -1;
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+    justify-self: end;
+    align-self: start;
+    /* محاذاة الأدوات على نفس حد عمود القراءة (٦٨٠px) */
+    margin-inline-end: max(0px, calc((100% - 680px) / 2));
   }
 
   [data-ui="v2"] #app .dateline {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 2;
     justify-content: flex-start;
-    align-self: end;
+    align-self: start;
+    inline-size: 100%;
+    max-inline-size: 680px;
+    margin-inline: auto;
     padding-block: 0;
   }
 
   [data-ui="v2"] #app .qwrap {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 3;
     max-inline-size: 680px;
     margin-inline: auto;
     inline-size: 100%;
@@ -733,12 +794,15 @@
 
   [data-ui="v2"] #sr {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 4;
+    max-inline-size: 680px;
+    margin-inline: auto;
+    inline-size: 100%;
   }
 
   [data-ui="v2"] #home {
     grid-column: 2;
-    grid-row: 4 / -1;
+    grid-row: 5 / -1;
     max-inline-size: 680px;
     margin-inline: auto;
     inline-size: 100%;
@@ -850,10 +914,19 @@
   }
 }
 
-/* ---------- شبكة الأقسام: كل صف بياخد نفس حد القراءة ---------- */
+/* ---------- شبكة الأقسام: تلاتة في الصف على الديسكتوب (نفس قاعدة البريف) ---------- */
 @media (min-width: 64em) {
   [data-ui="v2"] #app .mlist.g2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- ٣٢٠px: شريط التنقل يفضل ٦٤px من غير ما الكلمات تلفّ لسطرين ---------- */
+@media (max-width: 359px) {
+  [data-ui="v2"] .tabbar .tb {
+    padding: 6px 2px;
+    font-size: 0.75rem;
+    line-height: 1.3;
   }
 }
 
@@ -880,7 +953,7 @@
    («افتح الخطة») وبعدها سطرين (اسم السفر + الإصحاح) فكانت البطاقة تكبر ٢٣px.
    الحجز هنا بيخلي الارتفاع النهائي من أول رسم، من غير أي تغيير في الشكل النهائي. */
 [data-ui="v2"] #app .dateline {
-  min-block-size: calc(2lh + 0.4em + var(--sp-1));
+  min-block-size: calc(1lh + var(--sp-1));
 }
 [data-ui="v2"] #app .tcard:not(.wide) .tv {
   min-block-size: 2lh;
