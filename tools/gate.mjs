@@ -30,7 +30,8 @@ const APPS = [
   /* ٢٤ ديسمبر ٢٠٢٦: تطبيقات عندها sw.js في الشجرة وكانت برّه البوابة، فختمها مكانش بيتفحص
      (الناشر كان بيرفع بصمة sw.js بالإيد). صيغتها أقدم من shield v1، فبتتفحص على الختم بس — زي bida3. */
   { app: 'tarbeya', sw: 'tarbeya/sw.js', scope: '/tarbeya/', prefixes: ['td3-'], stampOnly: true },
-  { app: 'apps', sw: 'apps/sw.js', scope: '/apps/', prefixes: ['apps-shell-'], stampOnly: true }
+  { app: 'apps', sw: 'apps/sw.js', scope: '/apps/', prefixes: ['apps-shell-'], stampOnly: true },
+  { app: 'riyada10', sw: 'riyada10/sw.js', scope: '/riyada10/', prefixes: ['riyada10-'], stampOnly: true }
 ];
 
 // تطبيقات بتتنشر من مكان تاني: ملفاتها مش في الشجرة (git log --all على مساراتها فاضي)،
@@ -64,16 +65,20 @@ function stampCheck(root, a) {
   const swFile = path.join(root, a.sw);
   const dir = path.dirname(swFile);
   const htmlFile = path.join(dir, 'index.html');
-  if (!fs.existsSync(swFile) || !fs.existsSync(htmlFile)) return;
+  /* ٢٤ ديسمبر ٢٠٢٦: ممنوع الفحص الصامت. أي تطبيق في APPS مالوش index.html أو مالوش ختم
+     كان بيرجع من هنا من غير ما يسجّل حاجة، فتقرير البوابة كان يبان أنضف مما هو. */
+  if (!ok(`stamp:${a.app}: index.html جانب sw.js`, fs.existsSync(htmlFile), 'مفيش index.html')) return;
+  if (!ok(`stamp:${a.app}: sw.js موجود`, fs.existsSync(swFile), 'مفيش sw.js')) return;
   const sw = fs.readFileSync(swFile, 'utf8');
   /* ٢٤ ديسمبر ٢٠٢٦: نفس صيغ الختم الخمسة اللي في tools/stamp.mjs.
      قبل كده كانت تلاتة بس، فـ`var BUILD` (تربية) كان بيعدّي من غير فحص ويسجّل 0/0. */
   const m = sw.match(/const BUILD = '([^']+)';/) || sw.match(/const V='([^']+)';/)
     || sw.match(/var VERSION = '([^']+)';/) || sw.match(/const VERSION = '([^']+)';/)
     || sw.match(/var BUILD = '([^']+)';/);
-  if (!m) return;
+  if (!ok(`stamp:${a.app}: ختم في sw.js`, !!m, 'مفيش BUILD / V / VERSION')) return;
   const h = fs.readFileSync(htmlFile, 'utf8');
   const mm = h.match(/<meta name="app-build" content="([^"]*)">/);
+  if (!ok(`stamp:${a.app}: app-build في الصفحة`, !!mm, 'مفيش <meta name="app-build">')) return;
   if (!mm) return;
   ok(`stamp:${a.app}: الختم مطابق للـBUILD`, mm[1] === m[1], `app-build="${mm[1]}" BUILD="${m[1]}"`);
 }
@@ -221,7 +226,8 @@ async function fixCardCheck(root, a) {
   const src = fs.readFileSync(f, 'utf8');
   const m = src.match(/function fix\(\)\{[\s\S]*?\}<\/script>/);
   const tag = `fix:${a.app}`;
-  if (!m) return; // التطبيق ده مالوش صفحة طوارئ جوه الـSW
+  if (!m) { /* مش فشل — التطبيق مالوش صفحة طوارئ جوه الـSW — بس لازم يبان في التقرير */
+    console.log(`  · fix:${a.app}: مفيش صفحة طوارئ جوه الـSW — مش فحص`); return; }
   const code = m[0].replace(/<\/script>$/, '');
   const deleted = [], unreg = [];
   const scope = ORIGIN + a.scope;

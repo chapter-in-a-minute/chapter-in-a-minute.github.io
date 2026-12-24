@@ -1,5 +1,8 @@
 /* خدمة العمل بدون إنترنت — رياضة 10 دقائق */
-var CACHE = 'riyada10-v1';
+/* ٢٤ ديسمبر ٢٠٢٦: ختم بيلد — نفس قيمة app-build في index.html، والكاش بيتغيّر معاه.
+   قبل كده الصفحة كان فيها ختم والـSW لأ، فالكاش عمره ما اتدوّر مع بيلد. */
+var BUILD = 'riyada10-20261219-v1';
+var CACHE = 'riyada10-' + BUILD;
 var FILES = ['./', './index.html', './app.css', './data.js', './app.js',
   './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
