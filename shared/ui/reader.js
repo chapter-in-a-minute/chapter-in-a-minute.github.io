@@ -390,7 +390,9 @@
       measureLift();
     }
     if (window.ResizeObserver) new ResizeObserver(reserve).observe(tools);
-    requestAnimationFrame(measureLift);
+    requestAnimationFrame(function () { hideChrome(); measureLift(); });
+    setTimeout(hideChrome, 250);
+    setTimeout(hideChrome, 1200);
     if (window.MutationObserver) {
       new MutationObserver(function () { measureLift(); })
         .observe(document.body, { childList: true, subtree: false });
@@ -454,6 +456,7 @@
       },
       destroy: function () {
         root.innerHTML = '';
+        hiddenChrome.forEach(function (p) { p[0].style.display = p[1]; });
         document.documentElement.style.removeProperty('--up-toast-lift');
       }
     };
@@ -500,6 +503,18 @@
       }).join('') + '</ol>';
     }
 
+    /* أدوات عايمة على حرف الشاشة (زرار التكبير في v7) بتتشال في صفحات القراءة. */
+    var hiddenChrome = [];
+    function hideChrome() {
+      ['#v7z', '.top-btn'].forEach(function (sel) {
+        var n = document.querySelector(sel);
+        if (!n || n.__brHidden) return;
+        n.__brHidden = 1;
+        hiddenChrome.push([n, n.style.display]);
+        n.style.setProperty('display', 'none', 'important');
+      });
+    }
+    hideChrome();
     paint();
     api.update(opts);
     reserve();

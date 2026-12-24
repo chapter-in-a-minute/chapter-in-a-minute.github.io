@@ -929,7 +929,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
            عشان الحركات (النجم/الكسرة) ما تتقطعش عن حروفها */
         var scriptMode = (COPMODE === 'script' && sc) || !row.cop.length;
         var body = scriptMode ? sc : row.cop.join(' ');
-        cp = '<div class="c2col c2cp' + (scriptMode ? ' cop' : '') + '"><p' + (scriptMode ? ' dir="ltr"' : '') + '>'
+        cp = '<div class="c2col c2cp' + (scriptMode ? ' cop' : '') + '"><p' + (scriptMode ? ' lang="cop" dir="ltr"' : '') + '>'
            + (scriptMode ? esc(body) : renderPara(body)) + '</p></div>';
       }
       if (ar && cp) two = true;
@@ -1170,27 +1170,27 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function readerView(secId, partId, idx) {
     var sec = sectionOf(secId), p = partOf(secId, partId);
     if (!sec || !p) return '<div class="empty">القسم غير موجود. <a href="#/">ارجع للبيت</a></div>';
-    var h = bar(p.title, p.sub || '', '#/p/' + secId + '/' + partId, toolButtons(null));
-    var navLbl = 'الساعات';
-    h += '<div class="rdtop"><div class="rdparts" id="rdparts"></div></div>';
-    /* سطر تعريفي في أول صفحة من القداس: بيوضّح إن قداس الموعوذين واحد في التلاتة */
-    if (!(idx || 0) && p.note) h += '<div class="rdnote">' + esc(p.note) + '</div>';
-    h += '<div class="reading" id="reading"><div class="loading">بنجهّز الصفحة…</div></div>';
-    h += '<div class="rdtools">' +
-      '<button class="rdidx" type="button" data-rd="toc">الفهرس</button>' +
-      '<button class="rdidx" type="button" data-rd="find">بحث في الصفحة</button>' +
-      '<button class="rdidx" type="button" data-rd="share">مشاركة</button>' +
-      '<button class="rdidx" type="button" data-rd="lh" id="rdlh">تباعد: ' + lhOf(settings()).n + '</button>' +
-      '<button class="rdidx' + (settings().cols === 'one' ? '' : ' on') + '" type="button" data-rd="cols" id="rdcols">' + (settings().cols === 'one' ? 'عمود واحد' : 'عمودان') + '</button>' +
-      '<button class="rdidx' + (settings().snd ? ' on' : '') + '" type="button" data-rd="snd" id="rdsnd">' + (settings().snd ? 'الصوت: مفتوح' : 'الصوت: مسكوت') + '</button></div>' +
-      '<div class="rdfind" id="rdfind" hidden><input id="rdfq" type="search" placeholder="دوّر في الصفحة دي…" aria-label="بحث في الصفحة"><button type="button" class="rdidx" data-rd="findgo">دوّر</button><span id="rdfn"></span></div>';
-    h += '<div class="rdsheet" id="rdsheet" hidden><div class="rdsheet-in"><div class="rdsheet-h"><b>الفهرس</b><button class="inl-x" type="button" data-rd="toc">إغلاق</button></div><div id="rdtoc"></div></div></div>';
-    h += '<div class="pager rdpager">' +
-      '<button class="rdbtn" type="button" data-rd="prev">‹ السابق</button>' +
-      '<button class="rdbtn" type="button" data-rd="next">التالي ›</button></div>';
+    /* R1 (الموجة الرابعة): سطح القراءة المشترك. الرسم القديم محفوظ بـ?reader=old */
+    if (khOld() || !window.BAReader) {
+      var h = bar(p.title, p.sub || '', '#/p/' + secId + '/' + partId, toolButtons(null));
+      h += '<div class="rdtop"><div class="rdparts" id="rdparts"></div></div>';
+      if (!(idx || 0) && p.note) h += '<div class="rdnote">' + esc(p.note) + '</div>';
+      h += '<div class="reading" id="reading"><div class="loading">بنجهّز الصفحة…</div></div>';
+      h += '<div class="rdtools"><button class="rdidx" type="button" data-rd="toc">الفهرس</button>' +
+        '<button class="rdidx" type="button" data-rd="find">بحث في الصفحة</button>' +
+        '<button class="rdidx" type="button" data-rd="share">مشاركة</button>' +
+        '<button class="rdidx' + (settings().cols === 'one' ? '' : ' on') + '" type="button" data-rd="cols">' + (settings().cols === 'one' ? 'عمود واحد' : 'عمودان') + '</button>' +
+        '<button class="rdidx' + (settings().snd ? ' on' : '') + '" type="button" data-rd="snd">' + (settings().snd ? 'الصوت: مفتوح' : 'الصوت: مسكوت') + '</button></div>';
+      h += '<div class="rdfind" id="rdfind" hidden><input id="rdfq" type="search" placeholder="دوّر في الصفحة دي…" aria-label="بحث في الصفحة"><button type="button" class="rdidx" data-rd="findgo">دوّر</button><span id="rdfn"></span></div>';
+      h += '<div class="rdsheet" id="rdsheet" hidden><div class="rdsheet-in"><div class="rdsheet-h"><b>الفهرس</b><button class="inl-x" type="button" data-rd="toc">إغلاق</button></div><div id="rdtoc"></div></div></div>';
+      h += '<div class="pager rdpager"><button class="rdbtn" type="button" data-rd="prev">‹ السابق</button><button class="rdbtn" type="button" data-rd="next">التالي ›</button></div>';
+      pendingReader = { sec: secId, part: partId, idx: idx || 0 };
+      return h;
+    }
     pendingReader = { sec: secId, part: partId, idx: idx || 0 };
-    return h;
+    return '<div id="brHost" class="brhost"></div>';
   }
+
 
   function partsList(sec, curId, lbl) {
     var h = '<div class="rdtoc-h">' + esc(lbl) + ' <span>' + (sec.parts || []).length + '</span></div>';
@@ -1292,7 +1292,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       RD._pi = i;
       var old = document.querySelector('.rdghost');
       if (old && old.parentNode) old.parentNode.removeChild(old);
-      box.innerHTML = pageHead(pg, i) + html + pageFoot(pg, i);
+      /* R4: الرأس المكرر (اسم القداس + رقم الصفحة) اتشال من المقال — سطح القراءة بيعرضهم
+         في سطر التوجيه. مفتاح الأدوار (الكاهن/الشماس/الشعب) بيفضل زي ما هو. */
+      var headHTML = document.getElementById('brHost') ? legendHTML() : pageHead(pg, i);
+      box.innerHTML = headHTML + html + pageFoot(pg, i);
       /* مفتاح الأدوار بيتحط تحت عنوان القطعة، مش فوقه: العنوان الأول زي الكتاب */
       var lg0 = box.querySelector('.legend'), bar0 = box.querySelector('.bd-sech');
       if (lg0 && bar0 && bar0.parentNode) bar0.parentNode.insertBefore(lg0, bar0.nextSibling);
@@ -1305,6 +1308,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       }
       var st = document.querySelector('[data-act="mark"]');
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
+      brSync();
+      plainHeads();
     };
     if (pg.b) {
       paint(renderBlocks(pg.t, pg.b, pg.src, pg.t));
@@ -1319,6 +1324,101 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       paint(renderItem(item));
       buildToc();
     }).catch(function () { box.innerHTML = '<div class="empty">النص ما اتحمّلش. جرّب تفتح الصفحة تاني.</div>'; });
+  }
+
+  /* ---------- R1: تركيب سطح القراءة المشترك في الخولاجي ---------- */
+  var BR = null;
+  function khOld() { try { return /[?&]reader=old/.test(location.search); } catch (e) { return false; } }
+  function plainHeads() {
+    var box = document.getElementById('reading');
+    if (!box || !document.getElementById('brHost')) return;
+    var host = document.querySelector('[data-reader]');
+    var dark = host && host.getAttribute('data-theme') === 'dark';
+    var line = dark ? 'rgba(250,244,233,.2)' : 'rgba(36,28,26,.14)';
+    box.querySelectorAll('.bd-sech').forEach(function (el) {
+      el.style.setProperty('border', '0', 'important');
+      el.style.setProperty('border-bottom', '1px solid ' + line, 'important');
+      el.style.setProperty('border-radius', '0', 'important');
+      el.style.setProperty('box-shadow', 'none', 'important');
+      el.style.setProperty('background', 'none', 'important');
+      el.style.setProperty('justify-content', 'flex-start', 'important');
+      el.style.setProperty('padding', '10px 0 6px', 'important');
+      el.style.setProperty('color', 'inherit', 'important');
+      el.querySelectorAll('*').forEach(function (c) {
+        c.style.setProperty('box-shadow', 'none', 'important');
+        c.style.setProperty('border', '0', 'important');
+        c.style.setProperty('background', 'none', 'important');
+      });
+    });
+  }
+  function mountBR(spec) {
+    var host = document.getElementById('brHost');
+    if (!host || !window.BAReader || khOld()) return false;
+    var art = document.createElement('div');
+    art.className = 'reading';
+    art.id = 'reading';
+    var st0 = settings();
+    BR = window.BAReader.mount({
+      root: host,
+      appId: 'khoulagy',
+      title: 'الخولاجي',
+      back: { href: '#/', label: 'رجوع إلى الخولاجي' },
+      section: { id: spec.sec, title: 'الخولاجي' },
+      position: { index: 0, total: 0, label: '' },
+      index: { href: '#/', items: [] },
+      prev: { disabled: true },
+      next: { disabled: true },
+      actions: {
+        search: true, share: true,
+        sound: { on: !!st0.snd, onToggle: function () { var s2 = settings(); s2.snd = !s2.snd; setSettings(s2); } }
+      },
+      initial: { font: st0.fs || 100, spacing: lhNow(), theme: st0.night ? 'dark' : 'light' },
+      apply: {
+        font: function (pct) { var s2 = settings(); s2.fs = pct; setSettings(s2); },
+        spacing: function (v) { var s2 = settings(); s2.lhv = v; setSettings(s2); },
+        theme: function (m) {
+          var s2 = settings();
+          s2.night = (m === 'dark') || (m === 'auto' && sysDark());
+          setSettings(s2);
+        }
+      },
+      more: [{ label: 'عمود واحد / عمودان', onClick: function () { toggleCols(); } }],
+      article: art,
+      onPrev: function () { readerGo(-1); },
+      onNext: function () { readerGo(1); }
+    });
+    return true;
+  }
+  function toggleCols() {
+    var s2 = settings();
+    s2.cols = (s2.cols === 'one') ? 'two' : 'one';
+    setSettings(s2);
+    applyCols(s2.cols);
+    if (RD) showPage(RD.i);
+  }
+  function brSync() {
+    if (!BR || !RD) return;
+    var part = (RD.parts || [])[RD.pi] || { from: 0, to: RD.pages.length - 1 };
+    var items = [];
+    (RD.parts || []).forEach(function (pt) {
+      for (var i = pt.from; i <= pt.to; i++) {
+        items.push({
+          title: (RD.pages[i] && RD.pages[i].t) || ('صفحة ' + (i + 1)),
+          href: '#/r/' + RD.sec + '/' + RD.part + '/' + i,
+          current: i === RD.i,
+          group: pt.title || ''
+        });
+      }
+    });
+    BR.update({
+      title: RD.partTitle || 'الخولاجي',
+      section: { id: RD.sec, title: (RD.parts[RD.pi] || {}).title || RD.partTitle || 'الخولاجي' },
+      position: { index: RD.i, total: RD.pages.length, label: (RD.i - part.from + 1) + ' من ' + (part.to - part.from + 1) },
+      index: { href: '#/p/' + RD.sec + '/' + RD.part, title: 'فهرس ' + (RD.partTitle || ''), items: items },
+      prev: { disabled: RD.i <= part.from, href: '#/r/' + RD.sec + '/' + RD.part + '/' + Math.max(part.from, RD.i - 1), label: 'السابق' },
+      next: { disabled: RD.i >= part.to, href: '#/r/' + RD.sec + '/' + RD.part + '/' + Math.min(part.to, RD.i + 1), label: 'التالي' },
+      actions: { search: true, share: true, sound: { on: !!settings().snd, onToggle: function () { var s2 = settings(); s2.snd = !s2.snd; setSettings(s2); } } }
+    });
   }
 
   function readerBoot(spec) {
@@ -1355,6 +1455,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
           RD.parts = gr; RD.svc = 0; RD.pi = partIndexOf(RD.i);
         }
       }
+      mountBR(spec);
       showPage(RD.i);
     });
   }
@@ -1455,7 +1556,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       if (!seg) continue;
       if (i % 2 === 0) { out += escT(seg); continue; }
       out += /^[\u2C80-\u2CFF\u03E2-\u03EF]/.test(seg)
-        ? '<span class="cop" dir="ltr">' + esc(seg) + '</span>'
+        ? '<span class="cop" lang="cop" dir="ltr">' + esc(seg) + '</span>'
         : '<span class="lat" dir="ltr">' + esc(seg) + '</span>';
     }
     return out;
