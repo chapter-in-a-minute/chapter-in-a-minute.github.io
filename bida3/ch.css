@@ -43,7 +43,7 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
 }
 
 /* ---------- ٣) الأزرار السريعة والرجوع: pill بإطار hairline ---------- */
-html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-qb,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-bk{
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-qb,html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-bar .aqt-bk{
   background:var(--ch-card)!important;background-image:none!important;
   border:1.5px solid var(--ch-hair)!important;border-width:1.5px!important;
   border-radius:var(--ch-pill)!important;
@@ -51,6 +51,9 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
   box-shadow:var(--ch-sh)!important;
 }
 /* B2: اتشال — كان بيفرض #800020 على عنوان الستارة فوق خلفية عنابية (1.01:1) */
+/* B2 (المرحلة ١): نفس القاعدة كانت بتضرب كمان زر الرجوع اللي جوّه الستارة
+   (.aqt-cur .aqt-bk) فتفرض عليه #800020 على #672035 = 1.01:1 — الأيقونة كانت
+   بتختفي تمامًا. اتقصرت على .aqt-bar .aqt-bk، وزر الستارة بقى ذهبي من bd8.css. */
 
 /* ---------- ٤) صندوق «ملاحظاتي» ---------- */
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #notesBox{
