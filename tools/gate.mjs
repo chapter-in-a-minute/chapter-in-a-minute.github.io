@@ -26,7 +26,11 @@ const APPS = [
   /* bida3: نسخة sw أقدم (من غير shield v1 ولا SCOPE_PATH)، فمفحوص على الختم بس
      دلوقتي — لحد ما الـsw بتاعه يترقّى في دفعة لوحدها. */
   { app: 'bida3', sw: 'bida3/sw.js', scope: '/bida3/', prefixes: ['bida3-'] },
-  { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/', prefixes: ['bible-characters-'] }
+  { app: 'bible-characters', sw: 'bible-characters/sw.js', scope: '/bible-characters/', prefixes: ['bible-characters-'] },
+  /* ٢٤ ديسمبر ٢٠٢٦: تطبيقات عندها sw.js في الشجرة وكانت برّه البوابة، فختمها مكانش بيتفحص
+     (الناشر كان بيرفع بصمة sw.js بالإيد). صيغتها أقدم من shield v1، فبتتفحص على الختم بس — زي bida3. */
+  { app: 'tarbeya', sw: 'tarbeya/sw.js', scope: '/tarbeya/', prefixes: ['td3-'], stampOnly: true },
+  { app: 'apps', sw: 'apps/sw.js', scope: '/apps/', prefixes: ['apps-shell-'], stampOnly: true }
 ];
 
 // تطبيقات بتتنشر من مكان تاني: ملفاتها مش في الشجرة (git log --all على مساراتها فاضي)،
@@ -62,7 +66,11 @@ function stampCheck(root, a) {
   const htmlFile = path.join(dir, 'index.html');
   if (!fs.existsSync(swFile) || !fs.existsSync(htmlFile)) return;
   const sw = fs.readFileSync(swFile, 'utf8');
-  const m = sw.match(/const BUILD = '([^']+)';/) || sw.match(/const V='([^']+)';/) || sw.match(/var VERSION = '([^']+)';/);
+  /* ٢٤ ديسمبر ٢٠٢٦: نفس صيغ الختم الخمسة اللي في tools/stamp.mjs.
+     قبل كده كانت تلاتة بس، فـ`var BUILD` (تربية) كان بيعدّي من غير فحص ويسجّل 0/0. */
+  const m = sw.match(/const BUILD = '([^']+)';/) || sw.match(/const V='([^']+)';/)
+    || sw.match(/var VERSION = '([^']+)';/) || sw.match(/const VERSION = '([^']+)';/)
+    || sw.match(/var BUILD = '([^']+)';/);
   if (!m) return;
   const h = fs.readFileSync(htmlFile, 'utf8');
   const mm = h.match(/<meta name="app-build" content="([^"]*)">/);
