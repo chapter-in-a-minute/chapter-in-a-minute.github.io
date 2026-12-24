@@ -157,7 +157,7 @@
     var counts = {};
     D.cards.forEach(function (c) { counts[c.letter] = (counts[c.letter] || 0) + 1; });
     var h = '<div class="rail" role="group" aria-label="حرف البداية">';
-    h += '<button class="railb" type="button" data-letter="" aria-pressed="' + (!state.letter ? 'true' : 'false') + '" aria-label="كل الحروف">كل الحروف<small>' + D.cards.length + '</small></button>';
+    h += '<button class="railb" type="button" data-letter="" aria-pressed="' + (!state.letter ? 'true' : 'false') + '" aria-label="كل الحروف ' + D.cards.length + '">كل الحروف<small>' + D.cards.length + '</small></button>';
     LETTERS.forEach(function (L) {
       if (!counts[L]) return; /* حرف بدون أي نتيجة ما يظهرش في الشريط */
       h += '<button class="railb" type="button" data-letter="' + L + '" aria-pressed="' + (state.letter === L ? 'true' : 'false') + '">' + L + '<small>' + counts[L] + '</small></button>';
@@ -400,8 +400,16 @@
   }
 
   /* ---------- router ---------- */
+  /* ٢٥ ديسمبر: الفلتر يفضل بعد reload (كان بيضيع) */
+  var FK = 'saints-filter-v1';
+  function persistFilter() {
+    try {
+      localStorage.setItem(FK, JSON.stringify({ q: state.q, type: state.type, t: state.t, g: state.g, hd: state.hd, m: state.m, sort: state.sort, letter: state.letter }));
+    } catch (e) { }
+  }
   function route() {
     tok++;
+    persistFilter();
     var hash = location.hash || '#/';
     var p = hash.replace(/^#\/?/, '').split('/');
     document.documentElement.classList.toggle('st-home', !p[0]);
@@ -464,7 +472,7 @@
     if (q) {
       var tmr = null;
       q.addEventListener('input', function () {
-        state.q = q.value;
+        state.q = q.value; persistFilter();
         var s = document.querySelector('.search'); if (s) s.classList.toggle('has', !!state.q);
         clearTimeout(tmr); tmr = setTimeout(function () { paintList(true); }, 140);
       });
@@ -517,6 +525,16 @@
     ['q', 'type', 'g', 'hd', 'sort', 'letter'].forEach(function (k) { if (P.get(k)) state[k] = P.get(k); });
     if (P.get('tt')) state.t = P.get('tt');
     if (P.get('m')) state.m = P.get('m');
+    /* مفيش بارامترات في الرابط؟ نرجّع آخر فلتر محفوظ */
+    var hasUrl = ['q', 'type', 'g', 'hd', 'sort', 'letter', 'tt', 'm'].some(function (k) { return P.get(k); });
+    if (!hasUrl) {
+      try {
+        var saved = JSON.parse(localStorage.getItem(FK) || 'null');
+        if (saved) ['q', 'type', 't', 'g', 'hd', 'm', 'sort', 'letter'].forEach(function (k) {
+          if (saved[k] != null && saved[k] !== '') state[k] = saved[k];
+        });
+      } catch (e) { }
+    }
   })();
   setTheme(getTheme());
   root.style.setProperty('--z', getZoom());

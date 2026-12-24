@@ -17,7 +17,7 @@
   a.card{display:block;text-decoration:none;background:#fff;border:1px solid #e4dbc7;border-radius:14px;padding:11px;color:#2b2118}
   a.card .nm{display:block;font-weight:700;font-size:16px;color:#7a1f2b;margin-bottom:4px}
   a.card .dy{display:block;font-size:13px;color:#6b5d4d}
-  a.card .ct{display:block;font-size:12px;color:#8a7a63;margin-top:3px}
+  a.card .ct{display:block;font-size:12px;color:#7a6a52;margin-top:3px}   /* ٢٥ ديسمبر: كان #8a7a63 = ٤.١٦:١ على الأبيض؛ بقى ٥.٢٤:١ */
   .more{display:block;width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #7a1f2b;background:#fff;color:#7a1f2b;font-size:16px;font-family:inherit;cursor:pointer}
   .back{display:inline-block;margin-bottom:10px;color:#7a1f2b;text-decoration:none;font-size:15px}
   .hero{background:#0e3440;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
