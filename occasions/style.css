@@ -1076,3 +1076,11 @@ html[data-theme=dark] .sermon .item.verse .ix[data-vlong],html[data-theme=night]
 [data-theme=dark] .actgroup{background:#211d1b;border-color:#3a322c}
 [data-theme=dark] .aglabel{color:#FFB5C4}
 @media(max-width:359px){.actgroup{padding:8px}.agrow .ib{font-size:13px;padding:6px 10px}}
+
+
+/* ===== M2f · ٢٤ ديسمبر — سطر مرجع العظة بس. مفيش أي لمس لبلوك الأدوات ولا لـapp.js =====
+   القياس: .sref و.sermon و.wrap كلهم 330/330 وbody 390/390 — مفيش فايض،
+   النص كان ملزوق على حرف الكارت. الحل هامش داخلي + شيل overflow-x:clip. */
+html body #app .sermon{overflow-x:visible!important;padding-inline:12px!important;box-sizing:border-box!important}
+html body #app .sermon .sref,html body #app .sermon h2,html body #app .sermon .crumb{padding-inline:0!important;margin-inline:0!important}
+html body #app .sermon .sref{white-space:normal!important;overflow-wrap:anywhere!important;unicode-bidi:plaintext!important;line-height:1.8!important;display:block!important}
