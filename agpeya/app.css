@@ -960,3 +960,12 @@ html[data-rdpart="psalm"]:not([data-theme=dark]):not([data-theme=night]) .readin
   .doors.c3,.doors.c4,.doors.c5{grid-template-columns:repeat(2,1fr)}
   .doors a.door.g .dt b{font-size:.95rem;white-space:normal}
 }
+
+/* عنوان القسم جوه سطح القراءة: نص عادي بخط فاصل — بيتغلّب على أي قاعدة أعلى تخصيص في التطبيق */
+[data-reader] #brHost #reading .br-article .bd-sech.bd-sech.bd-sech{
+  border:0!important;border-bottom:1px solid rgba(36,28,26,.14)!important;border-radius:0!important;
+  box-shadow:none!important;background:none!important;outline:0!important;
+  justify-content:flex-start!important;padding:10px 0 6px!important;min-height:44px!important;
+  font-weight:700!important;font-size:1em!important;color:inherit!important}
+[data-reader] #brHost #reading .br-article .bd-sech.bd-sech.bd-sech *{box-shadow:none!important;border:0!important;background:none!important}
+[data-reader][data-theme="dark"] #brHost #reading .br-article .bd-sech.bd-sech.bd-sech{border-bottom-color:rgba(250,244,233,.2)!important}

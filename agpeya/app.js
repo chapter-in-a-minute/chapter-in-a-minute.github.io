@@ -837,6 +837,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       var st = document.querySelector('[data-act="mark"]');
       if (st) st.classList.toggle('on', isMarked(pg.file, pg.id));
       brSync();
+      plainHeads();
     };
     if (pg.b) {
       paint(renderBlocks(pg.t, pg.b, pg.src, pg.t));
@@ -892,6 +893,33 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       onNext: function () { readerGo(1); }
     });
     return true;
+  }
+
+
+  /* R3: عنوان القسم جوه سطح القراءة نص عادي بخط فاصل — بأنماط مضمّنة !important
+     عشان تتغلّب على قواعد الذهبي عالية التخصيص في ملفات التطبيق */
+  function plainHeads() {
+    var box = document.getElementById('reading');
+    if (!box || !document.getElementById('brHost')) return;
+    var dark = (document.querySelector('[data-reader]') || {}).getAttribute
+      ? document.querySelector('[data-reader]').getAttribute('data-theme') === 'dark'
+      : false;
+    var line = dark ? 'rgba(250,244,233,.2)' : 'rgba(36,28,26,.14)';
+    box.querySelectorAll('.bd-sech').forEach(function (el) {
+      el.style.setProperty('border', '0', 'important');
+      el.style.setProperty('border-bottom', '1px solid ' + line, 'important');
+      el.style.setProperty('border-radius', '0', 'important');
+      el.style.setProperty('box-shadow', 'none', 'important');
+      el.style.setProperty('background', 'none', 'important');
+      el.style.setProperty('justify-content', 'flex-start', 'important');
+      el.style.setProperty('padding', '10px 0 6px', 'important');
+      el.style.setProperty('color', 'inherit', 'important');
+      el.querySelectorAll('*').forEach(function (c) {
+        c.style.setProperty('box-shadow', 'none', 'important');
+        c.style.setProperty('border', '0', 'important');
+        c.style.setProperty('background', 'none', 'important');
+      });
+    });
   }
 
   function brSync() {
