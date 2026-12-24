@@ -661,7 +661,27 @@ html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="
 </script>
 
 <div id="splash" style="position:fixed;inset:0;z-index:999;background:#fbf6ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .25s"><img src="icon-192.png" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:24px;box-shadow:0 8px 22px #8b000033"><div style="color:#8b0000;font-weight:700;font-size:1.2em;font-family:inherit">كبسولات روحية</div><div id="splashmsg" style="color:#8a7f74;font-size:.82em;font-family:inherit">بنجهّز كبسولة اليوم…</div></div>
-<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></g><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></g></svg></button><div class="bar"><img class="hicon" src="icon-192.png" alt=""></div><div class="hd"><h1>كبسولات روحية</h1><small>نيافة الأنبا بنيامين مطران المنوفية</small></div><a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع">رجوع</a></header>
+<header class="top" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;text-align:right!important;padding:6px 8px!important;overflow:visible!important">
+<div class="bawwhlrow" id="bawWheelRow" role="group" aria-label="حجم الكبسولة" style="order:1!important;flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important"></div>
+<a class="bkhub" id="backPill" href="/" data-back aria-label="رجوع" style="order:2!important;flex:0 0 auto!important;margin:0!important">رجوع</a>
+<img class="hicon" src="icon-192.png" alt="" style="order:3!important;width:26px!important;height:26px!important;min-width:26px!important;max-width:26px!important;border-radius:8px!important;margin:0!important;border-width:1px!important;box-shadow:none!important;flex:0 0 auto!important">
+<div class="hd" style="order:4!important;flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;text-align:right!important;margin:0!important"><h1 style="font-size:14px!important;line-height:1.2!important;margin:0!important;white-space:nowrap!important">كبسولات روحية</h1><small style="font-size:9px!important;line-height:1.2!important;white-space:nowrap!important;opacity:.75!important">نيافة الأنبا بنيامين مطران المنوفية</small></div>
+<button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع" style="order:5!important;flex:0 0 auto!important;margin:0!important"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></g><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></g></svg></button>
+</header>
+<style id="barfix">
+header.top #bawWheelRow .whl{width:52px!important;min-width:52px!important;max-width:52px!important;height:72px!important}
+header.top{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;text-align:right!important;padding:6px 8px!important;overflow:visible!important}
+#coverHero{display:flex!important;justify-content:center!important;padding:10px 0 2px!important}
+#coverHero img{width:120px!important;height:120px!important;border-radius:28px!important;border:2.5px solid var(--gold);box-shadow:0 8px 20px rgba(90,60,30,.22)}
+@media (max-width:360px){
+ header.top #bawWheelRow{flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:26px!important;min-height:26px!important;max-height:26px!important;gap:0!important}
+ header.top #bawWheelRow .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important}
+ header.top .hd h1{font-size:10px!important}
+ header.top .hd small{display:none!important}
+ header.top .tbtn.thm{min-width:40px!important;width:40px!important}
+}
+</style>
+<div id="coverHero"><img src="icon-192.png" alt=""></div>
 <main id="m"></main>
 <button id="aboutBtn" type="button">عن التطبيق</button>
 <div id="about" hidden>
@@ -742,7 +762,7 @@ function coverHtml(){
 function toolsHtml(){
   return `<div class="ktools">`+
    `<a class="kbtn" href="#/all" aria-label="كل الكبسولات"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></a>`+
-   `<span class="bawwhl" role="group" aria-label="حجم الكبسولة">${window.BAWWhl ? BAWWhl.html('fs', Math.round(zoom * 1.4)) : ''}</span>`+
+
    `</div>`;
 }
 function dateHtml(){
@@ -1366,4 +1386,7 @@ html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#v
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ycard .cnt b{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
 </style>
 <script src="kapsulat-top.js?v=1" defer></script>
+<script>
+(function(){var t=0;function go(){var wb=document.getElementById('bawWheelRow');if(!wb)return;if(!window.BAWWhl){if(++t<40)return setTimeout(go,150);return;}if(wb.getAttribute('data-wired'))return;wb.setAttribute('data-wired','1');var z0=100;try{z0=Number(eval('zoom'))||100}catch(e){}wb.innerHTML=BAWWhl.html('fs',Math.round(z0*1.4));BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v/1.4)));try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
+</script>
 </body></html>
