@@ -6,7 +6,7 @@
   var d = document.documentElement;
   var FONT = 'calc(var(--v7-fs,22.5px) * var(--z,1) * var(--fsn,100) / 100)';
   var LH = 'var(--v7-lh,1.45)';
-  var VERSE = 'var(--v7-verse,#c62828)';
+  var VERSE = 'var(--v7-verse,#8e1b3a)';
   var INK = 'var(--v7-ink,#800020)';
 
   var FS = 100;
@@ -23,9 +23,10 @@
       e.style.setProperty('line-height', LH, 'important');
       e.style.setProperty('color', VERSE, 'important');
       /* صندوق الآية — منقول بالحرف من `.item.verse` بتاع مناسبات (تصميم أبونا) */
-      e.style.setProperty('border', '1.5px solid #b08d3f', 'important');
+      e.style.setProperty('border', '1.5px solid var(--v7-paper-line,#b08d3f)', 'important');
       e.style.setProperty('border-radius', '18px', 'important');
-      e.style.setProperty('background', 'linear-gradient(180deg,#f0e7d4,#fffdf7 70%)', 'important');
+      /* ورق مسطّح بيتقلب مع الثيم بدل التدرّج الزخرفي (بريف المرحلة ٢) */
+      e.style.setProperty('background', 'var(--v7-paper,#f4ecdb)', 'important');
       e.style.setProperty('box-shadow', '0 2px 10px rgba(90,60,30,.10)', 'important');
       e.style.setProperty('padding', '14px 16px', 'important');
       e.style.setProperty('margin', '0 0 8px', 'important');
