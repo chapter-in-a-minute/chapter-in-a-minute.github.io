@@ -14,7 +14,7 @@
   };
   var IC = {
     back: SVG('<path d="M15 5l-7 7 7 7"/>'),
-    set: SVG('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'),
+    set: SVG('<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>'),
     prev: SVG('<path d="M9 5l7 7-7 7"/>'),
     next: SVG('<path d="M15 5l-7 7 7 7"/>'),
     idx: SVG('<path d="M4 6h16M4 12h10M4 18h13"/>'),
@@ -59,7 +59,7 @@
     var head = el('header', { class: 'br-head' });
     var backA = el('a', { class: 'br-iconbtn br-back', href: opts.back && opts.back.href || '#/', 'aria-label': (opts.back && opts.back.label) || 'رجوع' }, IC.back);
     var titleEl = el('h1', { class: 'br-title' }, txt(opts.title));
-    var setBtn = el('button', { class: 'br-iconbtn br-set', type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' }, IC.set + '<span>إعدادات القراءة</span>');
+    var setBtn = el('button', { class: 'br-iconbtn br-set', type: 'button', 'aria-label': 'إعدادات القراءة', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' }, IC.set + '<span aria-hidden="true">إعدادات القراءة</span>');
     head.appendChild(backA); head.appendChild(titleEl); head.appendChild(setBtn);
 
     var orient = el('div', { class: 'br-orient' });
@@ -393,7 +393,7 @@
       },
       update: function (next) {
         next = next || {};
-        if (next.title != null) { titleEl.textContent = txt(next.title); api.state.title = txt(next.title); }
+        if (next.title != null) { titleEl.textContent = txt(next.title); titleEl.setAttribute('title', txt(next.title)); api.state.title = txt(next.title); }
         if (next.back) { backA.href = next.back.href || backA.href; backA.setAttribute('aria-label', next.back.label || 'رجوع'); }
         if (next.section) { secEl.textContent = txt(next.section.title); secEl.hidden = !next.section.title; }
         if (next.position) {
