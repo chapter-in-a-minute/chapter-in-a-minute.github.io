@@ -710,6 +710,12 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     });
     h += '</div>';
     box.innerHTML = h;
+    /* ٢٤ ديسمبر ٢٠٢٦: نعلّم الصفحة إن التاب المفتوح «مزامير» — عشان لون نص الصلاة */
+    try {
+      var cur = (RD.parts && RD.parts[RD.pi]) ? String(RD.parts[RD.pi].title || '') : '';
+      if (/مزامير/.test(cur)) document.documentElement.setAttribute('data-rdpart', 'psalm');
+      else document.documentElement.removeAttribute('data-rdpart');
+    } catch (e) { }
   }
 
   function readerJump(i) {

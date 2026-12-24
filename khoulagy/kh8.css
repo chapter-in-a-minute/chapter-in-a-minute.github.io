@@ -137,3 +137,9 @@ html[data-theme="dark"] body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-sh,
 html[data-theme="night"] body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-sc,
 html[data-theme="dark"] body .sec>.sech:not(#zz9):not(#zz8):not(#zz7) .bd-sc{
   color:#E8C07A!important;-webkit-text-fill-color:#E8C07A!important}
+
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: صف البكرة — ٧٢px تلات صفوف على ٣٩٠، ٢٦px سطر واحد على ٣٦٠ و٣٢٠ */
+html body .bawwhlrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:72px!important;overflow:visible!important;padding:4px 0!important;background:transparent!important}
+html body .bawwhlrow .bawwhlpair{display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important}
+html body .bawwhlrow .whl{flex:0 0 auto}
+@media (max-width:360px){html body .bawwhlrow{min-height:26px!important;padding:0!important}}

@@ -73,7 +73,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function applySettings(s) {
     document.documentElement.setAttribute('data-theme', s.night ? 'dark' : 'day');
     document.documentElement.style.setProperty('--fs', String(s.fs || 100));   /* رقم مش نسبة: عشان calc() يبقى صالح */
-    document.documentElement.style.setProperty('--lh', String(lhOf(s).v));
+    document.documentElement.style.setProperty('--lh', String((s.lhv && isFinite(s.lhv)) ? s.lhv : lhOf(s).v));
   }
   /* تغيّر وضع النظام وأثناء الاستخدام: بنتبع النظام لو المستخدم ما اختارش بنفسه */
   try {
@@ -208,8 +208,6 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function toolButtons(marked, skipNight) {
     var s = settings();
     return '<div class="tools">' +
-      '<button class="tbtn" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
-      '<button class="tbtn" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
       '<button class="tbtn rubt' + (settings().rub === false ? '' : ' on') + '" type="button" data-act="rub" aria-label="إظهار/إخفاء التوجيه الطقسي" aria-pressed="' + (settings().rub === false ? 'false' : 'true') + '">◇</button>' +
       (skipNight ? '' : '<button class="tbtn hthm' + (s.night ? ' on' : '') + '" type="button" data-act="night" aria-label="تغيير الوضع">' + I_SUN + I_MOON + '</button>') +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
@@ -238,14 +236,65 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   var ROLES = null;          /* data/roles.json — مين بيتكلم في كل قطعة */
   var OPEN_PART = null;      /* قسم مفتوح عند الدخول من لينك قديم */
 
+  /* ---------- البكرة (أبونا ٢٤ ديسمبر ٢٠٢٦) ---------- */
+  var __wheelNode = null, __wsync = false, __wuser = false;
+  try {
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) {
+      document.addEventListener(t, function (e) {
+        if (e.target && e.target.closest && e.target.closest('.whl')) __wuser = true;
+      }, { passive: true, capture: true });
+    });
+  } catch (e) { }
+  function fsNow() { return Math.round(settings().fs || 100); }
+  function lhNow() { var s = settings(); return (s.lhv && isFinite(s.lhv)) ? Number(s.lhv) : lhOf(s).v; }
+  function mountWheel() {
+    var row = document.getElementById('bawWheelRow');
+    if (!row || !window.BAWWhl) return;
+    if (!__wheelNode) {
+      __wheelNode = document.createElement('div');
+      __wheelNode.className = 'bawwhlpair';
+      __wheelNode.innerHTML = BAWWhl.html('fs', Math.round(fsNow() * 1.4)) + BAWWhl.html('lh', Math.round(lhNow() * 10) / 10);
+      window.__tw = (window.__tw || 0) + 1;
+      try {
+        BAWWhl.init(__wheelNode, function (k, v) {
+          if (__wsync || !__wuser) return;
+          var s = settings();
+          if (k === 'fs') { s.fs = Math.round(v / 1.4); }
+          else { s.lhv = Math.round(v * 100) / 100; }
+          setSettings(s);
+        });
+      } catch (e) { window.__terr = e.message; }
+    }
+    row.appendChild(__wheelNode);
+    syncWheel();
+  }
+  function syncWheel() {
+    if (!__wheelNode || __wsync) return;
+    __wsync = true;
+    try {
+      putW('fs', Math.round(fsNow() * 1.4));
+      putW('lh', Math.round(lhNow() * 10) / 10);
+    } finally { __wsync = false; }
+  }
+  function putW(kind, real) {
+    var b = __wheelNode.querySelector('.whl[data-whl="' + kind + '"]');
+    if (!b) return;
+    var inner = b.querySelector('.whl-in');
+    if (!inner || !inner.children.length) return;
+    var H = inner.children[0].offsetHeight;
+    if (!H) return;
+    var shown = kind === 'lh' ? Math.round((real / 1.4) * 10) / 10 : Math.round(real / 1.4);
+    var min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+    var idx = Math.max(0, Math.min(inner.children.length - 1, Math.round((shown - min) / step)));
+    b.setAttribute('aria-valuenow', String(real));
+    if (Math.abs(b.scrollTop - idx * H) > 1) b.scrollTop = idx * H;
+  }
   function zoomRow() {
     var s = settings();
-    return '<div class="zoomrow">' +
-      '<button type="button" data-act="fsm" aria-label="تصغير الخط">A−</button>' +
-      '<button type="button" data-act="fsn" aria-label="حجم الخط" id="fsv">' + Math.round(s.fs || 100) + '%</button>' +
-      '<button type="button" data-act="fsp" aria-label="تكبير الخط">A+</button>' +
-      '<button type="button" data-act="search" aria-label="بحث">بحث</button>' +
-      '</div>';
+    /* أبونا ٢٤ ديسمبر ٢٠٢٦: بكرة الحجم والتباعد بدل A−/A+ */
+    return '<div class="zoomrow bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة">' +
+      '</div>' +
+      '<div class="zoomrow"><button type="button" data-act="search" aria-label="بحث">بحث</button></div>';
   }
 
   function chipsOf(agg, withRubric) {
@@ -1642,6 +1691,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var ob = document.querySelector('#app > .hback');
     if (ob) ob.parentNode.removeChild(ob);
     view.innerHTML = h;
+    mountWheel();
     var hb = view.querySelector('.hback');
     if (hb) document.getElementById('app').appendChild(hb);
     if (!pendingReader && OUT && !document.getElementById('reading')) playGhost();

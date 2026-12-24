@@ -649,7 +649,14 @@ const store = {
 let read = store.get('ekhah-read.v2', {});
 let fav = store.get('ekhah-fav.v1', {});
 let ptread = store.get('ekhah-ptread.v2', {});
-let zoom = store.get('ekhah-zoom.v1', 140);   /* ١٤٠ = ١٠٠٪ بعد معايرة ٢٣ ديسمبر */
+let zoom = store.get('ekhah-zoom.v1', 140);
+let whlBoot = true;   /* ٢٤ ديسمبر ٢٠٢٦: ممنوع أي onChange بالغلط وقت التحميل */
+let whlUser = false;  /* ما بنقبلش قيمة من البكرة إلا بعد لمسة/سكرول من المستخدم نفسه */
+try {
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(t => document.addEventListener(t, e => {
+        if (e.target && e.target.closest && e.target.closest('.whl')) whlUser = true;
+    }, { passive: true, capture: true }));
+} catch (e) { }   /* ١٤٠ = ١٠٠٪ بعد معايرة ٢٣ ديسمبر */
 let lhVal = Number(store.get('ekhah-lh.v3', 1.4)) || 1.4;   /* ١٫٤ = ١٫٠ بعد المعايرة */   /* تباعد متصل ١٫٠ → ٢٫٠ (بكرة) */
 let pos = store.get('ekhah-pos.v2', {});
 let ptMode = store.get('ekhah-ptmode.v1', 'one');
@@ -718,7 +725,23 @@ function readTotals() { const t = totalCh(); return { r: readCount(), t, pct: t 
 const posKey = (b, n) => b.id + '.' + n;
 const getPos = k => pos[k] || {};
 function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); store.set('ekhah-pos.v2', pos); }
-const applyZoom = () => { zoom = Math.min(280, Math.max(70, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = zoom + '%'; };
+function syncWheelPos() {
+    /* ٢٤ ديسمبر ٢٠٢٦: البكرة تقف على القيمة الحالية — من غير init تاني ولا onChange */
+    document.querySelectorAll('.whl').forEach(box => {
+        const kind = box.getAttribute('data-whl');
+        const inner = box.querySelector('.whl-in');
+        if (!inner || !inner.children.length) return;
+        const H = inner.children[0].offsetHeight;
+        if (!H) return;
+        const real = kind === 'fs' ? zoom : lhVal;
+        const shown = kind === 'fs' ? Math.round(real / 1.4) : Math.round((real / 1.4) * 10) / 10;
+        const min = kind === 'fs' ? 50 : 0.8, step = kind === 'fs' ? 1 : 0.1;
+        const idx = Math.max(0, Math.min(inner.children.length - 1, Math.round((shown - min) / step)));
+        box.setAttribute('aria-valuenow', String(real));
+        if (Math.abs(box.scrollTop - idx * H) > 1) box.scrollTop = idx * H;
+    });
+}
+const applyZoom = () => { zoom = Math.min(280, Math.max(70, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = zoom + '%'; syncWheelPos(); };
 applyZoom();
 applyLh();   /* ٢٣ ديسمبر ٢٠٢٦: التباعد المحفوظ يتطبق مع أول رسم */
 
@@ -1060,7 +1083,8 @@ function shell(title, body, back, home) {
     const tb = $app.querySelector('[data-theme-toggle]');
     if (tb) tb.onclick = cycleTheme;
     /* البكرتين في الشريط نفسه (أبونا ٢٣ ديسمبر ٢٠٢٦) */
-    if (window.BAWWhl) BAWWhl.init($app, (kind, v) => { if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
+    if (window.BAWWhl) BAWWhl.init($app, (kind, v) => { if (whlBoot) return; if (!whlUser) return; if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
+    if (window.BAWWhl) requestAnimationFrame(() => requestAnimationFrame(() => { whlBoot = false; syncWheelPos(); }));
     $app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
     $app.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
@@ -1085,6 +1109,7 @@ function applyLh() {
     store.set('ekhah-lh.v3', lhVal);
     const v = document.getElementById('lhval');
     if (v) v.textContent = lhVal.toFixed(1);
+    syncWheelPos();
 }
 function syncZSheet() {
     const v = document.getElementById('zval');
@@ -1195,7 +1220,7 @@ function openZSheet() {
         document.body.appendChild(d);
         d.querySelectorAll('[data-zclose]').forEach(x => x.onclick = closeZSheet);
         /* البكرتين المشتركتين — نفس مكوّن كل التطبيقات */
-        if (window.BAWWhl) BAWWhl.init(d, (kind, v) => { if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
+        if (window.BAWWhl) BAWWhl.init(d, (kind, v) => { if (whlBoot) return; if (!whlUser) return; if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
     }
     syncZSheet();
     d.classList.add('open');
