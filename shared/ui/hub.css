@@ -23,8 +23,10 @@
     padding: 0 var(--gutter) var(--sp-8);
   }
 
-  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-    [data-ui="v2"] #app .wrap {
+  /* ٢٤ ديسمبر ٢٠٢٦: العرض الواسع معلّق على html[data-wide] (shared/ui/wide.js) —
+     جهاز مفيهوش لمس خالص. الآيباد بيفضل على تخطيط الموبايل. */
+  @media (min-width: 1024px) {
+    html[data-wide][data-ui="v2"] #app .wrap {
       max-inline-size: var(--shell-max);
       gap: var(--sp-6);
     }

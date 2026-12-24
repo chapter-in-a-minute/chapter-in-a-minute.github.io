@@ -366,8 +366,8 @@
   }
 }
 
-@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
-  [data-ui="v2"] #app .mlist {
+@media (min-width: 64em) {
+  html[data-wide][data-ui="v2"] #app .mlist {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -683,12 +683,12 @@
    (hover: none) و(pointer: coarse) حتى في الوضع الأفقي، فبياخد نفس توزيع
    الموبايل بالحرف — نفس الترويسة، نفس عمودين الأقسام، ونفس شريط التنقل تحت.
    قبل كده كان الآيباد الأفقي (١٠٢٤px) بينقلب على تخطيط تاني خالص. */
-@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
-  [data-ui="v2"] #app {
+@media (min-width: 64em) {
+  html[data-wide][data-ui="v2"] #app {
     padding-block-end: 0;
   }
 
-  [data-ui="v2"] #app .wrap {
+  html[data-wide][data-ui="v2"] #app .wrap {
     display: grid;
     grid-template-columns: var(--sidebar) minmax(0, 1fr);
     grid-template-rows: auto auto auto auto 1fr;
@@ -698,7 +698,7 @@
     max-inline-size: var(--shell-max);
   }
 
-  [data-ui="v2"] #app header.top {
+  html[data-wide][data-ui="v2"] #app header.top {
     grid-column: 1;
     grid-row: 1;
     inline-size: auto;
@@ -711,7 +711,7 @@
   /* ٢٤ ديسمبر ٢٠٢٦ (المرحلة ٣ · H1): على الديسكتوب الترويسة بتمتد على العمودين —
      العلامة وسطر الإشراف في العمود اليمين، والعنوان والأدوات في هيدر المحتوى،
      وسطر التاريخ تحت العنوان في نفس عمود القراءة. */
-  [data-ui="v2"] #app header.top {
+  html[data-wide][data-ui="v2"] #app header.top {
     grid-column: 1 / -1;
     grid-row: 1;
     display: grid;
@@ -726,17 +726,17 @@
     color: var(--c-text);
   }
 
-  [data-ui="v2"] #app header.top .hwrap {
+  html[data-wide][data-ui="v2"] #app header.top .hwrap {
     display: contents;
   }
 
-  [data-ui="v2"] #app header.top .brand {
+  html[data-wide][data-ui="v2"] #app header.top .brand {
     grid-column: 1;
     grid-row: 1;
     align-self: start;
   }
 
-  [data-ui="v2"] #app header.top .htxt {
+  html[data-wide][data-ui="v2"] #app header.top .htxt {
     grid-column: 2;
     grid-row: 1;
     inline-size: 100%;
@@ -745,12 +745,12 @@
     padding-inline-end: calc(var(--hit-min) * 2 + var(--sp-2));
   }
 
-  [data-ui="v2"] #app header.top h1 {
+  html[data-wide][data-ui="v2"] #app header.top h1 {
     color: var(--c-text);
     font-size: 1.25rem;
   }
 
-  [data-ui="v2"] #app header.top p#subline {
+  html[data-wide][data-ui="v2"] #app header.top p#subline {
     grid-column: 1;
     grid-row: 2;
     text-align: start;
@@ -758,17 +758,17 @@
     padding-block: 0;
   }
 
-  [data-ui="v2"] #app header.top .credit-name {
+  html[data-wide][data-ui="v2"] #app header.top .credit-name {
     color: var(--c-text);
   }
 
-  [data-ui="v2"] #app header.top .thm,
-  [data-ui="v2"] #app header.top .mnu {
+  html[data-wide][data-ui="v2"] #app header.top .thm,
+  html[data-wide][data-ui="v2"] #app header.top .mnu {
     color: var(--c-text);
     border-color: var(--c-divider);
   }
 
-  [data-ui="v2"] #app header.top .tools {
+  html[data-wide][data-ui="v2"] #app header.top .tools {
     grid-column: 2;
     grid-row: 1;
     order: 0;
@@ -778,7 +778,7 @@
     margin-inline-end: max(0px, calc((100% - 680px) / 2));
   }
 
-  [data-ui="v2"] #app .dateline {
+  html[data-wide][data-ui="v2"] #app .dateline {
     grid-column: 2;
     grid-row: 2;
     justify-content: flex-start;
@@ -789,7 +789,7 @@
     padding-block: 0;
   }
 
-  [data-ui="v2"] #app .qwrap {
+  html[data-wide][data-ui="v2"] #app .qwrap {
     grid-column: 2;
     grid-row: 3;
     max-inline-size: 680px;
@@ -797,7 +797,7 @@
     inline-size: 100%;
   }
 
-  [data-ui="v2"] #sr {
+  html[data-wide][data-ui="v2"] #sr {
     grid-column: 2;
     grid-row: 4;
     max-inline-size: 680px;
@@ -805,7 +805,7 @@
     inline-size: 100%;
   }
 
-  [data-ui="v2"] #home {
+  html[data-wide][data-ui="v2"] #home {
     grid-column: 2;
     grid-row: 5 / -1;
     max-inline-size: 680px;
@@ -813,7 +813,7 @@
     inline-size: 100%;
   }
 
-  [data-ui="v2"] .tabbar {
+  html[data-wide][data-ui="v2"] .tabbar {
     grid-column: 1;
     grid-row: 2 / -1;
     position: sticky;
@@ -830,7 +830,7 @@
     box-shadow: none;
   }
 
-  [data-ui="v2"] .tabbar .tb {
+  html[data-wide][data-ui="v2"] .tabbar .tb {
     flex-direction: row;
     justify-content: flex-start;
     gap: var(--sp-3);
@@ -840,7 +840,7 @@
     font-size: var(--fs-ui);
   }
 
-  [data-ui="v2"] .tabbar .tb[aria-current="page"] {
+  html[data-wide][data-ui="v2"] .tabbar .tb[aria-current="page"] {
     background: var(--c-selected);
   }
 }
@@ -869,8 +869,8 @@
   z-index: 35 !important;
 }
 
-@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
-  [data-ui="v2"] #hubWarmOffer {
+@media (min-width: 64em) {
+  html[data-wide][data-ui="v2"] #hubWarmOffer {
     inset-block-end: 10px !important;
     inset-inline: auto 10px !important;
     max-inline-size: 420px;
@@ -913,16 +913,16 @@
   z-index: 2147483100 !important;
 }
 
-@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
-  [data-ui="v2"] #up-toast {
+@media (min-width: 64em) {
+  html[data-wide][data-ui="v2"] #up-toast {
     inset-block-end: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
 /* ---------- شبكة الأقسام: تلاتة في الصف على الديسكتوب (نفس قاعدة البريف) ----------
    ٢٤ ديسمبر ٢٠٢٦: محصورة في الماوس/اللمس الدقيق. الآيباد بيفضل عمودين زي الموبايل. */
-@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
-  [data-ui="v2"] #app .mlist.g2 {
+@media (min-width: 64em) {
+  html[data-wide][data-ui="v2"] #app .mlist.g2 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
