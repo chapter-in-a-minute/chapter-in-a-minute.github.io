@@ -70,16 +70,16 @@
            فـidx0 المحسوب وقت الـinit بيفضل غلط للأبد. هنا بنعيد قراءة القيمة من العنصر نفسه
            في كل إعادة ضبط، والستارة ما تترفعش غير لما الموضع يستقر فعلًا. */
         var resync = function () {
-          var h = items[0].offsetHeight || H;
+          var h = items[0].offsetHeight;
           if (!h) return;
           var an = Number(box.getAttribute('aria-valuenow'));
-          if (isFinite(an)) {
-            var s0 = toShown(kind, an);
-            idx0 = Math.max(0, Math.min(items.length - 1, Math.round((s0 - sp.min) / sp.step)));
-          }
+          if (!isFinite(an)) return;                 /* مفيش قيمة → الستارة تفضل مرفوعة لأ */
+          var s0 = toShown(kind, an);
+          idx0 = Math.max(0, Math.min(items.length - 1, Math.round((s0 - sp.min) / sp.step)));
           var target = idx0 * h;
           box.scrollTop = target;
-          if (target > 0 && Math.abs(box.scrollTop - target) > 2) return;
+          /* ما نرفعش الستارة غير لما الموضع يثبت فعلًا — لو الصفوف لسه مش متخطّطة scrollTop بيرجع ٠ */
+          if (Math.abs(box.scrollTop - target) > 2) return;
           mark(idx0);
           reveal();
         };
@@ -88,21 +88,21 @@
         try { window.addEventListener('pageshow', resync); } catch (e) { }
         try { document.addEventListener('visibilitychange', function () { if (!document.hidden) resync(); }); } catch (e) { }
         setTimeout(resync, 700); setTimeout(resync, 1500);
-        setTimeout(function () {
-          var h = items[0].offsetHeight || H || 24;
-          box.scrollTop = idx0 * h;
-          mark(idx0);
-          reveal();
-        }, 2500);
+        setTimeout(resync, 4000);   /* آخر محاولة عادية */
+        setTimeout(function () {    /* آخر ملجأ: لو لسه مخفية بعد ٦ ثواني نوريها بأي موضع */
+          if (getComputedStyle(box).visibility !== 'visible') {
+            var h = items[0].offsetHeight || H || 24;
+            box.scrollTop = idx0 * h;
+            mark(idx0);
+            reveal();
+          }
+        }, 6000);
         /* ٢٤ ديسمبر ٢٠٢٦: شريط مستخبي وقت التخطيط (زي شريط أدوات عقيدة ورا ⚙)
            — نستنى لحد ما يظهر ونظبط المكان، وإلا البكرة تفضل على أول قيمة */
         (function waitShown(n) {
           if (box.offsetHeight && items[0].offsetHeight) {
-            H = items[0].offsetHeight;
-            box.scrollTop = idx0 * H;
-            mark(idx0);
-            box.style.visibility = 'visible';
-            return;
+            resync();
+            if (getComputedStyle(box).visibility === 'visible') return;
           }
           if (n > 30) return;
           setTimeout(function () { waitShown(n + 1); }, 200);

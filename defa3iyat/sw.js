@@ -163,7 +163,7 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-const BUILD = 'defa3iyat-20261224-133716';
+const BUILD = 'defa3iyat-20261224-134415';
 var V = BUILD;
 var FILES = ['/vcons.css?v=1',
   './', 'index.html',
