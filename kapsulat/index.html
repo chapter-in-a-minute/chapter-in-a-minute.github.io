@@ -1014,7 +1014,7 @@ function cap(id){
   const adj=(p,sign)=>p?('<a class="btn l s" href="#/c/'+p.id+'">'+sign+' '+(p.d?mdLabel(p.d):'صور أخرى')+'</a>'):'';
   m.innerHTML=`<div class="topbar"><a class="back" href="${back}">رجوع</a><div class="crumb">${x.d?mName(x.d)+' '+A(x.d.slice(0,4)):'صور أخرى'}</div></div>
   <h2 class="capdate">${dstr}</h2>
-  <div class="view" id="vw"><div class="box"><img id="im" src="${ph}" alt="${ph?capAlt(x):''}" class="${ph?'pending':''}" style="--w:${zoom}%;${ar}" onerror="this.style.visibility='hidden'">
+  <div class="view" id="vw"><div class="box"><img id="im" src="${ph}" alt="${capAlt(x)}" class="${ph?'pending':''}" style="--w:${zoom}%;${ar}" onerror="this.style.visibility='hidden'">
    <div class="imgmsg" id="immsg" hidden><p>الصورة مش متاحة دلوقتي.</p><div class="row"><button type="button" class="btn s" onclick="retryImg()">إعادة المحاولة</button>${adj(prev,'‹')}${adj(next,'›')}</div></div></div></div>
   <div class="bar row zoomrow" role="group" aria-label="تكبير الصورة"><span class="zoomlbl">تكبير الصورة</span>${window.BAWWhl?BAWWhl.html('fs',Math.round(zoom*1.4)):''}</div>
   ${txt?`<div class="cap-text"><h3>النص</h3><p class="captxt">${escHtml(txt)}</p><div class="bar row" role="group" aria-label="حجم النص"><button class="btn l s" type="button" onclick="tzStep(-10)">أ−</button><b class="tzv">${tz}%</b><button class="btn l s" type="button" onclick="tzStep(10)">أ+</button></div></div>`:''}
