@@ -71,22 +71,36 @@
     new MutationObserver(syncTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','class']});
   }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  /* ٢٤ ديسمبر ٢٠٢٦: تطبيع عربي للبحث المحلي — «انطونيوس» تلاقي «أنطونيوس»، و«شنوده» تلاقي «شنودة» */
+  var DIA = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  function normAr(s){
+    s = String(s==null?'':s).replace(DIA,'');
+    s = s.replace(/[أإآٱٲٳ]/g,'ا').replace(/[ىيئ]/g,'ي').replace(/[ؤ]/g,'و').replace(/[ة]/g,'ه');
+    s = s.replace(/([\u0621-\u064A])\1+/g,'$1');
+    return s.replace(/[^\u0600-\u06FF\w\s]/g,' ').replace(/\s+/g,' ').trim();
+  }
+  function keyAr(s){
+    var w = normAr(s).split(' '), o = [], i, x;
+    for (i=0;i<w.length;i++){ x = w[i]; if (x.length>3 && x.slice(0,2)==='ال') x = x.slice(2); o.push(x); }
+    return o.join(' ');
+  }
   function loadChunk(c){
     if (CACHE[c]) return Promise.resolve(CACHE[c]);
     return fetch('syn-c'+String(c).padStart(2,'0')+'.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){ CACHE[c]=j; return j; });
   }
   function index(){
     if (IDX) return Promise.resolve(IDX);
-    return fetch('syn-index.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){ IDX=j; PER=j.per||45; return j; });
+    return fetch('syn-index.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){ IDX=j; PER=j.per||45; BYI={}; (j.items||[]).forEach(function(it){ BYI[it.i]=it; }); return j; });
   }
   function filtered(){
-    var q = CUR.q.trim();
+    var q = keyAr(CUR.q.trim());
     return IDX.items.filter(function(it){
       if (CUR.m && it.d.month !== CUR.m) return false;
-      if (q && it.n.indexOf(q) < 0 && (it.p||'').indexOf(q) < 0) return false;
+      if (q && keyAr(it.n).indexOf(q) < 0 && keyAr(it.p||'').indexOf(q) < 0) return false;
       return true;
     });
   }
+  var BYI = {};
   var shown = 0;
   function cards(list){
     return list.map(function(it){
@@ -104,7 +118,7 @@
       months.push('<button class="chip" data-m="'+m+'" aria-pressed="'+(CUR.m===m)+'">'+esc(f.d.month_ar)+'</button>');
     }
     b.innerHTML = '<div class="wrap"><h1>السنكسار</h1>'
-      +'<p class="sub">'+IDX.count+' قديسًا وقديسة مش مذكورين في قسم الكتاب المقدس</p>'
+      +'<p class="sub">'+IDX.count+' ذكرى من السنكسار في السنة القبطية'+(IDX.linked?' · '+IDX.linked+' منها لقديسين لهم بطاقة في قسم الكتاب المقدس':'')+'</p>'
       +'<div class="box"><input class="q" id="q" type="search" placeholder="دوّر باسم القديس…" value="'+esc(CUR.q)+'">'
       +'<div class="chips"><button class="chip" data-m="0" aria-pressed="'+(CUR.m===0)+'">كل الشهور</button>'+months.join('')+'</div></div>'
       +'<div class="grid" id="g">'+cards(list.slice(0,shown))+'</div>'
@@ -125,15 +139,20 @@
   function renderSaint(i){
     var b = box(); if (!b) return;
     b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a><div class="box">… جارٍ التحميل</div></div>';
-    loadChunk(Math.floor(i/PER)+1).then(function(j){
+    var itm = BYI[i];
+    loadChunk((itm && itm.ch) ? itm.ch : (Math.floor(i/PER)+1)).then(function(j){
       var s = j[String(i)];
       if (!s) { b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a><div class="empty">القديس مش موجود.</div></div>'; return; }
       var paras = String(s.text||'').split(/\n+/).filter(Boolean).map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('');
-      var src = (s.source && s.source.index) ? '<div class="src">المصدر: '+esc(s.source.index)+'</div>' : '';
+      /* ٢٤ ديسمبر ٢٠٢٦: كان بيكتب مسار ملف داخلي (saints/4-d-syn.json#m4_8_4) */
+      var srcName = (s.source && s.source.name) || (IDX && IDX.source && IDX.source.name) || '';
+      var srcUrl = (s.source && s.source.url) || (IDX && IDX.source && IDX.source.url) || '';
+      var noSrc = IDX && IDX.noSource && IDX.noSource.indexOf(i) >= 0;   /* نص المدخل مش في الطبعة المنشورة */
+      var src = (srcName && !noSrc) ? '<div class="src">المصدر: '+esc(srcName)+(srcUrl ? ' — <a href="'+esc(srcUrl)+'" target="_blank" rel="noopener">الطبعة المنشورة</a>' : '')+'</div>' : '';
       b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a>'
         +'<div class="hero"><div class="day">'+esc((s.day&&s.day.label)||'')+'</div><h2>'+esc(s.name||s.title)+'</h2>'
         +(s.kind?'<span class="kind">'+esc(s.kind)+'</span>':'')+'</div>'
-        +'<div class="box body">'+(paras||'<p class="empty">مفيش نص.</p>')+src+'</div></div>';
+        +'<div class="box body">'+(paras||'<p class="empty">المصدر الرسمي لا يذكر نصًا لهذا التذكار.</p>')+src+'</div></div>';
       window.scrollTo(0,0);
     }).catch(function(){ b.innerHTML = '<div class="wrap"><div class="empty">تعذّر تحميل النص. جرّب تاني.</div></div>'; });
   }
