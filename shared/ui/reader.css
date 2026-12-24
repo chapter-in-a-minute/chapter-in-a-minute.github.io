@@ -67,6 +67,20 @@
     overflow-wrap: anywhere;
     word-break: break-word;
   }
+  /* التطبيقات فيها قواعد `h1{font-size:32px!important}` غير مقيّدة بالرأس القديم،
+     وكانت بتكبر عنوان القارئ لـ٣٢px في شريط ٥٦px (الرأس بقى ١٠٣px على الموبايل).
+     القاعدة دي بتثبّت المقاس على ١٦px وتحترم تكبير النص بتاع التطبيق (--z)،
+     والعنوان بيلفّ ٣ سطور كحد أقصى زي ما العقد بيقول. */
+  [data-reader] .br-head .br-title {
+    font-size: calc(16px * var(--z, 1)) !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+    max-height: 4.05em;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   /* على الموبايل زر الإعدادات أيقونة بس — العنوان بياخد المساحة */
   @media (max-width: 599px) {
     [data-reader] .br-set span {
@@ -155,6 +169,30 @@
   [data-reader] .br-article a { color: var(--br-accent); }
   [data-reader] .br-article bdi,
   [data-reader] .br-article [lang="cop"] { unicode-bidi: isolate; }
+
+  /* الآية الإنجليزية كانت span جوّه فقرة عربية: بتلفّ حوالين النص العربي وعلامة الترقيم
+     العربية بتطلع وسط الإنجليزي («of.اليهود»). بقت سطر مستقل: block + ltr + isolate.
+     اتجاه الصفحة والكارت ما اتغيّرش، والعربي فاضل RTL. */
+  [data-reader] .br-article .kjvt {
+    display: block !important;
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate !important;
+    margin-block-start: 4px !important;
+    /* البلوك الإنجليزي يلتزم بعرض الكارت الداخلي بالظبط على كل المقاسات: من غير
+       width/min-width ولا هوامش سلبية ولا translate، والنص بيلفّ مش بيتقص. */
+    inline-size: auto !important;
+    max-inline-size: 100% !important;
+    min-inline-size: 0 !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    transform: none !important;
+    max-height: none !important;
+  }
 
   /* ---------- tools row ---------- */
   [data-reader] .br-tools {
@@ -253,7 +291,7 @@
     color: var(--br-fg);
     border-top: 1px solid var(--br-line);
     border-radius: 16px 16px 0 0;
-    padding: 12px var(--br-gut) calc(16px + var(--br-safe));
+    padding: 20px var(--br-gut) calc(16px + var(--br-safe));
     max-height: 82dvh;
     overflow-y: auto;
     box-shadow: 0 -8px 28px rgba(0,0,0,.18);
@@ -267,6 +305,19 @@
   }
   [data-reader] .br-scrim[hidden] { display: none; }
   [data-reader] .br-sheet h2 { margin: 0 0 8px; font-size: 16px; }
+  /* عنوان الورقة كان بيتقصّ من فوق: قواعد h2 غير المقيّدة في التطبيقات (٣٢–٣٨px) بتكبّر
+     العنوان جوه ورقة حدها العلوي مدوّر وبـpadding ١٢px، فالسطر يطلع بره الحافة.
+     القاعدة دي بتحصر عنوان أي ورقة في القارئ (الإعدادات · المزيد · الفهرس). */
+  [data-reader] .br-sheet h2 {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    /* عنوان الورقة بخط واجهة القارئ مش خط العناوين الزخرفي في التطبيقات: الأخير (Aref Ruqaa)
+       حروفه رفيعة وطويلة فبتطلع متقطعة عند ١× جوه ورقة حدها العلوي مدوّر. */
+    font-family: var(--font-ui, "HubPlex", "Noto Sans Arabic", Tahoma, system-ui, sans-serif) !important;
+    line-height: 1.6 !important;
+    margin: 0 0 10px !important;
+    padding-block-start: 2px;
+  }
   [data-reader] .br-sample {
     border: 1px solid var(--br-line);
     border-radius: 12px;
