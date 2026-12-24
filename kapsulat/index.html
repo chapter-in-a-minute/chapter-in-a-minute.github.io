@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=kapsulat-20261224-113236"><link rel="stylesheet" href="/shared/ui/base.css?v=kapsulat-20261224-113236"><link rel="stylesheet" href="/shared/ui/components.css?v=kapsulat-20261224-113236"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261224-1545">
+<meta name="app-build" content="kapsulat-20261224-1602">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -673,8 +673,8 @@ html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="
 <style id="barfix">
 header.top{min-height:84px!important}
 header.top #bawWheelRow{flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important}
-header.top #bawWheelRow .whl{width:52px!important;min-width:52px!important;max-width:52px!important;height:72px!important;min-height:72px!important;max-height:72px!important;overflow:hidden!important}
-header.top #bawWheelRow .whl-in span{height:24px!important;line-height:24px!important}
+header.top header.top #bawWheelRow .whl{width:52px!important;min-width:52px!important;max-width:52px!important;height:72px!important;min-height:72px!important;max-height:72px!important;overflow:hidden!important}
+header.top header.top #bawWheelRow .whl-in span{height:24px!important;line-height:24px!important}
 header.top .hd{margin-inline-start:8px!important;margin-inline-end:6px!important}
 header.top .hd,header.top .hd h1,header.top .hd small{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 header.top .hd{width:auto!important;flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important}
@@ -688,8 +688,8 @@ header.top{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!
 @media (max-width:360px){
  header.top{min-height:44px!important}
  header.top #bawWheelRow{flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:26px!important;min-height:26px!important;max-height:26px!important;gap:0!important}
- header.top #bawWheelRow .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important;min-height:26px!important;max-height:26px!important}
- header.top #bawWheelRow .whl-in span{height:26px!important;line-height:26px!important}
+ header.top header.top #bawWheelRow .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important;min-height:26px!important;max-height:26px!important}
+ header.top header.top #bawWheelRow .whl-in span{height:26px!important;line-height:26px!important}
  header.top .hd h1{font-size:10px!important}
  header.top .hd small{display:none!important}
  header.top .tbtn.thm{min-width:40px!important;width:40px!important}
@@ -1005,6 +1005,7 @@ function cap(id){
   const prev=S[i-1],next=S[i+1];
   seen.add(x.id);saveSeen();localStorage.kapsLast=x.id;
   __curCap=x.id;
+  zoom=100;                     /* أبونا ٢٤ ديسمبر: الكبسولة تفتح على ١٠٠٪ دايمًا */
   const on=fav.has(x.id);
   const ph=__lastSrc||'';
   const txt=capText(x);
@@ -1027,7 +1028,7 @@ function cap(id){
   <button type="button" class="fvx" id="fvx" aria-label="إغلاق العرض الكامل" onclick="full(false)">إغلاق العرض الكامل</button>
   <div class="bar row">${next?`<a class="btn" href="#/c/${next.id}">التالية ›</a>`:''}${prev?`<a class="btn l" href="#/c/${prev.id}">‹ السابقة</a>`:''}</div>`;
   scrollTo(0,0);
-  if(window.BAWWhl) BAWWhl.init(m,function(k,v){ setZoom(v/1.4); });
+  if(window.BAWWhl){ const t0=Date.now(); BAWWhl.init(m,function(k,v){ if(Date.now()-t0<600)return; setZoom(v/1.4); }); }
   try{loadCapImg(x);}catch(e){}
   try{cacheOne(x.id);}catch(e){}
 }
@@ -1146,7 +1147,7 @@ addEventListener('touchstart',e=>{pinching=!!(e.touches&&e.touches.length>1);if(
 addEventListener('touchend',e=>{
   if(pinching){pinching=false;return}
   const h=location.hash;if(!h.startsWith('#/c/'))return;
-  if(zoom!==100)return;                        /* السحب بيغيّر اليوم في المقاس الافتراضي بس — والتكبير له أزراره */
+  if(zoom>100)return;                          /* السحب بيغيّر اليوم في المقاس الافتراضي بس — والتكبير له أزراره */
   if(!e.changedTouches||!e.changedTouches[0])return;
   const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)<60)return;
   const x=idx[h.slice(4)];if(!x)return;
@@ -1510,7 +1511,21 @@ html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#v
 #m .khero .attr .who .hdate{font-size:.72rem;color:var(--m)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #m .khero .go{font-size:.75rem;color:var(--r)!important;white-space:nowrap;flex:0 0 auto}
 html[data-theme=dark] #m .khero .attr .who b{color:#e5bd6a!important}
-/* 2) العارض: تاريخ، صورة، (نص)، ثم الحفظ والتنزيل والمشاركة والعرض الكامل */
+/* 2) بكرة المقاس: عنصر واحد مضغوط (قيمة واحدة ظاهرة داخل حبة) بدل ٣ أرقام طايرة */
+#bawWheelRow,header.top #bawWheelRow{height:auto!important;min-height:0!important;max-height:none!important;width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;overflow:visible!important}
+header.top #bawWheelRow .whl,.zoomrow .whl,.bawwhlrow .whl,.bawwhl .whl{
+  height:26px!important;min-height:26px!important;max-height:26px!important;
+  width:76px!important;min-width:76px!important;max-width:76px!important;
+  overflow:hidden!important;border:1.5px solid var(--gold)!important;border-radius:999px!important;
+  background:var(--c)!important;box-shadow:var(--sh)!important;scroll-snap-type:none!important;flex:0 0 auto!important}
+header.top #bawWheelRow .whl .whl-in,.zoomrow .whl .whl-in,.bawwhlrow .whl .whl-in,.bawwhl .whl .whl-in{padding:0!important}
+header.top header.top #bawWheelRow .whl .whl-in>span,.zoomrow .whl .whl-in>span,.bawwhlrow .whl .whl-in>span,.bawwhl .whl .whl-in>span{height:26px!important;line-height:26px!important;font-size:12.5px!important;opacity:1!important;color:var(--r)!important}
+header.top #bawWheelRow .whl .whl-in>span.on,.zoomrow .whl .whl-in>span.on,.bawwhlrow .whl .whl-in>span.on,.bawwhl .whl .whl-in>span.on{opacity:1!important;transform:none!important;color:var(--r)!important;-webkit-text-fill-color:currentColor!important}
+header.top #bawWheelRow .whl .whl-in>span,.zoomrow .whl .whl-in>span,.bawwhlrow .whl .whl-in>span,.bawwhl .whl .whl-in>span{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;opacity:1!important}
+html[data-theme=dark] header.top #bawWheelRow .whl .whl-in>span,html[data-theme=dark] .zoomrow .whl .whl-in>span{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme=dark] header.top #bawWheelRow .whl,html[data-theme=dark] .zoomrow .whl{background:#241d17!important;border-color:rgba(232,201,138,.45)!important}
+html[data-theme=dark] header.top #bawWheelRow .whl .whl-in>span.on,html[data-theme=dark] .zoomrow .whl .whl-in>span.on{color:#e5bd6a}
+/* 3) العارض: تاريخ، صورة، (نص)، ثم الحفظ والتنزيل والمشاركة والعرض الكامل */
 .capdate{font-family:'KapsPlex',sans-serif;font-size:1rem;font-weight:700;color:var(--r);text-align:center;margin:2px 0 10px}
 html[data-theme=dark] .capdate{color:#e5bd6a}
 #vw .box{overflow:auto;max-width:100%;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:14px;touch-action:pinch-zoom;-webkit-overflow-scrolling:touch}
@@ -1549,6 +1564,6 @@ body.full .cap-text{display:none}
 (function(){var t=0;function go(){var wb=document.getElementById('bawWheelRow');if(!wb)return;if(!window.BAWWhl){if(++t<40)return setTimeout(go,150);return;}if(wb.getAttribute('data-wired'))return;wb.setAttribute('data-wired','1');
     var hd=document.querySelector('header.top .hd');if(hd){hd.style.setProperty('width','auto','important');hd.style.setProperty('background','transparent','important');hd.style.setProperty('border','0','important');hd.style.setProperty('box-shadow','none','important');hd.style.setProperty('padding','0','important');hd.style.setProperty('flex','1 1 auto','important');hd.style.setProperty('min-width','0','important');hd.style.setProperty('margin','0 8px 0 6px','important');hd.style.setProperty('display','flex','important');hd.style.setProperty('flex-direction','column','important');hd.style.setProperty('text-align','right','important')}
     var h1=document.querySelector('header.top .hd h1');if(h1){h1.style.setProperty('font-size','13px','important');h1.style.setProperty('line-height','1.25','important');h1.style.setProperty('background','transparent','important');h1.style.setProperty('color','inherit','important');h1.style.setProperty('margin','0','important')}
-    var sm=document.querySelector('header.top .hd small');if(sm){sm.style.setProperty('font-size','10px','important');sm.style.setProperty('opacity','1','important');sm.style.setProperty('color','inherit','important');sm.style.setProperty('line-height','1.25','important');sm.style.setProperty('background','transparent','important');sm.style.setProperty('margin','0','important')}var z0=100;try{z0=(typeof zoom==='number'?zoom:100)||100}catch(e){z0=100}wb.innerHTML=BAWWhl.html('fs',Math.round(z0*1.4));BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v/1.4)));if(window.setZoom){setZoom(nz);return}try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}document.documentElement.style.setProperty('--kz',(nz/100).toFixed(2));var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
+    var sm=document.querySelector('header.top .hd small');if(sm){sm.style.setProperty('font-size','10px','important');sm.style.setProperty('opacity','1','important');sm.style.setProperty('color','inherit','important');sm.style.setProperty('line-height','1.25','important');sm.style.setProperty('background','transparent','important');sm.style.setProperty('margin','0','important')}var z0=100;try{z0=(typeof zoom==='number'?zoom:100)||100}catch(e){z0=100}wb.innerHTML=BAWWhl.html('fs',Math.round(z0*1.4));try{Array.prototype.forEach.call(wb.querySelectorAll('.whl-in>span'),function(sp){sp.style.setProperty('color','#1F1B18','important');sp.style.setProperty('-webkit-text-fill-color','#1F1B18','important');sp.style.setProperty('opacity','1','important')})}catch(e){}BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v/1.4)));if(window.setZoom){setZoom(nz);return}try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}document.documentElement.style.setProperty('--kz',(nz/100).toFixed(2));var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
 </script>
 </body></html>
