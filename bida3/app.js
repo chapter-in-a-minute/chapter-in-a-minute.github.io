@@ -653,7 +653,11 @@
   function paintItem(d) {
     var box = document.getElementById('bd');
     if (!box) return;
-    box.innerHTML = '<h2 class="bd-title">' + esc(d.title) + '</h2>' + itemHead(d) + sectionsHtml(d) + capsHtml(d) + navHtml(d);
+    /* M5 · ٢٤ ديسمبر ٢٠٢٦: لافتة الموقف (العقيدة / البدع / الهرطقات / اختلافات وطائف)
+       فوق العنوان. النص جاي من الفهرس نفسه (branch.title) — مفيش أي نص جديد. */
+    var __br = branchOf(d.branch) || {};
+    var __pos = __br.title ? '<p class="bd-pos">' + esc(__br.title) + (d.era ? ' <span class="bd-era">' + esc(d.era) + '</span>' : '') + '</p>' : '';
+    box.innerHTML = __pos + '<h2 class="bd-title">' + esc(d.title) + '</h2>' + itemHead(d) + sectionsHtml(d) + capsHtml(d) + navHtml(d);
     box.dataset.id = d.id;
     var tt = document.querySelector('.appbar .tt b'), tti = document.querySelector('.appbar .tt i');
     if (tt) tt.textContent = d.short || d.title;
