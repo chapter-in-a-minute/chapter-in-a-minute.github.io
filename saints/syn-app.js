@@ -25,7 +25,7 @@
   .hero h2{margin:0;font-size:24px;color:#fff}
   .hero .kind{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.15);font-size:13px}
   .body p{font-size:17px;line-height:1.9;margin:0 0 12px;color:#2b2118}
-  .src{font-size:13px;color:#8a7a63;border-top:1px solid #e4dbc7;padding-top:10px;margin-top:14px}
+  .src{font-size:13px;color:#7a6a52;border-top:1px solid #e4dbc7;padding-top:10px;margin-top:14px}   /* ٢٥ ديسمبر: كان #8a7a63 = ٤.١٦:١ على الأبيض؛ بقى ٥.٢٤:١ */
   .empty{padding:24px;text-align:center;color:#6b5d4d}
   body.dark,:host([data-theme="dark"]){background:#161616}
 
