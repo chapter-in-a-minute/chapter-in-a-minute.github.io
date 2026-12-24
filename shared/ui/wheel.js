@@ -66,10 +66,20 @@
         /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): فلاش ٥٠٪ على التحميل البارد — نعيد الضبط بعد أول إطار،
            وبعد تحميل الصفحة كامل، وعند الرجوع من كاش الـback/forward. */
         var reveal = function () { box.style.visibility = 'visible'; };
+        /* ٢٤ ديسمبر ٢٠٢٦: البكرة بتتعاد بناؤها أحيانًا بقيمة افتراضية (aria-valuenow ناقص أو ٧٠)،
+           فـidx0 المحسوب وقت الـinit بيفضل غلط للأبد. هنا بنعيد قراءة القيمة من العنصر نفسه
+           في كل إعادة ضبط، والستارة ما تترفعش غير لما الموضع يستقر فعلًا. */
         var resync = function () {
           var h = items[0].offsetHeight || H;
           if (!h) return;
-          box.scrollTop = idx0 * h;
+          var an = Number(box.getAttribute('aria-valuenow'));
+          if (isFinite(an)) {
+            var s0 = toShown(kind, an);
+            idx0 = Math.max(0, Math.min(items.length - 1, Math.round((s0 - sp.min) / sp.step)));
+          }
+          var target = idx0 * h;
+          box.scrollTop = target;
+          if (target > 0 && Math.abs(box.scrollTop - target) > 2) return;
           mark(idx0);
           reveal();
         };
@@ -78,7 +88,12 @@
         try { window.addEventListener('pageshow', resync); } catch (e) { }
         try { document.addEventListener('visibilitychange', function () { if (!document.hidden) resync(); }); } catch (e) { }
         setTimeout(resync, 700); setTimeout(resync, 1500);
-        setTimeout(function () { resync(); reveal(); }, 2500);
+        setTimeout(function () {
+          var h = items[0].offsetHeight || H || 24;
+          box.scrollTop = idx0 * h;
+          mark(idx0);
+          reveal();
+        }, 2500);
         /* ٢٤ ديسمبر ٢٠٢٦: شريط مستخبي وقت التخطيط (زي شريط أدوات عقيدة ورا ⚙)
            — نستنى لحد ما يظهر ونظبط المكان، وإلا البكرة تفضل على أول قيمة */
         (function waitShown(n) {
@@ -92,6 +107,21 @@
           if (n > 30) return;
           setTimeout(function () { waitShown(n + 1); }, 200);
         })(0);
+        /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): العيب حاجة واحدة — الستارة بترتفع قبل ما الصف ياخد ارتفاعه.
+           ResizeObserver على الصف الأول: الستارة ما تترفعش غير لما الارتفاع يبقى > ٠،
+           وبعدها الضبط بالارتفاع المقيس. MutationObserver مش بيمسك دي — دي layout مش attribute. */
+        try {
+          if (window.ResizeObserver) {
+            new ResizeObserver(function () {
+              var h = items[0].offsetHeight;
+              if (!h) return;
+              H = h;
+              box.scrollTop = idx0 * H;
+              mark(idx0);
+              reveal();
+            }).observe(items[0]);
+          }
+        } catch (e) { }
         var tmr = null;
         box.addEventListener('scroll', function () {
           if (tmr) clearTimeout(tmr);
