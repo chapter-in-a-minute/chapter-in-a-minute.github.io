@@ -24,6 +24,7 @@
 
 /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): البكرة على البار النبيتي بتاخد لون النص المسموح على النبيتي،
    مش لون نص الصفحة (كانت بتطلع غامقة شبه الأسود على النبيتي في بدع وكبسولات وكتاب الدين). */
-header.top .whl,header.appbar .whl,header .whl,.barwhl .whl,#bar .whl{color:var(--c-on-masthead,#f7e6c2)}
+/* البارات الملوّنة بس: مناسبات باره فاتح (header.top.bargrid) فالبكرة عنده تفضل بلون نص الصفحة. */
+header.top:not(.bargrid) .whl,header.appbar .whl,.barwhl .whl,#bar .whl{color:var(--c-on-masthead,inherit)}
 /* بدع: صف البكرة #bawWheelRow على البار النبيتي */
 #bawWheelRow .whl,.bawwhlrow .whl{color:var(--c-on-masthead,#f7e6c2)}
