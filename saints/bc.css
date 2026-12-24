@@ -227,3 +227,8 @@ a:focus-visible, #bcsec button:focus-visible, #bcsec [tabindex]:focus-visible, #
 
 /* ليل: خلفية القسم نفسها (الـ:host كانت كريمي ثابت) — النص الفاتح على كريمي مش مقروء */
 #bcsec[data-theme="dark"],#bcsec[data-theme="night"]{background:#0c171c!important;min-height:100dvh}
+
+/* M3: عنوان رأس قسم الكتاب المقدس بقى div.tph1 (مش h1) — نفس الشكل بالظبط */
+#bcsec .tplhead .tph1{font-family:var(--head);font-size:32.6px;font-weight:700;line-height:1.5;color:#800020;margin:6px 0 0}
+@media (min-width:600px){#bcsec .tplhead .tph1{font-size:38.4px}}
+#bcsec[data-theme=dark] .tplhead .tph1{color:#d08a97!important}

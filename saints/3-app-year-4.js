@@ -174,7 +174,7 @@
     var bibleN = D.cards.filter(function (c) { return c.hasBible; }).length;
     var bothN = D.cards.filter(function (c) { return c.hasBible && c.hasSyn; }).length;
     var h = topHtml(true, '/'); /* الفهرس: زرار رجوع لبيت أبويا (جذر الموقع) */
-    h += '<section class="hero"><div class="wrap"><p class="kick">السنة الكاملة</p><h1>كل القديسين</h1>' +
+    h += '<section class="hero"><div class="wrap"><p class="kick">السنة الكاملة</p><div class="h1y">كل القديسين</div>' +
       '<p>449 شخصية من الكتاب المقدس و860 ذكرى من السنكسار القبطي في فهرس واحد. التاريخ جوه الكارت، والفهرس أبجدي.</p>' +
       '<div class="stats"><span class="pill">' + D.cards.length + ' كارت</span><span class="pill">' + bibleN + ' من الكتاب</span>' +
       '<span class="pill">' + D.syn.length + ' ذكرى</span><span class="pill">366 يوم</span></div></div></section>';

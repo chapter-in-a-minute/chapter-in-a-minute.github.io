@@ -62,3 +62,124 @@ body.bc-mode #saintsSearch{display:block}
 .ssr-empty small{display:block;margin-top:8px;font-size:calc(13px*var(--z,1));opacity:.85}
 /* القسم الظاهر بيتخبّى وقت عرض النتايج — مش بيتشال، فسير التبويب زي ما هو */
 #app[data-ssr="1"],#bcsec[data-ssr="1"],#synsec[data-ssr="1"]{display:none!important}
+
+/* ═══ الموجة الخامسة (M3) — فهرس واحد: قديس اليوم · المصدر · الحروف · عن الفهرس ═══
+   الترتيب: اسم البحث (البار) ← قديس اليوم ← مُبدّل المصدر ← النتايج.
+   القيم من قواعد التصميم: #FAF7F1 / #241C1A / #76263A، وليلي #171514 / #FAF4E9 / #FFB5C4. */
+
+/* البحث بيظهر في القسمين، والفهرس بيظهر في الصفحات الرئيسية بس */
+body.all-home #saintsSearch{display:block}
+body.all-searching #allTop .all-about,body.all-searching #allTop .all-alpha{display:none}
+
+#allTop{display:none;direction:rtl;background:var(--bg,#FAF7F1);color:var(--ink,#241C1A);
+  font-family:var(--body),"Geeza Pro",Tahoma,sans-serif;padding:10px 16px 4px;max-width:1080px;margin:0 auto}
+body.all-home #allTop{display:block}
+@media (min-width:600px){#allTop{padding:14px 24px 6px}}
+@media (min-width:1024px){#allTop{padding:16px 32px 8px}}
+
+/* قديس اليوم */
+.all-today{background:var(--surface,#fff);border:1px solid var(--line,#e4dbc7);border-radius:18px;
+  padding:12px 14px;margin:0 0 10px}
+.all-today h2{margin:0;font-family:var(--head),"Geeza Pro",Tahoma,sans-serif;
+  font-size:16px;line-height:1.5;font-weight:800;color:#76263A}
+.all-today .all-d{margin:2px 0 6px;font-size:14px;line-height:1.6;color:var(--ink2,#5b686c)}
+.all-today ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.all-today li a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;
+  text-decoration:none;color:inherit;font-size:16px;font-weight:600;
+  background:var(--chip,#ece3cf);border:1px solid var(--line,#e4dbc7)}
+.all-today .all-more{margin:6px 0 0;font-size:14px;color:var(--ink2,#5b686c)}
+
+/* عن الفهرس + الحروف */
+.all-about,.all-alpha{margin:0 0 10px;border:1px solid var(--line,#e4dbc7);border-radius:16px;background:var(--surface,#fff)}
+.all-about>summary,.all-alpha>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:52px;padding:0 14px;cursor:pointer;font-family:var(--head),"Geeza Pro",Tahoma,sans-serif;
+  font-size:16px;font-weight:800;list-style:none}
+.all-about>summary::-webkit-details-marker,.all-alpha>summary::-webkit-details-marker{display:none}
+.all-sum{font-size:14px;font-weight:600;color:var(--ink2,#5b686c)}
+.all-stats{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px}
+.all-pill{font-size:14px;line-height:1.6;padding:6px 12px;border-radius:999px;background:var(--chip,#ece3cf)}
+.all-about p{margin:10px 14px 14px;font-size:16px;line-height:1.9}
+.all-about .all-credit{margin:0 14px 14px;font-size:14px;color:var(--ink2,#5b686c)}
+.all-letters{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 6px}
+.all-lb{min-width:52px;min-height:44px;padding:0 10px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line,#e4dbc7);background:var(--surface,#fff);color:inherit;
+  font-family:var(--head),"Geeza Pro",Tahoma,sans-serif;font-size:17px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.all-lb b{font-size:13px;font-weight:600;color:var(--ink2,#5b686c)}
+.all-lb[aria-pressed="true"]{background:#76263A;color:#fff;border-color:#76263A}
+.all-lb[aria-pressed="true"] b{color:rgba(255,255,255,.85)}
+.all-clear{display:block;margin:6px 14px 14px;min-height:44px;padding:0 18px;border-radius:12px;cursor:pointer;
+  border:1.5px solid #76263A;background:transparent;color:#76263A;
+  font-family:var(--head),"Geeza Pro",Tahoma,sans-serif;font-size:16px;font-weight:700}
+
+/* مُبدّل المصدر فوق النتايج */
+#ssrFilters{max-width:1080px;margin:0 auto 10px}
+.ssr-f{display:flex;flex-wrap:wrap;gap:8px}
+.ssr-fb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line,#e4dbc7);background:var(--surface,#fff);color:inherit;
+  font-family:var(--head),"Geeza Pro",Tahoma,sans-serif;font-size:16px;font-weight:700}
+.ssr-fb b{font-size:13px;font-weight:700;color:var(--ink2,#5b686c)}
+.ssr-fb[aria-pressed="true"]{background:#76263A;color:#fff;border-color:#76263A}
+.ssr-fb[aria-pressed="true"] b{color:rgba(255,255,255,.85)}
+.ssr-fb:focus-visible,.all-lb:focus-visible,.all-clear:focus-visible,.all-today li a:focus-visible,.ssr-r:focus-visible{
+  outline:2px solid #76263A;outline-offset:2px}
+
+/* النتايج سطور: الاسم · المصدر · التذكار/السفر */
+.ssr-grid{display:block!important}
+.ssr-r{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm src" "meta meta";
+  gap:2px 10px;align-items:center;min-height:56px;padding:10px 12px;margin:0 0 8px;border-radius:14px;
+  text-decoration:none;color:inherit;background:var(--surface,#fff);border:1px solid var(--line,#e4dbc7)}
+.ssr-r:active{transform:translateY(1px)}
+.ssr-rn{grid-area:nm;font-family:var(--head),"Geeza Pro",Tahoma,sans-serif;font-size:17px;font-weight:800;line-height:1.5}
+.ssr-rs{grid-area:src;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;
+  background:rgba(118,38,58,.10);color:#76263A;white-space:nowrap}
+.ssr-rs.syn{background:rgba(169,123,34,.16);color:#6b4a06}
+.ssr-rm{grid-area:meta;font-size:14px;line-height:1.6;color:var(--ink2,#5b686c)}
+@media (min-width:760px){.ssr-r{grid-template-columns:1fr auto auto;grid-template-areas:"nm meta src"}}
+
+/* ليلي */
+html[data-theme="dark"] #allTop,html[data-theme="night"] #allTop{background:#171514;color:#FAF4E9}
+html[data-theme="dark"] .all-today,html[data-theme="night"] .all-today,
+html[data-theme="dark"] .all-about,html[data-theme="night"] .all-about,
+html[data-theme="dark"] .all-alpha,html[data-theme="night"] .all-alpha,
+html[data-theme="dark"] .ssr-r,html[data-theme="night"] .ssr-r,
+html[data-theme="dark"] .ssr-fb,html[data-theme="night"] .ssr-fb,
+html[data-theme="dark"] .all-lb,html[data-theme="night"] .all-lb{background:#221E1C;border-color:#3A332C;color:#FAF4E9}
+html[data-theme="dark"] .all-today h2,html[data-theme="night"] .all-today h2{color:#FFB5C4}
+html[data-theme="dark"] .all-today .all-d,html[data-theme="night"] .all-today .all-d,
+html[data-theme="dark"] .all-sum,html[data-theme="night"] .all-sum,
+html[data-theme="dark"] .ssr-rm,html[data-theme="night"] .ssr-rm,
+html[data-theme="dark"] .all-about .all-credit,html[data-theme="night"] .all-about .all-credit{color:#D8C9B4}
+html[data-theme="dark"] .ssr-rs,html[data-theme="night"] .ssr-rs{background:rgba(255,181,196,.16);color:#FFB5C4}
+html[data-theme="dark"] .ssr-rs.syn,html[data-theme="night"] .ssr-rs.syn{background:rgba(217,179,106,.20);color:#EBD3A0}
+html[data-theme="dark"] .all-lb[aria-pressed="true"],html[data-theme="night"] .all-lb[aria-pressed="true"],
+html[data-theme="dark"] .ssr-fb[aria-pressed="true"],html[data-theme="night"] .ssr-fb[aria-pressed="true"]{
+  background:#FFB5C4;color:#2A1219;border-color:#FFB5C4}
+html[data-theme="dark"] .all-clear,html[data-theme="night"] .all-clear{color:#FFB5C4;border-color:#FFB5C4}
+
+/* الشاشات الواسعة: شريط الفلترة كامل وظاهر */
+@media (min-width:1024px){
+  #allTop{position:relative}
+  body.all-home #allTop{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+  #allTop .all-today{grid-column:1}
+  #allTop .all-about{grid-column:2;grid-row:1}
+  #allTop .all-alpha{grid-column:2;grid-row:2}
+  .all-alpha>summary,.all-about>summary{pointer-events:none}
+  .all-alpha:not([open]) .all-letters,.all-about:not([open]) .all-stats{display:flex}
+}
+
+/* عنوان قسم السنة كان <h1> تاني في نفس الصفحة مع عنوان السيرة — بقى عنصر عادي
+   بنفس الشكل، فبقى في الصفحة عنوان h1 واحد. */
+#app .hero .h1y{font-family:var(--head),"Geeza Pro",Tahoma,sans-serif;
+  font-size:calc(36px*var(--z,1));line-height:1.35;margin:0 0 6px;font-weight:800;
+  color:var(--gb-wine,#76263A)}
+@media (max-width:420px){#app .hero .h1y{font-size:calc(28.8px*var(--z,1));line-height:1.3;margin:0 0 4px}}
+
+/* سهم صغير على «عن الفهرس» و«الحروف» عشان يبان إنهم بيتفتحوا */
+.all-about>summary::after,.all-alpha>summary::after{content:"‹";font-size:20px;line-height:1;color:var(--ink2,#5b686c);transform:rotate(-90deg)}
+.all-about[open]>summary::after,.all-alpha[open]>summary::after{transform:rotate(90deg)}
+/* عدد الفلتر المضغوط في الليلي: كان أبيض على وردي فاتح (1.66:1) */
+html[data-theme="dark"] .ssr-fb[aria-pressed="true"] b,
+html[data-theme="night"] .ssr-fb[aria-pressed="true"] b,
+html[data-theme="dark"] .all-lb[aria-pressed="true"] b,
+html[data-theme="night"] .all-lb[aria-pressed="true"] b{color:rgba(42,18,25,.82)}

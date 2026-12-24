@@ -51,14 +51,21 @@
   function full(k){ return P[k] && P[k].about ? Promise.resolve(P[k]) : loadChunk(chunkOf(k)).then(function(){ return P[k]; }); }
   var CHUNK = 120;
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function head(chip){ return HEAD.replace('data-chip=""','data-chip="'+esc(chip||'')+'"'); }
+  /* M3 (٢٤ ديسمبر): عنوان رأس القسم كان <h1> تاني جنب عنوان الصفحة — بقى عنصر
+     عادي بنفس الشكل، فبقى في الصفحة h1 واحد بس (عنوان الشخصية أو القسم). */
+  function head(chip){
+    return HEAD.replace('data-chip=""','data-chip="'+esc(chip||'')+'"')
+      .replace('<h1>','<div class="tph1">').replace('</h1>','</div>');
+  }
   function fig(verse, epi){
     var t = verse || '';
     var m = t.match(/^«([\s\S]*)»\s*\((.*)\)\s*$/);
     var body = m ? m[1] : t, ref = m ? m[2] : '';
     var isVerse = !!m;
     if (!isVerse) { body = epi || ''; }
-    return '<figure class="pt"><div style="aspect-ratio:2/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 22px;text-align:center;background:var(--es)">'
+    /* ٢٤ ديسمبر ٢٠٢٦ (M3): كان aspect-ratio 2/1 — صندوق بارتفاع ثابت يقصّ الشواهد الطويلة.
+       بقى ارتفاع تلقائي بحد أدنى، فالنص بياخد طوله كامل. */
+    return '<figure class="pt"><div style="min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 22px;text-align:center;background:var(--es)">'
       +'<span style="color:var(--gold,#b08a3a);opacity:.85;line-height:0">'+D.orn.replace('width="92" height="92"','width="46" height="46"')+'</span>'
       +'<p style="margin:0;font-family:var(--head);font-size:16px;line-height:1.75;color:var(--ink);max-width:34em">'+(isVerse?'«'+esc(body)+'»':esc(body))+'</p>'
       +(ref?'<span style="font-family:var(--head);font-size:12.5px;color:var(--ink2)">'+esc(ref)+'</span>':'')
@@ -72,9 +79,9 @@
     }).join('');
     return head('')+'<main class="wrap tn view" id="v-home" style="--h:40"><div class="col">'
     +'<div class="hero"><div class="wrap">'
-    +'<div class="kick">دليل الكتاب المقدس</div>'
+    +'<h1 class="kick">دليل الكتاب المقدس</h1>'
     +'<p>سيرة كل شخصية بمراجعها: معنى الاسم، القصة، الأحداث، والدرس. اختر طريقة العرض:</p>'
-    +'<div class="stats"><span class="pill">'+K.length+' شخصية</span><span class="pill">'+(D.books_n||73)+' سفرًا</span><span class="pill">0 مقروءة</span></div>'
+    /* M3: الإحصاءات انتقلت إلى «عن الفهرس» فوق القسم — مفيش تكرار هنا */
     +'<p style="margin:12px 0 0;font-family:var(--head);font-size:13.5px;line-height:1.9;color:var(--ink2)">العهد القديم · العهد الجديد · الأسفار القانونية الثانية</p>'
     +'</div></div>'
     +'<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:18px">'
@@ -177,7 +184,8 @@
     var kcard = '<button class="kcard" id="kcard" type="button">'+D.kico
       +'<span class="ktx"><b>خريطة القراية</b><small>'+nvt+' كاملة بالنص'+(pocc?' · مختارة من '+pocc+(p.g==='f'?' باسمها':' باسمه'):'')+'</small></span>'
       +'<i class="chev" aria-hidden="true"></i></button>';
-    return head(p.name)+'<main class="wrap tn view" style="--h:'+(p.h||168)+'"><div class="col">'
+    /* M3: العنوان مرة واحدة — كان في شريط القسم وفي h1. الشريط بقى فاضي والh1 هو العنوان. */
+    return head('')+'<main class="wrap tn view" style="--h:'+(p.h||168)+'"><div class="col">'
       +'<a class="back" href="#/b/time">→ كل الشخصيات</a>'
       + fig(p.verse, p.epi)
       +'<div class="ch-hero"><div class="era-tag">'+esc(p.kick)+'</div><h1>'+esc(p.name)+'</h1>'
