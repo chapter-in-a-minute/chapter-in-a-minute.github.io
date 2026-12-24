@@ -152,6 +152,7 @@
     return '<div class="fact '+cls+'">'+h+'<div class="v">'+body+'</div></div>';
   }
   function page(k){
+    CMPK = null;
     var p = P[k]; if(!p || !p.about) return home();
     var idx = K.indexOf(k), nx = idx>=0 && idx+1<K.length ? K[idx+1] : null;
     var scr = (p.pills&&p.pills[1]) ? String(p.pills[1]).replace('أول ذكر: ','') : '';
@@ -210,8 +211,8 @@
       +'</div>'
       +'<div class="acts"><button class="act" id="fv" aria-pressed="false">☆ مفضلة</button>'
       +'<button class="act" id="rd" aria-pressed="false">علّم كمقروءة</button>'
-      /* «قارن» متخفي مؤقتًا: الكود بتاعه مش موجود في أي ملف، والستايل في bc.css لسه مكانه */
-      +'</div>'
+      +'<button class="act" id="cmpb" aria-pressed="false">⇄ قارن</button></div>'
+      +'<div id="cmpbox"></div>'
       +'<nav class="tabs" id="tabs" aria-label="أقسام الصفحة" data-subbar="">'+tabbar+'</nav>'
       + kcard
       + sec('intro','التعريف','هويته · موضعه · آية مفتاحه','<div class="facts">'+intro+'</div>')
@@ -230,6 +231,133 @@
   function storeRead(k){ try { var a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
   function storeHas(k, id){ return storeRead(k).indexOf(id) >= 0; }
   function storeToggle(k, id){ var a = storeRead(k), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); try { localStorage.setItem(k, JSON.stringify(a)); } catch(e){} }
+
+  /* ===== قارن: شخصيتان من نفس العصر، جنب بعض ===== */
+  var CMPK = null;   /* مفتاح الشخصية اللي بنقارن معاها */
+  function nrm(s){
+    s = String(s==null?'':s).replace(/[\u064B-\u065F\u0670\u0640]/g,'');
+    s = s.replace(/[أإآٱٲٳ]/g,'ا').replace(/[ىيئ]/g,'ي').replace(/[ؤ]/g,'و').replace(/[ة]/g,'ه');
+    return s.replace(/\s+/g,' ').trim();
+  }
+  function eraOf(k){ var it = IX[k] || {}; return it.k2 || (P[k] && P[k].kick) || ''; }
+  function testOf(k2){ var t = String(k2||''); return t.indexOf('العهد القديم') === 0 ? 'ot' : (t.indexOf('العهد الجديد') === 0 ? 'nt' : ''); }
+  /* القايمة: نفس العصر الأول، وبعدهم نفس العهد؛ ولو مفيش عهد واضح أو مفيش حد، كل الشخصيات */
+  function pickList(k){
+    var era = eraOf(k), tst = testOf((IX[k]||{}).k2), a = [], b = [], all = [];
+    for (var i=0;i<K.length;i++){
+      var x = K[i]; if (x === k) continue;
+      var it = IX[x] || {}, k2 = it.k2 || '';
+      all.push(x);
+      if (k2 === era) a.push(x);
+      else if (tst && testOf(k2) === tst) b.push(x);
+    }
+    var list = a.concat(b);
+    if (!list.length) list = all;
+    return { a: a, b: b, list: list };
+  }
+  function cellText(p){
+    var nv = (p.verses||[]).length, nf = (p.family||[]).length, np = (p.points||[]).length;
+    var firstRef = (p.verses && p.verses[0]) ? p.verses[0][0] : '';
+    var fam = nf ? (p.family||[]).slice(0,2).map(function(f){ return f[0] + ': ' + f[1]; }).join(' · ') : 'لم يُذكر له أهل';
+    return {
+      who: p.epi || '—',
+      era: p.kick || '—',
+      verses: (nv ? (nv + ' آية' + (firstRef ? ' · أولها ' + firstRef : '')) : 'لا آيات مسجّلة') + (np ? ' · ' + np + ' نقطة' : ''),
+      family: fam
+    };
+  }
+  function clearCompare(){
+    CMPK = null;
+    var host = box(); if (!host) return;
+    var bx = host.querySelector('#cmpbox'); if (bx) bx.innerHTML = '';
+    var cb = host.querySelector('#cmpb'); if (cb) cb.setAttribute('aria-pressed','false');
+  }
+  function paintCompare(){
+    var host = box(); if (!host || !CMPK) return;
+    var bx = host.querySelector('#cmpbox'); if (!bx) return;
+    var b = P[CMPK];
+    var keyA = host.getAttribute('data-cmpa');
+    var pa = P[keyA] || {};
+    if (!pa || !pa.epi || !b || !b.epi) return;
+    var A = cellText(pa), B = cellText(b);
+    function row(title, x, y){
+      return '<div class="cmpRow"><h3>'+title+'</h3><div class="cmpPair">'
+        + '<div class="cmpCell"><span class="cw">'+esc(pa.name)+'</span><p class="cl">'+esc(x)+'</p>'
+        + (String(x).length > 90 ? '<button class="cmpMore" type="button">المزيد</button>' : '') + '</div>'
+        + '<div class="cmpCell"><span class="cw">'+esc(b.name)+'</span><p class="cl">'+esc(y)+'</p>'
+        + (String(y).length > 90 ? '<button class="cmpMore" type="button">المزيد</button>' : '') + '</div>'
+        + '</div></div>';
+    }
+    bx.innerHTML = '<div class="cmpTop">'
+      + '<a class="cmpWho" href="#/b/c/'+encodeURIComponent(keyA)+'"><b>'+esc(pa.name)+'</b><small>'+esc(pa.kick)+'</small></a>'
+      + '<button class="cmpSwap" type="button" aria-label="عكس">⇄</button>'
+      + '<a class="cmpWho" href="#/b/c/'+encodeURIComponent(CMPK)+'"><b>'+esc(b.name)+'</b><small>'+esc(b.kick)+'</small></a>'
+      + '</div>'
+      + row('الهوية', A.who, B.who)
+      + row('موضعه في الكتاب', A.era, B.era)
+      + row('الآيات', A.verses, B.verses)
+      + row('العائلة', A.family, B.family);
+    Array.prototype.forEach.call(bx.querySelectorAll('.cmpMore'), function(m){
+      m.addEventListener('click', function(){
+        var r = m.closest('.cmpRow'); if (!r) return;
+        var open = r.classList.toggle('open');
+        Array.prototype.forEach.call(r.querySelectorAll('.cmpMore'), function(x){ x.textContent = open ? 'أقل' : 'المزيد'; });
+      });
+    });
+    var sw = bx.querySelector('.cmpSwap');
+    if (sw) sw.addEventListener('click', function(){
+      var old = host.getAttribute('data-cmpa');
+      host.setAttribute('data-cmpa', CMPK);
+      CMPK = old;
+      paintCompare();
+    });
+    var cb = host.querySelector('#cmpb'); if (cb) cb.setAttribute('aria-pressed','true');
+    try { bx.scrollIntoView({ block: 'start' }); } catch(e){}
+  }
+  function openPick(k){
+    var host = box(); if (!host) return;
+    var old = host.querySelector('#cmpick'); if (old) old.parentNode.removeChild(old);
+    host.setAttribute('data-cmpa', k);
+    var groups = pickList(k), list = groups.list, eraN = groups.a.length;
+    var el = document.createElement('div');
+    el.className = 'cmpick'; el.id = 'cmpick';
+    el.innerHTML = '<div class="cmpickIn"><div class="cmpickH"><b>قارن «'+esc((IX[k]||{}).n||'')+'» مع…</b>'
+      + '<button class="x" type="button" aria-label="إغلاق">✕</button></div>'
+      + '<input id="cpkQ" type="search" placeholder="ابحث باسم من نفس العصر…" autocomplete="off">'
+      + '<div class="cmpickL" id="cpkL"></div></div>';
+    host.appendChild(el);
+    function paintList(q){
+      var qq = nrm(q), rows = '', shown = 0, total = 0, marked = false;
+      for (var i=0;i<list.length;i++){
+        var x = list[i], it = IX[x] || {};
+        if (qq && nrm(it.n).indexOf(qq) < 0) continue;
+        total++;
+        if (shown >= 80) continue;
+        if (!qq && !marked && eraN && i >= eraN && groups.b.length) {
+          rows += '<p class="cmpEmpty" style="margin:.5rem 0 .2rem">نفس العهد</p>';
+          marked = true;
+        }
+        shown++;
+        /* الاسم فوق والوصف تحته: bc.css بيحط small في سطر واحد (nowrap) فكان بيتقص على ٣٢٠ */
+        rows += '<button class="cpk" type="button" data-k="'+esc(x)+'"><span class="av">'+esc((it.n||'?').charAt(0))+'</span>'
+          + '<span><b>'+esc(it.n||'')+'</b><small style="display:block;white-space:normal;overflow-wrap:anywhere;text-align:start;line-height:1.35">'+esc(it.e||'')+'</small></span></button>';
+      }
+      if (rows && total > shown) rows += '<p class="cmpEmpty">و'+(total-shown)+' غيرهم — ابحث بالاسم.</p>';
+      host.querySelector('#cpkL').innerHTML = rows || '<p class="cmpEmpty">مفيش نتيجة بالاسم ده في نفس العصر.</p>';
+    }
+    paintList('');
+    el.querySelector('.x').addEventListener('click', function(){ el.parentNode.removeChild(el); });
+    el.addEventListener('click', function(e){ if (e.target === el) el.parentNode.removeChild(el); });
+    el.querySelector('#cpkQ').addEventListener('input', function(){ paintList(this.value); });
+    el.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.cpk') : null;
+      if (!b) return;
+      var key = b.getAttribute('data-k');
+      el.parentNode.removeChild(el);
+      CMPK = key;
+      full(key).then(function(){ paintCompare(); }).catch(function(){});
+    });
+  }
 
   function bind(mode, key){
     var root = ROOT || document;
@@ -263,6 +391,12 @@
         f.setAttribute('data-open', open ? '0' : '1');
         fl.setAttribute('aria-expanded', open ? 'false' : 'true');
       });
+    });
+    /* قارن */
+    var cb = root.getElementById('cmpb');
+    if (cb && key) cb.addEventListener('click', function(){
+      if (CMPK) { clearCompare(); return; }
+      openPick(key);
     });
     /* خريطة القراية: تفتح تاب الآيات */
     var kc = root.getElementById('kcard');
