@@ -221,6 +221,14 @@
     [data-reader] .br-index [data-idx-close] { display: none; }
   }
   [data-reader] .br-index ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+  [data-reader] .br-index .br-igroup {
+    margin: 10px 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--br-fg) 70%, transparent);
+    border-bottom: 1px solid var(--br-line);
+    padding-bottom: 4px;
+  }
   [data-reader] .br-index a {
     display: block;
     padding: 10px 8px;

@@ -904,7 +904,12 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var items = [];
     (RD.parts || []).forEach(function (pt) {
       for (var i = pt.from; i <= pt.to; i++) {
-        items.push({ title: (RD.pages[i] && RD.pages[i].t) || ('صفحة ' + (i + 1)), href: '#/r/' + RD.sec + '/' + RD.part + '/' + i, current: i === RD.i });
+        items.push({
+          title: (RD.pages[i] && RD.pages[i].t) || ('صفحة ' + (i + 1)),
+          href: '#/r/' + RD.sec + '/' + RD.part + '/' + i,
+          current: i === RD.i,
+          group: pt.title || ''    /* مقدمة · مزامير · الإنجيل · القطع · الختام بترتيب المصدر */
+        });
       }
     });
     var prevOk = hourFlow ? RD.i > 0 : RD.i > part.from;
@@ -913,7 +918,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       title: RD.partTitle || 'الأجبية',
       section: { id: RD.sec, title: (RD.parts[RD.pi] || {}).title || RD.partTitle || 'الأجبية' },
       position: { index: RD.i, total: RD.pages.length, label: lbl },
-      index: { href: '#/s/' + RD.sec, items: items },
+      index: { href: '#/s/' + RD.sec, title: 'فهرس ' + (RD.partTitle || ''), items: items },
       prev: { disabled: !prevOk, href: '#/r/' + RD.sec + '/' + RD.part + '/' + Math.max(0, RD.i - 1), label: 'السابق' },
       next: { disabled: !nextOk, href: '#/r/' + RD.sec + '/' + RD.part + '/' + Math.min(RD.pages.length - 1, RD.i + 1), label: 'التالي' },
       actions: { search: true, share: true, sound: { on: !!settings().snd, onToggle: function () { var s2 = settings(); s2.snd = !s2.snd; setSettings(s2); } } }

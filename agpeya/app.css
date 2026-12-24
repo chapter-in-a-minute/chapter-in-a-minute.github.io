@@ -946,3 +946,17 @@ html[data-theme="night"] #app#app .tocn{
    القبطي (.cop) والعناوين والأرقام والوضع الليلي زي ما هما. */
 html[data-rdpart="psalm"]:not([data-theme=dark]):not([data-theme=night]) .reading .bd-sec[data-scr] p:not(.cop),
 html[data-rdpart="psalm"]:not([data-theme=dark]):not([data-theme=night]) .reading p.verse:not(.cop){color:#000!important;-webkit-text-fill-color:#000!important}
+
+
+/* ---- الموجة الرابعة (R3): جوه سطح القراءة المشترك ---- */
+/* عنوان القسم (المزمور الثاني…) عنوان عادي بخط فاصل، مش كارت متحوّط */
+[data-reader] .br-article .bd-sech{background:none!important;border:0!important;border-bottom:1px solid rgba(36,28,26,.14)!important;
+  box-shadow:none!important;border-radius:0!important;justify-content:flex-start!important;padding:8px 0!important;
+  min-height:44px!important;font-size:1em!important;color:inherit!important}
+[data-reader][data-theme="dark"] .br-article .bd-sech{border-bottom-color:rgba(250,244,233,.18)!important}
+[data-reader] .br-article .bd-secb{padding:0!important}
+/* شبكة الساعات: عمودين على الشاشات الضيقة اللي الأسماء بتتقطع فيها */
+@media (max-width:359px){
+  .doors.c3,.doors.c4,.doors.c5{grid-template-columns:repeat(2,1fr)}
+  .doors a.door.g .dt b{font-size:.95rem;white-space:normal}
+}

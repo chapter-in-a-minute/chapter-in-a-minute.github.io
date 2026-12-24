@@ -372,8 +372,11 @@
 
     /* ---------- reserved tools height ---------- */
     function reserve() {
+      if (window.matchMedia('(min-width: 900px)').matches) indexPanel.hidden = false;
       var h = Math.ceil(tools.getBoundingClientRect().height) || 56;
       scroll.style.paddingBottom = 'calc(' + h + 'px + var(--br-safe) + 24px)';
+      /* قاعدة عامة: أي توست ثابت يقعد فوق صف الأدوات بمسافة، مش فوقه */
+      document.documentElement.style.setProperty('--up-toast-lift', (h + 8) + 'px');
     }
     if (window.ResizeObserver) new ResizeObserver(reserve).observe(tools);
     window.addEventListener('resize', reserve);
@@ -428,7 +431,10 @@
           if (!x.hasAttribute('data-anchor')) x.setAttribute('data-anchor', 'p' + (n++));
         });
       },
-      destroy: function () { root.innerHTML = ''; }
+      destroy: function () {
+        root.innerHTML = '';
+        document.documentElement.style.removeProperty('--up-toast-lift');
+      }
     };
 
     function setBound(btn, b) {
@@ -450,10 +456,23 @@
     });
 
     function renderIndex(ix) {
-      indexPanel.innerHTML = '<div class="br-row" style="justify-content:space-between"><strong>الفهرس</strong>' +
-        '<button class="br-chip" type="button" data-idx-close>إغلاق</button></div>' + '<ol>' + (ix.items || []).map(function (it) {
-        return '<li><a href="' + txt(it.href || '#') + '"' + (it.current ? ' aria-current="true"' : '') + '>' + txt(it.title) + '</a></li>';
-      }).join('') + '</ol>';
+      var rows = '', group = null, inOl = false;
+      (ix.items || []).forEach(function (it) {
+        if (it.group && it.group !== group) {
+          if (inOl) { rows += '</ol>'; inOl = false; }
+          rows += '<p class="br-igroup">' + txt(it.group) + '</p>';
+          group = it.group;
+        }
+        if (!inOl) { rows += '<ol>'; inOl = true; }
+        rows += '<li><a href="' + txt(it.href || '#') + '"' + (it.current ? ' aria-current="true"' : '') + '>' + txt(it.title) + '</a></li>';
+      });
+      if (inOl) rows += '</ol>';
+      indexPanel.innerHTML = '<div class="br-row" style="justify-content:space-between"><strong>' +
+        txt(ix.title || 'الفهرس') + '</strong>' +
+        '<button class="br-chip" type="button" data-idx-close>إغلاق</button></div>' + rows;
+      if (window.matchMedia('(min-width: 900px)').matches) indexPanel.hidden = false;
+      var cur = indexPanel.querySelector('[aria-current="true"]');
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'center' });
       return;
       indexPanel.innerHTML = '<ol>' + (ix.items || []).map(function (it) {
         return '<li><a href="' + txt(it.href || '#') + '"' + (it.current ? ' aria-current="true"' : '') + '>' + txt(it.title) + '</a></li>';
