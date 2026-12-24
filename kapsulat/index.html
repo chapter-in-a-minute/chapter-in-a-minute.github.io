@@ -1387,6 +1387,6 @@ html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#v
 </style>
 <script src="kapsulat-top.js?v=1" defer></script>
 <script>
-(function(){var t=0;function go(){var wb=document.getElementById('bawWheelRow');if(!wb)return;if(!window.BAWWhl){if(++t<40)return setTimeout(go,150);return;}if(wb.getAttribute('data-wired'))return;wb.setAttribute('data-wired','1');var z0=100;try{z0=Number(eval('zoom'))||100}catch(e){}wb.innerHTML=BAWWhl.html('fs',Math.round(z0*1.4));BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v/1.4)));try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
+(function(){var t=0;function go(){var wb=document.getElementById('bawWheelRow');if(!wb)return;if(!window.BAWWhl){if(++t<40)return setTimeout(go,150);return;}if(wb.getAttribute('data-wired'))return;wb.setAttribute('data-wired','1');var z0=100;try{z0=(typeof zoom==='number'?zoom:100)||100}catch(e){z0=100}wb.innerHTML=BAWWhl.html('fs',Math.round(z0*1.4));BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v/1.4)));try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
 </script>
 </body></html>
