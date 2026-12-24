@@ -376,3 +376,49 @@ html body #zsh .pn .zrow:has(> [data-zz]){display:grid!important; grid-template-
 
   html body #app#app#app#app#app#app#app main > .tabs::-webkit-scrollbar,
   html body #app#app#app#app#app#app#app .tabs:not(.booktabs)::-webkit-scrollbar{display:none}
+/* ٢٤ ديسمبر ٢٠٢٦ (فحص التباين): في الليلي نص بطاقة التنقل كان نبيتي #76263a على خلفية سودا
+   (١٫٦٢:١). بنستخدم زوج --c-action الدلالي اللي بيتقلب مع الثيم. */
+html[data-ui="v2"][data-theme="dark"] #app#app#app#app#app#app .rnav .navc,
+html[data-ui="v2"][data-theme="night"] #app#app#app#app#app#app .rnav .navc {
+  color: var(--c-action) !important;
+}
+
+/* ٢٤ ديسمبر ٢٠٢٦ (فحص التباين): بلوك «السابق/التالي» في آخر الإصحاح (.chend) كان نصه
+   نبيتي #76263a على خلفية سودا في الليلي = ١٫٦٢:١. بنستخدم --c-action الدلالي. */
+html[data-ui="v2"][data-theme="dark"] #app#app#app#app#app#app .chend .navc,
+html[data-ui="v2"][data-theme="night"] #app#app#app#app#app#app .chend .navc {
+  color: var(--c-action) !important;
+}
+html[data-ui="v2"][data-theme="dark"] #app#app#app#app#app#app .chend .navc *,
+html[data-ui="v2"][data-theme="night"] #app#app#app#app#app#app .chend .navc * {
+  color: inherit !important;
+}
+
+/* نفس الحالة لكن داخل بلوك نهاية الإصحاح (.chend-b .btn.nav) */
+html[data-ui="v2"][data-theme="dark"] #app#app#app#app#app#app .chend-b .btn.nav,
+html[data-ui="v2"][data-theme="night"] #app#app#app#app#app#app .chend-b .btn.nav {
+  color: var(--c-action) !important;
+}
+html[data-ui="v2"][data-theme="dark"] #app#app#app#app#app#app .chend-b .btn.nav span,
+html[data-ui="v2"][data-theme="night"] #app#app#app#app#app#app .chend-b .btn.nav span {
+  color: inherit !important;
+}
+
+/* الحل الأخير لبلوك نهاية الإصحاح في الليلي: قواعد التطبيق بتقرا --wine/--ink،
+   فبنقلب المتغير نفسه على العنصر بدل ما نتصارع على color. */
+html[data-ui="v2"][data-theme="dark"] #app#app#app#app#app#app .chend-b .btn.nav,
+html[data-ui="v2"][data-theme="night"] #app#app#app#app#app#app .chend-b .btn.nav {
+  --wine: var(--c-action);
+  --ink: var(--c-action);
+  --teal: var(--c-surface);
+}
+
+/* ٢٤ ديسمبر ٢٠٢٦ (فحص التباين): طبقة «الكارت المذهّب» كانت بتثبّت --ink و--gc-btn-ink
+   على النبيتي الغامق في كل الثيمات، فنص بطاقة «الإصحاح السابق» في الليلي كان
+   #76263A على #24201E = ١٫٦٢:١. بنخليهم يتبعوا توكنز v2 في الوضع الليلي. */
+html[data-ui="v2"][data-theme="dark"],
+html[data-ui="v2"][data-theme="night"] {
+  --ink: var(--c-text);
+  --gc-btn-ink: var(--c-action);
+  --gc-btn-on-bg: var(--c-on-action);
+}
