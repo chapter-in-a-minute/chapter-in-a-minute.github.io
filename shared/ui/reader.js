@@ -95,6 +95,33 @@
     shell.appendChild(scroll); shell.appendChild(tools); shell.appendChild(indexPanel);
     root.innerHTML = '';
     root.appendChild(shell);
+    /* مالك تمرير واحد: الصفحة اللي ورا القارئ كانت بتفضل قابلة للتمرير (scrollHeight ٩٩٦px
+       على شاشة ٩٠٠px)، فبقت مقفولة طول ما القارئ شغّال. القفل بيرجع لوحده لو التطبيق
+       شال القارئ من الشاشة من غير ما ينادي destroy() — زي ما بيحصل في الأجبية والخولاجي. */
+    var prevHtmlOverflow = document.documentElement.style.overflow;
+    var prevBodyOverflow = document.body.style.overflow;
+    var scrollLocked = false;
+    function lockScroll() {
+      if (scrollLocked) return;
+      scrollLocked = true;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+    function unlockScroll() {
+      if (!scrollLocked) return;
+      scrollLocked = false;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+    }
+    lockScroll();
+    if (window.MutationObserver) {
+      var lockMO = new MutationObserver(function () {
+        if (root.isConnected) return;
+        unlockScroll();
+        lockMO.disconnect();
+      });
+      lockMO.observe(document.body, { childList: true, subtree: true });
+    }
     var host = root.closest('[data-reader]') || root;
     if (!host.hasAttribute('data-reader')) host.setAttribute('data-reader', appId);
 
@@ -279,9 +306,29 @@
       });
       marks = []; cur = -1;
     }
+    /* نص الكتاب مكتوب بالشكل الكامل (ٱللّٰه · ٱلْـ…)، والبحث الحرفي كان بيرجّع «لا توجد نتائج»
+       لكلمة زي «الله». بنطابق على نص مطوي — من غير تشكيل ولا تطويل، وبتوحيد الألف والياء
+       والتاء المربوطة — وبعدها بنعلّم على النص الأصلي زي ما هو من غير أي إعادة كتابة. */
+    var AR_MARK = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/;
+    function foldAr(s) {
+      var out = '', map = [];
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        if (AR_MARK.test(ch)) continue;
+        var c = ch.toLowerCase();
+        if (c === '\u0671' || c === '\u0622' || c === '\u0623' || c === '\u0625') c = '\u0627';
+        else if (c === '\u0649') c = '\u064A';
+        else if (c === '\u0629') c = '\u0647';
+        out += c; map.push(i);
+      }
+      map.push(s.length);
+      return { s: out, map: map };
+    }
     function findMatches(q) {
       clearMarks();
       if (!q || q.length < 1) { findStatus.textContent = ''; return; }
+      var needle = foldAr(q).s;
+      if (!needle) { findStatus.textContent = 'لا توجد نتائج في الصفحة الحالية'; return; }
       var walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, {
         acceptNode: function (n) {
           if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
@@ -292,17 +339,18 @@
       });
       var nodes = [], n;
       while ((n = walker.nextNode())) nodes.push(n);
-      var needle = q.toLowerCase();
       nodes.forEach(function (node) {
-        var hay = node.nodeValue.toLowerCase(), idx = hay.indexOf(needle), from = 0;
+        var f = foldAr(node.nodeValue);
+        var idx = f.s.indexOf(needle);
         if (idx < 0) return;
         var frag = document.createDocumentFragment(), last = 0;
         while (idx >= 0) {
-          frag.appendChild(document.createTextNode(node.nodeValue.slice(last, idx)));
-          var m = el('mark', { class: 'br-hit' }, node.nodeValue.slice(idx, idx + needle.length));
+          var a = f.map[idx], b = f.map[idx + needle.length];
+          frag.appendChild(document.createTextNode(node.nodeValue.slice(last, a)));
+          var m = el('mark', { class: 'br-hit' }, node.nodeValue.slice(a, b));
           frag.appendChild(m); marks.push(m);
-          last = idx + needle.length;
-          idx = hay.indexOf(needle, last);
+          last = b;
+          idx = f.s.indexOf(needle, idx + needle.length);
         }
         frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
         node.parentNode.replaceChild(frag, node);
@@ -457,6 +505,7 @@
       destroy: function () {
         if (api.releaseScroll) api.releaseScroll();
         root.innerHTML = '';
+        unlockScroll();
         hiddenChrome.forEach(function (p) { p[0].style.display = p[1]; });
         document.documentElement.style.removeProperty('--up-toast-lift');
       }
