@@ -12,7 +12,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     .replace(/\b(?:PG|PL)\s*[0-9]+(?:\s*:\s*[0-9]+(?:\s*[-–]\s*[0-9]+)?)?/g, m => '\u2066' + m + '\u2069')
     .replace(/[0-9\u0660-\u0669]+(?:\s*[:\uFF1A\-–\/]\s*[0-9\u0660-\u0669]+)*\s*[%٪]?/g, m => '\u2066' + m + '\u2069');
   const ORN = '<svg class="orn" viewBox="0 0 160 20" aria-hidden="true" focusable="false"><path d="M3 10h54M103 10h54" stroke="currentColor" stroke-width="1"/><path d="M80 1.6 88.4 10 80 18.4 71.6 10z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="10" r="2" fill="currentColor"/></svg>';
-  const head = (title, sub, back) => `<header class="top"><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></g><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></g></svg></button><div class="bar"><a class="tbk plain" aria-hidden="true" style="pointer-events:none"><img src="/occasions/icons/icon-192.png" width="84" height="84" alt=""></a></div><div class="hd"><h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></div><a id="backPill" class="bkhub" href="${back || '/'}" aria-label="رجوع" data-back><svg class="bkar" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</a></header>`;
+  const head = (title, sub, back) => `<header class="top bargrid"><span class="bargrid-whl bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة">${window.BAWWhl ? BAWWhl.html('fs', fsR) : ''}</span><button class="tbtn thm" id="tb" type="button" data-theme-toggle aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></g><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/></g></svg></button><div class="bar"><a class="tbk plain bargrid-logo" aria-hidden="true" style="pointer-events:none"><img src="/occasions/icons/icon-192.png" width="26" height="26" alt=""></a></div><div class="hd"><h1>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ''}</h1></div><a id="backPill" class="bkhub" href="${back || '/'}" aria-label="رجوع" data-back><svg class="bkar" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</a></header>`;
   const ar = n => String(n); /* أرقام إنجليزية */
   const tcnt = n => n === 1 ? 'عنوان واحد' : ar(n) + ' عناوين';
   const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
@@ -113,7 +113,6 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
 
   function home() {
     let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + ' · العناصر وشواهدها الآبائية', HUB_BACK);
-    h += zbar();
     const lk = ls('occ-last.v1', null);
     let resume = '';
     if (lk) {
@@ -137,7 +136,6 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   function section(sid) {
     const s = secs.find(x => x.id === sid); if (!s) return home();
     let h = head(s.name, s.titles.length ? tcnt(s.titles.length) : 'قيد الإعداد', '#/');
-    h += zbar();
     const mixed = s.titles.some(t => !t.s.length) && s.titles.some(t => t.s.length);
     h += s.titles.length ? `<div class="grid${mixed ? ' counted' : ''}">${s.titles.map((t, ti) => `<a class="row" href="#/t/${s.id}/${ti}"><span class="no">${ar(ti + 1)}</span><span class="tx"><span class="tt">${esc(t.n)}</span><span class="sub">${t.s.length ? scnt(t.s.length) : 'قيد الإعداد'}</span></span></a>`).join('')}</div>` : `<p class="empty">عظات هذا القسم قيد الإعداد.<br>هنضيفها هنا قريبًا.</p>`;
     return h;
@@ -145,7 +143,6 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   function title(sid, ti) {
     const s = secs.find(x => x.id === sid), t = s && s.titles[ti]; if (!t) return home();
     let h = head(t.n, s.name, '#/s/' + sid);
-    h += zbar();
     h += ytBlock(s.id, t.n);
     h += t.s.length ? `<div class="grid">${t.s.map((x, i) => row(s, ti, i, x, x.ref)).join('')}</div>` : '<p class="empty">عظات هذا العنوان قيد الإعداد.</p>';
     return h;
