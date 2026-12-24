@@ -136,12 +136,28 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     if (tb) { tb.style.setProperty('flex', '0 0 ' + tw + 'px', 'important'); tb.style.setProperty('width', tw + 'px', 'important'); tb.style.setProperty('min-width', tw + 'px', 'important'); tb.style.setProperty('max-width', tw + 'px', 'important'); tb.style.setProperty('height', tw + 'px', 'important'); }
     const h1 = document.querySelector('header.top.bargrid .hd h1');
     if (h1) h1.style.setProperty('font-size', fs2 + 'px', 'important');
+    try { if (typeof resyncWheel === 'function') resyncWheel(); } catch (e) { }
   };
   window.addEventListener('resize', () => { try { tuneBar(); } catch (e) { } });
+  /* أبونا ٢٤ ديسمبر: البكرة كانت بتفضل على أول الصف (٥٠٪) لو الإقلاع سبق التخطيط.
+     بعد أي تغيير مقاس نعيد ضبط موضع الصف المختار. */
+  const resyncWheel = () => {
+    try {
+      document.querySelectorAll('#bawWheelRow .whl').forEach(w => {
+        const items = [].slice.call(w.querySelectorAll('.whl-in > span'));
+        if (!items.length) return;
+        let idx = items.findIndex(s => s.classList.contains('on'));
+        if (idx < 0) { const v = Number(w.getAttribute('aria-valuenow')); idx = 0; }
+        const h = items[0].offsetHeight || 24;
+        w.scrollTop = idx * h;
+      });
+    } catch (e) { }
+  };
   const fillWheel = () => {
     const el = document.getElementById('bawWheelRow');
     if (el && !el.firstChild && window.BAWWhl) el.innerHTML = BAWWhl.html('fs', fsR) + BAWWhl.html('lh', lhR);
-    tuneBar();
+    tuneBar(); resyncWheel();
+    setTimeout(resyncWheel, 120); setTimeout(resyncWheel, 400);
     if (window.BAWWhl) BAWWhl.init(document, (k, v) => { fsR = Math.max(70, Math.min(280, Math.round(v))); try { ls('occ-fsr.v1', fsR); } catch (e) { } if (window.applyOccFs) applyOccFs(); });
   };
   const zbar = () => `<div class="zb zrow bawwhlrow" role="group" aria-label="حجم الخط">${window.BAWWhl ? BAWWhl.html('fs', fsR) : ''}</div>`;
