@@ -454,7 +454,8 @@ html[data-ui="v2"] .df-bar .tt {
   flex: 1 1 auto;
 }
 
-html[data-ui="v2"] .df-bar .tt b {
+html[data-ui="v2"] .df-bar .tt b,
+html[data-ui="v2"] .df-bar .tt h1 {
   font-size: var(--fs-row);
   line-height: 1.35;
   font-weight: var(--w-title);
@@ -869,7 +870,7 @@ html[data-ui="v2"] .nb-h {
 
 html[data-ui="v2"] .notesbox .ib {
   margin-inline-start: auto;
-  min-block-size: 2.25rem;
+  min-block-size: var(--hit-min);   /* ٢٤ ديسمبر ٢٠٢٦: كان ٢٫٢٥rem = ٣٦px */
   padding-inline: var(--sp-3);
   border: var(--border) solid var(--df-hair);
   border-radius: 999px;
@@ -1210,8 +1211,10 @@ html[data-ui="v2"] #v7z {
 }
 
 html[data-ui="v2"] #v7z button {
-  min-inline-size: 2.5rem;
-  block-size: 2.25rem;
+  /* ٢٤ ديسمبر ٢٠٢٦: ٤٠×٣٦ كانت أقل من هدف اللمس ٤٤×٤٤ */
+  min-inline-size: var(--hit-min);
+  min-block-size: var(--hit-min);
+  block-size: var(--hit-min);
   border: var(--border) solid var(--df-hair);
   border-radius: 999px;
   background: var(--df-card);
@@ -1243,7 +1246,8 @@ html[data-ui="v2"] #v7z button {
 
 @media (max-width: 359px) {
   html[data-ui="v2"] .df-tb { min-inline-size: 2.5rem; }
-  html[data-ui="v2"] .df-bar .tt b { font-size: 1rem; }
+  html[data-ui="v2"] .df-bar .tt b,
+html[data-ui="v2"] .df-bar .tt h1 { font-size: 1rem; }
 }
 
 /* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦) */
