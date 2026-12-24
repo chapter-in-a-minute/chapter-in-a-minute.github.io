@@ -124,6 +124,11 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 #saintsbar #bawWheelRow{flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important}
 #saintsbar .whl{width:52px!important;min-width:52px!important;max-width:52px!important;height:72px!important;overflow:hidden!important}
 #saintsbar .whl-in span{height:24px!important;line-height:24px!important}
+/* أبونا ٢٤ ديسمبر: البار القديم اتشال من العرض — كل اللي فيه (وضع · رجوع · بكرة) بقى في البار الجديد، والبحث فضل مكانه */
+#bcsec header.top{position:static!important;padding:0 8px!important;background:transparent!important;box-shadow:none!important;border:0!important}
+#bcsec header.top .row,#bcsec header.top .tplhead,#bcsec header.top .tools,#bcsec header.top .bawwhlrow,#bcsec header.top .bawwhl{display:none!important}
+#bcsec .hd-top{display:none!important}
+#bcsec header.top .search{margin:8px 0!important}
 #secswitch{position:relative!important;top:auto!important;inset-block-start:auto!important;height:auto!important;min-height:44px!important;display:flex!important;gap:6px!important;padding:6px 8px!important;z-index:29!important}
 #secswitch a{flex:0 0 auto!important}
 @media (max-width:360px){
@@ -314,6 +319,12 @@ html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"]
       document.documentElement.style.setProperty('--z', (z/100).toFixed(2));
     });
   }
+  /* أي بكرة بره البار الجديد = البار القديم: اخفي حاويته (وضع · رجوع · بكرة كلهم بقوا في البار) */
+  var strays=[].slice.call(document.querySelectorAll('.whl')).filter(function(w){return !w.closest('#saintsbar')});
+  strays.forEach(function(w){
+    var box=w.closest('.bawwhlrow,.tools,.row,.hd-top,.tplhead,.top')||w.parentElement;
+    if(box&&!box.closest('#saintsbar')){box.style.setProperty('display','none','important');box.setAttribute('data-oldbar','1')}
+  });
   var mb=document.getElementById('saintsMode');
   if(mb && !mb.getAttribute('data-wired')){
     mb.setAttribute('data-wired','1');
@@ -326,6 +337,7 @@ html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"]
   }
  }
  go();
+ var n=0;(function again(){ if(++n<12) setTimeout(function(){ go(); again(); },900); })();
 })();
 </script>
 </body></html>
