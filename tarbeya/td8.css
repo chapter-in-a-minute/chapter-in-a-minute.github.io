@@ -90,3 +90,12 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .trow.bawwhlrow{
 
 /* البكرة: عنصر ثابت واحد بيتنقل بين الرسمات — لازم يفضل صف أفقي */
 .bawwhlrow .bawwhlpair{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important}
+
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: هندسة البار الموحّدة (المرجع /chapter/) — البكرة في أقصى اليمين في سطر البار */
+html body header#bar .brow{display:flex!important;align-items:center!important;gap:8px!important;padding:0!important;min-height:88px!important;box-sizing:border-box!important}
+html body header#bar .brow .bawwhlrow{flex:0 0 auto!important;width:110px!important;min-width:110px!important;min-height:72px!important;justify-content:center!important;margin:0!important}
+html body header#bar .brow .bkpill{flex:0 0 auto!important;width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+@media (max-width:360px){
+  html body header#bar .brow .bawwhlrow{width:84px!important;min-width:84px!important;min-height:26px!important}
+  html body header#bar .brow{min-height:60px!important}
+}
