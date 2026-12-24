@@ -132,3 +132,6 @@ html body #app#app#app#app .grid > .card{min-height:92px}
 body:has(#syncbar.on){padding-bottom:88px!important}
 /* R2: شريط الأوفلاين تحت الهيدر اللاصق بمسافة */
 #offlinebar{position:sticky!important;z-index:9998!important}
+
+/* R2: سطر حالة اليوم ثابت الارتفاع — إخفاء زر التعليم ما يغيّرش المسافة بين الكارت وصف الأدوات */
+#planstrip .pstatus{min-height:26px;display:block;line-height:1.6}

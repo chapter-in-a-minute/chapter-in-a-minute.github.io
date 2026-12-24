@@ -7094,7 +7094,7 @@ html body #zsh .pn .zrow:has(> [data-zz]){display:grid!important; grid-template-
 /* ═══ §30 inline#12 (40B) ═══ */
 .rfx{direction:ltr;unicode-bidi:isolate}
 
-/* ═══ §31 chapter/src/chapter-own.css (8596B) ═══ */
+/* ═══ §31 chapter/src/chapter-own.css (8837B) ═══ */
 /* ══════════════════════════════════════════════════════════════════════════
    v2 · قاعدة «الأزرار بيضاء» — ٢٣ ديسمبر ٢٠٢٦
    قاعدة أبونا القائمة (١٤ ديسمبر): «جميع الأزرار أبيض، ممنوع العنابي نهائياً».
@@ -7229,3 +7229,6 @@ html body #app#app#app#app .grid > .card{min-height:92px}
 body:has(#syncbar.on){padding-bottom:88px!important}
 /* R2: شريط الأوفلاين تحت الهيدر اللاصق بمسافة */
 #offlinebar{position:sticky!important;z-index:9998!important}
+
+/* R2: سطر حالة اليوم ثابت الارتفاع — إخفاء زر التعليم ما يغيّرش المسافة بين الكارت وصف الأدوات */
+#planstrip .pstatus{min-height:26px;display:block;line-height:1.6}
