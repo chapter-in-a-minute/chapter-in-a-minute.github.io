@@ -63,17 +63,21 @@
     if (LOAD) return LOAD;
     LOAD = Promise.all([
       fetch('bc-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch('syn-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch('syn-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch('1-d-links2.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (j) {
       BC = j[0] || { items: [] }; SYN = j[1] || { items: [] };
-      var out = [], i, x, synNames = {}, bcNames = {};
-      (SYN.items || []).forEach(function (s) { if (s && s.n) synNames[key(s.n)] = 1; });
-      (BC.items || []).forEach(function (b) { if (b && b.n) bcNames[key(b.n)] = 1; });
+      var out = [], i, x, LINK = j[2] || {}, LINKED_SYN = {};
+      /* ٢٤ ديسمبر ٢٠٢٦: «فيه المصدرين» بقى على خريطة ربط منسّقة (شخص واحد بعينه)،
+         مش على تطابق الاسم المجرّد — الاسم لوحده كان بيدمج أشخاص مختلفين. */
+      Object.keys(LINK).forEach(function (k) {
+        (LINK[k] || []).forEach(function (row) { if (row && row.i != null) LINKED_SYN[row.i] = 1; });
+      });
       (BC.items || []).forEach(function (b) {
         if (!b || !b.n) return;
         out.push({
           id: 'b:' + b.k, n: b.n, src: 'b', label: 'كتاب',
-          meta: b.k2 || '', both: !!synNames[key(b.n)],
+          meta: b.k2 || '', both: !!LINK[b.k],
           href: '#/b/c/' + encodeURIComponent(b.k),
           kn: key(b.n), kc: key(b.n).replace(/\s+/g, ''), km: key(b.k2 || '')
         });
@@ -83,7 +87,7 @@
         var i2 = (s.i == null ? idx : s.i);
         out.push({
           id: 's:' + i2, n: s.n, src: 's', label: 'سنكسار',
-          meta: (s.d && s.d.label ? s.d.label : '') + (s.k ? ' · ' + s.k : ''), both: !!bcNames[key(s.n)],
+          meta: (s.d && s.d.label ? s.d.label : '') + (s.k ? ' · ' + s.k : ''), both: !!LINKED_SYN[i2],
           href: '#/s/c/' + i2,
           kn: key(s.n), kc: key(s.n).replace(/\s+/g, ''), km: key((s.d && s.d.label ? s.d.label : '') + ' ' + (s.k || ''))
         });
@@ -236,8 +240,8 @@
       + '<span class="all-pill">' + ((BC && BC.meta && BC.meta.books_n) || 73) + ' سفرًا</span>'
       + '</div>'
       + '<p>سيرة كل شخصية بمراجعها: معنى الاسم، القصة، الأحداث، والدرس. والسنكسار بتذكاراته وشهوره. '
-      + 'الأسماء المشتركة بين المصدرين بتظهر مرة واحدة في «الكل»، ومرة في كل مصدر لوحده عند اختياره، '
-      + 'والهوية بتاعة كل صف هي مصدره نفسه — فالاسم المتكرر بتاع شخصين مختلفين ما يتلخبطش.</p>'
+      + 'الصفوف بتظهر في مصدرها، والصف اللي صاحبه مذكور في المصدرين متعلّم «في السنكسار» — والربط ده '
+      + 'بين شخص وشخص بعينه، مش بين أسماء متشابهة.</p>'
       + '<p class="all-credit">كل القديسين — إشراف <b>القس تاوضروس ربيع ويصا</b></p>'
       + '</details>';
     /* M7 · ٢٤ ديسمبر ٢٠٢٦: عنوان الصفحة. الرئيسية ما كانش فيها h1 خالص (الـh1 كان في
