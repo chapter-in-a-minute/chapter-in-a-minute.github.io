@@ -517,7 +517,8 @@ html[data-theme="night"] body #app#app .reading .bd-sh,html[data-theme="dark"] b
 
 /* حبات الأدوار بقت مفتاح صغير تحت العنوان، مش صف أزرار فوق العنوان */
 html body .reading .legend{margin:2px 0 10px!important;justify-content:flex-start;gap:5px}
-html body .reading .legend .lg{min-height:30px;padding:0 9px;font-size:10.5px}
+/* البريف (R4): الأدوار بتبان بولد وواضحة — ١٠٫٥px و٣٠px مش مقروءة ولا مساحة لمس كافية */
+html body .reading .legend .lg{min-height:44px;padding:0 12px;font-size:14px;font-weight:700}
 
 /* مقاسات الخط بعد نسبة التلت/التلتين: العربي أضيق فخطه أصغر، والقبطي أوسع فخطه أكبر */
 @media (max-width:640px){
