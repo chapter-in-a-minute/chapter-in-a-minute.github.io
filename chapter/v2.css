@@ -7094,7 +7094,7 @@ html body #zsh .pn .zrow:has(> [data-zz]){display:grid!important; grid-template-
 /* ═══ §30 inline#12 (40B) ═══ */
 .rfx{direction:ltr;unicode-bidi:isolate}
 
-/* ═══ §31 chapter/src/chapter-own.css (11352B) ═══ */
+/* ═══ §31 chapter/src/chapter-own.css (12124B) ═══ */
 /* ══════════════════════════════════════════════════════════════════════════
    v2 · قاعدة «الأزرار بيضاء» — ٢٣ ديسمبر ٢٠٢٦
    قاعدة أبونا القائمة (١٤ ديسمبر): «جميع الأزرار أبيض، ممنوع العنابي نهائياً».
@@ -7259,3 +7259,12 @@ html[data-chreader="1"][data-chp-panes="1"] .br-article{max-width:none!important
   html[data-chp-panes="1"] .chp-pane-t{display:none}
   html[data-chp-panes="1"] .chp-pane-x{border:0;padding-inline-start:0}
 }
+
+/* R2 (البند ٣): ترتيب الفهرس — الصورة المُعتمدة بقت عنصر ثانوي تحت الفهرس، قرب الإسناد */
+#app .codex.cdx-foot{margin-top:22px;margin-bottom:18px!important}
+#app .codex.cdx-foot .cdxphoto{aspect-ratio:16/6;min-height:0;max-height:200px;overflow:hidden}
+#app .codex.cdx-foot .cdxname{font-size:1.02em}
+/* الفاصل بين كارت الصورة وأول سطر إسناد تحته */
+#app .codex.cdx-foot + p.cap{margin-top:22px!important}
+/* كارت الصورة في الآخر بلا خلفية كارت — عشان ما يبانش إن سطر الإسناد جواه */
+#app .codex.cdx-foot{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible!important}

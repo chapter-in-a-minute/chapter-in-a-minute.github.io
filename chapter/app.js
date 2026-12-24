@@ -1568,20 +1568,6 @@ function viewIndex() {
     const chapLabel = '';   /* السطر التاني بيتحسب من خطة اليوم بعد التحميل — مفيش اسم قديم يتعرض */
     topSub = 'تفسير الكتاب المقدس';
     shell(APPX, `
-  <section class="codex" aria-label="افتتاحية التطبيق">
-    <div class="cdxphoto">
-      <img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high">
-      <span class="cdxshade" aria-hidden="true"></span>
-      <div class="cdxverse-wrap">
-        <p class="cdxverse" id="cdxverse"></p>
-        <p class="cdxvref" id="cdxvref"></p>
-      </div>
-      <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    </div>
-    <div class="cdxbody">
-      <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
-    </div>
-  </section>
   <div class="ctarow">
   <a class="cdxcta" id="ctaMain" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
     <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${rt.pct}%</b></span>
@@ -1600,20 +1586,34 @@ function viewIndex() {
     <button class="cdxfind" id="deep" type="button" aria-label="ابحث داخل النصوص والنقاط في كل الأسفار" title="ابحث داخل النصوص والنقاط في كل الأسفار"><span class="qi" aria-hidden="true">⌕</span><span class="lb">بحث شامل</span></button>
     <button class="cq" data-act="upd"><span class="qi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v4.2h-4.2"/></svg></span><span>حدث الآن</span></button>
   </div>
+  ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${ck(c)}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
+  <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
   <div class="daytabs row3" role="group" aria-label="محتوى اليوم">
     <a class="daytab" id="dtAq" href="#/aq"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M7 8h10"/></svg></span><span class="lb">عقيدة اليوم</span></a>
     <a class="daytab" id="dtDf" href="/defa3iyat/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg></span><span class="lb">دفاعيات اليوم</span></a>
     <a class="daytab" id="dtTf" href="#/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M8 8h7M8 12h5"/></svg></span><span class="lb">تفسير اليوم</span></a>
   </div>
   <div class="deeptab" id="dtDeep" role="presentation"><span class="dtxt">ادخل إلى العمق</span><span class="darrs"><button class="darb" type="button" data-t="OT" aria-label="افتح العهد القديم"><svg class="dar dar-r" viewBox="0 0 26 26" width="14" height="14" fill="none" stroke="#7a5c15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 L19 19"/><path d="M19 11.5 V19 H11.5"/></svg></button><button class="darb" type="button" data-t="NT" aria-label="افتح العهد الجديد"><svg class="dar dar-l" viewBox="0 0 26 26" width="14" height="14" fill="none" stroke="#7a5c15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7 L7 19"/><path d="M7 11.5 V19 H14.5"/></svg></button></span></div>
-  <div class="pcl" id="plist" hidden>${BOOKS.map(b => { const r = (read[b.id] || []).length; return `<a class="prow" href="#/b/${b.id}"><span class="prn">${esc(b.name)}</span><span class="prv">${ar(r)} / ${ar(b.ch.length)}</span></a>`; }).join('')}</div>
-  ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${ck(c)}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
   ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
     <button class="tbtn2 ot" type="button" data-t="OT" aria-expanded="${openT === 'OT' ? 'true' : 'false'}" aria-controls="tlist"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا</span><span class="tgo" aria-hidden="true">${openT === 'OT' ? '⌃' : '‹'}</span></button>
     <button class="tbtn2 nt" type="button" data-t="NT" aria-expanded="${openT === 'NT' ? 'true' : 'false'}" aria-controls="tlist"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا</span><span class="tgo" aria-hidden="true">${openT === 'NT' ? '⌃' : '‹'}</span></button>
   </div>
   <div class="tlist" id="tlist"${openT ? '' : ' hidden'}>${tlistHTML}</div>`}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
+  <section class="codex cdx-foot" aria-label="افتتاحية التطبيق">
+    <div class="cdxphoto">
+      <img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high">
+      <span class="cdxshade" aria-hidden="true"></span>
+      <div class="cdxverse-wrap">
+        <p class="cdxverse" id="cdxverse"></p>
+        <p class="cdxvref" id="cdxvref"></p>
+      </div>
+      <span class="cdxframe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="cdxbody">
+      <h2 class="cdxname">إصحاح <span class="x">X</span> دقيقة</h2>
+    </div>
+  </section>
   <p class="cap">نص الآيات بترجمة فان دايك: ${ar(canon().length)} سفرًا و${ar(totalCh())} إصحاحًا.</p>
   <p class="cap">مع تفسير القمص تادرس يعقوب ملطي وأقوال الآباء وتفاسير متعددة لكل إصحاح.</p>
   <p class="cap" id="editionNote">نصوص الأسفار القانونية الثانية والمزمور ١٥١ مأخوذة من الترجمات الكاثوليكية العربية للكتاب المقدس (الترجمة اليسوعية)، عدا نص الآيات الأساسي فمن ترجمة فان دايك (ebible.org). سيراخ والحكمة: الترجمة اليسوعية القديمة (١٨٧٧م). يهوديت والمزمور ١٥١: الترجمة اليسوعية.</p>
