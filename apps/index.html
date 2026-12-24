@@ -453,5 +453,39 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 html{font-size:120%!important}
 </style>
 <script src="/sw-boot.js?v=20261219-1325" defer></script>
+
+<style id="night-tokens-2412">
+/* ٢٤ ديسمبر ٢٠٢٦ — عيوب أبونا ١ و٢ في «تطبيقاتي» */
+/* (١) الوضع الليلي: gold.css كان بيفرض أبيض على الكروت والغلاف والبحث، فالكروت تفضل بيضا على أسود.
+   نفس القاعدة هنا بالتوكنات الليلية (أعلى أولوية من gold.css ومن b23-3cols). */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card{
+  background:var(--card)!important;background-image:none!important;
+  border-color:var(--line)!important;box-shadow:var(--shadow)!important;
+}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .search input,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #q{
+  background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero h1,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sec,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .nm,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name{
+  color:var(--gold)!important;-webkit-text-fill-color:var(--gold)!important;
+}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero p,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .sd{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important}
+
+/* (٢) ارتفاع الكروت: صف واحد متساوي + وصف سطر واحد (مفيش صف بيتطوّل بوصف ٤ سطور) */
+@media (max-width:819px){
+  html body .wrap .grid{align-items:stretch!important;grid-auto-rows:1fr!important}
+  html body .wrap .grid>a.card{height:100%!important;min-height:112px!important;justify-content:flex-start!important}
+  html body .wrap .grid>a.card .sd{
+    display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+    font-size:12px!important;line-height:1.35!important;min-height:1.35em!important;max-height:1.35em!important;
+  }
+}
+</style>
 </body>
 </html>

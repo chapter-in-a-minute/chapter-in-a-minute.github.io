@@ -21,3 +21,9 @@
   .whl{height:26px}
   .whl .whl-in{padding:0}
 }
+
+/* ٢٤ ديسمبر ٢٠٢٦ (أبونا): البكرة على البار النبيتي بتاخد لون النص المسموح على النبيتي،
+   مش لون نص الصفحة (كانت بتطلع غامقة شبه الأسود على النبيتي في بدع وكبسولات وكتاب الدين). */
+header.top .whl,header.appbar .whl,header .whl,.barwhl .whl,#bar .whl{color:var(--c-on-masthead,#f7e6c2)}
+/* بدع: صف البكرة #bawWheelRow على البار النبيتي */
+#bawWheelRow .whl,.bawwhlrow .whl{color:var(--c-on-masthead,#f7e6c2)}

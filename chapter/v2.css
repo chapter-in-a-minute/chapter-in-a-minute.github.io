@@ -7226,3 +7226,35 @@ html[data-ui="v2"][data-reading="1"] .tabs{
   .rtools .rrow2 .btn{font-size:11px!important;padding:5px 7px!important;line-height:1.15!important;min-width:0!important}
   .rtools .rrow2 .btn span{font-size:11px!important;line-height:1.15!important}
 }
+
+/* ═══ ٢٤ ديسمبر ٢٠٢٦ — عيوب أبونا ٣ و٤ و٨ في إصحاح ═══ */
+/* (٤) الفراغ الميت في شاشة القراءة: شريط التابات القديم مخفي (opacity:0) ولسه واخد ~١١٨px في التخطيط.
+   القاعدة القديمة بتخفيه على html.reading، وشاشة القراءة بتضيف body.p2 — نخفيه بالاتنين. */
+html.reading main>.tabs,html body.p2 #app main>.tabs:not(.booktabs),body.p2 main>.tabs{display:none!important}
+/* المصدر: html[data-ui="v2"][data-reading="1"] main>.tabs بيسحبه لفوق (translateY -115%) وopacity:0
+   ويسيبه واخد ١١٨px في التخطيط. في وضع القراءة هو مخفي دايمًا، فمنحقّهوش مساحة.
+   (٧ تكرارات #app عشان تغلب قاعدة الـ٦) */
+html[data-reading="1"] body #app#app#app#app#app#app#app main>.tabs,
+html body.p2 #app#app#app#app#app#app#app main>.tabs:not(.booktabs){display:none!important}
+html body.p2 #app main>.tabs:not(.booktabs),body.p2 main>.tabs{
+  position:absolute!important;left:-9999px!important;top:auto!important;
+  width:1px!important;height:1px!important;overflow:hidden!important;margin:0!important;padding:0!important;
+}
+/* (٣) و(٨ب): كارت «اقرأ اليوم» / «متابعة القراءة» يطول مع النص، ومفيش سطر يطلع بره الكارت */
+html body #app#app#app#app#app#app .ctarow>.cdxcta{
+  height:auto!important;max-height:none!important;overflow:visible!important;align-items:flex-start!important;
+}
+html body #app#app#app#app#app#app .ctarow .cdxcta .t{align-self:stretch!important}
+html body #app#app#app#app#app#app .ctarow .cdxcta .n.l1,
+html body #app#app#app#app#app#app .ctarow .cdxcta .n.l2{
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  display:block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;
+  overflow-wrap:anywhere!important;
+}
+/* (٨أ) في الليل: نص الكارت النبيتي الغامق بلون اللي على النبيتي، مش ذهبي غامق مش مقروء */
+html[data-theme="dark"] body #app#app#app#app#app#app .ctarow .cdxcta .k,
+html[data-theme="dark"] body #app#app#app#app#app#app .ctarow .cdxcta .n,
+html[data-theme="dark"] body #app#app#app#app#app#app .ctarow .cdxcta .ring b,
+html[data-theme="dark"] body #app#app#app#app#app#app .ctarow .cdxcta .go{
+  color:#fff9f2!important;-webkit-text-fill-color:#fff9f2!important;
+}
