@@ -127,3 +127,9 @@ html body #view#view#view#view#view#view#view#view#view .bd-cur .hthm,html body 
 @media (max-width:360px){
   html body #view#view#view#view#view#view#view#view#view .bd-cur .bd-cur-t{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;overflow:hidden!important}
 }
+/* ٣٢٠ (قرار أبونا ٢٤ ديسمبر ٢٠٢٦): زر الوضع ٤٠ والعنوان ١٠px — سطر واحد بلا قص */
+@media (max-width:360px){
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .hthm{flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;margin:0!important;position:static!important}
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .bd-cur-t{font-size:10px!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;overflow:hidden!important;white-space:nowrap!important}
+  html body #view#view#view#view#view#view#view#view#view .bd-cur{gap:4px!important;padding:4px 6px!important;flex-wrap:nowrap!important}
+}
