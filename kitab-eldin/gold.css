@@ -39,3 +39,14 @@ html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) header.appbar
 header.top,header.top .wrap,header.top .row,header.top .tools,.df-tools,.df-tools-in,.homebar,.zb,.ktools{overflow:visible!important}
 header.top .row{height:auto!important;min-height:52px!important;flex-wrap:nowrap!important}
 @media (max-width:360px){.bawwhl,.bawwhlrow{min-height:26px!important}}
+/* أبونا ٢٤ ديسمبر: هندسة البار الموحّدة — البكرة ١١٠×٧٢ عند ٣٩٠ و٨٤×٢٦ عند ٣٢٠، والحواف ٨px */
+html body .appbar .bar{padding:0 8px!important;gap:4px!important}
+html body .appbar .bar #bawWheelRow{margin-right:3px!important;flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important;justify-content:center!important;gap:2px!important}
+html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow .whl{width:52px!important;min-width:52px!important;max-width:52px!important}
+html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow{width:104px!important;min-width:104px!important;max-width:104px!important;flex-basis:104px!important}
+@media (max-width:360px){
+  html body .appbar .bar #bawWheelRow{flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:26px!important;min-height:26px!important;max-height:26px!important;gap:0!important}
+  html body #bawWheelRow .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important}
+  html body .appbar .bar .modebtn{min-width:40px!important;width:40px!important}
+  html body .appbar .bar .ttl{font-size:10px!important}
+}

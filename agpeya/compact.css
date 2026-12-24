@@ -191,3 +191,12 @@ html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view
   #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .whl .whl-in{padding:0!important}
 }
 
+/* أبونا ٢٤ ديسمبر: البكرة في البار — ١١٠×٧٢ عند ٣٩٠ و٨٤×٢٦ عند ٣٢٠، بلا قص */
+html body .appbar{flex-wrap:nowrap!important;gap:4px!important;overflow:visible!important}
+html body .appbar #bawWheelRow{flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:72px!important;min-height:72px!important;max-height:72px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;margin:0!important;padding:0!important}
+html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow .whl{width:52px!important;min-width:52px!important;max-width:52px!important}
+@media (max-width:360px){
+  html body .appbar #bawWheelRow{flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:26px!important;min-height:26px!important;max-height:26px!important;gap:0!important}
+  html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important}
+  html body .appbar .tbtn{min-width:40px!important}
+}
