@@ -73,7 +73,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     }
   }
 
-  let booksData = null;
+  let booksData = null, booksFailed = false;
   const loadReading = async () => {
   let readHtml = '';
   try {
@@ -126,7 +126,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
         <span class="go">اقرأ الآن ‹</span>
       </a>`;
     }
-  } catch (e) { /* reading widgets stay hidden without data */ }
+  } catch (e) { booksFailed = true; /* الفهرس مش موجود: البحث يقولها صريح بدل ما يقول «مفيش نتائج» */ }
   const slot = document.getElementById('reading'); if (slot) slot.innerHTML = readHtml;
   };
 
@@ -177,12 +177,29 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   const RS = () => window.RefSearch || null;
   const strip = (s) => (RS() ? RS().N(s) : norm(s));
   let searchSeq = 0, debounceT = null;
+  /* ٢٤ ديسمبر ٢٠٢٦ (H3): حد ظاهر محفوظ في مدخل التاريخ + زر «عرض المزيد» واحد.
+     الصفوف بتاخد id ثابت (sr-٠ · sr-١ …) عشان التركيز يرجع لنفس الصف. */
+  let searchLimit = 6;
+  const STEP = 6;
+  const rowId = (n) => 'sr-' + n;
+
+  /* أول صف ظاهر تحت الترويسة — ده اللي بنحفظه كـ«مرتكز السكرول» */
+  const firstRowId = () => {
+    const rows = [].slice.call(sr.querySelectorAll('.sact,.srow'));
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i].getBoundingClientRect();
+      if (r.bottom > 64) return rows[i].id || '';
+    }
+    return '';
+  };
 
   const saveState = () => {
     try {
       const st = Object.assign({}, history.state || {}, {
         h3q: q.value,
         h3focus: document.activeElement && document.activeElement.id ? document.activeElement.id : '',
+        h3anchor: firstRowId(),
+        h3limit: searchLimit,
         h3scroll: Math.round(window.scrollY),
         h3at: Date.now()
       });
@@ -192,7 +209,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 
   const group = (title, count, body) => `<div class="sgroup"><p class="sgh">${esc(title)} <span class="sgc">${ar(count)}</span></p>${body}</div>`;
 
-  const renderRef = (r, raw) => {
+  const renderRef = (r, raw, nextId) => {
     const hrefOf = (b, e) => RS().href(b, e);
     if (r.kind === 'unavailable') {
       return `<div class="serr"><p>بحث المراجع محتاج بيانات الأسفار، وهي مش محمّلة على الجهاز دلوقتي. جرّب بعد ما تفتح تطبيق «إصحاح X دقيقة» مرة واحدة.</p><button type="button" class="sbtn" id="sclear">امسح البحث</button></div>`;
@@ -204,17 +221,17 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       return `<div class="serr"><p>${esc(r.book.name)} فيه ${ar(r.max)} إصحاحًا (${ar(r.min)}–${ar(r.max)}). جرّب رقمًا من ${ar(r.min)} إلى ${ar(r.max)}.</p><a class="sbtn" href="/chapter/#/b/${esc(r.book.id)}" style="text-decoration:none">افتح الإصحاحات المتاحة</a></div>`;
     }
     if (r.kind === 'verseRange') {
-      return `<div class="serr"><p>${esc(r.book.name)} الإصحاح ${ar(r.chapter)} فيه ${ar(r.maxVerse)} آية. جرّب آية من ١ إلى ${ar(r.maxVerse)}.</p><a class="sbtn" href="${esc(hrefOf(r.book, r.entry))}" style="text-decoration:none">افتح الإصحاح بدون رقم الآية</a></div>`;
+      return `<div class="serr"><p>${esc(r.book.name)} الإصحاح ${ar(r.chapter)} فيه ${ar(r.maxVerse)} آية. جرّب آية من 1 إلى ${ar(r.maxVerse)}.</p><a class="sbtn" href="${esc(hrefOf(r.book, r.entry))}" style="text-decoration:none">افتح الإصحاح بدون رقم الآية</a></div>`;
     }
     if (r.kind === 'ref') {
       const label = r.book.name + ' · الإصحاح ' + ar(r.chapter) + (r.verse ? ' · الآية ' + ar(r.verse) : '');
       const vAttr = r.verse ? ` data-v="${esc(r.verse)}" data-b="${esc(r.book.id)}" data-ch="${esc(RS().chapterKey(r.entry))}"` : '';
       return group(r.verse ? 'مرجع بآية' : 'مرجع', 1,
-        `<a class="sact" href="${esc(hrefOf(r.book, r.entry))}"${vAttr}><span><span class="st">${esc(raw)}</span><span class="sv">${esc(label)}</span></span><span class="chev" aria-hidden="true">‹</span></a>`);
+        `<a class="sact" id="${nextId()}" href="${esc(hrefOf(r.book, r.entry))}"${vAttr}><span><span class="st">${esc(raw)}</span><span class="sv">${esc(label)}</span></span><span class="chev" aria-hidden="true">‹</span></a>`);
     }
     if (r.kind === 'book') {
       const fam = (r.books || []).filter(Boolean);
-      const rows = fam.map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join('');
+      const rows = fam.map(b => `<a class="srow" id="${nextId()}" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join('');
       return group('الأسفار', fam.length, rows);
     }
     return '';
@@ -225,12 +242,15 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     const seq = ++searchSeq;
     if (raw.length < 2) { sr.hidden = true; home.hidden = false; sr.innerHTML = ''; setSearchMode(false); return; }
     const t = strip(raw);
-    let h = '';
+    const lim = searchLimit;
+    let h = '', k = 0, more = 0;
+    const nextId = () => rowId(k++);
+    const rowsOf = (list, fn) => list.slice(0, lim).map(fn).join('');
     let refHit = null;
     if (RS() && booksData) {
       RS().build(booksData);
       refHit = RS().lookup(raw, booksData);
-      if (refHit && refHit.kind && refHit.kind !== 'none' && refHit.kind !== 'text') h += renderRef(refHit, raw);
+      if (refHit && refHit.kind && refHit.kind !== 'none' && refHit.kind !== 'text') h += renderRef(refHit, raw, nextId);
     }
     /* النصوص: عناوين الإصحاحات + الشخصيات (بعد المراجع في الترتيب) */
     const chHits = [], bkHits = [];
@@ -240,14 +260,29 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     });
     const cHits = (charIdx || []).filter(x => typeof x[3] === 'string' && x[3].startsWith('/saints/') && (norm(x[1]).includes(t) || norm(x[2]).includes(t)));
     const isBookHit = refHit && (refHit.kind === 'book' || refHit.kind === 'ref');
-    if (bkHits.length && !isBookHit) h += group('الأسفار', bkHits.length, bkHits.slice(0, 4).map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join(''));
-    if (chHits.length) h += group('الإصحاحات', chHits.length, chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${esc(c.k || c.n)}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join(''));
-    if (cHits.length) h += group('الشخصيات', cHits.length, cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3])}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`).join(''));
+    if (bkHits.length && !isBookHit) {
+      more += Math.max(0, bkHits.length - lim);
+      h += group('الأسفار', bkHits.length, rowsOf(bkHits, b => `<a class="srow" id="${nextId()}" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`));
+    }
+    if (chHits.length) {
+      more += Math.max(0, chHits.length - lim);
+      h += group('الإصحاحات', chHits.length, rowsOf(chHits, ({ b, c }) => `<a class="srow" id="${nextId()}" href="/chapter/#/b/${esc(b.id)}/${esc(c.k || c.n)}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`));
+    }
+    if (cHits.length) {
+      more += Math.max(0, cHits.length - lim);
+      h += group('الشخصيات', cHits.length, rowsOf(cHits, x => `<a class="srow" id="${nextId()}" href="${esc(x[3])}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`));
+    }
+    /* فعل واحد واضح للنمو، مهما كان عدد المجموعات */
+    if (more) h += `<div class="smore"><button type="button" class="sbtn" id="smore">عرض المزيد من النتائج (${ar(more)})</button></div>`;
     if (!h) {
-      const ready = !!booksData || !!charIdx;
-      h = ready
-        ? `<div class="serr"><p>مفيش نتائج، جرّب اسم السفر مع رقم الإصحاح.</p><button type="button" class="sbtn" id="sclear">امسح البحث</button></div>`
-        : `<p class="snote">جارٍ البحث…</p>`;
+      if (booksFailed) {
+        /* الفهرس مش موجود خالص: إفصاح صريح بدل «مفيش نتائج» الغلط */
+        h = `<div class="serr"><p>بحث المراجع محتاج بيانات الأسفار، وهي مش متاحة على الجهاز دلوقتي. افتح تطبيق «إصحاح X دقيقة» مرة واحدة بالنت وارجع.</p><button type="button" class="sbtn" id="sclear">امسح البحث</button></div>`;
+      } else if (!booksData && !charIdx) {
+        h = `<p class="snote">جارٍ البحث…</p>`;
+      } else {
+        h = `<div class="serr"><p>مفيش نتائج، جرّب اسم السفر مع رقم الإصحاح.</p><button type="button" class="sbtn" id="sclear">امسح البحث</button></div>`;
+      }
     }
     if (seq !== searchSeq) return;   // نتيجة قديمة اتلغت
     sr.innerHTML = h;
@@ -286,6 +321,16 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   sr.addEventListener('click', (e) => {
     const t2 = e.target;
     if (!t2 || !t2.closest) return;
+    if (t2.closest('#smore')) {
+      e.preventDefault();
+      const seen = sr.querySelectorAll('.sact, .srow').length;
+      searchLimit += STEP;
+      runSearch();
+      const rows = sr.querySelectorAll('.sact, .srow');
+      if (rows[seen]) { try { rows[seen].focus({ preventScroll: true }); } catch (er) { } try { rows[seen].scrollIntoView({ block: 'center' }); } catch (er) { } }
+      saveState();
+      return;
+    }
     if (t2.closest('#sclear')) {
       e.preventDefault(); q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus();
       return;
@@ -303,11 +348,14 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     const st = history.state;
     if (!st || !st.h3q) return false;
     q.value = st.h3q; qc.hidden = !q.value;
+    if (typeof st.h3limit === 'number' && st.h3limit >= STEP) searchLimit = st.h3limit;
     if (!charIdx) loadCharIdx();
     runSearch();
     setTimeout(() => {
+      const anchor = st.h3anchor && document.getElementById(st.h3anchor);
+      if (anchor) { try { anchor.scrollIntoView({ block: 'start' }); } catch (er) { } }
       if (st.h3focus) { const el = document.getElementById(st.h3focus); if (el) { try { el.focus({ preventScroll: true }); } catch (er) { } } }
-      if (st.h3scroll) window.scrollTo(0, st.h3scroll);
+      else if (st.h3scroll) window.scrollTo(0, st.h3scroll);
     }, 60);
     return true;
   };
@@ -373,7 +421,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
       + '<h3>التطبيق</h3><p>بيت أبويا: بوابة تجمع تطبيقات الخدمة في مكان واحد — إصحاح X دقيقة، عظات يومية، عظات مناسبات، كبسولات روحية، كل القديسين، الأجبية، الخولاجي، الدفاعيات، وبدع وهرطقات.</p>'
       + '<p>وكان فيه مسار قديم اسمه «تسبيح»؛ بقى دلوقتي هو تطبيق «الأجبية» نفسه، ولينكه القديم <bdi dir="ltr">/tasbe7/</bdi> بيوصل للأجبية.</p>'
-      + '<p>ومعظم التطبيقات تعمل بدون إنترنت بعد أول فتحة. صور الكبسولات تُحمَّل وقت العرض، مش بتتحفظ على الجهاز.</p>'
+      + '<p>ومعظم التطبيقات تعمل بدون إنترنت بعد أول فتحة. صور الكبسولات بتتحمّل وقت العرض وبتتحفظ في كاش الجهاز (بحد أقصى ٤٠٠ صورة) عشان تفضل تبان من غير نت.</p>'
       + '<h3>المصادر</h3><p>كل تطبيق فيه مصادره وموادّه في شاشة «عن التطبيق» الخاصة به.</p>'
       + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">hub56adc5c7f7</p>'
       + '</div>';
