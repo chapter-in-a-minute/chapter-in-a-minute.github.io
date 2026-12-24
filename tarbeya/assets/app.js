@@ -176,15 +176,16 @@
     }
     if(lhB) lhB.addEventListener('click', cycleLH);
     syncTools();
+    /* البكرة: نداء init واحد بس (حارس window.__tw) — أبونا ٢٤ ديسمبر ٢٠٢٦ */
     (function wireWheel(n){
-      if (!window.BAWWhl) { if (n < 20) setTimeout(function(){ wireWheel(n+1); }, 150); return; }
-      window.__tw=(window.__tw||0)+1;
+      if (window.__tw) return;
+      var w0x = document.querySelector('.whl');
+      if (!window.BAWWhl || !w0x) { if (n < 20) setTimeout(function(){ wireWheel(n+1); }, 150); return; }
+      window.__tw = 1;
       try {
         BAWWhl.init(document, function(k,v){ if (window.__bawApply) window.__bawApply(k,v); });
-        BAWWhl.realign(document);
-        var w0x=document.querySelector('.whl'); window.__tst=w0x?w0x.scrollTop:-1;
-      } catch (e) { window.__terr=e.message; }
-      if (n < 12) setTimeout(function(){ wireWheel(n+1); }, 250);
+        window.__tst = w0x.scrollTop;
+      } catch (e) { window.__terr = e.message; }
     })(0);
     var q = document.getElementById('q');
     if(q){ q.addEventListener('input', function(){ onSearch(q.value); }); }
