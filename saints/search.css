@@ -190,3 +190,6 @@ html[data-theme="night"] .all-lb[aria-pressed="true"] b{color:rgba(42,18,25,.82)
    على الشاشات الواسعة تفضل ظاهرة زي ما البريف بيطلب (شريط كامل). */
 .all-alpha:not([open]) .all-letters{display:none}
 @media (min-width:1024px){.all-alpha:not([open]) .all-letters{display:flex}}
+
+/* M7 · ٢٤ ديسمبر ٢٠٢٦: عنوان الصفحة المخفي بصريًا (الرئيسية كانت من غير h1) */
+.all-h1{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
