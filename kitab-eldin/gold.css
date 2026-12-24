@@ -45,8 +45,14 @@ html body .appbar .bar #bawWheelRow{margin-right:3px!important;flex:0 0 110px!im
 html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow .whl{width:52px!important;min-width:52px!important;max-width:52px!important}
 html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow{width:104px!important;min-width:104px!important;max-width:104px!important;flex-basis:104px!important}
 @media (max-width:360px){
-  html body .appbar .bar #bawWheelRow{flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:26px!important;min-height:26px!important;max-height:26px!important;gap:0!important}
-  html body #bawWheelRow .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important}
+  html body .appbar .bar #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow{flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:26px!important;min-height:26px!important;max-height:26px!important;gap:0!important;margin-right:0!important}
+  html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important}
   html body .appbar .bar .modebtn{min-width:40px!important;width:40px!important}
   html body .appbar .bar .ttl{font-size:10px!important}
 }
+
+/* أبونا ٢٤ ديسمبر: الترتيب من اليمين — بكرة · عنوان · وضع، والبكرة على لون البار */
+html body .appbar .bar{direction:rtl!important;flex-direction:row!important;justify-content:flex-start!important}
+html body .appbar .bar #bawWheelRow{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html body .appbar .bar .titles{flex:1 1 auto!important;min-width:0!important;order:0!important}
+html body .appbar .bar .modebtn{flex:0 0 auto!important;order:0!important}
