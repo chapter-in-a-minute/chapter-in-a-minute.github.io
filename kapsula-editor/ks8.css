@@ -191,3 +191,5 @@ html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palbtn.on,
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .palbtn.on{
   background:#6D2230!important;border-color:#E8C98A!important;color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+
+#cv{max-width:360px;margin-inline:auto}
