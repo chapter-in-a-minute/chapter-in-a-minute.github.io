@@ -145,3 +145,26 @@ html body #app#app#app#app#app#app#app#app#app#app .credit-name{color:var(--ch-m
 /* ٢٢ ديسمبر ٢٠٢٦ (قرار أبونا ١:٢٩): عرض المحتوى ٨٥٪ من عرض الشاشة — ٧٫٥٪ هامش كل ناحية (occasions).
    عرض بس وحشو أفقي — مفيش لمس خط ولا ألوان ولا حدود. */
 html body .wrap{width:85vw!important;padding-inline:0!important;margin-inline:auto!important}
+
+/* ---------- M2 · ٢٤ ديسمبر ٢٠٢٦: عمود الأقسام على الديسكتوب ---------- */
+/* البريف: Desktop keeps categories in the right column. في RTL العمود الأول = يمين. */
+.occ-cats{display:none}
+@media(min-width:1024px){
+  .occ-lay{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;align-items:start}
+  .occ-main{min-width:0}
+  .occ-cats{display:block;position:sticky;top:12px;background:var(--ch-card,#fffdf8);border:1px solid var(--ch-hair,rgba(0,0,0,.14));border-radius:16px;padding:10px 10px 12px}
+  .occ-cats-h{margin:0 0 8px;font-size:14px;font-weight:700;color:inherit}
+}
+.occ-cat{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 10px;border-radius:10px;text-decoration:none;color:inherit;font-size:16px}
+.occ-cat .occ-cat-c{font-size:14px;opacity:.72;font-variant-numeric:tabular-nums}
+.occ-cat.on{background:rgba(118,38,58,.12);font-weight:700}
+.occ-cat:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html[data-theme="dark"] .occ-cat.on{background:rgba(255,181,196,.16)}
+
+/* رقم الدايرة على الديسكتوب: كان بيطلع بشكل «؟» لأن OccAmiri مش بيرسم الأرقام اللاتينية */
+@media(min-width:1000px){
+  html body:not(#vc) #app a.row .no{font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif!important;font-variant-numeric:tabular-nums}
+}
+
+/* M2: نص البحث المكتوب كان بلون باهت زي الـplaceholder — رجّعناه لون النص العادي */
+.searchbox #occq{color:inherit!important;-webkit-text-fill-color:currentColor!important}
