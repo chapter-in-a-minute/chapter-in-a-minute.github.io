@@ -1,6 +1,6 @@
 /* wheels.css — البكرتين جوّه شريط إصحاح (أبونا ٢٣ ديسمبر ٢٠٢٦) */
 header.top .barwhl{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
-header.top .barwhl .whl{height:72px;width:54px;min-width:54px;max-width:54px;color:#f7e6c2}
+header.top .barwhl .whl{height:26px;width:54px;min-width:54px;max-width:54px;color:#f7e6c2}
 header.top .barwhl .whl .whl-in > span{font-size:12px}
 /* شاشات ضيقة (≤٣٦٠): البكرة صف واحد بس — القيمة الحالية ظاهرة ولسه بتتسحب باللمس */
 @media (max-width:360px){
@@ -19,3 +19,9 @@ header.top .barwhl .whl .whl-in > span{font-size:12px}
   header.top .ttlwrap{flex:1 1 100%!important;order:9!important;padding:0!important;margin:0!important}
   header.top .ttlwrap h1{font-size:14px!important;line-height:1.15!important}
 }
+
+/* ٤:٢٠م — بكرة الحجم/التباعد في هيدر الإصحاح كانت بتعرض ٣ قيم (٠٫٩ · ١٫٠ · ١٫١) فوق بعض
+   وبتتراكب مع العنوان لما الهيدر يبقى مضغوط. بنخليها حبة واحدة بارتفاع صف واحد في كل المقاسات
+   (نفس حل ≤٣٦٠ اللي كان موجود) — قيمة واحدة ظاهرة، ومفيش تراكب. */
+header.top .barwhl .whl{height:26px!important;overflow-y:auto!important;overflow-x:hidden!important}
+header.top .barwhl .whl .whl-in{padding:0!important}
