@@ -26,3 +26,15 @@ html[data-ui="v2"][data-theme="dark"]{
   --gc-btn-ink: var(--c-action);
   --gc-btn-on-bg: var(--c-on-action);
 }
+
+/* ٤) شريط اختيار الإصحاح (.pcard.chpc): على اللايف ظهر بخلفية فاتحة #faf7f1 في الليلي (٢٫٠٥:١).
+   بنثبّت سطحه وحدوده ونصوصه في الليلي — لو كان داكن أصلًا مفيش أي تغيير. */
+html[data-theme=dark] #app .pcard,
+html[data-theme=dark] #app .pcard.chpc{
+  background:#24201E!important;border-color:#493F39!important;box-shadow:0 6px 16px rgba(0,0,0,.45)!important}
+html[data-theme=dark] #app .pcard .pck,
+html[data-theme=dark] #app .pcard.chpc .pck{color:#D0C3B8!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme=dark] #app .pcard .pcn,
+html[data-theme=dark] #app .pcard.chpc .pcn,
+html[data-theme=dark] #app .pcard .pcgo,
+html[data-theme=dark] #app .pcard.chpc .pcgo{color:#FFB5C4!important;-webkit-text-fill-color:currentColor!important}
