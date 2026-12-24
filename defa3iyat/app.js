@@ -19,6 +19,8 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  /* ٢٤ ديسمبر ٢٠٢٦ (M6/٤): كل لينك بيفتح في تاب جديد بيبان موسوم بكلمة وعلامة */
+  var DF_EXT = '<span class="df-ext" aria-hidden="true">↗</span>';
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   function settings() { return load(K_SET, { night: false, fs: 100 }); }
   window.__bawApply = function(k,v){ var s=settings(); s.fs=Math.max(50,Math.min(200,Math.round(v/1.4))); setSettings(s); zvalSync(s.fs); };
@@ -175,7 +177,7 @@
     var ctn = (ADD && ADD.chapter_total) ? ADD.chapter_total : 4692;
     /* ٢٢ ديسمبر ٢٠٢٦: الرقم بقى محسوب من البيانات وقت الرسم (كان 1315/5015 مكتوبين بالإيد ومش مطابقين).
        axn = مجموع بنود المحاور من data/axis/*.json · ctn = مداخل add1.json المرتبطة بالإصحاحات. */
-    if (axn || ctn) h += '<p class="df-lead">' + axn + ' بندًا في المحاور · ' + ctn + ' مدخل مرتبط بالإصحاحات</p>';
+    var lead = (axn || ctn) ? '<p class="df-lead">' + axn + ' بندًا في المحاور · ' + ctn + ' مدخل مرتبط بالإصحاحات</p>' : '';
     var last = null;
     try { last = JSON.parse(localStorage.getItem('dfa.last') || 'null'); } catch (e) { }
     if (last && last.id && BKC[last.b]) {
@@ -207,6 +209,8 @@
     h += '<button class="df-ax df-ax-aq" type="button" data-aq="1">' +
       '<span class="df-axn">585</span><span class="df-axt">العقيدة · ١٥ بابًا</span></button>';
     h += '</div>';
+    /* ٢٤ ديسمبر ٢٠٢٦ (M6): البحث والتصفّح فوق، والأعداد بقت بيانات ثانوية تحتهما */
+    h += lead;
     h += '<div id="dfpanel" class="df-panel"' + (OPEN_AXIS ? '' : ' hidden') + '></div>';
     h += '<div class="df-foot">تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span></div>';
     VIEW.innerHTML = h;
@@ -358,12 +362,12 @@
       function openSec(s) { return '<section class="df-sec" id="df-s' + s.i + '">' + dfSech(s.i, s.t, s.note); }
 
       if (byk.obj) {
-        h += openSec(byk.obj) + '<p>' + esc(it.objection) + '</p></section>';
+        h += openSec(byk.obj) + '<div class="df-qlbl">نص الاعتراض كما يطرحه صاحبه</div><p>' + esc(it.objection) + '</p></section>';
       } else if (it.who) {
         h += '<div class="df-who">مَن يثيرها: ' + esc(it.who) + '</div>';
       }
       if (byk.reply) {
-        h += openSec(byk.reply);
+        h += openSec(byk.reply) + '<div class="df-qlbl">الجواب عليه</div>';
         it.reply.forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
         h += '</section>';
       }
@@ -376,7 +380,7 @@
         });
         h += '</div>';
         if (it.chapter) {
-          h += '<a class="df-open" target="_blank" rel="noopener" href="' + CHAP + bid + '/' + it.chapter + '">افتح الإصحاح في «إصحاح × دقيقة»</a>';
+          h += '<a class="df-open" target="_blank" rel="noopener" aria-label="افتح الإصحاح في «إصحاح × دقيقة» — يفتح في تبويب جديد" title="يفتح في تبويب جديد" href="' + CHAP + bid + '/' + it.chapter + '">افتح الإصحاح في «إصحاح × دقيقة»' + DF_EXT + '</a>';
         }
         h += '</section>';
       }
@@ -389,9 +393,9 @@
         if (srcs.length) {
           h += '<div class="df-lbl">المصادر</div><div class="df-srcs">';
           srcs.forEach(function (s) {
-            h += '<a class="df-src" target="_blank" rel="noopener" href="' + esc(s.url || '#') + '">' +
+            h += '<a class="df-src" target="_blank" rel="noopener" title="يفتح في تبويب جديد" aria-label="' + esc(s.name || '') + ' — يفتح في تبويب جديد" href="' + esc(s.url || '#') + '">' +
               '<span class="df-src-n">' + esc(s.name || '') + '</span>' +
-              (s.type ? '<span class="df-src-t">' + esc(s.type) + '</span>' : '') + '</a>';
+              (s.type ? '<span class="df-src-t">' + esc(s.type) + '</span>' : '') + DF_EXT + '</a>';
           });
           h += '</div>';
         }
@@ -413,7 +417,7 @@
               h += '<blockquote class="df-fq' + (g[0] === 'other' ? ' df-fq-other' : '') + (unv ? ' df-fq-unv' : '') + '"><p>' + esc(f.q || f.quote || '') + '</p><cite>' + esc(f.who || '') + (f.ref ? ' — ' + esc(f.ref) : '') + (unv ? ' <span class="df-unv">غير متحقَّق</span>' : '') + '</cite>'
                 + (unv ? '<p class="df-unvnote">' + unvNote + '</p>' : '')
                 + (f.note ? '<p class="df-fnote">' + esc(f.note) + '</p>' : '')
-                + (f.url ? '<a class="df-fsrc" target="_blank" rel="noopener" href="' + esc(f.url) + '">النص في مصدره</a>' : (f.ref ? '<p class="df-fnote">مرجع كامل — النص غير منشور على الإنترنت</p>' : ''))
+                + (f.url ? '<a class="df-fsrc" target="_blank" rel="noopener" title="يفتح في تبويب جديد" aria-label="النص في مصدره — يفتح في تبويب جديد" href="' + esc(f.url) + '">النص في مصدره' + DF_EXT + '</a>' : (f.ref ? '<p class="df-fnote">مرجع كامل — النص غير منشور على الإنترنت</p>' : ''))
                 + '</blockquote>';
             });
             h += '</div>';
@@ -526,7 +530,7 @@
       });
       if (!ids.length) h += '<div class="df-box">لا بنود مسجّلة في هذا الإصحاح.</div>';
       h += '</div></div>';
-      h += '<a class="df-open" target="_blank" rel="noopener" href="' + CHAP + bid + '/' + ch + '">افتح الإصحاح في «إصحاح × دقيقة»</a>';
+      h += '<a class="df-open" target="_blank" rel="noopener" aria-label="افتح الإصحاح في «إصحاح × دقيقة» — يفتح في تبويب جديد" title="يفتح في تبويب جديد" href="' + CHAP + bid + '/' + ch + '">افتح الإصحاح في «إصحاح × دقيقة»' + DF_EXT + '</a>';
       VIEW.innerHTML = h;
       bindChrome();
     }).catch(function () {
@@ -549,6 +553,12 @@
   }
 
   /* ---------- search ---------- */
+  /* ٢٤ ديسمبر ٢٠٢٦ (بند M6/١): حد الـ٨٠ كان في الرسم مش في الفهرس.
+     المطابقة الكاملة على ٨٩١٣ صفًّا (search.json + add1.search) بتخلص في الرندر
+     قبل `hits.slice(0, 80)` — فالنتايج كانت بتتقص بعد ما تتطابق كلها، مش الاستعلام.
+     اتشال الحد، والمجموعة بقت مرتبة ترتيبًا ثابتًا: عنوان أولًا، ثم معرّف البند. */
+  var DF_PAGE = 40, DF_SKEY = 'dfa.search';
+  var DF_SCOPES = [['all', 'الكل'], ['topic', 'المحاور'], ['book', 'الأسفار']];
   function norm(s) {
     return String(s == null ? '' : s)
       .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
@@ -556,58 +566,227 @@
       .replace(/[ؤئ]/g, 'ء').replace(/\s+/g, ' ')
       .toLowerCase();
   }
+  /* فهرس البحث: التحميل والفشل منفصلين — فشل الطلب مش «لا نتيجة» */
+  var S_IDX = null, S_ERR = null, S_P = null;
   function loadSearch() {
-    if (SEARCH) return Promise.resolve(SEARCH);
-    return Promise.all([getJSON('data/search.json'), loadAdd()]).then(function (r) {
-      SEARCH = r[0].concat((r[1].search || []));
-      return SEARCH;
+    if (S_IDX) return Promise.resolve(S_IDX);
+    if (S_P) return S_P;
+    S_P = Promise.all([getJSON('data/search.json'), loadAdd()]).then(function (r) {
+      S_IDX = r[0].concat((r[1] && r[1].search) || []);
+      S_ERR = null;
+      return S_IDX;
+    }).catch(function (e) {
+      S_ERR = e || new Error('index');
+      S_P = null;
+      throw S_ERR;
     });
+    return S_P;
+  }
+  /* حالة القائمة: الاستعلام والنطاق والعدد المعروض والبند المفتوح والموضع */
+  var SQ = { q: '', scope: 'all', shown: 0, sel: '', off: 0, hits: [], tok: 0 };
+  function savedSearch() {
+    var s = null;
+    try { s = (history.state && history.state.dfaSearch) || null; } catch (e) { }
+    if (!s) { try { s = JSON.parse(sessionStorage.getItem(DF_SKEY) || 'null'); } catch (e) { } }
+    return (s && typeof s === 'object') ? s : null;
+  }
+  /* بنحفظ الحالة في مدخل التاريخ الحالي (replaceState) قبل ما نفتح البند،
+     عشان الرجوع يرجّع القائمة زي ما هي من غير ما نزود مدخل جديد. */
+  function rememberSearch() {
+    var s = { q: SQ.q, scope: SQ.scope, shown: SQ.shown, sel: SQ.sel, off: Math.max(0, Math.round(window.scrollY || 0)) };
+    try {
+      var base = {};
+      var st = history.state;
+      if (st && typeof st === 'object') { for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k)) base[k] = st[k]; }
+      base.dfaSearch = s;
+      history.replaceState(base, '', location.hash || '#/');
+    } catch (e) { }
+    try { sessionStorage.setItem(DF_SKEY, JSON.stringify(s)); } catch (e) { }
+    return s;
+  }
+  function dfMatch(q, scope) {
+    var toks = q.split(' ').filter(Boolean), out = [], i, row, th, hay, ok, k;
+    for (i = 0; i < S_IDX.length; i++) {
+      row = S_IDX[i];
+      if (scope === 'topic' && !(row[4] && String(row[4]).trim())) continue;
+      if (scope === 'book' && !(row[2] && String(row[2]).trim())) continue;
+      th = norm(row[1]);
+      hay = th + ' ' + norm(row[2]) + ' ' + norm(row[4] || '') + ' ' + (row[3] == null ? '' : String(row[3]));
+      ok = true;
+      for (k = 0; k < toks.length; k++) { if (hay.indexOf(toks[k]) < 0) { ok = false; break; } }
+      if (!ok) continue;
+      out.push({ id: String(row[0]), t: th.indexOf(toks[0]) >= 0 ? 0 : 1, i: i, row: row });
+    }
+    /* ترتيب ثابت: مطابقة العنوان الأول، ثم المعرّف، ثم موضع الصف في الفهرس */
+    out.sort(function (a, b) {
+      if (a.t !== b.t) return a.t - b.t;
+      if (a.id < b.id) return -1;
+      if (a.id > b.id) return 1;
+      return a.i - b.i;
+    });
+    return out;
+  }
+  function dfScopeChips() {
+    var h = '<div class="df-scope" role="group" aria-label="نطاق البحث">';
+    DF_SCOPES.forEach(function (s) {
+      h += '<button class="df-scp' + (SQ.scope === s[0] ? ' on' : '') + '" type="button" data-scope="' + s[0] + '"' +
+        ' aria-pressed="' + (SQ.scope === s[0] ? 'true' : 'false') + '">' + s[1] + '</button>';
+    });
+    return h + '</div>';
+  }
+  function dfRowHtml(x) {
+    var r = x.row, bid = BKN[r[2]];
+    if (!bid) return '';
+    return '<a class="df-sr" href="#/i/' + bid + '/' + r[0] + '" data-sel="' + esc(r[0]) + '"><b>' + esc(r[1]) + '</b><span>' +
+      esc(r[2]) + (r[3] ? ' · الإصحاح ' + esc(r[3]) : '') + (r[4] ? ' · ' + esc(r[4]) : '') + '</span></a>';
   }
   function searchView() {
     var h = appbar('بحث', 'في الشبهات والردود', '#/', toolsRow());
     h += '<div class="df-sbox"><input id="dfq" type="search" inputmode="search" autocomplete="off" ' +
       'placeholder="اكتب كلمة: الثالوث · القيامة · أيقونة · الطوفان" aria-label="بحث في الشبهات">' +
       '<button class="df-sclr" type="button" id="dfqclr" aria-label="مسح">×</button></div>';
-    h += '<div id="dfsn" class="df-sn"></div><div id="dfres" class="df-sres"><div class="df-box">جارٍ تحميل الفهرس…</div></div>';
+    h += dfScopeChips();
+    h += '<p id="dfsn" class="df-sn" role="status" aria-live="polite"></p>' +
+      '<div id="dfres" class="df-sres" role="list" tabindex="-1" aria-label="نتائج البحث"></div>' +
+      '<div id="dfmore" class="df-morewrap"></div>';
     VIEW.innerHTML = h;
     bindChrome();
-    var inp = document.getElementById('dfq'), res = document.getElementById('dfres'), sn = document.getElementById('dfsn');
-    document.getElementById('dfqclr').onclick = function () { inp.value = ''; run(); inp.focus(); };
-    function run() {
-      var q = norm(inp.value).trim();
-      if (q.length < 2) { res.innerHTML = '<div class="df-box">اكتب حرفين على الأقل. البحث يشمل عناوين الشبهات في 73 سفرًا وفي المحاور.</div>'; sn.textContent = ''; return; }
-      var toks = q.split(' ').filter(Boolean);
-      var hits = [], i, row, hay, ok, k, titleHay;
-      for (i = 0; i < SEARCH.length; i++) {
-        row = SEARCH[i];
-        titleHay = norm(row[1]);
-        hay = titleHay + ' ' + norm(row[2]) + ' ' + norm(row[4] || '') + ' ' + row[3];
-        ok = true;
-        for (k = 0; k < toks.length; k++) { if (hay.indexOf(toks[k]) < 0) { ok = false; break; } }
-        if (!ok) continue;
-        hits.push({ row: row, t: titleHay.indexOf(toks[0]) >= 0 ? 0 : 1 });
+    var inp = document.getElementById('dfq'), res = document.getElementById('dfres'),
+      sn = document.getElementById('dfsn'), more = document.getElementById('dfmore');
+
+    function setSnap() {
+      if (!SQ.hits.length) { sn.textContent = ''; return; }
+      sn.textContent = SQ.hits.length > DF_PAGE
+        ? 'المعروض ' + Math.min(SQ.shown, SQ.hits.length) + ' من ' + SQ.hits.length + ' نتيجة'
+        : SQ.hits.length + ' نتيجة';
+    }
+    function paintMore() {
+      var left = SQ.hits.length - SQ.shown;
+      if (left <= 0) { more.innerHTML = ''; return; }
+      var lbl = 'عرض المزيد (' + Math.min(DF_PAGE, left) + ' من ' + left + ')';
+      var b = more.querySelector('button.df-more');
+      if (!b) {
+        more.innerHTML = '<button class="df-more" type="button">' + lbl + '</button>';
+        b = more.querySelector('button.df-more');
+        b.onclick = function () { showMore(); };
+      } else {
+        b.textContent = lbl;
       }
-      hits.sort(function (a, b) { return a.t - b.t; });
-      var cap = hits.slice(0, 80);
-      sn.textContent = hits.length ? (hits.length + ' نتيجة' + (hits.length > cap.length ? ' — أول ' + cap.length : '')) : '';
-      if (!hits.length) {
-        res.innerHTML = '<div class="df-box">لا نتيجة لهذه الكلمة. جرّب كلمة واحدة أقصر، أو تصفّح المحاور من الرئيسية.</div>';
+      b.setAttribute('aria-label', 'عرض ' + Math.min(DF_PAGE, left) + ' نتيجة أخرى، فاضل ' + left + ' من ' + SQ.hits.length);
+    }
+    function paintRows(from) {
+      var end = Math.min(SQ.shown, SQ.hits.length), html = '', i;
+      for (i = from; i < end; i++) html += dfRowHtml(SQ.hits[i]);
+      if (html) res.insertAdjacentHTML('beforeend', html);
+    }
+    function showMore() {
+      if (SQ.shown >= SQ.hits.length) return;
+      var from = SQ.shown;
+      SQ.shown = Math.min(SQ.hits.length, SQ.shown + DF_PAGE);
+      paintRows(from);
+      setSnap();
+      paintMore();
+      rememberSearch();
+      /* لو الزر خلص، الفوكس يروح على آخر صف جديد — مش يقع من الصفحة */
+      if (SQ.shown >= SQ.hits.length) {
+        var last = res.querySelectorAll('a.df-sr');
+        if (last.length) last[last.length - 1].focus();
+      }
+    }
+    function showEmpty(msg, retry) {
+      res.innerHTML = '<div class="df-box">' + esc(msg) + (retry ? ' <button class="df-retry" type="button">إعادة المحاولة</button>' : '') + '</div>';
+      var rb = res.querySelector('button.df-retry');
+      if (rb) rb.onclick = function () { S_IDX = null; S_ERR = null; S_P = null; res.innerHTML = '<div class="df-box">جارٍ تحميل الفهرس…</div>'; run(true); };
+    }
+    /* run: مطابقة كاملة + إعادة ضبط العرض. token بيمنع نتيجة قديمة تغلب أحدث اختيار */
+    function run(reset, restore) {
+      var q = norm(inp.value).trim();
+      SQ.q = inp.value;
+      SQ.tok++;
+      var tok = SQ.tok;
+      if (reset) { SQ.shown = 0; SQ.sel = ''; }
+      if (q.length < 2) {
+        SQ.hits = []; SQ.shown = 0;
+        res.innerHTML = '<div class="df-box">اكتب حرفين على الأقل. البحث يشمل عناوين الشبهات في 73 سفرًا وفي المحاور.</div>';
+        sn.textContent = ''; more.innerHTML = '';
+        rememberSearch();
         return;
       }
-      var out = '';
-      cap.forEach(function (x) {
-        var r = x.row, bid = BKN[r[2]];
-        if (!bid) return;
-        out += '<a class="df-sr" href="#/i/' + bid + '/' + r[0] + '"><b>' + esc(r[1]) + '</b><span>' +
-          esc(r[2]) + (r[3] ? ' · الإصحاح ' + esc(r[3]) : '') + (r[4] ? ' · ' + esc(r[4]) : '') + '</span></a>';
+      loadSearch().then(function () {
+        if (tok !== SQ.tok) return;            /* نتيجة قديمة — تتجاهل */
+        SQ.hits = dfMatch(q, SQ.scope);
+        SQ.shown = restore ? Math.min(SQ.hits.length, Math.max(DF_PAGE, (savedSearch() || {}).shown || DF_PAGE)) : Math.min(SQ.hits.length, DF_PAGE);
+        res.innerHTML = '';
+        if (!SQ.hits.length) {
+          showEmpty('لا نتيجة لهذه الكلمة. جرّب كلمة واحدة أقصر، أو تصفّح المحاور من الرئيسية.', false);
+          setSnap(); paintMore(); rememberSearch();
+          return;
+        }
+        paintRows(0);
+        setSnap();
+        paintMore();
+        if (restore) {
+          var st = savedSearch() || {};
+          var row = st.sel ? res.querySelector('a[data-sel="' + String(st.sel).replace(/"/g, '\\"') + '"]') : null;
+          if (row) row.focus();
+          if (st.off) { try { window.scrollTo(0, st.off); } catch (e) { } }
+        }
+        /* في الاسترجاع مش بنكتب فوق المدخل المحفوظ — الموضع اللي رجعنا عليه يفضل محفوظ */
+        if (!restore) rememberSearch();
+      }).catch(function () {
+        if (tok !== SQ.tok) return;
+        SQ.hits = []; SQ.shown = 0;
+        sn.textContent = ''; more.innerHTML = '';
+        showEmpty('تعذّر تحميل فهرس البحث. تأكد من الاتصال في أول فتح.', true);
       });
-      res.innerHTML = out || '<div class="df-box">لا نتيجة.</div>';
     }
-    inp.addEventListener('input', function () { clearTimeout(inp.__t); inp.__t = setTimeout(run, 140); });
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
-    loadSearch().then(function () { inp.focus(); run(); }).catch(function () {
-      res.innerHTML = '<div class="df-box">تعذّر تحميل الفهرس. تأكد من الاتصال في أول فتح.</div>';
+    /* فتح بند: نحفظ الحالة في مدخل التاريخ الحالي الأول */
+    res.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.df-sr');
+      if (!a) return;
+      SQ.sel = a.getAttribute('data-sel') || '';
+      rememberSearch();
     });
+    inp.addEventListener('input', function () { clearTimeout(inp.__t); inp.__t = setTimeout(function () { run(true); }, 140); });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      clearTimeout(inp.__t);
+      run(true);
+      /* النتيجة تبقى هي محطّ الفوكس بعد البحث بالكيبورد */
+      setTimeout(function () {
+        var first = res.querySelector('a.df-sr');
+        if (first) first.focus();
+      }, 0);
+    });
+    document.getElementById('dfqclr').onclick = function () { inp.value = ''; run(true); inp.focus(); };
+    VIEW.querySelectorAll('[data-scope]').forEach(function (b) {
+      b.onclick = function () {
+        var s = b.getAttribute('data-scope');
+        if (s === SQ.scope) return;
+        SQ.scope = s;
+        VIEW.querySelectorAll('[data-scope]').forEach(function (x) {
+          var on = x.getAttribute('data-scope') === s;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        run(true);
+      };
+    });
+    var saved = savedSearch();
+    if (saved && saved.q) {
+      inp.value = saved.q;
+      if (saved.scope) SQ.scope = saved.scope;
+      VIEW.querySelectorAll('[data-scope]').forEach(function (x) {
+        var on = x.getAttribute('data-scope') === SQ.scope;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      SQ.sel = saved.sel || '';
+      loadSearch().then(function () { inp.focus(); run(false, true); }).catch(function () { inp.focus(); run(true); });
+    } else {
+      loadSearch().then(function () { inp.focus(); run(true); }).catch(function () { inp.focus(); run(true); });
+    }
   }
 
   /* ---------- about ---------- */
@@ -667,7 +846,7 @@
       '<p>البنود مرتبة على محاور عقيدية، ومرتبة أيضًا على أسفار الكتاب المقدس وإصحاحاته، فتُقرأ الشبهة بجوار نصّها. ويعمل التطبيق كاملًا بدون إنترنت بعد أول فتح.</p></div>';
     h += '<div class="df-sec"><div class="df-lbl">المصادر</div><div class="df-srcs">';
     SRC_LIST.forEach(function (s) {
-      h += '<a class="df-src" target="_blank" rel="noopener" href="' + esc(s[1]) + '"><span class="df-src-n">' + esc(s[0]) + '</span><span class="df-src-t">' + esc(s[2]) + '</span></a>';
+      h += '<a class="df-src" target="_blank" rel="noopener" title="يفتح في تبويب جديد" aria-label="' + esc(s[0]) + ' — يفتح في تبويب جديد" href="' + esc(s[1]) + '"><span class="df-src-n">' + esc(s[0]) + '</span><span class="df-src-t">' + esc(s[2]) + '</span>' + DF_EXT + '</a>';
     });
     h += '</div></div>';
     h += '<div class="df-sec"><div class="df-lbl">قواعد التحرير</div><ul class="df-refs">' +

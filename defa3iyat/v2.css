@@ -1273,3 +1273,80 @@ html body .df-toprow .df-cur{flex:1 1 auto!important;min-width:0!important;text-
 html body .df-toprow .bargrid-whl{justify-content:flex-start!important}
 html body .df-toprow .df-flaticon{width:26px!important;min-width:26px!important;height:26px!important;min-height:26px!important}
 html body .df-toprow.bargrid img.df-flaticon,html body .df-toprow.bargrid>.df-flaticon{width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;border-radius:6px!important}
+
+/* ---------- ١٣) البحث: نطاق البحث و«عرض المزيد» ووسم التاب الجديد (M6 · ٢٤ ديسمبر ٢٠٢٦) ---------- */
+html[data-ui="v2"] .df-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding-inline: var(--gutter);
+  margin-block-end: var(--sp-2);
+}
+html[data-ui="v2"] .df-scp {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding: 0 var(--sp-4);
+  border: var(--border) solid var(--df-line);
+  border-radius: 999px;
+  background: var(--df-card);
+  color: var(--df-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--w-row);
+  line-height: 1.4;
+  cursor: pointer;
+}
+html[data-ui="v2"] .df-scp[aria-pressed="true"] {
+  background: var(--df-tint);
+  border-color: var(--df-hair);
+  color: var(--df-head);
+  box-shadow: inset 0 0 0 1px var(--df-hair-soft);
+}
+html[data-ui="v2"] .df-scp:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+/* المسافة السفلية بتسيب مكان للشريط الثابت اللي تحت (بكرة الخط + زر التحديث)،
+   عشان «عرض المزيد» ما يختفيش تحته لو المستخدم نزل لآخر الصفحة */
+html[data-ui="v2"] .df-morewrap {
+  display: grid;
+  padding: var(--sp-4) var(--gutter) calc(var(--sp-8) + 56px + env(safe-area-inset-bottom, 0px));
+}
+html[data-ui="v2"] .df-more,
+html[data-ui="v2"] .df-retry {
+  min-block-size: 2.75rem;
+  padding: var(--sp-2) var(--sp-5);
+  border: var(--border) solid var(--df-hair);
+  border-radius: 999px;
+  background: var(--df-card);
+  color: var(--df-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: var(--w-row);
+  line-height: 1.4;
+  cursor: pointer;
+}
+html[data-ui="v2"] .df-more:hover { box-shadow: var(--df-shadow-lift); }
+html[data-ui="v2"] .df-more:focus-visible,
+html[data-ui="v2"] .df-retry:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+html[data-ui="v2"] .df-retry { margin-inline-start: var(--sp-2); }
+
+/* كل لينك بيفتح في تاب جديد: علامة ظاهرة بجانب النص، ومخفية عن قارئ الشاشة
+   لأن aria-label على اللينك نفسه بيقول «يفتح في تبويب جديد» */
+html[data-ui="v2"] .df-ext {
+  display: inline-block;
+  margin-inline-start: 0.35em;
+  font-size: 0.85em;
+  line-height: 1;
+  color: var(--df-gold);
+}
+
+/* تمييز السؤال عن الجواب بكلمة ظاهرة قبل كل واحد */
+html[data-ui="v2"] .df-qlbl {
+  margin-block: var(--sp-3) var(--sp-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: var(--w-row);
+  color: var(--df-gold);
+}
+
+html[data-ui="v2"] .df-sres:focus { outline: none; }
+html[data-ui="v2"] .df-sres:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
