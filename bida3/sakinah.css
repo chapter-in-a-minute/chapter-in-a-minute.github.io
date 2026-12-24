@@ -104,3 +104,26 @@ html body #view#view#view#view#view#view#view#view#view .bd-cur .hthm,html body 
   html body #view#view#view#view#view#view#view#view#view .bd-cur{gap:0!important;padding:2px 0!important}
   html body #view#view#view#view#view#view#view#view#view .bd-cur .bd-cur-t{font-size:10px!important;max-width:none!important}
 }
+/* ٣٢٠: الستارة سطرين — الأول وضع · لوجو · عنوان · رجوع · بكرة، والتاني شريط الأدوات بعرض الستارة */
+@media (max-width:360px){
+  html body #view#view#view#view#view#view#view#view#view .bd-cur{flex-wrap:wrap!important;row-gap:2px!important;gap:4px!important;padding:4px!important;min-height:88px!important}
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .homebar.htools{order:9!important;flex:1 1 100%!important;width:100%!important;justify-content:center!important;margin:0!important}
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .bd-cur-t{font-size:10px!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important}
+}
+@media (max-width:360px){
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .hthm{order:5!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;margin:0!important;position:static!important}
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .bk.hback{order:2!important;flex:0 0 44px!important}
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .bargrid-whl{order:1!important;flex:0 0 84px!important}
+  html body #view#view#view#view#view#view#view#view#view .bd-cur img.bargrid-logo{order:3!important;flex:0 0 26px!important}
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .bd-cur-t{order:4!important}
+}
+@media (max-width:360px){
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .bd-cur-t{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;overflow:hidden!important}
+}
+@media (max-width:360px){
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .bd-cur-t{flex:1 1 auto!important;width:auto!important;min-width:98px!important}
+  html body #view#view#view#view#view#view#view#view#view .bd-cur{gap:4px!important;padding:4px!important}
+}
+@media (max-width:360px){
+  html body #view#view#view#view#view#view#view#view#view .bd-cur .bd-cur-t{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;overflow:hidden!important}
+}
