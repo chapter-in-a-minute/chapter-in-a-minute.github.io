@@ -60,7 +60,9 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   // الكروت بقت مكتوبة في index.html نفسه، فمفيش سبب نستنى طلب شبكة قبل ما نرسمها.
   // لو الصفحة قديمة (مفيش كروت) بنرجع للطريقة القديمة زي ما هي.
   let apps = [];
-  const hasCards = !!document.querySelector('#app .card');
+  /* ٢٤ ديسمبر ٢٠٢٦ (المرحلة ٣): الهَب بقى مرسوم في index.html بأصناف .mrow (كان .card).
+     الكشف لازم يعرف الاتنين عشان الصفحة القديمة المحفوظة في الكاش تفضل شغّالة. */
+  const hasCards = !!document.querySelector('#app .card, #app .mrow');
   if (!hasCards) {
     try {
       const r = await fetch('apps.json', { cache: 'no-cache' });
@@ -130,10 +132,9 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
 
   const hh = new Date().getHours();
   const greet = hh < 12 ? 'صباح الخير' : hh >= 17 ? 'مساء الخير' : 'نهارك سعيد';
-  if (hasCards) {
-    const gp = $app.querySelector('header.top p');
-    if (gp) gp.textContent = `${greet} · كل التطبيقات في مكان واحد`;
-  } else $app.innerHTML = `<div class="wrap">
+  /* ٢٤ ديسمبر ٢٠٢٦ (المرحلة ٣): سطر الإشراف بقى هو سطر الترويسة الثابت في index.html.
+     كان هنا بيستبدله بتحية، فكان لازم index.html يرجّعه بسكربت تاني. اتشال من الأصل. */
+  if (!hasCards) $app.innerHTML = `<div class="wrap">
 <header class="top">
 <button class="moon" id="tb" data-theme-toggle aria-label="تغيير الوضع"></button>
 <a class="bk" id="bk" aria-hidden="true"><img src="icons/hub-96-v2.png" width="84" height="84" alt=""><span class="bl">رجوع</span></a>
@@ -171,24 +172,85 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       bk.setAttribute('aria-hidden', 'true'); bk.classList.remove('on');
     }
   };
-  /* البحث بيرد فورًا باللي متاح — مش بيستنى أي طلب شبكة.
-     (قبل كده كان `await readP` في أوله: لو books.json علّق، كل حرف كان بيروح على الفاضي
-     والصفحة تبان ميتة وهو جوه التطبيق. الشخصيات بتتجاب في الخلفية ونتايجها بتظهر لوحدها.) */
+  /* بحث المراجع (H3) — التطبيع والتفسير في refsearch.js، والعرض هنا.
+     النص الأصلي بيفضل زي ما هو في الخانة، والتطبيع بيحصل على نسخة للبحث بس. */
+  const RS = () => window.RefSearch || null;
+  const strip = (s) => (RS() ? RS().N(s) : norm(s));
+  let searchSeq = 0, debounceT = null;
+
+  const saveState = () => {
+    try {
+      const st = Object.assign({}, history.state || {}, {
+        h3q: q.value,
+        h3focus: document.activeElement && document.activeElement.id ? document.activeElement.id : '',
+        h3scroll: Math.round(window.scrollY),
+        h3at: Date.now()
+      });
+      history.replaceState(st, '', location.href);
+    } catch (e) { }
+  };
+
+  const group = (title, count, body) => `<div class="sgroup"><p class="sgh">${esc(title)} <span class="sgc">${ar(count)}</span></p>${body}</div>`;
+
+  const renderRef = (r, raw) => {
+    const hrefOf = (b, e) => RS().href(b, e);
+    if (r.kind === 'unavailable') {
+      return `<div class="serr"><p>بحث المراجع محتاج بيانات الأسفار، وهي مش محمّلة على الجهاز دلوقتي. جرّب بعد ما تفتح تطبيق «إصحاح X دقيقة» مرة واحدة.</p><button type="button" class="sbtn" id="sclear">امسح البحث</button></div>`;
+    }
+    if (r.kind === 'badref') {
+      return `<div class="serr"><p>مش قادر أقرأ الرقم في «${esc(raw)}». اكتب مثل: يوحنا ٣ أو يو ٣:١٦.</p><button type="button" class="sbtn" id="sclear">امسح البحث</button></div>`;
+    }
+    if (r.kind === 'range') {
+      return `<div class="serr"><p>${esc(r.book.name)} فيه ${ar(r.max)} إصحاحًا (${ar(r.min)}–${ar(r.max)}). جرّب رقمًا من ${ar(r.min)} إلى ${ar(r.max)}.</p><a class="sbtn" href="/chapter/#/b/${esc(r.book.id)}" style="text-decoration:none">افتح الإصحاحات المتاحة</a></div>`;
+    }
+    if (r.kind === 'verseRange') {
+      return `<div class="serr"><p>${esc(r.book.name)} الإصحاح ${ar(r.chapter)} فيه ${ar(r.maxVerse)} آية. جرّب آية من ١ إلى ${ar(r.maxVerse)}.</p><a class="sbtn" href="${esc(hrefOf(r.book, r.entry))}" style="text-decoration:none">افتح الإصحاح بدون رقم الآية</a></div>`;
+    }
+    if (r.kind === 'ref') {
+      const label = r.book.name + ' · الإصحاح ' + ar(r.chapter) + (r.verse ? ' · الآية ' + ar(r.verse) : '');
+      const vAttr = r.verse ? ` data-v="${esc(r.verse)}" data-b="${esc(r.book.id)}" data-ch="${esc(RS().chapterKey(r.entry))}"` : '';
+      return group(r.verse ? 'مرجع بآية' : 'مرجع', 1,
+        `<a class="sact" href="${esc(hrefOf(r.book, r.entry))}"${vAttr}><span><span class="st">${esc(raw)}</span><span class="sv">${esc(label)}</span></span><span class="chev" aria-hidden="true">‹</span></a>`);
+    }
+    if (r.kind === 'book') {
+      const fam = (r.books || []).filter(Boolean);
+      const rows = fam.map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join('');
+      return group('الأسفار', fam.length, rows);
+    }
+    return '';
+  };
+
   const runSearch = () => {
-    const t = norm(q.value.trim());
-    if (t.length < 2) { sr.hidden = true; home.hidden = false; sr.innerHTML = ''; setSearchMode(false); return; }
+    const raw = q.value.trim();
+    const seq = ++searchSeq;
+    if (raw.length < 2) { sr.hidden = true; home.hidden = false; sr.innerHTML = ''; setSearchMode(false); return; }
+    const t = strip(raw);
+    let h = '';
+    let refHit = null;
+    if (RS() && booksData) {
+      RS().build(booksData);
+      refHit = RS().lookup(raw, booksData);
+      if (refHit && refHit.kind && refHit.kind !== 'none' && refHit.kind !== 'text') h += renderRef(refHit, raw);
+    }
+    /* النصوص: عناوين الإصحاحات + الشخصيات (بعد المراجع في الترتيب) */
     const chHits = [], bkHits = [];
     if (booksData) booksData.forEach(b => {
       if (norm(b.name).includes(t)) bkHits.push(b);
       b.ch.forEach(c => { if (norm(c.t).includes(t) || norm(c.g).includes(t)) chHits.push({ b, c }); });
     });
     const cHits = (charIdx || []).filter(x => typeof x[3] === 'string' && x[3].startsWith('/saints/') && (norm(x[1]).includes(t) || norm(x[2]).includes(t)));
-    let h = '';
-    if (bkHits.length) h += `<h2 class="sh">الأسفار</h2>` + bkHits.slice(0, 4).map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join('');
-    if (chHits.length) h += `<h2 class="sh">الإصحاحات <span class="sc">${ar(chHits.length)}</span></h2>` + chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${c.n}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join('');
-    if (cHits.length) h += `<h2 class="sh">الشخصيات <span class="sc">${ar(cHits.length)}</span></h2>` + cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3])}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`).join('');
-    const ready = !!booksData || !!charIdx;
-    sr.innerHTML = h || `<p class="loading">${ready ? 'لا نتائج لـ «' + esc(q.value.trim()) + '»' : 'جارٍ البحث…'}</p>`;
+    const isBookHit = refHit && (refHit.kind === 'book' || refHit.kind === 'ref');
+    if (bkHits.length && !isBookHit) h += group('الأسفار', bkHits.length, bkHits.slice(0, 4).map(b => `<a class="srow" href="/chapter/#/b/${esc(b.id)}"><span class="sn">${esc(b.name)}</span><span class="sd">${ar(b.ch.length)} إصحاحًا</span></a>`).join(''));
+    if (chHits.length) h += group('الإصحاحات', chHits.length, chHits.slice(0, 8).map(({ b, c }) => `<a class="srow" href="/chapter/#/b/${esc(b.id)}/${esc(c.k || c.n)}"><span class="sn">${esc(b.name)} · الإصحاح ${ar(c.n)}</span><span class="sd">${esc(c.t)}</span></a>`).join(''));
+    if (cHits.length) h += group('الشخصيات', cHits.length, cHits.slice(0, 8).map(x => `<a class="srow" href="${esc(x[3])}#/c/${esc(x[0])}"><span class="sn">${esc(x[1])}</span><span class="sd">${refsHtml(x[2])}</span></a>`).join(''));
+    if (!h) {
+      const ready = !!booksData || !!charIdx;
+      h = ready
+        ? `<div class="serr"><p>مفيش نتائج، جرّب اسم السفر مع رقم الإصحاح.</p><button type="button" class="sbtn" id="sclear">امسح البحث</button></div>`
+        : `<p class="snote">جارٍ البحث…</p>`;
+    }
+    if (seq !== searchSeq) return;   // نتيجة قديمة اتلغت
+    sr.innerHTML = h;
     sr.hidden = false; home.hidden = true; setSearchMode(true);
   };
   const loadCharIdx = () => {
@@ -209,8 +271,49 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
   q.addEventListener('input', () => {
     qc.hidden = !q.value;
     if (!charIdx) loadCharIdx();
-    runSearch();
+    clearTimeout(debounceT);
+    debounceT = setTimeout(runSearch, 180);   // ١٨٠ms — والمرجع التام بيروح فورًا على Enter
   });
+  q.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    clearTimeout(debounceT);
+    runSearch();
+    const first = sr.querySelector('.sact, .srow');
+    if (first) { try { first.focus(); } catch (er) { } }
+  });
+  /* فتح مرجع فيه آية: الآية بتتسلّم لقارئ إصحاح في مساحة الجلسة، ومفيش مسار عام جديد */
+  sr.addEventListener('click', (e) => {
+    const t2 = e.target;
+    if (!t2 || !t2.closest) return;
+    if (t2.closest('#sclear')) {
+      e.preventDefault(); q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus();
+      return;
+    }
+    const a = t2.closest('[data-v]');
+    if (a && RS()) {
+      const v = a.getAttribute('data-v'), b = a.getAttribute('data-b'), ch = a.getAttribute('data-ch');
+      try { sessionStorage.setItem(RS().PENDING, JSON.stringify({ b: b, ch: ch, v: v, t: Date.now() })); } catch (er) { }
+      if (window.hubAnnounce) window.hubAnnounce('بفتح ' + (a.querySelector('.st') ? a.querySelector('.st').textContent : 'المرجع') + '، والآية ' + v + ' في وسط الشاشة');
+    }
+    if (t2.closest('.sact, .srow')) saveState();
+  });
+  /* رجوع من قارئ: نرجّع البحث والتركيز والموضع زي ما كانوا */
+  const restoreState = () => {
+    const st = history.state;
+    if (!st || !st.h3q) return false;
+    q.value = st.h3q; qc.hidden = !q.value;
+    if (!charIdx) loadCharIdx();
+    runSearch();
+    setTimeout(() => {
+      if (st.h3focus) { const el = document.getElementById(st.h3focus); if (el) { try { el.focus({ preventScroll: true }); } catch (er) { } } }
+      if (st.h3scroll) window.scrollTo(0, st.h3scroll);
+    }, 60);
+    return true;
+  };
+  restoreState();
+  /* أول ما بيانات الأسفار توصل، نعيد البحث لو الخانة فيها كلام */
+  readP.then(() => { if (q.value.trim().length >= 2) runSearch(); });
 
   qc.addEventListener('click', () => { q.value = ''; qc.hidden = true; sr.hidden = true; home.hidden = false; sr.innerHTML = ''; q.focus(); });
   const goHome = (e) => {
@@ -268,7 +371,9 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
     o.innerHTML = '<div class="aboutbox" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">'
       + '<div class="abouthead"><button type="button" class="aback" id="aboutClose" aria-label="رجوع">‹ رجوع</button><h2 id="aboutTitle">عن التطبيق</h2></div>'
       + '<p class="aboutlead">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p>'
-      + '<h3>التطبيق</h3><p>بيت أبويا: بوابة تجمع تطبيقات الخدمة في مكان واحد — إصحاح X دقيقة، عظات يومية، عظات مناسبات، كبسولات روحية، كل القديسين، الأجبية، الخولاجي، تسبيح، الدفاعيات، وبدع وهرطقات. وكل تطبيق يعمل بدون إنترنت بعد أول فتحة.</p>'
+      + '<h3>التطبيق</h3><p>بيت أبويا: بوابة تجمع تطبيقات الخدمة في مكان واحد — إصحاح X دقيقة، عظات يومية، عظات مناسبات، كبسولات روحية، كل القديسين، الأجبية، الخولاجي، الدفاعيات، وبدع وهرطقات.</p>'
+      + '<p>وكان فيه مسار قديم اسمه «تسبيح»؛ بقى دلوقتي هو تطبيق «الأجبية» نفسه، ولينكه القديم <bdi dir="ltr">/tasbe7/</bdi> بيوصل للأجبية.</p>'
+      + '<p>ومعظم التطبيقات تعمل بدون إنترنت بعد أول فتحة. صور الكبسولات تُحمَّل وقت العرض، مش بتتحفظ على الجهاز.</p>'
       + '<h3>المصادر</h3><p>كل تطبيق فيه مصادره وموادّه في شاشة «عن التطبيق» الخاصة به.</p>'
       + '<h3>الإصدار</h3><p class="aboutver" id="aboutVer">hub56adc5c7f7</p>'
       + '</div>';

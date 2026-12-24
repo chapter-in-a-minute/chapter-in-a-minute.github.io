@@ -3113,6 +3113,43 @@ function setupSW() {
         const j = await res.json(); BOOKS = j.books; BUILD = j.build;
         if (stub) BOOKS.forEach(b => { b._stub = 1; b.ch.forEach(c => { c.t = ''; c.g = ''; }); });
     } catch (e) { $app.innerHTML = '<p style="padding:20px">تعذر تحميل الفهرس. افتح التطبيق مرة واحدة مع اتصال بالإنترنت.</p>'; return; }
+    /* ٢٤ ديسمبر ٢٠٢٦ — جسر آية من بيت أبويا (المرحلة ٣):
+       بحث البيت بيفتح الإصحاح ويسيب رقم الآية معلّق في مساحة الجلسة، وهنا بنلاقطه
+       قبل أول رسم فيتظلل ويوصل لوسط الشاشة بنفس آلية pending الموجودة.
+       مفيش مسار عام جديد ومفيش تغيير في الرسم أو النص. */
+    try {
+        var pvKey = 'hub3-pending-verse.v1', pvRaw = sessionStorage.getItem(pvKey);
+        if (pvRaw) {
+            sessionStorage.removeItem(pvKey);
+            var pv = JSON.parse(pvRaw);
+            var ph = (location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
+            if (pv && pv.v && ph[0] === 'b' && ph[1] === pv.b && String(ph[2]) === String(pv.ch) && Date.now() - (+pv.t || 0) < 120000) {
+                pending = { tab: 'text', v: String(pv.v) };
+                /* الرسم بيحصل أكتر من مرة (النص الأول، وبعده المواد الإضافية)،
+                   فالتظليل بيتأكد بعد الرسم لحد ما يستقر. مفيش لمس للرسم نفسه. */
+                var pvWant = String(pv.v), pvTries = 0, pvScrolled = 0;
+                (function pvApply() {
+                    var el = document.getElementById('v' + pvWant);
+                    if (el) {
+                        if (!el.classList.contains('hi')) el.classList.add('hi');
+                        /* السكرول بعد الرسم: بنحسب موضع الآية في الصفحة وننزّل عليه
+                           مرة أول ما تظهر ومرة تانية بعد ما المواد الإضافية تستقر. */
+                        var need = pvScrolled < 2 && (pvTries > 6 || pvScrolled === 0);
+                        if (need) {
+                            var r = el.getBoundingClientRect();
+                            var visible = r.top > 80 && r.bottom < (window.innerHeight - 40);
+                            if (!visible) {
+                                var top = r.top + (window.pageYOffset || 0) - (window.innerHeight / 2) + Math.min(r.height / 2, 200);
+                                try { window.scrollTo({ top: Math.max(0, top), behavior: 'auto' }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
+                            }
+                            pvScrolled++;
+                        }
+                    }
+                    if (++pvTries < 40) setTimeout(pvApply, 150);
+                })();
+            }
+        }
+    } catch (e) { }
     route();
     if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
     checkUpd();

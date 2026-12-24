@@ -1,0 +1,850 @@
+/* shared/ui/hub3.css — بيت أبويا · الهَب والتنقل (المرحلة الثالثة)
+   طبقة فوق hub.css: ترويسة ٦٤px، سطر التاريخ، البحث، «النهارده»، «كل الأقسام»،
+   شريط التنقل السفلي والصفائح. كل القواعد محصورة في [data-ui="v2"]،
+   ومحميّة من الانهيار لو الملف مش محمّل (hub.css يفضل شغّال زي ما هو). */
+
+/* ---------- الغلاف والمساحة للشريط السفلي ---------- */
+[data-ui="v2"] #app {
+  padding-block-end: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- ١ · الترويسة ٦٤px ---------- */
+[data-ui="v2"] #app header.top {
+  position: relative;
+  display: block;
+  inline-size: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: 0 var(--gutter);
+  background: var(--c-masthead);
+  color: var(--c-on-masthead);
+}
+
+[data-ui="v2"] #app header.top .hwrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  inline-size: 100%;
+  max-inline-size: 780px;
+  min-block-size: 64px;
+  margin-inline: auto;
+  text-align: start;
+}
+
+[data-ui="v2"] #app header.top .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+  min-block-size: var(--hit-min);
+  color: var(--c-on-masthead);
+  text-decoration: none;
+}
+
+[data-ui="v2"] #app header.top .brand .mark {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 12px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+[data-ui="v2"] #app header.top .btxt {
+  display: block;
+  min-inline-size: 0;
+}
+
+[data-ui="v2"] #app header.top h1 {
+  font-family: var(--font-ui);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--c-on-masthead);
+  white-space: nowrap;
+  margin: 0;
+}
+
+[data-ui="v2"] #app header.top .tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 0 0 auto;
+}
+
+[data-ui="v2"] #app header.top .thm,
+[data-ui="v2"] #app header.top .mnu {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--hit-min);
+  block-size: var(--hit-min);
+  padding: 0;
+  border: var(--border) solid color-mix(in srgb, var(--c-on-masthead) 45%, transparent);
+  border-radius: var(--r-field);
+  background: transparent;
+  color: var(--c-on-masthead);
+  cursor: pointer;
+}
+
+[data-ui="v2"] #app header.top .thm:hover,
+[data-ui="v2"] #app header.top .mnu:hover {
+  background: color-mix(in srgb, var(--c-on-masthead) 14%, transparent);
+}
+
+/* سطر الإشراف: سطر مقروء تحت الشريط مباشرة */
+[data-ui="v2"] #app header.top p#subline {
+  max-inline-size: 780px;
+  margin: 0 auto;
+  padding-block: 0 var(--sp-3);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: 1.55;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--c-on-masthead) 88%, transparent);
+  text-align: center;
+}
+
+[data-ui="v2"] #app header.top .credit-name {
+  color: var(--c-on-masthead);
+  font-weight: 700;
+}
+
+/* الشريط المضغوط وقت التمرير: الترويسة تفضل ٦٤px من غير سطر الإشراف */
+[data-ui="v2"][data-reading="1"] #app header.top p#subline {
+  display: none;
+}
+
+/* ---------- ٢ · سطر التاريخ ---------- */
+[data-ui="v2"] #app .dateline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  margin: 0;
+  padding-block: var(--sp-1) 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--c-secondary);
+  text-align: center;
+}
+
+[data-ui="v2"] #app .dateline .dl-dot {
+  opacity: 0.55;
+}
+
+[data-ui="v2"] #app .dateline .dl-occ {
+  display: block;
+  inline-size: 100%;
+  color: var(--c-action);
+  font-weight: 600;
+}
+
+/* ---------- ٣ · البحث ---------- */
+[data-ui="v2"] #app .qwrap {
+  display: block;
+}
+
+[data-ui="v2"] #app .sbox {
+  min-block-size: var(--control-h);
+}
+
+[data-ui="v2"] #app .sbox input#q {
+  font-size: var(--fs-ui);
+}
+
+[data-ui="v2"] #app .qhint {
+  margin: var(--sp-1) 0 0;
+  padding-inline-start: var(--sp-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--c-secondary);
+}
+
+/* ---------- ٤ · تابع القراءة ---------- */
+[data-ui="v2"] #app .resume {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-block-size: 64px;
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--border) solid var(--c-divider);
+  border-radius: var(--r-group);
+  background: var(--c-surface);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+[data-ui="v2"] #app .resume[hidden] {
+  display: none;
+}
+
+[data-ui="v2"] #app .resume .rk {
+  flex: 0 0 auto;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 600;
+  color: var(--c-action);
+}
+
+[data-ui="v2"] #app .resume .rv {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- ٥ · النهارده ---------- */
+[data-ui="v2"] #app .today {
+  display: block;
+}
+
+[data-ui="v2"] #app .tgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+[data-ui="v2"] #app .tcard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-block-size: 64px;
+  padding: var(--sp-3);
+  border: var(--border) solid var(--c-divider);
+  border-radius: var(--r-group);
+  background: var(--c-surface);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+[data-ui="v2"] #app .tcard:hover {
+  border-color: var(--c-action);
+}
+
+[data-ui="v2"] #app .tcard.wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  background: var(--c-selected);
+  border-color: color-mix(in srgb, var(--c-action) 35%, var(--c-divider));
+}
+
+[data-ui="v2"] #app .tcard .tk {
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 700;
+  color: var(--c-action);
+}
+
+[data-ui="v2"] #app .tcard .tv {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--c-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- ٦ · كل الأقسام ---------- */
+[data-ui="v2"] #app .mods {
+  display: block;
+}
+
+[data-ui="v2"] #app .grp {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 700;
+  color: var(--c-secondary);
+  letter-spacing: 0.01em;
+}
+
+[data-ui="v2"] #app .mlist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-2);
+}
+
+[data-ui="v2"] #app .mrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-block-size: var(--row-min);
+  padding: 10px;
+  border: var(--border) solid var(--c-divider);
+  border-radius: var(--r-group);
+  background: var(--c-surface);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+[data-ui="v2"] #app .mrow:hover {
+  border-color: var(--c-action);
+}
+
+[data-ui="v2"] #app .mrow img {
+  flex: 0 0 auto;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+@media (min-width: 37.5em) {
+  [data-ui="v2"] #app .mrow {
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+  }
+
+  [data-ui="v2"] #app .mrow img {
+    inline-size: 48px;
+    block-size: 48px;
+    border-radius: 12px;
+  }
+}
+
+[data-ui="v2"] #app .mrow .mtxt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+
+[data-ui="v2"] #app .mrow .nm {
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+[data-ui="v2"] #app .mrow .sd {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--c-secondary);
+  overflow-wrap: anywhere;
+}
+
+[data-ui="v2"] #app .mrow .tag {
+  display: inline-block;
+  margin-inline-start: 0.35em;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--c-selected);
+  color: var(--c-action);
+  font-size: 0.75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+[data-ui="v2"] #app .chev {
+  flex: 0 0 auto;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--c-secondary);
+}
+
+@media (min-width: 22.5em) {
+  [data-ui="v2"] #app .mlist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  [data-ui="v2"] #app .mlist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- ٧ · روابط ثانوية ---------- */
+[data-ui="v2"] #app .secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-block: var(--sp-2) 0;
+}
+
+[data-ui="v2"] #app .slink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--hit-min);
+  padding-inline: var(--sp-3);
+  border: var(--border) solid var(--c-divider);
+  border-radius: var(--r-field);
+  background: transparent;
+  color: var(--c-action);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+[data-ui="v2"] #app .slink:hover {
+  border-color: var(--c-action);
+}
+
+/* ---------- البحث: النتائج ---------- */
+[data-ui="v2"] #sr {
+  display: block;
+}
+
+[data-ui="v2"] #sr[hidden] {
+  display: none;
+}
+
+[data-ui="v2"] #sr .sgroup {
+  display: block;
+  margin-block-end: var(--sp-3);
+}
+
+[data-ui="v2"] #sr .sgh {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 700;
+  color: var(--c-secondary);
+}
+
+[data-ui="v2"] #sr .sgc {
+  color: var(--c-action);
+}
+
+[data-ui="v2"] #sr .sact {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-block-size: var(--row-min);
+  padding: var(--sp-3) var(--sp-4);
+  margin-block-end: var(--sp-2);
+  border: var(--border) solid var(--c-action);
+  border-radius: var(--r-group);
+  background: var(--c-selected);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+[data-ui="v2"] #sr .sact .st {
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 700;
+  color: var(--c-action);
+}
+
+[data-ui="v2"] #sr .sact .sv {
+  display: block;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--c-secondary);
+}
+
+[data-ui="v2"] #sr .srow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-block-size: var(--row-min);
+  padding: var(--sp-2) var(--sp-3);
+  border-block-end: var(--border) solid var(--c-divider);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+[data-ui="v2"] #sr .srow:hover,
+[data-ui="v2"] #sr .srow:focus-visible {
+  background: var(--c-selected);
+}
+
+[data-ui="v2"] #sr .sn {
+  display: block;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: 600;
+}
+
+[data-ui="v2"] #sr .sd {
+  display: block;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--c-secondary);
+  overflow-wrap: anywhere;
+}
+
+[data-ui="v2"] #sr .serr {
+  padding: var(--sp-4);
+  border: var(--border) solid var(--c-divider);
+  border-radius: var(--r-group);
+  background: var(--c-surface);
+}
+
+[data-ui="v2"] #sr .serr p {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  color: var(--c-text);
+}
+
+[data-ui="v2"] #sr .sbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--hit-min);
+  padding-inline: var(--sp-4);
+  border: 0;
+  border-radius: var(--r-field);
+  background: var(--c-action);
+  color: var(--c-on-action);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+[data-ui="v2"] #sr .snote {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--c-secondary);
+}
+
+/* ---------- شريط التنقل ٦٤px ---------- */
+[data-ui="v2"] .tabbar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  min-block-size: 64px;
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  border-block-start: var(--border) solid var(--c-divider);
+  background: var(--c-surface);
+  box-shadow: 0 -6px 18px rgba(36, 28, 26, 0.07);
+}
+
+[data-ui="v2"] .tabbar .tb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-block-size: 64px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--c-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+[data-ui="v2"] .tabbar .tb[aria-current="page"] {
+  color: var(--c-action);
+}
+
+[data-ui="v2"] .tabbar .tb[aria-expanded="true"] {
+  color: var(--c-action);
+}
+
+/* ---------- الصفائح ---------- */
+[data-ui="v2"] .sheetwrap {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: block;
+}
+
+[data-ui="v2"] .sheetwrap[hidden] {
+  display: none;
+}
+
+[data-ui="v2"] .sheet-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 15, 14, 0.45);
+}
+
+[data-ui="v2"] .sheet {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  max-block-size: 82vh;
+  overflow-y: auto;
+  padding: var(--sp-3) var(--gutter) calc(var(--sp-6) + env(safe-area-inset-bottom, 0px));
+  border-start-start-radius: var(--r-sheet);
+  border-start-end-radius: var(--r-sheet);
+  background: var(--c-canvas);
+  box-shadow: var(--shadow-overlay);
+}
+
+[data-ui="v2"] .sheet .sheet-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block-end: var(--sp-2);
+}
+
+[data-ui="v2"] .sheet .sheet-h h2 {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+[data-ui="v2"] .sheet .sheet-x {
+  inline-size: var(--hit-min);
+  block-size: var(--hit-min);
+  border: var(--border) solid var(--c-divider);
+  border-radius: var(--r-field);
+  background: transparent;
+  color: var(--c-text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+[data-ui="v2"] .sheet .mrow {
+  margin-block-end: var(--sp-2);
+}
+
+[data-ui="v2"] .sheet .sheet-f {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding-block-start: var(--sp-2);
+}
+
+@media (min-width: 37.5em) {
+  [data-ui="v2"] .sheet {
+    inset-inline: auto;
+    inset-block-end: auto;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(50%, -50%);
+    inline-size: min(560px, 92vw);
+    max-block-size: 80vh;
+    border-radius: var(--r-sheet);
+  }
+}
+
+/* ---------- تابلت: نفس شريط أسفل الشاشة (الصفائح هي اللوحة القابلة للفتح) ---------- */
+@media (min-width: 37.5em) and (max-width: 63.9375em) {
+  [data-ui="v2"] .tabbar {
+    max-inline-size: none;
+    padding-inline: max(var(--gutter), calc(50vw - 390px));
+  }
+}
+
+/* ---------- ديسكتوب: عمود تنقل على اليمين ---------- */
+@media (min-width: 64em) {
+  [data-ui="v2"] #app {
+    padding-block-end: 0;
+  }
+
+  [data-ui="v2"] #app .wrap {
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: var(--sp-8);
+    row-gap: var(--sp-4);
+    align-items: start;
+    max-inline-size: var(--shell-max);
+  }
+
+  [data-ui="v2"] #app header.top {
+    grid-column: 1;
+    grid-row: 1;
+    inline-size: auto;
+    margin-inline: 0;
+    padding: var(--sp-4) 0 0;
+    background: transparent;
+    color: var(--c-text);
+  }
+
+  [data-ui="v2"] #app header.top .hwrap {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--sp-2);
+    min-block-size: 0;
+    text-align: start;
+  }
+
+  [data-ui="v2"] #app header.top h1 {
+    color: var(--c-text);
+    font-size: 1.25rem;
+  }
+
+  [data-ui="v2"] #app header.top p#subline {
+    text-align: start;
+    color: var(--c-secondary);
+    padding-block: 0;
+  }
+
+  [data-ui="v2"] #app header.top .credit-name {
+    color: var(--c-text);
+  }
+
+  [data-ui="v2"] #app header.top .thm,
+  [data-ui="v2"] #app header.top .mnu {
+    color: var(--c-text);
+    border-color: var(--c-divider);
+  }
+
+  [data-ui="v2"] #app header.top .tools {
+    order: -1;
+  }
+
+  [data-ui="v2"] #app .dateline {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-start;
+    align-self: end;
+    padding-block: 0;
+  }
+
+  [data-ui="v2"] #app .qwrap {
+    grid-column: 2;
+    grid-row: 2;
+    max-inline-size: 680px;
+    margin-inline: auto;
+    inline-size: 100%;
+  }
+
+  [data-ui="v2"] #sr {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  [data-ui="v2"] #home {
+    grid-column: 2;
+    grid-row: 4 / -1;
+    max-inline-size: 680px;
+    margin-inline: auto;
+    inline-size: 100%;
+  }
+
+  [data-ui="v2"] .tabbar {
+    grid-column: 1;
+    grid-row: 2 / -1;
+    position: sticky;
+    inset: auto;
+    inset-block-start: var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-block-size: 0;
+    max-inline-size: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  [data-ui="v2"] .tabbar .tb {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--sp-3);
+    min-block-size: var(--hit-min);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--r-field);
+    font-size: var(--fs-ui);
+  }
+
+  [data-ui="v2"] .tabbar .tb[aria-current="page"] {
+    background: var(--c-selected);
+  }
+}
+
+/* ---------- عناصر موجودة لازم تفضل شغّالة من غير تكرار في الشاشة ---------- */
+/* #aboutBtn بينشئه entry.js وبيغطي شاشة «عن التطبيق»؛ عندنا زرار «عن التطبيق»
+   في الروابط الثانوية، فالنسخة العائمة بتتشال بصريًا وتفضل قابلة للنداء برمجيًا. */
+[data-ui="v2"] #aboutBtn {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* زرار «حمّل التطبيق أوفلاين» (offline-warm.js) بيغطي شريط التنقل على الموبايل —
+   بنرفعه فوق الشريط بدل ما يغطيه. */
+[data-ui="v2"] #hubWarmOffer {
+  inset-block-end: calc(64px + env(safe-area-inset-bottom, 0px) + 10px) !important;
+  z-index: 35 !important;
+}
+
+@media (min-width: 64em) {
+  [data-ui="v2"] #hubWarmOffer {
+    inset-block-end: 10px !important;
+    inset-inline: auto 10px !important;
+    max-inline-size: 420px;
+  }
+}
+
+/* ---------- تكبير النص ٢٠٠٪: مفيش قص، والنص بيلف ---------- */
+[data-ui="v2"] #app header.top h1 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-ui="v2"] .tabbar .tb {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+[data-ui="v2"] .tabbar .tb span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-ui="v2"] #app .mrow,
+[data-ui="v2"] #app .tcard,
+[data-ui="v2"] #app .resume,
+[data-ui="v2"] #app .mtxt {
+  min-inline-size: 0;
+}
+
+[data-ui="v2"] #app .sec-h,
+[data-ui="v2"] #app .grp {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-ui="v2"] #app .tcard,
+  [data-ui="v2"] #app .mrow,
+  [data-ui="v2"] #app .resume,
+  [data-ui="v2"] .tabbar .tb,
+  [data-ui="v2"] .sheet {
+    transition: none !important;
+    animation: none !important;
+  }
+}

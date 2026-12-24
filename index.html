@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="hub-20261223-231759">
+<meta name="app-build" content="hub3-20261224-1310">
 <script src="/build-watch.js" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -42,10 +42,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="/shared/ui/tokens.css?v=hub-20261223-231759">
+<link rel="stylesheet" href="/shared/ui/tokens.css?v=hub3-20261224-1310">
 <link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261222">
 <link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261222">
 <link rel="stylesheet" href="/shared/ui/hub.css?v=hub-20261223-231759">
+<link rel="stylesheet" href="/shared/ui/hub3.css?v=hub3-20261224-1310">
 <style id="shield-footer-fix">
 /* تذييل البيت ولينك الخصوصية على توكنز v2 (البوابة بتتحقق من وجود البلوك ده) */
 html[data-ui="v2"] footer.appcredit p{color:var(--mut);font-size:var(--fs-meta);line-height:var(--lh-meta)}
@@ -54,125 +55,139 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 </head>
 <body>
 <div id="app"><div class="wrap" data-lvl="home">
-  <header class="aerf-hdr top"><div class="hwrap">
-    <button class="thm" type="button" data-aerf-theme aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg></button>
-    <span class="ib plain" aria-hidden="true" style="pointer-events:none"><img src="/icons/hub-mark-v2.webp" alt="" width="84" height="84"></span>
-    <h1>بيت أبويا</h1>
+
+  <header class="aerf-hdr top">
+    <div class="hwrap">
+      <a class="brand" href="/">
+        <img class="mark" src="/icons/hub-mark-v2.webp" alt="" width="40" height="40">
+        <span class="btxt"><h1>بيت أبويا</h1></span>
+      </a>
+      <div class="tools">
+        <button class="thm" type="button" data-aerf-theme aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg></button>
+        <button class="mnu" id="menuBtn" type="button" aria-label="المزيد من الأقسام" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheetMore"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
     <p id="subline">إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span></p>
-    <span class="rule"></span>
-  </div></header>
-  <div class="qwrap"><div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الأسفار والإصحاحات…" aria-label="ابحث في الأسفار والإصحاحات"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div></div>
+  </header>
+
+  <p class="dateline" id="dateline" aria-live="polite">
+    <span id="dl-greg">…</span><span class="dl-dot" aria-hidden="true">·</span><span id="dl-copt">…</span><span id="dl-occ" hidden></span>
+  </p>
+
+  <div class="qwrap">
+    <div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث باسم السفر أو الإصحاح" aria-label="ابحث باسم السفر أو الإصحاح" aria-describedby="qhint"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div>
+    <p class="qhint" id="qhint">مثال: يوحنا ٣</p>
+  </div>
   <div id="sr" hidden></div>
+
   <div id="home">
     <div id="reading" hidden aria-hidden="true"></div>
-    <div class="quick">
-      <a class="qbtn" id="q-chap" href="/chapter/"><img src="/icons/t-chapter.webp" alt=""><span class="ql">إصحاح اليوم</span></a>
-      <a class="qbtn" href="/katamares/"><img src="/icons/t-taamolat.webp" alt=""><span class="ql">تأمل اليوم</span></a>
-      <a class="qbtn" href="/saints/#/today"><img src="/icons/q-saint.webp" alt=""><span class="ql">قديس اليوم</span></a>
-      <a class="qbtn" href="/kapsulat/#/today"><img src="/icons/1-t-kapsula.webp" alt=""><span class="ql">كبسولة اليوم</span></a>
-      <a class="qbtn" id="q-hour" href="/agpeya/"><img src="/icons/cross-coptic.svg" alt="" class="qcross"><span class="ql" id="q-hour-l">صلاة الساعة</span></a>
-    </div>
-    <p class="sec-h">الأقسام</p>
-    <div class="grid">
-      <a class="card" style="--i:0" href="/katamares/"><img src="/icons/t-taamolat.webp" alt="" width="120" height="120"><span class="nm">عظات يومية</span><span class="sd">قراءات اليوم ونقاط للتأمل</span></a>
-      <a class="card" style="--i:1" href="/occasions/"><img src="/icons/t-occasions.webp" alt="" width="120" height="120"><span class="nm">عظات مناسبات</span><span class="sd">الأعياد والمناسبات</span></a>
-      <a class="card" style="--i:2" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt="" width="120" height="120"><span class="nm">كبسولات روحية</span><span class="sd">أرشيف كبسولات نيافة الأنبا بنيامين</span></a>
-      <a class="card" style="--i:3" href="/saints/"><img src="/icons/card-saints.webp" alt="" width="120" height="120"><span class="nm">كل القديسين</span><span class="sd">شخصيات الكتاب المقدس وسير القديسين</span></a>
-      <a class="card" style="--i:4" href="/chapter/"><img src="/icons/t-chapter.webp" alt="" width="120" height="120"><span class="nm">إصحاح X دقيقة</span><span class="sd">نص الإصحاح وتفسيره</span></a>
-      <a class="card" style="--i:5" href="/agpeya/"><img src="/icons/card-agpeya.webp" alt="" width="120" height="120"><span class="nm">الأجبية</span><span class="sd">الأجبية كاملة</span></a>
-      <a class="card" style="--i:6" href="/khoulagy/"><img src="/icons/card-khoulagy.webp" alt="" width="120" height="120"><span class="nm">الخولاجي</span><span class="sd">الثلاث قداسات وصلوات القسم</span></a>
-      <a class="card" style="--i:7" href="/bida3/"><img src="/icons/card-bida3.webp" alt="" width="120" height="120"><span class="nm">بدع وهرطقات</span><span class="sd">العقيدة والبدع والهرطقات والرد الأرثوذكسي</span></a>
-      <a class="card" style="--i:8" href="/defa3iyat/"><img src="/icons/card-defa3iyat.webp" alt="" width="120" height="120"><span class="nm">الدفاعيات</span><span class="sd">شبهات وردود على اعتراضات الإيمان</span></a>
-    </div>
+
+    <a id="resume" class="resume" hidden href="/chapter/">
+      <span class="rk">تابع القراءة</span>
+      <span class="rv" id="resume-v"></span>
+      <span class="chev" aria-hidden="true">‹</span>
+    </a>
+
+    <section class="today" aria-labelledby="todayH">
+      <h2 class="sec-h" id="todayH">النهارده</h2>
+      <div class="tgrid">
+        <a class="tcard" id="q-chap" href="/chapter/"><span class="tk">إصحاح اليوم</span><span class="tv" id="t-chap-v">افتح الخطة</span></a>
+        <a class="tcard" id="t-tam" href="/katamares/"><span class="tk">تأمل اليوم</span><span class="tv">قراءات الكاتامارس</span></a>
+        <a class="tcard" id="t-saint" href="/saints/#/today"><span class="tk">قديس اليوم</span><span class="tv">سير وتذكارات</span></a>
+        <a class="tcard" id="t-kap" href="/kapsulat/#/today"><span class="tk">كبسولة اليوم</span><span class="tv">كبسولة الأنبا بنيامين</span></a>
+        <a class="tcard wide" id="q-hour" href="/agpeya/"><span class="tk" id="q-hour-l">صلاة الساعة</span><span class="tv">تفتح في الأجبية</span></a>
+      </div>
+    </section>
+
+    <section class="mods" aria-labelledby="modsH">
+      <h2 class="sec-h" id="modsH">كل الأقسام</h2>
+
+      <p class="grp" id="g-preaching">العظات</p>
+      <div class="mlist" aria-labelledby="g-preaching">
+        <a class="mrow" href="/katamares/"><img src="/icons/t-taamolat.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">عظات يومية</span><span class="sd">قراءات اليوم ونقاط للتأمل</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/occasions/"><img src="/icons/t-occasions.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">عظات مناسبات</span><span class="sd">الأعياد والمناسبات</span></span><span class="chev" aria-hidden="true">‹</span></a>
+      </div>
+
+      <p class="grp" id="g-daily">التعليم اليومي</p>
+      <div class="mlist" aria-labelledby="g-daily">
+        <a class="mrow" href="/chapter/"><img src="/icons/t-chapter.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">إصحاح X دقيقة</span><span class="sd">نص الإصحاح وتفسيره</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/saints/"><img src="/icons/card-saints.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">كل القديسين</span><span class="sd">شخصيات الكتاب المقدس وسير القديسين</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">كبسولات روحية <span class="tag">أرشيف</span></span><span class="sd">أرشيف كبسولات نيافة الأنبا بنيامين</span></span><span class="chev" aria-hidden="true">‹</span></a>
+      </div>
+
+      <p class="grp" id="g-prayer">الصلوات</p>
+      <div class="mlist" aria-labelledby="g-prayer">
+        <a class="mrow" href="/agpeya/"><img src="/icons/card-agpeya.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الأجبية</span><span class="sd">الأجبية كاملة</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/khoulagy/"><img src="/icons/card-khoulagy.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الخولاجي</span><span class="sd">الثلاث قداسات وصلوات القسم</span></span><span class="chev" aria-hidden="true">‹</span></a>
+      </div>
+
+      <p class="grp" id="g-doctrine">العقيدة والدفاع</p>
+      <div class="mlist" aria-labelledby="g-doctrine">
+        <a class="mrow" href="/bida3/"><img src="/icons/card-bida3.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">بدع وهرطقات</span><span class="sd">العقيدة والبدع والهرطقات والرد الأرثوذكسي</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/defa3iyat/"><img src="/icons/card-defa3iyat.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الدفاعيات</span><span class="sd">شبهات وردود على اعتراضات الإيمان</span></span><span class="chev" aria-hidden="true">‹</span></a>
+      </div>
+    </section>
+
+    <nav class="secondary" aria-label="عن البيت ومصادره">
+      <button type="button" class="slink" data-about="top">عن التطبيق</button>
+      <button type="button" class="slink" data-about="sup">الإشراف</button>
+      <button type="button" class="slink" data-about="src">المصادر</button>
+      <a class="slink" href="/privacy/">الخصوصية</a>
+    </nav>
   </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="التنقل الرئيسي">
+    <a class="tb" href="/" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.5 10v9h11v-9"/></svg><span>الرئيسية</span></a>
+    <a class="tb" href="/chapter/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>الكتاب المقدس</span></a>
+    <button class="tb" type="button" id="prayerBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheetPrayer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7 8.5h10"/><path d="M5 20.5h14"/></svg><span>الصلوات</span></button>
+    <button class="tb" type="button" id="moreBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheetMore"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg><span>المزيد</span></button>
+  </nav>
+
 </div></div>
+
 <footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمته</p></footer>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+
+<div class="sheetwrap" id="sheetPrayer" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetPrayerH">
+    <div class="sheet-h"><h2 id="sheetPrayerH">الصلوات</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <a class="mrow" href="/agpeya/"><img src="/icons/card-agpeya.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الأجبية</span><span class="sd">صلوات الساعات السبع وصلاتَي الستار ونصف الليل</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/khoulagy/"><img src="/icons/card-khoulagy.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الخولاجي</span><span class="sd">الثلاث قداسات وصلوات القسم</span></span><span class="chev" aria-hidden="true">‹</span></a>
+  </div>
+</div>
+
+<div class="sheetwrap" id="sheetMore" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetMoreH">
+    <div class="sheet-h"><h2 id="sheetMoreH">المزيد</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <a class="mrow" href="/katamares/"><img src="/icons/t-taamolat.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">عظات يومية</span><span class="sd">قراءات اليوم ونقاط للتأمل</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/occasions/"><img src="/icons/t-occasions.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">عظات مناسبات</span><span class="sd">الأعياد والمناسبات</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/saints/"><img src="/icons/card-saints.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">كل القديسين</span><span class="sd">شخصيات الكتاب المقدس وسير القديسين</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">كبسولات روحية</span><span class="sd">أرشيف كبسولات نيافة الأنبا بنيامين</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/bida3/"><img src="/icons/card-bida3.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">بدع وهرطقات</span><span class="sd">العقيدة والبدع والهرطقات والرد الأرثوذكسي</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/defa3iyat/"><img src="/icons/card-defa3iyat.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الدفاعيات</span><span class="sd">شبهات وردود على اعتراضات الإيمان</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/chapter/"><img src="/icons/t-chapter.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">إصحاح X دقيقة</span><span class="sd">نص الإصحاح وتفسيره</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <div class="sheet-f"><button type="button" class="slink" data-about="top">عن التطبيق</button><a class="slink" href="/privacy/">الخصوصية</a></div>
+  </div>
+</div>
+
 <script src="/hdr.js"></script>
 <script>/* تجربة: الملفات النسبية تُقرأ من الجذر لأن الصفحة على مسار تجريبي */
 (function(){var f=window.fetch;window.fetch=function(u,o){try{if(typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u))u='/'+u;}catch(e){}return f.call(this,u,o)}})();
 </script>
 <script src="/katamares/coptic.js"></script>
 <script src="/katamares/seasons.js"></script>
-<script src="/entry.js?v=hub-20261222-160613"></script>
-<script>
-(function(){
-  /* نرجّع سطر الإشراف بدل التحية اللي entry.js بيحطها */
-  var p=document.getElementById('subline');
-  if(p) p.innerHTML='إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span>';
-})();
-</script>
-<script>
-(function(){
-  /* لينك «إصحاح اليوم» ياخده من الكارت اللي entry.js بيرسمه في #reading (مخفي) */
-  function sync(){ var t=document.querySelector('#reading .today'); var b=document.getElementById('q-chap');
-    if(t&&b&&t.getAttribute('href')) b.setAttribute('href',t.getAttribute('href')); }
-  /* «تأمل اليوم»: نفس تاريخ جهاز المستخدم بصيغة ?d=YYYY-MM-DD (كاتامارس بيقراها) */
-  function todayLink(){
-    var a=document.querySelector('.quick a[href="/katamares/"]');
-    if(!a) return;
-    var t=new Date(), p=function(n){return (n<10?'0':'')+n;};
-    a.setAttribute('href','/katamares/?d='+t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()));
-  }
-  setTimeout(todayLink,0); setTimeout(todayLink,1200); setTimeout(todayLink,3000);
-  /* «صلاة الساعة»: الكارت بيفتح ساعة الصلاة الحالية في الأجبية.
-     نفس مواعيد تطبيق الأجبية (agpeya/app.js → nextHour) عشان الكارتين ما يختلفوش:
-     باكر 6 · الثالثة 9 · السادسة 12 · التاسعة 3 · الغروب 6م · النوم 9م · الستار 11م · نصف الليل 12م
-     الساعة اللي بنكون فيها = آخر ميعاد فات. قبل 6 الصبح = نصف الليل. */
-  var HOURS=[['midnight','صلاة نصف الليل',0],['prime','صلاة باكر',6],['terce','صلاة الثالثة',9],
-             ['sext','صلاة السادسة',12],['none','صلاة التاسعة',15],['vespers','صلاة الغروب',18],
-             ['compline','صلاة النوم',21],['veil','صلاة الستار',23]];
-  function hourNow(d){
-    var n=d.getHours()+d.getMinutes()/60, pick=HOURS[0];
-    for(var i=0;i<HOURS.length;i++){ if(HOURS[i][2]<=n) pick=HOURS[i]; }
-    return pick;
-  }
-  var qHour=document.getElementById('q-hour'), qHourL=document.getElementById('q-hour-l'), qHourId='', qHourT=null;
-  function hourCard(){
-    if(!qHour||!qHourL) return;
-    var h=hourNow(new Date());
-    if(h[0]!==qHourId){
-      qHourId=h[0];
-      qHourL.textContent=h[1];
-      qHour.setAttribute('href','/agpeya/#/r/agpeya/'+h[0]+'/0');
-      qHour.setAttribute('aria-label',h[1]+'، تفتح في الأجبية');
-      qHour.setAttribute('title',h[1]);
-    }
-    /* ميعاد التغيير الجاي بالظبط، عشان الكارت يقلب على 6:00 و9:00 … مش بعدها بدقيقة */
-    var now=new Date(), n=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600, nx=24;
-    for(var j=0;j<HOURS.length;j++){ if(HOURS[j][2]>n){ nx=HOURS[j][2]; break; } }
-    clearTimeout(qHourT);
-    qHourT=setTimeout(hourCard,Math.max(2000,(nx-n)*3600000+500));
-  }
-  hourCard();
-  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') hourCard(); });
-  setTimeout(sync,1200); setTimeout(sync,2600); setTimeout(sync,4500);
-})();
-</script>
+<script src="/refsearch.js?v=hub3-20261224-1310"></script>
+<script src="/entry.js?v=hub3-20261224-1310"></script>
+<script src="/hub3.js?v=hub3-20261224-1310" defer></script>
 <script src="/appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js" defer></script>
 <script src="/offline-warm.js?v=hub-20261222-113127" defer></script>
 <footer><a href="/privacy/">الخصوصية</a></footer>
 
-
 <script src="/sw-boot.js?v=hub-20261222-113740" defer></script>
-<script>/* v2 — ستارة الرئيسية تبدأ متقلّصة */
-(function(){var r=document.documentElement,last=window.pageYOffset||0,t=0,us=0;
-function canScroll(){var el=document.scrollingElement||r;return el.scrollHeight>window.innerHeight+40;}
-function sync(){if(us)return;
- if(canScroll()){r.removeAttribute("data-curtain");r.setAttribute("data-reading","1");}
- else{r.removeAttribute("data-reading");r.setAttribute("data-curtain","compact");}}
-sync();
-document.addEventListener("DOMContentLoaded",sync);
-window.addEventListener("load",sync);
-setTimeout(sync,700);setTimeout(sync,1800);
-window.addEventListener("resize",sync);
-function upd(){t=0;var y=window.pageYOffset||0,d=y-last;
- if(d>6){us=1;r.removeAttribute("data-curtain");r.setAttribute("data-reading","1");}
- else if(d<-6){us=1;r.removeAttribute("data-curtain");r.removeAttribute("data-reading");}
- last=y;}
-window.addEventListener("scroll",function(){if(!t){t=1;(window.requestAnimationFrame||function(f){setTimeout(f,16)})(upd);}},{passive:true});
-})();</script>
 </body>
 </html>
