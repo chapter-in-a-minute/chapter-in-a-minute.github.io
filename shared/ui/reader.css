@@ -321,6 +321,10 @@
   [data-reader] .br-find[hidden] { display: none; }
   [data-reader] .br-input {
     flex: 1 1 8em;
+    min-inline-size: 0;
+    inline-size: 100%;
+    box-sizing: border-box;
+    max-inline-size: 100%;
     min-height: 44px;
     padding: 0 12px;
     border: 1px solid var(--br-line);
