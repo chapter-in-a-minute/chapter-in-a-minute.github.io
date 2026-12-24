@@ -83,3 +83,7 @@ html body header#bar #searchBtn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5
 html body header#bar #themeBtn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){order:9!important}
 html body #backBtn .arr:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){display:none!important}
 html body #backBtn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after{content:''!important;display:block!important;width:9px!important;height:9px!important;border-top:2.5px solid #6D2230!important;border-right:2.5px solid #6D2230!important;transform:rotate(45deg)!important}
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة على الشريط الماروني — لون فاتح ومقروء */
+.bawwhlrow{color:#f7e6c2!important}
+.bawwhlrow .whl{color:inherit!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .trow.bawwhlrow{justify-content:center!important}
