@@ -2452,6 +2452,8 @@ var CH_BR = null, CH_BR_MO = null, CH_BR_RES = null;
 function chReaderOld() { try { return /[?&]reader=old/.test(location.search); } catch (e) { return false; } }
 function destroyChReader() {
   if (CH_BR_MO) { try { CH_BR_MO.disconnect(); } catch (e) { } CH_BR_MO = null; }
+  /* الـhost نفسه لازم يتشال من body، مش بس محتواه — وإلا كل فتحة تسيب واحد وراها */
+  [].slice.call(document.querySelectorAll('#brHost')).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
   if (CH_BR_RES) { try { removeEventListener('resize', CH_BR_RES); } catch (e) { } CH_BR_RES = null; }
   if (CH_BR) { try { CH_BR.destroy(); } catch (e) { } CH_BR = null; }
   document.documentElement.removeAttribute('data-chreader');
@@ -2553,7 +2555,13 @@ function mountChapterReader(b, n, cnum, data, i, ch) {
   /* التابّات بقت محتوى جوه القارئ: نرفع شفافيتها بالـinline لأن قاعدة appbar.js
      (html[data-ui] .tabs{opacity:0!important}) بتكسب على أي قاعدة في الورقة. */
   var tbEl = art.querySelector('.tabs');
-  if (tbEl) { tbEl.style.setProperty('opacity', '1', 'important'); tbEl.style.setProperty('transform', 'none', 'important'); }
+  if (tbEl) {
+    tbEl.style.setProperty('opacity', '1', 'important');
+    tbEl.style.setProperty('transform', 'none', 'important');
+    /* pointer-events لازم inline: قاعدة appbar.js (html[data-ui][data-reading] .tabs) تخصيصها أعلى
+       من أي قاعدة في الورقة، وبتبلّع اللمس كله حتى لو الشكل ظاهر. */
+    tbEl.style.setProperty('pointer-events', 'auto', 'important');
+  }
   /* R2 (البند ٢): من ١٢٨٠px وطالع، التفسير جنب النص في عمودين — بعد التركيب عشان نقيس العرض المتاح فعليًا */
   if (curTab === 'tafsir' && ch && companionFits()) buildCompanion(art, b, n, ch, data, i);
   /* أي عنصر بيتضاف لـmain بعد التركيب (زي شريط الخطة) بيتنقل جوه المقال */
@@ -3146,9 +3154,8 @@ async function viewChapter(b, kIn, keepTab) {
     updateRProg();
     p2Mount();
     mountPlanStrip(b, n);
-    if (curTab === 'text') mountChapterReader(b, n, cnum, data, i);
-    else if (curTab === 'tafsir') mountChapterReader(b, n, cnum, data, i, ch);
-    else destroyChReader();
+    /* كل التابّات جوّه سطح القراءة — مفيش تاب بيرجّع رأس التطبيق */
+    mountChapterReader(b, n, cnum, data, i, ch);
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => { const a = read[b.id] || []; read[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-read.v2', read); viewChapter(b, n, true); };
     const fb = document.getElementById('fv'); if (fb) fb.onclick = () => { const a = fav[b.id] || []; fav[b.id] = a.includes(n) ? a.filter(x => x !== n) : [...a, n]; store.set('ekhah-fav.v1', fav); viewChapter(b, n, true); };
     const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);
