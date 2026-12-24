@@ -135,3 +135,12 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view .bd-
 @media (max-width:360px){
   html body #view#view#view#view#view#view#view#view#view#view#view#view#view .bd-cur{gap:2px!important;padding:4px 2px!important}
 }
+
+/* M5 · ٢٤ ديسمبر ٢٠٢٦: لافتة الموقف فوق عنوان المقال — نص من الفهرس (branch.title) + العصر.
+   صغيرة وواضحة، ١٤px على الأقل، وتباين كافي في الثيمين. */
+#bd .bd-pos{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;padding:4px 12px;
+  border-radius:999px;border:1px solid rgba(118,38,58,.35);background:rgba(118,38,58,.06);
+  font-size:14px;line-height:1.4;font-weight:700;color:#76263A}
+#bd .bd-pos .bd-era{font-weight:500;font-size:14px;opacity:.85}
+html[data-theme="dark"] #bd .bd-pos,
+html[data-theme="night"] #bd .bd-pos{color:#FFB5C4;border-color:rgba(255,181,196,.45);background:rgba(255,181,196,.10)}
