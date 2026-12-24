@@ -63,6 +63,19 @@
         };
         setPos();
         mark(idx0);
+        /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): فلاش ٥٠٪ على التحميل البارد — نعيد الضبط بعد أول إطار،
+           وبعد تحميل الصفحة كامل، وعند الرجوع من كاش الـback/forward. */
+        var resync = function () {
+          var h = items[0].offsetHeight || H;
+          if (!h) return;
+          box.scrollTop = idx0 * h;
+          mark(idx0);
+        };
+        try { requestAnimationFrame(function () { resync(); requestAnimationFrame(resync); }); } catch (e) { }
+        try { window.addEventListener('load', resync, { once: true }); } catch (e) { }
+        try { window.addEventListener('pageshow', resync); } catch (e) { }
+        try { document.addEventListener('visibilitychange', function () { if (!document.hidden) resync(); }); } catch (e) { }
+        setTimeout(resync, 700); setTimeout(resync, 1500);
         /* ٢٤ ديسمبر ٢٠٢٦: شريط مستخبي وقت التخطيط (زي شريط أدوات عقيدة ورا ⚙)
            — نستنى لحد ما يظهر ونظبط المكان، وإلا البكرة تفضل على أول قيمة */
         (function waitShown(n) {
