@@ -48,3 +48,12 @@ html[data-theme="night"] body.full .fvx,html[data-theme="dark"] body.full .fvx{
 
 /* ٢٤ ديسمبر ٢٠٢٦: أزرار v7 العائمة (+A/−A) ما تظهرش في كبسولات — التكبير بقى ببكرة ٧٢px */
 #v7z{display:none!important}
+
+/* ٢٥ ديسمبر ٢٠٢٦ — بكرة حجم الخط في «كل الكبسولات» (bawwhlrow) في الوضع الليلي:
+   النص كان #1F1B18 على خلفية غامقة #241d17 = 1.03:1. نفس ذهبي الليل المستخدم في الستارة. */
+html[data-theme="dark"] body .bawwhlrow .whl .whl-in>span,
+html[data-theme="night"] body .bawwhlrow .whl .whl-in>span,
+html[data-theme="dark"] body .tzrow.bawwhlrow .whl .whl-in>span,
+html[data-theme="night"] body .tzrow.bawwhlrow .whl .whl-in>span{
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
+}
