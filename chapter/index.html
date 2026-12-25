@@ -63,8 +63,21 @@ window.__boot = {
     if (!L || !L.c) return;
     var hc = L.c[book] || {};
     if (ch && hc[ch]) {
-      var u = 'data/bundle/chapter-' + book + '-' + ch + '.json.gz?v=' + hc[ch];
-      window.__boot.pre = { u: u, p: fetch(u).catch(function () { return null; }) };
+      /* ٢٥ ديسمبر ٢٠٢٦ (أداء): بنبدأ الملف الخفيف (data/light ≈٣KB) بدل الحزمة الكاملة (≈٣١KB).
+         القارئ بيرسم منه على الطول، والكاملة بتتحمّل بعد الرسم من sync.js.
+         لو المتصفح ماعندوش DecompressionStream، بنرجع للحزمة الكاملة زي القديم. */
+      var full = 'data/bundle/chapter-' + book + '-' + ch + '.json.gz?v=' + hc[ch];
+      if (typeof DecompressionStream === 'function') {
+        var lu = 'data/light/' + book + '-' + ch + '.json.gz?v=' + hc[ch];
+        window.__boot.pre = {
+          u: lu, full: full, kind: 'light', id: 'chapter-' + book + '-' + ch,
+          p: fetch(lu).then(function (r) {
+            return (r && r.ok) ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json() : null;
+          }).catch(function () { return null; })
+        };
+      } else {
+        window.__boot.pre = { u: full, p: fetch(full).catch(function () { return null; }) };
+      }
       return;
     }
     if (L.b && L.b[book]) {
