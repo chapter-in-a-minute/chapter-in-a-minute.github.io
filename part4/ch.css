@@ -116,3 +116,20 @@ html body #notesBox .noteitem{border-top:1px solid var(--ch-hair-soft)!important
 html body #notesBox .nh{display:flex!important;justify-content:space-between!important;align-items:center!important;color:var(--ch-ink2)!important;font-size:.8em!important}
 html body #notesBox .xbtn{background:none!important;border:0!important;color:var(--ch-ink2)!important;cursor:pointer!important;font-size:1em!important;padding:2px 6px!important}
 html body #notesBox .nb-empty{color:var(--ch-ink2)!important;font-size:.9em!important;margin-top:6px!important}
+
+/* ---------- ١٤) تباين زر «متابعة القراءة» في الوضع الليلي (٢٥ ديسمبر ٢٠٢٦) ----------
+   في الليل خلفية .btn.primary بقت var(--ch-card) = #1a2321، والنص فضل نبيتي غامق
+   #800020 عليها: العنوان 1.48:1 والسطر الصغير 1.36:1. نفس الدرجة، إضاءة أفتح
+   (--ch-maroon الليلي = #d98a97) — والنهار زي ما هو (#800020 على أبيض = 8.65:1). */
+html[data-theme="night"] body .btn.primary .stack,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack,
+html[data-theme="dark"] body .btn.primary .stack,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack{
+  color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;
+}
+html[data-theme="night"] body .btn.primary .stack small,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack small,
+html[data-theme="dark"] body .btn.primary .stack small,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .btn.primary .stack small{
+  color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;opacity:1!important;
+}
