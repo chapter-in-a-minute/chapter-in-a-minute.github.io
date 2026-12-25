@@ -151,7 +151,8 @@
         '<input id="q" type="search" inputmode="search" placeholder="ابحث باسم القديس أو الاسم البديل" value="' + esc(state.q) + '" aria-label="بحث">' +
         '<button class="clr" id="clr" type="button" aria-label="مسح البحث">×</button></div>';
     }
-    return h + '</div></header><div class="bawwhlrow">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round(getZoom() * 140)) : '') + '</div>';
+    /* ٢٥ ديسمبر ٢٠٢٦: بكرة واحدة بس — اللي في الشريط (#bawWheelRow). البكرة التانية اللي كانت بتترسم جوه المحتوى اتشالت */
+    return h + '</div></header>';
   }
   function railHtml() {
     var counts = {};
