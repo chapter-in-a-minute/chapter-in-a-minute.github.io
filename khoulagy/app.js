@@ -253,13 +253,14 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (!__wheelNode) {
       __wheelNode = document.createElement('div');
       __wheelNode.className = 'bawwhlpair';
-      __wheelNode.innerHTML = BAWWhl.html('fs', Math.round(fsNow() * 1.4)) + BAWWhl.html('lh', Math.round(lhNow() * 10) / 10);
+      /* ٢٥ ديسمبر ٢٠٢٦: البكرة بقت تعرض النسبة الحقيقية — ١٠٠٪ = الحجم الافتراضي (كانت ×١٫٤ فتظهر ١٤٠٪). */
+      __wheelNode.innerHTML = BAWWhl.html('fs', fsNow()) + BAWWhl.html('lh', Math.round(lhNow() * 10) / 10);
       window.__tw = (window.__tw || 0) + 1;
       try {
         BAWWhl.init(__wheelNode, function (k, v) {
           if (__wsync || !__wuser) return;
           var s = settings();
-          if (k === 'fs') { s.fs = Math.round(v / 1.4); }
+          if (k === 'fs') { s.fs = Math.round(v); }
           else { s.lhv = Math.round(v * 100) / 100; }
           setSettings(s);
         });
@@ -272,7 +273,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (!__wheelNode || __wsync) return;
     __wsync = true;
     try {
-      putW('fs', Math.round(fsNow() * 1.4));
+      putW('fs', fsNow());
       putW('lh', Math.round(lhNow() * 10) / 10);
     } finally { __wsync = false; }
   }
@@ -283,7 +284,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (!inner || !inner.children.length) return;
     var H = inner.children[0].offsetHeight;
     if (!H) return;
-    var shown = kind === 'lh' ? Math.round((real / 1.4) * 10) / 10 : Math.round(real / 1.4);
+    var shown = kind === 'lh' ? Math.round((real / 1.4) * 10) / 10 : Math.round(real);
     var min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
     var idx = Math.max(0, Math.min(inner.children.length - 1, Math.round((shown - min) / step)));
     b.setAttribute('aria-valuenow', String(real));

@@ -1300,10 +1300,38 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         var mark = function (i) {
           for (var k = 0; k < items.length; k++) items[k].classList.toggle('on', k === i);
         };
-        box.scrollTop = idx0 * H;
-        mark(idx0);
+        /* ٢٥ ديسمبر ٢٠٢٦ — خلل تستّي: التستّي كان بيحصل قبل التخطيط، فـscrollTop بيفضل صفر
+           ومعالج السكرول كان بيكتب fs=50 (أرضية المدى) في الإعدادات — يعني فتح الرئيسية
+           كان بيصغّر خط الأجبية للنص، والبكرة تقرأ ٥٠٪. الحل: نستّى بعد أول frame،
+           وما نكتبش أي إعداد قبل ما المستخدم يلمس البكرة بنفسه. */
+        var userAct = false;
+        ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) {
+          box.addEventListener(t, function () { userAct = true; }, { passive: true });
+        });
+        /* ٢٥ ديسمبر ٢٠٢٦ — الستارة بتحط overflow:hidden على البكرة بأمر inline تحت ٤٢٠px،
+           فـscrollTop ما بيثبتش على صفر والبكرة تبقى مش قابلة للسحب (نفس اللي اتصلّح في
+           shared/ui/wheel.js). بنرجّع حق السكرول للبكرة بنفسها. */
+        var heal = function () {
+          try {
+            box.style.setProperty('overflow-y', 'auto', 'important');
+            box.style.setProperty('overflow-x', 'hidden', 'important');
+          } catch (e) { }
+        };
+        heal();
+        try { window.addEventListener('resize', heal); } catch (e) { }
+        var place = function () {
+          var h2 = items[0].offsetHeight || H;
+          box.scrollTop = idx0 * h2;
+          mark(idx0);
+        };
+        place();
+        var placeIfIdle = function () { if (!userAct) place(); };
+        try { requestAnimationFrame(placeIfIdle); } catch (e) { }
+        setTimeout(placeIfIdle, 300);
+        setTimeout(placeIfIdle, 900);
         var tmr = null;
         box.addEventListener('scroll', function () {
+          if (!userAct) return;
           if (tmr) clearTimeout(tmr);
           tmr = setTimeout(function () {
             var i = Math.max(0, Math.min(items.length - 1, Math.round(box.scrollTop / H)));
@@ -1568,7 +1596,18 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   });
 
   /* ---------------- boot ---------------- */
+  /* ٢٥ ديسمبر ٢٠٢٦ — هجرة مرة واحدة: كل من فتح الرئيسية قبل إصلاح تستّي البكرة اتكتب عنده
+     fs=50 (أرضية المدى) من غير ما يلمسها، يعني خطه كان نص الحجم. بنرجّعه للحجم الافتراضي
+     مرة واحدة بس (علامة fsMig) — اللي بعد كده بيتحفظ زي ما هو. */
+  function migrateFs() {
+    var s = load(K_SET, null);
+    if (!s || s.fsMig) return;
+    if (Math.round(Number(s.fs)) === 50) s.fs = 100;
+    s.fsMig = 1;
+    save(K_SET, s);
+  }
   function boot() {
+    migrateFs();
     var s0 = settings();
     if (/[?&]night/.test(location.search)) { s0.night = true; save(K_SET, s0); }
     var fm = location.search.match(/[?&]fs=(\d+)/);
