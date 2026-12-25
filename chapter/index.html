@@ -3309,8 +3309,8 @@ document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-202612
   }).catch(function(){});
  }
  addEventListener('error',function(ev){var t=ev&&ev.target;if(!t||t===window||!t.tagName)return;
-  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;setTimeout(heal,300)},true);
- setTimeout(heal,5000);
+  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;void 0},true);
+ /* 25 Dec 2026 (owner): removed automatic 5s cache wipe — slow network must never erase offline cache */
 }catch(e){}})();
 /* <<<end heal-scope>>> */
 </script>
