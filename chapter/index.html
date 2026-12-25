@@ -118,6 +118,10 @@ window.__boot = {
 html{background:#fbf5e9}
 :root{--lh:1.4;--bg:#FAF7F1;--card:#FFFFFF;--ink:#241C1A;--ink2:#655852;--line:#E5DBD2;--teal:#76263A;--tealbg:#F4E6E9;--gold:#795514;--red:#A02332;--z:1;--font-head:'Aref Ruqaa','Amiri','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif;--font-pt:'Cairo','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif}
 *{box-sizing:border-box}
+/* 25 Dec 2026 (CLS): the home CTA row changes height when the reading progress
+   arrives (ring text + two lines). Fixed height => the blocks below stop moving. */
+.ctarow{height:126.6px;min-height:126.6px;align-items:stretch}
+.ctarow>#ctaMain,.ctarow>#pcard{height:126.6px;min-height:126.6px}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","NotoHeb","NotoGrk","Segoe UI",Tahoma,system-ui,sans-serif;font-size:calc(20.4px*var(--z));line-height:var(--lh)}
 #app{max-width:860px;margin:0 auto;padding:0 14px 90px}
