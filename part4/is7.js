@@ -14,7 +14,12 @@
     back.style.setProperty('display','inline-flex','important');
     back.style.setProperty('right','8px','important');
     back.style.setProperty('left','auto','important');
-    back.style.setProperty('transform','translateY(-50%)','important');
+    /* ٢٥ ديسمبر ٢٠٢٦: translateY(-50%) كان بيرفع الزر ٢٢px بره الشريط (y=−16). الزر بقى عنصر flex
+       جوه الستارة الموحّدة، فالتحويل مالوش لازمة. وثّتنا ٤٤px عشان ما يتمدّدش لارتفاع الصف. */
+    back.style.setProperty('transform','none','important');
+    back.style.setProperty('height','44px','important');
+    back.style.setProperty('max-height','44px','important');
+    back.style.setProperty('align-self','center','important');
   }
   document.addEventListener('DOMContentLoaded',ensure);
   try{new MutationObserver(ensure).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
