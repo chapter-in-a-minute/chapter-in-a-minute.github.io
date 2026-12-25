@@ -4,7 +4,15 @@
    الاستخدام:
      box.innerHTML = BAWWhl.html('fs', 100) + BAWWhl.html('lh', 1.9);
      BAWWhl.init(box, function(kind, value){ ... احفظ القيمة ... });
-   الملف ده لون-مستقل: بياخد لون النص من الحاوية (currentColor). */
+   الملف ده لون-مستقل: بياخد لون النص من الحاوية (currentColor).
+
+   ٢٥ ديسمبر ٢٠٢٦ — إصلاح تزامن البكرة (بند «بكرة» عند أبونا):
+   البكرة كانت بتقف على أول عنصر في القايمة (٥٠٪ / ٠٫٨) بدل القيمة الحالية،
+   لأن معالج السكرول كان بيقرا scrollTop=٠ وقت التخطيط (قبل ما البكرة تتستّى)
+   وبيكتب aria-valuenow = أول قيمة وبيعلّم أول شريحة «on».
+   الحل: البكرة ما تقبلش أي سكرول غير بعد ما تتستّى فعلاً (ready)، وبتتجاهل
+   السكرول اللي إحنا عملناه بنفسنا (prog)، وبتقرا شرائحها من جديد كل مرة
+   (التطبيقات بتعيد بناء المحتوى). */
 (function () {
   /* المعايرة (أبونا ٢٣ ديسمبر ٢٠٢٦): الحجم اللي كان بيتعرض ١٤٠٪ بقى ١٠٠٪،
      والتباعد اللي كان ١٫٤ بقى ١٫٠٠. يعني المعروض = الحقيقي ÷ 1.4.
@@ -41,100 +49,114 @@
       (function (box) {
         if (box.__bawWired) return;
         box.__bawWired = 1;
-        var inner = box.querySelector('.whl-in');
-        if (!inner) return;
-        var items = [].slice.call(inner.children);
-        if (!items.length) return;
         var kind = box.getAttribute('data-whl');
         var sp = SPEC[kind];
         if (!sp) return;
-        var H = items[0].offsetHeight || 24;
-        var shown0 = toShown(kind, Number(box.getAttribute('aria-valuenow')));
-        if (!isFinite(shown0)) shown0 = sp.min;
-        var idx0 = Math.max(0, Math.min(items.length - 1, Math.round((shown0 - sp.min) / sp.step)));
-        var mark = function (i) { for (var k = 0; k < items.length; k++) items[k].classList.toggle('on', k === i); };
-        var setPos = function () {
-          box.scrollTop = idx0 * H;
-          if (Math.abs(box.scrollTop - idx0 * H) > 1) {
-            /* العنصر لسه مش متخطّط (شيت مقفول مثلًا) — نعيد بعد ما يتخطّط */
-            setTimeout(function () { box.scrollTop = idx0 * H; }, 60);
-            setTimeout(function () { box.scrollTop = idx0 * H; mark(idx0); }, 320);
-          }
+
+        /* الشرائح بتتقرا من جديد كل مرة: التطبيقات بتعيد بناء محتوى البكرة،
+           والمراجع القديمة بتفضل لصفوف اتشالت من الشجرة. */
+        var items = function () {
+          var inner = box.querySelector('.whl-in');
+          return inner ? [].slice.call(inner.children) : [];
         };
-        setPos();
-        mark(idx0);
-        /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): فلاش ٥٠٪ على التحميل البارد — نعيد الضبط بعد أول إطار،
-           وبعد تحميل الصفحة كامل، وعند الرجوع من كاش الـback/forward. */
-        var reveal = function () { box.style.visibility = 'visible'; };
-        /* ٢٤ ديسمبر ٢٠٢٦: البكرة بتتعاد بناؤها أحيانًا بقيمة افتراضية (aria-valuenow ناقص أو ٧٠)،
-           فـidx0 المحسوب وقت الـinit بيفضل غلط للأبد. هنا بنعيد قراءة القيمة من العنصر نفسه
-           في كل إعادة ضبط، والستارة ما تترفعش غير لما الموضع يستقر فعلًا. */
-        var resync = function () {
-          var h = items[0].offsetHeight;
-          if (!h) return;
+        var rowH = function () { var a = items(); return a.length ? a[0].offsetHeight : 0; };
+        var ready = false;   /* اتستّت على قيمتها الحقيقية مرة واحدة على الأقل */
+        var prog = 0;        /* إحنا اللي بنحرّك السكرول دلوقتي — مش المستخدم */
+
+        var mark = function (i) {
+          var a = items();
+          for (var k = 0; k < a.length; k++) a[k].classList.toggle('on', k === i);
+        };
+        var idxOfAria = function () {
           var an = Number(box.getAttribute('aria-valuenow'));
-          if (!isFinite(an)) return;                 /* مفيش قيمة → الستارة تفضل مرفوعة لأ */
+          if (!isFinite(an)) return -1;
+          var a = items();
+          if (!a.length) return -1;
           var s0 = toShown(kind, an);
-          idx0 = Math.max(0, Math.min(items.length - 1, Math.round((s0 - sp.min) / sp.step)));
-          var target = idx0 * h;
-          box.scrollTop = target;
-          /* ما نرفعش الستارة غير لما الموضع يثبت فعلًا — لو الصفوف لسه مش متخطّطة scrollTop بيرجع ٠ */
-          if (Math.abs(box.scrollTop - target) > 2) return;
-          mark(idx0);
-          reveal();
+          return Math.max(0, Math.min(a.length - 1, Math.round((s0 - sp.min) / sp.step)));
         };
-        try { requestAnimationFrame(function () { resync(); requestAnimationFrame(resync); }); } catch (e) { }
-        try { window.addEventListener('load', resync, { once: true }); } catch (e) { }
-        try { window.addEventListener('pageshow', resync); } catch (e) { }
-        try { document.addEventListener('visibilitychange', function () { if (!document.hidden) resync(); }); } catch (e) { }
-        setTimeout(resync, 700); setTimeout(resync, 1500);
-        setTimeout(resync, 4000);   /* آخر محاولة عادية */
+        /* ستّ البكرة على قيمتها الحقيقية. بترجّع true لو الموضع ثبت فعلاً. */
+        var place = function () {
+          var h = rowH();
+          if (!h) return false;                 /* لسه مش متخطّطة */
+          var i = idxOfAria();
+          if (i < 0) return false;              /* مفيش قيمة معروفة */
+          var target = i * h;
+          prog++;
+          box.scrollTop = target;
+          var landed = Math.abs(box.scrollTop - target) <= 2;
+          prog--;
+          if (!landed) return false;
+          mark(i);
+          box.style.visibility = 'visible';
+          ready = true;
+          return true;
+        };
+
+        /* التطبيق يقدر يرجّع البكرة لقيمة معيّنة بعد ما يطبّقها (مثلًا لو التطبيق
+           بيسقّف القيمة على مداه) — المعروض يفضل مطابق للمطبّق. */
+        box.__bawSet = function (real) {
+          if (real == null || !isFinite(Number(real))) return;
+          box.setAttribute('aria-valuenow', String(real));
+          place();
+        };
+        place();
+        try { requestAnimationFrame(function () { place(); requestAnimationFrame(place); }); } catch (e) { }
+        try { window.addEventListener('load', place, { once: true }); } catch (e) { }
+        try { window.addEventListener('pageshow', place); } catch (e) { }
+        try { document.addEventListener('visibilitychange', function () { if (!document.hidden) place(); }); } catch (e) { }
+        setTimeout(place, 700); setTimeout(place, 1500);
+        setTimeout(place, 4000);   /* آخر محاولة عادية */
         setTimeout(function () {    /* آخر ملجأ: لو لسه مخفية بعد ٦ ثواني نوريها بأي موضع */
           if (getComputedStyle(box).visibility !== 'visible') {
-            var h = items[0].offsetHeight || H || 24;
-            box.scrollTop = idx0 * h;
-            mark(idx0);
-            reveal();
+            var i = idxOfAria();
+            var h = rowH() || 24;
+            if (i >= 0) { prog++; box.scrollTop = i * h; prog--; mark(i); }
+            box.style.visibility = 'visible';
+            ready = true;
           }
         }, 6000);
-        /* ٢٤ ديسمبر ٢٠٢٦: شريط مستخبي وقت التخطيط (زي شريط أدوات عقيدة ورا ⚙)
+        /* شريط مستخبي وقت التخطيط (زي شريط أدوات عقيدة ورا ⚙)
            — نستنى لحد ما يظهر ونظبط المكان، وإلا البكرة تفضل على أول قيمة */
         (function waitShown(n) {
-          if (box.offsetHeight && items[0].offsetHeight) {
-            resync();
+          if (box.offsetHeight && rowH()) {
+            place();
             if (getComputedStyle(box).visibility === 'visible') return;
           }
           if (n > 30) return;
           setTimeout(function () { waitShown(n + 1); }, 200);
         })(0);
-        /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): العيب حاجة واحدة — الستارة بترتفع قبل ما الصف ياخد ارتفاعه.
-           ResizeObserver على الصف الأول: الستارة ما تترفعش غير لما الارتفاع يبقى > ٠،
-           وبعدها الضبط بالارتفاع المقيس. MutationObserver مش بيمسك دي — دي layout مش attribute. */
+        /* ResizeObserver على الصف الأول: البكرة ما تتستّاش غير لما الصف ياخد ارتفاعه */
         try {
           if (window.ResizeObserver) {
-            new ResizeObserver(function () {
-              var h = items[0].offsetHeight;
-              if (!h) return;
-              H = h;
-              box.scrollTop = idx0 * H;
-              mark(idx0);
-              reveal();
-            }).observe(items[0]);
+            new ResizeObserver(function () { if (!ready) place(); }).observe(box);
           }
         } catch (e) { }
-        /* ٢٤ ديسمبر ٢٠٢٦: التطبيق بيعيد بناء محتوى البكرة بعد ما الستارة اتفتحت (innerHTML جديد)،
-           فـscrollTop بيرجع ٠ والبوكس بيفضل ظاهر. ResizeObserver مش بيحس باللي مش تغيّر حجم —
-           فبنراقب المحتوى نفسه كمان. (resync مش بيغيّر DOM، فمفيش لوب.) */
+        /* التطبيق بيعيد بناء محتوى البكرة (innerHTML جديد) — نعيد الستّ عليه */
         try {
           if (window.MutationObserver) {
-            new MutationObserver(function () { resync(); }).observe(inner, { childList: true, subtree: true });
+            new MutationObserver(function () { place(); }).observe(box, { childList: true, subtree: true });
           }
         } catch (e) { }
-        var tmr = null;
+
+        /* ══ حركة المستخدم بس هي اللي بتغيّر القيمة ══
+           أي سكرول مش جاي من لمسة/عجلة/كيبورد = إعادة تخطيط (التطبيق بيعيد بناء
+           الشريط أو بيغيّر مقاس) — بنرجّع البكرة لمكانها بدل ما نكتب أول قيمة. */
+        var tmr = null, userTs = -1e9;   /* -1e9: مفيش أي لمسة من المستخدم لسه */
+        ['pointerdown', 'touchstart', 'mousedown', 'wheel', 'keydown'].forEach(function (ev) {
+          try { box.addEventListener(ev, function () { userTs = performance.now(); }, { passive: true }); } catch (e) { }
+        });
         box.addEventListener('scroll', function () {
+          if (!ready) return;       /* لسه ما اتستّتش — أي سكرول هنا مش من المستخدم */
+          if (prog > 0) return;     /* ده سكرول إحنا عملناه */
+          if (userTs < 0 || performance.now() - userTs > 2000) { place(); return; }   /* سكرول مش من المستخدم */
+          userTs = performance.now();   /* سكرول متتابع من نفس اللمسة — نمدّد النافذة */
           if (tmr) clearTimeout(tmr);
           tmr = setTimeout(function () {
-            var i = Math.max(0, Math.min(items.length - 1, Math.round(box.scrollTop / H)));
+            var h = rowH();
+            if (!h) return;
+            var a = items();
+            var i = Math.max(0, Math.min(a.length - 1, Math.round(box.scrollTop / h)));
             mark(i);
             var shown = Math.round((sp.min + i * sp.step) * (sp.step < 1 ? 10 : 1)) / (sp.step < 1 ? 10 : 1);
             var real = toReal(kind, shown);
