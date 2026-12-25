@@ -687,7 +687,16 @@ function notifySaveFail() {
 let read = store.get('ekhah-read.v2', {});
 let fav = store.get('ekhah-fav.v1', {});
 let ptread = store.get('ekhah-ptread.v2', {});
-let zoom = store.get('ekhah-zoom.v1', 140);
+/* ٢٥ ديسمبر ٢٠٢٦ — zoom بقى «نسبة مئوية عن الحجم الافتراضي» (١٠٠ = الافتراضي).
+   القديم كان ١٤٠ = الافتراضي، فبنهاجر مرة واحدة لمفتاح v2. */
+let zoom = (function () {
+    const v2 = store.get('ekhah-zoom.v2', null);
+    if (v2 != null && isFinite(Number(v2))) return Number(v2);
+    const old = Number(store.get('ekhah-zoom.v1', 140)) || 140;
+    const n = Math.min(200, Math.max(50, Math.round(old / 1.4)));
+    store.set('ekhah-zoom.v2', n);
+    return n;
+})();
 let whlBoot = true;   /* ٢٤ ديسمبر ٢٠٢٦: ممنوع أي onChange بالغلط وقت التحميل */
 let whlUser = false;  /* ما بنقبلش قيمة من البكرة إلا بعد لمسة/سكرول من المستخدم نفسه */
 try {
@@ -772,14 +781,16 @@ function syncWheelPos() {
         const H = inner.children[0].offsetHeight;
         if (!H) return;
         const real = kind === 'fs' ? zoom : lhVal;
-        const shown = kind === 'fs' ? Math.round(real / 1.4) : Math.round((real / 1.4) * 10) / 10;
-        const min = kind === 'fs' ? 50 : 0.8, step = kind === 'fs' ? 1 : 0.1;
+        /* ٢٥ ديسمبر ٢٠٢٦: البكرة بتعرض القيمة الحقيقية نفسها — مفيش قسمة على ١٫٤ */
+        const shown = real;
+        const min = kind === 'fs' ? 50 : 1.0, step = kind === 'fs' ? 1 : 0.05;
         const idx = Math.max(0, Math.min(inner.children.length - 1, Math.round((shown - min) / step)));
         box.setAttribute('aria-valuenow', String(real));
         if (Math.abs(box.scrollTop - idx * H) > 1) box.scrollTop = idx * H;
     });
 }
-const applyZoom = () => { zoom = Math.min(280, Math.max(70, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = zoom + '%'; syncWheelPos(); };
+const applyZoom = () => { zoom = Math.min(200, Math.max(50, Math.round(zoom))); document.documentElement.style.setProperty('--z', String(Math.round(zoom * 1.4) / 100)); store.set('ekhah-zoom.v2', zoom); const v = document.getElementById('zv'); if (v) v.textContent = zoom + '%'; syncWheelPos(); };
+lhVal = Math.round(lhVal * 20) / 20;   /* ٢٥ ديسمبر ٢٠٢٦: التباعد على شبكة البكرة (٠٫٠٥) */
 applyZoom();
 applyLh();   /* ٢٣ ديسمبر ٢٠٢٦: التباعد المحفوظ يتطبق مع أول رسم */
 
@@ -1126,6 +1137,10 @@ function shell(title, body, back, home) {
     /* البكرتين في الشريط نفسه (أبونا ٢٣ ديسمبر ٢٠٢٦) */
     if (window.BAWWhl) BAWWhl.init($app, (kind, v) => { if (whlBoot) return; if (!whlUser) return; if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
     if (window.BAWWhl) requestAnimationFrame(() => requestAnimationFrame(() => { whlBoot = false; syncWheelPos(); }));
+    /* ٢٥ ديسمبر ٢٠٢٦: الشريط بيتعاد بناؤه بعد تغيير الثيم/الرسم، وبكرة جديدة ممكن
+       تفضل على أول قيمة لو القيمة اتقرأت قبل ما تتحدّد. إعادة ضبط بعد الرسم
+       (عملية آمنة ومتكرّرة) بتضمن إن البكرة تقف على القيمة الحالية. */
+    if (window.BAWWhl) { setTimeout(syncWheelPos, 400); setTimeout(syncWheelPos, 1200); setTimeout(syncWheelPos, 2400); }
     $app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
     $app.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
@@ -1143,7 +1158,7 @@ function shell(title, body, back, home) {
 // ---------- reading-tools sheet (font size + line spacing) ----------
 function applyLh() {
     /* ٢٣ ديسمبر ٢٠٢٦: التباعد بقى بكرة متصلة ١٫٠ → ٢٫٠ (خطوة ٠٫١) بدل سبع درجات */
-    lhVal = Math.min(2.1, Math.max(1.12, Math.round(lhVal * 10) / 10));
+    lhVal = Math.min(2.1, Math.max(1.0, Math.round(lhVal * 20) / 20));   /* ٢٥ ديسمبر ٢٠٢٦: شبكة البكرة ٠٫٠٥، والقيمة نفسها هي ارتفاع السطر الحقيقي */
     document.documentElement.style.setProperty('--lh', String(lhVal));
     /* v7.css بيعرّف --lh: var(--v7-lh)!important — فلازم نكتب المتغيّر الحقيقي كمان */
     document.documentElement.style.setProperty('--v7-lh', String(lhVal));
@@ -1261,7 +1276,15 @@ function openZSheet() {
         document.body.appendChild(d);
         d.querySelectorAll('[data-zclose]').forEach(x => x.onclick = closeZSheet);
         /* البكرتين المشتركتين — نفس مكوّن كل التطبيقات */
-        if (window.BAWWhl) BAWWhl.init(d, (kind, v) => { if (whlBoot) return; if (!whlUser) return; if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
+        /* ٢٥ ديسمبر ٢٠٢٦ (بند «بكرة»): الشيت بيتعمل مرة واحدة ويفضل في الصفحة،
+           فبكراته كانت بتفضل على القيم اللي كانت وقت الإنشاء. بنعيد بناء بكراته
+           من القيم الحالية في كل فتح — المعروض = aria = الفعلي. */
+        if (window.BAWWhl) {
+            const rows = d.querySelectorAll('.zrow.zwhl');
+            if (rows[0]) rows[0].innerHTML = BAWWhl.html('fs', zoom);
+            if (rows[1]) rows[1].innerHTML = BAWWhl.html('lh', lhVal);
+            BAWWhl.init(d, (kind, v) => { if (whlBoot) return; if (!whlUser) return; if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
+        }
     }
     syncZSheet();
     d.classList.add('open');
