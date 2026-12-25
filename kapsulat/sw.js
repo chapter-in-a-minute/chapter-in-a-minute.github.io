@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'hf31-20261225-1225';
+const BUILD = 'kapsulat-20261225-1300';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -226,7 +226,7 @@ function navTO(req) {
 function navFirst(req, fallback) {
   return Promise.race([
     fetch(new Request(req.url, { cache: 'reload' })),
-    new Promise(function (res) { setTimeout(function () { res(null); }, 1200); })
+    new Promise(function (res) { setTimeout(function () { res(null); }, 4000); })
   ]).then(function (r) { return (r && r.ok) ? r : fallback(); })
     .catch(function () { return fallback(); });
 }
@@ -234,6 +234,14 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const u=new URL(e.request.url);
   if(u.origin!==location.origin)return;
+  /* ٢٥ ديسمبر ٢٠٢٦: build-watch بيطلب الصفحة بـcache:'no-cache' عشان يقارن البيلد بالشبكة.
+     الـSW كان بيرد من الكاش، فالمقارنة كانت بيلد قديم × بيلد قديم والجهاز يفضل عالق. */
+  try{
+    if(e.request.cache==='no-cache'||e.request.cache==='reload'||e.request.cache==='no-store'){
+      e.respondWith(fetch(new Request(e.request.url,{cache:'no-store',credentials:'same-origin'})).catch(function(){ return caches.match(e.request,{ignoreSearch:true}).then(function(h){ return h||Response.error(); }); }));
+      return;
+    }
+  }catch(x){}
     /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
     if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(u.pathname) >= 0) {
       e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).then(function (r) {

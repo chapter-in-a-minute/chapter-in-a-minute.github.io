@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2" data-cu-app="kapsulat"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261225-1135">
+<meta name="app-build" content="kapsulat-20261225-1300">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -1265,7 +1265,9 @@ if('serviceWorker' in navigator){
   function reloadOnce(){
     if(!hadSW||reloading)return;
     try{ if(sessionStorage.getItem(GUARD))return; sessionStorage.setItem(GUARD,'1'); }catch(e){}
-    reloading=true; void 0;
+    reloading=true;
+    /* ٢٥ ديسمبر ٢٠٢٦: كان هنا «void 0» — الـSW الجديد بيتفعّل والصفحة تفضل على الكود القديم. */
+    try{ location.reload(); }catch(e){}
   }
   navigator.serviceWorker.addEventListener('controllerchange',reloadOnce);
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){

@@ -21,7 +21,7 @@
     ['/p-oudq13o7z7f966dgwofy5pig/', ['psy-'], ['psy:', 'psy.']],
     ['/part4/', ['part4-'], ['part4:', 'part4.']],
     ['/drasat/', ['drasat-'], ['drasat:', 'drasat.']],
-    ['/kapsulat/', ['kaps-'], ['kaps:', 'kaps.']],
+    ['/kapsulat/', ['kapsulat-', 'kaps-'], ['kaps:', 'kaps.']],
     ['/defa3iyat/', ['dfa-'], ['dfa:', 'dfa.']],
     ['/privacy/', ['hub-shell-'], ['hub:', 'hub.']]
   ];
@@ -81,9 +81,31 @@
   var KEY = 'bootguard:' + here;
   var fired = false;
 
+  /* ٢٥ ديسمبر ٢٠٢٦: في كبسولات كان innerText بيعدّ نص بكرات مخفية (لوحة التاريخ)، فالصفحة الفاضية
+     كانت بتعدّي «فيها محتوى» وماكانش بيحصل أي إصلاح. للكبسولات بنعدّ النص المرئي بس. */
+  function visibleText(el) {
+    var out = '';
+    (function walk(n) {
+      if (!n) return;
+      if (n.nodeType === 3) { out += n.nodeValue; return; }
+      if (n.nodeType !== 1) return;
+      var st = null; try { st = getComputedStyle(n); } catch (e) { }
+      if (st && (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0')) return;
+      if (n.getAttribute && n.getAttribute('aria-hidden') === 'true') return;
+      if (n.id === 'splash') return;
+      for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+    })(el);
+    return out.replace(/[\s…·.\u200f\u200e]/g, '');
+  }
   function hasContent() {
     var el = document.getElementById('app') || document.querySelector('main') || document.body;
     if (!el) return false;
+    if (here === '/kapsulat/') {
+      if (document.getElementById('kaps-data-err')) return true;
+      if (visibleText(el).length > 40) return true;
+      try { if (document.querySelector('#m .card, #m .khero, #m .kcover')) return true; } catch (e) { }
+      return false;
+    }
     var t = (el.innerText || '').replace(/[\s…·.\u200f\u200e]/g, '');
     if (t.length > 40) return true;
     try { if (el.querySelectorAll('*').length >= 6) return true; } catch (e) { }
