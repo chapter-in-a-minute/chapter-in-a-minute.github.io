@@ -199,3 +199,9 @@ html[data-theme="night"] .all-lb[aria-pressed="true"] b{color:rgba(42,18,25,.82)
 
 /* M7 · ٢٤ ديسمبر ٢٠٢٦: عنوان الصفحة المخفي بصريًا (الرئيسية كانت من غير h1) */
 .all-h1{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* §UNIFY ٢٥/١٢/٢٠٢٦ — كارت «قديس اليوم» وزر «مسح» على قيم إصحاح المقاسة */
+.all-today{border-color:var(--line,#e5dbd2);box-shadow:0 1px 2px rgba(74,50,24,.06),0 6px 18px rgba(74,50,24,.08)}
+html[data-theme="dark"] .all-today,body[data-theme="dark"] .all-today,body.dark .all-today{box-shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30)}
+.all-clear{border-color:#a97b22}
+html[data-theme="dark"] .all-clear,body[data-theme="dark"] .all-clear,body.dark .all-clear{border-color:#eac77d}

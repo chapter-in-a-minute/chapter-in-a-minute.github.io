@@ -1,16 +1,20 @@
 /* مفتاح قسمَي «كل القديسين» + تحييد ستايلات saints العامة داخل قسم الكتاب المقدس */
-#secswitch{display:flex;gap:8px;padding:10px 12px;background:#f5efe3;border-bottom:1px solid #e4dbc7;
+#secswitch{display:flex;gap:8px;padding:10px 12px;background:var(--c-canvas,#faf7f1);border-bottom:1px solid var(--c-divider,#e5dbd2);
   font-family:"BCX Markazi",system-ui,Tahoma,Arial,sans-serif;direction:rtl;position:relative;z-index:20}
-#secswitch a{flex:1 1 0;text-align:center;text-decoration:none;padding:9px 10px;border-radius:999px;
-  border:1px solid #d9cbb0;background:#fff;color:#7a1f2b;font-size:16px;line-height:1.4;font-weight:600}
-#secswitch a[aria-current="true"]{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
+#secswitch a{flex:1 1 0;text-align:center;text-decoration:none;padding:9px 10px;border-radius:14px;
+  border:1px solid var(--c-divider,#e5dbd2);background:var(--c-surface,#fff);color:#7a1f2b;font-size:16px;line-height:1.4;font-weight:600;
+  box-shadow:0 1px 1px rgba(74,50,24,.05);transition:box-shadow .18s ease,transform .18s ease,background-color .18s ease}
+/* ٢٥/١٢ — قرار أبونا: التاب النشط أبيض بإطار ذهبي ونص نبيتي، وغير النشط أهدى */
+#secswitch a{background:#faf7f1;border-color:var(--c-divider,#e5dbd2);color:var(--c-secondary,#655852);box-shadow:none}
+#secswitch a[aria-current="true"]{background:var(--c-surface,#fff);color:var(--c-action,#76263a);border-color:#a97b22;
+  box-shadow:0 1px 2px rgba(74,50,24,.10),inset 0 0 0 1px rgba(169,123,34,.18)}
 /* ليل: الوضع الليلي بيتحط على html (مش body) — القواعد القديمة كانت ميتة فالشريط كان بيفضل فاتح */
 html[data-theme="dark"] #secswitch,html[data-theme="night"] #secswitch,body[data-theme="dark"] #secswitch{
-  background:#0c171c;border-bottom-color:#243e48}
+  background:#171514;border-bottom-color:#493f39}
 html[data-theme="dark"] #secswitch a,html[data-theme="night"] #secswitch a,body[data-theme="dark"] #secswitch a{
-  background:#13242b;color:#ece8dc;border-color:#2f4a55}
+  background:#1a1716;color:#c9beb3;border-color:#493f39;box-shadow:none}
 html[data-theme="dark"] #secswitch a[aria-current="true"],html[data-theme="night"] #secswitch a[aria-current="true"],body[data-theme="dark"] #secswitch a[aria-current="true"]{
-  background:#8d2434;color:#fff;border-color:#8d2434}
+  background:#24201e;color:#ffb5c4;border-color:#eac77d;box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 0 0 1px rgba(234,199,125,.20)}
 /* حجب صريح — قاعدة display في saints بتتغلّب على [hidden] */
 #app[hidden],#bcsec[hidden]{display:none!important}
 #bcsec{background:#f5efe3;min-height:100dvh}

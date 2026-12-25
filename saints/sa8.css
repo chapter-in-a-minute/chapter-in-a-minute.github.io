@@ -1,7 +1,7 @@
-html body:not(#zz9):not(#zz8):not(#zz7){background:#FCF7EE!important;background-image:linear-gradient(180deg,#FCF7EE 0%,#F8F1E4 52%,#FCF7EE 100%)!important;background-attachment:fixed!important}
+html body:not(#zz9):not(#zz8):not(#zz7){background:#faf7f1!important;background-image:none!important;background-attachment:fixed!important}
 html[data-theme="night"] body:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="dark"] body:not(#zz9):not(#zz8):not(#zz7),
-body.dark:not(#zz9):not(#zz8):not(#zz7){background:#171310!important;background-image:linear-gradient(180deg,#171310 0%,#1D1813 55%,#171310 100%)!important}
+body.dark:not(#zz9):not(#zz8):not(#zz7){background:#171514!important;background-image:none!important}
 html body header.top:not(#zz9):not(#zz8):not(#zz7){background:#FCF7EE!important;background-image:none!important;box-shadow:0 1px 0 rgba(217,185,120,.45)!important;border:0!important}
 html[data-theme="night"] body header.top:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="dark"] body header.top:not(#zz9):not(#zz8):not(#zz7),
