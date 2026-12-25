@@ -1171,6 +1171,20 @@ function fitChapterTitle() {
         if (!hd) return;
         var h1 = hd.querySelector('[data-cu-role="title"]') || hd.querySelector('.ttlwrap h1') || hd.querySelector('h1');
         if (!h1) return;
+        /* ٢٥ ديسمبر ٢٠٢٦: نظام واحد يملك العنوان — الستارة (fitTitle).
+           طول ما الستارة شغالة على نفس العنصر، chapter ميفرضش مقاس ولا سطر،
+           وبيشيل أي ستايل كان فرضه هو قبل كده. */
+        if (hd.hasAttribute('data-cu') && h1.hasAttribute('data-cu-role')) {
+            if (h1.__fit) {
+                var wasFit = h1.__fit;
+                h1.__fit = null;
+                for (var fk in wasFit) {
+                    if (h1.style.getPropertyValue(fk) === wasFit[fk]) h1.style.removeProperty(fk);
+                }
+                try { dispatchEvent(new Event('resize')); } catch (e4) { }
+            }
+            return;
+        }
         var cell = h1.closest('.cu-cell') || h1.parentElement;
         if (!cell) return;
         var wrap = h1.parentElement;

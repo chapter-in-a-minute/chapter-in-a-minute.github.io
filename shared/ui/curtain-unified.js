@@ -272,7 +272,7 @@
     }
     if (!titleOver(c)) return;
     /* ٣) وأخيرًا: خط العنوان درجة أقل */
-    var sizes = ['14px', '13px', '12px'];
+    var sizes = ['14px', '13px', '12px', '11px'];   /* ٢٥ ديسمبر ٢٠٢٦: الحد الأدنى ١١px — قرار أبونا لعنوان chapter على ٣٢٠ */
     for (var s = 0; s < sizes.length; s++) {
       S(t, 'font-size', sizes[s]);
       var inner = t.querySelectorAll('h1,span,b,strong,em');
