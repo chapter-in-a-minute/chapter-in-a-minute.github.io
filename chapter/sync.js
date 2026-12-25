@@ -521,6 +521,13 @@
   };
   /* أوفلاين من أول فتحة: الزرار بيظهر من الكاش من غير أي طلب */
   function offerButton0() { manifest().then(function (m) { if (m) offerButton(m, st()); }).catch(function () { }); }
-  if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(start, 1200);
-  else document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 1200); });
+  /* perf: البداية بعد أول رسم بدل DCL+1200 — books.json (60KB) كان بياخد الخط في نفس
+     لحظة ما app.js وحزمة الإصحاح بيتنزّلوا. نفس المسار والوظيفة، التوقيت بس. */
+  (function () {
+    var fired = false;
+    function go() { if (fired) return; fired = true; setTimeout(start, 1200); }
+    var t = setInterval(function () { if (window.__pp) { clearInterval(t); go(); } }, 200);
+    setTimeout(function () { clearInterval(t); go(); }, 15000);
+    if (window.__pp) { clearInterval(t); go(); }
+  })();
 })();

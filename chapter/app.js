@@ -3474,7 +3474,7 @@ function setupSW() {
     /* ٢٥ ديسمبر ٢٠٢٦ (أداء): v2.css الكامل (97KB) كان بيزاحم app.js والحزمة في أول ثانيتين.
        القواعد اللي بترسم البيت بقت جوّا الصفحة (crit-v2)، فبنبدأ تحميل الملف الكامل بعد أول رسم —
        بنفس الترتيب والتراكب بتاع الملفات الأصلية. */
-    setTimeout(function () { try { if (!window.__pp) { window.__pp = 1; } loadFullCss(); } catch (e) { } }, 6000);
+    setTimeout(function () { try { if (!window.__pp) { window.__pp = 1; } loadFullCss(); } catch (e) { } }, 12000);
     if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
     checkUpd();
 })();
