@@ -306,14 +306,23 @@
      عشان ما يغطّيش شريط الأيقونات ولا البحث. */
   function obPlace() {
     var bar = obEl();
-    if (!bar) return;
-    var hdr = document.querySelector('header.top') || document.querySelector('#app header');
-    var hh = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
-    bar.style.top = (hh + 8) + 'px';
+    /* 25 Dec 2026: the bar is fixed, so it sat on top of the first card row.
+       We publish its height and the stylesheet lifts <main> by the same amount. */
+    if (!bar) { try { document.documentElement.style.setProperty('--ob-h', '0px'); } catch (e) { } return; }
+    /* 25 Dec 2026: the bar was fixed under the header and covered the first card row.
+       Any top-of-page accommodation moves the content when the bar appears or goes away
+       (measured: CLS 0.081 -> 0.156), so it now docks at the bottom, above the sync bar,
+       and the page reserves room with padding-bottom - the same pattern as #syncbar. */
+    bar.style.top = 'auto';
+    bar.style.bottom = '0px';
     var bh = Math.round(bar.getBoundingClientRect().height);
-    var tabs = document.querySelector('.tabs');
-    if (tabs) tabs.style.top = (hh + bh + 8) + 'px';
-    bar.dataset.hh = String(hh);
+    bar.dataset.hh = '0';
+    try {
+      document.documentElement.style.setProperty('--ob-h', bh + 'px');
+      var sb = document.getElementById('syncbar');
+      var sbOn = !!(sb && sb.classList.contains('on'));
+      document.documentElement.style.setProperty('--ob-bottom', (sbOn ? Math.round(sb.getBoundingClientRect().height) : 0) + 'px');
+    } catch (e) { }
   }
   function obRender() {
     var bar = obEl();

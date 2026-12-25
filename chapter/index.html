@@ -122,6 +122,11 @@ html{background:#fbf5e9}
    arrives (ring text + two lines). Fixed height => the blocks below stop moving. */
 .ctarow{height:126.6px;min-height:126.6px;align-items:stretch}
 .ctarow>#ctaMain,.ctarow>#pcard{height:126.6px;min-height:126.6px}
+/* 25 Dec 2026: the offline/download bar is fixed under the header and was covering the
+   first card row (bar 64-129, first card 84-211). --ob-h is set by sync.js while the bar
+   is on screen and reset to 0 when it goes away, so <main> always clears it. */
+#offlinebar{top:auto!important;bottom:var(--ob-bottom,0px)!important}
+body:has(#offlinebar){padding-bottom:var(--ob-h,0px)}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","NotoHeb","NotoGrk","Segoe UI",Tahoma,system-ui,sans-serif;font-size:calc(20.4px*var(--z));line-height:var(--lh)}
 #app{max-width:860px;margin:0 auto;padding:0 14px 90px}
