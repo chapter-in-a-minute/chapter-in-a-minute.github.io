@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2" data-cu-app="kapsulat"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261225-0310">
+<meta name="app-build" content="kapsulat-20261225-1135">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -1171,14 +1171,87 @@ function applyData(d){
   const hc=document.getElementById('hbcnt');if(hc)hc.textContent=A(D.length)+' كبسولة';
   route();hideSplash();
 }
-/* 1) النسخة المتخزنة تفتح فورًا  2) الشبكة تحدّث في الخلفية */
-(async function boot(){
-  let sig=null;
-  const put=d=>{const k=d.length+':'+(d[0]&&d[0].id);if(k===sig)return;sig=k;applyData(d)};
-  try{const r=await caches.match('data.json',{ignoreSearch:true});if(r)put(await r.json())}catch(e){}
-  try{const r=await fetch('data.json',{cache:'no-cache'});if(r&&r.ok)put(await r.json())}catch(e){}
-  if(sig===null){const t=document.getElementById('splashmsg');if(t)t.textContent='يحتاج اتصالًا في المرة الأولى لتحميل الكبسولات'}
-})();
+/* ═══ تحميل بيانات الكبسولات (٢٥ ديسمبر ٢٠٢٦) ═══════════════════════════
+   العيب اللي كان: محاولة واحدة للكاش ومحاولة واحدة للشبكة. لو الاتنين فشلوا،
+   الصفحة تفضل فاضية للأبد — من غير رسالة ومن غير إعادة محاولة.
+   الإصلاح:
+   ١) نسخة دائمة من البيانات في كاش مستقل kaps-data-v1 (مش كاش الـservice worker)،
+      بتتقرأ الأول في كل فتحة وعمرها ما بتتمسح مع تغيير بيلد الـSW.
+   ٢) الشبكة بخمس محاولات بفاصل متزايد ٦٠٠ · ١٢٠٠ · ١٨٠٠ · ٢٤٠٠ مللي.
+   ٣) لو كل المحاولات فشلت: رسالة واضحة في وش المستخدم وزرار «حاول تاني».
+   ملاحظة: مفتاح النسخة الدائمة «data-cache.json» مش «data.json»، عشان الـSW
+   ما يخدمهاش مكان الشبكة فيقفل تحديث الكبسولات. */
+const DATA_CACHE='kaps-data-v1';
+const DATA_KEY='data-cache.json';
+const RETRY_WAITS=[600,1200,1800,2400];
+function showDataError(){
+  let w=document.getElementById('kaps-data-err');
+  if(w){const b=w.querySelector('button');if(b){b.disabled=false;b.textContent='حاول تاني'}return}
+  try{const sp=document.getElementById('splash');if(sp){sp.style.opacity='0';sp.style.pointerEvents='none';setTimeout(function(){try{sp.remove()}catch(e){}},260)}}catch(e){}
+  w=document.createElement('div');
+  w.id='kaps-data-err';w.setAttribute('dir','rtl');
+  w.style.cssText='position:fixed;inset:0;z-index:9999;background:#fbf6ec;display:flex;align-items:center;justify-content:center;padding:24px;font-family:inherit';
+  const box=document.createElement('div');
+  box.style.cssText='max-width:420px;width:100%;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:18px;padding:22px 18px;box-shadow:0 8px 24px #8b00001a';
+  const t=document.createElement('div');
+  t.textContent='مش قادرين نحمّل الكبسولات';
+  t.style.cssText='font-size:1.1em;font-weight:700;color:#8b0000;margin-bottom:8px';
+  const p=document.createElement('p');
+  p.textContent='اتأكد إن فيه اتصال بالنت، وبعدين دوس «حاول تاني».';
+  p.style.cssText='margin:0 0 16px;font-size:.92em;line-height:1.8;color:#6b5d4d';
+  const b=document.createElement('button');
+  b.type='button';b.textContent='حاول تاني';
+  b.style.cssText='font:inherit;font-weight:700;font-size:1em;padding:12px 30px;border:0;border-radius:14px;background:#8b0000;color:#fff;cursor:pointer';
+  b.addEventListener('click',async function(){
+    b.disabled=true;b.textContent='بنجرّب…';
+    const r=await loadData();
+    if(!r.got){b.disabled=false;b.textContent='حاول تاني'}
+  });
+  box.appendChild(t);box.appendChild(p);box.appendChild(b);w.appendChild(box);
+  (document.body||document.documentElement).appendChild(w);
+}
+async function readDataCache(){
+  try{
+    if(!window.caches)return null;
+    const c=await caches.open(DATA_CACHE);
+    let r=await c.match(DATA_KEY);
+    if(!r)r=await caches.match('data.json',{ignoreSearch:true});
+    if(!r)return null;
+    const d=await r.json();
+    return (Array.isArray(d)&&d.length)?d:null;
+  }catch(e){return null}
+}
+async function saveDataCache(d){
+  try{
+    if(!window.caches)return;
+    const c=await caches.open(DATA_CACHE);
+    await c.put(DATA_KEY,new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json; charset=utf-8'}}));
+  }catch(e){}
+}
+async function loadData(){
+  let sig=null,got=false,attempts=0;
+  const put=d=>{if(!Array.isArray(d)||!d.length)return false;got=true;const k=d.length+':'+(d[0]&&d[0].id);if(k===sig)return true;sig=k;applyData(d);return true};
+  const cached=await readDataCache();
+  if(cached)put(cached);
+  for(let i=0;i<=RETRY_WAITS.length;i++){
+    if(got&&i>0)break;                       /* البيانات ظاهرة من الكاش: محاولة تحديث واحدة وبس */
+    attempts++;
+    try{
+      const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+      if(r&&r.ok){const d=await r.json();if(put(d)){saveDataCache(d);break}}
+    }catch(e){}
+    if(!got&&i<RETRY_WAITS.length)await new Promise(function(res){setTimeout(res,RETRY_WAITS[i])});
+  }
+  if(got){
+    const e=document.getElementById('kaps-data-err');if(e)try{e.remove()}catch(x){}
+  }else{
+    showDataError();
+  }
+  return {got:got,attempts:attempts};
+}
+window.__kapsLoadData=loadData;
+window.__kapsReadDataCache=readDataCache;
+(async function boot(){ await loadData(); })();
 (function(){var g=document.getElementById('dpGo'),c=document.getElementById('dpCancel'),k=document.getElementById('dpick');
 if(g)g.addEventListener('click',dpGo);
 var _w=document.getElementById('dpWheels');if(_w)_w.addEventListener('change',function(){try{dpGo()}catch(e){}});

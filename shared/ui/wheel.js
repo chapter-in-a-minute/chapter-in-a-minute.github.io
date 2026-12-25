@@ -153,8 +153,24 @@
            أي سكرول مش جاي من لمسة/عجلة/كيبورد = إعادة تخطيط (التطبيق بيعيد بناء
            الشريط أو بيغيّر مقاس) — بنرجّع البكرة لمكانها بدل ما نكتب أول قيمة. */
         var tmr = null, userTs = -1e9;   /* -1e9: مفيش أي لمسة من المستخدم لسه */
+        /* ٢٥ ديسمبر ٢٠٢٦ — القيمة بتتحسب من **مسافة السحب** مش من scrollTop المطلق:
+           الشريط بيتصفّر لما التطبيق يعيد بناءه، فقراءة scrollTop لوحده كانت بتقفّش
+           على أول القايمة (٥٠٪). بنسجّل مكان وإحداثي القيمة لحظة اللمس، والفرق بينهم
+           هو اللي بيتحوّل خطوات. */
+        var startSt = null, startIdx = -1, lastSt = null, lastUserSt = null;
         ['pointerdown', 'touchstart', 'mousedown', 'wheel', 'keydown'].forEach(function (ev) {
-          try { box.addEventListener(ev, function () { userTs = performance.now(); ready = true; }, { passive: true }); } catch (e) { }
+          try {
+            box.addEventListener(ev, function () {
+              if (!ready) place();
+              userTs = performance.now();
+              ready = true;
+              /* نقطة البداية: مكان السكرول والقيمة اللي المؤشّر واقف عليها دلوقتي */
+              startSt = box.scrollTop;
+              startIdx = idxOfAria();
+              lastSt = box.scrollTop;
+              lastUserSt = box.scrollTop;
+            }, { passive: true });
+          } catch (e) { }
         });
         box.addEventListener('scroll', function () {
           if (prog > 0) return;     /* ده سكرول إحنا عملناه */
@@ -165,13 +181,35 @@
             return;
           }
           userTs = performance.now();   /* سكرول متتابع من نفس اللمسة — نمدّد النافذة */
+          /* ٢٥ ديسمبر ٢٠٢٦: إعادة بناء الشريط بتصفّر السكرول (أو place() بترجّعه) — القفزة
+             الكبيرة دي مش سحب من المستخدم. بنعيد أساس القياس عندها بدل ما تتحسب خطوات. */
+          var hNow = rowH();
+          if (hNow && startSt !== null && lastSt !== null && Math.abs(box.scrollTop - lastSt) > 5 * hNow) {
+            /* قفزة كبيرة = إعادة بناء/إرجاع مش سحب: نعيد الأساس ونكمل من المكان الجديد */
+            startSt = box.scrollTop;
+            lastUserSt = box.scrollTop;
+          } else {
+            lastUserSt = box.scrollTop;   /* آخر موضع وصل له سحب المستخدم فعلًا */
+          }
+          lastSt = box.scrollTop;
           if (tmr) clearTimeout(tmr);
           tmr = setTimeout(function () {
-            if (!ready && place()) return;
             var h = rowH();
             if (!h) return;
             var a = items();
-            var i = Math.max(0, Math.min(a.length - 1, Math.round(box.scrollTop / h)));
+            /* القيمة = قيمة أول اللمسة + عدد الصفوف اللي اتحركناها من مكان البداية.
+               لو مفيش لمسة مسجّلة، السلوك القديم بالظبط (من scrollTop المطلق). */
+            var i;
+            /* آخر موضع سحبه المستخدم — مش box.scrollTop وقت التنفيذ، لأن التطبيق
+               ممكن يكون أعاد بناء الشريط وصفّره في اللحظة دي. */
+            var cur = (lastUserSt !== null) ? lastUserSt : box.scrollTop;
+            if (startSt !== null && startIdx >= 0) {
+              i = startIdx + Math.round((cur - startSt) / h);
+            } else {
+              i = Math.round(cur / h);
+            }
+            i = Math.max(0, Math.min(a.length - 1, i));
+            startSt = null; startIdx = -1; lastUserSt = null;
             mark(i);
             var shown = Math.round((sp.min + i * sp.step) * (sp.step < 1 ? 10 : 1)) / (sp.step < 1 ? 10 : 1);
             var real = toReal(kind, shown);
