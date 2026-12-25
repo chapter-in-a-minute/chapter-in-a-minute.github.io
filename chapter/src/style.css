@@ -2356,3 +2356,9 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
 footer.appcredit,footer.appcredit p{opacity:1!important}
 footer.appcredit p{color:#5f564f!important}
 html[data-theme=dark] footer.appcredit p,html[data-theme=night] footer.appcredit p{color:#d9cfc4!important}
+
+/* ٢٥ ديسمبر ٢٠٢٦ (axe على اللايف): p.cap و#editionNote و#editionNoteEn كانوا #5c5145 (لون النهاري)
+   في الليلي على #171514 = 2.36:1. override ليلي بلون فاتح → 9.4:1. */
+html[data-theme=dark] #app p.cap,html[data-theme=night] #app p.cap,
+html[data-theme=dark] #editionNote,html[data-theme=night] #editionNote,
+html[data-theme=dark] #editionNoteEn,html[data-theme=night] #editionNoteEn{color:#cfc6b8!important}
