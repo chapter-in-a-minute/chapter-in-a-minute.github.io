@@ -122,6 +122,12 @@
     return o.join(' ');
   }
   /* ٢٥ ديسمبر ٢٠٢٦: خريطة الربط (شخصية ← تذكار) وقراءات القداس لكل يوم قبطي */
+  /* ٢٥ ديسمبر ٢٠٢٦: خريطة التذكار ← معرّف الشخصية (c###) عشان كل مدخل يوصل لصفحة الشخص */
+  var CLINKS = null;
+  function charLinks(){
+    if (CLINKS) return Promise.resolve(CLINKS);
+    return fetch('1-d-links.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : {}; }).then(function(j){ CLINKS = j || {}; return CLINKS; }).catch(function(){ CLINKS = {}; return CLINKS; });
+  }
   function links(){
     if (LINKS) return Promise.resolve(LINKS);
     return fetch('1-d-links2.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : {}; }).then(function(j){
@@ -222,8 +228,8 @@
     var b = box(); if (!b) return;
     b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a><div class="box">… جارٍ التحميل</div></div>';
     var itm = BYI[i];
-    Promise.all([loadChunk((itm && itm.ch) ? itm.ch : (Math.floor(i/PER)+1)), links()]).then(function(res){
-      var j = res[0], rev = res[1] || {};
+    Promise.all([loadChunk((itm && itm.ch) ? itm.ch : (Math.floor(i/PER)+1)), links(), charLinks()]).then(function(res){
+      var j = res[0], rev = res[1] || {}, cl = res[2] || {};
       var s = j[String(i)];
       if (!s) { b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a><div class="empty">القديس مش موجود.</div></div>'; return; }
       var parasArr = String(s.text||'').split(/\n+/).filter(Boolean);
@@ -241,6 +247,8 @@
       if (s.kind) chips += '<span class="cbchip">'+esc(s.kind)+'</span>';
       chips += '<span class="cbchip">'+parN(parasArr.length||0)+'</span>';
       if (bk) chips += '<a class="cbchip" href="#/b/c/'+esc(bk)+'">بطاقته في الكتاب المقدس</a>';
+      var cid = (itm && itm.id && cl[itm.id] && cl[itm.id].c) ? cl[itm.id].c : '';
+      if (cid) chips += '<a class="cbchip" href="#/c/'+esc(cid)+'">صفحة الشخص في كل القديسين</a>';
       b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a>'
         +'<div class="ch-hero" style="--h:'+HUE+'"><div class="era-tag">'+esc(day.label||'')+'</div>'
         +'<h1>'+esc(s.name||s.title||'')+'</h1><span class="cbl">'+chips+'</span></div>'
@@ -271,7 +279,14 @@
     if (!/^#\/s/.test(h)) return false;
     index().then(function(){
       var m = h.match(/^#\/s\/c\/(\d+)$/);
-      if (m) renderSaint(parseInt(m[1],10)); else renderList();
+      if (m) { renderSaint(parseInt(m[1],10)); return; }
+      /* ٢٥ ديسمبر ٢٠٢٦: #/s/<معرّف التذكار> (زي m1_1_2) كان بيرجع للفهرس — بقى يفتح التذكار نفسه */
+      var m2 = h.match(/^#\/s\/([A-Za-z0-9_\-]+)$/);
+      if (m2) {
+        var hit = (IDX && IDX.items || []).filter(function(x){ return x.id === m2[1]; })[0];
+        if (hit) { renderSaint(hit.i); return; }
+      }
+      renderList();
     });
     window.scrollTo(0,0);
     return true;
