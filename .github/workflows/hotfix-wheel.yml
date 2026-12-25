@@ -22,14 +22,14 @@ jobs:
       - name: Bump shared wheel asset versions in every HTML file
         run: |
           find . -name '*.html' -not -path './node_modules/*' -print0 | xargs -0 -r sed -i -E \
-            -e 's|(shared/ui/wheel\.js)\?v=[A-Za-z0-9._-]+|\1?v=whl28-20261225-1140|g' \
-            -e 's|(shared/ui/wheel\.css)\?v=[A-Za-z0-9._-]+|\1?v=whl28-20261225-1140|g' \
-            -e 's|(curtain-unified\.js)\?v=[A-Za-z0-9._-]+|\1?v=cu4-20261225-1140|g'
+            -e 's|(shared/ui/wheel\.js)\?v=[A-Za-z0-9._-]+|\1?v=whl29-20261225-1200|g' \
+            -e 's|(shared/ui/wheel\.css)\?v=[A-Za-z0-9._-]+|\1?v=whl29-20261225-1200|g' \
+            -e 's|(curtain-unified\.js)\?v=[A-Za-z0-9._-]+|\1?v=cu4-20261225-1200|g'
 
       - name: Fresh service-worker builds so old caches cannot serve stale files
         run: |
           find . -name 'sw.js' -not -path './node_modules/*' -print0 | xargs -0 -r sed -i -E \
-            -e "s/const BUILD = '[A-Za-z0-9._-]+'/const BUILD = 'hf28-20261225-1140'/"
+            -e "s/const BUILD = '[A-Za-z0-9._-]+'/const BUILD = 'hf29-20261225-1200'/"
           echo "files changed:"
           git status --porcelain | wc -l
 
