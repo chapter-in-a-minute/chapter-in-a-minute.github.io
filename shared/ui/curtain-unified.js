@@ -201,7 +201,7 @@
   function fitTitle(c) {
     var t = c.querySelector('[data-cu-role="title"]');
     if (!t) return;
-    if (!titleOver(c)) { c.removeAttribute('data-cu-tight'); return; }
+    if (!titleOver(c)) return;   /* مش بنفكّ الوضع الضيق — فكّه بيعمل تذبذب */
     /* ١) مسافات أضيق، والعنوان بلا حواف */
     c.setAttribute('data-cu-tight', '');
     S(t, 'padding', '0');
@@ -232,9 +232,14 @@
     }
   }
 
+  var lastSig = '';
   function apply() {
     var c = pickCurtain();
     if (!c || !document.body.contains(c)) return;
+    /* لو الشريط زي ما سبناه آخر مرة: مفيش أي إعادة تنسيق (منع CLS) */
+    var sig = c.childNodes.length + '|' + c.innerHTML.length + '|' + innerWidth;
+    if (sig === lastSig && c.querySelector(':scope > .cu-row')) return;
+    lastSig = sig;
 
     var roles = [];
     function add(role, el) {
@@ -406,18 +411,13 @@
   }
 
   var timer = null;
-  function later() { if (timer) clearTimeout(timer); timer = setTimeout(function () { timer = null; apply(); }, 140); }
+  function later() { if (timer) clearTimeout(timer); timer = setTimeout(function () { timer = null; apply(); }, 350); }
 
   function boot() {
     apply();
-    var n = 0, iv = setInterval(function () { n++; apply(); if (n > 12) clearInterval(iv); }, 900);
-    /* بعض التطبيقات بتحط عرض البكرات بعدنا — نعيد ضبط العنوان بس، كل ثانية، أول دقيقتين */
-    var ft = 0, fiv = setInterval(function () {
-      ft++; var c2 = document.querySelector('[data-cu]');
-      if (!c2) { if (ft > 130) clearInterval(fiv); return; }
-      fitTitle(c2);
-      if (ft > 120) clearInterval(fiv);
-    }, 1000);
+    /* تنسيق مرة واحدة عند التحميل، ومرة بعد استقرار الخطوط، ومرة بعد ٧٠٠ms —
+       مفيش أي إعادة تنسيق دورية: أي إعادة ترتيب بعد أول رسم بتعمل CLS. */
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { apply(); }); } catch (e) {}
     try {
       new MutationObserver(function (muts) {
         for (var i = 0; i < muts.length; i++) {
@@ -427,26 +427,19 @@
     } catch (e) {}
     /* صفحة شريطها فاضي في الأول والعنوان بييجي متأخر: نستنى ظهوره ونربطه،
        ولو ما ظهرش في ٢٠ ثانية نسيبها زي ما هي. صفحات فيها عنوان أصلًا مش بتتأثر. */
+    /* شريط فاضي والعنوان ممكن ييجي متأخر: نراقب مرة واحدة، وأول ما العنوان يظهر
+       نربطه ونفصل المراقبة. لو ما ظهرش، مفيش أي إعادة ترتيب تانية. */
     try {
-      var waits = [2500, 5000, 9000, 14000, 20000];
-      for (var wi = 0; wi < waits.length; wi++) {
-        (function (ms) {
-          setTimeout(function () {
-            var cc = document.querySelector('[data-cu]');
-            if (!cc || cc.querySelector('[data-cu-role="title"]')) return;
-            apply();
-          }, ms);
-        })(waits[wi]);
-      }
       var c0 = document.querySelector('[data-cu]');
-      if (c0) {
-        new MutationObserver(function (muts) {
+      if (c0 && !c0.querySelector('[data-cu-role="title"]')) {
+        var mo = new MutationObserver(function () {
           var cc = document.querySelector('[data-cu]');
-          if (!cc || cc.querySelector('[data-cu-role="title"]')) return;
-          for (var i = 0; i < muts.length; i++) {
-            if (muts[i].addedNodes.length || muts[i].type === 'characterData') { later(); return; }
-          }
-        }).observe(c0, { childList: true, subtree: true, characterData: true });
+          if (!cc) { mo.disconnect(); return; }
+          if (!cc.querySelector('[data-cu-role="title"]')) return;
+          mo.disconnect();
+          apply();
+        });
+        mo.observe(c0, { childList: true, subtree: true, characterData: true });
       }
     } catch (e) {}
     addEventListener('resize', later);
