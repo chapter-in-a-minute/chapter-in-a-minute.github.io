@@ -663,8 +663,8 @@ html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="
     فشل صورة أو خط خارجي (زي صور kapsulat-media المحجوبة بالـCSP) — ده مش عطل رسم.
     بنفعّله بس لو سكربت أو ستايل أساسي فشل. */
  addEventListener('error',function(ev){var t=ev&&ev.target;if(!t||t===window||!t.tagName)return;
-  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;setTimeout(fail,300)},true);
- setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
+  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;void 0},true);
+ /* 25 Dec 2026 (owner): removed automatic 5s cache wipe */
 }catch(e){}})();
 /* <<<end heal-scope>>> */
 </script>
