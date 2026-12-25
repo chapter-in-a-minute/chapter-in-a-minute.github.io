@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: --lh-ui = normal يرجّع ارتفاع السطر القديم بالظبط (صفر تغيير تخطيط) */[data-ui="v2"]{--lh-ui:normal}</style>
 
 <script src="/shared/sfx-flag.js"></script>
-<meta charset="utf-8"><meta name="app-build" content="part4-20261225-2650">
+<meta charset="utf-8"><meta name="app-build" content="part4-20261225-1845">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -233,6 +233,13 @@ html .appbar.tools-open .tools{display:flex!important}
 html[data-theme] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .tbtn .mword{display:none!important}
 /* والعنوان ياخد سطره كامل: صندوقه كان ٢٦px والخط محتاج أكتر، فحواف الحروف بتتقص. */
 html[data-theme] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .titles{overflow:visible!important}
+html[data-theme] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .titles{padding-block:4px!important;box-sizing:border-box!important}
+/* ٣٢٥–٤٣٠: الكيكر + العنوان سطرين في ٥٦px — حروف «دراسات في العهد الجديد» كانت بتطلع فوق حد الرأس.
+   صغّرنا الكيكر وقلّلنا ارتفاع سطره عشان الكتلة كلها تدخل. */
+@media (max-width:430px){
+  html[data-theme] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .titles .kicker{font-size:10.5px!important;line-height:1.15!important;letter-spacing:0!important}
+  html[data-theme] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .titles .ttl{line-height:1.35!important}
+}
 html[data-theme] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .titles .ttl{line-height:1.62!important;overflow:visible!important;text-overflow:clip!important;padding-block:2px!important}
 html[data-theme] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .titles .kicker{line-height:1.55!important}
 /* ٣٢٠/٣٩٠: سطر واحد للعنوان (الكيكر مخفي زي ما التصميم كان بيحاول) والرأس يطول لو احتاج —

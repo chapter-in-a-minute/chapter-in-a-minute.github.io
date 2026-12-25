@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الأجبية — الصلوات السبع وصلاتا النوم والستار</title>
 <meta name="description" content="الأجبية كاملة — الصلوات السبع وصلاتا النوم والستار بنصها، تعمل بدون إنترنت.">
-<meta name="app-build" content="agpeya-20261225-2650">
+<meta name="app-build" content="agpeya-20261225-1845">
 <script src="/build-watch.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5efe3">
@@ -145,6 +145,60 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 /* ٢٥ ديسمبر ٢٠٢٦ (فحص ٣٢٠px): header.top h1 كان line-height ١٫٣ وصندوقه أقصر من الحروف العالية. */
 html body header.top h1,html body header.top h1.h1{line-height:1.6!important;padding-block:2px!important;min-height:40px!important;overflow:visible!important}
 </style>
+<style id="hdr-ink-fix">
+/* ٢٥ ديسمبر ٢٠٢٦ — منع قص حروف عنوان الرأس.
+   curtain-unified.js بيكتب inline !important (line-height:1.25 على .tt b / h1، وoverflow:hidden على .tt)،
+   والحروف العربية أطول من السطر فبتتقص. بنعيد الظبط بعد كل رسم:
+   - .tt: overflow:visible لو العنوان مش أطول من الصندوق أفقياً، وإلا line-height+padding على b
+   - h1: line-height 1.9 + padding-top 6px
+   المراقب على الرأس وحده (attributes) وعلى أبوه (childList) بس، والكتابة بتتجمّع في rAF. */
+</style>
+<script id="hdr-ink-fix-js">
+(function(){
+  var hdr=null,moHdr=null,host=null,moHost=null,queued=false;
+  function apply(){
+    var tt=document.querySelectorAll('.appbar .tt');
+    for(var i=0;i<tt.length;i++){
+      var e=tt[i],b=e.querySelector('b');
+      var long=b?(b.scrollWidth>b.clientWidth+1):false;
+      if(long){
+        if(e.style.getPropertyValue('overflow')!=='hidden') e.style.setProperty('overflow','hidden','important');
+        if(b&&b.style.getPropertyValue('line-height')!=='1.9') b.style.setProperty('line-height','1.9','important');
+        if(b&&b.style.getPropertyValue('padding-top')!=='4px') b.style.setProperty('padding-top','4px','important');
+      }else if(e.style.getPropertyValue('overflow')!=='visible'){
+        e.style.setProperty('overflow','visible','important');
+      }
+    }
+    var hs=document.querySelectorAll('header.top.bargrid h1');
+    for(var j=0;j<hs.length;j++){
+      var s=hs[j].style;
+      if(s.getPropertyValue('line-height')!=='1.9') s.setProperty('line-height','1.9','important');
+      if(s.getPropertyValue('padding-top')!=='6px') s.setProperty('padding-top','6px','important');
+    }
+  }
+  function schedule(){ if(queued) return; queued=true; requestAnimationFrame(function(){queued=false;apply();}); }
+  function attach(){
+    var h=document.querySelector('.appbar')||document.querySelector('header');
+    if(!h) return;
+    if(h!==hdr){
+      hdr=h;
+      try{ if(moHdr) moHdr.disconnect(); }catch(e){}
+      try{ moHdr=new MutationObserver(schedule); moHdr.observe(h,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']}); }catch(e){}
+    }
+    var p=h.parentElement;
+    if(p&&p!==host){
+      host=p;
+      try{ if(moHost) moHost.disconnect(); }catch(e){}
+      try{ moHost=new MutationObserver(attach); moHost.observe(p,{childList:true}); }catch(e){}
+    }
+    schedule();
+  }
+  attach();
+  document.addEventListener('DOMContentLoaded',attach);
+  window.addEventListener('load',attach);
+  [0,400,1500].forEach(function(t){setTimeout(attach,t);});
+})();
+</script>
 </head>
 <body>
 <div id="zsb" hidden></div><!-- يمنع v7 من إضافة أزرار تكبير عائمة: التكبير بقى بكرة -->
