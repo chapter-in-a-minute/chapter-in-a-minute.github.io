@@ -35,6 +35,9 @@
      بنسجّل «أصل» البند (المحور أو نتيجة البحث) في مدخل التاريخ نفسه،
      فزر الواجهة وزر المتصفح بيعملوا نفس الحاجة: history.back(). */
   var DF_ORIGIN = null, AX_Y = 0;
+  /* ٢٥ ديسمبر ٢٠٢٦ — أول رسم بيستنى أعداد data/add1.json قبل ما يرسم،
+     فمفيش رسم تاني بعد كده (كان سبب أكبر إزاحة CLS في التطبيق). */
+  var CU_FIRST_PAINT = true;
   function histMerge(obj) {
     try {
       var base = {}, st = history.state;
@@ -111,8 +114,11 @@
       });
       try { localStorage.setItem(K_CNT, JSON.stringify(cnt)); } catch (e) { }
       CNT = cnt; COUNTS_KNOWN = true;
-      /* إعادة رسم الشاشة اللي فيها أرقام — الأعداد الحقيقية بتحل مكان المحفوظة */
+      /* إعادة رسم الشاشة اللي فيها أرقام — الأعداد الحقيقية بتحل مكان المحفوظة.
+         ٢٥ ديسمبر ٢٠٢٦: أول رسم مستني الأعداد دي أصلًا (route بيعمل await لـbackgroundAdd)،
+         فإعادة الرسم هنا بتعمل إزاحة مزدوجة — بنسيبها لبعد أول رسم بس. */
       try {
+        if (CU_FIRST_PAINT) return j;
         if (typeof route === 'function') {
           var y = window.scrollY || 0;
           route();
@@ -1088,6 +1094,8 @@
     var p = h.split('/').filter(Boolean);
     lastRoute = h;
     loadCore().then(function () {
+      return CU_FIRST_PAINT ? backgroundAdd().then(function () { CU_FIRST_PAINT = false; }) : null;
+    }).then(function () {
       if (!p.length) { OPEN_AXIS = null; homeView(); return; }
       if (p[0] === 'a' && p[1]) {
         OPEN_AXIS = +p[1]; OPEN_BOOK = null; homeView();
