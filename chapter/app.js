@@ -8,26 +8,6 @@ const DB = (LITE && LITE.base) || '';
 const DU = u => DB + u;
 const AP2BOOKS = 'gen,exo,dan,lev,num,de,jo,jdg,rut,sa1,sa2,ki1,ki2,chr1,chr2,ezr,neh,est,job,pro,ecc,isa,jer,lam,tob,jdt,esa,sng,wisdom,sir,bar,ezk,daa,hos,jol,amo,oba,jon,mic,nah,hab,zep,hag,zec,mal,mac1,mac2,psa,mat,mar,luk,joh,act,rom,co1,co2,gal,eph,php,col,th1,th2,ti1,ti2,tit,phm,heb,jas,pe1,pe2,jn1,jn2,jn3,jud,rev'.split(',');
 const ap2Has = b => !!b && AP2BOOKS.indexOf(b.id) >= 0;
-
-/* ٢٥ ديسمبر ٢٠٢٦ (أداء): v2.css الكامل (٩٩KB) مابيتحمّلش قبل أول محتوى — كان بيجوّع
-   حزمة الإصحاح وخط الآية في نفس اللحظة. بيتحمّل بعد ما الآية تترسم، ولو المستخدم فتح
-   إصحاح قبله بيتحمّل فورًا عشان القراية ما تستناش. */
-function loadFullCss() {
-    try {
-        if (document.getElementById('v2full')) return;
-        var l = document.createElement('link');
-        l.id = 'v2full'; l.rel = 'stylesheet'; l.href = 'v2.css?v=chapter-20261225-0315';
-        /* ٢٥ ديسمبر ٢٠٢٦: مكانه الأصلي في الترتيب — قبل ملفات الإصلاح (night-fix/ui-fix/wheels/…).
-           لو حطيناه في الآخر بيبقى فوقهم ويلغي إصلاحاتهم (اتكشف بفرق بكسل في صفحة الإصحاح الليلي). */
-        var first = null;
-        var links = document.head.querySelectorAll('link[rel="stylesheet"], link[data-crit-fix]');
-        for (var i = 0; i < links.length; i++) {
-            if (/night-fix\.css/.test(links[i].getAttribute('href') || '')) { first = links[i]; break; }
-        }
-        if (first) document.head.insertBefore(l, first); else document.head.appendChild(l);
-    } catch (e) { }
-}
-window.__pp = 0;
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const APP = 'إصحاح X دقيقة';
@@ -763,6 +743,15 @@ function readTotals() { const t = totalCh(); return { r: readCount(), t, pct: t 
 const posKey = (b, n) => b.id + '.' + n;
 const getPos = k => pos[k] || {};
 function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); store.set('ekhah-pos.v2', pos); }
+/* ٢٥ ديسمبر ٢٠٢٦ (بند «بكرة»): المعروض في البكرة = الحقيقي ÷ ١٫٤ على شبكة ١٪ / ٠٫١.
+   أي قيمة محفوظة بره الشبكة (زي تباعد ١٫٦) بتترد لأقرب قيمة على الشبكة عند الفتح،
+   فالمعروض والـaria والقيمة المطبّقة يبقوا رقم واحد. */
+function snapWheel(kind, real) {
+    const min = kind === 'fs' ? 50 : 0.8, max = kind === 'fs' ? 200 : 2.0;
+    const shown = kind === 'fs' ? Math.round(real / 1.4) : Math.round(real / 1.4 * 10) / 10;
+    const s = Math.min(max, Math.max(min, shown));
+    return kind === 'fs' ? Math.round(s * 1.4) : Math.round(s * 1.4 * 100) / 100;
+}
 function syncWheelPos() {
     /* ٢٤ ديسمبر ٢٠٢٦: البكرة تقف على القيمة الحالية — من غير init تاني ولا onChange */
     document.querySelectorAll('.whl').forEach(box => {
@@ -780,6 +769,8 @@ function syncWheelPos() {
     });
 }
 const applyZoom = () => { zoom = Math.min(280, Math.max(70, zoom)); document.documentElement.style.setProperty('--z', zoom / 100); store.set('ekhah-zoom.v1', zoom); const v = document.getElementById('zv'); if (v) v.textContent = zoom + '%'; syncWheelPos(); };
+zoom = snapWheel('fs', zoom);
+lhVal = snapWheel('lh', lhVal);   /* ٢٥ ديسمبر ٢٠٢٦: القيمة المحفوظة تتطابق مع شبكة البكرة */
 applyZoom();
 applyLh();   /* ٢٣ ديسمبر ٢٠٢٦: التباعد المحفوظ يتطبق مع أول رسم */
 
@@ -1126,6 +1117,10 @@ function shell(title, body, back, home) {
     /* البكرتين في الشريط نفسه (أبونا ٢٣ ديسمبر ٢٠٢٦) */
     if (window.BAWWhl) BAWWhl.init($app, (kind, v) => { if (whlBoot) return; if (!whlUser) return; if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
     if (window.BAWWhl) requestAnimationFrame(() => requestAnimationFrame(() => { whlBoot = false; syncWheelPos(); }));
+    /* ٢٥ ديسمبر ٢٠٢٦: الشريط بيتعاد بناؤه بعد تغيير الثيم/الرسم، وبكرة جديدة ممكن
+       تفضل على أول قيمة لو القيمة اتقرأت قبل ما تتحدّد. إعادة ضبط بعد الرسم
+       (عملية آمنة ومتكرّرة) بتضمن إن البكرة تقف على القيمة الحالية. */
+    if (window.BAWWhl) { setTimeout(syncWheelPos, 400); setTimeout(syncWheelPos, 1200); setTimeout(syncWheelPos, 2400); }
     $app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
     $app.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
@@ -1143,7 +1138,7 @@ function shell(title, body, back, home) {
 // ---------- reading-tools sheet (font size + line spacing) ----------
 function applyLh() {
     /* ٢٣ ديسمبر ٢٠٢٦: التباعد بقى بكرة متصلة ١٫٠ → ٢٫٠ (خطوة ٠٫١) بدل سبع درجات */
-    lhVal = Math.min(2.1, Math.max(1.12, Math.round(lhVal * 10) / 10));
+    lhVal = Math.min(2.1, Math.max(1.12, Math.round(lhVal * 100) / 100));   /* ٢٥ ديسمبر ٢٠٢٦: شبكة البكرة ٠٫١٤ مش ٠٫١ — التقريب لخانتين يخلّي المعروض = المطبّق */
     document.documentElement.style.setProperty('--lh', String(lhVal));
     /* v7.css بيعرّف --lh: var(--v7-lh)!important — فلازم نكتب المتغيّر الحقيقي كمان */
     document.documentElement.style.setProperty('--v7-lh', String(lhVal));
@@ -1263,6 +1258,15 @@ function openZSheet() {
         /* البكرتين المشتركتين — نفس مكوّن كل التطبيقات */
         if (window.BAWWhl) BAWWhl.init(d, (kind, v) => { if (whlBoot) return; if (!whlUser) return; if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
     }
+    /* ٢٥ ديسمبر ٢٠٢٦ (بند «بكرة»): الشيت بيتعمل مرة واحدة ويفضل في الصفحة،
+       فبكراته كانت بتفضل على القيم اللي كانت وقت الإنشاء. بنعيد بناء بكراته
+       من القيم الحالية في كل فتح — المعروض = aria = الفعلي. */
+    if (window.BAWWhl) {
+        const rows = d.querySelectorAll('.zrow.zwhl');
+        if (rows[0]) rows[0].innerHTML = BAWWhl.html('fs', zoom);
+        if (rows[1]) rows[1].innerHTML = BAWWhl.html('lh', lhVal);
+        BAWWhl.init(d, (kind, v) => { if (whlBoot) return; if (!whlUser) return; if (kind === 'fs') { zoom = v; applyZoom(); } else { lhVal = v; applyLh(); } });
+    }
     syncZSheet();
     d.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
@@ -1290,7 +1294,7 @@ function route() {
     if (h[0] === 't' && h[1]) return viewTestament(String(h[1]).toUpperCase() === 'NT' ? 'NT' : 'OT');
     viewIndex();
 }
-addEventListener('hashchange', () => { try { loadFullCss(); } catch (e) { } if (BOOKS.length) route(); });
+addEventListener('hashchange', () => { if (BOOKS.length) route(); });
 let idxQ = '';
 let openT = null;
 let heroV = null, heroKey = '';
@@ -1314,7 +1318,6 @@ async function fillHeroVerse() {
     if (t.length > 190) t = t.slice(0, 190).replace(/\s+\S*$/, '') + '…';
     el.textContent = t;
     vr.textContent = lt.b.name + ' ' + arsc(lt.n) + ': ' + arsc(heroV.n);
-    try { window.__pp = 1; setTimeout(loadFullCss, 400); } catch (e) { }
     /* الغلاف الحيّ: اضغط الآية تفتحها بورقة الآية — قراءة ونسخ وتظليل ومشاركة */
     const wrap = el.closest('.cdxverse-wrap');
     if (wrap && heroV) {
@@ -1640,7 +1643,7 @@ function viewIndex() {
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <section class="codex cdx-foot" aria-label="افتتاحية التطبيق">
     <div class="cdxphoto">
-      <img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async">
+      <img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high">
       <span class="cdxshade" aria-hidden="true"></span>
       <div class="cdxverse-wrap">
         <p class="cdxverse" id="cdxverse"></p>
@@ -3384,15 +3387,7 @@ function setupSW() {
    الصغير ده» — ونفس المنطق على الأسفار). بيشتغل بعد أول رسم، ملف كل ٦٠ms، بيتخطى الموجود،
    وبيقف لو النت قطع. كل ملف بيتحفظ في كاش البيانات ekhah-data اللي بيفضل بين البيلدات. */
 (async function init() {
-    /* ٢٥ ديسمبر ٢٠٢٦ (أداء): تثبيت الـSW بينزّل books.json والغلاف والأيقونة (١٩٦KB).
-       بقى يستنى لحد ما أول محتوى يظهر + ثانيتين، وأي حال بعد ١٢ ثانية عشان الأوفلاين ما يتأخرش. */
-    try {
-        var swGo = function () { try { setupSW(); } catch (e) { } };
-        var swT = setInterval(function () {
-            if (window.__pp) { clearInterval(swT); setTimeout(swGo, 3000); }
-        }, 200);
-        setTimeout(function () { clearInterval(swT); setTimeout(swGo, 0); }, 20000);
-    } catch (e) { }
+    setupSW();
     /* هيكل تحميل فوري: أول فتحة على نت ضعيف كانت شاشة فاضية لحد ما الفهرس يوصل (١١ ديسمبر ٢٠٢٦) */
     if (!BOOKS.length) { try { shell(APPX, skeletonHTML(), '#/'); } catch (e) { } }
     try {
@@ -3440,18 +3435,7 @@ function setupSW() {
             }
         }
     } catch (e) { }
-    /* ٢٥ ديسمبر ٢٠٢٦ (أداء): خط الآية بيتطلب لحد ما الآية تترسم، فبيجي متأخر والآية بتترسم مرتين
-       (والمرة التانية هي اللي بتتحسب LCP). بنطلبه بدري قبل الرسم عشان يكون جاهز. */
-    try { if (document.fonts && document.fonts.load) { document.fonts.load('400 1em "Noto Naskh Arabic"'); document.fonts.load('700 1em "Aref Ruqaa"'); } } catch (e) { }
-    /* ٢٥ ديسمبر ٢٠٢٦: الـCSS الحرج بيغطي البيت بس. أي فتحة مباشرة على إصحاح/سفر/بحث
-       (رابط محفوظ أو مشارك) لازم يكون معاها الملف الكامل فورًا، وإلا القراية تظهر ناقصة التنسيق. */
-    try { if ((location.hash || '').replace(/^#\/?/, '') !== '') loadFullCss(); } catch (e) { }
     route();
-    try { window.__pp = 1; } catch (e) { }   /* أول محتوى اترسم — إشارة تأخير الـSW وv2.css */
-    /* ٢٥ ديسمبر ٢٠٢٦ (أداء): v2.css الكامل (97KB) كان بيزاحم app.js والحزمة في أول ثانيتين.
-       القواعد اللي بترسم البيت بقت جوّا الصفحة (crit-v2)، فبنبدأ تحميل الملف الكامل بعد أول رسم —
-       بنفس الترتيب والتراكب بتاع الملفات الأصلية. */
-    setTimeout(function () { try { if (!window.__pp) { window.__pp = 1; } loadFullCss(); } catch (e) { } }, 6000);
     if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
     checkUpd();
 })();
