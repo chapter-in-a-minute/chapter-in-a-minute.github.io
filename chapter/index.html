@@ -6,7 +6,7 @@
 <script>/* perf: on a reader route the two critical stylesheets are external now, so ask for them
    at the very top (they overlap the HTML download) and reuse them when the blocking links are written. */
 if ((location.hash || '').replace(/^#\/?/, '') !== '') {
-  document.write('<link rel="preload" as="style" href="crit-reader.css?v=chapter-20261225-0925">');
+  document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf38-20261225-2030">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-6be04ae">');
 }</script>
 <meta name="app-build" content="hf38-20261225-2030">
@@ -95,8 +95,8 @@ window.__boot = {
 </script>
 <!-- ٢٥ ديسمبر ٢٠٢٦ (أداء): خط الآية هو خط عنصر الـLCP نفسه. كان بيوصل بعد الرسم
      فبيحصل رسمة تانية للآية بعد التبديل (ودي اللي كانت بتتحسب LCP). preload بيخليه يوصل مع الـapp.js. -->
-<link rel="preload" as="script" href="app.js?v=chapter-20261225-0925">
-<link rel="preload" as="script" href="sync.js?v=chapter-20261225-0925">
+<link rel="preload" as="script" href="app.js?v=hf38-20261225-2030">
+<link rel="preload" as="script" href="sync.js?v=hf38-20261225-2030">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -3276,11 +3276,11 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
    فتحة مباشرة على إصحاح/سفر/بحث (رابط محفوط أو مشارك) بتحتاج الملف الكامل قبل الرسم،
    وإلا القراية بتترسم ناقصة وبتترتب مرة تانية لما توصل (ازاحة كبيرة). البيت مابيتأثرش. */
 if(false)
-document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-20261225-0925">');
+document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf38-20261225-2030">');
 </script>
 <script>/* perf: reader-critical CSS is now an external file. Reader routes load it before paint in the same cascade slot; home loads it after first paint. */
 (function () {
-  var u = 'crit-reader.css?v=chapter-20261225-0925';
+  var u = 'crit-reader.css?v=hf38-20261225-2030';
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h !== '') { document.write('<link rel="stylesheet" id="crit-reader" href="' + u + '">'); return; }
   function slot() {
@@ -3386,8 +3386,8 @@ document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-202612
 <div id="app"><div class="sk sk-boot" aria-hidden="true" style="padding:16px 16px 0"><div class="skbar"></div><i class="skl" style="width:92%"></i><i class="skl" style="width:78%"></i><i class="skl" style="width:86%"></i><i class="skl" style="width:64%"></i><i class="skl" style="width:80%"></i><i class="skl" style="width:54%"></i><i class="skl" style="width:88%"></i><i class="skl" style="width:70%"></i></div></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
-<script src="sync.js?v=chapter-20261225-0925" defer></script>
-<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script src="app.js?v=chapter-20261225-0925" defer></script><script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
+<script src="sync.js?v=hf38-20261225-2030" defer></script>
+<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script src="app.js?v=hf38-20261225-2030" defer></script><script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {
   var u = 'aq.js';
