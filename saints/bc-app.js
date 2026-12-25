@@ -75,11 +75,29 @@
     if (!c) return Promise.reject(new Error('no chunk'));
     if (loaded[c]) return loaded[c];
     var name = BASE + 'bc-c' + String(c).padStart(2, '0') + '.json';
-    loaded[c] = fetch(name, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    var p = fetch(name, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(part){ Object.keys(part).forEach(function(k){ P[k] = part[k]; }); return part; });
+    /* ٢٥ ديسمبر ٢٠٢٦: فشل التحميل كان بيفضل متكاش في loaded[] فالطلب التالي يرجع نفس الفشل */
+    p.catch(function(){ try { delete loaded[c]; } catch(e) { loaded[c] = null; } });
+    loaded[c] = p;
     return loaded[c];
   }
-  function full(k){ return P[k] && P[k].about ? Promise.resolve(P[k]) : loadChunk(chunkOf(k)).then(function(){ return P[k]; }); }
+  /* ٢٥ ديسمبر ٢٠٢٦: إعادة محاولة تلقائية (مرتين، ٤٠٠ms بينهم) بدل رسالة «تعذّر تحميل الصفحة» */
+  function full(k){
+    if (P[k] && P[k].about) return Promise.resolve(P[k]);
+    var tries = 0;
+    function attempt(){
+      return loadChunk(chunkOf(k)).then(function(){
+        if (P[k] && P[k].about) return P[k];
+        if (tries++ < 2) { try { delete loaded[chunkOf(k)]; } catch(e) {} return new Promise(function(res){ setTimeout(res, 400); }).then(attempt); }
+        return P[k];
+      }, function(err){
+        if (tries++ < 2) { try { delete loaded[chunkOf(k)]; } catch(e) {} return new Promise(function(res){ setTimeout(res, 400); }).then(attempt); }
+        throw err;
+      });
+    }
+    return attempt();
+  }
   var CHUNK = 120;
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   /* M3 (٢٤ ديسمبر): عنوان رأس القسم كان <h1> تاني جنب عنوان الصفحة — بقى عنصر

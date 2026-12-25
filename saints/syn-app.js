@@ -4,7 +4,7 @@
   var ROOT=null, IDX=null, CACHE={}, PER=45, CUR={q:'',m:0};
   var LINKS=null, RDC={};   /* ٢٥ ديسمبر ٢٠٢٦: خريطة الربط بالكتاب المقدس + كاش قراءات القداس */
   var STYLE = `
-  :host{display:block;background:#f5efe3;min-height:100dvh;font-family:system-ui,Tahoma,Arial,sans-serif}
+  :host{display:block;background:#f5efe3;min-height:100dvh;font-family:"SaintsMarkazi","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif}
   #synroot{--z:1}   /* ٢٥ ديسمبر ٢٠٢٦: زي #bcsec — من غيرها بكر التكبير العام (--z=0.5) كان بيصغّر الاسم لـ24px */
   *{box-sizing:border-box}
   .wrap{max-width:1080px;margin:0 auto;padding:14px}
@@ -15,8 +15,9 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .chip{padding:7px 12px;border-radius:999px;border:1px solid #d9cbb0;background:#fff;color:#7a1f2b;font-size:14px;cursor:pointer;font-family:inherit}
   .chip[aria-pressed="true"]{background:#7a1f2b;color:#fff;border-color:#7a1f2b}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  a.card{display:block;text-decoration:none;background:#fff;border:1px solid #e4dbc7;border-radius:14px;padding:11px;color:#2b2118}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  @media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+  a.card{display:block;text-decoration:none;background:#fff;border:1px solid rgba(176,141,63,.55);border-radius:14px;padding:11px;color:#2b2118}
   a.card .nm{display:block;font-weight:700;font-size:16px;color:#7a1f2b;margin-bottom:4px}
   a.card .dy{display:block;font-size:13px;color:#6b5d4d}
   a.card .ct{display:block;font-size:12px;color:#7a6a52;margin-top:3px}   /* ٢٥ ديسمبر: كان #8a7a63 = ٤.١٦:١ على الأبيض؛ بقى ٥.٢٤:١ */
@@ -66,7 +67,7 @@
   #synroot[data-theme="dark"] .q::placeholder,#synroot[data-theme="night"] .q::placeholder{color:#7d9299}
   #synroot[data-theme="dark"] .chip,#synroot[data-theme="night"] .chip{background:#13242b;border-color:#2f4a55;color:#ece8dc}
   #synroot[data-theme="dark"] .chip[aria-pressed="true"],#synroot[data-theme="night"] .chip[aria-pressed="true"]{background:#8d2434;border-color:#8d2434;color:#fff}
-  #synroot[data-theme="dark"] a.card,#synroot[data-theme="night"] a.card{background:#13242b;border-color:#243e48;color:#ece8dc}
+  #synroot[data-theme="dark"] a.card,#synroot[data-theme="night"] a.card{background:#13242b;border-color:rgba(217,179,106,.45);color:#ece8dc}
   #synroot[data-theme="dark"] a.card .nm,#synroot[data-theme="night"] a.card .nm{color:#e07f93}
   #synroot[data-theme="dark"] a.card .dy,#synroot[data-theme="night"] a.card .dy{color:#9fb1b6}
   #synroot[data-theme="dark"] a.card .ct,#synroot[data-theme="night"] a.card .ct{color:#7d9299}
