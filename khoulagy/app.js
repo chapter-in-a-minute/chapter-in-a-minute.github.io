@@ -236,6 +236,19 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   var ROLES = null;          /* data/roles.json — مين بيتكلم في كل قطعة */
   var OPEN_PART = null;      /* قسم مفتوح عند الدخول من لينك قديم */
 
+  /* ---------- زر رجوع الموبايل (٢٥ ديسمبر ٢٠٢٦، نفس حل إصحاح بالحرف) ----------
+     كل فتحة جوه التطبيق (قسم/مرحلة/بحث) بتضيف history entry، وpopstate بيقفل اللي مفتوح
+     بدل ما يخرج من الموقع. الزرار الداخلي «رجوع» ما اتغيرش، ومفيش أي لمس لكود العجلة. */
+  var __views = [];
+  function viewOpen(close) {
+    try { history.pushState({ khView: 1 }, ''); } catch (e) { return; }
+    if (typeof close === 'function') __views.push(close);
+  }
+  addEventListener('popstate', function () {
+    var close = __views.pop();
+    if (close) { try { close(); } catch (e) { } }
+  });
+
   /* ---------- البكرة (أبونا ٢٤ ديسمبر ٢٠٢٦) ---------- */
   var __wheelNode = null, __wsync = false, __wuser = false;
   try {
@@ -2074,6 +2087,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       var openNow = !secEl.classList.contains('open');
       secEl.classList.toggle('open', openNow);
       pill.setAttribute('aria-expanded', openNow ? 'true' : 'false');
+      if (openNow) viewOpen(function () {
+        secEl.classList.remove('open');
+        pill.setAttribute('aria-expanded', 'false');
+      });
       return;
     }
     var stg = e.target.closest ? e.target.closest('[data-stage]') : null;
@@ -2093,6 +2110,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
           slot.innerHTML = piecesPanel(pp, gi, s0.id);
           card.classList.add('open');
           stg.setAttribute('aria-expanded', 'true');
+          viewOpen(function () {
+            card.classList.remove('open');
+            stg.setAttribute('aria-expanded', 'false');
+            if (slot) slot.innerHTML = '';
+          });
         }
       }
       return;
@@ -2112,7 +2134,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       var sw = document.getElementById('searchwrap');
       if (sw) {
         sw.hidden = !sw.hidden;
-        if (!sw.hidden) { var qi = document.getElementById('q'); if (qi) qi.focus(); }
+        if (!sw.hidden) {
+          var qi = document.getElementById('q'); if (qi) qi.focus();
+          viewOpen(function () { sw.hidden = true; });
+        }
       }
     }
     else if (act === 'night') {
