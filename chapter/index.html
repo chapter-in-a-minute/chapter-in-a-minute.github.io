@@ -6,10 +6,10 @@
 <script>/* perf: on a reader route the two critical stylesheets are external now, so ask for them
    at the very top (they overlap the HTML download) and reuse them when the blocking links are written. */
 if ((location.hash || '').replace(/^#\/?/, '') !== '') {
-  document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf57-20261226-0120">');
+  document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf58-20261226-0125">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-6be04ae">');
 }</script>
-<meta name="app-build" content="hf57-20261226-0120">
+<meta name="app-build" content="hf58-20261226-0125">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -3292,11 +3292,11 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
    فتحة مباشرة على إصحاح/سفر/بحث (رابط محفوط أو مشارك) بتحتاج الملف الكامل قبل الرسم،
    وإلا القراية بتترسم ناقصة وبتترتب مرة تانية لما توصل (ازاحة كبيرة). البيت مابيتأثرش. */
 if(false)
-document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf57-20261226-0120">');
+document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf58-20261226-0125">');
 </script>
 <script>/* perf: reader-critical CSS is now an external file. Reader routes load it before paint in the same cascade slot; home loads it after first paint. */
 (function () {
-  var u = 'crit-reader.css?v=hf57-20261226-0120';
+  var u = 'crit-reader.css?v=hf58-20261226-0125';
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h !== '') { document.write('<link rel="stylesheet" id="crit-reader" href="' + u + '">'); return; }
   function slot() {
@@ -3403,7 +3403,7 @@ document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf57-20261226-
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="sync.js?v=20261226-0120" defer></script>
-<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script src="app.js?v=hf57-20261226-0120" defer></script>
+<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script src="app.js?v=hf58-20261226-0125" defer></script>
 <script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {
@@ -3602,6 +3602,38 @@ html body #app#app#app#app#app#app .ctarow>.pbar .rt{min-width:0!important}
     font-size:9.5px!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
   html body #app#app#app#app#app#app .ctarow>.pbar .prow2 b{
     font-size:15px!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
+}
+</style>
+<style id="fix3-20261226">
+/* ══════════════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — تلات عيوب مقاسة على ٣٢٠ و٣٩٠ (بسكرين شوت وتحليل الـDOM):
+   ١) فراغ ١٣٠px فوق كارت «مقدمة السفر»: شريط التابات ([data-subbar]) بيتقلّص
+      بـtransform من غير ما يخرج من التخطيط، فبيحجز ١٠٢px فاضية.
+   ٢) شرائح الأقسام (.toc) بتتكسر ٣ صفوف (١٥٠px) عند الحجم الافتراضي.
+   ٣) بكرتي حجم الخط والتباعد في الستارة بيبانوا أرقام عريانة (1.40 · 100%).
+   الصفحة الداخلية والرئيسية مش متأثرين: مفيش عندهما main > .tabs (مقيس).
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-ui="v2"] #app:not(.home) main > .tabs[data-subbar]{
+  position:fixed!important;
+  inset-inline:0!important;
+  top:var(--appbar-h,56px)!important;
+  max-width:860px!important;
+  margin-inline:auto!important;
+  z-index:4!important;
+  padding-inline:14px!important;
+  margin-block:0!important;
+}
+html body #app#app#app#app#app#app .toc{gap:6px!important}
+html body #app#app#app#app#app#app .toc .chip{
+  font-size:calc(12.6px*var(--z))!important;
+  padding:7px 10px!important;
+  min-height:36px!important;
+  line-height:1.15!important;
+}
+html body #app#app#app#app#app#app header.top .barwhl .whl{
+  border:1px solid rgba(255,255,255,.42)!important;
+  border-radius:9px!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.10) inset!important;
 }
 </style>
 </body>
