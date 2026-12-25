@@ -281,6 +281,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     }
     row.appendChild(__wheelNode);
     syncWheel();
+    afterLayout();
   }
   function syncWheel() {
     if (!__wheelNode || __wsync) return;
@@ -303,6 +304,57 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     b.setAttribute('aria-valuenow', String(real));
     if (Math.abs(b.scrollTop - idx * H) > 1) b.scrollTop = idx * H;
   }
+  /* ٢٥ ديسمبر ٢٠٢٦ — الرقم المعروض بيتكتب من القيمة المحفوظة، مش من الصف اللي العجلة واقفة عليه.
+     العجلة بتترسم قبل ما الـlayout يستقر (الخطوط، والستارة بترجّع scrollTop لصفر عند ~٠٫٩–٢٫٤ ث)،
+     فالرقم كان بيقع على ٥٠٪. بنستّى بعد الـlayout (fonts.ready + rAF) ونكتب الرقم من fsNow()
+     ونعيد الموضع. مفيش setInterval، والمراقب على عقدة العجلة نفسها بس، وبيوقف أول ما المستخدم يلمس. */
+  function stampFs() {
+    if (__wuser || !__wheelNode) return;
+    var b = __wheelNode.querySelector('.whl[data-whl="fs"]');
+    if (!b) return;
+    var v = String(fsNow());
+    var items = b.querySelectorAll('.whl-in span');
+    for (var i = 0; i < items.length; i++) {
+      var on = items[i].getAttribute('data-v') === v;
+      if (on !== items[i].classList.contains('on')) items[i].classList.toggle('on', on);
+    }
+    if (b.getAttribute('aria-valuenow') !== v) b.setAttribute('aria-valuenow', v);
+  }
+  var __wq = false;
+  function placeWheels() {
+    if (__wuser || !__wheelNode) return;
+    try { syncWheel(); } catch (e) { }
+    stampFs();
+  }
+  function placeSoon() {
+    if (__wq) return;
+    __wq = true;
+    try {
+      requestAnimationFrame(function () { __wq = false; placeWheels(); });
+    } catch (e) { __wq = false; placeWheels(); }
+  }
+  function afterLayout() {
+    placeSoon();
+    try {
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(placeSoon).catch(function () { });
+      }
+    } catch (e) { }
+    setTimeout(placeSoon, 0);
+    setTimeout(placeSoon, 300);
+    setTimeout(placeSoon, 900);
+    setTimeout(placeSoon, 1500);
+    setTimeout(placeSoon, 2500);
+    try {
+      if (!__wheelNode.__wmo) {
+        __wheelNode.__wmo = 1;
+        new MutationObserver(placeSoon).observe(__wheelNode, {
+          attributes: true, attributeFilter: ['style', 'class'], childList: true, subtree: true
+        });
+      }
+    } catch (e) { }
+  }
+
   function zoomRow() {
     var s = settings();
     /* أبونا ٢٤ ديسمبر ٢٠٢٦: بكرة الحجم والتباعد بدل A−/A+ */
