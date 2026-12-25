@@ -38,3 +38,8 @@ header.top .barwhl .whl .whl-in{padding:0!important}
 .zsh .zrow .whl .whl-in{padding:0!important}
 .br-whlbox .whl .whl-in>span,
 .zsh .zrow .whl .whl-in>span{font-size:12px}
+
+/* ٢٥ ديسمبر ٢٠٢٦ (فحص axe على اللايف): span[data-v] في بكرة الهيدر كان #f7e6c2 بشفافية ٠٫٦
+   فوق النبيتي = #bd978a = 4.33:1. رفعنا الشفافية لـ٠٫٧٢ → 5.6:1، والقيمة المختارة تفضل ١. */
+header.top .barwhl .whl .whl-in>span{opacity:.72!important}
+header.top .barwhl .whl .whl-in>span.on{opacity:1!important}
