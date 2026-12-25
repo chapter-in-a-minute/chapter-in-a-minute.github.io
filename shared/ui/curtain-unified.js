@@ -227,7 +227,9 @@
       S(c, 'padding', 'env(safe-area-inset-top,0px) 6px 0');
       S(c, 'gap', '2px');
       var rowT0 = c.querySelector('[data-cu-row]');
-      if (rowT0) { S(rowT0, 'gap', '2px'); S(rowT0, 'padding', '0'); }
+      /* ٢٥ ديسمبر ٢٠٢٦: ممنوع ناخد هامش الصف (٨px بتاعة زر الرجوع) عشان نوسّع العنوان.
+         الضيق بيتعالج بخط العنوان، مش بزر لازق في حرف الشاشة. */
+      if (rowT0) { S(rowT0, 'gap', '2px'); }
       var b0 = c.querySelector('[data-cu-role="back"]');
       if (b0 && b0.querySelector('svg')) S(b0, 'font-size', '0px');
       /* الاسم مش داخل في سطر: يلتف بدل ما يتقص، وبأكبر خط يدخل في ارتفاع الشريط */
@@ -252,7 +254,8 @@
     S(c, 'padding', 'env(safe-area-inset-top,0px) 6px 0');
     S(c, 'gap', '2px');
     var rowT = c.querySelector('[data-cu-row]');
-    if (rowT) { S(rowT, 'gap', '2px'); S(rowT, 'padding', '0'); }
+    /* ٢٥ ديسمبر ٢٠٢٦: نفس القاعدة — الهامش يفضل ٨px، والتضييق بالخط. */
+    if (rowT) { S(rowT, 'gap', '2px'); }
     if (!titleOver(c)) return;
     /* ٢) النص الثانوي: كلمة «رجوع» تسيب الشيفرون، وأرقام البكرات أصغر */
     var b = c.querySelector('[data-cu-role="back"]');
@@ -269,7 +272,7 @@
     }
     if (!titleOver(c)) return;
     /* ٣) وأخيرًا: خط العنوان درجة أقل */
-    var sizes = ['14px', '13px'];
+    var sizes = ['14px', '13px', '12px'];
     for (var s = 0; s < sizes.length; s++) {
       S(t, 'font-size', sizes[s]);
       var inner = t.querySelectorAll('h1,span,b,strong,em');

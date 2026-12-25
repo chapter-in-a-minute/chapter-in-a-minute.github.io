@@ -163,13 +163,13 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-const BUILD = 'defa3iyat-20261225-2030';
+const BUILD = 'defa3iyat-20261225-2040';
 var V = BUILD;
 var FILES = ['/vcons.css?v=1',
   './', 'index.html',
   /* ٢٣ ديسمبر ٢٠٢٦ (خطة ب): ستايل واحد على نظام v2 بدل ١٢ ملف قديم + البلوك المضمّن */
-  'v2.css?v=defa3iyat-20261225-2030',
-  'dfis7.js?v=8', 'dfis8.js?v=10', 'data/add1.json', 'data/sproul.json', 'app.js?v=defa3iyat-20261225-2030', 'ch-notes.js?v=defa3iyat-20261223-095337',
+  'v2.css?v=defa3iyat-20261225-2040',
+  'dfis7.js?v=8', 'dfis8.js?v=10', 'data/add1.json', 'data/sproul.json', 'app.js?v=defa3iyat-20261225-2040', 'ch-notes.js?v=defa3iyat-20261223-095337',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-192-flat.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png',
   'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
   'data/axes.json', 'data/books.json', 'data/verses.json', 'data/build.json',

@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl" data-theme="light" data-ui="v2" data-cu-app="saints"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c">
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كل القديسين — السنة الكاملة</title><meta name="description" content="كل القديسين: 2425 شخصية من الكتاب المقدس و860 ذكرى من السنكسار في فهرس واحد."><meta name="theme-color" content="#0e3440"><meta name="app-build" content="saints-20261225-2030"><link rel="stylesheet" href="2-style-4.css?v=12">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كل القديسين — السنة الكاملة</title><meta name="description" content="كل القديسين: 2425 شخصية من الكتاب المقدس و860 ذكرى من السنكسار في فهرس واحد."><meta name="theme-color" content="#0e3440"><meta name="app-build" content="saints-20261225-2040"><link rel="stylesheet" href="2-style-4.css?v=12">
 <link rel="stylesheet" href="bc.css?v=saints-20261223-222800"><script>(function(){var M={},i;for(i=1;i<=13;i++)M['d-m'+i+'.json']=(i+4)+'-d-m'+i+'.json';for(i=1;i<=9;i++)M['d-c'+i+'.json']=(i+17)+'-d-c'+i+'.json';M['d-chars.json']='3-d-chars.json';M['d-syn.json']='4-d-syn.json';var LK='1-d-links.json',f=window.fetch,P=null;function L(){if(!P)P=f(LK).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}});return P;}window.fetch=function(u,o){var s=String(u),c=/d-chars\.json$/.test(s),y=/d-syn\.json$/.test(s),t=s,k;for(k in M){if(s.slice(-k.length)===k){t=s.slice(0,s.length-k.length)+M[k];break;}}if(!c&&!y)return f(t,o);return Promise.all([f(t,o),L()]).then(function(r){var q=r[0];if(!q.ok)return q;var l=r[1]||{};return q.json().then(function(d){if(y){d.forEach(function(e){var v=l[e.id];if(v&&!e.c){e.c=v.c||(v.cs&&v.cs[0])||'';if(v.cs)e.cs=v.cs;}});}else{var a={};Object.keys(l).forEach(function(i){var v=l[i];(v.cs||[v.c]).forEach(function(k){(a[k]=a[k]||[]).push(v.d);});});d.forEach(function(x){var g=a[x.id];if(g){x.days=x.days||[];g.forEach(function(z){if(x.days.indexOf(z)<0)x.days.push(z);});}});}return new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}});});});};})();</script><link rel="manifest" href="manifest.webmanifest">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
@@ -114,7 +114,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 <link rel="stylesheet" href="/saints/sa9.css?v=saints-20261221-154045">
 <link rel="stylesheet" href="ch.css?v=whlcompact-20261224">
 <link rel="stylesheet" href="secswitch.css?v=whlcompact-20261224">
-<link rel="stylesheet" href="search.css?v=saints-20261225-2030">
+<link rel="stylesheet" href="search.css?v=saints-20261225-2040">
 <style id="cls-alltop">/* ٢٥ ديسمبر ٢٠٢٦: حجز ارتفاع بلوك الرئيسية (#allTop) اللي search.js بيحشيه متأخر — كان بيزق NAV ٤١٨px (CLS 0.400) */
 #allTop{min-height:432px}
 @media (max-width:360px){#allTop{min-height:498px}}
@@ -123,7 +123,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 @media (min-width:901px){#allTop{min-height:960px}}
 </style>
 <link rel="stylesheet" href="/shared/ui/curtain-unified.css?v=cu2-20261225-0355">
-<script src="/shared/ui/curtain-unified.js?v=cu6-20261225-2030" defer></script>
+<script src="/shared/ui/curtain-unified.js?v=cu7-20261225-2040" defer></script>
 </head><body>
 <script>/* ٢٥ ديسمبر ٢٠٢٦: كلاس الصفحة من أول رسم — كان بيتضاف بعد ١٠ ثوانٍ فيتحرك الشريط ٧٩px (CLS) */(function(){try{var h=location.hash||"";var b=document.body;if(!/^#\/s/.test(h)&&!/^#\/b/.test(h))b.classList.add("all-home");if(/^#\/b/.test(h))b.classList.add("bc-mode");if(/^#\/s/.test(h))b.classList.add("syn-mode");}catch(e){}})();</script><header id="saintsbar" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;padding:6px 8px!important;background:#800020!important;color:#fff!important;position:sticky!important;top:0!important;z-index:30!important">
 <div class="bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة" style="order:1!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important"></div>
@@ -159,8 +159,8 @@ header.top{background:transparent!important;box-shadow:none!important;border:0!i
 <nav id="secswitch" aria-label="أقسام التطبيق"><a href="#/b/" data-s="b">الكتاب المقدس</a><a href="#/s/" data-s="s">السنكسار</a></nav><div id="app"><div id="boot"><b>كل القديسين</b><span>جارٍ التحميل…</span></div></div><div id="bcsec" hidden></div>
 <div id="synsec" hidden></div>
 <div id="ssrPanel"><div class="ssr-meta" id="ssrMeta" role="status" aria-live="polite"></div><div class="ssr-grid" id="ssrGrid"></div><button type="button" id="ssrMore" hidden>المزيد</button><div class="ssr-empty" id="ssrEmpty" hidden></div></div>
-<noscript>يحتاج التطبيق إلى تفعيل جافاسكريبت.</noscript><script src="syn-app.js?v=saints-20261225-2030" defer></script>
-<script src="bc-app.js?v=saints-20261225-2030" defer></script>
+<noscript>يحتاج التطبيق إلى تفعيل جافاسكريبت.</noscript><script src="syn-app.js?v=saints-20261225-2040" defer></script>
+<script src="bc-app.js?v=saints-20261225-2040" defer></script>
 <script src="search.js?v=saints-20261224-m3" defer></script>
 <link rel="stylesheet" href="/shared/ui/wheel.css?v=whl31-20261225-1225">
 <script src="/shared/ui/wheel.js?v=whl31-20261225-1225"></script>
