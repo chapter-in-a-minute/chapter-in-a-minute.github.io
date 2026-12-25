@@ -14,23 +14,26 @@
    السكرول اللي إحنا عملناه بنفسنا (prog)، وبتقرا شرائحها من جديد كل مرة
    (التطبيقات بتعيد بناء المحتوى). */
 (function () {
-  /* المعايرة (أبونا ٢٣ ديسمبر ٢٠٢٦): الحجم اللي كان بيتعرض ١٤٠٪ بقى ١٠٠٪،
-     والتباعد اللي كان ١٫٤ بقى ١٫٠٠. يعني المعروض = الحقيقي ÷ 1.4.
-     البكرة بتعرض أرقام المعايرة، والتطبيق بياخد القيمة الحقيقية. */
-  var BASE = 1.4;
+  /* ٢٥ ديسمبر ٢٠٢٦ (بند «بكرة» عند أبونا): البكرة بتعرض **القيمة الحقيقية**:
+     - حجم الخط: النسبة المئوية لحجم النص عن حجمه الافتراضي (١٠٠٪ = الافتراضي، ١٣٠٪ = ١٣٠٪).
+     - التباعد: نسبة ارتفاع السطر الحقيقية (line-height ÷ font-size) بخانتين — ١٫٤٠ يبقى «1.40».
+     مفيش أي قسمة على ١٫٤ هنا: اللي بيطبّق هو اللي بيتعرض. */
   var SPEC = {
     fs: { min: 50, max: 200, step: 1, suffix: '%', label: 'حجم الخط' },
-    lh: { min: 0.8, max: 2.0, step: 0.1, suffix: '', label: 'التباعد' }
+    lh: { min: 1.0, max: 2.2, step: 0.05, suffix: '', label: 'التباعد' }
   };
-  function fmt(kind, v) { return SPEC[kind].step < 1 ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v)); }
-  function toReal(kind, shown) { return kind === 'lh' ? Math.round(shown * BASE * 100) / 100 : Math.round(shown * BASE); }
-  function toShown(kind, real) { return kind === 'lh' ? Math.round((real / BASE) * 10) / 10 : Math.round(real / BASE); }
+  function fmt(kind, v) {
+    if (SPEC[kind].step < 0.1) return (Math.round(v * 100) / 100).toFixed(2);
+    return SPEC[kind].step < 1 ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v));
+  }
+  function toReal(kind, shown) { return kind === 'lh' ? Math.round(shown * 100) / 100 : Math.round(shown); }
+  function toShown(kind, real) { return kind === 'lh' ? Math.round(real * 100) / 100 : Math.round(real); }
 
   function html(kind, value) {
     var sp = SPEC[kind];
     if (!sp) return '';
     var real = Number(value);
-    if (!isFinite(real)) real = kind === 'fs' ? 140 : 1.4;   /* القيمة الحقيقية الافتراضية = ١٠٠٪ / ١٫٠ */
+    if (!isFinite(real)) real = kind === 'fs' ? 100 : 1.4;   /* القيمة الحقيقية الافتراضية = ١٠٠٪ / ١٫٠ */
     var cur = Math.min(sp.max, Math.max(sp.min, toShown(kind, real)));
     real = toReal(kind, cur);                                 /* aria-valuenow = القيمة الحقيقية */
     var h = '<div class="whl" data-whl="' + kind + '" tabindex="0" role="spinbutton" aria-label="' + sp.label +
