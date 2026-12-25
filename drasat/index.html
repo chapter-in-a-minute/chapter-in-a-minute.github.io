@@ -1,7 +1,18 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="day" data-ui="v2" data-cu-app="drasat">
 <head>
-<link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: --lh-ui = normal يرجّع ارتفاع السطر القديم بالظبط (صفر تغيير تخطيط) */[data-ui="v2"]{--lh-ui:normal}</style>
+<link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="cls-view-reserve">/* ٢٥ ديسمبر ٢٠٢٦ (CLS): #view فاضي في الـHTML وبيترسم بعد ما data2/studies.json يوصل،
+   فالمحتوى كان بيظهر فجأة ويزحّ قسم «عن التطبيق» والفوتر لتحت مرة واحدة (CLS 0.18).
+   بنحجز ارتفاع المحتوى النهائي مقدّمًا — القيم دي مقيسة فعليًا لكل عرض —
+   فالصفحة بتترسم على ارتفاعها النهائي من أول إطار، ومفيش زحزحة لما البيانات توصل. */
+#view:empty,#view>.vload:only-child{min-height:746px}
+@media(max-width:359px){#view:empty,#view>.vload:only-child{min-height:915px}}
+@media(min-width:410px) and (max-width:559px){#view:empty,#view>.vload:only-child{min-height:661px}}
+@media(min-width:560px) and (max-width:999px){#view:empty,#view>.vload:only-child{min-height:484px}}
+@media(min-width:1000px){#view:empty,#view>.vload:only-child{min-height:434px}}
+/* الأقسام الثابتة (تعريف التطبيق والفوتر) كانت بتتضغط جوه .app الـflex لما المحتوى يكبر */
+.about-app,footer.foot{flex:0 0 auto}</style>
+<style id="lh-normal">/* v2: --lh-ui = normal يرجّع ارتفاع السطر القديم بالظبط (صفر تغيير تخطيط) */[data-ui="v2"]{--lh-ui:normal}</style>
 
 <script src="/shared/sfx-flag.js"></script>
 <meta charset="utf-8"><meta name="app-build" content="drasat-20261224-143549">
