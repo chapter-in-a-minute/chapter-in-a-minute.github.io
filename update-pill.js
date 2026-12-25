@@ -60,17 +60,22 @@
      «تم تحديث التطبيق»، والصفحة تكمّل على الـJS/CSS القديمين في الذاكرة للأبد.
      بقى reload واحد محمي: مرة لكل تحديث، ومن غير reload في أول تثبيت. */
   var hadController = !!sw.controller;
+  var didReload = false;
   sw.addEventListener('controllerchange', function () {
     show('تم تحديث التطبيق');
-    if (!hadController) { hadController = true; return; }   /* أول تثبيت: مفيش صفحة قديمة */
+    /* ٢٦ ديسمبر ٢٠٢٦ (وقوع): أول تثبيت بياخد التحكم مرتين (تسجيلين لـsw.js)، والمرة
+       التانية كانت بتتقرا كأنها «تحديث» فالصفحة تعيد التحميل أول كل فتحة.
+       القاعدة: صفحة فتحت من غير عامل ما تعيدش التحميل أبدًا، وأقصى reload واحد للصفحة. */
+    if (!hadController || didReload) return;
+    didReload = true;
     try {
       if (sessionStorage.getItem('up-rl')) return;
       sessionStorage.setItem('up-rl', '1');
     } catch (e) { }
     location.reload();
   });
-  /* الصفحة حمّلت خلاص تحت تحكم الـSW — نفتح الباب للتحديث الجاي. */
-  try { if (sw.controller) sessionStorage.removeItem('up-rl'); } catch (e) { }
+  /* الصفحة ثبتت خلاص تحت تحكم الـSW — نفتح الباب للتحديث الجاي بعد ٣٠ ثانية استقرار. */
+  try { if (sw.controller) setTimeout(function () { try { sessionStorage.removeItem('up-rl'); } catch (e) { } }, 30000); } catch (e) { }
 
   /* فحص هادي للتحديث عند الرجوع للتطبيق — من غير أي واجهة. */
   function check() {

@@ -10,7 +10,12 @@
     if (!('serviceWorker' in navigator)) return;
     var m = document.querySelector('meta[name="app-build"]');
     var v = m ? (m.getAttribute('content') || '') : '';
-    var url = 'sw.js' + (v ? ('?v=' + encodeURIComponent(v)) : '');
+    /* ٢٦ ديسمبر ٢٠٢٦ (وقوع): مسار الـSW كان بيتغيّر مع كل بيلد (?v=)، والتطبيقات نفسها
+       بتسجّل sw.js من غير ?v= — فالـURL كان بيتبدّل كل فتحة، المتصفح يثبّت عامل جديد،
+       والـclients.claim يبعت controllerchange، وupdate-pill يعيد تحميل الصفحة.
+       البصمة مش محتاجة: updateViaCache:'none' بيتخطى كاش الـHTTP لسكربت الـSW،
+       وreg.update() بتتنادى عند التحميل والرجوع وكل ٥ دقايق. مسار واحد ثابت = تثبيت واحد. */
+    var url = 'sw.js';
     /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك ١٢:٢٠): مفيش تسجيل بمسار تاني — التسجيل المزدوج كان بيعمل
        تثبيت متكرر للـSW (المسار العادي + المسار اللي فيه ?v=) وده كان بيحمّل القشرة كل فتحة.
        دلوقتي: لو فيه تسجيل موجود بنعمل update بس، ولو مفيش بنسجّل مرة واحدة. */

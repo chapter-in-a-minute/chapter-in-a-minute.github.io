@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'bida3-20261225-2200';
+const BUILD = 'bida3-20261225-2340';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -323,7 +323,7 @@ var ASSETS = ['/vcons.css?v=1',
     './data/items/magdy-sadek-books.json',
     './data/items/tritheism.json',
     './data/search.json',
-    '/build-watch.js', '/boot-guard.js', '/update-pill.js', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2'];
+    '/build-watch.js', '/boot-guard.js', '/update-pill.js?v=20261225-2340', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2'];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -423,7 +423,7 @@ self.addEventListener('fetch', function (e) {
     }
   } catch (x) { }
     /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
-    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
+    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261225-2340','/build-watch.js'].indexOf(url.pathname) >= 0) {
       e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).then(function (r) {
         try { var hd = new Headers(r.headers); hd.set('X-SW-Shared', '1'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: hd }); } catch (x) { return r; }
       }).catch(function () { return fetch(e.request); }));

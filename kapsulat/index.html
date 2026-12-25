@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2" data-cu-app="kapsulat"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261225-2200">
+<meta name="app-build" content="kapsulat-20261225-2340">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -1306,7 +1306,7 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 })();</script>
 <script src="appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
-<script src="/update-pill.js" defer></script>
+<script src="/update-pill.js?v=20261225-2340" defer></script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;if((t.classList&&t.classList.contains('bkhub'))||(u.pathname==='/'&&!u.search&&!u.hash))return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
 <style id="back-pill">/* حبة «رجوع» موحّدة 78×34 تحت زر الوضع الداكن على اليمين */
 #backPill{position:absolute;width:78px!important;min-width:78px!important;height:34px!important;min-height:34px!important;max-height:34px!important;box-sizing:border-box;border-radius:999px;border:1px solid #a97b22;background:#FFFFFF;color:#1F1B18;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;z-index:60;padding:0}
@@ -1556,7 +1556,7 @@ navigator.serviceWorker.ready.then(function(){setTimeout(warm,800);setTimeout(wa
 if(!navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(warm,600);});}
 try{new MutationObserver(function(){setTimeout(warm,400);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 }).catch(function(){});}catch(e){}})();
-</script><script src="/sw-boot.js?v=20261219-1325" defer></script>
+</script><script src="/sw-boot.js?v=20261225-2340" defer></script>
 <script src="/v7.js?v=kapsulat-20261224-011708" defer></script>
 <style id="ks-night-cards-20261221">
 /* ٢١ ديسمبر ٢٠٢٦: أسطح الكروت في الوضع الليلي — كانت بتفضل بيضاء (#FFFFFF) والنص فاتح (تباين ≈1.2:1).
