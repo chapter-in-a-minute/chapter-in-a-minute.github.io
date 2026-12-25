@@ -1619,7 +1619,7 @@ function viewIndex() {
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <section class="codex cdx-foot" aria-label="افتتاحية التطبيق">
     <div class="cdxphoto">
-      <img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async" fetchpriority="high">
+      <img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async">
       <span class="cdxshade" aria-hidden="true"></span>
       <div class="cdxverse-wrap">
         <p class="cdxverse" id="cdxverse"></p>
@@ -3363,7 +3363,7 @@ function setupSW() {
    الصغير ده» — ونفس المنطق على الأسفار). بيشتغل بعد أول رسم، ملف كل ٦٠ms، بيتخطى الموجود،
    وبيقف لو النت قطع. كل ملف بيتحفظ في كاش البيانات ekhah-data اللي بيفضل بين البيلدات. */
 (async function init() {
-    setupSW();
+    try { if (document.readyState === 'complete') setTimeout(setupSW, 0); else addEventListener('load', function () { setTimeout(setupSW, 0); }); } catch (e) { }
     /* هيكل تحميل فوري: أول فتحة على نت ضعيف كانت شاشة فاضية لحد ما الفهرس يوصل (١١ ديسمبر ٢٠٢٦) */
     if (!BOOKS.length) { try { shell(APPX, skeletonHTML(), '#/'); } catch (e) { } }
     try {
@@ -3411,7 +3411,17 @@ function setupSW() {
             }
         }
     } catch (e) { }
+    /* ٢٥ ديسمبر ٢٠٢٦ (أداء): خط الآية بيتطلب لحد ما الآية تترسم، فبيجي متأخر والآية بتترسم مرتين
+       (والمرة التانية هي اللي بتتحسب LCP). بنطلبه بدري قبل الرسم عشان يكون جاهز. */
+    try { if (document.fonts && document.fonts.load) { document.fonts.load('400 1em "Noto Naskh Arabic"'); document.fonts.load('700 1em "Aref Ruqaa"'); } } catch (e) { }
     route();
+    /* ٢٥ ديسمبر ٢٠٢٦ (أداء): v2.css الكامل (97KB) كان بيزاحم app.js والحزمة في أول ثانيتين.
+       القواعد اللي بترسم البيت بقت جوّا الصفحة (crit-v2)، فبنبدأ تحميل الملف الكامل بعد أول رسم —
+       بنفس الترتيب والتراكب بتاع الملفات الأصلية. */
+    try {
+        var _v2 = document.getElementById('v2full');
+        if (!_v2) { _v2 = document.createElement('link'); _v2.id = 'v2full'; _v2.rel = 'stylesheet'; _v2.href = 'v2.css?v=chapter-20261225-0315'; document.head.appendChild(_v2); }
+    } catch (e) { }
     if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
     checkUpd();
 })();
