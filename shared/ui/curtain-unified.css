@@ -57,15 +57,14 @@ html body [data-cu][data-cu][data-cu]{
   transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .2s ease!important;
 }
 
-/* أي غلاف بين الشريط والصف: ياخد الارتفاع كله، شفاف، من غير حواف */
-html body [data-cu][data-cu][data-cu] > *{
+/* مفيش أي تنسيق على أبناء الشريط — ممكن يكون فيهم عناصر الصفحة
+   (#app و#offlinebar و#syncbar وfooter). الستارة بتنسّق صفّها وخلاياها بس. */
+html body [data-cu] .cu-row,
+html body [data-cu] .cu-cell{
   background:transparent!important;
   background-image:none!important;
   border:0!important;
   box-shadow:none!important;
-  padding:0!important;
-  margin:0!important;
-  min-width:0!important;
 }
 
 /* ---------- الصف ---------- */
