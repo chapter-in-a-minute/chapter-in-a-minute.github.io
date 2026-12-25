@@ -125,20 +125,27 @@
     var host = root.closest('[data-reader]') || root;
     if (!host.hasAttribute('data-reader')) host.setAttribute('data-reader', appId);
 
-    /* ---------- settings sheet ---------- */
+    /* ---------- settings sheet ----------
+       ٢٥ ديسمبر ٢٠٢٦: خيار wheels — الورقة تستخدم نفس بكرة التكبير المشتركة (BAWWhl) اللي في
+       شريط التطبيق بدل أزرار −/+، عشان البكرة تبقى واحدة في الشكل والقيم في كل التطبيقات.
+       الافتراضي مقفول، فمفيش تغيير في أي تطبيق ما طلبهوش. */
+    var useWheels = opts.wheels === true && !!window.BAWWhl;
     var scrim = el('div', { class: 'br-scrim', hidden: '' });
     var sheet = el('div', { class: 'br-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'إعدادات القراءة', hidden: '' });
     sheet.innerHTML =
       '<h2>إعدادات القراءة</h2>' +
       '<p class="br-sample" aria-hidden="true">' + txt(opts.sample || DEFAULT_SAMPLE) + '</p>' +
-      '<div class="br-row"><span class="br-lbl">حجم الخط</span>' +
-        '<button class="br-chip" type="button" data-act="font-dec" aria-label="تصغير الخط">−</button>' +
-        '<span class="br-pct" role="status" aria-live="polite">100%</span>' +
-        '<button class="br-chip" type="button" data-act="font-inc" aria-label="تكبير الخط">+</button>' +
-        '<button class="br-chip" type="button" data-act="font-reset">إعادة الضبط</button></div>' +
-      '<div class="br-row"><span class="br-lbl">تباعد الأسطر</span>' +
-        '<button class="br-chip" type="button" data-sp="1.9">مريح ١٫٩</button>' +
-        '<button class="br-chip" type="button" data-sp="2.15">واسع ٢٫١٥</button></div>' +
+      (useWheels
+        ? '<div class="br-row br-whlrow"><span class="br-lbl">حجم الخط</span><span class="br-whlbox" data-whlbox="fs"></span></div>' +
+          '<div class="br-row br-whlrow"><span class="br-lbl">تباعد الأسطر</span><span class="br-whlbox" data-whlbox="lh"></span></div>'
+        : '<div class="br-row"><span class="br-lbl">حجم الخط</span>' +
+          '<button class="br-chip" type="button" data-act="font-dec" aria-label="تصغير الخط">−</button>' +
+          '<span class="br-pct" role="status" aria-live="polite">100%</span>' +
+          '<button class="br-chip" type="button" data-act="font-inc" aria-label="تكبير الخط">+</button>' +
+          '<button class="br-chip" type="button" data-act="font-reset">إعادة الضبط</button></div>' +
+          '<div class="br-row"><span class="br-lbl">تباعد الأسطر</span>' +
+          '<button class="br-chip" type="button" data-sp="1.9">مريح ١٫٩</button>' +
+          '<button class="br-chip" type="button" data-sp="2.15">واسع ٢٫١٥</button></div>') +
       '<div class="br-row"><span class="br-lbl">الوضع</span>' +
         '<button class="br-chip" type="button" data-theme="auto">تلقائي</button>' +
         '<button class="br-chip" type="button" data-theme="light">فاتح</button>' +
@@ -149,6 +156,16 @@
     root.appendChild(scrim); root.appendChild(sheet); root.appendChild(exitBtn);
 
     var pctEl = sheet.querySelector('.br-pct');
+    if (useWheels) {
+      var fsBox = sheet.querySelector('[data-whlbox="fs"]');
+      var lhBox = sheet.querySelector('[data-whlbox="lh"]');
+      if (fsBox) fsBox.innerHTML = window.BAWWhl.html('fs', st.font * 1.4);
+      if (lhBox) lhBox.innerHTML = window.BAWWhl.html('lh', st.spacing * 1.4);
+      window.BAWWhl.init(sheet, function (kind, v) {
+        if (kind === 'fs') { var pct = Math.max(100, Math.min(200, Math.round(v / 1.4))); stepIdx = nearestStep(pct); setFont(pct); }
+        else setSpacing(Math.round((v / 1.4) * 100) / 100);
+      });
+    }
     var sampleEl = sheet.querySelector('.br-sample');
 
     function themeIsDark() {
@@ -161,7 +178,7 @@
       host.setAttribute('data-theme', themeIsDark() ? 'dark' : 'light');
       host.style.setProperty('--br-read', (22 * st.font / 100).toFixed(2) + 'px');
       host.style.setProperty('--br-lh', String(st.spacing));
-      pctEl.textContent = st.font + '%';
+      if (pctEl) pctEl.textContent = st.font + '%';
       sheet.querySelectorAll('[data-sp]').forEach(function (b) { b.setAttribute('aria-pressed', String(parseFloat(b.dataset.sp) === st.spacing)); });
       sheet.querySelectorAll('[data-theme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.theme === st.theme)); });
       sampleEl.style.fontSize = (22 * st.font / 100).toFixed(2) + 'px';
