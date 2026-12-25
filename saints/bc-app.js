@@ -1,6 +1,8 @@
 /* قسم الكتاب المقدس داخل كل القديسين — ريندرر bible-characters متوصّل بالفهرس والأجزاء */
 (function(){
   var D = {}, K = [], P = {}, HEAD = '', IX = {}, loaded = {}, BASE = '';
+  var LINKS_BY_K = {};   /* ٢٥ ديسمبر ٢٠٢٦: خريطة الربط بالسنكسار (شخصية ← تذكارات) */
+  var DEPTH = {chars:{},syn:{}};   /* ٢٥ ديسمبر ٢٠٢٦: هدف الشخصية → الاتجاه → العناصر */
   var HOST = null, ROOT = null;
   function mount(){
     if (ROOT) return ROOT;
@@ -12,6 +14,19 @@
       var V = (document.querySelector('meta[name="app-build"]') || {}).content || '';
       ROOT.innerHTML = '<link rel="stylesheet" href="' + BASE + 'bc.css?v=' + V + '">'
         + '<style>:host{display:block;background:#f5efe3;min-height:100dvh}</style>'
+        + '<style>'
+        + '#bcsec .gpts{margin:8px 0 0;padding-inline-start:20px}'
+        + '#bcsec .gpts li{margin:0 0 6px;font-size:calc(21px*var(--z));line-height:1.6}'
+        + '#bcsec .dwhy{opacity:.85}'
+        + '#bcsec .ev{background:var(--es);border-inline-start:4px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:calc(20px*var(--z));line-height:1.7;margin:0 0 10px}'
+        + '#bcsec .evr{font-weight:700;white-space:nowrap}'
+        + '#bcsec .fb{font-weight:800;margin:10px 0 0;font-family:var(--head);font-size:calc(18px*var(--z))}'
+        + '#bcsec .fb::before{content:"—” "}'
+        + '#bcsec .sec h2 .st{color:#1d5a4e}'
+        + '#bcsec[data-theme="dark"] .sec h2 .st{color:#fff}'
+        + '#bcsec .sec h2 .si{color:#5c4c3c}'
+        + '#bcsec[data-theme="dark"] .sec h2 .si{color:#b9c9cf}'
+        + '</style>'
         + '<div class="bcroot" id="bcsec"></div>';
     }
     return ROOT;
@@ -37,7 +52,12 @@
     K = j.keys || [];
     (j.items||[]).forEach(function(it){ IX[it.k] = it; });
     (j.keys||[]).forEach(function(k){ var it = IX[k]; P[k] = { name: it.n, kick: it.k2, epi: it.e, g: it.g, __c: it.c }; });
-    return j;
+    /* ٢٥ ديسمبر ٢٠٢٦: خريطة السنكسار — ١٠.٧KB، بتتحمّل مع الفهرس فالصفحة بتفتح بلينكاتها */
+    return fetch(BASE + '1-d-links2.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : {}; })
+      .then(function(L){ LINKS_BY_K = L || {}; return j; })
+      .catch(function(){ LINKS_BY_K = {}; return j; })
+      .then(function(j){ return fetch(BASE + '1-e-depth.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ if (d && d.chars) DEPTH = d; return j; }).catch(function(){ return j; }); });
   });
   function chunkOf(k){ return IX[k] ? IX[k].c : 0; }
   function loadChunk(c){
@@ -172,6 +192,10 @@
       return t;
     }).filter(function(x){return x!==scr;}).map(function(x){var t=String(x); if(p.g==='f') t=t.replace('باسمه','باسمها');return '<span class="cbchip">'+esc(t)+'</span>';}).join('');
     var book = scr ? scr.split(' ')[0] : '';
+    /* ٢٥ ديسمبر ٢٠٢٦: لينك السنكسار في نفس صف الشرائح */
+    var synChips = (LINKS_BY_K[k] || []).map(function(x){
+      return '<a class="cbchip" href="#/s/c/' + esc(String(x.i)) + '">في السنكسار · ' + esc(x.d || '') + '</a>';
+    }).join('');
     /* آية مفتاح: لو البيانات مافيهاش آية، نستخدم أول آية من تاب الآيات بدل سطر فاضي */
     var kv = p.verse || ((p.verses&&p.verses[0]) ? ('«'+p.verses[0][1]+'» ('+p.verses[0][0]+')') : '');
     var intro = (p.note ? fact('f-other','ملاحظة', esc(p.note)) : '') + fact('f-name','هويته', esc(p.epi))
@@ -188,7 +212,10 @@
       : '<p class="kempty">لا يوجد قول لأب من الآباء في هذا الاسم؛ والكتاب نفسه سكت عنه بعد موضعه، فلم نُضف شيئًا من عندنا.</p>';
     var vs = (p.verses||[]).map(function(v){return fact('f-refs', v[0], ltrn(esc(v[1])));}).join('');
     var src = (p.sources||[]).map(function(s){return '<p style="margin:0 0 10px">'+ltrn(esc(s))+'</p>';}).join('');
-    var tabs = [['intro','التعريف'],['voice','بكلماته'],['points','النقاط'],['kin','العائلة'],['quotes','الأقوال'],['verses','الآيات'],['src','المصادر']];
+    var DP = (DEPTH.chars||{})[k] || null;   /* ٢٥ ديسمبر ٢٠٢٦: العمق الجديد */
+    var tabs = DP
+      ? [['intro','التعريف'],['goal','هدف الشخصية'],['els','العناصر'],['voice','بكلماته'],['kin','العائلة'],['quotes','الأقوال'],['verses','الآيات'],['src','المصادر']]
+      : [['intro','التعريف'],['voice','بكلماته'],['points','النقاط'],['kin','العائلة'],['quotes','الأقوال'],['verses','الآيات'],['src','المصادر']];
     var tabbar = tabs.map(function(t,i){return '<button class="tab" data-t="'+t[0]+'" aria-current="'+(i===0?'true':'false')+'">'+t[1]+'</button>';}).join('');
     function sec(id, title, sub, inner){
       return '<section class="sec" data-sec="'+id+'" data-open="1"'+(id==='intro'?'':' hidden')+'><h2><button class="sech">'
@@ -207,7 +234,7 @@
       + fig(kv, p.epi)
       +'<div class="ch-hero"><div class="era-tag">'+esc(p.kick)+'</div><h1>'+esc(p.name)+'</h1>'
       +''
-      +'<span class="cbl">'+(p.books?'<span class="cbchip">الأسفار: '+esc(p.books)+'</span>'+(p.other_books?'<span class="cbchip">مذكور في '+(p.other_books==1?'سفر آخر':p.other_books==2?'سفرين آخرين':p.other_books<=10?p.other_books+' أسفار أخرى':p.other_books+' سفرًا آخر')+'</span>':''):(book?'<a class="cbchip" href="#/b/time">'+esc(book)+'</a>':''))+pills+'</span>'
+      +'<span class="cbl">'+(p.books?'<span class="cbchip">الأسفار: '+esc(p.books)+'</span>'+(p.other_books?'<span class="cbchip">مذكور في '+(p.other_books==1?'سفر آخر':p.other_books==2?'سفرين آخرين':p.other_books<=10?p.other_books+' أسفار أخرى':p.other_books+' سفرًا آخر')+'</span>':''):(book?'<a class="cbchip" href="#/b/time">'+esc(book)+'</a>':''))+pills+synChips+'</span>'
       +'</div>'
       +'<div class="acts"><button class="act" id="fv" aria-pressed="false">☆ مفضلة</button>'
       +'<button class="act" id="rd" aria-pressed="false">علّم كمقروءة</button>'
@@ -217,7 +244,21 @@
       + kcard
       + sec('intro','التعريف','هويته · موضعه · آية مفتاحه','<div class="facts">'+intro+'</div>')
       + sec('voice','بكلماته','ما يقوله الكتاب عنه','<div class="secb" style="border:0;background:none;box-shadow:none;padding:0">'+voice+'</div>')
-      + sec('points','النقاط',(p.points||[]).length+' مقطعًا من النص','<div class="facts">'+pts+'</div>')
+      + (DP
+          ? sec('goal','هدف الشخصية','الهدف · الاتجاه','<div class="facts">'
+              + '<div class="fact"><div class="l">هدف الشخصية</div><div class="v"><p>'+esc(DP.aim)+'</p><ul class="gpts">'+(DP.pts||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div></div>'
+              + '<div class="fact"><div class="l">الاتجاه</div><div class="v"><p>'+esc(DP.dir)+'</p>'+(DP.why?'<p class="dwhy">'+esc(DP.why)+'</p>':'')+'</div></div>'
+              + '</div>')
+          + sec('els','العناصر',(DP.els||[]).length+' عنصرًا مجموعة على الاتجاه','<div class="facts">'
+              + (DP.els||[]).map(function(el){
+                  return '<div class="fact"><div class="l">'+esc(el.t)+'</div><div class="v">'
+                    + '<p class="ev">«'+esc(el.v)+'» <b class="evr">('+esc(el.ref)+')</b></p>'
+                    + '<p>'+esc(el.x)+'</p>'
+                    + (el.f ? '<p class="fb">'+esc(el.f)+'</p>' : '')
+                    + '</div></div>';
+                }).join('')
+              + '</div>')
+          : sec('points','النقاط',(p.points||[]).length+' مقطعًا من النص','<div class="facts">'+pts+'</div>'))
       + sec('kin','العائلة','القرابة','<div class="facts">'+kin+'</div>')
       + sec('quotes','الأقوال','أقوال الآباء','<div class="facts">'+qs+'</div>')
       + sec('verses','الآيات',(p.verses||[]).length+' آية','<div class="facts">'+vs+'</div>')
