@@ -4,6 +4,7 @@
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
+#app{min-block-size:100vh;min-block-size:100svh}
 body{font-family:"OccCairo","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.4}
 .wrap{max-width:680px;margin:0 auto;padding:16px 16px 56px}
 .loading{color:var(--mut);text-align:center;padding:40vh 0}
@@ -301,7 +302,7 @@ body{background:#e9dfc9}
   #app .grid.two a.card .nm{font-size:1.15rem!important;padding:11px 8px 13px!important}
 }
 @media(min-width:1000px){.wrap{max-width:860px}}
-.credit{color:var(--mut);font-size:.68rem;text-align:center;margin-top:8px;opacity:.8;line-height:1.7}
+.credit{color:var(--mut);font-size:.68rem;text-align:center;margin-top:8px;line-height:1.7}
 
 
 #app .grid.counted:not(.two) a.row .sub{display:block!important}
