@@ -52,6 +52,13 @@
       (function (box) {
         if (box.__bawWired) return;
         box.__bawWired = 1;
+        /* ٢٥ ديسمبر ٢٠٢٦ — دفاع ذاتي: الستارة كانت بتحط overflow:hidden على البكرة نفسها
+           بأمر inline على أي شاشة أصغر من ٤٢٠ بكسل، فالبكرة تترسم وتظهر لكن مش قادرة تتحرك.
+           البكرة بترجّع حق السكرول لنفسها دايمًا، فمهما كان اللي بيحطها مش هيموتها. */
+        var heal = function () { try { box.style.setProperty("overflow-y", "auto", "important"); box.style.setProperty("overflow-x", "hidden", "important"); } catch (e) { } };
+        heal();
+        try { window.addEventListener("resize", heal); } catch (e) { }
+
         var kind = box.getAttribute('data-whl');
         var sp = SPEC[kind];
         if (!sp) return;
@@ -147,12 +154,16 @@
            الشريط أو بيغيّر مقاس) — بنرجّع البكرة لمكانها بدل ما نكتب أول قيمة. */
         var tmr = null, userTs = -1e9;   /* -1e9: مفيش أي لمسة من المستخدم لسه */
         ['pointerdown', 'touchstart', 'mousedown', 'wheel', 'keydown'].forEach(function (ev) {
-          try { box.addEventListener(ev, function () { userTs = performance.now(); }, { passive: true }); } catch (e) { }
+          try { box.addEventListener(ev, function () { userTs = performance.now(); ready = true; }, { passive: true }); } catch (e) { }
         });
         box.addEventListener('scroll', function () {
-          if (!ready) return;       /* لسه ما اتستّتش — أي سكرول هنا مش من المستخدم */
           if (prog > 0) return;     /* ده سكرول إحنا عملناه */
-          if (userTs < 0 || performance.now() - userTs > 2000) { place(); return; }   /* سكرول مش من المستخدم */
+          /* ٢٥ ديسمبر: `ready` ما بقاش بوابة — لمسة المستخدم بتفعّل البكرة فورًا،
+             وإلا لو الستّ الأول فشل (ارتفاع صفر أو aria مش مضبوط) البكرة تبقى ميتة خالص. */
+          if (userTs < 0 || performance.now() - userTs > 2000) {
+            if (ready) place();     /* سكرول مش من المستخدم: رجّع المكان (بس لو اتستّت) */
+            return;
+          }
           userTs = performance.now();   /* سكرول متتابع من نفس اللمسة — نمدّد النافذة */
           if (tmr) clearTimeout(tmr);
           tmr = setTimeout(function () {
@@ -170,5 +181,5 @@
       })(all[w]);
     }
   }
-  window.BAWWhl = { html: html, init: init };
+  window.BAWWhl = { html: html, init: init, realign: function (root) { var a = (root || document).querySelectorAll('.whl'); for (var i = 0; i < a.length; i++) { if (typeof a[i].__bawSet === 'function') a[i].__bawSet(a[i].getAttribute('aria-valuenow')); } } };
 })();
