@@ -170,7 +170,7 @@
     var s = settings();
     return '<div class="df-toprow bargrid">' +
       '<span class="bargrid-whl" id="bawWheelRow" role="group" aria-label="ضبط الكتابة">' + (window.BAWWhl ? BAWWhl.html('fs', Math.round((s.fs || 100) * 1.4)) : '') + '</span>' +
-      '<a class="df-bk" href="/" aria-label="رجوع إلى بيت أبويا">' + I_BACK + '</a>' +
+      '<a class="df-bk" href="/" aria-label="رجوع إلى بيت أبويا">رجوع' + I_BACK + '</a>' +
       '<img class="df-flaticon" src="icons/icon-192-flat.png" alt="" width="26" height="26">' +
       '<span class="df-cur">الدفاعيات</span>' +
       '<div class="df-tools">' +
