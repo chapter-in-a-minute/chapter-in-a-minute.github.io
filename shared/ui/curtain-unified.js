@@ -272,7 +272,11 @@
     }
     if (!titleOver(c)) return;
     /* ٣) وأخيرًا: خط العنوان درجة أقل */
-    var sizes = ['14px', '13px', '12px', '11px'];   /* ٢٥ ديسمبر ٢٠٢٦: الحد الأدنى ١١px — قرار أبونا لعنوان chapter على ٣٢٠ */
+    /* ٢٥ ديسمبر ٢٠٢٦: الحد الأدنى للخط بقى متغيّر لكل تطبيق (--cu-title-min).
+       الافتراضي ١٢px زي الأصل، وchapter بس بينزل لـ١١px لأنه محتاجها على ٣٢٠. */
+    var minFs = (getComputedStyle(c).getPropertyValue('--cu-title-min') || '').trim();
+    var sizes = ['14px', '13px', '12px'];
+    if (minFs === '11px') sizes.push('11px');
     for (var s = 0; s < sizes.length; s++) {
       S(t, 'font-size', sizes[s]);
       var inner = t.querySelectorAll('h1,span,b,strong,em');

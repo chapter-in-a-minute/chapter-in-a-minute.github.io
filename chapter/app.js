@@ -1241,6 +1241,9 @@ function fitChapterTitle() {
 /* الستارة بتعيد التنسيق على resize/hashchange/fonts.ready — بنعيد الحساب بعدها.
    المراقب بيتأكد إن الستايل النهائي هو بتاعنا ومش بيعمل لوب (بيقارن القيم الأول). */
 function wireTitleFit() {
+    /* ٢٥ ديسمبر ٢٠٢٦: chapter هو التطبيق الوحيد اللي محتاج حد ١١px على ٣٢٠.
+       الباقي بيفضل على الافتراضي ١٢px جوه الستارة. */
+    try { document.documentElement.style.setProperty('--cu-title-min', '11px'); } catch (e5) { }
     var run = function () { fitChapterTitle(); };
     try {
         var hd = document.querySelector('header.top');
