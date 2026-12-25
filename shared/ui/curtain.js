@@ -49,6 +49,9 @@
 
   function clearMin() {
     if (!bar) return;
+    /* ٢٥ ديسمبر ٢٠٢٦ — الستارة الموحّدة (data-cu) بتملك ارتفاعها من CSS،
+       فأي مسح للأنماط المضمّنة عليها بيرجّع التذبذب (٨٨ ↔ ٤٣ ↔ ١٧). */
+    if (bar.hasAttribute("data-cu")) return;
     for (var i = 0; i < MINP.length; i++) bar.style.removeProperty(MINP[i][0]);
     for (var j = 0; j < HIDDEN.length; j++) HIDDEN[j].el.style.removeProperty(HIDDEN[j].prop);
     HIDDEN = [];
