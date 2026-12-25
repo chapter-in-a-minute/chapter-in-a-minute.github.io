@@ -62,7 +62,14 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const scnt = n => n === 1 ? 'عظة واحدة' : (n >= 3 && n <= 10 ? ar(n) + ' عظات' : ar(n) + ' عظة');
   const ls = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  $app.innerHTML = `<div class="wrap">${head('عظات مناسبات', 'الأعياد والمناسبات', HUB_BACK)}<div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(6)}</div></div>`;
+  /* ٢٥ ديسمبر ٢٠٢٦: الستارة كانت بتترسم جوّه .wrap — هامش ٣٠px يمين وشمال و٢٨px من فوق، فزر الرجوع
+     كان واقع على y=28 والستارة عرضها ٣٣٠ مش ٣٩٠. نطلع الستارة بره .wrap والمحتوى يفضل جوّه.
+     (الكلاس الحقيقي للستارة «top bargrid» مش «top» لوحده — ده اللي خلّى المحاولة الأولى ما اشتغلتش.) */
+  const paint = html => {
+    const m = String(html).match(/^\s*(<header class="top[^>]*>[\s\S]*?<\/header>)\s*([\s\S]*)$/);
+    $app.innerHTML = m ? m[1] + '<div class="wrap">' + m[2] + '</div>' : '<div class="wrap">' + html + '</div>';
+  };
+  paint(`${head('عظات مناسبات', 'الأعياد والمناسبات', HUB_BACK)}<div class="grid two">${'<div class="card sk"><span class="sk-l"></span><span class="sk-l s"></span></div>'.repeat(6)}</div>`);
   /* مفتاح التبسيط: لو مش موجود، التطبيق يشتغل زي ما هو بالحرف */
   const LITE = (typeof window !== 'undefined' && window.LITE) || null;
   const DB = (LITE && LITE.base) || '';
@@ -692,7 +699,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     else if (p[0] === 't') h = title(p[1], +p[2]);
     else if (p[0] === 'd') h = sermon(p[1], +p[2], +p[3]);
     else h = home();
-    $app.innerHTML = `<div class="wrap">${h}</div>`;
+    paint(h);
     bindSearch();
     fillWheel();
     applyZoom();
