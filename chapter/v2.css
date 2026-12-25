@@ -626,7 +626,7 @@ body:has(.bar.show) .totop{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .cdxq .qi svg{display:block}
 @media(min-width:700px){
   .cdxphoto{aspect-ratio:auto;height:clamp(360px,54vh,470px)}
-  .cdxphoto::before{content:"";position:absolute;inset:-14px;background:url(icons/hero.jpg) 50% 18%/cover no-repeat;filter:blur(24px) brightness(.62) saturate(.9);transform:scale(1.06)}
+  .cdxphoto::before{content:"";position:absolute;inset:-14px;background:url(icons/hero.webp) 50% 18%/cover no-repeat;filter:blur(24px) brightness(.62) saturate(.9);transform:scale(1.06)}
   .cdxphoto .cdxcover{position:relative;z-index:1}
   .cdxframe{aspect-ratio:auto;inset:10px 10px auto 10px;height:calc(clamp(360px,54vh,470px) - 20px)}
 }
