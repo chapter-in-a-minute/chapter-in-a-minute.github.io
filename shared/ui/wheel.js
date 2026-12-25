@@ -154,7 +154,7 @@
            الشريط أو بيغيّر مقاس) — بنرجّع البكرة لمكانها بدل ما نكتب أول قيمة. */
         var tmr = null, userTs = -1e9;   /* -1e9: مفيش أي لمسة من المستخدم لسه */
         ['pointerdown', 'touchstart', 'mousedown', 'wheel', 'keydown'].forEach(function (ev) {
-          try { box.addEventListener(ev, function () { userTs = performance.now(); if (!ready) place(); ready = true; }, { passive: true }); } catch (e) { }
+          try { box.addEventListener(ev, function () { userTs = performance.now(); ready = true; }, { passive: true }); } catch (e) { }
         });
         box.addEventListener('scroll', function () {
           if (prog > 0) return;     /* ده سكرول إحنا عملناه */
@@ -167,6 +167,7 @@
           userTs = performance.now();   /* سكرول متتابع من نفس اللمسة — نمدّد النافذة */
           if (tmr) clearTimeout(tmr);
           tmr = setTimeout(function () {
+            if (!ready && place()) return;
             var h = rowH();
             if (!h) return;
             var a = items();
