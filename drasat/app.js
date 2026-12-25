@@ -1069,14 +1069,14 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function render() {
     var rt = parse(curHash());
     if (rt.study && (!window.BOOK || window.BOOK.__id !== rt.study)) {
-      view.innerHTML = '<div class="wrap"><p>جارٍ تحميل الدراسة…</p></div>';
+      view.innerHTML = '<div class="wrap vload"><p>جارٍ تحميل الدراسة…</p></div>';
       loadStudy(rt.study).then(function () { render(); }).catch(function () {
         view.innerHTML = '<div class="wrap"><p>مش قادر أحمّل الدراسة.</p></div>';
       });
       return;
     }
     if (!STUDIES && (rt.v === 'cover' || rt.v === 'study')) {
-      view.innerHTML = '<div class="wrap"><p>جارٍ التحميل…</p></div>';
+      view.innerHTML = '<div class="wrap vload"><p>جارٍ التحميل…</p></div>';
       loadStudies().then(function () { render(); });
       return;
     }
