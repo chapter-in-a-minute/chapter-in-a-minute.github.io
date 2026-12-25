@@ -94,8 +94,14 @@
     S(r, 'display', 'flex'); S(r, 'flex-direction', 'row'); S(r, 'flex-wrap', 'nowrap');
     S(r, 'align-items', 'center'); S(r, 'justify-content', 'flex-start');
     S(r, 'direction', 'rtl'); S(r, 'gap', GAP);
-    S(r, 'flex', '1 1 auto'); S(r, 'width', '100%'); S(r, 'max-width', '100%'); S(r, 'height', '100%');
-    S(r, 'padding', '0'); S(r, 'margin', '0'); S(r, 'box-sizing', 'border-box');
+    /* ٢٥ ديسمبر ٢٠٢٦: الصف كان height:100% وmax-height جاي من CSS التطبيقات بيقصّه على ٤٤px،
+       فالصف بيطلع ٤٤ على شريط ٥٦ — والزر ٤٤px بيلزق في أول الصف بدل ما يتوسّط (y=0 بدل 6).
+       وكمان padding:0 كان بيلغي الهامش الجانبي اللي فوقه، فزر الرجوع كان لازق في حرف الشاشة. */
+    S(r, 'flex', '1 1 auto'); S(r, 'width', '100%'); S(r, 'max-width', '100%');
+    S(r, 'height', 'calc(' + H + ' + env(safe-area-inset-top,0px))');
+    S(r, 'max-height', 'none');
+    S(r, 'padding', '0 ' + (innerWidth <= 420 ? 8 : 12) + 'px');
+    S(r, 'margin', '0'); S(r, 'box-sizing', 'border-box');
     S(r, 'background', 'transparent'); S(r, 'border', '0'); S(r, 'box-shadow', 'none');
     S(r, 'overflow', 'visible'); S(r, 'overflow-x', 'clip');
   }
