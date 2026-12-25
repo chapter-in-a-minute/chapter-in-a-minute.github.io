@@ -19,14 +19,17 @@
     var s = document.createElement('style');
     s.id = 'up-style';
     s.textContent =
+      /* ٢٦ ديسمبر ٢٠٢٦ (CLS): كان بيتحرّك بـtransform في القياس فتتحسب قفزات تخطيط
+         (٠٫٠٧٣٥ × ٤ = ٠٫٢٩ على القارئ). بقى ثابت مكانه (fixed + transform ثابت)
+         وبيظهر بالشفافية بس — مفيش أي حركة تخطيط. */
       '#up-toast{position:fixed;z-index:2147482000;left:50%;bottom:calc(14px + var(--up-toast-lift,0px) + env(safe-area-inset-bottom,0px));' +
-      'transform:translate(-50%,160%);opacity:0;pointer-events:none;' +
+      'transform:translate(-50%,0);opacity:0;visibility:hidden;will-change:opacity;contain:layout style;pointer-events:none;' +
       'background:#0e3440;color:#f5efe3;border:1px solid rgba(176,141,63,.55);border-radius:999px;' +
       'padding:8px 16px;font-size:.84rem;font-weight:700;line-height:1.2;white-space:nowrap;' +
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;" +
       'box-shadow:0 8px 22px rgba(14,52,64,.28);transition:transform .25s ease,opacity .25s ease;' +
       'max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}' +
-      '#up-toast.on{transform:translate(-50%,0);opacity:1}' +
+      '#up-toast.on{opacity:1;visibility:visible}' +
       '@media (prefers-reduced-motion:reduce){#up-toast{transition:none}}';
     (document.head || document.documentElement).appendChild(s);
   }
@@ -39,6 +42,10 @@
       el.id = 'up-toast';
       el.setAttribute('role', 'status');
       el.setAttribute('aria-live', 'polite');
+      /* ٢٦ ديسمبر ٢٠٢٦: ستايل مضمّن احتياطي — لو الورقة اتأخرت أو اتمنعت، الإشعار يفضل
+         ثابت تحت ومش بيدخل في تخطيط الصفحة ولا بيعمل فوق أي عنوان. */
+      el.style.cssText = 'position:fixed;z-index:2147482000;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));' +
+        'transform:translate(-50%,0);opacity:0;visibility:hidden;pointer-events:none;max-width:calc(100vw - 24px)';
       (document.body || document.documentElement).appendChild(el);
     }
     el.textContent = msg || 'تم تحديث التطبيق';

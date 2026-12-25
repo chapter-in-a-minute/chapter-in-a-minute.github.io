@@ -6,10 +6,10 @@
 <script>/* perf: on a reader route the two critical stylesheets are external now, so ask for them
    at the very top (they overlap the HTML download) and reuse them when the blocking links are written. */
 if ((location.hash || '').replace(/^#\/?/, '') !== '') {
-  document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf44-20261225-2020">');
+  document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf40-20261225-2350">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-6be04ae">');
 }</script>
-<meta name="app-build" content="hf44-20261225-2020">
+<meta name="app-build" content="hf40-20261225-2350">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -86,17 +86,18 @@ window.__boot = {
       }
       return;
     }
-    if (L.b && L.b[book]) {
-      var bu = 'data/bundle/chapters-' + book + '.json.gz?v=' + L.b[book];
-      window.__boot.pre = { u: bu, p: fetch(bu).catch(function () { return null; }) };
-    }
+    /* ٢٦ ديسمبر ٢٠٢٦ (إصلاح 404): هنا كان بيتطلب data/bundle/chapters-<book>.json.gz —
+       اسم مش موجود في أي نشر (الحزم اسمها chapter-<book>-<ch>، ومن غير s). النتيجة: ٤٠٤ في كل
+       فتحة قارئ لإصحاح مش في hashes.json (٤٦ كتاب من ٧٣ على اللايف). وبما إن الحالة دي معناها
+       إن الإصحاح مش في الفهرس، فمفيش ملف نطلبه أصلًا — بنسكت، والتطبيق يمشي على مساره
+       العادي (sync.js). الفرع اللي فوق (hc[ch] موجود) هو اللي بيطلب الملف الخفيف/الحزمة. */
   }).catch(function () { });
 })();
 </script>
 <!-- ٢٥ ديسمبر ٢٠٢٦ (أداء): خط الآية هو خط عنصر الـLCP نفسه. كان بيوصل بعد الرسم
      فبيحصل رسمة تانية للآية بعد التبديل (ودي اللي كانت بتتحسب LCP). preload بيخليه يوصل مع الـapp.js. -->
-<link rel="preload" as="script" href="app.js?v=hf44-20261225-2020">
-<link rel="preload" as="script" href="sync.js?v=hf44-20261225-2020">
+<link rel="preload" as="script" href="app.js?v=hf40-20261225-2350">
+<link rel="preload" as="script" href="sync.js?v=hf40-20261225-2350">
 <!-- ٢٦ ديسمبر ٢٠٢٦ (أداء · جولة LCP): كان هنا preload لخطوط الهيدر plex700/plex400.
      القياس على ٤٠٠kbps/٤٠٠ms/CPU×4 أظهر إن الـpreload بيدفع ٤٤–٨٨KB قدّام app.js
      فيأخّره، فاتشال: ٣٢٠ LCP 10,136 → 9,272 · ٣٩٠ 9,472 → 8,764 · القارئ ٩,٨٩٦ → ٩,٠٤٨. -->
@@ -111,7 +112,6 @@ window.__boot = {
     .forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='';l.href=u;document.head.appendChild(l);});
 }catch(e){}})();
 </script>
-
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -3293,11 +3293,11 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
    فتحة مباشرة على إصحاح/سفر/بحث (رابط محفوط أو مشارك) بتحتاج الملف الكامل قبل الرسم،
    وإلا القراية بتترسم ناقصة وبتترتب مرة تانية لما توصل (ازاحة كبيرة). البيت مابيتأثرش. */
 if(false)
-document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf44-20261225-2020">');
+document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf40-20261225-2350">');
 </script>
 <script>/* perf: reader-critical CSS is now an external file. Reader routes load it before paint in the same cascade slot; home loads it after first paint. */
 (function () {
-  var u = 'crit-reader.css?v=hf44-20261225-2020';
+  var u = 'crit-reader.css?v=hf40-20261225-2350';
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h !== '') { document.write('<link rel="stylesheet" id="crit-reader" href="' + u + '">'); return; }
   function slot() {
@@ -3336,7 +3336,7 @@ document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf44-20261225-
 
 
 <link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="/shared/ui/curtain-unified.css?v=cu3-20261225-0430">
-<script src="/shared/ui/curtain-unified.js?v=cu5-20261225-2020" defer></script>
+<script src="/shared/ui/curtain-unified.js?v=cu4-20261225-1225" defer></script>
 </head>
 <body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
@@ -3403,8 +3403,15 @@ document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf44-20261225-
 <div id="app"><div class="sk sk-boot" aria-hidden="true" style="padding:16px 16px 0"><div class="skbar"></div><i class="skl" style="width:92%"></i><i class="skl" style="width:78%"></i><i class="skl" style="width:86%"></i><i class="skl" style="width:64%"></i><i class="skl" style="width:80%"></i><i class="skl" style="width:54%"></i><i class="skl" style="width:88%"></i><i class="skl" style="width:70%"></i></div></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
-<script src="sync.js?v=hf44-20261225-2020" defer></script>
-<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script src="app.js?v=hf44-20261225-2020" defer></script><script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
+<script src="sync.js?v=hf40-20261225-2350" defer></script>
+<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script>/* ٢٦ ديسمبر ٢٠٢٦: جزء مسار القراءة بيتحمّل قبل app.js على مسارات #/b/ #/s/ #/t/ بس. */
+(function(){try{if(/^#\/(b|s|t)\b/.test(location.hash)){document.write('<script src="app-reader.js?v=hf43-20261226-0100"><\/script>');}}catch(e){}})();
+</script>
+<script src="app.js?v=hf43-20261226-0100" defer></script>
+<script>/* البيت: الجزء التاني prefetch بعد load — مش بينافس المسار الحرج. */
+(function(){try{if(/^#\/(b|s|t)\b/.test(location.hash))return;
+addEventListener('load',function(){var l=document.createElement('link');l.rel='prefetch';l.href='app-reader.js?v=hf43-20261226-0100';document.head.appendChild(l);});}catch(e){}})();
+</script><script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {
   var u = 'aq.js';
