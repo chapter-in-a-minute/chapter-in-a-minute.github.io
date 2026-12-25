@@ -969,3 +969,39 @@ html[data-rdpart="psalm"]:not([data-theme=dark]):not([data-theme=night]) .readin
   font-weight:700!important;font-size:1em!important;color:inherit!important}
 [data-reader] #brHost #reading .br-article .bd-sech.bd-sech.bd-sech *{box-shadow:none!important;border:0!important;background:none!important}
 [data-reader][data-theme="dark"] #brHost #reading .br-article .bd-sech.bd-sech.bd-sech{border-bottom-color:rgba(250,244,233,.2)!important}
+
+/* ══════════════════════════════════════════════════════════════════
+   ٢٥ ديسمبر ٢٠٢٦ — بالِت عرض الصلوات (٦ أدوار لونية)
+   ١ نص الصلاة · ٢ عنوان القسم · ٣ إرشاد/ثانوي · ٤ القبطي · ٥ علامة المقطع · ٦ التظليل
+   كل لون مقيس على خلفيته بمعيار WCAG: النص ≥ 4.5:1 (AA) نهاري وليلي.
+   النهاري: نص 16.6 · عنوان 9.3 · ثانوي 7.0 · قبطي 9.9 · علامة 6.8 · تظليل 13.0
+   الليلي : نص 14.1 · عنوان 9.9 · ثانوي 8.3 · قبطي 9.7 · علامة 8.6 · تظليل 10.1
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --p-ink:#241d16; --p-head:#7c2d2a; --p-sub:#6a563a; --p-cop:#1c4a46; --p-verse:#7a5410;
+  --p-mark-bg:#f3e2b6; --p-mark-ink:#241d16; --p-rule:rgba(124,45,42,.18);
+  --p-tab-on-bg:#7c2d2a; --p-tab-on-ink:#fdf6e8;
+}
+html[data-theme="night"],html[data-theme="dark"]{
+  --p-ink:#f2e9d9; --p-head:#e8c07a; --p-sub:#c3b39a; --p-cop:#93cfc4; --p-verse:#d9b36a;
+  --p-mark-bg:#46351a; --p-mark-ink:#f7ecd8; --p-rule:rgba(232,192,122,.22);
+  --p-tab-on-bg:#d9b36a; --p-tab-on-ink:#241d16;
+}
+.reading,.reading p{color:var(--p-ink)}
+.reading .bd-sh,.reading .bd-sc,.reading .bd-chev{color:var(--p-head)}
+.reading .bd-sh::before{background:var(--p-head)}
+.reading p.cop{color:var(--p-cop);direction:ltr;text-align:center}
+.reading p.verse{color:var(--p-verse)}
+.reading .note{color:var(--p-sub)}
+.reading .srcbox b,.reading .srcbox span,.reading .srcbox .srcv,.reading .srcbox .srcv .svk{color:var(--p-sub)}
+mark.hl{background:var(--p-mark-bg);color:var(--p-mark-ink)}
+
+/* التابات: أقسام الكتاب السبعة (مقدمة · قراءات · مزامير · الإنجيل · القطع · الإيمان · الختام) */
+.rdpartrow{grid-template-columns:repeat(4,1fr)}
+.rdsvcrow{grid-template-columns:repeat(3,1fr)}
+button.rdpart{font-size:.86rem;padding:9px 3px;color:var(--p-verse);background:var(--card);border-color:var(--bd-goldline)}
+button.rdpart.on,.rdsvcrow button.rdpart.on{background:var(--p-tab-on-bg);color:var(--p-tab-on-ink);border-color:var(--p-tab-on-bg)}
+html[data-theme="night"] button.rdpart,html[data-theme="dark"] button.rdpart{color:var(--p-head);background:#2a1a12;border-color:#8a6a3a}
+html[data-theme="night"] button.rdpart.on,html[data-theme="dark"] button.rdpart.on{background:var(--p-tab-on-bg);color:var(--p-tab-on-ink);border-color:var(--p-tab-on-bg)}
+html[data-theme="night"] .rdsvcrow button.rdpart,html[data-theme="dark"] .rdsvcrow button.rdpart{background:transparent;color:var(--p-sub);border-color:#5a4530}
+@media(max-width:360px){button.rdpart{font-size:.79rem;padding:8px 2px;min-height:44px}}
