@@ -1600,7 +1600,7 @@ function viewIndex() {
   </div>
   <div class="cdxq row3">
     <button class="cq" data-act="fav"><span class="qi" aria-hidden="true">★</span><span>المفضلة</span></button>
-    <button class="cdxfind" id="deep" type="button" aria-label="ابحث داخل النصوص والنقاط في كل الأسفار" title="ابحث داخل النصوص والنقاط في كل الأسفار"><span class="qi" aria-hidden="true">⌕</span><span class="lb">بحث شامل</span></button>
+    <button class="cdxfind" id="deep" type="button" aria-label="بحث شامل — ابحث داخل النصوص والنقاط في كل الأسفار" title="بحث شامل — ابحث داخل النصوص والنقاط في كل الأسفار"><span class="qi" aria-hidden="true">⌕</span><span class="lb">بحث شامل</span></button>
     <button class="cq" data-act="upd"><span class="qi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v4.2h-4.2"/></svg></span><span>حدث الآن</span></button>
   </div>
   ${fl.length ? `<h2 id="favsec">★ المفضلة <span class="cap">${ar(fl.length)}</span></h2><div class="grid">${fl.map(({ b, c }) => `<a class="card" href="#/b/${b.id}/${ck(c)}"><span class="nm">${esc(b.name)} · ${ar(c.n)}</span><span class="dt">${esc(c.t || (ar(c.c) + ' نقطة'))}</span></a>`).join('')}</div>` : ''}
@@ -2444,7 +2444,8 @@ function vChipsMount(b, n) {
                 const m = document.createElement('button');
                 m.type = 'button';
                 m.className = 'vchip vchip-more';
-                m.textContent = '+' + ar(rest.length);
+                /* ٢٥ ديسمبر ٢٠٢٦ (أبونا): «العدد أقل من الواقع» — كان بيعدّ الأنواع الباقية (٢) مش عناصرها (٧). */
+                m.textContent = '+' + ar(rest.reduce(function (n, g) { return n + g.items.length; }, 0));
                 m.setAttribute('aria-label', 'عناصر أخرى في الآية ' + ar(vn));
                 m.onclick = (e) => { e.preventDefault(); e.stopPropagation(); vOpenMore(b, n, vn, rest); };
                 row.appendChild(m);
@@ -2522,6 +2523,47 @@ function buildCompanion(art, b, n, ch, data, i) {
   if (sc) { sc.style.setProperty('padding-left', '16px', 'important'); sc.style.setProperty('padding-right', '16px', 'important'); }
   document.documentElement.setAttribute('data-chp-panes', '1');
 }
+/* ٢٥ ديسمبر ٢٠٢٦ (أبونا): «زر إظهار الترجمة ناقص».
+   الزر كان جوّه .rtools، والقارئ بيخفي .rtools بالكامل — فالزر كان موجود في الـDOM ومش ظاهر.
+   هنا بنحطه في صف أدوات القارئ نفسه، وبيكلّم نفس الحالة المحفوظة (ekhah-kjv.v1). */
+function mountKjvToggle(host) {
+  if (!host) return;
+  var list = document.getElementById('vlist');
+  if (!list || !list.querySelector('.kjvt')) return;
+  var tools = host.querySelector('.br-tools');
+  if (!tools || tools.querySelector('#brkjv')) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'br-btn kjvbtn';
+  b.id = 'brkjv';
+  function paintKjv() {
+    b.classList.toggle('on', !!kjvOn);
+    b.setAttribute('aria-pressed', String(!!kjvOn));
+    b.setAttribute('aria-label', kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية');
+    b.innerHTML = IC_KJV + '<span>' + (kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة') + '</span>';
+    list.classList.toggle('kjv-on', !!kjvOn);
+    /* inline بـ!important: قاعدة reader.css `[data-reader] .br-article .kjvt{display:block!important}`
+       بتغلب أي قاعدة في الورقة، والـinline هو اللي بيغلبها. */
+    [].slice.call(list.querySelectorAll('.kjvt')).forEach(function (s) {
+      s.style.setProperty('display', kjvOn ? 'block' : 'none', 'important');
+    });
+    var old = document.getElementById('kjvbtn');
+    if (old) {
+      old.classList.toggle('on', !!kjvOn);
+      old.setAttribute('aria-pressed', String(!!kjvOn));
+      old.innerHTML = IC_KJV + '<span>' + (kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة') + '</span>';
+    }
+  }
+  b.onclick = function (e) {
+    e.preventDefault(); e.stopPropagation();
+    kjvOn = !kjvOn;
+    store.set('ekhah-kjv.v1', kjvOn);
+    paintKjv();
+  };
+  paintKjv();
+  var more = tools.lastElementChild;
+  tools.insertBefore(b, more || null);
+}
 function mountChapterReader(b, n, cnum, data, i, ch) {
   if (chReaderOld() || !window.BAReader) return;
   var main = document.querySelector('#app main');
@@ -2565,12 +2607,15 @@ function mountChapterReader(b, n, cnum, data, i, ch) {
     prev: { disabled: !prevN, href: prevN ? '#/b/' + b.id + '/' + prevN : null, label: 'الإصحاح السابق' },
     next: { disabled: !nextN, href: nextN ? '#/b/' + b.id + '/' + nextN : null, label: 'الإصحاح التالي' },
     actions: { search: true, share: true },
+    /* ٢٥ ديسمبر ٢٠٢٦ (أبونا): بكرة التكبير في ورقة القارئ نفس بكرة شريط التطبيق */
+    wheels: true,
     article: art,
     onPrev: function () { if (prevN) location.hash = '#/b/' + b.id + '/' + prevN; },
     onNext: function () { if (nextN) location.hash = '#/b/' + b.id + '/' + nextN; }
   });
   /* التابّات بقت محتوى جوه القارئ: نرفع شفافيتها بالـinline لأن قاعدة appbar.js
      (html[data-ui] .tabs{opacity:0!important}) بتكسب على أي قاعدة في الورقة. */
+  mountKjvToggle(host);
   var tbEl = art.querySelector('.tabs');
   if (tbEl) {
     tbEl.style.setProperty('opacity', '1', 'important');

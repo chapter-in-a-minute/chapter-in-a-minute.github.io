@@ -25,3 +25,16 @@ header.top .barwhl .whl .whl-in > span{font-size:12px}
    (نفس حل ≤٣٦٠ اللي كان موجود) — قيمة واحدة ظاهرة، ومفيش تراكب. */
 header.top .barwhl .whl{height:26px!important;overflow-y:auto!important;overflow-x:hidden!important}
 header.top .barwhl .whl .whl-in{padding:0!important}
+
+/* ٢٥ ديسمبر ٢٠٢٦ (أبونا): «بكرات التكبير مش موحدة».
+   ورقة القارئ بقت تستخدم نفس بكرة التطبيق المشتركة (BAWWhl)، وورقة «ضبط الكتابة» القديمة
+   كانت لسه ٧٢px (٣ صفوف) — الاتنين بقوا نفس بكرة الشريط: صف واحد ٢٦px بنفس العرض والخط. */
+.br-whlrow{justify-content:space-between!important}
+.br-whlbox{display:inline-flex;align-items:center;gap:2px}
+.br-whlbox .whl,
+.zsh .zrow .whl{height:26px!important;overflow-y:auto!important;overflow-x:hidden!important;color:inherit}
+.br-whlbox .whl{width:54px;min-width:54px;max-width:54px}
+.br-whlbox .whl .whl-in,
+.zsh .zrow .whl .whl-in{padding:0!important}
+.br-whlbox .whl .whl-in>span,
+.zsh .zrow .whl .whl-in>span{font-size:12px}
