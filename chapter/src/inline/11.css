@@ -1,6 +1,6 @@
 /* شيب الآيات — ٢٠ ديسمبر ٢٠٢٦ */
-#vlist .vchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;font-size:12.5px;line-height:1;text-align:start}
-#vlist .vchip{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;border:1px solid var(--hair,#d9c9a3);
+#vlist .vchips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;font-size:11.5px;line-height:1;text-align:start}
+#vlist .vchip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;border:1px solid var(--hair,#d9c9a3);
   background:var(--paper,#FAF7F1);color:var(--wine,#672035);font-weight:700;text-decoration:none;white-space:nowrap;
   font-family:var(--font-pt),inherit}
 #vlist .vchip:active{transform:scale(.97)}
@@ -92,3 +92,15 @@ footer, .appcredit{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))!i
     flex:1 1 calc(33.333% - 7px)!important;min-width:calc(33.333% - 7px)!important;max-width:none!important;width:auto!important;
   }
 }
+
+/* ٢٥ ديسمبر ٢٠٢٦ (أبونا): «الشرائح تحت الآيات حجمها كبير» — كانت ٤٤px ارتفاعًا و١٦٫٨px خطًّا
+   (قاعدة html[data-ui=v2] .vchip كانت بتفرض --fs-meta). صغرناها لحبة ٢٦px وخط ١١٫٥px،
+   ونفس الشكل في الوضعين. */
+html[data-ui="v2"] #vlist .vchip{
+  font-size:11.5px!important;
+  line-height:18px!important;
+  min-height:26px!important;
+  padding:3px 8px!important;
+  font-weight:600!important;
+}
+#vlist .vchip-more{font-size:11.5px!important;min-height:26px!important;padding:3px 8px!important}
