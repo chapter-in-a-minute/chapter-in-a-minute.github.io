@@ -28,7 +28,9 @@
     var now = current();
     if (!now) return;
     var url = location.origin + location.pathname + (location.search || '');
-    fetch(url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (r) {
+    /* ٢٥ ديسمبر ٢٠٢٦: cache:'no-cache' مش كفاية — الـSW بيرد من الكاش بتاعه.
+       الهيدر ده بيخلي الـSW يروح للشبكة الأول (ومعاه بيصلّح نسخة القشرة). */
+    fetch(url, { cache: 'no-store', credentials: 'same-origin', headers: { 'X-Build-Check': '1' } }).then(function (r) {
       return r && r.ok ? r.text() : '';
     }).then(function (html) {
       if (!html) return;
