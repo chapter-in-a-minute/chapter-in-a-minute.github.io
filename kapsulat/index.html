@@ -1595,7 +1595,7 @@ html[data-theme="night"] #backPill::before{color:#E5BD6A!important;-webkit-text-
 (function(){
   function dark(){var t=(document.documentElement.getAttribute('data-theme')||'').toLowerCase();return t==='dark'||t==='night';}
   function paint(){
-    var c=dark()?'#E8C98A':'#1F1B18';
+    var c=dark()?'#E8C98A':'#FBF3E6';
     var sp=document.querySelectorAll('#bawWheelRow .whl-in>span');
     for(var i=0;i<sp.length;i++){sp[i].style.setProperty('color',c,'important');sp[i].style.setProperty('-webkit-text-fill-color',c,'important');}
   }
