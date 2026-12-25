@@ -2,7 +2,7 @@
 header.top .barwhl{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
 /* ٢٥ ديسمبر ٢٠٢٦ — بكرة واحدة ٤٢×٢٦ في كل الشاشات (الرئيسية والقارئ، نهاري وليلي).
    المقاس ما يتغيّرش مع العرض: ٤٢ عرض × ٢٦ ارتفاع، والعنصر الداخلي ٢٤. */
-header.top{--cu-whl-w:42px;--cu-whl-min:42px;--cu-title-wrap:1}
+header.top{--cu-whl-w:42px;--cu-whl-min:42px}
 header.top .barwhl .whl{height:26px;width:42px;min-width:42px;max-width:42px;flex:0 0 42px;color:#f7e6c2}
 header.top .barwhl .whl .whl-in > span{font-size:12px}
 /* شاشات ضيقة (≤٣٦٠): البكرة صف واحد بس — القيمة الحالية ظاهرة ولسه بتتسحب باللمس */

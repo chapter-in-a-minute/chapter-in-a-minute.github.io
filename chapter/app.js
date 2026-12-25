@@ -568,6 +568,20 @@ function sheet() {
     shW.querySelector('.shx').onclick = closeSheet;
     return shW;
 }
+/* 2026-12-26 (عيب تنقّل): فتح شيت/لوحة جوه التطبيق كان بيغيّر المحتوى من غير history entry،
+   فزرار الرجوع بتاع الموبايل كان بيخرج من الموقع (about:blank). كل فتحة بقت بتضيف entry،
+   وpopstate بيقفل اللي مفتوح. الزرار الداخلي (رجوع/تم) زي ما هو — لو المستخدم قفله بنفسه
+   بيفضل entry زيادة، وده معناه إن الرجوع بعد كده بيقفل حاجة مقفولة مش بيخرج من الموقع. */
+const __views = [];
+function viewOpen(close) {
+    try { history.pushState({ ekhahView: 1 }, ''); } catch (e) { return; }
+    if (typeof close === 'function') __views.push(close);
+}
+addEventListener('popstate', function () {
+    const close = __views.pop();
+    if (close) { try { close(); } catch (e) { } }
+});
+
 function closeSheet() { if (shW) shW.classList.remove('open'); }
 async function openRef(bid, ch, range) {
     const el = sheet();
@@ -598,6 +612,7 @@ function openVerse(b, n, vn) {
     el.querySelector('.sht').textContent = b.name + ' ' + arsc(n) + ': ' + arsc(vn);
     el.querySelector('.shc').innerHTML = '<p class="cap">جارٍ التحميل…</p>';
     const shfEl = el.querySelector('.shf'); shfEl.innerHTML = ''; shfEl.onclick = null;
+    if (!el.classList.contains('open')) viewOpen(closeSheet);
     el.classList.add('open');
     getChapter(b, n).then(c => {
         const v = c && (c.v || []).find(x => +x.n === +vn);
@@ -642,6 +657,7 @@ function openVerse(b, n, vn) {
     }).catch(() => { el.querySelector('.shc').innerHTML = '<p class="cap">تعذّر تحميل هذه الآية.</p>'; });
 }
 function openSrc(i) {
+    viewOpen(closeSheet);
     const n = NOTES && NOTES[i];
     if (!n) return;
     const el = sheet();
@@ -1115,6 +1131,120 @@ function skeletonHTML() {
     return '<p class="cap" role="status">جارٍ التحميل…</p><div class="sk" aria-hidden="true"><div class="skbar"></div>' +
         ws.map(w => '<i class="skl" style="width:' + w + '%"></i>').join('') + '</div>';
 }
+/* 2026-12-26 (عيب مقاس): الستارة بتحسب ملاءمة العنوان بـscrollWidth على عنصر العنوان نفسه،
+   وده بيفشل لما العنوان inline جوه غلاف مقصوص — النتيجة إن النص يتقص («إصحاح × رقيقة»).
+   هنا بنقيس عرض النص الحقيقي بـRange ونختار: سطر واحد بأكبر خط يدخل، أو سطرين والمربع يكبر.
+   ممنوع أي قص: لو ما دخلش في سطرين بأصغر خط، بنصغّر لحد ما يدخل. */
+function measureTitleWidth(el, text, size) {
+    try {
+        var span = document.createElement('span');
+        var cs = getComputedStyle(el);
+        span.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:nowrap;visibility:hidden;' +
+            'font-family:' + cs.fontFamily + ';font-weight:' + cs.fontWeight + ';letter-spacing:' + cs.letterSpacing + ';' +
+            'font-size:' + size + 'px';
+        span.textContent = text;
+        document.body.appendChild(span);
+        var w = span.getBoundingClientRect().width;
+        span.remove();
+        return w;
+    } catch (e) { return 0; }
+}
+function applyTitleFit(h1) {
+    if (!h1 || !h1.__fit) return;
+    var want = h1.__fit, cur = h1.style;
+    for (var k in want) {
+        if (cur.getPropertyValue(k) !== want[k] || cur.getPropertyPriority(k) !== 'important') {
+            cur.setProperty(k, want[k], 'important');
+        }
+    }
+    var wrap = h1.parentElement;
+    if (wrap && wrap.tagName !== 'HEADER') {
+        wrap.style.setProperty('height', 'auto', 'important');
+        wrap.style.setProperty('max-height', 'none', 'important');
+        wrap.style.setProperty('min-height', '0', 'important');
+        wrap.style.setProperty('overflow', 'visible', 'important');
+    }
+}
+function fitChapterTitle() {
+    try {
+        var hd = document.querySelector('header.top');
+        if (!hd) return;
+        var h1 = hd.querySelector('[data-cu-role="title"]') || hd.querySelector('.ttlwrap h1') || hd.querySelector('h1');
+        if (!h1) return;
+        var cell = h1.closest('.cu-cell') || h1.parentElement;
+        if (!cell) return;
+        var wrap = h1.parentElement;
+        var avail = Math.round(cell.getBoundingClientRect().width) - 1;
+        if (avail < 24) return;
+        var text = (h1.textContent || '').trim();
+        if (!text) return;
+        /* 2026-12-26: خط Aref Ruqaa تحت 14px بيفقد علامات الحروف (إ تبان «!» و د تبان «ر»)،
+           فممنوع نصغّر تحت 14px. الترتيب: سطر واحد 16/15/14، وبعدها سطرين 16/15/14،
+           والشريط بيكبر لو السطرين مش داخلين. */
+        var CANDS = [[16, 0], [15, 0], [14, 0], [16, 1], [15, 1], [14, 1]];
+        var best = null, fit = null;
+        for (var i = 0; i < CANDS.length; i++) {
+            var fs = CANDS[i][0], two = !!CANDS[i][1];
+            var lh = two ? 1.3 : 1.45;
+            var want = {
+                'font-size': fs + 'px',
+                'line-height': String(lh),
+                'white-space': two ? 'normal' : 'nowrap',
+                'overflow': 'visible',          /* ممنوع أي قص: العرض مضمون بالقياس */
+                'text-overflow': 'clip',
+                'display': 'block',
+                'height': 'auto',
+                'max-height': 'none',
+                'margin': '0'
+            };
+            h1.__fit = want;
+            applyTitleFit(h1);
+            if (wrap && wrap !== hd) {
+                wrap.style.setProperty('height', 'auto', 'important');
+                wrap.style.setProperty('max-height', 'none', 'important');
+                wrap.style.setProperty('min-height', '0', 'important');
+                wrap.style.setProperty('overflow', 'visible', 'important');
+            }
+            var r = h1.getBoundingClientRect();
+            var line = fs * lh;
+            var ok = two
+                ? (r.height <= line * 2 + 3 && r.width <= avail + 1)
+                : (measureTitleWidth(h1, text, fs) <= avail);
+            best = { fs: fs, two: two, lh: lh };
+            if (ok) { fit = best; break; }
+        }
+        if (!fit) fit = best;                    /* أسوأ حالة: 14px سطرين */
+        /* الشريط يكبر لو السطرين محتاجين مساحة أكبر (المربع بيكبر زي ما اتطلب) */
+        try {
+            var need = Math.ceil(fit.fs * fit.lh * (fit.two ? 2 : 1)) + 16;
+            var rootEl = document.documentElement;
+            if (need > 56) rootEl.style.setProperty('--cu-h', need + 'px');
+            else rootEl.style.removeProperty('--cu-h');
+        } catch (e2) { }
+    } catch (e) { }
+}
+
+/* الستارة بتعيد التنسيق على resize/hashchange/fonts.ready — بنعيد الحساب بعدها.
+   المراقب بيتأكد إن الستايل النهائي هو بتاعنا ومش بيعمل لوب (بيقارن القيم الأول). */
+function wireTitleFit() {
+    var run = function () { fitChapterTitle(); };
+    try {
+        var hd = document.querySelector('header.top');
+        if (hd && !hd.__titleFitMO) {
+            hd.__titleFitMO = new MutationObserver(function () {
+                var h1 = hd.querySelector('[data-cu-role="title"]') || hd.querySelector('h1');
+                if (!h1) return;
+                if (h1.__fit) applyTitleFit(h1);   /* الستارة كتبت ستايل جديد: نرجّع بتاعنا */
+                else run();
+            });
+            hd.__titleFitMO.observe(hd, { subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+        }
+    } catch (e) { }
+    addEventListener('resize', run);
+    addEventListener('orientationchange', run);
+    setTimeout(run, 0); setTimeout(run, 400); setTimeout(run, 1500); setTimeout(run, 3000);
+}
+
 function shell(title, body, back, home) {
     document.body.classList.remove('p2');
     const ttlHref = back || (HOME === location.pathname ? '/' : HOME);   /* في الجذر: رجوع للمدخل */
@@ -1172,6 +1302,7 @@ function shell(title, body, back, home) {
     mountTop();
     mountZfab();
     if (updateReady) showUpd();
+    try { wireTitleFit(); } catch (e) { }
 }
 
 // ---------- reading-tools sheet (font size + line spacing) ----------
@@ -1279,6 +1410,7 @@ function closeTfWhoSheet() {
     document.documentElement.style.overflow = '';
 }
 function openZSheet() {
+    viewOpen(closeZSheet);
     let d = document.getElementById('zsh');
     if (!d) {
         d = document.createElement('div');

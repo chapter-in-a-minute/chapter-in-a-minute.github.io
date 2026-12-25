@@ -6,10 +6,10 @@
 <script>/* perf: on a reader route the two critical stylesheets are external now, so ask for them
    at the very top (they overlap the HTML download) and reuse them when the blocking links are written. */
 if ((location.hash || '').replace(/^#\/?/, '') !== '') {
-  document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf40-20261225-2350">');
+  document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf41-20261225-1832">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-6be04ae">');
 }</script>
-<meta name="app-build" content="hf40-20261225-2350">
+<meta name="app-build" content="hf41-20261225-1832">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -95,8 +95,8 @@ window.__boot = {
 </script>
 <!-- ٢٥ ديسمبر ٢٠٢٦ (أداء): خط الآية هو خط عنصر الـLCP نفسه. كان بيوصل بعد الرسم
      فبيحصل رسمة تانية للآية بعد التبديل (ودي اللي كانت بتتحسب LCP). preload بيخليه يوصل مع الـapp.js. -->
-<link rel="preload" as="script" href="app.js?v=hf40-20261225-2350">
-<link rel="preload" as="script" href="sync.js?v=hf40-20261225-2350">
+<link rel="preload" as="script" href="app.js?v=hf41-20261225-1832">
+<link rel="preload" as="script" href="sync.js?v=hf41-20261225-1832">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -2725,7 +2725,7 @@ header .whl .whl-in,
 .bargrid-whl .whl .whl-in{ padding:0 }
 /* chapter/wheels.css */
 header.top .barwhl{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
-header.top{--cu-whl-w:42px;--cu-whl-min:42px;--cu-title-wrap:1}
+header.top{--cu-whl-w:42px;--cu-whl-min:42px}
 header.top .barwhl .whl{height:26px;width:42px;min-width:42px;max-width:42px;flex:0 0 42px;color:#f7e6c2}
 header.top .barwhl .whl .whl-in > span{font-size:12px}
 @media (max-width:360px){
@@ -2980,7 +2980,9 @@ html:not([data-cu-app="bida3"]):not([data-cu-app="defa3iyat"]) header.top{
   height:calc(var(--cu-h,56px) + env(safe-area-inset-top,0px))!important;
   min-height:calc(var(--cu-h,56px) + env(safe-area-inset-top,0px))!important;
   max-height:calc(var(--cu-h,56px) + env(safe-area-inset-top,0px))!important;
-  overflow:hidden!important;
+  /* 2026-12-26: overflow:hidden كان بيقص صواعد خط Aref Ruqaa — «إ» تبان «!» و«د» تبان «ر».
+     الشريط مش محتاج قص: مفيش حاجة فيه بتطلع بره (scrollWidth = العرض بالظبط). */
+  overflow:visible!important;
   box-sizing:border-box!important;
 }
 html body [data-cu][data-cu-tight][data-cu-tight]{
@@ -3276,11 +3278,11 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
    فتحة مباشرة على إصحاح/سفر/بحث (رابط محفوط أو مشارك) بتحتاج الملف الكامل قبل الرسم،
    وإلا القراية بتترسم ناقصة وبتترتب مرة تانية لما توصل (ازاحة كبيرة). البيت مابيتأثرش. */
 if(false)
-document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf40-20261225-2350">');
+document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf41-20261225-1832">');
 </script>
 <script>/* perf: reader-critical CSS is now an external file. Reader routes load it before paint in the same cascade slot; home loads it after first paint. */
 (function () {
-  var u = 'crit-reader.css?v=hf40-20261225-2350';
+  var u = 'crit-reader.css?v=hf41-20261225-1832';
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h !== '') { document.write('<link rel="stylesheet" id="crit-reader" href="' + u + '">'); return; }
   function slot() {
@@ -3386,8 +3388,8 @@ document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf40-20261225-
 <div id="app"><div class="sk sk-boot" aria-hidden="true" style="padding:16px 16px 0"><div class="skbar"></div><i class="skl" style="width:92%"></i><i class="skl" style="width:78%"></i><i class="skl" style="width:86%"></i><i class="skl" style="width:64%"></i><i class="skl" style="width:80%"></i><i class="skl" style="width:54%"></i><i class="skl" style="width:88%"></i><i class="skl" style="width:70%"></i></div></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
-<script src="sync.js?v=hf40-20261225-2350" defer></script>
-<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script src="app.js?v=hf40-20261225-2350" defer></script><script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
+<script src="sync.js?v=hf41-20261225-1832" defer></script>
+<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script src="app.js?v=hf41-20261225-1832" defer></script><script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {
   var u = 'aq.js';
@@ -3507,5 +3509,85 @@ function upd(){t=0;var y=window.pageYOffset||0,d=y-last;
  last=y;}
 window.addEventListener("scroll",function(){if(!t){t=1;(window.requestAnimationFrame||function(f){setTimeout(f,16)})(upd);}},{passive:true});
 })();</script>
+<style id="fix-20261226">
+/* 2026-12-26: عيب مقاس على 320/390 — سطرا الكارت (عهد قديم/عهد جديد) كانوا بيلفّوا ويطلعوا
+   ~23px بره صندوقهم ويدخلوا في اللي تحتهم. القاعدة اللي كانت بتغلب هي:
+   v2.css:4797 (ونفسها في crit-v2 و crit-reader) بالسلكتور
+   `html body #app#app#app#app#app#app .ctarow .cdxcta .n` = 6 IDs + 3 كلاسات + !important،
+   وبتفرض white-space:normal و overflow:visible و text-overflow:clip.
+   بنكسبها بزيادة كلاس واحد (.l1/.l2) = 6 IDs + 4 كلاسات، وبنفس الترتيب في آخر الصفحة.
+   النتيجة: سطر واحد لكل بند ونقط في الآخر بدل القص. */
+html body #app#app#app#app#app#app .ctarow .cdxcta .n.l1,
+html body #app#app#app#app#app#app .ctarow .cdxcta .n.n2.l2{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  line-clamp:2!important;
+  overflow:hidden!important;
+  white-space:normal!important;
+  text-overflow:ellipsis!important;
+  max-height:none!important;
+}
+html body #app#app#app#app#app#app .ctarow .cdxcta .t{min-width:0!important;overflow:hidden!important}
+
+/* 2026-12-26 (نزيف 2.5px): بكرة تباعد السطور بتكبّر المحدد بترانسفورم scale(1.12)
+   فالـspan.on (٤٢px) بيطلع ٤٧px وبيزيد ٢٫٥px على كل جنب بره مساره.
+   من غير تكبير أفقي: scaleY بس — المحدد بيفضل مميز ورأسيًا زي ما هو، ومفيش نزيف. */
+html body header.top .barwhl .whl .on,
+html body header.top .barwhl .whl .on[style]{
+  transform:scaleY(1.12)!important;
+  transform-origin:center center!important;
+}
+
+/* 2026-12-26 (بند ٢): العمود النصي في الكارت ضيق (٧٨px على ٣٢٠) فسطرين بخط ١٦٫٢px
+   مش بيكفّوا. درجة أصغر على الشاشات الضيقة + قص سطرين بنقط. */
+@media (max-width:430px){
+  html body #app#app#app#app#app#app .ctarow .cdxcta .n.l1,
+  html body #app#app#app#app#app#app .ctarow .cdxcta .n.l2{font-size:13px!important;line-height:1.35!important}
+}
+@media (max-width:360px){
+  html body #app#app#app#app#app#app .ctarow .cdxcta .n.l1,
+  html body #app#app#app#app#app#app .ctarow .cdxcta .n.l2{font-size:12px!important}
+}
+/* 2026-12-26 (بند ٣): صف «تقدّمك في القراءة» أعرض من الكارت (١٢٥ في ١١٢ على ٣٢٠)
+   فكان بيطلع شمال بره الحافة ويتقص. بنسمح للصف يلف. */
+html body #app#app#app#app#app#app .ctarow>.pbar .r{flex-wrap:wrap!important;row-gap:2px!important}
+html body #app#app#app#app#app#app .ctarow>.pbar .r2{min-width:0!important;max-width:100%!important}
+html body #app#app#app#app#app#app .ctarow>.pbar .rt{min-width:0!important}
+
+@media (max-width:360px){
+  /* «تقدّمك في القراءة» أعرض من عمود الكارت الضيق (١٢٣ في ١١٢) — درجة أصغر بدل القص */
+  html body #app#app#app#app#app#app .ctarow>.pbar .rt{font-size:15.5px!important}
+}
+
+@media (max-width:360px){
+  /* الرقم واخد ٦٤px من ١١٢ فبيزقّ اسم العهد بره — بنصغّر الرقم ويقصّ الاسم بنقط */
+  html body #app#app#app#app#app#app .ctarow>.pbar .r b{font-size:15px!important}
+  html body #app#app#app#app#app#app .ctarow>.pbar .rl{font-size:9px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
+
+@media (max-width:360px){
+  /* اسم العهد سطر لوحده فوق الرقم، والرقم تحته بعرض الكارت (طلب ٢٦/١٢) */
+  html body #app#app#app#app#app#app .ctarow>.pbar .r2{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    gap:0!important;width:100%!important;min-width:0!important}
+  html body #app#app#app#app#app#app .ctarow>.pbar .rl{
+    font-size:9.5px!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+  html body #app#app#app#app#app#app .ctarow>.pbar .r b{
+    font-size:15px!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
+  html body #app#app#app#app#app#app .ctarow>.pbar .r{flex-wrap:wrap!important;row-gap:1px!important}
+}
+
+@media (max-width:360px){
+  /* نفس المعالجة لصف العهد الجديد (.prow2): اسم سطر لوحده فوق الرقم */
+  html body #app#app#app#app#app#app .ctarow>.pbar .prow2{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    justify-content:flex-start!important;gap:0!important;width:100%!important;min-width:0!important}
+  html body #app#app#app#app#app#app .ctarow>.pbar .prow2 span{
+    font-size:9.5px!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
+  html body #app#app#app#app#app#app .ctarow>.pbar .prow2 b{
+    font-size:15px!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
+}
+</style>
 </body>
 </html>
