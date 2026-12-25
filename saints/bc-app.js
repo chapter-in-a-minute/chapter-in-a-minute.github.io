@@ -33,6 +33,8 @@
         + '#bcsec[data-theme="dark"] .card .nm{color:#f3ece0!important}'
         + '#bcsec[data-theme="dark"] .card .bk{color:#e4c68b!important}'
         + '#bcsec[data-theme="dark"] .tn{--es:#16232a;--e:hsl(var(--h) 40% 24%);--e2:hsl(var(--h) 42% 32%);--et:hsl(var(--h) 62% 72%)}'
+        + '#bcsec .back{background:#fff!important;border:1px solid rgba(176,141,63,.55)!important;color:#6d2230!important;border-radius:999px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;padding:0 16px!important;text-decoration:none!important;font-weight:700!important}'
+        + '#bcsec[data-theme="dark"] .back{background:#13242b!important;border-color:rgba(217,179,106,.45)!important;color:#f3ece0!important}'
         + '</style>'
         + '<div class="bcroot" id="bcsec"></div>';
       syncTheme();
