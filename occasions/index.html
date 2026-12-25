@@ -186,8 +186,8 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
                ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
  }
  addEventListener('error',function(ev){var t=ev&&ev.target;if(!t||t===window||!t.tagName)return;
-  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;setTimeout(fail,300)},true);
- setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
+  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;void 0},true);
+ /* 25 Dec 2026 (owner): removed automatic 5s cache wipe */
 }catch(e){}})();
 /* <<<end heal-scope>>> */
 </script>
