@@ -80,13 +80,13 @@ body.p2 main .pt .ptx,body.p2 main .pt .pt-origin{line-height:var(--v7-lh)}
 }
 
 /* ===== جسر: شريط إصحاح ≤ ٥٠px (بند v7) ===== */
-html body header.top{
+html body header.top:not([data-cu]){
   height:var(--v7-bar,48px)!important;min-height:0!important;padding:3px 0!important;
   overflow:hidden!important;align-items:center!important;
 }
 /* قرار ٢٠ ديسمبر: مفيش تطبيق ترويسته تتغيّر قبل ما أبونا يقرر.
    الـ٤٨px مقاس ومتأكد في إصحاح وقديسين بس؛ أي تطبيق تاني بياخد ارتفاعه الطبيعي. */
-html[data-v7app]:not([data-v7app="chapter"]):not([data-v7app="saints"]) body header.top{
+html[data-v7app]:not([data-v7app="chapter"]):not([data-v7app="saints"]) body header.top:not([data-cu]){
   height:auto!important;min-height:0!important;overflow:visible!important;
 }
 html body header.top .wrap{gap:6px!important;align-items:center!important;padding:0 10px!important}
@@ -147,7 +147,7 @@ html body #app .sermon{gap:0!important}
 
 /* مناسبات: الترويسة فيها شعار كبير (٨٤px) + عنوان (٥٨px) = ١٦٣.٦px طبيعي.
    فرض ٤٨px بيقص الشعار، فبنسيبها بطبيعتها لحد ما أبونا يقرر — البند مسجّل. */
-html[data-v7app="occasions"] body header.top{
+html[data-v7app="occasions"] body header.top:not([data-cu]){
   height:auto!important;min-height:0!important;overflow:visible!important;
 }
 
