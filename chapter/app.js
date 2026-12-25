@@ -890,13 +890,22 @@ async function getChapter(b, n) {
 }
 /* الترجمة الإنجليزية: حزمة «kjv» لكل مجموعة أسفار (زي باقي الحزم)، بتتحمّل مرة واحدة وتفضل في الكاش */
 const KJV_MEM = {};
+const KJV_P = {};   /* طلب kjv الجاري لكل سفر — مشاركة بدل تكرار، ومن غير كاش للفشل */
 async function getKjv(b) {
     if (!b) return null;
-    if (b.id in KJV_MEM) return KJV_MEM[b.id];
-    let j = null;
-    try { j = await bundleGet('kjv', b.id); } catch (e) { j = null; }
-    KJV_MEM[b.id] = (j && typeof j === 'object') ? j : null;
-    return KJV_MEM[b.id];
+    /* ٢٦ ديسمبر ٢٠٢٦: الفشل ما يتكاشش، والطلبات المتزامنة بتتشارك طلب واحد.
+       قبل كده كان null بيتخزّن للأبد، فأول فشل (شبكة بطيئة) كان بيقفل زر «إظهار الترجمة» للجلسة كلها. */
+    if (KJV_MEM[b.id]) return KJV_MEM[b.id];
+    if (KJV_P[b.id]) return KJV_P[b.id];
+    const p = (async function () {
+        let j = null;
+        try { j = await bundleGet('kjv', b.id); } catch (e) { j = null; }
+        if (j && typeof j === 'object') { KJV_MEM[b.id] = j; return j; }
+        return null;
+    })();
+    KJV_P[b.id] = p;
+    p.then(function () { delete KJV_P[b.id]; }, function () { delete KJV_P[b.id]; });
+    return p;
 }
 
 async function getSmall(url) {
@@ -2353,17 +2362,44 @@ function getVerseLinks(bid) {
     /* ٢١ ديسمبر ٢٠٢٦: كان بيطلب vl-undefined.json.gz (٤٠٤) لما bid يبقى فاضي */
     if (!bid) return Promise.resolve({ chapters: {} });
     if (VLCACHE[bid]) return Promise.resolve(VLCACHE[bid]);
-    return vBundleUrl('vl-' + bid).then(u => fetchGzJSON(u)).then(d => (VLCACHE[bid] = d || { chapters: {} }));
+    /* ٢٦ ديسمبر ٢٠٢٦: بنكاش الـpromise الجارية نفسها، مش النتيجة بس.
+       قبل كده كل نداء قبل ما الأول يخلص كان بيبدأ طلب شبكة جديد (شفنا ٣ طلبات لنفس الملف).
+       والفشل ما بيتكاشش: المفتاح بيتشال عشان المحاولة الجاية تشتغل. */
+    const p = vBundleUrl('vl-' + bid).then(u => fetchGzJSON(u)).then(function (d) {
+        if (!d) { if (VLCACHE[bid] === p) delete VLCACHE[bid]; return { chapters: {} }; }
+        if (VLCACHE[bid] === p) VLCACHE[bid] = d;
+        return d;
+    });
+    VLCACHE[bid] = p;
+    return p;
 }
 function getXR(bid) {
     if (!bid) return Promise.resolve({ chapters: {} });
     if (XRCACHE[bid]) return Promise.resolve(XRCACHE[bid]);
-    return vBundleUrl('xr-' + bid).then(u => fetchGzJSON(u)).then(d => (XRCACHE[bid] = d || { chapters: {} }));
+    /* ٢٦ ديسمبر ٢٠٢٦: بنكاش الـpromise الجارية نفسها، مش النتيجة بس.
+       قبل كده كل نداء قبل ما الأول يخلص كان بيبدأ طلب شبكة جديد (شفنا ٣ طلبات لنفس الملف).
+       والفشل ما بيتكاشش: المفتاح بيتشال عشان المحاولة الجاية تشتغل. */
+    const p = vBundleUrl('xr-' + bid).then(u => fetchGzJSON(u)).then(function (d) {
+        if (!d) { if (XRCACHE[bid] === p) delete XRCACHE[bid]; return { chapters: {} }; }
+        if (XRCACHE[bid] === p) XRCACHE[bid] = d;
+        return d;
+    });
+    XRCACHE[bid] = p;
+    return p;
 }
 function getVX(bid) {
     if (!bid) return Promise.resolve({ chapters: {} });
     if (VXCACHE[bid]) return Promise.resolve(VXCACHE[bid]);
-    return vBundleUrl('vx-' + bid).then(u => fetchGzJSON(u)).then(d => (VXCACHE[bid] = d || { chapters: {} }));
+    /* ٢٦ ديسمبر ٢٠٢٦: بنكاش الـpromise الجارية نفسها، مش النتيجة بس.
+       قبل كده كل نداء قبل ما الأول يخلص كان بيبدأ طلب شبكة جديد (شفنا ٣ طلبات لنفس الملف).
+       والفشل ما بيتكاشش: المفتاح بيتشال عشان المحاولة الجاية تشتغل. */
+    const p = vBundleUrl('vx-' + bid).then(u => fetchGzJSON(u)).then(function (d) {
+        if (!d) { if (VXCACHE[bid] === p) delete VXCACHE[bid]; return { chapters: {} }; }
+        if (VXCACHE[bid] === p) VXCACHE[bid] = d;
+        return d;
+    });
+    VXCACHE[bid] = p;
+    return p;
 }
 function vChipHref(t, it) {
     if (t === 'aq') return '../bida3/#/aq/i/' + encodeURIComponent(it.b) + '/' + encodeURIComponent(it.id);
@@ -2609,7 +2645,12 @@ function vOpenMore(b, n, vn, groups) {
         };
     });
 }
+const VCHIPS_DONE = Object.create(null);
 function vChipsMount(b, n) {
+    /* ٢٦ ديسمبر ٢٠٢٦: الرسمة التانية ما تعيدش تركيب الشرائح ولا تطلب الملفات تاني. */
+    const vkey = b.id + '.' + n;
+    if (VCHIPS_DONE[vkey]) return;
+    VCHIPS_DONE[vkey] = 1;
     Promise.all([getVerseLinks(b.id), getXR(b.id), getVX(b.id)]).then(function (res) {
         const vl = res[0] || {}, xr = res[1] || {}, vx = res[2] || {};
         const ch = ((vl.chapters || {})[String(n)]) || {};
@@ -2664,7 +2705,8 @@ function vChipsMount(b, n) {
             }
             p.appendChild(row);
         });
-    });
+        if (!document.querySelector('.vchips')) delete VCHIPS_DONE[vkey];
+    }).catch(function () { delete VCHIPS_DONE[vkey]; });
 }
 window.vChipsMount = vChipsMount;
 
@@ -3007,7 +3049,14 @@ async function viewChapter(b, kIn, keepTab) {
         : kjvBookX;
     if (wants('text') && !kjvBook && !KJV_LATE.has(richKey)) {
         KJV_LATE.add(richKey);
-        getKjv(b).then(kj => { if (kj && current() && !document.getElementById('kjvbtn')) viewChapter(b, n, true); }).catch(() => null);
+        /* ٢٦ ديسمبر ٢٠٢٦: محاولات متتابعة (٣ ثواني بينها) بدل محاولة واحدة — على شبكة بطيئة
+           الحزمة بتوصل بعد السباق، ولازم الزرار يظهر من غير ما المستخدم يعمل حاجة. */
+        (function attempt(k) {
+            getKjv(b).then(kj => {
+                if (kj) { if (current() && !document.getElementById('kjvbtn')) viewChapter(b, n, true); return; }
+                if (k > 0) setTimeout(() => attempt(k - 1), 3000);
+            }).catch(() => { if (k > 0) setTimeout(() => attempt(k - 1), 3000); });
+        })(4);
     }
     if (wants('text') && !keepTab && !RICH.has(richKey)) {
         RICH.add(richKey);

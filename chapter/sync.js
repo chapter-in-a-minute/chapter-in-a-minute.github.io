@@ -99,10 +99,21 @@
   function baseUrl(b) { return 'data/bundle/' + b.id + '.json.gz'; }
   function bundleUrl(b) { return baseUrl(b) + '?v=' + b.hash; }
   /* The URL includes the manifest hash so a new release cannot read old payloads. */
-  function getJson(b) {
+  /* ٢٦ ديسمبر ٢٠٢٦: طلبات القارئ ليها أولوية على طابور الـsync.
+     bg=true يعني الطلب جاي من التنزيل الخلفي (download/deferDownload):
+       - لو القارئ شغّال على نفس الحزمة، الـsync بيتخطاها (مش هنزحمه ومش هنكرر التنزيل).
+       - غير كده بيتشارك الطلب الجاري لو موجود.
+     bg=false (القارئ): بيطلب بنفسه فورًا، ومابيتعلّقش على طابور الـsync. */
+  var readerP = {};
+  function getJson(b, bg) {
     var u = bundleUrl(b);
-    if (pending[u]) return pending[u];
-    pending[u] = (async function () {
+    if (bg) {
+      if (readerP[u]) return Promise.resolve(null);
+      if (pending[u]) return pending[u];
+    } else {
+      if (readerP[u]) return readerP[u];
+    }
+    var p = (async function () {
       var cache = window.caches ? await caches.open(CACHE).catch(function () { return null; }) : null;
       var hit = cache && await cache.match(u);
       if (hit) return decompress(hit);
@@ -132,8 +143,11 @@
       var data = await decompress(r);
       if (saved) await cache.put(u, saved).catch(function () { });
       return data;
-    })().finally(function () { delete pending[u]; });
-    return pending[u];
+    })();
+    var done = function () { if (bg) delete pending[u]; else delete readerP[u]; };
+    p.then(done, done);
+    if (bg) pending[u] = p; else readerP[u] = p;
+    return p;
   }
   function manifest() {
     if (MANIFEST) return Promise.resolve(MANIFEST);
@@ -171,6 +185,15 @@
     })().then(function (m) { MANIFEST = m; return m; }).finally(function () { manifestP = null; });
     return manifestP;
   }
+  /* ٢٦ ديسمبر ٢٠٢٦: الـpromise المعلّق للأبد أخطر من الفشل — مهلة ٨ ثواني على مسار الحزمة. */
+  function withTimeout(p, ms) {
+    return new Promise(function (res, rej) {
+      var done = false;
+      var t = setTimeout(function () { if (!done) { done = true; rej(new Error('bundle timeout')); } }, ms);
+      p.then(function (v) { if (!done) { done = true; clearTimeout(t); res(v); } },
+             function (e) { if (!done) { done = true; clearTimeout(t); rej(e); } });
+    });
+  }
   function find(m, kind, id) {
     if (!m || !m.bundles) return null;
     for (var i = 0; i < m.bundles.length; i++) {
@@ -185,7 +208,7 @@
       var b = find(await manifest(), kind, id);
       if (!b) return null;
       var key = bundleUrl(b), j = mem[key];
-      if (!j) { j = await getJson(b); keep(key, j); }
+      if (!j) { j = await withTimeout(getJson(b), 8000); keep(key, j); }
       return kind === 'apolo2' && id === '*' ? j : j[id] || null;
     } catch (e) { return null; }
   }
@@ -225,7 +248,7 @@
     return list.reduce(function (p, b) {
       return p.then(function () {
         if (navigator.onLine === false) return;
-        return getJson(b).then(async function () {
+        return getJson(b, true).then(async function () {
           if (!window.caches || !await hasPayload(await caches.open(CACHE), b)) throw new Error('bundle not saved');
           var s = st();
           if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
@@ -249,7 +272,7 @@
       if (navigator.onLine === false) { deferring = false; return; }
       if (idx >= list.length) { deferring = false; return; }
       var b = list[idx++];
-      getJson(b).then(async function () {
+      getJson(b, true).then(async function () {
         if (!window.caches || !await hasPayload(await caches.open(CACHE), b)) throw new Error('bundle not saved');
         var s = st();
         if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
