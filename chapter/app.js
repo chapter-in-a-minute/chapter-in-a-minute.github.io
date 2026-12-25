@@ -16,7 +16,7 @@ function loadFullCss() {
     try {
         if (document.getElementById('v2full')) return;
         var l = document.createElement('link');
-        l.id = 'v2full'; l.rel = 'stylesheet'; l.href = 'v2.css?v=chapter-20261225-0315';
+        l.id = 'v2full'; l.rel = 'stylesheet'; l.href = 'v2.css?v=chapter-20261225-0925';
         /* ٢٥ ديسمبر ٢٠٢٦: مكانه الأصلي في الترتيب — قبل ملفات الإصلاح (night-fix/ui-fix/wheels/…).
            لو حطيناه في الآخر بيبقى فوقهم ويلغي إصلاحاتهم (اتكشف بفرق بكسل في صفحة الإصحاح الليلي). */
         var first = null;
@@ -1120,7 +1120,7 @@ function shell(title, body, back, home) {
     const ttlHref = back || (HOME === location.pathname ? '/' : HOME);   /* في الجذر: رجوع للمدخل */
     const sub = topSub; topSub = '';
     const hd = `<header class="top" data-appbar><div class="wrap">
-  <span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.png" alt="" width="84" height="84"></span>
+  <span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.webp" alt="" width="84" height="84"></span>
   <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg></button>
   <span class="barwhl v7nozoom" role="group" aria-label="ضبط الكتابة">${(window.BAWWhl ? BAWWhl.html('fs', zoom) + BAWWhl.html('lh', lhVal) : '')}</span>
   <a id="backPill" class="bkhub" href="${ttlHref || '#/'}" aria-label="رجوع" data-back>رجوع</a>
@@ -1663,7 +1663,7 @@ function viewIndex() {
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}
   <section class="codex cdx-foot" aria-label="افتتاحية التطبيق">
     <div class="cdxphoto">
-      <img class="cdxcover" src="icons/hero.jpg" alt="" width="640" height="640" decoding="async">
+      <img class="cdxcover" src="icons/hero.webp" alt="" width="640" height="640" decoding="async">
       <span class="cdxshade" aria-hidden="true"></span>
       <div class="cdxverse-wrap">
         <p class="cdxverse" id="cdxverse"></p>
