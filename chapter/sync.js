@@ -427,6 +427,21 @@
   /* إصحاح واحد من ملفه الخاص (١٨ ديسمبر ٢٠٢٦): الأسفار الكبيرة زي مزامير كانت بتفتح
      بـ2.7MB قبل أول آية؛ دلوقتي بنجيب ملف الإصحاح نفسه لو موجود، وإلا السفر كامل. */
   async function chapterOne(bookId, key) {
+    /* ٢٥ ديسمبر ٢٠٢٦ (أداء): لو بصمة الإصحاح جاهزة من ملف البصمات الصغير، نقراه على الطول
+       من غير ما نستنى المانيفست ٣٨.٦KB. لو الملف مش موجود أو البصمة غلط، بنرجع للمانيفست. */
+    try {
+      var fb = null;
+      var B = window.__boot;
+      if (B && B.lite) {
+        var L = await B.lite;
+        if (L && L.c && L.c[bookId] && L.c[bookId][key]) fb = { id: 'chapter-' + bookId + '-' + key, kind: 'chapter', hash: L.c[bookId][key], books: [bookId] };
+      }
+      if (fb) {
+        var kf = bundleUrl(fb), jf = mem[kf];
+        if (!jf) { jf = await getJson(fb); keep(kf, jf); }
+        if (jf && jf[key]) return jf[key];
+      }
+    } catch (e) { }
     try {
       var m = await manifest();
       if (!m || !Array.isArray(m.bundles)) return null;
