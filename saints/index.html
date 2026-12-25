@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl" data-theme="light" data-ui="v2" data-cu-app="saints"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c">
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كل القديسين — السنة الكاملة</title><meta name="description" content="كل القديسين: 2425 شخصية من الكتاب المقدس و860 ذكرى من السنكسار في فهرس واحد."><meta name="theme-color" content="#0e3440"><meta name="app-build" content="saints-20261225-0635"><link rel="stylesheet" href="2-style-4.css?v=12">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كل القديسين — السنة الكاملة</title><meta name="description" content="كل القديسين: 2425 شخصية من الكتاب المقدس و860 ذكرى من السنكسار في فهرس واحد."><meta name="theme-color" content="#0e3440"><meta name="app-build" content="saints-20261225-1955"><link rel="stylesheet" href="2-style-4.css?v=12">
 <link rel="stylesheet" href="bc.css?v=saints-20261223-222800"><script>(function(){var M={},i;for(i=1;i<=13;i++)M['d-m'+i+'.json']=(i+4)+'-d-m'+i+'.json';for(i=1;i<=9;i++)M['d-c'+i+'.json']=(i+17)+'-d-c'+i+'.json';M['d-chars.json']='3-d-chars.json';M['d-syn.json']='4-d-syn.json';var LK='1-d-links.json',f=window.fetch,P=null;function L(){if(!P)P=f(LK).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}});return P;}window.fetch=function(u,o){var s=String(u),c=/d-chars\.json$/.test(s),y=/d-syn\.json$/.test(s),t=s,k;for(k in M){if(s.slice(-k.length)===k){t=s.slice(0,s.length-k.length)+M[k];break;}}if(!c&&!y)return f(t,o);return Promise.all([f(t,o),L()]).then(function(r){var q=r[0];if(!q.ok)return q;var l=r[1]||{};return q.json().then(function(d){if(y){d.forEach(function(e){var v=l[e.id];if(v&&!e.c){e.c=v.c||(v.cs&&v.cs[0])||'';if(v.cs)e.cs=v.cs;}});}else{var a={};Object.keys(l).forEach(function(i){var v=l[i];(v.cs||[v.c]).forEach(function(k){(a[k]=a[k]||[]).push(v.d);});});d.forEach(function(x){var g=a[x.id];if(g){x.days=x.days||[];g.forEach(function(z){if(x.days.indexOf(z)<0)x.days.push(z);});}});}return new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}});});});};})();</script><link rel="manifest" href="manifest.webmanifest">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
@@ -159,8 +159,8 @@ header.top{background:transparent!important;box-shadow:none!important;border:0!i
 <nav id="secswitch" aria-label="أقسام التطبيق"><a href="#/b/" data-s="b">الكتاب المقدس</a><a href="#/s/" data-s="s">السنكسار</a></nav><div id="app"><div id="boot"><b>كل القديسين</b><span>جارٍ التحميل…</span></div></div><div id="bcsec" hidden></div>
 <div id="synsec" hidden></div>
 <div id="ssrPanel"><div class="ssr-meta" id="ssrMeta" role="status" aria-live="polite"></div><div class="ssr-grid" id="ssrGrid"></div><button type="button" id="ssrMore" hidden>المزيد</button><div class="ssr-empty" id="ssrEmpty" hidden></div></div>
-<noscript>يحتاج التطبيق إلى تفعيل جافاسكريبت.</noscript><script src="syn-app.js?v=saints-20261225-0635" defer></script>
-<script src="bc-app.js?v=saints-20261225-0635" defer></script>
+<noscript>يحتاج التطبيق إلى تفعيل جافاسكريبت.</noscript><script src="syn-app.js?v=saints-20261225-1955" defer></script>
+<script src="bc-app.js?v=saints-20261225-1955" defer></script>
 <script src="search.js?v=saints-20261224-m3" defer></script>
 <link rel="stylesheet" href="/shared/ui/wheel.css?v=whl31-20261225-1225">
 <script src="/shared/ui/wheel.js?v=whl31-20261225-1225"></script>
@@ -290,6 +290,40 @@ header.top{background:transparent!important;box-shadow:none!important;border:0!i
     }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   } catch(e){}
 })();</script>
+<script id="saints-back-route">/* ٢٥ ديسمبر ٢٠٢٦: زر الرجوع — خطوة واحدة جوه التطبيق، وبيت أبويا من الرئيسية بس. المقاس ٤٤×٤٤ زي باقي التطبيقات. */
+(function(){
+  var B=document.getElementById('saintsBack'); if(!B) return;
+  function target(){
+    var h=location.hash||'';
+    if(/^#\/months/.test(h)) return '#/s/';
+    if(/^#\/m\//.test(h)) return '#/months';
+    if(/^#\/s\/.+/.test(h)) return '#/s/';
+    if(/^#\/b\/c\//.test(h)) return '#/b/';
+    if(/^#\/c\//.test(h)) return '#/b/';
+    if(/^#\/b\/(time|alpha)/.test(h)) return '#/b/';
+    return '/';
+  }
+  function paint(){
+    var t=target();
+    if(B.getAttribute('href')!==t) B.setAttribute('href',t);
+    B.style.setProperty('width','44px','important');
+    B.style.setProperty('height','44px','important');
+    B.style.setProperty('min-width','44px','important');
+    B.style.setProperty('padding','0','important');
+    B.style.setProperty('box-sizing','border-box','important');
+    B.style.setProperty('display','inline-flex','important');
+    B.style.setProperty('align-items','center','important');
+    B.style.setProperty('justify-content','center','important');
+    B.style.setProperty('font-size','12px','important');
+    B.style.setProperty('line-height','1','important');
+  }
+  window.addEventListener('hashchange',paint);
+  document.addEventListener('DOMContentLoaded',paint);
+  window.addEventListener('load',paint);
+  paint(); setTimeout(paint,120); setTimeout(paint,600); setTimeout(paint,1500);
+  try{ new MutationObserver(paint).observe(B,{attributes:true,attributeFilter:['style','href']}); }catch(e){}
+})();
+</script>
 <section class="about-app" style="margin:18px 14px 8px;padding:14px 16px;border:1px solid rgba(179,135,58,.35);border-radius:14px;background:var(--card,#FFFFFF);color:inherit">
     <h2 style="margin:0 0 6px;font-size:15px">عن التطبيق</h2>
     <p style="margin:0;font-size:13.5px;line-height:1.85">نعمل بروح الكنيسة القبطية الأرثوذكسية: فكر آبائها من مار مرقس حتى البابا تواضروس الثاني، وعلمائها وقديسيها ومدافعيها وطقوسها. وكل اقتباس منسوب لصاحبه: الأب، والعمل، والفصل أو العدد، والمصدر المنشور — ولا نسبة بلا مصدر.</p>
@@ -331,9 +365,14 @@ html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"]
   if(!window.BAWWhl){ if(++t<60) return setTimeout(go,150); return; }
   if(!wb.getAttribute('data-wired')){
     wb.setAttribute('data-wired','1');
-    wb.innerHTML = BAWWhl.html('fs', 140);
+    /* ٢٥ ديسمبر ٢٠٢٦: البكرة بتعرض النسبة الحقيقية (١٠٠٪ = الافتراضي) زي إصحاح، وبتفتح على القيمة المحفوظة */
+    var z0 = 100; try { z0 = Math.round((parseFloat(localStorage.getItem('saints-z')) || 1) * 100); } catch(e) {}
+    z0 = Math.max(50, Math.min(200, z0));
+    document.documentElement.style.setProperty('--z', (z0/100).toFixed(2));
+    wb.innerHTML = BAWWhl.html('fs', z0);
     BAWWhl.init(wb, function(k,v){
-      var z = Math.max(50, Math.min(200, Math.round(v/1.4)));
+      var z = Math.max(50, Math.min(200, Math.round(v)));
+      try{ localStorage.setItem('saints-z', String(z/100)); }catch(e){}
       document.documentElement.style.setProperty('--z', (z/100).toFixed(2));
     });
   }

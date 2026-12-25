@@ -26,9 +26,18 @@
         + '#bcsec[data-theme="dark"] .sec h2 .st{color:#fff}'
         + '#bcsec .sec h2 .si{color:#5c4c3c}'
         + '#bcsec[data-theme="dark"] .sec h2 .si{color:#b9c9cf}'
+        /* ٢٥ ديسمبر ٢٠٢٦: الليلي كان بيسيب الكروت كريمي والنص فاتح (تباين ١٫٠٣) */
+        + ':host([data-theme="dark"]){background:#0c171c!important}'
+        + '#bcsec[data-theme="dark"]{--bg:#0c171c;--surface:#13242b;--card:#13242b;--ink:#ece8dc;--ink2:#9fb1b6;--line:#243e48;--gold:#e5bd6a;--goldsoft:#2f2a18;--chip:#1d343d}'
+        + '#bcsec[data-theme="dark"] .card{background:#13242b!important;border-color:#243e48!important;border-top-color:#2b4a55!important}'
+        + '#bcsec[data-theme="dark"] .card .nm{color:#f3ece0!important}'
+        + '#bcsec[data-theme="dark"] .card .bk{color:#e4c68b!important}'
+        + '#bcsec[data-theme="dark"] .tn{--es:#16232a;--e:hsl(var(--h) 40% 24%);--e2:hsl(var(--h) 42% 32%);--et:hsl(var(--h) 62% 72%)}'
         + '</style>'
         + '<div class="bcroot" id="bcsec"></div>';
+      syncTheme();
     }
+    syncTheme();
     return ROOT;
   }
   function box(){ var r = mount(); return r ? r.getElementById('bcsec') : null; }
@@ -44,6 +53,8 @@
     var el = r.getElementById('bcsec'); if (!el) return;
     var t = document.documentElement.getAttribute('data-theme') || document.body.getAttribute('data-theme') || '';
     if (t) el.setAttribute('data-theme', t); else el.removeAttribute('data-theme');
+    /* ٢٥ ديسمبر ٢٠٢٦: الثيم على الـhost كمان — :host([data-theme=dark]) بتحكم خلفية الشادو */
+    if (HOST) { if (t) HOST.setAttribute('data-theme', t); else HOST.removeAttribute('data-theme'); }
     /* خلفية القسم: الـ:host مكتوب عليها #f5efe3 inline، فليل كانت بتفضل كريمي والنص الفاتح عليها مش مقروء */
     if (HOST) HOST.style.background = (t === 'dark' || t === 'night') ? '#0c171c' : '#f5efe3';
   }

@@ -86,11 +86,17 @@ body.all-home #allTop{display:block}
 .all-today ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .all-today li a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;
   text-decoration:none;color:inherit;font-size:16px;font-weight:600;
-  background:var(--chip,#ece3cf);border:1px solid var(--line,#e4dbc7)}
+  background:#fff;border:1px solid rgba(176,141,63,.55)}
+html[data-theme="dark"] .all-today li a,html[data-theme="night"] .all-today li a{background:#13242b;border-color:rgba(217,179,106,.45);color:#f3ece0}
 .all-today .all-more{margin:6px 0 0;font-size:14px;color:var(--ink2,#5b686c)}
 
 /* عن الفهرس + الحروف */
-.all-about,.all-alpha{margin:0 0 10px;border:1px solid var(--line,#e4dbc7);border-radius:16px;background:var(--surface,#fff)}
+.all-about,.all-alpha{margin:0 0 10px;border:1px solid rgba(176,141,63,.45);border-radius:16px;background:var(--surface,#fff)}
+html[data-theme="dark"] .all-about,html[data-theme="night"] .all-about,
+html[data-theme="dark"] .all-alpha,html[data-theme="night"] .all-alpha{border-color:rgba(217,179,106,.35)}
+/* ٢٥ ديسمبر ٢٠٢٦: زر «→ الرئيسية» جوه الصفحات كان كريمي من غير إطار — بقى زي باقي الأزرار */
+.back{background:#fff!important;border:1px solid rgba(176,141,63,.55)!important;color:#6d2230!important;border-radius:999px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;padding:0 16px!important;text-decoration:none!important;font-weight:700!important}
+html[data-theme="dark"] .back,html[data-theme="night"] .back{background:#13242b!important;border-color:rgba(217,179,106,.45)!important;color:#f3ece0!important}
 .all-about>summary,.all-alpha>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:52px;padding:0 14px;cursor:pointer;font-family:var(--head),"Geeza Pro",Tahoma,sans-serif;
   font-size:16px;font-weight:800;list-style:none}
