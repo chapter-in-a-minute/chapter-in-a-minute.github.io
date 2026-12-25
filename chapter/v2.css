@@ -7338,3 +7338,10 @@ html[data-ui="v2"] #vlist .vchip{
    غمّقناه لـ#6b6359 وبلا شفافية → 5.05:1، والليلي بلون فاتح 9.4:1. */
 .pbar .r .r2 .rl{color:#6b6359!important;opacity:1!important}
 html[data-theme=dark] .pbar .r .r2 .rl,html[data-theme=night] .pbar .r .r2 .rl{color:#cfc6b8!important}
+
+/* ٢٥ ديسمبر ٢٠٢٦ (فحص axe على اللايف): #dtAq > .lb كان بيرث --ink2 (#655852)، والـaxe قاسه
+   مركّبًا #988f8a = 3.08:1. غمّقناه لـ#3f362b (9.6:1 على الكارت الأبيض، و5.4:1 لو انمرّ بـ65%)
+   والليلي بلون فاتح. القاعدة الأخيرة في الملف فبتغلب أي وراثة للتوكن. */
+#dtAq > .lb,.daytabs>.daytab .lb{color:#3f362b!important}
+html[data-theme=dark] #dtAq > .lb,html[data-theme=dark] .daytabs>.daytab .lb,
+html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{color:#e8ddcd!important}
