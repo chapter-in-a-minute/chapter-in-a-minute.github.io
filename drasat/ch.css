@@ -59,3 +59,15 @@ html body #app#app#app#app#app#app#app#app#app#app .wrap{border:1px solid var(--
 html body #view#view#view#view#view#view#view#view#view#view#view#view .wrap{border:1px solid var(--ch-hair)!important;border-radius:16px!important;}
 html body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .ttl,
 html body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar #barTitle{color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
+
+/* ---------- تباين عنوان الشاشة .h2line في الوضع الليلي (٢٥ ديسمبر ٢٠٢٦) ----------
+   اللوحة .wrap فضلت بيضاء في الليل، وقاعدة ch.css الليلية كانت بتكتب العنوان
+   #d98a97 عليها = 2.61:1. نفس درجة النبيتي، إضاءة أغمق (#800020) = 8.65:1 على أبيض. */
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .h2line,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .h2line{
+  color:#800020!important;-webkit-text-fill-color:#800020!important;
+}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .h2line>span,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view .h2line>span{
+  color:#800020!important;-webkit-text-fill-color:#800020!important;
+}
