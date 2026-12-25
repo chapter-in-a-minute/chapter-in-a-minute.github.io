@@ -98,6 +98,8 @@ window.__boot = {
     font-weight: 600 800;
     font-display: swap;
   }
+
+
 /* v2.css (home critical) */
 html{background:#fbf5e9}
 :root{--lh:1.4;--bg:#FAF7F1;--card:#FFFFFF;--ink:#241C1A;--ink2:#655852;--line:#E5DBD2;--teal:#76263A;--tealbg:#F4E6E9;--gold:#795514;--red:#A02332;--z:1;--font-head:'Aref Ruqaa','Amiri','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif;--font-pt:'Cairo','NotoHeb','NotoGrk','Segoe UI',Tahoma,system-ui,sans-serif}
@@ -2972,11 +2974,17 @@ html body [data-cu][data-cu-tight][data-cu-tight]{
 </head>
 <body>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
- self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع إصحاح X دقيقة وبنمسح كاشه هو بس
- (ekhah-shell-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
- على نفس الأصل، ومش بنعمل أي مسح وإحنا أوفلاين. */
+ self-heal: بنفصل تسجيل الـSW بتاع إصحاح X دقيقة وبنمسح كاشه هو بس (ekhah-shell-*) — وبس
+ لما يكون في دليل فشل حقيقي: الصفحة بيضاء تمامًا + الجهاز متصل + الـSW مستقر.
+ (٢٥ ديسمبر ٢٠٢٦) كان بيمسح وهو أوفلاين، وبيمسح لمجرد إن مفيش نص على الشاشة ولو الهيكل
+ اترسم — يعني على نت بطيء التطبيق كان بيمسح الأوفلاين بتاعه بنفسه أول فتحة. اتصلّح:
+ - أوفلاين = مش عطل، مفيش مسح خالص.
+ - أي حاجة اترسمت (أول رسم للمحتوى) = التطبيق شغال، البطء مش فشل.
+ - الـSW لسه بيثبّت أو مستني = مش بنلمسه.
+ - المسح مرة واحدة في الجلسة على الأكثر. */
 (function(){try{
- if(sessionStorage.getItem('sh-tried'))return;
+ var K='sh-tried';
+ if(sessionStorage.getItem(K))return;
  var BASE=(function(){try{return new URL('./',document.baseURI).href}catch(e){return location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}})();
  function ownCaches(){return caches.keys().then(function(ks){return ks.filter(function(k){return k.indexOf('ekhah-shell-')===0})}).catch(function(){return[]})}
  function ownRegs(){
@@ -2988,17 +2996,40 @@ html body [data-cu][data-cu-tight][data-cu-tight]{
    for(var i=0;i<w.length;i++){var u=w[i]&&w[i].scriptURL;if(u){var p;try{p=new URL(u).pathname}catch(e){p=''};p=p.slice(0,p.lastIndexOf('/')+1);if(p===bp)return true}}
    return false})}).catch(function(){return[]});
  }
- function fail(){
-  if(sessionStorage.getItem('sh-tried'))return;
+ /* في حاجة اترسمت على الشاشة؟ أي محتوى مرئي = التطبيق شغال */
+ function drew(){
+  try{
+   var ps=performance.getEntriesByType('paint')||[];
+   for(var i=0;i<ps.length;i++)if(ps[i].name==='first-contentful-paint')return true;
+  }catch(e){}
+  try{
+   var b=document.body;
+   if(!b)return false;
+   if(b.getBoundingClientRect().height>=40)return true;
+   if((b.innerText||'').trim().length>=5)return true;
+   if(document.querySelector('#app *'))return true;
+  }catch(e){return true}
+  return false;
+ }
+ function heal(){
+  if(sessionStorage.getItem(K))return;
   if(navigator.onLine===false)return;
-  sessionStorage.setItem('sh-tried','1');sessionStorage.setItem('sh-reload','1');
-  var done=function(){try{void 0}catch(e){}};
-  Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
-               ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
+  if(drew())return;
+  Promise.all([ownRegs(),ownCaches()]).then(function(a){
+   var regs=a[0],keys=a[1],busy=false;
+   try{busy=regs.some(function(r){return !!(r.installing||r.waiting)})}catch(e){}
+   if(busy)return;
+   if(sessionStorage.getItem(K))return;
+   if(navigator.onLine===false)return;
+   if(drew())return;
+   sessionStorage.setItem(K,'1');
+   regs.forEach(function(r){try{r.unregister()}catch(e){}});
+   keys.forEach(function(k){try{caches.delete(k)}catch(e){}});
+  }).catch(function(){});
  }
  addEventListener('error',function(ev){var t=ev&&ev.target;if(!t||t===window||!t.tagName)return;
-  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;setTimeout(fail,300)},true);
- setTimeout(function(){var b=document.body;if(!b||b.getBoundingClientRect().height<40||(b.innerText||'').trim().length<5)fail();},5000);
+  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;setTimeout(heal,300)},true);
+ setTimeout(heal,5000);
 }catch(e){}})();
 /* <<<end heal-scope>>> */
 </script>
@@ -3108,7 +3139,7 @@ html body [data-cu][data-cu-tight][data-cu-tight]{
 </audio>
 <script>/* ٢٥ ديسمبر ٢٠٢٦ (أداء): تسجيل عامل الخدمة بعد أول رسم — تثبيت القشرة كان بينزّل
    books.json والأيقونات في نفس لحطة تحميل حزمة الإصحاح. الملف نفسه ما اتغيّرش. */
-addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='/sw-boot.js?v=20261219-1325';document.body.appendChild(s)},1200)},{once:true});</script>
+(function(){function go(){var s=document.createElement('script');s.src='/sw-boot.js?v=20261219-1325';document.body.appendChild(s)}var t=setInterval(function(){if(window.__pp){clearInterval(t);setTimeout(go,3000)}},200);setTimeout(function(){clearInterval(t);go()},20000)})();</script>
 <script src="/v7.js?v=chapter-20261224-0540" defer></script>
 <script>/* v2 — الستارة تبدأ متقلّصة */
 (function(){var r=document.documentElement,last=window.pageYOffset||0,t=0;
