@@ -54,3 +54,12 @@ html[data-theme="dark"] body #app#app#app#app#app .cdxcta .k,
 html[data-theme="dark"] body #app#app#app#app#app .cdxcta b{color:#A07B24!important}
 html[data-theme="dark"] body #app#app#app#app#app .cdxq button .qi{color:#B3871F!important}
 html[data-theme="dark"] body #app#app#app#app#app #dtDeep .dtxt{color:#CA5C77!important}
+
+/* ==========================================================================
+   ٢٥ ديسمبر ٢٠٢٦ — سهم «‹» في آخر الإصحاح، الوضع النهاري
+   كان #3A2405 على الذهبي #795514 = ٢٫١٨:١ (تحت AA).
+   نفس الهيو (٣٥°) ونفس التشبّع، الـlightness بس اترفع:
+     #3A2405 (٢٫١٨)  →  #F6D099 (٤٫٦١)
+   مقيّد بـ.chend عشان سهم .rnav التاني (نبيتي على أبيض) ما يتغيّرش.
+   ========================================================================== */
+html[data-theme="light"] .chend .btn.nav.navc.nx .navi{color:#F6D099!important}
