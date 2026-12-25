@@ -30,16 +30,24 @@
   }
   function textOf(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
 
+  /* عناصر الصفحة نفسها: الستارة ما تلمسهاش — لا إخفاء ولا flatten ولا تبنّي.
+     ممكن تكون جوه الشريط (زي #app و#offlinebar و#syncbar وfooter.appcredit). */
+  function isPageEl(el) {
+    if (!el || !el.matches) return false;
+    return el.matches('#app,#offlinebar,#syncbar,footer,footer.appcredit,main,[role="main"],#main');
+  }
+
   function pickCurtain() {
     var p = location.pathname;
     for (var k in PER) {
-      if (p.indexOf(k) === 0) { var e0 = document.querySelector(PER[k]); if (e0) return e0; }
+      if (p.indexOf(k) === 0) { var e0 = document.querySelector(PER[k]); if (e0 && !e0.contains(document.querySelector('#app'))) return e0; }
     }
     var sels = ['header[data-appbar]', 'header.top', 'header', '.appbar', '[data-appbar]'];
     for (var i = 0; i < sels.length; i++) {
       var e = document.querySelector(sels[i]);
       if (!e) continue;
       if (e.classList && e.classList.contains('appbar-chip')) continue;
+      if (e.contains(document.querySelector('#app'))) continue;   /* غلاف للصفحة كلها: مش ستارة */
       if (e.getBoundingClientRect().width >= 240) return e;
     }
     return null;
@@ -180,7 +188,15 @@
   function titleOver(c) {
     var t = c.querySelector('[data-cu-role="title"]');
     if (!t) return false;
-    return t.scrollWidth > t.clientWidth + 1;
+    if (t.scrollWidth - t.clientWidth > 0.5) return true;
+    /* العنوان ممكن يتقص من غلافه (خليّة أو .cu-titles) مش من نفسه */
+    var p = t.parentNode;
+    var n = 0;
+    while (p && p !== c && n < 3) {
+      if (p.nodeType === 1 && p.scrollWidth - p.clientWidth > 0.5) return true;
+      p = p.parentNode; n++;
+    }
+    return false;
   }
   function fitTitle(c) {
     var t = c.querySelector('[data-cu-role="title"]');
@@ -349,6 +365,7 @@
     for (var hi = 0; hi < c.children.length; hi++) {
       var hk = c.children[hi];
       if (hk === cuRow) continue;
+      if (isPageEl(hk)) continue;
       if (hk.contains(cuRow)) { S(hk, 'display', 'contents'); continue; }
       if (subEl && (hk === subEl || hk.contains(subEl))) continue;
       if (!subEl && /^(P|SMALL)$/.test(hk.tagName) && textOf(hk) && !hk.querySelector('button,a[href]')) { subEl = hk; continue; }
@@ -378,6 +395,7 @@
     for (var xi = 0; xi < c.children.length; xi++) {
       var ch = c.children[xi];
       if (ch === cuRow) continue;
+      if (isPageEl(ch)) continue;
       if (ch.contains(cuRow)) { S(ch, 'display', 'contents'); continue; }
       if (!textOf(ch) && !ch.querySelector('button,a[href],img,input')) S(ch, 'display', 'none');
     }
