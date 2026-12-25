@@ -198,9 +198,15 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '</div>';
   }
   /* بكرة أرقام: صفوف قريبة، من غير صناديق — نفس فكرة بكرة التاريخ المتفق عليها */
+  /* ٢٥ ديسمبر ٢٠٢٦: العجلتين كانوا role=spinbutton من غير اسم متاح (axe: aria-input-field-name).
+     ضفنا اسم لكل بكرة + وحدتها، عشان قارئ الشاشة يقول «حجم الخط ١٠٠٪» مش «بكرة». */
+  var WHL_LABEL = { fs: 'حجم الخط', lh: 'تباعد الأسطر' };
+  var WHL_UNIT = { fs: '٪', lh: '' };
   function wheelHTML(kind, min, max, step, val, suffix) {
-    var h = '<div class="whl" data-whl="' + kind + '" tabindex="0" role="spinbutton" aria-valuemin="' + min +
-      '" aria-valuemax="' + max + '" aria-valuenow="' + val + '"><div class="whl-in">';
+    var h = '<div class="whl" data-whl="' + kind + '" tabindex="0" role="spinbutton"' +
+      ' aria-label="' + (WHL_LABEL[kind] || 'ضبط') + '"' +
+      ' aria-valuetext="' + val + (WHL_UNIT[kind] || '') + '"' +
+      ' aria-valuemin="' + min + '" aria-valuemax="' + max + '" aria-valuenow="' + val + '"><div class="whl-in">';
     for (var v = min; v <= max + 1e-9; v += step) {
       var num = step < 1 ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v));
       h += '<span data-v="' + num + '">' + num + (suffix || '') + '</span>';
@@ -610,11 +616,13 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         (j.items || []).forEach(function (x) { if (x.id === first.id) item = x; });
         if (!item) return cb([]);
         var pages = (item.sections || []).map(function (s) {
-          return { t: cleanPageTitle(s.t || item.title), b: s.b || [], src: item.src, file: first.file, id: first.id };
+          return { t: cleanPageTitle(s.t || item.title), b: s.b || [], p: s.p || '', s: s.s || 1,
+                   src: item.src, file: first.file, id: first.id };
         });
         // «مقدمة كل ساعة» مش صلاة: بنلزقها فوق أول صلاة عشان القارئ يفتح على «أبانا الذي»
         if (pages.length > 1 && /مقدمة/.test(pages[0].t || '')) {
           pages[1] = { t: pages[1].t, b: (pages[0].b || []).concat(pages[1].b || []),
+                       p: pages[1].p, s: pages[1].s,
                        src: pages[1].src, file: pages[1].file, id: pages[1].id };
           pages.shift();
         }
@@ -654,12 +662,36 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (p && p.catch) p.catch(function () { });   /* iOS بيمنع قبل أول لمسة: نسكت وخلاص */
   }
 
-  /* ---- أقسام صفحة الصلاة: مقدمة · مزامير · الإنجيل · القطع · الختام ---- */
+  /* ---- أقسام صفحة الصلاة: أقسام كتاب الأجبية السبعة (٢٥ ديسمبر ٢٠٢٦) ----
+     الأقسام بقت جاية من الداتا نفسها (حقل p في data/agpeya.json) بدل ما تتخمّن
+     من العناوين: مقدمة · قراءات · مزامير · الإنجيل · القطع · الإيمان · الختام.
+     وخدمات نصف الليل التلاتة جاية من حقل s. لو الداتا القديمة اتحمّلت (مفيش p)
+     بترجع نفس الطريقة القديمة زي ما هي. */
+  var PART_LABELS = {
+    intro: 'مقدمة', read: 'قراءات', psalms: 'مزامير', gospel: 'الإنجيل',
+    cut: 'القطع', creed: 'الإيمان', close: 'الختام'
+  };
+  var PART_ORDER = ['intro', 'read', 'psalms', 'gospel', 'cut', 'creed', 'close'];
+  function hasPartData(pages, from, to) {
+    for (var q = from; q <= to; q++) { if (pages[q] && pages[q].p) return true; }
+    return false;
+  }
   function isCutPage(t) { return String(t || '').replace(/\s+/g, '') === 'القطع'; }
   function isGospelPage(t) { return /إنجيل/.test(String(t || '')); }
   function isPsalmPage(t) { return /مزمور/.test(String(t || '')); }
 
   function partsOfRange(pages, from, to) {
+    if (hasPartData(pages, from, to)) {
+      var dout = [], cur = null, k, key;
+      for (k = from; k <= to; k++) {
+        key = pages[k].p || (cur ? cur.key : 'intro');
+        if (!cur || cur.key !== key) {
+          cur = { key: key, title: PART_LABELS[key] || 'الصفحات', from: k, to: k };
+          dout.push(cur);
+        } else { cur.to = k; }
+      }
+      return dout;
+    }
     var startAfter = from, i, t;
     for (i = from; i <= to; i++) { if (/^بدء صلاة|^بدء الصلاة/.test(pages[i].t || '')) { startAfter = i; break; } }
     var firstPsalm = -1, firstGospel = -1, firstCut = -1, lastCut = -1;
@@ -685,6 +717,19 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
 
   function hourServices(pages) {
+    var k0, hasS = false;
+    for (k0 = 0; k0 < pages.length; k0++) { if (pages[k0].s) { hasS = true; break; } }
+    if (hasS) {
+      var sout = [], scur = null;
+      for (k0 = 0; k0 < pages.length; k0++) {
+        var sk = pages[k0].s || 1;
+        if (!scur || scur.k !== sk) {
+          scur = { k: sk, title: 'الخدمة ' + (sk === 1 ? 'الأولى' : (sk === 2 ? 'الثانية' : 'الثالثة')), from: k0, to: k0 };
+          sout.push(scur);
+        } else { scur.to = k0; }
+      }
+      return sout;
+    }
     var starts = [];
     pages.forEach(function (pg, i) { if (/^بدء صلاة|^بدء الصلاة/.test(pg.t || '')) starts.push(i); });
     if (starts.length < 2) return [{ title: '', from: 0, to: pages.length - 1 }];
@@ -1267,9 +1312,23 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
             if (kind === 'fs') st.fs = Math.round(min + i * step);
             else st.lhv = Math.round((min + i * step) * 10) / 10;
             setSettings(st);
-            box.setAttribute('aria-valuenow', String(kind === 'fs' ? st.fs : st.lhv));
+            var nowVal = (kind === 'fs' ? st.fs : st.lhv);
+            box.setAttribute('aria-valuenow', String(nowVal));
+            box.setAttribute('aria-valuetext', String(nowVal) + (WHL_UNIT[kind] || ''));
           }, 110);
         }, { passive: true });
+        /* ٢٥ ديسمبر ٢٠٢٦: البكرة كانت بتتسحب باللمس بس — من الكيبورد ما كانتش بتتحرك.
+           أسهم لفوق/لتحت بخطوة، Home/End للأول والآخر. */
+        box.addEventListener('keydown', function (e) {
+          var d = 0;
+          if (e.key === 'ArrowUp') d = -1;
+          else if (e.key === 'ArrowDown') d = 1;
+          else if (e.key === 'Home') { box.scrollTop = 0; e.preventDefault(); return; }
+          else if (e.key === 'End') { box.scrollTop = (items.length - 1) * H; e.preventDefault(); return; }
+          else return;
+          e.preventDefault();
+          box.scrollTop = Math.max(0, Math.min((items.length - 1) * H, box.scrollTop + d * H));
+        });
       })(all[w]);
     }
   }
@@ -1559,4 +1618,3 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   document.addEventListener('click', later, true);
   try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
-
