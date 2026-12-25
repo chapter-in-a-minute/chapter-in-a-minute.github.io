@@ -2338,7 +2338,10 @@ html[data-theme="dark"] #app :focus-visible{outline-color:#86D7FF}
 /* ٢٥ ديسمبر ٢٠٢٦ (فحص axe على اللايف): .rl كان #7e766c على خلفيته = 4.47:1 — أقل من 4.5 بشعرة.
    غمّقناه لـ#6b6359 وبلا شفافية → 5.05:1، والليلي بلون فاتح 9.4:1. */
 .pbar .r .r2 .rl{color:#6b6359!important;opacity:1!important}
-html[data-theme=dark] .pbar .r .r2 .rl,html[data-theme=night] .pbar .r .r2 .rl{color:#cfc6b8!important}
+/* ٢٥ ديسمبر ٢٠٢٦ (axe على اللايف): في الليلي .pbar .prow2>span:first-child كان #5c5145 على #24201e
+   = 2.09:1 (×٤). ضفناه لقاعدة الليلي الفاتحة. */
+html[data-theme=dark] .pbar .r .r2 .rl,html[data-theme=night] .pbar .r .r2 .rl,
+html[data-theme=dark] .pbar .prow2>span:first-child,html[data-theme=night] .pbar .prow2>span:first-child{color:#cfc6b8!important}
 
 /* ٢٥ ديسمبر ٢٠٢٦ (فحص axe على اللايف): #dtAq > .lb كان بيرث --ink2 (#655852)، والـaxe قاسه
    مركّبًا #988f8a = 3.08:1. غمّقناه لـ#3f362b (9.6:1 على الكارت الأبيض، و5.4:1 لو انمرّ بـ65%)
@@ -2346,3 +2349,10 @@ html[data-theme=dark] .pbar .r .r2 .rl,html[data-theme=night] .pbar .r .r2 .rl{c
 #dtAq > .lb,.daytabs>.daytab .lb{color:#3f362b!important}
 html[data-theme=dark] #dtAq > .lb,html[data-theme=dark] .daytabs>.daytab .lb,
 html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{color:#e8ddcd!important}
+
+/* ٢٥ ديسمبر ٢٠٢٦ (فحص axe على اللايف): footer.appcredit p كان #655852 بشفافية ٠٫٨٥ على #FAF7F1
+   = #7b706a = 4.49:1 (ناقص ٠٫٠١ عن 4.5). غمّقناه لـ#5f564f وبلا شفافية → 6.70:1، والليلي #d9cfc4.
+   الفوتر بره #app، فالقاعدة القديمة اللي جوه #app ما كانتش بتمسكه — القاعدة دي بتستهدفه مباشرة. */
+footer.appcredit,footer.appcredit p{opacity:1!important}
+footer.appcredit p{color:#5f564f!important}
+html[data-theme=dark] footer.appcredit p,html[data-theme=night] footer.appcredit p{color:#d9cfc4!important}
