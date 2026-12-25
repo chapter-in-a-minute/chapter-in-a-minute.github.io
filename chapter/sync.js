@@ -426,16 +426,47 @@
   }
   /* إصحاح واحد من ملفه الخاص (١٨ ديسمبر ٢٠٢٦): الأسفار الكبيرة زي مزامير كانت بتفتح
      بـ2.7MB قبل أول آية؛ دلوقتي بنجيب ملف الإصحاح نفسه لو موجود، وإلا السفر كامل. */
+  /* ٢٥ ديسمبر ٢٠٢٦ (أداء): أول مرة بنقرا الإصحاح من الملف الخفيف
+     (data/light/٢.٩KB) عشان القارئ يرسم بدري، والحزمة الكاملة بتتحمّل في الخلفية
+     وتتخزّن. أي نداء تاني لنفس الإصحاح بيجيب الكامل (التفسير/النقاط).
+     لو الملف الخفيف مش موجود أو النت قطع، بنرجع للطريق القديم زي ما هو. */
+  var LIGHT_DONE = {};
   async function chapterOne(bookId, key) {
-    /* ٢٥ ديسمبر ٢٠٢٦ (أداء): لو بصمة الإصحاح جاهزة من ملف البصمات الصغير، نقراه على الطول
-       من غير ما نستنى المانيفست ٣٨.٦KB. لو الملف مش موجود أو البصمة غلط، بنرجع للمانيفست. */
+    var fb = null;
     try {
-      var fb = null;
       var B = window.__boot;
       if (B && B.lite) {
         var L = await B.lite;
         if (L && L.c && L.c[bookId] && L.c[bookId][key]) fb = { id: 'chapter-' + bookId + '-' + key, kind: 'chapter', hash: L.c[bookId][key], books: [bookId] };
       }
+    } catch (e) { }
+    var cid = bookId + ':' + key;
+    var BP = window.__boot && window.__boot.pre;
+    if (BP && BP.kind === 'light' && BP.id === 'chapter-' + bookId + '-' + key && !LIGHT_DONE[cid]) {
+      LIGHT_DONE[cid] = 1;
+      try {
+        var lp = await BP.p;
+        if (lp && lp.v) {
+          if (fb) (function (f) { getJson(f).then(function (j) { if (j) keep(bundleUrl(f), j); }).catch(function () { }); })(fb);
+          return lp;
+        }
+      } catch (e) { }
+    }
+    if (fb && !LIGHT_DONE[cid] && typeof DecompressionStream === 'function') {
+      LIGHT_DONE[cid] = 1;
+      try {
+        var lr = await fetch('data/light/' + bookId + '-' + key + '.json.gz?v=' + fb.hash);
+        if (lr && lr.ok) {
+          var lj = await new Response(lr.body.pipeThrough(new DecompressionStream('gzip'))).json();
+          /* الكامل بعد الرسم — من غير ما نستناه */
+          (function (f) {
+            getJson(f).then(function (j) { if (j) keep(bundleUrl(f), j); }).catch(function () { });
+          })(fb);
+          if (lj && lj.v) return lj;
+        }
+      } catch (e) { }
+    }
+    try {
       if (fb) {
         var kf = bundleUrl(fb), jf = mem[kf];
         if (!jf) { jf = await getJson(fb); keep(kf, jf); }
