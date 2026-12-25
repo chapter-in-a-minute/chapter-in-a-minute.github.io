@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hf32-20261225-1249';
+const BUILD = 'hf33-20261225-2155';
 const SHELL = 'hub-shell-' + BUILD + '-rev2';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -449,6 +449,22 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  /* ٢٥ ديسمبر ٢٠٢٦: فحص البيلد لازم يقرأ الشبكة مش الكاش — الـSW كان بيرد من الكاش،
+     فالمقارنة تبقى «قديم × قديم» والجهاز يعلق للأبد. والرد الطازة بيصلّح القشرة تحت المفتاحين. */
+  try {
+    if (req.cache === 'no-cache' || req.cache === 'reload' || req.cache === 'no-store') {
+      e.respondWith(fetch(new Request(req.url, { cache: 'no-store' })).then(function (n) {
+        if (n && n.ok) {
+          var a = n.clone(), b = n.clone();
+          caches.open(SHELL).then(function (c) { c.put('index.html', a).catch(function () { }); c.put('./', b).catch(function () { }); }).catch(function () { });
+        }
+        return n;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (h) { return h || Response.error(); });
+      }));
+      return;
+    }
+  } catch (x) { }
   if (url.pathname === '/sw.js' || /\/sw\.js$/.test(url.pathname)) { e.respondWith(swScript(req)); return; }
   // Apps on this domain have their own workers (or manage their own caches); only serve the entry's own files.
   // كل مسارات التطبيقات بتتخطى هنا: كل تطبيق له عامله وكاشه. القايمة كانت ناقصة
