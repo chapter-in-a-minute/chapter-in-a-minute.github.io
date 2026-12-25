@@ -8,6 +8,26 @@ const DB = (LITE && LITE.base) || '';
 const DU = u => DB + u;
 const AP2BOOKS = 'gen,exo,dan,lev,num,de,jo,jdg,rut,sa1,sa2,ki1,ki2,chr1,chr2,ezr,neh,est,job,pro,ecc,isa,jer,lam,tob,jdt,esa,sng,wisdom,sir,bar,ezk,daa,hos,jol,amo,oba,jon,mic,nah,hab,zep,hag,zec,mal,mac1,mac2,psa,mat,mar,luk,joh,act,rom,co1,co2,gal,eph,php,col,th1,th2,ti1,ti2,tit,phm,heb,jas,pe1,pe2,jn1,jn2,jn3,jud,rev'.split(',');
 const ap2Has = b => !!b && AP2BOOKS.indexOf(b.id) >= 0;
+
+/* ٢٥ ديسمبر ٢٠٢٦ (أداء): v2.css الكامل (٩٩KB) مابيتحمّلش قبل أول محتوى — كان بيجوّع
+   حزمة الإصحاح وخط الآية في نفس اللحظة. بيتحمّل بعد ما الآية تترسم، ولو المستخدم فتح
+   إصحاح قبله بيتحمّل فورًا عشان القراية ما تستناش. */
+function loadFullCss() {
+    try {
+        if (document.getElementById('v2full')) return;
+        var l = document.createElement('link');
+        l.id = 'v2full'; l.rel = 'stylesheet'; l.href = 'v2.css?v=chapter-20261225-0315';
+        /* ٢٥ ديسمبر ٢٠٢٦: مكانه الأصلي في الترتيب — قبل ملفات الإصلاح (night-fix/ui-fix/wheels/…).
+           لو حطيناه في الآخر بيبقى فوقهم ويلغي إصلاحاتهم (اتكشف بفرق بكسل في صفحة الإصحاح الليلي). */
+        var first = null;
+        var links = document.head.querySelectorAll('link[rel="stylesheet"], link[data-crit-fix]');
+        for (var i = 0; i < links.length; i++) {
+            if (/night-fix\.css/.test(links[i].getAttribute('href') || '')) { first = links[i]; break; }
+        }
+        if (first) document.head.insertBefore(l, first); else document.head.appendChild(l);
+    } catch (e) { }
+}
+window.__pp = 0;
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const APP = 'إصحاح X دقيقة';
@@ -1270,7 +1290,7 @@ function route() {
     if (h[0] === 't' && h[1]) return viewTestament(String(h[1]).toUpperCase() === 'NT' ? 'NT' : 'OT');
     viewIndex();
 }
-addEventListener('hashchange', () => { if (BOOKS.length) route(); });
+addEventListener('hashchange', () => { try { loadFullCss(); } catch (e) { } if (BOOKS.length) route(); });
 let idxQ = '';
 let openT = null;
 let heroV = null, heroKey = '';
@@ -1294,6 +1314,7 @@ async function fillHeroVerse() {
     if (t.length > 190) t = t.slice(0, 190).replace(/\s+\S*$/, '') + '…';
     el.textContent = t;
     vr.textContent = lt.b.name + ' ' + arsc(lt.n) + ': ' + arsc(heroV.n);
+    try { window.__pp = 1; setTimeout(loadFullCss, 400); } catch (e) { }
     /* الغلاف الحيّ: اضغط الآية تفتحها بورقة الآية — قراءة ونسخ وتظليل ومشاركة */
     const wrap = el.closest('.cdxverse-wrap');
     if (wrap && heroV) {
@@ -3363,7 +3384,15 @@ function setupSW() {
    الصغير ده» — ونفس المنطق على الأسفار). بيشتغل بعد أول رسم، ملف كل ٦٠ms، بيتخطى الموجود،
    وبيقف لو النت قطع. كل ملف بيتحفظ في كاش البيانات ekhah-data اللي بيفضل بين البيلدات. */
 (async function init() {
-    try { if (document.readyState === 'complete') setTimeout(setupSW, 0); else addEventListener('load', function () { setTimeout(setupSW, 0); }); } catch (e) { }
+    /* ٢٥ ديسمبر ٢٠٢٦ (أداء): تثبيت الـSW بينزّل books.json والغلاف والأيقونة (١٩٦KB).
+       بقى يستنى لحد ما أول محتوى يظهر + ثانيتين، وأي حال بعد ١٢ ثانية عشان الأوفلاين ما يتأخرش. */
+    try {
+        var swGo = function () { try { setupSW(); } catch (e) { } };
+        var swT = setInterval(function () {
+            if (window.__pp) { clearInterval(swT); setTimeout(swGo, 3000); }
+        }, 200);
+        setTimeout(function () { clearInterval(swT); setTimeout(swGo, 0); }, 20000);
+    } catch (e) { }
     /* هيكل تحميل فوري: أول فتحة على نت ضعيف كانت شاشة فاضية لحد ما الفهرس يوصل (١١ ديسمبر ٢٠٢٦) */
     if (!BOOKS.length) { try { shell(APPX, skeletonHTML(), '#/'); } catch (e) { } }
     try {
@@ -3414,14 +3443,15 @@ function setupSW() {
     /* ٢٥ ديسمبر ٢٠٢٦ (أداء): خط الآية بيتطلب لحد ما الآية تترسم، فبيجي متأخر والآية بتترسم مرتين
        (والمرة التانية هي اللي بتتحسب LCP). بنطلبه بدري قبل الرسم عشان يكون جاهز. */
     try { if (document.fonts && document.fonts.load) { document.fonts.load('400 1em "Noto Naskh Arabic"'); document.fonts.load('700 1em "Aref Ruqaa"'); } } catch (e) { }
+    /* ٢٥ ديسمبر ٢٠٢٦: الـCSS الحرج بيغطي البيت بس. أي فتحة مباشرة على إصحاح/سفر/بحث
+       (رابط محفوظ أو مشارك) لازم يكون معاها الملف الكامل فورًا، وإلا القراية تظهر ناقصة التنسيق. */
+    try { if ((location.hash || '').replace(/^#\/?/, '') !== '') loadFullCss(); } catch (e) { }
     route();
+    try { window.__pp = 1; } catch (e) { }   /* أول محتوى اترسم — إشارة تأخير الـSW وv2.css */
     /* ٢٥ ديسمبر ٢٠٢٦ (أداء): v2.css الكامل (97KB) كان بيزاحم app.js والحزمة في أول ثانيتين.
        القواعد اللي بترسم البيت بقت جوّا الصفحة (crit-v2)، فبنبدأ تحميل الملف الكامل بعد أول رسم —
        بنفس الترتيب والتراكب بتاع الملفات الأصلية. */
-    try {
-        var _v2 = document.getElementById('v2full');
-        if (!_v2) { _v2 = document.createElement('link'); _v2.id = 'v2full'; _v2.rel = 'stylesheet'; _v2.href = 'v2.css?v=chapter-20261225-0315'; document.head.appendChild(_v2); }
-    } catch (e) { }
+    setTimeout(function () { try { if (!window.__pp) { window.__pp = 1; } loadFullCss(); } catch (e) { } }, 6000);
     if (BOOKS.some(b => b._stub)) setTimeout(loadFullBooks, 12000);
     checkUpd();
 })();
