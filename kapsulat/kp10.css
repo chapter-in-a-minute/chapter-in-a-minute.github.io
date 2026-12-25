@@ -57,3 +57,26 @@ html[data-theme="dark"] body .tzrow.bawwhlrow .whl .whl-in>span,
 html[data-theme="night"] body .tzrow.bawwhlrow .whl .whl-in>span{
   color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
 }
+
+/* ٢٥ ديسمبر ٢٠٢٦ — «الفهرس» في شريط المسار (main#m > .topbar > .crumb > a) في الوضع
+   الليلي: كان #1F1B18 على #171310 = 1.08:1. نفس ذهبي الليل = 10.2:1. */
+html[data-theme="dark"] body .topbar .crumb a,
+html[data-theme="night"] body .topbar .crumb a,
+html[data-theme="dark"] body .topbar .crumb,
+html[data-theme="night"] body .topbar .crumb{
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
+}
+
+/* ٢٥ ديسمبر ٢٠٢٦ — بكرة حجم الخط على الستارة (header.top): قاعدة index.html بتاعة
+   `.bawwhlrow .whl .whl-in>span` كانت بتفرض #1F1B18 على النبيتي = 1.49:1، وأخصّ من
+   الـsetProperty. القاعدة دي أخصّ منها وبتغلّبها في الثيمين: كريمي على النبيتي = 10.35:1
+   (وفي الليلي على #241c17 = 14.7:1). بتخص الستارة بس — بكرة داخل الصفحة على لوحة
+   بيضاء (‎.tzrow.bawwhlrow داخل main) مالهاش علاقة. */
+html body header.top .bawwhlrow .whl .whl-in>span,
+html body header.top .bawwhlrow .whl .whl-in>span.on,
+html body header.top #bawWheelRow .whl .whl-in>span,
+html body header.top #bawWheelRow .whl .whl-in>span.on,
+html body header.top .bargrid-whl .whl .whl-in>span,
+html body header.top .bargrid-whl .whl .whl-in>span.on{
+  color:#FBF3E6!important;-webkit-text-fill-color:#FBF3E6!important;
+}
