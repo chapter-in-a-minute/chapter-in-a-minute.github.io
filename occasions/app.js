@@ -15,7 +15,11 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   const head = (title, sub, back) => {
     const H = 'display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;padding:4px 8px!important;box-sizing:border-box!important;direction:rtl!important';
     const W = 'order:1!important;flex:0 0 110px!important;width:110px!important;min-width:110px!important;max-width:110px!important;height:26px!important;min-height:26px!important;max-height:26px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;overflow:visible!important;margin:0!important;padding:0!important';
-    const BK = 'order:2!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;margin:0!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;position:static!important;inset:auto!important';
+    /* 25 Dec 2026 (owner): on 320 the back pill was pinned to 44px, so «رجوع» and the
+       chevron were clipped inside it (and at 360 the label was hidden altogether).
+       The pill now takes its width from its content, like agpeya: same height, same
+       place, same order — width only, with 10px on each side and 12.5px text. */
+    const BK = 'order:2!important;flex:0 0 auto!important;width:auto!important;min-width:44px!important;max-width:none!important;height:44px!important;margin:0!important;padding:0 10px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:12.5px!important;position:static!important;inset:auto!important';
     const LG = 'order:3!important;flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;display:block!important;margin:0!important;padding:0!important;position:static!important;inset:auto!important';
     const HD = 'order:4!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;position:static!important;inset:auto!important;text-align:right!important';
     const TB = 'order:5!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;margin:0!important;padding:0!important;position:static!important;inset:auto!important';
@@ -133,9 +137,32 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   let fs = ls('occ-fs.v1', 1.05);
   const LM = [.7, .8, .9, 1, 1.15, 1.3], LD = 3; let lh = ls('occ-lh.v1', LD); if (!(lh >= 0 && lh < LM.length)) lh = LD;
   /* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦): بنخزّن القيمة الحقيقية — المعروض = الحقيقي ÷ ١٫٤ */
-  let fsR = ls('occ-fsr.v1', 140); if (!(fsR >= 70 && fsR <= 280)) fsR = 140;
+  /* 25 Dec 2026 (owner): the wheel used to start at 140 and read 140%, while agpeya
+     reads 100% for the same comfortable size. Now the number is the real percent, with
+     agpeya's range and step (50..200 by 1), and 100% renders exactly the size 140 used
+     to render. Values saved by the old scale are converted once and stored under a new
+     key, so they are never converted twice. */
+  let fsR = ls('occ-fsr.v2', 0);
+  if (!(fsR >= 50 && fsR <= 200)) {
+    const oldR = ls('occ-fsr.v1', 0);
+    fsR = (oldR >= 70 && oldR <= 280) ? Math.round(oldR / 1.4) : 100;
+    if (!(fsR >= 50 && fsR <= 200)) fsR = 100;
+    try { sv('occ-fsr.v2', fsR); } catch (e) { }
+  }
   let lhR = ls('occ-lhr.v1', 1.4); if (!(lhR >= 1.12 && lhR <= 2.1)) lhR = 1.4;
-  const fsCss = () => (fsR * 0.0075).toFixed(3);
+  const fsCss = () => (fsR * 0.0105).toFixed(3);   /* 100% = 1.05rem — نفس مقاس 140 القديم */
+  /* 25 Dec 2026 (owner): the reading size in a sermon is driven by --fsn (oc9/oc10 pin
+     font-size to calc(22.5px * --fsn/100)), and v7.js reads the same percent from
+     localStorage['v7.fs']. So the wheel value has to be written there, exactly like
+     agpeya does, otherwise the number moves and the text never does. */
+  const applyFsNow = () => {
+    try { document.documentElement.style.setProperty('--fsn', String(fsR)); } catch (e) { }
+    try { localStorage.setItem('v7.fs', String(fsR)); } catch (e) { }
+    const sc = document.querySelector('.sermon');
+    if (sc) sc.style.setProperty('--fs', fsCss() + 'rem');
+    else document.documentElement.style.setProperty('--oz', (fsR / 100).toFixed(3));
+  };
+  window.applyOccFs = applyFsNow;
   const pc = f => Math.round(f / 1.05 * 100) + '%';
   const key = (a, b, c) => a + '.' + b + '.' + c;
   /* M2: تباعد الأسطر كأمر واضح جوّه أدوات العظة (زي البكرة بالظبط، بيوصل نفس المتغيّر) */
@@ -208,27 +235,310 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     if (h1) h1.style.setProperty('font-size', fs2 + 'px', 'important');
     try { if (typeof resyncWheel === 'function') resyncWheel(); } catch (e) { }
   };
-  window.addEventListener('resize', () => { try { tuneBar(); } catch (e) { } });
+  window.addEventListener('resize', () => { try { tuneBar(); } catch (e) { } try { fixBackPill(); } catch (e) { } });
   /* أبونا ٢٤ ديسمبر: البكرة كانت بتفضل على أول الصف (٥٠٪) لو الإقلاع سبق التخطيط.
      بعد أي تغيير مقاس نعيد ضبط موضع الصف المختار. */
+  let wheelSyncAt = 0;
   const resyncWheel = () => {
     try {
+      wheelSyncAt = Date.now();
       document.querySelectorAll('#bawWheelRow .whl').forEach(w => {
         const items = [].slice.call(w.querySelectorAll('.whl-in > span'));
         if (!items.length) return;
-        let idx = items.findIndex(s => s.classList.contains('on'));
-        if (idx < 0) { const v = Number(w.getAttribute('aria-valuenow')); idx = 0; }
+        const kind = w.getAttribute('data-whl');
+        const real = kind === 'lh' ? lhR : fsR;
+        const min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+        let idx = Math.round((real - min) / step);
+        if (!isFinite(idx)) idx = 0;
+        idx = Math.max(0, Math.min(items.length - 1, idx));
         const h = items[0].offsetHeight || 24;
-        w.scrollTop = idx * h;
+        const target = idx * h;
+        if (Math.abs(w.scrollTop - target) > 1) w.scrollTop = target;
+        if (w.getAttribute('aria-valuenow') !== String(real)) w.setAttribute('aria-valuenow', String(real));
+        items.forEach((s, i) => s.classList.toggle('on', i === idx));
       });
     } catch (e) { }
   };
+  /* 25 Dec 2026 (owner): dragging the header wheel moved the rows but neither the number
+     nor the text followed, and after a reload the position fell back to the first row.
+     wheel.js caches the row height when it is wired, and it was wired before the rows had
+     their height. So the app reads the geometry at the moment of use and applies the value
+     itself: the number moves, the size moves, and the value is saved. */
+  const applyFromBox = (w) => {
+    const items = [].slice.call(w.querySelectorAll('.whl-in > span'));
+    const it = items[0];
+    if (!it || !it.offsetHeight) return false;
+    const kind = w.getAttribute('data-whl');
+    const min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+    let idx = Math.round(w.scrollTop / it.offsetHeight);
+    idx = Math.max(0, Math.min(items.length - 1, idx));
+    const val = kind === 'lh' ? Math.round((min + idx * step) * 10) / 10 : Math.round(min + idx * step);
+    items.forEach((s, i) => s.classList.toggle('on', i === idx));
+    if (w.getAttribute('aria-valuenow') !== String(val)) w.setAttribute('aria-valuenow', String(val));
+    if (kind === 'lh') {
+      lhR = Math.max(1.12, Math.min(2.1, val));
+      try { sv('occ-lhr.v1', lhR); } catch (e) { }
+      const sc = document.querySelector('.sermon');
+      if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2));
+    } else {
+      fsR = Math.max(50, Math.min(200, val));
+      try { sv('occ-fsr.v2', fsR); } catch (e) { }
+      applyFsNow();
+    }
+    return true;
+  };
+  const wireRowWheels = () => {
+    const row = document.getElementById('bawWheelRow');
+    if (!row) return;
+    row.querySelectorAll('.whl').forEach(w => {
+      if (w.__occWired) return;
+      w.__occWired = 1;
+      let t = null;
+      w.addEventListener('scroll', () => {
+        if (t) clearTimeout(t);
+        t = setTimeout(() => {
+          if (Date.now() - wheelSyncAt < 600) return;   /* ده تحريك من الكود مش سحب من أبونا */
+          applyFromBox(w);
+        }, 200);
+      }, { passive: true });
+    });
+  };
+  /* الموضع بيرجع صفر لأن scrollTop بيتحط والحاوية لسه scrollHeight = 0 والمتصفح
+     بيرفض القيمة. بنستنى ResizeObserver على الحاوية نفسها: بيصحى أول ما تاخد
+     ارتفاعها. بنحط الموضع بارتفاع الصف الحقيقي، وبنبعت حدث scroll لـwheel.js،
+     وبعدها بنطبّق القيمة بنفسنا عشان الرقم يبقى صح مهما كان اللي wheel.js شافه.
+     المراقب بيتقفل بعد أول نجاح. */
+  const settleWheelPos = () => {
+    const row = document.getElementById('bawWheelRow');
+    if (!row) return;
+    const boxes = [].slice.call(row.querySelectorAll('.whl'));
+    if (!boxes.length) return;
+    const one = (w) => {
+      const it = w.querySelector('.whl-in > span');
+      if (!it || !it.offsetHeight) return false;
+      if (w.scrollHeight <= w.clientHeight) return false;
+      const kind = w.getAttribute('data-whl');
+      const real = kind === 'lh' ? lhR : fsR;
+      const min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+      const n = w.querySelectorAll('.whl-in > span').length;
+      const idx = Math.max(0, Math.min(n - 1, Math.round((real - min) / step)));
+      const target = idx * it.offsetHeight;
+      wheelSyncAt = Date.now();          /* قيم wheel.js أثناء ده مش موثوقة */
+      if (Math.abs(w.scrollTop - target) > 1) w.scrollTop = target;
+      const ok = Math.abs(w.scrollTop - target) <= 1;
+      if (ok) { const items = [].slice.call(w.querySelectorAll('.whl-in > span')); items.forEach((s, i) => s.classList.toggle('on', i === idx)); if (w.getAttribute('aria-valuenow') !== String(real)) w.setAttribute('aria-valuenow', String(real)); }
+      return ok;
+    };
+    const attempt = () => {
+      let ok = true;
+      boxes.forEach(w => { if (!one(w)) ok = false; });
+      return ok;
+    };
+    if (attempt()) return;
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => { if (attempt()) { try { ro.disconnect(); } catch (e) { } } });
+      boxes.forEach(w => { try { ro.observe(w); } catch (e) { } });
+      setTimeout(() => { try { ro.disconnect(); } catch (e) { } }, 8000);
+    }
+    /* الهيدر بيتعاد بناؤه بعد كده، فالمراقب اللي على البكرة القديمة ما بيصحاش.
+       مراقب واحد على body (childList بس) بيعيد المحاولة على البكرة الحالية. */
+    if (!window.__occPosObs) {
+      window.__occPosObs = 1;
+      let q = 0;
+      const again = () => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; try { settleWheelPos(); } catch (e) { } }); };
+      try { new MutationObserver(again).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
+      addEventListener('hashchange', again);
+    }
+  };
+  const onWheel = (k, v) => {
+    /* wheel.js بيقرا ارتفاع الصف المخزّن وقت الربط، فقيمته بتبقى غلط لو الصف
+       ما كانش خد ارتفاعه. أثناء ضبط الموضع من الكود بنتجاهل قيمته. */
+    if (Date.now() - wheelSyncAt < 700) return;
+    if (k === 'lh') {
+      lhR = Math.max(1.12, Math.min(2.1, Number(v) || 1.4));
+      try { sv('occ-lhr.v1', lhR); } catch (e) { }
+      const sc = document.querySelector('.sermon');
+      if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2));
+    } else {
+      fsR = Math.max(50, Math.min(200, Math.round(v)));
+      try { sv('occ-fsr.v2', fsR); } catch (e) { }
+      applyFsNow();
+    }
+  };
+  /* 25 Dec 2026 (owner): the shared header layer rewrites the back pill after we build
+     it — at 320 it sets font-size:0 and hides the chevron, so the pill ends up empty,
+     and at 320/360 the width was pinned to 44px. The pill takes its width from its
+     content now, like agpeya: label + chevron visible, 10px on each side. Only width,
+     text size and the chevron's visibility are touched; place and order stay as they are. */
+  const fixBackPill = () => {
+    const bk = document.querySelector('header.top #backPill');
+    if (!bk) return;
+    if (!bk.__occPillObs) {
+      bk.__occPillObs = 1;
+      /* الطبقة المشتركة بتكتب على style الزر بعدنا، فبنراقب الستايل نفسه (مش الشجرة)
+         وبنعيد الضبط بس لما القيمة تكون مختلفة — مفيش لوب. */
+      try {
+        let q = 0;
+        new MutationObserver(() => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; try { fixBackPill(); } catch (e) { } }); }).observe(bk, { attributes: true, attributeFilter: ['style'] });
+      } catch (e) { }
+    }
+    /* على أقل من ٣٦٠ الهيدر مابيسعش زر بعرض ٨٥px مع بكرة بعرضها الأصلي، فبنضيّق
+       حشو الزر وخطه درجة (لسه ≥٤px من كل جنب) عشان البكرة تفضل بعرضها وما يحصلش تداخل. */
+    const narrow = window.innerWidth < 360;
+    const want = narrow
+      ? { 'font-size': '11.5px', 'gap': '2px', 'padding-left': '4px', 'padding-right': '4px', 'width': 'auto', 'min-width': '44px', 'max-width': 'none', 'flex': '0 0 auto', 'box-sizing': 'border-box' }
+      : { 'font-size': '12.5px', 'gap': '4px', 'padding-left': '10px', 'padding-right': '10px', 'width': 'auto', 'min-width': '44px', 'max-width': 'none', 'flex': '0 0 auto', 'box-sizing': 'border-box' };
+    Object.keys(want).forEach(k => { if (bk.style.getPropertyValue(k) !== want[k]) bk.style.setProperty(k, want[k], 'important'); });
+    /* الطبقة المشتركة بتقيس عرض البكرتين من المساحة الفاضلة، فلما الزر كبر ضيّقتهم
+       لـ٢٨px و«100%» ما بقاش داخل فيهم. بنثبّت أقل عرض يسمح بالرقم (٣٨px) — قريب من
+       عرض main (42) — عشان الرقمين ما يتلخبطوش. */
+    const row = document.querySelector('header.top .bargrid-whl');
+    if (row) {
+      [].forEach.call(row.querySelectorAll('.whl'), w => {
+        if (parseFloat(getComputedStyle(w).width) < 42) {
+          if (w.style.getPropertyValue('min-width') !== '42px') w.style.setProperty('min-width', '42px', 'important');
+          if (w.style.getPropertyValue('width') !== '42px') w.style.setProperty('width', '42px', 'important');
+        }
+      });
+    }
+    /* السهم اللي أبونا بيشوفه في main بترسمه الطبقة المشتركة (pseudo-element)، وsvg
+       بتاعنا مخفي. لو أظهرناه بيطلع سهمين — فبنسيبه مخفي زي ما هو. */
+  };
+  const fmtVal = (kind, v) => kind === 'lh' ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v)) + '%';
+  /* 25 Dec 2026 (owner): الرقم اللي أبونا بيقراه ما يعتمدش على الموضع.
+     بنحاول نضبط الموضع في rAF (لو الحاوية لسه مش قابلة للسكرول بنستنى الإطار اللي بعده)،
+     وفي كل الحالات بنكتب الرقم من القيمة المحفوظة: لو الموضع ضبط، الصف في النص هو القيمة؛
+     ولو ما ضبطش، بنكتب الرقم على الصف الظاهر نفسه. أول ما أبونا يلمس البكرة بنعيد بناءها
+     من القيمة عشان نصوص الصفوف ترجع أصلها. */
+  const ensureNumber = () => {
+    const row = document.getElementById('bawWheelRow');
+    if (!row) return;
+    const boxes = [].slice.call(row.querySelectorAll('.whl'));
+    if (!boxes.length) return;
+    let frames = 0;
+    const step = () => {
+      frames++;
+      let pending = false;
+      boxes.forEach(w => {
+        const kind = w.getAttribute('data-whl');
+        const real = kind === 'lh' ? lhR : fsR;
+        const min = kind === 'lh' ? 0.8 : 50, stepV = kind === 'lh' ? 0.1 : 1;
+        const items = [].slice.call(w.querySelectorAll('.whl-in > span'));
+        const it = items[0];
+        if (!it || !it.offsetHeight) { pending = true; return; }
+        const idx = Math.max(0, Math.min(items.length - 1, Math.round((real - min) / stepV)));
+        const target = idx * it.offsetHeight;
+        if (Math.abs(w.scrollTop - target) > 1) {
+          wheelSyncAt = Date.now();
+          w.scrollTop = target;
+        }
+        const off = Math.abs(w.scrollTop - target) > 1;
+        const center = Math.max(0, Math.min(items.length - 1, Math.round(w.scrollTop / it.offsetHeight)));
+        if (off) {
+          pending = true;
+          /* لو الموضع ما اتظبطش بعد كذا إطار، البكرة نفسها بايظة (اتربطت وارتفاعها
+             صفر). بنعيد بناءها من القيمة، والربط الجديد بياخد الارتفاع الصح. */
+          if (frames > 6 && (w.__occRebuild || 0) < 2) {
+            w.__occRebuild = (w.__occRebuild || 0) + 1;
+            try {
+              const row2 = document.getElementById('bawWheelRow');
+              if (row2 && window.BAWWhl) {
+                row2.innerHTML = BAWWhl.html('fs', fsR) + BAWWhl.html('lh', lhR);
+                BAWWhl.init(document, onWheel);
+                return;
+              }
+            } catch (e) { }
+          }
+          const cell = items[center];
+          const txt = fmtVal(kind, real);
+          if (cell && cell.textContent !== txt) { cell.textContent = txt; w.__occPatched = 1; }
+        }
+        items.forEach((s, i) => s.classList.toggle('on', i === center));
+        if (w.getAttribute('aria-valuenow') !== String(real)) w.setAttribute('aria-valuenow', String(real));
+      });
+      if (pending && frames < 40) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  /* لو الرقم اتكتب على صف، أول لمسة بتعيد بناء البكرة من القيمة (نصوص الصفوف ترجع أصلها). */
+  const restoreOnTouch = () => {
+    const row = document.getElementById('bawWheelRow');
+    if (!row) return;
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => row.addEventListener(ev, () => {
+      const w = row.querySelector('.whl[data-whl="fs"]');
+      if (w && w.__occPatched && window.BAWWhl) {
+        w.__occPatched = 0;
+        row.innerHTML = BAWWhl.html('fs', fsR) + BAWWhl.html('lh', lhR);
+        try { BAWWhl.init(document, () => { }); } catch (e) { }
+        ensureNumber();
+      }
+    }, { passive: true }));
+  };
+  /* fillWheel ساعات بيشتغل قبل ما صف البكرة يبقى في الـDOM (الرسم الأول في الريفريش)،
+     فكل الضبط كان بيرجع من غير ما يعمل حاجة. المراقب ده بيعيد المحاولة أول ما الـDOM
+     يتغيّر، وبيسكت بعد ٦ ثواني أو أول ما الموضع يظبط، عشان ما يمنعش سحب أبونا. */
+  let wheelKickUntil = 0;
+  const wheelNeedsFix = () => {
+    const row = document.getElementById('bawWheelRow');
+    if (!row) return false;
+    let need = false;
+    [].forEach.call(row.querySelectorAll('.whl'), w => {
+      if (need) return;
+      const it = w.querySelector('.whl-in > span');
+      if (!it || !it.offsetHeight) { need = true; return; }
+      const kind = w.getAttribute('data-whl');
+      const real = kind === 'lh' ? lhR : fsR;
+      const min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+      const idx = Math.round((real - min) / step);
+      if (Math.abs(w.scrollTop - idx * it.offsetHeight) > 1) need = true;
+    });
+    return need;
+  };
+  const kickWheel = () => {
+    try { fixBackPill(); } catch (e) { }
+    if (!wheelNeedsFix()) return;
+    try { settleWheelPos(); } catch (e) { }
+    try { ensureNumber(); } catch (e) { }
+  };
+  const armWheelKick = () => {
+    wheelKickUntil = Date.now() + 30000;
+    let q = 0;
+    const again = () => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; kickWheel(); }); };
+    if (!window.__occKickObs) {
+      window.__occKickObs = 1;
+      try { new MutationObserver(again).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
+      addEventListener('hashchange', () => { armWheelKick(); });
+      addEventListener('load', () => { armWheelKick(); });
+    }
+    setTimeout(kickWheel, 200); setTimeout(kickWheel, 700); setTimeout(kickWheel, 1500); setTimeout(kickWheel, 3000);
+  };
   const fillWheel = () => {
     const el = document.getElementById('bawWheelRow');
-    if (el && !el.firstChild && window.BAWWhl) el.innerHTML = BAWWhl.html('fs', fsR) + BAWWhl.html('lh', lhR);
-    tuneBar(); resyncWheel();
-    setTimeout(resyncWheel, 120); setTimeout(resyncWheel, 400);
-    if (window.BAWWhl) BAWWhl.init(document, (k, v) => { fsR = Math.max(70, Math.min(280, Math.round(v))); try { ls('occ-fsr.v1', fsR); } catch (e) { } if (window.applyOccFs) applyOccFs(); });
+    /* البكرة بتتبني من القيمة المحفوظة، ولو القيمة اتغيّرت بنعيد بناءها عشان
+       wheel.js يحسب الموضع من aria-valuenow الصح بدل ما يفضل على أول صف. */
+    if (el && window.BAWWhl) {
+      const cur = el.querySelector('.whl[data-whl="fs"]');
+      if (!cur || cur.getAttribute('aria-valuenow') !== String(fsR)) el.innerHTML = BAWWhl.html('fs', fsR) + BAWWhl.html('lh', lhR);
+    }
+    tuneBar(); resyncWheel(); wireRowWheels(); settleWheelPos(); ensureNumber(); restoreOnTouch(); armWheelKick();
+    try { fixBackPill(); } catch (e) { }
+    /* wheel.js بيعيد ضبط الموضع من قيمته المخزّنة على ٧٠٠/١٥٠٠/٤٠٠٠ مللي، ولو
+       الارتفاع كان صفر بيرجّعه لأول صف. فبنعيد تثبيت الموضع والقيمة مع كل مرة،
+       وبنسكت أول ما أبونا يلمس البكرة. */
+    (() => {
+      const row = document.getElementById('bawWheelRow');
+      let stop = false;
+      if (row) ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => row.addEventListener(ev, () => { stop = true; }, { passive: true }));
+      let n = 0;
+      const tick = () => {
+        if (stop || n++ > 16) return;
+        try { settleWheelPos(); } catch (e) { }
+        setTimeout(tick, 350);
+      };
+      setTimeout(tick, 80);
+    })();
+
+    if (window.BAWWhl) BAWWhl.init(document, onWheel);
   };
   const zbar = () => `<div class="zb zrow bawwhlrow" role="group" aria-label="حجم الخط">${window.BAWWhl ? BAWWhl.html('fs', fsR) : ''}</div>`;
   const applyZoom = () => {
@@ -386,11 +696,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     bindSearch();
     fillWheel();
     applyZoom();
-    if (window.BAWWhl) BAWWhl.init($app, (kind, v) => {
-      const sc = document.querySelector('.sermon');
-      if (kind === 'fs') { fsR = v; sv('occ-fsr.v1', fsR); if (sc) sc.style.setProperty('--fs', fsCss() + 'rem'); else document.documentElement.style.setProperty('--oz', (fsR / 140).toFixed(3)); }
-      else { lhR = v; sv('occ-lhr.v1', lhR); if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2)); }
-    });
+    if (window.BAWWhl) BAWWhl.init($app, onWheel);
     window.scrollTo(0, scrollMem[location.hash] || 0);
     lastHash = location.hash;
     document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
