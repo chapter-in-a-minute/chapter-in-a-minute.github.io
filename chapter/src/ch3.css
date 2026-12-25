@@ -48,8 +48,9 @@ html body #app#app#app#app#app#app#app .tabt:not(#zz9):not(#zz8):not(#zz7):not(#
   flex:none!important;
 }
 
-/* v2ب — حبّات الشواهد .vchip كانت 41×44 → 44 عرضًا */
+/* v2ب — حبّات الشواهد .vchip كانت 41×44 → 44 عرضًا.
+   ٢٥ ديسمبر ٢٠٢٦ (أبونا): الحبة بقت ٢٦px ارتفاعًا، فالعرض الأدنى ٤٤px بقى بيكبّرها بلا داعي. */
 html body #app#app#app#app#app#app#app .vchip:not(#zz9):not(#zz8):not(#zz7):not(#zz6){
-  min-width:44px!important;
+  min-width:0!important;
   box-sizing:border-box!important;
 }

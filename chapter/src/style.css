@@ -2334,3 +2334,8 @@ html[data-theme=night] .deeptab .darrs .darb .dar,html[data-theme=night] .deepta
 html[data-theme="dark"] #app>header.top{background:#421A26}
 #app :focus-visible{outline:3px solid #005D89;outline-offset:2px}
 html[data-theme="dark"] #app :focus-visible{outline-color:#86D7FF}
+
+/* ٢٥ ديسمبر ٢٠٢٦ (فحص axe على اللايف): .rl كان #7e766c على خلفيته = 4.47:1 — أقل من 4.5 بشعرة.
+   غمّقناه لـ#6b6359 وبلا شفافية → 5.05:1، والليلي بلون فاتح 9.4:1. */
+.pbar .r .r2 .rl{color:#6b6359!important;opacity:1!important}
+html[data-theme=dark] .pbar .r .r2 .rl,html[data-theme=night] .pbar .r .r2 .rl{color:#cfc6b8!important}

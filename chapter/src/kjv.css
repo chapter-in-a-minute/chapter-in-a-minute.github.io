@@ -135,3 +135,15 @@ html[data-theme=dark] #app #vlist .v::before{
   z-index:-1;
   pointer-events:none;
 }
+
+/* ٢٥ ديسمبر ٢٠٢٦ (أبونا): «زر إظهار الترجمة» — القارئ بينقل #vlist برّه #app،
+   فقواعد الإخفاء/الإظهار اللي مربوطة بـ#app #vlist ما كانتش بتسري، والنص الإنجليزي
+   كان ظاهر على طول والزر مالوش تأثير. القواعد دي مربوطة بالقارئ (#brHost) بس. */
+#brHost #vlist:not(.kjv-on) .kjvt{display:none!important}
+#brHost #vlist .kjvt{
+  display:block!important;
+  margin-top:4px;
+  font-size:.86em;
+  line-height:1.45;
+  opacity:.92;
+}
