@@ -16,7 +16,7 @@ const manPath = join(dir, 'manifest.json');
 const man = JSON.parse(readFileSync(manPath, 'utf8'));
 const check = process.argv.includes('--check');
 /* السفر اللي ملفه أكبر من كده بياخد ملف لكل إصحاح كمان. */
-const BIG = 300 * 1024;
+const BIG = 40 * 1024;
 
 /* ١) نجمع بيانات كل سفر من أي ملف موجود: بندل مجموعة قديم أو بندل سفر.
       كده السكربت يقدر يشتغل بعد ما بندلات المجموعات تتشال. */
