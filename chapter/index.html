@@ -37,14 +37,13 @@
   بدل ما نستناها واحدة ورا التانية. أول فتحة على شبكة ضعيفة كانت بتقف 13–22 ثانية
   لأن كل خطوة كانت مستنية اللي قبلها. */
 window.__boot = {
-  bi: fetch('books-index.json', { cache: 'no-cache' }).catch(function () { return null; }),
-  man: fetch('data/bundle/manifest.json', { cache: 'no-store' }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; })
+  bi: fetch('books-index.json', { cache: 'no-cache' }).catch(function () { return null; })
 };
 (function () {
   /* 18 ديسمبر 2026: الرابط المباشر لإصحاح كان بيحمّل ملف السفر كامل (متى 778KB · مزامير 2.69MB)
      قبل ما يعرف الإصحاح. دلوقتي لو الـhash فيه إصحاح بنحمّل ملف الإصحاح نفسه. */
   var m = /^#\/b\/([a-z0-9]+)(?:\/([^\/?#]+))?/.exec(location.hash);
-  if (!window.__boot || !window.__boot.man) return;
+  if (!window.__boot) return;
   var book = m ? m[1] : null, ch = m ? m[2] : null;
   /* ٢٥ ديسمبر ٢٠٢٦ (أداء): البيت بيفتح على آخر إصحاح قُرئ، وطلب حزمته كان بيبدأ بعد
      ما app.js يرسم (٣.٢ ثانية). بنبدأه هنا مع المانيفست — نفس الطلب بياخده sync.js. */
@@ -55,28 +54,30 @@ window.__boot = {
     } catch (e) { }
     if (!book) { book = 'gen'; ch = '1'; }
   }
-  window.__boot.man.then(function (j) {
-    if (!j || !Array.isArray(j.bundles)) return;
-    if (ch) {
-      var c = j.bundles.filter(function (x) { return x.kind === 'chapter' && x.id === 'chapter-' + book + '-' + ch; })[0];
-      if (c) {
-        /* نفس الطلب بيتستخدم بعدين في sync.js بدل ما يتعمل مرتين. */
-        var u = 'data/bundle/' + c.id + '.json.gz?v=' + c.hash;
-        window.__boot.pre = { u: u, p: fetch(u).catch(function () { return null; }) };
-        return;
-      }
+  /* ٢٥ ديسمبر ٢٠٢٦ (أداء): المانيفست ٣٨.٦KB المضغوط كان بيتحمّل قبل حزمة الإصحاح عشان نعرف
+     بصمتها. بقى في ملف واحد صغير data/bundle/hashes.json (١٣KB مضغوط) فيه بصمات الإصحاحات بس.
+     المانيفست الكامل لسه بيتحمّل من sync.js لما يحتاجه (تحميل خلفي/أوفلاين). */
+  window.__boot.lite = fetch('data/bundle/hashes.json', { cache: 'no-cache' })
+    .then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; });
+  window.__boot.lite.then(function (L) {
+    if (!L || !L.c) return;
+    var hc = L.c[book] || {};
+    if (ch && hc[ch]) {
+      var u = 'data/bundle/chapter-' + book + '-' + ch + '.json.gz?v=' + hc[ch];
+      window.__boot.pre = { u: u, p: fetch(u).catch(function () { return null; }) };
+      return;
     }
-    var b = j.bundles.filter(function (x) { return x.kind === 'chapters' && (x.books || []).indexOf(book) >= 0; })[0];
-    if (!b) return;
-    var bu = 'data/bundle/' + b.id + '.json.gz?v=' + b.hash;
-    window.__boot.pre = { u: bu, p: fetch(bu).catch(function () { return null; }) };
+    if (L.b && L.b[book]) {
+      var bu = 'data/bundle/chapters-' + book + '.json.gz?v=' + L.b[book];
+      window.__boot.pre = { u: bu, p: fetch(bu).catch(function () { return null; }) };
+    }
   }).catch(function () { });
 })();
 </script>
 <!-- ٢٥ ديسمبر ٢٠٢٦ (أداء): خط الآية هو خط عنصر الـLCP نفسه. كان بيوصل بعد الرسم
      فبيحصل رسمة تانية للآية بعد التبديل (ودي اللي كانت بتتحسب LCP). preload بيخليه يوصل مع الـapp.js. -->
-<link rel="preload" as="script" href="app.js?v=chapter-20261225-0140">
-<link rel="preload" as="script" href="sync.js?v=chapter-20261221-0830">
+<link rel="preload" as="script" href="app.js?v=chapter-20261225-0925">
+<link rel="preload" as="script" href="sync.js?v=chapter-20261225-0925">
 <link rel="preload" as="script" href="aq.js">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
@@ -336,7 +337,7 @@ body:has(.tobar.on){padding-bottom:66px}
 .cdxq .qi svg{display:block}
 @media(min-width:700px){
 .cdxphoto{aspect-ratio:auto;height:clamp(360px,54vh,470px)}
-.cdxphoto::before{content:"";position:absolute;inset:-14px;background:url(icons/hero.jpg) 50% 18%/cover no-repeat;filter:blur(24px) brightness(.62) saturate(.9);transform:scale(1.06)}
+.cdxphoto::before{content:"";position:absolute;inset:-14px;background:url(icons/hero.webp) 50% 18%/cover no-repeat;filter:blur(24px) brightness(.62) saturate(.9);transform:scale(1.06)}
 .cdxphoto .cdxcover{position:relative;z-index:1}
 .cdxframe{aspect-ratio:auto;inset:10px 10px auto 10px;height:calc(clamp(360px,54vh,470px) - 20px)}
 }
@@ -3004,7 +3005,7 @@ h2 .cap{display:block;font-family:var(--font-pt);font-weight:600;font-size:calc(
 }
 @media(min-width:700px){
 .cdxphoto{aspect-ratio:auto;height:clamp(360px,54vh,470px)}
-.cdxphoto::before{content:"";position:absolute;inset:-14px;background:url(icons/hero.jpg) 50% 18%/cover no-repeat;filter:blur(24px) brightness(.62) saturate(.9);transform:scale(1.06)}
+.cdxphoto::before{content:"";position:absolute;inset:-14px;background:url(icons/hero.webp) 50% 18%/cover no-repeat;filter:blur(24px) brightness(.62) saturate(.9);transform:scale(1.06)}
 .cdxphoto .cdxcover{position:relative;z-index:1}
 }
 .cdxphoto .cdxshade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,11,0) 32%,rgba(8,12,11,.22) 54%,rgba(8,12,11,.66) 78%,rgba(8,12,11,.93) 100%)}
@@ -3230,7 +3231,7 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
    فتحة مباشرة على إصحاح/سفر/بحث (رابط محفوط أو مشارك) بتحتاج الملف الكامل قبل الرسم،
    وإلا القراية بتترسم ناقصة وبتترتب مرة تانية لما توصل (ازاحة كبيرة). البيت مابيتأثرش. */
 if((location.hash||'').replace(/^#\/?/,'')!==''&&!document.getElementById('v2full'))
-document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-20261225-0315">');
+document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-20261225-0925">');
 </script>
 <link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="night-fix.css?v=chapter-20261225"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="ui-fix.css?v=chapter-20261224">
 <link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="/shared/ui/wheel.css?v=whl26-20261224"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="wheels.css?v=chapter-20261225-0145">
@@ -3318,8 +3319,8 @@ document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-202612
 <div id="app"><div class="sk sk-boot" aria-hidden="true" style="padding:16px 16px 0"><div class="skbar"></div><i class="skl" style="width:92%"></i><i class="skl" style="width:78%"></i><i class="skl" style="width:86%"></i><i class="skl" style="width:64%"></i><i class="skl" style="width:80%"></i><i class="skl" style="width:54%"></i><i class="skl" style="width:88%"></i><i class="skl" style="width:70%"></i></div></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
-<script src="sync.js?v=chapter-20261221-0830" defer></script>
-<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=4034eb4d" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script src="app.js?v=chapter-20261225-0140" defer></script><script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
+<script src="sync.js?v=chapter-20261225-0925" defer></script>
+<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=4034eb4d" defer></script><script src="/shared/ui/reader.js?v=chapter-20261225-0130" defer></script><script src="app.js?v=chapter-20261225-0925" defer></script><script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script src="aq.js" defer></script>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{
