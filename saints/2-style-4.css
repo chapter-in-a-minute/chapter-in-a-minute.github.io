@@ -541,3 +541,8 @@ html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not(
 
 /* ابيض صريح للاسطح + خطوط +20% على الاساس - الليلي متلمسش */
 html{font-size:120%!important}
+
+/* ٢٦/١٢ — زر «↑» العائم (#v7top: ٤٤px على بعد ٢٤px من أسفل الشاشة) كان بيغطي
+   آخر سكشن «عن التطبيق» عند أقصى تمرير. المساحة محجوزة بس لما الزر يظهر فعلًا
+   (بياخد .on بعد التمرير) — فمفيش فراغ ميت ولا تمرير زيادة في صفحة قصيرة. */
+body:has(#v7top.on){padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
