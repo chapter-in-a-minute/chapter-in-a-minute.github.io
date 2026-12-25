@@ -200,3 +200,7 @@ html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelR
   html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important}
   html body .appbar .tbtn{min-width:40px!important}
 }
+
+/* ٢٥ ديسمبر ٢٠٢٦ (فحص ٣٢٠px): header.top h1 كان line-height ١٫٣ (٢٥٫٩px) وصندوقه ٢٦px،
+   والحروف العالية بتحتاج أكتر — فكانت بتتقص من فوق. */
+header.top h1{line-height:1.55!important;padding-block:2px!important;overflow:visible!important}

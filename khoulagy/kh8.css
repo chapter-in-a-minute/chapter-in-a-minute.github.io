@@ -213,3 +213,8 @@ html body #view#view#view#view#view#view header.top.bargrid{gap:4px!important;pa
 html body #view#view#view#view#view#view header.top.bargrid h1{flex:0 0 auto!important;width:max-content!important;max-width:138px!important;min-width:0!important;font-size:11px!important;line-height:1.1!important;margin:0!important;padding:0!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
 html body #view#view#view#view#view#view#view header.top.bargrid h1{flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;font-size:11px!important;line-height:1.1!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;margin:0!important;padding:0!important}
 html body #view#view#view#view#view#view#view header.top.bargrid .hthm,html body #view#view#view#view#view#view#view header.top.bargrid .tbtn{position:static!important;inset:auto!important;float:none!important;margin:0!important;flex:0 0 auto!important}
+
+/* ٢٥ ديسمبر ٢٠٢٦ (فحص ٣٢٠px): صندوق H1 كان ١٩px والخط ١١px بـline-height ١٫١ (١٢٫١px) مع
+   overflow:hidden — فحواف الحروف العربية العالية (الألف واللام) كانت بتتقص. وسّعنا سطر العنوان. */
+html body #view#view#view#view#view#view#view#view header.top.bargrid h1{
+  line-height:1.55!important;padding-block:2px!important;overflow:hidden!important;text-overflow:ellipsis!important}
