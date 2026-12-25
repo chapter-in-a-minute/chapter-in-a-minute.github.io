@@ -1571,7 +1571,7 @@ body.full .cap-text{display:none}
 (function(){var t=0;function go(){var wb=document.getElementById('bawWheelRow');if(!wb)return;if(!window.BAWWhl){if(++t<40)return setTimeout(go,150);return;}if(wb.getAttribute('data-wired'))return;wb.setAttribute('data-wired','1');
     var hd=document.querySelector('header.top .hd');if(hd){hd.style.setProperty('width','auto','important');hd.style.setProperty('background','transparent','important');hd.style.setProperty('border','0','important');hd.style.setProperty('box-shadow','none','important');hd.style.setProperty('padding','0','important');hd.style.setProperty('flex','1 1 auto','important');hd.style.setProperty('min-width','0','important');hd.style.setProperty('margin','0 8px 0 6px','important');hd.style.setProperty('display','flex','important');hd.style.setProperty('flex-direction','column','important');hd.style.setProperty('text-align','right','important')}
     var h1=document.querySelector('header.top .hd h1');if(h1){h1.style.setProperty('font-size','13px','important');h1.style.setProperty('line-height','1.25','important');h1.style.setProperty('background','transparent','important');h1.style.setProperty('color','inherit','important');h1.style.setProperty('margin','0','important')}
-    var sm=document.querySelector('header.top .hd small');if(sm){sm.style.setProperty('font-size','10px','important');sm.style.setProperty('opacity','1','important');sm.style.setProperty('color','inherit','important');sm.style.setProperty('line-height','1.25','important');sm.style.setProperty('background','transparent','important');sm.style.setProperty('margin','0','important')}var z0=100;try{z0=(typeof zoom==='number'?zoom:100)||100}catch(e){z0=100}wb.innerHTML=BAWWhl.html('fs',z0);try{Array.prototype.forEach.call(wb.querySelectorAll('.whl-in>span'),function(sp){sp.style.setProperty('color','#FBF3E6','important');sp.style.setProperty('-webkit-text-fill-color','#FBF3E6','important');sp.style.setProperty('opacity','1','important')})}catch(e){}BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v)));if(window.setZoom){setZoom(nz);return}try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}document.documentElement.style.setProperty('--kz',(nz/100).toFixed(2));var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
+    var sm=document.querySelector('header.top .hd small');if(sm){sm.style.setProperty('font-size','10px','important');sm.style.setProperty('opacity','1','important');sm.style.setProperty('color','inherit','important');sm.style.setProperty('line-height','1.25','important');sm.style.setProperty('background','transparent','important');sm.style.setProperty('margin','0','important')}var z0=100;try{z0=(typeof zoom==='number'?zoom:100)||100}catch(e){z0=100}wb.innerHTML=BAWWhl.html('fs',z0);/* ٢٥ ديسمبر ٢٠٢٦: لون ثابت inline اتشال — البكرة بتاخد لونها من CSS حسب الثيم (كان بيكسر الليلي) */BAWWhl.init(wb,function(k,v){var nz=Math.max(50,Math.min(200,Math.round(v)));if(window.setZoom){setZoom(nz);return}try{zoom=nz}catch(e){}try{localStorage.kapsZoom=nz}catch(e){}document.documentElement.style.setProperty('--kz',(nz/100).toFixed(2));var im=document.getElementById('im');if(im)im.style.setProperty('--w',nz+'%')})}go();addEventListener('hashchange',function(){setTimeout(go,60)})})();
 </script>
 <style id="darkcontrast-20261224">
 /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): في الوضع الليلي كان رقم بكرة الحجم «١٠٠٪» غامق على غامق
@@ -1592,17 +1592,8 @@ html[data-theme="night"] #backPill::before{color:#E5BD6A!important;-webkit-text-
 <script id="darkcontrast-js-20261224">
 /* ٢٤ ديسمبر ٢٠٢٦: سكربت البكرة بيكتب لون غامق inline بـ!important، فالورقة مش قادرة تغلبه.
    هنا نعيد طلاء أرقام البكرة بلون مناسب للوضع، ونتابع تغيير الوضع وإعادة بناء البكرة. */
-(function(){
-  function dark(){var t=(document.documentElement.getAttribute('data-theme')||'').toLowerCase();return t==='dark'||t==='night';}
-  function paint(){
-    var c=dark()?'#E8C98A':'#1F1B18';
-    var sp=document.querySelectorAll('#bawWheelRow .whl-in>span');
-    for(var i=0;i<sp.length;i++){sp[i].style.setProperty('color',c,'important');sp[i].style.setProperty('-webkit-text-fill-color',c,'important');}
-  }
-  paint();
-  try{new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});}catch(e){}
-  try{new MutationObserver(paint).observe(document.getElementById('bawWheelRow')||document.body,{childList:true,subtree:true});}catch(e){}
-  addEventListener('hashchange',function(){setTimeout(paint,80);setTimeout(paint,400);});
-})();
+/* ٢٥ ديسمبر ٢٠٢٦: كان فيه هنا كود بيكتب لون ثابت inline على شرائح البكرة
+   (#1F1B18 نهاري / #E8C98A ليلي) — لما الثيم بيتغيّر اللون القديم بيفضل،
+   فالقيمة بتطلع غامقة على بار غامق (1.49:1). اللون بقى من CSS حسب الثيم. */
 </script>
 </body></html>
