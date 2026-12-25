@@ -2,6 +2,7 @@
 (function(){
   'use strict';
   var ROOT=null, IDX=null, CACHE={}, PER=45, CUR={q:'',m:0};
+  var LINKS=null, RDC={};   /* ٢٥ ديسمبر ٢٠٢٦: خريطة الربط بالكتاب المقدس + كاش قراءات القداس */
   var STYLE = `
   :host{display:block;background:#f5efe3;min-height:100dvh;font-family:system-ui,Tahoma,Arial,sans-serif}
   *{box-sizing:border-box}
@@ -26,6 +27,32 @@
   .hero .kind{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.15);font-size:13px}
   .body p{font-size:17px;line-height:1.9;margin:0 0 12px;color:#2b2118}
   .src{font-size:13px;color:#7a6a52;border-top:1px solid #e4dbc7;padding-top:10px;margin-top:14px}   /* ٢٥ ديسمبر: كان #8a7a63 = ٤.١٦:١ على الأبيض؛ بقى ٥.٢٤:١ */
+  /* ===== ٢٥ ديسمبر ٢٠٢٦: هيئة صفحة القديس بقت هيئة صفحة الشخصية في الكتاب المقدس ===== */
+  .ch-hero{position:relative;overflow:hidden;margin-top:14px;border-radius:26px;padding:26px 22px 24px;color:#fff;background:linear-gradient(140deg,hsl(var(--h,168) 48% 40%),hsl(var(--h,168) 46% 30%));box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .ch-hero .era-tag{position:relative;font-family:var(--head,"BCX Markazi","Geeza Pro",Tahoma,sans-serif);font-size:calc(16.2px*var(--z,1));color:rgba(255,255,255,.82);font-weight:600;line-height:1.4}
+  .ch-hero h1{position:relative;font-family:var(--head,"BCX Markazi","Geeza Pro",Tahoma,sans-serif);font-size:calc(48px*var(--z,1));margin:2px 0 10px;line-height:1.35;font-weight:800;color:#fff}
+  .cbl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .cbchip{display:inline-block;background:var(--chip,#f7ecd6);color:var(--ink,#2b2118);border:1px solid var(--line,#e4dbc7);border-radius:999px;padding:3px 12px;font-family:var(--head,"BCX Markazi","Geeza Pro",Tahoma,sans-serif);font-size:calc(15px*var(--z,1));font-weight:600;text-decoration:none;line-height:1.6}
+  a.cbchip{color:var(--brand,#7a1f2b)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 0;padding:0 0 4px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line,#e4dbc7);background:var(--surface,#fff);color:var(--ink,#2b2118);font-family:var(--head,"BCX Markazi","Geeza Pro",Tahoma,sans-serif);font-weight:700;font-size:calc(17.4px*var(--z,1));cursor:pointer}
+  .tab[aria-current="true"]{background:linear-gradient(120deg,hsl(var(--h,168) 40% 24%),hsl(var(--h,168) 42% 32%));border-color:transparent;color:#fff}
+  .sec{margin-top:26px}
+  .sec h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--head,"BCX Markazi","Geeza Pro",Tahoma,sans-serif);font-size:calc(24px*var(--z,1));margin:0 0 14px;font-weight:800;color:var(--brand,#7a1f2b)}
+  .sec h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,transparent,var(--line,#e4dbc7))}
+  .sec h2 .si{font-size:calc(14.4px*var(--z,1));font-weight:600;color:#7a6a52;font-family:inherit}
+  .facts{background:var(--surface,#fff);border:1px solid var(--line,#e4dbc7);border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.06);overflow:hidden}
+  .fact{padding:12px 18px;border-top:1px solid var(--line,#e4dbc7)}
+  .fact:first-child{border-top:0}
+  .fact .l{font-family:var(--head,"BCX Markazi","Geeza Pro",Tahoma,sans-serif);font-size:calc(15.6px*var(--z,1));font-weight:700;color:var(--brand,#7a1f2b);line-height:1.5}
+  .fact .v{font-size:calc(21px*var(--z,1));line-height:1.7}
+  .fact .v p{margin:0 0 10px}
+  .fact .v p:last-child{margin-bottom:0}
+  .vn{font-size:.7em;color:#7a6a52;font-weight:700;margin-inline-end:6px;vertical-align:.15em}
+  .story p{font-size:calc(21px*var(--z,1));line-height:1.75;margin:0 0 18px;color:var(--ink,#2b2118)}
+  .story p:last-child{margin-bottom:0}
+  .rdsrc{font-size:calc(13.8px*var(--z,1));color:#7a6a52;margin:10px 0 0}
   .empty{padding:24px;text-align:center;color:#6b5d4d}
   body.dark,:host([data-theme="dark"]){background:#161616}
 
@@ -48,6 +75,15 @@
   #synroot[data-theme="dark"] .src,#synroot[data-theme="night"] .src{color:#9fb1b6;border-top-color:#243e48}
   #synroot[data-theme="dark"] .empty,#synroot[data-theme="night"] .empty{color:#9fb1b6}
   #synroot[data-theme="dark"] .hero,#synroot[data-theme="night"] .hero{background:#123039}
+  #synroot[data-theme="dark"] .tab,#synroot[data-theme="night"] .tab{background:#13242b;border-color:#2f4a55;color:#ece8dc}
+  #synroot[data-theme="dark"] .tab[aria-current="true"],#synroot[data-theme="night"] .tab[aria-current="true"]{color:#fff}
+  #synroot[data-theme="dark"] .facts,#synroot[data-theme="night"] .facts{background:#13242b;border-color:#243e48;box-shadow:none}
+  #synroot[data-theme="dark"] .fact,#synroot[data-theme="night"] .fact{border-top-color:#243e48}
+  #synroot[data-theme="dark"] .fact .v,#synroot[data-theme="dark"] .story p,#synroot[data-theme="night"] .fact .v,#synroot[data-theme="night"] .story p{color:#ece8dc}
+  #synroot[data-theme="dark"] .fact .l,#synroot[data-theme="dark"] .sec h2,#synroot[data-theme="night"] .fact .l,#synroot[data-theme="night"] .sec h2{color:#e07f93}
+  #synroot[data-theme="dark"] .cbchip,#synroot[data-theme="night"] .cbchip{background:#1d343d;color:#ece8dc;border-color:#2f4a55}
+  #synroot[data-theme="dark"] a.cbchip,#synroot[data-theme="night"] a.cbchip{color:#7fc1d3}
+  #synroot[data-theme="dark"] .sec h2 .si,#synroot[data-theme="dark"] .vn,#synroot[data-theme="dark"] .rdsrc,#synroot[data-theme="night"] .sec h2 .si,#synroot[data-theme="night"] .vn,#synroot[data-theme="night"] .rdsrc{color:#9fb1b6}
   `;
   function host(){
     if (ROOT) return ROOT;
@@ -83,6 +119,19 @@
     var w = normAr(s).split(' '), o = [], i, x;
     for (i=0;i<w.length;i++){ x = w[i]; if (x.length>3 && x.slice(0,2)==='ال') x = x.slice(2); o.push(x); }
     return o.join(' ');
+  }
+  /* ٢٥ ديسمبر ٢٠٢٦: خريطة الربط (شخصية ← تذكار) وقراءات القداس لكل يوم قبطي */
+  function links(){
+    if (LINKS) return Promise.resolve(LINKS);
+    return fetch('1-d-links2.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : {}; }).then(function(j){
+      var rev = {};
+      Object.keys(j||{}).forEach(function(k){ (j[k]||[]).forEach(function(x){ var id=String(x.i); if (!rev[id]) rev[id]=k; }); });
+      LINKS = rev; return rev;
+    }).catch(function(){ LINKS = {}; return LINKS; });
+  }
+  function loadReadings(m){
+    if (RDC[m]) return Promise.resolve(RDC[m]);
+    return fetch('syn-r'+String(m).padStart(2,'0')+'.json', {cache:'no-cache'}).then(function(r){ if (!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){ RDC[m]=j; return j; });
   }
   function loadChunk(c){
     if (CACHE[c]) return Promise.resolve(CACHE[c]);
@@ -136,23 +185,82 @@
       if (shown >= list.length) this.remove(); else this.textContent = 'المزيد · '+list.length+' قديسًا';
     });
   }
+  /* ===== ٢٥ ديسمبر ٢٠٢٦: صفحة القديس بهيئة صفحة الشخصية ===== */
+  var HUE = 168;   /* نفس درجة هيرو بطاقة الشخصية */
+  function parN(n){ return n===1?'فقرة واحدة':n===2?'فقرتان':(n>=3&&n<=10)?n+' فقرات':n+' فقرة'; }
+  function cleanRef(r){
+    return String(r||'').split(' \u00b7 ').map(function(part){
+      var m = part.match(/^(.*?)\s*(\d+)\s*:\s*\2\s*:\s*(.+)$/);
+      if (m) part = m[1].trim() + ' ' + m[2] + ': ' + m[3].trim();
+      return part.replace(/,/g, '\u060c');
+    }).join(' \u00b7 ');
+  }
+  function verseLines(vs){
+    return (vs||[]).map(function(v){ return '<p><span class="vn">'+esc(v[0])+'</span> '+esc(v[1])+'</p>'; }).join('');
+  }
+  function readingFact(label, r){
+    if (!r) return '';
+    var body = verseLines(r.verses) || '<p>نص القراءة مش متاح.</p>';
+    return '<div class="fact"><div class="l">'+esc(label)+' · '+esc(cleanRef(r.ref))+'</div><div class="v">'+body+'</div></div>';
+  }
+  function paintReadings(sec, month, dayNum){
+    sec.innerHTML = '<div class="facts"><div class="fact"><div class="v">… جارٍ تحميل القراءات</div></div></div>';
+    loadReadings(month).then(function(j){
+      var e = (j.days||{})[String(dayNum)];
+      if (!e) { sec.innerHTML = '<div class="facts"><div class="fact"><div class="v">قراءات اليوم ده مش متاحة.</div></div></div>'; return; }
+      var others = (e.all||[]).filter(function(x){ return x.label !== 'المزمور' && x.label !== 'الإنجيل'; });
+      var html = '<div class="facts">' + readingFact('المزمور', e.psalm) + readingFact('الإنجيل', e.gospel) + '</div>';
+      if (others.length) html += '<p class="rdsrc">باقي قراءات القداس: ' + others.map(function(x){ return esc(x.label + ' — ' + cleanRef(x.ref)); }).join(' · ') + '</p>';
+      html += '<p class="rdsrc">قراءات قداس يوم ' + esc(e.label || '') + '، سنة ' + esc(j.year_label || '') + ' — من قطمارس الكنيسة القبطية، والنص من ترجمة فان دايك.</p>';
+      sec.innerHTML = html;
+    }).catch(function(){
+      sec.innerHTML = '<div class="facts"><div class="fact"><div class="v">القراءات مش محمّلة على الجهاز. اتصل بالإنترنت مرة واحدة وهتنزل.</div></div></div>';
+    });
+  }
   function renderSaint(i){
     var b = box(); if (!b) return;
     b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a><div class="box">… جارٍ التحميل</div></div>';
     var itm = BYI[i];
-    loadChunk((itm && itm.ch) ? itm.ch : (Math.floor(i/PER)+1)).then(function(j){
+    Promise.all([loadChunk((itm && itm.ch) ? itm.ch : (Math.floor(i/PER)+1)), links()]).then(function(res){
+      var j = res[0], rev = res[1] || {};
       var s = j[String(i)];
       if (!s) { b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a><div class="empty">القديس مش موجود.</div></div>'; return; }
-      var paras = String(s.text||'').split(/\n+/).filter(Boolean).map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('');
-      /* ٢٤ ديسمبر ٢٠٢٦: كان بيكتب مسار ملف داخلي (saints/4-d-syn.json#m4_8_4) */
+      var parasArr = String(s.text||'').split(/\n+/).filter(Boolean);
+      var story = parasArr.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('');
       var srcName = (s.source && s.source.name) || (IDX && IDX.source && IDX.source.name) || '';
       var srcUrl = (s.source && s.source.url) || (IDX && IDX.source && IDX.source.url) || '';
-      var noSrc = IDX && IDX.noSource && IDX.noSource.indexOf(i) >= 0;   /* نص المدخل مش في الطبعة المنشورة */
-      var src = (srcName && !noSrc) ? '<div class="src">المصدر: '+esc(srcName)+(srcUrl ? ' — <a href="'+esc(srcUrl)+'" target="_blank" rel="noopener">الطبعة المنشورة</a>' : '')+'</div>' : '';
+      var noSrc = IDX && IDX.noSource && IDX.noSource.indexOf(i) >= 0;
+      var srcHtml = (srcName && !noSrc)
+        ? 'المصدر: '+esc(srcName)+(srcUrl ? ' — <a href="'+esc(srcUrl)+'" target="_blank" rel="noopener">الطبعة المنشورة</a>' : '')
+        : 'المصدر الرسمي لا يذكر نصًا لهذا التذكار.';
+      var day = s.day || (itm && itm.d) || {};
+      var month = day.month || 1, dayNum = day.day || 1;
+      var bk = rev[String(i)];
+      var chips = '';
+      if (s.kind) chips += '<span class="cbchip">'+esc(s.kind)+'</span>';
+      chips += '<span class="cbchip">'+parN(parasArr.length||0)+'</span>';
+      if (bk) chips += '<a class="cbchip" href="#/b/c/'+esc(bk)+'">بطاقته في الكتاب المقدس</a>';
       b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a>'
-        +'<div class="hero"><div class="day">'+esc((s.day&&s.day.label)||'')+'</div><h2>'+esc(s.name||s.title)+'</h2>'
-        +(s.kind?'<span class="kind">'+esc(s.kind)+'</span>':'')+'</div>'
-        +'<div class="box body">'+(paras||'<p class="empty">المصدر الرسمي لا يذكر نصًا لهذا التذكار.</p>')+src+'</div></div>';
+        +'<div class="ch-hero" style="--h:'+HUE+'"><div class="era-tag">'+esc(day.label||'')+'</div>'
+        +'<h1>'+esc(s.name||s.title||'')+'</h1><span class="cbl">'+chips+'</span></div>'
+        +'<nav class="tabs" id="tabs" aria-label="أقسام الصفحة">'
+        +'<button class="tab" type="button" data-t="text" aria-current="true">النص</button>'
+        +'<button class="tab" type="button" data-t="read" aria-current="false">القراءات</button>'
+        +'<button class="tab" type="button" data-t="src" aria-current="false">المصادر</button></nav>'
+        +'<section class="sec" data-sec="text"><div class="story">'+(story||'<p>المصدر الرسمي لا يذكر نصًا لهذا التذكار.</p>')+'</div></section>'
+        +'<section class="sec" data-sec="read" hidden><h2><span class="st">القراءات</span><small class="si">قراءات قداس يومه</small></h2><div id="rdbox"></div></section>'
+        +'<section class="sec" data-sec="src" hidden><h2><span class="st">المصادر</span><small class="si">الطبعة والمرجع</small></h2><div class="facts"><div class="fact"><div class="v">'+srcHtml+'</div></div></div></section>'
+        +'</div>';
+      var tabs = b.querySelectorAll('.tab');
+      Array.prototype.forEach.call(tabs, function(t){
+        t.addEventListener('click', function(){
+          var id = this.getAttribute('data-t');
+          Array.prototype.forEach.call(tabs, function(x){ x.setAttribute('aria-current', x === this ? 'true' : 'false'); }, this);
+          Array.prototype.forEach.call(b.querySelectorAll('section.sec'), function(sc){ sc.hidden = sc.getAttribute('data-sec') !== id; });
+          var rb = b.querySelector('#rdbox');
+          if (id === 'read' && rb && !rb.getAttribute('data-done')) { rb.setAttribute('data-done','1'); paintReadings(rb, month, dayNum); }
+        });
+      });
       window.scrollTo(0,0);
     }).catch(function(){ b.innerHTML = '<div class="wrap"><div class="empty">تعذّر تحميل النص. جرّب تاني.</div></div>'; });
   }
