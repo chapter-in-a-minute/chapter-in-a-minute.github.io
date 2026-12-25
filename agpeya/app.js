@@ -1298,13 +1298,14 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         var val0 = kind === 'fs' ? (s0.fs || 100) : lhOf(s0).v;
         var idx0 = Math.max(0, Math.min(items.length - 1, Math.round((val0 - min) / step)));
         var mark = function (i) {
-          for (var k = 0; k < items.length; k++) items[k].classList.toggle('on', k === i);
+          var its = box.querySelectorAll('.whl-in span');
+          for (var k = 0; k < its.length; k++) its[k].classList.toggle('on', k === i);
         };
         /* ٢٥ ديسمبر ٢٠٢٦ — خلل تستّي: التستّي كان بيحصل قبل التخطيط، فـscrollTop بيفضل صفر
            ومعالج السكرول كان بيكتب fs=50 (أرضية المدى) في الإعدادات — يعني فتح الرئيسية
            كان بيصغّر خط الأجبية للنص، والبكرة تقرأ ٥٠٪. الحل: نستّى بعد أول frame،
            وما نكتبش أي إعداد قبل ما المستخدم يلمس البكرة بنفسه. */
-        var userAct = false;
+        var userAct = false, wq = false;
         ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) {
           box.addEventListener(t, function () { userAct = true; }, { passive: true });
         });
@@ -1320,7 +1321,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         heal();
         try { window.addEventListener('resize', heal); } catch (e) { }
         var place = function () {
-          var h2 = items[0].offsetHeight || H;
+          var its = box.querySelectorAll('.whl-in span');
+          var h2 = (its[0] && its[0].offsetHeight) || H;
           box.scrollTop = idx0 * h2;
           mark(idx0);
         };
@@ -1329,6 +1331,20 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         try { requestAnimationFrame(placeIfIdle); } catch (e) { }
         setTimeout(placeIfIdle, 300);
         setTimeout(placeIfIdle, 900);
+        /* ٢٥ ديسمبر ٢٠٢٦ — الستارة بتعيد ستايل البكرة بعد ~١٫٥ ثانية (بتضيف width/color inline)
+           وبترجّع scrollTop لصفر، فالبكرة تقف على أول قيمة (٥٠٪) وهي المفروض على ١٠٠٪.
+           بنراقب البكرة نفسها بس (ستايل/أولاد) ونعيد التستّي مجمّع في rAF، وما بنعملش حاجة
+           لو المستخدم لمسها. */
+        setTimeout(placeIfIdle, 1500);
+        setTimeout(placeIfIdle, 2500);
+        try {
+          var moW = new MutationObserver(function () {
+            if (wq) return;
+            wq = true;
+            requestAnimationFrame(function () { wq = false; placeIfIdle(); });
+          });
+          moW.observe(box, { attributes: true, attributeFilter: ['style', 'class'], childList: true, subtree: false });
+        } catch (e) { }
         var tmr = null;
         box.addEventListener('scroll', function () {
           if (!userAct) return;
