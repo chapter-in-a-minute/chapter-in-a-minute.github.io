@@ -41,6 +41,7 @@ html body [data-cu][data-cu][data-cu]{
   width:100%!important;
   max-width:100%!important;
   margin:0!important;
+  box-sizing:border-box!important;
   height:calc(var(--cu-h) + env(safe-area-inset-top,0px))!important;
   min-height:calc(var(--cu-h) + env(safe-area-inset-top,0px))!important;
   max-height:calc(var(--cu-h) + env(safe-area-inset-top,0px))!important;
@@ -65,16 +66,12 @@ html body [data-cu][data-cu][data-cu] > *{
   padding:0!important;
   margin:0!important;
   min-width:0!important;
-  max-width:100%!important;
-  height:100%!important;
-  display:flex!important;
-  align-items:center!important;
-  flex-wrap:nowrap!important;
-  gap:var(--cu-gap)!important;
-  width:100%!important;
 }
 
 /* ---------- الصف ---------- */
+/* العرض والارتفاع والصف بيتحطّوا على الصف نفسه (.cu-row) من الـJS،
+   مش على أي عنصر تاني جوه الشريط — عشان ما نوسّعش عناصر الصفحة
+   اللي بتبقى جوّاه (زي #app و#offlinebar و#syncbar) فنعمل إزاحة أفقية. */
 html body [data-cu] [data-cu-row][data-cu-row]{
   display:flex!important;
   flex-direction:row!important;
@@ -229,4 +226,47 @@ html body .appbar-chip{
 /* ---------- احترام تقليل الحركة ---------- */
 @media (prefers-reduced-motion:reduce){
   html body [data-cu][data-cu][data-cu]{transition:none!important}
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   حجز مكان الستارة قبل الرسم — منع إزاحة المحتوى (CLS)
+   بيتفعّل بس في الصفحات اللي متعلمة data-cu-app، وبيستثني الهيدر الكبير
+   في «بدع» و«دفاعيات» لأنه مش ستارة.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-cu-app] header.aerf-hdr,
+html[data-cu-app] header.appbar,
+html[data-cu-app] header.bar,
+html[data-cu-app] header.bargrid,
+html[data-cu-app] #saintsbar,
+html[data-cu-app] .bd-cur,
+html[data-cu-app] .df-toprow,
+html[data-cu-app] header.hd,
+html[data-cu-app] .appbar,
+html[data-cu-app]:not([data-cu-app="bida3"]):not([data-cu-app="defa3iyat"]) header.top{
+  height:calc(var(--cu-h) + env(safe-area-inset-top,0px))!important;
+  min-height:calc(var(--cu-h) + env(safe-area-inset-top,0px))!important;
+  max-height:calc(var(--cu-h) + env(safe-area-inset-top,0px))!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+  max-width:100%!important;
+  background-color:var(--cu-bg)!important;
+}
+
+/* قيم البكرات: لون واحد مقروء على العنابي */
+html body [data-cu] [data-cu-role="wheels"] .whl,
+html body [data-cu] [data-cu-role="wheels"] .whl span,
+html body [data-cu] [data-cu-role="wheels"] .whl b{
+  color:var(--cu-fg)!important;
+  -webkit-text-fill-color:currentColor!important;
+  opacity:1!important;
+}
+
+/* الرئيسية: الستارة بتحمل سطر «إشراف …» تحت العنوان */
+html[data-cu-app="home"]{--cu-h:72px}
+
+/* ---------- وضع ضيق: العنوان بياخد حقه، والباقي يتنازل ---------- */
+html body [data-cu][data-cu-tight][data-cu-tight]{
+  --cu-gap:2px;
+  padding-left:6px!important;
+  padding-right:6px!important;
 }
