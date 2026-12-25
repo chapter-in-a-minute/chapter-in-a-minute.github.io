@@ -1120,14 +1120,33 @@ function shell(title, body, back, home) {
     const ttlHref = back || (HOME === location.pathname ? '/' : HOME);   /* في الجذر: رجوع للمدخل */
     const sub = topSub; topSub = '';
     const hd = `<header class="top" data-appbar><div class="wrap">
-  <span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.webp" alt="" width="84" height="84"></span>
+  <span class="ib bk" aria-hidden="true" style="pointer-events:none"><img src="icons/icon-192.webp" alt="" width="34" height="34"></span>
   <button class="tbtn thm" id="tb" data-theme-toggle aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg></button>
   <span class="barwhl v7nozoom" role="group" aria-label="ضبط الكتابة">${(window.BAWWhl ? BAWWhl.html('fs', zoom) + BAWWhl.html('lh', lhVal) : '')}</span>
   <a id="backPill" class="bkhub" href="${ttlHref || '#/'}" aria-label="رجوع" data-back>رجوع</a>
   <div class="ttlwrap"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
   </div></header>`;
     $app.classList.toggle('home', !!home);
-    $app.innerHTML = `${hd}<main>${body}</main>`;
+    /* 2026-12-25 (CLS): البيت بيترسم مرتين (هيكل، وبعدين كامل لما books.json يوصل). إعادة بناء
+       الشريط في الرسمة التانية كانت بترجّعه ٨٨px لحظة فتحرّك main ٣٢px تاني. لو الشريط اللي
+       موجود هو نفسه المطلوب (نفس العنوان/الرجوع/العنوان الفرعي/البكرات)، بنستبدل <main> بس.
+       الشكل النهائي زي ما هو بالظبط — نفس الـHTML، بس مش بيتبني من الأول. */
+    const hdSig = title + '|' + (ttlHref || '') + '|' + (home ? 1 : 0) + '|' + (sub || '') + '|' + zoom + '|' + lhVal;
+    const oldHd = $app.querySelector(':scope > header.top');
+    if (oldHd && oldHd.getAttribute('data-hd-sig') === hdSig && $app.querySelector(':scope > main')) {
+        $app.querySelector(':scope > main').outerHTML = `<main>${body}</main>`;
+    } else {
+        $app.innerHTML = `${hd}<main>${body}</main>`;
+        const nh = $app.querySelector(':scope > header.top');
+        if (nh) nh.setAttribute('data-hd-sig', hdSig);
+    }
+    /* 2026-12-25 (CLS): the curtain script styles the header ~1s later, so until then it kept its
+       natural 88px and main sat 32px lower - the page then jumped. Pin the height the curtain will
+       use, right now. Same final height, no extra work, no layout thrash. */
+    try {
+        const hdEl = $app.querySelector('header.top');
+        if (hdEl) hdEl.style.setProperty('height', 'calc(var(--cu-h,56px) + env(safe-area-inset-top,0px))', 'important');
+    } catch (e) { }
     placeYt();
     /* ٢٠٢٦-١٢-٢٠: الضغط على النسبة نفسها يرجّع ١٠٠٪ */
     $app.querySelectorAll('[data-zreset]').forEach(b => b.onclick = () => { zoom = 100; applyZoom(); });

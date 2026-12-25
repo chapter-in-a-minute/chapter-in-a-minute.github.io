@@ -9,7 +9,7 @@ if ((location.hash || '').replace(/^#\/?/, '') !== '') {
   document.write('<link rel="preload" as="style" href="crit-reader.css?v=chapter-20261225-0925">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-6be04ae">');
 }</script>
-<meta name="app-build" content="hf37-20261225-1955">
+<meta name="app-build" content="hf38-20261225-2030">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -502,7 +502,7 @@ header.top .ttlwrap p{text-align:start!important}
 header.top .ib.bk{grid-column:3!important;grid-row:1!important;margin:0!important;flex:0 0 auto!important}
 header.top .ib.bk img{width:60px!important;height:60px!important;border-radius:16px!important}
 @font-face{font-family:'Almarai700';font-style:normal;font-weight:400 800;font-display:swap;
-  src:url('fonts/almarai-700.ttf') format('truetype')}
+  src:url('fonts/almarai-700.woff2') format('woff2'),url('fonts/almarai-700.ttf') format('truetype')}
 #app main > h2{text-align:center!important;font-family:'Almarai700',var(--font-head)!important;
   font-size:calc(26.4px*var(--z))!important;line-height:1.65!important;margin:18px 0 10px!important}
 header.top[data-appbar]{transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .2s ease;will-change:transform}
@@ -2973,6 +2973,16 @@ html body [data-cu] [data-cu-role="wheels"] .whl b{
   opacity:1!important;
 }
 html[data-cu-app="home"]{--cu-h:72px}
+/* 2026-12-25 (CLS): the header used to keep its natural 88px until the curtain script styled it
+   ~1s later, which moved main by 32px twice. Pinned to the curtain height from the first frame;
+   the final height is the same 56px. */
+html:not([data-cu-app="bida3"]):not([data-cu-app="defa3iyat"]) header.top{
+  height:calc(var(--cu-h,56px) + env(safe-area-inset-top,0px))!important;
+  min-height:calc(var(--cu-h,56px) + env(safe-area-inset-top,0px))!important;
+  max-height:calc(var(--cu-h,56px) + env(safe-area-inset-top,0px))!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
 html body [data-cu][data-cu-tight][data-cu-tight]{
   --cu-gap:2px;
   padding-left:6px!important;

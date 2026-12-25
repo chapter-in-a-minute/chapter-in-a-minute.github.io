@@ -918,7 +918,7 @@ header.top .ib.bk .bl{font-size:14.4px!important;padding:2px 10px 2px 8px!import
 
 /* ===== خط المراعي (محلي، مفيش مورد خارجي) ===== */
 @font-face{font-family:'Almarai700';font-style:normal;font-weight:400 800;font-display:swap;
-  src:url('fonts/almarai-700.ttf') format('truetype')}
+  src:url('fonts/almarai-700.woff2') format('woff2'),url('fonts/almarai-700.ttf') format('truetype')}
 /* عنوان الإصحاح: في المنتصف بخط المراعي */
 #app main > h2{text-align:center!important;font-family:'Almarai700',var(--font-head)!important;
   font-size:calc(26.4px*var(--z))!important;line-height:1.65!important;margin:18px 0 10px!important}
