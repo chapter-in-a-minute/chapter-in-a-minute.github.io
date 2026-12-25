@@ -8,7 +8,12 @@
 (function () {
   'use strict';
   var VER = 'cu1-20261225';
-  var PER = { '/agpeya/': '.appbar', '/kapsulat/': 'header.top', '/saints/': '#saintsbar', '/occasions/': 'header.top', '/khoulagy/': 'header.bargrid' };
+  var PER = { '/agpeya/': '.appbar', '/kapsulat/': 'header.top', '/saints/': '#saintsbar',
+    '/occasions/': 'header.top', '/khoulagy/': 'header.bargrid', '/apps/': 'header.top',
+    '/part4/': 'header#appbar', '/drasat/': 'header#appbar', '/khalas/': 'header#appbar',
+    '/bida3/': '.bd-cur', '/defa3iyat/': '.df-toprow',
+    '/riyada10/': '#curtain', '/tarbeya/': 'header.bar', '/p-oudq13o7z7f966dgwofy5pig/': 'header.hd',
+    '/': 'header.aerf-hdr' };
   var SEQ = ['back', 'logo', 'title', 'theme', 'search', 'menu', 'wheels'];
   var H = 'var(--cu-h,56px)';
   var BG = 'var(--cu-bg,#672035)';
@@ -16,7 +21,7 @@
   var LINE = 'var(--cu-line,rgba(251,243,230,.22))';
   var BTNL = 'var(--cu-btn-line,rgba(251,243,230,.30))';
   var GOLD = 'var(--cu-gold,#C9A356)';
-  var GAP = 'var(--cu-gap,6px)';
+  var GAP = innerWidth <= 420 ? '4px' : 'var(--cu-gap,6px)';
   var R = 'var(--cu-r,12px)';
 
   function S(el, prop, val) {
@@ -75,10 +80,14 @@
     }
   }
   function styleRow(r) {
+    S(r, 'position', 'absolute');
+    S(r, 'top', 'env(safe-area-inset-top,0px)'); S(r, 'right', '0'); S(r, 'bottom', '0'); S(r, 'left', '0');
+    S(r, 'padding', '0 ' + (innerWidth <= 420 ? 8 : 12) + 'px');
+    S(r, 'box-sizing', 'border-box');
     S(r, 'display', 'flex'); S(r, 'flex-direction', 'row'); S(r, 'flex-wrap', 'nowrap');
     S(r, 'align-items', 'center'); S(r, 'justify-content', 'flex-start');
     S(r, 'direction', 'rtl'); S(r, 'gap', GAP);
-    S(r, 'width', '100%'); S(r, 'max-width', '100%'); S(r, 'height', '100%');
+    S(r, 'flex', '1 1 auto'); S(r, 'width', '100%'); S(r, 'max-width', '100%'); S(r, 'height', '100%');
     S(r, 'padding', '0'); S(r, 'margin', '0'); S(r, 'box-sizing', 'border-box');
     S(r, 'background', 'transparent'); S(r, 'border', '0'); S(r, 'box-shadow', 'none');
     S(r, 'overflow', 'visible');
@@ -157,7 +166,7 @@
       roles.push({ role: role, el: el });
     }
 
-    add('back', c.querySelector('a[aria-label*="رجوع"][href],a.bk[href],a.bkhub[href],a[data-back][href],a.appbar-back[href],a[aria-label*="رجوع"]'));
+    add('back', c.querySelector('a[aria-label*="رجوع"][href],a.bk[href],a.bkhub[href],a[data-back][href],a.appbar-back[href],a[aria-label*="رجوع"],button.bkhub,button.bk,button.appbar-back,button[aria-label*="رجوع"]'));
     add('theme', c.querySelector('button[aria-label*="الوضع"],.thm,[data-theme-toggle],[data-aerf-theme]'));
     add('search', c.querySelector('button[aria-label*="بحث"],a[aria-label*="بحث"],button.p-srch,input[type="search"]'));
     add('menu', c.querySelector('button[aria-label*="المزيد"],.mnu'));
@@ -165,7 +174,7 @@
     for (var g = 0; g < groups.length; g++) {
       if (groups[g].querySelector('[role="spinbutton"]')) { add('wheels', groups[g]); break; }
     }
-    var TITLESEL = ['#saintsTitle', '.hd', '.ttlwrap', '.ktb-t', '.tt', 'h1', '.htxt'];
+    var TITLESEL = ['#saintsTitle', '.hd', '.ttlwrap', '.ktb-t', '.tt', 'h1', '.htxt', '.bd-cur-t', '.df-cur', '.sp', '.ed-ttl', '.brand', '.titles'];
     for (var t = 0; t < TITLESEL.length; t++) {
       var el = c.querySelector(TITLESEL[t]);
       if (!el || !textOf(el)) continue;
@@ -245,7 +254,7 @@
       if (e2.contains(cuRow)) continue;
       if (e2.closest && e2.closest('.cu-cell')) continue;
       if (textOf(e2)) continue;
-      if (e2.querySelector('button,a[href],img,input,[role="spinbutton"],svg')) continue;
+      if (e2.querySelector('img,svg,[data-cu-role],input,[role="spinbutton"]')) continue;
       S(e2, 'display', 'none');
     }
 
