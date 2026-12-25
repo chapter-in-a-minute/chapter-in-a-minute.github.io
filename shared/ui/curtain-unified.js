@@ -201,6 +201,44 @@
   function fitTitle(c) {
     var t = c.querySelector('[data-cu-role="title"]');
     if (!t) return;
+    /* ٢٥ ديسمبر ٢٠٢٦ — اختياري لكل تطبيق: --cu-title-wrap:1 على الستارة
+       يعني العنوان بيلتف على سطرين/تلاتة بدل ما يتقص، من غير ما البكرة تصغر.
+       التطبيقات اللي ما بتحطّش المتغيّر: سلوكها زي ما هو بالحرف. */
+    var wrapMode = innerWidth <= 420 &&
+      (getComputedStyle(c).getPropertyValue('--cu-title-wrap') || '').trim() === '1';
+    if (wrapMode) {
+      var tw = t.querySelectorAll('h1,span,b,strong,em');
+      /* الأول نرجّع العنوان لطبيعته (سطر واحد ١٥px) — وبعدها نقرر */
+      S(t, 'white-space', 'nowrap'); S(t, 'overflow', 'hidden'); S(t, 'text-overflow', 'ellipsis');
+      S(t, 'line-height', '1.25'); S(t, 'font-size', '15px');
+      for (var wi = 0; wi < tw.length; wi++) {
+        S(tw[wi], 'white-space', 'nowrap'); S(tw[wi], 'line-height', '1.25'); S(tw[wi], 'font-size', 'inherit');
+      }
+      if (!titleOver(c)) return;   /* الاسم بيبان كامل في سطر واحد — مفيش تغيير */
+      /* مساحات أضيق الأول (زي مسار التصغير العادي) — بتفكّ جزء من الزنقة */
+      c.setAttribute('data-cu-tight', '');
+      S(t, 'padding', '0');
+      S(c, 'padding', 'env(safe-area-inset-top,0px) 6px 0');
+      S(c, 'gap', '2px');
+      var rowT0 = c.querySelector('[data-cu-row]');
+      if (rowT0) { S(rowT0, 'gap', '2px'); S(rowT0, 'padding', '0'); }
+      var b0 = c.querySelector('[data-cu-role="back"]');
+      if (b0 && b0.querySelector('svg')) S(b0, 'font-size', '0px');
+      /* الاسم مش داخل في سطر: يلتف بدل ما يتقص، وبأكبر خط يدخل في ارتفاع الشريط */
+      S(t, 'white-space', 'normal'); S(t, 'overflow', 'visible'); S(t, 'text-overflow', 'clip');
+      S(t, 'line-height', '1.12');
+      var rowEl = c.querySelector('[data-cu-row]') || c;
+      var allow = Math.max(24, rowEl.clientHeight - 4);
+      var sizes = ['13px', '12px', '11px'];
+      for (var si2 = 0; si2 < sizes.length; si2++) {
+        S(t, 'font-size', sizes[si2]);
+        for (var wj = 0; wj < tw.length; wj++) {
+          S(tw[wj], 'white-space', 'normal'); S(tw[wj], 'line-height', '1.12'); S(tw[wj], 'font-size', 'inherit');
+        }
+        if (t.scrollHeight <= allow) break;
+      }
+      return;
+    }
     if (!titleOver(c)) return;   /* مش بنفكّ الوضع الضيق — فكّه بيعمل تذبذب */
     /* ١) مسافات أضيق، والعنوان بلا حواف */
     c.setAttribute('data-cu-tight', '');
@@ -217,9 +255,11 @@
     /* الحاوية تاخد عرض أعمدةها بس — بعض التطبيقات بتحط عرض أكبر بنفسها */
     var wg = c.querySelector('[data-cu-role="wheels"]');
     if (wg) { S(wg, 'width', 'auto'); S(wg, 'min-width', '0'); S(wg, 'max-width', 'none'); }
+    /* أرضية عرض البكرة: التطبيق يقدر يمنع التصغير تحت مقاسه بـ--cu-whl-min (افتراضي 28px) */
+    var floor = (getComputedStyle(c).getPropertyValue('--cu-whl-min') || '').trim() || '28px';
     for (var i = 0; i < ws.length; i++) {
-      S(ws[i], 'width', '28px'); S(ws[i], 'min-width', '28px'); S(ws[i], 'max-width', '28px');
-      S(ws[i], 'font-size', '11px');
+      S(ws[i], 'width', floor); S(ws[i], 'min-width', floor); S(ws[i], 'max-width', floor);
+      if (floor === '28px') S(ws[i], 'font-size', '11px');
     }
     if (!titleOver(c)) return;
     /* ٣) وأخيرًا: خط العنوان درجة أقل */
@@ -406,6 +446,12 @@
     }
 
     fitTitle(c);
+    /* ٢٥ ديسمبر ٢٠٢٦ — عرض العنوان بيتغيّر بعد ما الخطوط/النص يستقرّوا (من غير أي تغيير في DOM)،
+       فبنعيد القياس مرتين. fitTitle بترجّع العنوان لطبيعته في أولها، فإعادة القياس آمنة. */
+    try {
+      setTimeout(function () { fitTitle(c); }, 400);
+      setTimeout(function () { fitTitle(c); }, 1200);
+    } catch (e) {}
 
     document.documentElement.setAttribute('data-curtain-unified', VER);
   }
