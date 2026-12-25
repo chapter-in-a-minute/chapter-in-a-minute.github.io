@@ -5,6 +5,7 @@
   var LINKS=null, RDC={};   /* ٢٥ ديسمبر ٢٠٢٦: خريطة الربط بالكتاب المقدس + كاش قراءات القداس */
   var STYLE = `
   :host{display:block;background:#f5efe3;min-height:100dvh;font-family:system-ui,Tahoma,Arial,sans-serif}
+  #synroot{--z:1}   /* ٢٥ ديسمبر ٢٠٢٦: زي #bcsec — من غيرها بكر التكبير العام (--z=0.5) كان بيصغّر الاسم لـ24px */
   *{box-sizing:border-box}
   .wrap{max-width:1080px;margin:0 auto;padding:14px}
   h1{font-size:26px;margin:6px 0 2px;color:#7a1f2b}
