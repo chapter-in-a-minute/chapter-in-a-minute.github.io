@@ -38,3 +38,19 @@ html[data-theme=dark] #app .pcard .pcn,
 html[data-theme=dark] #app .pcard.chpc .pcn,
 html[data-theme=dark] #app .pcard .pcgo,
 html[data-theme=dark] #app .pcard.chpc .pcgo{color:#FFB5C4!important;-webkit-text-fill-color:currentColor!important}
+
+/* ==========================================================================
+   ٢٥ ديسمبر ٢٠٢٦ — تباين الليلي على الصفحة الرئيسية (٣ عناصر كانت تحت AA)
+   نفس الهيو بالظبط، الـlightness بس اللي اتغيّر لحد ما التباين يعدّي ٤٫٥:١.
+   كل القواعد تحت data-theme="dark" — النهاري مش متأثر خالص.
+   الـ#app اتكرّر خمس مرات لأن v2.css بيعرّف نفس العناصر بأربع ids و!important،
+   فلازم أولوية أعلى منه.
+
+     #ctaMain .k / b   : #8A6A1F (٣٫٦١)  →  #A07B24 (٤٫٦٤)   H 42° S 63%
+     .cdxq .qi         : #7A5C15 (٢٫٤٣)  →  #B3871F (٤٫٦١)   H 42° S 71%
+     #dtDeep .dtxt     : #76263A (١٫٨٣)  →  #CA5C77 (٤٫٦٠)   H 345° S 51%
+   ========================================================================== */
+html[data-theme="dark"] body #app#app#app#app#app .cdxcta .k,
+html[data-theme="dark"] body #app#app#app#app#app .cdxcta b{color:#A07B24!important}
+html[data-theme="dark"] body #app#app#app#app#app .cdxq button .qi{color:#B3871F!important}
+html[data-theme="dark"] body #app#app#app#app#app #dtDeep .dtxt{color:#CA5C77!important}
