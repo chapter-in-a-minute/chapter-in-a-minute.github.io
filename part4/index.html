@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: --lh-ui = normal يرجّع ارتفاع السطر القديم بالظبط (صفر تغيير تخطيط) */[data-ui="v2"]{--lh-ui:normal}</style>
 
 <script src="/shared/sfx-flag.js"></script>
-<meta charset="utf-8"><meta name="app-build" content="part4-20261225-1845">
+<meta charset="utf-8"><meta name="app-build" content="part4-20261225-1935">
 <script src="/build-watch.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -270,7 +270,7 @@ html.at-home .appbar #btnBack.bkhub{visibility:hidden!important;pointer-events:n
    /* ترتيب الشريط: الرجوع شمال · الأدوات يمين */
    if(bk){bk.style.setProperty('left','auto','important');bk.style.setProperty('right','8px','important');
      bk.style.setProperty('width','44px','important');bk.style.setProperty('min-width','44px','important');bk.style.setProperty('max-width','44px','important');
-     bk.style.setProperty('font-size','0','important');bk.style.setProperty('border-radius','999px','important');bk.style.setProperty('border-color','#d9b978','important');bk.style.setProperty('transform','translateY(-50%)','important');   /* ٢١ ديسمبر ٢٠٢٦: شيلنا scaleX(-1) — السهم يبقى › */}
+     bk.style.setProperty('font-size','0','important');bk.style.setProperty('border-radius','999px','important');bk.style.setProperty('border-color','#d9b978','important');   /* ٢٥ ديسمبر ٢٠٢٦: شيلنا translateY(-50%) — الزر بقى عنصر flex جوه الستارة الموحّدة، والتحويل كان بيرفعه ٢٢px بره الشريط (y=−16) */}
    if(ni){ni.style.setProperty('left','8px','important');ni.style.setProperty('right','auto','important');}
    if(idx){idx.style.setProperty('left','56px','important');idx.style.setProperty('right','auto','important');}
    aa.style.setProperty('left','104px','important');aa.style.setProperty('right','auto','important');
