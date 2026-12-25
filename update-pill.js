@@ -56,10 +56,21 @@
     }, SHOW_MS);
   }
 
-  /* التحديث الفعلي: النسخة الجديدة أخدت التحكم. مفيش reload — الصفحة تكمّل زي ما هي. */
+  /* ٢٥ ديسمبر ٢٠٢٦: كان مفيش reload خالص — الـSW الجديد ياخد التحكم، الإشعار يقول
+     «تم تحديث التطبيق»، والصفحة تكمّل على الـJS/CSS القديمين في الذاكرة للأبد.
+     بقى reload واحد محمي: مرة لكل تحديث، ومن غير reload في أول تثبيت. */
+  var hadController = !!sw.controller;
   sw.addEventListener('controllerchange', function () {
     show('تم تحديث التطبيق');
+    if (!hadController) { hadController = true; return; }   /* أول تثبيت: مفيش صفحة قديمة */
+    try {
+      if (sessionStorage.getItem('up-rl')) return;
+      sessionStorage.setItem('up-rl', '1');
+    } catch (e) { }
+    location.reload();
   });
+  /* الصفحة حمّلت خلاص تحت تحكم الـSW — نفتح الباب للتحديث الجاي. */
+  try { if (sw.controller) sessionStorage.removeItem('up-rl'); } catch (e) { }
 
   /* فحص هادي للتحديث عند الرجوع للتطبيق — من غير أي واجهة. */
   function check() {
