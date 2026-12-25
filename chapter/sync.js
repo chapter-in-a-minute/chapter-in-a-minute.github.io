@@ -363,14 +363,20 @@
   }
   function obSheet() {
     var old = document.getElementById('obsheet');
-    if (old) { old.remove(); return; }
+    if (old) { old.remove(); var sc0 = document.getElementById('obscrim'); if (sc0) sc0.remove(); return; }
+    /* ٢٦ ديسمبر ٢٠٢٦: القايمة كانت بتترسم بـ position:static جوه <body> من غير أي ستايل،
+       فكانت بتقع تحت الصفحة كلها وبره الشاشة — الزرار يتدوس ومفيش حاجة تبان.
+       دلوقتي شيت ثابت فوق الشريط بـ scrim، بنفس ورق وذهبي التطبيق. */
+    var scrim = document.createElement('div');
+    scrim.id = 'obscrim';
+    scrim.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(24,16,10,.42)';
     var box = document.createElement('div');
     box.id = 'obsheet';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'إدارة التنزيلات');
     var rows = [];
-    rows.push('<b>إدارة التنزيلات</b>');
-    rows.push('<span>الحالة: ' + (OB.state === 'pending' ? 'جارٍ التنزيل…'
+    rows.push('<b style="font-size:17px;color:#76263A;font-family:inherit">إدارة التنزيلات</b>');
+    rows.push('<span id="obst">الحالة: ' + (OB.state === 'pending' ? 'جارٍ التنزيل…'
       : OB.state === 'completed' ? 'مكتمل — المحتوى كله على الجهاز'
       : OB.state === 'interrupted' ? 'التنزيل اتوقف — جرّب تاني'
       : OB.state === 'unavailable' ? 'مش متاح دلوقتي (محتاج اتصال)'
@@ -380,11 +386,20 @@
     if (!OB.total && !OB.rest) rows.push('<span>المقاس مش معروف لحد ما يبدأ التنزيل.</span>');
     box.innerHTML = rows.join('') + '<button class="ob-b" id="obgo" type="button">نزّل الباقي</button>' +
       '<button class="ob-b" id="obclose" type="button">إغلاق</button>';
+    box.style.cssText = 'position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;background:#FAF7F1;color:#2B2118;border:1.5px solid #E3D6C2;border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);padding:14px 16px;display:flex;flex-direction:column;gap:9px;font-family:inherit;font-size:15px;line-height:1.55;text-align:start;max-height:70vh;overflow:auto';
+    var btns = box.querySelectorAll('.ob-b');
+    for (var bi = 0; bi < btns.length; bi++) {
+      btns[bi].style.cssText = 'min-height:44px;border-radius:999px;border:1.5px solid #795514;background:#fff;color:#76263A;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:0 16px';
+    }
+    var kill = function () { box.remove(); var s = document.getElementById('obscrim'); if (s) s.remove(); };
+    document.body.appendChild(scrim);
     document.body.appendChild(box);
-    box.querySelector('#obclose').onclick = function () { box.remove(); };
+    scrim.onclick = kill;
+    box.querySelector('#obclose').onclick = kill;
     box.querySelector('#obgo').onclick = function () {
       var btn = box.querySelector('#obgo');
       btn.disabled = true; btn.textContent = 'جارٍ التنزيل…';
+      var stEl = box.querySelector('#obst'); if (stEl) stEl.textContent = 'الحالة: جارٍ التنزيل…';
       OB.state = 'pending'; obRender();
       sync({ all: true }).then(function () {
         var m2 = OB._m, s2 = st();
@@ -392,8 +407,8 @@
         OB.rest = left.reduce(function (a, b) { return a + (b.gz || b.bytes); }, 0);
         OB.state = left.length ? 'interrupted' : 'completed';
         if (!left.length) { var bb = obEl(); if (bb) bb.remove(); }
-        box.remove();
-      }).catch(function () { OB.state = 'interrupted'; box.remove(); });
+        kill();
+      }).catch(function () { OB.state = 'interrupted'; kill(); });
     };
   }
   function offerButton(m, s) {
