@@ -3415,7 +3415,10 @@ async function viewChapter(b, kIn, keepTab) {
     body += `<div class="actions"><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button></div><div class="actions"><a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
     /* ٢٦ ديسمبر ٢٠٢٦ (قرار أبونا «١ موبايل ٢ ايباد»): شاشة القراءة الهجينة.
        تحت ٧٦٨px = الطبقات، ومن ٧٦٨ وطالع = الهامش الحي. لو الموديول مش موجود، البناء القديم زي ما هو. */
-    if (window.CHHybrid && window.CHHybrid.on(ch)) {
+    /* ٢٦ ديسمبر ٢٠٢٦ (بلاغ الناشر): الـshell بيرسم وضع القراءة بس، فلو اشتغل في تاب تاني
+       (الخلفية · ملخص · دفاعيات) محتوى التاب بيتبني ثم بيترمي. فالـshell في وضع «النص» فقط،
+       وأي تاب تاني بياخد جسمه الأصلي زي ما هو. */
+    if (window.CHHybrid && window.CHHybrid.on(ch) && curTab === 'text') {
         /* شريط التابات (تفسير · خلفية · دفاعيات · عقيدة) بيفضل موجود بنفس الماركب والـhandlers،
            وإلا المحتوى ده يبقى مش متاح من الشاشة الجديدة. */
         const hyTabs = '<div class="tabs" role="tablist">' + tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span style="white-space:nowrap">${l}</span></button>`).join('') + '</div>';
