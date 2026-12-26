@@ -5,7 +5,7 @@
 
 <script src="/shared/sfx-flag.js"></script>
 <meta charset="utf-8">
-<meta name="app-build" content="occasions-20261226-1740">
+<meta name="app-build" content="occasions-20261226-1745">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -298,6 +298,69 @@ html body p.credit{display:none!important}
 <script src="/shared/ui/curtain.js?v=occasions-20261223-231759" defer></script>
 <link rel="stylesheet" href="/shared/ui/wheel.css?v=whl31-20261225-1225">
 <link rel="stylesheet" href="/occasions/night.css?v=occasions-20261226-1100">
+<style id="oc-fix-2-20261226">
+/* ══════════════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — عظات مناسبات: توزيع تابات القسم + كروت الأقسام + إطار الرئيسية.
+   شكل بس: مفيش تغيير في المحتوى ولا في الترتيب، ومفيش أي لمس لملفات /shared/ui.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ١) تابات القسم (الصندوق اللي بيفتح تحت الكروت):
+      كانت شبكة ٣ أعمدة ثابتة — العمود ١٠٥.٨px عند ٣٩٠ و٨٦px عند ٣٢٠، والنص
+      جوّاه ٦٧.٨px بس بعد حشو ١٨px من كل ناحية. فالعنوان الطويل كان ينزل ٣ سطور
+      («أحد الشعانين» ٣ عند ٣٩٠) و٤ و٥ سطور («دخول المسيح أرض مصر» ٤ عند ٣٩٠
+      و٥ عند ٣٢٠)، والعدّاد كان يقف على ارتفاع مختلف في كل تاب داخل الصف نفسه
+      (فرق ٢٠.٣px) لأن المحتوى كان متوسّط رأسيًا.
+      بقى: عرض كل تاب على قد نصه، العنوان في سطر والعدّاد تحته في سطر، الصفوف
+      بتلفّ، والمحتوى من فوق والفراغ الزايد تحت. */
+html body #app .inl{
+  display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;gap:6px!important;
+}
+html body #app .inl .inl-head{flex:1 1 100%!important}
+html body #app .inl a.inl-row{
+  flex:0 1 auto!important;width:max-content!important;max-width:100%!important;min-width:0!important;
+  justify-content:flex-start!important;align-items:center!important;
+  padding:5px 10px!important;gap:1px!important;
+}
+html body #app .inl a.inl-row .inl-n{
+  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+
+/* ٢) كروت الأقسام: الأيقونة والاسم من فوق على نفس الخط في الصف كله، والارتفاع
+      على قد المحتوى. كان المحتوى متوسّط رأسيًا مع min-height ثابت ١٠٠px، فلما
+      تاب واحد اسمه سطرين يطول الصف كله والأيقونة والاسم في التانيين ينزلوا
+      ٩.٤px (مقيس عند ٣٩٠: ٢١٩.٤ مقابل ٢١٠). */
+html body #app .grid.two.two a.card.card{justify-content:flex-start!important;min-height:0!important}
+
+/* ٣) الإطار على قد المحتوى في كل صفحات التطبيق (كان في الرئيسية بس).
+      القاعدة الموجودة في style.css بتستهدف .wrap:has(> .grid.two) والشبكة بقت
+      جوّه .occ-lay فما كانتش بتشتغل: الرئيسية ٧٨٠px والمحتوى ٢٢٥px (٥٥٥px ورق
+      فاضي) و٩٦٠ مقابل ٢٢٩ عند ٧٦٨؛ وصفحة العنوان ٧٨٠ والمحتوى بيخلص عند ٦٤٦
+      (١٢٥px ورق فاضي). */
+html body .wrap{min-height:auto!important}
+
+/* ٣ب) وسطر الإشراف ييجي بعد المحتوى مباشرة زي الرئيسية. كان #app متمدد
+       min-block-size:100svh فسطر الإشراف بيتقفل في آخر الشاشة ويسيب ٥٦٠px فاضي
+       عند ٣٩٠ (و٦٧٤px عند ٧٦٨) بين آخر تاب والكريدت. */
+#app{min-block-size:auto!important}
+
+/* ٣ج) أزرار «أدوات العظة» المتجاورة بنفس العرض والشكل (قاعدة أبونا ١٣ ديسمبر:
+      sibling buttons share one shape and width). كانت: نسخ العظة ٢٧٩.٥ ·
+      تباعد الأسطر ١٦٣.٦ · الملاحظات ١٢١.٢ · صوت الورق ٣٠٥.٥ — أربع عروض مختلفة. */
+html body #app .sermon .tools{flex-wrap:wrap!important;gap:8px!important}
+html body #app .sermon .tools > .actgroup,
+html body #app .sermon .tools > .ib{flex:1 1 100%!important;width:100%!important;min-width:0!important;max-width:none!important}
+html body #app .sermon .tools .actgroup{padding:0!important;border:0!important;margin:0!important;box-shadow:none!important}
+html body #app .sermon .tools .agrow{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html body #app .sermon .tools .agrow .ib{width:100%!important;min-width:0!important;max-width:none!important}
+
+/* ٤) في الليلي بس: التاب المفتوح كان ورا اسمه شريط أصفر (#e5bd6a) والاسم فوقه
+      وردي (rgb(217,138,151)) — أصفر مش مسموح، والنص على نفس لونه تقريبًا.
+      الاسم بقى زي باقي الكروت في الليل والنهار، والتاب المفتوح باين من عنوان
+      الصندوق اللي تحته («الأعياد · إغلاق ✕») زي النهاري بالظبط. */
+:root[data-theme=dark] body #app .grid.two a.card[aria-expanded="true"] .nm{
+  background:none!important;border-color:transparent!important;color:var(--acc)!important;
+}
+</style>
 
 </body>
 </html>
