@@ -14,7 +14,7 @@ html[data-theme="dark"] #secswitch,html[data-theme="night"] #secswitch,body[data
 html[data-theme="dark"] #secswitch a,html[data-theme="night"] #secswitch a,body[data-theme="dark"] #secswitch a{
   background:#1a1716;color:#c9beb3;border-color:#493f39;box-shadow:none}
 html[data-theme="dark"] #secswitch a[aria-current="true"],html[data-theme="night"] #secswitch a[aria-current="true"],body[data-theme="dark"] #secswitch a[aria-current="true"]{
-  background:#24201e;color:#ffb5c4;border-color:#eac77d;box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 0 0 1px rgba(234,199,125,.20)}
+  background:#24201e;color:#EAC77D;border-color:#eac77d;box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 0 0 1px rgba(234,199,125,.20)}
 /* حجب صريح — قاعدة display في saints بتتغلّب على [hidden] */
 #app[hidden],#bcsec[hidden]{display:none!important}
 #bcsec{background:#f5efe3;min-height:100dvh}
