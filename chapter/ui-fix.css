@@ -132,3 +132,44 @@ html[data-theme=night] body #app#app#app#app .cdxcta{
   background-color:var(--paper,#24201e)!important;
   border:1px solid var(--hair,#493f39)!important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — إيقاع المسافات ٨ / ١٦ / ٢٤ (قرار أبونا: صفر فراغ بلا داعي)
+   المقيس قبل: ١٠ · ١٠ · ٩ · ٠ · ٢٢ · ١٢ · ١١ · ١٢ · ١١.
+   بعد: ٨ بين عناصر المجموعة، ١٦ بين عنوان ومجموعة، ٢٤ قبل الكتلة الكبيرة.
+   كل الهامش السفلي صفر عشان الفجوة تتحسب من الهامش العلوي بس (مفيش تراكب).
+   ══════════════════════════════════════════════════════════════════════════ */
+html body #app#app .ctarow{margin-top:8px!important}
+html body #app#app .cdxq{margin-top:8px!important;margin-bottom:0!important}
+html body #app#app .daytabs{margin-top:8px!important;margin-bottom:0!important}
+html body #app#app .deeptab{margin-top:16px!important;margin-bottom:0!important}
+html body #app#app .tchoice{margin-top:8px!important;margin-bottom:0!important}
+html body #app#app .codex.cdx-foot{margin-top:24px!important;margin-bottom:0!important}
+html body #app#app p.cap{margin-top:8px!important;margin-bottom:0!important}
+html body #app#app .codex.cdx-foot + p.cap{margin-top:16px!important}
+html body #app#app .actions{margin-top:16px!important}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — صفحة السفر (‎#/b/…): تابان كانوا باينين غلط
+   ١) الصف كان position:fixed فوق الكونتنت (مش في المسار) فكان بيتغطّى بالكارت
+      الأول — يعني تاب مش شايفه. بقى sticky تحت الهيدر (٥٦px = ارتفاعه) وفي المسار.
+   ٢) القاعدة اللي في v2.css «main > .tabs .btn.tabt{flex:1 1 33.333%}» بتمسك
+      الصف ده كمان، فتاب «عقيدة» الرابع كان بينزل سطر لوحده وياخد العرض كله
+      (٣٥١px مقابل ١١٢px). تحت ٧٠٠px العرض بقى على قد النص (٨٧ · ٥٢ · ٦٦ · ٤٨
+      + حشو) فالأربعة بيدخلوا صف واحد على ٣٧٥ و٣٩٠، وعلى ٣٢٠ بينزلوا ٢×٢.
+      فوق ٧٠٠px سايبين توزيع v2.css المتساوي زي ما هو.
+   ══════════════════════════════════════════════════════════════════════════ */
+html body #app#app#app#app#app#app#app main > .tabs.booktabs{
+  position:sticky!important;top:56px!important;z-index:5!important;
+  opacity:1!important;animation:none!important;transform:none!important;
+  flex-wrap:wrap!important;gap:7px!important;
+  margin:8px 0 0!important;padding:4px 2px 8px!important;
+  background:var(--bg,#FAF7F1)!important;
+}
+@media (max-width:699px){
+  html body #app#app#app#app#app#app#app main > .tabs.booktabs > .btn.tabt{
+    flex:0 0 auto!important;min-width:0!important;width:auto!important;max-width:none!important;
+    padding:4px 4px!important;
+  }
+}
+html[data-theme=dark] body #app#app#app#app#app#app#app main > .tabs.booktabs{background:var(--bg,#17120f)!important}
