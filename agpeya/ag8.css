@@ -129,3 +129,14 @@ html body .appbar .bk .bkw:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not
 html body .appbar .bk .arr:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){display:none!important}
 html body .appbar .bk:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2)::after{content:''!important;display:block!important;width:9px!important;height:9px!important;border-top:2.5px solid #E8C98A!important;border-right:2.5px solid #E8C98A!important;transform:rotate(45deg)!important}
 html body .bd-sec button.bd-sech:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){min-height:44px!important;display:inline-flex!important;align-items:center!important}
+/* ── ٢٦/١٢ — تراكب العنوان مع كارت «الساعة الحالية» ─────────────────────────
+   الستارة المشتركة (curtain-unified.css) كانت بتحبس header.top على ارتفاع ٥٦px
+   لأنها بتعامله كستارة، مع overflow:visible — فالصورة والعنوان والوصف كانوا
+   بيطفوا فوق الكارت اللي بعده. الهيدر هنا مش ستارة: بياخد ارتفاعه الطبيعي
+   وبيفضل في التدفق. الشريط العنابي (.appbar) هو اللي بيفضل لاصق فوق. */
+html[data-cu-app="agpeya"][data-cu-app][data-cu-app] #view header.top{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  position:static!important;
+}
