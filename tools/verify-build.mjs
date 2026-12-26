@@ -50,6 +50,9 @@ const base = opt.base.replace(/\/+$/, '');
 const app = opt.app.endsWith('/') ? opt.app : opt.app + '/';
 const htmlUrl = base + app + 'index.html';   /* من غير أي query — ده اللي الجهاز بيطلبه فعلًا */
 const swUrl = base + app + 'sw.js';
+/* المسار المجرّد (base + app) كائن كاش منفصل عند GitHub Pages عن /index.html،
+   والزائر بيفتح المسار المجرّد. لازم الاتنين يطابقوا. */
+const rootUrl = base + app;
 const wantSw = opt.swstamp || opt.stamp;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -81,19 +84,20 @@ function swBuild(body) {
   for (;;) {
     attempt++;
     const t = Math.round((Date.now() - t0) / 1000);
-    let h, s;
+    let h, s, r;
     try {
-      [h, s] = await Promise.all([grab(htmlUrl), grab(swUrl)]);
+      [h, s, r] = await Promise.all([grab(htmlUrl), grab(swUrl), grab(rootUrl)]);
     } catch (e) {
       console.log(`[${hhmmss()}] +${t}s  network error: ${e && e.message || e}`);
-      h = null; s = null;
+      h = null; s = null; r = null;
     }
-    if (h && s) {
-      const hb = htmlBuild(h.body), sb = swBuild(s.body);
+    if (h && s && r) {
+      const hb = htmlBuild(h.body), sb = swBuild(s.body), rb = htmlBuild(r.body);
       const okH = hb === opt.stamp;
       const okS = sb === wantSw;
-      console.log(`[${hhmmss()}] +${t}s  index.html app-build=${hb || '?'} (age ${h.age}, ${h.xcache})  sw.js BUILD=${sb || '?'} (age ${s.age}, ${s.xcache})  => ${okH && okS ? 'MATCH' : 'old'}`);
-      if (okH && okS) {
+      const okR = rb === opt.stamp;
+      console.log(`[${hhmmss()}] +${t}s  ${app} app-build=${rb || '?'} (age ${r.age}, ${r.xcache})  index.html app-build=${hb || '?'} (age ${h.age})  sw.js BUILD=${sb || '?'} (age ${s.age})  => ${okH && okS && okR ? 'MATCH' : 'old'}`);
+      if (okH && okS && okR) {
         console.log(`OK: الـCDN بيخدم البيلد ${opt.stamp} / ${wantSw} على ${base}${app} (بعد ${t} ثانية، ${attempt} محاولة)`);
         process.exit(0);
       }
