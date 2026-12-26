@@ -249,7 +249,7 @@
       chips += '<span class="cbchip">'+parN(parasArr.length||0)+'</span>';
       if (bk) chips += '<a class="cbchip" href="#/b/c/'+esc(bk)+'">بطاقته في الكتاب المقدس</a>';
       var cid = (itm && itm.id && cl[itm.id] && cl[itm.id].c) ? cl[itm.id].c : '';
-      if (cid) chips += '<a class="cbchip" href="#/c/'+esc(cid)+'">صفحة الشخص في كل القديسين</a>';
+      if (cid) chips += '<a class="cbchip" href="#/c/'+esc(cid)+'">صفحة الشخص في كل الشخصيات</a>';
       b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a>'
         +'<div class="ch-hero" style="--h:'+HUE+'"><div class="era-tag">'+esc(day.label||'')+'</div>'
         +'<h1>'+esc(s.name||s.title||'')+'</h1><span class="cbl">'+chips+'</span></div>'

@@ -143,7 +143,7 @@
     var back = previous || fallback || '';
     var h = '<header class="top"><div class="wrap"><div class="row">' +
       (back ? '<a class="saints-back" href="' + esc(back) + '" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>رجوع</span></a>' : '<span class="backslot" aria-hidden="true"></span>') +
-      '<span class="logo">كل القديسين</span><button class="tbtn" id="thm" type="button"></button></div>' +
+      '<span class="logo">كل الشخصيات</span><button class="tbtn" id="thm" type="button"></button></div>' +
       '<div class="tools">' + zoomBtns() + '</div>';
     if (withSearch) {
       h += '<div class="search' + (state.q ? ' has' : '') + '">' +
@@ -175,7 +175,7 @@
     var bibleN = D.cards.filter(function (c) { return c.hasBible; }).length;
     var bothN = D.cards.filter(function (c) { return c.hasBible && c.hasSyn; }).length;
     var h = topHtml(true, '/'); /* الفهرس: زرار رجوع لبيت أبويا (جذر الموقع) */
-    h += '<section class="hero"><div class="wrap"><p class="kick">السنة الكاملة</p><div class="h1y">كل القديسين</div>' +
+    h += '<section class="hero"><div class="wrap"><p class="kick">السنة الكاملة</p><div class="h1y">كل الشخصيات</div>' +
       '<p>449 شخصية من الكتاب المقدس و860 ذكرى من السنكسار القبطي في فهرس واحد. التاريخ جوه الكارت، والفهرس أبجدي.</p>' +
       '<div class="stats"><span class="pill">' + D.cards.length + ' كارت</span><span class="pill">' + bibleN + ' من الكتاب</span>' +
       '<span class="pill">' + D.syn.length + ' ذكرى</span><span class="pill">366 يوم</span></div></div></section>';
