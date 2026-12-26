@@ -218,3 +218,51 @@ html body #view#view#view#view#view#view#view header.top.bargrid .hthm,html body
    overflow:hidden — فحواف الحروف العربية العالية (الألف واللام) كانت بتتقص. وسّعنا سطر العنوان. */
 html body #view#view#view#view#view#view#view#view header.top.bargrid h1{
   line-height:1.55!important;padding-block:2px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — مراجعة الشكل (الخولاجي)
+   تلات عيوب مقيسة على اللايف، والإصلاح هنا في ملف التطبيق بس.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ١) حبة القسم كانت عرضها ٥٠٪ ثابت (skin-v2) والنص nowrap:
+      - نهاري: النص يفيض على السهم (٣٢٠px: «القداس الكيرلسي» ١٠٩px في صندوق ٨٢px، والسهم فوقه)
+      - ليلي: النص يتقص بـellipsis (٣٢٠px: «القداس ال…»، و٣٧٥px: «القداس الغريغو…»)
+   الحل: العرض على قد النص، والسطر كامل من غير قص في الوضعين. */
+html body .sech:not(#zz9):not(#zz8):not(#zz7){
+  width:max-content!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;margin-inline:auto!important}
+html body .sech .sh:not(#zz9):not(#zz8):not(#zz7){
+  overflow:visible!important;text-overflow:clip!important;
+  line-height:1.5!important;height:auto!important;max-height:none!important}
+
+/* ٢) زر الوضع (الشمس/القمر) في الستارة: أيقونته كانت #6D2230 على خلفية عنابية
+   — تباين ١٫٠٥:١ نهاري و١٫٥٣:١ ليلي، يعني مش باين خالص. الستارة خلفيتها عنابي/فحمي
+   في الوضعين، فالأيقونة تاخد لون نص الستارة (كريمي) زي «رجوع» وزي /chapter/. */
+html body #view#view#view#view#view#view#view#view header.top .cu-row .tbtn:not(#zz9):not(#zz8):not(#zz7){
+  background:transparent!important;background-image:none!important}
+html body #view#view#view#view#view#view#view#view header.top .cu-row .tbtn:not(#zz9):not(#zz8):not(#zz7) svg,
+html body #view#view#view#view#view#view#view#view header.top .cu-row .tbtn:not(#zz9):not(#zz8):not(#zz7) svg *{
+  color:#FBF3E6!important;-webkit-text-fill-color:#FBF3E6!important;
+  stroke:#FBF3E6!important;fill:none!important}
+
+/* ٣) زر «بحث» في الوضع الليلي كان لسه أبيض بعلامة عنابي: قاعدة النهاري (٦ تكرارات #view)
+   بتغلب قاعدة الليلي في نفس الملف. هنا بنرجّع الليلي للي كان مقصود: كارت غامق ونص كريمي. */
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view .zoomrow button:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view .zoomrow button:not(#zz9):not(#zz8):not(#zz7){
+  background:#241D17!important;background-image:none!important;
+  border-color:rgba(232,201,138,.40)!important;color:#E8C98A!important;
+  -webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view .zoomrow button:not(#zz9):not(#zz8):not(#zz7) *,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view .zoomrow button:not(#zz9):not(#zz8):not(#zz7) *{
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
+  stroke:#E8C98A!important;fill:#E8C98A!important}
+
+/* ٢ب) الستارة المشتركة (shared/ui/curtain-unified.css) بتفرض display:block على كل svg
+   جوه زر الوضع، فالشمس والقمر بيظهروا مع بعض (وبيتداخلوا على ٣٢٠px). قواعد التطبيق
+   في app.css بتقول أيقونة واحدة لكل وضع — هنا بنرجّعها بدون لمس الملف المشترك. */
+html body #view#view header.top .cu-row [data-cu-role="theme"] svg.i-sun:not(#zz9):not(#zz8):not(#zz7){display:none!important}
+html body #view#view header.top .cu-row [data-cu-role="theme"] svg.i-moon:not(#zz9):not(#zz8):not(#zz7){display:block!important}
+html[data-theme="dark"] body #view#view header.top .cu-row [data-cu-role="theme"] svg.i-sun:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="night"] body #view#view header.top .cu-row [data-cu-role="theme"] svg.i-sun:not(#zz9):not(#zz8):not(#zz7){display:block!important}
+html[data-theme="dark"] body #view#view header.top .cu-row [data-cu-role="theme"] svg.i-moon:not(#zz9):not(#zz8):not(#zz7),
+html[data-theme="night"] body #view#view header.top .cu-row [data-cu-role="theme"] svg.i-moon:not(#zz9):not(#zz8):not(#zz7){display:none!important}
