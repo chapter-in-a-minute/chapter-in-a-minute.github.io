@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hf36-20261226-1230';
+const BUILD = 'hf37-20261226-1245';
 const SHELL = 'hub-shell-' + BUILD + '-rev2';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
