@@ -1,7 +1,7 @@
 /* ═══ gold.css — اتجاه «الكارت المذهّب» · عظات مناسبات (١٨ ديسمبر ٢٠٢٦) ═══
    نفس روح إصحاح: ورق #fbf5e9 · كارت أبيض بإطار #e3c98a · عنوان نبيتي #6d2230 ·
    أزرار بإطار ذهبي #d9b978 · حبر #3b2a22. المحتوى ما اتغيّرش. */
-:root{--g-paper:#fbf5e9;--g-card:#fff;--g-ink:#3b2a22;--g-ink2:#6b5c53;--g-line:#e3c98a;--g-gold:#d9b978;--g-goldl:#e8c98a;--g-wine:#6d2230;--g-sh:0 2px 6px rgba(90,60,30,.10);--g-r:16px}
+:root{--g-paper:#faf7f1;--g-card:#fff;--g-ink:#241c1a;--g-ink2:#655852;--g-line:#e5dbd2;--g-gold:#795514;--g-goldl:#e8c98a;--g-wine:#76263a;--g-sh:0 2px 6px rgba(90,60,30,.10);--g-r:16px}
 html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body{background:var(--g-paper)!important;color:var(--g-ink)!important}
 html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #app .wrap{background:var(--g-paper)!important;border-color:var(--g-line)!important}
 html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #app header.top{background:transparent!important}
