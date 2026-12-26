@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'bida3-20261226-1715';
+const BUILD = 'bida3-20261226-1720';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -165,11 +165,11 @@ async function htmlOnly(r) { return (r && htmlOk(r)) ? r : null; }
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 var ASSETS = ['/vcons.css?v=1',
-    './', 'index.html', 'app.css', 'sakinah.css?v=bida3-20261220-2223', 'gold.css?v=bida3-20261220-2223', 'bid.css', 'aqtab.css', 'bid3.css', 'm5.css?v=bida3-m5-20261224', 'bd8.css?v=bida8-20261221-0600', 'bd9.css?v=bida3-20261221-154045', 'bd10.css?v=bida3-20261221-154045', 'aqtab.js?v=bida3-20261222-171214', 'app.js', 'ch.css?v=bida3-20261221-214334', 'ch-notes.js?v=bida3-20261221-214334', 'bd8.js?v=bida8-20261221-0600',
+    './', 'index.html', 'app.css', 'sakinah.css?v=bida3-20261220-2223', 'gold.css?v=bida3-20261220-2223', 'bid.css', 'aqtab.css?v=bida3-20261226-1720', 'bid3.css', 'm5.css?v=bida3-20261226-1720', 'bd8.css?v=bida3-20261226-1720', 'bd9.css?v=bida3-20261221-154045', 'bd10.css?v=bida3-20261221-154045', 'aqtab.js?v=bida3-20261222-171214', 'app.js', 'ch.css?v=bida3-20261221-214334', 'ch-notes.js?v=bida3-20261221-214334', 'bd8.js?v=bida8-20261221-0600',
     'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
     'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
     '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/fonts/amiri-display-700.woff2',
-    'data/index.json', 'data/search.json', 'aqtab.css', 'aqtab.js?v=bida3-20261222-171214', 'data/aqtab-add.json', 'data/aq/index.json', 'data/aq/axes.json', 'data/aq/bab/1.json', 'data/aq/bab/2.json', 'data/aq/bab/3.json', 'data/aq/bab/4.json', 'data/aq/bab/5.json', 'data/aq/bab/6.json', 'data/aq/bab/7.json', 'data/aq/bab/8.json', 'data/aq/bab/9.json', 'data/aq/bab/10.json', 'data/aq/bab/11.json', 'data/aq/bab/12.json', 'data/aq/bab/13.json', 'data/aq/bab/14.json', 'data/aq/bab/15.json',
+    'data/index.json', 'data/search.json', 'aqtab.css?v=bida3-20261226-1720', 'aqtab.js?v=bida3-20261222-171214', 'data/aqtab-add.json', 'data/aq/index.json', 'data/aq/axes.json', 'data/aq/bab/1.json', 'data/aq/bab/2.json', 'data/aq/bab/3.json', 'data/aq/bab/4.json', 'data/aq/bab/5.json', 'data/aq/bab/6.json', 'data/aq/bab/7.json', 'data/aq/bab/8.json', 'data/aq/bab/9.json', 'data/aq/bab/10.json', 'data/aq/bab/11.json', 'data/aq/bab/12.json', 'data/aq/bab/13.json', 'data/aq/bab/14.json', 'data/aq/bab/15.json',
     './data/guide.json',
     './data/index.json',
     './data/items/trinity-doctrine.json',

@@ -13,7 +13,7 @@ html[data-theme="night"] body,html[data-theme="dark"] body{background:#171310!im
 html body #view#view#view#view#view#view#view .bd-cur{
   position:sticky!important;top:0!important;z-index:60!important;direction:rtl!important;
   display:flex!important;align-items:center!important;gap:8px!important;
-  height:60px!important;min-height:60px!important;padding:0 10px!important;margin:0 0 12px!important;
+  height:60px!important;min-height:60px!important;padding:0 10px!important;margin:0 0 8px!important;
   background:#672035!important;background-image:none!important;
   border:0!important;border-bottom:1px solid rgba(232,201,138,.38)!important;border-radius:0!important;
   box-shadow:0 2px 12px rgba(103,32,53,.22)!important;
@@ -58,7 +58,7 @@ html body #view#view#view#view#view#view#view .bd-cur .bd-cur-t{font-size:16px!i
 html body #view#view#view#view#view#view#view .aqt-cur{
   position:sticky!important;top:0!important;z-index:60!important;
   display:flex!important;align-items:center!important;gap:8px!important;
-  height:60px!important;min-height:60px!important;padding:0 10px!important;margin:0 0 12px!important;
+  height:60px!important;min-height:60px!important;padding:0 10px!important;margin:0 0 8px!important;
   background:#672035!important;background-image:none!important;
   border:0!important;border-bottom:1px solid rgba(232,201,138,.38)!important;border-radius:0!important;
   box-shadow:0 2px 12px rgba(103,32,53,.22)!important}
@@ -89,7 +89,7 @@ html body #view#view#view#view#view#view#view header.top{
   background:#FFFFFF!important;background-image:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,0) 62%)!important;
   border:1px solid #e5dbd2!important;border-radius:20px!important;
   box-shadow:0 2px 6px rgba(90,60,30,.10),0 10px 26px rgba(90,60,30,.07)!important;
-  padding:16px 14px 14px!important;margin:0 0 12px!important}
+  padding:16px 14px 14px!important;margin:0 0 8px!important}
 html body #view#view#view#view#view#view#view header.top h1{
   font-size:25px!important;font-weight:800!important;color:#76263a!important;-webkit-text-fill-color:#76263a!important;margin:6px 0 4px!important}
 html body #view#view#view#view#view#view#view header.top p{
@@ -187,36 +187,45 @@ html body #view#view#view#view#view#view#view .bd-btn .bd-bt{
 html body #view#view#view#view#view#view#view .bd-btn small{
   display:none!important;font-size:11px!important;color:#8A7A66!important;-webkit-text-fill-color:#8A7A66!important}
 
+/* ٢٦ ديسمبر ٢٠٢٦: كارتَي «٥٨٥ بابًا» و«آر سي سبرول» كانوا ملزوقين في بعض (فراغ ٠)
+   وآخر كارت في الشبكة لازق في اللي بعده — بقى بينهم ٨px زي باقي الإيقاع. */
+html body #view#view#view#view#view#view#view > .aqt-card+.aqt-card{margin-top:8px!important}
+
 /* ── ٦) فروع العقيدة: هيدر أبيض + ٣ أزرار سريعة + شبكة أبواب ── */
 html body #view#view#view#view#view#view#view .aqt-head{
   background:#FFFFFF!important;background-image:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,0) 62%)!important;
   border:1px solid #e5dbd2!important;border-radius:20px!important;
   box-shadow:0 2px 6px rgba(90,60,30,.10),0 10px 26px rgba(90,60,30,.07)!important;
-  padding:16px 14px 14px!important;margin:0 0 12px!important}
+  padding:16px 14px 14px!important;margin:0 0 8px!important}
 html body #view#view#view#view#view#view#view .aqt-head h1{font-size:25px!important;font-weight:800!important;color:#76263a!important;-webkit-text-fill-color:#76263a!important;margin:6px 0 4px!important}
 html body #view#view#view#view#view#view#view .aqt-head p{font-size:15px!important;color:#5E4C3C!important;-webkit-text-fill-color:#5E4C3C!important;line-height:1.55!important;margin:0!important}
 html body #view#view#view#view#view#view#view .aqt-head img{border-radius:18px!important;box-shadow:0 6px 18px rgba(90,60,30,.18),0 0 0 1px rgba(229,219,210,.45)!important}
 
+/* ٢٦ ديسمبر ٢٠٢٦: التابات الثلاثة كانت بتقص نصّها («الآيات بحسب…») لأن الارتفاع
+   ثابت ٤٤px والنص محدود بسطرين. بقت الأيقونة فوق النص، والارتفاع على قد المحتوى،
+   والنص بيبدأ من فوق — فالفراغ الزايد يقع تحت، والصف كله بنفس الارتفاع. */
 html body #view#view#view#view#view#view#view .aqt-quick{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 0 12px!important;padding:0!important}
+  display:grid!important;grid-template-columns:1fr 1.2fr 1fr!important;align-items:stretch!important;
+  gap:8px!important;margin:0 0 8px!important;padding:0!important}
 html body #view#view#view#view#view#view#view .aqt-qb{
-  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
-  gap:6px!important;height:44px!important;min-height:44px!important;padding:0 6px!important;margin:0!important;
-  background:#FFFFFF!important;background-image:none!important;border:1px solid #a97b22!important;border-radius:999px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+  gap:4px!important;height:auto!important;min-height:44px!important;padding:6px 4px 8px!important;margin:0!important;
+  background:#FFFFFF!important;background-image:none!important;border:1px solid #a97b22!important;border-radius:14px!important;
   color:#76263a!important;-webkit-text-fill-color:#76263a!important;
-  box-shadow:0 2px 6px rgba(90,60,30,.10)!important;overflow:hidden!important;transition:transform .12s,box-shadow .18s}
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important;overflow:visible!important;transition:transform .12s,box-shadow .18s}
 html body #view#view#view#view#view#view#view .aqt-qb:active{transform:scale(.96);box-shadow:0 1px 3px rgba(90,60,30,.16)!important}
 html body #view#view#view#view#view#view#view .aqt-qb svg{width:16px!important;height:16px!important;flex:0 0 auto!important;color:#7A5C15!important;stroke:currentColor}
 html body #view#view#view#view#view#view#view .aqt-qb span{
   font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif!important;
-  font-size:12px!important;font-weight:800!important;line-height:1.15!important;color:inherit!important;-webkit-text-fill-color:inherit!important;
-  white-space:normal!important;overflow:hidden!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;text-align:center!important}
+  font-size:12px!important;font-weight:800!important;line-height:1.3!important;color:inherit!important;-webkit-text-fill-color:inherit!important;
+  white-space:normal!important;overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;
+  -webkit-box-orient:initial!important;text-align:center!important;width:100%!important;overflow-wrap:break-word!important}
 
 html body #view#view#view#view#view#view#view .aqt-grid{
   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0!important}
 @media(min-width:760px){html body #view#view#view#view#view#view#view .aqt-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 html body #view#view#view#view#view#view#view .aqt-card{
-  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
   gap:5px!important;min-height:74px!important;padding:10px 9px!important;margin:0!important;
   background:#FFFFFF!important;background-image:none!important;border:1px solid #e5dbd2!important;border-radius:16px!important;
   box-shadow:0 2px 6px rgba(90,60,30,.10)!important;text-decoration:none!important;
@@ -313,7 +322,7 @@ html body #view#view#view#view#view#view#view .bd-nav a:active{transform:scale(.
 html body #view#view#view#view#view#view#view .bd-intro{
   display:flex!important;align-items:center!important;gap:10px!important;
   background:#FFFFFF!important;background-image:none!important;border:1px solid #e5dbd2!important;border-radius:18px!important;
-  box-shadow:0 2px 6px rgba(90,60,30,.10)!important;padding:13px 14px!important;margin:0 0 9px!important;text-decoration:none!important}
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important;padding:13px 14px!important;margin:0 0 8px!important;text-decoration:none!important}
 html body #view#view#view#view#view#view#view .bd-intro:active{transform:scale(.98)}
 html body #view#view#view#view#view#view#view .bd-intro .bd-ib b{
   font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif!important;
@@ -462,7 +471,7 @@ html[data-theme="dark"] body #view#view#view#view#view#view#view .aqt-num{
 
 /* ── ١١) مسافات مقلّلة (طلب أب minimum space) ── */
 html body #view#view#view#view#view#view#view{padding-bottom:26px!important}
-html body #view#view#view#view#view#view#view .sbox{margin-bottom:10px!important}
+html body #view#view#view#view#view#view#view .sbox{margin-bottom:8px!important}
 html body #view#view#view#view#view#view#view .bd-bpanel{margin:0!important}
 
 /* ── ١٢) ضبط مقاسات الستارة عشان العنوان يبان كامل على ٣٩٠ ── */
@@ -592,3 +601,21 @@ html[data-theme="dark"] body #view#view#view#view#view#view#view .aqt-num{color:
    يعني المقصود إنه عنصر عادي في الصف. رجّعناه للصف بدل ما نزوّد حشو. */
 html body #view#view#view#view#view#view#view .bd-sech .bd-chev{
   position:static!important;inset:auto!important;margin:0!important}
+
+/* ٢٦ ديسمبر ٢٠٢٦: على ٣٢٠px اسم «عقيدتنا الأرثوذكسية» كان بيتقص لـ«عقيدتنا الأر…».
+   ضيّقنا حشو الستارة وأزرارها بالقد اللي يخلّي الاسم كامل، من غير ما الأزرار تصغر عن ٣٤. */
+@media (max-width:359px){
+  html body #view#view#view#view#view#view#view .aqt-cur{padding:0 4px!important;gap:4px!important}
+  html body #view#view#view#view#view#view#view .aqt-cur .aqt-bk,
+  html body #view#view#view#view#view#view#view .aqt-cur .aqt-tb{
+    width:32px!important;min-width:32px!important;height:34px!important;min-height:34px!important}
+  html body #view#view#view#view#view#view#view .aqt-cur .aqt-tools{gap:4px!important}
+  html body #view#view#view#view#view#view#view .aqt-cur .aqt-name{font-size:14px!important}
+}
+
+/* ٢٦ ديسمبر ٢٠٢٦: على ٣٢٠px قيمة الزوم في بكرة الشريط («140%») كانت بتتقصّ لـ«.40%».
+   البكرة عرضها ٢٨px والنص محتاج ٣٣ — صغّرنا خط البكرة على ٣٢٠ بس. */
+@media (max-width:359px){
+  html body #view#view#view#view#view#view#view .bd-cur .bawwhlrow .whl .whl-in>span{
+    font-size:10px!important;letter-spacing:-.2px!important}
+}

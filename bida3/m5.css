@@ -11,7 +11,7 @@ html body #app#app#app#app#app#app#app#app #btabs.bd-tabs{
   grid-template-columns:none!important;
   grid-template-rows:none!important;
   gap:8px!important;
-  margin:10px 0 14px!important;
+  margin:0 0 8px!important;
 }
 html body #app#app#app#app#app#app#app#app #btabs .bd-tab{
   flex-direction:row!important;
@@ -112,3 +112,10 @@ html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#
   color:#EBD3A0!important;
   -webkit-text-fill-color:#EBD3A0!important;
 }
+
+/* ═══ ٢٦ ديسمبر ٢٠٢٦ — إصلاحات شكل (مراجعة الشكل) ═══
+   التابات الثلاثة في تاب «العقيدة» بقت أيقونة فوق النص عشان النص مايتقصّش،
+   وارتفاعها بقى على قد المحتوى — فالشكل البيضاوي (pill) مكانش مناسب لارتفاع
+   متغيّر، ورجع مستطيل بحواف ١٦px زي أزرار الدفاعيات. */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-qb{
+  border-radius:16px!important}
