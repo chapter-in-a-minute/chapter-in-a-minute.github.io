@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'khoulagy-20261226-1345';
+const BUILD = 'khoulagy-20261226-1530';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -186,7 +186,7 @@ var ASSETS = ['./sfx/turn.mp3', './sfx/turn.ogg', './sfx/turn.webm',
   '/fonts/amiri-display-700.woff2',
   '/boot-guard.js',
   '/update-pill.js?v=20261225-2340',
-  '/build-watch.js',
+  '/build-watch.js?v=20261226-1700',
   '/fonts/plex400.woff2',
   '/fonts/plex700.woff2',
   './data/basil.json',
@@ -302,7 +302,7 @@ self.addEventListener('fetch', function (e) {
     }
   } catch (x) { }
     /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
-    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261225-2340','/build-watch.js'].indexOf(url.pathname) >= 0) {
+    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261225-2340','/build-watch.js?v=20261226-1700'].indexOf(url.pathname) >= 0) {
       e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).then(function (r) {
         try { var hd = new Headers(r.headers); hd.set('X-SW-Shared', '1'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: hd }); } catch (x) { return r; }
       }).catch(function () { return fetch(e.request); }));

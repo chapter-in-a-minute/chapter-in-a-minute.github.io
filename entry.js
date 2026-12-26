@@ -424,18 +424,11 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
      العامل بيسخّن هيكل البيت + shared/ui بس (٥٨ ملف)، مفيش أي تنزيل تقيل. */
   if ('serviceWorker' in navigator) {
     try {
-      // أول زيارة: مفيش SW مسيطر، والـSW الجديد بياخد السيطرة بعد التثبيت.
-      // الـreload هنا كان بيخلي الصفحة تنزّل نفسها كلها مرتين وتفضى الشاشة في النص.
-      // بنعمل reload بس لو كان فيه SW شغال قبل التحميل (يعني نسخة جديدة نزلت).
-      const hadController = !!navigator.serviceWorker.controller;
+      /* ٢٦ ديسمبر ٢٠٢٦: إعادة التحميل بقت في مكان واحد بس (build-watch.js)، ومش بتحصل
+         غير بعد التأكد إن الكاش فيه البيلد الجديد. الـreload اللي كان هنا كان بيحصل
+         فور controllerchange، قبل ما الـSW الجديد يخلص تجهيز القشرة — فالصفحة ترجع
+         تاني على النسخة القديمة وتضيّع فرصة التحديث الوحيدة في الفتحة. */
       await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { try { r.update().catch(function(){}); } catch (e) { } return r; });
-      let reloaded = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (reloaded || !hadController) return;
-        if (window.__updGoing) return;   // الزرار هو اللي بيعمل الـreload
-        reloaded = true;
-        location.reload();
-      });
     } catch (e) {}
   }
 })();

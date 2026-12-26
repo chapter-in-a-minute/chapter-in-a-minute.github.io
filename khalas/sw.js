@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'khalas-20261225-2340';
+const BUILD = 'khalas-20261226-1530';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -160,7 +160,7 @@ var ASSETS = ['./sfx/turn12.mp3', './sfx/turn12.ogg', './sfx/turn12.webm',
   '/khalas/p48.css?v=khalas-20261221-154046','./', './index.html', './app.css', './app.js', './gold.css?v=khalas-20261220-2321', './appbar.css', './appbar.js', './data.js',
   './manifest.webmanifest', './fonts/scheherazade.woff2', './fonts/aref-ruqaa.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  '/boot-guard.js', '/update-pill.js?v=20261225-2340', "/build-watch.js"];
+  '/boot-guard.js', '/update-pill.js?v=20261225-2340', "/build-watch.js?v=20261226-1700"];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -260,7 +260,7 @@ self.addEventListener('fetch', function (e) {
     }
   } catch (x) { }
     /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
-    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261225-2340','/build-watch.js'].indexOf(url.pathname) >= 0) {
+    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261225-2340','/build-watch.js?v=20261226-1700'].indexOf(url.pathname) >= 0) {
       e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).then(function (r) {
         try { var hd = new Headers(r.headers); hd.set('X-SW-Shared', '1'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: hd }); } catch (x) { return r; }
       }).catch(function () { return fetch(e.request); }));

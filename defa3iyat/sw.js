@@ -172,7 +172,7 @@ async function healShell() {
   } catch (e) { } finally { healing = false; }
 }
 /* الدفاعيات — عامل الخدمة: أوفلاين كامل بعد أول فتح */
-const BUILD = 'defa3iyat-20261226-1345';
+const BUILD = 'defa3iyat-20261226-1530';
 var V = BUILD;
 var FILES = ['/vcons.css?v=1',
   './', 'index.html',
@@ -187,7 +187,7 @@ var FILES = ['/vcons.css?v=1',
   /* محاور الدفاعيات (١١ ملف، ٦٨ كيلو) — من غيرها أول فتحة أوفلاين على محور بتفشل (١٧ ديسمبر ٢٠٢٦) */
   'data/axis/1.json', 'data/axis/2.json', 'data/axis/3.json', 'data/axis/4.json', 'data/axis/5.json',
   'data/axis/6.json', 'data/axis/7.json', 'data/axis/8.json', 'data/axis/9.json', 'data/axis/10.json',
-  'data/axis/11.json', "/boot-guard.js", "/update-pill.js", "/build-watch.js"];
+  'data/axis/11.json', "/boot-guard.js", "/update-pill.js", "/build-watch.js?v=20261226-1700"];
 
 /* تسخين أسفار الدفاعيات (٧٣ ملف، ~١٦ ميجا) بعد التفعيل، واحد ورا واحد على نت المستخدم.
    مفتاح واحد: حطّه false وخلاص. */
@@ -310,7 +310,7 @@ self.addEventListener('fetch', function (e) {
     }
   } catch (x) { }
     /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
-    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261226-1055','/build-watch.js'].indexOf(url.pathname) >= 0) {
+    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261226-1055','/build-watch.js?v=20261226-1700'].indexOf(url.pathname) >= 0) {
       e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).then(function (r) {
         try { var hd = new Headers(r.headers); hd.set('X-SW-Shared', '1'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: hd }); } catch (x) { return r; }
       }).catch(function () { return fetch(e.request); }));
