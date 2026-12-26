@@ -55,7 +55,9 @@ html[data-ui="v2"] {
 }
 
 html[data-ui="v2"][data-theme="night"] {
-  --df-head: var(--c-bronze);            /* في الليلي العناوين ذهبي فاتح */
+  /* ٢٦ ديسمبر ٢٠٢٦ (توحيد الليلي): العناوين في الليلي كانت برونز — إصحاح والخولاجي
+     بيكتبوا العناوين كريمي فاتح #f2e7d8 والبرونز للأرقام والأيقونات بس. وحّدنا عليهم. */
+  --df-head: #f2e7d8;
   --df-verse-soft: color-mix(in srgb, var(--c-action) 72%, var(--c-secondary));
   --df-hair: color-mix(in srgb, var(--c-bronze) 34%, transparent);
   --df-hair-soft: color-mix(in srgb, var(--c-bronze) 20%, transparent);
