@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl" data-theme="light" data-ui="v2" data-cu-app="saints"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c">
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كل الشخصيات — السنة الكاملة</title><meta name="description" content="كل الشخصيات: 2425 شخصية من الكتاب المقدس و860 ذكرى من السنكسار في فهرس واحد."><meta name="theme-color" content="#0e3440"><meta name="app-build" content="saints-20261226-1845"><link rel="stylesheet" href="2-style-4.css?v=12">
-<link rel="stylesheet" href="bc.css?v=saints-20261223-222800"><script>(function(){var M={},i;for(i=1;i<=13;i++)M['d-m'+i+'.json']=(i+4)+'-d-m'+i+'.json';for(i=1;i<=9;i++)M['d-c'+i+'.json']=(i+17)+'-d-c'+i+'.json';M['d-chars.json']='3-d-chars.json';M['d-syn.json']='4-d-syn.json';var LK='1-d-links.json',f=window.fetch,P=null;function L(){if(!P)P=f(LK).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}});return P;}window.fetch=function(u,o){var s=String(u),c=/d-chars\.json$/.test(s),y=/d-syn\.json$/.test(s),t=s,k;for(k in M){if(s.slice(-k.length)===k){t=s.slice(0,s.length-k.length)+M[k];break;}}if(!c&&!y)return f(t,o);return Promise.all([f(t,o),L()]).then(function(r){var q=r[0];if(!q.ok)return q;var l=r[1]||{};return q.json().then(function(d){if(y){d.forEach(function(e){var v=l[e.id];if(v&&!e.c){e.c=v.c||(v.cs&&v.cs[0])||'';if(v.cs)e.cs=v.cs;}});}else{var a={};Object.keys(l).forEach(function(i){var v=l[i];(v.cs||[v.c]).forEach(function(k){(a[k]=a[k]||[]).push(v.d);});});d.forEach(function(x){var g=a[x.id];if(g){x.days=x.days||[];g.forEach(function(z){if(x.days.indexOf(z)<0)x.days.push(z);});}});}return new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}});});});};})();</script><link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كل الشخصيات — السنة الكاملة</title><meta name="description" content="كل الشخصيات: 2425 شخصية من الكتاب المقدس و860 ذكرى من السنكسار في فهرس واحد."><meta name="theme-color" content="#0e3440"><meta name="app-build" content="saints-20261226-1850"><link rel="stylesheet" href="2-style-4.css?v=20261226-1850">
+<link rel="stylesheet" href="bc.css?v=20261226-1850"><script>(function(){var M={},i;for(i=1;i<=13;i++)M['d-m'+i+'.json']=(i+4)+'-d-m'+i+'.json';for(i=1;i<=9;i++)M['d-c'+i+'.json']=(i+17)+'-d-c'+i+'.json';M['d-chars.json']='3-d-chars.json';M['d-syn.json']='4-d-syn.json';var LK='1-d-links.json',f=window.fetch,P=null;function L(){if(!P)P=f(LK).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}});return P;}window.fetch=function(u,o){var s=String(u),c=/d-chars\.json$/.test(s),y=/d-syn\.json$/.test(s),t=s,k;for(k in M){if(s.slice(-k.length)===k){t=s.slice(0,s.length-k.length)+M[k];break;}}if(!c&&!y)return f(t,o);return Promise.all([f(t,o),L()]).then(function(r){var q=r[0];if(!q.ok)return q;var l=r[1]||{};return q.json().then(function(d){if(y){d.forEach(function(e){var v=l[e.id];if(v&&!e.c){e.c=v.c||(v.cs&&v.cs[0])||'';if(v.cs)e.cs=v.cs;}});}else{var a={};Object.keys(l).forEach(function(i){var v=l[i];(v.cs||[v.c]).forEach(function(k){(a[k]=a[k]||[]).push(v.d);});});d.forEach(function(x){var g=a[x.id];if(g){x.days=x.days||[];g.forEach(function(z){if(x.days.indexOf(z)<0)x.days.push(z);});}});}return new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}});});});};})();</script><link rel="manifest" href="manifest.webmanifest">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <script src="/boot-guard.js" defer></script>
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -130,7 +130,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 <a id="saintsBack" href="/" aria-label="رجوع" style="order:2!important;flex:0 0 auto!important;margin:0!important;color:#fff!important;text-decoration:none!important;border:1.5px solid #b08a3a!important;border-radius:12px!important;padding:6px 10px!important;font-weight:700!important">رجوع</a>
 <img id="saintsLogo" src="/saints/icons/icon-192.png" alt="" style="order:3!important;width:26px!important;height:26px!important;min-width:26px!important;max-width:26px!important;border-radius:8px!important;margin:0!important;flex:0 0 auto!important">
 <div style="order:4!important;flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;text-align:right!important;margin:0 8px 0 6px!important"><span id="saintsTitle" style="font-size:13px!important;line-height:1.25!important;margin:0!important;color:inherit!important;white-space:nowrap!important">كل الشخصيات</span></div>
-<button id="saintsMode" type="button" aria-label="تغيير الوضع" style="order:5!important;flex:0 0 auto!important;margin:0!important;min-width:44px!important;height:44px!important;border-radius:14px!important;background:rgba(255,255,255,.14)!important;border:0!important;color:#fff!important;font-size:19px!important">☾</button>
+<button id="saintsMode" type="button" aria-label="تغيير الوضع" style="order:5!important;flex:0 0 auto!important;margin:0!important;min-width:44px!important;height:44px!important;border-radius:14px!important;background:rgba(255,255,255,.14)!important;border:0!important;color:#fff!important;font-size:19px!important"><svg class="thmico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="i-moon"><path d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g></svg></button>
 </header>
 <style id="saintsbarfix">
 #saintsbar{min-height:84px!important}
@@ -153,6 +153,19 @@ header.top{background:transparent!important;box-shadow:none!important;border:0!i
  #saintsTitle{font-size:10px!important}
  #saintsMode{min-width:40px!important;width:40px!important;height:40px!important}
 }
+</style>
+<style id="saintsmode-ico">
+/* ٢٦ ديسمبر: أيقونة الوضع SVG بدل الحرف «☾» (الحرف كان بيتشكّل بخط عربي فبيطلع نجمة رفيعة).
+   قمر في النهاري وشمس في الليلي — نفس سلوك الزر القديم. */
+#saintsMode{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;line-height:1!important}
+#saintsMode .thmico{width:20px!important;height:20px!important;display:block!important;pointer-events:none}
+#saintsMode .thmico,#saintsMode .thmico *{stroke:currentColor!important;fill:none!important;stroke-width:1.9!important}
+#saintsMode .i-sun{display:none!important}
+#saintsMode .i-moon{display:block!important}
+html[data-theme="dark"] #saintsMode .i-sun,html.dark #saintsMode .i-sun{display:block!important}
+html[data-theme="dark"] #saintsMode .i-moon,html.dark #saintsMode .i-moon{display:none!important}
+@media (max-width:360px){#saintsMode{width:40px!important;min-width:40px!important;height:40px!important}}
 </style>
 <div id="saintsSearch" role="search"><div class="in"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg><input id="ssrQ" type="search" inputmode="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="ابحث باسم القديس…" aria-label="ابحث باسم القديس في الكتاب المقدس" aria-controls="ssrPanel"><button id="ssrClr" type="button" aria-label="مسح البحث">✕</button></div></div>
 <div id="allTop" class="all"></div>
@@ -429,13 +442,21 @@ html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"]
   if(srb){ ['header.top .tplhead > button','header.top .tplhead > a.bk','header.top .row.tools'].forEach(function(q){
       [].slice.call(srb.querySelectorAll(q)).forEach(function(el){ el.style.setProperty('display','none','important'); });
   }); }
+  /* ٢٦ ديسمبر: الهيدر القديم جوه #app بيتخفي سطره بالجافاسكريبت، وكان بيفضل واقف
+     ٥٦px فاضية فوق التابات في صفحة الشخصية. بنشيل الهيدر نفسه بس لما سطره مخفي. */
+  var ah=document.querySelector('#app header.top');
+  if(ah){ var ar=ah.querySelector('.row');
+    if(ar && getComputedStyle(ar).display==='none'){ ah.style.setProperty('display','none','important'); } }
   var mb=document.getElementById('saintsMode');
   if(mb && !mb.getAttribute('data-wired')){
     mb.setAttribute('data-wired','1');
     mb.addEventListener('click', function(){
       var d=document.documentElement, dark = d.getAttribute('data-theme')==='dark' || d.classList.contains('dark');
-      if(dark){ d.removeAttribute('data-theme'); d.classList.remove('dark'); mb.textContent='☾'; }
-      else { d.setAttribute('data-theme','dark'); d.classList.add('dark'); mb.textContent='☀'; }
+      if(dark){ d.removeAttribute('data-theme'); d.classList.remove('dark'); }
+      else { d.setAttribute('data-theme','dark'); d.classList.add('dark'); }
+      /* ٢٦ ديسمبر: الأيقونة SVG وبتتبدّل بالثيم — ممنوع نكتب حرف في textContent
+         وإلا هيمسح الـsvg عند أول تبديل. */
+      if(!mb.querySelector('svg')) mb.textContent = dark ? '☾' : '☀';
       try{ localStorage.setItem('bc-theme', dark?'light':'dark'); }catch(e){}
     });
   }

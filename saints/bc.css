@@ -232,3 +232,19 @@ a:focus-visible, #bcsec button:focus-visible, #bcsec [tabindex]:focus-visible, #
 #bcsec .tplhead .tph1{font-family:var(--head);font-size:32.6px;font-weight:700;line-height:1.5;color:#800020;margin:6px 0 0}
 @media (min-width:600px){#bcsec .tplhead .tph1{font-size:38.4px}}
 #bcsec[data-theme=dark] .tplhead .tph1{color:#d08a97!important}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — إصلاح شكل (بدون أي تغيير في المحتوى أو الترتيب)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* كروت الفهرس: سطر «العهد القديم · فجر التاريخ المقدس» كان مقصوص على سطرين
+   (‎-webkit-line-clamp:2 + overflow:hidden) فالكلام بيقطع. بقى يبان كامل،
+   والكارت يطول على قد محتواه، وكروت الصف تفضل متساوية لأن الجريد بيشدّها
+   لنفس ارتفاع الصف. */
+#bcsec .card .bk{
+  display:block!important;
+  overflow:visible!important;
+  -webkit-line-clamp:unset!important;
+  -webkit-box-orient:initial!important;
+  max-height:none!important;
+}

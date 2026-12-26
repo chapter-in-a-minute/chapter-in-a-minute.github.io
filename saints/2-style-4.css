@@ -336,7 +336,7 @@ footer.f{text-align:center;color:var(--ink2);font-size:calc(15px*var(--z));paddi
 .sec{margin:16px 0 0}
 .fstrip{margin:12px 0 0}
 /* الحبات: شكل 36px + منطقة ضغط 44px شفافة */
-.tbtn,.chip,.fchip,.tab,.railb,.back,.pill,.saints-back,.more{position:relative;display:inline-flex;align-items:center;justify-content:center;height:36px;min-height:36px;padding:0 12px;font-size:calc(18px*var(--z))}
+.tbtn,.chip,.fchip,.tab,.railb,.back,.pill,.saints-back,.more{position:relative;display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:36px;padding:3px 12px;font-size:calc(18px*var(--z))}
 .tbtn{width:36px;min-width:36px;padding:0}
 .top #thm{width:36px}
 .saints-back{width:72px}
