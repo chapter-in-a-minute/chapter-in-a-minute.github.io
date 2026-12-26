@@ -202,3 +202,17 @@ html[data-theme=dark] body #app#app#app#app#app#app#app main > .tabs.booktabs{ba
     overflow:hidden!important;white-space:normal!important;text-overflow:clip!important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — إصلاح لمس تابات شاشة السفر (مقيس على اللايف hf65-20261226-2005)
+   العَرَض: تابات «الإصحاحات · مقدمة · دفاعيات · عقيدة» ظاهرة على الشاشة
+   (opacity:1 · transform:none) لكن اللمس بيضيع — elementFromPoint بيرجّع main
+   مش الزر، فالضغط مابيعملش حاجة.
+   السبب: قاعدة الإخفاء في chapter-own.css / v2.css / crit-reader.css
+     html[data-ui="v2"][data-reading="1"] main > .tabs{pointer-events:none!important}
+   تخصيصها (0,3,2) أعلى من قاعدة الإظهار هنا (0,3,1)، فبتكسب في pointer-events
+   لوحدها. و data-reading="1" بيتحط على <html> أول ما الصفحة تفتح.
+   الإصلاح: نفس القاعدة بتخصيص أعلى (0,4,2) — بترجّع اللمس للتابات الظاهرة بس.
+   مش بتأثر على شاشة القراءة: التابات هناك جوه .ch-art مش main > .tabs.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-ui="v2"][data-reading="1"] main > .tabs[data-subbar]{pointer-events:auto!important}
