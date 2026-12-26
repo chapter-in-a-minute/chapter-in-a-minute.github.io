@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2" data-cu-app="kapsulat"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261226-1810">
+<meta name="app-build" content="kapsulat-20261226-1815">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -1018,7 +1018,7 @@ function cap(id){
   const dstr=x.d?mdLabel(x.d):'صور أخرى';
   const ar=(x.w&&x.h)?('aspect-ratio:'+x.w+'/'+x.h+';'):'';
   const adj=(p,sign)=>p?('<a class="btn l s" href="#/c/'+p.id+'">'+sign+' '+(p.d?mdLabel(p.d):'صور أخرى')+'</a>'):'';
-  m.innerHTML=`<div class="topbar"><a class="back" href="${back}">رجوع</a><div class="crumb">${x.d?mName(x.d)+' '+A(x.d.slice(0,4)):'صور أخرى'}</div></div>
+  m.innerHTML=`${x.d?'':'<div class="topbar"><div class="crumb">صور أخرى</div></div>'}
   <h1 class="capdate">${dstr}</h1>
   <div class="view" id="vw"><div class="box"><img id="im" src="${ph}" alt="${capAlt(x)}" class="${ph?'pending':''}" style="--w:${zoom}%;${ar}" onerror="this.style.visibility='hidden'">
    <div class="imgmsg" id="immsg" hidden><p>الصورة مش متاحة دلوقتي.</p><div class="row"><button type="button" class="btn s" onclick="retryImg()">إعادة المحاولة</button>${adj(prev,'‹')}${adj(next,'›')}</div></div></div></div>
@@ -1679,5 +1679,111 @@ html[data-theme="night"] #backPill::before{color:#E5BD6A!important;-webkit-text-
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn span,
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn span{
   color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+</style>
+<style id="shape-review-20261226">
+/* ═══════════════════════════════════════════════════════════════════════
+   مراجعة الشكل — ٢٦ ديسمبر ٢٠٢٦ (إصلاح عيوب فقط، بدون أي إضافة)
+   المرجع: الرئيسية / وإصحاح /chapter/ · وقواعد أبونا المسجّلة:
+   أزرار بيضاء بإطار ذهبي رفيع · ممنوع أي أصفر · إيقاع مسافات ثابت ·
+   مفيش حاجة تخرج عن المحاذاة · الكارت المذهّب (ورق كريمي + كارت أبيض).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ١) الأزرار: كانت ذهبية متدرّجة بحلقة ذهبية ٣px ونص ذهبي (أصفر).
+      بقت زي باقي أزرار التطبيق: خلفية بيضاء + إطار ذهبي رفيع + ظل خفيف. */
+:root:root:root:root:root:root .btn,
+:root:root:root:root:root:root .btn.l,
+:root:root:root:root:root:root .btn.s,
+:root:root:root:root:root:root .btn.l.s{
+  background-color:#FFFFFF!important;background-image:none!important;
+  border:1px solid var(--gold,#b08a3a)!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.10)!important;
+  color:#8B0000!important;-webkit-text-fill-color:#8B0000!important;
+  text-shadow:none!important;
+}
+:root:root:root:root:root:root .btn svg *{stroke:#8B0000!important;fill:none!important}
+:root:root:root:root:root:root:root[data-theme="dark"] .btn,
+:root:root:root:root:root:root:root[data-theme="night"] .btn,
+:root:root:root:root:root:root:root[data-theme="dark"] .btn.l,
+:root:root:root:root:root:root:root[data-theme="night"] .btn.l,
+:root:root:root:root:root:root:root[data-theme="dark"] .btn.s,
+:root:root:root:root:root:root:root[data-theme="night"] .btn.s{
+  background-color:#241D17!important;background-image:none!important;
+  border-color:rgba(229,189,106,.7)!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.35)!important;
+  color:#E5BD6A!important;-webkit-text-fill-color:#E5BD6A!important;
+}
+:root:root:root:root:root:root:root[data-theme="dark"] .btn svg *,
+:root:root:root:root:root:root:root[data-theme="night"] .btn svg *{stroke:#E5BD6A!important;fill:none!important}
+
+/* ٢) صف أزرار الشهر: الزرارين بنفس العرض (كان واحد ١٢١ والتاني ١٠٦
+      لمجرد إن نصه أطول). */
+html body #m > .row:not(.bar) > .btn{flex:1 1 0!important;min-width:0!important;max-width:190px!important}
+
+/* ٣) كارت «كبسولة اليوم» في الرئيسية: كان أضيق من العمود بـ ١١px من كل ناحية
+      (٣٤٠ مقابل ٣٦٢) فكان خارج المحاذاة مع باقي الكروت. */
+html body #m .khero{max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+@media (min-width:620px){html body #m .khero{max-width:620px!important}}
+
+/* ٤) إيقاع المسافات ٨px بين كل بلوك والتالي (كان ١٠ و١٤ و١٨ مختلطين)،
+      والفراغ اللي كان صفر بين زر القائمة وشبكة الشهور في شاشة السنة. */
+html body #m .khero{margin-bottom:8px!important}
+html body #m .kdate{margin-top:8px!important}
+html body #m .ktools{margin-top:8px!important}
+html body #m .yidx{margin-top:8px!important}
+html body #m .kgrid{margin-top:8px!important}
+html body #m .kback{margin-top:8px!important}
+html body #m > .row:not(.bar){margin-top:8px!important;margin-bottom:8px!important}
+html body #m .grid.dgrid{margin-top:8px!important}
+html body #m .allsum{margin-bottom:8px!important}
+html body #m .tzrow{margin-bottom:8px!important}
+html body #m .ayr{margin-bottom:8px!important}
+html body #m .capdate{margin-bottom:8px!important}
+html body #m .bar.row{margin-top:8px!important;margin-bottom:8px!important}
+html body #m .capacts{margin-top:8px!important;margin-bottom:8px!important}
+
+/* ٥) الليل: «افتح ←» في كارت اليوم كانت شبه سودا على خلفية غامقة (١.٠٣:١)،
+      وأيقونة زر القائمة كانت نبيتي غامق على غامق (خطوط مش باينة). */
+html[data-theme="dark"] #m .khero .go,
+html[data-theme="night"] #m .khero .go{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m .ktools .kbtn svg *,
+html[data-theme="night"] #m#m#m#m#m#m#m .ktools .kbtn svg *{stroke:#E8C98A!important;fill:none!important}
+html[data-theme="dark"] #m .ktools .kbtn,
+html[data-theme="night"] #m .ktools .kbtn{background:#241D17!important;border-color:#D9B36A!important}
+
+/* ٦) اسم نيافة الأنبا في كارت اليوم: كان جوه صندوق line-height ١٫١ و overflow:hidden
+      فبيتقص منه ٤px فوق وتحت. */
+html body #m .khero .attr .who b{line-height:1.4!important;overflow:visible!important}
+
+/* ٧) خلفية #m كانت #FBF5E9 والصفحة #FCF7EE، فبيبان شريط بلون مختلف
+      عند آخر المحتوى (شاشة المفضلة وشاشة السنة). خليها شفافة. */
+html body #m{background:transparent!important}
+/* ٨) رقم عدد الكبسولات في شاشة السنة كان ذهبي على ورق كريمي (تباين ١٫٧٣:١)
+      — بقى نبيتي زي باقي العناوين. */
+html body #m .kyear .kcnt b{color:#8B0000!important;-webkit-text-fill-color:#8B0000!important}
+html[data-theme="dark"] #m .kyear .kcnt b,
+html[data-theme="night"] #m .kyear .kcnt b{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+/* ٩) في الليل: رابط «الفهرس» في شريط مسار المفضلة كان أسود على خلفية غامقة
+      (تباين ١٫٠٨:١) — بقى ذهبي. */
+html[data-theme="dark"] #m .crumb a,
+html[data-theme="night"] #m .crumb a{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+
+/* ١٠) علامة «مقروء» ✓: كانت ملزوقة على ركن الكارت (٣px والكارت radius ١٦px)،
+      وخلفيتها كانت بتتشال فبتبان علامة رمادية باهتة على الحد. بقت جوّه الكارت
+      على ٦px، بدايرة نبيتي وعلامة بيضا (وفي الليلي دايرة ذهبية). */
+html body #m .grid.dgrid .daycard .badge{
+  top:6px!important;left:6px!important;
+  background:#8B0000!important;color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+  width:18px!important;height:18px!important;line-height:18px!important;
+  border:0!important;box-shadow:0 2px 6px rgba(90,60,30,.28)!important;
+}
+:root:root:root:root:root:root:root[data-theme="dark"] #m .grid.dgrid .daycard .badge,
+:root:root:root:root:root:root:root[data-theme="night"] #m .grid.dgrid .daycard .badge{
+  background:#E8C98A!important;color:#241D17!important;-webkit-text-fill-color:#241D17!important;
+}
+
+/* ١١) شاشة الكبسولة: التاريخ كان مكتوب مرتين (شريط فوق + عنوان تحت).
+      اتشال الشريط العلوي اللي كان فيه «ديسمبر ٢٠٢٦» وسيبنا العنوان،
+      فبقى تاريخ واحد. (شريط «صور أخرى» للصور بلا تاريخ فضل زي ما هو.) */
 </style>
 </body></html>
