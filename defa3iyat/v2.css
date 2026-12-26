@@ -197,7 +197,7 @@ html[data-ui="v2"] header.df-top p {
 }
 
 html[data-ui="v2"] .df-lead {
-  margin: 0;
+  margin: var(--sp-2) 0 0;
   padding: 0 var(--gutter) var(--sp-4);
   text-align: center;
   font-size: var(--fs-meta);
@@ -247,7 +247,7 @@ html[data-ui="v2"] .df-quick {
 html[data-ui="v2"] .df-qb {
   display: grid;
   justify-items: center;
-  align-content: center;
+  align-content: start;
   gap: var(--sp-1);
   min-block-size: 4.25rem;
   padding: var(--sp-2);
@@ -279,7 +279,7 @@ html[data-ui="v2"] .df-axes {
 
 html[data-ui="v2"] .df-ax {
   display: grid;
-  align-content: center;
+  align-content: start;
   justify-items: center;
   gap: var(--sp-1);
   min-block-size: 4.5rem;
@@ -1041,7 +1041,7 @@ html[data-ui="v2"] .df-books {
 
 html[data-ui="v2"] .df-book {
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: 2px;
   min-block-size: 4rem;
   padding: var(--sp-2);
@@ -1248,6 +1248,10 @@ html[data-ui="v2"] #v7z button {
   html[data-ui="v2"] .df-tb { min-inline-size: 2.5rem; }
   html[data-ui="v2"] .df-bar .tt b,
 html[data-ui="v2"] .df-bar .tt h1 { font-size: 1rem; }
+  /* ٢٦ ديسمبر ٢٠٢٦ (مراجعة أبونا — عرض ٣٢٠): «الليتورجيا والحياة الكنسية» كانت بتنزل
+     ٣ سطور جوّه تاب المحاور. تصغير بسيط لنص التاب بيرجّعها سطرين، وما بيغيّرش حاجة تانية. */
+  html[data-ui="v2"] .df-axt { font-size: 0.8rem; line-height: 1.3; }
+  html[data-ui="v2"] .df-ax { padding-inline: 4px; }
 }
 
 /* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦) */
