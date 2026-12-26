@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261225-2340">
+<meta name="app-build" content="personal-20261226-1230">
 <script src="/build-watch.js" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -54,6 +54,23 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 </style>
 <link rel="stylesheet" href="/shared/ui/curtain-unified.css?v=cu3-20261225-0430">
 <script src="/shared/ui/curtain-unified.js?v=cu9-20261225-2110" defer></script>
+<style>
+/* ── ٢٦/١٢/٢٠٢٦ — أمر أبونا: إصحاح فوق مكان البحث، البحث و«تابع القراءة» يتشالوا،
+   وتلات تابات في سطر واحد. مفيش أي تغيير في المحتوى أو الروابط أو الـIDs. ── */
+.qwrap{display:none!important}      /* خانة البحث + «مثال: يوحنا ٣» */
+#resume{display:none!important}     /* كارت تابع القراءة */
+/* إصحاح بشكل مربع البحث: نفس العرض والارتفاع والحواف */
+.qcard{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;min-height:48px;box-sizing:border-box;margin:0 0 4px;padding:0 12px;
+  background:var(--card,#fff);border:1px solid var(--gold,#a97b22);border-radius:8px;
+  text-decoration:none;color:inherit}
+.qcard .tk{font-weight:700;color:var(--acc,#76263a);font-size:16px}
+.qcard .tv{color:var(--mut,#655852);font-size:14px;margin-inline-start:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcard .chev{color:var(--gold,#a97b22);font-size:18px;line-height:1;flex:0 0 auto}
+/* تلات تابات في سطر واحد، وصلاة الساعة تحتها بعرض كامل */
+.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tgrid>#q-hour{grid-column:1/-1}
+</style>
 </head>
 <body>
 <div id="app"><div class="wrap" data-lvl="home">
@@ -81,6 +98,7 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
     <p class="qhint" id="qhint">مثال: يوحنا ٣</p>
   </div>
   <div id="sr" hidden></div>
+  <a class="qcard" id="q-chap" href="/chapter/"><span class="tk">إصحاح اليوم</span><span class="tv" id="t-chap-v">افتح الخطة</span><span class="chev" aria-hidden="true">‹</span></a>
 
   <div id="home">
     <div id="reading" hidden aria-hidden="true"></div>
@@ -94,10 +112,9 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
     <section class="today" aria-labelledby="todayH">
       <h2 class="sec-h" id="todayH">النهارده</h2>
       <div class="tgrid">
-        <a class="tcard" id="q-chap" href="/chapter/"><span class="tk">إصحاح اليوم</span><span class="tv" id="t-chap-v">افتح الخطة</span></a>
-        <a class="tcard" id="t-tam" href="/katamares/"><span class="tk">تأمل اليوم</span><span class="tv">قراءات الكاتامارس</span></a>
         <a class="tcard" id="t-saint" href="/saints/#/today"><span class="tk">قديس اليوم</span><span class="tv">سير وتذكارات</span></a>
         <a class="tcard" id="t-kap" href="/kapsulat/#/today"><span class="tk">كبسولة اليوم</span><span class="tv">كبسولة الأنبا بنيامين</span></a>
+        <a class="tcard" id="t-tam" href="/katamares/"><span class="tk">تأمل اليوم</span><span class="tv">قراءات الكاتامارس</span></a>
         <a class="tcard wide" id="q-hour" href="/agpeya/"><span class="tk" id="q-hour-l">صلاة الساعة</span><span class="tv">تفتح في الأجبية</span></a>
       </div>
     </section>
