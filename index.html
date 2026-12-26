@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261226-1645">
+<meta name="app-build" content="personal-20261226-1650">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -117,7 +117,7 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 /* ٧) الشريط الثابت «تحميل التطبيق أوفلاين» (bottom:74px + 40px) + التاب بار (65px) = ١١٤px
    بيغطّوا آخر الصفحة، وكان سطر الكريدت بيتقص تحتهم بـ١٣px على ٣٩٠ و٧٦٨.
    clearance المطلوب = ١١٤ + ١٦ = ١٣٠px تحت آخر سطر في الفوتر. */
-[data-ui="v2"] body > footer.appcredit{padding-block-end:64px!important}
+[data-ui="v2"] body > footer.appcredit{padding-block-end:72px!important}
 </style>
 <style id="b8-tabs">
 /* ---------- ٢٦ ديسمبر ٢٠٢٦ (٢) · التابات التلاتة مربعة ---------- */
@@ -137,12 +137,14 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 </style>
 <style id="b11-content">
 /* ---------- ٢٦ ديسمبر ٢٠٢٦ (٥) · كروت على قد محتواها بالحرف ---------- */
-/* أبونا: «يتم قص كل الأجزاء الملونة بالأحمر لأنها فراغات لا داعي لها» — «كروت قد محتواها».
-   كل كارت ارتفاعه = محتواه بالظبط: مفيش aspect-ratio، ومفيش stretch (كل كارت حر في ارتفاعه)،
-   والحشو ٤px + ١px حد = ٥px على كل جنب. ٣ أعمدة من ٣٢٠ وطالع، والصفوف الناقصة بتتوسّط. */
+/* أبونا: «كروت قد محتواها» + «أي تابات متجاورة تكون بنفس الارتفاعات» + قاعدة المحاذاة
+   (١٢ ديسمبر): «مفيش حاجة تخرج عن المحازاة». الارتفاع على قد المحتوى (أطول كارت في الصف
+   بيحدد ارتفاع الصف)، وكل كارت بيتمدد لارتفاع الصف (stretch)، والمحتوى من فوق
+   (flex-start) فالأيقونات والنصوص على خط واحد والفراغ الزيادة تحت. مفيش aspect-ratio
+   ولا ارتفاع ثابت. الحشو ٤px + ١px حد. ٣ أعمدة من ٣٢٠، والصفوف الناقصة بتتوسّط. */
 [data-ui="v2"] #app #home .mlist{
   display:flex!important;flex-wrap:wrap;justify-content:center!important;
-  align-items:flex-start!important;gap:12px!important;
+  align-items:stretch!important;gap:12px!important;
 }
 [data-ui="v2"] #app #home .mlist > .mrow{
   flex:0 0 calc((100% - 24px)/3)!important;
@@ -199,7 +201,8 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 }
 /* التابات التلاتة كمان على قد محتواها */
 [data-ui="v2"] #app .tgrid > .tcard:not(.wide){
-  aspect-ratio:auto!important;align-self:start!important;min-block-size:0!important;
+  aspect-ratio:auto!important;align-self:stretch!important;min-block-size:0!important;
+  justify-content:flex-start!important;
 }
 /* «إصحاح اليوم» بنفس خلفية وحد «صلاة التاسعة» (القيم من computed style بتاع #q-hour) */
 [data-ui="v2"] #app .qcard{
