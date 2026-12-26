@@ -91,6 +91,10 @@
   var I_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.4 4.4"/></svg>';
   var I_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.4 4.3 8.3 3.8 5 3.9v14.3c3.3-.1 5.4.4 7 1.6 1.6-1.2 3.7-1.7 7-1.6V3.9c-3.3-.1-5.4.4-7 1.6Z"/><path d="M12 5.5v14.3"/></svg>';
   var I_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>';
+  /* ٢٦ ديسمبر ٢٠٢٦: زر الوضع بقى SVG (شمس/قمر) زي الإصحاح والأجبية بدل الحرف ☾ —
+     والحرف ماكانش بيتغيّر مع الوضع. التبديل بقى بالـCSS على data-theme. */
+  var I_SUN_AQ = '<svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"></path></svg>';
+  var I_MOON_AQ = '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"></path></svg>';
 
   function curtain(back) {
     var s = settings();
@@ -100,7 +104,7 @@
       '<div class="aqt-tools">' +
       '<button class="aqt-tb" type="button" data-aq="fsm" aria-label="تصغير الخط">A−</button>' +
       '<button class="aqt-tb" type="button" data-aq="fsp" aria-label="تكبير الخط">A+</button>' +
-      '<button class="aqt-tb" type="button" data-aq="night" aria-label="تغيير الوضع">' + (s.night ? '☀' : '☾') + '</button>' +
+      '<button class="aqt-tb aqt-thm" type="button" data-aq="night" aria-label="تغيير الوضع">' + I_SUN_AQ + I_MOON_AQ + '</button>' +
       '</div></div>';
   }
   function bindChrome(root) {
@@ -112,7 +116,8 @@
         else if (a === 'fsp') s.fs = Math.min(160, (s.fs || 100) + 8);
         else if (a === 'fsm') s.fs = Math.max(80, (s.fs || 100) - 8);
         setSettings(s);
-        if (a === 'night') b.textContent = (s.night ? '☀' : '☾');
+        /* الأيقونة بتتبدّل من CSS مع data-theme — ما نلمسش الـSVG بالـtextContent */
+        if (a === 'night' && !b.querySelector('svg')) b.textContent = (s.night ? '☀' : '☾');
       };
     });
     [].forEach.call(r.querySelectorAll('[data-aqgo]'), function (b) {

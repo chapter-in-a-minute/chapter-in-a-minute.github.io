@@ -132,3 +132,24 @@ html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view
   html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-bgrid .bd-btn .bd-bt{
     padding-right:0!important;padding-left:0!important;text-align:center!important}
 }
+/* ═══ ٢٦ ديسمبر ٢٠٢٦ — شريط «عقيدتنا الأرثوذكسية» (تاب العقيدة) ═══
+   الشريط بعرض الشاشة من غير أي 100vw (الـvw بتحسب شريط التمرير الكلاسيكي على
+   الكمبيوتر، فيطلع فيض أفقي). الطريقة قابلة للنقل: هامش سالب بمقدار حشو الحاوية،
+   وكل المقاسات نسبة من عرض الأب:
+     --aqt-fill  نسبة عرض المحتوى (٨٥٪ زي ما هو)
+     --aqt-shell حشو غلاف التطبيق الجانبي (#app)
+     --aqt-pad   حشو الشريط الداخلي (١٦px، و٢٠px من ٧٦٨) */
+.aqt{--aqt-fill:.85;--aqt-shell:0px;--aqt-pad:16px}
+@media (min-width:760px){.aqt{--aqt-pad:20px}}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view.aqt{
+  width:calc(var(--aqt-fill) * 100%)!important;margin-inline:auto!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view.aqt .aqt-cur{
+  width:auto!important;max-width:none!important;box-sizing:border-box!important;
+  margin-inline:calc((100% - 100% / var(--aqt-fill)) / 2 - var(--aqt-shell))!important;
+  padding-inline:var(--aqt-pad)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-cur .aqt-tb svg{
+  width:20px!important;height:20px!important;display:block!important;flex:0 0 auto!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-cur .aqt-tb[data-aq="night"] .i-sun{display:none!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-cur .aqt-tb[data-aq="night"] .i-moon{display:block!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-cur .aqt-tb[data-aq="night"] .i-sun{display:block!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-cur .aqt-tb[data-aq="night"] .i-moon{display:none!important}
