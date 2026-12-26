@@ -208,7 +208,10 @@
       var b = find(await manifest(), kind, id);
       if (!b) return null;
       var key = bundleUrl(b), j = mem[key];
-      if (!j) { j = await withTimeout(getJson(b), 8000); keep(key, j); }
+      /* ٢٦ ديسمبر ٢٠٢٦: السقف ٨ ثواني كان بيقتل تنزيل حزمة التفسير (٢٫٧–٧٫٤ ميجا)
+         على أي نت أبطأ من ~٨٠٠ ك/ث، فيظهر «تعذّر تحميل التفسير» والتنزيل لسه شغّال.
+         السقف بقى ١٢٠ ثانية: بيمسك التعليق الحقيقي بس، والتنزيل بيكمل لحد الآخر. */
+      if (!j) { j = await withTimeout(getJson(b), 120000); keep(key, j); }
       return kind === 'apolo2' && id === '*' ? j : j[id] || null;
     } catch (e) { return null; }
   }

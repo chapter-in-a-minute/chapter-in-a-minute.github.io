@@ -3345,7 +3345,12 @@ async function viewChapter(b, kIn, keepTab) {
             const TFx = ch.tafseer || [];
             body += `<div class="secs">` + TFx.map((x, j) => cardSection(j, esc(x.father || 'التفسير'), `<p>${refsHTML(String(x.text || '').trim().replace(/^["«]\s*/, '').replace(/\s*["»]$/, ''))}</p>`, j === (st.open == null ? 0 : st.open), (x.father || '') + ' ' + (x.text || ''), 't-indigo')).join('') + `</div>`;
         } else {
+            /* ٢٦ ديسمبر ٢٠٢٦: أثناء التنزيل بنعرض «المداخل المختارة» تحت سطر التحميل
+               (مصدرها ch.tafseer من حزمة الإصحاح — مش محتاجة حزمة التفسير)، عشان
+               أبونا يقرأ حاجة بدل شاشة فاضية، والرندر التلقائي بيحل مكانها لما توصل. */
             body += `<div class="box tfload"><b>بنحمّل التفسير الكامل…</b><br>في المرة الأولى فقط لكل سفر، ثم يبقى محفوظًا.</div>`;
+            const TFp = ch.tafseer || [];
+            if (TFp.length) body += `<div class="secs">` + TFp.map((x, j) => cardSection(j, esc(x.father || 'التفسير'), `<p>${refsHTML(String(x.text || '').trim().replace(/^["«]\s*/, '').replace(/\s*["»]$/, ''))}</p>`, j === (st.open == null ? 0 : st.open), (x.father || '') + ' ' + (x.text || ''), 't-indigo')).join('') + `</div>`;
         }
     } else if (curTab === 'tafsir' && isNewMode(ch)) {
         /* الوضع الجديد: [{father, text, ref, source_url}] — العنوان اسم الأب، والنص من غير التنصيص الحوليه */

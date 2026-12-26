@@ -9,7 +9,7 @@ if ((location.hash || '').replace(/^#\/?/, '') !== '') {
   document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf63-20261226-1055">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-6be04ae">');
 }</script>
-<meta name="app-build" content="hf65-20261226-1945">
+<meta name="app-build" content="hf65-20261226-1955">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -96,7 +96,7 @@ window.__boot = {
 </script>
 <!-- ٢٥ ديسمبر ٢٠٢٦ (أداء): خط الآية هو خط عنصر الـLCP نفسه. كان بيوصل بعد الرسم
      فبيحصل رسمة تانية للآية بعد التبديل (ودي اللي كانت بتتحسب LCP). preload بيخليه يوصل مع الـapp.js. -->
-<link rel="preload" as="script" href="sync.js?v=20261226-0120">
+<link rel="preload" as="script" href="sync.js?v=20261226-1955">
 <!-- ٢٦ ديسمبر ٢٠٢٦ (أداء · جولة LCP): كان هنا preload لخطوط الهيدر plex700/plex400.
      القياس على ٤٠٠kbps/٤٠٠ms/CPU×4 أظهر إن الـpreload بيدفع ٤٤–٨٨KB قدّام app.js
      فيأخّره، فاتشال: ٣٢٠ LCP 10,136 → 9,272 · ٣٩٠ 9,472 → 8,764 · القارئ ٩,٨٩٦ → ٩,٠٤٨. -->
@@ -3293,7 +3293,7 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
    وإلا القراية بتترسم ناقصة وبتترتب مرة تانية لما توصل (ازاحة كبيرة). البيت مابيتأثرش. */
 if(false)
 document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf63-20261226-1055">');
-document.write('<link rel="stylesheet" href="hybrid.css?v=20261226-1945">');
+document.write('<link rel="stylesheet" href="hybrid.css?v=20261226-1955">');
 </script>
 <script>/* perf: reader-critical CSS is now an external file. Reader routes load it before paint in the same cascade slot; home loads it after first paint. */
 (function () {
@@ -3403,8 +3403,8 @@ document.write('<link rel="stylesheet" href="hybrid.css?v=20261226-1945">');
 <div id="app"><div class="sk sk-boot" aria-hidden="true" style="padding:16px 16px 0"><div class="skbar"></div><i class="skl" style="width:92%"></i><i class="skl" style="width:78%"></i><i class="skl" style="width:86%"></i><i class="skl" style="width:64%"></i><i class="skl" style="width:80%"></i><i class="skl" style="width:54%"></i><i class="skl" style="width:88%"></i><i class="skl" style="width:70%"></i></div></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
-<script src="sync.js?v=20261226-0120" defer></script>
-<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=rdr-20261226-1055" defer></script><script src="hybrid.js?v=20261226-1945" defer></script><script src="app.js?v=20261226-1945" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
+<script src="sync.js?v=20261226-1955" defer></script>
+<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=rdr-20261226-1055" defer></script><script src="hybrid.js?v=20261226-1955" defer></script><script src="app.js?v=20261226-1955" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
 <script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {
