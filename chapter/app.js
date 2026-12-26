@@ -3350,7 +3350,6 @@ async function viewChapter(b, kIn, keepTab) {
             + TF.map((x, j) => cardSection(j, esc(x.father || 'التفسير') + (TF.filter(y => (y.father || '') === (x.father || '')).length > 1 ? ' <span class="ptn">' + ar(j + 1) + '/' + ar(TF.length) + '</span>' : ''), `<p>${refsHTML(stripQ(x.text))}</p>`, j === openT, (x.father || '') + ' ' + (x.text || ''), 't-indigo')).join('')
             + `</div>`
             + (() => { const us = [...new Set(TF.map(x => x.source_url).filter(Boolean))]; return us.length ? `<p class="cap">المصادر: ${us.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${us.length > 1 ? 'المصدر ' + ar(i + 1) : 'النص الكامل'}</a>`).join(' · ')}</p>` : ''; })()
-            + (ch.url ? `<p class="cap"><a href="${esc(ch.url)}" target="_blank" rel="noopener">اقرأ تفسير القمص تادرس يعقوب ملطي كاملًا</a></p>` : '');
     } else if (curTab === 'tafsir') {
         
         const TAF = ch.secs;
