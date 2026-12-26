@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261226-1615">
+<meta name="app-build" content="personal-20261226-1635">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -215,6 +215,15 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
    ولا على #todayH (الاتنين 0px)؛ والـmargin على عنصر flex بيتضاف على الـgap،
    فالسالب هنا بينقص الـ16 لـ8. */
 [data-ui="v2"] #app #home{margin-block-start:-8px!important}
+</style>
+<style id="b12-footer">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ · إخفاء لينك «الخصوصية» المكرر في التذييل ---------- */
+/* بعد ما الصفحة قصرت (كروت «قد محتواها») ظهر تذييل تاني تحت سطر الإشراف، جواه لينك
+   «الخصوصية» اللي أصلاً موجود كزرار في nav.secondary. بنخفي التذييل ده بالـCSS بس
+   (العنصر يفضل في الـDOM زي ما هو)، وبـ:not(.appcredit) عشان سطر الإشراف ما يتلمسش.
+   الصفحة فيها فوترين مباشرين من body: footer.appcredit (سطر الإشراف — يفضل) وفوتر
+   من غير كلاس جواه لينك الخصوصية لوحده (ده اللي بيتخفي). */
+html[data-ui="v2"] body > footer:not(.appcredit){display:none!important}
 </style>
 </head>
 <body>
