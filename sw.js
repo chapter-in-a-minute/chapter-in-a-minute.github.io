@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hf38-20261226-1250';
+const BUILD = 'hf39-20261226-1340';
 const SHELL = 'hub-shell-' + BUILD + '-rev2';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -217,15 +217,28 @@ async function offlineApp(pathname) {
   return null;
 }
 
+/* ٢٦ ديسمبر ٢٠٢٦ (عطل حقيقي — «الرئيسية طلعت JSON»): أي مدخل في كاش القشرة نوعه مش
+   text/html بيترجع كأنه مش موجود. السبب: بلوك cache:no-cache/reload/no-store كان بيكتب
+   أي رد same-origin فوق مفتاحي index.html و'./'، فـchapter/books.json كتب نفسه مكان
+   صفحة البيت. بالحارس ده القشرة المتلخبطة بتتشاف «فاضية» فيروح التنقل للشبكة ويعيد بناءها. */
+async function htmlOnly(r) {
+  if (!r) return null;
+  try {
+    const ct = (r.headers.get('Content-Type') || '').toLowerCase();
+    if (ct.indexOf('text/html') !== 0) return null;
+  } catch (e) { return null; }
+  return r;
+}
+
 /* صفحة البيت جوه كاش معيّن: صفحة الخصوصية لو المطلوب هو هي، وإلا القشرة */
 async function shellOf(c, pth) {
   if (pth && pth.indexOf('/privacy') === 0) {
-    const p = await c.match('privacy/index.html', { ignoreSearch: true });
+    const p = await htmlOnly(await c.match('privacy/index.html', { ignoreSearch: true }));
     if (p) return p;
   }
-  return (await c.match('index.html', { ignoreSearch: true }))
-    || (await c.match('./', { ignoreSearch: true }))
-    || (await c.match(new URL('./', self.registration.scope).href, { ignoreSearch: true }))
+  return (await htmlOnly(await c.match('index.html', { ignoreSearch: true })))
+    || (await htmlOnly(await c.match('./', { ignoreSearch: true })))
+    || (await htmlOnly(await c.match(new URL('./', self.registration.scope).href, { ignoreSearch: true })))
     || null;
 }
 
@@ -454,10 +467,17 @@ self.addEventListener('fetch', e => {
   try {
     if (req.cache === 'no-cache' || req.cache === 'reload' || req.cache === 'no-store') {
       e.respondWith(fetch(new Request(req.url, { cache: 'no-store' })).then(function (n) {
-        if (n && n.ok) {
-          var a = n.clone(), b = n.clone();
-          caches.open(SHELL).then(function (c) { c.put('index.html', a).catch(function () { }); c.put('./', b).catch(function () { }); }).catch(function () { });
-        }
+        /* ٢٦ ديسمبر ٢٠٢٦ (عطل حقيقي): الكتابة كانت بتحصل لأي رد same-origin — فـchapter/books.json
+           (بيتطلب cache:no-cache) كتب نفسه فوق صفحة البيت والرئيسية بقت تطلع JSON خام.
+           الكتابة بقت لصفحة البيت نفسها (‏'/' أو '/index.html') وردّ HTML بس. */
+        try {
+          var isHome = (url.pathname === '/' || url.pathname === '/index.html');
+          var isHtml = ((n && n.headers && n.headers.get('Content-Type')) || '').toLowerCase().indexOf('text/html') === 0;
+          if (n && n.ok && isHome && isHtml) {
+            var a = n.clone(), b = n.clone();
+            caches.open(SHELL).then(function (c) { c.put('index.html', a).catch(function () { }); c.put('./', b).catch(function () { }); }).catch(function () { });
+          }
+        } catch (y) { }
         return n;
       }).catch(function () {
         return caches.match(req, { ignoreSearch: true }).then(function (h) { return h || Response.error(); });
