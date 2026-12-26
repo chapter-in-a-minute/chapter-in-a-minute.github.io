@@ -3230,6 +3230,10 @@ async function viewChapter(b, kIn, keepTab) {
         /* بنحمّل تفسير الإصحاح بس (أو بنستنى التحميل) */
         if (!TAFSIR_SPLIT[b.id] && TAFSIR_STATE[b.id] === undefined) { getTafsirFull(b).then(() => { if (curTab === 'tafsir') viewChapter(b, n, true); }); }
         body += `<div class="box tfload"><b>بنحمّل التفسير…</b></div>`;
+        /* ٢٦ ديسمبر ٢٠٢٦: «المداخل المختارة» بتفضل ظاهرة وانت بتنزّل (من ch.tafseer —
+           مش محتاجة الحزمة)، والرندر التلقائي بيحل مكانها أول ما التنزيل يخلص. */
+        const TFsp = ch.tafseer || [];
+        if (TFsp.length) body += `<div class="secs">` + TFsp.map((x, j) => cardSection(j, esc(x.father || 'التفسير'), `<p>${refsHTML(String(x.text || '').trim().replace(/^["«]\s*/, '').replace(/\s*["»]$/, ''))}</p>`, j === (st.open == null ? 0 : st.open), (x.father || '') + ' ' + (x.text || ''), 't-indigo')).join('') + `</div>`;
     } else if (curTab === 'tafsir' && isNewMode(ch) && Array.isArray(tafsirArr(b, n))) {
         const TARR = tafsirArr(b, n);
         const fullCh = TARR.find(x => String(x.n) === String(cnum) && (x.k || null) === (ch.k || null)) || TARR.find(x => String(x.n) === String(cnum)) || TARR[0];
