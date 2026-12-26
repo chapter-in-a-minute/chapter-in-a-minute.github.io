@@ -95,6 +95,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
       if (nightChosen()) return;
       var s = settings(); s.night = !!e.matches; applySettings(s);
+      try { requestAnimationFrame(syncWheels); } catch (e2) { }
+      setTimeout(syncWheels, 60);
+      setTimeout(syncWheels, 400);
+      setTimeout(syncWheels, 1100);
       var ns = document.querySelectorAll('[data-act="night"]');
       for (var i = 0; i < ns.length; i++) {
         ns[i].classList.toggle('on', s.night);
@@ -1333,9 +1337,17 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         var place = function () {
           var its = box.querySelectorAll('.whl-in span');
           var h2 = (its[0] && its[0].offsetHeight) || H;
+          /* ٢٦ ديسمبر ٢٠٢٦ — المكان بيتحسب من الإعدادات في كل مرة، مش مرة واحدة عند الرسم:
+             تبديل الوضع بيخلّي الستارة تعيد ستايل البكرة (inline width/overflow) فترجّع
+             scrollTop لصفر، والتستّي في initWheels بيحصل في أول ٢٫٥ ثانية بعد الرسم بس —
+             فبعد تبديل الوضع مفيش حاجة كانت بترجّع المكان، والبكرة تقف على «50%» و«1.0». */
+          var sv = settings();
+          var vv = (kind === 'fs') ? (sv.fs || 100) : lhOf(sv).v;
+          idx0 = Math.max(0, Math.min(items.length - 1, Math.round((vv - min) / step)));
           box.scrollTop = idx0 * h2;
           mark(idx0);
         };
+        box.__place = place;
         place();
         var placeIfIdle = function () { if (!userAct) place(); };
         try { requestAnimationFrame(placeIfIdle); } catch (e) { }
@@ -1385,6 +1397,12 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         });
       })(all[w]);
     }
+  }
+
+  /* ٢٦ ديسمبر ٢٠٢٦ — بعد أي تغيير في الوضع: نرجّع البكرتين على قيمتهما المحفوظة */
+  function syncWheels() {
+    var all = view.querySelectorAll('.whl');
+    for (var i = 0; i < all.length; i++) { if (all[i].__place) all[i].__place(); }
   }
 
   function syncBarH() {
@@ -1602,6 +1620,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     else if (act === 'fsz') { s.fs = 100; setSettings(s); }
     else if (act === 'night') {
       s.night = !s.night; setSettings(s);   /* اختيار صريح: من هنا بنبطل نتبع النظام */
+      try { requestAnimationFrame(syncWheels); } catch (e) { }
+      setTimeout(syncWheels, 60);
+      setTimeout(syncWheels, 400);
+      setTimeout(syncWheels, 1100);
       var ns = document.querySelectorAll('[data-act="night"]');
       for (var ni = 0; ni < ns.length; ni++) {
         ns[ni].classList.toggle('on', s.night);
