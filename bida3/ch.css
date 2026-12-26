@@ -4,11 +4,11 @@
    ملاحظة: الطبقة دي CSS بس — مفيش أي لمس في aqtab.js ولا app.js ولا data/*.json
    ========================================================================== */
 :root{
-  --ch-gold:#c9a227; --ch-hair:rgba(201,162,39,.55); --ch-hair-soft:rgba(201,162,39,.28);
-  --ch-maroon:#800020; --ch-red:#c62828; --ch-ink:#1d2b2a; --ch-ink2:#5b4a3a; --ch-onmaroon:#fff;
-  --ch-card:#fff; --ch-bg:#f7f4ee;
+  --ch-gold:#a97b22; --ch-hair:#e5dbd2; --ch-hair-soft:rgba(229,219,210,.65);
+  --ch-maroon:#76263a; --ch-red:#8e1b3a; --ch-ink:#241c1a; --ch-ink2:#655852; --ch-onmaroon:#fff;
+  --ch-card:#fff; --ch-bg:#faf7f1;
   --ch-sh:0 2px 8px rgba(90,60,30,.10); --ch-sh-hover:0 10px 24px rgba(90,60,30,.18);
-  --ch-r:16px; --ch-pill:999px;
+  --ch-r:18px; --ch-pill:999px;
 }
 html[data-theme="dark"],html[data-theme="night"]{
   --ch-gold:#e3b45c; --ch-hair:rgba(227,180,92,.50); --ch-hair-soft:rgba(227,180,92,.26);
@@ -91,7 +91,7 @@ html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#
 }
 
 /* ===== توحيد جولة أعمق شاشة ٢١ ديسمبر ===== */
-html body #app#app#app#app#app#app#app#app#app#app .top, html body #app#app#app#app#app#app#app#app#app#app .bd-head{border:1px solid var(--ch-hair)!important;border-radius:16px!important;}
+html body #app#app#app#app#app#app#app#app#app#app .top, html body #app#app#app#app#app#app#app#app#app#app .bd-head{border:1px solid var(--ch-hair)!important;border-radius:18px!important;}
 html body #app#app#app#app#app#app#app#app#app#app .bd-btn{border:1px solid var(--ch-hair)!important;color:var(--ch-maroon)!important;-webkit-text-fill-color:var(--ch-maroon)!important;}
 
 /* ===== الدواير المرقّمة في #/intro: نفس لغة الأزرار — أبيض + hairline + رقم نبيتي (قرار أبونا ٢١ ديسمبر) ===== */

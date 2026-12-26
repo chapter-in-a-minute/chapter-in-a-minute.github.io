@@ -12,15 +12,15 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 :root{
-  --g-paper:#fbf5e9;
+  --g-paper:#faf7f1;
   --g-card:#ffffff;
-  --g-ink:#3b2a22;
-  --g-ink2:#6b5c53;
-  --g-line:#e3c98a;
+  --g-ink:#241c1a;
+  --g-ink2:#655852;
+  --g-line:#e5dbd2;
   --g-line-soft:rgba(227,201,138,.55);
-  --g-gold:#d9b978;
+  --g-gold:#795514;
   --g-goldl:#e8c98a;
-  --g-wine:#6d2230;
+  --g-wine:#76263a;
   --g-shadow:0 2px 6px rgba(90,60,30,.10);
   --g-shadow-h:0 8px 20px rgba(90,60,30,.16);
   --g-r:16px;
