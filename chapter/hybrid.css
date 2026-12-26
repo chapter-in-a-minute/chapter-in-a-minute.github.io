@@ -1,0 +1,245 @@
+/* hybrid.css — شاشة القراءة الهجينة (قرار أبونا ٢٦ ديسمبر ٢٠٢٦)
+   تحت ٧٦٨px: مفهوم «الطبقات» — آيات تحت بعض بعناوين الأقسام، والعمق بالسحب الأفقي.
+   ٧٦٨px وطالعة: مفهوم «الهامش الحي» — النص والهامش جانب بعض، والهامش مربوط بخط رفيع.
+   كل القواعد محصورة في [data-reader] .hy- فمفيش أي أثر على أي تطبيق تاني. */
+
+  [data-reader] .hy-wrap { padding-bottom: 8px; }
+  [data-reader] .hy-ch { margin: 0; }
+  [data-reader] .hy-sech {
+    margin: 26px 0 10px !important; padding: 0 0 6px !important;
+    border-bottom: 1px solid var(--br-line);
+    font-weight: 600 !important; font-size: 14px !important; line-height: 1.45 !important; letter-spacing: .2px;
+    color: #5C1620 !important;
+  }
+  [data-reader] .hy-sech:first-child { margin-top: 8px; }
+
+  /* ---------- الآية ---------- */
+  [data-reader] .hy-v { padding: 4px 0 10px; scroll-margin-top: 64px; }
+  [data-reader] .hy-vt {
+    margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+    font-family: var(--naskh, var(--font-read, inherit));
+    font-size: calc(22.5px * var(--z, 1) * var(--fsn, 100) / 100);
+    line-height: var(--v7-lh, var(--lh, 1.6));
+    color: var(--br-fg); cursor: pointer;
+  }
+  [data-reader] .hy-vt b {
+    display: inline-block; min-width: 1.6em; margin-inline-end: .35em;
+    font-weight: 700; font-size: .52em; line-height: 1.6; color: var(--br-accent); vertical-align: .18em;
+  }
+  [data-reader] .hy-v.hi .hy-vt { background: var(--br-soft); border-radius: 8px; }
+
+  /* ---------- شريط الطبقات ---------- */
+  [data-reader] .hy-lays {
+    display: flex; gap: 6px; margin: 8px 0 0;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  [data-reader] .hy-lays::-webkit-scrollbar { display: none; }
+  [data-reader] .hy-lay {
+    flex: 0 0 auto; font-weight: 600; font-size: 12px; line-height: 1; padding: 8px 11px;
+    border: 1px solid var(--br-line); border-radius: 999px;
+    background: transparent; color: var(--br-fg); opacity: .7;
+    cursor: pointer;
+  }
+  [data-reader] .hy-lay.on { opacity: 1; background: var(--br-accent); border-color: transparent; color: var(--br-bg); }
+
+  /* ---------- لوحة العمق ---------- */
+  [data-reader] .hy-panel { display: none; margin-top: 10px; }
+  [data-reader] .hy-v.open .hy-panel { display: block; }
+  [data-reader] .hy-rail {
+    display: flex; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  [data-reader] .hy-rail::-webkit-scrollbar { display: none; }
+  [data-reader] .hy-slide {
+    flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always;
+    padding: 2px 1px 6px; box-sizing: border-box;
+  }
+  [data-reader] .hy-slide h4 {
+    margin: 0 0 6px !important; font-weight: 600 !important; font-size: 11.5px !important; line-height: 1.4 !important; letter-spacing: .3px;
+    color: var(--br-accent); opacity: .85;
+  }
+  [data-reader] .hy-slide p {
+    margin: 0 0 .8em !important; font-size: calc(15.6px * var(--z, 1)) !important; line-height: 1.85 !important; color: var(--br-fg);
+  }
+  [data-reader] .hy-src {
+    display: block; margin: 0 0 .7em; font-size: calc(12px * var(--z, 1));
+    color: var(--br-accent); opacity: 1;
+  }
+  [data-reader] .hy-none { font-size: calc(13px * var(--z, 1)); opacity: .6; }
+
+  /* ---------- الهامش الحي ---------- */
+  [data-reader] .hy-mg { display: grid; grid-template-columns: minmax(0, 1fr); }
+  [data-reader] .hy-margin { display: none; }
+  @media (min-width: 768px) {
+    [data-reader] .hy-mg {
+      grid-template-columns: minmax(0, 1fr) minmax(232px, 34%);
+      column-gap: 34px;
+    }
+    [data-reader] .hy-margin {
+      display: block; position: relative; min-height: 40px;
+      padding-inline-start: 22px; padding-inline-end: 12px;
+      border-inline-start: 1px solid var(--br-line);
+    }
+    [data-reader] .hy-vt { font-size: calc(22.5px * var(--z, 1) * var(--fsn, 100) / 100); }
+  }
+  [data-reader] .hy-note {
+    position: absolute; inset-inline: 0; top: 0;
+    font-size: calc(13.2px * var(--z, 1)); line-height: 1.7;
+    color: var(--br-fg); opacity: .92; cursor: pointer;
+  }
+  [data-reader] .hy-note::before {
+    content: ''; position: absolute; top: .95em; inset-inline-start: -22px;
+    width: 22px; height: 1px; background: var(--br-accent); opacity: .55;
+  }
+  [data-reader] .hy-note::after {
+    content: ''; position: absolute; top: calc(.95em - 3px); inset-inline-start: -26px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--br-accent); opacity: .85;
+  }
+  [data-reader] .hy-nvn {
+    display: inline-block; margin-inline-end: 5px; padding: 0 5px;
+    font-size: calc(10.5px * var(--z, 1)); line-height: 1.7; font-weight: 700;
+    color: var(--br-accent); border: 1px solid currentColor; border-radius: 999px;
+    vertical-align: .1em; opacity: .9;
+  }
+  [data-reader] .hy-note b {
+    display: block; font-weight: 600; font-size: calc(11px * var(--z, 1)); line-height: 1.5;
+    color: var(--br-accent); letter-spacing: .2px; margin-bottom: 2px;
+  }
+  [data-reader] .hy-note .hy-nx { display: block; margin-top: 4px; font-size: calc(11px * var(--z, 1)); color: var(--br-accent); opacity: 1; }
+  [data-reader] .hy-note p { margin: 0 !important; font-size: calc(13.2px * var(--z, 1)) !important; line-height: 1.7 !important; }
+
+  /* في الهامش النص بيتقفل على عمود أضيق، فالسطر ما يطولش أكتر من اللازم */
+  @media (min-width: 768px) {
+    [data-reader] .hy-main .hy-vt { max-width: 34em; }
+  }
+
+/* صف الفهرس فوق النص مكرر (عنوان السفر ورقم الإصحاح موجودين في الرأس) وقرار أبونا «مفيش صف فهرس».
+   بيتشال على قارئ الإصحاح بس — أي تطبيق تاني على نفس القارئ ما بيتأثرش. */
+html[data-chreader="1"] [data-reader] .br-orient { display: none !important; }
+
+
+/* ---------- علامة الطبقات على الآية (≡) ---------- */
+[data-reader] .hy-v { position: relative !important; }
+/* العلامة بره تدفّق النص خالص: absolute في هامش اليمين جنب رقم الآية — مفيش كلمة بتتزحزح */
+[data-reader] .hy-mk {
+  position: absolute; top: .6em; inset-inline-end: -16px;
+  font-size: 12px; line-height: 1; font-weight: 700; letter-spacing: -1px;
+  color: var(--br-accent); opacity: .8; pointer-events: none;
+}
+
+/* ---------- شاشة الطبقات: ضغطة آية = الآية بعمقها (مفهوم ١ بالحرف) ---------- */
+.hy-ov {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; flex-direction: column;
+  background: var(--br-bg, #FAF7F1); color: var(--br-fg, #241C1A);
+  font-family: var(--naskh, "Noto Naskh Arabic", system-ui, sans-serif);
+}
+.hy-ov-top {
+  flex: 0 0 auto; height: 56px; display: flex; align-items: center; gap: 10px;
+  padding: 0 10px 0 14px; border-bottom: 1px solid var(--br-line, rgba(0,0,0,.12));
+}
+.hy-ov-x {
+  border: 0; background: transparent; color: var(--br-accent, #76263A);
+  font-size: 17px; line-height: 1; width: 38px; height: 38px; border-radius: 50%;
+}
+.hy-ov-ttl { display: flex; align-items: baseline; gap: 8px; margin-inline-start: auto; }
+.hy-ov-ttl b { font-size: 14.5px; font-weight: 700; color: var(--br-accent, #76263A); }
+.hy-ov-ttl span { font-size: 12.5px; opacity: .7; }
+
+.hy-ov-body { flex: 1 1 auto; min-height: 0; display: flex; }
+.hy-ov-rail {
+  order: 2; flex: 0 0 48px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+  border-inline-start: 1px solid var(--br-line, rgba(0,0,0,.12));
+}
+.hy-ov-r {
+  border: 0; background: transparent; padding: 0; display: flex; flex-direction: column;
+  align-items: center; gap: 5px; color: var(--br-fg, #241C1A); opacity: .38;
+}
+.hy-ov-r i {
+  font-style: normal; font-size: 11px; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; line-height: 1;
+}
+.hy-ov-r b { writing-mode: vertical-rl; font-size: 12px; font-weight: 500; letter-spacing: .2px; }
+.hy-ov-r.on { opacity: 1; color: var(--br-accent, #76263A); }
+.hy-ov-r.on i { background: var(--br-accent, #76263A); color: var(--br-bg, #FAF7F1); }
+.hy-ov-r.on b { font-weight: 700; }
+
+.hy-ov-slides {
+  flex: 1 1 auto; min-width: 0; display: flex; overflow-x: auto;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.hy-ov-slides::-webkit-scrollbar { display: none; }
+.hy-ov-s {
+  flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box;
+  padding: 18px 16px 24px; overflow-y: auto;
+}
+.hy-ov-s h4 {
+  margin: 0 0 8px !important; font-size: 11.5px !important; line-height: 1.5 !important;
+  letter-spacing: .4px; font-weight: 600 !important; color: var(--br-accent, #76263A); opacity: .9;
+}
+.hy-ov-s p { margin: 0 0 .9em !important; font-size: calc(16.5px * var(--z, 1)) !important; line-height: 1.95 !important; }
+.hy-ov-v { font-size: calc(23px * var(--z, 1)) !important; line-height: 1.9 !important; }
+.hy-ov-vref {
+  flex: 0 0 auto; display: flex; gap: 8px; align-items: baseline;
+  padding: 10px 16px 4px; border-top: 1px solid var(--br-line, rgba(0,0,0,.12));
+}
+.hy-ov-vref b { flex: 0 0 auto; font-size: 11px; font-weight: 600; color: var(--br-accent, #76263A); }
+.hy-ov-vref span {
+  font-size: 12.5px; line-height: 1.7; opacity: .72;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hy-ov-hint {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 4px 0 12px; font-size: 11.5px; opacity: .62;
+}
+.hy-ov-dash { display: inline-flex; gap: 4px; }
+.hy-ov-dash i { width: 13px; height: 2px; border-radius: 2px; background: currentColor; opacity: .3; }
+.hy-ov-dash i:first-child { opacity: 1; background: var(--br-accent, #76263A); }
+
+
+/* الشريط السفلي: مش بياخد ارتفاع من مساحة القراءة، وبيختفي وهو نازل (قرار أبونا ٢٦ ديسمبر) */
+html[data-chreader="1"] [data-reader] .br-tools {
+  position: absolute; inset-inline: 0; bottom: 0; z-index: 40;
+  background: var(--br-bg, #FAF7F1);
+  box-shadow: 0 -1px 0 var(--br-line, rgba(0,0,0,.08));
+  transition: transform .2s ease;
+}
+html[data-chreader="1"] [data-reader] .br-tools.hy-hide { transform: translateY(112%); }
+html[data-chreader="1"] [data-reader] .br-scroll { padding-bottom: 156px !important; }
+
+/* طبقة «النص»: الآية في وسط الشاشة مرة واحدة */
+.hy-ov-s[data-k="text"] { display: flex; flex-direction: column; justify-content: center; }
+.hy-ov-s[data-k="text"] h4 { text-align: center; margin-bottom: 14px !important; }
+.hy-ov-s[data-k="text"] .hy-ov-v { text-align: center; font-size: calc(25px * var(--z, 1)) !important; }
+
+/* شريط القسم اللاصق في القارئ المشترك بيعرض عنوان القسم الغلط (بيتأخر عن موضعه)،
+   وعناوين الأقسام بقت عندنا في النص نفسه — فبيتشال على قارئ الإصحاح بس. */
+html[data-chreader="1"] [data-reader] .br-sec,
+html[data-chreader="1"] [data-reader] .br-count { display: none !important; }
+
+/* على ٣٢٠px عنوان الرأس بيلف سطرين — خط أصغر على الشاشات الضيقة */
+@media (max-width: 359px) {
+  /* عناوين الأقسام ما تبقاش ملزوقة في حرف الشاشة — تبدأ من نفس خط بداية الآية */
+  html[data-chreader="1"] [data-reader] .hy-sech { padding-inline-start: 4px !important; }
+  h1.br-title {
+    font-size: 15.5px !important; line-height: 1.3 !important; letter-spacing: 0 !important;
+  }
+  .br-head { overflow: hidden; }
+}
+
+/* الشريط السفلي صف واحد: السابق · الفهرس · التالي · المزيد.
+   حجم الخط والترجمة اتنقلوا جوّه شيت «المزيد» (hybrid.js) — الأزرار الأصلية مخفية بس لسه شغالة. */
+html[data-chreader="1"] [data-reader] .br-tools {
+  display: flex !important; flex-wrap: nowrap !important;
+  grid-template-columns: none !important; grid-auto-flow: row !important;
+  align-items: stretch !important; gap: 6px !important;
+}
+html[data-chreader="1"] [data-reader] .br-tools .br-btn {
+  flex: 1 1 0 !important; min-width: 0 !important; width: auto !important;
+}
+html[data-chreader="1"] [data-reader] .br-tools .br-fsbtn,
+html[data-chreader="1"] [data-reader] .br-tools #brkjv { display: none !important; }
+
+/* شريط التابات مخفي في شاشة القراءة — مساراته في «المزيد» */
+html[data-chreader="1"] [data-reader] .hy-tabsrc { display: none !important; }

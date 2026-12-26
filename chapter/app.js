@@ -2873,6 +2873,9 @@ function mountChapterReader(b, n, cnum, data, i, ch) {
   /* التابّات بقت محتوى جوه القارئ: نرفع شفافيتها بالـinline لأن قاعدة appbar.js
      (html[data-ui] .tabs{opacity:0!important}) بتكسب على أي قاعدة في الورقة. */
   mountKjvToggle(host);
+  if (window.CHHybrid && window.CHHybrid.live) {
+    try { window.CHHybrid.bind(host, { b: b, n: n, cnum: cnum, ch: ch, data: data, i: i }); } catch (e) { if (window.console) console.warn('hybrid bind', e); }
+  }
   var tbEl = art.querySelector('.tabs');
   if (tbEl) {
     tbEl.style.setProperty('opacity', '1', 'important');
@@ -2910,7 +2913,8 @@ function mountChapterReader(b, n, cnum, data, i, ch) {
 
 function bindVerseReader(b, n) {
     applyRead();
-    vChipsMount(b, n);
+    /* في شاشة القراءة الهجينة العمق كله في طبقات الآية، فشرائح الروابط مش بتتركّب */
+    if (!(window.CHHybrid && window.CHHybrid.live)) vChipsMount(b, n);
     const lhb = document.getElementById('lhbtn');
     if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v2', lhIdx); applyRead(); lhb.innerHTML = lhLabel(); };
     const sndb = document.getElementById('sndbtn');
@@ -3409,6 +3413,14 @@ async function viewChapter(b, kIn, keepTab) {
     }
     const fv = (fav[b.id] || []).some(x => String(x) === n);
     body += `<div class="actions"><button class="btn${fv ? ' on' : ''}" id="fv">${fv ? 'في المفضلة ★' : '☆ أضف إلى المفضلة'}</button></div><div class="actions"><a class="btn ghost" href="#/b/${b.id}">فهرس السفر</a></div>`;
+    /* ٢٦ ديسمبر ٢٠٢٦ (قرار أبونا «١ موبايل ٢ ايباد»): شاشة القراءة الهجينة.
+       تحت ٧٦٨px = الطبقات، ومن ٧٦٨ وطالع = الهامش الحي. لو الموديول مش موجود، البناء القديم زي ما هو. */
+    if (window.CHHybrid && window.CHHybrid.on(ch)) {
+        /* شريط التابات (تفسير · خلفية · دفاعيات · عقيدة) بيفضل موجود بنفس الماركب والـhandlers،
+           وإلا المحتوى ده يبقى مش متاح من الشاشة الجديدة. */
+        const hyTabs = '<div class="tabs" role="tablist">' + tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span style="white-space:nowrap">${l}</span></button>`).join('') + '</div>';
+        body = window.CHHybrid.shell({ b: b, n: n, cnum: cnum, ch: ch, data: data, i: i, kjvBook: kjvBook, ytB: ytB, tabsB: hyTabs });
+    }
     const earlyY = !keepTab ? window.scrollY : 0;
     const earlyPicker = !keepTab && document.getElementById('chpick')?.getAttribute('aria-expanded') === 'true';
     $app.querySelector('main').innerHTML = body;
