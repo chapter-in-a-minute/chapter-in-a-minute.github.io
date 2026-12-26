@@ -1014,3 +1014,14 @@ html[data-theme="night"] .rdsvcrow button.rdpart,html[data-theme="dark"] .rdsvcr
   .dash-next .dn-t{font-size:1rem;margin-inline-start:0;white-space:nowrap}
   .dash-next .dn-s{font-size:.72rem;white-space:nowrap;margin-inline-start:auto}
 }
+
+/* ٢٦ ديسمبر ٢٠٢٦ — أيقونة الوضع في الشريط: SVG واحدة بس (قمر نهاري / شمس ليلي)
+   بدل الحرف النصي اللي كان بيتشكّل بخط عربي ويطلع شبه نجمة. */
+.appbar .tbtn.thm{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:0!important}
+.appbar .tbtn.thm svg{width:21px!important;height:21px!important;flex:none!important;display:block!important}
+.appbar .tbtn.thm .i-moon{display:block!important}
+.appbar .tbtn.thm .i-sun{display:none!important}
+html[data-theme="dark"] .appbar .tbtn.thm .i-moon,
+html[data-theme="night"] .appbar .tbtn.thm .i-moon{display:none!important}
+html[data-theme="dark"] .appbar .tbtn.thm .i-sun,
+html[data-theme="night"] .appbar .tbtn.thm .i-sun{display:block!important}

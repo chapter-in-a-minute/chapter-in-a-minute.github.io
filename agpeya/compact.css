@@ -204,3 +204,22 @@ html body #bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelRow#bawWheelR
 /* ٢٥ ديسمبر ٢٠٢٦ (فحص ٣٢٠px): header.top h1 كان line-height ١٫٣ (٢٥٫٩px) وصندوقه ٢٦px،
    والحروف العالية بتحتاج أكتر — فكانت بتتقص من فوق. */
 header.top h1{line-height:1.55!important;padding-block:2px!important;overflow:visible!important}
+
+/* ٢٦ ديسمبر ٢٠٢٦ — قرار التوحيد على إصحاح: الستارة بعرض الشاشة في كل التطبيقات،
+   والمحتوى (الكروت/التابات/الفوتر) يفضل على نفس مسافته من الحرف. */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar{
+  margin-inline:calc(50% - 50vw)!important;
+  padding-inline:calc(50vw - 50% + 8px)!important;
+  width:auto!important;
+  max-width:none!important;
+}
+
+/* ٢٦ ديسمبر ٢٠٢٦ — لون أيقونة الوضع: ag8.css بيفرض #76263a على كل ما جوه أزرار الشريط،
+   فالأيقونة كانت نبيتي على نبيتي (تباين 1.15). بنرجّعها لنفس لون كتابة الستارة. */
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tbtn.thm svg,
+#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tbtn.thm svg *{
+  color:var(--cu-fg,#FBF3E6)!important;
+  -webkit-text-fill-color:currentColor!important;
+  stroke:currentColor!important;
+  fill:none!important;
+}

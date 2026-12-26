@@ -103,7 +103,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       for (var i = 0; i < ns.length; i++) {
         ns[i].classList.toggle('on', s.night);
         ns[i].setAttribute('aria-pressed', s.night ? 'true' : 'false');
-        if (!ns[i].classList.contains('hthm')) ns[i].textContent = s.night ? '☀' : '☾';
+        if (!ns[i].classList.contains('hthm') && !ns[i].querySelector('svg')) ns[i].textContent = s.night ? '☀' : '☾';
       }
     });
   } catch (e) { }
@@ -240,7 +240,9 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var s = settings();
     var lhv = lhOf(s).v;
     return '<div class="tools">' +
-      (skipNight ? '' : '<button class="tbtn' + (s.night ? ' on' : '') + '" data-act="night" aria-label="تغيير الوضع">' + (s.night ? '☀' : '☾') + '</button>') +
+      /* ٢٦ ديسمبر ٢٠٢٦ — الحرف النصي «☾/☀» كان بيتشكّل بخط عربي فبيطلع شبه نجمة.
+         بقى أيقونة SVG واحدة بس (قمر في النهاري، شمس في الليلي). */
+      (skipNight ? '' : '<button class="tbtn thm" data-act="night" aria-label="تغيير الوضع" aria-pressed="' + (s.night ? 'true' : 'false') + '">' + I_SUN + I_MOON + '</button>') +
       (marked != null ? '<button class="tbtn' + (marked ? ' on' : '') + '" data-act="mark" aria-label="علامة">★</button>' : '') +
       '</div>';
   }
@@ -1628,7 +1630,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       for (var ni = 0; ni < ns.length; ni++) {
         ns[ni].classList.toggle('on', s.night);
         ns[ni].setAttribute('aria-pressed', s.night ? 'true' : 'false');
-        if (!ns[ni].classList.contains('hthm')) ns[ni].textContent = s.night ? '☀' : '☾';
+        if (!ns[ni].classList.contains('hthm') && !ns[ni].querySelector('svg')) ns[ni].textContent = s.night ? '☀' : '☾';
       }
     }
     else if (act === 'mark') {
