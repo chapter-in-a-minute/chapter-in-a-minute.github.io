@@ -173,3 +173,32 @@ html body #app#app#app#app#app#app#app main > .tabs.booktabs{
   }
 }
 html[data-theme=dark] body #app#app#app#app#app#app#app main > .tabs.booktabs{background:var(--bg,#17120f)!important}
+
+/* ٢٦ ديسمبر ٢٠٢٦ — على ٣٢٠ الأربعة تاب في صف واحد: الصف اللازق كان صفّين
+   (١٠٨px من الشاشة طول السكرول). نص التاب ٠٫٨rem وحشو أفقي ٤px زي تابـ
+   «الدفاعيات»، فالأربعة بيدخلوا صف واحد والارتفاع ينزل لـ٥٧px. العنوان سطر واحد. */
+@media (max-width:359px){
+  html body #app#app#app#app#app#app#app main > .tabs.booktabs > .btn.tabt{
+    font-size:calc(12.8px*min(var(--z),1.1))!important;
+    padding:4px 4px!important;
+  }
+  html body #app#app#app#app#app#app#app main > .tabs.booktabs > .btn.tabt span{
+    white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — كارطة «اقرأ اليوم»: أول قراءة تبان كاملة والباقي «+عدد».
+   العمود النصي في الكارت ٧٨px على ٣٢٠ و١٠١px على ٣٧٥، فسطر «عهد قديم: سفر
+   المكابيين الثاني ٤ +١» محتاج ٣ سطور مش ٢. القاعدة اللي كانت بتقصّه على
+   سطرين في <style id="fix-20261226"> جوه index.html (٦ IDs + ٤ كلاسات
+   + !important). هنا ٧ IDs = سطر زيادة على الشاشات الضيقة بس، من غير أي
+   تغيير في النص أو الحجم.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width:430px){
+  html body #app#app#app#app#app#app#app .ctarow .cdxcta .n.l1{
+    display:-webkit-box!important;-webkit-box-orient:vertical!important;
+    -webkit-line-clamp:3!important;line-clamp:3!important;
+    overflow:hidden!important;white-space:normal!important;text-overflow:clip!important;
+  }
+}
