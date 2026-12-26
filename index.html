@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261226-1450">
+<meta name="app-build" content="personal-20261226-1455">
 <script src="/build-watch.js" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -118,6 +118,22 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
    بيغطّوا آخر الصفحة، وكان سطر الكريدت بيتقص تحتهم بـ١٣px على ٣٩٠ و٧٦٨.
    clearance المطلوب = ١١٤ + ١٦ = ١٣٠px تحت آخر سطر في الفوتر. */
 [data-ui="v2"] body > footer:last-of-type{padding-block-end:64px!important}
+</style>
+<style id="b8-tabs">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ (٢) · التابات التلاتة مربعة ---------- */
+/* أبونا: «التابات المربعة بقيت شريط مستطيل وانا لا احب ذلك عايز تاب مربع».
+   المربع بياخد مساحته من نفسه (aspect-ratio) مش من حشو حواليه. */
+[data-ui="v2"] #app .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+[data-ui="v2"] #app .tgrid>.tcard:not(.wide){
+  aspect-ratio:1/1;
+  min-block-size:0;
+  align-self:start;
+  justify-content:center;
+}
+/* ٣٢٠px: «كبسولة اليوم» كان ٧٦px والمتاح ٧٢px → خط العنوان الرئيسي درجة أصغر بدل القص */
+@media (max-width:374px){
+  [data-ui="v2"] #app .tgrid>.tcard:not(.wide) .tk{font-size:14px}
+}
 </style>
 </head>
 <body>
