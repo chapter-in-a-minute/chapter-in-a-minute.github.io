@@ -5,7 +5,7 @@
 
 <script src="/shared/sfx-flag.js"></script>
 <meta charset="utf-8">
-<meta name="app-build" content="occasions-20261226-1825">
+<meta name="app-build" content="occasions-20261226-1830">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -360,6 +360,44 @@ html body #app .sermon .tools .agrow .ib{width:100%!important;min-width:0!import
 :root[data-theme=dark] body #app .grid.two a.card[aria-expanded="true"] .nm{
   background:none!important;border-color:transparent!important;color:var(--acc)!important;
 }
+
+/* ٥) سطر الفتات: المسار والعدّاد اتفصلوا في app.js (span.crumb-trail +
+      span.crumb-count) عشان العدّاد «عظة س من ص» ما يتقصّش أبدًا.
+      كان nowrap بلا ellipsis فالنص الطويل يطلع بره الإطار: عرض النص ٣٧١px في
+      صندوق ٢٤٦px والصفحة اتوسّعت لـ٤٠٨px عند ٣٢٠ (وصفحة العنوان ٣٣٩px).
+      بقى: المسار بياخد «…» حقيقية، والعدّاد ثابت كامل، وصفر فيض. */
+html body #app .crumb{
+  max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body #app .crumb:has(.crumb-trail){
+  display:flex!important;flex-wrap:nowrap!important;align-items:baseline!important;gap:6px!important;
+}
+html body #app .crumb-trail{
+  flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+/* لو المسار مش داخل: نشيل اسم العنوان ونسيب اسم القسم + «…» عنصر مستقل،
+   عشان مفيش قص في نص كلمة (app.js: fitCrumb). */
+html body #app .crumb-trail.cut .ct,
+html body #app .crumb-trail.cut .csep{display:none!important}
+html body #app .crumb-trail.cut::after{content:"…";flex:0 0 auto!important;font-size:.85em;margin-inline-start:-2px}
+/* ٣٢٠: بنوفّر ١٢px من العدّاد (الفاصل «› ») ونقلّل الفراغ لـ٢px عشان
+   «مناسبات أخرى …» تدخل كاملة من غير قص في نص كلمة. */
+@media (max-width:359px){
+  html body #app .crumb:has(.crumb-trail){gap:2px!important}
+  html body #app .crumb-count .cq{display:none!important}
+}
+html body #app .crumb-count{flex:0 0 auto!important;white-space:nowrap!important}
+
+/* ٦) الوضع الليلي: اللون الوردي اتشال. مصدره ملفات التطبيق نفسه
+      (style.css سطر ٣٧١ و٦-style.css سطر ٤: --acc:#d08a97 · ch.css: --ch-maroon:#d98a97 ·
+      style.css ١٠٦٤/١٠٧٨: #FFB5C4 للسند و«أدوات العظة»). مش من /shared/ui.
+      بقى زي إصحاح والخولاجي: عنوان كريمي #f2e7d8 (نفس h1 هناك) وذهبي #e5bd6a
+      للثانوي، على نفس الخلفية #171310. */
+:root[data-theme=dark]{--acc:#f2e7d8;--ch-maroon:#f2e7d8;--ch-red:#e5bd6a}
+html[data-theme=dark] body #app .sref,
+html[data-theme=dark] body #app .aglabel,
+html[data-theme=dark] body #app .searchbox .sbl{color:#e5bd6a!important}
 </style>
 
 </body>

@@ -659,7 +659,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const nCount = (function () { try { const J = JSON.parse(localStorage.getItem('v7.notes.occasions') || '{}'); return (J[k] || []).length; } catch (e) { return 0; } })();
     const sndList = (YT.map && YT.map[sid + '|' + t.n]) || [];
     const sndHref = sndList.length ? ytURL(sndList[0].i) : '';
-    h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(2)}"><p class="crumb"><a href="#/s/${sid}">${esc(s.name)}</a> › <a href="#/t/${sid}/${ti}">${esc(t.n)}</a> › عظة ${ar(i + 1)} من ${ar(t.s.length)}</p>
+    h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(2)}"><p class="crumb"><span class="crumb-trail"><a class="cs" href="#/s/${sid}">${esc(s.name)}</a><span class="csep"> › </span><a class="ct" href="#/t/${sid}/${ti}">${esc(t.n)}</a></span><span class="crumb-count"><span class="cq">› </span>عظة ${ar(i + 1)} من ${ar(t.s.length)}</span></p>
     <div class="shead"><h2>${esc(x.t)}</h2><button class="ib favb${isF ? ' on' : ''}" data-a="fav" aria-pressed="${isF ? 'true' : 'false'}">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button></div>
     ${x.ref ? `<p class="sref">${esc(isoNums(x.ref))}</p>` : ''}
     <div class="tools"><div class="actgroup" role="group" aria-label="أدوات العظة"><p class="aglabel">أدوات العظة</p><div class="agrow"><button class="ib" data-a="copy">نسخ العظة</button><button class="ib" data-a="space">تباعد الأسطر: ${spcLab()}</button>${sndHref ? `<a class="ib" href="${sndHref}" target="_blank" rel="noopener noreferrer">اسمع العظة</a>` : ''}<button class="ib" data-a="notes">الملاحظات (${ar(nCount)})</button></div></div></div>`;
@@ -679,6 +679,21 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const s = secs.find(x => x.id === sid), t = s.titles[ti], x = t.s[i];
     return [t.n + ' · ' + x.t, ''].concat(x.items.map((it, n) => ar(n + 1) + '. ' + it.s + ': ' + (it.l ? '\n' + it.l.map(z => '- ' + z).join('\n') : it.x) + (it.r ? ' (' + isoNums(it.r) + ')' : '') + (it.w ? ' (' + it.w + '، ' + it.c + ')' : ''))).join('\n');
   }
+  /* الفتات: لو المسار مش داخل، نشيل اسم العنوان ونسيب اسم القسم + «…» مستقلة —
+     عشان ما يتقصّش نص كلمة (طلب أبونا ٢٦ ديسمبر). */
+  function fitCrumb(){
+    try{
+      var c=document.querySelector('.sermon .crumb'); if(!c) return;
+      var t=c.querySelector('.crumb-trail'); if(!t) return;
+      t.classList.remove('cut');
+      if(t.scrollWidth>t.clientWidth+1) t.classList.add('cut');
+    }catch(e){}
+  }
+  if(typeof addEventListener==='function'){
+    addEventListener('resize',function(){ fitCrumb(); });
+    addEventListener('load',function(){ fitCrumb(); });
+    setTimeout(fitCrumb,300); setTimeout(fitCrumb,1200); setTimeout(fitCrumb,2500);
+  }
   const scrollMem = {};
   let lastHash = '';
   function route() {
@@ -693,6 +708,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     bindSearch();
     fillWheel();
     applyZoom();
+    fitCrumb();
     if (window.BAWWhl) BAWWhl.init($app, onWheel);
     window.scrollTo(0, scrollMem[location.hash] || 0);
     lastHash = location.hash;
