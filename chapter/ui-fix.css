@@ -101,3 +101,34 @@ html[data-theme=dark] body #app .ch-art .tabs{
 }
 [data-reader] .br-tools .kjvbtn.on svg { stroke: #fff !important; }
 [data-reader] .br-tools .br-fsbtn svg { stroke: currentColor; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — مراجعة أبونا لشكل الرئيسية (التابات + الكروت)
+   إصلاح العيب بس؛ مفيش تغيير في أي مقاس تاني.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ١) تابّا «العهد القديم / العهد الجديد»: العنوان كان بينزل سطرين على ٣٢٠ و٣٧٥،
+   فيبقى التاب ٣ سطور (عنوان سطرين + عدّ الأسفار) وارتفاعه ١٢٧px بدل ٩٢px.
+   السبب: حشو جهة البداية (يمين) ٣٤px بياخد من عرض النص من غير سبب، فالمتاح
+   ١٠٥px على ٣٧٥ والنص محتاج ١٠٩px. نزّلناه ١٤px زي الجنب التاني، وحشو جهة
+   السهم بقى ٢٦px (السهم على ٨px) → المتاح ١١٣px على ٣٧٥ و١٢٠px على ٣٩٠. */
+html body #app#app .tchoice .tbtn2{padding-inline-start:14px!important;padding-inline-end:26px!important}
+html body #app#app .tchoice .tbtn2 .tgo{inset-inline-end:8px!important}
+
+/* ٢) على ٣٢٠ (أضيق شاشة) المتاح ٩٠px بس، فخط العنوان بينزل لحد ١٦٫٥px
+   عشان يفضل سطر واحد. من ٣٤٠ وفوق الخط زي ما هو (٢٠٫٤px). */
+@media (max-width:339px){
+  html body #app#app .tchoice .tbtn2 .tn{font-size:calc(16.5px*min(var(--z),1.35))!important}
+  /* ٣) «دفاعيات اليوم» في صف تابات اليوم: النص ٩٣px والمتاح ٨٦px فكان بيتقصّ
+     بـ«…». ١٠٫٤px بيخليه سطر واحد كامل زي التابين اللي جنبه. */
+  html body #app#app .daytabs>.daytab .lb,
+  html body #app#app .row3>.daytab .lb{font-size:calc(10.4px*min(var(--z),1.35))!important}
+}
+
+/* ٤) كارت «اقرأ اليوم» في الليلي: كان من غير خلفية ولا حد (شفاف) جنب كارت
+   «تقدّمك في القراءة» اللي عنده خلفية — نفس الكارت بقى على نفس سطح الكروت. */
+html[data-theme=dark] body #app#app#app#app .cdxcta,
+html[data-theme=night] body #app#app#app#app .cdxcta{
+  background-color:var(--paper,#24201e)!important;
+  border:1px solid var(--hair,#493f39)!important;
+}
