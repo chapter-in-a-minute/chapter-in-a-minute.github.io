@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'khoulagy-20261226-1800';
+const BUILD = 'khoulagy-20261226-1805';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -166,7 +166,7 @@ async function htmlOnly(r) { return (r && htmlOk(r)) ? r : null; }
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 var ASSETS = ['./sfx/turn.mp3', './sfx/turn.ogg', './sfx/turn.webm',
   '/vcons.css?v=1',
-  '/khoulagy/kh8.css?v=kh-20261226-1735',
+  '/khoulagy/kh8.css?v=kh-20261226-1805',
   './',
   './index.html',
   './app.css?v=khoulagy-20261224-163119','./gold.css?v=khoulagy-20261220-1335','./fonts/noto-coptic-400.woff2',

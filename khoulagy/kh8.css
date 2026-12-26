@@ -257,6 +257,13 @@ html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view
   color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
   stroke:#E8C98A!important;fill:#E8C98A!important}
 
+/* ══════════════════════════════════════════════════════════════════════════
+   ★★★ TEMP-LOCAL-OVERRIDE — حذف البلوك ده (٤ سطور CSS تحت) لما يتصلح المشترك ★★★
+   السبب: shared/ui/curtain-unified.css فيها
+     html body [data-cu] [data-cu-role="theme"] svg{display:block!important}
+   وبتغلب قواعد التطبيق في app.css (٦٣٤–٦٣٨) فالشمس والقمر بيظهروا مع بعض.
+   لما المشترك يتصلح: امسح من هنا لغاية آخر سطر في البلوك (٤ قواعد display).
+   ══════════════════════════════════════════════════════════════════════════ */
 /* ٢ب) الستارة المشتركة (shared/ui/curtain-unified.css) بتفرض display:block على كل svg
    جوه زر الوضع، فالشمس والقمر بيظهروا مع بعض (وبيتداخلوا على ٣٢٠px). قواعد التطبيق
    في app.css بتقول أيقونة واحدة لكل وضع — هنا بنرجّعها بدون لمس الملف المشترك. */
@@ -266,3 +273,26 @@ html[data-theme="dark"] body #view#view header.top .cu-row [data-cu-role="theme"
 html[data-theme="night"] body #view#view header.top .cu-row [data-cu-role="theme"] svg.i-sun:not(#zz9):not(#zz8):not(#zz7){display:block!important}
 html[data-theme="dark"] body #view#view header.top .cu-row [data-cu-role="theme"] svg.i-moon:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="night"] body #view#view header.top .cu-row [data-cu-role="theme"] svg.i-moon:not(#zz9):not(#zz8):not(#zz7){display:none!important}
+
+/* ٢٦ ديسمبر ٢٠٢٦ — الجولة التانية (قرارات المراجعة)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ٤) الستارة كانت جوّه عمود المحتوى: ٣٤٣ من ٣٧٥ (هوامش ١٦) و٧٢٨ من ٧٦٨ (هوامش ٢٠).
+   المرجع /chapter/ و /katamares/: الستارة من الحرف للحرف (x=0، العرض = عرض الشاشة،
+   على ٣٧٥ و٧٦٨). (/ لوحدها عندها نفس هوامش الخولاجي.) فبنمدّها لعرض الشاشة. */
+html body #view#view#view#view header.top.bargrid{
+  width:calc(100% + 32px)!important;margin-inline:-16px!important;border-radius:0!important}
+@media (min-width:700px){
+  html body #view#view#view#view header.top.bargrid{
+    width:calc(100% + 40px)!important;margin-inline:-20px!important}
+}
+
+/* ٥) أدنى ارتفاع الكارت كان ٨٨px والمحتوى ٦٨px (٢٠px فراغ تحت الشرائح على ٧٦٨).
+   الارتفاع بقى على قد المحتوى؛ والصفوف تفضل متساوية لأن .rd بيتمدّد على ارتفاع الصف. */
+html body .tiles .rd>button:not(#zz9):not(#zz8):not(#zz7){min-height:0!important}
+
+/* ٦) إيقاع المسافات: كان ٨ (بين الكروت) · ١٠ (بين الأقسام) · ١٤ (تحت صف البحث) · ٢٦ (قبل الإشراف).
+   المطلوب ٨ / ١٦ / ٢٤. */
+html body .sec:not(#zz9):not(#zz8):not(#zz7){margin-bottom:16px!important}
+html body .zoomrow:not(#zz9):not(#zz8):not(#zz7){margin-bottom:16px!important}
+html body footer.foot:not(#zz9):not(#zz8):not(#zz7){margin-top:24px!important}
