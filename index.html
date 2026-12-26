@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261226-1245">
+<meta name="app-build" content="personal-20261226-1250">
 <script src="/build-watch.js" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -68,15 +68,19 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 .qcard .tv{color:var(--mut,#655852);font-size:14px;margin-inline-start:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qcard .chev{color:var(--gold,#a97b22);font-size:18px;line-height:1;flex:0 0 auto}
 /* تلات تابات في سطر واحد، وصلاة الساعة تحتها بعرض كامل */
-.tgrid{grid-template-columns:1fr 1.2fr 1fr!important}   /* الوسطى أوسع شوية لـ«كبسولة الأنبا بنيامين» */
+.tgrid{grid-template-columns:1fr 1.15fr 1fr!important}  /* الوسطى أوسع من التانية، والفرق رايح للتانية والثالثة */
 .tgrid>.tcard:not(#q-hour) .tv{font-size:12px}          /* العنوان الثانوي درجة أصغر */
 .tgrid>.tcard:not(#q-hour) .tk,
 .tgrid>.tcard:not(#q-hour) .tv{white-space:nowrap}      /* سطر واحد لكل عنوان — مقيس مفيش قصّ */
-/* على ٣٦٠px (أضيق شاشة): أعمدة متساوية + حشو أقل عشان العناوين تدخل في سطر */
+/* على الموبايل (تحت ٤٢٠px): خط أصغر درجة كمان عشان صفر تجاوز على أجهزة بخط أوسع */
+@media (max-width:420px){
+  .tgrid>.tcard:not(#q-hour) .tk{font-size:15px}
+  .tgrid>.tcard:not(#q-hour) .tv{font-size:11px}
+}
+/* على ٣٦٠px (أضيق شاشة): أعمدة متساوية + حشو أقل */
 @media (max-width:374px){
   .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   .tgrid>.tcard:not(#q-hour){padding:10px 6px}
-  .tgrid>.tcard:not(#q-hour) .tv{font-size:11px}
 }
 .tgrid>#q-hour{grid-column:1/-1}
 </style>
