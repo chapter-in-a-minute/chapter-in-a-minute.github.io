@@ -119,3 +119,16 @@ html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#
    متغيّر، ورجع مستطيل بحواف ١٦px زي أزرار الدفاعيات. */
 html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-qb{
   border-radius:16px!important}
+/* ٢٦ ديسمبر ٢٠٢٦: على ٣٢٠px عناوين أزرار العصور كانت بتنزل سطرين وسط الكلمة
+   («الكوارتوديسيمان / ة») لأن الكارت ١٤٠px والرقم واخد ٣٤px من جنبه.
+   الرقم فوق والعنوان واخد العرض كله — سطر واحد، زي كروت الأبواب.
+   (٣٧٥ كان فيه نفس الكسر في «الكوارتوديسيمانية»، فالعلاج من ٤٣٠px ونازل.) */
+@media (max-width:430px){
+  html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-bgrid .bd-btn{
+    flex-direction:column!important;align-items:center!important;text-align:center!important;
+    padding:8px 6px!important;min-height:0!important;gap:3px!important}
+  html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-bgrid .bd-btn .bd-num{
+    position:static!important;top:auto!important;right:auto!important;margin:0 auto 2px!important}
+  html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-bgrid .bd-btn .bd-bt{
+    padding-right:0!important;padding-left:0!important;text-align:center!important}
+}
