@@ -197,6 +197,16 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       toolButtons(null) +
       '</div>';
   }
+  /* شريط صفحة القسم: نفس شريط البيت بالحرف، والرجوع لبيت التطبيق.
+     قبل كده كانت الصفحة بتستخدم curtain() فالعنوان والأيقونة كانوا بيتشالوا
+     وزر الرجوع كان عايم فوق التابات (٢٦ ديسمبر ٢٠٢٦). */
+  function appSecBar(title) {
+    return '<div class="appbar">' +
+      '<a class="bk" href="#/" aria-label="رجوع إلى بيت التطبيق"><span class="bkw">رجوع</span><span class="arr" aria-hidden="true">›</span></a>' +
+      '<div class="tt"><b>' + esc(title) + '</b></div>' +
+      toolButtons(null) +
+      '</div>';
+  }
   /* بكرة أرقام: صفوف قريبة، من غير صناديق — نفس فكرة بكرة التاريخ المتفق عليها */
   /* ٢٥ ديسمبر ٢٠٢٦: العجلتين كانوا role=spinbutton من غير اسم متاح (axe: aria-input-field-name).
      ضفنا اسم لكل بكرة + وحدتها، عشان قارئ الشاشة يقول «حجم الخط ١٠٠٪» مش «بكرة». */
@@ -367,7 +377,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var n = (sec.parts || []).length;
     var unit = 'ساعات';
     var lbl = 'الساعات';
-    var h = curtain(sec.title, sec.sub || '', null, true);
+    var h = appSecBar(sec.title);
     h += '<div class="bd-head"><div class="bd-dates">' +
       '<div class="bd-dt"><b>' + n + ' ' + unit + '</b><span>في ' + esc(sec.title) + '</span></div>' +
       '<div class="bd-dt"><b>بدون إنترنت</b><span>كل المحتوى على جهازك</span></div>' +

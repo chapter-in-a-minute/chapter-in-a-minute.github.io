@@ -136,7 +136,7 @@ a.srclink{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;font-
 /* ---------- misc ---------- */
 .loading{color:var(--mut);text-align:center;padding:44px 12px;font-size:.95rem}
 .empty{color:var(--mut);text-align:center;padding:30px 12px;font-size:.9rem;line-height:1.8}
-footer.foot{color:var(--mut);font-size:.75rem;text-align:center;margin-top:26px;line-height:1.9;padding:0 4px}
+footer.foot{color:var(--mut);font-size:.75rem;text-align:center;margin-top:24px;line-height:1.9;padding:0 4px}
 footer.foot a{color:var(--gold)}
 .top-btn{position:fixed;inset-inline-start:14px;bottom:18px;width:44px;height:44px;border-radius:999px;background:var(--card);border:1.5px solid var(--gold);color:var(--acc);font-size:1.2rem;box-shadow:var(--dsh);display:none;z-index:30}
 .top-btn.show{display:flex;align-items:center;justify-content:center}
@@ -337,7 +337,7 @@ header.top .rule{display:none}
 .homebar .tbtn.on,.appbar .tbtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
 
 /* ---------- البحث ---------- */
-.sbox{position:relative;margin:10px 0 16px}
+.sbox{position:relative;margin:8px 0 0}
 .sbox input{
   width:100%;height:52px;border-radius:16px;border:2px solid transparent;background:var(--card);
   padding:0 46px 0 46px;font-family:var(--body);font-size:1.02rem;color:var(--ink);
@@ -351,7 +351,7 @@ header.top .rule{display:none}
 /* ---------- عناوين الأقسام ---------- */
 .sec-h{
   font-family:var(--head);font-size:1.22rem;font-weight:700;color:var(--acc);
-  margin:20px 4px 10px;display:flex;align-items:center;gap:9px;line-height:1.5;
+  margin:24px 4px 8px;display:flex;align-items:center;gap:9px;line-height:1.5;
 }
 .sec-h::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);flex:0 0 auto}
 
@@ -497,7 +497,7 @@ body.readmode .reading{font-size:calc(27.6px * var(--fs) / 100);line-height:1.8}
 .rdex{position:fixed;inset-inline-end:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:none;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;border:1.5px solid var(--gold);font-weight:700;box-shadow:var(--dsh)}
 body.readmode .rdex{display:inline-flex}
 
-.dash{display:flex;flex-direction:column;gap:11px;margin:14px 0 4px}
+.dash{display:flex;flex-direction:column;gap:11px;margin:16px 0 0}
 .dash-prog{position:relative;display:block;background:var(--card);border:2px solid var(--gold);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
 .dash-prog .dp-k{display:block;font-size:.78rem;font-weight:700;color:var(--gold)}
 .dash-prog .dp-t{display:block;font-family:var(--head);font-size:1.24rem;font-weight:700;color:var(--acc);line-height:1.45;margin-top:2px}
@@ -692,7 +692,7 @@ html[data-theme="night"],html[data-theme="dark"]{
 }
 
 /* ---------- رأس الصفحة: صندوقين زي صفحة العنصر في بدع وهرطقات ---------- */
-.bd-head{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:13px 14px;box-shadow:var(--sh);margin:0 0 14px}
+.bd-head{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:13px 14px;box-shadow:var(--sh);margin:16px 0}
 .bd-dates{display:flex;gap:9px}
 .bd-dt{flex:1 1 0;min-width:0;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 6px}
 .bd-dt b{display:block;font-family:var(--head);font-size:calc(16.8px * var(--fs) / 100);font-weight:700;color:var(--acc);line-height:1.4}
@@ -1005,3 +1005,12 @@ html[data-theme="night"] button.rdpart,html[data-theme="dark"] button.rdpart{col
 html[data-theme="night"] button.rdpart.on,html[data-theme="dark"] button.rdpart.on{background:var(--p-tab-on-bg);color:var(--p-tab-on-ink);border-color:var(--p-tab-on-bg)}
 html[data-theme="night"] .rdsvcrow button.rdpart,html[data-theme="dark"] .rdsvcrow button.rdpart{background:transparent;color:var(--p-sub);border-color:#5a4530}
 @media(max-width:360px){button.rdpart{font-size:.79rem;padding:8px 2px;min-height:44px}}
+
+/* ٢٦ ديسمبر ٢٠٢٦ — كارت «الساعة الجاية» على ٣٢٠: العنوان كان بينزل ٣ سطور
+   والكارت بيطول لـ١٠١px بدل ٦٤. بنمنع الكسر وبنظبط المقاس على الشاشة الضيقة. */
+@media (max-width:359px){
+  .dash-next{gap:8px;padding:12px 12px}
+  .dash-next .dn-k{font-size:.68rem;white-space:nowrap}
+  .dash-next .dn-t{font-size:1rem;margin-inline-start:0;white-space:nowrap}
+  .dash-next .dn-s{font-size:.72rem;white-space:nowrap;margin-inline-start:auto}
+}
