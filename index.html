@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261226-1345">
+<meta name="app-build" content="personal-20261226-1450">
 <script src="/build-watch.js" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -70,8 +70,7 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 /* تلات تابات في سطر واحد، وصلاة الساعة تحتها بعرض كامل */
 .tgrid{grid-template-columns:1fr 1.15fr 1fr!important}  /* الوسطى أوسع من التانية، والفرق رايح للتانية والثالثة */
 .tgrid>.tcard:not(#q-hour) .tv{font-size:12px}          /* العنوان الثانوي درجة أصغر */
-.tgrid>.tcard:not(#q-hour) .tk,
-.tgrid>.tcard:not(#q-hour) .tv{white-space:nowrap}      /* سطر واحد لكل عنوان — مقيس مفيش قصّ */
+.tgrid>.tcard:not(#q-hour) .tk{white-space:nowrap}   /* سطر واحد للعنوان الرئيسي */
 /* على الموبايل (تحت ٤٢٠px): خط أصغر درجة كمان عشان صفر تجاوز على أجهزة بخط أوسع */
 @media (max-width:420px){
   .tgrid>.tcard:not(#q-hour) .tk{font-size:15px}
@@ -83,6 +82,42 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
   .tgrid>.tcard:not(#q-hour){padding:10px 6px}
 }
 .tgrid>#q-hour{grid-column:1/-1}
+</style>
+<style id="b7-final">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ · باتش العناوين + الفراغات + مقاس الكروت ---------- */
+/* ١) كروت الأقسام: عمود واحد لحد ٥٤٠px، وعمودين فوق كده.
+   على عمودين عند ٣٩٠ المساحة المتاحة للعنوان ٨٩px وأطول عنوان محتاج ١٤٣٫٤px،
+   وعلى ٣ أعمدة عند ١٠٢٤ كانت ١١٢٫٧px — الاتنين كانوا بيقصّوا بـ«…». */
+@media (max-width:540px){
+  [data-ui="v2"] #app .mlist{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (min-width:64em){
+  html[data-wide][data-ui="v2"] #app .mlist,
+  html[data-wide][data-ui="v2"] #app .mlist.g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* ٢) العنوان الرئيسي سطر واحد والثانوي لحد سطرين — في كل كارت في الرئيسية */
+[data-ui="v2"] :is(#app,.sheet) .mrow .mtxt .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-ui="v2"] :is(#app,.sheet) .mrow .mtxt .sd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal}
+/* ٣) مسافة واحدة بين كل الكروت = ١٢px (كانت ٨ في الأقسام و١٦ على التابلت) */
+[data-ui="v2"] #app .mlist,
+[data-ui="v2"] #app .tgrid{gap:12px!important}
+/* ٤) إيقاع الأقسام: ١٦px بين كل بلوك والتاني (كان ٢٠ / ٣٦ / ٨) */
+[data-ui="v2"] #app .qcard{margin-block:0!important}
+[data-ui="v2"] #app .today{margin-block-start:0!important}
+[data-ui="v2"] #app .mods{margin-block:16px!important}
+[data-ui="v2"] #app #modsH{margin-block-start:0!important}
+[data-ui="v2"] #app .grp{margin-block:16px 8px}
+/* ٥أ) التابات التلاتة: العنوان الثانوي محجوز له سطرين (min-block-size:2lh) ونصه ثابت سطر واحد → ١٨px فراغ ميت في كل تاب */
+[data-ui="v2"] #app .tcard:not(.wide) .tv{min-block-size:0!important}
+/* ٥ب) كارت «صلاة الساعة»: كان ٦٤px ثابت ومحتواه ٢٦px → ١٤px فراغ ميت */
+[data-ui="v2"] #app .tcard.wide{min-block-size:0}
+/* ٦) آخر الصفحة: كان ٣٢ (حشو .wrap) + ٦٤ (حشو #app للتاب بار) + ٧٦ بعد الفوتر = ٢٦٢px */
+[data-ui="v2"] #app{padding-bottom:0}
+[data-ui="v2"] #app .wrap{padding-bottom:16px}
+/* ٧) الشريط الثابت «تحميل التطبيق أوفلاين» (bottom:74px + 40px) + التاب بار (65px) = ١١٤px
+   بيغطّوا آخر الصفحة، وكان سطر الكريدت بيتقص تحتهم بـ١٣px على ٣٩٠ و٧٦٨.
+   clearance المطلوب = ١١٤ + ١٦ = ١٣٠px تحت آخر سطر في الفوتر. */
+[data-ui="v2"] body > footer:last-of-type{padding-block-end:64px!important}
 </style>
 </head>
 <body>
