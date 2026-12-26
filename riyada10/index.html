@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#6d2230">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="رياضة 10 دقائق — برنامج يومي: إحماء دقيقتين، تمرين ست دقائق، تهدئة دقيقتين. كله واقف أو على الكرسي، بمؤقت وسجل يومي، ويعمل بدون إنترنت.">
-<meta name="app-build" content="riyada10-20261219-v1">
+<meta name="app-build" content="riyada10-20261226-1900">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>رياضة 10 دقائق</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,6 +15,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="رياضة 10 دقائق">
 <link rel="stylesheet" href="app.css">
+<style>
+/* أيقونة الوضع: قمر في النهاري، شمس في الليلي — ٢٦ ديسمبر ٢٠٢٦ */
+#btnNight .thmico{width:20px;height:20px;display:block;pointer-events:none}
+#btnNight .thmico,#btnNight .thmico *{stroke:currentColor;fill:none;stroke-width:1.9}
+#btnNight .i-sun{display:none}
+#btnNight .i-moon{display:block}
+body.night #btnNight .i-sun{display:block}
+body.night #btnNight .i-moon{display:none}
+</style>
 </head>
 <body>
 
@@ -26,7 +35,7 @@
       <div class="brand-txt"><b>رياضة 10 دقائق</b><span>حركة كل يوم</span></div>
     </div>
     <div class="tools">
-      <button class="ico" id="btnNight" aria-label="الوضع الليلي" title="الوضع الليلي">◐</button>
+      <button class="ico" id="btnNight" aria-label="تغيير الوضع" title="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="i-moon"><path d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g></svg></button>
       <button class="ico" id="btnZoom" aria-label="تكبير النص" title="تكبير النص">A</button>
     </div>
   </div>
