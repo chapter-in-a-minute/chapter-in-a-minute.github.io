@@ -160,7 +160,11 @@ html[data-theme="dark"] .ssr-rs,html[data-theme="night"] .ssr-rs{background:rgba
 html[data-theme="dark"] .ssr-rs.syn,html[data-theme="night"] .ssr-rs.syn{background:rgba(217,179,106,.20);color:#EBD3A0}
 html[data-theme="dark"] .all-lb[aria-pressed="true"],html[data-theme="night"] .all-lb[aria-pressed="true"],
 html[data-theme="dark"] .ssr-fb[aria-pressed="true"],html[data-theme="night"] .ssr-fb[aria-pressed="true"]{
-  background:#FFB5C4;color:#2A1219;border-color:#FFB5C4}
+  /* ٢٦ ديسمبر — نفس الفلتر المفعّل في إصحاح (ليلي): بلاطة ذهبية --gb-plate-on + نص نبيتي
+     #76263A + حدّ rgba(163,115,31,.45). بدل الوردي #FFB5C4 / #2A1219.
+     المقفول في الليلي زي ما هو: خلفية #221E1C ونص #FAF4E9. */
+  background:var(--gb-plate-on);background-clip:border-box;background-origin:border-box;
+  color:#76263A;border-color:rgba(163,115,31,.45)}
 html[data-theme="dark"] .all-clear,html[data-theme="night"] .all-clear{color:#FFF9F2;border-color:rgba(232,201,138,.55)}
 
 /* الشاشات الواسعة: شريط الفلترة كامل وظاهر */
@@ -184,11 +188,11 @@ html[data-theme="dark"] .all-clear,html[data-theme="night"] .all-clear{color:#FF
 /* سهم صغير على «عن الفهرس» و«الحروف» عشان يبان إنهم بيتفتحوا */
 .all-about>summary::after,.all-alpha>summary::after{content:"‹";font-size:20px;line-height:1;color:var(--ink2,#5b686c);transform:rotate(-90deg)}
 .all-about[open]>summary::after,.all-alpha[open]>summary::after{transform:rotate(90deg)}
-/* عدد الفلتر المضغوط في الليلي: كان أبيض على وردي فاتح (1.66:1) */
+/* عدد الفلتر المضغوط في الليلي: نبيتي شفاف على البلاطة الذهبية (مع البلاطة الجديدة) */
 html[data-theme="dark"] .ssr-fb[aria-pressed="true"] b,
 html[data-theme="night"] .ssr-fb[aria-pressed="true"] b,
 html[data-theme="dark"] .all-lb[aria-pressed="true"] b,
-html[data-theme="night"] .all-lb[aria-pressed="true"] b{color:rgba(42,18,25,.82)}
+html[data-theme="night"] .all-lb[aria-pressed="true"] b{color:rgba(118,38,58,.85)}
 
 /* M3 · ٢٤ ديسمبر ٢٠٢٦: «الحروف الأبجدية» بتتفتح عند الطلب فعلاً.
    قاعدة .all-letters{display:flex} كانت بتغلب إخفاء <details> الافتراضي،
