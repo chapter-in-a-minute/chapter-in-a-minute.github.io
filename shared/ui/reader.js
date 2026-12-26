@@ -508,8 +508,16 @@
     setTimeout(measureLift, 250);
     setTimeout(measureLift, 1200);
     window.addEventListener('resize', function () { reserve(); measureLift(); });
-    window.addEventListener('scroll', measureLift, { passive: true });
-    scroll.addEventListener('scroll', measureLift, { passive: true });
+    /* ٢٦ ديسمبر ٢٠٢٦ — measureLift بتعمل getBoundingClientRect (قراءة layout) على كل حدث
+       سكرول، مرتين (window + حاوية القارئ). بنجمّعها في rAF واحد: مرة كل فريم بدل كل حدث.
+       نفس القيمة النهائية بالظبط — تغيير توقيت التنفيذ بس، مفيش أي تغيير بصري. */
+    var liftRaf = 0;
+    function liftSoon() {
+      if (liftRaf) return;
+      liftRaf = requestAnimationFrame(function () { liftRaf = 0; measureLift(); });
+    }
+    window.addEventListener('scroll', liftSoon, { passive: true });
+    scroll.addEventListener('scroll', liftSoon, { passive: true });
     window.addEventListener('orientationchange', function () { setTimeout(reserve, 150); });
 
     /* ---------- public api ---------- */
