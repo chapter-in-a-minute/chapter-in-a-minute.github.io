@@ -61,3 +61,22 @@ html[data-theme=dark] body .br-article .tabs,
 html[data-theme=dark] body #app .ch-art .tabs{
   background:#141110!important;
 }
+
+/* ٢٦ ديسمبر ٢٠٢٦ — تعميم الذهبي على القارئ كله (قرار أبونا ١٠:٣٦): الأزرق #005D89
+   مش من لوحة الموقع. محتاجين وزن أعلى من «#app :focus-visible» (id + pseudo)،
+   فبنكرّر السلكتور بـ#app قصاده — نفس الشكل، لون الموقع بس. */
+#app [data-reader] :focus-visible,
+#app #brHost :focus-visible,
+[data-reader] :focus-visible,
+#brHost :focus-visible { outline: 2px solid var(--goldd, #a98436); outline-offset: 2px; }
+
+/* ── ٢٦ ديسمبر ٢٠٢٦ — إطار التركيز الأزرق على #br-scroll (من فحص اللايف) ──
+   المصدر: chapter/v2.css سطر ٢٣٣٣  «#app :focus-visible{outline:3px solid #005D89}»
+   — نفس اللون الأزرق بيظهر على أزرار القارئ كمان. هنا بنغطّي حاوية السكرول بس
+   (المطلوب)، وبنسيب إطار واضح للمفتاح بلون الموقع الذهبي — الوصولية ما اتشالتش. */
+#app #br-scroll:focus,
+#br-scroll:focus { outline: none; }
+/* الوزن الأعلى مقصود: قاعدة التعميم تحت (٢px بره) لازم ما تسبقش الحاوية،
+   وإلا الحد يترسم بره حواف الشاشة ويتقصّ ويرجع شريط بعرض الشاشة. */
+#app #br-scroll:focus-visible,
+#br-scroll:focus-visible { outline: 2px solid var(--goldd, #a98436); outline-offset: -3px; }
