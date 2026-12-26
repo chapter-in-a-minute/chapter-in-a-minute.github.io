@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261226-1530">
+<meta name="app-build" content="personal-20261226-1555">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -133,6 +133,53 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
 /* ٣٢٠px: «كبسولة اليوم» كان ٧٦px والمتاح ٧٢px → خط العنوان الرئيسي درجة أصغر بدل القص */
 @media (max-width:374px){
   [data-ui="v2"] #app .tgrid>.tcard:not(.wide) .tk{font-size:14px}
+}
+</style>
+<style id="b9-sqrows">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ (٣) · صفوف «كل الأقسام» مربعات ١:١ ---------- */
+/* أبونا: «لا اريد اي تاب تكون شريط، عايز مربعات» — نفس عيلة التابات التلاتة:
+   نفس الاستدارة والحدود والخلفية، الصورة المصغّرة فوق والنص تحتها،
+   والمربع بياخد مساحته من نفسه (aspect-ratio) مش من حشو حواليه.
+   الصورة بـobject-fit:contain عشان الشعارات (الصليب، الكأس، القلعة) متتقصّش. */
+/* عرض العمود ثابت = عرض التاب بالظبط، والصفوف الناقصة بتتوسّط (flex + justify-content:center)
+   عشان ما يبقاش فيه فراغ على الشمال في الأقسام اللي فيها كارتين. */
+[data-ui="v2"] #app #home .mlist{
+  display:flex!important;flex-wrap:wrap;justify-content:center;
+  gap:12px!important;
+}
+[data-ui="v2"] #app #home .mlist > .mrow{flex:0 0 calc((100% - 24px)/3);max-inline-size:calc((100% - 24px)/3)}
+@media (max-width:389px){
+  [data-ui="v2"] #app #home .mlist > .mrow{flex:0 0 calc((100% - 12px)/2);max-inline-size:calc((100% - 12px)/2)}
+}
+[data-ui="v2"] #app #home .mlist > .mrow{
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  aspect-ratio:1/1;
+  padding:6px;
+  text-align:center;
+}
+[data-ui="v2"] #app #home .mlist > .mrow img{
+  inline-size:40px;block-size:40px;border-radius:10px;flex:0 0 auto;object-fit:contain;
+}
+[data-ui="v2"] #app #home .mlist > .mrow .mtxt{
+  flex:0 1 auto;align-items:center;gap:1px;inline-size:100%;
+}
+[data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{
+  white-space:normal;overflow:hidden;text-overflow:clip;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font-size:11.5px;line-height:1.25;text-align:center;
+}
+[data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;font-size:10px;line-height:1.3;text-align:center;
+}
+[data-ui="v2"] #app #home .mlist > .mrow .chev{display:none}
+@media (min-width:37.5em){
+  [data-ui="v2"] #app #home .mlist > .mrow img{inline-size:64px;block-size:64px}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{font-size:15px;line-height:1.3}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{font-size:12px;line-height:1.35}
 }
 </style>
 </head>
