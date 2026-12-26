@@ -80,3 +80,24 @@ html[data-theme=dark] body #app .ch-art .tabs{
    وإلا الحد يترسم بره حواف الشاشة ويتقصّ ويرجع شريط بعرض الشاشة. */
 #app #br-scroll:focus-visible,
 #br-scroll:focus-visible { outline: 2px solid var(--goldd, #a98436); outline-offset: -3px; }
+
+/* ٢٦ ديسمبر ٢٠٢٦ — زرار «حجم الخط» في الشريط السفلي (tools-extra.js):
+   الشريط أصلاً ٤ أعمدة و٥ أزرار = صفّين. بنخليها ٣×٢ على الموبايل و٦×١ على
+   الشاشات الكبيرة، فمفيش زرار بيتشال ومفيش صف زيادة (الارتفاع زي ما هو). */
+@media (max-width: 599px) {
+  [data-reader] .br-tools { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 600px) {
+  [data-reader] .br-tools { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+}
+
+/* ٢٦ ديسمبر ٢٠٢٦ — زرار الترجمة: عرض ثابت + حالة واضحة (ذهبي مليان = مفعّلة) */
+[data-reader] .br-tools .kjvbtn { min-width: 0; width: 100%; }
+[data-reader] .br-tools .kjvbtn span { white-space: nowrap; }
+[data-reader] .br-tools .kjvbtn.on {
+  background: var(--goldd, #a98436) !important;
+  color: #fff !important;
+  border-color: var(--goldd, #a98436) !important;
+}
+[data-reader] .br-tools .kjvbtn.on svg { stroke: #fff !important; }
+[data-reader] .br-tools .br-fsbtn svg { stroke: currentColor; }
