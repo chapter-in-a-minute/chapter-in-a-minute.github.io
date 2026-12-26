@@ -60,7 +60,7 @@
 
   /* ===== الوضع الليلي (٢٣ ديسمبر ٢٠٢٦) — نفس درجات saints الليلية ===== */
   #synroot[data-theme="dark"],#synroot[data-theme="night"]{color:#ece8dc}
-  #synroot[data-theme="dark"] h1,#synroot[data-theme="night"] h1{color:#e07f93}
+  #synroot[data-theme="dark"] h1,#synroot[data-theme="night"] h1{color:#F2E7D8}
   #synroot[data-theme="dark"] .sub,#synroot[data-theme="night"] .sub{color:#9fb1b6}
   #synroot[data-theme="dark"] .box,#synroot[data-theme="night"] .box{background:#13242b;border-color:#243e48}
   #synroot[data-theme="dark"] .q,#synroot[data-theme="night"] .q{background:#0f1f26;border-color:#2f4a55;color:#ece8dc}
@@ -68,10 +68,10 @@
   #synroot[data-theme="dark"] .chip,#synroot[data-theme="night"] .chip{background:#13242b;border-color:#2f4a55;color:#ece8dc}
   #synroot[data-theme="dark"] .chip[aria-pressed="true"],#synroot[data-theme="night"] .chip[aria-pressed="true"]{background:#8d2434;border-color:#8d2434;color:#fff}
   #synroot[data-theme="dark"] a.card,#synroot[data-theme="night"] a.card{background:#13242b;border-color:rgba(217,179,106,.45);color:#ece8dc}
-  #synroot[data-theme="dark"] a.card .nm,#synroot[data-theme="night"] a.card .nm{color:#e07f93}
+  #synroot[data-theme="dark"] a.card .nm,#synroot[data-theme="night"] a.card .nm{color:#F2E7D8}
   #synroot[data-theme="dark"] a.card .dy,#synroot[data-theme="night"] a.card .dy{color:#9fb1b6}
   #synroot[data-theme="dark"] a.card .ct,#synroot[data-theme="night"] a.card .ct{color:#7d9299}
-  #synroot[data-theme="dark"] .more,#synroot[data-theme="night"] .more{background:#13242b;border-color:#8d2434;color:#f0c9d1}
+  #synroot[data-theme="dark"] .more,#synroot[data-theme="night"] .more{background:#13242b;border-color:rgba(232,201,138,.55);color:#FFF9F2}
   #synroot[data-theme="dark"] .back,#synroot[data-theme="night"] .back{color:#7fc1d3}
   #synroot[data-theme="dark"] .body p,#synroot[data-theme="night"] .body p{color:#ece8dc}
   #synroot[data-theme="dark"] .src,#synroot[data-theme="night"] .src{color:#9fb1b6;border-top-color:#243e48}
@@ -82,7 +82,7 @@
   #synroot[data-theme="dark"] .facts,#synroot[data-theme="night"] .facts{background:#13242b;border-color:#243e48;box-shadow:none}
   #synroot[data-theme="dark"] .fact,#synroot[data-theme="night"] .fact{border-top-color:#243e48}
   #synroot[data-theme="dark"] .fact .v,#synroot[data-theme="dark"] .story p,#synroot[data-theme="night"] .fact .v,#synroot[data-theme="night"] .story p{color:#ece8dc}
-  #synroot[data-theme="dark"] .fact .l,#synroot[data-theme="dark"] .sec h2,#synroot[data-theme="night"] .fact .l,#synroot[data-theme="night"] .sec h2{color:#e07f93}
+  #synroot[data-theme="dark"] .fact .l,#synroot[data-theme="dark"] .sec h2,#synroot[data-theme="night"] .fact .l,#synroot[data-theme="night"] .sec h2{color:#EAC77D}
   #synroot[data-theme="dark"] .cbchip,#synroot[data-theme="night"] .cbchip{background:#1d343d;color:#ece8dc;border-color:#2f4a55}
   #synroot[data-theme="dark"] a.cbchip,#synroot[data-theme="night"] a.cbchip{color:#7fc1d3}
   #synroot[data-theme="dark"] .sec h2 .si,#synroot[data-theme="dark"] .vn,#synroot[data-theme="dark"] .rdsrc,#synroot[data-theme="night"] .sec h2 .si,#synroot[data-theme="night"] .vn,#synroot[data-theme="night"] .rdsrc{color:#9fb1b6}

@@ -231,7 +231,7 @@ a:focus-visible, #bcsec button:focus-visible, #bcsec [tabindex]:focus-visible, #
 /* M3: عنوان رأس قسم الكتاب المقدس بقى div.tph1 (مش h1) — نفس الشكل بالظبط */
 #bcsec .tplhead .tph1{font-family:var(--head);font-size:32.6px;font-weight:700;line-height:1.5;color:#800020;margin:6px 0 0}
 @media (min-width:600px){#bcsec .tplhead .tph1{font-size:38.4px}}
-#bcsec[data-theme=dark] .tplhead .tph1{color:#d08a97!important}
+#bcsec[data-theme=dark] .tplhead .tph1{color:#F2E7D8!important}
 
 /* ═══════════════════════════════════════════════════════════════════
    ٢٦ ديسمبر ٢٠٢٦ — إصلاح شكل (بدون أي تغيير في المحتوى أو الترتيب)
@@ -248,3 +248,22 @@ a:focus-visible, #bcsec button:focus-visible, #bcsec [tabindex]:focus-visible, #
   -webkit-box-orient:initial!important;
   max-height:none!important;
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر — بار الترويسة القديم داخل #bcsec (وضع · أدوات · رجوع · صف التكبير)
+   index.html بيخفيه بـ display:none inline من go() عند التحميل فقط. أي تنقّل
+   داخل التطبيق بعد كده (مثال: #/b/ ← كارت شخصية ← #/b/time) بيعيد بناء الشادو
+   بعُقد جديدة من غير الستايل الداخلي، فالبار القديم يرجع ظاهر فوق المحتوى.
+   أبونا ٢٤ ديسمبر: «البار القديم اتشال من العرض — كل اللي فيه (وضع · رجوع ·
+   بكرة) بقى في البار الجديد». فالإخفاء هنا بيثبّت الحالة النهائية في كل إعادة
+   رسم، مش بس عند التحميل.
+   الأيقونة SVG شمس/قمر موجودة أصلًا (.thmico > .i-sun/.i-moon)، واللون كريمي
+   #F2E7D8 بدل الوردي #d08a97 لو ظهر في أي حالة انتقالية. */
+#bcsec header.top .tplhead > button.moon,
+#bcsec header.top .tplhead > button.tbtn.gear,
+#bcsec header.top .tplhead > a.bk,
+#bcsec header.top .row.tools{display:none!important}
+#bcsec[data-theme=dark] .tplhead .moon{color:#F2E7D8!important}
+#bcsec[data-theme=dark] .tplhead .bk .bl{color:#F2E7D8!important}
+#bcsec html[data-theme=dark] .tplhead .bk,
+#bcsec html[data-theme=dark] header.top .tplhead a.bk{color:#F2E7D8!important}

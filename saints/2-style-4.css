@@ -546,3 +546,48 @@ html{font-size:120%!important}
    آخر سكشن «عن التطبيق» عند أقصى تمرير. المساحة محجوزة بس لما الزر يظهر فعلًا
    (بياخد .on بعد التمرير) — فمفيش فراغ ميت ولا تمرير زيادة في صفحة قصيرة. */
 body:has(#v7top.on){padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ٢٦ ديسمبر ٢٠٢٦ — (أ) النقط في الوضعين · (ب) وردي الليلي ← كريمي/ذهبي زي إصحاح
+   ═══════════════════════════════════════════════════════════════════ */
+/* (أ) مؤشر التاب: المفعّل هو اللي بيتلاقى الأول — في النهاري والليلي.
+   قبل كده النهاري كان مقلوب: المفعّل #F7ECD6 (1.17:1) والمقفول #B08D3F (3.12:1). */
+.tab .dot{background:#E8DCC8!important}
+.tab[aria-selected="true"] .dot{background:#A97B22!important}
+html[data-theme="dark"] .tab .dot,html[data-theme="night"] .tab .dot{background:#6B5B46!important}
+html[data-theme="dark"] .tab[aria-selected="true"] .dot,html[data-theme="night"] .tab[aria-selected="true"] .dot{background:#E8C98A!important}
+
+/* (ب) --wine-d كان #e39bb0 (وردي) وبيغذي عناوين وروابط الليلي → كريمي زي h1 إصحاح */
+html[data-theme="dark"],html[data-theme="night"]{--wine-d:#F2E7D8;--gb-wine-d:#F2E7D8}
+
+/* (ب) أزرار الليلي: كريمي #FFF9F2 + حدود ذهبية rgba(232,201,138,.55) — نفس .tbtn في إصحاح */
+html[data-theme="dark"] body #app#app#app#app#app#app .btn,
+html[data-theme="dark"] body #app#app#app#app#app#app .tbtn,
+html[data-theme="dark"] body #app#app#app#app#app#app .tbtn2,
+html[data-theme="dark"] body #app#app#app#app#app#app .tab,
+html[data-theme="dark"] body #app#app#app#app#app#app .chip,
+html[data-theme="dark"] body #app#app#app#app#app#app .fchip,
+html[data-theme="dark"] body #app#app#app#app#app#app .railb,
+html[data-theme="dark"] body #app#app#app#app#app#app .bkhub,
+html[data-theme="dark"] body #app#app#app#app#app#app .totop,
+html[data-theme="dark"] body #app#app#app#app#app#app .ib,
+html[data-theme="dark"] body #app#app#app#app#app#app .appbar-back,
+html[data-theme="dark"] body #app#app#app#app#app#app .more,
+html[data-theme="dark"] body #app#app#app#app#app#app .upbtn,
+html[data-theme="night"] body #app#app#app#app#app#app .btn,
+html[data-theme="night"] body #app#app#app#app#app#app .tbtn,
+html[data-theme="night"] body #app#app#app#app#app#app .tbtn2,
+html[data-theme="night"] body #app#app#app#app#app#app .tab,
+html[data-theme="night"] body #app#app#app#app#app#app .chip,
+html[data-theme="night"] body #app#app#app#app#app#app .fchip,
+html[data-theme="night"] body #app#app#app#app#app#app .railb,
+html[data-theme="night"] body #app#app#app#app#app#app .bkhub,
+html[data-theme="night"] body #app#app#app#app#app#app .totop,
+html[data-theme="night"] body #app#app#app#app#app#app .ib,
+html[data-theme="night"] body #app#app#app#app#app#app .appbar-back,
+html[data-theme="night"] body #app#app#app#app#app#app .more,
+html[data-theme="night"] body #app#app#app#app#app#app .upbtn{
+  color:#FFF9F2!important;
+  -webkit-text-fill-color:#FFF9F2!important;
+  border-color:rgba(232,201,138,.55)!important;
+}
