@@ -24,3 +24,40 @@ html body a.card,html body a.pt,html body .chend,html body .btn:not(.nav),html b
   background-image:none!important}
 html[data-theme=dark] body a.card,html[data-theme=dark] body a.pt,html[data-theme=dark] body .chend,html[data-theme=dark] body .btn:not(.nav),html[data-theme=dark] body .tabt{
   background-image:none!important}
+
+/* ٢٦ ديسمبر ٢٠٢٦ — «تابات بتظهر عائمة» + «بيظهر ويختفي»:
+   التابات كانت بتتحرك من y=355 لـ y=-145 عند سكرول ٥٠٠px (ماشية مع النص).
+   بقت sticky جوّه منطقة القراءة: مكانها ثابت وظاهرة دايمًا، ٣ في السطر. */
+#br-scroll .tabs,
+.br-article .tabs,
+.ch-art .tabs,
+html[data-ui="v2"] .tabs,
+html[data-ui="v2"].appbar-hidden .tabs,
+html[data-ui="v2"][data-reading="1"] .tabs{
+  position:sticky!important;
+  top:0!important;
+  z-index:6!important;
+  transform:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  background:var(--paper,#FAF7F1)!important;
+  box-shadow:0 1px 0 rgba(176,141,63,.28)!important;
+}
+/* شريط الأدوات السفلي (فيه زرار الترجمة) يفضل ظاهر وقت القراءة */
+html[data-reader][data-reading="1"] .br-tools{
+  display:grid!important;
+}
+
+/* خلفية معتمة للتابات المثبّتة — عشان النص ما يبانش من بين الصفين */
+html body #br-scroll .tabs,
+html body .br-article .tabs,
+html body #app .ch-art .tabs{
+  background:#FAF7F1!important;
+  padding-bottom:4px!important;
+}
+html[data-theme=dark] body #br-scroll .tabs,
+html[data-theme=dark] body .br-article .tabs,
+html[data-theme=dark] body #app .ch-art .tabs{
+  background:#141110!important;
+}

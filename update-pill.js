@@ -22,7 +22,7 @@
       /* ٢٦ ديسمبر ٢٠٢٦ (CLS): كان بيتحرّك بـtransform في القياس فتتحسب قفزات تخطيط
          (٠٫٠٧٣٥ × ٤ = ٠٫٢٩ على القارئ). بقى ثابت مكانه (fixed + transform ثابت)
          وبيظهر بالشفافية بس — مفيش أي حركة تخطيط. */
-      '#up-toast{position:fixed;z-index:2147482000;left:50%;bottom:calc(14px + var(--up-toast-lift,0px) + env(safe-area-inset-bottom,0px));' +
+      '#up-toast{position:fixed;z-index:2147482000;left:50%;bottom:calc(140px + env(safe-area-inset-bottom,0px));' +
       'transform:translate(-50%,0);opacity:0;visibility:hidden;will-change:opacity;contain:layout style;pointer-events:none;' +
       'background:#0e3440;color:#f5efe3;border:1px solid rgba(176,141,63,.55);border-radius:999px;' +
       'padding:8px 16px;font-size:.84rem;font-weight:700;line-height:1.2;white-space:nowrap;' +
