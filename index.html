@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261226-1555">
+<meta name="app-build" content="personal-20261226-1615">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -135,52 +135,86 @@ html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-si
   [data-ui="v2"] #app .tgrid>.tcard:not(.wide) .tk{font-size:14px}
 }
 </style>
-<style id="b9-sqrows">
-/* ---------- ٢٦ ديسمبر ٢٠٢٦ (٣) · صفوف «كل الأقسام» مربعات ١:١ ---------- */
-/* أبونا: «لا اريد اي تاب تكون شريط، عايز مربعات» — نفس عيلة التابات التلاتة:
-   نفس الاستدارة والحدود والخلفية، الصورة المصغّرة فوق والنص تحتها،
-   والمربع بياخد مساحته من نفسه (aspect-ratio) مش من حشو حواليه.
-   الصورة بـobject-fit:contain عشان الشعارات (الصليب، الكأس، القلعة) متتقصّش. */
-/* عرض العمود ثابت = عرض التاب بالظبط، والصفوف الناقصة بتتوسّط (flex + justify-content:center)
-   عشان ما يبقاش فيه فراغ على الشمال في الأقسام اللي فيها كارتين. */
+<style id="b11-content">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ (٥) · كروت على قد محتواها بالحرف ---------- */
+/* أبونا: «يتم قص كل الأجزاء الملونة بالأحمر لأنها فراغات لا داعي لها» — «كروت قد محتواها».
+   كل كارت ارتفاعه = محتواه بالظبط: مفيش aspect-ratio، ومفيش stretch (كل كارت حر في ارتفاعه)،
+   والحشو ٤px + ١px حد = ٥px على كل جنب. ٣ أعمدة من ٣٢٠ وطالع، والصفوف الناقصة بتتوسّط. */
 [data-ui="v2"] #app #home .mlist{
-  display:flex!important;flex-wrap:wrap;justify-content:center;
-  gap:12px!important;
-}
-[data-ui="v2"] #app #home .mlist > .mrow{flex:0 0 calc((100% - 24px)/3);max-inline-size:calc((100% - 24px)/3)}
-@media (max-width:389px){
-  [data-ui="v2"] #app #home .mlist > .mrow{flex:0 0 calc((100% - 12px)/2);max-inline-size:calc((100% - 12px)/2)}
+  display:flex!important;flex-wrap:wrap;justify-content:center!important;
+  align-items:flex-start!important;gap:12px!important;
 }
 [data-ui="v2"] #app #home .mlist > .mrow{
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  aspect-ratio:1/1;
-  padding:6px;
-  text-align:center;
+  flex:0 0 calc((100% - 24px)/3)!important;
+  max-inline-size:calc((100% - 24px)/3)!important;
+  min-block-size:0!important;block-size:auto!important;
+  flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;
+  gap:3px!important;padding:4px!important;text-align:center;
+  aspect-ratio:auto!important;
 }
 [data-ui="v2"] #app #home .mlist > .mrow img{
-  inline-size:40px;block-size:40px;border-radius:10px;flex:0 0 auto;object-fit:contain;
+  inline-size:32px!important;block-size:32px!important;border-radius:8px;
+  flex:0 0 auto!important;object-fit:contain;
 }
 [data-ui="v2"] #app #home .mlist > .mrow .mtxt{
-  flex:0 1 auto;align-items:center;gap:1px;inline-size:100%;
+  flex:0 0 auto!important;align-items:stretch!important;gap:1px!important;inline-size:100%!important;
 }
+/* line-height بالبكسل الصحيح (مش مضاعف عشري) + ١px حشو فوق وتحت عشان صندوق الحرف
+   ما يتقصّش بسبب تقريب الارتفاع. */
 [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{
-  white-space:normal;overflow:hidden;text-overflow:clip;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
-  font-size:11.5px;line-height:1.25;text-align:center;
+  overflow:hidden;white-space:normal;text-overflow:clip;
+  font-size:11.5px;line-height:17px;padding-block:1px;text-align:center;
 }
 [data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
-  overflow:hidden;font-size:10px;line-height:1.3;text-align:center;
+  overflow:hidden;font-size:9.5px;line-height:15px;padding-block:1px;text-align:center;
 }
-[data-ui="v2"] #app #home .mlist > .mrow .chev{display:none}
+[data-ui="v2"] #app #home .mlist > .mrow .chev{display:none!important}
+@media (min-width:23em){
+  [data-ui="v2"] #app #home .mlist > .mrow img{inline-size:40px!important;block-size:40px!important;border-radius:10px}
+}
 @media (min-width:37.5em){
-  [data-ui="v2"] #app #home .mlist > .mrow img{inline-size:64px;block-size:64px}
-  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{font-size:15px;line-height:1.3}
-  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{font-size:12px;line-height:1.35}
+  [data-ui="v2"] #app #home .mlist > .mrow img{inline-size:48px!important;block-size:48px!important}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{font-size:15px;line-height:21px}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{font-size:12px;line-height:17px}
 }
+@media (max-width:599px){
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm .tag{
+    font-size:0.62rem;line-height:14px;padding:0 5px;
+  }
+}
+@media (max-width:389px){
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm .tag{display:none!important}
+  [data-ui="v2"] #app #home .mlist > .mrow img{inline-size:32px!important;block-size:32px!important;border-radius:8px}
+}
+@media (max-width:339px){
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{font-size:10px;line-height:15px}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{font-size:9px;line-height:14px;-webkit-line-clamp:3}
+}
+@media (min-width:340px) and (max-width:389px){
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{font-size:11px;line-height:16px}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{font-size:9.5px;line-height:15px;-webkit-line-clamp:3}
+}
+/* التابات التلاتة كمان على قد محتواها */
+[data-ui="v2"] #app .tgrid > .tcard:not(.wide){
+  aspect-ratio:auto!important;align-self:start!important;min-block-size:0!important;
+}
+/* «إصحاح اليوم» بنفس خلفية وحد «صلاة التاسعة» (القيم من computed style بتاع #q-hour) */
+[data-ui="v2"] #app .qcard{
+  background:var(--c-selected)!important;
+  border-color:color-mix(in srgb, var(--c-action) 35%, var(--c-divider))!important;
+  border-radius:var(--r-group)!important;
+}
+[data-ui="v2"] #app .qcard .tk{color:var(--c-action)!important}
+[data-ui="v2"] #app .qcard .tv{color:var(--c-secondary)!important}
+[data-ui="v2"] #app .qcard .chev{color:var(--c-action)!important}
+/* «النهارده» تطلع فوق: المسافة بين «إصحاح اليوم» و«النهارده» 16 ← 8.
+   المالك الحقيقي للمسافة هو gap بتاع .wrap (flex, 16px) — مفيش margin على .today
+   ولا على #todayH (الاتنين 0px)؛ والـmargin على عنصر flex بيتضاف على الـgap،
+   فالسالب هنا بينقص الـ16 لـ8. */
+[data-ui="v2"] #app #home{margin-block-start:-8px!important}
 </style>
 </head>
 <body>
