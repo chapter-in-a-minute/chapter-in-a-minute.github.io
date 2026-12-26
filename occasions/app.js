@@ -588,16 +588,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   }
   function home() {
     let h = head('عظات مناسبات', scnt(secs.reduce((n, s) => n + secCount(s), 0)) + ' · العناصر وشواهدها الآبائية', HUB_BACK);
-    const lk = ls('occ-last.v1', null);
-    let resume = '';
-    if (lk) {
-      const [lsid, lti, li] = String(lk).split('.');
-      const lsec = secs.find(z => z.id === lsid), ltt = lsec && lsec.titles[+lti], lsm = ltt && ltt.s[+li];
-      if (lsm) resume = `<a class="cont${LITE_PAGE ? ' mini' : ''}" href="#/d/${lsid}/${lti}/${li}"><span class="ck">تابع من حيث توقفت</span><span class="ct">${esc(lsm.t)}</span><span class="cs">${esc(lsec.name)} · ${esc(ltt.n)}</span></a>`;
-    }
-    /* داخل بيت أبويا: زر الرجوع القياسي + «تابع من حيث توقفت» في مربع صغير فوق شمال جوه الستارة */
-    if (LITE_PAGE) h = h.replace('<header class="top">', '<header class="top"><a class="bkhub" href="/" data-back aria-label="رجوع">رجوع</a><div class="hubbox">' + resume + '</div>');
-    else h += resume;
+    /* أبونا ٢٦ ديسمبر: كارت «تابع من حيث توقفت» اتشال من الرئيسية (مش موجود في الـDOM خالص). */
     const f = fav.length;
     /* M2: عمود الأقسام على الديسكتوب (البريف: Desktop keeps categories in the right column).
        في RTL العمود الأول (يمين) هو اللي واخد ٢٤٠px، فالأقسام تبقى على اليمين والمحتوى جنبها.
@@ -605,7 +596,6 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const catsRail = () => `<nav class="occ-cats" aria-label="أقسام المناسبات"><p class="occ-cats-h">الأقسام</p>` +
       secs.map(s => `<a class="occ-cat${scat === s.id ? ' on' : ''}" href="#/s/${esc(s.id)}"${scat === s.id ? ' aria-current="true"' : ''}><span class="occ-cat-n">${esc(s.name)}</span><span class="occ-cat-c">${ar(secCount(s))}</span></a>`).join('') + `</nav>`;
     h += `<div class="occ-lay">${catsRail()}<div class="occ-main">`;
-    h += searchPanel();
     h += `<div class="grid two">${secs.map(s => { const c = secCount(s), r = secRead(s); return `<a class="card${c ? '' : ' soon'}" href="#/s/${s.id}"><img class="ph" src="${DB}img/logo-${s.id}.svg" alt="" width="96" height="96"><span class="nm">${esc(s.name)}</span>${c ? `<span class="bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</a>`; }).join('')}</div>`;
     h += `</div></div>`;
     if (f) h += `<p class="sec-h">المفضلة ★</p><div class="grid">${fav.map(k => { const [sid, ti, i] = k.split('.'); const s = secs.find(x => x.id === sid); if (!s) return ''; const t = s.titles[+ti]; const x = t && t.s[+i]; return x ? row(s, +ti, +i, x, s.name + ' · ' + t.n) : ''; }).join('')}</div>`;
