@@ -4,6 +4,11 @@
    كل حزمة بتتخزن في كاش دائم (ch-bundles) — يعني صفر تنزيل متكرر عند كل فتحة. */
 (function () {
   var MAN = 'data/bundle/manifest.json';
+  /* الموجة ٢ (٢٧ ديسمبر ٢٠٢٦): المانيفست (٢٣٢ ك.ب خام) كان بيتنزّل no-store كل فتحة.
+     بقى مربوط ببصمة البيلد وبيتقرا من كاش ch-bundles: تنزيل واحد لكل بيلد، وبعده صفر شبكة.
+     الـSW بيمسح نسخ البصمات القديمة في activate. */
+  var BUILD = (document.querySelector('meta[name="app-build"]') || {}).content || '';
+  var MAN_URL = MAN + (BUILD ? '?b=' + encodeURIComponent(BUILD) : '');
   var KEY = 'chapter-bundles.v3';      /* v3: الأوفلاين مربوط ببصمة النسخة المخزّنة */
   var LEGACY = 'chapter-bundles.legacy-hashes.v1';
   var BUILT = 'chapter-content.v2';    /* بصمة محتوى books.json: لما تتغيّر بنمسح كاش الملفات المفردة مرة واحدة */
@@ -157,7 +162,7 @@
     if (manifestP) return manifestP;
     function fromCache() {
       if (!window.caches) return Promise.resolve(null);
-      return caches.open(CACHE).then(function (c) { return c.match(MAN); })
+      return caches.open(CACHE).then(function (c) { return c.match(MAN_URL).then(function (h) { return h || c.match(MAN, { ignoreSearch: true }); }); })
         .then(function (h) {
           if (h) return h.json();
           /* ٢١ ديسمبر ٢٠٢٦: أوفلاين والمانيفست مش في ch-bundles — بنجيبه من كاش التحميل الكامل
@@ -178,10 +183,10 @@
       if (navigator.onLine === false) return fromCache();
       try {
         var j = (window.__boot && window.__boot.man) ? await window.__boot.man : null;
-        if (!j) { var r = await fetch(MAN, { cache: 'no-store' }); if (!r.ok) throw new Error('manifest'); j = await r.json(); }
+        if (!j) { var r = await fetch(MAN_URL, { cache: 'default' }); if (!r.ok) throw new Error('manifest'); j = await r.json(); }
         if (!Array.isArray(j.bundles) || !j.bundles.length) throw new Error('empty manifest');
         if (window.caches) {
-          try { var c = await caches.open(CACHE); await c.put(MAN, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } })); } catch (e) { }
+          try { var c = await caches.open(CACHE); await c.put(MAN_URL, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json' } })); } catch (e) { }
         }
         return j;
       } catch (e) { return fromCache(); }
