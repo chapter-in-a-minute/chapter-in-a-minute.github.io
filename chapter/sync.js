@@ -13,8 +13,11 @@
   if (!window.loadBooks) {
     window.loadBooks = function () {
       if (window.__booksP) return window.__booksP;
-      var u = (window.LITE && window.LITE.base ? window.LITE.base : '') + 'books.json';
-      window.__booksP = fetch(u, { cache: 'no-cache' })
+      /* الموجة ١ (٢٧ ديسمبر ٢٠٢٦ — قياس الأداء): books.json كان بيتنزّل كل فتحة بـno-cache (٦٥ ك.ب).
+         بقى مربوط ببصمة البيلد، فالكاش بيتستخدم لحد ما البيلد يتغيّر. */
+      var bd = (document.querySelector('meta[name="app-build"]') || {}).content || '';
+      var u = (window.LITE && window.LITE.base ? window.LITE.base : '') + 'books.json' + (bd ? '?b=' + encodeURIComponent(bd) : '');
+      window.__booksP = fetch(u, { cache: 'default' })
         .then(function (r) { if (!r.ok) throw new Error('books ' + r.status); return r.json(); })
         .catch(function () { window.__booksP = null; return null; });
       return window.__booksP;
@@ -559,6 +562,21 @@
       var b = ((m && m.bundles) || []).filter(function (x) { return x.id === id; })[0];
       return b ? bundleUrl(b) : ('data/bundle/' + id + '.json.gz');
     }).catch(function () { return 'data/bundle/' + id + '.json.gz'; });
+  };
+  /* الموجة ١ (٢٧ ديسمبر ٢٠٢٦): تحميل مسبق لحزمة واحدة (الإصحاح اللي بعده).
+     الشرط: Wi-Fi صريح، أو الحزمة موجودة في الكاش أصلًا (ساعتها مفيش أي بيانات بتتصرف). */
+  window.syncPrefetch = function (id) {
+    try {
+      if (!id || navigator.onLine === false) return;
+      manifest().then(async function (m) {
+        var b = ((m && m.bundles) || []).filter(function (x) { return x.id === id; })[0];
+        if (!b) return;
+        var cache = window.caches ? await caches.open(CACHE).catch(function () { return null; }) : null;
+        var have = cache ? await hasPayload(cache, b) : false;
+        if (!have && !isWifi()) return;
+        getJson(b, true).catch(function () { });
+      }).catch(function () { });
+    } catch (e) { }
   };
   /* أوفلاين من أول فتحة: الزرار بيظهر من الكاش من غير أي طلب */
   function offerButton0() { manifest().then(function (m) { if (m) offerButton(m, st()); }).catch(function () { }); }
