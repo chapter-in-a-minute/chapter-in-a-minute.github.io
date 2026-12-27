@@ -2254,6 +2254,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
 
 /* ==== kh-orbs: الفاب العائم + دواير «المزيد» + بكرات الحجم والتباعد (الخولاجي) ==== */
 
+
 /* ══════════════════════════════════════════════════════════════════════════════
    ٢٧ ديسمبر ٢٠٢٦ (توجيه أبونا): زر «المزيد» العائم + ستارة الدواير صف واحد
    + بكرة حجم الخط والتباعد (خطوة ٥٪ و٠٫١) — نفس شكل تأملات وإصحاح بالحرف.
@@ -2300,7 +2301,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     moon: '<path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/>',
     up: '<path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 20.5 20.5"/>',
-    index: '<path d="M4 6h16M4 12h16M4 18h10"/>'
+    index: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    snd: '<path d="M4 9.5h3.2L12 6v12L7.2 14.5H4z"/><path d="M15.6 9.4a3.6 3.6 0 0 1 0 5.2"/><path d="M18 7a7 7 0 0 1 0 10"/>',
+    share: '<circle cx="17" cy="6" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17" cy="18" r="2.6"/><path d="M8.8 10.8 14.7 7.3"/><path d="M8.8 13.2 14.7 16.7"/>',
+    eye: '<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+    cols: '<rect x="3.5" y="4.5" width="7" height="15" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.6"/>'
   };
 
   /* ── القيم ── */
@@ -2433,7 +2438,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ── CSS ── */
   function ensureCSS() {
     var s = document.getElementById('kt-orbs-css');
-    if (s && s.getAttribute('data-v') === '3') return;
+    if (s && s.getAttribute('data-v') === '4') return;
     if (!s) { s = document.createElement('style'); s.id = 'kt-orbs-css'; (document.head || document.documentElement).appendChild(s); }
     var CARD = 'var(--card,#FFFDF7)', GOLD = 'var(--gold,#C8A24A)', ACC = 'var(--acc,#6E1A24)', BG = 'var(--bg,#FFFDF7)';
     s.textContent = [
@@ -2443,13 +2448,16 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '.kt-fab.open .kt-f{transform:rotate(45deg)}',
       '.kt-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent}',
       '.kt-scrim[hidden]{display:none!important}',
-      '.kt-orbs{position:absolute;left:0;bottom:60px;display:grid;grid-auto-flow:column;grid-template-rows:auto;gap:7px 9px;padding:9px 8px 14px;border-radius:20px;background:' + CARD + ';border:1px solid ' + GOLD + ';box-shadow:0 14px 34px -18px rgba(110,26,36,.5);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
+      '.kt-orbs{position:absolute;left:0;bottom:60px;display:flex;flex-direction:column;align-items:center;gap:9px;padding:9px 8px 14px;border-radius:20px;background:' + CARD + ';border:1px solid ' + GOLD + ';box-shadow:0 14px 34px -18px rgba(110,26,36,.5);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
+      '.kt-row{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:9px;margin:0;padding:0}',
+      '.kt-ln{display:block}',
+      '.kt-row[hidden]{display:none!important}',
       '.kt-orbs[hidden]{display:none!important}',
       '.kt-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;margin:0;width:auto;min-width:0;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
       '.kt-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;color:' + ACC + ';background:' + BG + ';border:1px solid ' + GOLD + ';box-shadow:0 6px 14px -12px rgba(110,26,36,.7);-webkit-tap-highlight-color:transparent}',
       '.kt-orb svg{width:21px;height:21px;display:block}',
       '.kt-c:active .kt-orb{transform:scale(.94)}',
-      '.kt-lb{font-size:10px;font-weight:700;line-height:1.45;color:' + ACC + ';white-space:nowrap;max-width:100%;overflow:visible;text-shadow:0 0 3px ' + CARD + ',0 0 4px ' + CARD + '}',
+      '.kt-lb{font-size:10px;font-weight:700;line-height:1.3;color:' + ACC + ';white-space:normal;text-align:center;overflow-wrap:break-word;max-width:100%;overflow:visible;text-shadow:0 0 3px ' + CARD + ',0 0 4px ' + CARD + '}',
       '.kt-pop{position:absolute;left:0;bottom:148px;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:7px 8px;min-width:120px;border-radius:18px;background:' + CARD + ';border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
       '.kt-whl{width:80px;min-width:80px;max-width:80px;height:72px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;border:0;background:transparent;box-shadow:none;color:' + ACC + ';border-radius:14px}',
       '.kt-whl::-webkit-scrollbar{display:none}',
@@ -2458,14 +2466,20 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '.kt-whl .kt-whl-in > span.on{opacity:1;transform:scale(1.12)}',
       '@media (max-height:430px){.kt-lb{display:none}.kt-orbs{gap:5px 8px;padding:7px 7px}}',
       /* ٢٧ ديسمبر ٢٠٢٦: على الشاشات الضيقة الصف كله يدخل — دواير أصغر ومسافات أقل، مفيش قصّ */
-      '@media (max-width:380px){.kt-orbs{gap:4px 6px;padding:7px 6px 12px}.kt-orb{width:40px;height:40px}.kt-orb svg{width:19px;height:19px}.kt-lb{font-size:9px}}',
-      '@media (max-width:344px){.kt-orbs{gap:4px 5px;padding:6px 5px 11px}.kt-orb{width:38px;height:38px}.kt-orb svg{width:18px;height:18px}.kt-lb{font-size:8.5px}}'
+      '@media (max-width:380px){.kt-orbs{gap:7px;padding:7px 6px 12px}.kt-row{gap:6px}.kt-row2{gap:8px}.kt-orb{width:40px;height:40px}.kt-orb svg{width:19px;height:19px}.kt-lb{font-size:9px}}',
+      '@media (max-width:344px){.kt-orbs{gap:6px;padding:6px 5px 11px}.kt-row{gap:5px}.kt-row2{gap:8px}.kt-orb{width:38px;height:38px}.kt-orb svg{width:18px;height:18px}.kt-lb{font-size:8.5px}}',
+      /* إلغاء التكرار (توجيه أبونا ٢٧ ديسمبر): المدخل الوحيد بقى دواير المزيد */
+      'button[data-act=night],button[data-act=search],a.br-idx,.br-tools a.br-btn,.br-tools button.br-btn[aria-haspopup=menu]{display:none!important}',
+      '.kt-empty{display:none!important}',
+      /* البار السفلي بعد شيل الفهرس والمزيد: السابق/التالي في النص */
+      '.br-tools{justify-content:center!important;gap:14px!important}',
+      '.br-tools .br-btn{flex:0 0 auto!important}'
     ].join('');
-    s.setAttribute('data-v', '3');
+    s.setAttribute('data-v', '4');
   }
 
   /* ── الواجهة ── */
-  var fab, scrim, panel, pop, popKind = null;
+  var fab, scrim, panel, pop, popKind = null, row1, row2, CELLS = {};
   function build() {
     ensureCSS();
     if (fab) return;
@@ -2479,12 +2493,22 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     f.className = 'kt-f'; f.type = 'button'; f.setAttribute('aria-label', 'المزيد'); f.setAttribute('aria-expanded', 'false');
     f.innerHTML = '···';
     f.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); toggle(); });
-    panel.appendChild(cell('night', 'الوضع', IC.moon));
-    panel.appendChild(cell('fs', 'حجم الخط', IC.fs));
-    panel.appendChild(cell('lh', 'التباعد', IC.lh));
-    panel.appendChild(cell('search', 'بحث', IC.search));
-    panel.appendChild(cell('index', 'الفهرس', IC.index));
-    panel.appendChild(cell('up', 'لفوق', IC.up));
+    row1 = document.createElement('div'); row1.className = 'kt-row';
+    row2 = document.createElement('div'); row2.className = 'kt-row kt-row2';
+    CELLS = {};
+    row1.appendChild(cell('night', 'الوضع', IC.moon));
+    row1.appendChild(cell('fs', 'حجم الخط', IC.fs));
+    row1.appendChild(cell('lh', 'التباعد', IC.lh));
+    row1.appendChild(cell('search', 'بحث', IC.search));
+    row1.appendChild(cell('index', 'الفهرس', IC.index));
+    row1.appendChild(cell('up', 'لفوق', IC.up));
+    row2.appendChild(cell('find', 'الصفحة', IC.search));
+    row2.appendChild(cell('snd', 'الصوت', IC.snd));
+    row2.appendChild(cell('share', 'مشاركة', IC.share));
+    row2.appendChild(cell('mode', 'قراءة', IC.eye));
+    row2.appendChild(cell('cols', 'الأعمدة', IC.cols));
+    panel.appendChild(row1);
+    panel.appendChild(row2);
     fab.appendChild(panel);
     fab.appendChild(f);
     document.body.appendChild(scrim);
@@ -2498,21 +2522,128 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function cell(k, lb, ic) {
     var c = document.createElement('button');
     c.type = 'button'; c.className = 'kt-c'; c.setAttribute('data-kt', k);
-    c.innerHTML = '<span class="kt-orb">' + SVG(ic) + '</span><span class="kt-lb" aria-hidden="true">' + lb + '</span>';
+    CELLS[k] = c;
+    /* '|' = كسر سطر مقصود في الليبل (زي «عمود واحد|عمودان») عشان الكلمة ما تتكسرش غلط */
+    var lbHtml = String(lb).split('|').map(function (t) { return '<span class="kt-ln">' + t + '</span>'; }).join('');
+    c.innerHTML = '<span class="kt-orb">' + SVG(ic) + '</span><span class="kt-lb" aria-hidden="true">' + lbHtml + '</span>';
     c.addEventListener('click', function (ev) {
       ev.preventDefault(); ev.stopPropagation();
       if (k === 'fs' || k === 'lh') { togglePop(k, c); return; }
       closeAll();
       if (k === 'night') {
         var th = document.querySelector('[data-act="night"]');
-        if (th) th.click();
-        setTimeout(syncPct, 60);
+        if (th) { th.click(); setTimeout(syncPct, 60); }
+        else readerTheme();
       }
-      else if (k === 'up') window.scrollTo({ top: 0, behavior: 'smooth' });
+      else if (k === 'up') toTop();
       else if (k === 'search') { var sb = document.querySelector('[data-act="search"]'); if (sb) sb.click(); }
-      else if (k === 'index') { location.hash = indexHref(); }
+      else if (k === 'index') goIndex();
+      else if (k === 'find') readerRow('search');
+      else if (k === 'snd') readerRow('sound');
+      else if (k === 'share') readerRow('share');
+      else if (k === 'mode') readerRow('reading');
+      else if (k === 'cols') readerRow('x0');
     });
     return c;
+  }
+  /* الوظايف اللي في «المزيد» القديم بتتنفّذ من نفس صفوفه بالظبط: بنفتح القائمة المخفية،
+     بنضغط الصف، وهي بتقفل نفسها — كله في نفس اللحظة، فمافيش أي وميض على الشاشة.
+     كده مافيش نسخة تانية من الكود ولا مفتاح جديد، والمفتاح والقيمة الافتراضية زي ما هم. */
+  /* الفهرس: نفس رابط التطبيق (صفحة فهرس القسم أو فهرس التطبيق) — مفيش مسار مخترع */
+  function goIndex() {
+    var a = document.querySelector('a.br-idx') || document.querySelector('.br-tools a.br-btn') || document.querySelector('.br-idx');
+    if (a && a.getAttribute('href')) { a.click(); return true; }
+    location.hash = indexHref();
+    return false;
+  }
+  /* «لفوق»: التطبيق بيسكرول جوه حاوية مش النافذة — بنرجّع كل حاوية فيها سكرول لفوق */
+  function toTop() {
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    var all = document.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.scrollTop > 0) { try { el.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e2) { el.scrollTop = 0; } }
+    }
+  }
+  /* صفحة القراءة مالهاش زر وضع في البار — الوضع بيتغيّر من ورقة إعدادات القارئ
+     نفسها (نفس المفتاح: khoulagy.settings.night). بنفتحها، بنضغط عكس الحالي، بنقفلها. */
+  function readerTheme() {
+    var host = document.querySelector('.brhost');
+    var setb = document.querySelector('.br-set');
+    if (!host || !setb) return false;
+    var cur = host.getAttribute('data-theme') || 'light';
+    var want = (cur === 'dark') ? 'light' : 'dark';
+    setb.click();
+    var chip = document.querySelector('.br-chip[data-theme="' + want + '"]');
+    if (chip) chip.click();
+    var sc = document.querySelector('.br-scrim');
+    if (sc) sc.click();
+    return !!chip;
+  }
+  function readerRow(key) {
+    var more = document.querySelector('.br-btn[aria-haspopup="menu"]');
+    if (!more) return false;
+    var wasHidden = more.hidden;
+    more.click();
+    var b = document.querySelector('.br-sheet[role="menu"] button[data-m="' + key + '"]');
+    if (!b) { try { more.click(); } catch (e) { } return false; }
+    b.click();
+    more.hidden = wasHidden;
+    return true;
+  }
+  /* كل دايرة بتظهر بس لما وظيفتها موجودة في الصفحة اللي إحنا فيها — مفيش دايرة ميتة.
+     الصف التاني كله بتاع صفحة القراءة. و«بحث» بتاع الصفحة الرئيسية مابيظهرش في القراءة
+     (عشان مايبقاش فيه دايرتين بيعملوا نفس الحاجة: «بحث» و«بحث في الصفحة»). */
+  function syncView() {
+    if (!row2) return;
+    var inReader = !!document.querySelector('.br-btn[aria-haspopup="menu"]');
+    row2.hidden = !inReader;
+    if (CELLS.search) CELLS.search.hidden = !document.querySelector('[data-act="search"]');
+  }
+  /* إلغاء التكرار: نفس الكنترول مايبقاش ظاهر في مكانين. بنخفيه في مكانه بـinline
+     !important (أقوى من أي قاعدة) والـnode بيفضل في مكانه — فدوال التطبيق والقارئ
+     المشترك تفضل شغالة زي ما هي، ومافيش نسخة قديمة معلّقة في مكان تاني. */
+  function hideDups() {
+    /* البار السفلي بعد شيل الفهرس والمزيد: السابق/التالي في النص.
+       البار في القارئ المشترك display:grid بأربع خانات — لو شيلنا اتنين فضلت خانتين
+       فاضيين على جنب. فبنخليه خانتين بس بنفس المسافة، فالشكل يفضل متوسّط ومظبوط.
+       لازم inline !important لأن reader.js بيكتب ستايله inline. */
+    var bt = document.querySelector('.br-tools');
+    if (bt) {
+      bt.style.setProperty('grid-template-columns', '1fr 1fr', 'important');
+      bt.style.setProperty('gap', '8px', 'important');
+      var bk = bt.children;
+      for (var bi = 0; bi < bk.length; bi++) {
+        bk[bi].style.setProperty('margin-left', '0', 'important');
+        bk[bi].style.setProperty('margin-right', '0', 'important');
+        bk[bi].style.setProperty('margin-inline-start', '0', 'important');
+        bk[bi].style.setProperty('margin-inline-end', '0', 'important');
+      }
+    }
+    var sel = ['[data-act="night"]', '[data-act="search"]', 'a.br-idx', '.br-tools a.br-btn', '.br-tools button.br-btn[aria-haspopup="menu"]'];
+    for (var i = 0; i < sel.length; i++) {
+      var ns = document.querySelectorAll(sel[i]);
+      for (var j = 0; j < ns.length; j++) {
+        var n = ns[j];
+        if (n.style.getPropertyValue('display') !== 'none') n.style.setProperty('display', 'none', 'important');
+        var cell = n.closest ? n.closest('.cu-cell') : null;
+        if (cell && cell.style.getPropertyValue('display') !== 'none') cell.style.setProperty('display', 'none', 'important');
+      }
+    }
+  }
+  /* لو شيلنا كنترول وفضل أبوه فاضي، الأب يتشال كمان عشان مايبقاش في فراغ */
+  function collapseEmpty() {
+    var rows = document.querySelectorAll('.zoomrow');
+    for (var i = 0; i < rows.length; i++) {
+      var kids = rows[i].children, live = 0;
+      for (var j = 0; j < kids.length; j++) {
+        var k = kids[j];
+        if (k.classList && k.classList.contains('kt-empty')) continue;
+        if (getComputedStyle(k).display === 'none') continue;
+        live++;
+      }
+      rows[i].classList.toggle('kt-empty', live === 0);
+    }
   }
   function place() {
     if (!fab) return;
@@ -2551,10 +2682,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       var lb = cells[i].querySelector('.kt-lb');
       if (!orb || !lb || !lb.offsetParent) continue;
       lb.style.fontSize = '';
-      var max = Math.round(orb.getBoundingClientRect().width) - 3;
+      var max = Math.round(orb.getBoundingClientRect().width);
+      lb.style.maxWidth = max + 'px';
       var size = parseFloat(getComputedStyle(lb).fontSize) || 10;
       var guard = 0;
-      while (lb.getBoundingClientRect().width > max && size > 6.5 && guard++ < 20) {
+      while (lb.scrollWidth > max + 1 && size > 6.5 && guard++ < 20) {
         size = Math.round((size - 0.25) * 100) / 100;
         lb.style.fontSize = size + 'px';
       }
@@ -2563,6 +2695,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function toggle() {
     if (!panel.hidden) { closeAll(); return; }
     ensureCSS();
+    syncView(); hideDups(); collapseEmpty();
     panel.hidden = false; scrim.hidden = false;
     fab.classList.add('open');
     var f = fab.querySelector('.kt-f');
@@ -2622,7 +2755,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     mirrorLh();
     setInterval(mirrorLh, 600);
     /* الستارة بتتبني بعد كل رسم للصفحة (التطبيق بيعيد رسم الأقسام) — الفاب نفسه ثابت */
-    setInterval(function () { if (!document.querySelector('.kt-fab')) { fab = null; build(); } }, 1500);
+    setInterval(function () { if (!document.querySelector('.kt-fab')) { fab = null; build(); } try { hideDups(); collapseEmpty(); } catch (e) { } }, 1500);
+    window.addEventListener('hashchange', function () { setTimeout(function () { try { hideDups(); collapseEmpty(); syncView(); } catch (e) { } }, 120); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
