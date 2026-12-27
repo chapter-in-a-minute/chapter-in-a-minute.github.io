@@ -1,0 +1,44 @@
+/* sa9 — كل القديسين: زر الرجوع يمين · زر الوضع شمال · 44×44
+   بيدخل بعد آخر شيت في التطبيق. الرجوع absolute فالنقل بـright مش بالـorder. */
+
+/* 1) الرجوع: يمين */
+html body .saints-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
+  position:absolute!important;
+  right:12px!important;left:auto!important;
+  top:10px!important;transform:none!important;
+  width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  padding:0!important;border-radius:999px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  font-size:0!important;line-height:0!important;overflow:hidden!important;z-index:61!important;
+}
+html body .saints-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb) > svg{
+  display:none!important;
+}
+html body .saints-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb)::before{
+  content:none!important;display:none!important;
+}
+html body .saints-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb)::after{
+  content:""!important;display:block!important;
+  width:9px!important;height:9px!important;
+  border-top:2.2px solid currentColor!important;
+  border-right:2.2px solid currentColor!important;
+  border-radius:1px!important;transform:rotate(45deg)!important;
+  margin-left:-2px!important;flex:none!important;
+}
+
+/* 2) الوضع: شمال */
+html body #thm:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
+  position:absolute!important;
+  left:12px!important;right:auto!important;
+  top:10px!important;
+  width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  padding:0!important;z-index:61!important;
+}
+
+/* 3) زر الرجوع المكرر في شريط الشيب (لو ظهر) */
+html body .appbar-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb),
+html body a.appbar-back:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1):not(#zz0):not(#zza):not(#zzb){
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}

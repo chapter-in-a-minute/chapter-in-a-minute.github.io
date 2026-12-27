@@ -1,0 +1,141 @@
+/* ═══ gold.css — اتجاه «الكارت المذهّب» (١٨ ديسمبر ٢٠٢٦) · كبسولات روحية
+   ورق #fbf5e9 · كارت أبيض بإطار #e3c98a وزوايا 16px · عنوان نبيتي #6d2230 ·
+   أزرار بإطار #d9b978 · الستارة نبيتي بحرف ذهبي.
+   الرجوع: 44px دايرة على الشمال (left:12px · right:auto) والأدوات يمين.
+   السهم: ::after بـ"\203A" — بيتعكس لوحده في RTL، ممنوع scaleX. ═══ */
+:root{--g-paper:#fbf5e9;--g-card:#fff;--g-ink:#3b2a22;--g-ink2:#6b5c53;--g-line:#e3c98a;--g-gold:#d9b978;--g-goldl:#e8c98a;--g-wine:#6d2230;--g-sh:0 2px 6px rgba(90,60,30,.10);--g-r:16px}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]){
+  --bg:var(--g-paper);--surface:var(--g-card);--card:var(--g-card);--ink:var(--g-ink);--ink2:var(--g-ink2);
+  --line:var(--g-line);--cardline:var(--g-line);--wine:var(--g-wine);--gold:var(--g-gold);--gold2:var(--g-gold);--r:var(--g-r);
+}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body,
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #m{background:var(--g-paper)!important;color:var(--g-ink)!important}
+
+/* ١) الستارة نبيتي */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top{
+  background:var(--g-wine)!important;background-image:none!important;
+  border-bottom:1px solid var(--g-gold)!important;
+  box-shadow:0 10px 22px -18px rgba(60,20,25,.55)!important;
+  position:relative!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .tbtn{
+  background:rgba(255,255,255,.08)!important;background-image:none!important;
+  border:1px solid rgba(232,201,138,.55)!important;color:var(--g-goldl)!important;
+  -webkit-text-fill-color:var(--g-goldl)!important;box-shadow:none!important;border-radius:999px!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .tbtn svg,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .tbtn svg *{
+  stroke:var(--g-goldl)!important;color:var(--g-goldl)!important;fill:none!important;
+}
+
+/* ٢) الرجوع شمال · الشمس يمين */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #tb{
+  position:absolute!important;right:14px!important;left:auto!important;top:48px!important;
+  order:1!important;margin:0!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill{
+  position:absolute!important;left:12px!important;right:auto!important;top:48px!important;
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  padding:0!important;margin:0!important;border-radius:999px!important;
+  background:#fff!important;background-image:none!important;
+  border:1px solid var(--g-gold)!important;box-shadow:var(--g-sh)!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  font-size:0!important;line-height:0!important;color:var(--g-wine)!important;
+  order:9!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill::after{
+  content:"\203A";font-size:22px;line-height:1;color:var(--g-wine);display:block;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill svg{
+  display:none!important;
+}
+
+/* ٣) شريط «رجوع» الرفيع: السهم يتعكس صح */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appbar-chip .appbar-back::before{
+  content:"\203A"!important;color:var(--g-wine)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appbar-chip{
+  background:var(--g-wine)!important;border-bottom:1px solid var(--g-gold)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appbar-chip .appbar-back{
+  background:#fff!important;border:1px solid var(--g-gold)!important;border-radius:999px!important;
+  color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important;
+  width:44px!important;height:44px!important;padding:0!important;font-size:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .appbar-chip .chip-t{
+  color:var(--g-goldl)!important;-webkit-text-fill-color:var(--g-goldl)!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+}
+
+/* ٤) الكروت والعناوين */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kcover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ycard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kstat,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn{
+  background:#fff!important;background-image:none!important;
+  border:1px solid var(--g-line)!important;border-radius:var(--g-r)!important;
+  box-shadow:var(--g-sh)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kcover h1,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .nm,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ycard .ring,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn span,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name{
+  color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kbtn{
+  background:#fff!important;border:1px solid var(--g-gold)!important;border-radius:999px!important;
+  color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important;box-shadow:var(--g-sh)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kbtn svg *{stroke:var(--g-wine)!important;fill:none!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #up-toast{
+  background:var(--g-wine)!important;border:1px solid var(--g-gold)!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;border-radius:999px!important;
+}
+
+/* ٥) سهم واحد بس: نشيل ::before القديم (‹) ونسيب ::after (› بيتعكس شمال) */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill::before{
+  content:none!important;display:none!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill::after{
+  content:"\203A"!important;font-size:22px!important;line-height:1!important;color:var(--g-wine)!important;
+}
+/* ٦) عنوان الغلاف لما يقع جوه الستارة النبيتي: حرف ذهبي */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .kcover h1,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .kcover .ksub,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top h1{
+  color:var(--g-goldl)!important;-webkit-text-fill-color:var(--g-goldl)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .kcover{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+
+/* ٧) الشريط: flex — الرجوع شمال · الأيقونة وسط · الوضع يمين */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;padding:8px 16px 6px!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #tb{
+  position:static!important;order:1!important;margin:0!important;
+  left:auto!important;right:auto!important;inset:auto!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top .bar{
+  position:static!important;order:2!important;margin:0 auto!important;inset:auto!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill{
+  position:static!important;order:3!important;
+  left:auto!important;right:auto!important;inset:auto!important;
+}
+
+/* ٨) لو الصورة المصغّرة مش موجودة/فشلت: الصندوق الفاضي يختفي والكارت يمتد طبيعي */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .ph:has(img[style*="display: none"]),
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .ph:has(img[style*="display:none"]){
+  display:none!important;height:0!important;margin:0!important;padding:0!important;
+  background:none!important;box-shadow:none!important;
+}
+/* الصندوق نفسه من غير صورة ما يبقاش أبيض فاضي */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .ph{
+  background:linear-gradient(160deg,#f7eeda,#ebdfc3)!important;
+}

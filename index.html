@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ui="v2" data-cu-app="home">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="app-build" content="personal-20261227-1330">
+<script src="/build-watch.js?v=20261226-1700" defer></script>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="بيت أبويا">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1080x2340.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="splash/v2-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="splash/v2-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="splash/v2-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2)" href="splash/v2-1488x2266.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="splash/v2-1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2)" href="splash/v2-1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)" href="splash/v2-1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="splash/v2-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="splash/v2-2048x2732.png">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بيت أبويا</title>
+<meta name="theme-color" content="#672035">
+<style>html{background:#FAF7F1}html[data-theme="dark"]{background:#171514}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#171514}}</style>
+<meta name="description" content="بيت أبويا: كل تطبيقات الخدمة في مكان واحد — إصحاح اليوم، تأمل اليوم، قديس اليوم، كبسولة، وصلاة الساعة.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/hub-mark-v2.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48-v2.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32-v2.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16-v2.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/hub-96-v2.png">
+<link rel="icon" href="/icons/favicon-v2.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-v2.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script src="/shared/ui/wide.js"></script><link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c">
+<link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c">
+<link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c">
+<link rel="stylesheet" href="/shared/ui/hub.css?v=personal-20261224-212221">
+<link rel="stylesheet" href="/shared/ui/hub3.css?v=personal-20261224-212221">
+<style id="shield-footer-fix">
+/* تذييل البيت ولينك الخصوصية على توكنز v2 (البوابة بتتحقق من وجود البلوك ده) */
+html[data-ui="v2"] footer.appcredit p{color:var(--mut);font-size:var(--fs-meta);line-height:var(--lh-meta)}
+html[data-ui="v2"] body>footer a[href="/privacy/"]{color:var(--mut);min-block-size:var(--hit-min);display:inline-flex;align-items:center}
+</style>
+<link rel="stylesheet" href="/shared/ui/curtain-unified.css?v=cu3-20261225-0430">
+<script src="/shared/ui/curtain-unified.js?v=cu9-20261225-2110" defer></script>
+<style>
+/* ── ٢٦/١٢/٢٠٢٦ — أمر أبونا: إصحاح فوق مكان البحث، البحث و«تابع القراءة» يتشالوا،
+   وتلات تابات في سطر واحد. مفيش أي تغيير في المحتوى أو الروابط أو الـIDs. ── */
+.qwrap{display:none!important}      /* خانة البحث + «مثال: يوحنا ٣» */
+#resume{display:none!important}     /* كارت تابع القراءة */
+/* إصحاح بشكل مربع البحث: نفس العرض والارتفاع والحواف */
+.qcard{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;min-height:48px;box-sizing:border-box;margin:0 0 4px;padding:0 12px;
+  background:var(--card,#fff);border:1px solid var(--gold,#a97b22);border-radius:8px;
+  text-decoration:none;color:inherit}
+.qcard .tk{font-weight:700;color:var(--acc,#76263a);font-size:16px}
+.qcard .tv{color:var(--mut,#655852);font-size:14px;margin-inline-start:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcard .chev{color:var(--gold,#a97b22);font-size:18px;line-height:1;flex:0 0 auto}
+/* تلات تابات في سطر واحد، وصلاة الساعة تحتها بعرض كامل */
+.tgrid{grid-template-columns:1fr 1.15fr 1fr!important}  /* الوسطى أوسع من التانية، والفرق رايح للتانية والثالثة */
+.tgrid>.tcard:not(#q-hour) .tv{font-size:12px}          /* العنوان الثانوي درجة أصغر */
+.tgrid>.tcard:not(#q-hour) .tk{white-space:nowrap}   /* سطر واحد للعنوان الرئيسي */
+/* على الموبايل (تحت ٤٢٠px): خط أصغر درجة كمان عشان صفر تجاوز على أجهزة بخط أوسع */
+@media (max-width:420px){
+  .tgrid>.tcard:not(#q-hour) .tk{font-size:15px}
+  .tgrid>.tcard:not(#q-hour) .tv{font-size:11px}
+}
+/* على ٣٦٠px (أضيق شاشة): أعمدة متساوية + حشو أقل */
+@media (max-width:374px){
+  .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .tgrid>.tcard:not(#q-hour){padding:10px 6px}
+}
+.tgrid>#q-hour{grid-column:1/-1}
+</style>
+<style id="b7-final">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ · باتش العناوين + الفراغات + مقاس الكروت ---------- */
+/* ١) كروت الأقسام: عمود واحد لحد ٥٤٠px، وعمودين فوق كده.
+   على عمودين عند ٣٩٠ المساحة المتاحة للعنوان ٨٩px وأطول عنوان محتاج ١٤٣٫٤px،
+   وعلى ٣ أعمدة عند ١٠٢٤ كانت ١١٢٫٧px — الاتنين كانوا بيقصّوا بـ«…». */
+@media (max-width:540px){
+  [data-ui="v2"] #app .mlist{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (min-width:64em){
+  html[data-wide][data-ui="v2"] #app .mlist,
+  html[data-wide][data-ui="v2"] #app .mlist.g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* ٢) العنوان الرئيسي سطر واحد والثانوي لحد سطرين — في كل كارت في الرئيسية */
+[data-ui="v2"] :is(#app,.sheet) .mrow .mtxt .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-ui="v2"] :is(#app,.sheet) .mrow .mtxt .sd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal}
+/* ٣) مسافة واحدة بين كل الكروت = ١٢px (كانت ٨ في الأقسام و١٦ على التابلت) */
+[data-ui="v2"] #app .mlist,
+[data-ui="v2"] #app .tgrid{gap:12px!important}
+/* ٤) إيقاع الأقسام: ١٦px بين كل بلوك والتاني (كان ٢٠ / ٣٦ / ٨) */
+[data-ui="v2"] #app .qcard{margin-block:0!important}
+[data-ui="v2"] #app .today{margin-block-start:0!important}
+[data-ui="v2"] #app .mods{margin-block:16px!important}
+[data-ui="v2"] #app #modsH{margin-block-start:0!important}
+[data-ui="v2"] #app .grp{margin-block:16px 8px}
+/* ٥أ) التابات التلاتة: العنوان الثانوي محجوز له سطرين (min-block-size:2lh) ونصه ثابت سطر واحد → ١٨px فراغ ميت في كل تاب */
+[data-ui="v2"] #app .tcard:not(.wide) .tv{min-block-size:0!important}
+/* ٥ب) كارت «صلاة الساعة»: كان ٦٤px ثابت ومحتواه ٢٦px → ١٤px فراغ ميت */
+[data-ui="v2"] #app .tcard.wide{min-block-size:0}
+/* ٦) آخر الصفحة: كان ٣٢ (حشو .wrap) + ٦٤ (حشو #app للتاب بار) + ٧٦ بعد الفوتر = ٢٦٢px */
+[data-ui="v2"] #app{padding-bottom:0}
+[data-ui="v2"] #app .wrap{padding-bottom:16px}
+/* ٧) الشريط الثابت «تحميل التطبيق أوفلاين» (bottom:74px + 40px) + التاب بار (65px) = ١١٤px
+   بيغطّوا آخر الصفحة، وكان سطر الكريدت بيتقص تحتهم بـ١٣px على ٣٩٠ و٧٦٨.
+   clearance المطلوب = ١١٤ + ١٦ = ١٣٠px تحت آخر سطر في الفوتر. */
+[data-ui="v2"] body > footer.appcredit{padding-block-end:72px!important}
+</style>
+<style id="b8-tabs">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ (٢) · التابات التلاتة مربعة ---------- */
+/* أبونا: «التابات المربعة بقيت شريط مستطيل وانا لا احب ذلك عايز تاب مربع».
+   المربع بياخد مساحته من نفسه (aspect-ratio) مش من حشو حواليه. */
+[data-ui="v2"] #app .tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)!important}
+/* أبونا: «عرض التاب الأوسط مناسب لأن الكتابة سطرين: عنوان + فرعي» — العمود الأوسط أعرض
+   عشان وصف «كبسولة اليوم» يفضل سطر واحد، والعمودين على قد اللي فاضل. */
+@media (max-width:389px){[data-ui="v2"] #app .tgrid{column-gap:8px!important}}
+/* ٣٢٠–٣٣٩: الحشو الأفقي ٦ → ٤px عشان الأوصاف تدخل سطر واحد (المطلوب 286px والمتاح 280px). */
+
+[data-ui="v2"] #app .tgrid>.tcard:not(.wide){
+  aspect-ratio:1/1;
+  min-block-size:0;
+  align-self:start;
+  justify-content:center;
+}
+/* ٣٢٠px: «كبسولة اليوم» كان ٧٦px والمتاح ٧٢px → خط العنوان الرئيسي درجة أصغر بدل القص */
+@media (max-width:374px){
+  [data-ui="v2"] #app .tgrid>.tcard:not(.wide) .tk{font-size:14px}
+}
+</style>
+<style id="b11-content">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ (٥) · كروت على قد محتواها بالحرف ---------- */
+/* أبونا: «كروت قد محتواها» + «أي تابات متجاورة تكون بنفس الارتفاعات» + قاعدة المحاذاة
+   (١٢ ديسمبر): «مفيش حاجة تخرج عن المحازاة». الارتفاع على قد المحتوى (أطول كارت في الصف
+   بيحدد ارتفاع الصف)، وكل كارت بيتمدد لارتفاع الصف (stretch)، والمحتوى من فوق
+   (flex-start) فالأيقونات والنصوص على خط واحد والفراغ الزيادة تحت. مفيش aspect-ratio
+   ولا ارتفاع ثابت. الحشو ٤px + ١px حد. ٣ أعمدة من ٣٢٠، والصفوف الناقصة بتتوسّط. */
+[data-ui="v2"] #app #home .mlist{
+  display:flex!important;flex-wrap:wrap;justify-content:center!important;
+  align-items:stretch!important;gap:12px!important;
+}
+[data-ui="v2"] #app #home .mlist > .mrow{
+  flex:0 0 calc((100% - 24px)/3)!important;
+  max-inline-size:calc((100% - 24px)/3)!important;
+  min-block-size:0!important;block-size:auto!important;
+  flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;
+  gap:3px!important;padding:4px!important;text-align:center;
+  aspect-ratio:auto!important;
+}
+[data-ui="v2"] #app #home .mlist > .mrow img{
+  inline-size:32px!important;block-size:32px!important;border-radius:8px;
+  flex:0 0 auto!important;object-fit:contain;
+}
+[data-ui="v2"] #app #home .mlist > .mrow .mtxt{
+  flex:0 0 auto!important;align-items:stretch!important;gap:1px!important;inline-size:100%!important;
+}
+/* line-height بالبكسل الصحيح (مش مضاعف عشري) + ١px حشو فوق وتحت عشان صندوق الحرف
+   ما يتقصّش بسبب تقريب الارتفاع. */
+[data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;white-space:normal;text-overflow:clip;
+  font-size:11.5px;line-height:17px;padding-block:1px;text-align:center;
+}
+[data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;font-size:9.5px;line-height:15px;padding-block:1px;text-align:center;
+}
+[data-ui="v2"] #app #home .mlist > .mrow .chev{display:none!important}
+@media (min-width:23em){
+  [data-ui="v2"] #app #home .mlist > .mrow img{inline-size:40px!important;block-size:40px!important;border-radius:10px}
+}
+@media (min-width:37.5em){
+  [data-ui="v2"] #app #home .mlist > .mrow img{inline-size:48px!important;block-size:48px!important}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{font-size:15px;line-height:21px}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{font-size:12px;line-height:17px}
+}
+@media (max-width:599px){
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm .tag{
+    font-size:0.62rem;line-height:14px;padding:0 5px;
+  }
+}
+@media (max-width:389px){
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm .tag{display:none!important}
+  [data-ui="v2"] #app #home .mlist > .mrow img{inline-size:32px!important;block-size:32px!important;border-radius:8px}
+}
+@media (max-width:339px){
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{font-size:10px;line-height:15px}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{font-size:9px;line-height:14px;-webkit-line-clamp:3}
+}
+@media (min-width:340px) and (max-width:389px){
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .nm{font-size:11px;line-height:16px}
+  [data-ui="v2"] #app #home .mlist > .mrow .mtxt .sd{font-size:9.5px;line-height:15px;-webkit-line-clamp:3}
+}
+/* التابات التلاتة كمان على قد محتواها */
+[data-ui="v2"] #app .tgrid > .tcard:not(.wide){
+  aspect-ratio:auto!important;align-self:stretch!important;min-block-size:0!important;
+  justify-content:flex-start!important;
+}
+/* «إصحاح اليوم» بنفس خلفية وحد «صلاة التاسعة» (القيم من computed style بتاع #q-hour) */
+[data-ui="v2"] #app .qcard{
+  background:var(--c-selected)!important;
+  border-color:color-mix(in srgb, var(--c-action) 35%, var(--c-divider))!important;
+  border-radius:var(--r-group)!important;
+}
+[data-ui="v2"] #app .qcard .tk{color:var(--c-action)!important}
+[data-ui="v2"] #app .qcard .tv{color:var(--c-secondary)!important}
+[data-ui="v2"] #app .qcard .chev{color:var(--c-action)!important}
+/* «النهارده» تطلع فوق: المسافة بين «إصحاح اليوم» و«النهارده» 16 ← 8.
+   المالك الحقيقي للمسافة هو gap بتاع .wrap (flex, 16px) — مفيش margin على .today
+   ولا على #todayH (الاتنين 0px)؛ والـmargin على عنصر flex بيتضاف على الـgap،
+   فالسالب هنا بينقص الـ16 لـ8. */
+[data-ui="v2"] #app #home{margin-block-start:-8px!important}
+</style>
+<style id="b12-footer">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ · إخفاء لينك «الخصوصية» المكرر في التذييل ---------- */
+/* بعد ما الصفحة قصرت (كروت «قد محتواها») ظهر تذييل تاني تحت سطر الإشراف، جواه لينك
+   «الخصوصية» اللي أصلاً موجود كزرار في nav.secondary. بنخفي التذييل ده بالـCSS بس
+   (العنصر يفضل في الـDOM زي ما هو)، وبـ:not(.appcredit) عشان سطر الإشراف ما يتلمسش.
+   الصفحة فيها فوترين مباشرين من body: footer.appcredit (سطر الإشراف — يفضل) وفوتر
+   من غير كلاس جواه لينك الخصوصية لوحده (ده اللي بيتخفي). */
+html[data-ui="v2"] body > footer:not(.appcredit){display:none!important}
+</style>
+<style id="b13-order">
+/* ---------- ٢٦ ديسمبر ٢٠٢٦ · «النهارده» فوق «إصحاح اليوم» ---------- */
+/* أبونا: «١. اقلبهم» — عنوان «النهارده» بقى فوق كارت «إصحاح اليوم»، والتابات مكانها
+   بعد الكارت زي ما هي. نقل في الـDOM بس، مفيش نصوص ولا ألوان اتغيّرت.
+   المسافات: العنوان ← الكارت ٨px، الكارت ← التابات ٨px (الـgap ١٦px بتاع .wrap
+   ناقص ٨px سالب على الكارت وعلى #home). */
+[data-ui="v2"] #app #todayH{margin-block:0!important}
+[data-ui="v2"] #app .qcard{margin-block-start:-8px!important}
+</style>
+<style id="icons-gilded-20261227">
+/* ─────────────────────────────────────────────────────────────────────────
+   ٢٧ ديسمبر ٢٠٢٦ · أمر أبونا: «عايز نضيف شياكة وجمال لايقونات الواجهة».
+   الاتجاه الواحد: «الميدالية المذهّبة». كل أيقونة بتقعد في إطار كريمي رفيع
+   بخط ذهبي ١px وظل دافئ خفيف، والأيقونة نفسها أكبر — فالأيقونات التسعة
+   (خمسة صور وأربع شعارات نبيتي) بقى ليها نفس الإطار ونفس الزاوية ونفس الوزن
+   البصري. مفيش صورة اتغيّرت ولا لينك ولا اسم ولا عنصر جديد في الصفحة:
+   الإطار والتكبير والمسافات بس.
+   ───────────────────────────────────────────────────────────────────────── */
+[data-ui="v2"] #app #home .mlist{
+  --ico:48px;--ico-r:14px;                 /* الميدالية كلها: الصورة + الإطار */
+  --ico-mat:#FBF5E9;--ico-gold:rgba(196,154,84,.95);
+}
+[data-ui="v2"] #app #home .mlist > .mrow img,
+[data-ui="v2"] .sheet .mrow img{
+  inline-size:var(--ico)!important;
+  block-size:var(--ico)!important;
+  box-sizing:border-box!important;
+  padding:3px!important;
+  border:1px solid var(--ico-gold)!important;
+  border-radius:var(--ico-r)!important;
+  background:var(--ico-mat)!important;
+  object-fit:contain!important;
+  box-shadow:0 1px 1px rgba(90,60,30,.05),0 4px 10px -4px rgba(90,60,30,.26)!important;
+}
+/* مسافة أوسع بين الميدالية والاسم: الإطار بياخد ٣px من كل ناحية */
+[data-ui="v2"] #app #home .mlist > .mrow{gap:8px!important;padding:8px 4px 10px!important}
+@media (min-width:23em){
+  [data-ui="v2"] #app #home .mlist{--ico:62px;--ico-r:17px}
+}
+@media (min-width:37.5em){
+  [data-ui="v2"] #app #home .mlist{--ico:76px;--ico-r:20px}
+}
+/* ورقة «المزيد» بنفس الميدالية — نفس التطبيقات ونفس الشكل */
+[data-ui="v2"] .sheet{--ico:52px;--ico-r:15px;--ico-mat:#FBF5E9;--ico-gold:rgba(196,154,84,.95)}
+[data-ui="v2"] .sheet .mrow{gap:10px!important}
+/* سهم الكارت: خط ذهبي أرفع بدل الحرف الرمادي */
+[data-ui="v2"] #app .qcard .chev{color:rgba(196,154,84,.95)!important;font-size:15px!important}
+/* الوضع الليلي: نفس الإطار بذهبي أفتح وقاعدة غامقة */
+html[data-theme="dark"][data-ui="v2"] #app #home .mlist,
+html[data-theme="dark"][data-ui="v2"] .sheet{--ico-mat:#2a2421;--ico-gold:rgba(232,201,138,.55)}
+html[data-theme="dark"][data-ui="v2"] #app #home .mlist > .mrow img,
+html[data-theme="dark"][data-ui="v2"] .sheet .mrow img{box-shadow:0 3px 9px -4px rgba(0,0,0,.6)!important}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"])[data-ui="v2"] #app #home .mlist,
+  html:not([data-theme="light"])[data-ui="v2"] .sheet{--ico-mat:#2a2421;--ico-gold:rgba(232,201,138,.55)}
+  html:not([data-theme="light"])[data-ui="v2"] #app #home .mlist > .mrow img,
+  html:not([data-theme="light"])[data-ui="v2"] .sheet .mrow img{box-shadow:0 3px 9px -4px rgba(0,0,0,.6)!important}
+}
+</style>
+<style id="card-frame-b-20261227">
+/* ─────────────────────────────────────────────────────────────────────────
+   ٢٧ ديسمبر ٢٠٢٦ · الشكل (ب): خط شعرة واحد + لمسة ذهب من جوّه الكارت.
+   خط ذهبي متدرّج ١px على الحرف، ولمسة ذهب دافئة رفيعة بتنزل من أول الكارت
+   لجوّه، وظل خارجي أنعم وأعمق شوية. نفس الكارت الأبيض ونفس الزاوية ١٢px
+   ونفس الميداليات — الحدود والظل بس.
+   ───────────────────────────────────────────────────────────────────────── */
+[data-ui="v2"] #app #home .mlist > .mrow,
+[data-ui="v2"] .sheet .mrow{
+  border:1px solid transparent!important;
+  border-radius:12px!important;
+  background-image:linear-gradient(var(--c-surface),var(--c-surface)),
+    linear-gradient(160deg,#F5E6C4 0%,#C08D3B 26%,#F8ECD2 52%,#AE7A29 76%,#E8CD97 100%)!important;
+  background-origin:border-box!important;
+  background-clip:padding-box,border-box!important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.55),
+    inset 0 18px 22px -18px rgba(196,154,84,.85),
+    inset 0 -14px 20px -18px rgba(196,154,84,.45),
+    0 1px 2px rgba(90,60,30,.05),
+    0 12px 22px -16px rgba(90,60,30,.45)!important;
+}
+html[data-theme="dark"][data-ui="v2"] #app #home .mlist > .mrow,
+html[data-theme="dark"][data-ui="v2"] .sheet .mrow{
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.05),
+    inset 0 18px 22px -18px rgba(232,201,138,.35),
+    inset 0 -14px 20px -18px rgba(232,201,138,.20),
+    0 2px 4px rgba(0,0,0,.35),
+    0 14px 26px -18px rgba(0,0,0,.8)!important;
+}
+</style>
+<style id="icons-gilded-pass2-20261227">
+/* ─────────────────────────────────────────────────────────────────────────
+   ٢٧ ديسمبر ٢٠٢٦ · أمر أبونا: «باقي الأيقونات في الصفحة الرئيسية تحتاج نفس
+   اللمسة الأخيرة»، وبعدها حدّد النطاق: «كروت النهارده والشريط السفلي فقط».
+
+   اللي بيتعمل هنا حاجتين بس، بنفس ذهب الميداليات وإطار الكارت (ب) المنشور:
+   ١) كروت «النهارده» الخمسة (إصحاح اليوم + تأمل اليوم + كبسولة اليوم +
+      قديس اليوم + صلاة السادسة): نفس خط الشعرة الذهبي المتدرّج ١px، ونفس
+      اللمسة الدافئة من جوّه، ونفس الظل الأهدى اللي في إطار الكارت.
+   ٢) أيقونات الشريط السفلي الأربعة (الرئيسية · الكتاب المقدس · الصلوات ·
+      المزيد): دايرة رفيعة ١px بنفس الذهب المتدرّج حوالين كل أيقونة، بلمسة
+      دافئة جوّاها وظل خفيف تحتها — زي ميدالية صغيرة، من غير أي تغيير في
+      الأيقونة نفسها ولا في لونها ولا في اللافتة تحتها.
+
+   اللي ما اتلمسش: التخطيط، المقاسات، الألوان، النصوص، الشريط العلوي،
+   اللوجو، الميداليات التسعة، والكارت الخارجي (ب). الحدود والظل والدايرة بس:
+   كل المقاسات طلعت زي ما هي بالظبط على ٣٢٠/٣٩٠/٧٦٨.
+   ───────────────────────────────────────────────────────────────────────── */
+/* ١) كروت النهارده — نفس إطار الكارت (ب) */
+[data-ui="v2"] #app .resume,
+[data-ui="v2"] #app .tcard{
+  position:relative;
+  border-color:transparent!important;
+  box-shadow:
+    inset 0 18px 22px -18px rgba(196,154,84,.55),
+    inset 0 -14px 20px -18px rgba(196,154,84,.28),
+    0 1px 2px rgba(90,60,30,.05),
+    0 12px 22px -16px rgba(90,60,30,.40)!important;
+}
+[data-ui="v2"] #app .resume::after,
+[data-ui="v2"] #app .tcard::after{
+  content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;
+  background:linear-gradient(160deg,#F5E6C4 0%,#C08D3B 26%,#F8ECD2 52%,#AE7A29 76%,#E8CD97 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;
+}
+html[data-theme="dark"][data-ui="v2"] #app .resume,
+html[data-theme="dark"][data-ui="v2"] #app .tcard{
+  box-shadow:
+    inset 0 18px 22px -18px rgba(232,201,138,.28),
+    inset 0 -14px 20px -18px rgba(232,201,138,.16),
+    0 2px 4px rgba(0,0,0,.35),
+    0 14px 26px -18px rgba(0,0,0,.75)!important;
+}
+/* ٢) الشريط السفلي — دايرة ذهبية رفيعة حوالين كل أيقونة */
+[data-ui="v2"] .tabbar .tb{position:relative}
+[data-ui="v2"] .tabbar .tb svg{position:relative;z-index:1}
+[data-ui="v2"] .tabbar .tb::before{
+  content:'';position:absolute;left:50%;inset-block-start:7px;
+  inline-size:28px;block-size:28px;translate:-50% 0;border-radius:50%;
+  background:radial-gradient(62% 56% at 50% 24%,rgba(196,154,84,.16),rgba(196,154,84,0) 74%);
+  box-shadow:0 5px 9px -8px rgba(90,60,30,.40);
+  pointer-events:none;
+}
+[data-ui="v2"] .tabbar .tb::after{
+  content:'';position:absolute;left:50%;inset-block-start:7px;
+  inline-size:28px;block-size:28px;translate:-50% 0;border-radius:50%;padding:1px;
+  background:linear-gradient(160deg,#F5E6C4 0%,#C08D3B 26%,#F8ECD2 52%,#AE7A29 76%,#E8CD97 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;
+}
+/* ٣٢٠px: الأيقونة بتنزل ١px، فالدايرة بتنزل معاها */
+@media (max-width:359px){
+  [data-ui="v2"] .tabbar .tb::before,
+  [data-ui="v2"] .tabbar .tb::after{inset-block-start:8px}
+}
+html[data-theme="dark"][data-ui="v2"] .tabbar .tb::before{
+  background:radial-gradient(62% 56% at 50% 24%,rgba(232,201,138,.20),rgba(232,201,138,0) 74%);
+  box-shadow:0 4px 8px -7px rgba(0,0,0,.65);
+}
+</style>
+<style id="saintname-balance-20261227">
+/* ─────────────────────────────────────────────────────────────────────────
+   ٢٧ ديسمبر ٢٠٢٦ · اسم قديس اليوم: كسر متوازن، من غير كلمة يتيمة.
+   أبونا شاف «تيطس أسقف كريت» بيتقسم «تيطس أسقف» / «كريت». الحل:
+   ١) text-wrap:balance — السطرين يتقاسموا بالتساوي.
+   ٢) ربط آخر كلمتين بمسافة غير قابلة للكسر في البيانات — بس في الأسماء اللي
+      آخر كلمتين فيها بيدخلوا فعلاً في سطر واحد، عشان ما يتكسروش نص كلمة.
+   ٣) على ٣٢٠ و٣٦٠ خط الليبل درجة أصغر (١١ ← ٩px) عشان الأسماء الطويلة
+      تدخل من غير ما نغيّر صياغتها ولا نشيل منها صفة أو اسم.
+   صياغة الأسماء نفسها ما اتغيّرتش — الكسر وحجم الليبل بس.
+   ───────────────────────────────────────────────────────────────────────── */
+[data-ui="v2"] #app .tcard .tk,
+[data-ui="v2"] #app .tcard .tv{text-wrap:balance}
+@media (max-width:420px){
+  [data-ui="v2"] #app .tgrid > .tcard:not(#q-hour) .tv{font-size:9px}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap" data-lvl="home">
+
+  <header class="aerf-hdr top">
+    <div class="hwrap">
+      <a class="brand" href="/" aria-label="بيت أبويا — الصفحة الرئيسية">
+        <img class="mark" src="/icons/hub-mark-v2.webp" alt="" width="40" height="40">
+      </a>
+      <div class="htxt"><h1>بيت أبويا</h1></div>
+      <div class="tools">
+        <button class="thm" type="button" data-aerf-theme aria-label="تغيير الوضع"><svg class="thmico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg></button>
+        <button class="mnu" id="menuBtn" type="button" aria-label="المزيد من الأقسام" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheetMore"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+    <p id="subline">إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span></p>
+  </header>
+
+  <p class="dateline" id="dateline" aria-live="polite">
+    <span id="dl-greg">…</span><span class="dl-dot" aria-hidden="true">·</span><span id="dl-copt">…</span><span id="dl-occ" hidden></span>
+  </p>
+
+  <div class="qwrap">
+    <div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث باسم السفر أو الإصحاح" aria-label="ابحث باسم السفر أو الإصحاح" aria-describedby="qhint"><button id="qc" class="qc" type="button" hidden aria-label="مسح البحث">✕</button></div>
+    <p class="qhint" id="qhint">مثال: يوحنا ٣</p>
+  </div>
+  <div id="sr" hidden></div>
+  <h2 class="sec-h" id="todayH">النهارده</h2>
+  <a class="qcard" id="q-chap" href="/chapter/"><span class="tk">إصحاح اليوم</span><span class="tv" id="t-chap-v">افتح الخطة</span><span class="chev" aria-hidden="true">‹</span></a>
+
+  <div id="home">
+    <div id="reading" hidden aria-hidden="true"></div>
+
+    <a id="resume" class="resume" hidden href="/chapter/">
+      <span class="rk">تابع القراءة</span>
+      <span class="rv" id="resume-v"></span>
+      <span class="chev" aria-hidden="true">‹</span>
+    </a>
+
+    <section class="today" aria-labelledby="todayH">
+      <div class="tgrid">
+        <a class="tcard" id="t-saint" href="/saints/#/today"><span class="tk">قديس اليوم</span><span class="tv">سير وتذكارات</span></a>
+        <a class="tcard" id="t-kap" href="/kapsulat/#/today"><span class="tk">كبسولة اليوم</span><span class="tv">لنيافة الأنبا بنيامين</span></a>
+        <a class="tcard" id="t-tam" href="/katamares/"><span class="tk">تأمل اليوم</span><span class="tv">قراءات القطمارس</span></a>
+        <a class="tcard wide" id="q-hour" href="/agpeya/"><span class="tk" id="q-hour-l">صلاة الساعة</span><span class="tv">تفتح في الأجبية</span></a>
+      </div>
+    </section>
+
+    <section class="mods" aria-labelledby="modsH">
+      <h2 class="sec-h" id="modsH">كل الأقسام</h2>
+
+      <p class="grp" id="g-preaching">العظات</p>
+      <div class="mlist g2" aria-labelledby="g-preaching">
+        <a class="mrow" href="/katamares/"><img src="/icons/t-taamolat.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">عظات يومية</span><span class="sd">قراءات اليوم ونقاط للتأمل</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/occasions/"><img src="/icons/t-occasions.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">عظات مناسبات</span><span class="sd">الأعياد والمناسبات</span></span><span class="chev" aria-hidden="true">‹</span></a>
+      </div>
+
+      <p class="grp" id="g-daily">التعليم اليومي</p>
+      <div class="mlist g3" aria-labelledby="g-daily">
+        <a class="mrow" href="/chapter/"><img src="/icons/t-chapter.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">إصحاح X دقيقة</span><span class="sd">نص الإصحاح وتفسيره</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/saints/"><img src="/icons/card-saints.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">كل الشخصيات</span><span class="sd">شخصيات الكتاب المقدس وسير القديسين</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">كبسولات روحية <span class="tag">أرشيف</span></span><span class="sd">أرشيف كبسولات نيافة الأنبا بنيامين</span></span><span class="chev" aria-hidden="true">‹</span></a>
+      </div>
+
+      <p class="grp" id="g-prayer">الصلوات</p>
+      <div class="mlist g2" aria-labelledby="g-prayer">
+        <a class="mrow" href="/agpeya/"><img src="/icons/card-agpeya.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الأجبية</span><span class="sd">الأجبية كاملة</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/khoulagy/"><img src="/icons/card-khoulagy.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الخولاجي</span><span class="sd">الثلاث قداسات وصلوات القسم</span></span><span class="chev" aria-hidden="true">‹</span></a>
+      </div>
+
+      <p class="grp" id="g-doctrine">العقيدة والدفاع</p>
+      <div class="mlist g2" aria-labelledby="g-doctrine">
+        <a class="mrow" href="/bida3/"><img src="/icons/card-bida3.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">بدع وهرطقات</span><span class="sd">العقيدة والبدع والهرطقات والرد الأرثوذكسي</span></span><span class="chev" aria-hidden="true">‹</span></a>
+        <a class="mrow" href="/defa3iyat/"><img src="/icons/card-defa3iyat.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الدفاعيات</span><span class="sd">شبهات وردود على اعتراضات الإيمان</span></span><span class="chev" aria-hidden="true">‹</span></a>
+      </div>
+    </section>
+
+    <nav class="secondary" aria-label="عن البيت ومصادره">
+      <button type="button" class="slink" data-about="top">عن التطبيق</button>
+      <button type="button" class="slink" data-about="sup">الإشراف</button>
+      <button type="button" class="slink" data-about="src">المصادر</button>
+      <a class="slink" href="/privacy/">الخصوصية</a>
+    </nav>
+  </div>
+
+  <script>/* استعادة فورية لحالة البحث من مدخل الهيستوري — قبل أي سكربت خارجي.
+     كانت الحالة بترجع بعد ~٤ ثواني لأن entry.js بيستنى books.json؛ اللقطة هنا بترسم فورًا. */
+  (function () {
+    try {
+      var st = history.state, snap = null;
+      if (st && st.h3q && st.h3html) snap = st;
+      else {
+        /* مدخل التاريخ بيرجع فاضي بعد الروحة والرجوع من /chapter/، فالنسخة المرآة في
+           مساحة الجلسة هي المرجع — بس في حالة رجوع (back_forward)، ومش أقدم من نص ساعة. */
+        var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+        if (nav.type === 'back_forward') {
+          var raw = sessionStorage.getItem('hub3-last-search.v1');
+          if (raw) {
+            var m = JSON.parse(raw);
+            if (m && m.q && m.html && Date.now() - (+m.at || 0) < 1800000) snap = { h3q: m.q, h3html: m.html };
+          }
+        }
+      }
+      if (!snap) return;
+      var q = document.getElementById('q'), sr = document.getElementById('sr'), home = document.getElementById('home');
+      if (!q || !sr || !home) return;
+      q.value = snap.h3q;
+      var c = document.getElementById('qc'); if (c) c.hidden = !snap.h3q;
+      sr.innerHTML = snap.h3html;
+      sr.hidden = false; home.hidden = true;
+      document.documentElement.setAttribute('data-h3restored', '1');
+    } catch (e) { }
+  })();
+  </script>
+
+  <nav class="tabbar" id="tabbar" aria-label="التنقل الرئيسي">
+    <a class="tb" href="/" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.5 10v9h11v-9"/></svg><span>الرئيسية</span></a>
+    <a class="tb" href="/chapter/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>الكتاب المقدس</span></a>
+    <button class="tb" type="button" id="prayerBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheetPrayer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7 8.5h10"/><path d="M5 20.5h14"/></svg><span>الصلوات</span></button>
+    <button class="tb" type="button" id="moreBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheetMore"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg><span>المزيد</span></button>
+  </nav>
+
+</div></div>
+
+<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمته</p></footer>
+<noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+
+<div class="sheetwrap" id="sheetPrayer" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetPrayerH">
+    <div class="sheet-h"><h2 id="sheetPrayerH">الصلوات</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <a class="mrow" href="/agpeya/"><img src="/icons/card-agpeya.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الأجبية</span><span class="sd">صلوات الساعات السبع وصلاتَي الستار ونصف الليل</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/khoulagy/"><img src="/icons/card-khoulagy.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الخولاجي</span><span class="sd">الثلاث قداسات وصلوات القسم</span></span><span class="chev" aria-hidden="true">‹</span></a>
+  </div>
+</div>
+
+<div class="sheetwrap" id="sheetMore" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetMoreH">
+    <div class="sheet-h"><h2 id="sheetMoreH">المزيد</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <a class="mrow" href="/katamares/"><img src="/icons/t-taamolat.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">عظات يومية</span><span class="sd">قراءات اليوم ونقاط للتأمل</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/occasions/"><img src="/icons/t-occasions.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">عظات مناسبات</span><span class="sd">الأعياد والمناسبات</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/saints/"><img src="/icons/card-saints.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">كل الشخصيات</span><span class="sd">شخصيات الكتاب المقدس وسير القديسين</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/kapsulat/"><img src="/icons/1-t-kapsula.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">كبسولات روحية</span><span class="sd">أرشيف كبسولات نيافة الأنبا بنيامين</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/bida3/"><img src="/icons/card-bida3.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">بدع وهرطقات</span><span class="sd">العقيدة والبدع والهرطقات والرد الأرثوذكسي</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/defa3iyat/"><img src="/icons/card-defa3iyat.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">الدفاعيات</span><span class="sd">شبهات وردود على اعتراضات الإيمان</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <a class="mrow" href="/chapter/"><img src="/icons/t-chapter.webp" alt="" width="48" height="48"><span class="mtxt"><span class="nm">إصحاح X دقيقة</span><span class="sd">نص الإصحاح وتفسيره</span></span><span class="chev" aria-hidden="true">‹</span></a>
+    <div class="sheet-f"><button type="button" class="slink" data-about="top">عن التطبيق</button><a class="slink" href="/privacy/">الخصوصية</a></div>
+  </div>
+</div>
+
+<script src="/hdr.js"></script>
+<script>/* تجربة: الملفات النسبية تُقرأ من الجذر لأن الصفحة على مسار تجريبي */
+(function(){var f=window.fetch;window.fetch=function(u,o){try{if(typeof u==='string'&&!/^(https?:|\/|data:|blob:)/.test(u))u='/'+u;}catch(e){}return f.call(this,u,o)}})();
+</script>
+<script src="/katamares/coptic.js"></script>
+<script src="/katamares/seasons.js"></script>
+<script src="/refsearch.js?v=hub3-20261224-193706"></script>
+<script src="/entry.js?v=hub3-20261224-193706"></script>
+<script src="/hub3.js?v=hub3-20261224-193706" defer></script>
+<script src="/appbar.js" defer></script>
+<script src="/boot-guard.js" defer></script>
+<script src="/update-pill.js?v=20261226-1000" defer></script>
+<script src="/offline-warm.js?v=hub-20261222-113127" defer></script>
+<footer><a href="/privacy/">الخصوصية</a></footer>
+
+<script src="/sw-boot.js?v=20261225-2340" defer></script>
+<script id="b13-saintname">
+/* «قديس اليوم» = اسم أول مدخل في سنكسار اليوم القبطي (نفس بيانات تطبيق القديسين).
+   الخريطة مطبوخة جوّه الصفحة (٣٦٦ يوم) عشان تتغيّر كل يوم من غير نت ولا طلب شبكة.
+   لو اليوم مش موجود أو حصل خطأ، السطر يفضل زي ما هو في الـHTML: «سير وتذكارات». */
+(function(){
+  try{
+    var M={"1-1":"عيد النيروز","1-2":"يوحنا المعمدان","1-3":"مجمع الإسكندرية","1-4":"يشوع بن نون","1-5":"صوفيا","1-6":"أشعياء النبي","1-7":"البابا ديوسقوروس","1-8":"موسى النبي","1-9":"الأنبا بيسورة","1-10":"يوأنس المصري وزملائه","1-11":"واسيليدس الوزير","1-12":"رئيس الملائكة ميخائيل","1-13":"أعجوبة باسيليوس الكبير","1-14":"العمودي","1-15":"إسطفانوس","1-16":"القيامة بأورشليم","1-17":"عيد الصليب المجيد","1-18":"ثاني عيد الصليب","1-19":"ثالث أيام الصليب","1-20":"ثاؤبستي","1-21":"والدة الإله مريم","1-22":"كوتلاس وأكسوا وتاتاس","1-23":"أونانيوس وأندراوس أخيه","1-24":"كودارتوس أحد السبعين","1-25":"نياحة يونان النبي","1-26":"بشارة ميلاد يوحنا","1-27":"اسطاثيوس وولديه وزوجته","1-28":"ابادير وإيراني أخته","1-29":"الأعياد السيدية الكبرى","1-30":"معجزة أثناسيوس الرسولي","2-1":"أنسطاسيه","2-2":"ساويرس بطريرك أنطاكية","2-3":"البابا سيمون الثاني","2-4":"واخس رفيق سرجيوس","2-5":"بولس بطريرك القسطنطينية","2-6":"حنة أم صموئيل","2-7":"الأنبا بولا الطموهي","2-8":"مطرا","2-9":"البابا أومانيوس","2-10":"سرجيوس رفيق واخس","2-11":"يعقوب بطريرك أنطاكية","2-12":"رئيس الملائكة ميخائيل","2-13":"زكريا الراهب","2-14":"فيلبس أحد السبعة","2-15":"بندلائيمون الطبيب","2-16":"البابا أغاثون","2-17":"البابا ديوسقوروس الثاني","2-18":"البابا ثاؤفيلس","2-19":"ثاؤفيلس وزوجته","2-20":"يوحنا القصير","2-21":"تذكار والدة الإله","2-22":"لوقا الإنجيلي","2-23":"ديونيسيوس أسقف كورنثوس","2-24":"إيلاريون الكبير الراهب","2-25":"أبيب صديق أبوللو","2-26":"تيمون أحد السبعين","2-27":"مكاريوس أسقف قاو","2-28":"مركيانوس ومركوريوس","2-29":"الأعياد السيدية الكبرى","2-30":"رأس مار مرقس","3-1":"كليوباس تلميذ عمواس","3-2":"البابا بطرس الثالث","3-3":"أثناسيوس وأخته إيريني","3-4":"يوحنا ويعقوب بفارس","3-5":"رأس لونجينوس الجندي","3-6":"أثرية العذراء بالمحرق","3-7":"مار جرجس الروماني","3-8":"الأربعة مخلوقات الحية","3-9":"مجمع نيقية الأول","3-10":"العذارى الخمسين وأمهن","3-11":"حنة أم العذراء","3-12":"رئيس الملائكة ميخائيل","3-13":"رئيس الملائكة جبرائيل","3-14":"مرتينوس أسقف ثراكي","3-15":"مار مينا العجائبي","3-16":"بدء صوم الميلاد","3-17":"يوحنا ذهبي الفم","3-18":"فيلبس الرسول","3-19":"سرجيوس وواخس بالرصافة","3-20":"البابا إنيانوس","3-21":"والدة الإله مريم","3-22":"قزمان ودميان وإخوتهما","3-23":"كرنيليوس قائد المائة","3-24":"الأربعة والعشرين قسيساً","3-25":"مرقوريوس أبي سيفين","3-26":"بالاريانوس وأخيه تيبورينوس","3-27":"يعقوب الفارسي المقطع","3-28":"صرابامون أسقف نيقيوس","3-29":"الأعياد السيدية الكبرى","3-30":"مكاريوس","4-1":"البابا يوأنس الثالث","4-2":"أباهور الراهب","4-3":"دخول العذراء الهيكل","4-4":"أندراوس الرسول","4-5":"ناحوم النبي","4-6":"إبرآم بن زرعة","4-7":"متاؤس الفاخوري","4-8":"إيسي وتكلا أخته","4-9":"بيمن","4-10":"نيقولاوس أسقف مورا","4-11":"الأنبا بيجيمي","4-12":"رئيس الملائكة ميخائيل","4-13":"رئيس الملائكة رافائيل","4-14":"بهنام وسارة أخته","4-15":"غريغوريوس بطريرك الأرمن","4-16":"جدعون قاضي إسرائيل","4-17":"لوكاس العمودي","4-18":"تيطس أسقف كريت","4-19":"البابا غبريال السادس","4-20":"حجي النبي","4-21":"والدة الإله مريم","4-22":"الملاك غبريال المبشر","4-23":"داود النبي والملك","4-24":"أغناطيوس أسقف أنطاكية","4-25":"الأنبا يحنس كاما","4-26":"أنسطاسيه","4-27":"بساده أسقف أبصاي","4-28":"برمون عيد الميلاد","4-29":"عيد الميلاد المجيد","4-30":"يوأنس قمص شيهيت","5-1":"إسطفانوس رئيس الشمامسة","5-2":"البابا ثاؤناس","5-3":"أطفال بيت لحم","5-4":"يوحنا الإنجيلي","5-5":"أوساغينوس الجُندي","5-6":"عيد الختان المجيد","5-7":"سلفستروس بابا روما","5-8":"عودة رأس مرقس","5-9":"أبرآم رفيق جاورجي","5-10":"برمون عيد الغطاس","5-11":"عيد الغطاس المجيد","5-12":"ثاني عيد الغطاس","5-13":"عرس قانا الجليل","5-14":"أرشليدس الراهب","5-15":"عوبديا النبي","5-16":"فيلوثيئوس","5-17":"دوماديوس أخو مكسيموس","5-18":"يعقوب أسقف نصيبين","5-19":"أعضاء أباهور وبيسوري","5-20":"بروخورس أحد السبعين","5-21":"والدة الإله مريم","5-22":"الأنبا أنطونيوس","5-23":"تيموثاوس أسقف أفسس","5-24":"مريم الحبيسة الناسكة","5-25":"بطرس العابد","5-26":"شيوخ شيهيت الشهداء","5-27":"رئيس الملائكة سوريال","5-28":"الأنبا كاؤو","5-29":"أكساني","5-30":"بيستيس وهلبيس وأغابي","6-1":"المجمع المسكوني الثاني","6-2":"بولا أول السواح","6-3":"يعقوب الراهب","6-4":"أغابوس أحد السبعين","6-5":"نقل شيوخ شيهيت","6-6":"أباكير ويوحنا والعذارى","6-7":"البابا ألكسندروس الثاني","6-8":"دخول المسيح الهيكل","6-9":"برسوما أب السريان","6-10":"فيلو أسقف فارس","6-11":"يوأنس الثالث عشر","6-12":"رئيس الملائكة ميخائيل","6-13":"سرجيوس الأتريبي","6-14":"ساويرس بطريرك أنطاكية","6-15":"بفنوتيوس الراهب","6-16":"اليصابات أم يوحنا","6-17":"مينا الراهب","6-18":"ملاتيوس","6-19":"نقل أعضاء مرتيانوس","6-20":"البابا بطرس الثاني","6-21":"والدة الإله مريم","6-22":"ماروتا أسقف ميافرقين","6-23":"أوسابيوس بن واسيليدس","6-24":"أغابيطوس الأسقف","6-25":"فليمون وأبفية وارخبس","6-26":"هوشع النبي","6-27":"أوسطاسيوس بطريرك أنطاكية","6-28":"نقل أعضاء تادرس","6-29":"بوليكاربوس أسقف سميرنا","6-30":"رأس يوحنا المعمدان","7-1":"مقرونيوس وتكلا","7-2":"الأنبا مكراوي الأسقف","7-3":"البابا قسما","7-4":"مجمع بني عمر","7-5":"الأنبا صرابامون","7-6":"ديوسقوروس أيام العرب","7-7":"فليمون وأبلانيوس","7-8":"متياس الرسول","7-9":"كولن","7-10":"ظهور الصليب المجيد","7-11":"باسيليوس أسقف أورشليم","7-12":"رئيس الملائكة ميخائيل","7-13":"الأربعين شهيداً بسبسطية","7-14":"أوجانيوس وأغانورس ووالنديوس","7-15":"سارة الراهبة","7-16":"العذراء مريم بشبرا","7-17":"لعازر حبيب الرب","7-18":"إيسوذوروس رفيق سنا","7-19":"أرسطوبولس أحد السبعين","7-20":"البابا خائيل الثالث","7-21":"والدة الإله مريم","7-22":"كيرلس أسقف أورشليم","7-23":"دانيال النبي","7-24":"ظهور العذراء بالزيتون","7-25":"فريسكا أحد السبعين","7-26":"براكسيا العذراء","7-27":"صلب ربنا يسوع","7-28":"الإمبراطور قسطنطين الكبير","7-29":"عيد البشارة المجيد","7-30":"الملاك جبرائيل المبشر","8-1":"سلوانس الراهب","8-2":"خرستوفورس","8-3":"البابا ميخائيل الثاني","8-4":"بقطر وأكاكيوس وداكيوس","8-5":"حزقيال النبي","8-6":"مريم المصرية","8-7":"يواقيم والد العذراء","8-8":"أغابي وإيريني وشيونيه","8-9":"الأنبا زوسيما القس","8-10":"إيساك تلميذ أبُلوس","8-11":"ثيئودورا","8-12":"رئيس الملائكة ميخائيل","8-13":"يشوع ويوسف","8-14":"البابا مكسيموس","8-15":"أغابوس أحد السبعين","8-16":"أنتيباس أسقف برغامس","8-17":"يعقوب الكبير الرسول","8-18":"أرسانيوس تلميذ سوسنيوس","8-19":"سمعان الأرمني","8-20":"ببنوده من دندرة","8-21":"والدة الإله مريم","8-22":"البابا ألكسندروس الأول","8-23":"جورجيوس العظيم الشهيد","8-24":"سنا رفيق إيسوذوروس","8-25":"سارة وولديها","8-26":"سوسنيوس ومعه 1100","8-27":"بقطر بن رومانوس","8-28":"ميليوس الناسك","8-29":"الأعياد السيدية الكبرى","8-30":"مار مرقس الرسول","9-1":"ميلاد العذراء مريم","9-2":"أيوب الصديق","9-3":"ياسون أحد السبعين","9-4":"البابا يوأنس الأول","9-5":"إرميا النبي","9-6":"إسحاق الدفراوي","9-7":"البابا أثناسيوس الرسولي","9-8":"صعود ربنا يسوع","9-9":"هيلانة الملكة","9-10":"الثلاثة فتية القديسين","9-11":"الأنبا بفنوتيوس","9-12":"رئيس الملائكة ميخائيل","9-13":"أرسانيوس معلم الملوك","9-14":"الأنبا باخوميوس","9-15":"سمعان الغيور الرسول","9-16":"يوحنا الإنجيلي","9-17":"إبيفانيوس أسقف قبرص","9-18":"عيد العنصرة","9-19":"إسحاق قس القلالي","9-20":"جنود الأمير إقلاديوس","9-21":"تذكار والدة الإله","9-22":"أندرونيقوس أحد السبعين","9-23":"ينياس أحد السبعين","9-24":"مجيء المسيح لمصر","9-25":"قلتة الأنصناوي الطبيب","9-26":"توما الرسول","9-27":"لعازر حبيب الرب","9-28":"إبيفانيوس أسقف قبرص","9-29":"الأعياد السيدية الكبرى","9-30":"فورس أحد السبعين","10-1":"كاربوس أحد السبعين","10-2":"جسد يوحنا وأليشع","10-3":"اللاديوس الأسقف","10-4":"سينوسيوس","10-5":"يعقوب المشرقي","10-6":"ثيئودوروس الراهب","10-7":"أبسخيرون الجندي القليني","10-8":"العذراء المعروفة بالمحمة","10-9":"صموئيل النبي","10-10":"القس مكسي الشنراوي","10-11":"إقلاديوس","10-12":"رئيس الملائكة ميخائيل","10-13":"الملاك جبرائيل المبشر","10-14":"أباكير وفيلبس ويوحنا","10-15":"مار مينا العجائبي","10-16":"أبي نوفر","10-17":"لاتصون البهنساوي","10-18":"البابا داميانوس","10-19":"جرجس المزاحم","10-20":"أليشع النبي","10-21":"أول كنيسة للعذراء","10-22":"قزمان ودميان وإخوتهما","10-23":"أبانوب","10-24":"الأنبا موسى الأسود","10-25":"البابا بطرس الرابع","10-26":"الملاك غبريال بالنقلون","10-27":"حنانيا الرسول","10-28":"البابا ثاؤدوسيوس","10-29":"الأعياد السيدية الكبرى","10-30":"ميلاد يوحنا المعمدان","11-1":"أفرونيا الناسكة","11-2":"يهوذا الرسول تداوس","11-3":"البابا كيرلس الرابع","11-4":"أعضاء أباكير ويوحنا","11-5":"بطرس وبولس","11-6":"أولمباس أحد السبعين","11-7":"الأنبا شنودة","11-8":"الأنبا بيشوي","11-9":"سمعان بن حلفي","11-10":"ثاؤدوروس الخمس مدن","11-11":"يوحنا وسمعان","11-12":"رئيس الملائكة ميخائيل","11-13":"بسنتاؤس أسقف فقط","11-14":"بروكونيوس","11-15":"مار أفرام السرياني","11-16":"يوحنا ذهبي الإنجيل","11-17":"أوفيمية","11-18":"يعقوب أخي الرب","11-19":"بضابا وأندراوس وخرستوذولوس","11-20":"تادرس الشطبي الشهيد","11-21":"القديسة العذراء مريم","11-22":"مكاريوس بن واسيليدس","11-23":"لونجينوس القائد","11-24":"أبانوب النهيسي","11-25":"مرقوريوس أبي سيفين","11-26":"يوسف خطيب العذراء","11-27":"ابامون","11-28":"مريم المجدلية","11-29":"الأعياد السيدية الكبرى","11-30":"مرقوريوس وأفرام أخميم","12-1":"أبالي بن يسطس","12-2":"بائيسة","12-3":"سمعان العمودي","12-4":"حزقيا الملك البار","12-5":"يوحنا الجُندي","12-6":"يوليطة المجاهدة","12-7":"بشارة الملاك ليواقيم","12-8":"أليعازر وزوجته سالومي","12-9":"آري الشطانوفي القس","12-10":"بيخبيس","12-11":"مويسيس أسقف أوسيم","12-12":"رئيس الملائكة ميخائيل","12-13":"عيد التجلي المجيد","12-14":"آية البابا ثاؤفيلس","12-15":"مارينا الراهبة","12-16":"إصعاد جسد العذراء","12-17":"يعقوب الجُندي","12-18":"ألكسندروس بطريرك القسطنطينية","12-19":"إعادة جسد مكاريوس","12-20":"فتية أفسس السبعة","12-21":"والدة الإله مريم","12-22":"ميخا النبي","12-23":"ثلاثين ألف بالإسكندرية","12-24":"توما أسقف مرعش","12-25":"بيساريون الكبير","12-26":"مويسيس وسارة أخته","12-27":"بنيامين وأودكسية أخته","12-28":"إبراهيم وإسحاق ويعقوب","12-29":"الأعياد السيدية الكبرى","12-30":"ملاخي النبي","13-1":"أفتيخوس","13-2":"تيطس الرسول","13-3":"رئيس الملائكة روفائيل","13-4":"بيمن المتوحد","13-5":"عاموس النبي","13-6":"شكر إلى الله"};
+    var EPOCH=103605;
+    function coptic(y,m,d){
+      var cum=[0,31,59,90,120,151,181,212,243,273,304,334];
+      var py=y-1, gLeap=(y%4===0&&y%100!==0)||y%400===0;
+      var n=py*365+Math.floor(py/4)-Math.floor(py/100)+Math.floor(py/400)+cum[m-1]+(m>2&&gLeap?1:0)+d;
+      var cy=Math.floor((4*(n-EPOCH)+1463)/1461);
+      var cToDay=function(yy,mm,dd){return EPOCH-1+365*(yy-1)+Math.floor(yy/4)+30*(mm-1)+dd};
+      return {m:Math.floor((n-cToDay(cy,1,1))/30)+1, d:n-cToDay(cy,Math.floor((n-cToDay(cy,1,1))/30)+1,1)+1};
+    }
+    var now=new Date();
+    var c=coptic(now.getFullYear(),now.getMonth()+1,now.getDate());
+    var name=M[c.m+'-'+c.d];
+    var el=document.querySelector('#t-saint .tv');
+    if(name && el) el.textContent=name;
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

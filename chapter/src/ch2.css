@@ -1,0 +1,59 @@
+/* ch2 — إصحاح: بيكر المفسّرين من دوائر 73px لحبّات بعرض المحتوى
+   بيدخل بعد آخر شيت في التطبيق. النص مش متغيّر هنا — الشكل بس. */
+
+/* الحاوية: من grid بأعمدة متساوية إلى flex بيلتفّ */
+html body #app#app#app#app#app#app#app .tfwho{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  grid-template-columns:none!important;
+  grid-auto-rows:auto!important;
+  margin:10px 0!important;
+  padding:0!important;
+}
+
+/* الحبّة: عرضها بعرض كلامها، 44px ارتفاعًا على الأقل، والاسم يلفّ سطرين بحد أقصى */
+html body #app#app#app#app#app#app#app .tfwho .who{
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  flex:0 1 auto!important;
+  height:auto!important;
+  min-height:44px!important;
+  padding:8px 14px!important;
+  border-radius:999px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  font-size:min(calc(12.5px * var(--z,1)),13.5px)!important;
+  line-height:1.3!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+
+/* زر «الباقي» ياخد سطر كامل لوحده */
+html body #app#app#app#app#app#app#app .tfwho .who[data-tfmore]{
+  flex:1 1 100%!important;
+  padding:8px 12px!important;
+  font-size:min(calc(13px * var(--z,1)),14px)!important;
+}
+html body #app#app#app#app#app#app#app .tfwho .who[hidden]{
+  display:none!important;
+}
+
+/* الاسم الكامل لو ظهر جوّه الحبّة (نسخة .tfwn): سطر تحتي خفيف */
+html body #app#app#app#app#app#app#app .tfwho .who .tfwn{
+  display:block!important;
+  font-size:min(calc(10.5px * var(--z,1)),11.5px)!important;
+  font-weight:400!important;
+  opacity:.85!important;
+  line-height:1.25!important;
+  margin-top:2px!important;
+}

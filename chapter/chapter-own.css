@@ -1,0 +1,204 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   v2 · قاعدة «الأزرار بيضاء» — ٢٣ ديسمبر ٢٠٢٦
+   قاعدة أبونا القائمة (١٤ ديسمبر): «جميع الأزرار أبيض، ممنوع العنابي نهائياً».
+   مفيش تعبئة عنابي على أي عنصر بيتضغط. النص نبيتي، والحد ذهبي hairline.
+   الحالة المختارة تتفرّق بالحد: العادي ١px، المختار ٢px — مفيش تغيير تعبئة.
+   المقاسات ما بتتغيّرش: كلهم box-sizing:border-box، فزيادة الحد ١px بتتقاصّ
+   من الحشو (padding بيقلّ ٠٫٥px من كل ناحية) عشان الارتفاع يفضل ٤٤px+.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ١) التاب المختار — كان تعبئة عنابي كاملة */
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs .btn.tabt.on,
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs.booktabs .btn.tabt.on,
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs:not(.booktabs) .btn.tabt.on{
+  background:var(--paper,#FFFFFF)!important;
+  background-image:none!important;
+  color:var(--wine,#672035)!important;
+  -webkit-text-fill-color:var(--wine,#672035)!important;
+  border:2px solid var(--gold,#795514)!important;
+  box-shadow:none!important;
+  padding:3px 7px!important;
+}
+/* التاب العادي: حد ذهبي hairline ١px (كان --hair الرمادي) */
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs .btn.tabt:not(.on),
+html[data-ui="v2"] body #app#app#app#app#app#app .tabs.booktabs .btn.tabt:not(.on){
+  border:1px solid var(--gold,#795514)!important;
+  background:var(--paper,#FFFFFF)!important;
+  color:var(--wine,#672035)!important;
+  -webkit-text-fill-color:var(--wine,#672035)!important;
+}
+
+/* ٢) زرار «التالي / السابق» — كان تعبئة عنابي كاملة على .nx */
+html[data-ui="v2"] body #app#app#app#app#app#app .btn.nav.navc,
+html[data-ui="v2"] body #app#app#app#app#app#app .btn.nav.navc.nx{
+  background:var(--paper,#FFFFFF)!important;
+  background-image:none!important;
+  color:var(--wine,#672035)!important;
+  -webkit-text-fill-color:var(--wine,#672035)!important;
+  border:1.5px solid var(--gold,#795514)!important;
+  box-shadow:none!important;
+}
+
+/* ٣) شيب المفسّر المختار (.who.on) — عبر توكناته */
+html[data-ui="v2"]{
+  --gc-btn-on-bg:#FFFFFF;
+  --gc-btn-on-ink:#672035;
+}
+html[data-ui="v2"][data-theme="dark"]{
+  --gc-btn-on-bg:#24201E;
+  --gc-btn-on-ink:#FFB5C4;
+}
+html[data-ui="v2"] body #app#app#app#app#app#app .tfwho .who.on,
+html[data-ui="v2"] body #app#app#app#app#app#app #tfwsh .tfws .who.on,
+html[data-ui="v2"] body #app#app#app#app#app#app .who.on{
+  background:var(--gc-btn-on-bg)!important;
+  color:var(--gc-btn-on-ink)!important;
+  -webkit-text-fill-color:var(--gc-btn-on-ink)!important;
+  border:2px solid var(--gold,#795514)!important;
+  box-shadow:none!important;
+}
+
+/* ٤) شيب الإصحاح المقروء (a.chchip.r) — كان تعبئة عنابي */
+html[data-ui="v2"] body #app#app#app#app#app#app a.chchip.r,
+html[data-ui="v2"] body #app#app#app#app#app#app a.chchip.r:visited{
+  background:var(--paper,#FFFFFF)!important;
+  color:var(--wine,#672035)!important;
+  -webkit-text-fill-color:var(--wine,#672035)!important;
+  border:1px solid var(--gold,#795514)!important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v2 · الستارة وقت القراءة — ٢٣ ديسمبر ٢٠٢٦ (اختيار أبونا: ٢)
+   وقت القراءة: التابات تنزلق بره ويفضل الشريط النبيتي ٥٦px (٦٫٦٪ عند ٣٩٠،
+   ٩٫٩٪ عند ٣٢٠ — تحت ١٦٪). وقت السكون أو الطلوع لفوق: الكتلة كاملة ١٥٨px.
+   الحركة transform مش display:none، فمفيش إعادة تخطيط ولا قفزة في المحتوى.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-ui="v2"] main > .tabs,
+html[data-ui="v2"] .tabs{
+  transition:transform .18s ease,opacity .18s ease!important;
+  will-change:transform;
+}
+/* النزول للقراءة: appbar.js بيحط .appbar-hidden على html — التابات بتنزلق بره */
+html[data-ui="v2"].appbar-hidden main > .tabs,
+html[data-ui="v2"].appbar-hidden .tabs{
+  transform:translateY(-115%)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+/* الشريط النبيتي ما بيختفيش وقت القراءة — بيفضل ٥٦px */
+html[data-ui="v2"] header.top[data-appbar],
+html[data-ui="v2"].appbar-hidden header[data-appbar],
+html[data-ui="v2"].appbar-hidden #app header[data-appbar],
+html[data-ui="v2"].appbar-hidden #app header.top[data-appbar]{transform:none!important}
+/* شريط الرجوع الرفيع مكانه كان لما الستارة تختفي كلها؛ دلوقتي مبتختفيش */
+html[data-ui="v2"] .appbar-chip{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  html[data-ui="v2"] .tabs{transition:none}
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   قرار أبونا (٢٣/١٢ ٨:٥٧ م): نص الآية نبيتي نهارًا في إصحاح.
+   كان أسود (rgb(0,0,0))، ورقم الآية كان نبيتي بس. التوكن --c-verse موجود في
+   shared/ui/tokens.css (#800020 نهارًا · #e39bb0 ليلًا = القيمة الليلية الحالية،
+   فالصفر تغيير في الليلي).
+   ══════════════════════════════════════════════════════════════════════════ */
+html body #app#app#app#app#app#app#app #vlist .v,
+html body #app#app#app#app#app#app#app .cd-b .v{
+  color:var(--c-verse,#8e1b3a)!important;
+  -webkit-text-fill-color:var(--c-verse,#8e1b3a)!important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   قرار أبونا (٢٣/١٢ ٨:٥٧ م): ستارة إصحاح تبدأ متقلّصة من أول فتحة.
+   الصفحة بتفتح على ٥٦px (٦٫٦٪ عند ٣٩٠ · ٩٫٩٪ عند ٣٢٠) والتابات بتنزل مع
+   أول طلوع لفوق. التمييز بـtransform + opacity مش display:none.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-ui="v2"][data-reading="1"] main > .tabs,
+html[data-ui="v2"][data-reading="1"] .tabs{
+  transform:translateY(-115%)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+
+/* ---- R2 (الموجة الرابعة): شبكة الإصحاحات ----
+   ٣ أعمدة على الموبايل، ومن ٣٦٠px auto-fit بحد أدنى ٩٢px للبلاطة. */
+html body #app#app#app#app .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (min-width:360px){
+  html body #app#app#app#app .grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))!important}
+}
+html body #app#app#app#app .grid > .card{min-height:92px}
+
+/* R2: شريط التنزيل العايم تحت ما يغطّيش المحتوى — بنحجز مساحته */
+body:has(#syncbar.on){padding-bottom:88px!important}
+/* R2: شريط الأوفلاين تحت الهيدر اللاصق بمسافة */
+#offlinebar{position:sticky!important;z-index:9998!important}
+
+/* R2: سطر حالة اليوم ثابت الارتفاع — إخفاء زر التعليم ما يغيّرش المسافة بين الكارت وصف الأدوات */
+#planstrip .pstatus{min-height:26px;display:block;line-height:1.6}
+
+/* R2: في وضع القارئ، رأس التطبيق بيتشال والقارئ هو اللي بيحمل العنوان */
+html[data-chreader="1"] header.top{display:none!important}
+
+/* R2: في وضع القارئ، الـhost بياخد الشاشة كلها (main عنده ٢٦px فوق فـ100dvh كانت بتطلّع شريط الأدوات تحت الشاشة) */
+html[data-chreader="1"] #brHost{position:fixed;inset:0;z-index:2147481000;height:100dvh;overflow:hidden}
+html[data-chreader="1"] #brHost > .br-shell{height:100%!important}
+/* R2: تابّات النص/الخلفية/التفسير بقت محتوى جوه المقال، فما ينفعش appbar.js يخبّيها مع الـUI */
+html[data-chreader="1"] body .tabs{transform:none!important;opacity:1!important;pointer-events:auto!important;position:static!important}
+/* R2: main بيتحرّك ٩px (translateY) وده بيزحّ القارئ الثابت — بنصفّره في وضع القارئ */
+html[data-chreader="1"] #app main{transform:none!important}
+/* R2: تذييل الموقع بيتسرّب فوق سطح القراءة (position:sticky) — بنخفيه في وضع القارئ */
+html[data-chreader="1"] footer.appcredit{display:none!important}
+
+/* R2 (البند ٢): عمود التفسير الجانبي من ١٢٨٠px — كل عمود ٤٤٠px على الأقل */
+html[data-chp-panes="1"] .chp-panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:6px;width:100%}
+html[data-chp-panes="1"] .chp-pane{min-width:0;border-radius:18px;padding:4px 2px}
+html[data-chp-panes="1"] .chp-pane:focus-visible{outline:3px solid var(--br-accent,#76263A);outline-offset:4px}
+html[data-chp-panes="1"] .chp-pane-x{border-inline-start:1px solid var(--br-line,rgba(0,0,0,.12));padding-inline-start:24px}
+html[data-chreader="1"][data-chp-panes="1"] .br-scroll,html[data-chreader="1"][data-chp-panes="1"] [data-reader] .br-scroll{padding-left:16px!important;padding-right:16px!important}
+html[data-chreader="1"][data-chp-panes="1"] .br-article{max-width:none!important;width:100%!important;margin-inline:auto!important}
+@media (max-width:1279px){
+  /* تحت ١٢٨٠ بنرجع للمبدّل القديم: عمود النص بيتشال والتاب المختار بس هو اللي يظهر */
+  html[data-chp-panes="1"] .chp-panes{display:block}
+  html[data-chp-panes="1"] .chp-pane-t{display:none}
+  html[data-chp-panes="1"] .chp-pane-x{border:0;padding-inline-start:0}
+}
+
+/* ٣:٢٢م — تابّات الإصحاح على الموبايل: الستة كلهم باينين من أول فتحة، ٣×٢ من غير زحلقة.
+   (قاعدة التطبيق القديمة كانت بتعمل ده لـ#app، لكن تابّات القارئ بقت برّه #app.) */
+@media (max-width:600px){
+  html[data-chreader="1"] .tabs:not(.booktabs){
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;
+    overflow:visible!important;
+    overflow-x:visible!important;
+    max-height:none!important;
+    height:auto!important;
+    padding:0 0 2px!important;
+    margin:6px 0 8px!important;
+  }
+  html[data-chreader="1"] .tabs:not(.booktabs) > .btn.tabt{
+    width:auto!important;min-width:0!important;max-width:none!important;
+    height:auto!important;min-height:44px!important;
+    padding:6px 4px!important;font-size:.82em!important;
+  }
+}
+
+/* ٣:٢٥م — الترجمة الإنجليزية (kjvt) كانت بتظهر في القارئ لأن قاعدة الإخفاء متعلّقة بـ#app
+   و#vlist بقى جوه مقال القارئ برّه #app. بنعيد نفس القاعدة في نطاق القارئ. */
+html[data-chreader="1"] .kjvt{display:none!important}
+html[data-chreader="1"] .kjv-on .kjvt{display:inline!important}
+
+/* R2 (البند ٣): ترتيب الفهرس — الصورة المُعتمدة بقت عنصر ثانوي تحت الفهرس، قرب الإسناد */
+#app .codex.cdx-foot{margin-top:22px;margin-bottom:18px!important}
+#app .codex.cdx-foot .cdxphoto{aspect-ratio:16/6;min-height:0;max-height:200px;overflow:hidden}
+#app .codex.cdx-foot .cdxname{font-size:1.02em}
+/* الفاصل بين كارت الصورة وأول سطر إسناد تحته */
+#app .codex.cdx-foot + p.cap{margin-top:22px!important}
+/* كارت الصورة في الآخر بلا خلفية كارت — عشان ما يبانش إن سطر الإسناد جواه */
+#app .codex.cdx-foot{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+
+/* فشل الحفظ: رسالة قصيرة واضحة بدل نجاح كاذب */
+#saveFailToast.savefail{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);max-width:min(92vw,420px);background:#7a1f2b;color:#fff;font-size:14px;font-weight:600;line-height:1.5;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:2147483000;text-align:center}
+#saveFailToast[hidden]{display:none!important}
+html[data-theme="dark"] #saveFailToast.savefail{background:#c2334a;color:#fff}

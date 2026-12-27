@@ -1,0 +1,661 @@
+{
+  "version": 1,
+  "edits": {
+    "11b9ae07025b88504d10e46b1bc02bbcf066aa918c2077c33b13ab1327558ee0": {
+      "cuts": [
+        [
+          0,
+          59
+        ],
+        [
+          60,
+          123
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/07-Sefr-El-Kodah/Tafseer-Sefr-El-Kodah__01-Chapter-04.html"
+    },
+    "627b48d3bb5c0cf8edc8beef593a9fa3ec567c6a5d5f23f8225401b3b3132271": {
+      "cuts": [
+        [
+          66,
+          134
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/07-Sefr-El-Kodah/Tafseer-Sefr-El-Kodah__01-Chapter-06.html"
+    },
+    "b55fd36db5d2a0e9df8823da5f2f274fa8831d525c4a6684f0b256a7e4465c77": {
+      "cuts": [
+        [
+          6,
+          145
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/07-Sefr-El-Kodah/Tafseer-Sefr-El-Kodah__01-Chapter-13.html"
+    },
+    "facc1a810e6c64f5090213016b9c3b996863f540d6c7f7123a7e8251c11981af": {
+      "cuts": [
+        [
+          0,
+          75
+        ],
+        [
+          76,
+          144
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/07-Sefr-El-Kodah/Tafseer-Sefr-El-Kodah__01-Chapter-16.html"
+    },
+    "7aa97764aa82156ae16b8f41cdf3bb03a6c26810f1520c7428874a8dbf0d24aa": {
+      "cuts": [
+        [
+          0,
+          77
+        ],
+        [
+          78,
+          141
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/07-Sefr-El-Kodah/Tafseer-Sefr-El-Kodah__01-Chapter-16.html"
+    },
+    "6dcab71e461df40fa9d27e34384c7df0b5c07c966ff582696d35ccd8f7625e74": {
+      "cuts": [
+        [
+          57,
+          133
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/09-Sefr-Samoil-El-Awal/Tafseer-Sefr-Samuel-El-Awal__01-Chapter-02.html"
+    },
+    "7f8e92a9c5faa27df6b45ba1eb0caff68de01feb1d4dfda9e402b26af0c2d4fd": {
+      "cuts": [
+        [
+          45,
+          112
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/09-Sefr-Samoil-El-Awal/Tafseer-Sefr-Samuel-El-Awal__01-Chapter-02.html"
+    },
+    "36caa23b02e9e272d93dcd01ac2abb6ba8048bbcc918f8c021ade215c599daee": {
+      "cuts": [
+        [
+          18,
+          103
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/09-Sefr-Samoil-El-Awal/Tafseer-Sefr-Samuel-El-Awal__01-Chapter-22.html"
+    },
+    "4489230deeec35b25890d8276aafc0f1ae26bdd187c75100017641fae1145891": {
+      "cuts": [
+        [
+          157,
+          244
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/10-Sefr-Samoel-El-Thany/Tafseer-Sefr-Samo2il-El-Thani__01-Chapter-07.html"
+    },
+    "db4ec84e52283f823ae110833a4c724bab3f96fa3f6a8b5c345c294487226253": {
+      "cuts": [
+        [
+          125,
+          199
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/11-Sefr-Molook-El-Awal/Tafseer-Sefr-Moluk-El-2awal__01-Chapter-10.html"
+    },
+    "130f7a6565aa2e555de19bdf64881b722c2793fe83b7fe9fb6db823fe19ac75a": {
+      "cuts": [
+        [
+          0,
+          76
+        ],
+        [
+          77,
+          151
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/11-Sefr-Molook-El-Awal/Tafseer-Sefr-Moluk-El-2awal__01-Chapter-10.html"
+    },
+    "909ebe09e372b97a1cb340d78a2b219438011c96f02a2d66c0937acbd0bf8f7f": {
+      "cuts": [
+        [
+          72,
+          196
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/15-Sefr-Ezra/Tafseer-Sefr-Ezra__01-Chapter-07.html"
+    },
+    "b8142fbfd725696af2fde2a6f62763aad4cef7da2be071e4bf118bd29b4d57ea": {
+      "cuts": [
+        [
+          4578,
+          4894
+        ],
+        [
+          4895,
+          5240
+        ],
+        [
+          13563,
+          13641
+        ],
+        [
+          13642,
+          13699
+        ],
+        [
+          18281,
+          18354
+        ],
+        [
+          18355,
+          18380
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-03.html"
+    },
+    "c85191a4a456de78001a478d6d9dfaf2c09bdfac4d133674e08c2d42020b80c1": {
+      "cuts": [
+        [
+          5273,
+          5494
+        ],
+        [
+          5495,
+          5716
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-03.html"
+    },
+    "ca5342f10ed558cdebf6f644f671e47739b20a171212f34c1679c4cea62c0f5b": {
+      "cuts": [
+        [
+          2631,
+          2705
+        ],
+        [
+          2706,
+          2731
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-04.html"
+    },
+    "6a22c08e819a102b0cf521f70ff1bfdead9b2e08f959b512173fa84d225e1a86": {
+      "cuts": [
+        [
+          2361,
+          2424
+        ],
+        [
+          2425,
+          2450
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-06.html"
+    },
+    "d9f608c63f454c54ad466b7c0ffb1387d94b193b2586e12cbb3abacc55b4db69": {
+      "cuts": [
+        [
+          9872,
+          10298
+        ],
+        [
+          10299,
+          11005
+        ],
+        [
+          18928,
+          19188
+        ],
+        [
+          19191,
+          19408
+        ],
+        [
+          24429,
+          24497
+        ],
+        [
+          24498,
+          24523
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-06.html"
+    },
+    "9026e0ae70cd07afcf5aa91b2de6523252ddb40d89769e2a9d0642072c8cffef": {
+      "cuts": [
+        [
+          35362,
+          35418
+        ],
+        [
+          35419,
+          35444
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-10.html"
+    },
+    "809ab813d8548d78e2eb092a80db48c2905dd73222e325635dedd9bd848e6365": {
+      "cuts": [
+        [
+          6674,
+          6798
+        ],
+        [
+          6799,
+          6842
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-10.html"
+    },
+    "a19ab98a0a5be2c139515d1073aac5a26875537ecd7fab379707d4745745e05e": {
+      "cuts": [
+        [
+          6791,
+          6942
+        ],
+        [
+          6943,
+          7142
+        ],
+        [
+          29476,
+          29649
+        ],
+        [
+          29650,
+          29842
+        ],
+        [
+          39420,
+          39479
+        ],
+        [
+          39480,
+          39505
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-13.html"
+    },
+    "951728e8eea398a5928155bfbd786f5fbacc0e4fef5fd87877ab6b7b82eff820": {
+      "cuts": [
+        [
+          4321,
+          4504
+        ],
+        [
+          4505,
+          4672
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-13.html"
+    },
+    "7f2b97822ff95f20ecd2b93e104939e06f64ffd6405a15ddff95c00434079845": {
+      "cuts": [
+        [
+          19846,
+          19898
+        ],
+        [
+          19899,
+          19960
+        ],
+        [
+          24341,
+          24499
+        ],
+        [
+          24500,
+          24676
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-17.html"
+    },
+    "f462ef5ed6ce87f5abced32660d5258ff98d9f280c1cc90ea586e659c138ccf4": {
+      "cuts": [
+        [
+          7874,
+          8036
+        ],
+        [
+          8037,
+          8151
+        ],
+        [
+          37873,
+          37979
+        ],
+        [
+          37980,
+          38111
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-18.html"
+    },
+    "415b08da6cd469c54a779476c68783c852a176f4aeab8b1816c8b5f3d9f01d47": {
+      "cuts": [
+        [
+          15155,
+          15231
+        ],
+        [
+          15232,
+          15302
+        ],
+        [
+          23584,
+          23808
+        ],
+        [
+          23809,
+          24009
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-20.html"
+    },
+    "d05ef2b75ef5591037077de162c16e5be5e61dc251c0d8d3f786473f9e0eca4c": {
+      "cuts": [
+        [
+          10886,
+          11188
+        ],
+        [
+          11235,
+          11465
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-22.html"
+    },
+    "8279f347f1aedad725069fa655b457521bf9362cd79f9791f23292bac3055f71": {
+      "cuts": [
+        [
+          19564,
+          19699
+        ],
+        [
+          19700,
+          19724
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-27.html"
+    },
+    "3190d1c12ebb8f316fdfcb7eed832a0ad868c8c930f02fc9a2c74e73a91b5379": {
+      "cuts": [
+        [
+          13957,
+          14165
+        ],
+        [
+          14166,
+          14370
+        ],
+        [
+          22902,
+          23126
+        ],
+        [
+          23127,
+          23327
+        ],
+        [
+          48963,
+          49223
+        ],
+        [
+          49226,
+          49443
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-28.html"
+    },
+    "9f26b1e169258bc3286bd1a3874676c11651de05e8251d5ae441db947be2554e": {
+      "cuts": [
+        [
+          6152,
+          6204
+        ],
+        [
+          6205,
+          6266
+        ],
+        [
+          9534,
+          9665
+        ],
+        [
+          9666,
+          9784
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-29.html"
+    },
+    "5ed12f503ee5861772309e4284ed161739e9b01eae097a99c6d38622f07b8e1d": {
+      "cuts": [
+        [
+          7047,
+          7099
+        ],
+        [
+          7100,
+          7161
+        ],
+        [
+          47489,
+          47609
+        ],
+        [
+          47675,
+          47781
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-31.html"
+    },
+    "c0f3a53ced19a89194e432a4411e47f03bc0d60ca61c6ef70f397639ac3666f9": {
+      "cuts": [
+        [
+          4049,
+          4310
+        ],
+        [
+          4311,
+          4335
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-32.html"
+    },
+    "bce3c2fe0e410f7c8251feda25c054221fe1492b6627da2ea9f5fda25e6a669a": {
+      "cuts": [
+        [
+          8709,
+          8761
+        ],
+        [
+          8762,
+          8823
+        ],
+        [
+          12023,
+          12063
+        ],
+        [
+          12064,
+          12089
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-33.html"
+    },
+    "c95ed6eb28a6dbf0921176e0f10fc0b9e9db1338f593e8bdb339497c84c01d40": {
+      "cuts": [
+        [
+          8929,
+          9001
+        ],
+        [
+          9002,
+          9027
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-34.html"
+    },
+    "f04d8c21adc1a91b4d80e7282e6c20c4d6bee8b798cfe5ba9211e22a16a9ef39": {
+      "cuts": [
+        [
+          14749,
+          14802
+        ],
+        [
+          14803,
+          14828
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-36.html"
+    },
+    "11546b21f0e7cd6e37bf1de7d97c8e7a5cbbbcd454d2f519ac774345cd261bc2": {
+      "cuts": [
+        [
+          9067,
+          9140
+        ],
+        [
+          9141,
+          9166
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-36.html"
+    },
+    "bc41a687e83cc6e84309e948860fad7cdd3bd29045a453cce1efbb0a439b6ec6": {
+      "cuts": [
+        [
+          3294,
+          3447
+        ],
+        [
+          3448,
+          3647
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/20-Sefr-Ayoub/Tafseer-Sefr-Ayoob__01-Chapter-36.html"
+    },
+    "0e327af9c312f31c4f5d0e1d4d6aac42fbf3c750a8b565d1609df0a0c9d46f63": {
+      "cuts": [
+        [
+          140,
+          184
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/21-Sefr-El-Mazameer/Tafseer-Sefr-El-Mazamir__01-Chapter-067.html"
+    },
+    "dec0b2d08731c3f7d1bcbfa948ee4ecd8dfad897e9e8edba9e076a98c2f4c1e0": {
+      "cuts": [
+        [
+          0,
+          140
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/21-Sefr-El-Mazameer/Tafseer-Sefr-El-Mazamir__01-Chapter-114.html"
+    },
+    "ae95a127a1e645c5299ea38d5a06bad9137a1eac7c8f0835b8cf241b7a6d5c75": {
+      "cuts": [
+        [
+          43,
+          134
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-06.html"
+    },
+    "f73d096243109921cd0586cc54d1a0dc87dfaa3da62bd6b940c72c61568c8201": {
+      "cuts": [
+        [
+          149,
+          576
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-13.html"
+    },
+    "97415a7e83e8f707939cc0a26313f2822018b4333d4af29b159766f792ca8736": {
+      "cuts": [
+        [
+          115,
+          191
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/01-Engeel-Matta/Tafseer-Engil-Mata__01-Chapter-13.html"
+    },
+    "1d6df9961cb3cc64465550e038efad1269bbf7cd60b81aeefbc6ff00e8712e62": {
+      "cuts": [
+        [
+          965,
+          1276
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/08-Resalet-Corenthis-2/Tafseer-Resalat-Koronthians-2__01-Chapter-09.html"
+    },
+    "c5163395da72e24d7faa91b92fc9604b99f827f6ca74fe9d1974e47e471c2090": {
+      "cuts": [
+        [
+          530,
+          707
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-02-New-Testament/Father-Tadros-Yacoub-Malaty/23-Resalat-Youhanna-Al-Oula/Tafsir-Resalat-Youhana-I__01-Chapter-03.html"
+    },
+    "eeb3e16122696d95018b74cd12a72aa5b3f84fd556df2bd24e41d390c72cd21c": {
+      "cuts": [
+        [
+          0,
+          186
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/09-Sefr-Samoil-El-Awal/Tafseer-Sefr-Samuel-El-Awal__01-Chapter-04.html"
+    },
+    "719df79b228d23d650c960c16c2cbb5337ea85b478ad5cf09a7fac5fd9b18d04": {
+      "cuts": [
+        [
+          85,
+          158
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/09-Sefr-Samoil-El-Awal/Tafseer-Sefr-Samuel-El-Awal__01-Chapter-11.html"
+    },
+    "604fc93fecb9d2ce85f02e46dc3dbd9fac35a2cfc2661c02a064564fb532d1f7": {
+      "cuts": [
+        [
+          0,
+          135
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/09-Sefr-Samoil-El-Awal/Tafseer-Sefr-Samuel-El-Awal__01-Chapter-18.html"
+    },
+    "9ebbcb76da507c27540a270f4d2750818dcd6b070d6385c06d3bf6f9b3903027": {
+      "cuts": [
+        [
+          57,
+          135
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/09-Sefr-Samoil-El-Awal/Tafseer-Sefr-Samuel-El-Awal__01-Chapter-19.html"
+    },
+    "8aec6cd12bf11ac6432a4eba662ccdfcdeaeeb9f4f1a310134fa4b96538f4324": {
+      "cuts": [
+        [
+          0,
+          111
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/09-Sefr-Samoil-El-Awal/Tafseer-Sefr-Samuel-El-Awal__01-Chapter-25.html"
+    },
+    "de82ad1f0ea18e7fd76f247f6bc7156bb32440399af1d1634c3ecf4eb2bf81ac": {
+      "cuts": [
+        [
+          4368,
+          4813
+        ],
+        [
+          4814,
+          5179
+        ]
+      ],
+      "source": "https://st-takla.org/pub_Bible-Interpretations/Holy-Bible-Tafsir-01-Old-Testament/Father-Tadros-Yacoub-Malaty/26-Sefr-Yashoue-Ebn-Sirakh/Tafseer-Sefr-Yasho3-Ibn-Sira5__01-Chapter-21.html"
+    }
+  }
+}

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="app-build" content="hub-20261221-1228">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0e3440">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تطبيقاتي">
+<meta name="description" content="كل تطبيقات الموقع في صفحة واحدة: الاسم واللينك وكل تطبيق بيعمل إيه. تعمل بدون إنترنت، وتقدر تضيفها للشاشة الرئيسية.">
+<title>تطبيقاتي — كل التطبيقات في صفحة واحدة</title>
+<link rel="manifest" href="/apps/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/apps/icon-mark-192-v3.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/apps/favicon-48-v3.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/apps/favicon-32-v3.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/apps/favicon-16-v3.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apps/apple-touch-icon-v3.png">
+<link rel="apple-touch-startup-image" href="/apps/apple-touch-icon-v3.png">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --cream:#f5efe3; --cream2:#efe6d4; --ink:#1d2b2f; --muted:#5b6b70;
+  --teal:#0e3440; --maroon:#7a1f2b; --gold:#c8a24a; --card:#FFFFFF;
+  --line:#e2d9c6; --shadow:0 2px 10px rgba(29,43,47,.07);
+  --fs:1;
+}
+html[data-theme="dark"]{
+  /* نفس ألوان ليلي بيت أبويا */
+  --cream:#171310; --cream2:#1e1815; --ink:#efe7db; --muted:#b3a69b;
+  --teal:#d9b36a; --maroon:#d08a97; --gold:#d9b36a; --card:#241d17;
+  --line:#3a3029; --shadow:0 2px 12px rgba(0,0,0,.45);
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;
+  font-size:calc(19.2px * var(--fs)); line-height:1.65;
+  -webkit-text-size-adjust:100%;
+  background-image:radial-gradient(circle at 12% 8%,rgba(200,162,74,.10),transparent 42%),radial-gradient(circle at 88% 0%,rgba(122,31,43,.07),transparent 38%);
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 24px}
+
+/* ---------- header ---------- */
+header.top{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--cream) 92%,transparent);
+  backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.brand{display:flex;align-items:center;gap:9px;min-width:44px;min-height:44px;justify-content:center;font-weight:800;color:var(--teal);font-size:1.02rem}
+html[data-theme="dark"] .brand{color:var(--gold)}
+.brand img{width:30px;height:30px;border-radius:9px}
+.sp{flex:1}
+.tools{display:flex;align-items:center;gap:6px}
+.tools button,.tools a{
+  font:inherit;font-size:.92rem;min-width:44px;height:44px;padding:0 10px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:12px;cursor:pointer;box-shadow:var(--shadow);
+}
+.tools button:active,.tools a:active{transform:scale(.96)}
+.tools svg{width:19px;height:19px;display:block;pointer-events:none}
+.tools #tb .i-moon{display:none}
+html[data-theme="dark"] .tools #tb .i-sun{display:none}
+html[data-theme="dark"] .tools #tb .i-moon{display:block}
+.portal{font-weight:700;color:var(--maroon);white-space:nowrap}
+html[data-theme="dark"] .portal{color:var(--gold)}
+/* شريط علوي في سطر واحد عند الشاشات الضيقة: الأزرار الثلاثة + بيت أبويا جنب بعض، مش تحت بعض */
+@media (max-width:400px){
+  .bar{gap:6px;padding:8px 10px;flex-wrap:nowrap}
+  .brand span{display:none}
+  .brand img{width:28px;height:28px}
+  .tools{gap:5px;flex-wrap:nowrap}
+  .tools button,.tools a{min-width:44px;height:44px;padding:0 9px;font-size:.9rem}
+  .tools svg{width:17px;height:17px}
+}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:26px 6px 6px}
+.hero h1{
+  margin:0 0 6px;font-size:2rem;line-height:1.25;letter-spacing:.2px;
+  color:var(--teal);
+}
+html[data-theme="dark"] .hero h1{color:var(--gold)}
+.hero p{margin:0 auto;max-width:640px;color:var(--muted);font-size:1rem}
+.hero .rule{width:74px;height:3px;margin:14px auto 0;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* ---------- search ---------- */
+.search{position:sticky;top:55px;z-index:20;padding:12px 0 10px;
+  background:linear-gradient(to bottom,var(--cream) 65%,transparent)}
+.search input{
+  width:100%;font:inherit;font-size:1rem;padding:12px 16px;border-radius:16px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  box-shadow:var(--shadow);outline:none;
+}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,162,74,.18)}
+
+/* ---------- sections ---------- */
+h2.sec{
+  display:flex;align-items:center;gap:10px;
+  font-size:1.16rem;margin:26px 2px 12px;color:var(--maroon);
+}
+html[data-theme="dark"] h2.sec{color:var(--gold)}
+h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+h2.sec .n{font-size:.78rem;font-weight:700;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--card)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.card{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;
+  padding:16px 12px 15px;border-radius:22px;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+  min-height:168px;justify-content:flex-start;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(29,43,47,.14);border-color:var(--gold)}
+.card:active{transform:scale(.975)}
+.card .ic{
+  width:76px;height:76px;border-radius:20px;object-fit:cover;
+  background:var(--cream2);border:1px solid var(--line);box-shadow:0 3px 10px rgba(29,43,47,.10);
+}
+.card .nm{font-weight:800;font-size:1.02rem;color:var(--teal);line-height:1.3}
+html[data-theme="dark"] .card .nm{color:var(--gold)}
+.card .ds{font-size:.86rem;color:var(--muted);line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 14px 9px 12px;border-radius:16px;
+  max-width:100%;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  font-weight:700;font-size:.95rem;transition:transform .14s ease,border-color .14s ease;
+}
+.chip:hover{border-color:var(--gold)}
+.chip:active{transform:scale(.97)}
+.chip img{width:38px;height:38px;border-radius:11px;object-fit:cover;background:var(--cream2);border:1px solid var(--line);flex:none}
+.chip span{line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- footer ---------- */
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  text-align:center;color:var(--muted);font-size:.86rem}
+footer a{color:var(--maroon);font-weight:700}
+html[data-theme="dark"] footer a{color:var(--gold)}
+footer .fnote{margin-top:6px}
+
+/* ---------- back to top ---------- */
+#top{
+  position:fixed;inset-inline-start:16px;bottom:18px;z-index:25;
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:1.1rem;cursor:pointer;
+  box-shadow:0 6px 18px rgba(29,43,47,.18);display:none;align-items:center;justify-content:center;
+}
+#top.show{display:flex}
+#top svg{width:20px;height:20px;display:block;pointer-events:none}
+.empty{display:none;text-align:center;color:var(--muted);padding:26px 0}
+.empty.show{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
+
+
+:root{
+  --vc-r-card:18px;
+  --vc-r-icon:24px;
+  --vc-r-icon-sm:18px;
+  --vc-sh-card:0 1px 2px rgba(90,60,30,.06),0 6px 18px rgba(90,60,30,.08);
+  --vc-sh-card-hover:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);
+  --vc-sh-hero:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);
+  --vc-ring:0 0 0 4px rgba(176,141,63,.40),0 8px 20px rgba(90,60,30,.28);
+  --vc-gold:#b08d3f;
+}
+html[data-theme="dark"],html[data-theme="night"],html.dark,html.dark-mode{
+  --vc-sh-card:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);
+  --vc-sh-card-hover:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
+  --vc-sh-hero:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
+  --vc-ring:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.50);
+  --vc-gold:#d9b36a;
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]):not([data-theme="day"]){
+    --vc-sh-card:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);
+    --vc-sh-card-hover:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
+    --vc-sh-hero:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
+    --vc-ring:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.50);
+    --vc-gold:#d9b36a;
+  }
+}
+
+/* ---------- 1) الزوايا والظلال: الكروت والألواح ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .box,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .skelcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .notecard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .aqcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .aqentry,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chchip,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pt,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bd-card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bd-gcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .df-item-card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .df-box,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.row,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.cont,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .item,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .synitem,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .dlrow,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.tile,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.hcell,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .srcbox,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ptbox .pt{
+  border-radius:var(--vc-r-card)!important;
+  box-shadow:var(--vc-sh-card)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bcard:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pcard:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fcard:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.row:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.cont:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.tile:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.hcell:hover{
+  box-shadow:var(--vc-sh-card-hover)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pcard.chpc,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card.hcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .cdxphoto,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ytbox{
+  border-radius:var(--vc-r-card)!important;
+  box-shadow:var(--vc-sh-hero)!important;
+}
+
+/* ---------- 2) الأيقونات: نفس الشكل في كل تطبيق ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) img[src*="icon-192"],
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) img[src*="hub-mark"]{
+  border-radius:var(--vc-r-icon)!important;
+  box-shadow:var(--vc-ring)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card img,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.tile img,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.hcell img,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .tile img{
+  border-radius:var(--vc-r-icon)!important;
+}
+/* الأيقونات الصغيرة داخل كروت المناسبات (52px) */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card img.ph{
+  border-radius:var(--vc-r-icon-sm)!important;
+}
+
+/* الذهبي: اتساب زي ما هو في كل تطبيق — تغييره نزّل التباين تحت 4.5 في تسبيح */
+
+</style><link rel="stylesheet" href="gold.css?v=apps-20261220-2155">
+</head>
+<body>
+<script>/* <<<heal-scope>>>
+ self-heal: لو الصفحة ما رسمتش، بنفصل تسجيل الـSW بتاع تطبيق التطبيقات وبنمسح كاشه هو بس
+ (apps-*) ونعيد التحميل مرة واحدة. مش بنلمس كاشات ولا تسجيلات أي تطبيق تاني
+ على نفس الأصل، ومش بنعمل أي مسح وإحنا أوفلاين. */
+(function(){try{
+ if(sessionStorage.getItem('apps-sh-tried'))return;
+ var BASE=(function(){try{return new URL('./',document.baseURI).href}catch(e){return location.href.replace(/[?#].*$/,'').replace(/[^\/]*$/,'')}})();
+ function ownCaches(){return caches.keys().then(function(ks){return ks.filter(function(k){return k.indexOf('apps-')===0})}).catch(function(){return[]})}
+ function ownRegs(){
+  if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve([]);
+  return navigator.serviceWorker.getRegistrations().then(function(rs){return rs.filter(function(r){
+   if(r.scope===BASE)return true;
+   var bp;try{bp=new URL(BASE).pathname}catch(e){bp='/'}
+   var w=[r.active,r.waiting,r.installing];
+   for(var i=0;i<w.length;i++){var u=w[i]&&w[i].scriptURL;if(u){var p;try{p=new URL(u).pathname}catch(e){p=''};p=p.slice(0,p.lastIndexOf('/')+1);if(p===bp)return true}}
+   return false})}).catch(function(){return[]});
+ }
+ function fail(){
+  if(sessionStorage.getItem('apps-sh-tried'))return;
+  if(navigator.onLine===false)return;
+  sessionStorage.setItem('apps-sh-tried','1');sessionStorage.setItem('apps-sh-reload','1');
+  var done=function(){try{location.reload()}catch(e){}};
+  Promise.all([ownRegs().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})}),
+               ownCaches().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})]).then(done,done);
+ }
+ addEventListener('error',function(ev){var t=ev&&ev.target;if(!t||t===window||!t.tagName)return;
+  var n=(t.tagName||'').toUpperCase();if(n!=='SCRIPT'&&n!=='LINK')return;void 0},true);
+ /* 25 Dec 2026 (owner): removed automatic 5s cache wipe */
+}catch(e){}})();
+/* <<<end heal-scope>>> */
+</script>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/apps/"><img src="/apps/icon-mark-192-v3.webp" alt=""><span>تطبيقاتي</span></a>
+    <span class="sp"></span>
+    <div class="tools">
+      <button id="f-" type="button" aria-label="تصغير الخط" title="تصغير الخط"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 18.4 6 7.6l3.4 10.8"/><path d="M4 14.6h4"/><path d="M13.4 12.4h7"/></svg></button>
+      <button id="f+" type="button" aria-label="تكبير الخط" title="تكبير الخط"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 18.4 6 7.6l3.4 10.8"/><path d="M4 14.6h4"/><path d="M17 9.2v6.4"/><path d="M13.8 12.4h6.4"/></svg></button>
+      <button id="tb" type="button" aria-label="تغيير الوضع" title="الوضع"><svg class="thmico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></g><path class="i-moon" d="M20.6 14.8A8.8 8.8 0 0 1 9.2 3.4 8.9 8.9 0 1 0 20.6 14.8z"/></svg></button>
+      <a class="portal" href="/" aria-label="بيت أبويا" title="بيت أبويا">بيت أبويا</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>تطبيقاتي</h1>
+    <p>كل التطبيقات في صفحة واحدة. اضغط على أي كارت يفتح التطبيق. الصفحة تعمل بدون إنترنت، وتقدر تحفظها في المفضلة أو تضيفها للشاشة الرئيسية.</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="search">
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على تطبيق…" aria-label="بحث في التطبيقات">
+  </div>
+
+  <h2 class="sec">التطبيقات <span class="n">17</span></h2>
+  <div class="grid">
+    <a class="card" href="/khoulagy/" data-name="الخولاجي" data-desc="الثلاث قداسات وصلوات القسم — النص الكامل، يعمل بدون إنترنت"><img class="ic" src="/icons/card-khoulagy.webp" alt="" width="120" height="120"><span class="nm">الخولاجي</span><span class="sd">الثلاث قداسات وصلوات القسم</span></a>
+    <a class="card" href="/katamares/" data-name="عظات يومية" data-desc="قراءات اليوم والسنكسار، والعظات اليومية على القراءات، وتأملاتها."><img class="ic" src="/icons/t-taamolat.webp" alt="" loading="lazy"><span class="nm">عظات يومية</span><span class="ds">قراءات اليوم والسنكسار، والعظات اليومية على القراءات، وتأملاتها.</span></a><a class="card" href="/chapter/" data-name="إصحاح X دقيقة" data-desc="كل أسفار الكتاب المقدس بنص فان دايك، مع نقاط وتفسير وأقوال الآباء لكل إصحاح."><img class="ic" src="/icons/t-chapter.webp" alt="" loading="lazy"><span class="nm">إصحاح X دقيقة</span><span class="ds">كل أسفار الكتاب المقدس بنص فان دايك، مع نقاط وتفسير وأقوال الآباء لكل إصحاح.</span></a><a class="card" href="/occasions/" data-name="عظات مناسبات" data-desc="عظات الأعياد والأفراح والخدمة والجنازات ومناسبات أخرى، بآيات الكتاب وأقوال الآباء."><img class="ic" src="/icons/t-occasions.webp" alt="" loading="lazy"><span class="nm">عظات مناسبات</span><span class="ds">عظات الأعياد والأفراح والخدمة والجنازات ومناسبات أخرى، بآيات الكتاب وأقوال الآباء.</span></a><a class="card" href="/kapsula-editor/" data-name="مخرج الكبسولة" data-desc="تعمل كبسولة اليوم: نص الكبسولة والقول الآبائي والخط واللون، وتنزّل الصورة."><img class="ic" src="/icons/t-kapsula.webp" alt="" loading="lazy"><span class="nm">مخرج الكبسولة</span><span class="ds">تعمل كبسولة اليوم: نص الكبسولة والقول الآبائي والخط واللون، وتنزّل الصورة.</span></a><a class="card" href="/kapsulat/" data-name="كبسولات روحية" data-desc="أرشيف كبسولة لكل يوم من كبسولات نيافة الأنبا بنيامين مطران المنوفية، بالبحث والحفظ والمشاركة."><img class="ic" src="/icons/card-kapsulat.webp" alt="" loading="lazy"><span class="nm">كبسولات روحية</span><span class="ds">أرشيف كبسولة لكل يوم من كبسولات نيافة الأنبا بنيامين مطران المنوفية، بالبحث والحفظ والمشاركة.</span></a><a class="card" href="/khalas/" data-name="الخلاص" data-desc="مفهوم الخلاص في فكر بطرس الرسول — دراسة لاهوتية أكاديمية، ١٨ محورًا و٣ ملاحق."><img class="ic" src="/icons/card-drasat.png" alt="" loading="lazy"><span class="nm">الخلاص</span><span class="ds">مفهوم الخلاص في فكر بطرس الرسول — دراسة لاهوتية أكاديمية، ١٨ محورًا و٣ ملاحق.</span></a><a class="card" href="/part4/" data-name="الجزء الرابع" data-desc="دراسات في العهد الجديد — رسائل الكاثوليكون وسفر الرؤيا"><img class="ic" src="/icons/card-part4.png" alt="" loading="lazy"><span class="nm">الجزء الرابع</span><span class="ds">دراسات في العهد الجديد — رسائل الكاثوليكون وسفر الرؤيا</span></a><a class="card" href="/" data-name="بيت أبويا" data-desc="كل تطبيقات الخدمة في صفحة واحدة، ومعاها متابعة القراءة."><img class="ic" src="/icons/hub-mark-v2.webp" alt="" loading="lazy"><span class="nm">بيت أبويا</span><span class="ds">كل تطبيقات الخدمة في صفحة واحدة، ومعاها متابعة القراءة.</span></a><a class="card" href="/agpeya/" data-name="الأجبية" data-desc="الأجبية كاملة — الصلوات السبع وصلاتا النوم والستار"><img class="ic" src="/icons/cross-coptic.svg" alt="" loading="lazy"><span class="nm">الأجبية</span><span class="ds">الأجبية كاملة — الصلوات السبع وصلاتا النوم والستار</span></a><a class="card" href="/saints/" data-name="كل القديسين" data-desc="السنكسار اليومي مع سير القديسين وشخصيات الكتاب المقدس في تطبيق واحد."><img class="ic" src="/icons/card-saints.png" alt="" loading="lazy"><span class="nm">كل القديسين</span><span class="ds">السنكسار اليومي مع سير القديسين وشخصيات الكتاب المقدس في تطبيق واحد.</span></a><a class="card" href="/bida3/" data-name="بدع" data-desc="البدع والردود عليها بترتيب واضح وأدلة من الكتاب وأقوال الآباء."><img class="ic" src="/icons/card-bida3.png" alt="" loading="lazy"><span class="nm">بدع</span><span class="ds">البدع والردود عليها بترتيب واضح وأدلة من الكتاب وأقوال الآباء.</span></a><a class="card" href="/defa3iyat/" data-name="الدفاعيات" data-desc="دفاعيات الإيمان القويم ضد الشبهات، بنصوص الآباء والكتاب."><img class="ic" src="/icons/card-defa3iyat.png" alt="" loading="lazy"><span class="nm">الدفاعيات</span><span class="ds">دفاعيات الإيمان القويم ضد الشبهات، بنصوص الآباء والكتاب.</span></a><a class="card" href="/kitab-eldin/" data-name="كتاب الدين" data-desc="مقرر كتاب الدين بفصوله ومراجعه، مع الفهرس وصوت تقليب الورق."><img class="ic" src="/icons/card-kitab-eldin.png" alt="" loading="lazy"><span class="nm">كتاب الدين</span><span class="ds">مقرر كتاب الدين بفصوله ومراجعه، مع الفهرس وصوت تقليب الورق.</span></a><a class="card" href="/tarbeya/" data-name="تربية" data-desc="تربية الكنيسة للاطفال والخدام: دروس وأسئلة وكتاب مفتوح للبحث."><img class="ic" src="/icons/card-tarbeya.png" alt="" loading="lazy"><span class="nm">تربية</span><span class="ds">تربية الكنيسة للاطفال والخدام: دروس وأسئلة وكتاب مفتوح للبحث.</span></a><a class="card" href="/drasat/" data-name="دراسات" data-desc="كل الدراسات في تطبيق واحد، بأسلوب الجزء الرابع، مع ملاحظاتي."><img class="ic" src="/icons/card-drasat.png" alt="" loading="lazy"><span class="nm">دراسات</span><span class="ds">كل الدراسات في تطبيق واحد، بأسلوب الجزء الرابع، مع ملاحظاتي.</span></a><a class="card" href="/p-oudq13o7z7f966dgwofy5pig/" data-name="افهم النفسية" data-desc="أنماط الشخصية والاضطرابات والسلوك في دراسات مُبسَّطة."><img class="ic" src="/icons/card-nafsiya.png" alt="" loading="lazy"><span class="nm">افهم النفسية</span><span class="ds">أنماط الشخصية والاضطرابات والسلوك في دراسات مُبسَّطة.</span></a>
+  </div>
+  <h2 class="sec">صفحات مساعدة <span class="n">2</span></h2>
+  <div class="chips">
+    <a class="chip" href="/kapsula-editor/" data-name="محرر الكبسولة المستقل" data-desc="نسخة مستقلة من مخرج الكبسولة تقدر تضيفها لوحدها على الشاشة الرئيسية."><img src="/icons/t-kapsula.webp" alt="" loading="lazy"><span>محرر الكبسولة المستقل</span></a>
+  </div>
+
+  <p class="empty" id="empty">مفيش تطبيق بالاسم ده. جرّب كلمة تانية.</p>
+
+  <footer>
+    <div>تطبيقات الموقع: <a href="https://chapter-in-a-minute.github.io/">chapter-in-a-minute.github.io</a><a class="card" href="/riyada10/" data-name="رياضة 10 دقايق" data-desc="برنامج 10 دقايق في اليوم: إحماء وتمرين وتهدئة، كله واقف أو على الكرسي، بمؤقت وسجل يومي"><img class="ic" src="/icons/card-riyada10.webp" alt="" width="120" height="120" loading="lazy"><span class="nm">رياضة 10 دقايق</span><span class="sd">برنامج 10 دقايق في اليوم: إحماء وتمرين وتهدئة</span></a> · آخر تحديث للقائمة: 10 ديسمبر 2026</div>
+    <div class="fnote">كل تطبيق بيفضل شغال أوفلاين بعد أول فتح.</div>
+  </footer>
+</div>
+
+<button id="top" type="button" aria-label="أعلى الصفحة" title="أعلى الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5V5.4"/><path d="M5.6 11.8 12 5.4l6.4 6.4"/></svg></button>
+<script>
+(function(){
+  var R=document.documentElement;
+  var st={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+          set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  /* theme */
+  var theme=st.get('apps-theme.v1','auto');
+  var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)');
+  function isDark(){return theme==='dark'||(theme==='auto'&&!!(mq&&mq.matches))}
+  function apply(){
+    var dark=isDark();
+    R.setAttribute('data-theme',dark?'dark':'light');
+    var b=document.getElementById('tb');
+    if(b){b.title='تغيير الوضع';b.setAttribute('aria-label','تغيير الوضع');}
+    var m=document.querySelector('meta[name=theme-color]');
+    if(m)m.setAttribute('content',dark?'#0e1a24':'#0e3440');
+  }
+  apply();
+  if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(theme==='auto')apply()});
+  var tb=document.getElementById('tb');
+  if(tb)tb.addEventListener('click',function(){
+    /* القاعدة: الزرار بيقلب الحالة المعروضة نفسها، والحالة تتطبّق قبل ما تتخزن
+       (كان أول ضغط بيكتب «light» من غير ما يغيّر حاجة، فالمستخدم يحس إنه ميت) */
+    theme=isDark()?'light':'dark';
+    apply();
+    st.set('apps-theme.v1',theme);});
+  /* font scale */
+  var fs=st.get('apps-font.v1',1);
+  function setFs(v){fs=Math.min(1.45,Math.max(.85,Math.round(v*100)/100));
+    R.style.setProperty('--fs',fs);st.set('apps-font.v1',fs);}
+  setFs(fs);
+  var fi=document.getElementById('f+'),fo=document.getElementById('f-');
+  if(fi)fi.addEventListener('click',function(){setFs(fs+.08)});
+  if(fo)fo.addEventListener('click',function(){setFs(fs-.08)});
+  /* search */
+  var q=document.getElementById('q');
+  if(q){
+    var items=[].slice.call(document.querySelectorAll('[data-name]'));
+    var secs=[].slice.call(document.querySelectorAll('h2.sec'));
+    var empty=document.getElementById('empty');
+    var norm=function(s){return String(s).replace(/[\u064B-\u0652]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').toLowerCase()};
+    q.addEventListener('input',function(){
+      var v=norm(q.value.trim()),shown=0;
+      items.forEach(function(el){
+        var hit=!v||norm(el.getAttribute('data-name')+' '+(el.getAttribute('data-desc')||'')).indexOf(v)>=0;
+        el.style.display=hit?'':'none'; if(hit)shown++;
+      });
+      secs.forEach(function(h){
+        var g=h.nextElementSibling,vis=0;
+        if(g&&g.children){[].forEach.call(g.children,function(c){if(c.style.display!=='none')vis++});}
+        h.style.display=vis?'':'none';
+      });
+      if(empty)empty.classList.toggle('show',shown===0);
+    });
+  }
+  /* back to top */
+  var t=document.getElementById('top');
+  if(t){
+    window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>420)},{passive:true});
+    t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  }
+  /* service worker */
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      if ('serviceWorker' in navigator) {
+        var hadSW = !!navigator.serviceWorker.controller, done = false, GUARD = 'apps-sw-reloaded';
+        function reloadOnce() {
+          if (!hadSW || done) return;
+          try { if (sessionStorage.getItem(GUARD)) return; sessionStorage.setItem(GUARD, '1'); } catch (e) { }
+          done = true; /* 19 ديسمبر 2026 (قرار المالك 12:20): مفيش reload تلقائي */
+        }
+        function poke(reg) { try { if (reg && reg.waiting) { reg.waiting.postMessage('skip'); reloadOnce(); } } catch (e) { } }
+        function start(reg) {
+          try { reg.update().catch(function(){}); } catch (e) { }
+          poke(reg);
+          if (reg.waiting && navigator.serviceWorker.controller) reloadOnce();
+          reg.addEventListener('updatefound', function () {
+            var nw = reg.installing; if (!nw) return;
+            nw.addEventListener('statechange', function () {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) { try { nw.postMessage('skip'); } catch (e) { } reloadOnce(); }
+            });
+          });
+          var n = 0, iv = setInterval(function () { n++; poke(reg); if (n > 15) clearInterval(iv); }, 1000);
+          document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { reg.update().catch(function(){}); } catch (e) { } } });
+          setInterval(function () { try { reg.update().catch(function(){}); } catch (e) { } }, 1800000);
+        }
+        navigator.serviceWorker.register('/apps/sw.js', { updateViaCache: 'none' }).then(start).catch(function () { });
+      }
+    });
+  }
+})();
+</script>
+<style id="b23-3cols">
+@media (max-width:819px){
+  html body .wrap .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
+  html body .wrap .grid>a.card{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;gap:6px!important;width:100%!important;height:100%!important;min-height:104px!important;padding:12px 6px 10px!important;box-sizing:border-box!important}
+  html body .wrap .grid>a.card img.ic{width:56px!important;height:56px!important;margin:0!important;flex:none!important}
+  html body .wrap .grid>a.card .nm{font-size:14.4px!important;line-height:1.25!important;min-height:2.5em!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;overflow-wrap:anywhere!important;width:100%!important}
+  html body .wrap .grid>a.card .ds{display:none!important}
+}
+@media (min-width:820px){
+  html body .wrap .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;grid-auto-rows:1fr!important}
+  html body .wrap .grid>a.card{width:100%!important;height:100%!important}
+}
+
+/* ابيض صريح للاسطح + خطوط +20% على الاساس - الليلي متلمسش */
+html{font-size:120%!important}
+</style>
+<script src="/sw-boot.js?v=20261225-2340" defer></script>
+
+<style id="night-tokens-2412">
+/* ٢٤ ديسمبر ٢٠٢٦ — عيوب أبونا ١ و٢ في «تطبيقاتي» */
+/* (١) الوضع الليلي: gold.css كان بيفرض أبيض على الكروت والغلاف والبحث، فالكروت تفضل بيضا على أسود.
+   نفس القاعدة هنا بالتوكنات الليلية (أعلى أولوية من gold.css ومن b23-3cols). */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card{
+  background:var(--card)!important;background-image:none!important;
+  border-color:var(--line)!important;box-shadow:var(--shadow)!important;
+}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .search input,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #q{
+  background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero h1,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .sec,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .nm,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .credit-name{
+  color:var(--gold)!important;-webkit-text-fill-color:var(--gold)!important;
+}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero p,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .sd{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important}
+
+/* (٢) ارتفاع الكروت: صف واحد متساوي + وصف سطر واحد (مفيش صف بيتطوّل بوصف ٤ سطور) */
+@media (max-width:819px){
+  html body .wrap .grid{align-items:stretch!important;grid-auto-rows:1fr!important}
+  html body .wrap .grid>a.card{height:100%!important;min-height:112px!important;justify-content:flex-start!important}
+  html body .wrap .grid>a.card .sd{
+    display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+    font-size:12px!important;line-height:1.35!important;min-height:1.35em!important;max-height:1.35em!important;
+  }
+}
+</style>
+</body>
+</html>

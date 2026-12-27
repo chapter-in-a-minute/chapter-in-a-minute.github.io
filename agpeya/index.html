@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day" data-ui="v2" data-cu-app="agpeya">
+<head>
+<link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c">
+
+<script src="/shared/sfx-flag.js"></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الأجبية — الصلوات السبع وصلاتا النوم والستار</title>
+<meta name="description" content="الأجبية كاملة — الصلوات السبع وصلاتا النوم والستار بنصها، تعمل بدون إنترنت.">
+<meta name="app-build" content="agpeya-20261226-2005">
+<script src="/build-watch.js?v=20261226-1700" defer></script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5efe3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="الأجبية">
+<script>
+try{
+  /* مفاتيح التخزين لسه باسم tasbe7 عن قصد: نفس الأصل، والمسار اتغيّر بس.
+     لو غيّرنا المفاتيح أبونا يخسر إعداداته وعلاماته وموضع قراءته. */
+  var s=JSON.parse(localStorage.getItem('tasbe7.settings')||'{}');
+  /* الوضع الليلي «تلقائي» افتراضيًا: يتبع النظام لحد ما المستخدم يختار بنفسه */
+  var n=(s.night==null)?!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches):!!s.night;
+  document.documentElement.setAttribute('data-theme', n?'dark':'day');
+  if(s.fs) document.documentElement.style.setProperty('--fs', s.fs+'%');
+  if(/[?&]night/.test(location.search)) document.documentElement.setAttribute('data-theme','dark');
+}catch(e){}
+</script>
+<link rel="stylesheet" href="app.css?v=agpeya-20261226-1055"><style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
+
+
+:root{
+  --vc-r-card:18px;
+  --vc-r-icon:24px;
+  --vc-r-icon-sm:18px;
+  --vc-sh-card:0 1px 2px rgba(90,60,30,.06),0 6px 18px rgba(90,60,30,.08);
+  --vc-sh-card-hover:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);
+  --vc-sh-hero:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);
+  --vc-ring:0 0 0 4px rgba(176,141,63,.40),0 8px 20px rgba(90,60,30,.28);
+  --vc-gold:#b08d3f;
+}
+html[data-theme="dark"],html[data-theme="night"],html.dark,html.dark-mode{
+  --vc-sh-card:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);
+  --vc-sh-card-hover:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
+  --vc-sh-hero:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
+  --vc-ring:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.50);
+  --vc-gold:#d9b36a;
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]):not([data-theme="day"]){
+    --vc-sh-card:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);
+    --vc-sh-card-hover:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
+    --vc-sh-hero:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
+    --vc-ring:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.50);
+    --vc-gold:#d9b36a;
+  }
+}
+
+/* ---------- 1) الزوايا والظلال: الكروت والألواح ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .box,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .skelcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .notecard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .aqcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .aqentry,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .chchip,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pt,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bd-card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bd-gcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .df-item-card,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .df-box,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.row,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.cont,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .item,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .synitem,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .dlrow,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.tile,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.hcell,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .srcbox,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ptbox .pt{
+  border-radius:var(--vc-r-card)!important;
+  box-shadow:var(--vc-sh-card)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .bcard:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pcard:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .fcard:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.row:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.cont:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.tile:hover,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.hcell:hover{
+  box-shadow:var(--vc-sh-card-hover)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .hero,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .pcard.chpc,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card.hcard,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .cdxphoto,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ytbox{
+  border-radius:var(--vc-r-card)!important;
+  box-shadow:var(--vc-sh-hero)!important;
+}
+
+/* ---------- 2) الأيقونات: نفس الشكل في كل تطبيق ---------- */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) img[src*="icon-192"],
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) img[src*="hub-mark"]{
+  border-radius:var(--vc-r-icon)!important;
+  box-shadow:var(--vc-ring)!important;
+}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card img,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.tile img,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.hcell img,
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .tile img{
+  border-radius:var(--vc-r-icon)!important;
+}
+/* الأيقونات الصغيرة داخل كروت المناسبات (52px) */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card img.ph{
+  border-radius:var(--vc-r-icon-sm)!important;
+}
+
+/* الذهبي: اتساب زي ما هو في كل تطبيق — تغييره نزّل التباين تحت 4.5 في تسبيح */
+
+</style><link rel="stylesheet" href="/shared/pageturn.css?v=20261217-pt1">
+<link rel="stylesheet" href="gold.css?v=agpeya-20261220-2203">
+<link rel="stylesheet" href="/v7.css?v=v7-20261220-1245">
+<link rel="stylesheet" href="/agpeya/ag8.css?v=5">
+<link rel="stylesheet" href="/shared/ui/reader.css?v=phase4-8"><link rel="stylesheet" href="compact.css?v=hdr-20261225-1815"><script src="compact.js?v=agpeya-20261221-231431" defer></script>
+<link rel="stylesheet" href="/shared/ui/curtain-unified.css?v=cu3-20261225-0430">
+<script src="/shared/ui/curtain-unified.js?v=cu9-20261225-2110" defer></script>
+<style id="hdr-line-height">
+/* ٢٥ ديسمبر ٢٠٢٦ (فحص ٣٢٠px): header.top h1 كان line-height ١٫٣ وصندوقه أقصر من الحروف العالية. */
+html body header.top h1,html body header.top h1.h1{line-height:1.6!important;padding-block:2px!important;min-height:40px!important;overflow:visible!important}
+</style>
+<style id="hdr-ink-fix">
+/* ٢٥ ديسمبر ٢٠٢٦ — منع قص حروف عنوان الرأس.
+   curtain-unified.js بيكتب inline !important (line-height:1.25 على .tt b / h1، وoverflow:hidden على .tt)،
+   والحروف العربية أطول من السطر فبتتقص. بنعيد الظبط بعد كل رسم:
+   - .tt: overflow:visible لو العنوان مش أطول من الصندوق أفقياً، وإلا line-height+padding على b
+   - h1: line-height 1.9 + padding-top 6px
+   المراقب على الرأس وحده (attributes) وعلى أبوه (childList) بس، والكتابة بتتجمّع في rAF. */
+</style>
+<script id="hdr-ink-fix-js">
+(function(){
+  var hdr=null,moHdr=null,host=null,moHost=null,queued=false;
+  function apply(){
+    var tt=document.querySelectorAll('.appbar .tt');
+    for(var i=0;i<tt.length;i++){
+      var e=tt[i],b=e.querySelector('b');
+      var long=b?(b.scrollWidth>b.clientWidth+1):false;
+      if(long){
+        if(e.style.getPropertyValue('overflow')!=='hidden') e.style.setProperty('overflow','hidden','important');
+        if(b&&b.style.getPropertyValue('line-height')!=='1.9') b.style.setProperty('line-height','1.9','important');
+        if(b&&b.style.getPropertyValue('padding-top')!=='4px') b.style.setProperty('padding-top','4px','important');
+      }else if(e.style.getPropertyValue('overflow')!=='visible'){
+        e.style.setProperty('overflow','visible','important');
+      }
+    }
+    var hs=document.querySelectorAll('header.top.bargrid h1');
+    for(var j=0;j<hs.length;j++){
+      var s=hs[j].style;
+      if(s.getPropertyValue('line-height')!=='1.9') s.setProperty('line-height','1.9','important');
+      if(s.getPropertyValue('padding-top')!=='6px') s.setProperty('padding-top','6px','important');
+    }
+  }
+  function schedule(){ if(queued) return; queued=true; requestAnimationFrame(function(){queued=false;apply();}); }
+  function attach(){
+    var h=document.querySelector('.appbar')||document.querySelector('header');
+    if(!h) return;
+    if(h!==hdr){
+      hdr=h;
+      try{ if(moHdr) moHdr.disconnect(); }catch(e){}
+      try{ moHdr=new MutationObserver(schedule); moHdr.observe(h,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']}); }catch(e){}
+    }
+    var p=h.parentElement;
+    if(p&&p!==host){
+      host=p;
+      try{ if(moHost) moHost.disconnect(); }catch(e){}
+      try{ moHost=new MutationObserver(attach); moHost.observe(p,{childList:true}); }catch(e){}
+    }
+    schedule();
+  }
+  attach();
+  document.addEventListener('DOMContentLoaded',attach);
+  window.addEventListener('load',attach);
+  [0,400,1500].forEach(function(t){setTimeout(attach,t);});
+})();
+</script>
+</head>
+<body>
+<div id="zsb" hidden></div><!-- يمنع v7 من إضافة أزرار تكبير عائمة: التكبير بقى بكرة -->
+<div id="app">
+  <div id="view"></div>
+</div>
+<noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
+<script src="/shared/pageturn.js?v=20261217-pt1"></script><script src="/shared/ui/reader.js?v=rdr-20261226-1055"></script><script src="app.js?v=agpeya-20261226-1055"></script>
+<script src="/boot-guard.js" defer></script>
+<script src="/update-pill.js?v=20261226-1055" defer></script>
+<script>
+/* تحديث ذاتي: لو في نسخة أحدث على السيرفر، الصفحة بترجع تحمّل نفسها مرة واحدة
+   عشان الشكل الجديد يبان — من غير ما المستخدم يعمل حاجة.
+   وكمان بنمنع المتصفح من استرجاع مكان السكرول القديم، فأول شاشة تفتح دايمًا من فوق. */
+(function(){
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  if(!('serviceWorker' in navigator)) return;
+  var sw = navigator.serviceWorker, hadCtl = !!sw.controller;
+  /* مفيش reload خالص: بنعمل إعادة رسم ناعمة للشاشة الحالية */
+  sw.addEventListener('controllerchange', function(){
+    if(!hadCtl) return;                                  /* أول تثبيت */
+    if(window.__tasbe7Rerender) window.__tasbe7Rerender();
+  });
+  function check(){
+    sw.getRegistration().then(function(r){ if(r && r.update) r.update().catch(function(){}); }).catch(function(){});
+  }
+  window.addEventListener('load', function(){
+    sw.register('sw.js',{updateViaCache:'none'}).then(function(r){
+      if(r && r.update) r.update().catch(function(){});
+      setInterval(check, 15*60*1000);
+    }).catch(function(){});
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState!=='visible') return;
+    check();
+  });
+})();
+</script>
+<audio id="sfxTurn" preload="none" playsinline>
+  <source src="sfx/turn.mp3" type="audio/mpeg">
+  <source src="sfx/turn.webm" type="audio/webm;codecs=opus">
+  <source src="sfx/turn.ogg" type="audio/ogg;codecs=vorbis">
+</audio>
+<style id="contrast-day-fix">/* day-mode text contrast >= 4.5:1 */
+html:not([data-theme="dark"]):not([data-theme="night"]) body .card h2,html:not([data-theme="dark"]):not([data-theme="night"]) body .card h3,html:not([data-theme="dark"]):not([data-theme="night"]) body h2{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
+</style>
+<style id="contrast-vars">html:not([data-theme="dark"]):not([data-theme="night"]){--gold:#75560f!important;--mut:#6b5d4d!important}
+html:not([data-theme="dark"]):not([data-theme="night"]) footer.foot a{color:#75560f!important;-webkit-text-fill-color:#75560f!important}
+</style>
+<script src="/sw-boot.js?v=20261225-2340" defer></script>
+<script src="/v7.js?v=v7-20261220-1245" defer></script>
+</body>
+</html>

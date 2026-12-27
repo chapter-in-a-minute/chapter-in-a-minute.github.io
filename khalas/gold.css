@@ -1,0 +1,18 @@
+/* ═══ gold.css — اتجاه «الكارت المذهّب» · الجزء الرابع (١٨ ديسمبر ٢٠٢٦) ═══ */
+:root{--g-paper:#fbf5e9;--g-card:#fff;--g-ink:#3b2a22;--g-ink2:#6b5c53;--g-line:#e3c98a;--g-gold:#d9b978;--g-goldl:#e8c98a;--g-wine:#6d2230;--g-sh:0 2px 6px rgba(90,60,30,.10);--g-r:16px}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body{background:var(--g-paper)!important;color:var(--g-ink)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #appbar{background:var(--g-paper)!important;border-bottom:1px solid var(--g-line)!important}
+/* شريط العنوان: سيبنا مكان زر الرجوع زي ما التطبيق حاطّه (الـJS بيحسب البادينج منه) */
+}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #view .plate{background:var(--g-card)!important;border:1px solid var(--g-line)!important;border-radius:var(--g-r)!important;box-shadow:var(--g-sh)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #view .plate h1,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #view h1,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #view h2{color:var(--g-wine)!important;-webkit-text-fill-color:var(--g-wine)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #view .card,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #view .box{background:var(--g-card)!important;border:1px solid var(--g-line)!important;border-radius:var(--g-r)!important;box-shadow:var(--g-sh)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #view .btn,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #view a.btn,html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) #view button.btn{
+  background:#fff!important;border:1px solid var(--g-gold)!important;border-radius:999px!important;color:var(--g-wine)!important;box-shadow:var(--g-sh)!important;
+/* ═══ شريط واحد: الرجوع شمال · الأدوات يمين ═══ */
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #appbar #btnBack.bkhub{left:10px!important;right:auto!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;padding:0!important;font-size:0!important;border-radius:999px!important;background:#fff!important;border:1px solid var(--g-gold)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #appbar #btnBack.bkhub::before{content:"‹";font-size:22px!important;line-height:1!important;color:var(--g-wine)!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #appbar #btnNight.modebtn{left:auto!important;right:8px!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #appbar .bar .ico.idx{left:auto!important;right:56px!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #appbar#appbar #btnAa{left:auto!important;right:104px!important}
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]) body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #appbar .titles{box-sizing:border-box!important}

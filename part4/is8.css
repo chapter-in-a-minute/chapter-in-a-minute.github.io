@@ -1,0 +1,126 @@
+/* ===== الجزء الرابع — v8: تابات وأزرار مطابقة لإصحاح حرفيًا (٢٠ ديسمبر ٢٠٢٦)
+   المرجع: قيم getComputedStyle المقيسة من chapter-in-a-minute.github.io/chapter على 390 و768، نهار وليل.
+   نهار:  خلفية #FFFFFF · كتابة #6D2230 · حد 1px #D9B978 · ظل 0 2px 6px rgba(90,60,30,.1)
+   ليل:   خلفية #241D17 · كتابة #E8C98A · حد 1px rgba(232,201,138,.4) · ظل 0 2px 10px rgba(0,0,0,.45)
+   النشط: نهار #6D2230 + #E8C98A · ليل #E8C98A + #2A1A12
+   الشريحة: ارتفاع 42 على 390 و44 من 768. */
+
+
+
+html body #view#view#view#view#view#view#view#view#view#view#view#view .plist{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;align-items:stretch}
+@media(min-width:760px){html body #view#view#view#view#view#view#view#view#view#view#view#view .plist{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;min-height:42px!important;height:42px!important;padding:0 6px!important;margin:0!important;
+  border:1px solid #D9B978!important;border-radius:999px!important;background:#fff!important;color:#6D2230!important;
+  box-shadow:0 2px 6px rgba(90,60,30,.1)!important;text-decoration:none!important;
+  font-size:14px!important;font-weight:700!important;line-height:1.2!important;
+  white-space:nowrap;overflow:hidden;transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .12s;
+}
+@media(min-width:760px){html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard{min-height:44px!important;height:44px!important;padding:0 10px!important;font-size:13.2px!important}}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard:active{transform:scale(.96)}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard > span:not(.medal){display:contents!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard .medal{flex:0 0 auto!important;width:auto!important;height:auto!important;min-width:10px!important;background:none!important;border:0!important;box-shadow:none!important;
+  font-size:11px!important;font-weight:800!important;color:#7A5C15!important;line-height:1!important;padding:0!important;margin:0!important;text-align:center}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard .medal:after{content:"·";margin:0 2px;color:#8A6A22;font-weight:700}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard .ptitle{font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif!important;font-size:12.5px!important;font-weight:700!important;color:inherit!important;line-height:1.15!important;
+  min-width:0;flex:1 1 auto!important;white-space:normal!important;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:start}
+@media(min-width:760px){html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard .ptitle{font-size:12.5px!important}}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard .pmeta, html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard .pbar{display:none!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard.on, html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard[aria-expanded="true"]{background:#6D2230!important;color:#E8C98A!important;border-color:#6D2230!important;box-shadow:0 4px 12px rgba(109,34,48,.26)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard.on .medal, html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard[aria-expanded="true"] .medal{color:#F2DFB4!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .pcard.on .medal:after{color:#E8C98A}
+
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard{background:#241D17!important;color:#E8C98A!important;border-color:rgba(232,201,138,.4)!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard{background:#241D17!important;color:#E8C98A!important;border-color:rgba(232,201,138,.4)!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard .medal{color:#D9B978!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard .medal{color:#D9B978!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard.on, html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard[aria-expanded="true"]{background:#E8C98A!important;color:#2A1A12!important;border-color:#E8C98A!important;box-shadow:0 4px 12px rgba(109,34,48,.26)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard.on, html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard[aria-expanded="true"]{background:#E8C98A!important;color:#2A1A12!important;border-color:#E8C98A!important;box-shadow:0 4px 12px rgba(109,34,48,.26)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard.on .medal{color:#6D2230!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .pcard.on .medal{color:#6D2230!important}
+
+
+html body #view#view#view#view#view#view#view#view#view#view#view#view .p4x{margin:10px 0 4px;border:1px solid #D9B978;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 2px 6px rgba(90,60,30,.1)}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .p4x-h{display:block;padding:10px 12px 8px;font-size:12px;font-weight:800;color:#7A5C15;border-bottom:1px solid rgba(217,185,120,.45)}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .p4x a{display:flex;align-items:center;gap:8px;padding:11px 12px;color:#6D2230;font-size:14px;font-weight:700;line-height:1.35;text-decoration:none;border-bottom:1px solid rgba(217,185,120,.28)}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .p4x a:last-child{border-bottom:0}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .p4x a:active{background:rgba(109,34,48,.06)}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .p4x .p4x-n{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#7A5C15}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .p4x{background:#241D17;border-color:rgba(232,201,138,.4);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .p4x{background:#241D17;border-color:rgba(232,201,138,.4);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .p4x-h{color:#D9B978;border-bottom-color:rgba(232,201,138,.2)}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .p4x-h{color:#D9B978;border-bottom-color:rgba(232,201,138,.2)}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .p4x a{color:#E8C98A;border-bottom-color:rgba(232,201,138,.14)}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .p4x a{color:#E8C98A;border-bottom-color:rgba(232,201,138,.14)}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .p4x .p4x-n{color:#D9B978}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .p4x .p4x-n{color:#D9B978}
+
+
+
+html body #view#view#view#view#view#view#view#view#view#view#view#view .btn:not(.primary), html body #view#view#view#view#view#view#view#view#view#view#view#view a.btn:not(.primary){background:#fff!important;color:#7C2233!important;border:1px solid #A97B22!important;border-radius:999px!important;font-weight:700!important;box-shadow:none!important}
+
+html body #view#view#view#view#view#view#view#view#view#view#view#view .btn.primary, html body #view#view#view#view#view#view#view#view#view#view#view#view a.btn.primary{background:#6D2230!important;color:#E8C98A!important;border:1px solid #6D2230!important;border-radius:999px!important;box-shadow:0 4px 12px rgba(109,34,48,.26)!important}
+
+html body #view#view#view#view#view#view#view#view#view#view#view#view .rawtoggle{background:#fff!important;color:#7C2233!important;border:1px solid #A97B22!important;border-radius:999px!important;font-weight:700!important;box-shadow:none!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .chip{background:#fff!important;color:#7C2233!important;border:1px solid #A97B22!important;border-radius:999px!important;font-weight:700!important}
+
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .btn:not(.primary), html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view a.btn:not(.primary){background:#241D17!important;color:#D08A97!important;border-color:rgba(217,179,106,.75)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .btn:not(.primary), html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view a.btn:not(.primary){background:#241D17!important;color:#D08A97!important;border-color:rgba(217,179,106,.75)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .btn.primary, html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view a.btn.primary{background:#3D1219!important;color:#E8C98A!important;border-color:#3D1219!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .btn.primary, html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view a.btn.primary{background:#3D1219!important;color:#E8C98A!important;border-color:#3D1219!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .rawtoggle, html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .chip{background:#241D17!important;color:#D08A97!important;border-color:rgba(217,179,106,.75)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .rawtoggle, html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .chip{background:#241D17!important;color:#D08A97!important;border-color:rgba(217,179,106,.75)!important}
+
+
+html body #view#view#view#view#view#view#view#view#view#view#view#view .appbar .tbtn, html body #view#view#view#view#view#view#view#view#view#view#view#view .appbar .modebtn, html body #view#view#view#view#view#view#view#view#view#view#view#view .appbar .ico.idx, #appbar .tbtn, #appbar .modebtn, #appbar .ico.idx{
+  background:rgba(255,255,255,.05)!important;color:#E8C98A!important;border:1px solid rgba(232,201,138,.55)!important;border-radius:12px!important;box-shadow:none!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .appbar .bkhub, #appbar .bkhub{
+  background:rgba(255,255,255,.05)!important;color:#E8C98A!important;border:1px solid rgba(232,201,138,.55)!important;border-radius:999px!important;
+  font-size:15.6px!important;font-weight:700!important;box-shadow:none!important}
+
+
+html body #view#view#view#view#view#view#view#view#view#view#view#view #markBtn{color:#7C2233!important;border:1px solid #A97B22!important;border-radius:999px!important;background:#fff!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view #markBtn{background:transparent!important;color:#E8C98A!important;border-color:rgba(232,201,138,.55)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view #markBtn{background:transparent!important;color:#E8C98A!important;border-color:rgba(232,201,138,.55)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view #markBtn.on{background:#E8C98A!important;color:#241D17!important;border-color:#E8C98A!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view #markBtn.on{background:#E8C98A!important;color:#241D17!important;border-color:#E8C98A!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view .tbtn.pct{color:#E8C98A!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view .tbtn.pct{color:#E8C98A!important}
+
+
+html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .toolgroup, html[data-theme="night"] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .toolgroup{
+  background:#241D17!important;border:1px solid rgba(232,201,138,.4)!important;border-radius:14px!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .toolgroup .tbtn, html[data-theme="night"] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar .toolgroup .tbtn{
+  background:rgba(255,255,255,.05)!important;color:#E8C98A!important;border:1px solid rgba(232,201,138,.35)!important;border-radius:10px!important}
+html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar #fsPct, html[data-theme="night"] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar #fsPct{color:#E8C98A!important}
+html[data-theme="dark"] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar #barTools, html[data-theme="night"] body #appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar#appbar #barTools{
+  background:#241D17!important;border:1px solid rgba(232,201,138,.4)!important;border-radius:14px!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important}
+
+
+html body #v7z{position:fixed!important;inset:auto 0 0 0!important;left:0!important;right:0!important;bottom:0!important;
+  width:100vw!important;max-width:100vw!important;height:46px!important;z-index:60!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:#FBF7EF!important;border-top:1px solid #D9B978!important;box-shadow:0 -2px 6px rgba(90,60,30,.08)!important}
+html[data-theme="dark"] body #v7z, html[data-theme="night"] body #v7z{
+  background:#1F1913!important;border-top-color:rgba(232,201,138,.4)!important;box-shadow:0 -2px 10px rgba(0,0,0,.45)!important}
+html body .v7zin{position:static!important;inset:auto!important;width:auto!important;height:auto!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+html body .v7zin button{width:46px!important;height:32px!important;border-radius:999px!important;background:#fff!important;color:#7C2233!important;
+  border:1px solid #A97B22!important;font-weight:700!important;font-size:15px!important}
+html[data-theme="dark"] body .v7zin button, html[data-theme="night"] body .v7zin button{
+  background:#241D17!important;color:#E8C98A!important;border-color:rgba(217,179,106,.75)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view{padding-bottom:58px!important}
+
+/* v10: مسافة أسفل صفحة القارئ عشان شريط الزووم ما يغطيش الفوتر (٥٨px زي صفحة بند الدفاعيات) */
+html body .treewrap{padding-bottom:58px!important}
+/* v11: نفس المسافة على حاوية التطبيق — آخر فقرة (الفوتر) بره .treewrap */
+html body .app{padding-bottom:58px!important}
+/* v13: زرار «عودة لأعلى» (#v7top) فوق شريط الزووم بدل ما يتدفن تحته */
+html body #v7top{top:auto!important;bottom:calc(46px + 12px)!important;z-index:61!important}
+
+/* v14 — ٢٠ ديسمبر ٢٠٢٦ (قرار أبونا): شرائح الأسماء في بلوكات النسب ٣ في السطر، بلا قص أي اسم */
+html body #view#view#view#view#view#view#view#view#view#view#view#view .kgroup{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;justify-content:stretch!important;align-items:center!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view .kgroup .kname{min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-align:center!important;justify-self:stretch!important}

@@ -1,0 +1,24 @@
+/* ═══ ٢٤ ديسمبر ٢٠٢٦ — وضع ليلي لمناسبات ═══
+   التطبيق كان كله فاتح على data-theme="dark" (بار فاتح ونص غامق).
+   القاعدة: نفس توكنات ليلي بيت أبويا، والبار غامق بنص فاتح. النهاري ما بيتغيّرش (كله scoped). */
+html[data-theme="dark"]{
+  --bg:#171310; --card:#241d17; --ink:#efe7db; --mut:#b3a69b; --line:#3a3029;
+  --acc:#d9b36a; --gold:#c8a24a; --soft:#1e1815; --brand:#d9b36a;
+  --sh:0 2px 12px rgba(0,0,0,.45);
+  --dsh:0 12px 28px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.35);
+}
+html[data-theme="dark"] body{background:var(--bg)!important;color:var(--ink)!important}
+html[data-theme="dark"] header.top{border-bottom-color:var(--gold)}
+html[data-theme="dark"] header.top h1{color:var(--ink)}
+html[data-theme="dark"] header.top h1 small{color:var(--mut)}
+html[data-theme="dark"] .ib{background:transparent;color:var(--gold);border-color:var(--gold)}
+html[data-theme="dark"] .ib.on{background:var(--gold);color:#171310;border-color:var(--gold)}
+html[data-theme="dark"] a.card,
+html[data-theme="dark"] a.row,
+html[data-theme="dark"] .item,
+html[data-theme="dark"] .empty{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] a.row .no{background:var(--gold);color:#171310}
+html[data-theme="dark"] a.card .bar{background:var(--soft)}
+html[data-theme="dark"] .sermon h2,
+html[data-theme="dark"] .sec-h,
+html[data-theme="dark"] a.card .nm{color:var(--acc)}

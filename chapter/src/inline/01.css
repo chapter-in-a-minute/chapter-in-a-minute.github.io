@@ -1,0 +1,1 @@
+/* first paint before style.css: same values as --bg so there is no white flash */html{background:#fbf5e9}html[data-theme=dark]{background:#17120f}@media(prefers-color-scheme:dark){html:not([data-theme=light]){background:#17120f}}

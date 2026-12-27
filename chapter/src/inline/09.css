@@ -1,0 +1,9 @@
+/* 1) زرار النور: أيقونة واحدة بس (كان بيطلع قمرين ورا بعض) */
+header.top .tbtn.thm{font-size:0!important;line-height:0!important}
+header.top .tbtn.thm::before{content:none!important}
+header.top .tbtn.thm .thmico{width:21px;height:21px;display:block;pointer-events:none}
+header.top .tbtn.thm .thmico .i-moon{display:none}
+:root[data-theme=dark] header.top .tbtn.thm .thmico .i-sun{display:none}
+:root[data-theme=dark] header.top .tbtn.thm .thmico .i-moon{display:block}
+/* 2) صورة الافتتاحية على التابلت: كانت بتاخد أكتر من شاشة كاملة */
+@media (min-width:700px){.codex .cdxphoto{height:420px!important;overflow:hidden!important}.codex .cdxphoto .cdxcover{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 32%!important}}

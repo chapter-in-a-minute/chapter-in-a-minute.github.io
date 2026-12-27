@@ -1,0 +1,593 @@
+/* ═══════════════════════════════════════════════════════════════════
+   «بدع وهرطقات» — نفس محرّك عرض «البصخة» في «تسبيح»:
+   رأس اليوم، شريط ذهبي لكل قسم، كروت بتتفتح، كبسولات، ونفس الهوية:
+   عمود واحد، تكبير الخط بـ A+ (var(--fs))، أرقام إنجليزية إلا مراجع الآيات.
+   كل الأسماء هنا ببادئة bd- عشان متتعارضش مع كلاسات التطبيق.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --bd-goldbg:#f3e6c4;--bd-goldline:rgba(169,123,34,.45);--bd-goldink:#7a5410;
+  --bd-okbg:#f7e9c8;--bd-okink:#1F1B18;--bd-okline:#b08d3f;
+  --bd-noline:#b9ab96;--bd-quotebg:#f7f1e3;--bd-vbg:#fbf6ea;
+}
+html[data-theme="night"],html[data-theme="dark"]{
+  --bd-goldbg:#2a2615;--bd-goldline:rgba(229,189,106,.4);--bd-goldink:#ecc875;
+  --bd-okbg:#2f2a18;--bd-okink:#e5bd6a;--bd-okline:#d9b36a;
+  --bd-noline:#4a3f33;--bd-quotebg:#2a2318;--bd-vbg:#211b15;
+}
+
+/* ---------- الشاشة الأولى: تلات مداخل ---------- */
+.bd-home{display:flex;flex-direction:column;gap:12px;margin:2px 0 8px}
+a.bcard{position:relative;display:flex;align-items:center;gap:14px;background:var(--card);background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%);border:2px solid var(--gold);border-radius:24px;padding:16px 16px;box-shadow:var(--sh)}
+a.bcard::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);opacity:.45;border-radius:18px;pointer-events:none}
+a.bcard:active{transform:scale(.985)}
+a.bcard .bg-badge{flex:0 0 auto;width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);border:1.5px solid var(--gold);color:var(--acc);font-family:"TasbehDisplay","HubPlex",serif;font-size:1.9rem;font-weight:700;line-height:1;box-shadow:var(--sh)}
+a.bcard .bg-tx{flex:1 1 auto;min-width:0}
+a.bcard .bg-tx b{display:block;font-size:1.28rem;font-weight:700;color:var(--acc);line-height:1.4}
+a.bcard .bg-tx span{display:block;color:var(--mut);font-size:.82rem;margin-top:3px;line-height:1.55}
+a.bcard .bg-n{display:inline-block;margin-top:7px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 10px;font-size:.72rem;color:var(--mut);line-height:1.8}
+a.bcard .bg-go{flex:0 0 auto;color:var(--gold);font-size:1.7rem;line-height:1}
+
+/* ---------- فهرس الفرع: كروت مرقّمة زي أبواب البصخة ---------- */
+.bd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+a.bd-door{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-align:center;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 5px 10px;min-height:104px;box-shadow:var(--sh)}
+a.bd-door:active{transform:scale(.97)}
+a.bd-door .n{width:26px;height:26px;border-radius:999px;background:var(--bg);border:1.5px solid var(--gold);color:var(--acc);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+a.bd-door .t{font-weight:700;color:var(--acc);font-size:calc(16.2px * var(--fs) / 100);line-height:1.35;overflow-wrap:anywhere}
+a.bd-door .e{color:var(--mut);font-size:calc(13.2px * var(--fs) / 100);line-height:1.4}
+.bd-era-h{display:flex;align-items:center;gap:8px;margin:16px 4px 8px;color:var(--acc);font-size:calc(16.8px * var(--fs) / 100);font-weight:700}
+.bd-era-h::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
+
+/* ---------- رأس العنصر ---------- */
+.bd{max-width:100%}
+.bd-head{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:13px 14px;box-shadow:var(--sh);margin:0 0 14px}
+.bd-dates{display:flex;gap:9px}
+.bd-dt{flex:1 1 0;min-width:0;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 6px}
+.bd-dt b{display:block;font-size:calc(16.8px * var(--fs) / 100);font-weight:800;color:var(--acc);line-height:1.4}
+.bd-dt span{display:block;font-size:calc(13.8px * var(--fs) / 100);color:var(--mut);margin-top:2px;line-height:1.5}
+.bd-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.bd-pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:calc(14.4px * var(--fs) / 100);color:var(--mut);line-height:1.7}
+.bd-sum{margin:9px 0 0;text-align:center;color:var(--mut);font-size:calc(14.4px * var(--fs) / 100);line-height:1.8}
+.bd-lead{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:calc(17.4px * var(--fs) / 100);line-height:1.85;color:var(--ink)}
+
+/* ---------- الشريط الذهبي للقسم ---------- */
+.bd-sec{margin:0 0 14px}
+.bd-sech{position:relative;display:flex;width:100%;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  background:var(--bd-goldbg);border:1px solid var(--bd-goldline);border-radius:12px;
+  min-height:42px;padding:7px 40px;margin:0 0 10px;box-shadow:none}
+.bd-sech:active{filter:brightness(.96)}
+.bd-sh{display:flex;align-items:center;gap:7px;font-weight:800;color:var(--bd-goldink);font-size:calc(20.4px * var(--fs) / 100);line-height:1.35;text-align:center}
+.bd-sh::before{content:"";width:5px;height:16px;border-radius:3px;background:var(--bd-goldink);opacity:.8;flex:none}
+.bd-sc{color:var(--bd-goldink);opacity:.8;font-size:calc(15px * var(--fs) / 100);line-height:1.5}
+.bd-chev{position:absolute;inset-inline-end:14px;top:50%;margin-top:-.6em;color:var(--bd-goldink);font-size:.9rem;line-height:1;transition:transform .25s}
+.bd-sech[aria-expanded="true"] .bd-chev{transform:rotate(180deg)}
+.bd-sec.closed .bd-secb{display:none}
+
+/* ---------- الكروت ---------- */
+.bd-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bd-tiles.bd-t2,.bd-tiles.bd-t1{grid-template-columns:repeat(3,1fr)}
+.bd-t{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;
+  min-height:82px;padding:10px 7px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.bd-t:active{transform:scale(.985)}
+.bd-k{font-weight:800;color:var(--acc);font-size:calc(17.4px * var(--fs) / 100);line-height:1.35;overflow-wrap:anywhere}
+.bd-refs{display:flex;flex-direction:column;gap:2px;font-size:calc(14.4px * var(--fs) / 100);color:var(--mut);line-height:1.45;overflow-wrap:anywhere}
+/* قرار أبونا (١٩ ديسمبر ٢٠٢٦): الشواهد جوّه البلاطات تتلوّن نبيتي — اللون بس، من غير أي تغيير في الكلام */
+.bd-t .bd-refs{color:#7a1f2b!important;-webkit-text-fill-color:#7a1f2b!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;font-weight:600}
+/* في الوضع الليلي البلاطات بتفضل فاتحة (قاعدة الأزرار البيضا)، فالنبيتي الغامق هو المقروء */
+html[data-theme="night"] .bd-t .bd-refs,html[data-theme="dark"] .bd-t .bd-refs{color:#6f1a26!important;-webkit-text-fill-color:#6f1a26!important}
+.bd-t.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),var(--sh)}
+
+/* ---------- لوحة المحتوى ---------- */
+.bd-panel{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 14px 14px;box-shadow:var(--sh)}
+.bd-phead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;padding:11px 0 9px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.bd-phead b{color:var(--gold);font-weight:800;font-size:calc(18px * var(--fs) / 100)}
+.bd-phead span{color:var(--mut);font-size:calc(15.6px * var(--fs) / 100)}
+.bd-x{margin-inline-start:auto;width:34px;height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--mut);font-size:.9rem;line-height:1}
+.bd-panel p{font-size:calc(19.2px * var(--fs) / 100);line-height:var(--lh);margin:9px 0 0;text-align:justify}
+.bd-panel p.bd-sub{font-weight:800;color:var(--acc);text-align:start}
+.bd-panel p.bd-small{font-size:calc(15.6px * var(--fs) / 100);color:var(--mut);text-align:start}
+.bd-panel .bd-v{background:var(--bd-vbg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:9px 0 0}
+.bd-panel .bd-v .vr{display:block;font-weight:800;color:var(--gold);font-size:calc(15.6px * var(--fs) / 100);margin-bottom:3px}
+.bd-panel .bd-v p{margin:0;font-size:calc(19.8px * var(--fs) / 100);line-height:1.85}
+.bd-panel .bd-v sup{color:var(--gold);font-size:.62em;font-weight:800;margin-inline-end:3px}
+.bd-quote{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bd-quotebg);border:1px solid var(--line)}
+.bd-quote p{margin:0;font-size:calc(19.2px * var(--fs) / 100);line-height:1.95}
+.bd-attr{margin:7px 0 0;font-size:calc(15px * var(--fs) / 100);color:var(--acc);font-weight:700;line-height:1.7}
+.bd-src{margin:4px 0 0;font-size:calc(13.8px * var(--fs) / 100);color:var(--mut);line-height:1.7}
+.bd-src a{color:var(--gold);text-decoration:underline;direction:ltr;unicode-bidi:isolate;display:inline-block;word-break:break-all}
+.bd-orig{margin:8px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
+.bd-orig summary{cursor:pointer;color:var(--mut);font-size:calc(13.8px * var(--fs) / 100);font-weight:700}
+.bd-orig p{margin:6px 0 0;direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:calc(15.6px * var(--fs) / 100);line-height:1.7;color:var(--mut)}
+
+/* ---------- صف الأزرار: تأمل · الهدف · العظة ---------- */
+.bd-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}
+.bd-rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:8px 6px;
+  background:var(--bd-goldbg);border:1px solid var(--bd-goldline);border-radius:14px;color:var(--bd-goldink);font-weight:800;
+  font-size:calc(18px * var(--fs) / 100);line-height:1.3}
+.bd-rb small{font-weight:400;font-size:calc(13.2px * var(--fs) / 100);opacity:.85}
+.bd-rb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bd-box{display:none;margin:10px 0 0}
+.bd-box.open{display:block}
+.bd-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:var(--sh);margin:0 0 9px}
+.bd-card h4{margin:0 0 6px;color:var(--acc);font-size:calc(18.6px * var(--fs) / 100);font-weight:800;line-height:1.5}
+.bd-card p{margin:5px 0 0;font-size:calc(19.2px * var(--fs) / 100);line-height:var(--lh)}
+.bd-goal{font-size:calc(19.8px * var(--fs) / 100);line-height:1.85;font-weight:700;color:var(--ink);margin:0 0 6px}
+.bd-dir{font-size:calc(16.2px * var(--fs) / 100);line-height:1.8;color:var(--mut);margin:0;padding-inline-start:10px;border-inline-start:2px solid var(--gold)}
+.bd-line{color:var(--mut);font-size:calc(15.6px * var(--fs) / 100);line-height:1.7;margin:0 0 9px}
+
+/* ---------- ذيل العنصر والتنقل ---------- */
+.bd-note{margin:18px 0 0;padding:11px 14px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.bd-note b{display:block;color:var(--acc);font-size:calc(15.6px * var(--fs) / 100);margin-bottom:5px}
+.bd-note p{color:var(--mut);font-size:calc(14.4px * var(--fs) / 100);line-height:1.9;margin:0 0 6px}
+.bd-note p:last-child{margin:0}
+.bd-nav{display:flex;gap:10px;margin:22px 0 8px}
+.bd-nav a{flex:1 1 0;min-width:0;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:var(--sh);min-height:52px;display:flex;flex-direction:column;justify-content:center}
+.bd-nav a span{display:block;color:var(--mut);font-size:calc(13.8px * var(--fs) / 100)}
+.bd-nav a b{display:block;color:var(--acc);font-weight:700;font-size:calc(16.2px * var(--fs) / 100);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-nav a.dis{opacity:.4;pointer-events:none}
+
+@media(min-width:560px){
+  .bd-grid{grid-template-columns:repeat(3,1fr)}
+  .bd-row{max-width:520px;margin-inline:auto}
+}
+@media(max-width:360px){
+  .bd-tiles{grid-template-columns:repeat(2,1fr);gap:7px}
+  .bd-tiles.bd-t2,.bd-tiles.bd-t1{grid-template-columns:repeat(3,1fr)}
+  .bd-t{min-height:76px;padding:9px 5px}
+  .bd-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---------- عنوان العنصر ---------- */
+.bd-title{font-family:"TasbehDisplay","HubPlex",serif;font-size:calc(1.45rem * var(--fs) / 100);color:var(--acc);line-height:1.45;margin:2px 4px 10px;font-weight:700}
+
+/* ---------- صفوف بعرض الشاشة (الفهرس الزمني وأبواب العقيدة) ---------- */
+.bd-list{display:flex;flex-direction:column;gap:9px}
+a.bd-row{display:flex;align-items:center;gap:12px;background:var(--card);background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%);
+  border:1.5px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:18px;padding:13px 14px;box-shadow:var(--sh)}
+a.bd-row:active{transform:scale(.985)}
+a.bd-row .n{flex:0 0 auto;width:34px;height:34px;border-radius:999px;background:var(--bg);border:1.5px solid var(--gold);color:var(--acc);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+a.bd-row .tx{flex:1 1 auto;min-width:0}
+a.bd-row .tx b{display:block;font-size:calc(19.8px * var(--fs) / 100);font-weight:700;color:var(--acc);line-height:1.45}
+a.bd-row .tx span{display:block;color:var(--mut);font-size:calc(15px * var(--fs) / 100);margin-top:2px}
+a.bd-row .go{flex:0 0 auto;color:var(--gold);font-size:1.5rem;line-height:1}
+
+/* ═══ الستارة العلوية — نفس مقاسات تسبيح (tasbe7-20261214-1230) وعظات المناسبات بالحرف ═══ */
+header.top{
+  position:sticky;top:0;z-index:60;
+  display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+  margin:0 -16px 10px;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;
+  border-radius:0;border:0;border-bottom:1px solid var(--gold);
+  background:var(--bg);background-image:none;
+  box-shadow:0 1px 0 rgba(176,141,63,.18);
+}
+header.top::before{display:none}
+header.top img{width:84px;height:84px;border-radius:24px;border:2px solid var(--gold);box-shadow:0 8px 20px rgba(90,60,30,.28),0 0 0 3px var(--ring)}
+header.top h1{font-family:"TasbehDisplay","HubPlex",serif;font-size:1.9rem;font-weight:700;color:var(--acc);line-height:1.3;letter-spacing:0;margin:0}
+header.top p{font-size:.86rem;color:var(--mut);line-height:1.5;max-width:32ch;margin:0}
+header.top .rule{display:none}
+@media(min-width:700px){header.top h1{font-size:2.05rem}header.top img{width:88px;height:88px}}
+html[data-theme="night"] header.top,html[data-theme="dark"] header.top{background:var(--bg);border-bottom-color:rgba(217,179,106,.55)}
+
+.homebar.htools{display:flex;justify-content:flex-end;padding:2px 2px 10px;margin-bottom:0;gap:6px}
+.homebar.htools .tbtn{min-width:38px;height:38px;padding:0 8px;font-size:.9rem;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-weight:700;color:var(--acc);box-shadow:var(--sh)}
+
+header.top .hthm{position:absolute;top:17px;right:38px;left:auto;width:36px;height:36px;min-width:36px;min-height:36px;
+  border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--acc);
+  display:inline-flex;align-items:center;justify-content:center;z-index:2;
+  box-shadow:0 3px 10px rgba(90,60,30,.16);padding:0;cursor:pointer}
+header.top .hthm svg{width:21px;height:21px;flex:none}
+header.top .hthm .i-moon{display:block}
+header.top .hthm .i-sun{display:none}
+html[data-theme="dark"] header.top .hthm,html[data-theme="night"] header.top .hthm{background:#241d17;border-color:rgba(229,189,106,.7);color:#e5bd6a}
+html[data-theme="dark"] header.top .hthm .i-moon,html[data-theme="night"] header.top .hthm .i-moon{display:none}
+html[data-theme="dark"] header.top .hthm .i-sun,html[data-theme="night"] header.top .hthm .i-sun{display:block}
+
+.bk.hback{position:fixed;top:calc(59px + env(safe-area-inset-top,0px));right:12px;left:auto;
+  width:88px;height:36px;min-width:88px;min-height:36px;max-width:88px;max-height:36px;box-sizing:border-box;
+  border-radius:18px;border:1px solid #a97b22;background:#fffdf8;color:#1F1B18;
+  font:800 16.85px/1 "HubPlex",system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;z-index:61;padding:0;box-shadow:none}
+.bk.hback .bkar{width:14px;height:14px;flex:none;color:#a97b22}
+html[data-theme="dark"] .bk.hback,html[data-theme="night"] .bk.hback{background:#241d17;border-color:rgba(217,179,106,.75);color:#d08a97}
+html[data-theme="dark"] .bk.hback .bkar,html[data-theme="night"] .bk.hback .bkar{color:#d9b36a}
+
+/* ---------- الأزرار التلاتة في صف واحد (عقيدة · بدع · هرطقات) ---------- */
+.bd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
+.bd-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:66px;padding:10px 6px;
+  border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--acc);
+  font-weight:800;font-size:calc(19.2px * var(--fs) / 100);line-height:1.3;box-shadow:var(--sh)}
+.bd-tab small{font-weight:400;font-size:calc(13.2px * var(--fs) / 100);color:var(--mut)}
+.bd-tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bd-tab.on small{color:rgba(255,255,255,.85)}
+.bd-tab:active{transform:scale(.985)}
+.bd-bpanel{margin-top:12px}
+
+/* ---------- أزرار أفرع الفرع المفتوح ---------- */
+.bd-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 8px}
+.bd-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:58px;padding:12px 8px 9px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
+  color:var(--acc);text-align:center;box-shadow:var(--sh)}
+.bd-btn .bd-bt{font-weight:800;font-size:calc(16.8px * var(--fs) / 100);line-height:1.35;overflow-wrap:anywhere}
+.bd-btn small{font-weight:400;font-size:calc(13.2px * var(--fs) / 100);color:var(--mut)}
+.bd-btn .bd-num{position:absolute;top:5px;inset-inline-start:9px;font-size:calc(12px * var(--fs) / 100);font-weight:700;color:var(--mut)}
+.bd-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bd-btn.on small,.bd-btn.on .bd-num{color:rgba(255,255,255,.85)}
+.bd-btn:active{transform:scale(.98)}
+
+/* ---------- زر المقدمة في الشاشة الأولى ---------- */
+.bd-intro{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:12px 14px;border:1.5px solid var(--acc);
+  border-radius:16px;background:var(--card);color:var(--acc);box-shadow:var(--sh);text-decoration:none}
+.bd-intro .bd-ib{display:flex;flex-direction:column;gap:3px;flex:1}
+.bd-intro b{font-size:calc(18px * var(--fs) / 100);font-weight:800;line-height:1.35}
+.bd-intro small{font-size:calc(13.8px * var(--fs) / 100);color:var(--mut);line-height:1.4}
+.bd-intro .bg-go{font-size:26.4px;color:var(--gold2,#b08a3e);line-height:1}
+/* ---------- قسم المقدمة ---------- */
+.bd-isec{padding:2px 0 6px}
+.bd-isec h3{font-size:calc(19.2px * var(--fs) / 100);color:var(--acc);margin:6px 0 10px;font-weight:800}
+.bd-isec p{font-size:calc(17.4px * var(--fs) / 100);line-height:1.9;margin:0 0 10px}
+.bd-tbl{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:calc(15.6px * var(--fs) / 100)}
+.bd-tbl th,.bd-tbl td{border:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top;line-height:1.6}
+.bd-tbl th{background:rgba(176,138,62,.14);color:var(--acc);font-weight:800}
+.bd-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.bd-lvl{border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--card);box-shadow:var(--sh)}
+.bd-lvl b{display:block;color:var(--acc);font-size:calc(16.8px * var(--fs) / 100);margin-bottom:4px}
+.bd-lvl span{font-size:calc(16.2px * var(--fs) / 100);line-height:1.8;color:var(--ink,#2b2118)}
+.bd-reflist{margin:6px 0 12px;padding-inline-start:18px}
+.bd-reflist li{font-size:calc(16.2px * var(--fs) / 100);line-height:1.9;margin-bottom:6px}
+.bd-reflist a{color:var(--acc)}
+.bd-qcard{border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;margin:10px 0;background:var(--card)}
+.bd-qhead{display:flex;justify-content:space-between;gap:8px;font-size:calc(15.6px * var(--fs) / 100);color:var(--acc);margin-bottom:6px}
+.bd-qhead span{color:var(--mut)}
+
+/* ---------- زر الرجوع لإصحاح ---------- */
+.bd-chback{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:10px 12px;border:1.5px solid var(--acc);
+  border-radius:14px;background:rgba(122,31,42,.06);color:var(--acc);text-decoration:none;box-shadow:var(--sh)}
+.bd-chback .ic{font-size:20.4px;line-height:1}
+.bd-chback span{font-weight:800;font-size:calc(16.2px * var(--fs) / 100)}
+.bd-chback small{margin-inline-start:auto;color:var(--mut);font-size:calc(13.2px * var(--fs) / 100)}
+
+/* ═══════════ تفخيم الأزرار (14 ديسمبر 2026) ═══════════ */
+:root{--sh-btn:0 2px 7px rgba(70,45,20,.10), 0 1px 2px rgba(70,45,20,.06);
+      --sh-btn-on:0 3px 10px rgba(122,31,42,.22), 0 1px 3px rgba(70,45,20,.10)}
+
+/* الأزرار التلاتة الكبار: عقيدة · بدع · هرطقات */
+.bd-tab{min-height:82px;padding:15px 9px 13px;border-radius:19px;border-width:1.75px;
+  font-size:calc(21px * var(--fs) / 100);box-shadow:var(--sh-btn);gap:4px}
+.bd-tab small{font-size:calc(14.4px * var(--fs) / 100);font-weight:600}
+.bd-tab.on{box-shadow:var(--sh-btn-on)}
+
+/* أزرار الأفرع والأبواب والمستويات */
+.bd-btn{min-height:76px;padding:16px 11px 13px;border-radius:17px;border-width:1.75px;
+  box-shadow:var(--sh-btn);gap:4px}
+.bd-btn .bd-bt{font-size:calc(18.6px * var(--fs) / 100);line-height:1.4}
+.bd-btn small{font-size:calc(14.4px * var(--fs) / 100);font-weight:600}
+.bd-btn .bd-num{top:7px;inset-inline-start:9px;font-size:calc(12.6px * var(--fs) / 100);
+  background:rgba(122,31,42,.10);border-radius:999px;padding:1px 7px;color:var(--acc)}
+.bd-btn.on{box-shadow:var(--sh-btn-on)}
+.bd-btn.on .bd-num{background:rgba(255,255,255,.20);color:#fff}
+
+/* أزرار أقسام العنصر (التعريف · الرد · الآيات · الشواهد · المجامع) */
+.bd-t{min-height:96px;padding:15px 10px;border-radius:18px;border-width:1.25px;box-shadow:var(--sh-btn)}
+.bd-k{font-size:calc(18.6px * var(--fs) / 100)}
+.bd-t.on{box-shadow:0 0 0 2px var(--gold),var(--sh-btn-on)}
+
+/* صف تأمل · الهدف · العظة */
+.bd-rb{min-height:64px;padding:11px 8px;border-radius:16px;font-size:calc(19.2px * var(--fs) / 100);
+  box-shadow:var(--sh-btn);gap:4px}
+.bd-rb small{font-size:calc(13.8px * var(--fs) / 100);font-weight:600}
+.bd-rb.on{box-shadow:var(--sh-btn-on)}
+
+/* زر المقدمة وزر الرجوع لإصحاح */
+.bd-intro{min-height:78px;padding:15px 16px;border-radius:18px;border-width:1.75px;box-shadow:var(--sh-btn)}
+.bd-intro b{font-size:calc(19.2px * var(--fs) / 100)}
+.bd-intro small{font-size:calc(14.4px * var(--fs) / 100)}
+.bd-chback{min-height:56px;padding:13px 14px;border-radius:16px;border-width:1.75px;box-shadow:var(--sh-btn)}
+.bd-chback span{font-size:calc(17.4px * var(--fs) / 100)}
+
+/* الآيباد والأجهزة العريضة: مساحة أوسع و٣ أعمدة */
+@media(min-width:600px){
+  .bd-bgrid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .bd-btn{min-height:88px}
+  .bd-tab{min-height:92px}
+  .bd-tiles{grid-template-columns:repeat(3,1fr);gap:10px}
+  .bd-t{min-height:104px}
+  .bd-rb{min-height:70px}
+}
+
+/* ═══════════ الطبقة التانية: فخامة (14 ديسمبر 2026 — بيلد 1455) ═══════════
+   إطار ذهبي متدرّج (لمعة على الحافة)، حافة داخلية فاتحة، عمق بظلّين،
+   لمعة علوية خفيفة، وحالة ضغط واضحة. نفس النبيتي والذهبي، مفيش تغيير بنية. */
+:root{
+  --bd-fr-1:#f9eec9; --bd-fr-2:#d3ab5a; --bd-fr-3:#a97b22; --bd-fr-4:#f2dfa4;
+  --bd-frame:linear-gradient(148deg,var(--bd-fr-1) 0%,var(--bd-fr-2) 24%,var(--bd-fr-3) 48%,var(--bd-fr-4) 70%,var(--bd-fr-2) 100%);
+  --bd-frame-on:linear-gradient(148deg,#f7e9bd 0%,#dcb96f 26%,#b08d3f 52%,#f0dda6 76%,#d3ab5a 100%);
+  --bd-on-img:linear-gradient(163deg,var(--bg) 0%,var(--bg) 100%);
+  --bd-shine:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.16) 44%,rgba(255,255,255,0) 74%);
+  --sh-btn2:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(122,84,16,.12),0 2px 4px rgba(70,45,20,.10),0 11px 22px -10px rgba(70,45,20,.42);
+  --sh-btn2-on:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1.5px rgba(240,221,166,.34),0 3px 8px rgba(122,31,42,.28),0 14px 26px -12px rgba(122,31,42,.55);
+  --sh-btn2-press:inset 0 2px 8px rgba(70,45,20,.26),inset 0 -1px 0 rgba(255,255,255,.30),0 1px 2px rgba(70,45,20,.12);
+}
+html[data-theme="night"],html[data-theme="dark"]{
+  --bd-fr-1:#9a7a33; --bd-fr-2:#e2c078; --bd-fr-3:#b08d3f; --bd-fr-4:#f3e0ab;
+  --bd-shine:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 44%,rgba(255,255,255,0) 74%);
+  --sh-btn2:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.40),0 14px 28px -12px rgba(0,0,0,.75);
+  --sh-btn2-on:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1.5px rgba(240,221,166,.30),0 4px 10px rgba(0,0,0,.45),0 16px 30px -12px rgba(0,0,0,.8);
+  --sh-btn2-press:inset 0 2px 9px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.4);
+}
+
+/* الإطار الذهبي المتدرّج + العمق + الحركة الهادية */
+.bd-tab,.bd-btn,.bd-t,.bd-intro,.bd-chback{
+  position:relative;border-color:transparent;background-color:var(--card);
+  background-image:linear-gradient(var(--card),var(--card)),var(--bd-frame);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:var(--sh-btn2);
+  transition:transform .09s ease,box-shadow .18s ease,filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bd-rb,.bd-sech{
+  position:relative;border-color:transparent;background-color:var(--bd-goldbg);
+  background-image:linear-gradient(var(--bd-goldbg),var(--bd-goldbg)),var(--bd-frame);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:var(--sh-btn2);
+  transition:transform .09s ease,box-shadow .18s ease,filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+a.bcard,a.bd-row{
+  border-color:transparent;background-color:var(--card);
+  background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%),linear-gradient(var(--card),var(--card)),var(--bd-frame);
+  background-origin:border-box;background-clip:padding-box,padding-box,border-box;
+  box-shadow:var(--sh-btn2);
+  transition:transform .09s ease,box-shadow .18s ease,filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bd-chback{background-image:linear-gradient(rgba(122,31,42,.07),rgba(122,31,42,.07)),var(--bd-frame)}
+html[data-theme="night"] .bd-chback,html[data-theme="dark"] .bd-chback{
+  background-image:linear-gradient(rgba(208,138,151,.10),rgba(208,138,151,.10)),var(--bd-frame)}
+
+/* لمعة علوية رقيقة */
+.bd-tab::after,.bd-btn::after,.bd-t::after,.bd-rb::after,.bd-sech::after,
+.bd-intro::after,.bd-chback::after{
+  content:"";position:absolute;top:1px;right:1px;left:1px;height:46%;border-radius:inherit;
+  background:var(--bd-shine);pointer-events:none;opacity:.9}
+
+/* وزن بصري أكبر للأزرار الأساسية */
+.bd-tab{min-height:86px;padding:16px 10px 14px;border-radius:20px;font-size:calc(21.6px * var(--fs) / 100);
+  text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.bd-btn{min-height:80px;padding:17px 11px 14px;border-radius:18px}
+.bd-btn .bd-bt{font-size:calc(19.2px * var(--fs) / 100);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.bd-t{min-height:100px;border-radius:19px}
+.bd-k{text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.bd-rb{min-height:68px;border-radius:17px;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.bd-intro{min-height:82px;border-radius:19px}
+.bd-chback{min-height:58px;border-radius:17px}
+.bd-sech{min-height:46px;border-radius:14px}
+
+/* الحالة المختارة: نبيتي متدرّج بإطار ذهبي */
+.bd-tab.on,.bd-btn.on,.bd-rb.on{
+  background-image:var(--bd-on-img),var(--bd-frame-on);
+  box-shadow:var(--sh-btn2-on);text-shadow:0 1px 1px rgba(0,0,0,.28)}
+.bd-tab.on{color:#1F1B18}
+.bd-t.on{box-shadow:0 0 0 2px var(--gold),var(--sh-btn2-on)}
+
+/* حالة الضغط: الزر بينزل لجوّه */
+.bd-tab:active,.bd-btn:active,.bd-t:active,.bd-rb:active,.bd-intro:active,
+.bd-chback:active,a.bcard:active,a.bd-row:active,.bd-sech:active{
+  transform:translateY(1px) scale(.99);box-shadow:var(--sh-btn2-press);filter:brightness(.99)}
+.bd-tab.on:active,.bd-btn.on:active,.bd-rb.on:active{
+  box-shadow:inset 0 2px 9px rgba(0,0,0,.30),inset 0 0 0 1.5px rgba(240,221,166,.28),0 2px 6px rgba(122,31,42,.30)}
+
+/* الآيباد: نفس الفخامة بمساحة أوسع */
+@media(min-width:600px){
+  .bd-tab{min-height:96px}
+  .bd-btn{min-height:92px}
+  .bd-t{min-height:108px}
+  .bd-rb{min-height:74px}
+}
+@media(max-width:360px){
+  .bd-tab{min-height:82px;padding:14px 8px 12px;font-size:calc(20.4px * var(--fs) / 100)}
+  .bd-btn{min-height:78px;padding:15px 9px 12px}
+  .bd-t{min-height:94px;padding:13px 8px}
+}
+
+/* الليل: شيل لمعة النص الفاتحة وزوّد وضوح شارة الرقم */
+html[data-theme="night"] .bd-tab,html[data-theme="dark"] .bd-tab,
+html[data-theme="night"] .bd-btn .bd-bt,html[data-theme="dark"] .bd-btn .bd-bt,
+html[data-theme="night"] .bd-k,html[data-theme="dark"] .bd-k,
+html[data-theme="night"] .bd-rb,html[data-theme="dark"] .bd-rb{text-shadow:none}
+html[data-theme="night"] .bd-btn .bd-num,html[data-theme="dark"] .bd-btn .bd-num{
+  background:rgba(240,221,166,.16);color:#f0dda6}
+
+/* ═══════════ دليل البدع والهرطقات (بيلد 1475) ═══════════ */
+.bd-guidecard{margin-top:8px}
+.bd-gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin:0 0 9px;box-shadow:var(--sh-btn)}
+.bd-gh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.bd-gh b{color:var(--acc);font-size:calc(18.6px * var(--fs) / 100);font-weight:800;line-height:1.5}
+.bd-gh span{color:var(--mut);font-size:calc(13.8px * var(--fs) / 100);white-space:nowrap;flex:none}
+.bd-gd{margin:0}
+.bd-gd dt{color:var(--gold);font-weight:800;font-size:calc(15px * var(--fs) / 100);margin:7px 0 2px}
+.bd-gd dt:first-child{margin-top:2px}
+.bd-gd dd{margin:0;font-size:calc(17.4px * var(--fs) / 100);line-height:1.85;color:var(--ink);text-align:start}
+.bd-gd dd.bd-gsrc{color:var(--mut);font-size:calc(14.4px * var(--fs) / 100);line-height:1.7;
+  border-inline-start:2px solid var(--gold);padding-inline-start:8px;margin-top:8px}
+.bd-glink{display:inline-block;margin-top:9px;color:var(--acc);font-weight:800;
+  font-size:calc(15.6px * var(--fs) / 100);text-decoration:none;border-bottom:1px dashed var(--gold);padding-bottom:2px}
+.bd-gintro{font-size:calc(16.8px * var(--fs) / 100);line-height:1.85;color:var(--mut);margin:0 0 10px}
+.bd-gwarn{background:rgba(122,31,42,.06);border:1px solid var(--goldline);border-radius:12px;
+  padding:10px 12px;margin:0 0 10px;font-size:calc(16.2px * var(--fs) / 100);line-height:1.85;color:var(--ink)}
+.bd-gwarn b{color:var(--acc);display:block;margin-bottom:4px}
+.bd-glist{display:flex;flex-direction:column;gap:8px}
+.bd-gsrcitem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.bd-gsrcitem b{display:block;color:var(--acc);font-size:calc(16.8px * var(--fs) / 100);margin-bottom:3px;line-height:1.6}
+.bd-gsrcitem span{display:block;color:var(--mut);font-size:calc(15.6px * var(--fs) / 100);line-height:1.75}
+.bd-gsrcitem a{display:inline-block;margin-top:6px;color:var(--gold);font-size:calc(14.4px * var(--fs) / 100);
+  text-decoration:underline;direction:ltr;word-break:break-all}
+html[data-theme="night"] .bd-gwarn,html[data-theme="dark"] .bd-gwarn{background:rgba(208,138,151,.10)}
+
+/* ═══════════ قاعدة الثلاثة أعمدة + صندوق تفاصيل البند (بيلد 1485) ═══════════ */
+.bd-egrid .bd-btn{min-height:74px;padding:22px 7px 12px;justify-content:flex-start}
+.bd-egrid .bd-btn .bd-bt{font-size:calc(16.2px * var(--fs) / 100);line-height:1.35;text-align:center;padding-inline:2px}
+.bd-egrid .bd-btn small{font-size:calc(12.6px * var(--fs) / 100)}
+.bd-ebox{margin:10px 0 2px}
+.bd-ebox .bd-gcard{margin:0}
+.bd-gcard p{margin:8px 0 0;font-size:calc(17.4px * var(--fs) / 100);line-height:1.85;color:var(--ink)}
+.bd-gcard-warn{background:rgba(122,31,42,.06)}
+html[data-theme="night"] .bd-gcard-warn,html[data-theme="dark"] .bd-gcard-warn{background:rgba(208,138,151,.10)}
+/* ===== GOLD-BTN v1 — كتلة مولّدة آليًا، متعدّلش بإيدك (المصدر: /tmp/gold/gen.py) ===== */
+:root{
+  --gb-gold:linear-gradient(180deg,#c9a227 0%,#b08a1e 16%,#8a6a1f 34%,#6f5314 50%,#a5811f 66%,#c9a227 82%,#7d5f16 100%);
+  --gb-gold-on:linear-gradient(180deg,#fff6d2 0%,#f3dc9c 30%,#dfbc6a 62%,#c39a45 100%);
+  --gb-plate-on:radial-gradient(135% 165% at 50% -12%,#f6e2a4 0%,#e6c87c 45%,#cba452 78%,#b68c3d 100%);
+  --gb-edge:#a5811f; --gb-edge2:#c9a227; --gb-edge-hair:rgba(165,129,31,.35); --wine:#1F1B18; --wine-d:#e39bb0; --gb-wine:#1F1B18; --gb-wine-d:#e39bb0;
+}
+html[data-theme=dark],:root[data-theme=dark],html[data-theme=night]{
+  --gb-gold:linear-gradient(180deg,#f8e6b0 0%,#f2d68f 12%,#e8c877 26%,#d3a548 42%,#a87b2c 55%,#8a6420 62%,#d7b45e 74%,#fbefc2 88%,#e6cd8a 100%);
+  --gb-edge:#efd79a; --gb-edge2:#c69c46; --gb-edge-hair:rgba(239,215,154,.42);
+}
+@supports (-webkit-background-clip:text){
+#app#app .btn,#app#app .tbtn,#app#app .tbtn2,#app#app .tab,#app#app .chip,#app#app .fchip,#app#app .bd-btn,#app#app .bd-tab,#app#app .bd-t,#app#app .bd-rb,#app#app .cq,#app#app .bkhub,#app#app .cdxcta,#app#app .ib,#app#app .pillbtn,#app#app .secbtn,#app#app .p-btn,#app#app .rdbtn,#app#app .rdpart,#app#app .top-btn,#app#app .upbtn,#app#app .railb,#app#app .back,#app#app .more,#app#app .donebtn,#app#app .srcbtn,#app#app .hback,#app#app .myth-btn,#app#app .markdone button,#app#app .scale button,#app#app .tabs a,#app#app .tabt,#app#app .appbar-back,#app#app .appbar-chip,#app#app .snd{background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
+  color:#8a6a1f!important;-webkit-text-fill-color:transparent!important;}
+}
+#app#app .btn.on,#app#app .tbtn.on,#app#app .tab.on,#app#app .tab[aria-selected="true"],#app#app .chip.on,#app#app .chip[aria-pressed="true"],#app#app .fchip[aria-pressed="true"],#app#app .bd-btn.on,#app#app .bd-tab.on,#app#app .bd-rb.on,#app#app .pillbtn.on,#app#app .tabs a.on,#app#app .scale button.on,#app#app .donebtn.on,#app#app .markdone button.on,#app#app .rdpart.on,#app#app .ib.on,#app#app .railb[aria-pressed="true"],#app#app .tabt.on,#app#app .tabt[aria-selected="true"]{
+  background:var(--gb-plate-on)!important;background-clip:border-box!important;background-origin:border-box!important;
+  border:1px solid rgba(163,115,31,.45)!important;
+  box-shadow:none!important;
+  color:var(--gb-wine)!important;-webkit-text-fill-color:var(--gb-wine)!important;text-shadow:none!important;
+}
+html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] t,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] t,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark] 2,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] t,html[data-theme=dark] a,html[data-theme=dark] b,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] c,html[data-theme=dark] h,html[data-theme=dark] i,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] f,html[data-theme=dark] c,html[data-theme=dark] h,html[data-theme=dark] i,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] b,html[data-theme=dark] d,html[data-theme=dark] -,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] b,html[data-theme=dark] d,html[data-theme=dark] -,html[data-theme=dark] t,html[data-theme=dark] a,html[data-theme=dark] b,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] b,html[data-theme=dark] d,html[data-theme=dark] -,html[data-theme=dark] t,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] b,html[data-theme=dark] d,html[data-theme=dark] -,html[data-theme=dark] r,html[data-theme=dark] b,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] c,html[data-theme=dark] q,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] b,html[data-theme=dark] k,html[data-theme=dark] h,html[data-theme=dark] u,html[data-theme=dark] b,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] c,html[data-theme=dark] d,html[data-theme=dark] x,html[data-theme=dark] c,html[data-theme=dark] t,html[data-theme=dark] a,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] i,html[data-theme=dark] b,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] p,html[data-theme=dark] i,html[data-theme=dark] l,html[data-theme=dark] l,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] s,html[data-theme=dark] e,html[data-theme=dark] c,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] p,html[data-theme=dark] -,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] r,html[data-theme=dark] d,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] r,html[data-theme=dark] d,html[data-theme=dark] p,html[data-theme=dark] a,html[data-theme=dark] r,html[data-theme=dark] t,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] t,html[data-theme=dark] o,html[data-theme=dark] p,html[data-theme=dark] -,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] u,html[data-theme=dark] p,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] r,html[data-theme=dark] a,html[data-theme=dark] i,html[data-theme=dark] l,html[data-theme=dark] b,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] b,html[data-theme=dark] a,html[data-theme=dark] c,html[data-theme=dark] k,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] m,html[data-theme=dark] o,html[data-theme=dark] r,html[data-theme=dark] e,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] d,html[data-theme=dark] o,html[data-theme=dark] n,html[data-theme=dark] e,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] s,html[data-theme=dark] r,html[data-theme=dark] c,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] h,html[data-theme=dark] b,html[data-theme=dark] a,html[data-theme=dark] c,html[data-theme=dark] k,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] m,html[data-theme=dark] y,html[data-theme=dark] t,html[data-theme=dark] h,html[data-theme=dark] -,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] m,html[data-theme=dark] a,html[data-theme=dark] r,html[data-theme=dark] k,html[data-theme=dark] d,html[data-theme=dark] o,html[data-theme=dark] n,html[data-theme=dark] e,html[data-theme=dark]  ,html[data-theme=dark] b,html[data-theme=dark] u,html[data-theme=dark] t,html[data-theme=dark] t,html[data-theme=dark] o,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] s,html[data-theme=dark] c,html[data-theme=dark] a,html[data-theme=dark] l,html[data-theme=dark] e,html[data-theme=dark]  ,html[data-theme=dark] b,html[data-theme=dark] u,html[data-theme=dark] t,html[data-theme=dark] t,html[data-theme=dark] o,html[data-theme=dark] n,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] t,html[data-theme=dark] a,html[data-theme=dark] b,html[data-theme=dark] s,html[data-theme=dark]  ,html[data-theme=dark] a,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] t,html[data-theme=dark] a,html[data-theme=dark] b,html[data-theme=dark] t,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] b,html[data-theme=dark] a,html[data-theme=dark] r,html[data-theme=dark] -,html[data-theme=dark] b,html[data-theme=dark] a,html[data-theme=dark] c,html[data-theme=dark] k,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] b,html[data-theme=dark] a,html[data-theme=dark] r,html[data-theme=dark] -,html[data-theme=dark] c,html[data-theme=dark] h,html[data-theme=dark] i,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=dark] ,,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark] #,html[data-theme=dark] a,html[data-theme=dark] p,html[data-theme=dark] p,html[data-theme=dark]  ,html[data-theme=dark] .,html[data-theme=dark] s,html[data-theme=dark] n,html[data-theme=dark] d,html[data-theme=dark]  ,html[data-theme=dark] s,html[data-theme=dark] v,html[data-theme=dark] g,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] t,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] t,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night] 2,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] t,html[data-theme=night] a,html[data-theme=night] b,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] c,html[data-theme=night] h,html[data-theme=night] i,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] f,html[data-theme=night] c,html[data-theme=night] h,html[data-theme=night] i,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] b,html[data-theme=night] d,html[data-theme=night] -,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] b,html[data-theme=night] d,html[data-theme=night] -,html[data-theme=night] t,html[data-theme=night] a,html[data-theme=night] b,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] b,html[data-theme=night] d,html[data-theme=night] -,html[data-theme=night] t,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] b,html[data-theme=night] d,html[data-theme=night] -,html[data-theme=night] r,html[data-theme=night] b,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] c,html[data-theme=night] q,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] b,html[data-theme=night] k,html[data-theme=night] h,html[data-theme=night] u,html[data-theme=night] b,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] c,html[data-theme=night] d,html[data-theme=night] x,html[data-theme=night] c,html[data-theme=night] t,html[data-theme=night] a,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] i,html[data-theme=night] b,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] p,html[data-theme=night] i,html[data-theme=night] l,html[data-theme=night] l,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] s,html[data-theme=night] e,html[data-theme=night] c,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] p,html[data-theme=night] -,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] r,html[data-theme=night] d,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] r,html[data-theme=night] d,html[data-theme=night] p,html[data-theme=night] a,html[data-theme=night] r,html[data-theme=night] t,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] t,html[data-theme=night] o,html[data-theme=night] p,html[data-theme=night] -,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] u,html[data-theme=night] p,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] r,html[data-theme=night] a,html[data-theme=night] i,html[data-theme=night] l,html[data-theme=night] b,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] b,html[data-theme=night] a,html[data-theme=night] c,html[data-theme=night] k,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] m,html[data-theme=night] o,html[data-theme=night] r,html[data-theme=night] e,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] d,html[data-theme=night] o,html[data-theme=night] n,html[data-theme=night] e,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] s,html[data-theme=night] r,html[data-theme=night] c,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] h,html[data-theme=night] b,html[data-theme=night] a,html[data-theme=night] c,html[data-theme=night] k,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] m,html[data-theme=night] y,html[data-theme=night] t,html[data-theme=night] h,html[data-theme=night] -,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] m,html[data-theme=night] a,html[data-theme=night] r,html[data-theme=night] k,html[data-theme=night] d,html[data-theme=night] o,html[data-theme=night] n,html[data-theme=night] e,html[data-theme=night]  ,html[data-theme=night] b,html[data-theme=night] u,html[data-theme=night] t,html[data-theme=night] t,html[data-theme=night] o,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] s,html[data-theme=night] c,html[data-theme=night] a,html[data-theme=night] l,html[data-theme=night] e,html[data-theme=night]  ,html[data-theme=night] b,html[data-theme=night] u,html[data-theme=night] t,html[data-theme=night] t,html[data-theme=night] o,html[data-theme=night] n,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] t,html[data-theme=night] a,html[data-theme=night] b,html[data-theme=night] s,html[data-theme=night]  ,html[data-theme=night] a,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] t,html[data-theme=night] a,html[data-theme=night] b,html[data-theme=night] t,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] b,html[data-theme=night] a,html[data-theme=night] r,html[data-theme=night] -,html[data-theme=night] b,html[data-theme=night] a,html[data-theme=night] c,html[data-theme=night] k,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] b,html[data-theme=night] a,html[data-theme=night] r,html[data-theme=night] -,html[data-theme=night] c,html[data-theme=night] h,html[data-theme=night] i,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g,html[data-theme=night] ,,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night] #,html[data-theme=night] a,html[data-theme=night] p,html[data-theme=night] p,html[data-theme=night]  ,html[data-theme=night] .,html[data-theme=night] s,html[data-theme=night] n,html[data-theme=night] d,html[data-theme=night]  ,html[data-theme=night] s,html[data-theme=night] v,html[data-theme=night] g{color:#f2d894!important;-webkit-text-fill-color:#f2d894!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) t,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) t,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light]) 2,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) t,:root:not([data-theme=light]) a,:root:not([data-theme=light]) b,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) c,:root:not([data-theme=light]) h,:root:not([data-theme=light]) i,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) f,:root:not([data-theme=light]) c,:root:not([data-theme=light]) h,:root:not([data-theme=light]) i,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) b,:root:not([data-theme=light]) d,:root:not([data-theme=light]) -,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) b,:root:not([data-theme=light]) d,:root:not([data-theme=light]) -,:root:not([data-theme=light]) t,:root:not([data-theme=light]) a,:root:not([data-theme=light]) b,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) b,:root:not([data-theme=light]) d,:root:not([data-theme=light]) -,:root:not([data-theme=light]) t,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) b,:root:not([data-theme=light]) d,:root:not([data-theme=light]) -,:root:not([data-theme=light]) r,:root:not([data-theme=light]) b,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) c,:root:not([data-theme=light]) q,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) b,:root:not([data-theme=light]) k,:root:not([data-theme=light]) h,:root:not([data-theme=light]) u,:root:not([data-theme=light]) b,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) c,:root:not([data-theme=light]) d,:root:not([data-theme=light]) x,:root:not([data-theme=light]) c,:root:not([data-theme=light]) t,:root:not([data-theme=light]) a,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) i,:root:not([data-theme=light]) b,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) p,:root:not([data-theme=light]) i,:root:not([data-theme=light]) l,:root:not([data-theme=light]) l,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) s,:root:not([data-theme=light]) e,:root:not([data-theme=light]) c,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) p,:root:not([data-theme=light]) -,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) r,:root:not([data-theme=light]) d,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) r,:root:not([data-theme=light]) d,:root:not([data-theme=light]) p,:root:not([data-theme=light]) a,:root:not([data-theme=light]) r,:root:not([data-theme=light]) t,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) t,:root:not([data-theme=light]) o,:root:not([data-theme=light]) p,:root:not([data-theme=light]) -,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) u,:root:not([data-theme=light]) p,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) r,:root:not([data-theme=light]) a,:root:not([data-theme=light]) i,:root:not([data-theme=light]) l,:root:not([data-theme=light]) b,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) b,:root:not([data-theme=light]) a,:root:not([data-theme=light]) c,:root:not([data-theme=light]) k,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) m,:root:not([data-theme=light]) o,:root:not([data-theme=light]) r,:root:not([data-theme=light]) e,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) d,:root:not([data-theme=light]) o,:root:not([data-theme=light]) n,:root:not([data-theme=light]) e,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) s,:root:not([data-theme=light]) r,:root:not([data-theme=light]) c,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) h,:root:not([data-theme=light]) b,:root:not([data-theme=light]) a,:root:not([data-theme=light]) c,:root:not([data-theme=light]) k,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) m,:root:not([data-theme=light]) y,:root:not([data-theme=light]) t,:root:not([data-theme=light]) h,:root:not([data-theme=light]) -,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) m,:root:not([data-theme=light]) a,:root:not([data-theme=light]) r,:root:not([data-theme=light]) k,:root:not([data-theme=light]) d,:root:not([data-theme=light]) o,:root:not([data-theme=light]) n,:root:not([data-theme=light]) e,:root:not([data-theme=light])  ,:root:not([data-theme=light]) b,:root:not([data-theme=light]) u,:root:not([data-theme=light]) t,:root:not([data-theme=light]) t,:root:not([data-theme=light]) o,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) s,:root:not([data-theme=light]) c,:root:not([data-theme=light]) a,:root:not([data-theme=light]) l,:root:not([data-theme=light]) e,:root:not([data-theme=light])  ,:root:not([data-theme=light]) b,:root:not([data-theme=light]) u,:root:not([data-theme=light]) t,:root:not([data-theme=light]) t,:root:not([data-theme=light]) o,:root:not([data-theme=light]) n,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) t,:root:not([data-theme=light]) a,:root:not([data-theme=light]) b,:root:not([data-theme=light]) s,:root:not([data-theme=light])  ,:root:not([data-theme=light]) a,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) t,:root:not([data-theme=light]) a,:root:not([data-theme=light]) b,:root:not([data-theme=light]) t,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) b,:root:not([data-theme=light]) a,:root:not([data-theme=light]) r,:root:not([data-theme=light]) -,:root:not([data-theme=light]) b,:root:not([data-theme=light]) a,:root:not([data-theme=light]) c,:root:not([data-theme=light]) k,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) b,:root:not([data-theme=light]) a,:root:not([data-theme=light]) r,:root:not([data-theme=light]) -,:root:not([data-theme=light]) c,:root:not([data-theme=light]) h,:root:not([data-theme=light]) i,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g,:root:not([data-theme=light]) ,,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light]) #,:root:not([data-theme=light]) a,:root:not([data-theme=light]) p,:root:not([data-theme=light]) p,:root:not([data-theme=light])  ,:root:not([data-theme=light]) .,:root:not([data-theme=light]) s,:root:not([data-theme=light]) n,:root:not([data-theme=light]) d,:root:not([data-theme=light])  ,:root:not([data-theme=light]) s,:root:not([data-theme=light]) v,:root:not([data-theme=light]) g{color:#f2d894!important;-webkit-text-fill-color:#f2d894!important}}
+#app#app .btn:active,#app#app .tbtn:active,#app#app .tbtn2:active,#app#app .tab:active,#app#app .chip:active,#app#app .fchip:active,#app#app .bd-btn:active,#app#app .bd-tab:active,#app#app .bd-t:active,#app#app .bd-rb:active,#app#app .cq:active,#app#app .bkhub:active,#app#app .cdxcta:active,#app#app .ib:active,#app#app .pillbtn:active,#app#app .secbtn:active,#app#app .p-btn:active,#app#app .rdbtn:active,#app#app .rdpart:active,#app#app .top-btn:active,#app#app .upbtn:active,#app#app .railb:active,#app#app .back:active,#app#app .more:active,#app#app .donebtn:active,#app#app .srcbtn:active,#app#app .hback:active,#app#app .myth-btn:active,#app#app .markdone button:active,#app#app .scale button:active,#app#app .tabs a:active,#app#app .tabt:active,#app#app .appbar-back:active,#app#app .appbar-chip:active,#app#app .snd:active{filter:brightness(.94)!important}
+#app#app .btn:focus-visible,#app#app .tbtn:focus-visible,#app#app .tbtn2:focus-visible,#app#app .tab:focus-visible,#app#app .chip:focus-visible,#app#app .fchip:focus-visible,#app#app .bd-btn:focus-visible,#app#app .bd-tab:focus-visible,#app#app .bd-t:focus-visible,#app#app .bd-rb:focus-visible,#app#app .cq:focus-visible,#app#app .bkhub:focus-visible,#app#app .cdxcta:focus-visible,#app#app .ib:focus-visible,#app#app .pillbtn:focus-visible,#app#app .secbtn:focus-visible,#app#app .p-btn:focus-visible,#app#app .rdbtn:focus-visible,#app#app .rdpart:focus-visible,#app#app .top-btn:focus-visible,#app#app .upbtn:focus-visible,#app#app .railb:focus-visible,#app#app .back:focus-visible,#app#app .more:focus-visible,#app#app .donebtn:focus-visible,#app#app .srcbtn:focus-visible,#app#app .hback:focus-visible,#app#app .myth-btn:focus-visible,#app#app .markdone button:focus-visible,#app#app .scale button:focus-visible,#app#app .tabs a:focus-visible,#app#app .tabt:focus-visible,#app#app .appbar-back:focus-visible,#app#app .appbar-chip:focus-visible,#app#app .snd:focus-visible{outline:2px solid var(--gb-edge)!important;outline-offset:2px}
+
+:root{--acc:var(--gb-wine)!important;}
+html[data-theme=dark],html[data-theme=night],:root[data-theme=dark],:root[data-theme=night]{--acc:var(--gb-wine-d)!important;}
+.credit-name{color:var(--gb-wine)!important}
+html[data-theme=dark] .credit-name,html[data-theme=night] .credit-name{color:var(--gb-wine-d)!important}
+/* ===== GOLD-BTN v1 end ===== */
+
+/* ===== GOLD-HAIR v1 — hairline ===== */
+html body #app #view header.top>img{border-width:1px!important;box-shadow:0 0 0 1px rgba(176,141,63,.4),0 8px 20px rgba(90,60,30,.14)!important}
+/* ===== WHITE-BTN v3 end ===== */
+
+/* ===== HERO v1 — غلاف فني أول شاشة (bida3) ===== */
+html body header.top{position:relative;overflow:hidden;border-radius:0 0 24px 24px!important;min-height:196px!important;padding:18px 16px 22px!important;background:linear-gradient(160deg,#fffdf6,#fbf1dc)!important;box-shadow:0 6px 18px rgba(90,60,30,.08)!important;border-bottom:1px solid rgba(165,129,31,.25)!important}
+html body header.top::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Cg fill='none' stroke='%23a5811f' stroke-width='1'%3E%3Cpath d='M42 6 78 42 42 78 6 42Z'/%3E%3Ccircle cx='42' cy='42' r='11'/%3E%3Cpath d='M0 0 84 84M84 0 0 84'/%3E%3C/g%3E%3C/svg%3E");background-size:84px 84px;opacity:.045;pointer-events:none;z-index:0}
+html body header.top::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%, rgba(165,129,31,.13), transparent 62%);pointer-events:none;z-index:0}
+html body header.top>*{position:relative;z-index:1}
+html body header.top h1{font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,Tahoma,sans-serif!important;font-weight:700!important;font-size:40.8px!important;line-height:1.25!important;color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;letter-spacing:0!important;white-space:normal!important}
+html body header.top p{font-size:14.4px!important;line-height:1.6!important;color:#6b5d4d!important;-webkit-text-fill-color:#6b5d4d!important}
+html body header.top p span{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important}
+html[data-theme=dark] body header.top,html[data-theme=night] body header.top{background:linear-gradient(160deg,#2f261c,#241c15)!important}
+html[data-theme=dark] body header.top h1,html[data-theme=night] body header.top h1{color:#f0dcc0!important;-webkit-text-fill-color:#f0dcc0!important}
+html[data-theme=dark] body header.top p,html[data-theme=night] body header.top p{color:#c9b697!important;-webkit-text-fill-color:#c9b697!important}
+html[data-theme=dark] body header.top p span,html[data-theme=night] body header.top p span{color:#e39bb0!important;-webkit-text-fill-color:#e39bb0!important}
+/* ===== HERO v1 end ===== */
+
+/* ===== BTN-FIX v1 — مسافة زر الرجوع 16px من الحرف ===== */
+html body .bk.hback,html body a.bk.hback{margin-inline-start:8px!important}
+/* ===== BTN-FIX v1 end ===== */
+
+/* ==== reference button colours (katamares 84cfa46 / kat-metabuild-0956) — colours only ==== */
+html body .btn,html body .tbtn,html body .tab,html body .chip,html body .fchip,html body .bkhub,html body .kbtn,html body .kchip,html body .kallbtn,html body .railb,html body .pillbtn,html body .daybtn,html body .daychip,html body #backPill,html body .bk,html body .qc,html body .appbar-back,html body .saints-back,html body .df-tb,html body .df-bk,html body .df-ax,html body .ib{
+  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+
+/* ==== ألوان المرجع (katamares 84cfa46) — أزرار فقط ==== */
+html body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .bd-tab:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .bk:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .bkhub:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .chip:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .fchip:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .hback:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .ib:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .more:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .tab:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .tbtn:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .tbtn2:not(.on):not([aria-pressed="true"]),
+html body #app#app#app#app#app .totop:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body #aboutBtn:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body #backPill:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
+html:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
+  background-color:#FFFFFF!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid #A97B22!important;border-radius:18px!important;box-shadow:none!important;color:#7C2233!important;-webkit-text-fill-color:#7C2233!important}
+
+html[data-theme="dark"] body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .bd-tab:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .bk:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .chip:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .fchip:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .hback:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .ib:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .tab:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .tbtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .tbtn2:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"] body #app#app#app#app#app .totop:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body #aboutBtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="dark"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .bd-tab:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .bk:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .btn:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .chip:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .fchip:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .hback:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .ib:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .tab:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .tbtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .tbtn2:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"] body #app#app#app#app#app .totop:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body #aboutBtn:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body #backPill:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .appbar-chip .appbar-back:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .bkhub:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .more:not(.on):not([aria-pressed="true"]),
+html[data-theme="night"]:root:root:root:root:root:root body .totop:not(.on):not([aria-pressed="true"]){
+  background-color:#241d17!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;border:1px solid rgba(217,179,106,.75)!important;border-radius:18px!important;box-shadow:none!important;color:#D08A97!important;-webkit-text-fill-color:#D08A97!important}
+
+.bd-tier-other{background:transparent;border:1px dashed var(--mut);color:var(--mut)}
+
+/* آيات نبيتي موحّدة — قرار أبونا ١٧ ديسمبر: النبيتي في الكل، والآية الأكتر من ٣ أسطر بدرجة أهدى.
+   النبيتي #8E1B3A · الأهدى #6B3A46 (ليلي: #E39AAE · #C9A2AB). القياس على الأسطر المرسومة فعلًا. */
+.bd-panel .bd-v p{color:#8E1B3A}
+.bd-panel .bd-v p[data-vlong]{color:#6B3A46}
+html[data-theme=dark] .bd-panel .bd-v p,html[data-theme=night] .bd-panel .bd-v p{color:#E39AAE}
+html[data-theme=dark] .bd-panel .bd-v p[data-vlong],html[data-theme=night] .bd-panel .bd-v p[data-vlong]{color:#C9A2AB}
+
+/* ── tablet fix 2026-12-17: four category tiles in one row (was 3 cols + a lone 4th) ── */
+@media (min-width:560px){ .bd-tabs{grid-template-columns:repeat(4,1fr)} }
+
+/* ── مساحات لمس ٤٤×٤٤ لأزرار الشريط العلوي وشرائح الفلتر (١٧ ديسمبر ٢٠٢٦) ────────
+   المقاس على اللايف كان ٣٤×٣٤ · ٣٦×٣٦ · ٣٨×٣٨ · ٤٠×٤٠ في تسع تطبيقات — تحت حد الـ٤٤.
+   القاعدة دي بترفع الحد الأدنى بس: الشكل والحشو ما بيتغيّرش، والأزرار الأعرض من
+   ٤٤ (زي «رجوع» ٧٤) بيفضل عرضها زي ما هو.
+   ليه السلكتور طويل كده: كل تطبيق بيحط !important على مقاس صغير باسم مختلف
+   (.tbtn.zsb ٣٨px · .tbtn.p-srch ٣٨px · .bkhub ٣٨px · .railb ٤٠px · .df-bk ٤٠px)،
+   و«chapter» بالتحديد بيزوّد الوزن بـ#app#app فبندي #app#app#app + كلاس مكرر
+   عشان نكسب في الـspecificity من غير ما نلمس قواعدهم. */
+header button,header a[href],header [role=button],header input,header select,
+.appbar button,.appbar a[href],[data-appbar] button,[data-appbar] a[href],
+body .tbtn.tbtn,body .bkhub.bkhub,body .hback.hback,body .back.back,body .mico.mico,
+body .ib.ib,body .idxword.idxword,body .kbtn.kbtn,body .thm.thm,body .railb.railb,
+body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
+#app#app#app .tbtn.tbtn,#app#app#app .bkhub.bkhub,#app#app#app .hback.hback,
+#app#app#app .back.back,#app#app#app .mico.mico,#app#app#app .ib.ib,
+#app#app#app .railb.railb,#app#app#app .more.more,#app#app#app .allbtn.allbtn{
+  min-width:44px!important;min-height:44px!important}

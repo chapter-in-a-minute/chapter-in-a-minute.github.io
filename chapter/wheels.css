@@ -1,0 +1,48 @@
+/* wheels.css — البكرتين جوّه شريط إصحاح (أبونا ٢٣ ديسمبر ٢٠٢٦) */
+header.top .barwhl{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+/* ٢٥ ديسمبر ٢٠٢٦ — بكرة واحدة ٤٢×٢٦ في كل الشاشات (الرئيسية والقارئ، نهاري وليلي).
+   المقاس ما يتغيّرش مع العرض: ٤٢ عرض × ٢٦ ارتفاع، والعنصر الداخلي ٢٤. */
+header.top{--cu-whl-w:42px;--cu-whl-min:42px}
+header.top .barwhl .whl{height:26px;width:42px;min-width:42px;max-width:42px;flex:0 0 42px;color:#f7e6c2}
+header.top .barwhl .whl .whl-in > span{font-size:12px}
+/* شاشات ضيقة (≤٣٦٠): البكرة صف واحد بس — القيمة الحالية ظاهرة ولسه بتتسحب باللمس */
+@media (max-width:360px){
+  header.top .barwhl .whl{height:26px}
+  header.top .barwhl .whl .whl-in{padding:0}
+}
+/* ≤٣٦٠: كل عناصر الشريط في سطر واحد والبكرتين معاهم، والعنوان سطر تحته — الشريط ≤١١٥px */
+@media (max-width:360px){
+  header.top .wrap{flex-wrap:wrap!important;gap:4px!important;padding:2px 4px!important}
+  header.top .tbtn{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
+  header.top .ib,header.top .ib img{width:34px!important;height:34px!important}
+  header.top .bkhub{width:52px!important;min-width:52px!important;height:34px!important;min-height:34px!important;font-size:13px!important}
+  header.top .barwhl{gap:0!important}
+  header.top .barwhl .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important}
+  header.top .barwhl .whl .whl-in>span{font-size:12px!important}
+  header.top .ttlwrap{flex:1 1 100%!important;order:9!important;padding:0!important;margin:0!important}
+  header.top .ttlwrap h1{font-size:14px!important;line-height:1.15!important}
+}
+
+/* ٤:٢٠م — بكرة الحجم/التباعد في هيدر الإصحاح كانت بتعرض ٣ قيم (٠٫٩ · ١٫٠ · ١٫١) فوق بعض
+   وبتتراكب مع العنوان لما الهيدر يبقى مضغوط. بنخليها حبة واحدة بارتفاع صف واحد في كل المقاسات
+   (نفس حل ≤٣٦٠ اللي كان موجود) — قيمة واحدة ظاهرة، ومفيش تراكب. */
+header.top .barwhl .whl{height:26px!important;width:42px!important;min-width:42px!important;max-width:42px!important;flex:0 0 42px!important;overflow-y:auto!important;overflow-x:hidden!important}
+header.top .barwhl .whl .whl-in{padding:0!important}
+
+/* ٢٥ ديسمبر ٢٠٢٦ (أبونا): «بكرات التكبير مش موحدة».
+   ورقة القارئ بقت تستخدم نفس بكرة التطبيق المشتركة (BAWWhl)، وورقة «ضبط الكتابة» القديمة
+   كانت لسه ٧٢px (٣ صفوف) — الاتنين بقوا نفس بكرة الشريط: صف واحد ٢٦px بنفس العرض والخط. */
+.br-whlrow{justify-content:space-between!important}
+.br-whlbox{display:inline-flex;align-items:center;gap:2px}
+.br-whlbox .whl,
+.zsh .zrow .whl{height:26px!important;width:42px!important;min-width:42px!important;max-width:42px!important;overflow-y:auto!important;overflow-x:hidden!important;color:inherit}
+.br-whlbox .whl{width:42px;min-width:42px;max-width:42px;flex:0 0 42px}
+.br-whlbox .whl .whl-in,
+.zsh .zrow .whl .whl-in{padding:0!important}
+.br-whlbox .whl .whl-in>span,
+.zsh .zrow .whl .whl-in>span{font-size:12px}
+
+/* ٢٥ ديسمبر ٢٠٢٦ (فحص axe على اللايف): span[data-v] في بكرة الهيدر كان #f7e6c2 بشفافية ٠٫٦
+   فوق النبيتي = #bd978a = 4.33:1. رفعنا الشفافية لـ٠٫٧٢ → 5.6:1، والقيمة المختارة تفضل ١. */
+header.top .barwhl .whl .whl-in>span{opacity:.72!important}
+header.top .barwhl .whl .whl-in>span.on{opacity:1!important}

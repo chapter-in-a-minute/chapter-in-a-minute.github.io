@@ -1,0 +1,19 @@
+{
+  "name": "شخصيات الكتاب",
+  "short_name": "شخصيات الكتاب",
+  "description": "شخصيات الكتاب — صفحات الشخصيات بآياتها وشرحها، وتعمل بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/bible-characters/",
+  "scope": "/bible-characters/",
+  "id": "/bible-characters/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5efe3",
+  "theme_color": "#f5efe3",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,57 @@
+/* oc10 — مناسبات: تكملة الزوم على عناصر القراءة اللي لسه بأحجام ثابتة
+   بيدخل بعد oc9.css. كل أساس مقيس عند 100% — يعني صفر تغيير بصري في الحجم الطبيعي. */
+
+/* سطر المسار (الأعياد › البشارة › عظة ١) — 16.32px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon p.crumb,
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .crumb a{
+  font-size:calc(16.32px * var(--fsn,100) / 100)!important;
+}
+
+/* اسم البند داخل العظة (.is) — 20.736px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .is{
+  font-size:calc(20.736px * var(--fsn,100) / 100)!important;
+}
+
+/* اسم السفر (.ik) — 14.976px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .ik{
+  font-size:calc(14.976px * var(--fsn,100) / 100)!important;
+}
+
+/* مرجع الشاهد (.rf) — 16.896px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .rf{
+  font-size:calc(16.896px * var(--fsn,100) / 100)!important;
+}
+
+/* عنوان «شاهد تفسيري» (.withd) — 14.976px */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .withd{
+  font-size:calc(14.976px * var(--fsn,100) / 100)!important;
+}
+
+/* نص العظة نفسه (.ix) — مكرر هنا عشان oc10 لوحده يكفي لو oc9 ما اتركبش */
+html body #app:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4) .sermon .item .ix{
+  font-size:calc(22.5px * var(--fsn,100) / 100)!important;
+  line-height:var(--v7-lh,1.45)!important;
+}
+
+/* v2 — زر «↑» (أعلى): 34×44 على اللايف ← 44×44 */
+html body .totop:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2){
+  width:44px!important;
+  min-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+
+/* بكرة أبونا (٢٤ ديسمبر ٢٠٢٦): البكرتين في صف واحد جوّه شريط العظة */
+.sermon .tools .bawwhl{flex:1 1 100%;display:flex;gap:10px;justify-content:center;align-items:center;min-width:0}
+.sermon .tools .bawwhl .whl{flex:0 0 auto}
+
+/* أبونا ٢٤ ديسمبر ٢٠٢٦: البكرة ٧٢px — الحاوية تتوسّع وما تقصّش */
+.bawwhl,.bawwhlrow{min-height:26px!important;height:auto!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
+header.top,header.top .wrap,header.top .row,header.top .tools,.df-tools,.df-tools-in,.homebar,.zb,.ktools{overflow:visible!important}
+header.top .row{height:auto!important;min-height:52px!important;flex-wrap:nowrap!important}
+@media (max-width:360px){.bawwhl,.bawwhlrow{min-height:26px!important}}

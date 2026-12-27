@@ -1,0 +1,99 @@
+/* ═══════════════════════════════════════════════════════════════════
+   الوضع الليلي — تصحيح تباين النصوص (١٧ ديسمبر ٢٠٢٦)
+   ملف إضافي فقط: مفيش أي تغيير في المحتوى ولا التخطيط ولا المقاسات.
+   كل قاعدة محصورة على الوضع الليلي، والنهاري ما بيتغيّرش.
+   القياس من الـDOM (390 · 768 · 1024): كان النص #222 على #171310 = 1.16:1،
+   وعناوين التفسير #5E1226 = 1.40:1. بعد التصحيح: 11–13:1.
+   الهوية محفوظة: كريمي للنص، ذهبي للعناوين، وردي للآيات.
+   ═══════════════════════════════════════════════════════════════════ */
+:root[data-theme=dark],
+:root[data-theme=night]{
+  --tf-ink:#EFE3CF;
+  --tf-head:#E9C878;
+  --tf-verse:#E39AAE;
+}
+
+/* ١) نص الشرح والتفسير والنقاط والخلفيات */
+html[data-theme=dark] body #app#app#app#app#app .tfs p,
+html[data-theme=dark] body #app#app#app#app#app .tfs li,
+html[data-theme=dark] body #app#app#app#app#app .tfsec p,
+html[data-theme=dark] body #app#app#app#app#app .cd-b p,
+html[data-theme=dark] body #app#app#app#app#app .jb .cd-b p,
+html[data-theme=dark] body #app#app#app#app#app .jb .bgword p,
+html[data-theme=dark] body #app#app#app#app#app .apw .cd-b p,
+html[data-theme=dark] body #app#app#app#app#app .apw .apq p,
+html[data-theme=dark] body #app#app#app#app#app .apw .apnote p,
+html[data-theme=dark] body #app#app#app#app#app .apw .cd-b blockquote *,
+html[data-theme=dark] body #app#app#app#app#app #ptbox .pt .ptx,
+html[data-theme=dark] body #app#app#app#app#app #ptbox .pt .ptx *,
+html[data-theme=dark] body #app#app#app#app#app .box p,
+html[data-theme=night] body #app#app#app#app#app .tfs p,
+html[data-theme=night] body #app#app#app#app#app .tfsec p,
+html[data-theme=night] body #app#app#app#app#app .cd-b p,
+html[data-theme=night] body #app#app#app#app#app .ptx{
+  color:var(--tf-ink,#EFE3CF)!important;
+  -webkit-text-fill-color:var(--tf-ink,#EFE3CF)!important;
+}
+
+/* ٢) عناوين التفسير والخلفية والآباء */
+html[data-theme=dark] body #app#app#app#app#app .tfs .tfh,
+html[data-theme=dark] body #app#app#app#app#app .tfs h2.tfinterp,
+html[data-theme=dark] body #app#app#app#app#app .tfs .tfsec p.summeta .sumnum,
+html[data-theme=dark] body #app#app#app#app#app .jb .cd-h,
+html[data-theme=dark] body #app#app#app#app#app .apw .cd-h .cd-tl,
+html[data-theme=dark] body #app#app#app#app#app .apw .aph,
+html[data-theme=dark] body #app#app#app#app#app .apw .apq-l,
+html[data-theme=night] body #app#app#app#app#app .tfs .tfh,
+html[data-theme=night] body #app#app#app#app#app .cd-h{
+  color:var(--tf-head,#E9C878)!important;
+  -webkit-text-fill-color:var(--tf-head,#E9C878)!important;
+}
+
+/* ٣) تبويبات الإصحاح (النص · الخلفية · التفسير) — نبيتي على غامق = 1.4:1 */
+html[data-theme=dark] body #app#app .tabs .btn.tabt:not(.on):not([aria-selected="true"]),
+html[data-theme=night] body #app#app .tabs .btn.tabt:not(.on):not([aria-selected="true"]){
+  background:#241d17!important;
+  border-color:rgba(217,179,106,.45)!important;
+  color:#E9C878!important;
+  -webkit-text-fill-color:#E9C878!important;
+}
+html[data-theme=dark] body #app#app .tabs .btn.tabt:not(.on) .ti,
+html[data-theme=night] body #app#app .tabs .btn.tabt:not(.on) .ti{color:#9FD0C8!important}
+
+/* ٤) حبات اختيار المفسّر */
+html[data-theme=dark] body #app#app#app#app#app .tfwho .who,
+html[data-theme=night] body #app#app#app#app#app .tfwho .who{
+  background:#2a2119!important;
+  border-color:rgba(217,179,106,.5)!important;
+  color:#EFE3CF!important;
+  -webkit-text-fill-color:#EFE3CF!important;
+}
+html[data-theme=dark] body #app#app#app#app#app .tfwho .who.on,
+html[data-theme=night] body #app#app#app#app#app .tfwho .who.on{
+  background:rgba(217,179,106,.22)!important;
+  border-color:#d9b36a!important;
+  color:#FBEBC0!important;
+  -webkit-text-fill-color:#FBEBC0!important;
+}
+
+/* ٥) سطر «تم تصميم وتطوير…» تحت الصفحة */
+html[data-theme=dark] body .appcredit p,
+html[data-theme=night] body .appcredit p{color:#B3A693!important}
+
+/* ── مساحات لمس ٤٤×٤٤ لأزرار الشريط العلوي وشرائح الفلتر (١٧ ديسمبر ٢٠٢٦) ────────
+   المقاس على اللايف كان ٣٤×٣٤ · ٣٦×٣٦ · ٣٨×٣٨ · ٤٠×٤٠ في تسع تطبيقات — تحت حد الـ٤٤.
+   القاعدة دي بترفع الحد الأدنى بس: الشكل والحشو ما بيتغيّرش، والأزرار الأعرض من
+   ٤٤ (زي «رجوع» ٧٤) بيفضل عرضها زي ما هو.
+   ليه السلكتور طويل كده: كل تطبيق بيحط !important على مقاس صغير باسم مختلف
+   (.tbtn.zsb ٣٨px · .tbtn.p-srch ٣٨px · .bkhub ٣٨px · .railb ٤٠px · .df-bk ٤٠px)،
+   و«chapter» بالتحديد بيزوّد الوزن بـ#app#app فبندي #app#app#app + كلاس مكرر
+   عشان نكسب في الـspecificity من غير ما نلمس قواعدهم. */
+header button,header a[href],header [role=button],header input,header select,
+.appbar button,.appbar a[href],[data-appbar] button,[data-appbar] a[href],
+body .tbtn.tbtn,body .bkhub.bkhub,body .hback.hback,body .back.back,body .mico.mico,
+body .ib.ib,body .idxword.idxword,body .kbtn.kbtn,body .thm.thm,body .railb.railb,
+body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
+#app#app#app .tbtn.tbtn,#app#app#app .bkhub.bkhub,#app#app#app .hback.hback,
+#app#app#app .back.back,#app#app#app .mico.mico,#app#app#app .ib.ib,
+#app#app#app .railb.railb,#app#app#app .more.more,#app#app#app .allbtn.allbtn{
+  min-width:44px!important;min-height:44px!important}
