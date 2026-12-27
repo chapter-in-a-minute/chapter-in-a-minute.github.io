@@ -434,14 +434,20 @@
       '[data-reader] .qs-orb-c.on .qs-orb,[data-reader] .qs-orb[aria-pressed="true"]{background:var(--br-accent);color:var(--br-bg);border-color:#C8A24A}',
       '[data-reader] .qs-orb-lb{font-size:10.5px;font-weight:700;line-height:1;color:var(--br-accent);white-space:nowrap;text-shadow:0 0 3px var(--br-bg),0 0 4px var(--br-bg)}',
       /* الموضع بيتحسب بالبكسل من getBoundingClientRect ويتقصّ جوّه الشاشة — مفيش أي اعتماد على خصائص منطقية */
-      '[data-reader] .qs-pop{position:absolute;left:0;top:0;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:7px 8px;border-radius:18px;background:var(--br-bg);border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
+      '[data-reader] .qs-pop{position:absolute;left:0;top:0;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:7px 8px;min-width:186px;border-radius:18px;background:var(--br-bg);border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
       /* ٢٧ ديسمبر ٢٠٢٦: منتقي صغير ثنائي «النص / الترجمة» جوّه مسار الحجم والتباعد —
          كل واحد له قيمته المحفوظة، فالتكبير والتباعد يشتغلوا على الاتنين منفصلين. */
-      '[data-reader] .qs-pop-seg{display:flex;gap:4px;padding:2px;border-radius:999px;background:var(--br-soft,rgba(200,162,74,.12));border:1px solid rgba(200,162,74,.3)}',
+      '[data-reader] .qs-pop-seg{display:flex;width:100%;box-sizing:border-box;gap:4px;padding:2px;border-radius:999px;background:var(--br-soft,rgba(200,162,74,.12));border:1px solid rgba(200,162,74,.3)}',
       '[data-reader] .qs-seg-b{flex:1 1 0;min-width:0;height:26px;padding:0 10px;border:0;border-radius:999px;background:none;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--br-accent);cursor:pointer;-webkit-tap-highlight-color:transparent}',
       '[data-reader] .qs-seg-b.on{background:var(--br-accent);color:var(--br-bg)}',
       '[data-reader] .qs-seg-b[disabled]{opacity:.38}',
-      '[data-reader] .qs-pop-ops{display:flex;align-items:center;justify-content:center;gap:8px}',
+      '[data-reader] .qs-pop-whl{display:flex;align-items:center;justify-content:center;padding:2px 0 0}',
+      /* البكرة جوّه الستارة بتاخد قواعدها من نفسها — مش محتاجة ملف البكرة المشترك في أي تطبيق */
+      '[data-reader] .qs-pop-whl .qs-whl{width:80px;min-width:80px;max-width:80px;height:72px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;border:0;background:transparent;box-shadow:none;color:var(--br-accent);border-radius:14px}',
+      '[data-reader] .qs-pop-whl .qs-whl::-webkit-scrollbar{display:none}',
+      '[data-reader] .qs-pop-whl .qs-whl .qs-whl-in{display:block;padding:24px 0}',
+      '[data-reader] .qs-pop-whl .qs-whl .qs-whl-in > span{display:flex;align-items:center;justify-content:center;height:24px;line-height:24px;font-size:12.5px;font-weight:700;color:inherit;opacity:.6;transition:opacity .12s ease,transform .12s ease}',
+      '[data-reader] .qs-pop-whl .qs-whl .qs-whl-in > span.on{opacity:1;transform:scale(1.12)}',
       '[data-reader] .qs-pop-b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:22px;font-weight:600;line-height:1;color:var(--br-accent);background:var(--br-bg);border:1px solid rgba(200,162,74,.55);-webkit-tap-highlight-color:transparent}',
       '[data-reader] .qs-pop-v{min-width:64px;height:44px;padding:0 8px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:700;color:var(--br-accent);background:var(--br-soft,rgba(200,162,74,.12));border:1px solid rgba(200,162,74,.35)}',
       '@media (max-height:640px){[data-reader] .qs-orb-lb{display:none}[data-reader] .qs-orbs{gap:5px 8px;padding:7px 7px}}',
@@ -477,20 +483,20 @@
     function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) { } }
     function curKjvZ() {
       var n = parseInt(lsGet(KJZ_KEY, '100'), 10);
-      return isFinite(n) ? Math.max(70, Math.min(180, n)) : 100;
+      return isFinite(n) ? Math.max(50, Math.min(200, n)) : 100;
     }
     function setKjvZ(v) {
-      v = Math.max(70, Math.min(180, Math.round(v)));
+      v = Math.max(50, Math.min(200, Math.round(v)));
       document.documentElement.style.setProperty('--kjvz', String(v));
       lsSet(KJZ_KEY, v);
       return v;
     }
     function curKjvL() {
       var n = parseFloat(lsGet(KJL_KEY, '1.8'));
-      return isFinite(n) ? Math.max(1.2, Math.min(2.6, Math.round(n * 20) / 20)) : 1.8;
+      return isFinite(n) ? Math.max(1, Math.min(2.2, Math.round(n * 20) / 20)) : 1.8;
     }
     function setKjvL(v) {
-      v = Math.round(Math.max(1.2, Math.min(2.6, v)) * 20) / 20;
+      v = Math.round(Math.max(1, Math.min(2.2, v)) * 20) / 20;
       document.documentElement.style.setProperty('--kjvl', String(v));
       lsSet(KJL_KEY, v);
       return v;
@@ -636,14 +642,144 @@
       return c;
     }
 
-    function paintPop(pop, kind) {
-      var v = pop.querySelector('[data-pop="val"]');
-      if (!v) return;
+    /* ٢٧ ديسمبر ٢٠٢٦ (توجيه أبونا): التكبير والتباعد بقوا ببكرة — نفس شكل بكرة الأرقام
+       المعتمدة في كل التطبيقات — مش + و−. البكرة بتتحرك بالسحب، والرقم اللي في نصها هو
+       القيمة، وكل تغيير بيتحفظ على طول في مسار النوع المختار.
+       الخطوة زي ما كانت بالحرف: حجم الخط ٥٪، التباعد ٠٫١ — الشكل اتغيّر مش المقدار. */
+    var POPW = {
+      fs: { min: 50, max: 200, step: 5, suf: '%' },
+      lh: { min: 1, max: 2.2, step: 0.1, suf: '' }
+    };
+    function popValue(kind, tgt) {
+      if (kind === 'fs') return tgt === 'kjv' ? curKjvZ() : curFont();
+      return tgt === 'kjv' ? curKjvL() : curLh();
+    }
+    function popNum(kind, v) {
+      return kind === 'lh' ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v));
+    }
+    function popIdx(kind, v) {
+      var sp = POPW[kind];
+      var n = Math.round((sp.max - sp.min) / sp.step);
+      var i = Math.round((Number(v) - sp.min) / sp.step);
+      if (!isFinite(i)) i = 0;
+      return Math.max(0, Math.min(n, i));
+    }
+    function popAt(kind, i) {
+      var sp = POPW[kind];
+      return kind === 'lh' ? Math.round((sp.min + i * sp.step) * 10) / 10 : sp.min + i * sp.step;
+    }
+    function popHTML(kind, val) {
+      var sp = POPW[kind], h = '';
+      for (var i = 0; i * sp.step + sp.min <= sp.max + 1e-9; i++) {
+        var v = popAt(kind, i);
+        h += '<span data-v="' + v + '">' + popNum(kind, v) + sp.suf + '</span>';
+      }
+      return '<div class="qs-whl" data-pwhl="' + kind + '" role="spinbutton" tabindex="0"' +
+        ' aria-valuemin="' + sp.min + '" aria-valuemax="' + sp.max + '"' +
+        ' aria-valuenow="' + popAt(kind, popIdx(kind, val)) + '"' +
+        ' aria-label="' + (kind === 'fs' ? 'حجم الخط' : 'التباعد') + '" style="visibility:hidden">' +
+        '<div class="qs-whl-in">' + h + '</div></div>';
+    }
+    /* ستّ البكرة على قيمة: نعلّم الصف، نظبط السكرول، ونوريها. */
+    function popSet(w, val) {
+      if (!w) return;
+      var kind = w.getAttribute('data-pwhl');
+      var rows = w.querySelectorAll('.qs-whl-in > span');
+      if (!rows.length || !w.isConnected) return;
+      var sp0 = POPW[kind];
+      var n0 = Number(val);
+      if (!sp0 || !isFinite(n0)) return;
+      /* قيمة مش من مدى البكرة دي (مثلًا رقم تباعد على بكرة الحجم) = مش قيمة البكرة
+         — ما نحركهاش بيها، البكرة تفضل على اللي هي عليه. */
+      if (n0 < sp0.min - 1e-9 || n0 > sp0.max + 1e-9) return;
+      var i = popIdx(kind, val);
+      w.__popIdx = i;
+      w.setAttribute('aria-valuenow', String(popAt(kind, i)));
+      for (var k = 0; k < rows.length; k++) rows[k].classList.toggle('on', k === i);
+      w.__popProg = (w.__popProg || 0) + 1;
+      w.scrollTop = i * rows[0].offsetHeight;
+      w.__popProg--;
+      w.__popUserTs = -1e9;          /* السكرول ده إحنا اللي عملناه، مش المستخدم */
+      w.style.visibility = 'visible';
+    }
+    function popWire(w, onChange) {
+      if (!w || w.__popWired) return;
+      w.__popWired = 1;
+      var kind = w.getAttribute('data-pwhl');
+      var rows = function () { return w.querySelectorAll('.qs-whl-in > span'); };
+      var rowH = function () { var a = rows(); return a.length ? a[0].offsetHeight : 0; };
+      var startSt = null, startIdx = -1, lastSt = null, lastUser = null, tmr = null;
+      w.__popUserTs = -1e9;
+      ['pointerdown', 'touchstart', 'mousedown', 'wheel', 'keydown'].forEach(function (ev) {
+        try {
+          w.addEventListener(ev, function () {
+            w.__popUserTs = performance.now();
+            startSt = w.scrollTop;
+            startIdx = (w.__popIdx != null) ? w.__popIdx : popIdx(kind, w.getAttribute('aria-valuenow'));
+            lastSt = w.scrollTop;
+            lastUser = w.scrollTop;
+          }, { passive: true });
+        } catch (e) { }
+      });
+      w.addEventListener('scroll', function () {
+        if (w.__popProg > 0) return;                       /* سكرول إحنا عملناه */
+        /* القيمة ما تتغيّرش إلا بسحب بدأ بلمسة/عجلة/كيبورد. أي سكرول تاني
+           (إعادة بناء، تغيير مقاس، تصفير) بيترجع مكانه — مش بيتحوّل خطوات. */
+        if (w.__popUserTs < 0 || performance.now() - w.__popUserTs > 2000) {
+          startSt = null; startIdx = -1; lastSt = null; lastUser = null;
+          popSet(w, w.getAttribute('aria-valuenow'));
+          return;
+        }
+        w.__popUserTs = performance.now();
+        var hNow = rowH();
+        if (hNow && lastSt !== null && Math.abs(w.scrollTop - lastSt) > 5 * hNow) {
+          startSt = w.scrollTop; lastUser = w.scrollTop;    /* قفزة كبيرة = إعادة بناء */
+        } else {
+          lastUser = w.scrollTop;
+        }
+        lastSt = w.scrollTop;
+        if (tmr) clearTimeout(tmr);
+        tmr = setTimeout(function () {
+          var h = rowH(), a = rows();
+          if (!h || !a.length) return;
+          var cur = (lastUser !== null) ? lastUser : w.scrollTop;
+          var i = (startSt !== null && startIdx >= 0) ? startIdx + Math.round((cur - startSt) / h) : Math.round(cur / h);
+          i = Math.max(0, Math.min(a.length - 1, i));
+          startSt = null; startIdx = -1; lastUser = null;
+          var val = popAt(kind, i);
+          popSet(w, val);
+          onChange(kind, val);
+        }, 110);
+      }, { passive: true });
+      popSet(w, w.getAttribute('aria-valuenow'));
+      requestAnimationFrame(function () { popSet(w, w.getAttribute('aria-valuenow')); });
+      setTimeout(function () { popSet(w, w.getAttribute('aria-valuenow')); }, 250);
+    }
+    function onWheel(pop, kind, real) {
+      var spw = POPW[kind];
+      if (spw && (Number(real) < spw.min - 1e-9 || Number(real) > spw.max + 1e-9)) return;
       var tgt = pop.getAttribute('data-target') || 'text';
-      if (kind === 'fs') { v.textContent = (tgt === 'kjv' ? curKjvZ() : curFont()) + '%'; return; }
-      var n = tgt === 'kjv' ? curKjvL() : curLh();
-      n = Math.round(n * 100) / 100;
-      v.textContent = String(n).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+      var applied;
+      if (kind === 'fs') applied = tgt === 'kjv' ? setKjvZ(real) : setFontPct(real);
+      else applied = tgt === 'kjv' ? setKjvL(real) : setLh(real);
+      /* لو التطبيق سقّف القيمة على مداه، البكرة ترجع لنفس الرقم المطبَّق */
+      if (Number(applied) !== Number(real)) popSet(pop.querySelector('.qs-whl'), applied);
+    }
+    function paintPop(pop, kind) {
+      var box = pop.querySelector('[data-whl-host]');
+      if (!box) return;
+      var tgt = pop.getAttribute('data-target') || 'text';
+      var val = popValue(kind, tgt);
+      var wk = kind === 'fs' ? 'fs' : 'lh';
+      var w0 = box.querySelector('.qs-whl');
+      if (box.getAttribute('data-wk') === wk && box.getAttribute('data-wt') === tgt && w0 && w0.getAttribute('data-pwhl') === wk) {
+        popSet(w0, val);
+        return;
+      }
+      box.setAttribute('data-wk', wk);
+      box.setAttribute('data-wt', tgt);
+      box.innerHTML = popHTML(wk, val);
+      popWire(box.querySelector('.qs-whl'), function (k, v) { onWheel(pop, kind, v); });
     }
     function paintSeg(pop) {
       var tgt = pop.getAttribute('data-target') || 'text';
@@ -694,11 +830,7 @@
         '<button type="button" class="qs-seg-b" data-seg="text" role="tab" aria-selected="true">النص</button>' +
         '<button type="button" class="qs-seg-b" data-seg="kjv" role="tab" aria-selected="false">الترجمة</button>' +
         '</div>' +
-        '<div class="qs-pop-ops">' +
-        '<button type="button" class="qs-pop-b" data-pop="dec" aria-label="' + (kind === 'fs' ? 'أصغر' : 'أقل') + '">−</button>' +
-        '<button type="button" class="qs-pop-v" data-pop="val" aria-label="إعادة الضبط"></button>' +
-        '<button type="button" class="qs-pop-b" data-pop="inc" aria-label="' + (kind === 'fs' ? 'أكبر' : 'أكثر') + '">+</button>' +
-        '</div>';
+        '<div class="qs-pop-whl" data-whl-host></div>';
       fab.appendChild(pop);
       paintSeg(pop);
       placePop(pop, cellEl);
@@ -714,28 +846,6 @@
           paintSeg(pop); paintPop(pop, kind);
           return;
         }
-        var a = b.getAttribute('data-pop');
-        var tgt = pop.getAttribute('data-target') || 'text';
-        if (kind === 'fs') {
-          if (tgt === 'kjv') {
-            var vz = a === 'val' ? 100 : curKjvZ() + (a === 'dec' ? -5 : 5);
-            toast('الترجمة ' + setKjvZ(vz) + '%');
-          } else {
-            var v = curFont();
-            v = setFontPct(a === 'dec' ? v - 10 : (a === 'inc' ? v + 10 : 100));
-            toast('حجم الخط ' + v + '%');
-          }
-        } else {
-          if (tgt === 'kjv') {
-            var vl = a === 'val' ? 1.8 : curKjvL() + (a === 'dec' ? -0.1 : 0.1);
-            toast('تباعد الترجمة ' + String(Math.round(setKjvL(vl) * 100) / 100));
-          } else {
-            var l = curLh();
-            l = setLh(a === 'dec' ? l - 0.1 : (a === 'inc' ? l + 0.1 : 1.4));
-            toast('التباعد ' + String(Math.round(l * 100) / 100));
-          }
-        }
-        paintPop(pop, kind);
       });
     }
 
