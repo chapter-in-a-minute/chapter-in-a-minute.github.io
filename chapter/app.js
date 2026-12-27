@@ -805,16 +805,23 @@ function readTotals() { const t = totalCh(); return { r: readCount(), t, pct: t 
 const posKey = (b, n) => b.id + '.' + n;
 const getPos = k => pos[k] || {};
 
-/* ٢٧ ديسمبر ٢٠٢٦: حفظ موضع القراءة لكل إصحاح — عشان «متابعة القراءة» ترجّع أبونا لمكانه */
+/* ٢٧ ديسمبر ٢٠٢٦: حفظ موضع القراءة لكل إصحاح — عشان «متابعة القراءة» ترجّع أبونا لمكانه.
+   مهم: بنحفظ من #br-scroll بس. أي تمرير تاني (الفهرس، أي صفحة مش قارئ) مالوش دعوة؛
+   من غير الشرط ده كان تمرير الفهرس بيتحفظ على مفتاح آخر إصحاح وبيضيّع المكان. */
 if (!window.__posScroll) {
     window.__posScroll = 1;
     var __posT = null;
-    addEventListener('scroll', function () {
+    addEventListener('scroll', function (ev) {
+        var host = document.getElementById('br-scroll');
+        if (!host) return;                              /* مش في شاشة القراءة */
+        if (ev && ev.target && ev.target !== host) return;  /* تمرير النافذة أو أي حاجة تانية */
         if (!window.__posKey) return;
         if (typeof curTab !== 'undefined' && curTab !== 'text') return;
         clearTimeout(__posT);
         __posT = setTimeout(function () {
-            var y = Math.round(getScrollY());
+            var h = document.getElementById('br-scroll');
+            if (!h) return;                             /* خرج من القارئ قبل ما الحفظ ينفّذ */
+            var y = Math.round(h.scrollTop || 0);
             if (y > 40) savePos(window.__posKey, { y: y });
         }, 400);
     }, { passive: true, capture: true });
