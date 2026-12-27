@@ -372,7 +372,10 @@
     /* ٢٧ ديسمبر ٢٠٢٦ (قرار أبونا ١:٤٩ م): بدل صف الأزرار الطويلة، الضغط على الزر العائم
        بيفتح أزرارًا دائرية فوقه على شمال الشاشة، وكل واحد بينفّذ أمره على طول من غير ورقة. */
     return '<div class="qs-fab" data-qs="fab">' +
-      '<div class="qs-orbs" data-qs="orbs" role="group" aria-label="أدوات القراءة" hidden></div>' +
+      /* role="dialog" مش تزيين: حارس التقليب في app.js (blocked) بيمنع تقليب الإصحاح طول ما
+         فيه [role=dialog] ظاهر — فبمجرد ما اللوحة تفتح، اللمس على حرف الشاشة بيقفلها مش بيقلّب. */
+      '<button type="button" class="qs-scrim" data-qs="scrim" aria-label="إغلاق الأدوات" hidden></button>' +
+      '<div class="qs-orbs" data-qs="orbs" role="dialog" aria-label="أدوات القراءة" hidden></div>' +
       '<button type="button" class="qs-f" data-qs="toggle" aria-label="أدوات القراءة" aria-expanded="false"><i aria-hidden="true">⋯</i></button>' +
     '</div>' +
     '<button type="button" class="qs-edge qs-el" data-qs="next" aria-label="الإصحاح التالي"></button>' +
@@ -418,16 +421,28 @@
     }
     s.textContent = [
       '[data-reader] .qs-orbs{position:relative;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:7px 9px;padding:9px 8px;border-radius:20px;background:var(--br-bg);border:1px solid rgba(200,162,74,.45);box-shadow:0 14px 34px -18px rgba(110,26,36,.6)}',
+      /* حاجز شفاف فوق الصفحة وتحت اللوحة: أي لمسة برّه تمسك هو مش الصفحة — فما تقلّبش الإصحاح */
+      '[data-reader] .qs-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent}',
+      '[data-reader] .qs-scrim[hidden]{display:none!important}',
       '[data-reader] .qs-orbs[hidden]{display:none!important}',
-      '[data-reader] .qs-orb-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}',
+      '[data-reader] .qs-orb-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;margin:0;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      /* ٢٧ ديسمبر ٢٠٢٦: العنوان بقى جوّه الزر نفسه — الضغط على الكلمة تحت الدايرة بقى
+         بيفتح الأدوات زي الدايرة بالظبط (أبونا كان بيدوس الكلمة فمفيش حاجة بتحصل). */
       '[data-reader] .qs-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:600;line-height:1;color:var(--br-accent);background:var(--br-bg);border:1px solid rgba(200,162,74,.62);box-shadow:0 6px 14px -12px rgba(110,26,36,.7);-webkit-tap-highlight-color:transparent}',
+      '[data-reader] .qs-orb-c:active .qs-orb{transform:scale(.94)}',
       '[data-reader] .qs-orb svg{width:21px;height:21px;display:block}',
-      '[data-reader] .qs-orb.on,[data-reader] .qs-orb[aria-pressed="true"]{background:var(--br-accent);color:var(--br-bg);border-color:#C8A24A}',
+      '[data-reader] .qs-orb-c.on .qs-orb,[data-reader] .qs-orb[aria-pressed="true"]{background:var(--br-accent);color:var(--br-bg);border-color:#C8A24A}',
       '[data-reader] .qs-orb-lb{font-size:10.5px;font-weight:700;line-height:1;color:var(--br-accent);white-space:nowrap;text-shadow:0 0 3px var(--br-bg),0 0 4px var(--br-bg)}',
-      '[data-reader] .qs-pop{position:absolute;inset-inline-end:calc(100% + 10px);z-index:3;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;background:var(--br-bg);border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
-      '[data-reader] .qs-pop-b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:19px;font-weight:600;line-height:1;color:var(--br-accent);background:var(--br-bg);border:1px solid rgba(200,162,74,.55);-webkit-tap-highlight-color:transparent}',
-      '[data-reader] .qs-pop-v{min-width:56px;height:34px;padding:0 6px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:700;color:var(--br-accent);background:var(--br-soft,rgba(200,162,74,.12));border:1px solid rgba(200,162,74,.35)}',
+      /* الموضع بيتحسب بالبكسل من getBoundingClientRect ويتقصّ جوّه الشاشة — مفيش أي اعتماد على خصائص منطقية */
+      '[data-reader] .qs-pop{position:absolute;left:0;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;background:var(--br-bg);border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
+      '[data-reader] .qs-pop-b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:22px;font-weight:600;line-height:1;color:var(--br-accent);background:var(--br-bg);border:1px solid rgba(200,162,74,.55);-webkit-tap-highlight-color:transparent}',
+      '[data-reader] .qs-pop-v{min-width:64px;height:44px;padding:0 8px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:700;color:var(--br-accent);background:var(--br-soft,rgba(200,162,74,.12));border:1px solid rgba(200,162,74,.35)}',
       '@media (max-height:640px){[data-reader] .qs-orb-lb{display:none}[data-reader] .qs-orbs{gap:5px 8px;padding:7px 7px}}',
+      /* ٢٧ ديسمبر ٢٠٢٦ (عطل ٣٢٠): على العروض الضيقة العمود بيتزح شوية بعيد عن حرف الشاشة،
+         ومنطقة التقليب بتتعطّل خالص طول ما اللوحة مفتوحة (التقليب نفسه بالمسافة، فالحارس
+         الحقيقي في app.js — ده بيمنع اللمس يوصل لشريط التقليب أصلًا). */
+      '@media (max-width:359px){[data-reader] .qs-fab{inset-inline-end:22px}}',
+      '[data-reader] .qs-fab.open ~ .qs-edge{pointer-events:none}',
       '[data-reader] .qs-toast{position:fixed;bottom:84px;inset-inline-end:14px;z-index:70;padding:9px 14px;border-radius:999px;background:var(--br-accent);color:var(--br-bg);font-family:inherit;font-size:12.5px;font-weight:600;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}'
     ].join('');
     s.setAttribute('data-v', '1');
@@ -459,8 +474,11 @@
       var r = host.querySelector('.br-sheet [data-range="fs"]');
       if (r) {
         r.value = String(Math.round(v * 1.4));
-        r.dispatchEvent(new Event('input', { bubbles: true }));
-      } else {
+        try { r.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { }
+      }
+      /* ٢٧ ديسمبر ٢٠٢٦: بنتأكد إن الحجم اتغيّر فعلًا بعد المسار المشترك، وإلا بنكتبه بنفسنا —
+         «الرقم بيتغيّر في التخزين بس مش على الشاشة» مش مقبول. */
+      if (Math.abs(curFont() - v) > 0.6) {
         try { zoom = v; applyZoom(); } catch (e) {
           document.documentElement.style.setProperty('--z', String(Math.round(v * 1.4) / 100));
         }
@@ -474,7 +492,10 @@
     }
     function setLh(v) {
       v = Math.round(Math.max(1, Math.min(2.1, v)) * 20) / 20;
-      try { lhVal = v; applyLh(); } catch (e) {
+      try { lhVal = v; applyLh(); } catch (e) { }
+      /* نفس الحارس: القيمة اللي على الشاشة هي اللي تتحقق، مش اللي في التخزين */
+      var now = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lh'));
+      if (!(Math.abs(now - v) < 0.011)) {
         document.documentElement.style.setProperty('--lh', String(v));
         document.documentElement.style.setProperty('--v7-lh', String(v));
       }
@@ -482,6 +503,8 @@
     }
 
     function toast(msg) {
+      var old = document.querySelectorAll('.qs-toast');
+      for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
       var t = document.createElement('div');
       t.className = 'qs-toast';
       t.textContent = msg;
@@ -519,36 +542,48 @@
       else if (k.indexOf('tab:') === 0) { goTab(k.slice(4)); }
     }
 
+    /* شريط التقليب (qs-edge) بيتقفل بالكود وقت ما اللوحة مفتوحة — CSS بالـsibling selector
+       ما كانش بيمسك على كل الحالات، وضغطة على الحرف كانت بتقلّب الإصحاح بدل ما تقفل اللوحة. */
+    function setEdges(off) {
+      var es = document.querySelectorAll('[data-qs="next"],[data-qs="prev"]');
+      for (var i = 0; i < es.length; i++) es[i].style.pointerEvents = off ? 'none' : '';
+    }
     function closePanel() {
       panel.hidden = true;
+      var sc = fab.querySelector('[data-qs="scrim"]');
+      if (sc) sc.hidden = true;
+      setEdges(false);
       fab.classList.remove('open');
       main.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('keydown', onEsc, true);
       var p = fab.querySelector('.qs-pop');
       if (p) p.parentNode.removeChild(p);
     }
+    function onEsc(ev) { if (ev.key === 'Escape') { ev.preventDefault(); closePanel(); main.focus(); } }
     function openPanel() {
       build();
+      setEdges(true);
+      var sc = fab.querySelector('[data-qs="scrim"]');
+      if (sc) sc.hidden = false;
       panel.hidden = false;
       fab.classList.add('open');
       main.setAttribute('aria-expanded', 'true');
+      document.addEventListener('keydown', onEsc, true);
     }
 
+    /* ٢٧ ديسمبر ٢٠٢٦: الخلية كلها زر واحد (الدايرة + العنوان تحتها) — الضغط على الكلمة
+       بيفتح الأدوات زي الدايرة. قبل كده العنوان كان <span> ميّت، وأبونا كان بيدوس عليه
+       فيقول «زر حجم الخط لا يعمل». */
     function cell(it) {
-      var c = document.createElement('div');
-      c.className = 'qs-orb-c';
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'qs-orb' + (it.on ? ' on' : '');
-      b.setAttribute('data-qs-orb', it.k);
-      b.setAttribute('aria-label', it.aria || it.lb);
-      if (it.on != null) b.setAttribute('aria-pressed', it.on ? 'true' : 'false');
-      b.innerHTML = it.ic || '<span>' + E(it.lb) + '</span>';
-      var lb = document.createElement('span');
-      lb.className = 'qs-orb-lb';
-      lb.setAttribute('aria-hidden', 'true');
-      lb.textContent = it.lb;
-      c.appendChild(b); c.appendChild(lb);
-      b.addEventListener('click', function (ev) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'qs-orb-c' + (it.on ? ' on' : '');
+      c.setAttribute('data-qs-orb', it.k);
+      c.setAttribute('aria-label', it.aria || it.lb);
+      if (it.on != null) c.setAttribute('aria-pressed', it.on ? 'true' : 'false');
+      c.innerHTML = '<span class="qs-orb' + (it.on ? ' on' : '') + '">' + (it.ic || '<span>' + E(it.lb) + '</span>') + '</span>' +
+        '<span class="qs-orb-lb" aria-hidden="true">' + E(it.lb) + '</span>';
+      c.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
         if (it.k === 'fs' || it.k === 'lh') { togglePop(it.k, c); return; }
         closePanel();
@@ -563,6 +598,22 @@
       if (kind === 'fs') { v.textContent = curFont() + '%'; return; }
       var n = Math.round(curLh() * 100) / 100;
       v.textContent = String(n).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    }
+    /* المسار بيتفتح بره اللوحة على اليمين؛ لو مفيش مكان، على الشمال؛ وأي حال بيتقصّ جوّه
+       الشاشة بـ٨px من كل ناحية. القياس بالبكسل من الشاشة نفسها، مش بخصائص منطقية. */
+    function placePop(pop, cellEl) {
+      var fr = fab.getBoundingClientRect();
+      var pr = panel.getBoundingClientRect();
+      var cr = cellEl.getBoundingClientRect();
+      var w = pop.offsetWidth, h = pop.offsetHeight, gap = 10, m = 8;
+      var x;
+      if (pr.right + gap + w <= window.innerWidth - m) x = pr.right + gap;
+      else if (pr.left - gap - w >= m) x = pr.left - gap - w;
+      else x = Math.min(Math.max(m, (window.innerWidth - w) / 2), window.innerWidth - w - m);
+      var y = cr.top + cr.height / 2 - h / 2;
+      y = Math.min(Math.max(m, y), window.innerHeight - h - m);
+      pop.style.left = Math.round(x - fr.left) + 'px';
+      pop.style.top = Math.round(y - fr.top) + 'px';
     }
     function togglePop(kind, cellEl) {
       var old = fab.querySelector('.qs-pop');
@@ -581,8 +632,7 @@
         '<button type="button" class="qs-pop-v" data-pop="val" aria-label="إعادة الضبط"></button>' +
         '<button type="button" class="qs-pop-b" data-pop="inc" aria-label="' + (kind === 'fs' ? 'أكبر' : 'أكثر') + '">+</button>';
       fab.appendChild(pop);
-      var fr = fab.getBoundingClientRect(), cr = cellEl.getBoundingClientRect();
-      pop.style.top = Math.round(cr.top - fr.top + cr.height / 2 - 23) + 'px';
+      placePop(pop, cellEl);
       paintPop(pop, kind);
       pop.addEventListener('click', function (ev) {
         var b = ev.target.closest('button');
@@ -591,10 +641,12 @@
         var a = b.getAttribute('data-pop');
         if (kind === 'fs') {
           var v = curFont();
-          setFontPct(a === 'dec' ? v - 5 : (a === 'inc' ? v + 5 : 100));
+          v = setFontPct(a === 'dec' ? v - 10 : (a === 'inc' ? v + 10 : 100));
+          toast('حجم الخط ' + v + '%');
         } else {
           var l = curLh();
-          setLh(a === 'dec' ? l - 0.1 : (a === 'inc' ? l + 0.1 : 1.4));
+          l = setLh(a === 'dec' ? l - 0.1 : (a === 'inc' ? l + 0.1 : 1.4));
+          toast('التباعد ' + String(Math.round(l * 100) / 100));
         }
         paintPop(pop, kind);
       });
@@ -627,15 +679,27 @@
       ev.preventDefault(); ev.stopPropagation();
       if (panel.hidden) openPanel(); else closePanel();
     };
-    /* لمسة برّه تقفل — مستمع واحد على المستند، بيقرأ الزر العائم الحالي عشان ما يتراكمش مع كل رسم */
+    var scrimEl = fab.querySelector('[data-qs="scrim"]');
+    if (scrimEl) scrimEl.onclick = function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      closePanel();
+    };
+    /* لمسة برّه تقفل — مستمع واحد على المستند، بيقرأ الزر العائم الحالي عشان ما يتراكمش مع كل رسم.
+       لو الموديول اتحمّل تاني (أو اتحقن للاختبار) بنشيل المستمع القديم الأول: مستمع قديم بدون
+       stopPropagation كان بيقفل اللوحة قبل الجديد، فالجديد ما بيلحقش يمنع التقليب. */
     if (!window.__qsOrbDoc) {
       window.__qsOrbDoc = 1;
-      document.addEventListener('click', function (ev) {
+      if (window.__qsOrbDocFn) { try { document.removeEventListener('click', window.__qsOrbDocFn, true); } catch (e) { } }
+      window.__qsOrbDocFn = function (ev) {
         var f = document.querySelector('[data-qs="fab"]');
         if (!f || !f.isConnected) return;
         if (ev.target && ev.target.closest && ev.target.closest('[data-qs="fab"]')) return;
         var p = f.querySelector('[data-qs="orbs"]');
         if (p && !p.hidden) {
+          /* اللمسة اللي بتقفل اللوحة تخصّها هي بس: من غير كده نفس اللمسة كانت توصل لحارس
+             التقليب في app.js بعد ما اللوحة تقفل، فتقفل اللوحة وتقلّب الإصحاح في نفس الضغطة
+             (عطل ٣٢٠). الحارس بيمنع التقليب طول ما اللوحة مفتوحة، وده بيمنع اللي بعدها. */
+          try { ev.stopPropagation(); } catch (e) { }
           p.hidden = true;
           f.classList.remove('open');
           var m = f.querySelector('[data-qs="toggle"]');
@@ -643,7 +707,8 @@
           var pp = f.querySelector('.qs-pop');
           if (pp) pp.parentNode.removeChild(pp);
         }
-      }, true);
+      };
+      document.addEventListener('click', window.__qsOrbDocFn, true);
     }
   }
 
