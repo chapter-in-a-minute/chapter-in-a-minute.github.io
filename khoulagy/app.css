@@ -114,7 +114,7 @@ details.toc .toclist a{font-size:.85rem;color:var(--ink);padding:6px 10px;backgr
 .reading h2{scroll-margin-top:70px}
 
 /* ---------- reading ---------- */
-.reading{font-family:"TasbehNaskh","HubPlex",serif;font-size:calc(1.22rem * var(--fs) / 100);line-height:2.05;color:var(--ink);padding-bottom:8px}
+.reading{font-family:"TasbehNaskh","HubPlex",serif;font-size:calc(1.22rem * var(--fs) / 100);line-height:var(--lh, 2.05);color:var(--ink);padding-bottom:8px}
 .reading h2{font-family:"HubPlex",sans-serif;font-size:calc(1rem * var(--fs) / 100);color:var(--acc);margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);font-weight:700;line-height:1.6}
 .reading h2:first-child{margin-top:4px}
 .reading p{margin:0 0 10px;text-align:justify;text-justify:inter-word}
@@ -402,7 +402,7 @@ a.door .dn{width:38px;height:38px;font-size:.95rem}
 .rdtoc-parts .rdtoc-a.on{background:var(--acc);color:#fff}
 
 /* ---------- القارئ ---------- */
-.reading{font-family:var(--body);font-size:calc(1.3rem * var(--fs) / 100);line-height:1.95;padding-bottom:10px}
+.reading{font-family:var(--body);font-size:calc(1.3rem * var(--fs) / 100);line-height:var(--lh, 1.95);padding-bottom:10px}
 .reading h2{font-family:var(--head);font-size:calc(1.12rem * var(--fs) / 100);border-bottom:1px solid var(--line);padding-bottom:7px;margin:26px 0 10px}
 .reading p{margin:0 0 12px}
 .rd-h1{font-family:var(--head);font-size:calc(1.16rem * var(--fs) / 100);line-height:1.6;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
@@ -453,7 +453,7 @@ html[data-theme="night"] body,html[data-theme="dark"] body{background:var(--bg);
 footer.foot{font-size:.8rem;line-height:1.9}
 
 /* ================= pass 2: قراءة + هوية ليلية + لوحة الرئيسية ================= */
-.reading{font-size:calc(26.4px * var(--fs) / 100);line-height:1.75}
+.reading{font-size:calc(26.4px * var(--fs) / 100);line-height:var(--lh, 1.75)}
 .reading p{margin:0 0 14px}
 .rd-h1{font-size:calc(1.05rem * var(--fs) / 100)}
 a.tile .cv{display:none!important}
@@ -493,7 +493,7 @@ body.readmode footer.foot,body.readmode .srcbox{display:none!important}
 body.readmode .rdsheet{display:flex!important}
 body.readmode .rdsheet[hidden]{display:none!important}
 body.readmode #view{padding-top:10px}
-body.readmode .reading{font-size:calc(27.6px * var(--fs) / 100);line-height:1.8}
+body.readmode .reading{font-size:calc(27.6px * var(--fs) / 100);line-height:var(--lh, 1.8)}
 .rdex{position:fixed;inset-inline-end:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:none;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;border:1.5px solid var(--gold);font-weight:700;box-shadow:var(--dsh)}
 body.readmode .rdex{display:inline-flex}
 
@@ -575,7 +575,7 @@ button.rdpart.on{background:#1F1B18;color:#f7e6c2;border-color:#E5DED2}
 .rdsvcrow button.rdpart{font-size:.84rem;font-weight:700;background:transparent;border-style:dashed;border-color:var(--line);color:var(--mut);min-height:40px;padding:8px 4px}
 .rdsvcrow button.rdpart.on{background:#1F1B18;color:#f7e6c2;border-color:#E5DED2;border-style:solid}
 .rdpos{display:block;text-align:center;font-family:var(--body);font-size:.8rem;font-weight:700;color:var(--mut);background:none;border:0;border-radius:0;padding:1px 0 2px}
-.reading{font-size:calc(28.8px * var(--fs) / 100);line-height:1.88;padding:6px 2px 16px;max-width:34em;margin:0 auto}
+.reading{font-size:calc(28.8px * var(--fs) / 100);line-height:var(--lh, 1.88);padding:6px 2px 16px;max-width:34em;margin:0 auto}
 .reading p{margin:0 0 18px}
 .reading h1.rd-h1{font-family:var(--head);font-size:1.1rem;color:var(--acc);text-align:center;font-weight:700;margin:4px 0 18px;line-height:1.5}
 .rdtools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 12px}
@@ -588,7 +588,7 @@ html[data-theme="night"] .reading h1.rd-h1,html[data-theme="dark"] .reading h1.r
 @media(max-width:360px){
   button.rdpart{font-size:.88rem;padding:10px 4px;min-height:44px}
   .rdsvcrow button.rdpart{font-size:.78rem}
-  .reading{font-size:calc(27.6px * var(--fs) / 100);line-height:1.85}
+  .reading{font-size:calc(27.6px * var(--fs) / 100);line-height:var(--lh, 1.85)}
 }
 .rdtoc-sub{font-family:var(--body);font-size:.9rem;font-weight:700;color:var(--acc);margin:14px 2px 8px;display:flex;align-items:center;gap:8px}
 .rdtoc-sub span{color:var(--mut);font-weight:400;font-size:.78rem}
@@ -725,7 +725,7 @@ html[data-theme="night"] .bd-title,html[data-theme="dark"] .bd-title{color:#e8c0
 html[data-theme="night"] .bd-note b,html[data-theme="dark"] .bd-note b{color:#e8c07a}
 
 /* ---------- قارئ الصفحة: نفس إيقاع بدع وهرطقات ---------- */
-.reading{font-size:calc(26.4px * var(--fs) / 100);line-height:1.75}
+.reading{font-size:calc(26.4px * var(--fs) / 100);line-height:var(--lh, 1.75)}
 .reading p{margin:0 0 14px;text-align:justify;text-justify:inter-word}
 .reading .bd-sec:last-of-type{margin-bottom:6px}
 
