@@ -5,25 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>طباعة العظة</title>
-<link rel="stylesheet" href="print.css?v=occasions-20261228-0025">
+<link rel="stylesheet" href="print.css?v=occasions-20261228-0030">
 <style>
   html,body{margin:0;padding:0;background:#efe7d6;color:#23180f}
   #printroot{display:block!important}
   @media screen{#printroot .op-page{margin:0 auto 8mm}}
+  /* شريط الأدوات: بيتلفّ بدل ما يتقص على ٣٢٠، وزر «رجوع» بلون ماروني واضح */
+  #prbar{flex-wrap:wrap;gap:8px}
+  #prbar>span:first-child{flex:1 1 130px;min-width:0}
+  #prbar .pb-actions{flex-wrap:wrap;justify-content:flex-end}
+  #prbar #pbBack{min-height:44px;border-color:#6E1A24;color:#6E1A24;background:#fff}
+  #prbar #pbBack:active{background:#6E1A24;color:#fbf3e6}
 </style>
 </head>
 <body>
 <div id="prbar">
   <span>لو ما ظهرتش نافذة الطباعة: اضغط «اطبع»، أو زر المشاركة ثم «طباعة».</span>
   <span class="pb-actions">
+    <button type="button" id="pbBack">رجوع</button>
     <button type="button" id="pbA4" aria-pressed="false">A4</button>
     <button type="button" id="pbA5" aria-pressed="false">A5</button>
-    <button type="button" onclick="window.print()">اطبع</button>
+    <button type="button" id="pbPrint" onclick="try{window.print()}catch(e){var m=document.getElementById('prmsg');m.hidden=false;m.textContent='مفيش نافذة طباعة على الجهاز ده — ارجع بـ«رجوع» أو استخدم زر المشاركة ثم «طباعة».'}">اطبع</button>
   </span>
 </div>
 <div id="prmsg" hidden></div>
 <div id="printroot"></div>
-<script src="oc-print.js?v=occasions-20261228-0025"></script>
+<script src="oc-print.js?v=occasions-20261228-0030"></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
@@ -54,6 +61,24 @@
     try { fitZoom(); } catch (e) { }
     return v;
   };
+  /* ٢٨ ديسمبر ٢٠٢٦ (طلب أبونا: «أحيانًا لا نستطيع أن نخرج من صفحة الطباعة»):
+     مخرج مضمون في وضع الأيقونة — مفيش شريط متصفح ولا زر رجوع نظام. */
+  var APP = '/occasions/';
+  function goBack() {
+    var done = false;
+    try {
+      if (history.length > 1) {
+        history.back();
+        done = true;
+        /* لو history.back ما رجّعش (صفحة واحدة فعلًا)، بنروح لصفحة التطبيق */
+        setTimeout(function () { try { location.replace(APP); } catch (e) { } }, 900);
+      }
+    } catch (e) { }
+    if (!done) { try { location.replace(APP); } catch (e) { } }
+  }
+  var pbBack = document.getElementById('pbBack');
+  if (pbBack) pbBack.addEventListener('click', goBack);
+
   function syncBtns() {
     ['A4', 'A5'].forEach(function (p) {
       var b = document.getElementById('pb' + p);
