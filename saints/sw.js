@@ -12,7 +12,7 @@
   var APP = 'saints';
   var PREFIXES = ["saints-"];
   var SCOPE_PATH = '/saints/';
-  var DEPS = ["/boot-guard.js", "/update-pill.js", "/vcons.css?v=1"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/vcons.css", "/sw-boot.js", "/v7.css", "/v7.js", "/shared/", "/fonts/"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -143,14 +143,49 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'saints-20261227-1800';
+const BUILD = 'saints-20261227-1845';
 const PREV = ['saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', ]; /* النسخ القديمة للصفحات المفتوحة */
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#1c2a2f;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e4dbc7;border-radius:18px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#5b6b70">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/saints/",P=["saints-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
 const SHELL = 'saints-shell-' + BUILD;
 /* القشرة: كل اللي الصفحة محتاجاه عشان تفتح من غير نت */
-const FILES = ['sa-orbs.js?v=20261227-1800', '/vcons.css?v=1', './', 'index.html', 'sa8.css?v=saints-20261221-154045', 'sa9.css?v=saints-20261221-154045', '0-coptic.js', '2-style-4.css?v=12', 'gold.css?v=saints-20261220-2207', '3-app-year-4.js?v=saints-20261225-005507', '1-d-links.json', '3-d-chars.json', '4-d-syn.json', '5-d-m1.json', '6-d-m2.json', '7-d-m3.json', '8-d-m4.json', '9-d-m5.json', '10-d-m6.json', '11-d-m7.json', '12-d-m8.json', '13-d-m9.json', '14-d-m10.json', '15-d-m11.json', '16-d-m12.json', '17-d-m13.json', '6-markazi.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', '/boot-guard.js', '/update-pill.js?v=20261226-1055', '/build-watch.js?v=20261226-1700', 'bc-index.json', 'bc.css', 'bc-app.js', 'search.css?v=saints-20261224-m3', 'search.js?v=saints-20261224-m3', 'secswitch.css', 'syn-index.json', 'syn-app.js', 'bc-c01.json', 'bc-c02.json', 'bc-c03.json', 'bc-c04.json', 'bc-c05.json', 'bc-c06.json', 'bc-c07.json', 'bc-c08.json', 'bc-c09.json', 'bc-c10.json', 'bc-c11.json', 'bc-c12.json', 'bc-c13.json', 'bc-c14.json', 'bc-c15.json', 'bc-c16.json', 'bc-c17.json', 'bc-c18.json', 'bc-c19.json', 'bc-c20.json', 'bc-c21.json', 'bc-c22.json', 'bc-c23.json', 'bc-c24.json', 'bc-c25.json', 'bc-c26.json', 'bc-c27.json', 'bc-c28.json', 'bc-c29.json', 'bc-c30.json', 'bc-c31.json', 'bc-c32.json', 'bc-c33.json', 'bc-c34.json', 'bc-c35.json', 'bc-c36.json', 'bc-c37.json', 'bc-c38.json', 'bc-c39.json', 'bc-c40.json', 'bc-c41.json', 'bc-c42.json', 'bc-c43.json', 'bc-c44.json', 'bc-c45.json', 'bc-c46.json', 'bc-c47.json', 'bc-c48.json', 'bc-c49.json', 'bc-c50.json', 'bc-c51.json', 'bc-c52.json', 'bc-c53.json', 'bc-c54.json', 'syn-c01.json', 'syn-c02.json', 'syn-c03.json', 'syn-c04.json', 'syn-c05.json', 'syn-c06.json', 'syn-c07.json', 'syn-c08.json', 'syn-c09.json', 'syn-c10.json', 'syn-c11.json', 'syn-c12.json', 'syn-c13.json', 'syn-c14.json', 'bc-c55.json', '1-d-links2.json', 'syn-c15.json', 'syn-c16.json', 'syn-c17.json', 'syn-c18.json', 'syn-c19.json', 'syn-c20.json', 'syn-c21.json'];
+const FILES = [
+  './', 'index.html', '/shared/ui/tokens.css?v=v2-20261224c',
+  '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
+  '2-style-4.css?v=20261226-1910', 'bc.css?v=20261226-1910', 'manifest.webmanifest',
+  '/build-watch.js?v=20261226-1700', '/boot-guard.js', 'icons/icon-180.png',
+  'dark-fix.css?v=20261217-dark1', 'gold.css?v=whlcompact-20261224',
+  '/v7.css?v=v7-20261220-1220', '/saints/sa8.css?v=20261226-1910',
+  '/saints/sa9.css?v=saints-20261221-154045', 'ch.css?v=whlcompact-20261224',
+  'secswitch.css?v=20261226-1910', 'search.css?v=20261226-1920',
+  '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
+  '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/', '/saints/icons/icon-192.png',
+  'syn-app.js?v=20261226-1910', 'bc-app.js?v=saints-20261226-1100',
+  'search.js?v=saints-20261224-m3', '/shared/ui/wheel.css?v=whl31-20261225-1225',
+  '/shared/ui/wheel.js?v=whl31-20261225-1225', '0-coptic.js',
+  '3-app-year-4.js?v=saints-20261225-005507', '/update-pill.js?v=20261226-1055',
+  '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20261220-1220', 'sa-orbs.js?v=20261227-1800',
+  '/vcons.css?v=1', 'sa8.css?v=saints-20261221-154045', 'sa9.css?v=saints-20261221-154045',
+  '1-d-links.json', '3-d-chars.json', '4-d-syn.json', '5-d-m1.json', '6-d-m2.json',
+  '7-d-m3.json', '8-d-m4.json', '9-d-m5.json', '10-d-m6.json', '11-d-m7.json', '12-d-m8.json',
+  '13-d-m9.json', '14-d-m10.json', '15-d-m11.json', '16-d-m12.json', '17-d-m13.json',
+  '6-markazi.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'bc-index.json',
+  'syn-index.json', 'bc-c01.json', 'bc-c02.json', 'bc-c03.json', 'bc-c04.json', 'bc-c05.json',
+  'bc-c06.json', 'bc-c07.json', 'bc-c08.json', 'bc-c09.json', 'bc-c10.json', 'bc-c11.json',
+  'bc-c12.json', 'bc-c13.json', 'bc-c14.json', 'bc-c15.json', 'bc-c16.json', 'bc-c17.json',
+  'bc-c18.json', 'bc-c19.json', 'bc-c20.json', 'bc-c21.json', 'bc-c22.json', 'bc-c23.json',
+  'bc-c24.json', 'bc-c25.json', 'bc-c26.json', 'bc-c27.json', 'bc-c28.json', 'bc-c29.json',
+  'bc-c30.json', 'bc-c31.json', 'bc-c32.json', 'bc-c33.json', 'bc-c34.json', 'bc-c35.json',
+  'bc-c36.json', 'bc-c37.json', 'bc-c38.json', 'bc-c39.json', 'bc-c40.json', 'bc-c41.json',
+  'bc-c42.json', 'bc-c43.json', 'bc-c44.json', 'bc-c45.json', 'bc-c46.json', 'bc-c47.json',
+  'bc-c48.json', 'bc-c49.json', 'bc-c50.json', 'bc-c51.json', 'bc-c52.json', 'bc-c53.json',
+  'bc-c54.json', 'syn-c01.json', 'syn-c02.json', 'syn-c03.json', 'syn-c04.json',
+  'syn-c05.json', 'syn-c06.json', 'syn-c07.json', 'syn-c08.json', 'syn-c09.json',
+  'syn-c10.json', 'syn-c11.json', 'syn-c12.json', 'syn-c13.json', 'syn-c14.json',
+  'bc-c55.json', '1-d-links2.json', 'syn-c15.json', 'syn-c16.json', 'syn-c17.json',
+  'syn-c18.json', 'syn-c19.json', 'syn-c20.json', 'syn-c21.json'
+];
 /* البيانات الكاملة + الصور: بتتخزن بعد التثبيت بهدوء (٨ ميجا تقريبًا) */
 const REST = ["18-d-c1.json", "19-d-c2.json", "20-d-c3.json", "21-d-c4.json", "22-d-c5.json", "23-d-c6.json", "24-d-c7.json", "25-d-c8.json", "26-d-c9.json", "7-c014.jpg", "8-c028.jpg", "9-c033.jpg", "10-c052.jpg", "11-c057.jpg", "12-c061.jpg", "13-c071.jpg", "14-c074.jpg", "15-c322.jpg", "4-chars.json"];
 const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
@@ -212,14 +247,14 @@ self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(
 async function __shellGuard() {
   try {
     const cur = await caches.open(SHELL);
-    if ((await cur.match('index.html', { ignoreSearch: true })) || (await cur.match('./', { ignoreSearch: true }))) return true;
+    if ((await cur.match('index.html')) || (await cur.match('./'))) return true;
     const olds = (await caches.keys()).filter(k => k.indexOf('saints-shell-') === 0 && k !== SHELL);
     for (const k of olds) {
       try {
         const oc = await caches.open(k);
         for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v && v.ok) await cur.put(rq, v); } catch (e) { } }
       } catch (e) { }
-      if (await cur.match('index.html', { ignoreSearch: true })) return true;
+      if (await cur.match('index.html')) return true;
     }
     return false;
   } catch (e) { return false; }
@@ -241,7 +276,7 @@ async function healShell() {
   healing = true;
   try {
     const c = await caches.open(SHELL);
-    const has = (await c.match('index.html', { ignoreSearch: true })) || (await c.match('./', { ignoreSearch: true }));
+    const has = (await c.match('index.html')) || (await c.match('./'));
     if (has) return;
     const fc = await caches.open('sw-heal');
     const flag = 'saints-heal-1';
@@ -258,7 +293,7 @@ async function healShell() {
 /* التنقل: شبكة بتايم أوت ٣ ثواني — لو الـfetch علّق (مش رفض) بنروح للكاش،
    بدل ما الصفحة تقعد على الشاشة اللي قبلها للأبد. نفس نمط katamares. */
 function navTO(req) {
-  const cached = () => caches.open(SHELL).then(c => c.match('index.html', { ignoreSearch: true })
+  const cached = () => caches.open(SHELL).then(c => c.match('index.html')
     .then(h => h || c.match('./')).then(h => h || offline()));
   return Promise.race([
     fetch(req, { cache: 'reload' }).then(r => {
@@ -293,13 +328,13 @@ self.addEventListener('fetch', e => {
       }
       return n;
     }).catch(function () {
-      return caches.open(SHELL).then(function (c) { return c.match('index.html', { ignoreSearch: true }); }).then(function (h) { return h || Response.error(); });
+      return caches.open(SHELL).then(function (c) { return c.match('index.html'); }).then(function (h) { return h || Response.error(); });
     }));
     return;
   }
     /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
     if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261226-1055','/build-watch.js?v=20261226-1700'].indexOf(url.pathname) >= 0) {
-      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).then(function (r) {
+      e.respondWith(caches.match(e.request).then(function (h) { return h || fetch(e.request); }).then(function (r) {
         try { var hd = new Headers(r.headers); hd.set('X-SW-Shared', '1'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: hd }); } catch (x) { return r; }
       }).catch(function () { return fetch(e.request); }));
       return;
@@ -307,16 +342,16 @@ self.addEventListener('fetch', e => {
   /* التنقل: القشرة من الكاش فورًا (صفر طلبات)، والشبكة بس لو الكاش فاضي (بيلد جديد) — ١٧ ديسمبر ٢٠٢٦ */
   if (req.mode === 'navigate') {
     healShell();
-    e.respondWith((function () { var __cf = function () { return caches.open(SHELL).then(c => c.match('index.html', { ignoreSearch: true }).then(h => h || c.match('./'))
-      .then(h => h || navTO(req))); }; return req.mode === 'navigate' ? navFirst(req, __cf) : __cf(); })());
+    e.respondWith((function () { var __cf = function () { return caches.open(SHELL).then(c => c.match('index.html').then(h => h || c.match('./'))
+      .then(h => h || navTO(req))); }; return req.mode === 'navigate' ? ((typeof navigator !== 'undefined' && navigator.onLine === false) ? __cf() : navFirst(req, __cf)) : __cf(); })());
     return;
   }
   /* ملفات البيانات: من الكاش الأول، ولو مش موجودة نجيبها ونخزّنها */
   if (/\.json$/.test(url.pathname)) {
-    e.respondWith(caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(n => { if (n && n.ok) c.put(req, n.clone()); return n; }))));
+    e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok) c.put(req, n.clone()); return n; }))));
     return;
   }
-  /* الأصول: ignoreSearch لأن الصفحة بتطلب ?v= والكاش مخزّن بالاسم من غير كويري.
+  /* ٢٧ ديسمبر ٢٠٢٦: المطابقة بالـURL النهائي بالظبط — الـ?v= جزء من المفتاح.
      الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = ملفات جديدة (١٧ ديسمبر ٢٠٢٦). */
-  e.respondWith(caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; }))));
+  e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; }))));
 });
