@@ -161,8 +161,10 @@
     if (hasContent() || fired) return;
     var ready = document.readyState === 'complete';
     var waited = Date.now() - started;
-    var limit = slow ? 60000 : 30000;
-    if ((ready && waited > limit) || waited > limit + 30000) { fail(); return; }
+    /* ٢٧ ديسمبر ٢٠٢٦: «الصفحة خلصت تحميل وباقية فاضية» = عطل حقيقي مش نت بطيء، فمفيش مضاعفة هنا (٢٠ ث).
+       والمهلة النهائية (الصفحة لسه بتحميل) فاضلة ٣٥ ث زي الأول، و٥٥ على 2g/3g — عشان تطبيق مكسور
+       ما يقعدش شاشة سودا دقيقة كاملة. */
+    if ((ready && waited > 20000) || waited > (slow ? 55000 : 35000)) { fail(); return; }
     setTimeout(tick, 1500);
   }
   setTimeout(tick, 3000);

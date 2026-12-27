@@ -608,3 +608,7 @@ body .df-bk.df-bk,body .more.more,body .allbtn.allbtn,.filters .chip.chip,
 .verse .vt.vlong,.verse.vgrp .vi.vlong,.tfig .tfig-vt.vlong,.aq.aq-long{color:#6B3A46}
 html[data-theme="dark"] .verse .vt.vlong,html[data-theme="dark"] .verse.vgrp .vi.vlong,
 html[data-theme="dark"] .tfig .tfig-vt.vlong,html[data-theme="dark"] .aq.aq-long{color:#C9A2AB}
+
+/* ٢٧ ديسمبر ٢٠٢٦ (CLS): حجز ارتفاع الشاشة للـmain — كان المحتوى بيتحط بعد ٧ ث فيكبر main
+   من ٢٧٤px لـ٥١٠px ويزحزح الفوتر (CLS ٠٫٩٩١). القاعدة دي بتنزّله لـ٠٫١٨٣ والشكل النهائي ما بيتغيّرش. */
+#main{min-height:100dvh}
