@@ -4,7 +4,7 @@
    · العجلة تتثبّت جوّه الشاشة على الحدود الأربعة وتفتح جنب الزرار اللي فتحها
    · صف الدواير خلفية صلبة + ستارة بتعتّم الصفحة */
 (function () {
-  var K = 'khalas.v1.settings', ROW = 44, VER = 'dro-1';
+  var K = 'khalas.v1.settings', ROW = 44, VER = 'dro-2';
   var BASE = window.innerWidth >= 820 ? 25 : 23;
   var fab = null, orbs = null, scrim = null, pop = null, popKind = null;
 
@@ -108,6 +108,15 @@
     { k: 'top', lb: 'لفوق' },
     { k: 'snd', lb: 'الصوت' }
   ];
+
+  /* إلغاء التكرار بالجافاسكريبت كمان — inline important بيتغلب على أي قاعدة في التطبيق.
+     (#btnAa بقى بيفتح شريط فاضي بعد ما الأدوات انتقلت للدواير) */
+  function hideDups() {
+    ['fsMinus','fsPlus','fsPct','lhMinus','lhPlus','btnSearch','btnSnd','btnTop','btnNight','btnAa','barTools'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.setProperty('display', 'none', 'important');
+    });
+  }
 
   function build() {
     if (fab && document.body.contains(fab)) return;
@@ -263,9 +272,9 @@
   }
 
   function boot() {
-    burst(); build(); place();
+    burst(); build(); hideDups(); place();
     try { new MutationObserver(function () { build(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
-    setInterval(function () { build(); apply(); if (orbs && !orbs.hidden) place(); }, 900);
+    setInterval(function () { build(); hideDups(); apply(); if (orbs && !orbs.hidden) place(); }, 900);
     window.addEventListener('resize', function () { setTimeout(place, 120); });
     window.addEventListener('hashchange', function () { burst(); setTimeout(place, 150); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePop(); close(); } });
