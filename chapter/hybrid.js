@@ -712,9 +712,66 @@
     }
   }
 
+  /* ٢٧ ديسمبر ٢٠٢٦ — حالة ورقة معلّقة: لو ورق القارئ (إعدادات القراءة / المزيد) كان مفتوح
+     وقت إعادة رسم القارئ، القارئ بيتمسح من غير closeSheet، فبيفضل على body كلاس br-sheet-open
+     (بيخفّي الزر العائم بـopacity:0 وpointer-events:none للأبد) و#app بيفضل inert (الصفحة ميتة).
+     الحارس ده بيشتغل مع كل رسم: مفيش ورقة ظاهرة ⇒ الحالة المعلّقة تتنضّف. */
+  function clearStaleSheet(host) {
+    var scope = host || document;
+    var list = scope.querySelectorAll('.br-sheet, .br-scrim');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.hidden) continue;
+      var cs = window.getComputedStyle(el), r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden') return false;
+    }
+    if (!document.body.classList.contains('br-sheet-open')) return false;
+    document.body.classList.remove('br-sheet-open');
+    var hostEl = scope === document ? null : scope;
+    [].forEach.call(document.body.children, function (n) {
+      if (!n.hasAttribute || !n.hasAttribute('inert')) return;
+      if (hostEl && (n === hostEl || n.contains(hostEl))) return;
+      n.removeAttribute('inert');
+      if (n.getAttribute('aria-hidden') === 'true') n.removeAttribute('aria-hidden');
+    });
+    var shell = document.querySelector('.br-shell');
+    if (shell && shell.hasAttribute('inert')) {
+      shell.removeAttribute('inert');
+      if (shell.getAttribute('aria-hidden') === 'true') shell.removeAttribute('aria-hidden');
+    }
+    return true;
+  }
+
+  /* حارس مستمر: أي ضغطة أو تنقّل أو تغيير على body — لو مفيش ورقة ظاهرة والكلاس لسه موجود، يتشال.
+     كده الحالة المعلّقة بتتنضّف حتى لو القارئ ما اتعادش تركيبه (تبديل تاب مثلًا). */
+  function startSheetWatch() {
+    if (window.__qsSheetWatch) return;
+    window.__qsSheetWatch = 1;
+    var run = function () { clearStaleSheet(document.getElementById('brHost') || document); };
+    /* بنكرّر الفحص ~٣ ثواني بعد أي ضغطة/تنقّل: ساعات القارئ القديم بيتشال بعد الرسم الجديد
+       بكام مية ملّي، فالفحص الواحد بيفوته الحالة المعلّقة. */
+    var later = function () {
+      var n = 0;
+      var tick = setInterval(function () {
+        n++;
+        if (clearStaleSheet(document.getElementById('brHost') || document) || n > 12) clearInterval(tick);
+      }, 250);
+    };
+    window.addEventListener('hashchange', later);
+    document.addEventListener('click', later, true);
+    try {
+      new MutationObserver(function () {
+        if (!document.body.classList.contains('br-sheet-open')) return;
+        requestAnimationFrame(run);
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) { }
+  }
+
   function bindSheet(art) {
     var host = art.closest('#brHost') || document;
     var shell = host.querySelector('.br-shell') || host;
+    clearStaleSheet(host);
+    startSheetWatch();
     /* شيت «المزيد» هو المسار الوحيد للتابات الستة وحجم الخط والترجمة — لازم يتحشى كل مرة */
     fitHead();
     bindMoreMenu(host);
