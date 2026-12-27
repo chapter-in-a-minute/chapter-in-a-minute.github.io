@@ -170,6 +170,38 @@
     var menu = host.querySelector('.br-sheet[role="menu"]');
     if (!menu || menu.__hyMore) return;
     menu.__hyMore = 1;
+    /* ٢٧ ديسمبر ٢٠٢٦: «التابات مش بتفتح محتواها».
+       القارئ بينادي inertBackground(true) لما «المزيد» تفتح، فبيحط inert على .br-shell
+       و .hy-tabsrc جوّاه (وهو مصدر صفوف التابات الستة). WebKit مابيوصلش click للعنصر اللي
+       جوّه شجرة inert، فـsrc.click() كانت بتضيع من غير أي خطأ والورقة تفضل مفتوحة زي ما هي.
+       وكمان الورقة كانت بتتهدّ مع إعادة رسم التاب من غير closeMenu، فبيفضل على الـbody
+       كلاس br-sheet-open (بيخفّي الزر العائم ويمنع لمسه) و#app بيفضل inert.
+       الحل: نفكّ inert الأول (نفس اللي closeMenu بيعمله)، نقفل الورقة، وبعدين نضغط المصدر. */
+    function unlockAll() {
+      var out = [];
+      [].forEach.call(document.querySelectorAll('[inert]'), function (n) {
+        out.push([n, n.getAttribute('aria-hidden')]);
+        n.removeAttribute('inert');
+        n.removeAttribute('aria-hidden');
+      });
+      return out;
+    }
+    function relockAll(list) {
+      list.forEach(function (p) {
+        if (p[0].isConnected) {
+          p[0].setAttribute('inert', '');
+          if (p[1] !== null) p[0].setAttribute('aria-hidden', p[1]);
+        }
+      });
+    }
+    function shutMenu() {
+      var m = host.querySelector('.br-sheet[role="menu"]');
+      var mb = host.querySelector('.br-tools [aria-haspopup="menu"]');
+      if (m) m.hidden = true;
+      if (mb) mb.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('br-sheet-open');
+    }
+    function srcTab(id) { return host.querySelector('.hy-tabsrc [data-tab="' + id + '"]'); }
     function fill() {
       if (menu.hidden) return;
       var box = menu.querySelector('.br-row');
@@ -210,13 +242,16 @@
         if (sp) sp.textContent = label;
         b.addEventListener('click', function (ev) {
           ev.preventDefault(); ev.stopPropagation();
-          src.click();
+          var live = host.querySelector('.br-tools #brkjv') || src;
+          var inv = unlockAll();          /* المصدر جوّه .br-shell المقفول بـinert */
+          if (live) live.click();
+          relockAll(inv);                 /* الورقة بتفضل مفتوحة، فالخلفية ترجع inert زي ما كانت */
           setTimeout(fill, 40);
         });
         box.appendChild(b);
       }
       /* مسارات المحتوى: النص · الخلفية · ملخص · التفسير · دفاعيات · عقيدة */
-      var tabBtns = [].slice.call(document.querySelectorAll('.hy-tabsrc [data-tab]'));
+      var tabBtns = [].slice.call(host.querySelectorAll('.hy-tabsrc [data-tab]'));
       tabBtns.forEach(function (t) {
         if (!box.querySelector('[data-hy-tab="' + t.dataset.tab + '"]')) {
           var b = document.createElement('button');
@@ -226,7 +261,25 @@
           b.setAttribute('data-hy-tab', t.dataset.tab);
           b.style.cssText = 'flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 12px;width:100%';
           b.innerHTML = (t.querySelector('svg') ? t.querySelector('svg').outerHTML : '') + '<span>' + (t.textContent || '').trim() + '</span>';
-          b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); t.click(); });
+          /* ٢٧ ديسمبر ٢٠٢٦: التاب المفتوح حاليًا يتعلّم في الورقة، عشان الضغط عليه
+             ما يبانش «مش شغال» وهو أصلًا مفتوح. */
+          if (t.classList.contains('on')) {
+            b.style.background = '#F3E9D6';
+            b.style.borderColor = '#C8A24A';
+            b.setAttribute('aria-current', 'true');
+            var cur = document.createElement('em');
+            cur.setAttribute('aria-hidden', 'true');
+            cur.style.cssText = 'margin-inline-start:auto;font-style:normal;font-size:11.5px;font-weight:700;color:#8A6A22;border:1px solid rgba(200,162,74,.55);border-radius:999px;padding:2px 8px';
+            cur.textContent = 'الحالي';
+            b.appendChild(cur);
+          }
+          b.addEventListener('click', function (ev) {
+            ev.preventDefault(); ev.stopPropagation();
+            var src2 = srcTab(t.dataset.tab) || t;
+            unlockAll();                  /* قبل أي click: WebKit مابيوصلش click جوّه inert */
+            shutMenu();                   /* الورقة تتقفل قبل التنفيذ، والحالة المعلّقة تتنضّف */
+            if (src2) src2.click();
+          });
           box.appendChild(b);
         }
       });
