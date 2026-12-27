@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'khoulagy-20261227-2210';
+const BUILD = 'khoulagy-20261227-2315';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/khoulagy/';
 const HOME_HTML = HOME + 'index.html';
@@ -169,15 +169,15 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/wheel.js?v=whl31-20261225-1225', '/shared/ui/reader.js?v=rdr-20261226-1055',
-  'app.js?v=khoulagy-20261227-2210', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
+  'app.js?v=khoulagy-20261227-2245', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
   'sfx/turn.mp3', 'sfx/turn.webm', 'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1335', 'kh8.css?v=kh-20261226-1805', 'icons/icon-512.png',
   'icons/icon-512-maskable.png', 'icons/sec-khoulagy.png', 'fonts/amiri400.woff2',
   'fonts/amiri700.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/scheherazade.woff2',
   'fonts/noto-coptic-400.woff2', '/fonts/avva-shenouda-400.woff2',
   '/fonts/amiri-display-700.woff2', '/fonts/plex400.woff2', '/fonts/plex700.woff2',
-  'data/basil.json', 'data/gregory.json', 'data/cyril.json',
-  'data/fractions.json', 'data/index.json', 'data/search.json', 'data/roles.json'
+  'data/basil.json', 'data/gregory.json', 'data/cyril.json', 'data/fractions.json',
+  'data/index.json', 'data/search.json', 'data/roles.json'
 ];
 
 const NAV_MS = 2500;                       /* مهلة التنقّل قبل ما نرجع الكاش */
