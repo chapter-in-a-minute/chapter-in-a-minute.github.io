@@ -2097,7 +2097,10 @@ function metaOverviewBody(b, meta, key) {
         return `<div class="ovg" data-g="${g.g}"><div class="ovg-h"><span class="ovg-t">${esc(g.name)}</span><span class="ovg-n">${ar(g.secs.length)}</span></div>${inner}</div>`;
     }).join('');
     const toc = chips.join('');
-    return `<div class="opening"><button class="pcard opc" id="opc"><span class="pct"><span class="pck">مقدمة</span><span class="pcn">${esc('مقدمة ' + b.name)}</span></span><span class="pcgo">انتقل إلى أول قسم ›</span></button>
+    /* ٢٨ ديسمبر ٢٠٢٦ (قرار أبونا ١٠:٣٦ م): مكان كارت المقدمة بقى مربعين جانب بعض:
+       «مقدمة السفر» (يفتح محتوى المقدمة — الافتراضي) و«الإصحاحات» (يستكمل الدراسة).
+       والاتنين اتشالوا من جوّه «مزيد» فمفيش تكرار. */
+    return `<div class="opening"><div class="op2"><button class="pcard op2b" id="opc" data-jump="0"><span class="op2t">مقدمة السفر</span></button><button class="pcard op2b" id="opch"><span class="op2t">الإصحاحات</span></button></div>
     <div class="toc">${toc}</div>
     <input class="find" data-find="meta" placeholder="ابحث في المقدمة" aria-label="بحث في المقدمة">
     <div class="secs">${body}</div>${notesHTML()}</div>`;
@@ -2196,6 +2199,9 @@ function bindInteractions(b, key) {
     if (cp && cl) cp.onclick = () => { const open = cp.getAttribute('aria-expanded') === 'true'; cp.setAttribute('aria-expanded', open ? 'false' : 'true'); cl.hidden = open; };
     const opc = document.getElementById('opc');
     if (opc) opc.onclick = () => { const cd = main.querySelector('.cd'); if (!cd) return; cd.classList.add('open'); cd.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    /* مربع «الإصحاحات» جنبه: بيستكمل الدراسة (نفس تاب الإصحاحات) */
+    const opch = document.getElementById('opch');
+    if (opch) opch.onclick = () => { const t = main.querySelector('[data-btab="ch"]'); if (t) t.click(); };
     const f = main.querySelector('.find');
     if (f) {
         /* سطر نتيجة البحث الحي (١١ ديسمبر ٢٠٢٦): البحث بيفلتر القايمة وهي بتتكتب،

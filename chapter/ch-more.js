@@ -48,10 +48,19 @@
     if (tb) out.push({ el: tb, label: 'الوضع', kind: 'tool', hide: tb });
     var sr = document.getElementById('pSrch');
     if (sr) out.push({ el: sr, label: 'البحث', kind: 'tool', hide: sr });
+    /* ٢٨ ديسمبر ٢٠٢٦ (قرار أبونا ١٠:٣٦ م): «الإصحاحات» و«مقدمة» بقوا مربعين في الصفحة،
+       فمش داخلين في «مزيد» (ولا قسم «المقدمة» لأنه نفس المحتوى) — صفر تكرار. */
+    var HIDE_TABS = { ch: 1, overview: 1 };
     var tabs = document.querySelectorAll('.booktabs [data-btab]');
-    for (var i = 0; i < tabs.length; i++) out.push({ el: tabs[i], label: (tabs[i].textContent || '').trim(), kind: 'tab', on: tabs[i].classList.contains('on'), row: tabs[i].closest('.booktabs') });
+    for (var i = 0; i < tabs.length; i++) {
+      if (HIDE_TABS[tabs[i].getAttribute('data-btab')]) continue;
+      out.push({ el: tabs[i], label: (tabs[i].textContent || '').trim(), kind: 'tab', on: tabs[i].classList.contains('on'), row: tabs[i].closest('.booktabs') });
+    }
     var chips = document.querySelectorAll('.toc .chip[data-jump]');
-    for (var j = 0; j < chips.length; j++) out.push({ el: chips[j], label: (chips[j].textContent || '').trim(), kind: 'sec', row: chips[j].closest('.toc') });
+    for (var j = 0; j < chips.length; j++) {
+      if ((chips[j].textContent || '').trim() === 'المقدمة') continue;   /* نفس محتوى مربع «مقدمة السفر» */
+      out.push({ el: chips[j], label: (chips[j].textContent || '').trim(), kind: 'sec', row: chips[j].closest('.toc') });
+    }
     return out;
   }
 
@@ -146,6 +155,37 @@
     FAB.style.bottom = 'calc(' + (16 + extra) + 'px + env(safe-area-inset-bottom,0px))';
   }
 
+  /* ٢٨ ديسمبر ٢٠٢٦ (طلب أبونا: «أو فراغات بلا داعي تلغى» + توسيط):
+     كارت «مقدمة السفر» كان بعرض الصفحة كلها والنص كله على اليمين. بنقيس أعرض نص
+     جوّاه (Range على النص نفسه) وبنخلي عرض الكارت على قد المحتوى + ١٠px حشو، ومتوسّط. */
+  function fitIntro() {
+    var o = document.getElementById('opc');
+    if (!o) return;
+    var leaves = o.querySelectorAll('.pck, .pcn, .pcgo');
+    if (!leaves.length) return;
+    o.style.setProperty('width', 'auto', 'important');
+    var mx = 0;
+    for (var i = 0; i < leaves.length; i++) {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(leaves[i]);
+        var w = r.getBoundingClientRect().width;
+        if (w > mx) mx = w;
+      } catch (e) { }
+    }
+    if (!mx) return;
+    var host = o.parentElement ? o.parentElement.clientWidth : window.innerWidth;
+    var target = Math.min(host, Math.ceil(mx) + 20);
+    o.style.setProperty('width', target + 'px', 'important');
+    o.style.setProperty('max-width', '100%', 'important');
+    o.style.setProperty('padding-left', '10px', 'important');
+    o.style.setProperty('padding-right', '10px', 'important');
+    o.style.setProperty('margin-left', 'auto', 'important');
+    o.style.setProperty('margin-right', 'auto', 'important');
+    o.style.setProperty('justify-content', 'center', 'important');
+    o.style.setProperty('text-align', 'center', 'important');
+  }
+
   function place() {
     if (!PANEL || PANEL.hidden) return;
     var W = window.innerWidth;
@@ -164,7 +204,7 @@
   function openPanel() { render(); PANEL.hidden = false; SCRIM.hidden = false; open = true; place(); }
   function close() { if (PANEL) PANEL.hidden = true; if (SCRIM) SCRIM.hidden = true; open = false; }
 
-  function refresh() { try { render(); if (open) place(); } catch (e) { } }
+  function refresh() { try { render(); fitIntro(); if (open) place(); } catch (e) { } }
   function start() {
     var n = 0, iv = setInterval(function () { refresh(); if (++n > 40) clearInterval(iv); }, 400);
     refresh();
