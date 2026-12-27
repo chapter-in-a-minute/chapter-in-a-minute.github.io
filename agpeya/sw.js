@@ -171,14 +171,13 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/reader.js?v=rdr-20261226-1055', 'app.js?v=agpeya-20261226-1055',
-  '/boot-guard.js', '/update-pill.js?v=20261226-1055', 'sfx/turn.mp3', 'sfx/turn.webm',
-  'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20261220-1245', '/vcons.css?v=1',
-  'app.css', 'compact.css', 'compact.js', 'app.js', 'fonts/amiri400.woff2',
+  'orbs.js?v=agpeya-20261227-2355', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
+  'sfx/turn.mp3', 'sfx/turn.webm', 'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340',
+  '/v7.js?v=v7-20261220-1245', 'fonts/amiri400.woff2',
   'fonts/amiri700.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/scheherazade.woff2',
   'icons/icon-512-maskable.png', 'icons/icon-512.png', 'icons/sec-agpeya.png',
-  '/fonts/amiri-display-700.woff2', '/update-pill.js?v=20261225-2340', '/fonts/plex400.woff2',
-  '/fonts/plex700.woff2', 'data/agpeya.json', '/fonts/avva-shenouda-400.woff2',
-  'data/index.json', 'data/search.json'
+  '/fonts/amiri-display-700.woff2', '/fonts/plex400.woff2', '/fonts/plex700.woff2',
+  'data/agpeya.json', '/fonts/avva-shenouda-400.woff2', 'data/index.json', 'data/search.json'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
 const DEFER = [];
