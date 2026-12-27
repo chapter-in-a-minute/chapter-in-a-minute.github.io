@@ -143,7 +143,7 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'saints-20261228-0005';
+const BUILD = 'saints-20261228-0010';
 const PREV = ['saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', 'saints-20261220-1320', ]; /* النسخ القديمة للصفحات المفتوحة */
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#1c2a2f;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e4dbc7;border-radius:18px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#5b6b70">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/saints/",P=["saints-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
@@ -165,7 +165,7 @@ const FILES = [
   'search.js?v=saints-20261224-m3', '/shared/ui/wheel.css?v=whl31-20261225-1225',
   '/shared/ui/wheel.js?v=whl31-20261225-1225', '0-coptic.js',
   '3-app-year-4.js?v=saints-20261225-005507', '/update-pill.js?v=20261226-1055',
-  '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20261220-1220', 'sa-orbs.js?v=20261227-1800',
+  '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20261220-1220', 'sa-orbs.js?v=20261228-0010',
   '/vcons.css?v=1', 'sa8.css?v=saints-20261221-154045', 'sa9.css?v=saints-20261221-154045',
   '1-d-links.json', '3-d-chars.json', '4-d-syn.json', '5-d-m1.json', '6-d-m2.json',
   '7-d-m3.json', '8-d-m4.json', '9-d-m5.json', '10-d-m6.json', '11-d-m7.json', '12-d-m8.json',
