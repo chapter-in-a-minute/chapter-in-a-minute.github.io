@@ -169,7 +169,7 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/wheel.js?v=whl31-20261225-1225', '/shared/ui/reader.js?v=rdr-20261226-1055',
-  'app.js?v=khoulagy-20261227-2245', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
+  'app.js?v=khoulagy-20261227-2345', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
   'sfx/turn.mp3', 'sfx/turn.webm', 'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1335', 'kh8.css?v=kh-20261226-1805', 'icons/icon-512.png',
   'icons/icon-512-maskable.png', 'icons/sec-khoulagy.png', 'fonts/amiri400.woff2',
