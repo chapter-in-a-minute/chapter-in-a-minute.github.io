@@ -3,13 +3,36 @@
 <head>
 <script src="/shared/sfx-flag.js"></script>
 <meta charset="utf-8">
+<!-- ٢٧ ديسمبر ٢٠٢٦ (إحساس الإقلاع): قبل كده كانت الشاشة فاضية ٣ ثواني، وبعدين صفحة ساكنة
+     فيها سطر الحقوق ٥ ثواني، وبعدها النص عند ٩٫٥ ث على شبكة ٤٠٠ ك.ب/ث. المستخدم بيقرا ده
+     «التطبيق لا يستجيب». الإشارة دي CSS خالص (مفيش صورة ولا طلب) وبترسم من أول بايت،
+     وبتتشال أول ما يظهر محتوى حقيقي. وفيها شبكة أمان: لو الجافاسكريبت وقع، بتختفي لوحدها
+     بعد ٢٢ ثانية — مستحيل تقفل الشاشة على حد. -->
+<style id="bootsign-1">
+#bootsign{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#FAF7F1;color:#76263A;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6;letter-spacing:0;animation:bsign-out 0s linear 22s forwards}
+html[data-theme=dark] #bootsign{background:#17120f;color:#e8c976}
+html[data-ready] #bootsign{display:none!important}
+@keyframes bsign-out{to{opacity:0;visibility:hidden}}
+</style>
+<script>/* يشيل إشارة التحميل أول ما يظهر محتوى حقيقي (نص الإصحاح/البيت)، وبسقف ٢٥ ثانية */
+(function(){var d=document.documentElement,t0=Date.now();
+function ok(){if(!d.hasAttribute('data-ready')){try{d.setAttribute('data-ready','1');}catch(e){}}}
+function chk(){if(d.hasAttribute('data-ready'))return;
+try{
+  if(document.querySelector('.br-article, #app main .v, #app main .hy-vt, #app main .cdxverse'))return ok();
+  var m=document.querySelector('#app main');
+  if(m&&(m.innerText||'').replace(/\s+/g,'').length>120)return ok();
+}catch(e){}
+if(Date.now()-t0>25000)return ok();
+setTimeout(chk,300);}
+setTimeout(chk,120);})();</script>
 <script>/* perf: on a reader route the two critical stylesheets are external now, so ask for them
    at the very top (they overlap the HTML download) and reuse them when the blocking links are written. */
 if ((location.hash || '').replace(/^#\/?/, '') !== '') {
   document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf63-20261226-1055">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-6be04ae">');
 }</script>
-<meta name="app-build" content="hf68-20261227-1030">
+<meta name="app-build" content="hf68-20261227-1215">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -73,6 +96,15 @@ window.__boot = {
          القارئ بيرسم منه على الطول، والكاملة بتتحمّل بعد الرسم من sync.js.
          لو المتصفح ماعندوش DecompressionStream، بنرجع للحزمة الكاملة زي القديم. */
       var full = 'data/bundle/chapter-' + book + '-' + ch + '.json.gz?v=' + hc[ch];
+      /* ٢٧ ديسمبر ٢٠٢٦ (أداء): الحزمة الكاملة هي اللي بترسم نص الآية، والـLCP واقف عليها.
+         القياس على اللايف (hf68-1030): الطلب ما كانش يبدأ غير عند ٩ ث (مستني app.js) وبيوصل
+         بعد ما ٢٧٦ ك.ب خطوط و١٤٦ ك.ب CSS تاخد الخط. بنعلنها preload من هنا بأولوية عالية. */
+      try {
+        var pl = document.createElement('link');
+        pl.rel = 'preload'; pl.as = 'fetch'; pl.href = full;
+        pl.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(pl);
+      } catch (e) { }
       if (typeof DecompressionStream === 'function') {
         var lu = 'data/light/' + book + '-' + ch + '.json.gz?v=' + hc[ch];
         window.__boot.pre = {
@@ -3339,6 +3371,9 @@ document.write('<link rel="stylesheet" href="hybrid.css?v=20261227-0947">');
 <script src="/shared/ui/curtain-unified.js?v=cu9-20261225-2110" defer></script>
 </head>
 <body>
+<!-- ٢٧ ديسمبر ٢٠٢٦: إشارة تحميل من أول بايت — بتتشال أول ما يظهر محتوى حقيقي (data-ready)،
+     وفيها شبكة أمان CSS بتخفيها بعد ٢٢ ثانية لو الجافاسكريبت وقع. -->
+<div id="bootsign" role="status" aria-live="polite">بيحمّل…</div>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* <<<heal-scope>>>
  self-heal: بنفصل تسجيل الـSW بتاع إصحاح X دقيقة وبنمسح كاشه هو بس (ekhah-shell-*) — وبس
  لما يكون في دليل فشل حقيقي: الصفحة بيضاء تمامًا + الجهاز متصل + الـSW مستقر.
