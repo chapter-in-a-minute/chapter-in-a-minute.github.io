@@ -173,9 +173,30 @@
     function fill() {
       if (menu.hidden) return;
       var box = menu.querySelector('.br-row');
-      if (!box || box.querySelector('[data-hy-more]')) return;
+      if (!box) return;
+      /* ٢٧ ديسمبر ٢٠٢٦: الصفوف بتتبني مرة واحدة، لكن حالة الترجمة لازم تتحدّث كل فتح
+         (كانت بتفضل على «إظهار» حتى بعد ما الترجمة تتفتح). */
+      if (box.querySelector('[data-hy-more]')) { kjvState(); return; }
       var fs = host.querySelector('.br-tools .br-fsbtn');
       var kj = host.querySelector('.br-tools #brkjv');
+      function kjvState() {
+        var k2 = host.querySelector('.br-tools #brkjv');
+        var b = box.querySelector('[data-hy-more="kjv"]');
+        if (!k2 || !b) return;
+        var on = /إخفاء/.test(k2.getAttribute('aria-label') || '');
+        var sp = b.querySelector('span');
+        if (sp) sp.textContent = on ? 'إخفاء الترجمة' : 'إظهار الترجمة';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', (on ? 'إخفاء الترجمة' : 'إظهار الترجمة') + ' — ' + (on ? 'مفعّلة' : 'متوقفة'));
+        var sw = b.querySelector('.hy-sw');
+        if (!sw) {
+          sw = document.createElement('em');
+          sw.className = 'hy-sw';
+          sw.setAttribute('aria-hidden', 'true');
+          b.appendChild(sw);
+        }
+        sw.textContent = on ? 'مفعّلة' : 'متوقفة';
+      }
       function row(id, src, label) {
         if (!src) return;
         var b = document.createElement('button');
@@ -210,8 +231,8 @@
         }
       });
       /* حجم الخط بقى في الزر العائم — مش مكرر هنا (قرار ٢٧ ديسمبر) */
-      var kjOn = kj && /إخفاء/.test(kj.getAttribute('aria-label') || '');
-      row('kjv', kj, kjOn ? 'إخفاء الترجمة' : 'إظهار الترجمة');
+      row('kjv', kj, 'الترجمة');
+      kjvState();
     }
     new MutationObserver(fill).observe(menu, { attributes: true, attributeFilter: ['hidden'], childList: true });
     fill();

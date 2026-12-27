@@ -2897,7 +2897,18 @@ function mountChapterReader(b, n, cnum, data, i, ch) {
   CH_BR = window.BAReader.mount({
     root: host,
     appId: 'chapter',
-    initial: { theme: (document.documentElement.getAttribute('data-theme') === 'dark') ? 'dark' : 'light' },
+    /* ٢٧ ديسمبر ٢٠٢٦: القارئ بيسلم ويستقبل **النسبة الحقيقية** للخط (١٤٠٪ في الافتراضي)،
+       والتطبيق بيحوّلها لـ--z بتاعه، فبكرة الشيت بتعرض نفس اللي بيتطبّق. */
+    initial: {
+      theme: (document.documentElement.getAttribute('data-theme') === 'dark') ? 'dark' : 'light',
+      font: Math.round(zoom * 1.4)
+    },
+    apply: {
+      font: function (pct) {
+        zoom = Math.max(50, Math.min(200, Math.round(pct / 1.4)));
+        applyZoom();
+      }
+    },
     captureScroll: true,
     title: b.name + ' — الإصحاح ' + ar(cnum),
     back: { href: '#/b/' + b.id, label: 'رجوع إلى ' + b.name },
@@ -3952,7 +3963,10 @@ function edgeTurn(opt) {
     let down = null, last = 0;
     const SKIP = 'a,button,input,select,textarea,summary,label,[role="button"],[contenteditable="true"],' +
         '.btn,.vref,.vbox,.verse,.tfig,.choice,.choices,.reveal,.ansbox,.pbtn,.scard,.qitem,.tocn,' +
-        '.rdpart,.rdidx,.rdbtn,.appbar,.bar,.foot,footer,header,.sheet,.sov,.dw,.datewheel,.modal,.updpill,.totop,.foldwrap';
+        '.rdpart,.rdidx,.rdbtn,.appbar,.bar,.foot,footer,header,.sheet,.sov,.dw,.datewheel,.modal,.updpill,.totop,.foldwrap,' +
+        /* ٢٧ ديسمبر ٢٠٢٦: ورق القارئ المشترك (.br-sheet) مش من عيلة .sheet، فضغطة على
+           بكرة حجم الخط جوّاه كانت بتتقرأ تقليب إصحاح (٦ → ٧) والشيت بيتقفل. */
+        '.br-sheet,.br-scrim,.br-find,[aria-modal="true"]';
     function inside(el, x, y) {
         const fr = pageFrame();
         if (y < fr.top - 2 || y > fr.top + fr.h + 2) return false;
@@ -3962,8 +3976,12 @@ function edgeTurn(opt) {
     function blocked() {
         try {
             if (opt.blocked && opt.blocked()) return true;
-            const o = document.querySelector('[role="dialog"],.sheet:not([hidden]),.modal,.sov:not([hidden]),.dw,.datewheel,.shw.open');
-            if (o) {
+            /* ٢٧ ديسمبر ٢٠٢٦: كان بيقرا **أول** عنصر مطابق بس، فأي مودال مخفي في أول
+               الصفحة كان بيخلّي الفحص يفشل والورقة المفتوحة ما بتحجبش التقليب.
+               بقى بيفحص كل المطابقين، وأي واحد ظاهر بيمنع التقليب. */
+            const list = document.querySelectorAll('[role="dialog"],.sheet:not([hidden]),.modal,.sov:not([hidden]),.dw,.datewheel,.shw.open,.br-sheet:not([hidden]),.br-scrim:not([hidden])');
+            for (let i = 0; i < list.length; i++) {
+                const o = list[i];
                 const cs = getComputedStyle(o), r = o.getBoundingClientRect();
                 if (r.width > 40 && r.height > 40 && cs.visibility !== 'hidden' && cs.opacity !== '0' && cs.display !== 'none') return true;
             }

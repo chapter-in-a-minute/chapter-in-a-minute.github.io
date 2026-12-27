@@ -236,3 +236,38 @@ html body [data-reader] .hy-mk::after{
   content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;
   transform:translate(-50%,-50%);
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ٢٧ ديسمبر ٢٠٢٦ — ورقة القارئ: بكرة حجم الخط بقت مسار واضح بمقبض، وزر الأدوات
+   العائم بيتخفى طول ما الورقة مفتوحة.
+   مكانها هنا (مش في @layer reader) لأن قواعد wheel.css غير المتطبّقة
+   (.whl{height:26px}) بتغلب أي قاعدة جوه @layer مهما كانت الخصوصية.
+   ══════════════════════════════════════════════════════════════════════════ */
+/* المسار والمقبض: input range أصلي — بيشتغل بالإصبع والماوس والكيبورد في كل المتصفحات */
+[data-reader] .br-sheet .br-sl{display:flex;align-items:center;gap:10px;margin-block:14px!important;flex-wrap:nowrap}
+[data-reader] .br-sheet .br-sl .br-lbl{flex:0 0 auto;min-width:5.2em}
+[data-reader] .br-sheet .br-range{
+  -webkit-appearance:none;appearance:none;flex:1 1 auto;min-width:0;height:44px;
+  background:transparent;direction:ltr;touch-action:pan-x;margin:0;
+}
+[data-reader] .br-sheet .br-range::-webkit-slider-runnable-track{
+  height:6px;border-radius:999px;background:rgba(118,38,58,.28);
+  box-shadow:inset 0 0 0 1px rgba(118,38,58,.25);
+}
+[data-reader] .br-sheet .br-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;
+  background:var(--br-bg,#FAF7F1);border:2px solid var(--br-accent,#76263A);
+  box-shadow:0 3px 10px -5px rgba(0,0,0,.7);
+}
+[data-reader] .br-sheet .br-range::-moz-range-track{height:6px;border-radius:999px;background:rgba(118,38,58,.28)}
+[data-reader] .br-sheet .br-range::-moz-range-thumb{
+  width:24px;height:24px;border-radius:50%;background:var(--br-bg,#FAF7F1);
+  border:2px solid var(--br-accent,#76263A);
+}
+[data-reader] .br-sheet .br-range:focus-visible{outline:2px solid var(--br-accent,#76263A);outline-offset:4px;border-radius:8px}
+[data-reader] .br-sheet .br-val{
+  flex:0 0 auto;min-width:3.8em;text-align:center;font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+body.br-sheet-open .qs-fab{opacity:0!important;pointer-events:none!important;transform:translateY(140%)!important}
+body.br-sheet-open #p2top{opacity:0!important;pointer-events:none!important}

@@ -30,9 +30,9 @@ setTimeout(chk,120);})();</script>
    at the very top (they overlap the HTML download) and reuse them when the blocking links are written. */
 if ((location.hash || '').replace(/^#\/?/, '') !== '') {
   document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf63-20261226-1055">');
-  document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-6be04ae">');
+  document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-20261227-1235">');
 }</script>
-<meta name="app-build" content="hf68-20261227-1225">
+<meta name="app-build" content="hf68-20261227-1235">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -3313,7 +3313,7 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
 </style>
 <script>/* perf: reader.css (4.6KB) for the reader. Before paint on reader routes, after first paint on home. */
 (function () {
-  var u = '/shared/ui/reader.css?v=chapter-reader-6be04ae';
+  var u = '/shared/ui/reader.css?v=chapter-reader-20261227-1235';
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h !== '') { document.write('<link rel="stylesheet" href="' + u + '">'); return; }
   function go() { if (document.querySelector('link[href*="reader.css"]')) return; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.appendChild(l); }
@@ -3349,7 +3349,7 @@ document.write('<link rel="stylesheet" href="hybrid.css?v=20261227-0947">');
   var t = setInterval(function () { if (window.__pp) { clearInterval(t); setTimeout(go, 500); } }, 150);
   setTimeout(function () { clearInterval(t); go(); }, 12000);
 })();</script>
-<link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="night-fix.css?v=chapter-20261225"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="ui-fix.css?v=hf68-20261226-2215">
+<link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="night-fix.css?v=chapter-20261225"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="ui-fix.css?v=hf68-20261227-1235">
 <link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="/shared/ui/wheel.css?v=whl31-20261225-1225"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="wheels.css?v=chapter-20261225-0145">
 
 
@@ -3439,7 +3439,7 @@ document.write('<link rel="stylesheet" href="hybrid.css?v=20261227-0947">');
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="sync.js?v=20261227-0320" defer></script>
-<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=rdr-20261226-1055" defer></script><script src="hybrid.js?v=20261227-0830" defer></script><script src="app.js?v=20261227-1030" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
+<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-reader-20261227-1235" defer></script><script src="hybrid.js?v=20261227-1235" defer></script><script src="app.js?v=20261227-1235" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
 <script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {

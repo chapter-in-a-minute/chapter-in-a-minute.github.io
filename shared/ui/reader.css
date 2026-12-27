@@ -358,6 +358,18 @@
     color: var(--br-accent);
     box-shadow: inset 0 0 0 1px var(--br-accent);
   }
+  /* ورقة «المزيد» طويلة: آخر صف كان بيتقطع تحت زر الأدوات العائم وسهم الطلوع.
+     مساحة سفلية محجوزة جوه الورقة نفسها، والزرارين بيتخفوا طول ما الورقة مفتوحة. */
+  [data-reader] .br-sheet[role="menu"] { padding-bottom: calc(104px + var(--br-safe)); }
+  [data-reader] .br-sheet .hy-sw {
+    margin-inline-start: auto;
+    font-style: normal; font-size: 11.5px; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--br-line); color: var(--br-accent); opacity: .95;
+  }
+  [data-reader] .br-sheet [aria-pressed="true"] .hy-sw {
+    background: var(--br-accent); border-color: var(--br-accent); color: var(--br-bg);
+  }
 
   /* ---------- in-page search ---------- */
   [data-reader] .br-find {

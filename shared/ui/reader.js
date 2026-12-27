@@ -136,8 +136,16 @@
       '<h2>إعدادات القراءة</h2>' +
       '<p class="br-sample" aria-hidden="true">' + txt(opts.sample || DEFAULT_SAMPLE) + '</p>' +
       (useWheels
-        ? '<div class="br-row br-whlrow"><span class="br-lbl">حجم الخط</span><span class="br-whlbox" data-whlbox="fs"></span></div>' +
-          '<div class="br-row br-whlrow"><span class="br-lbl">تباعد الأسطر</span><span class="br-whlbox" data-whlbox="lh"></span></div>'
+        /* ٢٧ ديسمبر ٢٠٢٦: بكرة السكرول كانت بتترسم شريطة ميتة (٤٢×٢٦) والسحب عليها
+           ما بيغيّرش القيمة على اللمس. بقت مسار سحب حقيقي (input range) بمقبض واضح:
+           المسار كامل، المقبض بيتسحب بالإصبع والماوس والكيبورد، والقيمة الحقيقية
+           جنبه وبتتحدّث لحظيًا. */
+        ? '<div class="br-row br-sl"><span class="br-lbl">حجم الخط</span>' +
+          '<input class="br-range" type="range" data-range="fs" min="50" max="200" step="1" value="100" aria-label="حجم الخط">' +
+          '<span class="br-val" data-val="fs" role="status" aria-live="polite">100%</span></div>' +
+          '<div class="br-row br-sl"><span class="br-lbl">تباعد الأسطر</span>' +
+          '<input class="br-range" type="range" data-range="lh" min="1" max="2.2" step="0.05" value="1.9" aria-label="تباعد الأسطر">' +
+          '<span class="br-val" data-val="lh" role="status" aria-live="polite">1.90</span></div>'
         : '<div class="br-row"><span class="br-lbl">حجم الخط</span>' +
           '<button class="br-chip" type="button" data-act="font-dec" aria-label="تصغير الخط">−</button>' +
           '<span class="br-pct" role="status" aria-live="polite">100%</span>' +
@@ -156,16 +164,16 @@
     root.appendChild(scrim); root.appendChild(sheet); root.appendChild(exitBtn);
 
     var pctEl = sheet.querySelector('.br-pct');
-    if (useWheels) {
-      var fsBox = sheet.querySelector('[data-whlbox="fs"]');
-      var lhBox = sheet.querySelector('[data-whlbox="lh"]');
-      if (fsBox) fsBox.innerHTML = window.BAWWhl.html('fs', st.font * 1.4);
-      if (lhBox) lhBox.innerHTML = window.BAWWhl.html('lh', st.spacing * 1.4);
-      window.BAWWhl.init(sheet, function (kind, v) {
-        if (kind === 'fs') { var pct = Math.max(100, Math.min(200, Math.round(v / 1.4))); stepIdx = nearestStep(pct); setFont(pct); }
-        else setSpacing(Math.round((v / 1.4) * 100) / 100);
-      });
+    var fsRange = sheet.querySelector('[data-range="fs"]');
+    var lhRange = sheet.querySelector('[data-range="lh"]');
+    function onRange(kind, v) {
+      if (kind === 'fs') setFont(Math.max(50, Math.min(200, Math.round(v))));
+      else setSpacing(Math.max(1, Math.min(2.2, Math.round(v * 20) / 20)));
     }
+    [fsRange, lhRange].forEach(function (r) {
+      if (!r) return;
+      r.addEventListener('input', function () { onRange(r.getAttribute('data-range'), parseFloat(r.value)); });
+    });
     var sampleEl = sheet.querySelector('.br-sample');
 
     function themeIsDark() {
@@ -179,6 +187,13 @@
       host.style.setProperty('--br-read', (22 * st.font / 100).toFixed(2) + 'px');
       host.style.setProperty('--br-lh', String(st.spacing));
       if (pctEl) pctEl.textContent = st.font + '%';
+      if (fsRange && fsRange.value !== String(st.font)) fsRange.value = String(st.font);
+      if (lhRange && Math.abs(parseFloat(lhRange.value) - st.spacing) > 1e-6) lhRange.value = String(st.spacing);
+      sheet.querySelectorAll('[data-val]').forEach(function (n) {
+        var k = n.getAttribute('data-val');
+        if (k === 'fs') n.textContent = st.font + '%';
+        else n.textContent = (Math.round(st.spacing * 100) / 100).toFixed(2);
+      });
       sheet.querySelectorAll('[data-sp]').forEach(function (b) { b.setAttribute('aria-pressed', String(parseFloat(b.dataset.sp) === st.spacing)); });
       sheet.querySelectorAll('[data-theme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.theme === st.theme)); });
       sampleEl.style.fontSize = (22 * st.font / 100).toFixed(2) + 'px';
@@ -257,9 +272,11 @@
     }
 
     function openSheet() {
+      paint();
       sheet.hidden = false; scrim.hidden = false;
       setBtn.setAttribute('aria-expanded', 'true');
       inertBackground(true);
+      document.body.classList.add('br-sheet-open');
       var first = sheet.querySelector('button');
       if (first) first.focus();
       document.addEventListener('keydown', escSheet, true);
@@ -269,6 +286,7 @@
       setBtn.setAttribute('aria-expanded', 'false');
       document.removeEventListener('keydown', escSheet, true);
       inertBackground(false);
+      document.body.classList.remove('br-sheet-open');
       setBtn.focus();
     }
     function escSheet(e) {
@@ -324,6 +342,7 @@
       menu.hidden = false;
       moreBtn.setAttribute('aria-expanded', 'true');
       inertBackground(true);
+      document.body.classList.add('br-sheet-open');
       var first = menu.querySelector('button[data-m]');
       if (first) first.focus();
       document.addEventListener('keydown', escMenu, true);
@@ -333,6 +352,7 @@
       moreBtn.setAttribute('aria-expanded', 'false');
       document.removeEventListener('keydown', escMenu, true);
       inertBackground(false);
+      document.body.classList.remove('br-sheet-open');
     }
     function escMenu(e) {
       if (e.key === 'Escape') { e.preventDefault(); closeMenu(); moreBtn.focus(); return; }
