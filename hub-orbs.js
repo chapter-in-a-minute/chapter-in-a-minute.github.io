@@ -32,14 +32,18 @@
 
   function ensureCSS() {
     var s = document.getElementById('hub-orbs-css');
-    if (s && s.getAttribute('data-v') === '2') return;
+    if (s && s.getAttribute('data-v') === '3') return;
     if (!s) { s = document.createElement('style'); s.id = 'hub-orbs-css'; (document.head || document.documentElement).appendChild(s); }
     s.textContent = [
       '.h-fab{position:fixed;z-index:70;left:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:52px;height:52px}',
       '.h-fab[hidden]{display:none!important}',
       '.h-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:23px;line-height:1;color:#f7efe1;background:#6E1A24;border:1px solid #C8A24A;box-shadow:0 12px 26px -14px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.08);transition:transform .22s ease;-webkit-tap-highlight-color:transparent}',
       '.h-fab.open .h-f{transform:rotate(45deg)}',
-      '.h-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;z-index:69}',
+      /* ٢٨ ديسمبر ٢٠٢٦ (عيب مقيس): الـscrim كان z-index ٦٩ — فوق الدواير (الفاب ٦٥) وفوق
+     شريط التابات (٤٠)، فكان بيبلع كل ضغطة: elementFromPoint على مركز أي دايرة كان
+     بيرجّع h-scrim، والوضع والتابات ميتة والقائمة مفتوحة. بقى ٣٠: فوق محتوى الصفحة
+     (اللي بيقفل القائمة بالضغط بره) وتحت التابات (٤٠) وتحت الفاب (٦٥). */
+  '.h-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;z-index:30}',
       '.h-scrim[hidden]{display:none!important}',
       '.h-orbs{position:absolute;left:0;bottom:60px;display:grid;grid-auto-flow:column;grid-template-rows:auto;gap:9px 10px;padding:9px 9px 14px;border-radius:20px;background:var(--hcard,#FFFDF7);color:var(--hink,#241C1A);border:1px solid var(--hline,rgba(0,0,0,.18));box-shadow:0 14px 34px -18px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
       '.h-orbs[hidden]{display:none!important}',
@@ -53,7 +57,7 @@
       '.h-empty{display:none!important}',
       '#h-hold{position:fixed!important;left:-10000px!important;top:0!important;width:160px!important;height:120px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;z-index:-1!important;display:block!important}'
     ].join('');
-    s.setAttribute('data-v', '2');
+    s.setAttribute('data-v', '3');
   }
 
   var fab, scrim, panel;
