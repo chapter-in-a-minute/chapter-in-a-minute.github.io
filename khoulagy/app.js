@@ -2699,15 +2699,24 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function clampIn(el) {
     if (!el || !fab) return;
     try {
-      var r = el.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
-      var dx = 0, dy = 0;
+      /* ٢٨ ديسمبر ٢٠٢٦ (عيب مقيس على ٣٢٠): كان بيقرا el.style.bottom (فاضي = ٠) بدل
+         القيمة المحسوبة (٦٠px)، فأي تعديل كان بينزّل اللوحة ٧٠px على زر «المزيد» —
+         و«لفوق» بقى تحت الزر. وكمان مفيش أي حرس ضد التراكب مع الزر. */
+      var W = window.innerWidth;
+      var cs = getComputedStyle(el);
+      var left = parseFloat(cs.left) || 0, bottom = parseFloat(cs.bottom) || 0;
+      var r = el.getBoundingClientRect();
+      var dx = 0;
       if (r.left < 8) dx = 8 - r.left;
-      if (r.right > W - 8) dx = Math.min(dx, W - 8 - r.right);
-      if (r.right > W - 8 && r.left >= 8) dx = W - 8 - r.right;
-      if (r.top < 8) dy = 8 - r.top;
-      if (r.bottom > H - 8 && r.top >= 8) dy = H - 8 - r.bottom;
-      if (dx) el.style.left = (parseFloat(el.style.left || '0') + dx) + 'px';
-      if (dy) el.style.bottom = (parseFloat(el.style.bottom || '0') - dy) + 'px';
+      if (r.right + dx > W - 8) dx = (W - 8) - r.right;
+      if (dx) { left += dx; el.style.left = left + 'px'; }
+      /* (أ) فوق زر «المزيد» بمسافة ٨px على الأقل — الزر بيلفّ ٤٥° فحدّه فوق أعلى من صندوقه */
+      r = el.getBoundingClientRect();
+      var fb = (fab.querySelector('.kt-f') || fab).getBoundingClientRect();
+      var over = r.bottom - (fb.top - 8);
+      if (over > 0) { bottom += over; el.style.bottom = bottom + 'px'; r = el.getBoundingClientRect(); }
+      /* (ب) ما تطلعش بره أعلى الشاشة */
+      if (r.top < 8) { bottom -= (8 - r.top); el.style.bottom = bottom + 'px'; }
     } catch (e) { }
   }
   function place() {
