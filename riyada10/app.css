@@ -29,7 +29,7 @@ b{font-weight:700}
 
 /* ============ الستارة ============ */
 .curtain{
-  position:fixed; top:0; right:0; left:0; z-index:40;
+  position:fixed; top:0; right:0; left:0; z-index:60;
   background:linear-gradient(180deg,#6d2230,#5b1a26);
   border-bottom:1px solid var(--gold);
   box-shadow:0 10px 22px -18px rgba(60,20,25,.55);
@@ -300,7 +300,9 @@ body.night .cal i.done{background:var(--gold); color:#201a17}
 }
 
 /* بوابة أول مرة */
-.gate{position:fixed; inset:0; z-index:80; background:rgba(44,26,29,.55); display:grid; place-items:center; padding:18px}
+/* ٢٧ ديسمبر ٢٠٢٦: البوابة كانت فوق الهيدر (z-index 80 > 40) فبتخلي أزرار الوضع والتكبير
+   ظاهرة ومش قابلة للضغط. الستارة بقت فوق البوابة عشان أزرارها تشتغل والبوابة مفتوحة. */
+.gate{position:fixed; inset:0; z-index:35; background:rgba(44,26,29,.55); display:grid; place-items:center; padding:18px; padding-top:calc(64px + env(safe-area-inset-top) + 18px)}
 .gate[hidden]{display:none}
 .gate-card{background:var(--card); border:1px solid var(--gold); border-radius:20px; padding:20px 18px; max-width:420px; width:100%; box-shadow:0 12px 40px rgba(0,0,0,.3)}
 .gate-ico{width:56px; height:56px; border-radius:15px; display:block; margin:0 auto 8px}
