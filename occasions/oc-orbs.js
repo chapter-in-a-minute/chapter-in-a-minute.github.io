@@ -14,7 +14,7 @@
      مداها الحقيقي في app.js: حجم الخط ٥٠..٢٠٠، التباعد ٠٫٨+الخطوة×١٠ ومسقوف 1.12..2.1. */
   var SPEC = {
     fs: { min: 50, max: 200, step: 5, suf: '%', lab: 'حجم الخط' },
-    lh: { min: 1.2, max: 2.1, step: 0.1, suf: '', lab: 'التباعد' }
+    lh: { min: 1.0, max: 2.2, step: 0.05, suf: '', lab: 'التباعد' }
   };
   var LS = {
     get: function (k, f) { try { var v = localStorage.getItem(k); return v == null ? f : v; } catch (e) { return f; } },
@@ -55,7 +55,7 @@
     if (!rows.length) return false;
     var h = rows[0].offsetHeight;
     if (!h) return false;
-    var idx = (kind === 'lh') ? Math.round((v - 0.8) / 0.1) : Math.round((v - 50) / 1);
+    var idx = (kind === 'lh') ? Math.round((v - 1.0) / 0.05) : Math.round((v - 50) / 1);
     idx = Math.max(0, Math.min(rows.length - 1, idx));
     try { w.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); }
     catch (e) { try { w.dispatchEvent(new Event('pointerdown', { bubbles: true })); } catch (e2) { } }
@@ -85,13 +85,13 @@
   }
 
   /* ── بكرة الستارة ── */
-  function num(kind, v) { return kind === 'lh' ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v)) + '%'; }
+  function num(kind, v) { return kind === 'lh' ? (Math.round(v * 100) / 100).toFixed(2) : String(Math.round(v)) + '%'; }
   function idxOf(kind, v) {
     var sp = SPEC[kind];
     var i = Math.round((Number(v) - sp.min) / sp.step);
     return Math.max(0, Math.min(Math.round((sp.max - sp.min) / sp.step), isFinite(i) ? i : 0));
   }
-  function at(kind, i) { return kind === 'lh' ? Math.round((SPEC.lh.min + i * SPEC.lh.step) * 10) / 10 : SPEC.fs.min + i * SPEC.fs.step; }
+  function at(kind, i) { return kind === 'lh' ? Math.round((SPEC.lh.min + i * SPEC.lh.step) * 100) / 100 : SPEC.fs.min + i * SPEC.fs.step; }
   function wheelHTML(kind, val) {
     var sp = SPEC[kind], h = '';
     for (var i = 0; at(kind, i) <= sp.max + 1e-9; i++) h += '<span data-v="' + at(kind, i) + '">' + num(kind, at(kind, i)) + '</span>';
@@ -166,7 +166,7 @@
   /* ── CSS ── */
   function ensureCSS() {
     var s = document.getElementById('oc-orbs-css');
-    if (s && s.getAttribute('data-v') === '5') return;
+    if (s && s.getAttribute('data-v') === '6') return;
     if (!s) { s = document.createElement('style'); s.id = 'oc-orbs-css'; (document.head || document.documentElement).appendChild(s); }
     var CARD = 'var(--card,#fffdf7)', GOLD = 'var(--gold,#b08d3f)', ACC = 'var(--ink,#2b2118)', BG = 'var(--bg,#f5efe3)';
     s.textContent = [
@@ -196,7 +196,7 @@
          لأن بكرة التطبيق بتحسب ارتفاع صفوفها من offsetHeight. */
       '#oc-hold{position:fixed!important;left:-10000px!important;top:0!important;width:160px!important;height:140px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;z-index:-1!important;display:block!important}'
     ].join('');
-    s.setAttribute('data-v', '5');
+    s.setAttribute('data-v', '6');
   }
 
   /* ── الواجهة ── */

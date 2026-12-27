@@ -156,7 +156,21 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     if (!(fsR >= 50 && fsR <= 200)) fsR = 100;
     try { sv('occ-fsr.v2', fsR); } catch (e) { }
   }
-  let lhR = ls('occ-lhr.v1', 1.4); if (!(lhR >= 1.12 && lhR <= 2.1)) lhR = 1.4;
+  /* ٢٧ ديسمبر ٢٠٢٦ (أبونا): اللي بيتطبّق = اللي مكتوب على الصف (1.00 → 2.20 خطوة ٠٫٠٥)،
+     وأي قيمة محفوظة أقل من 1.00 بتتطبّع لـ1.00. */
+  let lhR = Number(ls('occ-lhr.v1', 1.45));
+  if (!isFinite(lhR)) lhR = 1.45;
+  lhR = Math.round(Math.max(1.0, Math.min(2.2, lhR)) * 100) / 100;
+  try { sv('occ-lhr.v1', lhR); } catch (e) { }
+  /* و`--v7-lh` هو اللي بيحكم line-height النص فعلًا (v7.js بيحقنه !important)،
+     فبنكتبه من lhR في كل مرة — عشان الرقم اللي أبونا شايفه هو اللي بيتطبّق. */
+  const applyLhNow = () => {
+    try { document.documentElement.style.setProperty('--v7-lh', String(lhR)); } catch (e) { }
+    const sc0 = document.querySelector('.sermon');
+    if (sc0) { try { sc0.style.setProperty('--lm', (lhR / 1.4).toFixed(3)); } catch (e) { } }
+  };
+  window.applyOccLh = applyLhNow;
+  try { applyLhNow(); } catch (e) { }
   const fsCss = () => (fsR * 0.0105).toFixed(3);   /* 100% = 1.05rem — نفس مقاس 140 القديم */
   /* 25 Dec 2026 (owner): the reading size in a sermon is driven by --fsn (oc9/oc10 pin
      font-size to calc(22.5px * --fsn/100)), and v7.js reads the same percent from
@@ -254,7 +268,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
         if (!items.length) return;
         const kind = w.getAttribute('data-whl');
         const real = kind === 'lh' ? lhR : fsR;
-        const min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+        const min = kind === 'lh' ? 1.0 : 50, step = kind === 'lh' ? 0.05 : 1;
         let idx = Math.round((real - min) / step);
         if (!isFinite(idx)) idx = 0;
         idx = Math.max(0, Math.min(items.length - 1, idx));
@@ -276,17 +290,16 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const it = items[0];
     if (!it || !it.offsetHeight) return false;
     const kind = w.getAttribute('data-whl');
-    const min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+    const min = kind === 'lh' ? 1.0 : 50, step = kind === 'lh' ? 0.05 : 1;
     let idx = Math.round(w.scrollTop / it.offsetHeight);
     idx = Math.max(0, Math.min(items.length - 1, idx));
-    const val = kind === 'lh' ? Math.round((min + idx * step) * 10) / 10 : Math.round(min + idx * step);
+    const val = kind === 'lh' ? Math.round((min + idx * step) * 100) / 100 : Math.round(min + idx * step);
     items.forEach((s, i) => s.classList.toggle('on', i === idx));
     if (w.getAttribute('aria-valuenow') !== String(val)) w.setAttribute('aria-valuenow', String(val));
     if (kind === 'lh') {
-      lhR = Math.max(1.12, Math.min(2.1, val));
+      lhR = Math.max(1.0, Math.min(2.2, val));
       try { sv('occ-lhr.v1', lhR); } catch (e) { }
-      const sc = document.querySelector('.sermon');
-      if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2));
+      applyLhNow();
     } else {
       fsR = Math.max(50, Math.min(200, val));
       try { sv('occ-fsr.v2', fsR); } catch (e) { }
@@ -326,7 +339,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
       if (w.scrollHeight <= w.clientHeight) return false;
       const kind = w.getAttribute('data-whl');
       const real = kind === 'lh' ? lhR : fsR;
-      const min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+      const min = kind === 'lh' ? 1.0 : 50, step = kind === 'lh' ? 0.05 : 1;
       const n = w.querySelectorAll('.whl-in > span').length;
       const idx = Math.max(0, Math.min(n - 1, Math.round((real - min) / step)));
       const target = idx * it.offsetHeight;
@@ -362,10 +375,9 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
        ما كانش خد ارتفاعه. أثناء ضبط الموضع من الكود بنتجاهل قيمته. */
     if (Date.now() - wheelSyncAt < 700) return;
     if (k === 'lh') {
-      lhR = Math.max(1.12, Math.min(2.1, Number(v) || 1.4));
+      lhR = Math.max(1.0, Math.min(2.2, Number(v) || 1.45));
       try { sv('occ-lhr.v1', lhR); } catch (e) { }
-      const sc = document.querySelector('.sermon');
-      if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2));
+      applyLhNow();
     } else {
       fsR = Math.max(50, Math.min(200, Math.round(v)));
       try { sv('occ-fsr.v2', fsR); } catch (e) { }
@@ -429,7 +441,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
       boxes.forEach(w => {
         const kind = w.getAttribute('data-whl');
         const real = kind === 'lh' ? lhR : fsR;
-        const min = kind === 'lh' ? 0.8 : 50, stepV = kind === 'lh' ? 0.1 : 1;
+        const min = kind === 'lh' ? 1.0 : 50, stepV = kind === 'lh' ? 0.05 : 1;
         const items = [].slice.call(w.querySelectorAll('.whl-in > span'));
         const it = items[0];
         if (!it || !it.offsetHeight) { pending = true; return; }
@@ -495,7 +507,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
       if (!it || !it.offsetHeight) { need = true; return; }
       const kind = w.getAttribute('data-whl');
       const real = kind === 'lh' ? lhR : fsR;
-      const min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+      const min = kind === 'lh' ? 1.0 : 50, step = kind === 'lh' ? 0.05 : 1;
       const idx = Math.round((real - min) / step);
       if (Math.abs(w.scrollTop - idx * it.offsetHeight) > 1) need = true;
     });
@@ -659,7 +671,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const nCount = (function () { try { const J = JSON.parse(localStorage.getItem('v7.notes.occasions') || '{}'); return (J[k] || []).length; } catch (e) { return 0; } })();
     const sndList = (YT.map && YT.map[sid + '|' + t.n]) || [];
     const sndHref = sndList.length ? ytURL(sndList[0].i) : '';
-    h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(2)}"><p class="crumb"><span class="crumb-trail"><a class="cs" href="#/s/${sid}">${esc(s.name)}</a><span class="csep"> › </span><a class="ct" href="#/t/${sid}/${ti}">${esc(t.n)}</a></span><span class="crumb-count"><span class="cq">› </span>عظة ${ar(i + 1)} من ${ar(t.s.length)}</span></p>
+    h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(3)}"><p class="crumb"><span class="crumb-trail"><a class="cs" href="#/s/${sid}">${esc(s.name)}</a><span class="csep"> › </span><a class="ct" href="#/t/${sid}/${ti}">${esc(t.n)}</a></span><span class="crumb-count"><span class="cq">› </span>عظة ${ar(i + 1)} من ${ar(t.s.length)}</span></p>
     <div class="shead"><h2>${esc(x.t)}</h2><button class="ib favb${isF ? ' on' : ''}" data-a="fav" aria-pressed="${isF ? 'true' : 'false'}">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button></div>
     ${x.ref ? `<p class="sref">${esc(isoNums(x.ref))}</p>` : ''}
     <div class="tools"><div class="actgroup" role="group" aria-label="أدوات العظة"><p class="aglabel">أدوات العظة</p><div class="agrow"><button class="ib" data-a="copy">نسخ العظة</button><button class="ib" data-a="space">تباعد الأسطر: ${spcLab()}</button>${sndHref ? `<a class="ib" href="${sndHref}" target="_blank" rel="noopener noreferrer">اسمع العظة</a>` : ''}<button class="ib" data-a="notes">الملاحظات (${ar(nCount)})</button></div></div></div>`;
@@ -734,7 +746,7 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
       else if (a === 'space') {
         const cur2 = spcOf(lhR), next = SPC[(SPC.indexOf(cur2) + 1) % SPC.length];
         lhR = next; sv('occ-lhr.v1', lhR);
-        const sc = document.querySelector('.sermon'); if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(2));
+        const sc = document.querySelector('.sermon'); if (sc) sc.style.setProperty('--lm', (lhR / 1.4).toFixed(3));
         document.querySelectorAll('[data-a="space"]').forEach(el => el.textContent = 'تباعد الأسطر: ' + spcLab());
         toast('تباعد الأسطر: ' + spcLab());
       }

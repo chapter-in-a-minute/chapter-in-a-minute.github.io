@@ -5,7 +5,7 @@
 
 <script src="/shared/sfx-flag.js"></script>
 <meta charset="utf-8">
-<meta name="app-build" content="occasions-20261227-1830">
+<meta name="app-build" content="occasions-20261227-2000">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -47,7 +47,7 @@
 var u='data/occ-body-'+m[1]+'-'+m[2]+'.json';
 window.__occBodyEarly={url:u,p:fetch(u,{cache:'default'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
 }catch(e){}})();</script>
-<link rel="stylesheet" href="style.css?v=occasions-20261226-1100">
+<link rel="stylesheet" href="style.css?v=occasions-20261227-2000">
 
 <link rel="stylesheet" href="appbar.css?v=occasions-20261226-1100"><style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
 
@@ -219,7 +219,7 @@ html body p.credit{display:none!important}
 <div id="app"><p class="loading">…</p></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script src="/shared/ui/wheel.js?v=whl31-20261225-1225"></script>
-<script src="app.js?v=occ-m3-20261226-1215"></script>
+<script src="app.js?v=occ-lhfix-20261227-2000"></script>
 <script>/* shield: مفيش skip تلقائي ومفيش reload تلقائي — الزرار هو اللي بيقرر *//* sw lifecycle: حدّث الـ registration عند التحميل وعند الرجوع، وأعد التحميل مرة واحدة عند controllerchange */
 (function(){try{
  if(!('serviceWorker' in navigator))return;
@@ -400,6 +400,6 @@ html[data-theme=dark] body #app .aglabel,
 html[data-theme=dark] body #app .searchbox .sbl{color:#e5bd6a!important}
 </style>
 
-<script src="oc-orbs.js?v=occasions-20261227-1830" defer></script>
+<script src="oc-orbs.js?v=occasions-20261227-2000" defer></script>
 </body>
 </html>
