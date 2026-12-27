@@ -153,29 +153,30 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'khoulagy-20261227-1830';
+const BUILD = 'khoulagy-20261227-2210';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/khoulagy/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['khoulagy-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', 'app.css?v=khoulagy-20261227-1440', 'gold.css?v=khoulagy-20261220-1335',
-  'skin-v2.css?v=khoulagy-20261224-0530', 'kh8.css?v=kh-20261226-1805',
-  'app.js?v=khoulagy-20261227-1720', 'manifest.webmanifest', 'icons/apple-touch-icon.png',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png',
-  'icons/sec-khoulagy.png', 'sfx/turn.mp3', 'sfx/turn.ogg', 'sfx/turn.webm',
-  'fonts/amiri400.woff2', 'fonts/amiri700.woff2', 'fonts/aref-ruqaa.woff2',
-  'fonts/scheherazade.woff2', 'fonts/noto-coptic-400.woff2', '/fonts/avva-shenouda-400.woff2',
+  './', 'index.html', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
+  'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
+  '/shared/ui/reader.css?v=phase4-8', 'app.css?v=khoulagy-20261227-1440',
+  'skin-v2.css?v=khoulagy-20261224-0530', '/shared/pageturn.css?v=20261217-pt1',
+  'gold.css?v=khoulagy-20261220-1335', '/v7.css?v=v7-20261220-1335',
+  '/shared/ui/wheel.css?v=whl31-20261225-1225', '/khoulagy/kh8.css?v=kh-20261226-1805',
+  '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
+  '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
+  '/shared/ui/wheel.js?v=whl31-20261225-1225', '/shared/ui/reader.js?v=rdr-20261226-1055',
+  'app.js?v=khoulagy-20261227-2210', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
+  'sfx/turn.mp3', 'sfx/turn.webm', 'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340',
+  '/v7.js?v=v7-20261220-1335', 'kh8.css?v=kh-20261226-1805', 'icons/icon-512.png',
+  'icons/icon-512-maskable.png', 'icons/sec-khoulagy.png', 'fonts/amiri400.woff2',
+  'fonts/amiri700.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/scheherazade.woff2',
+  'fonts/noto-coptic-400.woff2', '/fonts/avva-shenouda-400.woff2',
   '/fonts/amiri-display-700.woff2', '/fonts/plex400.woff2', '/fonts/plex700.woff2',
-  '/v7.css?v=v7-20261220-1335', '/v7.js?v=v7-20261220-1335', '/vcons.css?v=1',
-  '/shared/pageturn.css?v=20261217-pt1', '/shared/pageturn.js?v=20261217-pt1',
-  '/shared/sfx-flag.js', '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
-  '/shared/ui/curtain-unified.js?v=cu9-20261225-2110',
-  '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',
-  '/shared/ui/reader.css?v=phase4-8', '/shared/ui/reader.js?v=rdr-20261226-1055',
-  '/boot-guard.js', '/build-watch.js?v=20261226-1700', '/update-pill.js?v=20261226-1055',
-  '/sw-boot.js?v=20261225-2340', 'data/basil.json', 'data/gregory.json', 'data/cyril.json',
+  'data/basil.json', 'data/gregory.json', 'data/cyril.json',
   'data/fractions.json', 'data/index.json', 'data/search.json', 'data/roles.json'
 ];
 
