@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261227-2345">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261228-0110">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -558,8 +558,8 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1425">
 <link rel="stylesheet" href="ks8.css?v=ks8-20261227-1800">
 <style id="saya-fix-20261227">
-/* ١) الكتابة داخل الإطار: الحشو العلوي +٤px والمحرّر يتمدد لفوق بنفس المقدار — النص ما ينزلش ولا مليمتر */
-textarea{padding-top:8px;margin-top:-4px}
+/* ١) الكتابة داخل الإطار: الحشو العلوي +٨px والمحرّر يتمدد لفوق بنفس المقدار — النص ما ينزلش ولا مليمتر */
+textarea{padding-top:12px;margin-top:-8px}
 /* ٢) البكرات تطلع لفوق: عنوان الكارت («بيانات الكبسولة») بيتشال والهيدر يبقى سطر رفيع والعنوان وزر الوضع بيفضلوا */
 .grid>div:first-child>.card>h2{display:none!important}
 html body .ed-hdr{height:28px!important;min-height:28px!important;max-height:28px!important;padding:0 2px!important;margin-bottom:8px!important;align-items:center!important}
@@ -1764,7 +1764,7 @@ $('#clear').addEventListener('click',()=>{
   D.y=TODAY.y; D.m=TODAY.m; D.d=TODAY.d;
   buildDateUI(); buildVerseUI(); draw();
 });
-function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,160)+4+'px'; }
+function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,160)+8+'px'; }
 $('#text').addEventListener('input',growText);
 window.addEventListener('resize',growText);
 $('#text').addEventListener('input',draw);
