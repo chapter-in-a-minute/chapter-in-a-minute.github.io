@@ -145,7 +145,7 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = 'kapsula-editor-20261227-2215';
+const BUILD = 'kapsula-editor-20261227-2345';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -178,9 +178,16 @@ IMMUTABLE.forEach(function(p){ IMMSET[scopeURL(p)] = 1; });
    فكل ملف الصفحة بتطلبه بيتخزن بمفتاحه الصح — قبل كده كانت قايمة صغيرة ثابتة
    وفيها بصمة gold.css قديمة. الخطوط والملفات المشتركة زي ما هي. */
 const SHELLFILES = [
-  'index.html', './', '/build-watch.js', '/boot-guard.js', 'fonts/amiri-400.c35e08d6.woff2',
-  'fonts/amiri-700.eab4a738.woff2', 'manifest.webmanifest', 'favicon-32.5395fd35.png',
-  '7-app-icon-180.png', '/shared/datewheel.css', 'gold.css?v=kapsula-editor-20261227-1800',
+  '/build-watch.js', '/boot-guard.js', 'fonts/amiri-400.c35e08d6.woff2',
+  'fonts/amiri-700.eab4a738.woff2', 'manifest.webmanifest', 'splash/v2-1320x2868.png',
+  'splash/v2-1206x2622.png', 'splash/v2-1290x2796.png', 'splash/v2-1179x2556.png',
+  'splash/v2-1170x2532.png', 'splash/v2-1080x2340.png', 'splash/v2-1284x2778.png',
+  'splash/v2-1242x2688.png', 'splash/v2-1125x2436.png', 'splash/v2-828x1792.png',
+  'splash/v2-750x1334.png', 'splash/v2-1488x2266.png', 'splash/v2-1536x2048.png',
+  'splash/v2-1620x2160.png', 'splash/v2-1640x2360.png', 'splash/v2-1668x2224.png',
+  'splash/v2-1668x2388.png', 'splash/v2-2048x2732.png', 'splash/v2-1668x2420.png',
+  'splash/v2-2064x2752.png', 'favicon-32.5395fd35.png', '7-app-icon-180.png',
+  '/shared/datewheel.css', 'gold.css?v=kapsula-editor-20261227-1800',
   '/v7.css?v=v7-20261220-1425', 'ks8.css?v=ks8-20261227-1800', '/shared/datewheel.js',
   'siyagha-mark-96.png', '/privacy/', '/update-pill.js?v=20261225-2340',
   '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20261220-1425', 'fonts/cairo.woff2',
