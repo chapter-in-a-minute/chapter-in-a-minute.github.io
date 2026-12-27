@@ -35,7 +35,7 @@
   /* ---------------- CSS ---------------- */
   function ensureCSS() {
     var s = document.getElementById('bdm-css');
-    if (s && s.getAttribute('data-v') === '3') return;
+    if (s && s.getAttribute('data-v') === '4') return;
     if (!s) {
       s = document.createElement('style');
       s.id = 'bdm-css';
@@ -49,8 +49,8 @@
       /* ٢٧ ديسمبر ٢٠٢٦ (طلب أبونا): الدواير صف واحد، مش شبكة — سبعة في صف، الأسماء تحت كل دايرة. */
       '.bdm-orbs{display:flex;flex-direction:row;align-items:flex-start;gap:6px;padding:8px 8px 7px;border-radius:20px;background:var(--card);border:1px solid var(--gold);box-shadow:0 14px 34px -18px rgba(110,26,36,.5)}',
       '.bdm-orbs[hidden]{display:none!important}',
-      '.bdm-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;margin:0;width:44px;min-width:0;flex:0 0 auto;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
-      '.bdm-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;color:var(--acc);background:var(--bg);border:1px solid var(--gold);box-shadow:0 6px 14px -12px rgba(110,26,36,.7);-webkit-tap-highlight-color:transparent}',
+      '.bdm-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;margin:0;width:var(--bdm-orb,44px);min-width:0;flex:0 0 auto;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      '.bdm-orb{width:var(--bdm-orb,44px);height:var(--bdm-orb,44px);border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;color:var(--acc);background:var(--bg);border:1px solid var(--gold);box-shadow:0 6px 14px -12px rgba(110,26,36,.7);-webkit-tap-highlight-color:transparent}',
       '.bdm-orb svg{width:21px;height:21px;display:block}',
       '.bdm-c:active .bdm-orb{transform:scale(.94)}',
       '.bdm-lb{font-size:9.5px;font-weight:700;line-height:1.15;color:var(--acc);white-space:normal;text-align:center;max-width:100%;overflow-wrap:anywhere;text-shadow:0 0 3px var(--card),0 0 4px var(--card)}',
@@ -68,7 +68,7 @@
       'html[data-theme="night"] body #view#view#view#view#view#view#view .bd-cur .hthm .i-sun{display:block!important}',
       'html[data-theme="night"] body #view#view#view#view#view#view#view .bd-cur .hthm .i-moon{display:none!important}'
     ].join('');
-    s.setAttribute('data-v', '3');
+    s.setAttribute('data-v', '4');
   }
 
   /* ---------------- الأدوات ---------------- */
@@ -233,17 +233,33 @@
     var p = fab.querySelector('[data-bdm="orbs"]');
     var tg = fab.querySelector('[data-bdm="toggle"]');
     if (!p || p.hidden || !tg) return;
+    /* ٢٧ ديسمبر ٢٠٢٦ (ملاحظة الناشر): على ويندوز/كروم شريط التمرير بياخد ١٥px من العرض،
+       فـinnerWidth=٣٢٠ لكن العرض المتاح فعليًا ٣٠٥ — والصف كان بيتقصّ من اليمين.
+       بنقيس على العرض المتاح (clientWidth)، ولو ٧×٤٤ مش داخلة بنقص قطر الدايرة
+       بالقدر اللازم بس (مش الحشو ولا الصف) — من غير قص ومن غير فيض. */
+    var avail = document.documentElement.clientWidth || window.innerWidth;
     p.style.position = 'fixed';
     p.style.top = 'auto';
     p.style.right = 'auto';
+    p.style.setProperty('--bdm-orb', '44px');
     p.style.width = 'max-content';
     p.style.left = '0px';
     var nat = Math.ceil(p.getBoundingClientRect().width) || 0;
-    var maxW = Math.max(160, window.innerWidth - 8);
+    var maxW = Math.max(160, avail - 8);
+    if (nat > maxW) {
+      /* الحشو بيتشال الأول (٤px)، وبعد كده القطر ينقص أقل حاجة لازمة — الصف يفضل صف واحد
+         والدواير تفضل أكبر ما يمكن. على تليفون حقيقي clientWidth=٣٢٠ فالدواير تفضل ٤٤. */
+      var size = Math.max(38, Math.floor((avail - 4) / 7));
+      p.style.setProperty('--bdm-orb', size + 'px');
+      p.style.padding = '6px 0 5px';
+      p.style.width = 'max-content';
+      nat = Math.ceil(p.getBoundingClientRect().width) || 0;
+      maxW = Math.max(160, avail - 2);   /* مساحة ١px على كل جنب بدل ٤ */
+    }
     var w = Math.min(nat, maxW);
     p.style.width = w + 'px';
     var fr = fab.getBoundingClientRect();
-    var left = Math.min(Math.max(4, fr.left), Math.max(4, window.innerWidth - w - 4));
+    var left = Math.min(Math.max(1, fr.left), Math.max(1, avail - w - 1));
     p.style.left = Math.round(left) + 'px';
     var tr = tg.getBoundingClientRect();
     p.style.bottom = Math.round(window.innerHeight - tr.top + 10) + 'px';
