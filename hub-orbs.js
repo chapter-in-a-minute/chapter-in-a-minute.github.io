@@ -47,6 +47,8 @@
       '.h-scrim[hidden]{display:none!important}',
       '.h-orbs{position:absolute;left:0;bottom:60px;display:grid;grid-auto-flow:column;grid-template-rows:auto;gap:9px 10px;padding:9px 9px 14px;border-radius:20px;background:var(--hcard,#FFFDF7);color:var(--hink,#241C1A);border:1px solid var(--hline,rgba(0,0,0,.18));box-shadow:0 14px 34px -18px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
       '.h-orbs[hidden]{display:none!important}',
+      /* في بيت أبويا اللوحة بتتعلّق على زر «المزيد» في البار نفسه (مفيش فاب) */
+      '.h-orbs.h-orbs-fixed{position:fixed!important;z-index:71}',
       '.h-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;margin:0;width:auto;min-width:0;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
       '.h-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;color:inherit;background:var(--horb,#F5EFE3);border:1px solid var(--hline,rgba(0,0,0,.18));box-shadow:0 6px 14px -12px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}',
       '.h-orb svg{width:21px;height:21px;display:block}',
@@ -80,6 +82,7 @@
   function build() {
     ensureCSS();
     if (fab) return;
+    var moreBtn = document.getElementById('moreBtn');
     fab = document.createElement('div');
     fab.className = 'h-fab';
     scrim = document.createElement('button');
@@ -93,16 +96,47 @@
     panel.appendChild(cell('night', 'الوضع', IC.moon));
     panel.appendChild(cell('sections', 'الأقسام', IC.menu));
     panel.appendChild(cell('up', 'لفوق', IC.up));
-    fab.appendChild(panel);
-    fab.appendChild(f);
+    if (moreBtn) {
+      /* ٢٨ ديسمبر ٢٠٢٦ (طلب أبونا ٧:٢٠ م): في بيت أبويا زر «المزيد» قاعد في البار السفلي
+         بلونه الماروني — مفيش فاب عايم خالص. البار نفسه هو اللي بيفتح اللوحة. */
+      fab.style.setProperty('display', 'none', 'important');
+      panel.classList.add('h-orbs-fixed');
+      document.body.appendChild(panel);
+      moreBtn.setAttribute('aria-haspopup', 'true');
+      moreBtn.setAttribute('aria-expanded', 'false');
+      /* مستمع في مرحلة الالتقاط: بيمنع شيت «المزيد» القديم بتاع الصفحة قبل ما يشتغل،
+         عشان يبقى مدخل واحد بس (الدواير) — قاعدة عدم التكرار. */
+      if (!window.__hubMoreBound) {
+        window.__hubMoreBound = 1;
+        document.addEventListener('click', function (ev) {
+          var t = ev.target && ev.target.closest ? ev.target.closest('#moreBtn') : null;
+          if (!t) return;
+          ev.preventDefault(); ev.stopPropagation(); toggle();
+        }, true);
+      }
+    } else {
+      fab.appendChild(panel);
+      fab.appendChild(f);
+      document.body.appendChild(fab);
+    }
     document.body.appendChild(scrim);
-    document.body.appendChild(fab);
     scrim.addEventListener('click', function (ev) { ev.preventDefault(); closeAll(); });
     window.addEventListener('resize', place, { passive: true });
     place();
     setTimeout(place, 400); setTimeout(place, 1200);
   }
-  function place() { if (fab) fitLabels(); }
+  function place() {
+    if (fab) fitLabels();
+    var mb = document.getElementById('moreBtn');
+    if (mb && panel && panel.classList.contains('h-orbs-fixed')) {
+      var r = mb.getBoundingClientRect();
+      if (!r.width) return;
+      panel.style.position = 'fixed';
+      panel.style.left = Math.round(r.left) + 'px';
+      panel.style.bottom = Math.round(window.innerHeight - r.top + 8) + 'px';
+      panel.style.top = 'auto';
+    }
+  }
   function fitLabels() {
     var cells = panel ? panel.querySelectorAll('.h-c') : [];
     for (var i = 0; i < cells.length; i++) {
@@ -134,6 +168,9 @@
     fab.classList.add('open');
     var f = fab.querySelector('.h-f');
     if (f) f.setAttribute('aria-expanded', 'true');
+    var mb = document.getElementById('moreBtn');
+    if (mb) mb.setAttribute('aria-expanded', 'true');
+    place();
     fitLabels();
   }
   function closeAll() {
@@ -142,6 +179,8 @@
     fab.classList.remove('open');
     var f = fab.querySelector('.h-f');
     if (f) f.setAttribute('aria-expanded', 'false');
+    var mb = document.getElementById('moreBtn');
+    if (mb) mb.setAttribute('aria-expanded', 'false');
   }
 
   /* إلغاء التكرار: زر الوضع وزر المزيد (الهيدر) وزر المزيد (التابات) يخرجوا من مكانهم
@@ -187,7 +226,7 @@
   function hideDups() {
     park(document.querySelector('header.aerf-hdr .thm'));
     park(document.getElementById('menuBtn'));
-    park(document.getElementById('moreBtn'));
+    /* ٢٨ ديسمبر ٢٠٢٦: زر «المزيد» .tb في البار السفلي هو المدخل الرسمي (طلب أبونا ٧:٢٠ م) — ما بيتشالش. */
     var cells = document.querySelectorAll('.cu-row > .cu-cell');
     for (var ci = 0; ci < cells.length; ci++) {
       var kids = cells[ci].children, live = 0;
