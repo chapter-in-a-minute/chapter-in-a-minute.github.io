@@ -328,3 +328,9 @@ html[data-chreader="1"] [data-reader] .br-article { padding-inline: 14px !import
 [data-reader] .qs-edge.qs-el { inset-inline-start: 0; }
 [data-reader] .qs-edge.qs-er { inset-inline-end: 0; }
 [data-reader] .qs-edge:active { background: rgba(200, 162, 74, .16); }
+
+/* ٢٧ ديسمبر ٢٠٢٦: زر «أعلى الصفحة» كان تحت طبقة التقليب (#brHost z-index ضخم)،
+   فضغطة على ركنه كانت بتقلّب الإصحاح بدل ما تطلع لفوق. فوقها بس لما يبقى ظاهر،
+   ومالوش pointer-events وهو مخفي عشان مايحجزش الركن. */
+body.p2 #p2top { pointer-events: none; }
+body.p2 #p2top.on { pointer-events: auto; z-index: 2147481001; }

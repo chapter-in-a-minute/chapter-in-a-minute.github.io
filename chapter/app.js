@@ -3764,19 +3764,33 @@ function p2Mount() {
         document.body.appendChild(top);
     }
     document.body.classList.add('p2');
+    /* ٢٧ ديسمبر ٢٠٢٦: شاشة القراءة الجديدة بتتمرر جوّه #br-scroll مش في النافذة،
+       فكانت scrollY دايمًا ٠ والزر مايظهرش أبدًا والضغط عليه مايعملش حاجة.
+       بقى بيقيس من الحاوية اللي بتتمرر فعلًا، وبيسمع scroll بالـcapture عشان يلقطها. */
+    const scroller = () => document.getElementById('br-scroll') || document.scrollingElement || document.documentElement;
+    const p2Read = () => {
+        const s = scroller();
+        const max = Math.max(0, (s.scrollHeight || 0) - (s.clientHeight || 0));
+        const at = (s === document.scrollingElement || s === document.documentElement) ? (window.scrollY || 0) : (s.scrollTop || 0);
+        const h = s === document.scrollingElement || s === document.documentElement ? (document.documentElement.scrollHeight - innerHeight) : max;
+        return { p: h > 0 ? Math.min(100, Math.max(0, (at / h) * 100)) : 0, at: at };
+    };
+    const p2Sync = () => {
+        const f = document.getElementById('p2bar'); const t = document.getElementById('p2top');
+        const r = p2Read();
+        if (f && f.firstChild) f.firstChild.style.width = r.p.toFixed(1) + '%';
+        if (t) t.classList.toggle('on', r.at > 420);
+    };
     if (!window.__p2scroll) {
         window.__p2scroll = true;
-        addEventListener('scroll', () => {
-            const f = document.getElementById('p2bar'); const t = document.getElementById('p2top');
-            const h = document.documentElement.scrollHeight - innerHeight;
-            const p = h > 0 ? Math.min(100, Math.max(0, (scrollY / h) * 100)) : 0;
-            if (f) f.firstChild.style.width = p.toFixed(1) + '%';
-            if (t) t.classList.toggle('on', scrollY > 420);
-        }, { passive: true });
+        addEventListener('scroll', p2Sync, { passive: true, capture: true });
     }
-    const h = document.documentElement.scrollHeight - innerHeight;
-    bar.firstChild.style.width = (h > 0 ? Math.min(100, Math.max(0, (scrollY / h) * 100)) : 0).toFixed(1) + '%';
-    top.classList.toggle('on', scrollY > 420);
+    top.onclick = () => {
+        const s = scroller();
+        if (s === document.scrollingElement || s === document.documentElement) window.scrollTo({ top: 0, behavior: 'smooth' });
+        else s.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    p2Sync();
 }
 
 /* ---------- صوت تقليب الورق (المرحلة ٢) ----------
