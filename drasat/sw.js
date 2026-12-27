@@ -153,14 +153,14 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'drasat-20261227-1840';
+const BUILD = 'drasat-20261228-0005';
 const CACHE = 'drasat-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/drasat/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['drasat-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', 'orbs.js?v=drasat-20261228-0005', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'app.css?v=drasat-a021e5e', 'appbar.css',
