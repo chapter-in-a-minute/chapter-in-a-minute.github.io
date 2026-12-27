@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261227-1150">
+<meta name="app-build" content="personal-20261227-1440">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -241,6 +241,56 @@ html[data-ui="v2"] body > footer:not(.appcredit){display:none!important}
    ناقص ٨px سالب على الكارت وعلى #home). */
 [data-ui="v2"] #app #todayH{margin-block:0!important}
 [data-ui="v2"] #app .qcard{margin-block-start:-8px!important}
+</style>
+<style id="icons-gilded-20261227">
+/* ─────────────────────────────────────────────────────────────────────────
+   ٢٧ ديسمبر ٢٠٢٦ · أمر أبونا: «عايز نضيف شياكة وجمال لايقونات الواجهة».
+   الاتجاه الواحد: «الميدالية المذهّبة». كل أيقونة بتقعد في إطار كريمي رفيع
+   بخط ذهبي ١px وظل دافئ خفيف، والأيقونة نفسها أكبر — فالأيقونات التسعة
+   (خمسة صور وأربع شعارات نبيتي) بقى ليها نفس الإطار ونفس الزاوية ونفس الوزن
+   البصري. مفيش صورة اتغيّرت ولا لينك ولا اسم ولا عنصر جديد في الصفحة:
+   الإطار والتكبير والمسافات بس.
+   ───────────────────────────────────────────────────────────────────────── */
+[data-ui="v2"] #app #home .mlist{
+  --ico:48px;--ico-r:14px;                 /* الميدالية كلها: الصورة + الإطار */
+  --ico-mat:#FBF5E9;--ico-gold:rgba(196,154,84,.95);
+}
+[data-ui="v2"] #app #home .mlist > .mrow img,
+[data-ui="v2"] .sheet .mrow img{
+  inline-size:var(--ico)!important;
+  block-size:var(--ico)!important;
+  box-sizing:border-box!important;
+  padding:3px!important;
+  border:1px solid var(--ico-gold)!important;
+  border-radius:var(--ico-r)!important;
+  background:var(--ico-mat)!important;
+  object-fit:contain!important;
+  box-shadow:0 1px 1px rgba(90,60,30,.05),0 4px 10px -4px rgba(90,60,30,.26)!important;
+}
+/* مسافة أوسع بين الميدالية والاسم: الإطار بياخد ٣px من كل ناحية */
+[data-ui="v2"] #app #home .mlist > .mrow{gap:8px!important;padding:8px 4px 10px!important}
+@media (min-width:23em){
+  [data-ui="v2"] #app #home .mlist{--ico:62px;--ico-r:17px}
+}
+@media (min-width:37.5em){
+  [data-ui="v2"] #app #home .mlist{--ico:76px;--ico-r:20px}
+}
+/* ورقة «المزيد» بنفس الميدالية — نفس التطبيقات ونفس الشكل */
+[data-ui="v2"] .sheet{--ico:52px;--ico-r:15px;--ico-mat:#FBF5E9;--ico-gold:rgba(196,154,84,.95)}
+[data-ui="v2"] .sheet .mrow{gap:10px!important}
+/* سهم الكارت: خط ذهبي أرفع بدل الحرف الرمادي */
+[data-ui="v2"] #app .qcard .chev{color:rgba(196,154,84,.95)!important;font-size:15px!important}
+/* الوضع الليلي: نفس الإطار بذهبي أفتح وقاعدة غامقة */
+html[data-theme="dark"][data-ui="v2"] #app #home .mlist,
+html[data-theme="dark"][data-ui="v2"] .sheet{--ico-mat:#2a2421;--ico-gold:rgba(232,201,138,.55)}
+html[data-theme="dark"][data-ui="v2"] #app #home .mlist > .mrow img,
+html[data-theme="dark"][data-ui="v2"] .sheet .mrow img{box-shadow:0 3px 9px -4px rgba(0,0,0,.6)!important}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"])[data-ui="v2"] #app #home .mlist,
+  html:not([data-theme="light"])[data-ui="v2"] .sheet{--ico-mat:#2a2421;--ico-gold:rgba(232,201,138,.55)}
+  html:not([data-theme="light"])[data-ui="v2"] #app #home .mlist > .mrow img,
+  html:not([data-theme="light"])[data-ui="v2"] .sheet .mrow img{box-shadow:0 3px 9px -4px rgba(0,0,0,.6)!important}
+}
 </style>
 </head>
 <body>
