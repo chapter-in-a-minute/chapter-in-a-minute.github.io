@@ -1,4 +1,21 @@
 'use strict';
+
+/* ---------- ٢٧ ديسمبر ٢٠٢٦: موضع التمرير في شاشة القراءة ----------
+   القراءة بقت بتتمرر جوّه #br-scroll مش في النافذة، فكل قراءة/كتابة لموضع التمرير
+   لازم تمر من هنا. من غير كده «متابعة القراءة» بترجّع أبونا لأول الصفحة،
+   وتبديل التابات مايرجّعش لفوق، وشريط التقدّم وزر «أعلى الصفحة» مايشتغلوش. */
+function scrollHost() {
+    return document.getElementById('br-scroll') || document.scrollingElement || document.documentElement;
+}
+function getScrollY() {
+    var s = scrollHost();
+    return (s === document.scrollingElement || s === document.documentElement) ? (window.scrollY || 0) : (s.scrollTop || 0);
+}
+function setScrollY(y) {
+    var s = scrollHost(); y = Math.max(0, y || 0);
+    if (s === document.scrollingElement || s === document.documentElement) window.scrollTo(0, y);
+    else s.scrollTop = y;
+}
 const HOME = '/' + (location.pathname.split('/')[1] || '') + '/';
 const HUB = 'بيت أبويا';
 
@@ -651,9 +668,9 @@ function openVerse(b, n, vn) {
             catch (e) { const t2 = document.createElement('textarea'); t2.value = txt; document.body.appendChild(t2); t2.select(); try { document.execCommand('copy'); shb.querySelector('span').textContent = 'تم النسخ ✓'; } catch (_) { } t2.remove(); }
         };
         const pb = el.querySelector('[data-act="pt"]');
-        if (pb) pb.onclick = () => { closeSheet(); curTab = 'pts'; ptIndex = ptIdx; savePos(key, { tab: 'pts', pt: ptIdx }); viewChapter(b, n, true); window.scrollTo(0, 0); };
+        if (pb) pb.onclick = () => { closeSheet(); curTab = 'pts'; ptIndex = ptIdx; savePos(key, { tab: 'pts', pt: ptIdx }); viewChapter(b, n, true); setScrollY(0); };
         const tb2 = el.querySelector('[data-act="tf"]');
-        if (tb2) tb2.onclick = () => { closeSheet(); curTab = 'tafsir'; savePos(key, { tab: 'tafsir', open: tfIdx }); viewChapter(b, n, true); window.scrollTo(0, 0); };
+        if (tb2) tb2.onclick = () => { closeSheet(); curTab = 'tafsir'; savePos(key, { tab: 'tafsir', open: tfIdx }); viewChapter(b, n, true); setScrollY(0); };
     }).catch(() => { el.querySelector('.shc').innerHTML = '<p class="cap">تعذّر تحميل هذه الآية.</p>'; });
 }
 function openSrc(i) {
@@ -787,6 +804,22 @@ function lastTarget() {
 function readTotals() { const t = totalCh(); return { r: readCount(), t, pct: t ? Math.round(readCount() / t * 100) : 0 }; }
 const posKey = (b, n) => b.id + '.' + n;
 const getPos = k => pos[k] || {};
+
+/* ٢٧ ديسمبر ٢٠٢٦: حفظ موضع القراءة لكل إصحاح — عشان «متابعة القراءة» ترجّع أبونا لمكانه */
+if (!window.__posScroll) {
+    window.__posScroll = 1;
+    var __posT = null;
+    addEventListener('scroll', function () {
+        if (!window.__posKey) return;
+        if (typeof curTab !== 'undefined' && curTab !== 'text') return;
+        clearTimeout(__posT);
+        __posT = setTimeout(function () {
+            var y = Math.round(getScrollY());
+            if (y > 40) savePos(window.__posKey, { y: y });
+        }, 400);
+    }, { passive: true, capture: true });
+}
+
 function savePos(k, patch) { pos[k] = Object.assign({}, pos[k] || {}, patch); store.set('ekhah-pos.v2', pos); }
 function syncWheelPos() {
     /* ٢٤ ديسمبر ٢٠٢٦: البكرة تقف على القيمة الحالية — من غير init تاني ولا onChange */
@@ -2087,7 +2120,7 @@ async function viewBook(b, keep) {
             list.hidden = !list.hidden;
             picker.setAttribute('aria-expanded', String(!list.hidden));
         };
-        window.scrollTo(0, 0);
+        setScrollY(0);
     }
     const [meta, apd] = await Promise.all([
         b.meta ? getMeta(b).catch(() => null) : null,
@@ -2097,7 +2130,7 @@ async function viewBook(b, keep) {
     if (!current()) return;
     const previousList = document.getElementById('chplist');
     const keepPicker = pickedEarly && previousList && !previousList.hidden;
-    const preserveY = !keep && window.scrollY;
+    const preserveY = !keep && getScrollY();
     if (!keep && (pickedEarly || preserveY > 16)) bookTab = 'ch';
     const hasApBO = !!((apd && (apd.book.objections || []).length) || ap2Has(b));
     let ap2 = null;
@@ -2117,12 +2150,12 @@ async function viewBook(b, keep) {
     else body += bookChapterList(b, rd);
     topSub = subtitle;
     shell(esc(b.name), body, '#/');
-    $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); window.scrollTo(0, 0); });
+    $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); setScrollY(0); });
     const cp = document.getElementById('chpick'), cl = document.getElementById('chplist');
     if (cp) cp.onclick = () => { const open = cp.getAttribute('aria-expanded') === 'true'; cp.setAttribute('aria-expanded', open ? 'false' : 'true'); cl.hidden = open; };
     bindInteractions(b, bookTab === 'overview' || bookTab === 'intro' || bookTab === 'summary' ? b.id + '.' + bookTab : null);
     if (keepPicker && cp && cl) { cp.setAttribute('aria-expanded', 'true'); cl.hidden = false; }
-    window.scrollTo(0, preserveY || 0);
+    setScrollY(preserveY || 0);
 }
 
 // ---------- shared interactions: collapse, filter, jump ----------
@@ -2420,14 +2453,14 @@ function vCloseSheet() {
     ov.remove();
     document.body.style.overflow = '';
     VSHEET = null;
-    window.scrollTo(0, y);
+    setScrollY(y);
 }
 function vOpenSheet(b, n, vn, t, items, showAll) {
     var CAP = 5;
     var all = items.slice();
     if (!showAll) items = items.slice(0, CAP);
     vCloseSheet();
-    var y = window.scrollY;
+    var y = getScrollY();
     var ov = document.createElement('div');
     ov.id = 'vsheetov';
     ov.className = 'vsheetov';
@@ -2566,7 +2599,7 @@ function getShChapter(bid, cn) {
 }
 function vOpenSh(b, n, vn, items) {
     vCloseSheet();
-    var y = window.scrollY;
+    var y = getScrollY();
     var ov = document.createElement('div');
     ov.id = 'vsheetov'; ov.className = 'vsheetov'; ov.dataset.y = String(y);
     var list = [];
@@ -2623,7 +2656,7 @@ function vOpenTabSimple(b, n, t, it) {
 /* «+N»: باقي الأنواع في ورقة واحدة */
 function vOpenMore(b, n, vn, groups) {
     vCloseSheet();
-    var y = window.scrollY;
+    var y = getScrollY();
     var ov = document.createElement('div');
     ov.id = 'vsheetov'; ov.className = 'vsheetov'; ov.dataset.y = String(y);
     var rows = groups.map(function (g) {
@@ -2969,6 +3002,7 @@ async function viewChapter(b, kIn, keepTab) {
     const n = ent ? ck(ent) : String(kIn);   // مفتاح الإصحاح: رقمه، أو «3b» لو نسخة التتمة
     if (last && (last.b !== b.id || last.n !== n)) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); } else if (!last) { last = { b: b.id, n }; store.set('ekhah-last.v1', last); }
     const key = posKey(b, n), st = getPos(key);
+    window.__posKey = key;
     if (!keepTab) { curTab = st.tab || 'text'; ptIndex = st.pt || 0; }
     if (pending) { curTab = pending.tab || curTab; }
     topSub = 'الإصحاح ' + arsc(cnum) + (ent && ent.add ? ' (تتمة)' : '');
@@ -3436,15 +3470,15 @@ async function viewChapter(b, kIn, keepTab) {
         const hyTabs = '<div class="tabs" role="tablist">' + tabs.map(([v, l]) => `<button class="btn tabt${curTab === v ? ' on' : ''}" data-tab="${v}" role="tab">${TAB_ICON[v] || ''}<span style="white-space:nowrap">${l}</span></button>`).join('') + '</div>';
         body = window.CHHybrid.shell({ b: b, n: n, cnum: cnum, ch: ch, data: data, i: i, kjvBook: kjvBook, ytB: ytB, tabsB: hyTabs });
     }
-    const earlyY = !keepTab ? window.scrollY : 0;
+    const earlyY = !keepTab ? getScrollY() : 0;
     const earlyPicker = !keepTab && document.getElementById('chpick')?.getAttribute('aria-expanded') === 'true';
     $app.querySelector('main').innerHTML = body;
     placeYt();
     if (curTab === 'apold' && window.aqMountTab) aqMountTab(b, n);
 
-    $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); window.scrollTo(0, 0); });
-    $app.querySelectorAll('[data-subtab]').forEach(t => t.onclick = () => { encSub = t.dataset.subtab; viewChapter(b, n, true); window.scrollTo(0, 0); });
-    $app.querySelectorAll('[data-tfinterp]').forEach(t => t.onclick = () => { tfInterp = t.dataset.tfinterp; store.set('ekhah-tfinterp.v1', tfInterp); viewChapter(b, n, true); window.scrollTo(0, 0); });
+    $app.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { curTab = t.dataset.tab; savePos(key, { tab: curTab }); viewChapter(b, n, true); setScrollY(0); });
+    $app.querySelectorAll('[data-subtab]').forEach(t => t.onclick = () => { encSub = t.dataset.subtab; viewChapter(b, n, true); setScrollY(0); });
+    $app.querySelectorAll('[data-tfinterp]').forEach(t => t.onclick = () => { tfInterp = t.dataset.tfinterp; store.set('ekhah-tfinterp.v1', tfInterp); viewChapter(b, n, true); setScrollY(0); });
     /* صفّين بالكتير لتابات المفسّرين + زرار «الباقي» */
     const tfMore = $app.querySelector('.tfwho [data-tfmore]');
     if (tfMore) tfMore.onclick = openTfWhoSheet;
@@ -3456,7 +3490,7 @@ async function viewChapter(b, kIn, keepTab) {
         addEventListener('resize', () => { clearTimeout(tfT); tfT = setTimeout(fitTfWho, 150); });
         addEventListener('keydown', e => { if (e.key === 'Escape') closeTfWhoSheet(); });
     }
-    $app.querySelectorAll('[data-khcat]').forEach(t => t.onclick = () => { khCat = t.dataset.khcat; viewChapter(b, n, true); window.scrollTo(0, 0); });
+    $app.querySelectorAll('[data-khcat]').forEach(t => t.onclick = () => { khCat = t.dataset.khcat; viewChapter(b, n, true); setScrollY(0); });
     /* الشريط بيتسحب لآخر تبويب مفتوح من غير ما الصفحة تتحرك (١٤ ديسمبر) */
     centerTabs();
     requestAnimationFrame(centerTabs);
@@ -3477,7 +3511,7 @@ async function viewChapter(b, kIn, keepTab) {
         if (nx) nx.onclick = () => setPt(ptIndex + 1);
         if (pv) pv.onclick = () => setPt(ptIndex - 1);
         if (md) md.onclick = () => { ptMode = ptMode === 'one' ? 'all' : 'one'; store.set('ekhah-ptmode.v1', ptMode); viewChapter(b, n, true); };
-        document.querySelectorAll('[data-ptsrc]').forEach(t => t.onclick = () => { ptSrc = t.dataset.ptsrc; store.set('ekhah-ptsrc.v1', ptSrc); ptIndex = 0; savePos(key, { pt: 0 }); viewChapter(b, n, true); window.scrollTo(0, 0); });
+        document.querySelectorAll('[data-ptsrc]').forEach(t => t.onclick = () => { ptSrc = t.dataset.ptsrc; store.set('ekhah-ptsrc.v1', ptSrc); ptIndex = 0; savePos(key, { pt: 0 }); viewChapter(b, n, true); setScrollY(0); });
         if (ptMode === 'one') {
             const cur = document.querySelector('.pt.cur');
             if (cur && st.pt != null) cur.scrollIntoView({ block: 'nearest' });
@@ -3527,7 +3561,7 @@ async function viewChapter(b, kIn, keepTab) {
         fav = trial;
         viewChapter(b, n, true);
     };
-    const tb = document.getElementById('top'); if (tb) tb.onclick = () => window.scrollTo(0, 0);
+    const tb = document.getElementById('top'); if (tb) tb.onclick = () => setScrollY(0);
     const rd2 = document.getElementById('rd2'); if (rd2) rd2.onclick = () => toggleReadDone();
     if (curTab === 'text') {
         const mEl = $app.querySelector('main');
@@ -3568,7 +3602,8 @@ async function viewChapter(b, kIn, keepTab) {
         const list = document.getElementById('chplist');
         if (list) list.hidden = false;
     }
-    if (!keepTab) window.scrollTo(0, earlyY);
+    /* ٢٧ ديسمبر ٢٠٢٦: الرجوع لإصحاح كان مفتوح يرجّع لأول الصفحة — بقى يرجّع لمكان القراءة */
+    if (!keepTab) setScrollY((st && st.y > 16) ? st.y : earlyY);
 }
 
 // ---------- search ----------
@@ -3699,7 +3734,7 @@ function setupSW() {
                             var visible = r.top > 80 && r.bottom < (window.innerHeight - 40);
                             if (!visible) {
                                 var top = r.top + (window.pageYOffset || 0) - (window.innerHeight / 2) + Math.min(r.height / 2, 200);
-                                try { window.scrollTo({ top: Math.max(0, top), behavior: 'auto' }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
+                                try { setScrollY(Math.max(0, top)); } catch (e) { setScrollY(Math.max(0, top)); }
                             }
                             pvScrolled++;
                         }
