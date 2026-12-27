@@ -252,6 +252,9 @@
       }
       /* مسارات المحتوى: النص · الخلفية · ملخص · التفسير · دفاعيات · عقيدة */
       var tabBtns = [].slice.call(host.querySelectorAll('.hy-tabsrc [data-tab]'));
+      /* على تابات المحتوى مفيش .hy-tabsrc (بيتبني في شل النص بس)، فالمصدر هو شبكة
+         التابات الظاهرة نفسها — نفس العناصر بنفس الـhandlers بتاعة التطبيق. */
+      if (!tabBtns.length) tabBtns = [].slice.call(host.querySelectorAll('.tabs [data-tab]'));
       tabBtns.forEach(function (t) {
         if (!box.querySelector('[data-hy-tab="' + t.dataset.tab + '"]')) {
           var b = document.createElement('button');
@@ -378,6 +381,19 @@
     '<button type="button" class="qs-edge qs-er" data-qs="prev" aria-label="الإصحاح السابق"></button>';
   }
 
+  /* ٢٧ ديسمبر ٢٠٢٦: الزر العائم كان بيتحشى في شل «النص» بس (fabHTML جوّه shell)،
+     فتاب الخلفية/ملخص/التفسير/دفاعيات/عقيدة كان بلا أي أدوات: لا حجم خط ولا فهرس
+     ولا «المزيد». بنحشيه على أي تاب ناقص بنفس الماركب والـhandlers. */
+  function injectFab(art) {
+    if (!art) return null;
+    var have = art.querySelector('[data-qs="fab"]');
+    if (have) return have;
+    var box = document.createElement('div');
+    box.innerHTML = fabHTML();
+    while (box.firstChild) art.appendChild(box.firstChild);
+    return art.querySelector('[data-qs="fab"]');
+  }
+
   function bindSheet(art) {
     var host = art.closest('#brHost') || document;
     var shell = host.querySelector('.br-shell') || host;
@@ -392,7 +408,7 @@
     var idxB = dock ? dock.querySelector('a.br-btn') : null;
     var moreB = btns.length ? btns[btns.length - 1] : null;
     var fsB = dock ? dock.querySelector('.br-fsbtn') : null;
-    var fab = art.querySelector('[data-qs="fab"]');
+    var fab = art.querySelector('[data-qs="fab"]') || injectFab(art);
     if (fab) {
       var tools = fab.querySelector('.qs-tools');
       var main = fab.querySelector('[data-qs="toggle"]');
@@ -627,7 +643,7 @@
       var art = host.querySelector('.br-article') || host;
       var b = ctx.b, cnum = ctx.cnum, ch = ctx.ch;
       var wrap = art.querySelector('.hy-wrap');
-      if (!wrap) return;
+      if (!wrap) { bindSheet(art); return; }
       /* شكل «الآية كارت» القديم بيغلب أي قاعدة في الورقة (فيه قواعد بـ!important جوه @media)،
          فبنصفّره inline بـ!important زي ما التطبيق بيعمل في حالات زي دي. */
       /* ضغطة الآية بتفتح ورقة الآية زي قبل كده (نفس openVerse) */
