@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261224-221932">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261227-1800">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -558,9 +558,21 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 :root:root:root:root:root:root button:not(.on):not(.whi):not(.pal):not(.plain):not([aria-pressed="true"]):not([aria-selected="true"]):not(.sel):not(.active){background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
 }
 </style>
-<link rel="stylesheet" href="gold.css?v=kapsula-editor-20261220-2216">
+<link rel="stylesheet" href="gold.css?v=kapsula-editor-20261227-1800">
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1425">
-<link rel="stylesheet" href="ks8.css?v=ks8-20261221-0135">
+<link rel="stylesheet" href="ks8.css?v=ks8-20261227-1800">
+<style id="saya-fix-20261227">
+/* ١) الكتابة داخل الإطار: الحشو العلوي +٤px والمحرّر يتمدد لفوق بنفس المقدار — النص ما ينزلش ولا مليمتر */
+textarea{padding-top:8px;margin-top:-4px}
+/* ٢) البكرات تطلع لفوق: عنوان الكارت («بيانات الكبسولة») بيتشال والهيدر يبقى سطر رفيع والعنوان وزر الوضع بيفضلوا */
+.grid>div:first-child>.card>h2{display:none!important}
+html body .ed-hdr{height:28px!important;min-height:28px!important;max-height:28px!important;padding:0 2px!important;margin-bottom:8px!important;align-items:center!important}
+html body .ed-hdr .ed-ttl{font-size:13px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important}
+html body .ed-hdr .ed-ttl b{font-size:13px!important;font-weight:700!important}
+html body .ed-hdr .ed-ttl span{font-size:9px!important;line-height:1.1!important;display:inline!important;margin-inline-start:4px!important}
+html body .ed-hdr .ed-ico{width:20px!important;height:20px!important}
+html body .ed-hdr .ed-theme{width:32px!important;height:32px!important;min-height:32px!important}
+</style>
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
@@ -634,6 +646,7 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
         <div class="fld"><label for="phText">العبارة</label>
         <input id="phText" placeholder="">
         </div>
+        <button class="btn ghost" id="phAdd" type="button">معاينة العبارة</button>
         <div class="palrow">
           <div class="chips" id="phColors"></div>
           <button type="button" class="palbtn" id="palEdit">تعديل</button>
@@ -855,8 +868,8 @@ let rules=[];
 const RULECOLORS=[['زي النص',null],['أحمر','#9B0000'],['كحلي','#00005A'],['أخضر','#1a7f37'],['ذهبي','#8a6a00'],['أزرق','#3C84C4'],['بني','#7C2233'],['بنفسجي','#5B2A86'],['تركواز','#00695C'],['برتقالي','#B45309'],['وردي','#A3175B'],['رمادي','#3F3F46'],['زيتوني','#4D7C0F'],['نيلي','#283593']];
 /* PATCH56 الخطوط اللي اتشالت من القايمة: لطيف، كتبه، شهرزاد — وأميري رجع مكانه */
 const RULEFONTS=[['زي النص',''],['تجوال','Tajawal'],['كايرو','Cairo'],['المراعي','Almarai'],['نوتو نسخ','NotoNaskh'],['بلكس','Plex'],['عارف رقعة','ArefRuqaa'],['أميري','Amiri'],['هرمتان','Harmattan'],['كوفي','ReemKufi']];
-/* قسم العبارة: الافتراضي زي النص — مفيش لون ولا خط بيتطبق لوحده */
-const PH_DEF_COLOR=null, PH_DEF_FONT='';
+/* قسم العبارة: الافتراضي لون مفيش، والخط المراعي (طلب أبونا ٢٧ ديسمبر) */
+const PH_DEF_COLOR=null, PH_DEF_FONT='Almarai';
 let phColor=PH_DEF_COLOR, phFont=PH_DEF_FONT;
 /* تباعد الأسطر: 10 درجات، أول درجة أقل 15٪ من الطبيعي */
 const LH0=1.36;
@@ -1746,7 +1759,7 @@ $('#clear').addEventListener('click',()=>{
   D.y=TODAY.y; D.m=TODAY.m; D.d=TODAY.d;
   buildDateUI(); buildVerseUI(); draw();
 });
-function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,160)+'px'; }
+function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,160)+4+'px'; }
 $('#text').addEventListener('input',growText);
 window.addEventListener('resize',growText);
 $('#text').addEventListener('input',draw);
@@ -2299,7 +2312,7 @@ if('serviceWorker' in navigator){
   function setStyle(kind,val){
     const r=selRange(); if(!r) return;
     let pr=pending.find(x=>normA(x.t)===normA(r.text));
-    if(!pr){ pr={t:r.text}; pending.push(pr); }
+    if(!pr){ pr={t:r.text, f:'Almarai'}; pending.push(pr); }
     pr[kind]=val; render();
   }
   function buildColors(){
@@ -2318,6 +2331,7 @@ if('serviceWorker' in navigator){
   function buildFonts(){
     fontSel.innerHTML='';
     RULEFONTS.forEach(function(f){ if(f[1]) fontSel.add(new Option(f[0],f[1])); });
+    fontSel.value='Almarai';
     fontSel.addEventListener('change',function(){ setStyle('f',fontSel.value); });
   }
   openBtn.addEventListener('click',function(e){
