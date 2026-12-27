@@ -27,7 +27,13 @@
     fs: '<path d="M4 19 9.5 5h1.6L16.6 19"/><path d="M6.3 14.4h8"/>',
     lh: '<path d="M9 5.5h12M9 12h12M9 18.5h12"/><path d="M4 7v10"/><path d="M1.8 9 4 6.8 6.2 9"/><path d="M1.8 15 4 17.2 6.2 15"/>',
     moon: '<path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z"/>',
-    up: '<path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/>'
+    up: '<path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/>',
+    /* ٢٨ ديسمبر ٢٠٢٦: أدوات العظة بقت دواير في «المزيد» (توجيه أبونا). */
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15.5 6.5V5.5A1.5 1.5 0 0 0 14 4H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h1"/>',
+    notes: '<path d="M5.2 4.5h13.6v15H5.2z"/><path d="M8.2 9h7.6M8.2 12.5h7.6M8.2 16h4.6"/>',
+    sound: '<path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.6a7.6 7.6 0 0 1 0 10.8"/>',
+    listen: '<path d="M4.5 14.2v-2a7.5 7.5 0 0 1 15 0v2"/><path d="M4.5 14.2h2.3v5.2H6.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M19.5 14.2h-2.3v5.2h.6a1.7 1.7 0 0 0 1.7-1.7z"/>',
+    print: '<path d="M6.5 9V3.8h11V9"/><path d="M6.5 17.5H4.2A1.7 1.7 0 0 1 2.5 15.8v-4.6A1.7 1.7 0 0 1 4.2 9.5h15.6a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7h-2.3"/><path d="M6.5 14h11v6.2h-11z"/>'
   };
 
   /* ── قراءة القيمة الحقيقية من التطبيق ── */
@@ -178,7 +184,7 @@
   /* ── CSS ── */
   function ensureCSS() {
     var s = document.getElementById('oc-orbs-css');
-    if (s && s.getAttribute('data-v') === '6') return;
+    if (s && s.getAttribute('data-v') === '7') return;
     if (!s) { s = document.createElement('style'); s.id = 'oc-orbs-css'; (document.head || document.documentElement).appendChild(s); }
     var CARD = 'var(--card,#fffdf7)', GOLD = 'var(--gold,#b08d3f)', ACC = 'var(--ink,#2b2118)', BG = 'var(--bg,#f5efe3)';
     s.textContent = [
@@ -188,13 +194,24 @@
       '.oc-fab.open .oc-f{transform:rotate(45deg)}',
       '.oc-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent}',
       '.oc-scrim[hidden]{display:none!important}',
-      '.oc-orbs{position:absolute;left:0;bottom:60px;display:grid;grid-auto-flow:column;grid-template-rows:auto;gap:9px 10px;padding:9px 9px 14px;border-radius:20px;background:' + CARD + ';border:1px solid ' + GOLD + ';box-shadow:0 14px 34px -18px rgba(0,0,0,.45);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
+      /* ٢٨ ديسمبر ٢٠٢٦: الدواير بقت ٩ (أدوات العظة كلها) — الصف بيلفّ لسطرين على الضيق بدل ما يتقصّ */
+      '.oc-orbs{position:absolute;left:0;bottom:60px;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:9px 10px;padding:9px 9px 14px;border-radius:20px;background:' + CARD + ';border:1px solid ' + GOLD + ';box-shadow:0 14px 34px -18px rgba(0,0,0,.45);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
       '.oc-orbs[hidden]{display:none!important}',
       '.oc-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;margin:0;width:auto;min-width:0;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
       '.oc-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;color:' + ACC + ';background:' + BG + ';border:1px solid ' + GOLD + ';box-shadow:0 6px 14px -12px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}',
       '.oc-orb svg{width:21px;height:21px;display:block}',
       '.oc-c:active .oc-orb{transform:scale(.94)}',
       '.oc-lb{font-size:10px;font-weight:700;line-height:1.45;color:' + ACC + ';white-space:nowrap;max-width:100%;overflow:visible;text-shadow:0 0 3px ' + CARD + ',0 0 4px ' + CARD + '}',
+      '.oc-c[hidden]{display:none!important}',
+      '.oc-c[data-off="true"] .oc-orb{opacity:.45}',
+      /* نافذة الطباعة */
+      '.oc-pp{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:128px}',
+      '.oc-psz-row{display:flex;gap:8px;justify-content:center}',
+      '.oc-psz{flex:1 1 0;min-height:44px;border-radius:14px;border:1px solid ' + GOLD + ';background:' + BG + ';color:' + ACC + ';font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}',
+      '.oc-psz[aria-pressed="true"]{background:#6E1A24;color:#fbf3e6;border-color:#6E1A24}',
+      '.oc-pgo{min-height:44px;border-radius:14px;border:1px solid ' + GOLD + ';background:#6E1A24;color:#fbf3e6;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}',
+      '.oc-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:80;background:#2b2118;color:#fbf3e6;border-radius:999px;padding:10px 18px;font:700 13px/1.4 "BCX Amiri",system-ui,sans-serif;opacity:1;transition:opacity .35s ease}',
+      '.oc-toast.out{opacity:0}',
       '.oc-pop{position:absolute;left:0;bottom:148px;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:7px 8px;min-width:120px;border-radius:18px;background:' + CARD + ';border:1px solid ' + GOLD + ';box-shadow:0 12px 28px -16px rgba(0,0,0,.5)}',
       '.oc-whl{width:80px;min-width:80px;max-width:80px;height:132px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;border:0;background:transparent;box-shadow:none;color:' + ACC + ';border-radius:14px}',
       '.oc-whl::-webkit-scrollbar{display:none}',
@@ -208,7 +225,7 @@
          لأن بكرة التطبيق بتحسب ارتفاع صفوفها من offsetHeight. */
       '#oc-hold{position:fixed!important;left:-10000px!important;top:0!important;width:160px!important;height:140px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;z-index:-1!important;display:block!important}'
     ].join('');
-    s.setAttribute('data-v', '6');
+    s.setAttribute('data-v', '7');
   }
 
   /* ── الواجهة ── */
@@ -219,10 +236,16 @@
     c.innerHTML = '<span class="oc-orb">' + SVG(ic) + '</span><span class="oc-lb" aria-hidden="true">' + lb + '</span>';
     c.addEventListener('click', function (ev) {
       ev.preventDefault(); ev.stopPropagation();
-      if (k === 'fs' || k === 'lh') { togglePop(k, c); return; }
+      if (k === 'fs' || k === 'lh' || k === 'print') { togglePop(k, c); return; }
       closeAll();
       if (k === 'night') { var th = document.getElementById('tb'); if (th) th.click(); }
       else if (k === 'up') { var tp = document.getElementById('toTop'); if (tp) tp.click(); else window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      /* أدوات العظة: بندوس على الأداة الأصلية نفسها — نفس الكود ونفس التخزين،
+         مفيش نسخة تانية من المنطق هنا. */
+      else if (k === 'copy') { var cb = document.querySelector('.tools [data-a="copy"]'); if (cb) cb.click(); else noSermon(); }
+      else if (k === 'notes') { var nb = document.querySelector('.tools [data-a="notes"]'); if (nb) nb.click(); else noSermon(); }
+      else if (k === 'sound') { var sb = document.querySelector('[data-ch-snd]'); if (sb) sb.click(); else noSermon(); syncTools(); }
+      else if (k === 'listen') { var lb = document.querySelector('.tools a.ib[href]'); if (lb) window.open(lb.getAttribute('href'), '_blank', 'noopener'); else noSermon(); }
     });
     return c;
   }
@@ -242,7 +265,14 @@
     panel.appendChild(cell('night', 'الوضع', IC.moon));
     panel.appendChild(cell('fs', 'حجم الخط', IC.fs));
     panel.appendChild(cell('lh', 'التباعد', IC.lh));
+    /* أدوات العظة — كلها هنا، ومفيش نسخة تانية منها في الصفحة */
+    panel.appendChild(cell('copy', 'نسخ', IC.copy));
+    panel.appendChild(cell('listen', 'اسمع العظة', IC.listen));
+    panel.appendChild(cell('notes', 'الملاحظات', IC.notes));
+    panel.appendChild(cell('sound', 'صوت الورق', IC.sound));
+    panel.appendChild(cell('print', 'طباعة', IC.print));
     panel.appendChild(cell('up', 'لفوق', IC.up));
+    syncTools();
     fab.appendChild(panel);
     fab.appendChild(f);
     document.body.appendChild(scrim);
@@ -297,10 +327,79 @@
     pop = document.createElement('div');
     pop.className = 'oc-pop';
     pop.setAttribute('data-kind', kind);
-    pop.innerHTML = '<div class="oc-whl-host"></div>';
+    if (kind === 'print') { pop.innerHTML = printPopHTML(); wirePrintPop(); }
+    else { pop.innerHTML = '<div class="oc-whl-host"></div>'; }
     fab.appendChild(pop);
-    paintPop();
+    if (kind !== 'print') paintPop();
     placePop();
+  }
+  /* ── نافذة الطباعة: مقاس الورق + «اطبع» ── */
+  function paperNow() {
+    var p = LS.get('occ-paper.v1', 'A4');
+    return (p === 'A4' || p === 'A5') ? p : 'A4';
+  }
+  function printPopHTML() {
+    var p = paperNow();
+    return '<div class="oc-pp">'
+      + '<div class="oc-psz-row" role="group" aria-label="مقاس الورق">'
+      + '<button type="button" class="oc-psz" data-p="A4" aria-pressed="' + (p === 'A4') + '">A4</button>'
+      + '<button type="button" class="oc-psz" data-p="A5" aria-pressed="' + (p === 'A5') + '">A5</button>'
+      + '</div>'
+      + '<button type="button" class="oc-pgo">اطبع</button>'
+      + '</div>';
+  }
+  function routeNow() {
+    var m = String(location.hash || '').match(/^#\/d\/([^\/]+)\/(\d+)\/(\d+)/);
+    return m ? { s: m[1], t: m[2], i: m[3] } : null;
+  }
+  function wirePrintPop() {
+    if (!pop) return;
+    pop.querySelectorAll('.oc-psz').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var p = b.getAttribute('data-p');
+        LS.set('occ-paper.v1', p);
+        pop.querySelectorAll('.oc-psz').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+    var go = pop.querySelector('.oc-pgo');
+    if (go) go.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      var r = routeNow();
+      if (!r) { closePop(); noSermon(); return; }
+      var url = 'print.html?s=' + encodeURIComponent(r.s) + '&t=' + r.t + '&i=' + r.i + '&p=' + paperNow();
+      closePop(); closeAll();
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+  /* ── حالة الأدوات: «اسمع العظة» بتظهر بس لما العظة ليها تسجيل، والقفل لما مفيش عظة ── */
+  function noSermon() {
+    var d = document.createElement('div');
+    d.className = 'oc-toast';
+    d.textContent = 'افتح عظة الأول';
+    document.body.appendChild(d);
+    setTimeout(function () { d.classList.add('out'); }, 1400);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1900);
+  }
+  function syncTools() {
+    if (!panel) return;
+    var listen = panel.querySelector('.oc-c[data-oc="listen"]');
+    if (listen) {
+      var has = !!document.querySelector('.tools a.ib[href]');
+      if (listen.hidden !== !has) listen.hidden = !has;
+    }
+    var snd = document.querySelector('[data-ch-snd]');
+    var sndOrb = panel.querySelector('.oc-c[data-oc="sound"] .oc-lb');
+    if (snd && sndOrb) {
+      var on = snd.getAttribute('aria-pressed') === 'true';
+      var t = on ? 'الصوت شغّال' : 'صوت الورق';
+      if (sndOrb.textContent !== t) sndOrb.textContent = t;
+    }
+    var on2 = !!document.querySelector('.tools [data-a="copy"]');
+    ['copy', 'notes', 'sound'].forEach(function (k) {
+      var c = panel.querySelector('.oc-c[data-oc="' + k + '"]');
+      if (c) { if (c.getAttribute('data-off') !== String(!on2)) c.setAttribute('data-off', String(!on2)); }
+    });
   }
   function closePop() {
     if (pop && pop.parentNode) pop.parentNode.removeChild(pop);
@@ -383,6 +482,10 @@
     }
   }
   function hideDups() {
+    /* أدوات العظة (نسخ · تباعد الأسطر · الملاحظات · صوت الورق) كلها دواير في «المزيد»،
+       فبلوكها في الصفحة بيتشال — والـnode بيفضل عايش عشان الدواير تدوس عليه. */
+    var tl = document.querySelector('.tools');
+    if (tl && tl.style.getPropertyValue('display') !== 'none') tl.style.setProperty('display', 'none', 'important');
     park(document.getElementById('tb'));
     park(document.getElementById('bawWheelRow'));
     var tp = document.getElementById('toTop');
@@ -399,7 +502,7 @@
     try {
       var mo = new MutationObserver(function () {
         clearTimeout(moT);
-        moT = setTimeout(function () { try { hideDups(); } catch (e) { } }, 60);
+        moT = setTimeout(function () { try { hideDups(); } catch (e) { } try { syncTools(); } catch (e) { } }, 60);
       });
       mo.observe(document.body, { childList: true, subtree: true });
     } catch (e) { }

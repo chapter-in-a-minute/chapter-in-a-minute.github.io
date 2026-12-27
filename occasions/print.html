@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>طباعة العظة</title>
+<link rel="stylesheet" href="print.css?v=occasions-20261228-0015">
+<style>
+  html,body{margin:0;padding:0;background:#efe7d6;color:#23180f}
+  #printroot{display:block!important}
+  @media screen{#printroot .op-page{margin:0 auto 8mm}}
+</style>
+</head>
+<body>
+<div id="prbar">
+  <span>لو ما ظهرتش نافذة الطباعة: اضغط «اطبع»، أو زر المشاركة ثم «طباعة».</span>
+  <span class="pb-actions">
+    <button type="button" id="pbA4" aria-pressed="false">A4</button>
+    <button type="button" id="pbA5" aria-pressed="false">A5</button>
+    <button type="button" onclick="window.print()">اطبع</button>
+  </span>
+</div>
+<div id="prmsg" hidden></div>
+<div id="printroot"></div>
+<script src="oc-print.js?v=occasions-20261228-0015"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var sid = q.get('s') || '', ti = parseInt(q.get('t') || '0', 10) || 0;
+  var idx = parseInt(q.get('i') || '0', 10) || 0;
+  var paper = q.get('p') || 'A4';
+  if (!OCPRINT.DIM[paper]) paper = 'A4';
+  var root = document.getElementById('printroot');
+  var msg = document.getElementById('prmsg');
+  var bar = document.getElementById('prbar');
+  var stl = document.createElement('style');
+  stl.textContent = OCPRINT.pageCss(paper);
+  document.head.appendChild(stl);
+
+  function syncBtns() {
+    ['A4', 'A5'].forEach(function (p) {
+      var b = document.getElementById('pb' + p);
+      if (b) b.setAttribute('aria-pressed', p === paper ? 'true' : 'false');
+    });
+  }
+  ['A4', 'A5'].forEach(function (p) {
+    var b = document.getElementById('pb' + p);
+    if (b) b.addEventListener('click', function () {
+      if (paper === p) return;
+      paper = p;
+      stl.textContent = OCPRINT.pageCss(paper);
+      syncBtns();
+      var keep = root.__doc;
+      if (keep) OCPRINT.render(root, keep, paper);
+    });
+  });
+  syncBtns();
+
+  function fail(t) {
+    msg.hidden = false; msg.textContent = t;
+    bar.hidden = true;
+  }
+  function getJ(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { return r && r.ok ? r.json() : null; });
+  }
+  if (!sid) { fail('الرابط ناقص — ارجع للتطبيق وافتح العظة تاني.'); return; }
+
+  Promise.all([
+    getJ('data/occ-lite.json').catch(function () { return null; }),
+    getJ('data/occ-body-' + encodeURIComponent(sid) + '-' + ti + '.json').catch(function () { return null; })
+  ]).then(function (res) {
+    var lite = res[0], body = res[1];
+    var secName = '', titleName = '', count = 0;
+    try {
+      var secs = (lite && lite.sections) || [];
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i] && secs[i].id === sid) {
+          secName = secs[i].name || '';
+          var tt = (secs[i].titles || [])[ti];
+          if (tt) { titleName = tt.n || ''; count = (tt.s || []).length; }
+          break;
+        }
+      }
+    } catch (e) { }
+    var blocks = Array.isArray(body) ? body[idx] : null;
+    if (!blocks || !blocks.length) {
+      fail('مفيش عظة أطبعها — ارجع للتطبيق وافتح العظة تاني.');
+      return;
+    }
+    document.title = titleName ? ('طباعة: ' + titleName) : 'طباعة العظة';
+    var doc = { section: secName, title: titleName, idx: idx, count: count, blocks: blocks };
+    root.__doc = doc;
+    OCPRINT.render(root, doc, paper);
+    var printed = false;
+    function doPrint() {
+      if (printed) return; printed = true;
+      try { window.print(); } catch (e) { }
+    }
+    try {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { setTimeout(doPrint, 150); });
+        setTimeout(doPrint, 2200);
+      } else setTimeout(doPrint, 900);
+    } catch (e) { setTimeout(doPrint, 900); }
+  }).catch(function () {
+    fail('مش قادر أجيب العظة (يمكن مفيش اتصال). ارجع للتطبيق واضغط «طباعة» تاني.');
+  });
+})();
+</script>
+</body>
+</html>

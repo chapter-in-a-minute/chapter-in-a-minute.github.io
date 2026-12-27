@@ -1,0 +1,94 @@
+/* ===== ورق عظة المناسبات =====
+   بيستخدمه print.html (الشاشة + الطباعة). كل حاجة مقاسة بالمليمتر عشان
+   الورق يطلع بنفس المقاس على أي طابعة. المقاسات بتيجي من oc-print.js على شكل
+   متغيرات (--pw/--ph/--pm/--pfs/--ptfs) فالملف ده ما بيفترضش مقاس معيّن. */
+html, body { margin: 0; padding: 0; }
+body {
+  background: #efe7d6;
+  color: #23180f;
+  font-family: "BCX Amiri", "Amiri", "Geeza Pro", "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+#printroot { display: block; }
+
+/* ── شريط فوق (على الشاشة بس) ── */
+#prbar {
+  position: sticky; top: 0; z-index: 9;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; direction: rtl;
+  background: #f7efdd; border-bottom: 1px solid #ddceb0;
+  font-weight: 700; font-size: 13.5px; line-height: 1.5; color: #7a5410;
+}
+#prbar .pb-actions { display: flex; gap: 8px; }
+#prbar button {
+  font: 800 13.5px/1 "BCX Amiri", system-ui, sans-serif; color: #7a5410;
+  background: #fff; border: 1px solid #a97b22; border-radius: 999px;
+  padding: 9px 15px; cursor: pointer; min-height: 44px;
+}
+#prbar button[aria-pressed="true"] { background: #6E1A24; color: #fbf3e6; border-color: #6E1A24; }
+#prmsg {
+  margin: 18px auto; max-width: 420px; padding: 14px 16px; text-align: center;
+  border: 1px solid rgba(169, 123, 34, .55); border-radius: 12px;
+  background: #f7efdd; color: #7a5410; font-weight: 700; font-size: 14.5px; line-height: 1.7;
+}
+#prmsg[hidden] { display: none; }
+
+/* ── الصفحة ── */
+.op-page {
+  position: relative; box-sizing: border-box;
+  width: var(--pw, 210mm); height: var(--ph, 297mm);
+  padding: var(--pm, 14mm);
+  margin: 0 auto 8mm;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e2d7bf;
+  overflow: hidden;
+}
+.op-body {
+  box-sizing: border-box;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-size: var(--pfs, 10.6pt);
+  line-height: 1.72;
+}
+.op-foot {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--pm, 14mm) / 2);
+  text-align: center; font-size: calc(var(--pfs, 10.6pt) * .78); color: #8a7a5f;
+}
+
+/* ── الترويسة ── */
+.op-head { margin-bottom: .5em; padding-bottom: .35em; border-bottom: 1px solid #d9c9a6; }
+.op-crumb {
+  font-size: var(--ptfs, 16.5pt); font-weight: 800; line-height: 1.35; color: #6E1A24;
+}
+.op-sub { font-size: calc(var(--pfs, 10.6pt) * .82); color: #8a6a2a; font-weight: 700; margin-top: .15em; }
+
+/* ── العناصر ── */
+.op-blk { break-inside: avoid; page-break-inside: avoid; margin: 0 0 .62em; }
+.op-h {
+  font-size: calc(var(--pfs, 10.6pt) * 1.06); font-weight: 800; color: #6E1A24;
+  margin: .5em 0 .18em; line-height: 1.4;
+}
+.op-ref { font-size: calc(var(--pfs, 10.6pt) * .84); color: #8a6a2a; font-weight: 700; margin-bottom: .1em; }
+.op-v {
+  margin: .1em 0 .25em; padding-inline-start: .7em;
+  border-inline-start: 2px solid #d9c9a6;
+  color: #3a2b1c; font-style: italic;
+}
+.op-x { margin: .15em 0 .2em; }
+.op-l { margin: .1em 0 .2em; padding-inline-start: 1.15em; }
+.op-l li { margin: 0 0 .18em; }
+.op-fn {
+  margin: .15em 0 0; font-size: calc(var(--pfs, 10.6pt) * .8);
+  color: #7d6b50; line-height: 1.6;
+}
+.op-item { padding-bottom: .35em; border-bottom: 1px dashed #ece2cd; }
+
+@media print {
+  body { background: #fff; }
+  #prbar, #prmsg { display: none !important; }
+  .op-page {
+    margin: 0; box-shadow: none; break-after: page; page-break-after: always;
+    width: var(--pw, 210mm); height: var(--ph, 297mm);
+  }
+  .op-page:last-child { break-after: auto; page-break-after: auto; }
+}
