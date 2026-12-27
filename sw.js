@@ -16,7 +16,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
   var PREFIXES = ["hub-shell-"];
   var SCOPE_PATH = '/';
   var DEPS = ["/vcons.css?v=1"];
-  var EXCLUDE = ["/chapter/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/kapsulat/", "/ayat/", "/bible-characters/", "/saints/", "/drasat/", "/defa3iyat/"];
+  var EXCLUDE = ["/agpeya/", "/apps/", "/aqida/", "/ayat/", "/bible-characters/", "/bida3/", "/chapter/", "/defa3iyat/", "/diag/", "/drasat/", "/kapsula/", "/kapsula-editor/", "/kapsulat/", "/katamares/", "/khalas/", "/khoulagy/", "/kitab-eldin/", "/occasions/", "/p-oudq13o7z7f966dgwofy5pig/", "/part4/", "/riyada10/", "/saints/", "/tarbeya/", "/tasbe7/"];
   /* ملفات البيت نفسه اللي بتعيش جوه مسار تطبيق تاني: مستثناة من الاستثناء */
   var ALLOW = ["/chapter/books.json", "/saints/7-c014.jpg", "/search-index.json", "/defa3iyat/icons/icon-192.png", "/agpeya/icons/sec-agpeya.png", "/katamares/coptic.js", "/katamares/seasons.js"];
 
@@ -147,7 +147,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'hf42-20261226-2005';
+const BUILD = 'hf42-20261227-1150';
 const SHELL = 'hub-shell-' + BUILD + '-rev2';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد في الاستعلام عشان النسخة الجديدة
@@ -231,7 +231,13 @@ async function htmlOnly(r) {
 }
 
 /* صفحة البيت جوه كاش معيّن: صفحة الخصوصية لو المطلوب هو هي، وإلا القشرة */
+/* ٢٧ ديسمبر ٢٠٢٦ (فصل التطبيقات): مسار تطبيق تاني مايجيبش قشرة البيت من الكاش أبدًا،
+   حتى لو الشبكة فشلت — الأفضل صفحة خطأ عربية بدل واجهة تطبيق غلط. */
+function isAppPath(pth) {
+  return /^\/(agpeya|apps|aqida|ayat|bible-characters|bida3|chapter|defa3iyat|diag|drasat|kapsula-editor|kapsula|kapsulat|katamares|khalas|khoulagy|kitab-eldin|occasions|p-oudq13o7z7f966dgwofy5pig|part4|riyada10|saints|tarbeya|tasbe7)(\/|$)/.test(String(pth || '/'));
+}
 async function shellOf(c, pth) {
+  if (isAppPath(pth)) return null;
   if (pth && pth.indexOf('/privacy') === 0) {
     const p = await htmlOnly(await c.match('privacy/index.html', { ignoreSearch: true }));
     if (p) return p;
@@ -246,6 +252,7 @@ async function shellOf(c, pth) {
    ده اللي بيخلي التطبيق يفتح أوفلاين لو الكاش الحالي اتمسح أو اتنقل،
    بدل ما يقع على «التطبيق ما فتحش» وفيه نسخة سليمة جنبه. */
 async function anyShell(pth) {
+  if (isAppPath(pth)) return null;
   const names = [SHELL].concat(PREV);
   for (const n of names) {
     try { const c = await caches.open(n); const h = await shellOf(c, pth); if (h) return h; } catch (e) { }
@@ -494,7 +501,7 @@ self.addEventListener('fetch', e => {
   /* ١٧ ديسمبر ٢٠٢٦: القائمة بقت كل مجلدات التطبيقات في الريبو + التطبيقات اللي على مسارات
      من ريبوهات تانية (katamares · bible-characters · ayat). أي مسار هنا بيتساب لصاحبه،
      عشان البيت مايرجّعش index.html بتاعه لتطبيق تاني. */
-  if (/^\/(agpeya|apps|aqida|ayat|bible-characters|bida3|chapter|defa3iyat|diag|drasat|kapsula-editor|kapsula|kapsulat|katamares|kitab-eldin|occasions|p-oudq13o7z7f966dgwofy5pig|part4|saints|tarbeya|tasbe7)(\/|$)/.test(url.pathname)) {
+  if (/^\/(agpeya|apps|aqida|ayat|bible-characters|bida3|chapter|defa3iyat|diag|drasat|kapsula-editor|kapsula|kapsulat|katamares|khalas|khoulagy|kitab-eldin|occasions|p-oudq13o7z7f966dgwofy5pig|part4|riyada10|saints|tarbeya|tasbe7)(\/|$)/.test(url.pathname)) {
     /* ١٨ ديسمبر ٢٠٢٦: مسار تطبيق مالوش عامل شغّال (لسه ما اتسجّلش). أوفلاين بنعرض صفحة عربية
        بدل صفحة كروم ERR_INTERNET_DISCONNECTED. لو التطبيق مسجّل، عامله هو اللي بياخد الطلب قبلنا. */
     /* ٢١ ديسمبر ٢٠٢٦: التحميل الكامل أوفلاين (قرار أبونا). كاش عام تحت إدارة البيت،
