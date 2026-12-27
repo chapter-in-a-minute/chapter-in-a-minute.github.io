@@ -13,9 +13,18 @@
 
   /* ---------- أدوات ---------- */
   function fsShown() {
+    /* ٢٧ ديسمبر ٢٠٢٦: --fs نسبة مئوية حقيقية (النص = 22px × fs/100).
+       الإصدار الأول كان بيضرب في ١.٤ فالعجلة كانت بتفتح على ١٤٠٪ وهي على ١٠٠٪. */
     var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'));
     if (!isFinite(v) || !v) v = 100;
-    return Math.max(FS_MIN, Math.min(FS_MAX, Math.round(v * 1.4)));
+    return Math.max(FS_MIN, Math.min(FS_MAX, Math.round(v)));
+  }
+  /* التطبيق: __bawApply بياخد القيمة في سلم البكرة الأصلية (×١.٤) وبيرجّعها /١.٤،
+     فبنبعتله v*1.4 عشان --fs يطلع v بالظبط — ونفس الدالة بتحفظ الإعداد. */
+  function fsApply(v) {
+    if (window.__bawApply) { window.__bawApply('fs', v * 1.4); return; }
+    document.documentElement.style.setProperty('--fs', v + '%');
+    document.documentElement.style.setProperty('--fsn', String(v));
   }
   function src(sel) { return document.querySelector(sel); }
   function hide(el) { if (el && el.style.display !== 'none') el.style.setProperty('display', 'none', 'important'); }
@@ -152,19 +161,33 @@
     w.scrollTop = (v - FS_MIN) * ROW;
 
     var tmr = null, last = v;
+    function commit(val) {
+      if (val === last) { paint(val); return; }
+      last = val;
+      w.setAttribute('aria-valuenow', String(val));
+      paint(val);
+      fsApply(val);
+    }
     w.addEventListener('scroll', function () {
       if (tmr) clearTimeout(tmr);
       tmr = setTimeout(function () {
         var idx = Math.round(w.scrollTop / ROW);
-        var val = Math.max(FS_MIN, Math.min(FS_MAX, FS_MIN + idx));
-        if (val !== last) {
-          last = val;
-          w.setAttribute('aria-valuenow', String(val));
-          paint(val);
-          if (window.__bawApply) window.__bawApply('fs', val);
-        }
+        commit(Math.max(FS_MIN, Math.min(FS_MAX, FS_MIN + idx)));
       }, 110);
     }, { passive: true });
+
+    /* ٢٧ ديسمبر ٢٠٢٦: اللمس على الصف يطبّق فعلًا — الأول كان مستني سكرول، فدوسة ١٢٠٪ ما كانتش بتعمل حاجة. */
+    for (var ri = 0; ri < rows.length; ri++) {
+      rows[ri].addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var val = parseInt(this.getAttribute('data-v'), 10);
+        if (!isFinite(val)) return;
+        if (tmr) { clearTimeout(tmr); tmr = null; }
+        var want = (val - FS_MIN) * ROW;
+        if (Math.abs(w.scrollTop - want) > 1) w.scrollTop = want;
+        commit(val);
+      });
+    }
 
     /* فوق الدايرة، ولو مفيش مكان تحتها */
     var br = btn.getBoundingClientRect(), pr = pop.getBoundingClientRect();
