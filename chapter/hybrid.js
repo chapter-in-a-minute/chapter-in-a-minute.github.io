@@ -413,7 +413,7 @@
 
   function ensureOrbCSS() {
     var s = document.getElementById('qs-orbs-css');
-    if (s && s.getAttribute('data-v') === '1') return;
+    if (s && s.getAttribute('data-v') === '2') return;
     if (!s) {
       s = document.createElement('style');
       s.id = 'qs-orbs-css';
@@ -434,7 +434,14 @@
       '[data-reader] .qs-orb-c.on .qs-orb,[data-reader] .qs-orb[aria-pressed="true"]{background:var(--br-accent);color:var(--br-bg);border-color:#C8A24A}',
       '[data-reader] .qs-orb-lb{font-size:10.5px;font-weight:700;line-height:1;color:var(--br-accent);white-space:nowrap;text-shadow:0 0 3px var(--br-bg),0 0 4px var(--br-bg)}',
       /* الموضع بيتحسب بالبكسل من getBoundingClientRect ويتقصّ جوّه الشاشة — مفيش أي اعتماد على خصائص منطقية */
-      '[data-reader] .qs-pop{position:absolute;left:0;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;background:var(--br-bg);border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
+      '[data-reader] .qs-pop{position:absolute;left:0;top:0;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:7px 8px;border-radius:18px;background:var(--br-bg);border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
+      /* ٢٧ ديسمبر ٢٠٢٦: منتقي صغير ثنائي «النص / الترجمة» جوّه مسار الحجم والتباعد —
+         كل واحد له قيمته المحفوظة، فالتكبير والتباعد يشتغلوا على الاتنين منفصلين. */
+      '[data-reader] .qs-pop-seg{display:flex;gap:4px;padding:2px;border-radius:999px;background:var(--br-soft,rgba(200,162,74,.12));border:1px solid rgba(200,162,74,.3)}',
+      '[data-reader] .qs-seg-b{flex:1 1 0;min-width:0;height:26px;padding:0 10px;border:0;border-radius:999px;background:none;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--br-accent);cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      '[data-reader] .qs-seg-b.on{background:var(--br-accent);color:var(--br-bg)}',
+      '[data-reader] .qs-seg-b[disabled]{opacity:.38}',
+      '[data-reader] .qs-pop-ops{display:flex;align-items:center;justify-content:center;gap:8px}',
       '[data-reader] .qs-pop-b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:22px;font-weight:600;line-height:1;color:var(--br-accent);background:var(--br-bg);border:1px solid rgba(200,162,74,.55);-webkit-tap-highlight-color:transparent}',
       '[data-reader] .qs-pop-v{min-width:64px;height:44px;padding:0 8px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:700;color:var(--br-accent);background:var(--br-soft,rgba(200,162,74,.12));border:1px solid rgba(200,162,74,.35)}',
       '@media (max-height:640px){[data-reader] .qs-orb-lb{display:none}[data-reader] .qs-orbs{gap:5px 8px;padding:7px 7px}}',
@@ -445,7 +452,7 @@
       '[data-reader] .qs-fab.open ~ .qs-edge{pointer-events:none}',
       '[data-reader] .qs-toast{position:fixed;bottom:84px;inset-inline-end:14px;z-index:70;padding:9px 14px;border-radius:999px;background:var(--br-accent);color:var(--br-bg);font-family:inherit;font-size:12.5px;font-weight:600;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}'
     ].join('');
-    s.setAttribute('data-v', '1');
+    s.setAttribute('data-v', '2');
   }
 
   function orbIcon(el) {
@@ -461,6 +468,43 @@
     var dock = host.querySelector('.br-tools');
     var idxB = dock ? dock.querySelector('a.br-btn') : null;
     var kjB = host.querySelector('#brkjv');
+
+    /* ٢٧ ديسمبر ٢٠٢٦ (طلب أبونا): التكبير والتباعد يشتغلوا على الترجمة كمان، وكل نوع
+       بقيمته المحفوظة المستقلة. النص بيفضل على مساره القديم (ekhah-zoom.v2 / ekhah-lh.v3)
+       والترجمة ليها مفتاحين جداد، فما فيش أي تعارض أو ترحيل. */
+    var KJZ_KEY = 'ekhah-kjvz.v1', KJL_KEY = 'ekhah-kjvl.v1';
+    function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) { } }
+    function curKjvZ() {
+      var n = parseInt(lsGet(KJZ_KEY, '100'), 10);
+      return isFinite(n) ? Math.max(70, Math.min(180, n)) : 100;
+    }
+    function setKjvZ(v) {
+      v = Math.max(70, Math.min(180, Math.round(v)));
+      document.documentElement.style.setProperty('--kjvz', String(v));
+      lsSet(KJZ_KEY, v);
+      return v;
+    }
+    function curKjvL() {
+      var n = parseFloat(lsGet(KJL_KEY, '1.8'));
+      return isFinite(n) ? Math.max(1.2, Math.min(2.6, Math.round(n * 20) / 20)) : 1.8;
+    }
+    function setKjvL(v) {
+      v = Math.round(Math.max(1.2, Math.min(2.6, v)) * 20) / 20;
+      document.documentElement.style.setProperty('--kjvl', String(v));
+      lsSet(KJL_KEY, v);
+      return v;
+    }
+    function applyKjvVars() {
+      document.documentElement.style.setProperty('--kjvz', String(curKjvZ()));
+      document.documentElement.style.setProperty('--kjvl', String(curKjvL()));
+    }
+    /* الترجمة ظاهرة ولا لأ — بنقراها من الزر الحقيقي وقت الفتح، مش من نسخة قديمة */
+    function kjvOnNow() {
+      var k = host.querySelector('#brkjv') || document.querySelector('#brkjv');
+      return !!(k && (k.classList.contains('on') || /إخفاء/.test(k.getAttribute('aria-label') || '')));
+    }
+    applyKjvVars();
 
     /* حجم الخط: بنحرّك نفس مسار شيت «إعدادات القراءة» (اللي بيحفظ وبيعيد التموضع حول نفس الآية)،
        فالرقم اللي بيتعرض هنا هو نفس الرقم اللي في بكرة التطبيق (١٠٠٪ = الافتراضي). */
@@ -595,9 +639,26 @@
     function paintPop(pop, kind) {
       var v = pop.querySelector('[data-pop="val"]');
       if (!v) return;
-      if (kind === 'fs') { v.textContent = curFont() + '%'; return; }
-      var n = Math.round(curLh() * 100) / 100;
+      var tgt = pop.getAttribute('data-target') || 'text';
+      if (kind === 'fs') { v.textContent = (tgt === 'kjv' ? curKjvZ() : curFont()) + '%'; return; }
+      var n = tgt === 'kjv' ? curKjvL() : curLh();
+      n = Math.round(n * 100) / 100;
       v.textContent = String(n).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    }
+    function paintSeg(pop) {
+      var tgt = pop.getAttribute('data-target') || 'text';
+      [].forEach.call(pop.querySelectorAll('[data-seg]'), function (b) {
+        var on = b.getAttribute('data-seg') === tgt;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var kj = pop.querySelector('[data-seg="kjv"]');
+      if (!kj) return;
+      var on2 = kjvOnNow();
+      kj.disabled = !on2;
+      kj.setAttribute('aria-disabled', on2 ? 'false' : 'true');
+      kj.title = on2 ? '' : 'الترجمة مش ظاهرة';
     }
     /* المسار بيتفتح بره اللوحة على اليمين؛ لو مفيش مكان، على الشمال؛ وأي حال بيتقصّ جوّه
        الشاشة بـ٨px من كل ناحية. القياس بالبكسل من الشاشة نفسها، مش بخصائص منطقية. */
@@ -627,26 +688,52 @@
       pop.setAttribute('data-kind', kind);
       pop.setAttribute('role', 'group');
       pop.setAttribute('aria-label', kind === 'fs' ? 'حجم الخط' : 'تباعد الأسطر');
+      pop.setAttribute('data-target', 'text');
       pop.innerHTML =
+        '<div class="qs-pop-seg" role="tablist" aria-label="الهدف">' +
+        '<button type="button" class="qs-seg-b" data-seg="text" role="tab" aria-selected="true">النص</button>' +
+        '<button type="button" class="qs-seg-b" data-seg="kjv" role="tab" aria-selected="false">الترجمة</button>' +
+        '</div>' +
+        '<div class="qs-pop-ops">' +
         '<button type="button" class="qs-pop-b" data-pop="dec" aria-label="' + (kind === 'fs' ? 'أصغر' : 'أقل') + '">−</button>' +
         '<button type="button" class="qs-pop-v" data-pop="val" aria-label="إعادة الضبط"></button>' +
-        '<button type="button" class="qs-pop-b" data-pop="inc" aria-label="' + (kind === 'fs' ? 'أكبر' : 'أكثر') + '">+</button>';
+        '<button type="button" class="qs-pop-b" data-pop="inc" aria-label="' + (kind === 'fs' ? 'أكبر' : 'أكثر') + '">+</button>' +
+        '</div>';
       fab.appendChild(pop);
+      paintSeg(pop);
       placePop(pop, cellEl);
       paintPop(pop, kind);
       pop.addEventListener('click', function (ev) {
         var b = ev.target.closest('button');
         if (!b) return;
         ev.preventDefault(); ev.stopPropagation();
+        var seg = b.getAttribute('data-seg');
+        if (seg) {
+          if (seg === 'kjv' && !kjvOnNow()) return;
+          pop.setAttribute('data-target', seg);
+          paintSeg(pop); paintPop(pop, kind);
+          return;
+        }
         var a = b.getAttribute('data-pop');
+        var tgt = pop.getAttribute('data-target') || 'text';
         if (kind === 'fs') {
-          var v = curFont();
-          v = setFontPct(a === 'dec' ? v - 10 : (a === 'inc' ? v + 10 : 100));
-          toast('حجم الخط ' + v + '%');
+          if (tgt === 'kjv') {
+            var vz = a === 'val' ? 100 : curKjvZ() + (a === 'dec' ? -5 : 5);
+            toast('الترجمة ' + setKjvZ(vz) + '%');
+          } else {
+            var v = curFont();
+            v = setFontPct(a === 'dec' ? v - 10 : (a === 'inc' ? v + 10 : 100));
+            toast('حجم الخط ' + v + '%');
+          }
         } else {
-          var l = curLh();
-          l = setLh(a === 'dec' ? l - 0.1 : (a === 'inc' ? l + 0.1 : 1.4));
-          toast('التباعد ' + String(Math.round(l * 100) / 100));
+          if (tgt === 'kjv') {
+            var vl = a === 'val' ? 1.8 : curKjvL() + (a === 'dec' ? -0.1 : 0.1);
+            toast('تباعد الترجمة ' + String(Math.round(setKjvL(vl) * 100) / 100));
+          } else {
+            var l = curLh();
+            l = setLh(a === 'dec' ? l - 0.1 : (a === 'inc' ? l + 0.1 : 1.4));
+            toast('التباعد ' + String(Math.round(l * 100) / 100));
+          }
         }
         paintPop(pop, kind);
       });

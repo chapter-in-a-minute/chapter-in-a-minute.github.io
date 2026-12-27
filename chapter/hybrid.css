@@ -274,7 +274,11 @@ html[data-chreader="1"] [data-reader] .br-article { padding-inline: 14px !import
 /* الترجمة الإنجليزية بنفس حجم العربي (قاعدة أبونا) */
 [data-reader] .qs-v .kjvt {
   display: block; margin-top: .35em;
-  font-size: 1em !important; line-height: 1.8 !important;
+  /* ٢٧ ديسمبر ٢٠٢٦: حجم الترجمة وتباعدها بقوا مستقلّين تمامًا (--kjvz / --kjvl).
+     الأساس ٢٢٫٥px = نفس مقاس العربي عند ١٠٠٪، فالافتراضي لسه «الترجمة بنفس حجم العربي»،
+     وبعد كده تكبير العربي ما بيحرّكش الترجمة، وتكبير الترجمة ما بيحرّكش العربي. */
+  font-size: calc(22.5px * var(--kjvz, 100) / 100) !important;
+  line-height: var(--kjvl, 1.8) !important;
   color: #8B7563 !important; opacity: .95;
 }
 /* عناوين الأقسام: خط رفيع، مش صندوق */
