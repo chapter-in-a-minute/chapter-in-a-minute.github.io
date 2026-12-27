@@ -12,7 +12,7 @@
   var APP = 'chapter';
   var PREFIXES = ["ekhah-"];
   var SCOPE_PATH = '/chapter/';
-  var DEPS = ["/boot-guard.js", "/update-pill.js", "/build-watch.js", "/vcons.css?v=1", "/shared/pageturn.js", "/shared/pageturn.css", "/shared/ui/reader.css?v=chapter-reader-20261227-1235", "/shared/ui/reader.js?v=chapter-reader-20261227-1235"];
+  var DEPS = ["/boot-guard.js", "/update-pill.js", "/build-watch.js", "/vcons.css", "/shared/pageturn.js", "/shared/pageturn.css", "/shared/ui/reader.css", "/shared/ui/reader.js", "/sw-boot.js", "/v7.css", "/v7.js", "/shared/", "/fonts/"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -142,285 +142,300 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-'use strict';
-const BUILD = 'hf68-20261227-1657';
-const PREV = ['chapter-aq-full-20261218-2150', 'chapter-gold-card-20261218-2114', 'chapter-gold-card-20261218-2058', 'chapter-gold-card-20261218-1625', 'chapter-20261217-8209', 'chapter-20261215-2780', 'chapter-20261214-2690', 'chapter-20261214-2690', 'chapter-20261214-2690', 'chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-chapter-20261214-2690', 'ekhah-shell-f3a9d120', 'ekhah-shell-c658d419', 'ekhah-shell-a054b540', 'ekhah-shell-484cb474', 'ekhah-shell-400ae1f7', 'ekhah-shell-c4a8d03f', 'ekhah-shell-dcf0c7bd80', 'ekhah-shell-8e9c9d82cc', 'ekhah-shell-b72e8a9d61', 'ekhah-shell-0f03f25a68', 'ekhah-shell-00db468f60', 'ekhah-shell-15cfd9999c', 'ekhah-shell-33ad392764', 'ekhah-shell-58cf9b78', 'ekhah-shell-9f3c1e7b', 'ekhah-shell-4b848f95', 'ekhah-shell-5c7d1e02', 'ekhah-shell-5c7d1e03', 'ekhah-shell-b7d2e041', 'ekhah-shell-c41e8b07'];
-const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/chapter/",P=["ekhah-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
-const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
-/* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
-   المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
-async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-const SHELL = 'ekhah-shell-' + BUILD;
+/* ═══════════════════════════════════════════════════════════════════
+   نواة التخزين — النسخة المعيارية (٢٧ ديسمبر ٢٠٢٦)
+   القاعدة اللي بتحكم كل حاجة هنا:
+   • اسم الكاش = اسم البيلد بالظبط (CACHE = BUILD). مفيش كاش مشترك بين بيلدين.
+   • مفتاح كل ملف في الكاش = الـURL النهائي بالظبط، بالـ?v= بتاعه.
+     مفيش ignoreSearch في أي مكان: الـ?v= جزء من المفتاح، فملف اتغيّر
+     الـ?v= بتاعه مبقاش ليه أي مفتاح قديم يخدمه.
+   • التفعيل بيمسح كل كاش بتاع التطبيق ده مش البيلد الحالي، وبعدين clients.claim.
+   • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
+   • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
+   ═══════════════════════════════════════════════════════════════════ */
+const BUILD = 'chapter-20261227-2215';
+const CACHE = 'ekhah-shell-' + BUILD;                    /* اسم الكاش = اسم البيلد */
+const HOME = '/chapter/';
+const HOME_HTML = HOME + 'index.html';
+const OWN_PREFIXES = ['ekhah-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
+const KEEP = ['ch-bundles', 'ekhah-data', 'sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
+const SHELL = [
+  './', 'index.html', '/shared/sfx-flag.js', 'crit-reader.css?v=hf63-20261226-1055',
+  '/shared/ui/reader.css?v=chapter-reader-20261227-1235', '/build-watch.js?v=20261226-1700',
+  'splash/1290x2796.png', 'splash/1179x2556.png', 'splash/1284x2778.png',
+  'splash/1242x2688.png', 'splash/1170x2532.png', 'splash/1125x2436.png',
+  'splash/828x1792.png', 'splash/750x1334.png', 'splash/1536x2048.png', 'splash/1668x2388.png',
+  'splash/2048x2732.png', 'splash/1640x2360.png', 'splash/1620x2160.png',
+  'splash/1488x2266.png', 'sync.js?v=20261227-0320', 'manifest.webmanifest',
+  'icons/favicon-48.png', 'icons/apple-touch-icon.png', 'v2.css?v=hf63-20261226-1055',
+  'hybrid.css?v=20261227-1500', 'night-fix.css?v=chapter-20261225',
+  'ui-fix.css?v=hf68-20261227-1235', '/shared/ui/wheel.css?v=whl31-20261225-1225',
+  'wheels.css?v=chapter-20261225-0145', '/shared/ui/curtain-unified.css?v=cu9-20261225-2110',
+  '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
+  '/shared/ui/wheel.js?v=whl31-20261225-1225',
+  '/shared/ui/reader.js?v=chapter-reader-20261227-1235', 'hybrid.js?v=20261227-1510',
+  'app.js?v=20261227-1240', 'tools-extra.js?v=tlx1-20261226-1200',
+  'app-p4.js?v=chapter-p4-20261224-2150', 'appbar.js', '/boot-guard.js',
+  '/update-pill.js?v=20261226-1055', 'polish.js?v=chapter-20261221-0756', 'sfx/turn.mp3',
+  'sfx/turn.webm', 'sfx/turn.ogg', '/v7.js?v=chapter-20261224-0540', '/vcons.css?v=1',
+  'v2.css?v=chapter-20261224', 'crit-reader.css', 'aq.js', 'polish.js', 'tools-extra.js',
+  '/shared/pageturn.js', 'books-index.json', 'icons/icon-192.png',
+  '/update-pill.js?v=20261225-2340', 'fonts/naskh.woff2', 'fonts/cairo-arabic-700.woff2',
+  'fonts/cairo-latin-700.woff2', 'fonts/arefruqaa-arabic-700.woff2',
+  'fonts/arefruqaa-latin-700.woff2', 'fonts/noto-greek-700.woff2',
+  'fonts/noto-hebrew-700.woff2', 'fonts/almarai-700.woff2'
+];
+/* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
+const DEFER = [
+  'fonts/cairo-arabic-700.woff2', 'fonts/naskh.woff2', 'fonts/arefruqaa-arabic-700.woff2',
+  'sermons.json', 'books.json', 'data/read-in.json', 'data/reading-plan.json',
+  'bida3-data/index.json', 'bida3-data/refs.json', 'data/aq-chapter-map.json',
+  'bida3-data/items/adoptionism.json', 'bida3-data/items/aerius.json',
+  'bida3-data/items/anomoeanism.json', 'bida3-data/items/anthropomorphism.json',
+  'bida3-data/items/apollinarianism.json', 'bida3-data/items/arianism.json',
+  'bida3-data/items/docetism.json', 'bida3-data/items/donatism.json',
+  'bida3-data/items/ebionism.json', 'bida3-data/items/encratism.json',
+  'bida3-data/items/eutychianism.json', 'bida3-data/items/gnosticism.json',
+  'bida3-data/items/god-attributes.json', 'bida3-data/items/god-existence.json',
+  'bida3-data/items/god-incomprehensible.json', 'bida3-data/items/god-names.json',
+  'bida3-data/items/god-unity.json', 'bida3-data/items/iconoclasm.json',
+  'bida3-data/items/inc-annunciation.json', 'bida3-data/items/inc-sinless.json',
+  'bida3-data/items/inc-testimonies.json', 'bida3-data/items/inc-theotokos.json',
+  'bida3-data/items/inc-two-natures.json', 'bida3-data/items/incarnation.json',
+  'bida3-data/items/judaizing.json', 'bida3-data/items/macedonianism.json',
+  'bida3-data/items/manichaeism.json', 'bida3-data/items/marcionism.json',
+  'bida3-data/items/messalianism.json', 'bida3-data/items/millenarianism.json',
+  'bida3-data/items/modalism.json', 'bida3-data/items/monothelitism.json',
+  'bida3-data/items/montanism.json', 'bida3-data/items/nestorianism.json',
+  'bida3-data/items/novatianism.json', 'bida3-data/items/origenism.json',
+  'bida3-data/items/pelagianism.json', 'bida3-data/items/redemption.json',
+  'bida3-data/items/simony.json', 'bida3-data/items/spirit.json',
+  'bida3-data/items/tri-creed.json', 'bida3-data/items/tri-father.json',
+  'bida3-data/items/tri-son.json', 'bida3-data/items/tri-spirit.json',
+  'bida3-data/items/tri-unity.json', 'bida3-data/items/trinity.json', 'books.json',
+  'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png',
+  'icons/hero.webp', 'icons/icon-192.webp', 'data/bundle/hashes.json',
+  'fonts/cairo-latin-700.woff2', 'fonts/arefruqaa-latin-700.woff2',
+  'fonts/noto-hebrew-700.woff2', 'fonts/noto-greek-700.woff2', 'data/bundle/kjv-1.json.gz',
+  'data/bundle/kjv-2.json.gz', 'data/bundle/kjv-3.json.gz', 'data/bundle/kjv-4.json.gz',
+  'data/bundle/kjv-5.json.gz', 'data/bundle/kjv-6.json.gz', 'data/bundle/kjv-7.json.gz'
+];
+/* بيانات المحتوى: كاش مستقل عن البيلد، والشبكة الأول عشان التحديث اليومي يوصل. */
+const DATA_CACHE = 'ekhah-data';
+async function dataAsset(req, url) {
+  var hit = null;
+  try { var d = await caches.open(DATA_CACHE); hit = await d.match(req); } catch (e) { }
+  if (!hit) hit = await shellGet(req);
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return hit || emptyRes('application/json; charset=utf-8');
+  }
+  try {
+    var res = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
+    if (res && res.ok && res.type === 'basic') {
+      try { var d2 = await caches.open(DATA_CACHE); await d2.put(req, res.clone()); } catch (e) { }
+      return res;
+    }
+  } catch (e) { }
+  return hit || emptyRes('application/json; charset=utf-8');
+}
 
-/* b17: طلب متجاوز لكاش المتصفح والـCDN. البيلد بيتحط في الاستعلام عشان النسخة
-   الجديدة توصل أول فتحة على النت، والكاش يفضل احتياطي أوفلاين. */
+const NAV_MS = 2500;                       /* مهلة التنقّل قبل ما نرجع الكاش */
+
 function bustReq(req) {
   var u = req.url, sep = u.indexOf('?') < 0 ? '?' : '&';
   return new Request(u + sep + 'b=' + encodeURIComponent(BUILD), { cache: 'no-store' });
 }
-const FILES = ['/shared/sfx-flag.js', '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/ui/wheel.js?v=whl31-20261225-1225', 'hybrid.js?v=20261227-1510', 'app-p4.js?v=chapter-p4-20261224-2150', 'hybrid.css?v=20261227-1500', 'night-fix.css?v=chapter-20261225', 'ui-fix.css?v=hf68-20261227-1235', '/shared/ui/wheel.css?v=whl31-20261225-1225', 'wheels.css?v=chapter-20261225-0145', '/shared/ui/curtain-unified.css?v=cu9-20261225-2110', '/vcons.css?v=1','./', 'index.html', 'v2.css?v=chapter-20261224', 'crit-reader.css', 'sync.js?v=20261227-0320', 'app.js?v=20261227-1240', 'aq.js', 'appbar.js', 'polish.js', 'tools-extra.js', '/shared/pageturn.js', '/shared/ui/reader.css?v=chapter-reader-20261227-1235', '/shared/ui/reader.js?v=chapter-reader-20261227-1235', 'sfx/turn.mp3', 'sfx/turn.ogg', 'sfx/turn.webm', 'books-index.json', 'manifest.webmanifest', 'icons/icon-192.png', '/boot-guard.js', '/update-pill.js?v=20261225-2340', '/build-watch.js?v=20261226-1700',
-  /* ٢٢ ديسمبر ٢٠٢٦ (أوفلاين): ch4/ch5/pageturn والخطوط كانت بتفشل أوفلاين — التنسيق والتقليب والخطوط مش بتظهر */
-  'fonts/naskh.woff2', 'fonts/cairo-arabic-700.woff2', 'fonts/cairo-latin-700.woff2', 'fonts/arefruqaa-arabic-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/noto-greek-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/almarai-700.woff2'];
-const LATE = ['fonts/cairo-arabic-700.woff2', 'fonts/naskh.woff2', 'fonts/arefruqaa-arabic-700.woff2', 'sermons.json', 'books.json', 'data/read-in.json', 'data/reading-plan.json', 'bida3-data/index.json', 'bida3-data/refs.json', 'data/aq-chapter-map.json'];
-const REST = ['bida3-data/items/adoptionism.json', 'bida3-data/items/aerius.json', 'bida3-data/items/anomoeanism.json', 'bida3-data/items/anthropomorphism.json', 'bida3-data/items/apollinarianism.json', 'bida3-data/items/arianism.json', 'bida3-data/items/docetism.json', 'bida3-data/items/donatism.json', 'bida3-data/items/ebionism.json', 'bida3-data/items/encratism.json', 'bida3-data/items/eutychianism.json', 'bida3-data/items/gnosticism.json', 'bida3-data/items/god-attributes.json', 'bida3-data/items/god-existence.json', 'bida3-data/items/god-incomprehensible.json', 'bida3-data/items/god-names.json', 'bida3-data/items/god-unity.json', 'bida3-data/items/iconoclasm.json', 'bida3-data/items/inc-annunciation.json', 'bida3-data/items/inc-sinless.json', 'bida3-data/items/inc-testimonies.json', 'bida3-data/items/inc-theotokos.json', 'bida3-data/items/inc-two-natures.json', 'bida3-data/items/incarnation.json', 'bida3-data/items/judaizing.json', 'bida3-data/items/macedonianism.json', 'bida3-data/items/manichaeism.json', 'bida3-data/items/marcionism.json', 'bida3-data/items/messalianism.json', 'bida3-data/items/millenarianism.json', 'bida3-data/items/modalism.json', 'bida3-data/items/monothelitism.json', 'bida3-data/items/montanism.json', 'bida3-data/items/nestorianism.json', 'bida3-data/items/novatianism.json', 'bida3-data/items/origenism.json', 'bida3-data/items/pelagianism.json', 'bida3-data/items/redemption.json', 'bida3-data/items/simony.json', 'bida3-data/items/spirit.json', 'bida3-data/items/tri-creed.json', 'bida3-data/items/tri-father.json', 'bida3-data/items/tri-son.json', 'bida3-data/items/tri-spirit.json', 'bida3-data/items/tri-unity.json', 'bida3-data/items/trinity.json', 'books.json', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-48.png', 'icons/hero.webp','icons/icon-192.webp','data/bundle/hashes.json', 'fonts/cairo-latin-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/noto-greek-700.woff2', 'data/bundle/kjv-1.json.gz', 'data/bundle/kjv-2.json.gz', 'data/bundle/kjv-3.json.gz', 'data/bundle/kjv-4.json.gz', 'data/bundle/kjv-5.json.gz', 'data/bundle/kjv-6.json.gz', 'data/bundle/kjv-7.json.gz'];
-const nf=(req,c,key)=>new Promise(res=>{let done=false;const t=setTimeout(()=>c.match(key).then(h=>{if(h&&!done){done=true;res(h)}}),3000);fetch(req).then(r=>{if(done)return;done=true;clearTimeout(t);if(r&&r.ok){c.put(key,r.clone());res(r)}else c.match(key).then(h=>res(h||r))}).catch(()=>{clearTimeout(t);c.match(key).then(h=>{if(!done){done=true;res(h||Response.error())}})})});
-/* ===== إصدارات الملفات (٢١ ديسمبر ٢٠٢٦) =====
-   المشكلة: اسم الكاش كان بيتغير مع كل بصمة، فكل نشر بيمسح الكاش القديم وينزّل الموقع كله تاني.
-   الحل: مانيفست بصمات (revision-manifest.json). عند التثبيت بنقارن بصمة كل ملف بالنسخة اللي
-   في الكاش القديم: لو زيها بننقلها للكاش الجديد من غير شبكة، وبننزّل بس اللي بصمته اتغيرت
-   أو مش موجود. مسح الكاش القديم بيحصل بعد الترحيل (في activate). */
-const REV_FILE = 'revision-manifest.json';
-let __REV = null, __OLDS = null;
-async function revMap() {
-  if (__REV !== null) return __REV;
-  try {
-    const r = await fetch(REV_FILE + '?b=' + encodeURIComponent(BUILD), { cache: 'reload' });
-    __REV = (r && r.ok) ? (((await r.json()) || {}).files || null) : null;
-  } catch (e) { __REV = null; }
-  return __REV;
+function offline() {
+  return new Response(OFFLINE_HTML, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
-async function sha256Hex(buf) {
-  const d = await crypto.subtle.digest('SHA-256', buf);
-  return Array.from(new Uint8Array(d)).map(b => ('0' + b.toString(16)).slice(-2)).join('');
+function emptyRes(type) {
+  return new Response('', { status: 504, statusText: 'offline', headers: { 'Content-Type': type } });
 }
-async function oldCaches(prefix) {
-  if (__OLDS) return __OLDS;
-  const out = [];
-  for (const k of await caches.keys()) {
-    if (k.indexOf(prefix) !== 0 || k === SHELL) continue;
-    try { out.push(await caches.open(k)); } catch (e) { }
-  }
-  __OLDS = out;
-  return out;
+function isHtml(res) {
+  try { return ((res.headers.get('Content-Type') || '').toLowerCase().indexOf('text/html') === 0); } catch (e) { return false; }
 }
-async function revPut(c, f, prefix) {
-  const rev = await revMap();
-  let want = null;
-  if (rev) { try { want = rev[new URL(f, self.registration.scope).pathname]; } catch (e) { } }
-  if (want) {
-    for (const oc of await oldCaches(prefix)) {
-      try {
-        const hit = await oc.match(new Request(f), { ignoreSearch: true });
-        if (!hit || !hit.ok) continue;
-        const buf = await hit.clone().arrayBuffer();
-        if ((await sha256Hex(buf)) !== want) continue;
-        await c.put(new Request(f), new Response(buf, { status: 200, statusText: 'OK', headers: hit.headers }));
-        return 'kept';
-      } catch (e) { }
-    }
-  }
-  try {
-    const r = await fetch(new Request(f, { cache: 'reload' }));
-    if (r && r.ok) { await c.put(new Request(f), r.clone()); return 'net'; }
-  } catch (e) { }
-  return 'fail';
+function later(ms, v) { return new Promise(function (r) { setTimeout(function () { r(v); }, ms); }); }
+function fresh(req) { return new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }); }
+function ownName(n) {
+  for (var i = 0; i < OWN_PREFIXES.length; i++) if (String(n).indexOf(OWN_PREFIXES[i]) === 0) return true;
+  return false;
+}
+function isHomeUrl(url) { return url.pathname === HOME || url.pathname === HOME_HTML; }
+
+/* (٣) القراءة من كاش البيلد بمفتاح بالظبط — من غير ignoreSearch */
+async function shellGet(key) {
+  try { var c = await caches.open(CACHE); return (await c.match(key)) || null; } catch (e) { return null; }
+}
+async function shellPut(key, res) {
+  try { var c = await caches.open(CACHE); await c.put(key, res); } catch (e) { }
+}
+async function shellOf() { return (await shellGet(HOME_HTML)) || (await shellGet(HOME)); }
+
+/* (١) المسح: كل كاش بتاع التطبيق ده ومش البيلد الحالي بيتشال.
+   كاشات التطبيقات التانية على نفس الأصل عمرها ما بتتلمس، والكاشات اللي في KEEP بتفضل. */
+async function sweep() {
+  var keep = [CACHE].concat(KEEP);
+  var names = await caches.keys();
+  await Promise.all(names.map(function (n) {
+    if (keep.indexOf(n) >= 0) return null;
+    if (!ownName(n)) return null;
+    return caches.delete(n).catch(function () { return false; });
+  }));
 }
 
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(async c => {
-  /* الموجة ١ (٢٧ ديسمبر ٢٠٢٦ — قياس الأداء): التثبيت بقى ٨ ملفات حرجة بس، والباقي بعد ٣٠ ثانية
-     بحد توازي ٢، والمانيفست وحزمة تكوين ١ بعد ٩٠ ثانية. السبب: الحلقة المتسلسلة على ٣٤ ملف
-     كانت بتزاحم طلبات الفتح الأولى (القياس: تثبيت لسه شغال بعد ١٠٧ ثانية على شبكة بطيئة). */
-  await c.add(new Request('index.html', { cache: 'reload' })).catch(() => 0);
-  const CRIT = ['crit-reader.css', 'v2.css?v=chapter-20261224', 'app.js?v=20261227-1240',
-    'sync.js?v=20261227-0320', '/shared/ui/reader.css?v=chapter-reader-20261227-1235',
-    '/shared/ui/reader.js?v=chapter-reader-20261227-1235', 'books-index.json', 'fonts/naskh.woff2',
-    /* ٢٧ ديسمبر ٢٠٢٦: شريط علوي/تلميع ناقصين في أول دقيقة = عيب ظاهر أوفلاين — دول جزء من الشاشة */
-    'appbar.js', 'polish.js'];
-  for (const f of CRIT) { await revPut(c, f, 'ekhah-shell-').catch(() => 0); }
-  const rest = FILES.filter(f => f !== 'index.html' && CRIT.indexOf(f) < 0);
-  const two = async (list) => { for (let i = 0; i < list.length; i += 2) { await Promise.all(list.slice(i, i + 2).map(f => revPut(c, f, 'ekhah-shell-').catch(() => 0))); } };
-  setTimeout(() => { two(rest); }, 30000);
-  setTimeout(() => { two(LATE); }, 60000);
-  setTimeout(() => { (async () => {
-    try {
-      const mf = await (await fetch('data/bundle/manifest.json', { cache: 'no-store' })).json();
-      await c.add(new Request('data/bundle/manifest.json', { cache: 'reload' })).catch(() => 0);
-      const want = ['chapter-gen-1', 'chmeta-1'];
-      for (const id of want) {
-        const b = (mf.bundles || []).find(x => x.id === id);
-        if (b) await c.add(new Request('data/bundle/' + b.id + '.json.gz?v=' + b.hash, { cache: 'reload' })).catch(() => 0);
-      }
-    } catch (e) { }
-  })(); }, 90000);
-})); });
-self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
-/* حرس القشرة (١٤ ديسمبر): ممنوع يمسح كاش قديم قبل ما يتأكد إن كاش البيلد الجديد فيه index.html.
-   لو الجديد فاضي (تثبيت والجهاز أوفلاين أو النت ضعيف) بينقل القشرة من أحدث كاش قديم الأول،
-   عشان التنقّل ما يقعش على صفحة «التطبيق ما فتحش صح» زي ما حصل فعلًا على أجهزة المستخدمين. */
-async function __shellGuard() {
+/* حرس القشرة (١٤ ديسمبر ٢٠٢٦): ممنوع نمسح كاش قديم قبل ما نتأكد إن كاش البيلد الجديد
+   فيه صفحة البيت. لو التثبيت رجع ناقص (نت ضعيف/أوفلاين) بننقل القشرة من أحدث كاش قديم
+   الأول، عشان التنقّل ما يقعش على صفحة «التطبيق ما فتحش صح». */
+async function shellGuard() {
   try {
-    const cur = await caches.open(SHELL);
-    if ((await cur.match('index.html', { ignoreSearch: true })) || (await cur.match('./', { ignoreSearch: true }))) return true;
-    const olds = (await caches.keys()).filter(k => k.indexOf('ekhah-shell-') === 0 && k !== SHELL);
-    for (const k of olds) {
+    if (await shellOf()) return true;
+    var olds = (await caches.keys()).filter(function (k) { return ownName(k) && k !== CACHE; });
+    for (var i = 0; i < olds.length; i++) {
       try {
-        const oc = await caches.open(k);
-        for (const rq of await oc.keys()) { try { const v = await oc.match(rq); if (v && v.ok) await cur.put(rq, v); } catch (e) { } }
+        var oc = await caches.open(olds[i]);
+        var keys = await oc.keys();
+        for (var j = 0; j < keys.length; j++) {
+          try { var v = await oc.match(keys[j]); if (v && v.ok) await shellPut(keys[j], v); } catch (e) { }
+        }
       } catch (e) { }
-      if (await cur.match('index.html', { ignoreSearch: true })) return true;
+      if (await shellOf()) return true;
     }
     return false;
   } catch (e) { return false; }
 }
-self.addEventListener('activate', e => {
-  e.waitUntil((async () => {
-    await __shellGuard();
-    for (const k of await caches.keys()) if (k.startsWith('ekhah-shell-') && k !== SHELL) await caches.delete(k);
-    /* الموجة ٢ (٢٧ ديسمبر ٢٠٢٦): كاش المانيفست مربوط ببصمة البيلد — بنشيل أي نسخة ببصمة قديمة */
-    try {
-      const dc = await caches.open('ch-bundles');
-      for (const rq of await dc.keys()) {
-        if (rq.url.indexOf('data/bundle/manifest.json') < 0) continue;
-        if (rq.url.indexOf('b=' + encodeURIComponent(BUILD)) < 0) await dc.delete(rq);
-      }
-    } catch (e) { }
-    await self.clients.claim();
-  })());
 
-  /* 18 ديسمبر 2026: التحكم في الصفحات بعد التنظيف والتحميل المسبق */
-  try { e.waitUntil(self.clients.claim()); } catch (err) { }
-});
-
-/* إصلاح ذاتي للقشرة: iOS بيمسح الكاش من غير ما يمسح الـSW. لو التنقل لقى القشرة ناقصة،
-   بنعيد تعبئتها مرة واحدة. العلامة بتتحفظ في كاش منفصل (sw-heal) وبتتشال بعد النجاح،
-   فمفيش تكرار في كل تنقل — ولو الكاش اتمسح تاني، العلامة بتكون اتمسحت معاه فيشتغل تاني. */
-let healing = false;
+/* إصلاح ذاتي للقشرة: iOS بيمسح الكاش من غير ما يمسح الـSW. لو التنقّل لقى القشرة ناقصة،
+   بنعيد تعبئتها مرة واحدة كل ٦ ساعات (العلامة في كاش sw-heal اللي في KEEP). */
+var healing = false;
 async function healShell() {
   if (healing) return;
   healing = true;
   try {
-    const c = await caches.open(SHELL);
-    const has = (await c.match('index.html', { ignoreSearch: true })) || (await c.match('./', { ignoreSearch: true }));
-    if (has) return;
-    const fc = await caches.open('sw-heal');
-    const flag = 'ekhah-2b7d5e10c4';
-    const prev = await fc.match(flag);
-    const last = prev ? +(await prev.text() || 0) : 0;
+    if (await shellOf()) return;
+    var fc = await caches.open('sw-heal');
+    var flag = 'heal-' + BUILD;
+    var prev = await fc.match(flag);
+    var last = prev ? +(await prev.text() || 0) : 0;
     if (last && Date.now() - last < 6 * 3600e3) return;
     await fc.put(flag, new Response(String(Date.now())));
-    try {
-      const c2 = await caches.open(SHELL);
-      await Promise.all(FILES.map(u => c2.add(new Request(u, { cache: 'no-cache' })).catch(() => 0)));
-    } catch (e) { }
+    var c = await caches.open(CACHE);
+    await Promise.all(SHELL.map(function (u) { return c.add(new Request(u, { cache: 'no-cache' })).catch(function () { }); }));
   } catch (e) { } finally { healing = false; }
 }
 
-/* التنقل: شبكة بس بتايم أوت — لو الـfetch علّق (مش رفض) بنروح للكاش،
-   بدل ما الصفحة تقعد على الشاشة اللي قبلها للأبد. نفس نمط katamares. */
-function navTO(req) {
-  const cached = () => caches.open(SHELL).then(c => c.match('index.html', { ignoreSearch: true })
-    .then(h => h || c.match('./')).then(h => h || offline()));
-  return Promise.race([
-    fetch(bustReq(req)).then(r => {
-      if (r && r.ok) { const cp = r.clone(), cp2 = r.clone(); caches.open(SHELL).then(c => { c.put('index.html', cp).catch(() => { }); c.put('./', cp2).catch(() => { }); }).catch(() => { }); }
-      return r;
-    }),
-    new Promise(res => setTimeout(() => res(null), 1200))
-  ]).then(r => r || cached()).catch(() => cached());
+/* (٤) التثبيت: القشرة بالـURLs النهائية بالظبط، وكل ملف لوحده (ملف ناقص مايفشلش التثبيت كله) */
+self.addEventListener('install', function (e) {
+  e.waitUntil((async function () {
+    var c = await caches.open(CACHE);
+    await Promise.all(SHELL.map(function (u) {
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () { });
+    }));
+    await shellGuard();
+
+    /* (٢) skipWaiting بعد ما القشرة خلصت — shield بيأجّلها لآخر التثبيت */
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('message', function (e) {
+  try { if (e.data === 'skip' || (e.data && e.data.type === 'SKIP_WAITING')) self.skipWaiting(); } catch (x) { }
+});
+
+/* (١+٢) التفعيل: حرس القشرة، مسح كل كاش مش البيلد الحالي، وبعدين التحكم في الصفحات */
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    await shellGuard();
+    await sweep();
+    await self.clients.claim();
+    /* الملفات الكبيرة بعد التفعيل بهدوء */
+    try { e.waitUntil(warmDefer()); } catch (x) { }
+  })());
+});
+
+/* فحص البيلد (build-watch): لازم يقرأ الشبكة مش الكاش، والرد الطازة بيصلّح القشرة تحت مفتاحيها */
+async function buildProbe(req, url) {
+  try {
+    var n = await fetch(fresh(req));
+    if (n && n.ok && isHtml(n) && isHomeUrl(url)) {
+      await shellPut(HOME_HTML, n.clone());
+      await shellPut(HOME, n.clone());
+    }
+    return n;
+  } catch (e) {
+    var h = await shellOf();
+    return h || emptyRes('text/html; charset=utf-8');
+  }
 }
 
-self.addEventListener('fetch', e => {
-  const req = e.request;
+/* (٥) التنقّل: شبكة-الأول، والكاش بديل. أوفلاين: الكاش على طول من غير محاولة شبكة. */
+async function navigation(req) {
+  var cached = await shellOf();
+  if (!cached) healShell();
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return cached || offline();
+  var net = fetch(bustReq(req)).then(function (r) {
+    if (r && r.ok && isHtml(r)) {
+      shellPut(HOME_HTML, r.clone());
+      shellPut(HOME, r.clone());
+    }
+    return r;
+  }).catch(function () { return null; });
+  if (!cached) {
+    var only = await net;
+    return (only && only.ok) ? only : offline();
+  }
+  var winner = await Promise.race([net, later(NAV_MS, null)]);
+  if (winner && winner.ok) return winner;
+  return cached || offline();
+}
+
+/* الملفات: الكاش بمفتاحه بالظبط، والشبكة لو المفتاح مش موجود.
+   البيلد الجديد = كاش جديد = تنزيل، فالملفات اللي في الكاش مضمونة إنها بتاعة البيلد ده. */
+async function asset(req, url) {
+  var c;
+  try { c = await caches.open(CACHE); } catch (e) { return emptyRes('text/plain; charset=utf-8'); }
+  var hit = null;
+  try { hit = await c.match(req); } catch (e) { }
+  if (hit) return hit;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return missFor(url);
+  try {
+    var res = await fetch(fresh(req));
+    if (res && res.ok && res.type === 'basic') {
+      try { await c.put(req, res.clone()); } catch (e) { }
+      return res;
+    }
+  } catch (e) { }
+  return missFor(url);
+}
+function missFor(url) {
+  var p = url.pathname;
+  if (/\.css$/i.test(p)) return emptyRes('text/css; charset=utf-8');
+  if (/\.m?js$/i.test(p)) return emptyRes('text/javascript; charset=utf-8');
+  if (/\.json$/i.test(p)) return emptyRes('application/json; charset=utf-8');
+  if (/\.webmanifest$/i.test(p)) return emptyRes('application/manifest+json; charset=utf-8');
+  if (/\.(woff2?|ttf|otf)$/i.test(p)) return emptyRes('font/woff2');
+  if (/\.(png|webp|jpe?g|gif|svg|ico)$/i.test(p)) return emptyRes('image/png');
+  if (/\.html$/i.test(p)) return offline();
+  return emptyRes('application/octet-stream');
+}
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+  var url;
+  try { url = new URL(req.url); } catch (x) { return; }
   if (url.origin !== location.origin) return;
-  /* ٢٥ ديسمبر ٢٠٢٦: فحص البيلد لازم يقرأ الشبكة مش الكاش — وبما إن الرد HTML طازة،
-     بنصلّح بيه نسخة القشرة تحت المفتاحين (index.html و'./') فأي إدخال قديم يتمسح. */
-  if (req.headers.get('X-Build-Check') === '1') {
-    e.respondWith(fetch(new Request(req.url, { cache: 'no-store' })).then(function (n) {
-      if (n && n.ok) {
-        var a = n.clone(), b = n.clone();
-        caches.open(SHELL).then(function (c) { c.put('index.html', a).catch(function () { }); c.put('./', b).catch(function () { }); }).catch(function () { });
-      }
-      return n;
-    }).catch(function () {
-      return caches.open(SHELL).then(function (c) { return c.match('index.html', { ignoreSearch: true }); }).then(function (h) { return h || Response.error(); });
-    }));
-    return;
-  }
-    /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
-    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261225-2340','/build-watch.js?v=20261226-1700','/v7.css','/v7.js'].indexOf(url.pathname) >= 0) {
-      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).then(function (r) {
-        try { var hd = new Headers(r.headers); hd.set('X-SW-Shared', '1'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: hd }); } catch (x) { return r; }
-      }).catch(function () { return fetch(e.request); }));
-      return;
-    }
-  /* navigator.onLine مش موجود في بيئة الاختبار الوهمية (sw-test) — بنحسبه بأمان */
-  const netUp = !(typeof navigator !== 'undefined' && navigator.onLine === false);
-  /* ٢٢ ديسمبر ٢٠٢٦: الـfallback كان بيرجّع index.html لأي أصل مش في الكاش (CSS/JS/خط) —
-     فالمتصفح كان بيرفضهم. القشرة بتتخدم للتنقّل بس؛ أي أصل تاني يفشل بنظافة. */
-  const shell = () => caches.open(SHELL).then(c => c.match(req, { ignoreSearch: true }).then(h => h || (req.mode === 'navigate' ? c.match('index.html', { ignoreSearch: true }) : null)));
-  /* مانيفست الحزم: شبكة الأول وقت وجود نت (نسخة جديدة توصل)، وكاش على طول أوفلاين */
-  if (/\/data\/bundle\/manifest\.json$/.test(url.pathname)) {
-    if (!netUp) {
-      /* ٢١ ديسمبر ٢٠٢٦: المانيفست كمان بيتاخد من الكاش العام بتاع «بيت أبويا» لو مش موجود هنا */
-      e.respondWith(caches.open('ch-bundles').then(c => c.match(req, { ignoreSearch: true }))
-        .then(r => r || caches.match(req, { ignoreSearch: true })).then(r => r || Response.error()));
-      return;
-    }
-    e.respondWith(fetch(new Request(req.url, { cache: 'no-store' }))
-      .then(r => { if (r && r.ok) { const cp = r.clone(); caches.open('ch-bundles').then(c => c.put(req, cp)).catch(() => { }); } return r; })
-      .catch(() => caches.open('ch-bundles').then(c => c.match(req, { ignoreSearch: true }))
-        .then(r => r || caches.match(req, { ignoreSearch: true })).then(r => r || Response.error())));
-    return;
-  }
-  /* حزم المحتوى: كاش دائم أولًا (sync.js بيخزّنها في ch-bundles) — أوفلاين كامل.
-     التخزين هنا مش بيعمل clone على جسم متدفق: ده كان بيكسر الرد في كروم. */
-  if (/\/data\/bundle\//.test(url.pathname)) {
-    /* ٢١ ديسمبر ٢٠٢٦: التحميل الكامل في «بيت أبويا» بيخزّن في كاش عام hub-offline-v1.
-       لو الحزمة مش في ch-bundles، بندوّر في الكاش العام قبل ما نرجّع فشل أوفلاين. */
-    e.respondWith(caches.open('ch-bundles').then(c => c.match(req))
-      .then(r => r || caches.match(req, { ignoreSearch: true })
-        .then(g => g || (netUp ? fetch(req).catch(() => caches.match(req, { ignoreSearch: true }).then(x => x || Response.error())) : Response.error()))));
-    return;
-  }
-  /* بقية ملفات المحتوى (التفسير إصحاح بإصحاح · الخلفيات · الملخصات · كروت الكلمات · الموسوعة):
-     كاش دائم أولًا، والشبكة لو مش موجودة. كده أي ملف اتقرأ مرة بيفضل شغال أوفلاين. */
-  if (/\/data\//.test(url.pathname)) {
-    /* ٢٠ ديسمبر ٢٠٢٦ (أوفلاين): data/reading-plan.json وdata/read-in.json بيتخزّنوا في كاش القشرة
-       (قايمة LATE)، والفرع ده كان بيدوّر في ekhah-data بس — فرجعوا ٥٠٤ أوفلاين وسطرين
-       «عهد قديم / عهد جديد» في كارطة اقرأ اليوم غابوا. بقى بيدوّر في كل الكاشات الأول. */
-    e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => {
-      if (hit) return hit;
-      if (!netUp) return Response.error();
-      return caches.open('ekhah-data').then(c => c.match(req).then(hit0 => {
-      if (hit0) return hit0;
-      return fetch(req).then(n => {
-        if (!n || !n.ok) return n;
-        return n.arrayBuffer().then(buf => {
-          try { c.put(req, new Response(buf, { status: n.status, headers: n.headers })).catch(() => { }); } catch (e) { }
-          return new Response(buf, { status: n.status, statusText: n.statusText, headers: n.headers });
-        });
-      });
-      }));
-    }));
-    return;
-  }
-  /* عظات القناة (١٩ ديسمبر ٢٠٢٦): شبكة الأول في كل فتحة — الملف بيتحدّث يوميًا في الريبو،
-     والكاش الدائم كان بيحجب الجديد للأبد. أوفلاين: آخر نسخة مخزّنة. */
-  if (/\/sermons\.json$/.test(url.pathname)) {
-    e.respondWith(caches.open('ekhah-data').then(c => fetch(new Request(req.url, { cache: 'no-store' }))
-      .then(n => { if (n && n.ok) { const cp = n.clone(); c.put(req, cp).catch(() => { }); } return n; })
-      .catch(() => c.match(req, { ignoreSearch: true }).then(h => h || Response.error()))));
-    return;
-  }
-  /* التنقل: القشرة من الكاش فورًا (صفر طلبات)، والشبكة بس لو الكاش فاضي (بيلد جديد) */
-  if (req.mode === 'navigate') {
-    healShell();
-    /* ١٩ ديسمبر ٢٠٢٦ (قرار المالك): التنقل بقى **شبكة الأول** بمهلة ١.٢ ثانية، والكاش بديل فوري.
-       السبب: الكاش-الأول كان بيخلي الجهاز المثبَّت يفضل على البيلد القديم لحد ما الـSW نفسه يتحدّث،
-       فالتحديث يوصل متأخر أو ما يوصلش. دلوقتي أول فتحة بتروح للشبكة (index.html بيبقى طازة دايمًا)
-       وأوفلاين أو شبكة بطيئة بيرجع للكاش على طول — مفيش انتظار ومفيش شاشة فاضية. */
-    e.respondWith(netUp ? navTO(req) : caches.open(SHELL).then(c => c.match('index.html', { ignoreSearch: true })
-      .then(h => h || c.match('./')).then(h => h || offline())));
-    return;
-  }
-  /* الكود وbooks.json: الكاش الأول (الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = تنزيل) */
-  /* ٢٧ ديسمبر ٢٠٢٦ (عطل «إصحاح لا يستجيب» — شاشة بيضا):
-     كان هنا ignoreSearch:true، فطلب app.js?v=<جديد> كان بيتلقط على app.js?v=<قديم> المخزّن،
-     والتطبيق كان بيشتغل بـHTML جديد + JS قديم. ممنوع ignoreSearch على أصل متنسّخ:
-     المفتاح لازم يطابق الـURL كامل بالـquery، ولو الـ?v= مختلف → مفيش مطابقة → شبكة.
-     لو الشبكة فشلت، بنرجّع فشل نظيف بدل نسخة من إصدار تاني. */
-  e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r
-    || (netUp ? fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()).catch(() => { }); return n; }).catch(() => Response.error()) : Response.error()))));
+
+  /* ٢٥ ديسمبر ٢٠٢٦: فحص البيلد لازم يقرأ الشبكة — الـSW كان بيرد من الكاش،
+     فالمقارنة تبقى «قديم × قديم» والجهاز يعلق على بيلد قديم. */
+  var probe = false;
+  try {
+    probe = req.headers.get('X-Build-Check') === '1' || req.cache === 'no-store' ||
+      req.cache === 'reload' || req.cache === 'no-cache';
+  } catch (x) { }
+  if (probe) { e.respondWith(buildProbe(req, url)); return; }
+
+  if (req.mode === 'navigate') { e.respondWith(navigation(req)); return; }
+  /* بيانات المحتوى: الشبكة الأول دايمًا (بتتحدّث من غير بيلد)، والكاش احتياطي أوفلاين. */
+  if (url.pathname.indexOf('/data/') !== -1 || url.pathname.indexOf('/bida3-data/') !== -1) { e.respondWith(dataAsset(req, url)); return; }
+  e.respondWith(asset(req, url));
 });
