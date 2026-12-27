@@ -29,10 +29,10 @@ setTimeout(chk,120);})();</script>
 <script>/* perf: on a reader route the two critical stylesheets are external now, so ask for them
    at the very top (they overlap the HTML download) and reuse them when the blocking links are written. */
 if ((location.hash || '').replace(/^#\/?/, '') !== '') {
-  document.write('<link rel="preload" as="style" href="crit-reader.css?v=chapter-20261227-2315">');
+  document.write('<link rel="preload" as="style" href="crit-reader.css?v=chapter-20261228-0030">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-20261227-1235">');
 }</script>
-<meta name="app-build" content="chapter-20261227-2315">
+<meta name="app-build" content="chapter-20261228-0030">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -3320,12 +3320,12 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
    فتحة مباشرة على إصحاح/سفر/بحث (رابط محفوط أو مشارك) بتحتاج الملف الكامل قبل الرسم،
    وإلا القراية بتترسم ناقصة وبتترتب مرة تانية لما توصل (ازاحة كبيرة). البيت مابيتأثرش. */
 if(false)
-document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-20261227-2315">');
+document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-20261228-0030">');
 document.write('<link rel="stylesheet" href="hybrid.css?v=20261227-1500">');
 </script>
 <script>/* perf: reader-critical CSS is now an external file. Reader routes load it before paint in the same cascade slot; home loads it after first paint. */
 (function () {
-  var u = 'crit-reader.css?v=chapter-20261227-2315';
+  var u = 'crit-reader.css?v=chapter-20261228-0030';
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h !== '') { document.write('<link rel="stylesheet" id="crit-reader" href="' + u + '">'); return; }
   function slot() {
@@ -3365,6 +3365,11 @@ document.write('<link rel="stylesheet" href="hybrid.css?v=20261227-1500">');
 
 <link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="/shared/ui/curtain-unified.css?v=cu9-20261225-2110">
 <script src="/shared/ui/curtain-unified.js?v=cu9-20261225-2110" defer></script>
+<style id="ov-flat-css">/* ٢٨ ديسمبر ٢٠٢٦: العنوان الفرعي جوه كارت القسم (مفيش أكورديون متداخل) */
+.ovsh{margin:14px 0 6px;font:800 15px/1.45 "BCX Amiri","Geeza Pro",system-ui,sans-serif;color:#6E1A24}
+.ovsh:first-child{margin-top:2px}
+html[data-theme="dark"] .ovsh{color:#e8c88a}</style>
+<script src="ch-more.js?v=chapter-20261228-0030" defer></script>
 </head>
 <body>
 <!-- ٢٧ ديسمبر ٢٠٢٦: إشارة تحميل من أول بايت — بتتشال أول ما يظهر محتوى حقيقي (data-ready)،
@@ -3435,7 +3440,7 @@ document.write('<link rel="stylesheet" href="hybrid.css?v=20261227-1500">');
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="sync.js?v=20261227-0320" defer></script>
-<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-reader-20261227-1235" defer></script><script src="hybrid.js?v=20261227-1510" defer></script><script src="app.js?v=20261227-1240" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
+<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-reader-20261227-1235" defer></script><script src="hybrid.js?v=20261227-1510" defer></script><script src="app.js?v=chapter-20261228-0030" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
 <script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {
