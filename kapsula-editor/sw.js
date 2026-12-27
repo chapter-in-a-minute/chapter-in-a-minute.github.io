@@ -145,7 +145,7 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = 'hf32-20261225-2030';
+const BUILD = 'kapsula-editor-20261227-2215';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -174,19 +174,24 @@ const IMMUTABLE = ['/vcons.css?v=1',
 const scopeURL = function(p){ return new URL(p, self.registration.scope).href; };
 const IMMSET = {};
 IMMUTABLE.forEach(function(p){ IMMSET[scopeURL(p)] = 1; });
+/* ٢٧ ديسمبر ٢٠٢٦: القشرة بتتولّد من index.html بالـURL النهائي بالظبط (بالـ?v= بتاعه)،
+   فكل ملف الصفحة بتطلبه بيتخزن بمفتاحه الصح — قبل كده كانت قايمة صغيرة ثابتة
+   وفيها بصمة gold.css قديمة. الخطوط والملفات المشتركة زي ما هي. */
+const SHELLFILES = [
+  'index.html', './', '/build-watch.js', '/boot-guard.js', 'fonts/amiri-400.c35e08d6.woff2',
+  'fonts/amiri-700.eab4a738.woff2', 'manifest.webmanifest', 'favicon-32.5395fd35.png',
+  '7-app-icon-180.png', '/shared/datewheel.css', 'gold.css?v=kapsula-editor-20261227-1800',
+  '/v7.css?v=v7-20261220-1425', 'ks8.css?v=ks8-20261227-1800', '/shared/datewheel.js',
+  'siyagha-mark-96.png', '/privacy/', '/update-pill.js?v=20261225-2340',
+  '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20261220-1425', 'fonts/cairo.woff2',
+  'fonts/harmattan.woff2', 'fonts/lateef.woff2', 'fonts/noto-naskh.woff2',
+  'fonts/reem-kufi.woff2', 'fonts/scheherazade.woff2'
+];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(SHELL).then(function(c){
-    return Promise.all([
-      c.add(new Request('index.html', { cache: 'no-cache' })).catch(function(){}),
-      c.add(new Request('/update-pill.js', { cache: 'no-cache' })).catch(function(){}),
-      /* b19: عجلة التاريخ برّه نطاق الـSW، وكانت بتفشل أوفلاين فتختفي العجلة كلها */
-      c.add(new Request('/shared/datewheel.js', { cache: 'no-cache' })).catch(function(){}),
-      c.add(new Request('/shared/datewheel.css', { cache: 'no-cache' })).catch(function(){}),
-      c.add(new Request('gold.css?v=kapsula-editor-20261220-2216', { cache: 'no-cache' })).catch(function(){}),
-      /* b19: خطوط القايمة الستة اللي مكانتش بتتخزن خالص */
-      ...['fonts/cairo.woff2','fonts/harmattan.woff2','fonts/lateef.woff2','fonts/noto-naskh.woff2','fonts/reem-kufi.woff2','fonts/scheherazade.woff2']
-        .map(function(p){ return c.add(new Request(p, { cache: 'no-cache' })).catch(function(){}); })
-    ]);
+    return Promise.all(SHELLFILES.map(function(u){
+      return c.add(new Request(u, { cache: 'no-cache' })).catch(function(){});
+    }).concat([]));
   }));
   self.skipWaiting();
 });
@@ -229,7 +234,7 @@ async function healShell() {
   healing = true;
   try {
     const c = await caches.open(SHELL);
-    const has = (await c.match('index.html', { ignoreSearch: true })) || (await c.match('./', { ignoreSearch: true }));
+    const has = (await c.match('index.html')) || (await c.match('./'));
     if (has) return;
     const fc = await caches.open('sw-heal');
     const flag = 'siyagha-' + SHELL;
@@ -251,7 +256,7 @@ self.addEventListener('fetch', function(e){
   if (url.origin !== location.origin) return;
     /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
     if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
-      e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).then(function (r) {
+      e.respondWith(caches.match(e.request).then(function (h) { return h || fetch(e.request); }).then(function (r) {
         try { var hd = new Headers(r.headers); hd.set('X-SW-Shared', '1'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: hd }); } catch (x) { return r; }
       }).catch(function () { return fetch(e.request); }));
       return;
