@@ -206,16 +206,16 @@
       '.kt-fab[hidden]{display:none!important}',
       '.kt-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:23px;line-height:1;color:#f7efe1;background:#6E1A24;border:1px solid #C8A24A;box-shadow:0 12px 26px -14px rgba(110,26,36,.6),0 2px 6px rgba(110,26,36,.07);transition:transform .22s ease;-webkit-tap-highlight-color:transparent}',
       '.kt-fab.open .kt-f{transform:rotate(45deg)}',
-      '.kt-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent}',
+      '.kt-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:rgba(24,15,8,.42);-webkit-tap-highlight-color:transparent}',
       '.kt-scrim[hidden]{display:none!important}',
-      '.kt-orbs{position:absolute;left:0;bottom:60px;display:grid;grid-auto-flow:column;grid-template-rows:auto;gap:7px 9px;padding:9px 8px 14px;border-radius:20px;background:' + CARD + ';border:1px solid ' + GOLD + ';box-shadow:0 14px 34px -18px rgba(110,26,36,.5);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
+      '.kt-orbs{position:absolute;left:0;bottom:60px;display:grid;grid-auto-flow:column;grid-template-rows:auto;gap:7px 9px;padding:9px 8px 14px;border-radius:20px;background:#FFFDF8;border:1px solid ' + GOLD + ';box-shadow:0 14px 34px -18px rgba(110,26,36,.5);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
       '.kt-orbs[hidden]{display:none!important}',
       '.kt-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;margin:0;width:auto;min-width:0;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
       '.kt-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;color:' + ACC + ';background:' + BG + ';border:1px solid ' + GOLD + ';box-shadow:0 6px 14px -12px rgba(110,26,36,.7);-webkit-tap-highlight-color:transparent}',
       '.kt-orb svg{width:21px;height:21px;display:block}',
       '.kt-c:active .kt-orb{transform:scale(.94)}',
       '.kt-lb{font-size:10px;font-weight:700;line-height:1.45;color:' + ACC + ';white-space:nowrap;max-width:100%;overflow:visible;text-shadow:0 0 3px ' + CARD + ',0 0 4px ' + CARD + '}',
-      '.kt-pop{position:absolute;left:0;bottom:148px;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:7px 8px;min-width:120px;border-radius:18px;background:' + CARD + ';border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
+      '.kt-pop{position:absolute;left:0;bottom:148px;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:7px 8px;min-width:120px;border-radius:18px;background:#FFFDF8;border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
       '.kt-whl{width:80px;min-width:80px;max-width:80px;height:132px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;border:0;background:transparent;box-shadow:none;color:' + ACC + ';border-radius:14px}',
       '.kt-whl::-webkit-scrollbar{display:none}',
       '.kt-whl .kt-whl-in{display:block;padding:44px 0}',
@@ -226,7 +226,7 @@
       '@media (max-width:380px){.kt-orbs{gap:4px 6px;padding:7px 6px 12px}.kt-orb{width:40px;height:40px}.kt-orb svg{width:19px;height:19px}.kt-lb{font-size:9px}}',
       '@media (max-width:344px){.kt-orbs{gap:4px 5px;padding:6px 5px 11px}.kt-orb{width:38px;height:38px}.kt-orb svg{width:18px;height:18px}.kt-lb{font-size:8.5px}}'
     ].join('');
-    s.setAttribute('data-v', '3');
+    s.setAttribute('data-v', '4');
   }
 
   /* ── الواجهة ── */
@@ -299,6 +299,22 @@
       ws[i].setAttribute('aria-disabled', 'true');
     }
   }
+  /* ٢٨ ديسمبر ٢٠٢٦ (توجيه أبونا): اللوحة والبوب يتثبّتوا جوّه الشاشة على الحدود الأربعة،
+     وتفتح جنب الزرار اللي فتحها — مش في ركن ثابت. */
+  function clampIn(el) {
+    if (!el || !fab) return;
+    try {
+      var r = el.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+      var dx = 0, dy = 0;
+      if (r.left < 8) dx = 8 - r.left;
+      if (r.right > W - 8) dx = Math.min(dx, W - 8 - r.right);
+      if (r.right > W - 8 && r.left >= 8) dx = W - 8 - r.right;
+      if (r.top < 8) dy = 8 - r.top;
+      if (r.bottom > H - 8 && r.top >= 8) dy = H - 8 - r.bottom;
+      if (dx) el.style.left = (parseFloat(el.style.left || '0') + dx) + 'px';
+      if (dy) el.style.bottom = (parseFloat(el.style.bottom || '0') - dy) + 'px';
+    } catch (e) { }
+  }
   function place() {
     if (!fab) return;
     /* الفاب فوق زرار «أعلى» اللي في الركن — مسافة ثابتة ١٢px من حدّه العلوي،
@@ -324,6 +340,7 @@
     }
     fab.style.bottom = Math.round(bottom) + 'px';
     fitLabels();
+    clampIn(panel);
   }
   /* الليبل بكلمته الكاملة: لو أعرض من الدايرة بنصغّر الخط بدل ما نقصّ الكلمة،
      وبنضمن إنه ما يلمسش حد الدايرة ولا حد الستارة. */
@@ -396,6 +413,7 @@
     pop.style.left = '0px';
     pop.style.bottom = Math.round(60 + ph + 8) + 'px';
     pop.style.top = 'auto';
+    clampIn(pop);
   }
 
   function start() {
