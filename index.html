@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261228-0005">
+<meta name="app-build" content="personal-20261228-0010">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -631,6 +631,54 @@ html[data-theme="dark"][data-ui="v2"] .tabbar .tb::before{
   else fix();
   try { new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) { }
   window.addEventListener('resize', function () { setTimeout(fix, 120); });
+})();
+</script>
+<script id="hub-tap44-js">
+/* ٢٨ ديسمبر ٢٠٢٦ — توجيه أبونا:
+   (١) زر «المزيد» العائم (.h-fab) ينزل جوه الشريط السفلي في الفراغ الشمال، بلونه الماروني زي ما هو،
+       من غير ما يفضل عايم فوق المحتوى — و٤٤px بالظبط زي التابات.
+   (٢) أي زرار لمسه أقل من ٤٤px (زي .tb اللي كان ٣١px) بيترفع لـ٤٤.
+   المكوّن نفسه ما اتغيّرش: نفس الزر ونفس دوايره ونفس اللون — بس مكانه وحجمه. */
+(function () {
+  function place() {
+    var fab = document.querySelector('.h-fab');
+    var bar = document.getElementById('tabbar');
+    if (!fab || !bar) return;
+    var br = bar.getBoundingClientRect();
+    if (!br.height) return;
+    var bottom = Math.round(window.innerHeight - br.bottom + (br.height - 44) / 2);
+    if (bottom < 0) bottom = 0;
+    fab.style.setProperty('position', 'fixed', 'important');
+    fab.style.setProperty('top', 'auto', 'important');
+    fab.style.setProperty('bottom', bottom + 'px', 'important');
+    fab.style.setProperty('left', '12px', 'important');
+    fab.style.setProperty('width', '44px', 'important');
+    fab.style.setProperty('height', '44px', 'important');
+    fab.style.setProperty('z-index', '65', 'important');
+    var f = fab.querySelector('.h-f');
+    if (f) {
+      f.style.setProperty('width', '44px', 'important');
+      f.style.setProperty('height', '44px', 'important');
+    }
+    var els = document.querySelectorAll('.tb, button, a[role=button]');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i], r = e.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && r.height < 44 && e.className && ('' + e.className).indexOf('tb') > -1) {
+        e.style.setProperty('box-sizing', 'border-box', 'important');
+        e.style.setProperty('height', '44px', 'important');
+        e.style.setProperty('min-height', '44px', 'important');
+      }
+    }
+  }
+  function boot() {
+    place();
+    try { new MutationObserver(place).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) { }
+    setInterval(place, 900);
+    window.addEventListener('resize', function () { setTimeout(place, 120); });
+    window.addEventListener('orientationchange', function () { setTimeout(place, 250); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
