@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>طباعة العظة</title>
-<link rel="stylesheet" href="print.css?v=occasions-20261228-0015">
+<link rel="stylesheet" href="print.css?v=occasions-20261228-0020">
 <style>
   html,body{margin:0;padding:0;background:#efe7d6;color:#23180f}
   #printroot{display:block!important}
@@ -23,7 +23,7 @@
 </div>
 <div id="prmsg" hidden></div>
 <div id="printroot"></div>
-<script src="oc-print.js?v=occasions-20261228-0015"></script>
+<script src="oc-print.js?v=occasions-20261228-0020"></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
@@ -91,11 +91,17 @@
     document.title = titleName ? ('طباعة: ' + titleName) : 'طباعة العظة';
     var doc = { section: secName, title: titleName, idx: idx, count: count, blocks: blocks };
     root.__doc = doc;
-    OCPRINT.render(root, doc, paper);
+    var pages = OCPRINT.render(root, doc, paper);
+    /* علامة جاهزية: أي قياس خارجي يعرف إن الورق خلص من غير ما يستنى نافذة الطباعة */
+    window.__ocPrintReady = pages;
+    document.documentElement.setAttribute('data-oc-print-ready', '1');
+    var noprint = q.get('noprint') === '1';
+    if (noprint) return;
     var printed = false;
     function doPrint() {
       if (printed) return; printed = true;
-      try { window.print(); } catch (e) { }
+      /* في تاسك لوحده: الصفحة تكون خلصت رسم قبل ما نافذة الطباعة تفتح */
+      setTimeout(function () { try { window.print(); } catch (e) { } }, 0);
     }
     try {
       if (document.fonts && document.fonts.ready) {

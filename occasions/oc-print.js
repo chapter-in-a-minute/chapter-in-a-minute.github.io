@@ -70,7 +70,11 @@
     return h;
   }
 
-  /* ── التوزيع: نضيف عنصر ورا عنصر، وأول ما الصفحة تفيض نفتح واحدة جديدة ── */
+  /* ── التوزيع (٢٨ ديسمبر ٢٠٢٦): قياس واحد + ترتيب بالحساب ──
+     النسخة الأولى كانت بتعيد توزيع كل البلوكات من الأول في كل محاولة تصغير (لحد ١٢ مرة)،
+     وكل بلوك كان بياخد reflow لوحده — بطيء على الموبايل. دلوقتي: نحط البلوكات مرة واحدة
+     في صفحة قياس، نقيس ارتفاع كل بلوك في لفة قراءة واحدة، نوزّع بالحساب، ولو الصفحة
+     الأخيرة شبه فاضية نصغّر خطوة ونعيد القياس (٣ خطوات كتير). */
   function render(root, doc, paper) {
     if (!root || !doc) return null;
     paper = DIM[paper] ? paper : 'A4';
@@ -83,64 +87,83 @@
     root.style.setProperty('--ptfs', g.tfs + 'pt');
     root.innerHTML = '';
 
-    var pages = [];
-    function newPage() {
+    var blocks = buildBlocks(doc);
+    var head = headNode(doc);
+
+    /* صفحة قياس واحدة: نفس عرض الصفحة ونفس المتغيرات، فالمقاسات حقيقية */
+    var mPage = el('div', 'op-page');
+    var mBody = el('div', 'op-body');
+    mPage.appendChild(mBody);
+    root.appendChild(mPage);
+    mBody.appendChild(head);
+    for (var i = 0; i < blocks.length; i++) mBody.appendChild(blocks[i]);
+
+    var avail = mBody.clientHeight;
+    /* الارتفاع + الهامش السفلي: getBoundingClientRect ما بيحسبش الهوامش، والهامش
+       بيدخل في scrollHeight — من غيرها الصفحة بتطلع أطول من الورقة بـ٥٠px. */
+    function mh(el) {
+      var cs = getComputedStyle(el);
+      return el.getBoundingClientRect().height + (parseFloat(cs.marginBottom) || 0);
+    }
+    var headH = mh(head);
+    /* لفة قراءة واحدة: كل الارتفاعات مرة واحدة (من غير أي كتابة بينهم = reflow واحد) */
+    var hs = blocks.map(mh);
+
+    function pack() {
+      var out = [], cur = [], used = headH;
+      for (var k = 0; k < hs.length; k++) {
+        if (cur.length && used + hs[k] > avail + 0.5) { out.push(cur); cur = []; used = 0; }
+        cur.push(k);
+        used += hs[k];
+      }
+      if (cur.length) out.push(cur);
+      return out;
+    }
+    var parts = pack();
+    /* عنصر أطول من صفحة كاملة: نصغّر لحد ما يدخل (بحد أقصى ٦ خطوات، وأرضية ٧٢٪) */
+    var big = 0;
+    while (big < 6 && hs.some(function (h) { return h > avail - 1; })) {
+      var f2 = parseFloat(root.style.getPropertyValue('--pfs')) || g.fs;
+      if (f2 <= g.fs * 0.72) break;
+      var t2 = parseFloat(root.style.getPropertyValue('--ptfs')) || g.tfs;
+      root.style.setProperty('--pfs', (f2 - 0.4).toFixed(2) + 'pt');
+      root.style.setProperty('--ptfs', (t2 - 0.45).toFixed(2) + 'pt');
+      headH = mh(head);
+      hs = blocks.map(mh);
+      parts = pack();
+      big++;
+    }
+    /* الصفحة الأخيرة أقل من ٣٠٪: نصغّر شوية — ٣ محاولات بس، وكل واحدة قياس واحد */
+    var steps = 0;
+    while (parts.length > 1 && steps < 3) {
+      var lastUsed = 0, li = parts[parts.length - 1];
+      for (var q = 0; q < li.length; q++) lastUsed += hs[li[q]];
+      if (lastUsed >= avail * 0.3) break;
+      var fs = parseFloat(root.style.getPropertyValue('--pfs')) || g.fs;
+      var tfs = parseFloat(root.style.getPropertyValue('--ptfs')) || g.tfs;
+      if (fs <= g.fs * 0.85) break;
+      root.style.setProperty('--pfs', (fs - 0.3).toFixed(2) + 'pt');
+      root.style.setProperty('--ptfs', (tfs - 0.35).toFixed(2) + 'pt');
+      headH = mh(head);
+      hs = blocks.map(mh);
+      parts = pack();
+      steps++;
+    }
+
+    /* التركيب النهائي: نفس الـnodes بتتنقل — مفيش إعادة بناء */
+    root.innerHTML = '';
+    var pages = parts.map(function (list, idx) {
       var pg = el('div', 'op-page');
       var bd = el('div', 'op-body');
+      if (idx === 0) bd.appendChild(head);
+      for (var j = 0; j < list.length; j++) bd.appendChild(blocks[list[j]]);
       pg.appendChild(bd);
       root.appendChild(pg);
-      pages.push({ pg: pg, bd: bd });
-      return pages[pages.length - 1];
-    }
-    var cur = newPage();
-    cur.bd.appendChild(headNode(doc));
-
-    var blocks = buildBlocks(doc);
-    function over(p) { return p.bd.scrollHeight > p.bd.clientHeight + 1; }
-    blocks.forEach(function (b) {
-      cur.bd.appendChild(b);
-      if (!over(cur)) return;
-      if (cur.bd.childNodes.length <= 2) return;      /* عنصر أطول من صفحة: نسيبه زي ما هو */
-      cur.bd.removeChild(b);
-      cur = newPage();
-      cur.bd.appendChild(b);
+      return pg;
     });
-
-    /* صفحة أخيرة شبه فاضية (أقل من ٣٠٪): نصغّر شوية لحد ما تتلم */
     if (pages.length > 1) {
-      var last = pages[pages.length - 1];
-      var used = last.bd.scrollHeight, avail = last.bd.clientHeight;
-      var tries = 0;
-      while (pages.length > 1 && used < avail * 0.3 && tries++ < 12) {
-        var fs = parseFloat(root.style.getPropertyValue('--pfs')) || g.fs;
-        var tfs = parseFloat(root.style.getPropertyValue('--ptfs')) || g.tfs;
-        if (fs <= g.fs * 0.82) break;
-        root.style.setProperty('--pfs', (fs - 0.25).toFixed(2) + 'pt');
-        root.style.setProperty('--ptfs', (tfs - 0.3).toFixed(2) + 'pt');
-        /* نعيد التوزيع من الأول بالمقاس الجديد */
-        var kids = [];
-        pages.forEach(function (p) { while (p.bd.firstChild) kids.push(p.bd.removeChild(p.bd.firstChild)); });
-        pages.forEach(function (p) { if (p.pg.parentNode) p.pg.parentNode.removeChild(p.pg); });
-        pages.length = 0;
-        cur = newPage();
-        kids.forEach(function (k) {
-          cur.bd.appendChild(k);
-          if (!over(cur)) return;
-          if (cur.bd.childNodes.length <= 2) return;
-          cur.bd.removeChild(k);
-          cur = newPage();
-          cur.bd.appendChild(k);
-        });
-        last = pages[pages.length - 1];
-        used = last.bd.scrollHeight; avail = last.bd.clientHeight;
-      }
-    }
-
-    /* رقم الصفحة لو أكتر من واحدة */
-    if (pages.length > 1) {
-      pages.forEach(function (p, i) {
-        var ft = el('div', 'op-foot', (i + 1) + ' / ' + pages.length);
-        p.pg.appendChild(ft);
+      pages.forEach(function (pg, idx) {
+        pg.appendChild(el('div', 'op-foot', (idx + 1) + ' / ' + pages.length));
       });
     }
     root.dataset.pages = String(pages.length);
