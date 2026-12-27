@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'agpeya-20261227-2355';
+const BUILD = 'agpeya-20261228-0005';
 const CACHE = 'agpeya-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/agpeya/';
 const HOME_HTML = HOME + 'index.html';
@@ -171,7 +171,7 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/reader.js?v=rdr-20261226-1055', 'app.js?v=agpeya-20261226-1055',
-  'orbs.js?v=agpeya-20261227-2355', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
+  'orbs.js?v=agpeya-20261228-0005', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
   'sfx/turn.mp3', 'sfx/turn.webm', 'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1245', 'fonts/amiri400.woff2',
   'fonts/amiri700.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/scheherazade.woff2',

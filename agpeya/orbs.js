@@ -62,26 +62,26 @@
       '.agm-fab{position:fixed;z-index:60;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;display:flex;flex-direction:column;align-items:flex-end;gap:9px}',
       '.agm-orbs{display:flex;flex-direction:row;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:20px;background:#fffdf8;border:1px solid #C9A356;box-shadow:0 10px 24px -12px rgba(74,50,24,.45)}',
       '.agm-orbs[hidden]{display:none!important}',
-      'html[data-theme=dark] .agm-orbs{background:#241d17}',
+      'html[data-theme=dark] .agm-orbs,html[data-theme=night] .agm-orbs{background:#241d17}',
       '.agm-c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;margin:0;min-width:44px;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
       '.agm-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;color:#672035;background:#fffdf8;border:1.5px solid #C9A356}',
-      'html[data-theme=dark] .agm-orb{color:#f2e8d4;background:#241d17;border-color:#C9A356}',
+      'html[data-theme=dark] .agm-orb,html[data-theme=night] .agm-orb{color:#f2e8d4;background:#241d17;border-color:#C9A356}',
       '.agm-c:active .agm-orb{transform:scale(.94)}',
       '.agm-lb{font-size:10px;font-weight:700;line-height:1;color:#672035;white-space:nowrap}',
-      'html[data-theme=dark] .agm-lb{color:#f2e8d4}',
+      'html[data-theme=dark] .agm-lb,html[data-theme=night] .agm-lb{color:#f2e8d4}',
       '.agm-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:22px;line-height:1;color:#f7efe1;background:#672035;border:1.5px solid #C9A356;box-shadow:0 8px 20px -8px rgba(0,0,0,.55);transition:transform .18s ease}',
       '.agm-fab.open .agm-f{transform:rotate(45deg)}',
-      '.agm-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;z-index:59}',
+      '.agm-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:rgba(24,15,8,.42);-webkit-tap-highlight-color:transparent;z-index:59}',
       '.agm-scrim[hidden]{display:none!important}',
       '.agm-pop{position:fixed;z-index:80;width:96px;padding:6px 0;border-radius:18px;background:#fffdf8;border:1px solid #C9A356;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);overflow:hidden}',
-      'html[data-theme=dark] .agm-pop{background:#241d17}',
+      'html[data-theme=dark] .agm-pop,html[data-theme=night] .agm-pop{background:#241d17}',
       '.agm-whl{height:' + (ROW * 3) + 'px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}',
       '.agm-whl::-webkit-scrollbar{display:none}',
       '.agm-whl-in{padding:' + ROW + 'px 0}',
       '.agm-whl-in > span{display:block;height:' + ROW + 'px;line-height:' + ROW + 'px;text-align:center;scroll-snap-align:center;font-family:inherit;font-size:16px;font-weight:700;color:#8a7a63;opacity:.55}',
       '.agm-whl-in > span.on{color:#672035;opacity:1;font-size:19px}',
-      'html[data-theme=dark] .agm-whl-in > span{color:#b3a693}',
-      'html[data-theme=dark] .agm-whl-in > span.on{color:#f2e8d4}',
+      'html[data-theme=dark] .agm-whl-in > span,html[data-theme=night] .agm-whl-in > span{color:#b3a693}',
+      'html[data-theme=dark] .agm-whl-in > span.on,html[data-theme=night] .agm-whl-in > span.on{color:#f2e8d4}',
       '@media (max-width:360px){.agm-orbs{gap:7px;padding:8px 8px}.agm-lb{font-size:9px}}'
     ].join('');
     s.setAttribute('data-v', VER);
@@ -196,14 +196,22 @@
         commit(idxOf(val), val);
       });
     }
-    var br = btn.getBoundingClientRect(), pr = pop.getBoundingClientRect();
-    var top = br.top - pr.height - 10;
-    if (top < 8) top = br.bottom + 10;
-    pop.style.top = Math.round(top) + 'px';
-    var left = br.left + br.width / 2 - pr.width / 2;
-    left = Math.max(8, Math.min(innerWidth - pr.width - 8, left));
-    pop.style.left = Math.round(left) + 'px';
-    pop.style.insetInlineStart = 'auto';
+    /* ٢٧ ديسمبر ٢٠٢٦: تثبيت العجلة جوه الشاشة — قياس الأول، وبعدين clamp على الحدود الأربعة، وجنب الزرار */
+    ['top:0px','left:0px','right:auto','bottom:auto','inset-inline-start:auto','inset-inline-end:auto','transform:none','visibility:hidden'].forEach(function (d) {
+      var i = d.indexOf(':');
+      pop.style.setProperty(d.slice(0, i), d.slice(i + 1), 'important');
+    });
+    var pr = pop.getBoundingClientRect();
+    var br = btn.getBoundingClientRect();
+    var W = pr.width, H = pr.height, GAP = 10, M = 8;
+    var left = br.left + br.width / 2 - W / 2;
+    left = Math.max(M, Math.min(innerWidth - W - M, left));
+    var top = br.top - H - GAP;                    /* فوق الزرار */
+    if (top < M) top = br.bottom + GAP;            /* مفيش مكان فوق → تحت */
+    if (top + H > innerHeight - M) top = Math.max(M, innerHeight - H - M);
+    pop.style.setProperty('top', Math.round(top) + 'px', 'important');
+    pop.style.setProperty('left', Math.round(left) + 'px', 'important');
+    pop.style.removeProperty('visibility');
   }
   function closePop() { if (pop && pop.parentNode) pop.parentNode.removeChild(pop); pop = null; }
   /* ٢٧ ديسمبر ٢٠٢٦: الزر العائم كان واقع فوق شريط التنقّل السفلي (السابق/الفهرس/التالي) في صفحة الصلاة.
