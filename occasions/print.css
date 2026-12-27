@@ -11,18 +11,10 @@ body {
 }
 #printroot { display: block; }
 
-/* ٢٨ ديسمبر ٢٠٢٦ (عيب مقيس على ٣٢٠/٣٩٠): ورقة A5 = ٥٥٩px وA4 = ٧٩٤px، فكانت بتفيض
-   بره الشاشة (scrollWidth ٥٥٩ مقابل clientWidth ٣٢٠) وشريط المقاسات بيتقص.
-   على الشاشة بس: الورقة بتتصغّر بالـzoom لحد ما تدخل العرض (--pz بتتحسب في print.html).
-   في الطباعة مفيش أي zoom — الورق بمقاسه الحقيقي بالمليمتر. */
-@media screen {
-  .op-page { zoom: var(--pz, 1); }
-}
-
 /* ── شريط فوق (على الشاشة بس) ── */
 #prbar {
   position: sticky; top: 0; z-index: 9;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 10px 12px; direction: rtl;
   background: #f7efdd; border-bottom: 1px solid #ddceb0;
   font-weight: 700; font-size: 13.5px; line-height: 1.5; color: #7a5410;
@@ -93,8 +85,6 @@ body {
 
 @media print {
   body { background: #fff; }
-  /* المقاس الحقيقي بالمليمتر: ممنوع أي تصغير على الورق */
-  .op-page { zoom: 1 !important; }
   #prbar, #prmsg { display: none !important; }
   .op-page {
     margin: 0; box-shadow: none; break-after: page; page-break-after: always;

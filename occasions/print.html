@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>طباعة العظة</title>
-<link rel="stylesheet" href="print.css?v=occasions-20261228-0025">
+<link rel="stylesheet" href="print.css?v=occasions-20261228-0020">
 <style>
   html,body{margin:0;padding:0;background:#efe7d6;color:#23180f}
   #printroot{display:block!important}
@@ -38,15 +38,6 @@
   stl.textContent = OCPRINT.pageCss(paper);
   document.head.appendChild(stl);
 
-  /* الورقة على الشاشة تتصغّر لحد ما تدخل العرض — في الطباعة مفيش تصغير (print.css) */
-  function fitZoom() {
-    var d = OCPRINT.DIM[paper] || OCPRINT.DIM.A4;
-    var px = d.w * 96 / 25.4;                       /* مم → CSS px */
-    var avail = document.documentElement.clientWidth - 12;
-    var k = Math.min(1, avail / px);
-    root.style.setProperty('--pz', String(Math.round(k * 1000) / 1000));
-  }
-  addEventListener('resize', function () { try { fitZoom(); } catch (e) { } }, { passive: true });
   function syncBtns() {
     ['A4', 'A5'].forEach(function (p) {
       var b = document.getElementById('pb' + p);
@@ -61,7 +52,7 @@
       stl.textContent = OCPRINT.pageCss(paper);
       syncBtns();
       var keep = root.__doc;
-      if (keep) { OCPRINT.render(root, keep, paper); fitZoom(); }
+      if (keep) OCPRINT.render(root, keep, paper);
     });
   });
   syncBtns();
@@ -101,7 +92,6 @@
     var doc = { section: secName, title: titleName, idx: idx, count: count, blocks: blocks };
     root.__doc = doc;
     var pages = OCPRINT.render(root, doc, paper);
-    fitZoom();
     /* علامة جاهزية: أي قياس خارجي يعرف إن الورق خلص من غير ما يستنى نافذة الطباعة */
     window.__ocPrintReady = pages;
     document.documentElement.setAttribute('data-oc-print-ready', '1');
