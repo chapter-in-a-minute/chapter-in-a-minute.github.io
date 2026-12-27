@@ -153,14 +153,14 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20261228-0065';
+const BUILD = 'chapter-20261228-0066';
 const CACHE = 'ekhah-shell-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['ekhah-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['ch-bundles', 'ekhah-data', 'sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/sfx-flag.js', 'crit-reader.css?v=chapter-20261227-2315',
+  './', 'index.html', '/shared/sfx-flag.js', 'crit-reader.css?v=chapter-20261228-0030',
   '/shared/ui/reader.css?v=chapter-reader-20261227-1235', '/build-watch.js?v=20261226-1700',
   'splash/1290x2796.png', 'splash/1179x2556.png', 'splash/1284x2778.png',
   'splash/1242x2688.png', 'splash/1170x2532.png', 'splash/1125x2436.png',
@@ -168,14 +168,14 @@ const SHELL = [
   'splash/2048x2732.png', 'splash/1640x2360.png', 'splash/1620x2160.png',
   'splash/1488x2266.png', 'sync.js?v=20261227-0320', 'manifest.webmanifest',
   'icons/favicon-48.png', 'icons/apple-touch-icon.png', '/privacy/',
-  'v2.css?v=chapter-20261227-2315', 'hybrid.css?v=20261227-1500',
+  'v2.css?v=chapter-20261228-0030', 'hybrid.css?v=20261227-1500',
   'night-fix.css?v=chapter-20261225', 'ui-fix.css?v=hf68-20261227-1235',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', 'wheels.css?v=chapter-20261225-0145',
   '/shared/ui/curtain-unified.css?v=cu9-20261225-2110',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/wheel.js?v=whl31-20261225-1225',
   '/shared/ui/reader.js?v=chapter-reader-20261227-1235', 'hybrid.js?v=20261227-1510',
-  'app.js?v=chapter-20261228-0050', 'ch-more.js?v=chapter-20261228-0050', 'tools-extra.js?v=tlx1-20261226-1200',
+  'app.js?v=chapter-20261228-0065', 'ch-more.js?v=chapter-20261228-0065', 'tools-extra.js?v=tlx1-20261226-1200',
   'app-p4.js?v=chapter-p4-20261224-2150', 'appbar.js', '/boot-guard.js',
   '/update-pill.js?v=20261226-1055', 'polish.js?v=chapter-20261221-0756', 'sfx/turn.mp3',
   'sfx/turn.webm', 'sfx/turn.ogg', '/v7.js?v=chapter-20261224-0540', 'aq.js',
