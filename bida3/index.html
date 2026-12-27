@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بدع وهرطقات — العقيدة والبدع والهرطقات والرد الأرثوذكسي</title>
 <meta name="description" content="بدع وهرطقات: العقيدة الأرثوذكسية، والبدع، والهرطقات في كل القرون — التعريف والتاريخ، والرد من الكتاب والآباء، وآيات فان دايك، وشواهد الآباء بمراجعها، والمجامع. تعمل بدون إنترنت.">
-<meta name="app-build" content="bida3-20261227-2215">
+<meta name="app-build" content="bida3-20261228-0005">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <script>
 (function(){try{
@@ -204,5 +204,36 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 <script src="bd8.js?v=bida8-20261221-0600" defer></script>
 <script src="ch-notes.js?v=bida3-20261223-095337" defer></script>
 <script src="orbs.js?v=bida3-orbs-320-20261227" defer></script>
+<script id="tap44-js">
+/* ٢٨ ديسمبر ٢٠٢٦ — توجيه أبونا: صفوف العجلة ٤٤px على الأقل.
+   في بدع صفوف البكرة كانت ٢٤px ونافذة البكرة ٢٦px في شريط علوي ارتفاعه ٤٤px.
+   بنرفع الصفوف والنافذة لـ٤٤px (سطر واحد ظاهر زي ما هو) وبنحافظ على القيمة المطبَّقة
+   بإعادة ضبط scrollTop على نفس الفهرس — عشان الرقم المعروض ما يتغيّرش. */
+(function () {
+  function fix() {
+    var i, e;
+    var whls = document.querySelectorAll('.whl');
+    for (i = 0; i < whls.length; i++) {
+      e = whls[i];
+      var span = e.querySelector('.whl-in span');
+      var oldH = span ? Math.round(span.getBoundingClientRect().height) : 0;
+      var idx = oldH > 0 ? Math.round(e.scrollTop / oldH) : 0;
+      e.style.setProperty('height', '44px', 'important');
+      e.style.setProperty('min-height', '44px', 'important');
+      var rows = e.querySelectorAll('.whl-in span');
+      for (var j = 0; j < rows.length; j++) {
+        rows[j].style.setProperty('height', '44px', 'important');
+        rows[j].style.setProperty('min-height', '44px', 'important');
+        rows[j].style.setProperty('line-height', '44px', 'important');
+      }
+      if (oldH && oldH !== 44) e.scrollTop = idx * 44;
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+  else fix();
+  try { new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) { }
+  window.addEventListener('resize', function () { setTimeout(fix, 120); });
+})();
+</script>
 </body>
 </html>
