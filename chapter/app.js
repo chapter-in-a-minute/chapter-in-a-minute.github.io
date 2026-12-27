@@ -2075,15 +2075,28 @@ function metaOverviewBody(b, meta, key) {
     const groups = metaOverviewGroups(meta);
     const st = getPos(key);
     const openIdx = (st.open == null) ? 0 : st.open;
+    /* ٢٨ ديسمبر ٢٠٢٦ (قرار أبونا ١٠:١٢ م، بعد تصحيحه): «ملخص السفر» بس هو اللي بيتجمّع
+       في كارت واحد (أولًا/ثانيًا/ثالثًا/رابعًا كنص متصل). باقي الأقسام — المقدمة
+       (اسم السفر · الكاتب · سنة الكتابة · الغرض منه) والموضوعات والدروس والخلاصة
+       والمصادر — بتفضل زي اللايف بالحرف: كل عنصر كارت لوحده. */
+    const FLAT_GROUP = 'ملخص السفر';
     let ci = 0;
-    const toc = groups.map(g => `<button class="chip" data-jump="${ci}">${esc(g.name)}</button>`).join('');
+    const chips = [];
     const body = groups.map(g => {
+        const firstIdx = ci;
+        chips.push(`<button class="chip" data-jump="${firstIdx}">${esc(g.name)}</button>`);
+        if (String(g.name).trim() === FLAT_GROUP) {
+            const i = ci++;
+            const inner = g.secs.map(s => (s.h ? `<h4 class="ovsh">${esc(s.h)}</h4>` : '') + s.b.map(x => `<p>${refsHTML(x)}</p>`).join('')).join('');
+            return `<div class="ovg" data-g="${g.g}">${cardSection(i, esc(g.name), inner, i === openIdx, g.name + ' ' + g.secs.map(s => (s.h || '') + ' ' + s.b.join(' ')).join(' '))}</div>`;
+        }
         const inner = g.secs.map(s => {
             const i = ci++;
             return cardSection(i, esc(s.h || g.name), s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), i === openIdx, (s.h || '') + ' ' + s.b.join(' '));
         }).join('');
         return `<div class="ovg" data-g="${g.g}"><div class="ovg-h"><span class="ovg-t">${esc(g.name)}</span><span class="ovg-n">${ar(g.secs.length)}</span></div>${inner}</div>`;
     }).join('');
+    const toc = chips.join('');
     return `<div class="opening"><button class="pcard opc" id="opc"><span class="pct"><span class="pck">مقدمة</span><span class="pcn">${esc('مقدمة ' + b.name)}</span></span><span class="pcgo">انتقل إلى أول قسم ›</span></button>
     <div class="toc">${toc}</div>
     <input class="find" data-find="meta" placeholder="ابحث في المقدمة" aria-label="بحث في المقدمة">
