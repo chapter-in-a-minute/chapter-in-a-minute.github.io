@@ -29,10 +29,10 @@ setTimeout(chk,120);})();</script>
 <script>/* perf: on a reader route the two critical stylesheets are external now, so ask for them
    at the very top (they overlap the HTML download) and reuse them when the blocking links are written. */
 if ((location.hash || '').replace(/^#\/?/, '') !== '') {
-  document.write('<link rel="preload" as="style" href="crit-reader.css?v=hf63-20261226-1055">');
+  document.write('<link rel="preload" as="style" href="crit-reader.css?v=chapter-20261227-2315">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-20261227-1235">');
 }</script>
-<meta name="app-build" content="chapter-20261227-2215">
+<meta name="app-build" content="chapter-20261227-2315">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -488,8 +488,6 @@ header.top .ttl h1{font-family:var(--font-head)!important;font-size:33.6px!impor
 :root[data-theme=dark] header.top .ttl h1{color:#ece8dc!important}
 header.top .ttl small{display:block!important;font-family:var(--font-pt)!important;font-size:15.6px!important;font-weight:700!important;
   line-height:1.3!important;color:var(--gold)!important;margin-top:2px!important}
-body::before{content:"";position:fixed;inset:6px;border:1px solid rgba(169,123,34,.55);border-radius:16px;pointer-events:none;z-index:70}
-body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,34,.25);border-radius:12px;pointer-events:none;z-index:69}
 .totop{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 #app{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
 .cdxq{margin-bottom:14px!important}
@@ -781,8 +779,6 @@ html{scrollbar-color:var(--hair) transparent;scrollbar-width:thin}
 @media(prefers-reduced-motion:no-preference){
 #app .card,#app .pt,#app .bcard,.tbtn2,.aqcard,.cdxq .cq{transition:transform .16s ease,box-shadow .18s ease,border-color .18s ease}
 }
-body::before{inset:6px!important;border:1px solid rgba(169,123,34,.30)!important;border-radius:14px!important;z-index:20!important}
-body::after{display:none!important}
 :root:root{--card-r:18px;--card-border:1px solid var(--hair);--card-bg:var(--paper);--card-shadow:0 1px 2px rgba(74,50,24,.05),0 8px 18px -10px rgba(74,50,24,.20)}
 html body .prow,html body .tchoice,html body .cdxq{border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;padding:0!important}
 html body .prow,html body .tchoice{background:transparent!important}
@@ -3324,12 +3320,12 @@ html[data-theme=night] #dtAq > .lb,html[data-theme=night] .daytabs>.daytab .lb{c
    فتحة مباشرة على إصحاح/سفر/بحث (رابط محفوط أو مشارك) بتحتاج الملف الكامل قبل الرسم،
    وإلا القراية بتترسم ناقصة وبتترتب مرة تانية لما توصل (ازاحة كبيرة). البيت مابيتأثرش. */
 if(false)
-document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=hf63-20261226-1055">');
+document.write('<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-20261227-2315">');
 document.write('<link rel="stylesheet" href="hybrid.css?v=20261227-1500">');
 </script>
 <script>/* perf: reader-critical CSS is now an external file. Reader routes load it before paint in the same cascade slot; home loads it after first paint. */
 (function () {
-  var u = 'crit-reader.css?v=hf63-20261226-1055';
+  var u = 'crit-reader.css?v=chapter-20261227-2315';
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h !== '') { document.write('<link rel="stylesheet" id="crit-reader" href="' + u + '">'); return; }
   function slot() {

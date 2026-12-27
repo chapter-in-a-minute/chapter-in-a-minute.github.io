@@ -734,8 +734,6 @@ header.top .ttl h1{font-family:var(--font-head)!important;font-size:33.6px!impor
 header.top .ttl small{display:block!important;font-family:var(--font-pt)!important;font-size:15.6px!important;font-weight:700!important;
   line-height:1.3!important;color:var(--gold)!important;margin-top:2px!important}
 header.top .orn{display:block!important;width:150px!important;height:19px!important;margin:7px auto 0!important;color:var(--gold)!important;opacity:.95!important}
-body::before{content:"";position:fixed;inset:6px;border:1px solid rgba(169,123,34,.55);border-radius:16px;pointer-events:none;z-index:70}
-body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,34,.25);border-radius:12px;pointer-events:none;z-index:69}
 /* زرار واحد لضبط الكتابة + لوحته */
 .zfab{position:fixed;inset-inline-start:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:75;
   display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;transition:transform .28s ease,opacity .28s ease;
@@ -1418,9 +1416,6 @@ html{scrollbar-color:var(--hair) transparent;scrollbar-width:thin}
 
 /* ── ٩) تصحيحات الطبقة: تغلب قواعد القشرة القديمة (١٤ ديسمبر) ──────── */
 /* إطار الصفحة: خط واحد رفيع بدل إطارين، وتحت اللوحات مش فوقها */
-body::before{inset:6px!important;border:1px solid rgba(169,123,34,.30)!important;border-radius:14px!important;z-index:20!important}
-body::after{display:none!important}
-html[data-theme=dark] body::before{border-color:rgba(217,183,106,.22)!important}
 /* كروت القشرة المشتركة: خط شعرة بدل الإطار الذهبي */
 :root:root{--card-r:18px;--card-border:1px solid var(--hair);--card-bg:var(--paper);--card-shadow:0 1px 2px rgba(74,50,24,.05),0 8px 18px -10px rgba(74,50,24,.20)}
 html[data-theme=dark]:root{--card-r:18px;--card-border:1px solid var(--hair);--card-bg:var(--paper);--card-shadow:0 1px 2px rgba(0,0,0,.35),0 10px 22px -14px rgba(0,0,0,.55)}

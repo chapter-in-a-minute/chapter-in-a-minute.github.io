@@ -168,8 +168,6 @@ header.top{display:block!important;position:sticky!important;top:0!important;z-i
   background:var(--bg)!important;border:0!important;box-shadow:none!important;gap:0!important;
   padding:calc(env(safe-area-inset-top) + 10px) 0 2px!important}
 header.top .wrap{max-width:560px!important;margin:0 auto!important;padding:0!important}
-body::before{content:"";position:fixed;inset:6px;border:1px solid rgba(169,123,34,.55);border-radius:16px;pointer-events:none;z-index:70}
-body::after{content:"";position:fixed;inset:11px;border:1px solid rgba(169,123,34,.25);border-radius:12px;pointer-events:none;z-index:69}
 .totop{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 #app{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
 :root{--bg:#f5efe3}
@@ -404,8 +402,6 @@ header.top .tbtn.thm{
 html{scrollbar-color:var(--hair) transparent;scrollbar-width:thin}
 #app main{overflow-x:clip}
 @media(prefers-reduced-motion:no-preference){.tbtn2{transition:transform .16s ease,box-shadow .18s ease,border-color .18s ease}}
-body::before{inset:6px!important;border:1px solid rgba(169,123,34,.30)!important;border-radius:14px!important;z-index:20!important}
-body::after{display:none!important}
 :root:root{--card-r:18px;--card-border:1px solid var(--hair);--card-bg:var(--paper);--card-shadow:0 1px 2px rgba(74,50,24,.05),0 8px 18px -10px rgba(74,50,24,.20)}
 html[data-theme=dark]:root{--card-r:18px;--card-border:1px solid var(--hair);--card-bg:var(--paper);--card-shadow:0 1px 2px rgba(0,0,0,.35),0 10px 22px -14px rgba(0,0,0,.55)}
 #app .btn.t-teal{background:var(--paper)!important;border:1px solid var(--hair)!important;color:var(--wine)!important;box-shadow:0 1px 2px rgba(74,50,24,.05)!important}
