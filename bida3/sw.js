@@ -142,7 +142,7 @@
 })();
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
-const BUILD = 'bida3-20261227-1505';
+const BUILD = 'bida3-20261227-1705';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -164,7 +164,7 @@ async function htmlOnly(r) { return (r && htmlOk(r)) ? r : null; }
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
    المسح بيحصل في تفعيل تالي لما مايكونش فيه صفحة مفتوحة. */
 async function clientsOpen() { try { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); return cs.length > 0; } catch (e) { return true; } }
-var ASSETS = ['/vcons.css?v=1',
+var ASSETS = ['/shared/sfx-flag.js', '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/ui/wheel.js?v=whl31-20261225-1225', '/sw-boot.js?v=20261225-2340', 'orbs.js?v=bida3-orbs-320-20261227', '/shared/ui/tokens.css?v=v2-20261224c', '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c', '/shared/ui/curtain-unified.css?v=cu3-20261225-0430', '/shared/ui/wheel.css?v=whl31-20261225-1225', '/vcons.css?v=1',
     './', 'index.html', 'app.css', 'sakinah.css?v=bida3-20261220-2223', 'gold.css?v=bida3-20261220-2223', 'bid.css', 'aqtab.css?v=bida3-20261226-1730', 'bid3.css', 'm5.css?v=bida3-20261226-1730', 'bd8.css?v=bida3-20261226-1730', 'bd9.css?v=bida3-20261221-154045', 'bd10.css?v=bida3-20261221-154045', 'aqtab.js?v=bida3-20261222-171214', 'app.js', 'ch.css?v=bida3-20261221-214334', 'ch-notes.js?v=bida3-20261221-214334', 'bd8.js?v=bida8-20261221-0600',
     'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
     'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
