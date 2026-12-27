@@ -13,7 +13,6 @@
   new MutationObserver(bind).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
-/* ==== kp-orbs: الفاب العائم + دواير «المزيد» (كبسولات) ==== */
 
 /* ══════════════════════════════════════════════════════════════════════════════
    ٢٧ ديسمبر ٢٠٢٦ (توجيه أبونا): زر «المزيد» العائم + ستارة دواير صف واحد — كبسولات.
@@ -75,6 +74,18 @@
 
   /* ── القيمة ── */
   function getZ() { return rdZoom(); }
+  /* عيب: بعد الريلود الشريحة بتقرأ القيمة المحفوظة بس الصورة بتفضل ١٠٠٪ لحد ما حد يلمس
+     البكرة. الدالة دي بتطبّق المحفوظ على --kz و --w وعلى نص النسبة، وبتتنادى وقت
+     التحميل وبعد كل رسم للصورة. */
+  function applySaved() {
+    var v = getZ();
+    try { document.documentElement.style.setProperty('--kz', (v / 100).toFixed(2)); } catch (e) { }
+    var im = document.getElementById('im');
+    if (im && im.style.getPropertyValue('--w') !== v + '%') im.style.setProperty('--w', v + '%');
+    var zpc = document.getElementById('zpc');
+    if (zpc && (zpc.textContent || '').trim() !== v + '%') zpc.textContent = v + '%';
+    return v;
+  }
   function setZ(v) {
     v = Math.round(v / ZSTEP) * ZSTEP;
     v = Math.max(ZMIN, Math.min(ZMAX, v));
@@ -259,6 +270,23 @@
     });
     return c;
   }
+  /* إلغاء التكرار (توجيه أبونا): الوضع بقى دايرة، وشريحة التكبير بقت نص للقراءة فقط.
+     الـnode بيفضل موجود عشان التطبيق ودوايرنا تكتب فيه القيمة. */
+  function hideDups() {
+    var tb = document.getElementById('tb');
+    if (tb) {
+      if (tb.style.getPropertyValue('display') !== 'none') tb.style.setProperty('display', 'none', 'important');
+      var c = tb.closest ? tb.closest('.cu-cell') : null;
+      if (c && c.style.getPropertyValue('display') !== 'none') c.style.setProperty('display', 'none', 'important');
+    }
+    var ws = document.querySelectorAll('.whl[data-whl="fs"]');
+    for (var i = 0; i < ws.length; i++) {
+      if (fab && fab.contains(ws[i])) continue;
+      ws[i].style.setProperty('pointer-events', 'none', 'important');
+      ws[i].setAttribute('tabindex', '-1');
+      ws[i].setAttribute('aria-disabled', 'true');
+    }
+  }
   function place() {
     if (!fab) return;
     /* الفاب فوق زرار «أعلى» اللي في الركن — مسافة ثابتة ١٢px من حدّه العلوي،
@@ -360,10 +388,16 @@
 
   function start() {
     build();
+    /* القيمة المحفوظة تتطبّق فورًا — قبل ما المستخدم يشوف الصورة */
+    try { applySaved(); hideDups(); } catch (e) { }
+    setTimeout(function () { try { applySaved(); } catch (e) { } }, 250);
+    setTimeout(function () { try { applySaved(); } catch (e) { } }, 1000);
     /* الشريحة والبكرة المشتركة في البار لازم يعرفوا القيمة الحالية */
     try { syncChip(getZ()); } catch (e) { }
     setInterval(function () {
       try {
+        applySaved();
+        hideDups();
         syncChip(getZ());
         if (pop && popKind === 'zoom') {
           var w = pop.querySelector('.kt-whl');
