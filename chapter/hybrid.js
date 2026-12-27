@@ -369,12 +369,10 @@
   }
 
   function fabHTML() {
+    /* ٢٧ ديسمبر ٢٠٢٦ (قرار أبونا ١:٤٩ م): بدل صف الأزرار الطويلة، الضغط على الزر العائم
+       بيفتح أزرارًا دائرية فوقه على شمال الشاشة، وكل واحد بينفّذ أمره على طول من غير ورقة. */
     return '<div class="qs-fab" data-qs="fab">' +
-      '<div class="qs-tools" hidden>' +
-        '<button type="button" class="qs-t" data-qs="idx"><span>الفهرس</span><i aria-hidden="true">≡</i></button>' +
-        '<button type="button" class="qs-t" data-qs="fs"><span>حجم الخط</span><i aria-hidden="true">أ</i></button>' +
-        '<button type="button" class="qs-t" data-qs="more"><span>المزيد</span><i aria-hidden="true">⋯</i></button>' +
-      '</div>' +
+      '<div class="qs-orbs" data-qs="orbs" role="group" aria-label="أدوات القراءة" hidden></div>' +
       '<button type="button" class="qs-f" data-qs="toggle" aria-label="أدوات القراءة" aria-expanded="false"><i aria-hidden="true">⋯</i></button>' +
     '</div>' +
     '<button type="button" class="qs-edge qs-el" data-qs="next" aria-label="الإصحاح التالي"></button>' +
@@ -394,6 +392,261 @@
     return art.querySelector('[data-qs="fab"]');
   }
 
+  /* ===== ٢٧ ديسمبر ٢٠٢٦ — «المزيد» أزرار دائرية (قرار أبونا ١:٤٩ م) =====
+     الأوامر اللي كانت في ورقة «المزيد» بقت أزرارًا دائرية فوق الزر العائم، كل واحد ينفّذ
+     أمره مباشرة. حجم الخط والتباعد بيفتحوا مسارًا صغيرًا (٣ أزرار) جنب الزر الدائري نفسه.
+     القياسات: ٤٤px لكل زر (أقل من ٤٤ صعب اللمس)، عمودان متجاوران عشان الـ١٣ زر يبانوا
+     كلهم من غير تمرير حتى على ٣٢٠px. */
+  function SVG24(d) {
+    return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  }
+  var ORB_IC = {
+    lh: SVG24('<path d="M4 6h12M4 12h12M4 18h12"/><path d="M19.5 6v12M17 8.5 19.5 6l2.5 2.5M17 15.5 19.5 18l2.5-2.5"/>'),
+    find: SVG24('<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>'),
+    share: SVG24('<path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/>'),
+    eye: SVG24('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>'),
+    globe: SVG24('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.5 2.6 14.5 0 17M12 3.5c-2.6 2.5-2.6 14.5 0 17"/>')
+  };
+
+  function ensureOrbCSS() {
+    var s = document.getElementById('qs-orbs-css');
+    if (s && s.getAttribute('data-v') === '1') return;
+    if (!s) {
+      s = document.createElement('style');
+      s.id = 'qs-orbs-css';
+      (document.head || document.documentElement).appendChild(s);
+    }
+    s.textContent = [
+      '[data-reader] .qs-orbs{position:relative;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:7px 9px;padding:9px 8px;border-radius:20px;background:var(--br-bg);border:1px solid rgba(200,162,74,.45);box-shadow:0 14px 34px -18px rgba(110,26,36,.6)}',
+      '[data-reader] .qs-orbs[hidden]{display:none!important}',
+      '[data-reader] .qs-orb-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}',
+      '[data-reader] .qs-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:600;line-height:1;color:var(--br-accent);background:var(--br-bg);border:1px solid rgba(200,162,74,.62);box-shadow:0 6px 14px -12px rgba(110,26,36,.7);-webkit-tap-highlight-color:transparent}',
+      '[data-reader] .qs-orb svg{width:21px;height:21px;display:block}',
+      '[data-reader] .qs-orb.on,[data-reader] .qs-orb[aria-pressed="true"]{background:var(--br-accent);color:var(--br-bg);border-color:#C8A24A}',
+      '[data-reader] .qs-orb-lb{font-size:10.5px;font-weight:700;line-height:1;color:var(--br-accent);white-space:nowrap;text-shadow:0 0 3px var(--br-bg),0 0 4px var(--br-bg)}',
+      '[data-reader] .qs-pop{position:absolute;inset-inline-end:calc(100% + 10px);z-index:3;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;background:var(--br-bg);border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
+      '[data-reader] .qs-pop-b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:19px;font-weight:600;line-height:1;color:var(--br-accent);background:var(--br-bg);border:1px solid rgba(200,162,74,.55);-webkit-tap-highlight-color:transparent}',
+      '[data-reader] .qs-pop-v{min-width:56px;height:34px;padding:0 6px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:700;color:var(--br-accent);background:var(--br-soft,rgba(200,162,74,.12));border:1px solid rgba(200,162,74,.35)}',
+      '@media (max-height:640px){[data-reader] .qs-orb-lb{display:none}[data-reader] .qs-orbs{gap:5px 8px;padding:7px 7px}}',
+      '[data-reader] .qs-toast{position:fixed;bottom:84px;inset-inline-end:14px;z-index:70;padding:9px 14px;border-radius:999px;background:var(--br-accent);color:var(--br-bg);font-family:inherit;font-size:12.5px;font-weight:600;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}'
+    ].join('');
+    s.setAttribute('data-v', '1');
+  }
+
+  function orbIcon(el) {
+    var s = el && el.querySelector && el.querySelector('svg');
+    return s ? s.outerHTML : '';
+  }
+
+  function bindOrbs(fab, host) {
+    var panel = fab.querySelector('[data-qs="orbs"]');
+    var main = fab.querySelector('[data-qs="toggle"]');
+    if (!panel || !main) return;
+    ensureOrbCSS();
+    var dock = host.querySelector('.br-tools');
+    var idxB = dock ? dock.querySelector('a.br-btn') : null;
+    var kjB = host.querySelector('#brkjv');
+
+    /* حجم الخط: بنحرّك نفس مسار شيت «إعدادات القراءة» (اللي بيحفظ وبيعيد التموضع حول نفس الآية)،
+       فالرقم اللي بيتعرض هنا هو نفس الرقم اللي في بكرة التطبيق (١٠٠٪ = الافتراضي). */
+    function curFont() {
+      try { if (typeof zoom === 'number' && isFinite(zoom)) return Math.round(zoom); } catch (e) { }
+      var r = host.querySelector('.br-sheet [data-range="fs"]');
+      return r ? Math.round(+r.value / 1.4) : 100;
+    }
+    function setFontPct(v) {
+      v = Math.max(50, Math.min(200, Math.round(v)));
+      var r = host.querySelector('.br-sheet [data-range="fs"]');
+      if (r) {
+        r.value = String(Math.round(v * 1.4));
+        r.dispatchEvent(new Event('input', { bubbles: true }));
+      } else {
+        try { zoom = v; applyZoom(); } catch (e) {
+          document.documentElement.style.setProperty('--z', String(Math.round(v * 1.4) / 100));
+        }
+      }
+      return v;
+    }
+    /* التباعد: نفس متغيّر التطبيق (--lh / --v7-lh) اللي الآيات بتقراه، فالتغيير بيتحفظ زي البكرة */
+    function curLh() {
+      try { if (typeof lhVal === 'number' && isFinite(lhVal)) return Math.round(lhVal * 100) / 100; } catch (e) { }
+      return 1.4;
+    }
+    function setLh(v) {
+      v = Math.round(Math.max(1, Math.min(2.1, v)) * 20) / 20;
+      try { lhVal = v; applyLh(); } catch (e) {
+        document.documentElement.style.setProperty('--lh', String(v));
+        document.documentElement.style.setProperty('--v7-lh', String(v));
+      }
+      return v;
+    }
+
+    function toast(msg) {
+      var t = document.createElement('div');
+      t.className = 'qs-toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 1800);
+    }
+    function sharePage() {
+      var u = location.href, ttl = (document.title || '').trim();
+      try {
+        if (navigator.share) { navigator.share({ title: ttl, url: u }).catch(function () { }); return; }
+      } catch (e) { }
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = u; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { }
+      toast(ok ? 'تم نسخ الرابط' : 'انسخ الرابط من شريط المتصفح');
+    }
+    function goTab(id) {
+      var src = host.querySelector('.hy-tabsrc [data-tab="' + id + '"]') || host.querySelector('.tabs [data-tab="' + id + '"]');
+      if (!src) return;
+      closePanel();
+      src.click();
+    }
+    function doAct(k) {
+      if (k === 'idx') { if (idxB) idxB.click(); }
+      else if (k === 'kjv') { var kb = host.querySelector('#brkjv'); if (kb) kb.click(); }
+      else if (k === 'find') { try { CH_BR.openFind(); } catch (e) { } }
+      else if (k === 'share') { sharePage(); }
+      else if (k === 'read') { try { CH_BR.setReading(true); } catch (e) { } }
+      else if (k.indexOf('tab:') === 0) { goTab(k.slice(4)); }
+    }
+
+    function closePanel() {
+      panel.hidden = true;
+      fab.classList.remove('open');
+      main.setAttribute('aria-expanded', 'false');
+      var p = fab.querySelector('.qs-pop');
+      if (p) p.parentNode.removeChild(p);
+    }
+    function openPanel() {
+      build();
+      panel.hidden = false;
+      fab.classList.add('open');
+      main.setAttribute('aria-expanded', 'true');
+    }
+
+    function cell(it) {
+      var c = document.createElement('div');
+      c.className = 'qs-orb-c';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qs-orb' + (it.on ? ' on' : '');
+      b.setAttribute('data-qs-orb', it.k);
+      b.setAttribute('aria-label', it.aria || it.lb);
+      if (it.on != null) b.setAttribute('aria-pressed', it.on ? 'true' : 'false');
+      b.innerHTML = it.ic || '<span>' + E(it.lb) + '</span>';
+      var lb = document.createElement('span');
+      lb.className = 'qs-orb-lb';
+      lb.setAttribute('aria-hidden', 'true');
+      lb.textContent = it.lb;
+      c.appendChild(b); c.appendChild(lb);
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (it.k === 'fs' || it.k === 'lh') { togglePop(it.k, c); return; }
+        closePanel();
+        doAct(it.k);
+      });
+      return c;
+    }
+
+    function paintPop(pop, kind) {
+      var v = pop.querySelector('[data-pop="val"]');
+      if (!v) return;
+      if (kind === 'fs') { v.textContent = curFont() + '%'; return; }
+      var n = Math.round(curLh() * 100) / 100;
+      v.textContent = String(n).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    }
+    function togglePop(kind, cellEl) {
+      var old = fab.querySelector('.qs-pop');
+      if (old) {
+        var same = old.getAttribute('data-kind') === kind;
+        old.parentNode.removeChild(old);
+        if (same) return;
+      }
+      var pop = document.createElement('div');
+      pop.className = 'qs-pop';
+      pop.setAttribute('data-kind', kind);
+      pop.setAttribute('role', 'group');
+      pop.setAttribute('aria-label', kind === 'fs' ? 'حجم الخط' : 'تباعد الأسطر');
+      pop.innerHTML =
+        '<button type="button" class="qs-pop-b" data-pop="dec" aria-label="' + (kind === 'fs' ? 'أصغر' : 'أقل') + '">−</button>' +
+        '<button type="button" class="qs-pop-v" data-pop="val" aria-label="إعادة الضبط"></button>' +
+        '<button type="button" class="qs-pop-b" data-pop="inc" aria-label="' + (kind === 'fs' ? 'أكبر' : 'أكثر') + '">+</button>';
+      fab.appendChild(pop);
+      var fr = fab.getBoundingClientRect(), cr = cellEl.getBoundingClientRect();
+      pop.style.top = Math.round(cr.top - fr.top + cr.height / 2 - 23) + 'px';
+      paintPop(pop, kind);
+      pop.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button');
+        if (!b) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var a = b.getAttribute('data-pop');
+        if (kind === 'fs') {
+          var v = curFont();
+          setFontPct(a === 'dec' ? v - 5 : (a === 'inc' ? v + 5 : 100));
+        } else {
+          var l = curLh();
+          setLh(a === 'dec' ? l - 0.1 : (a === 'inc' ? l + 0.1 : 1.4));
+        }
+        paintPop(pop, kind);
+      });
+    }
+
+    function build() {
+      panel.innerHTML = '';
+      var tabs = [].slice.call(host.querySelectorAll('.hy-tabsrc [data-tab]'));
+      if (!tabs.length) tabs = [].slice.call(host.querySelectorAll('.tabs [data-tab]'));
+      var onTab = null;
+      tabs.forEach(function (t) { if (t.classList.contains('on')) onTab = t.dataset.tab; });
+      var kjvOnNow = !!(kjB && (kjB.classList.contains('on') || /إخفاء/.test(kjB.getAttribute('aria-label') || '')));
+      var items = [
+        { k: 'idx', lb: 'الفهرس', ic: orbIcon(idxB), aria: 'الفهرس' },
+        { k: 'fs', lb: 'حجم الخط', ic: 'أ', aria: 'حجم الخط' },
+        { k: 'lh', lb: 'التباعد', ic: ORB_IC.lh, aria: 'تباعد الأسطر' },
+        { k: 'kjv', lb: 'الترجمة', ic: orbIcon(kjB) || ORB_IC.globe, aria: 'الترجمة الإنجليزية', on: kjvOnNow },
+        { k: 'find', lb: 'بحث', ic: ORB_IC.find, aria: 'بحث في الصفحة' },
+        { k: 'share', lb: 'مشاركة', ic: ORB_IC.share, aria: 'مشاركة الصفحة' },
+        { k: 'read', lb: 'قراءة', ic: ORB_IC.eye, aria: 'وضع القراءة' }
+      ];
+      tabs.forEach(function (t) {
+        var lb = (t.textContent || '').trim();
+        items.push({ k: 'tab:' + t.dataset.tab, lb: lb, ic: orbIcon(t), aria: 'تاب ' + lb, on: t.dataset.tab === onTab });
+      });
+      items.forEach(function (it) { panel.appendChild(cell(it)); });
+    }
+
+    main.onclick = function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      if (panel.hidden) openPanel(); else closePanel();
+    };
+    /* لمسة برّه تقفل — مستمع واحد على المستند، بيقرأ الزر العائم الحالي عشان ما يتراكمش مع كل رسم */
+    if (!window.__qsOrbDoc) {
+      window.__qsOrbDoc = 1;
+      document.addEventListener('click', function (ev) {
+        var f = document.querySelector('[data-qs="fab"]');
+        if (!f || !f.isConnected) return;
+        if (ev.target && ev.target.closest && ev.target.closest('[data-qs="fab"]')) return;
+        var p = f.querySelector('[data-qs="orbs"]');
+        if (p && !p.hidden) {
+          p.hidden = true;
+          f.classList.remove('open');
+          var m = f.querySelector('[data-qs="toggle"]');
+          if (m) m.setAttribute('aria-expanded', 'false');
+          var pp = f.querySelector('.qs-pop');
+          if (pp) pp.parentNode.removeChild(pp);
+        }
+      }, true);
+    }
+  }
+
   function bindSheet(art) {
     var host = art.closest('#brHost') || document;
     var shell = host.querySelector('.br-shell') || host;
@@ -406,38 +659,8 @@
     var btns = dock ? dock.querySelectorAll('.br-btn') : [];
     var prevB = btns[0] || null, nextB = btns[2] || null;
     var idxB = dock ? dock.querySelector('a.br-btn') : null;
-    var moreB = btns.length ? btns[btns.length - 1] : null;
-    var fsB = dock ? dock.querySelector('.br-fsbtn') : null;
     var fab = art.querySelector('[data-qs="fab"]') || injectFab(art);
-    if (fab) {
-      var tools = fab.querySelector('.qs-tools');
-      var main = fab.querySelector('[data-qs="toggle"]');
-      main.onclick = function (ev) {
-        ev.preventDefault(); ev.stopPropagation();
-        var open = tools.hidden;
-        tools.hidden = !open;
-        main.setAttribute('aria-expanded', open ? 'true' : 'false');
-        fab.classList.toggle('open', open);
-      };
-      fab.querySelectorAll('.qs-t').forEach(function (btn) {
-        btn.onclick = function (ev) {
-          ev.preventDefault(); ev.stopPropagation();
-          var k = btn.dataset.qs;
-          tools.hidden = true; main.setAttribute('aria-expanded', 'false'); fab.classList.remove('open');
-          if (k === 'idx' && idxB) idxB.click();
-          else if (k === 'more' && moreB) moreB.click();
-          else if (k === 'fs') {
-            var st = shell.querySelector('.br-set');
-            if (fsB) fsB.click(); else if (st) st.click();
-          }
-        };
-      });
-      document.addEventListener('click', function (ev) {
-        if (!fab.isConnected) return;
-        if (ev.target.closest('[data-qs="fab"]')) return;
-        tools.hidden = true; main.setAttribute('aria-expanded', 'false'); fab.classList.remove('open');
-      }, true);
-    }
+    if (fab) bindOrbs(fab, host);
     /* الزر العائم بيختفي وهو نازل ويرجع لما يقف أو يطلع — نفس سلوك الستارة اللي أبونا معتاد عليه */
     if (fab && !fab.__qsScroll) {
       fab.__qsScroll = 1;
@@ -445,7 +668,14 @@
       if (sc) {
         var lastY = sc.scrollTop, acc = 0, tmr = null;
         function showFab() { fab.classList.remove('qs-hide'); }
-        function hideFab() { fab.classList.add('qs-hide'); fab.querySelector('.qs-tools').hidden = true; }
+        function hideFab() {
+          fab.classList.add('qs-hide');
+          var p = fab.querySelector('[data-qs="orbs"]');
+          if (p) p.hidden = true;
+          var pp = fab.querySelector('.qs-pop');
+          if (pp) pp.parentNode.removeChild(pp);
+          fab.classList.remove('open');
+        }
         sc.addEventListener('scroll', function () {
           var y = sc.scrollTop, d = y - lastY;
           lastY = y;
