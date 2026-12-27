@@ -33,6 +33,7 @@
     notes: '<path d="M5.2 4.5h13.6v15H5.2z"/><path d="M8.2 9h7.6M8.2 12.5h7.6M8.2 16h4.6"/>',
     sound: '<path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.6a7.6 7.6 0 0 1 0 10.8"/>',
     listen: '<path d="M4.5 14.2v-2a7.5 7.5 0 0 1 15 0v2"/><path d="M4.5 14.2h2.3v5.2H6.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M19.5 14.2h-2.3v5.2h.6a1.7 1.7 0 0 0 1.7-1.7z"/>',
+    star: '<path d="M12 3.9l2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.92l-5.1 2.68.98-5.68L3.75 9.9l5.7-.83z"/>',
     print: '<path d="M6.5 9V3.8h11V9"/><path d="M6.5 17.5H4.2A1.7 1.7 0 0 1 2.5 15.8v-4.6A1.7 1.7 0 0 1 4.2 9.5h15.6a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7h-2.3"/><path d="M6.5 14h11v6.2h-11z"/>'
   };
 
@@ -197,6 +198,8 @@
       /* ٢٨ ديسمبر ٢٠٢٦: الدواير بقت ٩ (أدوات العظة كلها) — الصف بيلفّ لسطرين على الضيق بدل ما يتقصّ */
       '.oc-orbs{position:absolute;left:0;bottom:60px;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:9px 10px;padding:9px 9px 14px;border-radius:20px;background:' + CARD + ';border:1px solid ' + GOLD + ';box-shadow:0 14px 34px -18px rgba(0,0,0,.45);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
       '.oc-orbs[hidden]{display:none!important}',
+      '.oc-c[hidden]{display:none!important}',
+      '.oc-c[data-on="true"] .oc-orb{background:' + ACC + ';color:' + BG + ';border-color:' + ACC + '}',
       '.oc-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;margin:0;width:auto;min-width:0;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
       '.oc-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;color:' + ACC + ';background:' + BG + ';border:1px solid ' + GOLD + ';box-shadow:0 6px 14px -12px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}',
       '.oc-orb svg{width:21px;height:21px;display:block}',
@@ -242,6 +245,7 @@
       else if (k === 'up') { var tp = document.getElementById('toTop'); if (tp) tp.click(); else window.scrollTo({ top: 0, behavior: 'smooth' }); }
       /* أدوات العظة: بندوس على الأداة الأصلية نفسها — نفس الكود ونفس التخزين،
          مفيش نسخة تانية من المنطق هنا. */
+      else if (k === 'fav') { var fb = document.querySelector('[data-a="fav"]'); if (fb) fb.click(); else noSermon(); syncTools(); }
       else if (k === 'copy') { var cb = document.querySelector('.tools [data-a="copy"]'); if (cb) cb.click(); else noSermon(); }
       else if (k === 'notes') { var nb = document.querySelector('.tools [data-a="notes"]'); if (nb) nb.click(); else noSermon(); }
       else if (k === 'sound') { var sb = document.querySelector('[data-ch-snd]'); if (sb) sb.click(); else noSermon(); syncTools(); }
@@ -266,6 +270,7 @@
     panel.appendChild(cell('fs', 'حجم الخط', IC.fs));
     panel.appendChild(cell('lh', 'التباعد', IC.lh));
     /* أدوات العظة — كلها هنا، ومفيش نسخة تانية منها في الصفحة */
+    panel.appendChild(cell('fav', 'المفضلة', IC.star));
     panel.appendChild(cell('copy', 'نسخ', IC.copy));
     panel.appendChild(cell('listen', 'اسمع العظة', IC.listen));
     panel.appendChild(cell('notes', 'الملاحظات', IC.notes));
@@ -395,6 +400,15 @@
       var t = on ? 'الصوت شغّال' : 'صوت الورق';
       if (sndOrb.textContent !== t) sndOrb.textContent = t;
     }
+    var favBtn = document.querySelector('[data-a="fav"]');
+    var favCell = panel.querySelector('.oc-c[data-oc="fav"]');
+    if (favCell) {
+      if (favCell.hidden !== !favBtn) favCell.hidden = !favBtn;
+      var onF = favBtn && favBtn.getAttribute('aria-pressed') === 'true';
+      if (favCell.getAttribute('data-on') !== String(!!onF)) favCell.setAttribute('data-on', String(!!onF));
+      var fLb = favCell.querySelector('.oc-lb');
+      if (fLb) { var ft = onF ? 'في المفضلة' : 'المفضلة'; if (fLb.textContent !== ft) fLb.textContent = ft; }
+    }
     var on2 = !!document.querySelector('.tools [data-a="copy"]');
     ['copy', 'notes', 'sound'].forEach(function (k) {
       var c = panel.querySelector('.oc-c[data-oc="' + k + '"]');
@@ -484,6 +498,10 @@
   function hideDups() {
     /* أدوات العظة (نسخ · تباعد الأسطر · الملاحظات · صوت الورق) كلها دواير في «المزيد»،
        فبلوكها في الصفحة بيتشال — والـnode بيفضل عايش عشان الدواير تدوس عليه. */
+    /* ٢٨ ديسمبر: زرار المفضلة اللي جنب العنوان بقى دواير في «المزيد» كمان —
+       بنخفيه ونبقي الـnode عايش عشان الدايرة تدوس عليه. */
+    var fb = document.querySelector('.shead .favb');
+    if (fb && fb.style.getPropertyValue('display') !== 'none') fb.style.setProperty('display', 'none', 'important');
     var tl = document.querySelector('.tools');
     if (tl && tl.style.getPropertyValue('display') !== 'none') tl.style.setProperty('display', 'none', 'important');
     park(document.getElementById('tb'));
