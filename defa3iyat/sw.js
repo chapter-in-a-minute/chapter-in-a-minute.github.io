@@ -169,13 +169,14 @@ const SHELL = [
   'app.js?v=defa3iyat-20261226-1100', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1225', 'dfis7.js?v=8', 'dfis8.js?v=10',
   'ch-notes.js?v=defa3iyat-20261223-095337',
-  '/shared/ui/curtain.js?v=defa3iyat-20261223-231759', 'orbs.js?v=defa3iyat-20261227-2315', 'data/add1.json', 'data/sproul.json', 'icons/icon-192-flat.png',
-  'icons/icon-512.png', 'icons/icon-512-maskable.png', 'fonts/scheherazade.woff2',
-  'fonts/aref-ruqaa.woff2', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2', 'data/axes.json',
-  'data/books.json', 'data/verses.json', 'data/build.json', 'data/aq1.json',
-  'data/axis/1.json', 'data/axis/2.json', 'data/axis/3.json', 'data/axis/4.json',
-  'data/axis/5.json', 'data/axis/6.json', 'data/axis/7.json', 'data/axis/8.json',
-  'data/axis/9.json', 'data/axis/10.json', 'data/axis/11.json'
+  '/shared/ui/curtain.js?v=defa3iyat-20261223-231759', 'orbs.js?v=defa3iyat-20261227-2355',
+  'data/add1.json', 'data/sproul.json', 'icons/icon-192-flat.png', 'icons/icon-512.png',
+  'icons/icon-512-maskable.png', 'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
+  'fonts/amiri400.woff2', 'fonts/amiri700.woff2', 'data/axes.json', 'data/books.json',
+  'data/verses.json', 'data/build.json', 'data/aq1.json', 'data/axis/1.json',
+  'data/axis/2.json', 'data/axis/3.json', 'data/axis/4.json', 'data/axis/5.json',
+  'data/axis/6.json', 'data/axis/7.json', 'data/axis/8.json', 'data/axis/9.json',
+  'data/axis/10.json', 'data/axis/11.json'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
 const DEFER = [];
