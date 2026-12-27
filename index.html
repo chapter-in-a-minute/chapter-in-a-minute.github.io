@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20261227-2130">
+<meta name="app-build" content="personal-20261228-0005">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -606,5 +606,32 @@ html[data-theme="dark"][data-ui="v2"] .tabbar .tb::before{
 })();
 </script>
 <script src="/hub-orbs.js?v=personal-20261227-2100" defer></script>
+<script id="tap44-js">
+/* ٢٨ ديسمبر ٢٠٢٦ — توجيه أبونا: كل زرار لمسه ٤٤px على الأقل.
+   في بيت أبويا كان زرار «المزيد» (.tb) ارتفاعه ٣١px. بنثبّت ارتفاعه ٤٤px بالظبط
+   (box-sizing:border-box) عشان ما يتمدّدش مع flex، من غير تغيير نص أو ترتيب. */
+(function () {
+  function fix() {
+    var els = document.querySelectorAll('.tb');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      e.style.setProperty('box-sizing', 'border-box', 'important');
+      e.style.setProperty('height', '44px', 'important');
+      e.style.setProperty('min-height', '44px', 'important');
+    }
+    var all = document.querySelectorAll('button, a[role=button]');
+    for (var j = 0; j < all.length; j++) {
+      var b = all[j], r = b.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && r.height < 44) {
+        b.style.setProperty('min-height', '44px', 'important');
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+  else fix();
+  try { new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) { }
+  window.addEventListener('resize', function () { setTimeout(fix, 120); });
+})();
+</script>
 </body>
 </html>
