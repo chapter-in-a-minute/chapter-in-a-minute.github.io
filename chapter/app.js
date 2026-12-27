@@ -4079,3 +4079,36 @@ function leafIn() {
   try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
 
+
+/* ---------- ٢٧ ديسمبر ٢٠٢٦: الرئيسية تبدأ من أولها بعد تحديث «حدث الآن» ----------
+   «حدث الآن» بينادي location.reload() بعد ما يخلّص، وكروم بعد الريلود بيسيب الصفحة
+   على إزاحة صغيرة (~٣٦px) بدل أولها — فالزرار «حدث الآن» يبان إنه اتحرك ٣٦px
+   والبند اللي فوقه يتقصّ. صفحات الإصحاح ليها منطق استرجاع موضعها الخاص، فالحارس
+   ده للرئيسية ومسارات البحث/العهد بس. */
+(function () {
+  function needsTop() {
+    var h = String(location.hash || '').replace(/^#\/?/, '');
+    if (!h) return true;                                  /* الرئيسية */
+    if (/^b\//.test(h)) return false;                      /* إصحاح: ليه استرجاع موضعه */
+    if (/^s\//.test(h) || /^t\//.test(h) || /^aq/.test(h)) return false;
+    return true;
+  }
+  var touched = false;
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+    try { window.addEventListener(ev, function () { touched = true; }, { passive: true, once: true }); } catch (e) { }
+  });
+  function atTop() {
+    try {
+      if (touched || !needsTop()) return;          /* المستخدم بدأ يتفاعل — ما نزحّمش عليه */
+      if (window.scrollY && Math.abs(window.scrollY) < 400) window.scrollTo(0, 0);
+    } catch (e) { }
+  }
+  function arm() {
+    atTop();
+    try { requestAnimationFrame(atTop); } catch (e) { }
+    setTimeout(atTop, 150);
+    setTimeout(atTop, 450);
+  }
+  if (document.readyState === 'complete') arm();
+  else window.addEventListener('load', arm);
+})();
