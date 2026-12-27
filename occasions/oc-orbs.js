@@ -33,9 +33,9 @@
   /* ── قراءة القيمة الحقيقية من التطبيق ── */
   function getV(kind) {
     if (kind === 'lh') {
-      var v = parseFloat(LS.get('occ-lhr.v1', '1.4'));
-      if (!isFinite(v)) v = 1.4;
-      v = Math.round(v * 10) / 10;
+      var v = parseFloat(LS.get('occ-lhr.v1', '1.45'));
+      if (!isFinite(v)) v = 1.45;
+      v = Math.round(v * 100) / 100;
       return Math.max(SPEC.lh.min, Math.min(SPEC.lh.max, v));
     }
     var p = parseInt(LS.get('occ-fsr.v2', '100'), 10);
@@ -158,6 +158,18 @@
         onChange(kind, v);
       }, 110);
     }, { passive: true });
+    /* ٢٧ ديسمبر ٢٠٢٦ (أبونا: «كل ضغطة على صف بتقفل العجلة من غير ما تغيّر القيمة»)
+       اللمسة على صف = تحدد القيمة وتطبّقها وتقفل النافذة. السكرول فضل زي ما هو. */
+    w.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('.oc-whl-in > span') : null;
+      if (!el || !w.contains(el)) return;
+      var v = Number(el.getAttribute('data-v'));
+      if (!isFinite(v)) return;
+      ev.preventDefault(); ev.stopPropagation();
+      wheelSet(w, v);
+      if (typeof onChange === 'function') onChange(kind, v);
+      closePop();
+    });
     wheelSet(w, w.getAttribute('aria-valuenow'));
     requestAnimationFrame(function () { wheelSet(w, w.getAttribute('aria-valuenow')); });
     setTimeout(function () { wheelSet(w, w.getAttribute('aria-valuenow')); }, 250);
