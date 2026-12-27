@@ -1,0 +1,52 @@
+name: build-light
+
+# يولّد chapter/data/light/<book>-<ch>.json.gz من حزم الإصحاح الموجودة في الريبو.
+# تشغيل يدوي من تبويب Actions، أو تلقائيًا لو السكربت نفسه اتغيّر.
+# ملحوظة: بيكتب تحت chapter/data/light/ بس، ومش بيلمس أي ملف تاني.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/build-light.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-light
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build light chapter payloads
+        run: |
+          node tools/build-light.mjs | tee /tmp/build-light.log
+          {
+            echo '### build-light'
+            echo '```'
+            cat /tmp/build-light.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit new files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chapter/data/light
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "build: light chapter payloads ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push
+          fi
