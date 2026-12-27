@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'kapsulat-20261228-0005';
+const BUILD = 'kapsulat-20261228-0010';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/kapsulat/';
 const HOME_HTML = HOME + 'index.html';
@@ -175,7 +175,7 @@ const SHELL = [
   '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',
   '/shared/datewheel.js', 'appbar.js', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
   '/sw-boot.js?v=20261225-2340', '/v7.js?v=kapsulat-20261224-011708',
-  'kapsulat-top.js?v=20261228-0005', 'kp8.css?v=kapsulat-20261221-154045',
+  'kapsulat-top.js?v=20261228-0010', 'kp8.css?v=kapsulat-20261221-154045',
   'kp9.css?v=kapsulat-20261221-154045', 'kp10.css?v=kapsulat-20261224-011708', 'data.json',
   'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex400.woff2',
   'fonts/plex700.woff2'
