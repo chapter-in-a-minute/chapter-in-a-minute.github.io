@@ -309,24 +309,24 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* ٢٧ ديسمبر ٢٠٢٦ (أبونا: «الضغطة على صف مش بتغيّر القيمة») — اللمسة على صف في البكرة
      بتحدد القيمة وتطبّقها فورًا، زي السحب بالظبط. السكرول ما اتغيّرش ولا اتمس. */
   document.addEventListener('click', function (e) {
+    /* ٢٧ ديسمبر ٢٠٢٦ (قرار أبونا (أ)): اللمس على بكرة الشريط بيفتح النافذة المنبثقة
+       بتاعة نفس النوع، والنافذة هي اللي بتطبّق (٣ صفوف × ٤٤px). */
     var sp = e.target && e.target.closest ? e.target.closest('.whl-in > span') : null;
     if (!sp) return;
     var b = sp.closest('.whl');
     if (!b) return;
     var kind = b.getAttribute('data-whl');
-    var v = Number(sp.getAttribute('data-v'));
-    if (!kind || !isFinite(v)) return;
+    if (!kind) return;
     e.preventDefault(); e.stopPropagation();
-    var rows = b.querySelectorAll('.whl-in > span');
-    var H = rows.length ? rows[0].offsetHeight : 0;
-    var i = Array.prototype.indexOf.call(rows, sp);
-    b.setAttribute('aria-valuenow', String(v));
-    for (var k = 0; k < rows.length; k++) rows[k].classList.toggle('on', k === i);
-    if (H) { b.__prog = (b.__prog || 0) + 1; b.scrollTop = i * H; b.__prog--; }
-    var s = settings();
-    if (kind === 'fs') { s.fs = Math.round(v); } else { s.lhv = Math.round(v * 100) / 100; }
-    setSettings(s);
+    openBarPop(kind, b);
   });
+  /* ٢٧ ديسمبر ٢٠٢٦ — أي لمسة برّه النافذة المنبثقة تقفلها (زي أي نافذة تانية). */
+  document.addEventListener('click', function (e) {
+    if (!barPop) return;
+    if (e.target && e.target.closest && e.target.closest('.kh-barpop')) return;
+    if (e.target && e.target.closest && e.target.closest('.whl')) return;
+    closeBarPop();
+  }, true);
   /* ٢٥ ديسمبر ٢٠٢٦ — الرقم المعروض بيتكتب من القيمة المحفوظة، مش من الصف اللي العجلة واقفة عليه.
      العجلة بتترسم قبل ما الـlayout يستقر (الخطوط، والستارة بترجّع scrollTop لصفر عند ~٠٫٩–٢٫٤ ث)،
      فالرقم كان بيقع على ٥٠٪. بنستّى بعد الـlayout (fonts.ready + rAF) ونكتب الرقم من fsNow()
@@ -2453,6 +2453,19 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         onChange(kind, v);
       }, 110);
     }, { passive: true });
+    /* ٢٧ ديسمبر ٢٠٢٦ (أبونا: «الضغطة على صف مش بتغيّر القيمة») — اللمسة على صف في نافذة العجلة
+       تحدد القيمة وتطبّقها وتقفل النافذة، زي السحب بالظبط. السكرول ما اتغيّرش. */
+    w.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('.kt-whl-in > span') : null;
+      if (!el || !w.contains(el)) return;
+      var v = Number(el.getAttribute('data-v'));
+      if (!isFinite(v)) return;
+      ev.preventDefault(); ev.stopPropagation();
+      wheelSet(w, v);
+      if (typeof onChange === 'function') onChange(kind, v);
+      try { closeBarPop(); } catch (e) { }
+      try { closePop(); } catch (e) { }
+    });
     wheelSet(w, w.getAttribute('aria-valuenow'));
     requestAnimationFrame(function () { wheelSet(w, w.getAttribute('aria-valuenow')); });
     setTimeout(function () { wheelSet(w, w.getAttribute('aria-valuenow')); }, 250);
@@ -2482,10 +2495,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       '.kt-c:active .kt-orb{transform:scale(.94)}',
       '.kt-lb{font-size:10px;font-weight:700;line-height:1.3;color:' + ACC + ';white-space:normal;text-align:center;overflow-wrap:break-word;max-width:100%;overflow:visible;text-shadow:0 0 3px ' + CARD + ',0 0 4px ' + CARD + '}',
       '.kt-pop{position:absolute;left:0;bottom:148px;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:7px 8px;min-width:120px;border-radius:18px;background:' + CARD + ';border:1px solid rgba(200,162,74,.62);box-shadow:0 12px 28px -16px rgba(110,26,36,.65)}',
-      '.kt-whl{width:80px;min-width:80px;max-width:80px;height:72px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;border:0;background:transparent;box-shadow:none;color:' + ACC + ';border-radius:14px}',
+      '.kt-whl{width:80px;min-width:80px;max-width:80px;height:132px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;border:0;background:transparent;box-shadow:none;color:' + ACC + ';border-radius:14px}',
       '.kt-whl::-webkit-scrollbar{display:none}',
-      '.kt-whl .kt-whl-in{display:block;padding:24px 0}',
-      '.kt-whl .kt-whl-in > span{display:flex;align-items:center;justify-content:center;height:24px;line-height:24px;font-size:12.5px;font-weight:700;color:inherit;opacity:.6;transition:opacity .12s ease,transform .12s ease}',
+      '.kt-whl .kt-whl-in{display:block;padding:44px 0}',
+      '.kt-whl .kt-whl-in > span{display:flex;align-items:center;justify-content:center;height:44px;line-height:44px;font-size:13.5px;font-weight:700;color:inherit;opacity:.6;transition:opacity .12s ease,transform .12s ease}',
       '.kt-whl .kt-whl-in > span.on{opacity:1;transform:scale(1.12)}',
       '@media (max-height:430px){.kt-lb{display:none}.kt-orbs{gap:5px 8px;padding:7px 7px}}',
       /* ٢٧ ديسمبر ٢٠٢٦: على الشاشات الضيقة الصف كله يدخل — دواير أصغر ومسافات أقل، مفيش قصّ */
@@ -2762,6 +2775,38 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     wheelWire(box.querySelector('.kt-whl'), function (k, v) {
       if (k === 'fs') setP(v); else setL(v);
     });
+  }
+  /* ٢٧ ديسمبر ٢٠٢٦ (قرار أبونا (أ)): بكرة الشريط بقت تفتح نافذة منبثقة ٣ صفوف × ٤٤px
+     فوق الخانة نفسها، زي occasions وkapsulat. الشريط نفسه ما اتغيّرش. */
+  var barPop = null, barPopKind = null;
+  function closeBarPop() {
+    if (barPop && barPop.parentNode) barPop.parentNode.removeChild(barPop);
+    barPop = null; barPopKind = null;
+  }
+  function openBarPop(kind, anchorW) {
+    if (!anchorW || !window.BAWWhl) return;
+    if (barPop && barPopKind === kind) { closeBarPop(); return; }
+    closeBarPop();
+    barPopKind = kind;
+    var val = (kind === 'fs') ? fsNow() : lhNow();
+    barPop = document.createElement('div');
+    barPop.className = 'kt-pop kh-barpop';
+    barPop.setAttribute('data-kind', kind);
+    barPop.innerHTML = '<div class="kt-whl-host">' + wheelHTML(kind, val) + '</div>';
+    document.body.appendChild(barPop);
+    wheelWire(barPop.querySelector('.kt-whl'), function (k, v) {
+      if (k === 'fs') { var s = settings(); s.fs = Math.round(v); setSettings(s); }
+      else { var s2 = settings(); s2.lhv = Math.round(v * 100) / 100; setSettings(s2); }
+    });
+    var ar = anchorW.getBoundingClientRect(), pr = barPop.getBoundingClientRect();
+    var left = Math.max(8, Math.min(window.innerWidth - pr.width - 8, ar.left + ar.width / 2 - pr.width / 2));
+    var top = ar.top - pr.height - 10;
+    if (top < 8) top = ar.bottom + 10;
+    barPop.style.position = 'fixed';
+    barPop.style.left = left + 'px';
+    barPop.style.top = top + 'px';
+    barPop.style.bottom = 'auto';
+    barPop.style.zIndex = '9999';
   }
   function placePop(cellEl) {
     /* البوب جوّه الفاب (position:fixed) → الإحداثيات بالنسبة للفاب نفسه.
