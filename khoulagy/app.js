@@ -330,6 +330,16 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (e.target && e.target.closest && e.target.closest('.whl')) return;
     B.close();
   }, true);
+  /* ٢٧ ديسمبر ٢٠٢٦ (إصلاح ٢): بكرة الشريط كانت بتفضل على أول صف (٥٠٪) بعد التحميل رغم إن
+     القيمة المحفوظة ١٣٠ — وقت البناء ارتفاع الصف لسه صفر فـputW بيخرج. بنعيد تثبيت الموضع
+     لحد ما تستقر (٤٠ محاولة × ١٥٠ms)، وبنسكت فورًا أول ما المستخدم يلمس البكرة. */
+  (function () {
+    var n = 0, iv = setInterval(function () {
+      n++;
+      if (n > 40 || !__wheelNode || __wuser) { clearInterval(iv); return; }
+      syncWheel();
+    }, 150);
+  })();
   /* ٢٥ ديسمبر ٢٠٢٦ — الرقم المعروض بيتكتب من القيمة المحفوظة، مش من الصف اللي العجلة واقفة عليه.
      العجلة بتترسم قبل ما الـlayout يستقر (الخطوط، والستارة بترجّع scrollTop لصفر عند ~٠٫٩–٢٫٤ ث)،
      فالرقم كان بيقع على ٥٠٪. بنستّى بعد الـlayout (fonts.ready + rAF) ونكتب الرقم من fsNow()
@@ -2791,7 +2801,17 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (barPop && barPopKind === kind) { closeBarPop(); return; }
     closeBarPop();
     barPopKind = kind;
-    var val = (kind === 'fs') ? fsNow() : lhNow();
+    /* ٢٧ ديسمبر ٢٠٢٦ (إصلاح ٢): fsNow/lhNow معرّفين في سكوب تاني مش سكوب باني الفاب،
+       فبنقرأ القيمة من البكرة اللي اتلمست نفسها (aria-valuenow) — نفس مقياس البكرة. */
+    var val = Number(anchorW.getAttribute('aria-valuenow'));
+    if (!isFinite(val) || val <= 0) {
+      try {
+        var st0 = JSON.parse(localStorage.getItem('khoulagy.settings') || '{}');
+        val = (kind === 'fs') ? (Math.round(Number(st0.fs)) || 100) : (Number(st0.lhv) || 1.6);
+      } catch (e) {
+        val = (kind === 'fs') ? 100 : 1.6;
+      }
+    }
     barPop = document.createElement('div');
     barPop.className = 'kt-pop kh-barpop';
     barPop.setAttribute('data-kind', kind);
