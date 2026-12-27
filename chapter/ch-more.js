@@ -24,10 +24,13 @@
       '.ch-orbs{position:fixed;z-index:10000;max-width:calc(100vw - 24px);background:#fffdf7;border:1px solid #e0d3b6;border-radius:18px;padding:10px 12px 12px;box-shadow:0 18px 40px -18px rgba(60,40,10,.45);direction:rtl;max-height:calc(100vh - 96px);overflow:auto}',
       '.ch-orbs[hidden]{display:none!important}',
       '.ch-wrow{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px 0 8px;border-bottom:1px solid #efe3c9;margin-bottom:10px}',
-      '.ch-wrow .barwhl{position:static!important;inset:auto!important;transform:none!important;display:flex!important;gap:6px!important}',
+      '.ch-wrow .barwhl{position:static!important;inset:auto!important;transform:none!important;display:flex!important;gap:10px!important;align-items:center;height:52px;min-height:52px}',
+      '.ch-wrow .barwhl .whl{position:relative;height:44px!important;min-height:44px!important;overflow-y:auto;overflow-x:hidden;font-size:14px!important}',
+      /* لون البكرات كان أبيض للشريط العنابي — جوّه اللوحة الفاتحة بقى ماروني */
+      '.ch-wrow .barwhl, .ch-wrow .barwhl span{color:#6E1A24!important}',
       '.ch-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}',
-      '.ch-c{flex:0 0 auto;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}',
-      '.ch-orb{min-width:76px;min-height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:1px solid #c9a24a;color:#6E1A24;font:700 13px/1.25 "BCX Amiri",system-ui,sans-serif;text-align:center;padding:6px 10px;box-sizing:border-box}',
+      '.ch-c{flex:1 1 auto;max-width:100%;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}',
+      '.ch-orb{min-width:76px;max-width:100%;min-height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:1px solid #c9a24a;color:#6E1A24;font:700 13px/1.25 "BCX Amiri",system-ui,sans-serif;text-align:center;padding:6px 10px;box-sizing:border-box;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:break-word;hyphens:auto}',
       '.ch-c.on .ch-orb{background:#6E1A24;color:#fbf3e6;border-color:#6E1A24}',
       '.ch-lb{display:none}',
       'html[data-theme="dark"] .ch-orbs{background:#221b16;border-color:#4a3d2c}',
@@ -71,9 +74,20 @@
   }
 
   function moveWheels() {
-    var w = document.querySelector('.cu-row .barwhl');
-    if (!w || WROW.contains(w)) return;
-    var cell = w.closest('.cu-cell');
+    /* ٢٨ ديسمبر ٢٠٢٦ (عيب مقيس في النشر: ٤ بكرات في الصفحة): التطبيق بيعيد بناء الشريط
+       وبينشئ بكرات جديدة، فكانت القديمة تفضل في اللوحة والقيم تختلف (1.00/50% مقابل
+       1.60/100%). دلوقتي: عنصر واحد بس — بنشيل أي بكرات قديمة في اللوحة، وبننقل اللي
+       في الشريط حاليًا (نفس العنصر بالحالة الحقيقية). */
+    /* البكرات بتتعمل في أكتر من حاوية حسب الحالة: .cu-row أو header .wrap —
+       بندوّر عليها في المكانين، وأول عنصر موجود هو اللي بيتنقل (عنصر واحد بس في الصفحة). */
+    var w = document.querySelector('.cu-row .barwhl') || document.querySelector('header .barwhl') || document.querySelector('.top .barwhl') || document.querySelector('.barwhl');
+    if (!w) return;
+    var olds = [].slice.call(WROW.querySelectorAll('.barwhl'));
+    for (var i = 0; i < olds.length; i++) {
+      if (olds[i] !== w && olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
+    }
+    if (WROW.contains(w)) return;
+    var cell = w.closest('.cu-cell') || w.closest('.wrap');
     WROW.appendChild(w);                      /* نفس العنصر — البكرات بتفضل شغالة زي ما هي */
     if (cell && !cell.children.length) cell.style.setProperty('display', 'none', 'important');
   }
@@ -91,7 +105,7 @@
         var c = document.createElement('button');
         c.type = 'button'; c.className = 'ch-c' + (sp.on ? ' on' : '');
         var o = document.createElement('span'); o.className = 'ch-orb';
-        o.textContent = (sp.label || '').slice(0, 14);
+        o.textContent = (sp.label || '');   /* النص كامل — مفيش قص */
         var lb = document.createElement('span'); lb.className = 'ch-lb';
         lb.textContent = sp.kind === 'tab' ? 'تاب' : (sp.kind === 'sec' ? 'قسم' : '');
         c.appendChild(o); if (lb.textContent) c.appendChild(lb);
