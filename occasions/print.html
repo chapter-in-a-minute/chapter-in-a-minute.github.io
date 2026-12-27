@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>طباعة العظة</title>
-<link rel="stylesheet" href="print.css?v=occasions-20261228-0020">
+<link rel="stylesheet" href="print.css?v=occasions-20261228-0025">
 <style>
   html,body{margin:0;padding:0;background:#efe7d6;color:#23180f}
   #printroot{display:block!important}
@@ -23,7 +23,7 @@
 </div>
 <div id="prmsg" hidden></div>
 <div id="printroot"></div>
-<script src="oc-print.js?v=occasions-20261228-0020"></script>
+<script src="oc-print.js?v=occasions-20261228-0025"></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
@@ -38,6 +38,22 @@
   stl.textContent = OCPRINT.pageCss(paper);
   document.head.appendChild(stl);
 
+  /* الورقة على الشاشة تتصغّر لحد ما تدخل العرض — في الطباعة مفيش تصغير (print.css) */
+  function fitZoom() {
+    var d = OCPRINT.DIM[paper] || OCPRINT.DIM.A4;
+    var px = d.w * 96 / 25.4;                       /* مم → CSS px */
+    var avail = document.documentElement.clientWidth - 12;
+    var k = Math.min(1, avail / px);
+    root.style.setProperty('--pz', String(Math.round(k * 1000) / 1000));
+  }
+  addEventListener('resize', function () { try { fitZoom(); } catch (e) { } }, { passive: true });
+  /* الـzoom بيتحسب بعد كل توزيع، مش قبله — التوزيع بيقيس بمقاس حقيقي */
+  var _render = OCPRINT.render;
+  OCPRINT.render = function () {
+    var v = _render.apply(OCPRINT, arguments);
+    try { fitZoom(); } catch (e) { }
+    return v;
+  };
   function syncBtns() {
     ['A4', 'A5'].forEach(function (p) {
       var b = document.getElementById('pb' + p);

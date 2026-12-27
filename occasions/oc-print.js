@@ -101,9 +101,14 @@
     var avail = mBody.clientHeight;
     /* الارتفاع + الهامش السفلي: getBoundingClientRect ما بيحسبش الهوامش، والهامش
        بيدخل في scrollHeight — من غيرها الصفحة بتطلع أطول من الورقة بـ٥٠px. */
+    /* ٢٨ ديسمبر ٢٠٢٦ (عيب مقيس في النشر: الورق طلع صفحة واحدة والمحتوى اتقص):
+       القياس بـgetBoundingClientRect جوّه حاوية عليها zoom بيرجّع px مصغّر، فالتوزيع
+       بيحسب البلوكات أصغر من حقيقتها. offsetHeight مابيتأثرش بالـzoom، والقياس كله
+       بيحصل والـzoom متصفّر — والـzoom بيتحسب بعد التوزيع. */
+    root.style.setProperty('--pz', '1');
     function mh(el) {
       var cs = getComputedStyle(el);
-      return el.getBoundingClientRect().height + (parseFloat(cs.marginBottom) || 0);
+      return (el.offsetHeight || 0) + (parseFloat(cs.marginBottom) || 0);
     }
     var headH = mh(head);
     /* لفة قراءة واحدة: كل الارتفاعات مرة واحدة (من غير أي كتابة بينهم = reflow واحد) */

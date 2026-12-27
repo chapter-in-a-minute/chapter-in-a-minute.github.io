@@ -11,6 +11,10 @@ body {
 }
 #printroot { display: block; }
 
+/* ٢٨ ديسمبر ٢٠٢٦: على الشاشة بس الورقة بتتصغّر بالـzoom لحد ما تدخل العرض.
+   في الطباعة مفيش أي zoom — الورق بمقاسه الحقيقي بالمليمتر. */
+.op-page { zoom: var(--pz, 1); }
+
 /* ── شريط فوق (على الشاشة بس) ── */
 #prbar {
   position: sticky; top: 0; z-index: 9;
@@ -87,6 +91,7 @@ body {
   body { background: #fff; }
   #prbar, #prmsg { display: none !important; }
   .op-page {
+    zoom: 1 !important;
     margin: 0; box-shadow: none; break-after: page; page-break-after: always;
     width: var(--pw, 210mm); height: var(--ph, 297mm);
   }
