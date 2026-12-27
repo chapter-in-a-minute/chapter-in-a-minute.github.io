@@ -318,14 +318,17 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var kind = b.getAttribute('data-whl');
     if (!kind) return;
     e.preventDefault(); e.stopPropagation();
-    openBarPop(kind, b);
+    /* ٢٧ ديسمبر ٢٠٢٦ (إصلاح): الدالة معرّفة جوّه باني الفاب، فبنناديها عبر الجسر
+       بدل ما نناديها بالاسم هنا (كانت بترمي ReferenceError واللمسة مبتعملش حاجة). */
+    if (window.__khBar && window.__khBar.open) window.__khBar.open(kind, b);
   });
   /* ٢٧ ديسمبر ٢٠٢٦ — أي لمسة برّه النافذة المنبثقة تقفلها (زي أي نافذة تانية). */
   document.addEventListener('click', function (e) {
-    if (!barPop) return;
+    var B = window.__khBar;
+    if (!B || !B.isOpen || !B.isOpen()) return;
     if (e.target && e.target.closest && e.target.closest('.kh-barpop')) return;
     if (e.target && e.target.closest && e.target.closest('.whl')) return;
-    closeBarPop();
+    B.close();
   }, true);
   /* ٢٥ ديسمبر ٢٠٢٦ — الرقم المعروض بيتكتب من القيمة المحفوظة، مش من الصف اللي العجلة واقفة عليه.
      العجلة بتترسم قبل ما الـlayout يستقر (الخطوط، والستارة بترجّع scrollTop لصفر عند ~٠٫٩–٢٫٤ ث)،
@@ -2808,6 +2811,12 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     barPop.style.bottom = 'auto';
     barPop.style.zIndex = '9999';
   }
+  /* ٢٧ ديسمبر ٢٠٢٦ (إصلاح): جسر للـlistener اللي فوق — بيفتح نافذة بكرة الشريط. */
+  window.__khBar = {
+    open: openBarPop,
+    close: closeBarPop,
+    isOpen: function () { return !!barPop; }
+  };
   function placePop(cellEl) {
     /* البوب جوّه الفاب (position:fixed) → الإحداثيات بالنسبة للفاب نفسه.
        بيقعد فوق الستارة، والستارة فوق الفاب — فمفيش أي حساب للشاشة ولا للـRTL. */
