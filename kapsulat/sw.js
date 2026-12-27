@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'kapsulat-20261227-2245';
+const BUILD = 'kapsulat-20261227-2315';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/kapsulat/';
 const HOME_HTML = HOME + 'index.html';
@@ -162,9 +162,12 @@ const KEEP = ['kaps-data-v1', 'media-kapsulat-2', 'sw-heal'];                   
 const SHELL = [
   './', 'index.html', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
-  '/build-watch.js?v=20261226-1700', 'manifest.json', 'icon-192.png', 'appbar.css',
-  '/shared/datewheel.css', 'gold.css?v=whlcompact-20261224', '/v7.css?v=v7-20261220-1420',
-  '/kapsulat/kp8.css?v=kapsulat-20261221-154045',
+  '/build-watch.js?v=20261226-1700', 'manifest.json', 'splash/1290x2796.png',
+  'splash/1179x2556.png', 'splash/1284x2778.png', 'splash/1242x2688.png',
+  'splash/1170x2532.png', 'splash/1125x2436.png', 'splash/828x1792.png', 'splash/750x1334.png',
+  'splash/1536x2048.png', 'splash/1668x2388.png', 'splash/2048x2732.png', 'icon-192.png',
+  'appbar.css', '/shared/datewheel.css', 'gold.css?v=whlcompact-20261224',
+  '/v7.css?v=v7-20261220-1420', '/kapsulat/kp8.css?v=kapsulat-20261221-154045',
   '/kapsulat/kp9.css?v=kapsulat-20261221-154045',
   '/kapsulat/kp10.css?v=kapsulat-20261224-011708',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
@@ -175,7 +178,7 @@ const SHELL = [
   'kapsulat-top.js?v=20261227-2245', 'kp8.css?v=kapsulat-20261221-154045',
   'kp9.css?v=kapsulat-20261221-154045', 'kp10.css?v=kapsulat-20261224-011708', 'data.json',
   'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex400.woff2',
-  'fonts/plex700.woff2', 
+  'fonts/plex700.woff2'
 ];
 
 const NAV_MS = 2500;                       /* مهلة التنقّل قبل ما نرجع الكاش */
