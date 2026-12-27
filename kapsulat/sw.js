@@ -175,7 +175,7 @@ const SHELL = [
   '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',
   '/shared/datewheel.js', 'appbar.js', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
   '/sw-boot.js?v=20261225-2340', '/v7.js?v=kapsulat-20261224-011708',
-  'kapsulat-top.js?v=20261227-2245', 'kp8.css?v=kapsulat-20261221-154045',
+  'kapsulat-top.js?v=20261228-0005', 'kp8.css?v=kapsulat-20261221-154045',
   'kp9.css?v=kapsulat-20261221-154045', 'kp10.css?v=kapsulat-20261224-011708', 'data.json',
   'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex400.woff2',
   'fonts/plex700.woff2'
