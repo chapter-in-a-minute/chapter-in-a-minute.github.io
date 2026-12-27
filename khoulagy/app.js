@@ -267,7 +267,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       __wheelNode = document.createElement('div');
       __wheelNode.className = 'bawwhlpair';
       /* ٢٥ ديسمبر ٢٠٢٦: البكرة بقت تعرض النسبة الحقيقية — ١٠٠٪ = الحجم الافتراضي (كانت ×١٫٤ فتظهر ١٤٠٪). */
-      __wheelNode.innerHTML = BAWWhl.html('fs', fsNow()) + BAWWhl.html('lh', Math.round(lhNow() * 10) / 10);
+      __wheelNode.innerHTML = BAWWhl.html('fs', fsNow()) + BAWWhl.html('lh', Math.round(lhNow() * 100) / 100);
       window.__tw = (window.__tw || 0) + 1;
       try {
         BAWWhl.init(__wheelNode, function (k, v) {
@@ -288,7 +288,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     __wsync = true;
     try {
       putW('fs', fsNow());
-      putW('lh', Math.round(lhNow() * 10) / 10);
+      putW('lh', Math.round(lhNow() * 100) / 100);
     } finally { __wsync = false; }
   }
   function putW(kind, real) {
@@ -298,12 +298,35 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (!inner || !inner.children.length) return;
     var H = inner.children[0].offsetHeight;
     if (!H) return;
-    var shown = kind === 'lh' ? Math.round((real / 1.4) * 10) / 10 : Math.round(real);
-    var min = kind === 'lh' ? 0.8 : 50, step = kind === 'lh' ? 0.1 : 1;
+    /* ٢٧ ديسمبر ٢٠٢٦: المقياس بقى نفس مقياس wheel.js (١٫٠–٢٫٢ خطوة ٠٫٠٥).
+       كان ÷١٫٤ ومدى ٠٫٨ وخطوة ٠٫١، فقيمة 1.60 كانت بتوقف على صف 1.15. */
+    var shown = kind === 'lh' ? real : Math.round(real);
+    var min = kind === 'lh' ? 1.0 : 50, step = kind === 'lh' ? 0.05 : 1;
     var idx = Math.max(0, Math.min(inner.children.length - 1, Math.round((shown - min) / step)));
     b.setAttribute('aria-valuenow', String(real));
     if (Math.abs(b.scrollTop - idx * H) > 1) b.scrollTop = idx * H;
   }
+  /* ٢٧ ديسمبر ٢٠٢٦ (أبونا: «الضغطة على صف مش بتغيّر القيمة») — اللمسة على صف في البكرة
+     بتحدد القيمة وتطبّقها فورًا، زي السحب بالظبط. السكرول ما اتغيّرش ولا اتمس. */
+  document.addEventListener('click', function (e) {
+    var sp = e.target && e.target.closest ? e.target.closest('.whl-in > span') : null;
+    if (!sp) return;
+    var b = sp.closest('.whl');
+    if (!b) return;
+    var kind = b.getAttribute('data-whl');
+    var v = Number(sp.getAttribute('data-v'));
+    if (!kind || !isFinite(v)) return;
+    e.preventDefault(); e.stopPropagation();
+    var rows = b.querySelectorAll('.whl-in > span');
+    var H = rows.length ? rows[0].offsetHeight : 0;
+    var i = Array.prototype.indexOf.call(rows, sp);
+    b.setAttribute('aria-valuenow', String(v));
+    for (var k = 0; k < rows.length; k++) rows[k].classList.toggle('on', k === i);
+    if (H) { b.__prog = (b.__prog || 0) + 1; b.scrollTop = i * H; b.__prog--; }
+    var s = settings();
+    if (kind === 'fs') { s.fs = Math.round(v); } else { s.lhv = Math.round(v * 100) / 100; }
+    setSettings(s);
+  });
   /* ٢٥ ديسمبر ٢٠٢٦ — الرقم المعروض بيتكتب من القيمة المحفوظة، مش من الصف اللي العجلة واقفة عليه.
      العجلة بتترسم قبل ما الـlayout يستقر (الخطوط، والستارة بترجّع scrollTop لصفر عند ~٠٫٩–٢٫٤ ث)،
      فالرقم كان بيقع على ٥٠٪. بنستّى بعد الـlayout (fonts.ready + rAF) ونكتب الرقم من fsNow()
