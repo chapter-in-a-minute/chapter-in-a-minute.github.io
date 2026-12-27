@@ -209,7 +209,7 @@
           box.appendChild(b);
         }
       });
-      row('fs', fs, 'حجم الخط');
+      /* حجم الخط بقى في الزر العائم — مش مكرر هنا (قرار ٢٧ ديسمبر) */
       var kjOn = kj && /إخفاء/.test(kj.getAttribute('aria-label') || '');
       row('kjv', kj, kjOn ? 'إخفاء الترجمة' : 'إظهار الترجمة');
     }
@@ -271,6 +271,111 @@
       out.push(verseHTML(v, ch, cnum, kjv));
     });
     return '<div class="hy-wrap hy-layers"><div class="hy-ch" id="vlist">' + out.join('') + '</div></div>';
+  }
+
+  /* ---------- الورقة الهادئة (٢٧ ديسمبر ٢٠٢٦) ----------
+     نص لوحده: آيات نبيتي جوّه صناديق، عناوين أقسام بخط رفيع، مفيش شيبات ولا شريط سفلي.
+     العمق (تفسير · آباء · خلفية · دفاعيات) من «المزيد» — والزر العائم فيه ٣ أدوات بس. */
+  function sheetBody(b, n, cnum, ch, kjvBook) {
+    var kjv = (kjvBook && kjvBook[String(n)]) || null;
+    var out = [], lastTitle = null;
+    (ch.v || []).forEach(function (v) {
+      var vn = +v.n;
+      var s = secFor(ch, vn);
+      var t = s && s.t ? s.t : null;
+      if (t && t !== lastTitle) { out.push(sectionHead(t)); lastTitle = t; }
+      var kjvT = kjv && kjv[String(v.n)] ? '<span class="kjvt" dir="ltr" lang="en" style="display:none">' + E(kjv[String(v.n)]) + '</span>' : '';
+      out.push('<div class="hy-v qs-v" data-vn="' + vn + '">' +
+        '<p class="hy-vt" id="v' + v.n + '" data-vn="' + v.n + '" data-s="' + E(v.t) + '"><b>' + N(v.n) + '</b>' + E(v.t) + kjvT + '</p></div>');
+    });
+    return '<div class="hy-wrap hy-sheet"><div class="hy-ch qs-paper" id="vlist">' + out.join('') + '</div></div>';
+  }
+
+  function fabHTML() {
+    return '<div class="qs-fab" data-qs="fab">' +
+      '<div class="qs-tools" hidden>' +
+        '<button type="button" class="qs-t" data-qs="idx"><span>الفهرس</span><i aria-hidden="true">≡</i></button>' +
+        '<button type="button" class="qs-t" data-qs="fs"><span>حجم الخط</span><i aria-hidden="true">أ</i></button>' +
+        '<button type="button" class="qs-t" data-qs="more"><span>المزيد</span><i aria-hidden="true">⋯</i></button>' +
+      '</div>' +
+      '<button type="button" class="qs-f" data-qs="toggle" aria-label="أدوات القراءة" aria-expanded="false"><i aria-hidden="true">⋯</i></button>' +
+    '</div>' +
+    '<button type="button" class="qs-edge qs-el" data-qs="next" aria-label="الإصحاح التالي"></button>' +
+    '<button type="button" class="qs-edge qs-er" data-qs="prev" aria-label="الإصحاح السابق"></button>';
+  }
+
+  function bindSheet(art) {
+    var host = art.closest('#brHost') || document;
+    var shell = host.querySelector('.br-shell') || host;
+    /* شيت «المزيد» هو المسار الوحيد للتابات الستة وحجم الخط والترجمة — لازم يتحشى كل مرة */
+    fitHead();
+    bindMoreMenu(host);
+    if (!window.__hyHead) { window.__hyHead = 1; addEventListener('resize', fitHead); }
+    var dock = shell.querySelector('.br-tools');
+    /* ترتيب أزرار الشريط بيتغيّر (kjvbtn و br-fsbtn بيتحشرا قبل «المزيد»)، فبناخدها بالمعنى مش بالرقم */
+    var btns = dock ? dock.querySelectorAll('.br-btn') : [];
+    var prevB = btns[0] || null, nextB = btns[2] || null;
+    var idxB = dock ? dock.querySelector('a.br-btn') : null;
+    var moreB = btns.length ? btns[btns.length - 1] : null;
+    var fsB = dock ? dock.querySelector('.br-fsbtn') : null;
+    var fab = art.querySelector('[data-qs="fab"]');
+    if (fab) {
+      var tools = fab.querySelector('.qs-tools');
+      var main = fab.querySelector('[data-qs="toggle"]');
+      main.onclick = function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var open = tools.hidden;
+        tools.hidden = !open;
+        main.setAttribute('aria-expanded', open ? 'true' : 'false');
+        fab.classList.toggle('open', open);
+      };
+      fab.querySelectorAll('.qs-t').forEach(function (btn) {
+        btn.onclick = function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          var k = btn.dataset.qs;
+          tools.hidden = true; main.setAttribute('aria-expanded', 'false'); fab.classList.remove('open');
+          if (k === 'idx' && idxB) idxB.click();
+          else if (k === 'more' && moreB) moreB.click();
+          else if (k === 'fs') {
+            var st = shell.querySelector('.br-set');
+            if (fsB) fsB.click(); else if (st) st.click();
+          }
+        };
+      });
+      document.addEventListener('click', function (ev) {
+        if (!fab.isConnected) return;
+        if (ev.target.closest('[data-qs="fab"]')) return;
+        tools.hidden = true; main.setAttribute('aria-expanded', 'false'); fab.classList.remove('open');
+      }, true);
+    }
+    /* الزر العائم بيختفي وهو نازل ويرجع لما يقف أو يطلع — نفس سلوك الستارة اللي أبونا معتاد عليه */
+    if (fab && !fab.__qsScroll) {
+      fab.__qsScroll = 1;
+      var sc = shell.querySelector('.br-scroll') || shell.querySelector('.br-article');
+      if (sc) {
+        var lastY = sc.scrollTop, acc = 0, tmr = null;
+        function showFab() { fab.classList.remove('qs-hide'); }
+        function hideFab() { fab.classList.add('qs-hide'); fab.querySelector('.qs-tools').hidden = true; }
+        sc.addEventListener('scroll', function () {
+          var y = sc.scrollTop, d = y - lastY;
+          lastY = y;
+          if (y < 24) { showFab(); acc = 0; clearTimeout(tmr); return; }
+          acc += d;
+          if (acc > 16) { hideFab(); acc = 0; }
+          else if (acc < -16) { showFab(); acc = 0; }
+          clearTimeout(tmr);
+          tmr = setTimeout(function () { showFab(); acc = 0; }, 450);
+        }, { passive: true });
+      }
+    }
+    /* تقليب الصفحة: شريط ٤٠px عند كل حرف — الضغط عليه يقلّب، والنص في النص يتمرر عادي */
+    art.querySelectorAll('.qs-edge').forEach(function (e) {
+      e.onclick = function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var t = e.dataset.qs === 'next' ? nextB : prevB;
+        if (t) t.click();
+      };
+    });
   }
 
   function noteFor(ch, vn) {
@@ -428,7 +533,8 @@
 
   window.CHHybrid = {
     get live() { return live; },
-    mode: function () { return window.innerWidth >= BP ? 'margin' : 'layers'; },
+    /* ٢٧ ديسمبر ٢٠٢٦ (قرار أبونا «الورقة الهادئة»): وضع واحد على كل العروض — نص ومساحة. */
+    mode: function () { return 'sheet'; },
     on: function (ch) { return !!(ch && ch.v && ch.v.length && (ch.secs || ch.pts)); },
 
     shell: function (ctx) {
@@ -438,10 +544,8 @@
       /* شريط التابات مش بيظهر في شاشة القراءة (أبونا رفض التابات)، بس بيفضل موجود في الـDOM
          مخفي عشان صفوفه في «المزيد» تشتغل بنفس الـhandlers بتاعة التطبيق. */
       var head = (ctx.tabsB ? '<div class="hy-tabsrc" hidden aria-hidden="true">' + ctx.tabsB + '</div>' : '') + (ctx.ytB || '');
-      var bodyHTML = this.mode() === 'margin'
-        ? marginBody(b, n, cnum, ch, ctx.kjvBook)
-        : layersBody(b, n, cnum, ch, ctx.kjvBook);
-      return head + bodyHTML + endBlock(b, n, cnum, ch, data, i);
+      var bodyHTML = sheetBody(b, n, cnum, ch, ctx.kjvBook);
+      return head + bodyHTML + endBlock(b, n, cnum, ch, data, i) + fabHTML();
     },
 
     bind: function (host, ctx) {
@@ -454,7 +558,7 @@
          فبنصفّره inline بـ!important زي ما التطبيق بيعمل في حالات زي دي. */
       /* ضغطة الآية بتفتح ورقة الآية زي قبل كده (نفس openVerse) */
       var self = this;
-      art.querySelectorAll('.hy-v').forEach(function (p) {
+      if (this.mode() !== 'sheet') art.querySelectorAll('.hy-v').forEach(function (p) {
         p.addEventListener('click', function (ev) {
           /* على الآيباد الهامش ظاهر أصلًا، فالضغطة مش بتفتح شاشة طبقات */
           if (self.mode() !== 'layers') return;
@@ -465,7 +569,7 @@
       });
       var mode = this.mode();
       art.setAttribute('data-hy', mode);
-      bindDock(art);
+      bindSheet(art);
 
       if (mode === 'layers') {
         /* ضغطة على طبقة: تفتح اللوحة وتودّيها للطبقة المطلوبة */

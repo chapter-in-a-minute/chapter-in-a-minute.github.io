@@ -243,3 +243,88 @@ html[data-chreader="1"] [data-reader] .br-tools #brkjv { display: none !importan
 
 /* شريط التابات مخفي في شاشة القراءة — مساراته في «المزيد» */
 html[data-chreader="1"] [data-reader] .hy-tabsrc { display: none !important; }
+
+/* =====================================================================
+   الورقة الهادئة — قرار أبونا ٢٧ ديسمبر ٢٠٢٦ (٨:٢١ ص)
+   نص لوحده ومساحة واسعة، زر واحد عائم فيه ٣ أدوات، مفيش شريط سفلي،
+   والآيات نبيتي جوّه صناديق (قرار ٢٠ ديسمبر: «رجع الصناديق حول الايات»).
+   ===================================================================== */
+
+/* ١) الشريط السفلي اتشال خالص — مساحة القراءة كسبت ٦٧px */
+html[data-chreader="1"] [data-reader] .br-tools { display: none !important; }
+html[data-chreader="1"] [data-reader] .br-scroll { padding-bottom: 72px !important; }
+html[data-chreader="1"] [data-reader] .br-article { padding-inline: 14px !important; }
+
+/* ٢) الورقة: الآية صندوق، والنص نبيتي */
+[data-reader] .qs-paper { padding: 2px 0 4px; }
+[data-reader] .qs-v {
+  margin: 11px 0 !important;
+  padding: 13px 15px 14px !important;
+  background: rgba(200, 162, 74, .055);
+  border: 1px solid rgba(200, 162, 74, .34);
+  border-radius: 14px;
+}
+[data-reader] .qs-v .hy-vt { color: var(--br-accent) !important; cursor: auto !important; }
+[data-reader] .qs-v .hy-vt b {
+  display: inline-block; width: 1.5em; height: 1.5em; line-height: 1.5em;
+  min-width: 0; margin-inline-end: .5em; text-align: center;
+  font-size: .42em; font-weight: 700; vertical-align: .3em;
+  color: #C8A24A; border: 1px solid rgba(200, 162, 74, .5); border-radius: 50%;
+}
+/* الترجمة الإنجليزية بنفس حجم العربي (قاعدة أبونا) */
+[data-reader] .qs-v .kjvt {
+  display: block; margin-top: .35em;
+  font-size: 1em !important; line-height: 1.8 !important;
+  color: #8B7563 !important; opacity: .95;
+}
+/* عناوين الأقسام: خط رفيع، مش صندوق */
+[data-reader] .hy-sheet .hy-sech {
+  margin: 24px 0 8px !important; padding: 2px 2px 7px !important;
+  font-size: 13.5px !important; font-weight: 600 !important;
+  font-family: var(--naskh, "Noto Naskh Arabic", serif) !important;
+  line-height: 1.9 !important;
+  color: #5C1620 !important; border-bottom: 1px solid rgba(200, 162, 74, .42);
+}
+[data-reader] .hy-sheet .hy-sech:first-child { margin-top: 10px !important; }
+/* على الشاشات الواسعة الورقة بتتقفل على ٦٨٠px ومتمركزة — السطر ما يطولش أكتر من اللازم */
+@media (min-width: 768px) {
+  [data-reader] .hy-sheet { max-width: 680px; margin-inline: auto; }
+  [data-reader] .hy-sheet .qs-paper { max-width: 680px; }
+}
+
+/* ٣) الزر العائم: واحد، وجوّه ٣ أدوات */
+[data-reader] .qs-fab {
+  position: fixed; z-index: 60; bottom: 18px; inset-inline-end: 14px;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 9px;
+}
+[data-reader] .qs-tools { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+[data-reader] .qs-tools[hidden] { display: none !important; }
+[data-reader] .qs-t {
+  display: flex; align-items: center; gap: 9px; padding: 9px 13px;
+  font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: 1;
+  color: var(--br-accent); background: var(--br-bg);
+  border: 1px solid rgba(200, 162, 74, .5); border-radius: 999px;
+  box-shadow: 0 8px 20px -12px rgba(110, 26, 36, .55);
+}
+[data-reader] .qs-t i { font-style: normal; font-size: 13px; opacity: .85; }
+[data-reader] .qs-f {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; font-family: inherit; font-size: 21px; line-height: 1;
+  color: var(--br-bg); background: var(--br-accent);
+  border: 1px solid #C8A24A;
+  box-shadow: 0 12px 26px -14px rgba(110, 26, 36, .6), 0 2px 6px rgba(110, 26, 36, .07);
+  transition: transform .22s ease, opacity .22s ease;
+}
+/* نفس اللون في الحالتين: نبيتي بخاتم ذهبي رفيع */
+[data-reader] .qs-fab.open .qs-f { background: var(--br-accent); color: var(--br-bg); border-color: #C8A24A; }
+[data-reader] .qs-fab.qs-hide { transform: translateY(150%); opacity: 0; pointer-events: none; }
+
+/* ٤) تقليب الصفحة: شريط ٤٠px عند كل حرف — والتمرير الرأسي في نص الشاشة زي ما هو */
+[data-reader] .qs-edge {
+  position: fixed; top: 56px; bottom: 0; width: 40px; z-index: 25;
+  background: transparent; border: 0; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-reader] .qs-edge.qs-el { inset-inline-start: 0; }
+[data-reader] .qs-edge.qs-er { inset-inline-end: 0; }
+[data-reader] .qs-edge:active { background: rgba(200, 162, 74, .16); }
