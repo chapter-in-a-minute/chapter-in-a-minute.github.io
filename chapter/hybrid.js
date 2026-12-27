@@ -675,10 +675,21 @@
       items.forEach(function (it) { panel.appendChild(cell(it)); });
     }
 
-    main.onclick = function (ev) {
+    /* ٢٧ ديسمبر ٢٠٢٦: الضغطة بتتنفّذ على الزر اللي في الصفحة وقت الضغط، مش على نسخة مربوطة
+       بالـhandler وقت الرسم (لو الصفحة أعادت تركيب الزر بين الضغط والتنفيذ، الضغطة كانت بتضيع).
+       الربط واحد بس: مستمع على المستند بيتنادي على الدالة الحالية — مفيش إدخال مزدوج. */
+    window.__qsOrbToggle = function (ev) {
       ev.preventDefault(); ev.stopPropagation();
       if (panel.hidden) openPanel(); else closePanel();
     };
+    if (!window.__qsOrbToggleBound) {
+      window.__qsOrbToggleBound = 1;
+      document.addEventListener('click', function (ev) {
+        var t = ev.target && ev.target.closest && ev.target.closest('[data-qs="toggle"]');
+        if (!t) return;
+        if (typeof window.__qsOrbToggle === 'function') window.__qsOrbToggle(ev);
+      }, true);
+    }
     var scrimEl = fab.querySelector('[data-qs="scrim"]');
     if (scrimEl) scrimEl.onclick = function (ev) {
       ev.preventDefault(); ev.stopPropagation();
