@@ -152,7 +152,7 @@ async function clientsOpen() { try { const cs = await self.clients.matchAll({ ty
 const SHELL = 'occ-shell-' + BUILD;
 const PREV = ['occasions-20261212-2425', 'occasions-20261212-2400', 'occasions-20261212-2330', 'occasions-20261211-1530', 'occasions-20261211-1500', 'occasions-20261211-1450', 'occasions-20261211-1400', 'occasions-20261211-1350', 'occasions-20261211-1315', 'occasions-20261211-1236', 'occasions-20261211-1221', 'occasions-20261211-1202', 'occasions-20261211-1021', 'occasions-20261211-1005', 'd41b7c92', '25ee1c6b', 'occ-shell-occappbar-0b1a0c57fe', 'occ-shell-occappbar-a2c9bfb9ec', 'occ-shell-occappbar-ed1095d179', 'occ-shell-occappbar-135a26dba9', 'occ-shell-occappbar-c799ec1fb3', 'occ-shell-occappbar-31b86e1083', 'occ-shell-occappbar-9b7d5aa457', 'occ-shell-1c0c31b7']; /* النسخة القديمة للصفحات المفتوحة */
 const FILES = [
-  './', 'index.html', 'print.html?v=occasions-20261228-0030', 'print.css?v=occasions-20261228-0025', 'oc-print.js?v=occasions-20261228-0025', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', 'print.html?v=occasions-20261228-0030', 'print.css?v=occasions-20261228-0030', 'oc-print.js?v=occasions-20261228-0030', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700', 'splash/1290x2796.png',
   'splash/1179x2556.png', 'splash/1284x2778.png', 'splash/1242x2688.png',
