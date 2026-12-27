@@ -98,6 +98,9 @@
     return out.replace(/[\s…·.\u200f\u200e]/g, '');
   }
   function hasContent() {
+    /* ٢٧ ديسمبر ٢٠٢٦ (أداء): سكلتون الإقلاع المكتوب في الـHTML مش «محتوى» —
+       لو الـJS وقع والسكلتون فضل، الحارس لازم يعرف إن الصفحة لسه فاضية. */
+    try { if (document.querySelector('[data-boot-skel]')) return false; } catch (e) { }
     var el = document.getElementById('app') || document.querySelector('main') || document.body;
     if (!el) return false;
     if (here === '/kapsulat/') {
@@ -144,18 +147,22 @@
     /* أوفلاين: إعادة الضبط بتشيل الـSW والكاش ومبتجيبش حاجة من النت،
        فبتحوّل عطل لحظي لتطبيق مش بيفتح خالص. الكارت بس. */
     try { if (navigator.onLine === false) { card(); return; } } catch (e) { }
-    var seen = false;
-    try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) { }
-    if (!seen) { try { sessionStorage.setItem(KEY, '1'); } catch (e) { } reload(); return; }
+    /* ٢٧ ديسمبر ٢٠٢٦ (أداء): مفيش مسح كاش تلقائي. الأول كان بيمسح كاش التطبيق ويسجّل خروج
+       من الـSW ويعمل reload من نفسه أول ما يعدّي ١٥ ثانية — على نت بطيء سليم ده كان بيضيّع
+       الكاش الأوفلاين ويخلي التطبيق يفتح مرتين. دلوقتي: كارت عربي، والمسح بس لما أبونا يدوس «حدّث». */
     card();
   }
 
   var started = Date.now();
+  /* نت بطيء معروف؟ نستنى أطول بدل ما نعلن فشل. */
+  var slow = false;
+  try { var cn = navigator.connection; slow = !!(cn && /(^|\b)(slow-2g|2g|3g)$/.test(String(cn.effectiveType || ''))); } catch (e) { }
   function tick() {
     if (hasContent() || fired) return;
     var ready = document.readyState === 'complete';
     var waited = Date.now() - started;
-    if ((ready && waited > 15000) || waited > 35000) { fail(); return; }
+    var limit = slow ? 60000 : 30000;
+    if ((ready && waited > limit) || waited > limit + 30000) { fail(); return; }
     setTimeout(tick, 1500);
   }
   setTimeout(tick, 3000);

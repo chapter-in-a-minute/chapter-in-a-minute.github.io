@@ -586,8 +586,10 @@
         setInterval(function(){ reg.update().catch(function(){}); }, 60*60*1000);
       }).catch(function(){});
       var reloaded = false;
+      /* ٢٧ ديسمبر ٢٠٢٦ (أداء): أول تثبيت للـSW مابيحتاجش reload — مفيش نسخة قديمة بنحدّثها. */
+      var hadCtl = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.addEventListener('controllerchange', function(){
-        if(reloaded) return; reloaded = true; location.reload();
+        if(!hadCtl || reloaded) return; reloaded = true; location.reload();
       });
     });
   }
