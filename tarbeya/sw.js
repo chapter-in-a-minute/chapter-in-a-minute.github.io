@@ -2,8 +2,11 @@
    قبل كده كان التنقل شبكة-أولًا: كل فتحة أوفلاين كانت بتحاول الشبكة الأول (طلب فاشل)،
    وكل صفحة بتتحفظ باسم index.html — فـ questions-69.html كانت بتفتح الرئيسية أوفلاين،
    ولو اتفتحت مرة على النت كانت بتقلب كاش الرئيسية لصفحة الأسئلة. */
-var V = 'td3-20261220-2203';
-var BUILD = 'tarbeya-20261227-1120';
+var BUILD = 'tarbeya-20261227-1900';
+/* ٢٧ ديسمبر ٢٠٢٦: اسم الكاش بقى مشتق من البيلد. كان ثابت 'td3-20261220-2203'،
+   فكل نشر بيفضل يخدم نفس الكاش القديم والطالب عمره ما بيشوف تحديث.
+   التنقّل زي ما هو (كاش-أول) — التغيير ده لوحده. */
+var V = 'tarbeya-' + BUILD;
 var SCOPE = new URL(self.registration.scope).pathname;
 var CORE = ['/vcons.css?v=1',
   '/tarbeya/td8.css?v=1',
@@ -27,7 +30,7 @@ self.addEventListener('activate', function(e){
     caches.keys().then(function(keys){
       /* كاشات «td3-» بس. قبل كده كان بيمسح كل كاشات الأصل، وكل التطبيقات على نفس الدومين —
          يعني فتح التربية كان بيمسح أوفلاين بيت أبويا وإصحاح والقطمارس وكل الباقي. */
-      return Promise.all(keys.filter(function(k){ return k.indexOf('td3-') === 0 && k !== V; }).map(function(k){ return caches.delete(k); }));
+      return Promise.all(keys.filter(function(k){ return (k.indexOf('tarbeya-') === 0 || k.indexOf('td3-') === 0) && k !== V; }).map(function(k){ return caches.delete(k); }));
     }).then(function(){ return self.clients.claim(); })
   );
 
@@ -39,7 +42,7 @@ self.addEventListener('activate', function(e){
    يتشال مع أول تنقل في النسخة الجديدة — والتنقل بيستنى الحذف يخلص. */
 function sweep(){
   return caches.keys().then(function(keys){
-    return Promise.all(keys.filter(function(k){ return k.indexOf('td3-') === 0 && k !== V; }).map(function(k){ return caches.delete(k); }));
+    return Promise.all(keys.filter(function(k){ return (k.indexOf('tarbeya-') === 0 || k.indexOf('td3-') === 0) && k !== V; }).map(function(k){ return caches.delete(k); }));
   }).catch(function(){});
 }
 
