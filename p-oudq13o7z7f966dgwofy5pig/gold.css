@@ -51,14 +51,43 @@ html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#
   color:#d98a97!important;-webkit-text-fill-color:#d98a97!important;
 }
 
-/* ٢٥ ديسمبر ٢٠٢٦ — نصوص كروت الأقسام على الكارت الأبيض في الوضع الليلي:
-   .card-foot .go كان #e39bb0 على أبيض (2.19:1) و .card p كان #bda98b (2.28:1).
-   الكارت أبيض في الثيمين (gold.css)، فنصّه ياخد ألوان النهار: نبيتي #6d2230 و #7b6a54. */
+/* ٢٨ ديسمبر ٢٠٢٦ — الوضع الليلي: الأسطح الفاتحة.
+   كروت الأقسام وحقل البحث كانوا مثبّتين أبيض #fff بـ!important في القواعد فوق،
+   فكانوا بيفضلوا بيض ساطعين على صفحة #171310؛ الكارت الأبيض مع نصّه الليلي
+   (#f2e8d8) كان 1.21:1. في الليلي بقوا ياخدوا توكنز ui.css الغامقة زي باقي
+   التطبيقات (--surface #231d17 · --ink #f2e8d8 · --muted #bda98b ·
+   --maroon-ink #f0c39c)، والنص الغامق بقى فاتح. الوضع النهاري زي ما هو بالحرف. */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card{
+  background:var(--surface)!important;background-image:none!important;
+  border:1px solid var(--gold)!important;box-shadow:var(--shadow-sm)!important;
+}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .searchbox input,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #q,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .searchbox input,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #q{
+  background:var(--surface)!important;border:1px solid var(--gold)!important;
+  color:var(--ink)!important;box-shadow:var(--shadow-sm)!important;
+}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .searchbox input::placeholder,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .searchbox input::placeholder{
+  color:var(--muted)!important;
+}
+/* العناوين كانت نبيتي #6d2230 على خلفية غامقة (1.9:1) */
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .nm,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) h2,
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) h3,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .nm,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) h2,
+html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) h3{
+  color:var(--maroon-ink)!important;-webkit-text-fill-color:var(--maroon-ink)!important;
+}
+/* نصوص الكارت على السطح الغامق */
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card p,
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid .card p{
-  color:#7b6a54!important;-webkit-text-fill-color:#7b6a54!important;
+  color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;
 }
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card-foot .go,
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card-foot .go{
-  color:#6d2230!important;-webkit-text-fill-color:#6d2230!important;
+  color:var(--maroon-ink)!important;-webkit-text-fill-color:var(--maroon-ink)!important;
 }
