@@ -122,18 +122,21 @@
     for (i=0;i<w.length;i++){ x = w[i]; if (x.length>3 && x.slice(0,2)==='ال') x = x.slice(2); o.push(x); }
     return o.join(' ');
   }
-  /* ٢٥ ديسمبر ٢٠٢٦: خريطة الربط (شخصية ← تذكار) وقراءات القداس لكل يوم قبطي */
-  /* ٢٥ ديسمبر ٢٠٢٦: خريطة التذكار ← معرّف الشخصية (c###) عشان كل مدخل يوصل لصفحة الشخص */
-  var CLINKS = null;
-  function charLinks(){
-    if (CLINKS) return Promise.resolve(CLINKS);
-    return fetch('1-d-links.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : {}; }).then(function(j){ CLINKS = j || {}; return CLINKS; }).catch(function(){ CLINKS = {}; return CLINKS; });
-  }
+  /* ٢٨ ديسمبر ٢٠٢٦ (مراجعة الخريطة): مصدر واحد للربط هو 1-d-links2.json.
+     الخريطة القديمة 1-d-links.json كانت بتحوّل لمسار #/c/<c###> اللي مبقاش له راوت
+     في التطبيق (الراوت الحالي #/b/c/<key>)، فالشيب بتاعها كان بيرجع لقسم الكتاب
+     المقدس بدل صفحة الشخص — اتشال هو والملف. المدخل الجماعي (أكتر من شخصية) بقى
+     له شيب لكل شخصية باسمها. */
   function links(){
     if (LINKS) return Promise.resolve(LINKS);
     return fetch('1-d-links2.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : {}; }).then(function(j){
       var rev = {};
-      Object.keys(j||{}).forEach(function(k){ (j[k]||[]).forEach(function(x){ var id=String(x.i); if (!rev[id]) rev[id]=k; }); });
+      Object.keys(j||{}).forEach(function(k){ (j[k]||[]).forEach(function(x){
+        var id = String(x.i);
+        if (!rev[id]) rev[id] = [];
+        for (var q=0;q<rev[id].length;q++) if (rev[id][q].k === k) return;
+        rev[id].push({k:k, n:x.kn||''});
+      }); });
       LINKS = rev; return rev;
     }).catch(function(){ LINKS = {}; return LINKS; });
   }
@@ -229,8 +232,8 @@
     var b = box(); if (!b) return;
     b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a><div class="box">… جارٍ التحميل</div></div>';
     var itm = BYI[i];
-    Promise.all([loadChunk((itm && itm.ch) ? itm.ch : (Math.floor(i/PER)+1)), links(), charLinks()]).then(function(res){
-      var j = res[0], rev = res[1] || {}, cl = res[2] || {};
+    Promise.all([loadChunk((itm && itm.ch) ? itm.ch : (Math.floor(i/PER)+1)), links()]).then(function(res){
+      var j = res[0], rev = res[1] || {};
       var s = j[String(i)];
       if (!s) { b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a><div class="empty">القديس مش موجود.</div></div>'; return; }
       var parasArr = String(s.text||'').split(/\n+/).filter(Boolean);
@@ -243,13 +246,12 @@
         : 'المصدر الرسمي لا يذكر نصًا لهذا التذكار.';
       var day = s.day || (itm && itm.d) || {};
       var month = day.month || 1, dayNum = day.day || 1;
-      var bk = rev[String(i)];
+      var bks = rev[String(i)] || [];
       var chips = '';
       if (s.kind) chips += '<span class="cbchip">'+esc(s.kind)+'</span>';
       chips += '<span class="cbchip">'+parN(parasArr.length||0)+'</span>';
-      if (bk) chips += '<a class="cbchip" href="#/b/c/'+esc(bk)+'">بطاقته في الكتاب المقدس</a>';
-      var cid = (itm && itm.id && cl[itm.id] && cl[itm.id].c) ? cl[itm.id].c : '';
-      if (cid) chips += '<a class="cbchip" href="#/c/'+esc(cid)+'">صفحة الشخص في كل الشخصيات</a>';
+      if (bks.length === 1) chips += '<a class="cbchip" href="#/b/c/'+esc(bks[0].k)+'">بطاقته في الكتاب المقدس</a>';
+      else bks.forEach(function(x){ chips += '<a class="cbchip" href="#/b/c/'+esc(x.k)+'">في الكتاب المقدس · '+esc(x.n || x.k)+'</a>'; });
       b.innerHTML = '<div class="wrap"><a class="back" href="#/s/">→ كل السنكسار</a>'
         +'<div class="ch-hero" style="--h:'+HUE+'"><div class="era-tag">'+esc(day.label||'')+'</div>'
         +'<h1>'+esc(s.name||s.title||'')+'</h1><span class="cbl">'+chips+'</span></div>'
