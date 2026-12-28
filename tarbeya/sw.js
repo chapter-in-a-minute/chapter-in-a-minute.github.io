@@ -2,16 +2,21 @@
    قبل كده كان التنقل شبكة-أولًا: كل فتحة أوفلاين كانت بتحاول الشبكة الأول (طلب فاشل)،
    وكل صفحة بتتحفظ باسم index.html — فـ questions-69.html كانت بتفتح الرئيسية أوفلاين،
    ولو اتفتحت مرة على النت كانت بتقلب كاش الرئيسية لصفحة الأسئلة. */
-var BUILD = 'tarbeya-20261227-2145';
+var BUILD = 'tarbeya-20261228-0245';
 /* ٢٧ ديسمبر ٢٠٢٦: اسم الكاش بقى مشتق من البيلد. كان ثابت 'td3-20261220-2203'،
    فكل نشر بيفضل يخدم نفس الكاش القديم والطالب عمره ما بيشوف تحديث.
    التنقّل زي ما هو (كاش-أول) — التغيير ده لوحده. */
 var V = 'tarbeya-' + BUILD;
 var SCOPE = new URL(self.registration.scope).pathname;
 var CORE = ['/vcons.css?v=1',
-  '/tarbeya/td8.css?v=1',
+  /* ٢٨ ديسمبر ٢٠٢٦: المفاتيح بقت مطابقة للي index.html بيطلبه بالحرف — كان فيه ١٠ ملفات
+     (ستايل وسكربت أساسية) بمفتاح مختلف، فأول فتحة أوفلاين ما كانتش تلاقيهم. */
+  '/tarbeya/td8.css?v=20261224-0930',
   './', './index.html', './questions-69.html',
-  './gold.css?v=td3-20261220-2203', './assets/app.css', './assets/app.js', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.webp',
+  './gold.css?v=td3-20261220-2203', './assets/app.css', './assets/app.js?v=tarbeya-20261227-1120', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.webp',
+  '/shared/ui/tokens.css?v=v2-20261224c', '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
+  '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',
+  '/v7.css?v=v7-20261220-1330', '/v7.js?v=v7-20261220-1330', '/sw-boot.js?v=20261225-2340',
   './manifest.webmanifest',
   './fonts/plex400.woff2', './fonts/plex700.woff2', './fonts/amiri700-ar.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png', "/boot-guard.js", "/update-pill.js", "/build-watch.js"];
