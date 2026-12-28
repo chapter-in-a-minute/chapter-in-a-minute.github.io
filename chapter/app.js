@@ -2080,21 +2080,38 @@ function metaOverviewBody(b, meta, key) {
        (اسم السفر · الكاتب · سنة الكتابة · الغرض منه) والموضوعات والدروس والخلاصة
        والمصادر — بتفضل زي اللايف بالحرف: كل عنصر كارت لوحده. */
     const FLAT_GROUP = 'ملخص السفر';
+    /* ٢٨ ديسمبر ٢٠٢٦ ٣:٤٧ ص (طلب أبونا): «ملخص السفر» يتضمّ جوه «الموضوعات والدروس»،
+       و«المصادر» جوه «الخلاصة» — ٣ كروت في صف واحد في كل مجموعة. النصوص والأسماء
+       والترتيب زي ما هي بالحرف، والشرائح (toc) فضلت زي ما هي وبتشاور على مكانها الجديد. */
+    const MERGE_INTO = { 'ملخص السفر': 'الموضوعات والدروس', 'المصادر': 'الخلاصة' };
+    const flatInner = x => x.secs.map(s => (s.h ? `<h4 class="ovsh">${esc(s.h)}</h4>` : '') + s.b.map(y => `<p>${refsHTML(y)}</p>`).join('')).join('');
+    const flatSearch = x => x.name + ' ' + x.secs.map(s => (s.h || '') + ' ' + s.b.join(' ')).join(' ');
+    const groups0 = groups;
+    const groupsMerged = [];
+    groups0.forEach(g => {
+        const host = MERGE_INTO[g.name] ? groups0.find(x => x.name === MERGE_INTO[g.name]) : null;
+        if (host && host !== g) { (host._m = host._m || []).push(g); return; }
+        groupsMerged.push(g);
+    });
+    const plan = groupsMerged.map(g => {
+        const cards = [];
+        const add = (src, title, html, search) => cards.push({ src, title, html, search });
+        if (String(g.name).trim() === FLAT_GROUP) add(g.name, g.name, flatInner(g), flatSearch(g));
+        else g.secs.forEach(s => add(g.name, s.h || g.name, s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), (s.h || '') + ' ' + s.b.join(' ')));
+        (g._m || []).forEach(m => {
+            if (String(m.name).trim() === FLAT_GROUP) add(m.name, m.name, flatInner(m), flatSearch(m));
+            else m.secs.forEach(s => add(m.name, s.h || m.name, s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), (s.h || '') + ' ' + s.b.join(' ')));
+        });
+        return { g, cards };
+    });
     let ci = 0;
-    const chips = [];
-    const body = groups.map(g => {
-        const firstIdx = ci;
-        chips.push(`<button class="chip" data-jump="${firstIdx}">${esc(g.name)}</button>`);
-        if (String(g.name).trim() === FLAT_GROUP) {
-            const i = ci++;
-            const inner = g.secs.map(s => (s.h ? `<h4 class="ovsh">${esc(s.h)}</h4>` : '') + s.b.map(x => `<p>${refsHTML(x)}</p>`).join('')).join('');
-            return `<div class="ovg" data-g="${g.g}">${cardSection(i, esc(g.name), inner, i === openIdx, g.name + ' ' + g.secs.map(s => (s.h || '') + ' ' + s.b.join(' ')).join(' '))}</div>`;
-        }
-        const inner = g.secs.map(s => {
-            const i = ci++;
-            return cardSection(i, esc(s.h || g.name), s.b.map(x => `<p>${refsHTML(x)}</p>`).join(''), i === openIdx, (s.h || '') + ' ' + s.b.join(' '));
-        }).join('');
-        return `<div class="ovg" data-g="${g.g}"><div class="ovg-h"><span class="ovg-t">${esc(g.name)}</span><span class="ovg-n">${ar(g.secs.length)}</span></div>${inner}</div>`;
+    const firstOf = {};
+    plan.forEach(p => p.cards.forEach(c => { if (!(c.src in firstOf)) firstOf[c.src] = ci; ci++; }));
+    const chips = groups0.map(g => `<button class="chip" data-jump="${firstOf[g.name] == null ? 0 : firstOf[g.name]}">${esc(g.name)}</button>`);
+    ci = 0;
+    const body = plan.map(p => {
+        const inner = p.cards.map(c => { const i = ci++; return cardSection(i, esc(c.title), c.html, i === openIdx, c.search); }).join('');
+        return `<div class="ovg" data-g="${p.g.g}"><div class="ovg-h"><span class="ovg-t">${esc(p.g.name)}</span><span class="ovg-n">${ar(p.cards.length)}</span></div>${inner}</div>`;
     }).join('');
     const toc = chips.join('');
     /* ٢٨ ديسمبر ٢٠٢٦ (قرار أبونا ١٠:٣٦ م): مكان كارت المقدمة بقى مربعين جانب بعض:
