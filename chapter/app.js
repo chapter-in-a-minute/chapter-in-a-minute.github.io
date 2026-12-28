@@ -2137,6 +2137,12 @@ function metaBody(b, meta, key, which) {
     <input class="find" data-find="meta" placeholder="ابحث في ${which === 'intro' ? 'المقدمة' : 'الملخص'}" aria-label="بحث">
     <div class="secs">${body}</div>${notesHTML()}</div>`;
 }
+/* ٢٨ ديسمبر ٢٠٢٦: هيكل صفحة السفر قبل وصول بياناتها — تاب «مقدمة السفر» هو الظاهر،
+   ومفيش أي لينك إصحاح في الرسمة الأولى عشان الضغطة ما تنزلش على إصحاح بالغلط. */
+function bookIntroWait() {
+    const tabs = BOOK_TABS.map(([v, l]) => `<button class="btn tabt${v === 'overview' ? ' on' : ''}" data-btab="${v}" role="tab" aria-selected="${v === 'overview' ? 'true' : 'false'}">${BTAB_ICON[v] || ''}<span>${l}</span></button>`).join('');
+    return `<div class="tabs booktabs" role="tablist">${tabs}</div>` + skeletonHTML();
+}
 function bookChapterList(b, rd) {
     return `<button class="pcard chp" id="chpick" aria-expanded="false" aria-controls="chplist"><span class="pct"><span class="pck">الإصحاحات</span><span class="pcn">${ar(chTotal(b))} إصحاحًا · قرأتَ ${ar(rd.length)}</span></span><span class="pcgo">اختر إصحاحًا ›</span></button><div class="chpl" id="chplist" hidden>${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="chchip${on ? ' r' : ''}" href="#/b/${b.id}/${k}">${ar(c.n)}${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${on ? ' ✓' : ''}</a>`; }).join('')}</div><div class="grid">${b.ch.map(c => { const k = ck(c), on = rd.some(x => String(x) === k); return `<a class="card" href="#/b/${b.id}/${k}"><span class="num">${ar(c.n)}${on ? ' ✓' : ''}</span><span class="nm">${c.k ? '<i class="tagadd">تتمة يونانية</i>' : (c.add ? '<i class="tagadd">تتمة</i>' : '')}${esc(c.t)}</span><span class="dt">${ar(c.c)} نقطة · ${esc(c.g)}</span></a>`; }).join('')}</div>`;
 }
@@ -2146,20 +2152,19 @@ async function viewBook(b, keep) {
     const current = () => hash === location.hash && render === bookRender;
     const rd = read[b.id] || [];
     const subtitle = b.test === 'NT' ? 'العهد الجديد' : 'العهد القديم';
-    let pickedEarly = false;
     NOTES = null;
     if (!keep) {
         bookTab = 'overview';
-        // The lightweight index already has every chapter number and link. Don't wait for the introduction or apologetics.
+        /* ٢٨ ديسمبر ٢٠٢٦ (عطل «الضغط على سفر يفتح نص إصحاح»): أول رسم لصفحة السفر كان
+           قايمة الإصحاحات، والمقدمة بتيجي بعدها بشبكة. الصفحة كانت بتتبدّل تحت صباع
+           المستخدم، فأي ضغطة تانية (أو ضغطة متأخرة) تنزل على كارت إصحاح وتفتح نص
+           الإصحاح مباشرة. دلوقتي أول رسم هو تاب «مقدمة السفر» فاضي (هيكل تحميل) — مفيش
+           ولا لينك إصحاح على الشاشة قبل ما المقدمة توصل. */
         topSub = subtitle;
-        shell(esc(b.name), bookChapterList(b, rd), '#/');
-        const picker = document.getElementById('chpick');
-        const list = document.getElementById('chplist');
-        if (picker && list) picker.onclick = () => {
-            pickedEarly = true;
-            list.hidden = !list.hidden;
-            picker.setAttribute('aria-expanded', String(!list.hidden));
-        };
+        shell(esc(b.name), bookIntroWait(), '#/');
+        $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => {
+            bookTab = t.dataset.btab; viewBook(b, true); setScrollY(0);
+        });
         setScrollY(0);
     }
     const [meta, apd] = await Promise.all([
@@ -2168,10 +2173,6 @@ async function viewBook(b, keep) {
         ensureCh(b).catch(() => {}),
     ]);
     if (!current()) return;
-    const previousList = document.getElementById('chplist');
-    const keepPicker = pickedEarly && previousList && !previousList.hidden;
-    const preserveY = !keep && getScrollY();
-    if (!keep && (pickedEarly || preserveY > 16)) bookTab = 'ch';
     const hasApBO = !!((apd && (apd.book.objections || []).length) || ap2Has(b));
     let ap2 = null;
     if (bookTab === 'apolo' && ap2Has(b)) { try { ap2 = await getApolo2(b); } catch (e) { } }
@@ -2194,8 +2195,7 @@ async function viewBook(b, keep) {
     const cp = document.getElementById('chpick'), cl = document.getElementById('chplist');
     if (cp) cp.onclick = () => { const open = cp.getAttribute('aria-expanded') === 'true'; cp.setAttribute('aria-expanded', open ? 'false' : 'true'); cl.hidden = open; };
     bindInteractions(b, bookTab === 'overview' || bookTab === 'intro' || bookTab === 'summary' ? b.id + '.' + bookTab : null);
-    if (keepPicker && cp && cl) { cp.setAttribute('aria-expanded', 'true'); cl.hidden = false; }
-    setScrollY(preserveY || 0);
+    setScrollY(0);
 }
 
 // ---------- shared interactions: collapse, filter, jump ----------
