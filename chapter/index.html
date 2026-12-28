@@ -32,7 +32,7 @@ if ((location.hash || '').replace(/^#\/?/, '') !== '') {
   document.write('<link rel="preload" as="style" href="crit-reader.css?v=chapter-20261228-0030">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-20261227-1235">');
 }</script>
-<meta name="app-build" content="chapter-20261228-0080">
+<meta name="app-build" content="chapter-20261228-0085">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -3374,7 +3374,7 @@ html[data-theme="dark"] .ovsh{color:#e8c88a}
 .op2 .op2b{flex:1 1 0;min-width:0;width:auto!important;margin:0!important;justify-content:center!important;text-align:center!important;padding:16px 10px!important}
 .op2 .op2t{font:800 16px/1.35 "BCX Amiri","Geeza Pro",system-ui,sans-serif;color:var(--ink,#23180f)}
 html[data-theme="dark"] .op2 .op2t{color:#f3e6cf}</style>
-<script src="ch-more.js?v=chapter-20261228-0080" defer></script>
+<script src="ch-more.js?v=chapter-20261228-0085" defer></script>
 <style id="tabs-rect-css">/* ٢٨ ديسمبر ٢٠٢٦ (تعليمة أبونا: «كل التابات تتحول الى مستطيلات ... ولا تكون في شكل شريط عرضي»):
    كل التابات في التطبيق — صفوف ملفوفة، مفيش سكرول أفقي ولا scroll-snap، والنص بيلفّ كامل. */
 #app .tabs, #app .tabs.booktabs, .tabs:not(.booktabs){flex-wrap:wrap!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;scroll-snap-type:none!important;margin:10px 0 8px!important;padding:0!important;gap:8px!important}
@@ -3393,6 +3393,16 @@ html[data-chreader="1"] .ch-fab{z-index:2147481001!important}
 html[data-chreader="1"] .ch-scrim{z-index:2147481002!important}
 html[data-chreader="1"] .ch-orbs{z-index:2147481003!important}
 html[data-chreader="1"] body.br-sheet-open .ch-fab{opacity:0!important;pointer-events:none!important;transform:translateY(140%)!important}</style>
+<style id="cdx-foot-fit-css">/* ٢٨ ديسمبر ٢٠٢٦ ٤:١١ ص (عيب مقيس في الصفحة الرئيسية): كارت «آية اليوم» في الفوتر كان إطاره
+   ١٦:٦ بارتفاع ١٥٠px، ونص الآية (cdxverse-wrap) ارتفاعه ٢٣٣.٨px مثبت bottom:22px جوّاه —
+   فـ١٠٥.٨px من النص مقصوصة بـoverflow:hidden. النص ثابت (cdxUp إنترو مرة واحدة، مش marquee).
+   الإصلاح: الإطار ياخد ارتفاع النص بدل ١٦:٦، والتدرّج الغامق يمتدّ على كتلة النص كلها
+   بنفس ألوانه ووقفاته — نفس الصورة ونفس الحدود ونفس موضع الكارت. */
+#app .codex.cdx-foot .cdxphoto{aspect-ratio:auto!important;max-height:none!important;min-height:0!important;display:grid!important;grid-template-areas:"ph"!important;overflow:hidden!important}
+#app .codex.cdx-foot .cdxphoto>.cdxcover{grid-area:ph!important;position:relative!important;z-index:0!important;width:100%!important;height:100%!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:50% 32%!important}
+#app .codex.cdx-foot .cdxphoto>.cdxverse-wrap{grid-area:ph!important;position:relative!important;inset:auto!important;align-self:end!important;padding:8px 14px 22px!important;background:linear-gradient(180deg,rgba(8,12,11,.22) 0%,rgba(8,12,11,.66) 55%,rgba(8,12,11,.93) 100%)!important}
+#app .codex.cdx-foot .cdxverse-wrap::before{content:""!important;position:absolute!important;left:0!important;right:0!important;top:-36px!important;height:36px!important;z-index:-1!important;pointer-events:none!important;background:linear-gradient(180deg,rgba(8,12,11,0) 0%,rgba(8,12,11,.22) 100%)!important}
+#app .codex.cdx-foot .cdxphoto>.cdxframe{aspect-ratio:auto!important}</style>
 </head>
 <body>
 <!-- ٢٧ ديسمبر ٢٠٢٦: إشارة تحميل من أول بايت — بتتشال أول ما يظهر محتوى حقيقي (data-ready)،
@@ -3463,7 +3473,7 @@ html[data-chreader="1"] body.br-sheet-open .ch-fab{opacity:0!important;pointer-e
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
 <script src="sync.js?v=20261227-0320" defer></script>
-<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-reader-20261227-1235" defer></script><script src="hybrid.js?v=20261227-1510" defer></script><script src="app.js?v=chapter-20261228-0080" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
+<script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-reader-20261227-1235" defer></script><script src="hybrid.js?v=20261227-1510" defer></script><script src="app.js?v=chapter-20261228-0085" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
 <script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {
