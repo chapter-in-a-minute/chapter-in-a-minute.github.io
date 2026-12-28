@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261228-0110">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261228-0220">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -731,7 +731,7 @@ let BT=G.bodyTop, BB=G.bodyBottom, TBH=0, TITLE=null;
 /* PATCH78 (٢٤ ديسمبر ٢٠٢٦ — «النص محتاج يرتفع قليلا ليتناسب بين الإطارين»):
    TEXT_RISE = مقدار رفع كتلة النص جوه الإطار، BOTTOM_PAD = الهامش الأبيض تحت آخر حبر.
    الاتنين بوحدات الكبسولة (عرضها ٤٨٨)، مش بكسل الشاشة. */
-const TEXT_RISE=8, BOTTOM_PAD=8;
+const TEXT_RISE=-8, BOTTOM_PAD=8;   /* ٢٨ ديسمبر ٢٠٢٦: كان 8 والنص بيلزق في الشريط الأسود (فجوة −5 وحدات) — بقى −8 = فجوة +١١ وحدة ≈ ٦٫٣px على ٣٧٥ */
 /* قياسات العنوان بخط Noto Kufi Black — بيصغر لو طويل */
 function titleMetrics(t){
   t=(t||'').trim(); if(!t) return null;
