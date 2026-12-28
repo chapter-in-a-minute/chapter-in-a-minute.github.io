@@ -11,6 +11,18 @@
   var lastDragEnd = 0;   /* آخر سحب بالماوس: نمنع الكليك اللي بعده */
   'use strict';
 
+  /* ══ التطبيق الحالي (٢٨ ديسمبر ٢٠٢٦) ══════════════════════════════════
+     كبسولة الصف المختار بقت بيج من بالِت كل تطبيق، والـCSS بيعرف بالِت مين
+     من data-dwapp على <html>. المكوّن واحد والتلات تطبيقات بتقراه، فبنحدد
+     التطبيق من المسار هنا مرة واحدة قبل أي رسم. */
+  try {
+    var _p = location.pathname, _app = '';
+    if (/^\/katamares\//.test(_p)) _app = 'katamares';
+    else if (/^\/kapsulat\//.test(_p)) _app = 'kapsulat';
+    else if (/^\/kapsula-editor\//.test(_p)) _app = 'kapsula-editor';
+    if (_app) document.documentElement.setAttribute('data-dwapp', _app);
+  } catch (e) {}
+
   /* PATCH80: scrollTop بوحدة الـlayout، و getBoundingClientRect بوحدة الشاشة.
      لو فيه CSS zoom على أي أب (عجلة صياغة جوّه حاوية zoom:.85) الرقمين بيختلفوا
      (34 ضد 28.89) فكل حساب index × rowH كان بيقصر → العجلة تنط لقدّام وتختار رقم غلط.

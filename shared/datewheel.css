@@ -2,16 +2,17 @@
    datewheel.css — مكوّن عجلة التاريخ الموحّد لكل تطبيقات الموقع
    الشكل (طلب أبونا ٢٨ ديسمبر ٢٠٢٦، من صورة ساعة الآيفون اللي بعتها):
    شريط اختيار واحد مدوّر (كبسولة) واقف على الصف المختار وبيعدّي على
-   الأعمدة كلها، القيمة المختارة بيضا وواضحة وأكبر شوية، والصفوف اللي
+   الأعمدة كلها، القيمة المختارة غامقة وواضحة وأكبر شوية، والصفوف اللي
    فوق وتحت باهتة وبتختفي عند الحواف، من غير أي صناديق أو خطوط.
-   الكبسولة غامقة في النهاري وبيضا/فاتحة في الليلي.
+   الكبسولة بيج من بالِت كل تطبيق في النهاري (مش سودا) وبيج فاتح في الليلي،
+   والقيمة المختارة غامقة في الوضعين — طلب أبونا ٢٨ ديسمبر ٢٠٢٦.
    الصف 34px · الرقم 16px · المختار 18px
    الشريك: /shared/datewheel.js  (DateWheel.markup · mount · realign)
    ══════════════════════════════════════════════════════════════════ */
 .dw{position:relative;display:flex;gap:0;align-items:flex-start;
-  --dwcaps:#241d16;          /* الكبسولة: غامقة في النهاري */
+  --dwcaps:#f3e8d4;          /* الكبسولة: بيج — وكل تطبيق بيحدد بيجه من بالِته تحت */
   --dwink:#776c5e;           /* الصفوف اللي فوق وتحت */
-  --dwink-sel:#ffffff;       /* القيمة المختارة: بيضا */
+  --dwink-sel:#3b2a22;       /* القيمة المختارة: غامقة */
   --dwrow:34px;              /* ارتفاع الصف */
   --dwfs:16px;               /* خط الصف */
   --dwfs-sel:18px}           /* خط الصف المختار: أكبر شوية */
@@ -33,11 +34,31 @@
 .dw .whs{height:calc(var(--dwrow)*var(--z,1))}
 .dw .whi{display:flex;width:100%;height:calc(var(--dwrow)*var(--z,1));min-height:0;align-items:center;justify-content:center;border:0;background:none;padding:0 2px;
   font-family:var(--head,inherit);font-weight:600;font-size:calc(var(--dwfs)*var(--z,1));color:var(--dwink);scroll-snap-align:center;line-height:1.15;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:auto}
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:auto;
+  /* بعض التطبيقات بتحط -webkit-text-fill-color على حاوية فوق العجلة (نص دهبي)،
+     والخاصية دي بتتورّث فبتغلب color — بنرجّعها تتبع لون الصف نفسه. */
+  -webkit-text-fill-color:currentColor}
 .dw .whi:active{transform:none;filter:none}
 .dw .whi[aria-selected="true"]{font-weight:800;font-size:calc(var(--dwfs-sel)*var(--z,1));color:var(--dwink-sel)}
 
-/* الوضع الليلي: الكبسولة فاتحة والقيمة المختارة غامقة */
+/* بيج كل تطبيق من بالِته هو (٢٨ ديسمبر ٢٠٢٦): أبونا طلب «بدل اللون الاسود اللي
+   بيحدد تاريخ اليوم… نفس درجات لون التطبيق»، وبعدها «بلاش نبيتي يبقى بيج».
+   القيم بتتقري من متغيرات التطبيق نفسه (--chip · --bg2 · --bg · --wine · --ink)
+   مش أرقام من عندنا، فلو بالِت التطبيق اتغيّر الكبسولة بتتغيّر معاه.
+   النهاري بس — الوضع الليلي ليه قيمه تحت. */
+html[data-dwapp="katamares"]:not([data-theme="dark"]):not([data-theme="night"]):not(.dark) .dw{
+  --dwcaps:var(--chip,#f7ecd6);--dwink-sel:var(--brand,#7c2233)}
+html[data-dwapp="kapsulat"]:not([data-theme="dark"]):not([data-theme="night"]):not(.dark) .dw{
+  --dwcaps:var(--bg2,#efe7d8);--dwink-sel:var(--wine,#6d2230)}
+html[data-dwapp="kapsula-editor"]:not([data-theme="dark"]):not([data-theme="night"]):not(.dark) .dw{
+  /* صياغة بيجها الأساسي (#fbf5e9) قريب أوي من الكارت الأبيض فالكبسولة كانت شبه مش
+     موجودة (١.٠٩)؛ بناخد درجة أغمق بين --bg و--line من نفس البالِت → ١.٢١ على
+     الأبيض، زي عظات يومية (١.١٧) وكبسولات (١.٢٣)، والرقم ١١.٢٩:١. */
+  --dwcaps:var(--bg,#f5efe3);
+  --dwcaps:color-mix(in srgb,var(--bg,#f5efe3) 72%,var(--line,#e3c98a));
+  --dwink-sel:var(--ink,#2b2118)}
+
+/* الوضع الليلي: الكبسولة بيج فاتح والقيمة المختارة غامقة */
 html[data-theme=dark] .dw,html[data-theme=night] .dw,html.dark .dw{
   --dwcaps:#efe6d6;--dwink:#a89c8a;--dwink-sel:#17120d}
 

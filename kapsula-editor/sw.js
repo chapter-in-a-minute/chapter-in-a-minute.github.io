@@ -12,7 +12,7 @@
   var APP = 'siyagha';
   var PREFIXES = ["kapsula-editor-shell-", "kapsula-editor-imm-"];
   var SCOPE_PATH = '/kapsula-editor/';
-  var DEPS = ["/update-pill.js", "/shared/datewheel.js?v=capsule-20261228", "/shared/datewheel.css?v=capsule-20261228", "/vcons.css?v=1", "/boot-guard.js", "/build-watch.js"];
+  var DEPS = ["/update-pill.js", "/shared/datewheel.js?v=capsule-20261228-1215", "/shared/datewheel.css?v=capsule-20261228-1215", "/vcons.css?v=1", "/boot-guard.js", "/build-watch.js"];
   var EXCLUDE = [];
 
   var CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'";
@@ -145,7 +145,7 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = 'kapsula-editor-20261228-1200';
+const BUILD = 'kapsula-editor-20261228-1215';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
@@ -187,8 +187,8 @@ const SHELLFILES = [
   'splash/v2-1620x2160.png', 'splash/v2-1640x2360.png', 'splash/v2-1668x2224.png',
   'splash/v2-1668x2388.png', 'splash/v2-2048x2732.png', 'splash/v2-1668x2420.png',
   'splash/v2-2064x2752.png', 'favicon-32.5395fd35.png', '7-app-icon-180.png',
-  '/shared/datewheel.css?v=capsule-20261228', 'gold.css?v=kapsula-editor-20261227-1800',
-  '/v7.css?v=v7-20261220-1425', 'ks8.css?v=ks8-20261227-1800', '/shared/datewheel.js?v=capsule-20261228',
+  '/shared/datewheel.css?v=capsule-20261228-1215', 'gold.css?v=kapsula-editor-20261227-1800',
+  '/v7.css?v=v7-20261220-1425', 'ks8.css?v=ks8-20261227-1800', '/shared/datewheel.js?v=capsule-20261228-1215',
   'siyagha-mark-96.png', '/privacy/', '/update-pill.js?v=20261225-2340',
   '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20261220-1425', 'fonts/cairo.woff2',
   'fonts/harmattan.woff2', 'fonts/lateef.woff2', 'fonts/noto-naskh.woff2',
