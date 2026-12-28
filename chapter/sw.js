@@ -166,7 +166,7 @@ const SHELL = [
   'splash/1242x2688.png', 'splash/1170x2532.png', 'splash/1125x2436.png',
   'splash/828x1792.png', 'splash/750x1334.png', 'splash/1536x2048.png', 'splash/1668x2388.png',
   'splash/2048x2732.png', 'splash/1640x2360.png', 'splash/1620x2160.png',
-  'splash/1488x2266.png', 'sync.js?v=20261227-0320', 'bible-dl.js?v=chapter-20261228-0085', 'manifest.webmanifest',
+  'splash/1488x2266.png', 'sync.js?v=20261227-0320', 'bible-dl.js?v=bdl1-20261228-1140', 'manifest.webmanifest',
   'icons/favicon-48.png', 'icons/apple-touch-icon.png', '/privacy/',
   'v2.css?v=chapter-20261228-0030', 'hybrid.css?v=20261227-1500',
   'night-fix.css?v=chapter-20261225', 'ui-fix.css?v=hf68-20261227-1235',

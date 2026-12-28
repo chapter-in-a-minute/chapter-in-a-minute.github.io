@@ -125,7 +125,7 @@
       /* الشريط القديم («إدارة التنزيلات») بيتشال — القرار: زرار واحد بس */
       '#offlinebar{display:none!important}',
       '#bibledl{position:fixed;inset-inline:0;bottom:0;z-index:9998;display:flex;flex-direction:column;gap:8px;',
-      'padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));',
+      'padding:10px 14px calc(18px + env(safe-area-inset-bottom,0px));',
       'background:linear-gradient(180deg,#6d1f2b,#5b1723);color:#f7ead0;',
       'border-top:1px solid rgba(224,178,92,.45);box-shadow:0 -8px 24px -18px rgba(0,0,0,.6);',
       'font-family:inherit;font-size:13.5px;line-height:1.5;text-align:start;',
@@ -141,6 +141,8 @@
       '#bibledl .bdl-b:active{transform:translateY(1px)}',
       '#bibledl .bdl-sub{font-size:12.5px;color:#f2d79b;opacity:.95}',
       'html[data-night="1"] #bibledl,body.night #bibledl{background:linear-gradient(180deg,#2a1418,#1d0f12)}',
+      /* زرار «المزيد» العايم بتاع التطبيق يتزحزح فوق الشريط بدل ما يركبه */
+      'body:has(#bibledl) .ch-fab{bottom:calc(var(--bdl-h,120px) + 14px)!important}',
       '@media (min-width:820px){#bibledl{font-size:14.5px;padding-inline:18px}}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
