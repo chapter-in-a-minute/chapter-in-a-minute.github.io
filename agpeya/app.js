@@ -371,7 +371,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         h += '<a class="row" href="' + (I2P[f + '/' + id] ? itemHref(f, id) : '#/') + '"><span class="star">★</span><span class="tx"><b>' + esc(mk[k].t) + '</b></span></a>';
       });
     }
-    h += '<footer class="foot">' + esc(sec.title) + ' — إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span><br>' +
+    h += '<footer class="foot">' + esc(sec.title) + ' — إشراف <span class="credit-name">القس تاوضروس ويصا</span><br>' +
       'النصوص من كتب الكنيسة القبطية الأرثوذكسية (المصدر) · <a href="#/about">عن التطبيق</a></footer>';
     return h;
   }

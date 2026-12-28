@@ -157,7 +157,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'personal-20261228-1145';
+const BUILD = 'personal-20261228-2128';
 const CACHE = 'hub-shell-' + BUILD + '-rev2';                    /* اسم الكاش = اسم البيلد */
 const HOME = '/';
 const HOME_HTML = HOME + 'index.html';
@@ -182,7 +182,7 @@ const SHELL = [
   '/entry.js?v=hub3-20261224-193706', '/hub3.js?v=hub3-20261224-193706', '/appbar.js',
   '/boot-guard.js', '/update-pill.js?v=20261226-1000',
   '/offline-warm.js?v=hub-20261222-113127', '/sw-boot.js?v=20261225-2340',
-  '/hub-orbs.js?v=personal-20261228-1145', '', 'icons/favicon-v2.ico',
+  '/hub-orbs.js?v=personal-20261228-2128', '', 'icons/favicon-v2.ico',
   'icons/hub-192-v2.png', 'icons/favicon-32-v2.png', 'icons/favicon-16-v2.png',
   'icons/apple-touch-icon-v2.png', '/dark-fix.css?v=20261217-dark1', 'fonts/plex400.woff2',
   'fonts/plex700.woff2', 'fonts/amiri-display-700.woff2', 'entry.js', 'appbar.css',

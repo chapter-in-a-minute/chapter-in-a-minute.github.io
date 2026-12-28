@@ -784,7 +784,7 @@ html[data-theme="night"] .bd-dt,html[data-theme="dark"] .bd-dt{background:var(--
 @font-face{font-family:"CSU Avva Shenouda";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/avva-shenouda-400.woff2) format("woff2"),url(/fonts/avva-shenouda-400.woff) format("woff");unicode-range:U+0300-0305,U+03E2-03EF,U+2C80-2CFF}
 .cop{display:block;font-family:"CSU Avva Shenouda","TasbehCoptic","TasbehNaskh","HubPlex",serif;direction:ltr;text-align:center;font-size:1.05em;line-height:1.6;letter-spacing:0;margin:.16em 0 .12em;padding:0 .2em}
 
-/* قاعدة أبونا (١٤ ديسمبر ٢٠٢٦): اسم «القس تاوضروس ربيع ويصا» بالنبيتي في أي نص ظاهر */
+/* قاعدة أبونا (١٤ ديسمبر ٢٠٢٦): اسم «القس تاوضروس ويصا» بالنبيتي في أي نص ظاهر */
 .credit-name{color:#1F1B18;font-weight:700}
 html[data-theme="night"] .credit-name,html[data-theme="dark"] .credit-name{color:#d98a97}
 

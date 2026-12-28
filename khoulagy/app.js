@@ -573,7 +573,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       h += '</div>';
     }
     h += '<footer class="foot">' + esc(sec.title) + ' — النصوص من المصدر المعتمد<br>' +
-      'إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> · <a href="#/about">عن التطبيق</a></footer>';
+      'إشراف <span class="credit-name">القس تاوضروس ويصا</span> · <a href="#/about">عن التطبيق</a></footer>';
     return h;
   }
 

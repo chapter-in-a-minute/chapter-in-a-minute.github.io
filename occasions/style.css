@@ -814,7 +814,7 @@ html body #app .grid.two a.card img.ph{width:52px!important;height:52px!importan
   box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--gold),0 6px 14px rgba(122,31,43,.14)!important}
 @media(min-width:600px){html body #app .grid.two a.card img.ph{width:60px!important;height:60px!important;min-width:60px!important;border-radius:17px!important}}
 
-/* كلمة «القس تاوضروس ربيع ويصا» بالنبيتي في كل موضع */
+/* كلمة «القس تاوضروس ويصا» بالنبيتي في كل موضع */
 .credit-name{color:#1F1B18!important;font-weight:700}
 :root[data-theme=dark] .credit-name,html[data-theme=dark] .credit-name{color:#d98a97!important}
 

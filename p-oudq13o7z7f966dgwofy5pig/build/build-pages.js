@@ -84,7 +84,7 @@ ${TOOLS}
   </div>
 </header>
 ${o.main}
-<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p></footer>
+<footer class="appcredit"><p>تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</p></footer>
 <button class="totop" type="button" data-act="top" aria-label="أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:22px;height:22px"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="/shared/ui/wheel.js?v=${BUILD}"></script>
 <script src="/p-oudq13o7z7f966dgwofy5pig/ui.js?v=${BUILD}" defer></script>

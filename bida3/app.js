@@ -392,7 +392,7 @@
       '<small>أساس التصنيف: الفرق بينهما، وكيف نفحص تعليمًا قبل أن نحكم</small></span><span class="bg-go">›</span></a>';
     h += '<a class="bd-intro bd-guidecard" href="#/guide"><span class="bd-ib"><b>دليل البدع والهرطقات</b>' +
       '<small>القائمتين · الحقول الأربعة · التصنيف · المصادر الآبائية · الملاحظات المنهجية</small></span><span class="bg-go">›</span></a>';
-    h += '<footer class="foot">بدع وهرطقات — إشراف <span class="credit-name">القس تاوضروس ربيع ويصا</span><br>' +
+    h += '<footer class="foot">بدع وهرطقات — إشراف <span class="credit-name">القس تاوضروس ويصا</span><br>' +
       'الآيات بنص فان دايك · شواهد الآباء بمراجعها ومصادرها · التطبيق يعمل بدون إنترنت</footer>';
     return h;
   }
