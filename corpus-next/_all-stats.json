@@ -1,0 +1,11 @@
+{
+ "verses": 13948,
+ "covered": 13020,
+ "segments": 2359,
+ "no_title": 26,
+ "overlapping_pairs": 25,
+ "toc_rejected": 12,
+ "pages": 515,
+ "missing": 0,
+ "uncovered": 928
+}
