@@ -1085,3 +1085,17 @@ html[data-theme=dark] .sermon .item.verse .ix[data-vlong],html[data-theme=night]
 html body #app .sermon{overflow-x:visible!important;padding-inline:12px!important;box-sizing:border-box!important}
 html body #app .sermon .sref,html body #app .sermon h2,html body #app .sermon .crumb{padding-inline:0!important;margin-inline:0!important}
 html body #app .sermon .sref{white-space:normal!important;overflow-wrap:anywhere!important;unicode-bidi:plaintext!important;line-height:1.8!important;display:block!important}
+
+/* ═══ ٢٨ ديسمبر ٢٠٢٦ — الفكرة في جملة وأسماء العناصر السبعة في أول العظة (طلب أبونا ٢٧–٢٨ ديسمبر) ═══ */
+.sermon .sermm{font-family:"OccRuqaa","OccCairo",serif;font-size:1.12rem;line-height:1.95;color:var(--acc);background:var(--soft);border:1.5px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:14px;padding:10px 14px;margin:10px 0 6px}
+.sermon .sernames{margin:12px 0 6px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.sermon .sernames .sernh{margin:0 0 8px;font-family:"OccRuqaa","OccCairo",serif;font-size:1rem;color:var(--mut)}
+.sermon .sernames .sernl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sermon .sernames .sernl li{display:flex;align-items:baseline;gap:8px;font-size:calc(var(--fs,1.05rem) - .02rem);line-height:1.75}
+.sermon .sernames .sernnum{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-size:.72rem;font-weight:700;line-height:1}
+.sermon .sernames .serntxt{color:var(--acc);font-weight:700}
+html[data-theme="dark"] .sermon .sermm{background:var(--soft);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .sermon .sernames{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .sermon .sernames .sernnum{color:#171310}
+html[data-theme="dark"] .sermon .sernames .serntxt{color:var(--ink)}
+@media print{.sermon .sermm,.sermon .sernames{box-shadow:none}}

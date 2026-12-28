@@ -124,7 +124,16 @@
         }
       }
     } catch (e) { }
-    var blocks = Array.isArray(body) ? body[idx] : null;
+    var rec = Array.isArray(body) ? body[idx] : null;
+    /* ٢٨ ديسمبر ٢٠٢٦: العظة بقت {t, ref, m, names, items} — الفكرة وأسماء العناصر
+       فوق الورق قبل الشرح. الشكل القديم (مصفوفة) لسه بيتطبع زي ما هو. */
+    var blocks = Array.isArray(rec) ? rec : (rec && Array.isArray(rec.items) ? rec.items : null);
+    if (blocks && rec && !Array.isArray(rec)) {
+      var pre = [];
+      if (rec.m) pre.push({ x: rec.m });
+      if (Array.isArray(rec.names) && rec.names.length) pre.push({ s: 'عناصر العظة', l: rec.names });
+      blocks = pre.concat(blocks);
+    }
     if (!blocks || !blocks.length) {
       fail('مفيش عظة أطبعها — ارجع للتطبيق وافتح العظة تاني.');
       return;

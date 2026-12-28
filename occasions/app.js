@@ -642,7 +642,16 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const s = secs.find(z => z.id === sid), t = s && s.titles[ti];
     if (!t) return;
     t.s.forEach((x, i) => {
-      x.items = (items || [])[i] || [];
+      /* ٢٨ ديسمبر ٢٠٢٦: العظة بقت كائن {t, ref, m, names, items} — الفكرة في جملة
+         وأسماء العناصر السبعة قبل الشرح. الشكل القديم (مصفوفة عناصر) لسه بيتقرا زي ما هو. */
+      const b = (items || [])[i];
+      if (b && !Array.isArray(b) && Array.isArray(b.items)) {
+        x.m = b.m || '';
+        x.names = Array.isArray(b.names) && b.names.length ? b.names : null;
+        x.items = b.items;
+      } else {
+        x.m = ''; x.names = null; x.items = b || [];
+      }
       if (LITE && LITE.maxItems > 0) { x.items = x.items.slice(0, LITE.maxItems); x.items.forEach(it => { if (Array.isArray(it.l) && it.l.length > LITE.maxItems) it.l = it.l.slice(0, LITE.maxItems); }); }
     });
   };
@@ -674,14 +683,25 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(3)}"><p class="crumb"><span class="crumb-trail"><a class="cs" href="#/s/${sid}">${esc(s.name)}</a><span class="csep"> › </span><a class="ct" href="#/t/${sid}/${ti}">${esc(t.n)}</a></span><span class="crumb-count"><span class="cq">› </span>عظة ${ar(i + 1)} من ${ar(t.s.length)}</span></p>
     <div class="shead"><h2>${esc(x.t)}</h2><button class="ib favb${isF ? ' on' : ''}" data-a="fav" aria-pressed="${isF ? 'true' : 'false'}">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button></div>
     ${x.ref ? `<p class="sref">${esc(isoNums(x.ref))}</p>` : ''}
+    ${x.m ? `<p class="sermm">${esc(x.m)}</p>` : ''}
     <div class="tools"><div class="actgroup" role="group" aria-label="أدوات العظة"><p class="aglabel">أدوات العظة</p><div class="agrow"><button class="ib" data-a="copy">نسخ العظة</button><button class="ib" data-a="space">تباعد الأسطر: ${spcLab()}</button>${sndHref ? `<a class="ib" href="${sndHref}" target="_blank" rel="noopener noreferrer">اسمع العظة</a>` : ''}<button class="ib" data-a="notes">الملاحظات (${ar(nCount)})</button></div></div></div>`;
+    /* ٢٧ ديسمبر ٢٠٢٦ (طلب أبونا): أسماء العناصر السبعة مكتوبة في أول العظة قبل الشرح —
+       نص عادي بلا دوسة، وبعدد العناصر الفعلي لو كان مختلف. */
+    if (Array.isArray(x.names) && x.names.length) {
+      h += `<div class="sernames"><p class="sernh">عناصر العظة</p><ol class="sernl">` +
+        x.names.map((nm, j) => `<li><span class="sernnum" aria-hidden="true">${ar(j + 1)}</span><span class="serntxt">${esc(nm)}</span></li>`).join('') +
+        `</ol></div>`;
+    }
     let elN = 0;
+    /* ٢٨ ديسمبر ٢٠٢٦: شارة نوع السند كانت بتطلع بالإنجليزي («quote» · «malaty» · «writer»)
+       وسط واجهة عربية. بقت بالعربي زي عظات يومية، وأي قيمة مش معروفة ما تطلعش. */
+    const KLBL = { quote: 'سند حرفي', malaty: 'شرح من التفسير', writer: 'شرح' };
     x.items.forEach((it, n) => {
       const cls = it.v ? 'verse' : (it.w ? 'fa' : (it.s === 'الهدف' ? 'aim' : (it.s === 'الاتجاه' ? 'dir' : '')));
       const pts = it.l ? `<ol class="pts">${it.l.map((z, pi) => { const dk = k + '.' + n + '.' + pi, on = done.includes(dk); return `<li class="pt${on ? ' on' : ''}" data-a="pt" data-e="${n}" data-p="${pi}" role="button" tabindex="0"><span class="ptck" aria-hidden="true">${on ? '✓' : ''}</span><span class="ptx">${esc(z)}</span></li>`; }).join('')}</ol>` : (it.v ? `<p class="ix vv">${esc(it.v)}</p><p class="ix ex">${esc(it.x)}</p>` : `<p class="ix">${esc(it.x)}</p>`);
       /* قرار أبونا ١٦ ديسمبر: السند ما يظهرش للقارئ — اسم الشاهد بس، بلا عمل ولا موضع ولا زر مصدر.
          الحقول (o/c/src) فاضلة في الداتا زي ما هي. */
-      h += `<div class="item ${cls}"><div class="ih"><span class="in">${it.v ? ar(++elN) : ''}</span><span class="is">${esc(it.s)}</span>${it.k ? `<span class="ik">${esc(it.k)}</span>` : ''}</div>${pts}${it.r ? `<span class="rf">${esc(isoNums(it.r))}</span>` : ''}${supCard(it)}${it.w ? `<span class="wh">${esc(it.w)}</span>` : ''}</div>`;
+      h += `<div class="item ${cls}"><div class="ih"><span class="in">${it.v ? ar(++elN) : ''}</span><span class="is">${esc(it.s)}</span>${it.k && KLBL[it.k] ? `<span class="ik">${KLBL[it.k]}</span>` : ''}</div>${pts}${it.r ? `<span class="rf">${esc(isoNums(it.r))}</span>` : ''}${supCard(it)}${it.w ? `<span class="wh">${esc(it.w)}</span>` : ''}</div>`;
     });
     const pv = i > 0 ? `<a class="ib" href="#/d/${sid}/${ti}/${i - 1}">› السابقة</a>` : '', nx = i < t.s.length - 1 ? `<a class="ib" href="#/d/${sid}/${ti}/${i + 1}">التالية ‹</a>` : '';
     h += `<div class="nav">${nx}${pv}</div></div>`;
