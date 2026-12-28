@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'p-oudq13o7z7f966dgwofy5pig-20261228-1232';
+const BUILD = 'p-oudq13o7z7f966dgwofy5pig-20261228-1245';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/p-oudq13o7z7f966dgwofy5pig/';
 const HOME_HTML = HOME + 'index.html';
@@ -181,7 +181,7 @@ const SHELL = [
   '/p-oudq13o7z7f966dgwofy5pig/manifest.webmanifest',
   '/p-oudq13o7z7f966dgwofy5pig/apple-touch-icon.png',
   '/shared/ui/wheel.css?v=whl31-20261225-1225',
-  '/p-oudq13o7z7f966dgwofy5pig/ui.css?v=psy-20261224-1153', 'gold.css?v=psy-20261228-1232',
+  '/p-oudq13o7z7f966dgwofy5pig/ui.css?v=psy-20261228-1245', 'gold.css?v=psy-20261228-1232',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110',
   '/p-oudq13o7z7f966dgwofy5pig/icon-192.png', '/p-oudq13o7z7f966dgwofy5pig/sec/intro.html',
