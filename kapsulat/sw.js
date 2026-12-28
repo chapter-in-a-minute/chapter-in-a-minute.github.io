@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'kapsulat-20261228-2128';
+const BUILD = 'kapsulat-20261228-2230';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/kapsulat/';
 const HOME_HTML = HOME + 'index.html';
@@ -165,7 +165,7 @@ const SHELL = [
   '/build-watch.js?v=20261226-1700', 'manifest.json', 'splash/1290x2796.png',
   'splash/1179x2556.png', 'splash/1284x2778.png', 'splash/1242x2688.png',
   'splash/1170x2532.png', 'splash/1125x2436.png', 'splash/828x1792.png', 'splash/750x1334.png',
-  'splash/1536x2048.png', 'splash/1668x2388.png', 'splash/2048x2732.png', 'icon-192.png',
+  'splash/1536x2048.png', 'splash/1668x2388.png', 'splash/2048x2732.png', 'icon-192.png', 'icon-512.png', 'por.png',
   'appbar.css', '/shared/datewheel.css?v=capsule-20261228-1215', 'gold.css?v=whlcompact-20261224',
   '/v7.css?v=v7-20261220-1420', '/kapsulat/kp8.css?v=kapsulat-20261221-154045',
   '/kapsulat/kp9.css?v=kapsulat-20261221-154045',
