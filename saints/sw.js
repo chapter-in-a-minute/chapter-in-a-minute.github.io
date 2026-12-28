@@ -161,7 +161,7 @@ const FILES = [
   'secswitch.css?v=20261226-1910', 'search.css?v=20261226-1920',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/', '/saints/icons/icon-192.png',
-  'syn-app.js?v=20261228-1200', 'bc-app.js?v=saints-20261228-1200',
+  'syn-app.js?v=saints-20261228-120131', 'bc-app.js?v=saints-20261228-120131',
   'search.js?v=saints-20261224-m3', '/shared/ui/wheel.css?v=whl31-20261225-1225',
   '/shared/ui/wheel.js?v=whl31-20261225-1225', '0-coptic.js',
   '3-app-year-4.js?v=saints-20261225-005507', '/update-pill.js?v=20261226-1055',
