@@ -586,16 +586,19 @@ html body .hd-top .side.end{flex:0 0 auto!important}
 html body .hd-top .bargrid-title{flex:1 1 auto!important;min-width:0!important;margin:0!important;font-size:16px!important;line-height:1.2!important;text-align:right!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ٢٨ ديسمبر ٢٠٢٦ — عنوان الكارت ما يخرجش عن الكارت في أي مقاس أو أي تكبير.
-   العنوان كان بياخد عرض أصغر كلمة فيه (min-content)، فلما النص يكبر (بكرة التكبير
-   في التطبيق لحد ١٫٥) أو الكارت يضيق، الكلمة الطويلة زي «الاضطرابات» تعدّي حافة
-   الكارت وتزاحم اللي جنبه. الحل: سقف لعرض الكلمة = ١٨٪ من عرض الكارت نفسه
-   (container query)، فالعنوان بيكبر مع التكبير لحد ما الكلمة تملأ الكارت وبعدها
-   يقف. في الحالة العادية السقف أعلى من الحجم الحالي، فالشكل ما بيتغيّرش.
-   وoverflow-wrap:anywhere شبكة أمان لو جه عنوان فيه كلمة أطول من كده. */
-.card{container-type:inline-size}
-.card-top{min-width:0}
-.card h3{min-width:0;max-width:100%;overflow-wrap:anywhere}
-.card h3{font-size:min(1.02em,18cqw)}
-@media (max-width:599px){.card h3{font-size:min(.66em,18cqw)}}
-@media (max-width:399px){.card h3{font-size:min(.6em,18cqw)}}
-@media (min-width:620px){.card h3{font-size:min(.94em,18cqw)}}
+   العنوان كان بياخد عرض أطول كلمة فيه (min-content)، فلما النص يكبر (بكرة التكبير
+   في التطبيق لحد ١٫٥×) الكلمة الطويلة زي «الاضطرابات» تعدّي حافة الكارت وتزاحم
+   اللي جنبه: ٢٫٤px عند ١٣٥٪ و٦٫٤px عند ١٥٠٪ على ٣٩٠.
+   الحل على شبكة الموبايل بس (٥ في الصف، ≤٥٩٩px): سقف لعرض الكلمة = ١٨٪ من عرض
+   الكارت نفسه (container query)، فالعنوان يكبر مع التكبير لحد ما الكلمة تملأ
+   الكارت وبعدها يقف، من غير كسر كلمة. وoverflow-wrap:anywhere شبكة أمان.
+   فوق ٥٩٩px مفيش أي قاعدة جديدة، فالتخطيط هناك زي ما هو بالظبط.
+   في المقاس العادي السقف أعلى من الحجم الحالي، فالشكل ما بيتغيّرش (فرق البكسل = ٠). */
+@media (max-width:599px){
+  .card{container-type:inline-size}
+  .card-top{min-width:0}
+  .card h3{min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:min(.66em,18cqw)}
+}
+@media (max-width:399px){
+  .card h3{font-size:min(.6em,18cqw)}
+}
