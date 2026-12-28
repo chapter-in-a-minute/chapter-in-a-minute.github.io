@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261228-0400">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261228-1200">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -370,7 +370,7 @@ html[data-theme="dark"] body input:not([type=range]):not([type=checkbox]):not([t
 html body #phCard{margin-top:12px!important}
 html body .grid{gap:12px!important}
 </style>
-<link rel="stylesheet" href="/shared/datewheel.css"><style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
+<link rel="stylesheet" href="/shared/datewheel.css?v=capsule-20261228"><style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
 
 
 :root{
@@ -621,7 +621,7 @@ html body .ed-hdr .ed-theme{width:32px!important;height:32px!important;min-heigh
 /* <<<end boot-watch>>> */
 </script>
 
-<script src="/shared/datewheel.js"></script>
+<script src="/shared/datewheel.js?v=capsule-20261228"></script>
 <div class="wrap">
   <header class="ed-hdr">
     
@@ -2518,5 +2518,54 @@ html{font-size:120%!important}
 </style>
 <script src="/sw-boot.js?v=20261225-2340" defer></script>
 <script src="/v7.js?v=v7-20261220-1425" defer></script>
+<style id="wheel-capsule-28dec">
+/* ══════════════════════════════════════════════════════════════════════
+   ٢٨ ديسمبر ٢٠٢٦ · بكرة التاريخ بشكل الكبسولة اللي أبونا بعتها:
+   شريط واحد مدوّر على الصف المختار، القيمة بيضا وأكبر شوية، واللي فوق
+   وتحت باهت، من غير صناديق. الشريط نفسه من المكوّن المشترك datewheel.js.
+   هنا بس المقاسات والألوان اللي التطبيق بيفرضها على عناصر البكرة.
+   ══════════════════════════════════════════════════════════════════════ */
+.dw-spins .dw .whi{font-size:calc(22.5px*var(--z,1))!important}.dw-spins .dw .whi[aria-selected="true"]{font-size:calc(26.4px*var(--z,1))!important;font-weight:800!important}
+/* في الليلي التطبيق بيحط خلفية غامقة على كل عمود (.wh) فبتغطّي الكبسولة وتسيب
+   فتحات مدوّرة بين الأعمدة. البكرة بقت كبسولة واحدة، فنشيل الخلفية والحدود. */
+#dwDate .wh,#dwDate .whw{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+/* ٢٨ ديسمبر: في الليلي كل زر صف (.whi) واخد خلفية بني غامق وborder-radius 8px من
+   تنسيق الأزرار العام، فكان بيرسم تلات صناديق فوق الكبسولة ويسيب فتحات مدوّرة.
+   البكرة كبسولة واحدة، فالصفوف بقت شفافة. */
+#dwDate .whi{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-theme=dark] #dwDate .wh,html[data-theme=dark] #dwDate .whw{background:transparent!important}
+/* اللون: التطبيق بيفرض النبيتي على كل .whi بقاعدة فيها ٦ نسخ :not(#vc) — فبنقابلها
+   بنفس الأسلوب (٧ نسخ) عشان الكبسولة تاخد اللون الصح في الوضعين. */
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .dw-spins .dw .whi{
+  color:var(--dwink)!important;-webkit-text-fill-color:currentColor!important}
+html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .dw-spins .dw .whi[aria-selected="true"]{
+  color:var(--dwink-sel)!important;-webkit-text-fill-color:currentColor!important}
+/* الليلي: القاعدة اللي بتفرض الذهبي بتبقى بأسبقية أعلى (فيها [data-theme=dark])،
+   فبنزود نسخة :not(#vc) كمان — ٨ مقابل ٦. */
+html[data-theme=dark] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .dw-spins .dw .whi{
+  color:var(--dwink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme=dark] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .dw-spins .dw .whi[aria-selected="true"]{
+  color:var(--dwink-sel)!important;-webkit-text-fill-color:currentColor!important}
+</style>
+<script id="wheel-capsule-28dec-js">
+/* ٢٨ ديسمبر ٢٠٢٦ · صفوف بكرة التاريخ: التطبيق بيحط خلفية بني وحدود مدوّرة inline على كل
+   صف (.whi)، وده بيكسر الكبسولة الواحدة. بنشيلها inline مهم (أقوى من أي ورقة) مع كل رسم. */
+(function () {
+  function fix() {
+    var ws = document.querySelectorAll('#dwDate .whi'), i, e;
+    for (i = 0; i < ws.length; i++) {
+      e = ws[i];
+      e.style.setProperty('background', 'transparent', 'important');
+      e.style.setProperty('background-image', 'none', 'important');
+      e.style.setProperty('border', '0', 'important');
+      e.style.setProperty('border-radius', '0', 'important');
+      e.style.setProperty('box-shadow', 'none', 'important');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  try { new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  setInterval(fix, 900);
+})();
+</script>
 </body>
 </html>
