@@ -2,7 +2,7 @@
    قبل كده كان التنقل شبكة-أولًا: كل فتحة أوفلاين كانت بتحاول الشبكة الأول (طلب فاشل)،
    وكل صفحة بتتحفظ باسم index.html — فـ questions-69.html كانت بتفتح الرئيسية أوفلاين،
    ولو اتفتحت مرة على النت كانت بتقلب كاش الرئيسية لصفحة الأسئلة. */
-var BUILD = 'tarbeya-20261228-0245';
+var BUILD = 'tarbeya-20261228-0300';
 /* ٢٧ ديسمبر ٢٠٢٦: اسم الكاش بقى مشتق من البيلد. كان ثابت 'td3-20261220-2203'،
    فكل نشر بيفضل يخدم نفس الكاش القديم والطالب عمره ما بيشوف تحديث.
    التنقّل زي ما هو (كاش-أول) — التغيير ده لوحده. */
@@ -75,7 +75,9 @@ self.addEventListener('fetch', function(e){
   var url = new URL(req.url);
   if(url.origin !== self.location.origin) return;
     /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
-    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js'].indexOf(url.pathname) >= 0) {
+    if (['/vcons.css','/boot-guard.js','/update-pill.js','/build-watch.js','/v7.css','/v7.js','/sw-boot.js'].indexOf(url.pathname) >= 0 || url.pathname.indexOf('/shared/') === 0) {
+      /* ٢٨ ديسمبر ٢٠٢٦: الملفات المشتركة (/shared/ui/*) وv7 وsw-boot كانت بتتخزن في الكاش
+         ومحدش بيخدمها — الفرع ده كان بيرجّع قبل ما يشوفها، فالأوفلاين كان بيفشل فيها. */
       e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (h) { return h || fetch(e.request); }).then(function (r) {
         try { var hd = new Headers(r.headers); hd.set('X-SW-Shared', '1'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: hd }); } catch (x) { return r; }
       }).catch(function () { return fetch(e.request); }));
