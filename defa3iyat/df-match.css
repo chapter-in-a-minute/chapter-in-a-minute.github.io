@@ -1,0 +1,334 @@
+/* ═══════════════════════════════════════════════════════════════════
+   الدفاعيات — على مستوى «عظات يومية» و«عظات المناسبات» (٢٩ ديسمبر ٢٠٢٦)
+   طلب أبونا: «ونفس مستوى عظات يومية» — والمقصود الاتنين مع بعض.
+   القيم كلها مقيسة من اللايف على الاتنين بـgetComputedStyle على ٣٩٠ و٣٢٠،
+   واللي اتفقوا عليه هو اللي اتاخد:
+
+     الورق        #FCF7EE   ·  الحبر #1C2A2F  ·  النبيتي #800020
+     الذهبي       #B08D3F   ·  الرمادي #6B5D4D  ·  الخط الفاصل #E4DBC7
+     الكارت       أبيض + إطار 2px rgba(201,162,39,.55) + نصف قطر 18
+                  + ظل 0 1px 2px rgba(20,40,50,.06), 0 8px 22px rgba(20,40,50,.06)
+     الحبّة       نصف قطر 999 + إطار 2px ذهبي
+     الستارة      #672035 بارتفاع 56px + حد سفلي 1.5px #B08D3F
+     الليلي       ورقة #171310 · كارت #151D1B · إطار #D8B36A · نص #ECE8DC
+                  عنوان #E8C98A · باهت #B3A69B · ستارة #241C17
+     الخط         أميري (نفس الملفات اللي التطبيق بيحمّلها أصلاً) — مفيش ملف خط جديد
+
+   مفيش أي لمس للنص ولا للمنطق ولا للمسارات: ده ملف شكل بس.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ---------- ١) الخط: أميري زي الاتنين ---------- */
+html[data-ui="v2"] {
+  --font-ui: "AmiriRead", "Amiri", "NaskhFallback", "Noto Naskh Arabic", "Geeza Pro", Tahoma, serif;
+  --font-read: "AmiriRead", "Amiri", "NaskhFallback", "Noto Naskh Arabic", "Geeza Pro", serif;
+}
+
+/* ---------- ٢) الألوان والتوكنز — نهاري ---------- */
+html[data-ui="v2"] {
+  --c-canvas: #fcf7ee;
+  --c-surface: #ffffff;
+  --c-text: #1c2a2f;
+  --c-secondary: #6b5d4d;
+  --c-masthead: #800020;
+  --c-bronze: #b08d3f;
+  --c-divider: #e4dbc7;
+
+  --df-canvas: #fcf7ee;
+  --df-card: #ffffff;
+  --df-ink: #1c2a2f;
+  --df-mute: #6b5d4d;
+  --df-head: #800020;
+  --df-gold: #b08d3f;
+  --df-line: #e4dbc7;
+  --df-hair: rgba(201, 162, 39, .55);
+  --df-hair-soft: rgba(201, 162, 39, .32);
+  --df-tint: #f7efe0;
+  --df-shadow: 0 1px 2px rgba(20, 40, 50, .06), 0 8px 22px rgba(20, 40, 50, .06);
+  --df-shadow-lift: 0 2px 4px rgba(20, 40, 50, .08), 0 12px 26px rgba(20, 40, 50, .10);
+  --df-r: 18px;
+}
+
+html[data-ui="v2"] body {
+  background: #fcf7ee;
+  color: #1c2a2f;
+  font-family: var(--font-ui);
+}
+
+/* ---------- ٣) الليلي — نفس قيم الاتنين ---------- */
+html[data-ui="v2"][data-theme="night"] {
+  --c-canvas: #171310;
+  --c-surface: #151d1b;
+  --c-text: #ece8dc;
+  --c-secondary: #b3a69b;
+  --c-masthead: #e8c98a;
+  --c-bronze: #d8b36a;
+  --c-divider: #3a322a;
+
+  --df-canvas: #171310;
+  --df-card: #151d1b;
+  --df-ink: #ece8dc;
+  --df-mute: #b3a69b;
+  --df-head: #e8c98a;
+  --df-gold: #d8b36a;
+  --df-line: #3a322a;
+  --df-hair: #d8b36a;
+  --df-hair-soft: rgba(216, 179, 106, .45);
+  --df-tint: #2c231b;
+  --df-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .30);
+  --df-shadow-lift: 0 2px 4px rgba(0, 0, 0, .45), 0 12px 26px rgba(0, 0, 0, .45);
+}
+
+html[data-ui="v2"][data-theme="night"] body {
+  background: #171310;
+  color: #ece8dc;
+}
+
+/* ---------- ٤) الستارة: نفس الستارة، وبلوك العنوان الكبير بيفضل مكانه ---------- */
+/* ٢٩ ديسمبر ٢٠٢٦ (تصحيح أبونا): بلوك العنوان مش جزء من الطلب — رجعناه زي ما كان،
+   بس بالخط والألوان الجديدة (أميري + النبيتي الجديد). */
+html[data-ui="v2"] header.df-top h1 {
+  font-family: var(--font-ui);
+  color: var(--df-head);
+}
+
+html[data-ui="v2"] header.df-top p {
+  font-family: var(--font-ui);
+  color: var(--df-mute);
+}
+
+html[data-ui="v2"] .df-bar {
+  background: #672035;
+  border-block-end: 1.5px solid #b08d3f;
+  box-shadow: 0 1px 3px rgba(20, 40, 50, .10);
+}
+
+html[data-ui="v2"] .df-bar .tt b,
+html[data-ui="v2"] .df-bar .tt h1 {
+  font-family: var(--font-ui);
+  color: #fbf3e6;
+  font-weight: 700;
+}
+
+html[data-ui="v2"] .df-bar .tt i { color: rgba(251, 243, 230, .82); }
+
+html[data-ui="v2"][data-theme="night"] .df-bar {
+  background: #241c17;
+  border-block-end-color: #d8b36a;
+}
+
+/* ---------- ٥) الكروت: ٢px + نصف قطر ١٨ + ظل الاتنين ---------- */
+html[data-ui="v2"] :is(.df-last, .df-qb, .df-ax, .df-panel, .dfx, .df-bbtn, .df-idxb,
+  .df-art p.df-pt, .df-v, .df-open, .df-fq, .df-src, .df-next, .df-sr, .df-book, .df-ch,
+  .df-sp-q, .df-sp-badge, .df-more, .df-retry, .df-axback, .dfx-back, .notesbox) {
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--df-hair);
+  border-radius: var(--df-r);
+  box-shadow: var(--df-shadow);
+}
+
+/* ---------- ٦) الحبّات: إطار ٢px ---------- */
+html[data-ui="v2"] :is(.df-qb-pill, .df-idxb, .df-more, .df-retry, .df-axback, .dfx-back) {
+  border: 2px solid var(--df-gold);
+}
+
+html[data-ui="v2"] .df-qb-pill {
+  color: #800020;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(20, 40, 50, .05);
+}
+
+html[data-ui="v2"][data-theme="night"] .df-qb-pill {
+  background: #1a2321;
+  color: #e8a3ae;
+  border-color: #b08d3f;
+}
+
+/* ---------- ٧) العناوين والنصوص ---------- */
+html[data-ui="v2"] :is(.df-axt, .df-last-t, .df-sect, .df-bbtn-t, .df-qb-strip, .df-about) {
+  font-family: var(--font-ui);
+}
+
+html[data-ui="v2"] .df-axn { font-family: var(--font-ui); font-weight: 700; color: var(--df-gold); }
+html[data-ui="v2"][data-theme="night"] .df-axn { color: #e8c98a; }
+
+/* ٢٩ ديسمبر ٢٠٢٦ (أبونا): سطر العدد كان بيدخل تحت دايرة «...» العائمة في ٣٢٠ و٣٩٠.
+   الدايرة قطرها 52px ومسافتها 14px من الجنب + 8px فراغ → حشو أفقي 74px من الناحيتين،
+   فالسطر بيلفّ ويبان كامل (نفس فكرة fab-clearance في «كبسولات»، بس أفقي). */
+html[data-ui="v2"] .df-lead {
+  padding-inline: calc(var(--gutter) + 58px);
+}
+
+html[data-ui="v2"] .df-lead :is(.df-lead-a, .df-lead-b) { white-space: nowrap; }
+
+/* ٢٩ ديسمبر ٢٠٢٦ (أبونا): على الموبايل السطر بيتقسم سطرين من غير أي فاصل «·».
+   على الديسكتوب الفاصل بيفضل زي ما هو في سطر واحد. */
+@media (max-width: 480px) {
+  html[data-ui="v2"] .df-lead-dot { display: none; }
+  html[data-ui="v2"] .df-lead :is(.df-lead-a, .df-lead-b) { display: block; }
+}
+
+/* ---------- ٨) آخر الصفحة: سطر الإشراف زي الاتنين ---------- */
+html[data-ui="v2"] .df-foot {
+  border-block-start: 1px solid var(--df-line);
+  color: #6b5d4d;
+  font-family: var(--font-ui);
+  font-size: .85rem;
+}
+
+html[data-ui="v2"][data-theme="night"] .df-foot { color: #b3a69b; }
+
+/* ---------- ٩) نصوص القراءة في البند ---------- */
+html[data-ui="v2"] .df-art { font-family: var(--font-read); }
+html[data-ui="v2"] .df-art :is(.df-sect, .df-lbl, .df-idx-h) { font-family: var(--font-ui); }
+
+/* ---------- ١٠) زر «طباعة» ومقاس الورق — نفس شكل «عظات يومية» و«عظات المناسبات» ---------- */
+html[data-ui="v2"] .df-print {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+  padding-inline: var(--gutter);
+  margin: 0 0 12px;
+}
+
+html[data-ui="v2"] .df-prbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid #b08d3f;
+  background: #fff;
+  color: #800020;
+  border-radius: 999px;
+  padding: 7px 15px;
+  min-height: 38px;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 40, 50, .05);
+}
+
+html[data-ui="v2"] .df-prbtn:active { transform: scale(.985); }
+html[data-ui="v2"] .df-prbtn svg { inline-size: 17px; block-size: 17px; flex: none; }
+
+html[data-ui="v2"] .df-psz { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+
+html[data-ui="v2"] .df-pszb {
+  border: 2px solid rgba(201, 162, 39, .55);
+  background: #fff;
+  color: #1c2a2f;
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 34px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.1;
+  letter-spacing: .2px;
+  cursor: pointer;
+}
+
+html[data-ui="v2"] .df-pszb.on {
+  border-color: #b08d3f;
+  background: #f3e6c4;
+  color: #7a5410;
+}
+
+html[data-ui="v2"][data-theme="night"] .df-prbtn {
+  background: #1a2321;
+  color: #e8a3ae;
+  border-color: #b08d3f;
+}
+
+html[data-ui="v2"][data-theme="night"] .df-pszb {
+  background: #1a2321;
+  color: #ece8dc;
+  border-color: #d8b36a;
+}
+
+html[data-ui="v2"][data-theme="night"] .df-pszb.on {
+  background: #2c231b;
+  color: #e8c98a;
+  border-color: #d9b36a;
+}
+
+@media (max-width: 340px) {
+  html[data-ui="v2"] .df-pszb { padding: 6px 9px; font-size: 11.5px; }
+  html[data-ui="v2"] .df-prbtn { padding: 7px 12px; font-size: 12.5px; }
+}
+
+/* ---------- ١١) الطباعة: الورقة فيها البند بس ---------- */
+/* عنوان البند ومرجعه للورقة بس */
+html[data-ui="v2"] .df-prtitle,
+html[data-ui="v2"] .df-prsub { display: none; }
+
+@media print {
+  html[data-ui="v2"] body { background: #fff !important; color: #1c2a2f !important; }
+
+  /* كل كنترولات الشاشة والستارة بتتشال من الورقة. */
+  html[data-ui="v2"] body #view .df-bar,
+  html[data-ui="v2"] body #view .df-top,
+  html[data-ui="v2"] body #view nav.df-idx,
+  html[data-ui="v2"] body #view .df-print,
+  html[data-ui="v2"] body #view .df-about,
+  html[data-ui="v2"] body #view .df-foot,
+  html[data-ui="v2"] body #view #df-next-slot,
+  html[data-ui="v2"] body #view .df-next,
+  html[data-ui="v2"] body #view .notesbox,
+  html[data-ui="v2"] body #view .df-cross,
+  html[data-ui="v2"] body #view .df-tools,
+  html[data-ui="v2"] body #view .cu-row,
+  html[data-ui="v2"] body .dfm-fab,
+  html[data-ui="v2"] body #up-toast,
+  html[data-ui="v2"] body #v7top,
+  html[data-ui="v2"] body #v7z {
+    display: none !important;
+  }
+
+  html[data-ui="v2"] body #view .df-wrap {
+    padding: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  html[data-ui="v2"] body #view .df-prtitle {
+    display: block !important;
+    margin: 0 0 2mm;
+    padding: 0 0 2mm;
+    border-block-end: 1px solid #d8c9a8;
+    font-family: var(--font-ui);
+    font-size: 16pt;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #7a5c15 !important;
+  }
+
+  html[data-ui="v2"] body #view .df-prsub {
+    display: block !important;
+    margin: 0 0 4mm;
+    font-family: var(--font-ui);
+    font-size: 10pt;
+    color: #5b686c !important;
+  }
+
+  html[data-ui="v2"] body #view .df-art {
+    font-family: "AmiriRead", "Amiri", serif;
+    font-size: 11pt;
+    line-height: 1.75;
+    color: #1c2a2f !important;
+  }
+
+  html[data-ui="v2"] body #view .df-art :is(.df-sec, .df-v, .df-fq, .df-src, p.df-pt, .df-sr) {
+    border: 1px solid #d8c9a8 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  html[data-ui="v2"] body #view .df-art :is(.df-sect, .df-lbl, .df-sech) { color: #7a5c15 !important; }
+  html[data-ui="v2"] body #view .df-art a { color: inherit !important; text-decoration: none !important; }
+  html[data-ui="v2"] body #view .df-ext { display: none !important; }
+}
