@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2" data-cu-app="kapsulat"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261229-141019">
+<meta name="app-build" content="kapsulat-20261229-142010">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -38,8 +38,7 @@ header .rule{width:96px;height:2px;margin:9px auto 7px;background:linear-gradien
 header small{display:block;color:var(--m);font-size:.72em}
 main{max-width:980px;margin:auto;padding:12px 14px 80px}
 .grid{display:grid;gap:12px}
-.grid.y3{grid-template-columns:repeat(3,1fr)}
-@media(min-width:620px){.grid.y3{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+.grid.y3{grid-template-columns:repeat(3,1fr)}.grid.y3{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .grid.m4{grid-template-columns:repeat(4,1fr);gap:9px}
 .card{background:var(--c);border:1.5px solid var(--gold2);border-radius:18px;box-shadow:0 6px 18px rgba(60,42,34,.08);padding:16px 8px;text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:transform .16s ease,box-shadow .16s ease}
 .card:active{transform:scale(.97)}
@@ -73,15 +72,11 @@ main{max-width:980px;margin:auto;padding:12px 14px 80px}
 body.full header,body.full .topbar,body.full .crumb,body.full .bar,body.full #top{display:none}
 body.full main{padding:0;max-width:none}
 body.full .view img{border-radius:0;width:100vw}
-#top{position:fixed;bottom:18px;left:18px;width:46px;height:46px;border-radius:50%;background:var(--r);color:#fff;border:2px solid var(--gold2);font-size:1.15em;display:none;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22);z-index:6}
-@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){
+#top{position:fixed;bottom:18px;left:18px;width:46px;height:46px;border-radius:50%;background:var(--r);color:#fff;border:2px solid var(--gold2);font-size:1.15em;display:none;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22);z-index:6}from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}
  .card,.cap,.big{animation:rise .45s cubic-bezier(.2,.75,.3,1) both}
  .grid > *:nth-child(2){animation-delay:.05s}.grid > *:nth-child(3){animation-delay:.1s}
  .grid > *:nth-child(4){animation-delay:.15s}.grid > *:nth-child(5){animation-delay:.2s}
- .card:active,.big:active{transform:scale(.97)}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+ .card:active,.big:active{transform:scale(.97)}*{animation:none!important;transition:none!important}
 
 /* ===== توحيد واجهة «كبسولات روحية» على شكل «بيت أبويا» (7 ديسمبر) ===== */
 :root{--r:#1F1B18;--gold:#b08d3f;--gold2:#e6dbc4;--bg:#f5efe3;--c:#FFFFFF;--t:#2b2118;--m:#6b5d4d;--line:#e0d5c0;--ring:rgba(176,141,63,.4);--dsh:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);--ish:0 10px 26px rgba(90,60,30,.32);--sh:0 2px 10px rgba(90,60,30,.1)}
@@ -112,8 +107,7 @@ main{max-width:640px;padding:14px 16px 90px}
 .datein{min-height:48px;border:1.5px solid var(--gold);border-radius:999px;background:var(--c);color:var(--t);padding:0 14px;font:inherit;font-size:.95em}
 .btn{border-radius:999px;font-family:inherit}
 .btn.l{background:var(--c);color:var(--r);border:1.5px solid var(--gold);box-shadow:var(--sh)}
-.row #prog,.row span{color:var(--m)}
-@media(min-width:700px){header img.hicon{width:96px;height:96px;border-radius:26px}main{max-width:720px}.grid.y3{grid-template-columns:repeat(3,1fr)}}
+.row #prog,.row span{color:var(--m)}header img.hicon{width:96px;height:96px;border-radius:26px}main{max-width:720px}.grid.y3{grid-template-columns:repeat(3,1fr)}
 
 .row.three .btn .ic{display:block;margin:0 auto 2px}
 .jumpcol{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0}
@@ -125,8 +119,7 @@ header{padding:7px 12px 3px!important}
 header img.hicon{width:44px!important;height:44px!important;border-radius:13px!important;margin:0 auto 5px!important;border:2px solid var(--gold)!important;box-shadow:0 3px 10px rgba(90,60,30,.2),0 0 0 3px var(--ring)!important}
 header h1{font-size:1.16em!important;letter-spacing:.2px}
 header .rule{width:min(100%,140px)!important;margin:4px auto 3px!important;height:2px!important}
-header small{font-size:.66em!important;line-height:1.2}
-@media(min-width:700px){header img.hicon{width:52px!important;height:52px!important;border-radius:15px!important}header h1{font-size:1.28em!important}}
+header small{font-size:.66em!important;line-height:1.2}header img.hicon{width:52px!important;height:52px!important;border-radius:15px!important}header h1{font-size:1.28em!important}
 .topbar{margin:0 0 4px}
 .ctrls{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 2px;flex-wrap:nowrap}
 .ctrls .datein{width:140px;min-width:0;font-size:.88em;padding:0 6px;min-height:44px}
@@ -188,18 +181,15 @@ header.top small{display:block!important;font-size:17.28px!important;font-weight
 header.top::after{content:""!important;display:block!important;height:1.5px!important;background:var(--gold)!important;margin:14px 14px 0!important}
 .topbar .back{display:none!important}
 .topbar{justify-content:center!important;margin:0 0 8px!important;min-height:0!important}
-@media(min-width:700px){
   header.top img.hicon{width:96px!important;height:96px!important;border-radius:26px!important}
   header.top h1{font-size:38.4px!important}
   header.top small{font-size:19.2px!important}
-}
 
 /* ===== منتقي التاريخ بالبكرات (بدل الكتابة) ===== */
 .datebtn{min-height:44px;padding:0 14px;border:1.5px solid var(--gold);border-radius:999px;background:var(--c);color:var(--r);font:inherit;font-weight:700;font-size:.9em;cursor:pointer;white-space:nowrap;box-shadow:var(--sh);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .datebtn:active{transform:scale(.97)}
 #dpick{position:fixed;inset:0;z-index:130;background:rgba(30,20,10,.45);display:flex;align-items:flex-end;justify-content:center}
-#dpick[hidden]{display:none}
-@media(min-width:620px){#dpick{align-items:center}.dpsheet{border-radius:24px;max-width:560px}}
+#dpick[hidden]{display:none}#dpick{align-items:center}.dpsheet{border-radius:24px;max-width:560px}
 .dpsheet{width:100%;max-width:520px;background:var(--bg);border-radius:24px 24px 0 0;padding:12px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(60,42,34,.28)}
 .dphead{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--gold2);padding-bottom:10px;margin-bottom:10px}
 .dphead h2{margin:0;font-size:1.05em;color:var(--r)}
@@ -262,8 +252,7 @@ header.top h1{font-family:'KapsPlex',sans-serif!important;font-size:32.64px!impo
 header.top small{font-family:'KapsPlex',sans-serif!important;font-size:17.28px!important;font-weight:400!important;line-height:1.55!important;color:var(--m)!important;margin:2px 0 0!important}
 header.top .tbk .bl{font-family:'KapsPlex',sans-serif!important;font-size:16.32px!important;font-weight:700!important;color:var(--r)!important;background:var(--c)!important;border:1.5px solid var(--gold)!important;border-radius:999px!important;padding:6px 12px 6px 10px!important;box-shadow:var(--sh)!important;line-height:1!important}
 header.top::after{height:1.5px!important;background:var(--gold)!important;margin:14px 0 0!important}
-header.top .tbtn.thm{background:var(--c)!important;border:1px solid var(--gold)!important;color:var(--r)!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;font-size:21.6px!important}
-@media(min-width:700px){header.top img.hicon{width:96px!important;height:96px!important;border-radius:26px!important}header.top h1{font-size:38.4px!important}header.top small{font-size:19.2px!important}}
+header.top .tbtn.thm{background:var(--c)!important;border:1px solid var(--gold)!important;color:var(--r)!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;font-size:21.6px!important}header.top img.hicon{width:96px!important;height:96px!important;border-radius:26px!important}header.top h1{font-size:38.4px!important}header.top small{font-size:19.2px!important}
 /* ===== الكروت زي «بيت أبويا» ===== */
 main{max-width:980px;padding:14px 16px 90px}
 .card{background:var(--c)!important;background-image:radial-gradient(ellipse 130% 85% at 50% -30%,var(--lite),transparent 65%)!important;border:2px solid var(--gold)!important;border-radius:26px!important;box-shadow:var(--dsh)!important;color:var(--t)!important;padding:16px 10px 14px!important;gap:8px!important;justify-content:flex-start!important}
@@ -278,10 +267,8 @@ main{max-width:980px;padding:14px 16px 90px}
 .hero .sd{font-size:.9rem!important}
 .kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;direction:rtl}
 .kgrid .card{padding:12px 10px 13px!important}
-.kgrid .ph{height:112px}
-@media(min-width:700px){.hero{max-width:340px}.hero .ph{height:170px}.hero .nm{font-size:1.8rem!important}
- .kgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.kgrid .ph{height:130px}.kgrid .card .nm{font-size:1.45rem!important}}
-@media(min-width:1000px){.kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.kgrid .ph{height:150px}}
+.kgrid .ph{height:112px}.hero{max-width:340px}.hero .ph{height:170px}.hero .nm{font-size:1.8rem!important}
+ .kgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.kgrid .ph{height:130px}.kgrid .card .nm{font-size:1.45rem!important}.kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.kgrid .ph{height:150px}
 /* ===== شريط السنة والتاريخ والمقاس ===== */
 .toolcard{background:var(--c);border:1.5px solid var(--gold);border-radius:24px;box-shadow:var(--sh);padding:12px 12px 10px;margin:0 auto 16px;max-width:560px}
 .ctrls{display:flex!important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0!important}
@@ -321,14 +308,12 @@ header.top .bkhub{position:absolute!important;top:calc(env(safe-area-inset-top) 
 header.top .bkhub::before{content:"\2039";font-size:18px!important;line-height:1!important;color:var(--gold)!important;font-weight:800!important}
 header.top .bkhub:active{transform:scale(.97)}
 html[data-theme=dark] header.top .bkhub{background:var(--c-surface,#24201E)!important;color:#f2e8d4!important;border-color:var(--c-divider,#493F39)!important}
-html[data-theme=dark] header.top .bkhub::before{color:var(--c-text,#FAF4E9)!important}
-@media(min-width:700px){header.top .bkhub{min-height:36px!important;font-size:15.6px!important;padding:0 13px 0 11px!important}}
+html[data-theme=dark] header.top .bkhub::before{color:var(--c-text,#FAF4E9)!important}header.top .bkhub{min-height:36px!important;font-size:15.6px!important;padding:0 13px 0 11px!important}
 
 /* ===== 2) كارت كبسولة اليوم: الجزء العلوي بس (شريط التاريخ + شريط العنوان) ===== */
 .hero{margin:2px auto 10px!important}
 .hero .ph{height:auto!important;aspect-ratio:4.06/1!important}
-.hero .nm{margin-top:2px!important;font-size:1.7rem!important}
-@media(min-width:700px){.hero .nm{font-size:1.9rem!important}}
+.hero .nm{margin-top:2px!important;font-size:1.7rem!important}.hero .nm{font-size:1.9rem!important}
 
 /* ===== 3) بلوك التحكم: صفين بس جنب بكرة السنوات، مرفوع لفوق ===== */
 .toolcard{padding:8px 12px!important;margin:0 auto 14px!important}
@@ -340,11 +325,9 @@ html[data-theme=dark] header.top .bkhub::before{color:var(--c-text,#FAF4E9)!impo
 .ctlrows .row1 .gobtn{flex:1 1 0!important;min-width:0!important;min-height:42px!important;padding:0 8px!important;font-size:.85rem!important;white-space:nowrap!important}
 .ctlrows .zoomrow{margin:0!important;gap:8px!important}
 .ctlrows .zoomrow .btn{min-height:38px!important}
-@media(min-width:700px){
   .ctlrows .row1 .datebtn{flex:0 1 auto!important;min-height:46px!important;padding:0 16px!important;font-size:1rem!important}
   .ctlrows .row1 .gobtn{flex:0 0 auto!important;min-height:46px!important;padding:0 18px!important;font-size:.95rem!important}
   .ctlrows .zoomrow .btn{min-height:40px!important}
-}
 
 /* ===== 4) كروت الأشهر: 4 في السطر على الموبايل والآيباد، 6 على الديسكتوب ===== */
 .kgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
@@ -353,30 +336,23 @@ html[data-theme=dark] header.top .bkhub::before{color:var(--c-text,#FAF4E9)!impo
 .kgrid .ph{height:auto!important;aspect-ratio:1.4/1!important}
 .kgrid .card .nm{font-size:.78rem!important;line-height:1.3!important}
 .kgrid .card .sd{font-size:.65rem!important;line-height:1.3!important}
-@media(min-width:700px){
   .kgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
   .kgrid .card{padding:12px 10px 13px!important;border-radius:24px!important;gap:6px!important}
   .kgrid .card::before{inset:7px!important;border-radius:19px!important}
   .kgrid .card .nm{font-size:1.2rem!important}
-  .kgrid .card .sd{font-size:.78rem!important}
-}
-@media(min-width:1000px){.kgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+  .kgrid .card .sd{font-size:.78rem!important}.kgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 </style>
 <style id="kaps-ux26">
 /* ===== واجهة كبسولات الرئيسية على روح «بيت أبويا»: أيقونة مدوّرة، كروت كبيرة، لمسة واحدة لكل زر، نص أوضح ===== */
 header.top h1{font-size:1.75rem!important;line-height:1.25!important}
 header.top small{font-size:.95rem!important;margin-top:6px!important;line-height:1.5!important}
 header.top .rule{width:min(100%,300px)!important;height:1.5px!important;margin:12px auto 4px!important}
-main#m{padding:14px 14px 24px!important}
-/* M4: زر «أعلى» العائم (44x44 مثبّت تحت شمال) كان بيقعد فوق آخر صف كروت على ٣٢٠.
-   حشوة سفلية أكبر على الشاشات الضيقة تخلّي آخر محتوى فوق الزر. */
-@media (max-width:420px){main#m{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}}
+main#m{padding:14px 14px 24px!important}main#m{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
 
 /* كارت «كبسولة اليوم» */
 .hero{max-width:320px!important;margin:4px auto 20px!important;padding:16px 14px 18px!important;border-radius:26px!important}
 .hero .ph{height:190px!important;border-radius:18px!important}
-.hero .nm{font-size:1.75rem!important;margin-top:10px!important;line-height:1.3!important}
-@media(min-width:700px){.hero{max-width:380px!important}.hero .ph{height:230px!important}.hero .nm{font-size:2rem!important}}
+.hero .nm{font-size:1.75rem!important;margin-top:10px!important;line-height:1.3!important}.hero{max-width:380px!important}.hero .ph{height:230px!important}.hero .nm{font-size:2rem!important}
 
 /* كارت الأدوات */
 .toolcard{max-width:520px!important;margin:0 auto 22px!important;padding:10px 10px 8px!important;border-radius:26px!important;box-shadow:0 10px 26px rgba(60,42,34,.10)!important}
@@ -396,9 +372,7 @@ html[data-theme=dark] .ybar .di.on{background:#EDE6DC!important;border-color:#3A
 .zoomrow .btn{min-height:34px!important;min-width:49px!important;font-size:.735rem!important;border-radius:999px!important}
 .zoomrow .btn:active{transform:scale(.97)}
 
-.kempty{grid-column:1/-1;margin:0;padding:18px 6px;text-align:center;color:var(--m);font-size:.95rem;line-height:1.7}
-/* شبكة الأشهر سيبتها زي ما هي بالحرف (4 / 4 / 6) — الكلام اللي اتوافق عليه في batch23 */
-@media(min-width:700px){.drum.ybar{grid-template-columns:repeat(8,max-content)!important;gap:4px!important}.ybar .di{min-width:0!important;padding:0 4px!important;font-size:.686rem!important}}
+.kempty{grid-column:1/-1;margin:0;padding:18px 6px;text-align:center;color:var(--m);font-size:.95rem;line-height:1.7}.drum.ybar{grid-template-columns:repeat(8,max-content)!important;gap:4px!important}.ybar .di{min-width:0!important;padding:0 4px!important;font-size:.686rem!important}
 </style><style id="b43-kaps-hdr">
 /* ===== b43: زرارين الهيدر + تفتيح الفراغ + قص كارت كبسولة اليوم ===== */
 header.top .hbtns{position:absolute!important;inset-inline-end:14px!important;top:calc(env(safe-area-inset-top) + 10px)!important;
@@ -409,8 +383,7 @@ header.top .hbtns .hbtn{display:flex!important;align-items:center!important;just
   font-family:'KapsPlex',sans-serif!important;font-size:15.6px!important;font-weight:700!important;line-height:1!important;
   text-decoration:none!important;box-shadow:var(--sh)!important;white-space:nowrap!important}
 header.top .hbtns a.hbtn:active{transform:scale(.97)!important}
-html[data-theme=dark] header.top .hbtns .hbtn{background:var(--c-surface,#24201E)!important;color:#f2e8d4!important;border-color:var(--c-divider,#493F39)!important}
-@media(max-width:359px){header.top .hbtns{width:92px!important}header.top .hbtns .hbtn{font-size:13.8px!important;height:40px!important}}
+html[data-theme=dark] header.top .hbtns .hbtn{background:var(--c-surface,#24201E)!important;color:#f2e8d4!important;border-color:var(--c-divider,#493F39)!important}header.top .hbtns{width:92px!important}header.top .hbtns .hbtn{font-size:13.8px!important;height:40px!important}
 /* الفراغ اللي كان محجوز لزر «رجوع» المخفي تحت الأيقونة */
 header.top .tbk.plain .bl{display:none!important}
 /* الخط الأفقي تحت العنوان والفراغ اللي بعده */
@@ -454,8 +427,7 @@ html body header.top #tb,html body header.top #backPill{align-self:end!important
 html .card.hero{width:fit-content!important;max-width:calc(100% - 28px)!important;
   margin:2px auto 12px!important;gap:12px!important;padding:12px!important}
 html .card.hero .tx{flex:0 1 auto!important;min-width:0!important}
-html .card.hero .go{flex:0 0 auto!important}
-@media(max-width:359px){html .card.hero .ph{width:96px!important;height:96px!important}}
+html .card.hero .go{flex:0 0 auto!important}html .card.hero .ph{width:96px!important;height:96px!important}
 html .kstat-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:3px}
 html .kallbtn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 14px;
   border-radius:999px;border:1.5px solid var(--gold);background:var(--c);color:var(--r);
@@ -483,7 +455,6 @@ html[data-theme="dark"],html[data-theme="night"],html.dark,html.dark-mode{
   --vc-ring:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.50);
   --vc-gold:var(--c-divider,#493F39);
 }
-@media (prefers-color-scheme:dark){
   html:not([data-theme="light"]):not([data-theme="day"]){
     --vc-sh-card:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);
     --vc-sh-card-hover:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
@@ -491,7 +462,6 @@ html[data-theme="dark"],html[data-theme="night"],html.dark,html.dark-mode{
     --vc-ring:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.50);
     --vc-gold:#d9b36a;
   }
-}
 
 /* ---------- 1) الزوايا والظلال: الكروت والألواح ---------- */
 html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) a.card,
@@ -570,8 +540,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 html[data-theme=dark] .thmico .i-sun{display:none}
 html[data-theme=dark] .thmico .i-moon{display:block}
 </style><style>/* قاعدة أبونا (14 ديسمبر 2026): 3 أعمدة دائمًا */
-.list,.grid.y3,.grid.m4,.grid.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-@media(max-width:430px){.list .card,.grid.m4 .card,.grid.dgrid .card,.grid.y3 .card{padding:7px!important;border-radius:12px!important;font-size:14.4px!important}.list .card .nm,.grid.m4 .card .nm,.grid.dgrid .card .nm{font-size:15px!important}}
+.list,.grid.y3,.grid.m4,.grid.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.list .card,.grid.m4 .card,.grid.dgrid .card,.grid.y3 .card{padding:7px!important;border-radius:12px!important;font-size:14.4px!important}.list .card .nm,.grid.m4 .card .nm,.grid.dgrid .card .nm{font-size:15px!important}
 </style>
 <style id="gold-btn-v2">
 /* ===== GOLD-BTN v2 — أزرار ذهبية + نبيتي #800020 (قاعدة أبونا 2026-12-14) ===== */
@@ -592,10 +561,8 @@ html[data-theme=dark],html[data-theme=night],html.night,:root[data-theme=dark],:
   box-shadow:inset 0 0 0 3px var(--gb-edge2),0 0 14px -3px rgba(214,168,76,.45),0 1px 5px rgba(0,0,0,.10)!important;
   color:#8a6a1f!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
 }
-@supports (-webkit-background-clip:text){
 :root:root:root:root:root .btn,:root:root:root:root:root .kbtn,:root:root:root:root:root .kchip,:root:root:root:root:root .kdatebtn,:root:root:root:root:root .kallbtn,:root:root:root:root:root .bkhub,:root:root:root:root:root .tbtn,:root:root:root:root:root .ib,:root:root:root:root:root .bkar,:root:root:root:root:root .back,:root:root:root:root:root .upbtn{background-image:var(--gb-gold)!important;background-clip:text!important;-webkit-background-clip:text!important;
   color:#8a6a1f!important;-webkit-text-fill-color:transparent!important;}
-}
 :root:root:root:root:root .btn.on,:root:root:root:root:root .kbtn.on,:root:root:root:root:root .kchip.on,:root:root:root:root:root .kdatebtn.on,:root:root:root:root:root .kallbtn.on,:root:root:root:root:root .bkhub.on,:root:root:root:root:root .tbtn.on,:root:root:root:root:root .ib.on,:root:root:root:root:root .bkar.on,:root:root:root:root:root .back.on,:root:root:root:root:root .upbtn.on,:root:root:root:root:root .btn[aria-pressed=true],:root:root:root:root:root .kbtn[aria-pressed=true],:root:root:root:root:root .kchip[aria-pressed=true],:root:root:root:root:root .kdatebtn[aria-pressed=true],:root:root:root:root:root .kallbtn[aria-pressed=true],:root:root:root:root:root .bkhub[aria-pressed=true],:root:root:root:root:root .tbtn[aria-pressed=true],:root:root:root:root:root .ib[aria-pressed=true],:root:root:root:root:root .bkar[aria-pressed=true],:root:root:root:root:root .back[aria-pressed=true],:root:root:root:root:root .upbtn[aria-pressed=true],:root:root:root:root:root .btn[aria-pressed="true"],:root:root:root:root:root .kbtn[aria-pressed="true"],:root:root:root:root:root .kchip[aria-pressed="true"],:root:root:root:root:root .kdatebtn[aria-pressed="true"],:root:root:root:root:root .kallbtn[aria-pressed="true"],:root:root:root:root:root .bkhub[aria-pressed="true"],:root:root:root:root:root .tbtn[aria-pressed="true"],:root:root:root:root:root .ib[aria-pressed="true"],:root:root:root:root:root .bkar[aria-pressed="true"],:root:root:root:root:root .back[aria-pressed="true"],:root:root:root:root:root .upbtn[aria-pressed="true"],:root:root:root:root:root .btn[aria-expanded=true],:root:root:root:root:root .kbtn[aria-expanded=true],:root:root:root:root:root .kchip[aria-expanded=true],:root:root:root:root:root .kdatebtn[aria-expanded=true],:root:root:root:root:root .kallbtn[aria-expanded=true],:root:root:root:root:root .bkhub[aria-expanded=true],:root:root:root:root:root .tbtn[aria-expanded=true],:root:root:root:root:root .ib[aria-expanded=true],:root:root:root:root:root .bkar[aria-expanded=true],:root:root:root:root:root .back[aria-expanded=true],:root:root:root:root:root .upbtn[aria-expanded=true],:root:root:root:root:root .btn[aria-expanded="true"],:root:root:root:root:root .kbtn[aria-expanded="true"],:root:root:root:root:root .kchip[aria-expanded="true"],:root:root:root:root:root .kdatebtn[aria-expanded="true"],:root:root:root:root:root .kallbtn[aria-expanded="true"],:root:root:root:root:root .bkhub[aria-expanded="true"],:root:root:root:root:root .tbtn[aria-expanded="true"],:root:root:root:root:root .ib[aria-expanded="true"],:root:root:root:root:root .bkar[aria-expanded="true"],:root:root:root:root:root .back[aria-expanded="true"],:root:root:root:root:root .upbtn[aria-expanded="true"],:root:root:root:root:root .btn[aria-selected=true],:root:root:root:root:root .kbtn[aria-selected=true],:root:root:root:root:root .kchip[aria-selected=true],:root:root:root:root:root .kdatebtn[aria-selected=true],:root:root:root:root:root .kallbtn[aria-selected=true],:root:root:root:root:root .bkhub[aria-selected=true],:root:root:root:root:root .tbtn[aria-selected=true],:root:root:root:root:root .ib[aria-selected=true],:root:root:root:root:root .bkar[aria-selected=true],:root:root:root:root:root .back[aria-selected=true],:root:root:root:root:root .upbtn[aria-selected=true],:root:root:root:root:root .btn[aria-selected="true"],:root:root:root:root:root .kbtn[aria-selected="true"],:root:root:root:root:root .kchip[aria-selected="true"],:root:root:root:root:root .kdatebtn[aria-selected="true"],:root:root:root:root:root .kallbtn[aria-selected="true"],:root:root:root:root:root .bkhub[aria-selected="true"],:root:root:root:root:root .tbtn[aria-selected="true"],:root:root:root:root:root .ib[aria-selected="true"],:root:root:root:root:root .bkar[aria-selected="true"],:root:root:root:root:root .back[aria-selected="true"],:root:root:root:root:root .upbtn[aria-selected="true"]{
   background-color:transparent!important;background-image:var(--gb-plate-on)!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;
   border:1px solid #a3731f!important;
@@ -606,10 +573,7 @@ html[data-theme=dark],html[data-theme=night],html.night,:root[data-theme=dark],:
 :root:root:root:root:root .btn:active,:root:root:root:root:root .kbtn:active,:root:root:root:root:root .kchip:active,:root:root:root:root:root .kdatebtn:active,:root:root:root:root:root .kallbtn:active,:root:root:root:root:root .bkhub:active,:root:root:root:root:root .tbtn:active,:root:root:root:root:root .ib:active,:root:root:root:root:root .bkar:active,:root:root:root:root:root .back:active,:root:root:root:root:root .upbtn:active{filter:brightness(.94)!important}
 :root:root:root:root:root .btn:focus-visible,:root:root:root:root:root .kbtn:focus-visible,:root:root:root:root:root .kchip:focus-visible,:root:root:root:root:root .kdatebtn:focus-visible,:root:root:root:root:root .kallbtn:focus-visible,:root:root:root:root:root .bkhub:focus-visible,:root:root:root:root:root .tbtn:focus-visible,:root:root:root:root:root .ib:focus-visible,:root:root:root:root:root .bkar:focus-visible,:root:root:root:root:root .back:focus-visible,:root:root:root:root:root .upbtn:focus-visible{outline:2px solid var(--gb-edge)!important;outline-offset:2px}
 </style>
-<style>
-/* ── tablet fix 2026-12-17: years grid 4 per row (was 3 + a lone 2020) and a wider cap ── */
-@media (min-width:560px){ .yidx{grid-template-columns:repeat(4,1fr)!important} }
-@media (min-width:900px){ .yidx{max-width:900px!important} }
+<style> .yidx{grid-template-columns:repeat(4,1fr)!important} .yidx{max-width:900px!important}
 </style>
 <style>
 /* تركيز الكيبورد واضح (17 ديسمبر 2026): 3px بلون الذهب + فراغ 3px.
@@ -624,8 +588,8 @@ html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="
 </style>
 <link rel="stylesheet" href="gold.css?v=whlcompact-20261224">
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1420">
-<link rel="stylesheet" href="/kapsulat/kp8.css?v=kapsulat-20261229-141019">
-<link rel="stylesheet" href="/kapsulat/kp9.css?v=kapsulat-20261221-154045"><link rel="stylesheet" href="/kapsulat/kp10.css?v=kapsulat-20261229-141019">
+<link rel="stylesheet" href="/kapsulat/kp8.css?v=kapsulat-20261229-142010">
+<link rel="stylesheet" href="/kapsulat/kp9.css?v=kapsulat-20261221-154045"><link rel="stylesheet" href="/kapsulat/kp10.css?v=kapsulat-20261229-142010">
 
 <link rel="stylesheet" href="/shared/ui/curtain-unified.css?v=cu2-20261225-0355">
 <script src="/shared/ui/curtain-unified.js?v=cu9-20261225-2110" defer></script>
@@ -645,20 +609,16 @@ html[data-theme="night"]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):n
   color:#8B0000!important;-webkit-text-fill-color:#8B0000!important;
   box-shadow:0 0 0 1px rgba(230,191,94,.28)
 }
-@media(max-width:374px){
   html:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9) body .kstat .kstat-num{padding:.05em .24em .09em;border-radius:9px;letter-spacing:.3px}
   html[data-theme="dark"]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9) body .kstat .kstat-num,
   html[data-theme="night"]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9) body .kstat .kstat-num{padding:.05em .24em .09em;border-radius:9px}
-}
 /* سيفتي: النطاق السني يقدر يقصر لو الأرقام كترت على شاشة ٣٢٠ */
 html:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9) body .kstat .kstat-rng{flex:0 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
-@media(max-width:340px){
   /* على ٣٢٠ بنضيّق «كبسولة» والفراغ بدل ما نصغّر الرقم نفسه */
   html:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9) body .kstat .kstat-lbl{font-size:14px!important}
   html:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9) body .kstat .kstat-main{gap:4px!important}
   html:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9) body .kstat{gap:4px!important;padding-left:6px!important;padding-right:6px!important}
   html:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9) body .kstat .kstat-num{padding:.05em .19em .09em}
-}
 </style>
 <style id="fab-clearance">
 /* ٢٩ ديسمبر ٢٠٢٦ — مساحة تحت المحتوى = ارتفاع زر «المزيد» العائم (.kt-fab = 52px) + 24px،
@@ -725,7 +685,6 @@ header.top .hd h1{font-size:13px!important}
 header.top{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;text-align:right!important;padding:6px 8px!important;overflow:visible!important}
 #coverHero{display:flex!important;justify-content:center!important;padding:10px 0 2px!important}
 #coverHero img{width:120px!important;height:120px!important;border-radius:28px!important;border:2.5px solid var(--gold);box-shadow:0 8px 20px rgba(90,60,30,.22)}
-@media (max-width:360px){
  header.top{min-height:44px!important}
  header.top #bawWheelRow{flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;height:26px!important;min-height:26px!important;max-height:26px!important;gap:0!important}
  header.top header.top #bawWheelRow .whl{width:42px!important;min-width:42px!important;max-width:42px!important;height:26px!important;min-height:26px!important;max-height:26px!important}
@@ -733,7 +692,6 @@ header.top{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!
  header.top .hd h1{font-size:10px!important}
  header.top .hd small{display:none!important}
  header.top .tbtn.thm{min-width:40px!important;width:40px!important}
-}
 </style>
 <div id="coverHero"><img src="icon-192.png" alt=""></div>
 <main id="m"></main>
@@ -1394,8 +1352,7 @@ body.khome header.top .hd{display:none!important}
 .kchip{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;
   border:1.5px solid var(--gold2);background:var(--c);color:var(--t);font-family:var(--head);font-size:16.8px;text-decoration:none}
 .kchip.on{background:var(--r);border-color:var(--r);color:#fff}
-.yidx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
-@media(min-width:560px){.yidx{grid-template-columns:repeat(3,1fr)}}
+.yidx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}.yidx{grid-template-columns:repeat(3,1fr)}
 .ycard{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;text-decoration:none;
   color:var(--t);padding:16px 10px 14px;border-radius:20px;border:1.5px solid var(--gold);
   background:linear-gradient(180deg,var(--bg2),var(--c) 62%)}
@@ -1453,12 +1410,9 @@ main{padding-top:2px!important}
 .ycard{padding:9px 8px 8px!important;gap:3px!important;border-radius:16px!important}
 .ycard::before{inset:4px!important;border-radius:12px!important}
 .ycard .ring{width:42px!important;height:42px!important;font-size:18px!important}
-.ycard .cnt{font-size:15px!important;line-height:1.3!important}
-@media(min-width:560px){.yidx{gap:10px!important}}
-@media(min-width:700px){
+.ycard .cnt{font-size:15px!important;line-height:1.3!important}.yidx{gap:10px!important}
   .kcover,.ktools,.kdate,.card.hero,.yidx,.kstat{max-width:620px!important;margin-left:auto!important;margin-right:auto!important}
   .kstat-num{font-size:50.4px!important}
-}
 </style>
 <style id="owner-home-adjustments">
 /* Keep both controls on the same row, with the icon centered. */
@@ -1487,7 +1441,6 @@ html[data-theme=dark] .kall .hbtn{background:var(--c-surface,#24201E);color:#f2e
 /* Use the full available phone width and enlarge the capsule thumbnail with the card. */
 .card.hero{width:100%!important;max-width:none!important;box-sizing:border-box!important}
 .card.hero .ph{width:120px!important;height:120px!important;aspect-ratio:1!important}
-@media(max-width:374px){
   .kstat{gap:6px!important;padding-left:7px!important;padding-right:7px!important}
   .kstat-num{font-size:30px!important}
   .kstat-lbl{font-size:15.6px!important}
@@ -1495,7 +1448,6 @@ html[data-theme=dark] .kall .hbtn{background:var(--c-surface,#24201E);color:#f2e
   .card.hero{gap:8px!important;padding-left:10px!important;padding-right:10px!important}
   .card.hero .ph{width:108px!important;height:108px!important}
   .card.hero .go{font-size:14.4px!important}
-}
 </style>
 <style id="latin-verse-refs-css">.rfx{direction:ltr;unicode-bidi:isolate}</style>
 <script id="latin-verse-refs">/* مراجع الآيات باللاتينية: 13:4 ← 13:4 (بقية الأرقام والنصوص ما تتلمسش) */
@@ -1557,16 +1509,12 @@ html[data-theme=dark] .kall .hbtn{background:var(--c-surface,#24201E);color:#f2e
   } catch(e){}
 })();</script>
 <style id="b23-3cols">
-@media (max-width:819px){
   html body.khome #m .yidx{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
   html body.khome #m .yidx>a.ycard{width:100%!important;height:100%!important;min-height:86px!important;padding:9px 5px 8px!important;gap:3px!important;box-sizing:border-box!important}
   html body.khome #m .yidx>a.ycard .ring{width:38px!important;height:38px!important;font-size:16.8px!important}
   html body.khome #m .yidx>a.ycard .cnt{font-size:14.4px!important;line-height:1.2!important}
-}
-@media (min-width:820px){
   html body.khome #m .yidx{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important}
   html body.khome #m .yidx>a.ycard{height:100%!important}
-}
 </style>
 <style id="dark-kallbtn-fix">:root:root:root:root:root:root[data-theme=dark] .kallbtn,:root:root:root:root:root:root[data-theme=dark] html.dark .kallbtn{-webkit-text-fill-color:var(--c-divider,#493F39)!important;color:var(--c-divider,#493F39)!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;background-color:var(--c-surface,#24201E)!important}</style>
 <style id="contrast-day-fix">/* day-mode text contrast >= 4.5:1 */
@@ -1574,15 +1522,7 @@ html:not([data-theme="dark"]):not([data-theme="night"]) body .kstat-num,html:not
 
 /* ابيض صريح نهاري: مفتاح الوضع + مربع الصورة الفاضي — الليلي متلمسش */
 html:not([data-theme=dark]) header.top .tbtn.thm{background:#FFFFFF!important}
-html:not([data-theme=dark]) .card .ph{background:#FFFFFF!important}
-
-/* ── tablet fix 2026-12-17: years grid 4 per row (was 3 + a lone 2020) ── */
-@media (min-width:560px){ #m .yidx{grid-template-columns:repeat(4,minmax(0,1fr))!important} }
-@media (min-width:900px){ #m .yidx{max-width:900px!important;margin-left:auto!important;margin-right:auto!important} }
-
-/* ── tablet fix 2026-12-17: years grid 4 per row (was 3 + a lone 2020) ── */
-@media (min-width:560px){ html body.khome #m .yidx,#m .yidx{grid-template-columns:repeat(4,minmax(0,1fr))!important} }
-@media (min-width:900px){ html body.khome #m .yidx,#m .yidx{max-width:900px!important;margin-left:auto!important;margin-right:auto!important} }
+html:not([data-theme=dark]) .card .ph{background:#FFFFFF!important} #m .yidx{grid-template-columns:repeat(4,minmax(0,1fr))!important} #m .yidx{max-width:900px!important;margin-left:auto!important;margin-right:auto!important} html body.khome #m .yidx,#m .yidx{grid-template-columns:repeat(4,minmax(0,1fr))!important} html body.khome #m .yidx,#m .yidx{max-width:900px!important;margin-left:auto!important;margin-right:auto!important}
 </style>
 <script>/* 18 ديسمبر 2026: صور /kapsulat-media/ بره نطاق العامل، وبتتحمّل قبل ما الصفحة تبقى متحكَّمة، فتفضل مكسورة أوفلاين.
    بنعيد طلبها بس لما الصفحة تبقى متحكَّمة فعلًا (controller)، وبنكرّر بعد 6 ثواني وبعد كل صور جديدة. */
@@ -1672,10 +1612,8 @@ body.full #vw img{width:auto;max-width:100vw;max-height:100dvh;object-fit:contai
   transform:scale(var(--kz,1));transform-origin:top center}
 body.full .fvx{left:50%!important;right:auto!important;inset-inline-start:auto!important;transform:translateX(-50%)!important}
 body.full .cap-text{display:none}
-@media(max-width:360px){
  #m .khero{max-width:none}
  #m .khero .ph{height:132px}
-}
 </style>
 <script src="kapsulat-top.js?v=20261228-0010" defer></script>
 <script>
@@ -1756,8 +1694,7 @@ html body #m > .row:not(.bar) > .btn{flex:1 1 0!important;min-width:0!important;
 
 /* ٣) كارت «كبسولة اليوم» في الرئيسية: كان أضيق من العمود بـ ١١px من كل ناحية
       (٣٤٠ مقابل ٣٦٢) فكان خارج المحاذاة مع باقي الكروت. */
-html body #m .khero{max-width:none!important;margin-left:auto!important;margin-right:auto!important}
-@media (min-width:620px){html body #m .khero{max-width:620px!important}}
+html body #m .khero{max-width:none!important;margin-left:auto!important;margin-right:auto!important}html body #m .khero{max-width:620px!important}
 
 /* ٤) إيقاع المسافات ٨px بين كل بلوك والتالي (كان ١٠ و١٤ و١٨ مختلطين)،
       والفراغ اللي كان صفر بين زر القائمة وشبكة الشهور في شاشة السنة. */
@@ -1950,8 +1887,7 @@ html[data-theme="dark"] #m .ycard .y,html[data-theme="night"] #m .ycard .y{color
 #coverHero{display:flex!important;justify-content:center!important;padding:10px 0 0!important}
 #coverHero img{width:56px!important;height:56px!important;border-radius:16px!important;border:1px solid var(--c-divider,#E5DBD2)!important;box-shadow:none!important}
 /* ---------- التركيز والحركة ---------- */
-#m :focus-visible,body :focus-visible{outline:3px solid var(--c-focus,#005D89)!important;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){#m *{transition-duration:0s!important;animation:none!important}}
+#m :focus-visible,body :focus-visible{outline:3px solid var(--c-focus,#005D89)!important;outline-offset:2px}#m *{transition-duration:0s!important;animation:none!important}
 
 /* ---------- ٢٩ ديسمبر: الحسم النهائي على قواعد الذهبي القديمة (٨ :not(#vc)) ---------- */
 #m#m#m#m#m#m#m#m#m .ycard .cnt,#m#m#m#m#m#m#m#m#m .ycard .cnt b{color:var(--c-secondary,#655852)!important;-webkit-text-fill-color:var(--c-secondary,#655852)!important}

@@ -62,10 +62,7 @@ html.appbar-hidden #app [data-subbar],
 html.appbar-hidden #root [data-subbar]{
   transform:translateY(calc(-1 * (var(--appbar-h) + 100%)))!important;
 }
-
-@media (prefers-reduced-motion: reduce){
   header[data-appbar],[data-subbar]{transition:none!important}
-}
 
 
 /* ===== شريط رفيع وقت اختفاء الستارة: زر «رجوع» ثابت + اسم الشاشة =====
@@ -98,8 +95,7 @@ html .appbar-chip .appbar-back{
 }
 html .appbar-chip .appbar-back::before{content:"\2039";font-size:20.4px;line-height:1;color:var(--appbar-line)}
 html .appbar-chip.has-back .appbar-back{display:inline-flex}
-html .appbar-chip .appbar-back:active{transform:scale(.97)}
-@media (prefers-reduced-motion: reduce){html .appbar-chip{transition:none!important}}
+html .appbar-chip .appbar-back:active{transform:scale(.97)}html .appbar-chip{transition:none!important}
 /* ===== WHITE-BTN v3 end ===== */
 
 /* ===== BTN-FIX v1 — زر الرجوع 16px من الحرف ===== */

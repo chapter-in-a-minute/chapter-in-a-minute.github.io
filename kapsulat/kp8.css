@@ -1,6 +1,6 @@
 html body:not(#zz9):not(#zz8):not(#zz7){background:#FCF7EE!important;background-image:linear-gradient(180deg,#FCF7EE 0%,#F8F1E4 52%,#FCF7EE 100%)!important;background-attachment:fixed!important}
 html[data-theme="night"] body:not(#zz9):not(#zz8):not(#zz7),
-html[data-theme="dark"] body:not(#zz9):not(#zz8):not(#zz7){background:var(--c-surface,#24201E)!important;background-image:linear-gradient(180deg,var(--c-text,#FAF4E9) 0%,var(--c-text,#FAF4E9) 55%,var(--c-text,#FAF4E9) 100%)!important}
+html[data-theme="dark"] body:not(#zz9):not(#zz8):not(#zz7){background:var(--c-surface,#24201E)!important;background-image:linear-gradient(180deg,var(--c-surface,#24201E) 0%,var(--c-surface,#24201E) 55%,var(--c-surface,#24201E) 100%)!important}
 html body .appbar-chip:not(#zz9):not(#zz8):not(#zz7){height:52px!important;min-height:52px!important;padding:0 10px!important;background:#6D2230!important;background-image:linear-gradient(180deg,#772639,#5E1D29)!important;border-bottom:1px solid rgba(232,201,138,.38)!important;box-shadow:0 2px 12px rgba(109,34,48,.22)!important}
 html body .appbar-chip .appbar-chip-t:not(#zz9):not(#zz8):not(#zz7){color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;font-weight:800!important;font-size:15px!important}
 html body .appbar-chip .appbar-back:not(#zz9):not(#zz8):not(#zz7){display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;min-height:36px!important;padding:0 12px!important;background:rgba(255,255,255,.08)!important;background-image:none!important;border:1px solid rgba(232,201,138,.55)!important;border-radius:999px!important;color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;font-size:13.5px!important;font-weight:800!important;box-shadow:none!important}
@@ -32,10 +32,8 @@ html body #dpick .dpsheet:not(#zz9):not(#zz8):not(#zz7){background:#FFFFFF!impor
 html body #v7z:not(#zz9):not(#zz8):not(#zz7){background:#FFFFFF!important;border:1px solid #D9B978!important;border-radius:999px!important;box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
 html body #v7z button:not(#zz9):not(#zz8):not(#zz7){color:#6D2230!important;-webkit-text-fill-color:#6D2230!important;font-weight:800!important}
 html body .credit-name:not(#zz9):not(#zz8):not(#zz7){color:#6D2230!important;-webkit-text-fill-color:#6D2230!important;font-weight:800!important}
-@media(min-width:900px){
 html body #m:not(#zz9):not(#zz8):not(#zz7),
 html body header.top:not(#zz9):not(#zz8):not(#zz7){max-width:962px!important;margin-left:auto!important;margin-right:auto!important}
-}
 html[data-theme="night"] body .hd:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="dark"] body .hd:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="night"] body .ktools .kbtn:not(#zz9):not(#zz8):not(#zz7),
