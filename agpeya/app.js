@@ -985,6 +985,43 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
         shell.insertBefore(strip, anchor || null);
       }
     } catch (e) { }
+    /* ٢٩ ديسمبر ٢٠٢٦ — زر «طباعة» وشرائح المقاس (A6 · A5 · A4 · Letter)
+       تحت التابات، بنفس شكل «عظات المناسبات» (oc-pbtn.css). بيطبع الساعة
+       كاملة على ورق بعمودين وهوامش نصف سم (print.html). */
+    try {
+      if (spec && spec.sec === 'agpeya' && !document.querySelector('.agprint')) {
+        var PK = 'agp-print-paper', curP = 'A4';
+        try { var svp = localStorage.getItem(PK); if (svp === 'A6' || svp === 'A5' || svp === 'A4' || svp === 'Letter') curP = svp; } catch (ep) { }
+        var prow = document.createElement('div');
+        prow.className = 'agprint';
+        prow.setAttribute('role', 'group');
+        prow.setAttribute('aria-label', 'طباعة الساعة');
+        var ph = '<a class="prbtn" target="_blank" rel="noopener" aria-label="طباعة الساعة">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9V3.8h11V9"/><path d="M6.5 17.5H4.2A1.7 1.7 0 0 1 2.5 15.8v-4.6A1.7 1.7 0 0 1 4.2 9.5h15.6a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7h-2.3"/><path d="M6.5 14h11v6.2h-11z"/></svg><span>طباعة</span></a>';
+        ['A6', 'A5', 'A4', 'Letter'].forEach(function (pp) {
+          ph += '<button type="button" class="psz' + (pp === curP ? ' on' : '') + '" data-psz="' + pp + '" aria-pressed="' + (pp === curP ? 'true' : 'false') + '">' + pp + '</button>';
+        });
+        prow.innerHTML = ph;
+        var plink = prow.querySelector('.prbtn');
+        var phref = function (pp) { return 'print.html?h=' + encodeURIComponent(spec.part) + '&p=' + pp; };
+        plink.setAttribute('href', phref(curP));
+        prow.addEventListener('click', function (ev) {
+          var b = ev.target.closest ? ev.target.closest('.psz[data-psz]') : null;
+          if (!b) return;
+          var pp = b.getAttribute('data-psz');
+          try { localStorage.setItem(PK, pp); } catch (e5) { }
+          var allsz = prow.querySelectorAll('.psz[data-psz]');
+          for (var q2 = 0; q2 < allsz.length; q2++) {
+            var ison = allsz[q2] === b;
+            allsz[q2].classList.toggle('on', ison);
+            allsz[q2].setAttribute('aria-pressed', ison ? 'true' : 'false');
+          }
+          plink.setAttribute('href', phref(pp));
+        });
+        var stripEl = document.getElementById('rdparts');
+        if (stripEl && stripEl.parentNode) stripEl.parentNode.insertBefore(prow, stripEl.nextSibling);
+      }
+    } catch (e6) { }
     return true;
   }
 

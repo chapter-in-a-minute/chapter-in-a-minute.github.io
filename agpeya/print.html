@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>طباعة الساعة — الأجبية</title>
+<link rel="stylesheet" href="print.css?v=agpeya-20261229-1630">
+<style>
+  html,body{margin:0;padding:0;background:#efe7d6;color:#23180f}
+  #printroot{display:block!important}
+  @media screen{#printroot .op-page{margin:0 auto 8mm}}
+  #prbar{flex-wrap:wrap;gap:8px}
+  #prbar>span:first-child{flex:1 1 130px;min-width:0}
+  #prbar .pb-actions{flex-wrap:wrap;justify-content:flex-end}
+  #prbar #pbBack{min-height:44px;border-color:#6E1A24;color:#6E1A24;background:#fff}
+  #prbar #pbBack:active{background:#6E1A24;color:#fbf3e6}
+</style>
+</head>
+<body>
+<div id="prbar">
+  <span>لو ما ظهرتش نافذة الطباعة: اضغط «اطبع»، أو زر المشاركة ثم «طباعة».</span>
+  <span class="pb-actions">
+    <button type="button" id="pbBack">رجوع</button>
+    <button type="button" id="pbA6" aria-pressed="false">A6</button>
+    <button type="button" id="pbA5" aria-pressed="false">A5</button>
+    <button type="button" id="pbA4" aria-pressed="false">A4</button>
+    <button type="button" id="pbLetter" aria-pressed="false">Letter</button>
+    <button type="button" id="pbPrint">اطبع</button>
+  </span>
+</div>
+<div id="prmsg" hidden></div>
+<div id="printroot"></div>
+<script src="ap-print.js?v=agpeya-20261229-1630"></script>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var hour = q.get('h') || 'prime';
+  var PKEY = 'agp-print-paper';
+  var saved = ''; try { saved = localStorage.getItem(PKEY) || ''; } catch (e) { }
+  var paper = q.get('p') || saved || 'A4';
+  if (!OCPRINT.DIM[paper]) paper = 'A4';
+
+  var root = document.getElementById('printroot');
+  var msg = document.getElementById('prmsg');
+  var stl = document.createElement('style');
+  stl.textContent = OCPRINT.pageCss(paper);
+  document.head.appendChild(stl);
+
+  function fitZoom() {
+    var d = OCPRINT.DIM[paper] || OCPRINT.DIM.A4;
+    var px = d.w * 96 / 25.4;
+    var avail = document.documentElement.clientWidth - 12;
+    var k = Math.min(1, avail / px);
+    root.style.setProperty('--pz', String(Math.round(k * 1000) / 1000));
+  }
+  addEventListener('resize', function () { try { fitZoom(); } catch (e) { } }, { passive: true });
+  var _render = OCPRINT.render;
+  OCPRINT.render = function () {
+    var v = _render.apply(OCPRINT, arguments);
+    try { fitZoom(); } catch (e) { }
+    return v;
+  };
+
+  /* المقاسات: نفس شرائح التطبيق */
+  var OK = ['A6', 'A5', 'A4', 'Letter'];
+  var map = { A6: 'pbA6', A5: 'pbA5', A4: 'pbA4', Letter: 'pbLetter' };
+  function paint() {
+    OK.forEach(function (p) {
+      var b = document.getElementById(map[p]);
+      if (b) b.setAttribute('aria-pressed', p === paper ? 'true' : 'false');
+    });
+  }
+  OK.forEach(function (p) {
+    var b = document.getElementById(map[p]);
+    if (b) b.addEventListener('click', function () {
+      paper = p;
+      try { localStorage.setItem(PKEY, p); } catch (e) { }
+      stl.textContent = OCPRINT.pageCss(paper);
+      paint(); draw();
+    });
+  });
+  document.getElementById('pbPrint').addEventListener('click', function () {
+    try { window.print(); } catch (e) {
+      msg.hidden = false;
+      msg.textContent = 'مفيش نافذة طباعة على الجهاز ده — ارجع بـ«رجوع» أو استخدم زر المشاركة ثم «طباعة».';
+    }
+  });
+  document.getElementById('pbBack').addEventListener('click', function () {
+    var done = false;
+    try { if (history.length > 1) { history.back(); done = true; } } catch (e) { }
+    if (!done) { try { location.href = 'index.html#/r/agpeya/' + encodeURIComponent(hour) + '/0'; } catch (e) { } }
+  });
+  paint();
+
+  /* المحتوى: الساعة كاملة من data/agpeya.json — نفس النص بالحرف، سطر ورا سطر */
+  function draw() {
+    fetch('data/agpeya.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+      var item = null;
+      (j.items || []).forEach(function (x) { if (x.id === hour) item = x; });
+      if (!item) { msg.hidden = false; msg.textContent = 'الساعة مش موجودة.'; return; }
+      var pages = (item.sections || []).map(function (s) {
+        return { t: String(s.t || '').replace(/^\s*\(\s*\d+\s*\)\s*/, '').trim(), b: s.b || [] };
+      });
+      var blocks = [];
+      pages.forEach(function (pg) {
+        if (pg.t) blocks.push({ s: pg.t });
+        (pg.b || []).forEach(function (line) {
+          var tx = String(line || '').trim();
+          if (tx) blocks.push({ x: tx });
+        });
+      });
+      OCPRINT.render(root, {
+        section: 'الأجبية',
+        title: item.title || '',
+        count: pages.length,
+        countLabel: 'صفحة ',
+        idx: 0,
+        blocks: blocks
+      }, paper);
+    }).catch(function () {
+      msg.hidden = false;
+      msg.textContent = 'النص ما اتحمّلش. جرّب تفتح صفحة الطباعة تاني.';
+    });
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
