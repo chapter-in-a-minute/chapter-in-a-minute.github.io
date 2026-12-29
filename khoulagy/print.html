@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طباعة — الخولاجي</title>
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="print.css?v=kh-print-20261229-1616">
+</head>
+<body>
+<div id="kpbar">
+  <span class="kpb-t">ورقة الطباعة</span>
+  <span class="kpb-acts" id="kpSizes">
+    <button type="button" class="psz" data-paper="A6">A6</button>
+    <button type="button" class="psz" data-paper="A5">A5</button>
+    <button type="button" class="psz on" data-paper="A4">A4</button>
+    <button type="button" class="psz" data-paper="Letter">Letter</button>
+  </span>
+  <span class="kpb-acts">
+    <a href="#" id="kpBack">رجوع</a>
+    <button type="button" id="kpGo">طباعة</button>
+  </span>
+</div>
+<div id="kpmsg" hidden></div>
+<div id="kproot"></div>
+<script src="kh-print.js?v=kh-print-20261229-1616"></script>
+<script>
+(function(){
+  var K='khoulagy.print1', SZ='khoulagy.print.size';
+  var root=document.getElementById('kproot'), msg=document.getElementById('kpmsg');
+  var payload=null;
+  try{ payload=JSON.parse(sessionStorage.getItem(K)||'null'); }catch(e){}
+  if(!payload||!payload.blocks||!payload.blocks.length){
+    msg.hidden=false;
+    msg.textContent='مفيش صفحة محددة للطباعة. ارجع للتطبيق، افتح الصلاة اللي عايز تطبعها، وبعدها اضغط «طباعة».';
+    document.getElementById('kpGo').hidden=true;
+    document.getElementById('kpSizes').hidden=true;
+    document.getElementById('kpBack').href='/khoulagy/';
+    return;
+  }
+  var paper=(function(){ try{ return localStorage.getItem(SZ)||'A4'; }catch(e){ return 'A4'; } })();
+  function paint(){
+    KHPRINT.render(root,payload,paper);
+    var btns=document.querySelectorAll('.psz');
+    for(var i=0;i<btns.length;i++) btns[i].className='psz'+(btns[i].getAttribute('data-paper')===paper?' on':'');
+  }
+  var btns=document.querySelectorAll('.psz');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click',function(){
+    paper=this.getAttribute('data-paper');
+    try{ localStorage.setItem(SZ,paper); }catch(e){}
+    paint();
+  });
+  document.getElementById('kpGo').addEventListener('click',function(){ window.print(); });
+  document.getElementById('kpBack').addEventListener('click',function(ev){
+    ev.preventDefault();
+    if(history.length>1) history.back(); else location.href='/khoulagy/';
+  });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(paint); else paint();
+})();
+</script>
+</body>
+</html>

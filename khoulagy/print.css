@@ -1,0 +1,79 @@
+/* ===== ورقة الخولاجي للطباعة =====
+   نفس مبدأ ورقة «عظات المناسبات» (oc-print.js): مقاسات بالمليمتر، هوامش ٥ مم،
+   وكل عنصر قطعة واحدة ما تتقسمش على صفحتين. الفرق الوحيد إن العمودين هنا هما
+   العربي (الثلث) والقبطي (الثلثين) — نفس نسبة شاشة القراءة (قرار أبونا ٢٣ ديسمبر).
+   المقاسات بتيجي من kh-print.js على شكل متغيرات: --pw/--ph/--pm/--pfs/--ptfs. */
+html,body{margin:0;padding:0}
+body{
+  background:#EFE7D6;color:#2A211A;
+  font-family:"OccAmiri","OccNaskh","CSU Avva Shenouda","Geeza Pro","Segoe UI",Tahoma,serif;
+  -webkit-text-size-adjust:100%;
+}
+@font-face{font-family:"OccAmiri";src:url(fonts/occ-amiri400.woff2) format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:"OccAmiri";src:url(fonts/occ-amiri700.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"OccKufi";src:url(fonts/occ-kufi.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"OccRuqaa";src:url(fonts/arefruqaa-arabic-700.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"CSU Avva Shenouda";src:url(/fonts/avva-shenouda-400.woff2) format("woff2");font-display:swap;
+  unicode-range:U+0300-0305,U+03E2-03EF,U+2C80-2CFF}
+
+/* ── شريط الشاشة (مش بيتطبع) ── */
+#kpbar{
+  position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;direction:rtl;background:#FAF6EC;border-bottom:1px solid #D9B978;
+  font-weight:700;font-size:13.5px;line-height:1.5;color:#6D2230;
+}
+#kpbar .kpb-t{font-family:"OccAmiri",serif;font-weight:800;font-size:14px}
+#kpbar .kpb-acts{display:flex;gap:8px;align-items:center}
+#kpbar button,#kpbar a{
+  font:800 13.5px/1 "OccAmiri",system-ui,sans-serif;color:#6D2230;background:#fff;
+  border:1px solid #D9B978;border-radius:999px;padding:9px 15px;min-height:44px;
+  display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;
+}
+#kpbar button.on{background:#6D2230;color:#E8C98A;border-color:#6D2230}
+#kpmsg{margin:18px auto;max-width:420px;padding:14px 16px;text-align:center;direction:rtl;
+  border:1px solid rgba(217,185,120,.8);border-radius:12px;background:#FAF6EC;color:#6D2230;
+  font-weight:700;font-size:14.5px;line-height:1.7}
+#kpmsg[hidden]{display:none}
+
+/* ── الورقة ── */
+.kp-page{
+  position:relative;box-sizing:border-box;direction:rtl;
+  width:var(--pw,210mm);height:var(--ph,297mm);padding:var(--pm,5mm);
+  margin:0 auto 8mm;background:#fff;box-shadow:0 0 0 1px #E2D7BF;
+  overflow:hidden;zoom:var(--pz,1);
+}
+.kp-body{box-sizing:border-box;width:100%;height:100%;overflow:hidden;
+  font-size:var(--pfs,10pt);line-height:1.62;color:#000}
+.kp-head{margin:0 0 2.2mm;padding-bottom:1.4mm;border-bottom:.4mm solid #D9B978}
+.kp-crumb{font-family:"OccAmiri",serif;font-size:calc(var(--ptfs,14pt) * .58);font-weight:700;color:#8A7A5F;line-height:1.4}
+.kp-title{font-family:"OccAmiri",serif;font-size:var(--ptfs,14pt);font-weight:800;color:#6D2230;line-height:1.35;margin-top:.4mm}
+.kp-sub{font-size:calc(var(--pfs,10pt) * .82);color:#8A6A2A;font-weight:700;margin-top:.3mm}
+.kp-foot{position:absolute;left:0;right:0;bottom:calc(var(--pm,5mm) / 2);text-align:center;
+  font-size:calc(var(--pfs,10pt) * .78);color:#8A7A5F}
+
+/* ── العناصر ── */
+.kp-blk{break-inside:avoid;page-break-inside:avoid;margin:0 0 2mm}
+/* صف بعمودين: العربي ثلث · القبطي الثلثين — نفس نسبة الشاشة */
+.kp-row{display:grid;grid-template-columns:1fr 2fr;gap:4mm;align-items:start}
+.kp-row .kp-ar{min-width:0}
+.kp-row .kp-cp{min-width:0}
+.kp-ar p,.kp-cp p{margin:0 0 .6mm}
+.kp-cp,.kp-cp p{color:#6D2230}
+.kp-cp.cop{font-family:"CSU Avva Shenouda","OccNaskh",serif;direction:ltr;text-align:center}
+.kp-rub{color:#7A5410;font-size:calc(var(--pfs,10pt) * .9);line-height:1.55;
+  border-inline-start:.5mm solid #D9B978;padding-inline-start:1.6mm;margin:0 0 1.6mm}
+.kp-p{margin:0 0 1.2mm;color:#000}
+.kp-p b,.kp-ar b,.kp-cp b{font-weight:800}
+.kp-p.pr b,.kp-ar .pr b{color:#6D2230}
+.kp-p.dk b,.kp-ar .dk b{color:#14566A}
+.kp-p.pp b,.kp-ar .pp b{color:#2A211A}
+.kp-cols{display:flex;gap:var(--pgap,4mm);align-items:flex-start}
+.kp-col{flex:1 1 0;min-width:0}
+
+@media print{
+  body{background:#fff}
+  #kpbar,#kpmsg{display:none!important}
+  .kp-page{zoom:1!important;margin:0;box-shadow:none;break-after:page;page-break-after:always;
+    width:var(--pw);height:var(--ph)}
+  .kp-page:last-child{break-after:auto;page-break-after:auto}
+}

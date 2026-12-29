@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'khoulagy-20261228-2128';
+const BUILD = 'khoulagy-20261229-1623';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/khoulagy/';
 const HOME_HTML = HOME + 'index.html';
@@ -177,7 +177,13 @@ const SHELL = [
   'fonts/noto-coptic-400.woff2', '/fonts/avva-shenouda-400.woff2',
   '/fonts/amiri-display-700.woff2', '/fonts/plex400.woff2', '/fonts/plex700.woff2',
   'data/basil.json', 'data/gregory.json', 'data/cyril.json', 'data/fractions.json',
-  'data/index.json', 'data/search.json', 'data/roles.json'
+  'data/index.json', 'data/search.json', 'data/roles.json',
+  /* ٢٩ ديسمبر ٢٠٢٦: الشكل الجديد (oc-parity) + ورقة الطباعة + الخطوط الستة */
+  'oc-parity.css?v=kh-parity-20261229-1616', 'kh-print.js?v=kh-print-20261229-1616',
+  'print.html', 'print.css?v=kh-print-20261229-1616',
+  'fonts/occ-amiri400.woff2', 'fonts/occ-amiri700.woff2', 'fonts/occ-kufi.woff',
+  'fonts/occ-naskh.woff', 'fonts/occ-ruqaa400.woff2', 'fonts/occ-ruqaa700.woff2',
+  'fonts/arefruqaa-arabic-700.woff2', 'fonts/cairo-arabic-700.woff2'
 ];
 
 const NAV_MS = 2500;                       /* مهلة التنقّل قبل ما نرجع الكاش */

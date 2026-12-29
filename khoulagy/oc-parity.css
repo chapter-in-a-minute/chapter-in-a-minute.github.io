@@ -1,0 +1,319 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   oc-parity.css — الخولاجي على مستوى «عظات المناسبات» و«عظات يومية»
+   ٢٩ ديسمبر ٢٠٢٦ (طلب أبونا: «زي ما طبقنا في عظات المناسبات نطبق على تطبيق
+   الاجبية والخولاجي»؛ وتحديثه: المستوى هو التطبيقين الاتنين).
+
+   القيم دي هي القيم اللي اتفق عليها الاتنين بعد القياس (نفس الجدول اللي
+   اتطبّق في الأجبية):
+     الورق       #FCF7EE + تدرّج خفيف · ليلي #171310
+     الكارت      #fff · إطار 1px #D9B978 · نصف قطر 18px · ظل 0 2px 6px rgba(90,60,30,.10)
+     الستارة     #6D2230 · عنوان #E8C98A   (الستارة المشتركة بتكتب لونها inline — مسيبه زي ما هو)
+     الأزرار     بيضاء · إطار ذهبي · نص #6D2230 · المختار: خلفية #6D2230 ونص #E8C98A
+     القراءة     متن #2A211A · متن الصلاة #000 · القبطي والآيات نبيتي
+     ليلي        كروت غامقة · إطار ذهبي · نص #D9CBB4
+     الطباعة     A6 · A5 · A4 · Letter · عمودين · هوامش ٥ مم
+
+   الخطوط الستة (OccAmiri · OccCairo · OccRuqaa · OccRuqaaK · OccNaskh · OccKufi)
+   منزّلة جوّه التطبيق في fonts/ — مش مشتركة مع أي تطبيق تاني.
+   القبطي بيفضل بخطه «CSU Avva Shenouda» لأن المرجع ماعندهوش نص قبطي.
+
+   المحتوى وطريقة القراءة ما اتغيّرش: الشكل بس.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── الخطوط الستة (جوّه التطبيق) ─────────────────────────────────────────── */
+@font-face{font-family:"OccAmiri";src:url(fonts/occ-amiri400.woff2) format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:"OccAmiri";src:url(fonts/occ-amiri700.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"OccCairo";src:url(fonts/cairo-arabic-700.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"OccRuqaa";src:url(fonts/arefruqaa-arabic-700.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"OccRuqaaK";src:url(fonts/occ-ruqaa400.woff2) format("woff2");font-weight:100 600;font-display:swap}
+@font-face{font-family:"OccRuqaaK";src:url(fonts/occ-ruqaa700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"OccNaskh";src:url(fonts/occ-naskh.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"OccKufi";src:url(fonts/occ-kufi.woff) format("woff");font-weight:100 900;font-display:swap}
+
+/* ── القيم ───────────────────────────────────────────────────────────────── */
+:root{
+  --oc-paper:#FCF7EE;
+  --oc-card:#fff;
+  --oc-ink:#2A211A;
+  --oc-mut:#6B5D4D;
+  --oc-line:#D9B978;
+  --oc-line-soft:rgba(217,185,120,.45);
+  --oc-hair:rgba(201,162,39,.55);
+  --oc-sel-bg:#6D2230;
+  --oc-sel-fg:#E8C98A;
+  --oc-maroon:#6D2230;
+  --oc-gold-t:#E8C98A;
+  --oc-gold-d:#A97B22;
+  --oc-r:18px;
+  --oc-sh:0 2px 6px rgba(90,60,30,.10);
+  --oc-body:"OccAmiri","OccNaskh","CSU Avva Shenouda","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;
+  --oc-head:"OccAmiri","OccKufi","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+  --oc-ruqaa:"OccRuqaa","OccAmiri","OccCairo",serif;
+}
+html[data-theme="dark"],html[data-theme="night"]{
+  --oc-paper:#171310;
+  --oc-card:#241D17;
+  --oc-ink:#D9CBB4;
+  --oc-mut:#B3A693;
+  --oc-line:rgba(217,179,106,.62);
+  --oc-line-soft:rgba(217,179,106,.30);
+  --oc-hair:rgba(217,179,106,.55);
+  --oc-sel-bg:#1A2321;
+  --oc-sel-fg:#E8A3AE;
+  --oc-maroon:#E0A2AE;
+  --oc-gold-t:#E8C98A;
+  --oc-gold-d:#D9B36A;
+  --oc-sh:0 2px 10px rgba(0,0,0,.42);
+}
+
+/* ── الأرضية والخط ───────────────────────────────────────────────────────── */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4){
+  background-color:var(--oc-paper)!important;
+  color:var(--oc-ink)!important;
+  font-family:var(--oc-body)!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) #view{background:transparent!important}
+
+/* ── الستارة: اللون والتوزيع من curtain-unified — بنظبط بس العنوان والأزرار ── */
+html body header.top:not(#zq1):not(#zq2):not(#zq3):not(#zq4) h1,
+html body .appbar:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .tt b,
+html body .br-head:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-title{
+  font-family:var(--oc-head)!important;font-weight:700!important;
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
+}
+html body header.top:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bk,
+html body .br-head:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-back{
+  border:1px solid #C9A356!important;border-radius:12px!important;
+  background:transparent!important;color:#E8C98A!important;
+}
+html body header.top:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bk svg *,
+html body .br-head:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-back svg *{stroke:#E8C98A!important}
+
+/* بكرات حجم الخط والتباعد جوه الستارة: على لون الستارة، مش صناديق بيضاء */
+html body header.top:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .whl,
+html body header.top:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bawwhl{
+  background:transparent!important;border:1px solid rgba(251,243,230,.42)!important;
+  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;box-shadow:none!important;
+}
+
+/* ── الكروت: أبيض · إطار ذهبي ١px · ١٨px · ظل خفيف ──────────────────────── */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .tiles .rd>button,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rdpanel,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) a.card,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) a.tile,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) a.door.g,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .dash-prog,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .sbox,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .reading,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rdsheet-in{
+  background:var(--oc-card)!important;background-image:none!important;
+  border:2px solid var(--oc-hair)!important;
+  border-radius:var(--oc-r)!important;
+  box-shadow:var(--oc-sh)!important;
+}
+/* الإطار الداخلي القديم (المزدوج) يتشال */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .tiles .rd>button::before,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) a.card::before{display:none!important}
+/* صفوف اللوحة: سطور بفاصل ذهبي رفيع، مش كروت */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .prow{
+  background:transparent!important;border:0!important;
+  border-bottom:1px solid var(--oc-line-soft)!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .prow:last-child{border-bottom:0!important}
+
+/* عنوان الكارت: نبيتي */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .tiles .rd .k,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) a.card .nm,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) a.tile .nm,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .prow .pt,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .dash-prog .dp-t{
+  font-family:var(--oc-head)!important;font-weight:800!important;
+  color:var(--oc-maroon)!important;-webkit-text-fill-color:var(--oc-maroon)!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .tiles .rd .n,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) a.card .ct,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .dash-prog .dp-s,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .dash-prog .dp-k{color:var(--oc-mut)!important}
+
+/* ── حبات الأقسام: بيضاء · إطار ذهبي · ٩٩٩px · نص ماروني ────────────────── */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .sech,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .door,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .zoomrow button,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .sclr{
+  background:var(--oc-card)!important;background-image:none!important;
+  border:1px solid var(--oc-line)!important;border-radius:999px!important;
+  color:var(--oc-maroon)!important;-webkit-text-fill-color:var(--oc-maroon)!important;
+  box-shadow:var(--oc-sh)!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .sech .sh,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .sech .chev,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .door .dt b{color:inherit!important;-webkit-text-fill-color:inherit!important}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .sech .sh,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .door .dt b{
+  font-family:var(--oc-head)!important;font-weight:800!important;
+}
+/* المختار: ماروني بنص ذهبي (زي الاتفاق) */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .sec.open>.sech,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .sech.on{
+  background:var(--oc-sel-bg)!important;background-image:none!important;
+  border-color:var(--oc-sel-bg)!important;
+  color:var(--oc-sel-fg)!important;-webkit-text-fill-color:var(--oc-sel-fg)!important;
+  box-shadow:var(--oc-sh)!important;
+}
+
+/* ── شرائح الأدوار وأزرار الستارة الصغيرة ───────────────────────────────── */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .chip,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .legend .lg{
+  background:var(--oc-card)!important;background-image:none!important;
+  border:1px solid var(--oc-line)!important;border-radius:999px!important;
+  font-family:var(--oc-head)!important;font-size:12.5px!important;font-weight:700!important;
+  box-shadow:none!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .tbtn{
+  background:var(--oc-card)!important;border:1px solid var(--oc-line)!important;
+  border-radius:12px!important;color:var(--oc-maroon)!important;box-shadow:none!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .legend .lg.on{
+  background:var(--oc-sel-bg)!important;color:var(--oc-sel-fg)!important;
+  border-color:var(--oc-sel-bg)!important;
+}
+
+/* ── شاشة القراءة ───────────────────────────────────────────────────────── */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-orient{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  color:var(--oc-mut)!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-sec,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-count{
+  color:var(--oc-mut)!important;font-family:var(--oc-ruqaa)!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bd-sech{
+  background:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:2px 2px 6px!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bd-sh{
+  font-family:var(--oc-head)!important;font-weight:800!important;
+  color:var(--oc-maroon)!important;-webkit-text-fill-color:var(--oc-maroon)!important;
+  font-size:22px!important;line-height:1.5!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bd-sc,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bd-chev{color:var(--oc-mut)!important}
+
+/* متن القراءة #2A211A — ومتن الصلاة أسود (اتفاق ٢٣ ديسمبر) */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .reading{color:var(--oc-ink)!important}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bd-secb p,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2ar p,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2col p,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rl p{
+  color:#000!important;-webkit-text-fill-color:#000!important;
+}
+html[data-theme="dark"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bd-secb p,
+html[data-theme="dark"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2ar p,
+html[data-theme="dark"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2col p,
+html[data-theme="dark"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rl p,
+html[data-theme="night"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bd-secb p,
+html[data-theme="night"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2ar p,
+html[data-theme="night"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2col p,
+html[data-theme="night"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rl p{
+  color:#F2EADA!important;-webkit-text-fill-color:#F2EADA!important;
+}
+/* القبطي نبيتي */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2cp p,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2cp.cop,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .cop,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2cap span:last-child{
+  color:var(--oc-maroon)!important;-webkit-text-fill-color:var(--oc-maroon)!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .c2cap{
+  color:var(--oc-mut)!important;font-family:var(--oc-ruqaa)!important;
+  border-bottom-color:var(--oc-line-soft)!important;
+}
+/* التوجيه الطقسي: سطر بخط ذهبي جانبي */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rub{
+  background:transparent!important;border:0!important;
+  border-inline-start:2px solid var(--oc-line)!important;border-radius:0!important;
+  color:#7A5410!important;-webkit-text-fill-color:#7A5410!important;
+  font-family:var(--oc-body)!important;
+  padding:2px 10px 2px 0!important;margin:6px 0!important;
+}
+html[data-theme="dark"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rub,
+html[data-theme="night"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rub{
+  color:var(--oc-gold-t)!important;-webkit-text-fill-color:var(--oc-gold-t)!important;
+}
+
+/* أسماء المتكلمين */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rt,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .chip.pr,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .legend .lg.pr{color:var(--oc-maroon)!important;-webkit-text-fill-color:var(--oc-maroon)!important}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .chip.dk,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .legend .lg.dk{color:#14566A!important;-webkit-text-fill-color:#14566A!important}
+html[data-theme="dark"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .chip.dk,
+html[data-theme="night"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .chip.dk{color:#8FC9DA!important;-webkit-text-fill-color:#8FC9DA!important}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .chip.pp,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .legend .lg.pp{color:var(--oc-ink)!important;-webkit-text-fill-color:var(--oc-ink)!important}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .chip.rl,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .legend .lg.ru{color:#7A5410!important;-webkit-text-fill-color:#7A5410!important}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .reading .rl{
+  background:transparent!important;border:0!important;padding-inline-start:0!important;
+}
+
+/* ── الشريط السفلي ──────────────────────────────────────────────────────── */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-tools,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rdtools,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rdpager{
+  background:#FAF6EC!important;background-image:none!important;
+  border-top:1px solid var(--oc-line-soft)!important;border-bottom:0!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-tools,
+html[data-theme="night"] body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-tools{
+  background:#1F1915!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-btn,
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .rdbtn{
+  background:var(--oc-card)!important;
+  border:1px solid var(--oc-line)!important;border-radius:999px!important;
+  color:var(--oc-maroon)!important;-webkit-text-fill-color:var(--oc-maroon)!important;
+  box-shadow:var(--oc-sh)!important;
+  min-height:44px!important;height:44px!important;width:auto!important;flex:0 0 auto!important;
+  padding:0 18px!important;
+  font-family:var(--oc-head)!important;font-size:15px!important;font-weight:700!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-btn svg *{stroke:currentColor!important}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .br-btn:disabled{opacity:.42!important}
+
+/* ── زر «المزيد» العائم ─────────────────────────────────────────────────── */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .kt-f{
+  background:#6D2230!important;border:2px solid var(--oc-line)!important;
+  color:#E8C98A!important;border-radius:999px!important;
+  box-shadow:0 12px 26px -14px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08)!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .kt-orbs{
+  background:var(--oc-card)!important;border:1px solid var(--oc-line)!important;
+  border-radius:20px!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .kt-orb{
+  background:var(--oc-paper)!important;border:1px solid var(--oc-gold-d)!important;
+  color:var(--oc-maroon)!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .kt-lb{color:var(--oc-maroon)!important}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .kt-pop{
+  background:var(--oc-card)!important;border:1px solid var(--oc-line)!important;
+}
+
+/* ── الفوتر والاعتماد ───────────────────────────────────────────────────── */
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .foot{
+  color:var(--oc-mut)!important;font-family:var(--oc-body)!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .credit-name{
+  color:var(--oc-maroon)!important;-webkit-text-fill-color:var(--oc-maroon)!important;font-weight:800!important;
+}
+html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .foot a{color:#7A5410!important;-webkit-text-fill-color:#7A5410!important}
+
+/* ── ٣٢٠px: نفس الشكل بأحجام أصغر شوية ──────────────────────────────────── */
+@media (max-width:344px){
+  html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .bd-sh{font-size:20px!important}
+  html body:not(#zq1):not(#zq2):not(#zq3):not(#zq4) .sech .sh{font-size:16px!important}
+}
