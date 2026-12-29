@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#672035">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="سكربتات">
+<meta name="description" content="سكربتات — سكريبتات حلقات الكتاب المقدس، إصحاحًا إصحاحًا، جاهزة للقراءة أثناء التسجيل.">
+<title>سكربتات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/arefruqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cairo-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="wheel.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="cur">
+  <button class="cbtn" id="back" aria-label="رجوع">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <a class="clogo" href="#/" aria-label="سكربتات — الرئيسية">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#76263A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 6.6C10.1 5.2 7.7 4.7 4.8 5v12.2c2.9-.3 5.3.2 7.2 1.6 1.9-1.4 4.3-1.9 7.2-1.6V5c-2.9-.3-5.3.2-7.2 1.6z"/>
+      <path d="M12 6.6v12.2"/>
+      <path d="M7.4 9.2c.9-.1 1.7 0 2.4.3M7.4 12.1c.9-.1 1.7 0 2.4.3"/>
+      <circle cx="16.6" cy="9.6" r="1.5" fill="#C9A356" stroke="none"/>
+    </svg>
+  </a>
+  <div class="ctitle" id="ctitle">سكربتات</div>
+  <button class="cbtn" id="theme" aria-label="الوضع الليلي"></button>
+</header>
+
+<main id="app"></main>
+
+<div class="bar" id="bar">
+  <div id="wheelbox" style="display:flex;align-items:center;gap:14px"></div>
+</div>
+
+<script src="wheel.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

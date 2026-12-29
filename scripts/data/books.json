@@ -1,0 +1,666 @@
+{
+"build": "2026-12-29",
+"books": [
+{
+"id": "gen",
+"name": "سفر التكوين",
+"short": "التكوين",
+"test": "OT",
+"chapters": 50,
+"ready": true,
+"readyChapters": {
+"1": "فِي الْبَدْءِ"
+}
+},
+{
+"id": "exo",
+"name": "سفر الخروج",
+"short": "الخروج",
+"test": "OT",
+"chapters": 40,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "lev",
+"name": "سفر اللاويين",
+"short": "اللاويين",
+"test": "OT",
+"chapters": 27,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "num",
+"name": "سفر العدد",
+"short": "العدد",
+"test": "OT",
+"chapters": 36,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "de",
+"name": "سفر التثنية",
+"short": "التثنية",
+"test": "OT",
+"chapters": 34,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jo",
+"name": "سفر يشوع",
+"short": "يشوع",
+"test": "OT",
+"chapters": 24,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jdg",
+"name": "سفر القضاة",
+"short": "القضاة",
+"test": "OT",
+"chapters": 21,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "rut",
+"name": "سفر راعوث",
+"short": "راعوث",
+"test": "OT",
+"chapters": 4,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "sa1",
+"name": "سفر صموئيل الأول",
+"short": "صموئيل الأول",
+"test": "OT",
+"chapters": 31,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "sa2",
+"name": "سفر صموئيل الثاني",
+"short": "صموئيل الثاني",
+"test": "OT",
+"chapters": 24,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "ki1",
+"name": "سفر الملوك الأول",
+"short": "الملوك الأول",
+"test": "OT",
+"chapters": 22,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "ki2",
+"name": "سفر الملوك الثاني",
+"short": "الملوك الثاني",
+"test": "OT",
+"chapters": 25,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "chr1",
+"name": "سفر أخبار الأيام الأول",
+"short": "أخبار الأيام الأول",
+"test": "OT",
+"chapters": 29,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "chr2",
+"name": "سفر أخبار الأيام الثاني",
+"short": "أخبار الأيام الثاني",
+"test": "OT",
+"chapters": 36,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "ezr",
+"name": "سفر عزرا",
+"short": "عزرا",
+"test": "OT",
+"chapters": 10,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "neh",
+"name": "سفر نحميا",
+"short": "نحميا",
+"test": "OT",
+"chapters": 13,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "tob",
+"name": "سفر طوبيا",
+"short": "طوبيا",
+"test": "OT",
+"chapters": 14,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jdt",
+"name": "سفر يهوديت",
+"short": "يهوديت",
+"test": "OT",
+"chapters": 16,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "est",
+"name": "سفر أستير",
+"short": "أستير",
+"test": "OT",
+"chapters": 17,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "job",
+"name": "سفر أيوب",
+"short": "أيوب",
+"test": "OT",
+"chapters": 42,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "psa",
+"name": "سفر المزامير",
+"short": "المزامير",
+"test": "OT",
+"chapters": 151,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "pro",
+"name": "سفر الأمثال",
+"short": "الأمثال",
+"test": "OT",
+"chapters": 31,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "ecc",
+"name": "سفر الجامعة",
+"short": "الجامعة",
+"test": "OT",
+"chapters": 12,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "sng",
+"name": "نشيد الأناشيد",
+"short": "نشيد الأناشيد",
+"test": "OT",
+"chapters": 8,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "wisdom",
+"name": "سفر الحكمة",
+"short": "الحكمة",
+"test": "OT",
+"chapters": 19,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "sir",
+"name": "سفر يشوع بن سيراخ",
+"short": "يشوع بن سيراخ",
+"test": "OT",
+"chapters": 51,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "isa",
+"name": "سفر أشعياء",
+"short": "أشعياء",
+"test": "OT",
+"chapters": 66,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jer",
+"name": "سفر إرميا",
+"short": "إرميا",
+"test": "OT",
+"chapters": 52,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "lam",
+"name": "سفر مراثي إرميا",
+"short": "مراثي إرميا",
+"test": "OT",
+"chapters": 5,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "bar",
+"name": "سفر باروخ",
+"short": "باروخ",
+"test": "OT",
+"chapters": 6,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "ezk",
+"name": "سفر حزقيال",
+"short": "حزقيال",
+"test": "OT",
+"chapters": 48,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "dan",
+"name": "سفر دانيال",
+"short": "دانيال",
+"test": "OT",
+"chapters": 15,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "hos",
+"name": "سفر هوشع",
+"short": "هوشع",
+"test": "OT",
+"chapters": 14,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jol",
+"name": "سفر يوئيل",
+"short": "يوئيل",
+"test": "OT",
+"chapters": 3,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "amo",
+"name": "سفر عاموس",
+"short": "عاموس",
+"test": "OT",
+"chapters": 9,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "oba",
+"name": "سفر عوبديا",
+"short": "عوبديا",
+"test": "OT",
+"chapters": 1,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jon",
+"name": "سفر يونان",
+"short": "يونان",
+"test": "OT",
+"chapters": 4,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "mic",
+"name": "سفر ميخا",
+"short": "ميخا",
+"test": "OT",
+"chapters": 7,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "nah",
+"name": "سفر ناحوم",
+"short": "ناحوم",
+"test": "OT",
+"chapters": 3,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "hab",
+"name": "سفر حبقوق",
+"short": "حبقوق",
+"test": "OT",
+"chapters": 3,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "zep",
+"name": "سفر صفنيا",
+"short": "صفنيا",
+"test": "OT",
+"chapters": 3,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "hag",
+"name": "سفر حجاي",
+"short": "حجاي",
+"test": "OT",
+"chapters": 2,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "zec",
+"name": "سفر زكريا",
+"short": "زكريا",
+"test": "OT",
+"chapters": 14,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "mal",
+"name": "سفر ملاخي",
+"short": "ملاخي",
+"test": "OT",
+"chapters": 4,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "mac1",
+"name": "سفر المكابيين الأول",
+"short": "المكابيين الأول",
+"test": "OT",
+"chapters": 16,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "mac2",
+"name": "سفر المكابيين الثاني",
+"short": "المكابيين الثاني",
+"test": "OT",
+"chapters": 15,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "mat",
+"name": "إنجيل متى",
+"short": "متى",
+"test": "NT",
+"chapters": 28,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "mar",
+"name": "إنجيل مرقس",
+"short": "مرقس",
+"test": "NT",
+"chapters": 16,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "luk",
+"name": "إنجيل لوقا",
+"short": "لوقا",
+"test": "NT",
+"chapters": 24,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "joh",
+"name": "إنجيل يوحنا",
+"short": "يوحنا",
+"test": "NT",
+"chapters": 21,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "act",
+"name": "أعمال الرسل",
+"short": "أعمال الرسل",
+"test": "NT",
+"chapters": 28,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "rom",
+"name": "رسالة بولس الرسول إلى أهل رومية",
+"short": "رومية",
+"test": "NT",
+"chapters": 16,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "co1",
+"name": "كورنثوس الأولى",
+"short": "كورنثوس الأولى",
+"test": "NT",
+"chapters": 16,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "co2",
+"name": "الرسالة الثانية إلى أهل كورنثوس",
+"short": "كورنثوس الثانية",
+"test": "NT",
+"chapters": 13,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "gal",
+"name": "الرسالة إلى أهل غلاطية",
+"short": "غلاطية",
+"test": "NT",
+"chapters": 6,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "eph",
+"name": "رسالة بولس الرسول إلى أهل أفسس",
+"short": "أفسس",
+"test": "NT",
+"chapters": 6,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "php",
+"name": "رسالة بولس الرسول إلى أهل فيلبي",
+"short": "فيلبي",
+"test": "NT",
+"chapters": 4,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "col",
+"name": "رسالة بولس الرسول إلى أهل كولوسي",
+"short": "كولوسي",
+"test": "NT",
+"chapters": 4,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "th1",
+"name": "رسالة بولس الرسول الأولى إلى أهل تسالونيكي",
+"short": "تسالونيكي الأولى",
+"test": "NT",
+"chapters": 5,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "th2",
+"name": "رسالة بولس الرسول الثانية إلى أهل تسالونيكي",
+"short": "تسالونيكي الثانية",
+"test": "NT",
+"chapters": 3,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "ti1",
+"name": "رسالة بولس الرسول الأولى إلى تيموثاوس",
+"short": "تيموثاوس الأولى",
+"test": "NT",
+"chapters": 6,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "ti2",
+"name": "رسالة بولس الرسول الثانية إلى تيموثاوس",
+"short": "تيموثاوس الثانية",
+"test": "NT",
+"chapters": 4,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "tit",
+"name": "رسالة بولس الرسول إلى تيطس",
+"short": "تيطس",
+"test": "NT",
+"chapters": 3,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "phm",
+"name": "رسالة بولس الرسول إلى فليمون",
+"short": "فليمون",
+"test": "NT",
+"chapters": 1,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "heb",
+"name": "رسالة العبرانيين",
+"short": "العبرانيين",
+"test": "NT",
+"chapters": 13,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jas",
+"name": "رسالة يعقوب",
+"short": "يعقوب",
+"test": "NT",
+"chapters": 5,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "pe1",
+"name": "رسالة بطرس الأولى",
+"short": "بطرس الأولى",
+"test": "NT",
+"chapters": 5,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "pe2",
+"name": "رسالة بطرس الثانية",
+"short": "بطرس الثانية",
+"test": "NT",
+"chapters": 3,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jn1",
+"name": "رسالة يوحنا الأولى",
+"short": "يوحنا الأولى",
+"test": "NT",
+"chapters": 5,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jn2",
+"name": "رسالة يوحنا الثانية",
+"short": "يوحنا الثانية",
+"test": "NT",
+"chapters": 1,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jn3",
+"name": "رسالة يوحنا الثالثة",
+"short": "يوحنا الثالثة",
+"test": "NT",
+"chapters": 1,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "jud",
+"name": "رسالة يهوذا",
+"short": "يهوذا",
+"test": "NT",
+"chapters": 1,
+"ready": false,
+"readyChapters": {}
+},
+{
+"id": "rev",
+"name": "رؤيا يوحنا اللاهوتي",
+"short": "الرؤيا",
+"test": "NT",
+"chapters": 22,
+"ready": false,
+"readyChapters": {}
+}
+],
+"totalChapters": 1337,
+"totalReady": 1
+}
