@@ -10,7 +10,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'hf32-20261228-2350';
+const BUILD = 'hf32-20261229-0615';
 const CACHE = 'apps-shell-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/apps/';
 const HOME_HTML = HOME + 'index.html';
@@ -19,7 +19,7 @@ const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة ب
 const SHELL = [
   './', 'index.html', '/apps/manifest.webmanifest', '/apps/icon-mark-192-v3.png',
   '/apps/favicon-48-v3.png', '/apps/favicon-32-v3.png', '/apps/favicon-16-v3.png',
-  '/apps/apple-touch-icon-v3.png', 'gold.css?v=apps-20261228-2350',
+  '/apps/apple-touch-icon-v3.png', 'gold.css?v=apps-20261229-0615',
   '/apps/icon-mark-192-v3.webp', '/icons/card-khoulagy.webp', '/icons/t-taamolat.webp',
   '/icons/t-chapter.webp', '/icons/t-occasions.webp', '/icons/t-kapsula.webp',
   '/icons/card-kapsulat.webp', '/icons/card-drasat.png', '/icons/card-part4.png',
