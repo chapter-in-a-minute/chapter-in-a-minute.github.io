@@ -1,6 +1,6 @@
 /* قسم الكتاب المقدس داخل كل القديسين — style.css من bible-characters مقيَّد بالحاوية #bcsec */
 @font-face{font-family:"BCX Markazi";src:url(6-markazi.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:120%}#bcsec{--z:1;--bg:#f5efe3;--surface:#FFFFFF;--ink:#1c2a2f;--ink2:#5b686c;--line:#e4dbc7;--brand:#0e3440;--brand2:#14566a;--gold:#a97b22;--goldsoft:#f3e6c4;--chip:#ece3cf;--shadow:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.06);--r:18px;--h:200;
---body:"BCX Markazi","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;--head:"BCX Markazi","Geeza Pro","Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}#bcsec[data-theme=dark]{--bg:#0c171c;--surface:#13242b;--ink:#ece8dc;--ink2:#9fb1b6;--line:#243e48;--brand:#0a2530;--brand2:#7fc1d3;--gold:#e5bd6a;--goldsoft:#2f2a18;--chip:#1d343d;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.25)}#bcsec .tn{--e:hsl(var(--h) 46% 30%);--e2:hsl(var(--h) 48% 40%);--es:hsl(var(--h) 45% 93%);--et:hsl(var(--h) 50% 34%)}#bcsec[data-theme=dark] .tn{--e:hsl(var(--h) 40% 24%);--e2:hsl(var(--h) 42% 32%);--es:hsl(var(--h) 28% 17%);--et:hsl(var(--h) 62% 72%)}#bcsec *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}#bcsec html{-webkit-text-size-adjust:100%;scroll-padding-top:150px}#bcsec body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:calc(21.6px*var(--z));line-height:calc(1.4*var(--lm,1));text-rendering:optimizeLegibility;padding-bottom:env(safe-area-inset-bottom)}#bcsec button{font:inherit;color:inherit;cursor:pointer}#bcsec a{color:var(--brand2)}#bcsec .wrap{max-width:1080px;margin:0 auto;padding:0 16px}#bcsec .col{max-width:760px;margin:0 auto}#bcsec :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}#bcsec .view{animation:fade .35s ease both}#bcsec .rise{animation:rise .5s var(--ease) both}#bcsec /* top bar */
+--body:"BCX Markazi","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;--head:"BCX Markazi","Geeza Pro","Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}#bcsec[data-theme=dark]{--bg:var(--c-canvas,#171514);--surface:var(--c-surface,#24201E);--ink:var(--c-text,#FAF4E9);--ink2:var(--c-secondary,#D0C3B8);--line:var(--c-divider,#493F39);--brand:var(--c-masthead,#421A26);--brand2:var(--c-action,#FFB5C4);--gold:var(--c-action,#FFB5C4);--goldsoft:var(--c-selected,#412832);--chip:var(--c-selected,#412832);--shadow:none}#bcsec .tn{--e:hsl(var(--h) 46% 30%);--e2:hsl(var(--h) 48% 40%);--es:hsl(var(--h) 45% 93%);--et:hsl(var(--h) 50% 34%)}#bcsec[data-theme=dark] .tn{--e:hsl(var(--h) 40% 24%);--e2:hsl(var(--h) 42% 32%);--es:hsl(var(--h) 28% 17%);--et:hsl(var(--h) 62% 72%)}#bcsec *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}#bcsec html{-webkit-text-size-adjust:100%;scroll-padding-top:150px}#bcsec body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:calc(21.6px*var(--z));line-height:calc(1.4*var(--lm,1));text-rendering:optimizeLegibility;padding-bottom:env(safe-area-inset-bottom)}#bcsec button{font:inherit;color:inherit;cursor:pointer}#bcsec a{color:var(--brand2)}#bcsec .wrap{max-width:1080px;margin:0 auto;padding:0 16px}#bcsec .col{max-width:760px;margin:0 auto}#bcsec :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}#bcsec .view{animation:fade .35s ease both}#bcsec .rise{animation:rise .5s var(--ease) both}#bcsec /* top bar */
 .top{background:var(--brand);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 0 12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.25)}#bcsec .top .row{display:flex;align-items:center;gap:8px}#bcsec .logo{font-family:var(--head);font-weight:800;font-size:calc(19.8px*var(--z));flex:1;min-width:0;white-space:nowrap;background:none;border:0;color:#fff;text-align:start;padding:6px 0}#bcsec .tbtn{background:rgba(255,255,255,.12);border:0;color:#fff;min-width:42px;height:42px;border-radius:14px;font-family:var(--head);font-weight:700;font-size:19.2px;transition:background .2s}#bcsec .tbtn:active{background:rgba(255,255,255,.25)}#bcsec .search{position:relative;margin-top:8px}#bcsec .search input{width:100%;height:50px;border-radius:16px;border:2px solid transparent;background:#fff;color:#1b2a30;font:inherit;font-size:20.4px;padding:0 46px 0 44px;transition:border-color .2s}#bcsec .search input::placeholder{color:#7d8a8e}#bcsec .search input:focus{border-color:var(--gold);outline:0}#bcsec .search .ic{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:#59707a;pointer-events:none}#bcsec .search .clr{position:absolute;inset-inline-end:6px;top:5px;width:40px;height:40px;border:0;background:none;color:#59707a;font-size:26.4px;display:none}#bcsec .search.has .clr{display:block}#bcsec /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,#1d6177 0,transparent 55%),linear-gradient(180deg,var(--brand),#0b2a34);color:#fff;padding:26px 0 30px;border-radius:0 0 30px 30px}#bcsec[data-theme=dark] .hero{background:radial-gradient(120% 140% at 85% 0%,#164a5c 0,transparent 55%),linear-gradient(180deg,var(--brand),#081d26)}#bcsec .hero::before{content:"";position:absolute;inset:0;opacity:.09;background-image:radial-gradient(circle at 50% 50%,transparent 38%,#fff 39%,#fff 41%,transparent 42%),radial-gradient(circle at 0 0,#fff 0,#fff 2px,transparent 3px);background-size:44px 44px;pointer-events:none}#bcsec .hero .wrap{position:relative}#bcsec .hero .kick{font-family:var(--head);font-size:calc(15.6px*var(--z));font-weight:600;letter-spacing:0;color:#e5bd6a;margin:0 0 4px}#bcsec .hero h1{font-family:var(--head);font-size:calc(40.8px*var(--z));line-height:1.35;margin:0 0 8px;font-weight:800}#bcsec .hero p{margin:0;color:#d3e3e8;font-size:calc(20.4px*var(--z));max-width:34em;line-height:calc(1.4*var(--lm,1))}#bcsec .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#bcsec .pill{background:var(--chip);border-radius:999px;padding:2px 14px;font-family:var(--head);font-size:calc(16.2px*var(--z));font-weight:600;color:var(--ink);line-height:1.4}#bcsec .hero .pill{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(4px)}#bcsec .pill.ok, #bcsec .hero .pill.ok{background:#d9efdf;color:#1d5a32}#bcsec[data-theme=dark] .pill.ok, #bcsec[data-theme=dark] .hero .pill.ok{background:#1d3d2a;color:#9be0b2}#bcsec /* chips */
 .filters{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 4px;margin:0}#bcsec .chip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 16px;min-height:44px;font-family:var(--head);font-size:calc(18px*var(--z));font-weight:600;color:var(--ink);transition:background .2s,color .2s,border-color .2s}#bcsec .chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}#bcsec[data-theme=dark] .chip[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2);color:#06222c}#bcsec /* era */
@@ -112,8 +112,8 @@ body.idx .hero{display:none!important}#bcsec /* ================= نموذج ص�
 }#bcsec /* ===== الوضع الليلي ===== */
 :root[data-theme=dark]{--bg:#171310;--surface:#241d17;--ink:#efe7da;--ink2:#b3a69b;--line:#3a2f24;
   --brand:#241d17;--brand2:#d08a97;--gold:#d9b36a;--goldsoft:#2f2a18;--chip:#241d17;
-  --shadow:0 1px 2px rgba(0,0,0,.45),0 8px 22px rgba(0,0,0,.3)}#bcsec[data-theme=dark] body{background:#171310!important;color:#efe7da!important}#bcsec[data-theme=dark] .tplhead h1{color:#d08a97!important}#bcsec[data-theme=dark] .tplhead .sub{color:#b3a69b!important}#bcsec[data-theme=dark] .tplhead .moon{background:#241d17!important;border-color:#d9b36a!important;color:#d08a97!important}#bcsec[data-theme=dark] .tplhead .bk .bl{background:#241d17!important;color:#d08a97!important;border-color:#d9b36a!important;box-shadow:none!important}#bcsec[data-theme=dark] .tplhead::after{background:#d9b36a!important}#bcsec[data-theme=dark] .top .row.tools .tbtn{background:#241d17!important;color:#efe7da!important;border-color:#d9b36a!important;box-shadow:none!important}#bcsec[data-theme=dark] .top .search input{background:#241d17!important;color:#efe7da!important;border-color:#3a2f24!important}#bcsec[data-theme=dark] .top .search input::placeholder{color:#8d8175!important}#bcsec[data-theme=dark] .top .search .ic, #bcsec[data-theme=dark] .top .search .clr{color:#b3a69b!important}#bcsec /* تصحيح تعارض الترويسة القديمة مع ترويسة النموذج */
-header.top{background:#f5efe3!important;color:#2b2118!important;border-bottom:0!important}#bcsec header.top .tplhead a[aria-label="رجوع"]{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;gap:0!important}#bcsec header.top .tplhead a[aria-label="رجوع"]::before{content:none!important}#bcsec[data-theme=dark] header.top{background:#171310!important;color:#efe7da!important}#bcsec header.top .tplhead a[aria-label="رجوع"]{display:inline-block!important;width:max-content!important;flex-direction:column!important}#bcsec header.top .tplhead a[aria-label="رجوع"] .bl{margin-inline:auto!important}#bcsec /* شريط أدوات الخط: خلفية زي الصفحة مش شريط رمادي/أسود */
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 8px 22px rgba(0,0,0,.3)}#bcsec[data-theme=dark] body{background:var(--c-canvas,#171514)!important;color:var(--c-text,#FAF4E9)!important}#bcsec[data-theme=dark] .tplhead h1{color:#d08a97!important}#bcsec[data-theme=dark] .tplhead .sub{color:#b3a69b!important}#bcsec[data-theme=dark] .tplhead .moon{background:#241d17!important;border-color:#d9b36a!important;color:#d08a97!important}#bcsec[data-theme=dark] .tplhead .bk .bl{background:#241d17!important;color:#d08a97!important;border-color:#d9b36a!important;box-shadow:none!important}#bcsec[data-theme=dark] .tplhead::after{background:#d9b36a!important}#bcsec[data-theme=dark] .top .row.tools .tbtn{background:#241d17!important;color:#efe7da!important;border-color:#d9b36a!important;box-shadow:none!important}#bcsec[data-theme=dark] .top .search input{background:#241d17!important;color:#efe7da!important;border-color:#3a2f24!important}#bcsec[data-theme=dark] .top .search input::placeholder{color:#8d8175!important}#bcsec[data-theme=dark] .top .search .ic, #bcsec[data-theme=dark] .top .search .clr{color:#b3a69b!important}#bcsec /* تصحيح تعارض الترويسة القديمة مع ترويسة النموذج */
+header.top{background:#f5efe3!important;color:#2b2118!important;border-bottom:0!important}#bcsec header.top .tplhead a[aria-label="رجوع"]{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;gap:0!important}#bcsec header.top .tplhead a[aria-label="رجوع"]::before{content:none!important}#bcsec[data-theme=dark] header.top{background:var(--c-canvas,#171514)!important;color:var(--c-text,#FAF4E9)!important}#bcsec header.top .tplhead a[aria-label="رجوع"]{display:inline-block!important;width:max-content!important;flex-direction:column!important}#bcsec header.top .tplhead a[aria-label="رجوع"] .bl{margin-inline:auto!important}#bcsec /* شريط أدوات الخط: خلفية زي الصفحة مش شريط رمادي/أسود */
 header.top .row.tools{background:transparent!important;border:0!important;box-shadow:none!important}#bcsec[data-theme=dark] header.top .row.tools{background:transparent!important}#bcsec /* ===== ضبط ارتفاع الهيدر على مقاس النموذج (زي الفصل) ===== */
 header.top{padding:calc(env(safe-area-inset-top) + 10px) 0 2px!important}#bcsec header.top .tplhead::after{margin:14px 14px 0!important}#bcsec /* زر الرجوع في الستارة: مخفي وبيبان أول ما يبقى فيه حاجة نرجع لها (بحث/سيرة) */
 .tplhead .bk.plain{pointer-events:none}#bcsec .tplhead .bk.plain .bl{display:none}#bcsec /* اسم أبونا في فوتر الحقوق: نبيتي العناوين، ودرجة فاتحة منه في الدارك */
@@ -226,7 +226,7 @@ a:focus-visible, #bcsec button:focus-visible, #bcsec [tabindex]:focus-visible, #
   color:#e5bd6a!important;-webkit-text-fill-color:#e5bd6a!important}
 
 /* ليل: خلفية القسم نفسها (الـ:host كانت كريمي ثابت) — النص الفاتح على كريمي مش مقروء */
-#bcsec[data-theme="dark"],#bcsec[data-theme="night"]{background:#0c171c!important;min-height:100dvh}
+#bcsec[data-theme="dark"],#bcsec[data-theme="night"]{background:var(--c-canvas,#171514)!important;min-height:100dvh}
 
 /* M3: عنوان رأس قسم الكتاب المقدس بقى div.tph1 (مش h1) — نفس الشكل بالظبط */
 #bcsec .tplhead .tph1{font-family:var(--head);font-size:32.6px;font-weight:700;line-height:1.5;color:#800020;margin:6px 0 0}
@@ -267,3 +267,135 @@ a:focus-visible, #bcsec button:focus-visible, #bcsec [tabindex]:focus-visible, #
 #bcsec[data-theme=dark] .tplhead .bk .bl{color:#F2E7D8!important}
 #bcsec html[data-theme=dark] .tplhead .bk,
 #bcsec html[data-theme=dark] header.top .tplhead a.bk{color:#F2E7D8!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   طبقة القالب الجديد (v2) — المرحلة ٥ · M3 «كل القديسين»
+   ٢٩ ديسمبر ٢٠٢٦: الشكل بس. مفيش أي لمس لنص أو كريدت أو معرّف أو راوت.
+   التوكنز من /shared/ui/tokens.css (بترث جوه الشادو): كانفس #FAF7F1،
+   نص #241C1A، إجراء #76263A، حد #E5DBD2، وليلي #171514 / #24201E / #FAF4E9 / #FFB5C4.
+   الملف ده آخر حاجة في bc.css فبيكسب بالترتيب على نفس درجة التحديد.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+#bcsec{
+  --bg:var(--c-canvas,#FAF7F1); --surface:var(--c-surface,#fff); --card:var(--c-surface,#fff);
+  --ink:var(--c-text,#241C1A); --ink2:var(--c-secondary,#655852);
+  --line:var(--c-divider,#E5DBD2); --brand:var(--c-masthead,#672035); --brand2:var(--c-action,#76263A);
+  --gold:var(--c-action,#76263A); --goldsoft:var(--c-selected,#F4E6E9); --chip:var(--c-selected,#F4E6E9);
+  --shadow:none; --r:12px;
+  font-size:16px;
+}
+#bcsec[data-theme="dark"]{
+  --bg:var(--c-canvas,#171514); --surface:var(--c-surface,#24201E); --card:var(--c-surface,#24201E);
+  --ink:var(--c-text,#FAF4E9); --ink2:var(--c-secondary,#D0C3B8);
+  --line:var(--c-divider,#493F39); --brand:var(--c-masthead,#421A26); --brand2:var(--c-action,#FFB5C4);
+  --gold:var(--c-action,#FFB5C4); --goldsoft:var(--c-selected,#412832); --chip:var(--c-selected,#412832);
+}
+/* ألوان العصر/الشخصية (hsl(var(--h))) كانت بتموّن الهيرو والشرائح — بقت محايدة */
+#bcsec .tn,#bcsec[data-theme="dark"] .tn{--e:var(--brand);--e2:var(--brand2);--es:var(--c-selected,#F4E6E9);--et:var(--ink2)}
+
+/* ---------- الترويسة العامة للقسم ---------- */
+#bcsec .hero{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 16px;box-shadow:none;margin:12px 0}
+#bcsec .hero::before{content:none}
+#bcsec .hero .kick{color:var(--ink2);font-size:14px;font-weight:600}
+#bcsec .hero h1,#bcsec .hero .h1y{color:var(--ink);font-size:26px;line-height:1.5;font-weight:700}
+#bcsec .hero p{color:var(--ink2);font-size:16px;line-height:1.7}
+#bcsec .pill{background:transparent;border:1px solid var(--line);color:var(--ink2);font-size:14px;font-weight:500}
+#bcsec .hero .pill{background:transparent;border-color:var(--line);color:var(--ink2);backdrop-filter:none}
+
+/* ---------- الهيرو القديم لكل صفحة (سيرة/قائمة) ---------- */
+#bcsec .ch-hero{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:18px 16px;margin-top:12px;overflow:visible}
+#bcsec .ch-hero .big{display:none}
+#bcsec .ch-hero .era-tag{color:var(--ink2);font-size:14px;font-weight:600;line-height:1.6}
+#bcsec .ch-hero h1{color:var(--ink);font-size:26px;line-height:1.5;font-weight:700;margin:2px 0 10px}
+#bcsec .ch-hero .scr{background:transparent;border:1px solid var(--line);color:var(--ink2);font-size:14px}
+#bcsec .cbl{gap:8px}
+#bcsec .cbchip{background:transparent;border:1px solid var(--line);color:var(--ink2);font-size:14px;font-weight:500;min-height:32px;display:inline-flex;align-items:center;padding:2px 12px}
+#bcsec a.cbchip{color:var(--brand2);border-color:var(--brand2)}
+
+/* ---------- الشرايط (تابات/شيبس/أزرار) ---------- */
+#bcsec .tabs{background:var(--bg);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
+#bcsec .tab{background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:16px;font-weight:600;min-height:44px}
+#bcsec .tab[aria-current=true]{background:var(--goldsoft);border-color:var(--brand2);color:var(--brand2);box-shadow:none}
+#bcsec .chip,#bcsec .fchip{background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:16px;font-weight:600}
+#bcsec .chip.on,#bcsec .fchip.on,#bcsec .chip[aria-pressed=true],#bcsec .fchip[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2);color:#fff}
+#bcsec .act{background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:16px;font-weight:600;border-radius:999px}
+#bcsec .act[aria-pressed=true]{background:var(--goldsoft);border-color:var(--brand2);color:var(--brand2)}
+#bcsec .back{background:transparent;border:1px solid var(--line);color:var(--brand2);font-size:16px;font-weight:600}
+#bcsec .kcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+#bcsec .kcard .ktx b{color:var(--ink)}
+#bcsec .kcard .ktx small{color:var(--ink2)}
+
+/* ---------- الأقسام والمعلومات ---------- */
+#bcsec .sec{margin-top:32px}
+#bcsec .sec h2{color:var(--ink);font-size:21px;font-weight:700;gap:10px}
+#bcsec .sec h2 .st{color:var(--ink)}
+#bcsec .sec h2 .si{color:var(--ink2);font-size:14px;font-weight:500}
+#bcsec .sec h2::after{background:var(--line)}
+#bcsec .facts{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none;overflow:hidden;padding:0}
+#bcsec .fact{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;padding:14px 16px;margin:0}
+#bcsec .fact:first-child{border-top:0}
+#bcsec .fact .fl,#bcsec .fact .l{color:var(--ink2);font-size:14px;font-weight:600;padding:0 0 6px;min-height:0;background:none}
+#bcsec .fact .v{color:var(--ink);font-size:22px;line-height:1.9;padding:0}
+#bcsec .fact.f-name,#bcsec .fact.f-time,#bcsec .fact.f-books,#bcsec .fact.f-refs,#bcsec .fact.f-other{--fc:var(--ink2);--fbg:transparent;--fbd:var(--line)}
+#bcsec[data-theme="dark"] .fact.f-name,#bcsec[data-theme="dark"] .fact.f-time,#bcsec[data-theme="dark"] .fact.f-books,#bcsec[data-theme="dark"] .fact.f-refs,#bcsec[data-theme="dark"] .fact.f-other{--fc:var(--ink2);--fbg:transparent;--fbd:var(--line)}
+#bcsec .story p{font-size:22px;line-height:1.9;margin:0 0 18px}
+#bcsec .story p:first-child{font-size:22px;font-weight:400;line-height:1.9}
+#bcsec .story p:first-child::first-line{color:inherit}
+#bcsec .lesson{background:var(--goldsoft);border-inline-start:3px solid var(--brand2);font-size:20px;line-height:1.9}
+#bcsec .lesson .l{color:var(--brand2)}
+#bcsec .kempty{border:1px dashed var(--line);color:var(--ink2);font-size:16px}
+#bcsec .ev{background:var(--goldsoft);border-inline-start:3px solid var(--brand2);font-size:19px;line-height:1.9}
+
+/* ---------- صندوق الشاهد ---------- */
+#bcsec .pt{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+#bcsec .pt img{aspect-ratio:auto}
+#bcsec .pt p{color:var(--c-verse,#8e1b3a)}
+#bcsec[data-theme="dark"] .pt p{color:var(--c-verse,#e39aae)}
+
+/* ---------- الكروت (الفهارس/الترتيب) ---------- */
+#bcsec .card{background:var(--surface);border:1px solid var(--line);border-top:1px solid var(--line);border-radius:12px;box-shadow:none;min-height:0}
+#bcsec[data-theme="dark"] .card{border-top-color:var(--line)}
+#bcsec .card .nm{color:var(--ink);font-size:17px;font-weight:600;line-height:1.6}
+#bcsec .card .bk{color:var(--ink2);font-size:14px;font-weight:400}
+#bcsec .av{background:var(--goldsoft);color:var(--brand2);box-shadow:none;font-size:20px;font-weight:700}
+#bcsec .eh{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+#bcsec .eh .et,#bcsec .eh .ei,#bcsec .eh small{color:var(--ink)}
+#bcsec .eh .no{border-color:var(--brand2);color:var(--brand2)}
+#bcsec .eh .chev{border-top-color:var(--ink2)}
+#bcsec .pick{background:var(--surface);border:1px solid var(--line);box-shadow:none}
+
+/* ---------- ورقة الشاهد المنبثقة ---------- */
+#bcsec .rbox{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#bcsec .rhd{border-bottom:1px solid var(--line)}
+
+/* ---------- التركيز والحركة ---------- */
+#bcsec :focus-visible{outline:3px solid var(--c-focus,#005D89);outline-offset:2px;border-radius:8px}
+#bcsec .tab:focus-visible,#bcsec .act:focus-visible,#bcsec .chip:focus-visible{outline:3px solid var(--c-focus,#005D89);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  #bcsec .view,#bcsec .rise{animation:none}
+  #bcsec *{transition-duration:0s!important}
+}
+
+/* رأس قسم قابل للفتح: كان شريط تدرّج ملوّن بنص أبيض — بقى سطر عنوان مسطّح */
+#bcsec .sech{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;box-shadow:none}
+#bcsec .sech .st{color:var(--ink);font-size:19px;font-weight:700}
+#bcsec .sech .si{color:var(--ink2);font-size:14px;font-weight:500}
+#bcsec .sech .chev{border-top-color:var(--ink2)}
+#bcsec .sec h2::before{background:var(--brand2)}
+
+/* ترويسة القسم داخل الشادو: كانت شريط عنابي متدرّج بخط ذهبي — بقت سطر على الكانفس */
+#bcsec header.top{background:var(--bg)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+#bcsec header.top .logo,#bcsec header.top .tplhead .t,#bcsec header.top .tplhead b{color:var(--ink)!important}
+#bcsec .hero{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
+#bcsec .hero h1,#bcsec .hero .h1y{color:var(--ink)!important}
+#bcsec .hero .kick{color:var(--ink2)!important}
+/* خط ذهبي تحت عنوان القسم + سهم «‹» ذهبي — بقوا حد فاصل عادي */
+#bcsec .tplhead::after{background:var(--line)!important;height:1px!important}
+#bcsec .tplhead h1{color:var(--ink)!important;font-size:26px!important;font-weight:700!important;line-height:1.5!important}
+#bcsec .tplhead .sub{color:var(--ink2)!important;font-size:14px!important}
+#bcsec .tplhead .bk .bl::before{color:var(--ink2)!important}
+/* العنوان في رأس القسم بقى div.tph1 (مش h1) — كان بيفضل نبيتي قديم */
+#bcsec .tplhead .tph1{color:var(--ink)!important;font-family:var(--head);font-size:26px!important;font-weight:700!important;line-height:1.5!important;margin:6px 0 0}
+#bcsec[data-theme="dark"] .tplhead .tph1{color:var(--ink)!important}
+/* صندوق الشاهد: الخلفية جاية inline بـvar(--es) من الرسم — سطح مسطّح */
+#bcsec .pt>div{background:var(--surface)!important;border-radius:0}

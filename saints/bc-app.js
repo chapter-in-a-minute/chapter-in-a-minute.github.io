@@ -13,28 +13,28 @@
     if (!ROOT.querySelector('.bcroot')) {
       var V = (document.querySelector('meta[name="app-build"]') || {}).content || '';
       ROOT.innerHTML = '<link rel="stylesheet" href="' + BASE + 'bc.css?v=' + V + '">'
-        + '<style>:host{display:block;background:#f5efe3;min-height:100dvh}</style>'
+        + '<style>:host{display:block;background:var(--c-canvas,#FAF7F1);min-height:100dvh}</style>'
         + '<style>'
         + '#bcsec .gpts{margin:8px 0 0;padding-inline-start:20px}'
         + '#bcsec .gpts li{margin:0 0 6px;font-size:calc(21px*var(--z));line-height:1.6}'
         + '#bcsec .dwhy{opacity:.85}'
-        + '#bcsec .ev{background:var(--es);border-inline-start:4px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:calc(20px*var(--z));line-height:1.7;margin:0 0 10px}'
+        + '#bcsec .ev{background:var(--goldsoft,var(--c-selected,#F4E6E9));border-inline-start:3px solid var(--brand2,var(--c-action,#76263A));border-radius:12px;padding:10px 14px;font-size:calc(20px*var(--z));line-height:1.7;margin:0 0 10px}'
         + '#bcsec .evr{font-weight:700;white-space:nowrap}'
         + '#bcsec .fb{font-weight:800;margin:10px 0 0;font-family:var(--head);font-size:calc(18px*var(--z))}'
         + '#bcsec .fb::before{content:"—” "}'
-        + '#bcsec .sec h2 .st{color:#1d5a4e}'
-        + '#bcsec[data-theme="dark"] .sec h2 .st{color:#fff}'
-        + '#bcsec .sec h2 .si{color:#5c4c3c}'
-        + '#bcsec[data-theme="dark"] .sec h2 .si{color:#b9c9cf}'
+        + '#bcsec .sec h2 .st{color:var(--c-text,#241C1A)}'
+        + '#bcsec[data-theme="dark"] .sec h2 .st{color:var(--c-text,#FAF4E9)}'
+        + '#bcsec .sec h2 .si{color:var(--c-secondary,#655852)}'
+        + '#bcsec[data-theme="dark"] .sec h2 .si{color:var(--c-secondary,#D0C3B8)}'
         /* ٢٥ ديسمبر ٢٠٢٦: الليلي كان بيسيب الكروت كريمي والنص فاتح (تباين ١٫٠٣) */
-        + ':host([data-theme="dark"]){background:#0c171c!important}'
-        + '#bcsec[data-theme="dark"]{--bg:#0c171c;--surface:#13242b;--card:#13242b;--ink:#ece8dc;--ink2:#9fb1b6;--line:#243e48;--gold:#e5bd6a;--goldsoft:#2f2a18;--chip:#1d343d}'
-        + '#bcsec[data-theme="dark"] .card{background:#13242b!important;border-color:#243e48!important;border-top-color:#2b4a55!important}'
-        + '#bcsec[data-theme="dark"] .card .nm{color:#f3ece0!important}'
-        + '#bcsec[data-theme="dark"] .card .bk{color:#e4c68b!important}'
+        + ':host([data-theme="dark"]){background:var(--c-canvas,#171514)!important}'
+        + '#bcsec[data-theme="dark"]{--bg:var(--c-canvas,#171514);--surface:var(--c-surface,#24201E);--card:var(--c-surface,#24201E);--ink:var(--c-text,#FAF4E9);--ink2:var(--c-secondary,#D0C3B8);--line:var(--c-divider,#493F39);--gold:var(--c-action,#FFB5C4);--goldsoft:var(--c-selected,#412832);--chip:var(--c-selected,#412832)}'
+        + '#bcsec[data-theme="dark"] .card{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;border-top-color:var(--c-divider,#493F39)!important}'
+        + '#bcsec[data-theme="dark"] .card .nm{color:var(--c-text,#FAF4E9)!important}'
+        + '#bcsec[data-theme="dark"] .card .bk{color:var(--c-secondary,#D0C3B8)!important}'
         + '#bcsec[data-theme="dark"] .tn{--es:#16232a;--e:hsl(var(--h) 40% 24%);--e2:hsl(var(--h) 42% 32%);--et:hsl(var(--h) 62% 72%)}'
-        + '#bcsec .back{background:#fff!important;border:1px solid rgba(176,141,63,.55)!important;color:#6d2230!important;border-radius:999px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;padding:0 16px!important;text-decoration:none!important;font-weight:700!important}'
-        + '#bcsec[data-theme="dark"] .back{background:#13242b!important;border-color:rgba(217,179,106,.45)!important;color:#f3ece0!important}'
+        + '#bcsec .back{background:transparent!important;border:1px solid var(--c-divider,#E5DBD2)!important;color:var(--c-action,#76263A)!important;border-radius:999px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;padding:0 16px!important;text-decoration:none!important;font-weight:600!important}'
+        + '#bcsec[data-theme="dark"] .back{background:transparent!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-action,#FFB5C4)!important}'
         + '</style>'
         + '<div class="bcroot" id="bcsec"></div>';
       syncTheme();
@@ -58,7 +58,7 @@
     /* ٢٥ ديسمبر ٢٠٢٦: الثيم على الـhost كمان — :host([data-theme=dark]) بتحكم خلفية الشادو */
     if (HOST) { if (t) HOST.setAttribute('data-theme', t); else HOST.removeAttribute('data-theme'); }
     /* خلفية القسم: الـ:host مكتوب عليها #f5efe3 inline، فليل كانت بتفضل كريمي والنص الفاتح عليها مش مقروء */
-    if (HOST) HOST.style.background = (t === 'dark' || t === 'night') ? '#0c171c' : '#f5efe3';
+    if (HOST) HOST.style.background = (t === 'dark' || t === 'night') ? 'var(--c-canvas,#171514)' : 'var(--c-canvas,#FAF7F1)';
   }
   var ready = fetch(BASE + 'bc-index.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(j){
     D = j.meta || {}; D.books_n = D.books_n; HEAD = D.head || '';
