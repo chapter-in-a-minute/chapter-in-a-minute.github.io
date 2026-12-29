@@ -29,15 +29,6 @@
 @font-face{font-family:"OccNaskh";src:url(fonts/occ-naskh.woff) format("woff");font-weight:400 700;font-display:swap}
 @font-face{font-family:"OccKufi";src:url(fonts/occ-kufi.woff) format("woff");font-weight:100 900;font-display:swap}
 
-/* زر «طباعة» وشرائح المقاس: نفس oc-pbtn.css */
-.agprint{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 8px;margin:0;padding:0 2px 4px}
-.agprint .prbtn{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 15px;min-height:38px;font-size:13.5px;line-height:1.2;text-decoration:none;cursor:pointer}
-.agprint .prbtn svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.agprint .psz{padding:6px 12px;min-height:34px;font-size:12px;line-height:1.1;letter-spacing:.2px;cursor:pointer}
-@media (max-width:340px){
-  .agprint .psz{padding:6px 9px;font-size:11.5px}
-  .agprint .prbtn{padding:7px 12px;font-size:12.5px}}
-
 /* ══ نهارًا ══ */
 html body:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){--cu-bg:#6D2230;--cu-fg:#E8C98A;--cu-line:rgba(232,201,138,.38);background:#FCF7EE!important;background-image:linear-gradient(180deg,#FCF7EE 0%,#F8F1E4 52%,#FCF7EE 100%)!important;background-attachment:fixed!important;color:#2A211A!important;font-family:"OccAmiri","OccNaskh","TasbehAmiri","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif!important}
 html body .appbar:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){border-bottom:1px solid rgba(232,201,138,.38)!important;box-shadow:0 2px 12px rgba(109,34,48,.22)!important;color:#E8C98A!important}
@@ -70,10 +61,10 @@ html body .brhost[data-reader] .br-head .br-iconbtn:not(#zz9):not(#zz8):not(#zz7
 html body .brhost[data-reader] .br-orient:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:transparent!important;color:#6B5C53!important;border-bottom:0!important}
 html body .brhost[data-reader] .br-orient .br-sec:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){color:#6D2230!important;font-family:"OccAmiri","OccKufi","Geeza Pro",Tahoma,sans-serif!important;font-weight:800!important}
 html body .brhost[data-reader] .br-orient .br-idx:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){color:#6D2230!important;font-weight:800!important}
-html body .brhost[data-reader] #reading:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FFFFFF!important;border:1px solid #D9B978!important;border-radius:18px!important;box-shadow:0 2px 6px rgba(90,60,30,.10),0 10px 26px rgba(90,60,30,.07)!important}
-html body .brhost[data-reader] .srcbox:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FCF7EE!important;border:1px solid rgba(217,185,120,.60)!important;border-radius:14px!important}
-html body .brhost[data-reader] .br-tools:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:transparent!important;border-top:1px solid rgba(217,185,120,.45)!important}
-html body .brhost[data-reader] .br-tools .br-btn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FFFFFF!important;background-image:none!important;border:1px solid #D9B978!important;border-radius:999px!important;color:#6D2230!important;font-family:"OccAmiri","OccKufi","Geeza Pro",Tahoma,sans-serif!important;font-weight:800!important;box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
+html body .brhost[data-reader] #reading:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FFFFFF!important;border:1px solid rgba(109,34,48,.45)!important;border-radius:18px!important;box-shadow:0 2px 6px rgba(90,60,30,.10),0 10px 26px rgba(90,60,30,.07)!important}
+html body .brhost[data-reader] .srcbox:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FCF7EE!important;border:1px solid rgba(109,34,48,.30)!important;border-radius:14px!important}
+html body .brhost[data-reader] .br-tools:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:transparent!important;border-top:1px solid rgba(109,34,48,.35)!important}
+html body .brhost[data-reader] .br-tools .br-btn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FFFFFF!important;background-image:none!important;border:1px solid rgba(109,34,48,.45)!important;border-radius:999px!important;color:#6D2230!important;font-family:"OccAmiri","OccKufi","Geeza Pro",Tahoma,sans-serif!important;font-weight:800!important;box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
 html body .brhost[data-reader] .br-tools .br-btn svg:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){stroke:#6D2230!important}
 html body .brhost[data-reader] .br-index:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FFFFFF!important;border:1px solid #D9B978!important;border-radius:18px!important;box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
 html body .brhost[data-reader] .br-sheet:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FFFFFF!important;border:1px solid #D9B978!important;border-radius:20px!important}
@@ -86,9 +77,6 @@ html body .agm-f:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not
 html body .agm-orbs:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FCF7EE!important;border:1px solid #D9B978!important}
 html body .agm-orb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FFFFFF!important;border:1px solid #D9B978!important;color:#6D2230!important}
 html body .agm-lb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){color:#6D2230!important}
-html body .agprint .prbtn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FFFFFF!important;border:1px solid #D9B978!important;border-radius:999px!important;color:#6D2230!important;font-family:"OccAmiri","OccKufi","Geeza Pro",Tahoma,sans-serif!important;font-weight:800!important;box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
-html body .agprint .psz:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#FFFFFF!important;border:1px solid #D9B978!important;border-radius:999px!important;color:#6D2230!important;font-family:"OccAmiri","OccKufi","Geeza Pro",Tahoma,sans-serif!important;font-weight:800!important}
-html body .agprint .psz.on:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#6D2230!important;background-image:linear-gradient(180deg,#772639,#5E1D29)!important;border-color:#6D2230!important;color:#E8C98A!important}
 
 /* ══ ليلًا (نفس قيم «عظات يومية») ══ */
 html[data-theme="dark"] body:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){--cu-bg:#241C17;--cu-fg:#F2E7D8;--cu-line:rgba(242,231,216,.18);background:#171310!important;background-image:linear-gradient(180deg,#171310 0%,#1D1813 55%,#171310 100%)!important;color:#D9CBB4!important}
@@ -111,11 +99,11 @@ html[data-theme="dark"] body footer.foot:not(#zz9):not(#zz8):not(#zz7):not(#zz6)
 html[data-theme="dark"] body .brhost[data-reader] .br-orient:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){color:#B9A98F!important}
 html[data-theme="dark"] body .brhost[data-reader] .br-orient .br-sec:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){color:#E8C98A!important}
 html[data-theme="dark"] body .brhost[data-reader] .br-orient .br-idx:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){color:#E8C98A!important}
-html[data-theme="dark"] body .brhost[data-reader] #reading:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important}
-html[data-theme="dark"] body .brhost[data-reader] .srcbox:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#1D1813!important;border-color:rgba(232,201,138,.35)!important}
-html[data-theme="dark"] body .brhost[data-reader] .br-tools:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){border-top-color:rgba(232,201,138,.30)!important}
-html[data-theme="dark"] body .brhost[data-reader] .br-tools .br-btn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important;color:#E8C98A!important}
-html[data-theme="dark"] body .brhost[data-reader] .br-tools .br-btn svg:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){stroke:#E8C98A!important}
+html[data-theme="dark"] body .brhost[data-reader] #reading:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(242,231,216,.22)!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] body .brhost[data-reader] .srcbox:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#1D1813!important;border-color:rgba(242,231,216,.20)!important}
+html[data-theme="dark"] body .brhost[data-reader] .br-tools:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){border-top-color:rgba(242,231,216,.18)!important}
+html[data-theme="dark"] body .brhost[data-reader] .br-tools .br-btn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(242,231,216,.24)!important;color:#F2E7D8!important}
+html[data-theme="dark"] body .brhost[data-reader] .br-tools .br-btn svg:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){stroke:#F2E7D8!important}
 html[data-theme="dark"] body .brhost[data-reader] .br-index:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important}
 html[data-theme="dark"] body .brhost[data-reader] .br-sheet:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important}
 html[data-theme="dark"] body .brhost[data-reader] .br-sheet .br-chip:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important;color:#E8C98A!important}
@@ -125,6 +113,3 @@ html[data-theme="dark"] body #view .br-shell > .rdparts button.agptab.on:not(#zz
 html[data-theme="dark"] body .agm-orbs:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important}
 html[data-theme="dark"] body .agm-orb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important;color:#E8C98A!important}
 html[data-theme="dark"] body .agm-lb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){color:#E8C98A!important}
-html[data-theme="dark"] body .agprint .prbtn:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important;color:#E8C98A!important}
-html[data-theme="dark"] body .agprint .psz:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important;color:#E8C98A!important}
-html[data-theme="dark"] body .agprint .psz.on:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#E8C98A!important;background-image:none!important;border-color:#E8C98A!important;color:#2A1A12!important}
