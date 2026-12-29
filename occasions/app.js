@@ -681,9 +681,10 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
     const sndList = (YT.map && YT.map[sid + '|' + t.n]) || [];
     const sndHref = sndList.length ? ytURL(sndList[0].i) : '';
     h += `<div class="sermon" style="--fs:${fsCss()}rem;--lm:${(lhR / 1.4).toFixed(3)}"><p class="crumb"><span class="crumb-trail"><a class="cs" href="#/s/${sid}">${esc(s.name)}</a><span class="csep"> › </span><a class="ct" href="#/t/${sid}/${ti}">${esc(t.n)}</a></span><span class="crumb-count"><span class="cq">› </span>عظة ${ar(i + 1)} من ${ar(t.s.length)}</span></p>
-    <div class="shead"><h2>${esc(x.t)}</h2><button class="ib favb${isF ? ' on' : ''}" data-a="fav" aria-pressed="${isF ? 'true' : 'false'}">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button></div>
+    <div class="shead"><h2>${esc(x.t)}</h2><button class="ib favb${isF ? ' on' : ''}" data-a="fav" aria-pressed="${isF ? 'true' : 'false'}">${isF ? '★ في المفضلة' : '☆ أضف للمفضلة'}</button><a class="pbtn prbtn" href="print.html?s=${encodeURIComponent(sid)}&t=${ti}&i=${i}&p=${(function(){try{var v=localStorage.getItem('occ-print-paper');return (v==='A6'||v==='A5'||v==='A4'||v==='Letter')?v:'A4';}catch(e){return 'A4';}})()}" target="_blank" rel="noopener" aria-label="طباعة العظة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9V3.8h11V9"/><path d="M6.5 17.5H4.2A1.7 1.7 0 0 1 2.5 15.8v-4.6A1.7 1.7 0 0 1 4.2 9.5h15.6a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7h-2.3"/><path d="M6.5 14h11v6.2h-11z"/></svg><span>طباعة</span></a></div>
     ${x.ref ? `<p class="sref">${esc(isoNums(x.ref))}</p>` : ''}
     ${x.m ? `<p class="sermm">${esc(x.m)}</p>` : ''}
+    <div class="sermprint" role="group" aria-label="مقاس الورق">${['A6','A5','A4','Letter'].map(p=>{const on=p===((function(){try{var v=localStorage.getItem('occ-print-paper');return (v==='A6'||v==='A5'||v==='A4'||v==='Letter')?v:'A4';}catch(e){return 'A4';}})());return `<button type="button" class="psz${on?' on':''}" data-psz="${p}" aria-pressed="${on}">${p}</button>`;}).join('')}</div>
     <div class="tools"><div class="actgroup" role="group" aria-label="أدوات العظة"><p class="aglabel">أدوات العظة</p><div class="agrow"><button class="ib" data-a="copy">نسخ العظة</button><button class="ib" data-a="space">تباعد الأسطر: ${spcLab()}</button>${sndHref ? `<a class="ib" href="${sndHref}" target="_blank" rel="noopener noreferrer">اسمع العظة</a>` : ''}<button class="ib" data-a="notes">الملاحظات (${ar(nCount)})</button></div></div></div>`;
     /* ٢٧ ديسمبر ٢٠٢٦ (طلب أبونا): أسماء العناصر السبعة مكتوبة في أول العظة قبل الشرح —
        نص عادي بلا دوسة، وبعدد العناصر الفعلي لو كان مختلف. */
@@ -858,4 +859,30 @@ const HUB_BACK = LITE_PAGE ? '' : '/';
   window.addEventListener('orientationchange', later);
   document.addEventListener('click', later, true);
   try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+})();
+
+/* ═══ ٢٩ ديسمبر ٢٠٢٦ (طلب أبونا: «فين زر الطباعة في عظات المناسبات») ═══
+   نفس زر كاتامارس بالحرف: زر «طباعة» جنب عنوان العظة على الشمال + شرائح المقاس
+   A6 · A5 · A4 · Letter، والمقاس المختار بيتحفظ ويتحط في لينك صفحة الطباعة. */
+(function () {
+  var KEY = 'occ-print-paper', OK = ['A6', 'A5', 'A4', 'Letter'];
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.psz[data-psz]') : null;
+    if (!b) return;
+    var p = b.getAttribute('data-psz'); if (OK.indexOf(p) < 0) return;
+    try { localStorage.setItem(KEY, p); } catch (e) { }
+    var sc = document.querySelector('.sermon'); if (!sc) return;
+    Array.prototype.forEach.call(sc.querySelectorAll('.psz[data-psz]'), function (x) {
+      var on = x.getAttribute('data-psz') === p;
+      x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var a = sc.querySelector('.prbtn');
+    if (a) {
+      try {
+        var u = new URL(a.getAttribute('href'), location.href);
+        u.searchParams.set('p', p);
+        a.setAttribute('href', 'print.html' + u.search);
+      } catch (e) { }
+    }
+  }, true);
 })();

@@ -1,0 +1,44 @@
+/* ═══ ٢٩ ديسمبر ٢٠٢٦ — زر «طباعة» ومقاس الورق في شاشة العظة ═══
+   نفس زر كاتامارس (عظات يومية) بالحرف: حبّة ذهبية ٢px، نصف قطر ٩٩٩px،
+   أيقونة طابعة + كلمة «طباعة»، وشرائح المقاس A6 · A5 · A4 · Letter تحته. */
+
+.shead{display:flex;align-items:flex-start;gap:8px;flex-wrap:nowrap}
+.shead h2{flex:1 1 auto;min-width:0}
+.shead .favb{flex:none}
+
+/* زر الطباعة على شمال العنوان */
+.prbtn{
+  display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto;
+  border:2px solid #B08D3F;background:#fff;color:#800020;border-radius:999px;
+  padding:7px 15px;min-height:38px;
+  font-family:"OccAmiri","OccKufi","Geeza Pro","Noto Naskh Arabic",serif;
+  font-weight:800;font-size:13.5px;line-height:1.2;text-decoration:none;
+  box-shadow:0 1px 2px rgba(20,40,50,.05);cursor:pointer;
+}
+.prbtn:active{transform:scale(.985)}
+.prbtn svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* شرائح المقاس */
+.sermprint{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 8px;margin:0 0 12px}
+.sermprint .psz{
+  border:2px solid rgba(201,162,39,.55);background:#fff;color:#1C2A2F;border-radius:999px;
+  padding:6px 12px;min-height:34px;
+  font-family:"OccAmiri","OccKufi","Geeza Pro","Noto Naskh Arabic",serif;
+  font-weight:700;font-size:12px;line-height:1.1;letter-spacing:.2px;cursor:pointer;
+}
+.sermprint .psz.on{border-color:#B08D3F;background:#F3E6C4;color:#7A5410}
+
+@media (max-width:340px){
+  .sermprint .psz{padding:6px 9px;font-size:11.5px}
+  .prbtn{padding:7px 12px;font-size:12.5px}
+}
+
+/* الوضع الليلي — نفس قيم كاتامارس الليلية */
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]):not([data-theme="day"]) .prbtn{background:#1A2321;color:#E8A3AE;border-color:#B08D3F}
+  html:not([data-theme="light"]):not([data-theme="day"]) .sermprint .psz{background:#1A2321;color:#ECE8DC;border-color:#D8B36A}
+  html:not([data-theme="light"]):not([data-theme="day"]) .sermprint .psz.on{background:#2C231B;color:#E8C98A;border-color:#D9B36A}
+}
+html[data-theme="dark"] .prbtn,html[data-theme="night"] .prbtn{background:#1A2321;color:#E8A3AE;border-color:#B08D3F}
+html[data-theme="dark"] .sermprint .psz,html[data-theme="night"] .sermprint .psz{background:#1A2321;color:#ECE8DC;border-color:#D8B36A}
+html[data-theme="dark"] .sermprint .psz.on,html[data-theme="night"] .sermprint .psz.on{background:#2C231B;color:#E8C98A;border-color:#D9B36A}

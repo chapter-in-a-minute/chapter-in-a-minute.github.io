@@ -23,8 +23,11 @@
   <span>لو ما ظهرتش نافذة الطباعة: اضغط «اطبع»، أو زر المشاركة ثم «طباعة».</span>
   <span class="pb-actions">
     <button type="button" id="pbBack">رجوع</button>
-    <button type="button" id="pbA4" aria-pressed="false">A4</button>
+    <button type="button" id="pbA6" aria-pressed="false">A6</button>
     <button type="button" id="pbA5" aria-pressed="false">A5</button>
+    <button type="button" id="pbA4" aria-pressed="false">A4</button>
+    <button type="button" id="pbLetter" aria-pressed="false">Letter</button>
+
     <button type="button" id="pbPrint" onclick="try{window.print()}catch(e){var m=document.getElementById('prmsg');m.hidden=false;m.textContent='مفيش نافذة طباعة على الجهاز ده — ارجع بـ«رجوع» أو استخدم زر المشاركة ثم «طباعة».'}">اطبع</button>
   </span>
 </div>
@@ -36,7 +39,10 @@
   var q = new URLSearchParams(location.search);
   var sid = q.get('s') || '', ti = parseInt(q.get('t') || '0', 10) || 0;
   var idx = parseInt(q.get('i') || '0', 10) || 0;
-  var paper = q.get('p') || 'A4';
+  /* ٢٩ ديسمبر ٢٠٢٦: المقاس بييجي من لينك التطبيق، وبعده آخر مقاس اختاره أبونا */
+  var PKEY = 'occ-print-paper';
+  var saved = ''; try { saved = localStorage.getItem(PKEY) || ''; } catch (e) { }
+  var paper = q.get('p') || saved || 'A4';
   if (!OCPRINT.DIM[paper]) paper = 'A4';
   var root = document.getElementById('printroot');
   var msg = document.getElementById('prmsg');
@@ -80,16 +86,17 @@
   if (pbBack) pbBack.addEventListener('click', goBack);
 
   function syncBtns() {
-    ['A4', 'A5'].forEach(function (p) {
+    ['A6', 'A5', 'A4', 'Letter'].forEach(function (p) {
       var b = document.getElementById('pb' + p);
       if (b) b.setAttribute('aria-pressed', p === paper ? 'true' : 'false');
     });
   }
-  ['A4', 'A5'].forEach(function (p) {
+  ['A6', 'A5', 'A4', 'Letter'].forEach(function (p) {
     var b = document.getElementById('pb' + p);
     if (b) b.addEventListener('click', function () {
       if (paper === p) return;
       paper = p;
+      try { localStorage.setItem(PKEY, p); } catch (e) { }
       stl.textContent = OCPRINT.pageCss(paper);
       syncBtns();
       var keep = root.__doc;

@@ -87,13 +87,20 @@ body {
 }
 .op-item { padding-bottom: .35em; border-bottom: 1px dashed #ece2cd; }
 
+/* ── عمودين للعناصر (٢٩ ديسمبر ٢٠٢٦، طلب أبونا) ── */
+.op-body { display: flex; flex-direction: column; }
+.op-cols { display: flex; gap: var(--pgap, 4mm); align-items: flex-start; flex: 1 1 auto; min-height: 0; }
+.op-col { flex: 1 1 0; min-width: 0; }
+
 @media print {
   body { background: #fff; }
   #prbar, #prmsg { display: none !important; }
+  /* ٢٩ ديسمبر ٢٠٢٦ (طلب أبونا): هوامش ٠٫٥ سم — بتيجي من --pm في oc-print.js */
   .op-page {
     zoom: 1 !important;
     margin: 0; box-shadow: none; break-after: page; page-break-after: always;
     width: var(--pw, 210mm); height: var(--ph, 297mm);
   }
   .op-page:last-child { break-after: auto; page-break-after: auto; }
+  .op-cols { break-inside: avoid; page-break-inside: avoid; }
 }

@@ -7,10 +7,12 @@
 (function (w) {
   'use strict';
 
-  var DIM = { A4: { w: 210, h: 297 }, A5: { w: 148, h: 210 } };
+  var DIM = { A6: { w: 105, h: 148 }, A5: { w: 148, h: 210 }, A4: { w: 210, h: 297 }, Letter: { w: 215.9, h: 279.4 } };
   /* fs = حجم النص، tfs = العنوان، m = الهامش (مم) */
-  var GEOM = { A4: { fs: 10.6, tfs: 16.5, m: 14 }, A5: { fs: 8.9, tfs: 13.5, m: 11 } };
-  var ORDER = ['A4', 'A5'];
+  /* ٢٩ ديسمبر ٢٠٢٦ (طلب أبونا): هوامش ١ سم من كل ناحية على كل المقاسات،
+     ومقاسين زيادة زي كاتامارس: A6 و Letter. */
+  var GEOM = { A6: { fs: 6.9, tfs: 11, m: 5 }, A5: { fs: 8.9, tfs: 13.5, m: 5 }, A4: { fs: 10.6, tfs: 16.5, m: 5 }, Letter: { fs: 10.6, tfs: 16.5, m: 5 } };
+  var ORDER = ['A6', 'A5', 'A4', 'Letter'];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -78,98 +80,94 @@
   function render(root, doc, paper) {
     if (!root || !doc) return null;
     paper = DIM[paper] ? paper : 'A4';
-    var g = GEOM[paper];
+    var g = GEOM[paper], d = DIM[paper];
+    var GAP = 4, COLS = 2;
     root.dataset.paper = paper;
-    root.style.setProperty('--pw', DIM[paper].w + 'mm');
-    root.style.setProperty('--ph', DIM[paper].h + 'mm');
+    root.style.setProperty('--pw', d.w + 'mm');
+    root.style.setProperty('--ph', d.h + 'mm');
     root.style.setProperty('--pm', g.m + 'mm');
     root.style.setProperty('--pfs', g.fs + 'pt');
     root.style.setProperty('--ptfs', g.tfs + 'pt');
+    root.style.setProperty('--pgap', GAP + 'mm');
     root.innerHTML = '';
 
-    var blocks = buildBlocks(doc);
-    var head = headNode(doc);
+    var blocks = buildBlocks(doc), head = headNode(doc);
+    var colW = (d.w - 2 * g.m - GAP) / COLS;        /* عرض العمود بالمليمتر */
+    var avail = (d.h - 2 * g.m - 2) * 96 / 25.4;   /* ارتفاع العمود بالبكسل (−٢مم أمان) */
 
-    /* صفحة قياس واحدة: نفس عرض الصفحة ونفس المتغيرات، فالمقاسات حقيقية */
+    /* صفحة قياس: جسمها بعرض عمود واحد، فالارتفاعات حقيقية بعد العمودين */
     var mPage = el('div', 'op-page');
     var mBody = el('div', 'op-body');
+    mBody.style.width = colW + 'mm';
+    mBody.style.height = 'auto';
     mPage.appendChild(mBody);
     root.appendChild(mPage);
     mBody.appendChild(head);
     for (var i = 0; i < blocks.length; i++) mBody.appendChild(blocks[i]);
-
-    var avail = mBody.clientHeight;
-    /* الارتفاع + الهامش السفلي: getBoundingClientRect ما بيحسبش الهوامش، والهامش
-       بيدخل في scrollHeight — من غيرها الصفحة بتطلع أطول من الورقة بـ٥٠px. */
-    /* ٢٨ ديسمبر ٢٠٢٦ (عيب مقيس في النشر: الورق طلع صفحة واحدة والمحتوى اتقص):
-       القياس بـgetBoundingClientRect جوّه حاوية عليها zoom بيرجّع px مصغّر، فالتوزيع
-       بيحسب البلوكات أصغر من حقيقتها. offsetHeight مابيتأثرش بالـzoom، والقياس كله
-       بيحصل والـzoom متصفّر — والـzoom بيتحسب بعد التوزيع. */
     root.style.setProperty('--pz', '1');
-    function mh(el) {
-      var cs = getComputedStyle(el);
-      return (el.offsetHeight || 0) + (parseFloat(cs.marginBottom) || 0);
-    }
-    var headH = mh(head);
-    /* لفة قراءة واحدة: كل الارتفاعات مرة واحدة (من غير أي كتابة بينهم = reflow واحد) */
-    var hs = blocks.map(mh);
 
-    function pack() {
-      var out = [], cur = [], used = headH;
+    function mh(n) {
+      var cs = getComputedStyle(n);
+      return (n.offsetHeight || 0) + (parseFloat(cs.marginBottom) || 0);
+    }
+    var headH = mh(head), hs = blocks.map(mh);
+
+    /* التوزيع: نملأ عمود لحد آخر ارتفاع، وبعدها العمود اللي بعده */
+    function packCols() {
+      var cols = [], cur = [], used = headH;
       for (var k = 0; k < hs.length; k++) {
-        if (cur.length && used + hs[k] > avail + 0.5) { out.push(cur); cur = []; used = 0; }
+        /* الصفحة الأولى أقصر بقيمة العنوان — العمودين الاتنين على نفس الصفحة */
+        var cap = avail - (cols.length < 2 ? headH : 0);
+        if (cur.length && used + hs[k] > cap + 0.5) { cols.push(cur); cur = []; used = 0; }
         cur.push(k);
         used += hs[k];
       }
-      if (cur.length) out.push(cur);
-      return out;
+      if (cur.length) cols.push(cur);
+      return cols;
     }
-    var parts = pack();
-    /* عنصر أطول من صفحة كاملة: نصغّر لحد ما يدخل (بحد أقصى ٦ خطوات، وأرضية ٧٢٪) */
-    var big = 0;
-    while (big < 6 && hs.some(function (h) { return h > avail - 1; })) {
+    var cols = packCols();
+    /* أكتر من صفحتين (٤ أعمدة) أو بلوك أطول من عمود: نصغّر لحد ما يظبط (أرضية ٧٠٪) */
+    var guard = 0;
+    while (guard++ < 8 && (cols.length > 4 || hs.some(function (h) { return h > avail - 1; }))) {
       var f2 = parseFloat(root.style.getPropertyValue('--pfs')) || g.fs;
-      if (f2 <= g.fs * 0.72) break;
+      if (f2 <= g.fs * 0.70) break;
       var t2 = parseFloat(root.style.getPropertyValue('--ptfs')) || g.tfs;
-      root.style.setProperty('--pfs', (f2 - 0.4).toFixed(2) + 'pt');
-      root.style.setProperty('--ptfs', (t2 - 0.45).toFixed(2) + 'pt');
-      headH = mh(head);
-      hs = blocks.map(mh);
-      parts = pack();
-      big++;
-    }
-    /* الصفحة الأخيرة أقل من ٣٠٪: نصغّر شوية — ٣ محاولات بس، وكل واحدة قياس واحد */
-    var steps = 0;
-    while (parts.length > 1 && steps < 3) {
-      var lastUsed = 0, li = parts[parts.length - 1];
-      for (var q = 0; q < li.length; q++) lastUsed += hs[li[q]];
-      if (lastUsed >= avail * 0.3) break;
-      var fs = parseFloat(root.style.getPropertyValue('--pfs')) || g.fs;
-      var tfs = parseFloat(root.style.getPropertyValue('--ptfs')) || g.tfs;
-      if (fs <= g.fs * 0.85) break;
-      root.style.setProperty('--pfs', (fs - 0.3).toFixed(2) + 'pt');
-      root.style.setProperty('--ptfs', (tfs - 0.35).toFixed(2) + 'pt');
-      headH = mh(head);
-      hs = blocks.map(mh);
-      parts = pack();
-      steps++;
+      root.style.setProperty('--pfs', (f2 - 0.35).toFixed(2) + 'pt');
+      root.style.setProperty('--ptfs', (t2 - 0.40).toFixed(2) + 'pt');
+      headH = mh(head); hs = blocks.map(mh); cols = packCols();
     }
 
-    /* التركيب النهائي: نفس الـnodes بتتنقل — مفيش إعادة بناء */
+    /* موازنة: ننقل أول عنصر من العمود التاني للأول لو فيه مكان — الصفحة تطلع متوازنة */
+    for (var b2 = 0; b2 + 1 < cols.length; b2 += 2) {
+      var capA = avail - (b2 === 0 ? headH : 0);
+      var usedA = (b2 === 0 ? headH : 0) + cols[b2].reduce(function (a, bi) { return a + hs[bi]; }, 0);
+      while (cols[b2 + 1].length > 1) {
+        var nx = cols[b2 + 1][0];
+        if (usedA + hs[nx] > capA + 0.5) break;
+        cols[b2].push(cols[b2 + 1].shift()); usedA += hs[nx];
+      }
+    }
+
+    /* التركيب النهائي: صفحة = عمودين، والعنوان فوقهم بالعرض الكامل */
     root.innerHTML = '';
-    var pages = parts.map(function (list, idx) {
+    var pages = [];
+    for (var c = 0; c < cols.length; c += COLS) {
       var pg = el('div', 'op-page');
       var bd = el('div', 'op-body');
-      if (idx === 0) bd.appendChild(head);
-      for (var j = 0; j < list.length; j++) bd.appendChild(blocks[list[j]]);
+      if (c === 0) bd.appendChild(head);
+      var wrap = el('div', 'op-cols');
+      for (var j = c; j < Math.min(c + COLS, cols.length); j++) {
+        var col = el('div', 'op-col');
+        cols[j].forEach(function (bi) { col.appendChild(blocks[bi]); });
+        wrap.appendChild(col);
+      }
+      bd.appendChild(wrap);
       pg.appendChild(bd);
       root.appendChild(pg);
-      return pg;
-    });
+      pages.push(pg);
+    }
     if (pages.length > 1) {
-      pages.forEach(function (pg, idx) {
-        pg.appendChild(el('div', 'op-foot', (idx + 1) + ' / ' + pages.length));
-      });
+      pages.forEach(function (pg, idx) { pg.appendChild(el('div', 'op-foot', (idx + 1) + ' / ' + pages.length)); });
     }
     root.dataset.pages = String(pages.length);
     return pages.length;
