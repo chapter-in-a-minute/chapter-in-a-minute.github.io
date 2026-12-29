@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2" data-cu-app="kapsulat"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261229-134456">
+<meta name="app-build" content="kapsulat-20261229-141019">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -208,13 +208,13 @@ header.top::after{content:""!important;display:block!important;height:1.5px!impo
 .dcol>span{display:block;font-size:.75em;color:var(--m);margin-bottom:6px}
 .dcol .drum{height:120px;width:100%;border-radius:16px}
 .dcol .drum .di{height:40px;font-size:1em}
-:root[data-theme=dark] .datebtn{background:#241d17!important;color:#e5bd6a!important;border-color:#d9b36a!important}
-:root[data-theme=dark] .dpsheet{background:#171310!important}
-:root[data-theme=dark] .dphead h2{color:#e5bd6a!important}
+:root[data-theme=dark] .datebtn{background:var(--c-surface,#24201E)!important;color:var(--c-text,#FAF4E9)!important;border-color:var(--c-divider,#493F39)!important}
+:root[data-theme=dark] .dpsheet{background:var(--c-surface,#24201E)!important}
+:root[data-theme=dark] .dphead h2{color:var(--c-text,#FAF4E9)!important}
 :root[data-theme=dark] .dcol>span{color:#b3a693!important}
 
 /* ===== الوضع الليلي: زرار + تحكم يدوي ===== */
-html[data-theme=dark]{background:#171310!important;color-scheme:dark!important}
+html[data-theme=dark]{background:var(--c-surface,#24201E)!important;color-scheme:dark!important}
 html[data-theme=light]{background:#fbf6ec!important;color-scheme:light!important}
 header.top .tbtn.thm{position:absolute!important;inset-inline-start:14px!important;top:calc(env(safe-area-inset-top) + 10px)!important;
   width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;padding:0!important;border-radius:999px!important;
@@ -222,21 +222,21 @@ header.top .tbtn.thm{position:absolute!important;inset-inline-start:14px!importa
   display:inline-flex!important;align-items:center!important;justify-content:center!important;color:#1c2a2f!important;
   font-size:21.6px!important;line-height:1!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 header.top .tbtn.thm:active{transform:scale(.94)!important}
-:root[data-theme=dark]{--bg:#171310;--c:#241d17;--t:#f2e8d4;--m:#b3a693;--line:#3a2f24;--gold:#d9b36a;--gold2:#4a3a24}
-:root[data-theme=dark] body{background:#171310!important;color:#f2e8d4!important}
-:root[data-theme=dark] header.top{background:#171310!important}
-:root[data-theme=dark] header.top h1{color:#e5bd6a!important}
+:root[data-theme=dark]{--bg:var(--c-text,#FAF4E9);--c:var(--c-text,#FAF4E9);--t:#f2e8d4;--m:#b3a693;--line:#3a2f24;--gold:var(--c-divider,#493F39);--gold2:#4a3a24}
+:root[data-theme=dark] body{background:var(--c-surface,#24201E)!important;color:#f2e8d4!important}
+:root[data-theme=dark] header.top{background:var(--c-surface,#24201E)!important}
+:root[data-theme=dark] header.top h1{color:var(--c-text,#FAF4E9)!important}
 :root[data-theme=dark] header.top small{color:#b3a693!important}
-:root[data-theme=dark] header.top .tbtn.thm{background:#241d17!important;border-color:rgba(229,189,106,.7)!important;color:#e5bd6a!important}
-:root[data-theme=dark] header.top .tbk .bl{background:#241d17!important;color:#f2e8d4!important;border-color:rgba(229,189,106,.7)!important}
-:root[data-theme=dark] .datein{background:#241d17!important;color:#f2e8d4!important;border-color:#5a4a2e!important}
-:root[data-theme=dark] .drum{background:#241d17!important;border-color:#5a4a2e!important}
-:root[data-theme=dark] .di.on{background:#171310!important}
-:root[data-theme=dark] .abouthead h2,:root[data-theme=dark] .aboutbox h3{color:#e5bd6a!important}
+:root[data-theme=dark] header.top .tbtn.thm{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important}
+:root[data-theme=dark] header.top .tbk .bl{background:var(--c-surface,#24201E)!important;color:#f2e8d4!important;border-color:var(--c-divider,#493F39)!important}
+:root[data-theme=dark] .datein{background:var(--c-surface,#24201E)!important;color:#f2e8d4!important;border-color:#5a4a2e!important}
+:root[data-theme=dark] .drum{background:var(--c-surface,#24201E)!important;border-color:#5a4a2e!important}
+:root[data-theme=dark] .di.on{background:var(--c-surface,#24201E)!important}
+:root[data-theme=dark] .abouthead h2,:root[data-theme=dark] .aboutbox h3{color:var(--c-text,#FAF4E9)!important}
 :root[data-theme=dark] .aboutbox p{color:#f2e8d4!important}
-:root[data-theme=dark] .aboutlead{background:#241d17!important;border-color:#5a4a2e!important;color:#f2e8d4!important}
-:root[data-theme=dark] .back{background:#241d17!important;color:#e5bd6a!important;border-color:#d9b36a!important}
-:root[data-theme=dark] #about{background:#171310!important}
+:root[data-theme=dark] .aboutlead{background:var(--c-surface,#24201E)!important;border-color:#5a4a2e!important;color:#f2e8d4!important}
+:root[data-theme=dark] .back{background:var(--c-surface,#24201E)!important;color:var(--c-text,#FAF4E9)!important;border-color:var(--c-divider,#493F39)!important}
+:root[data-theme=dark] #about{background:var(--c-surface,#24201E)!important}
 :root[data-theme=dark] .credit{color:#b3a693!important}
 
 :root[data-theme=dark] .card b,:root[data-theme=dark] .mcard b,:root[data-theme=dark] .daycard b{color:#f2e8d4!important}
@@ -250,11 +250,11 @@ header.top .tbtn.thm:active{transform:scale(.94)!important}
 @font-face{font-family:'KapsPlex';src:url('fonts/plex700.woff2') format('woff2');font-weight:600 800;font-display:swap}
 :root{--bg:#f5efe3;--bg2:#efe7d8;--c:#FFFFFF;--t:#2b2118;--m:#6b5d4d;--r:#1F1B18;--gold:#b08d3f;--gold2:#c9a15e;--line:#e0d5c0;--lite:rgba(255,255,255,.6);--ring:rgba(176,141,63,.4);--dsh:0 14px 34px rgba(90,60,30,.22),0 3px 8px rgba(90,60,30,.12);--ish:0 10px 26px rgba(90,60,30,.32);--sh:0 2px 10px rgba(90,60,30,.1)}
 html{background:var(--bg)!important;color-scheme:light}
-html[data-theme=dark]{--bg:#171310;--bg2:#12100c;--c:#241d17;--t:#f2e8d4;--m:#b3a693;--line:#3a2f24;--gold:#d9b36a;--gold2:#5a4a2e;--lite:rgba(255,255,255,.07);--ring:rgba(217,179,106,.45)}
-html[data-theme=dark]{background:#171310!important;color-scheme:dark!important}
+html[data-theme=dark]{--bg:var(--c-text,#FAF4E9);--bg2:#12100c;--c:var(--c-text,#FAF4E9);--t:#f2e8d4;--m:#b3a693;--line:#3a2f24;--gold:var(--c-divider,#493F39);--gold2:#5a4a2e;--lite:rgba(255,255,255,.07);--ring:rgba(217,179,106,.45)}
+html[data-theme=dark]{background:var(--c-surface,#24201E)!important;color-scheme:dark!important}
 body{font-family:'KapsPlex','Segoe UI',Tahoma,sans-serif!important;color:var(--t);font-size:22.8px;min-height:100dvh;
  background:radial-gradient(1100px 420px at 50% -8%,rgba(176,141,63,.10),transparent 70%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
-html[data-theme=dark] body{background:#171310!important}
+html[data-theme=dark] body{background:var(--c-surface,#24201E)!important}
 /* ===== الهيدر زي «بيت أبويا» ===== */
 header.top{background:var(--bg)!important;border-bottom:1.5px solid var(--gold)!important;box-shadow:0 1px 0 rgba(176,141,63,.25)!important}
 header.top img.hicon{width:84px!important;height:84px!important;border-radius:24px!important;border:2px solid var(--gold)!important;box-shadow:0 0 0 4px var(--ring),0 8px 20px rgba(90,60,30,.28)!important}
@@ -299,16 +299,16 @@ main{max-width:980px;padding:14px 16px 90px}
 .grid.dgrid .daycard span{font-family:'KapsPlex',sans-serif!important;font-size:.72rem!important;color:var(--m)!important}
 .grid.dgrid .daycard.empty{opacity:.35!important;border-style:dashed!important;box-shadow:none!important;background:transparent!important}
 /* ===== الوضع الليلي ===== */
-html[data-theme=dark] .card{background:#241d17!important;border-color:#d9b36a!important}
+html[data-theme=dark] .card{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
 html[data-theme=dark] .card .ph{background:linear-gradient(160deg,#2c2318,#1d1710)!important}
-html[data-theme=dark] .card .nm{color:#e5bd6a!important}
+html[data-theme=dark] .card .nm{color:var(--c-text,#FAF4E9)!important}
 html[data-theme=dark] .card .sd{color:#b3a693!important}
-html[data-theme=dark] .toolcard{background:#241d17!important;border-color:#5a4a2e!important}
-html[data-theme=dark] .datebtn,html[data-theme=dark] .zoomrow .btn,html[data-theme=dark] .di.on{background:#241d17!important;color:#e5bd6a!important;border-color:#d9b36a!important}
-html[data-theme=dark] .drum{background:#241d17!important;border-color:#5a4a2e!important}
+html[data-theme=dark] .toolcard{background:var(--c-surface,#24201E)!important;border-color:#5a4a2e!important}
+html[data-theme=dark] .datebtn,html[data-theme=dark] .zoomrow .btn,html[data-theme=dark] .di.on{background:var(--c-surface,#24201E)!important;color:var(--c-text,#FAF4E9)!important;border-color:var(--c-divider,#493F39)!important}
+html[data-theme=dark] .drum{background:var(--c-surface,#24201E)!important;border-color:#5a4a2e!important}
 html[data-theme=dark] .gobtn{background:#EDE6DC!important;color:#fff!important}
-html[data-theme=dark] .grid.dgrid .daycard b{color:#e5bd6a!important}
-html[data-theme=dark] header.top h1{color:#e5bd6a!important}
+html[data-theme=dark] .grid.dgrid .daycard b{color:var(--c-text,#FAF4E9)!important}
+html[data-theme=dark] header.top h1{color:var(--c-text,#FAF4E9)!important}
 </style><link rel="stylesheet" href="appbar.css">
 <style id="chip-mirror">header.top .bkmirror{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}</style>
 <style id="kaps-fix">
@@ -320,8 +320,8 @@ header.top .bkhub{position:absolute!important;top:calc(env(safe-area-inset-top) 
   font-size:14.4px!important;line-height:1!important;text-decoration:none!important;box-shadow:var(--sh)!important}
 header.top .bkhub::before{content:"\2039";font-size:18px!important;line-height:1!important;color:var(--gold)!important;font-weight:800!important}
 header.top .bkhub:active{transform:scale(.97)}
-html[data-theme=dark] header.top .bkhub{background:#241d17!important;color:#f2e8d4!important;border-color:rgba(229,189,106,.7)!important}
-html[data-theme=dark] header.top .bkhub::before{color:#e5bd6a!important}
+html[data-theme=dark] header.top .bkhub{background:var(--c-surface,#24201E)!important;color:#f2e8d4!important;border-color:var(--c-divider,#493F39)!important}
+html[data-theme=dark] header.top .bkhub::before{color:var(--c-text,#FAF4E9)!important}
 @media(min-width:700px){header.top .bkhub{min-height:36px!important;font-size:15.6px!important;padding:0 13px 0 11px!important}}
 
 /* ===== 2) كارت كبسولة اليوم: الجزء العلوي بس (شريط التاريخ + شريط العنوان) ===== */
@@ -409,7 +409,7 @@ header.top .hbtns .hbtn{display:flex!important;align-items:center!important;just
   font-family:'KapsPlex',sans-serif!important;font-size:15.6px!important;font-weight:700!important;line-height:1!important;
   text-decoration:none!important;box-shadow:var(--sh)!important;white-space:nowrap!important}
 header.top .hbtns a.hbtn:active{transform:scale(.97)!important}
-html[data-theme=dark] header.top .hbtns .hbtn{background:#241d17!important;color:#f2e8d4!important;border-color:rgba(229,189,106,.7)!important}
+html[data-theme=dark] header.top .hbtns .hbtn{background:var(--c-surface,#24201E)!important;color:#f2e8d4!important;border-color:var(--c-divider,#493F39)!important}
 @media(max-width:359px){header.top .hbtns{width:92px!important}header.top .hbtns .hbtn{font-size:13.8px!important;height:40px!important}}
 /* الفراغ اللي كان محجوز لزر «رجوع» المخفي تحت الأيقونة */
 header.top .tbk.plain .bl{display:none!important}
@@ -422,7 +422,7 @@ main{padding-top:6px!important}
 .hero .ph{aspect-ratio:440/108!important;height:auto!important}
 /* ===== صفحة كل الكبسولات ===== */
 .allh1{text-align:center;font-family:'KapsPlex',sans-serif;font-size:1.05rem;font-weight:700;color:var(--r);margin:6px 0 2px}
-html[data-theme=dark] .allh1{color:#e5bd6a}
+html[data-theme=dark] .allh1{color:var(--c-text,#FAF4E9)}
 .allsum{text-align:center;color:var(--m);font-family:'KapsPlex',sans-serif;font-size:.8rem;margin:2px 0 12px}
 .ayr{background:var(--c);border:1.5px solid var(--gold);border-radius:20px;box-shadow:var(--sh);padding:10px 12px 12px;margin:0 0 14px}
 .ayr h2{margin:0 0 8px;font-family:'KapsPlex',sans-serif;font-size:1.05rem;font-weight:700;color:var(--r);display:flex;align-items:center;gap:8px}
@@ -436,16 +436,16 @@ html[data-theme=dark] .allh1{color:#e5bd6a}
 .tzrow{display:flex;justify-content:center;align-items:center;gap:7px;margin:0 0 12px}
 .tzbtn{min-height:38px;min-width:48px;padding:0 12px;border:1.5px solid var(--gold);border-radius:999px;background:var(--c);color:var(--r);font:inherit;font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--sh)}
 .tzbtn:active{transform:scale(.97)}
-html[data-theme=dark] .tzbtn{background:#241d17;color:#e5bd6a;border-color:#d9b36a}
+html[data-theme=dark] .tzbtn{background:var(--c-surface,#24201E);color:var(--c-text,#FAF4E9);border-color:var(--c-divider,#493F39)}
 .aday{position:relative;min-width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;
   border:1px solid var(--gold2);border-radius:9px;background:var(--bg);color:var(--t);
   font-family:'KapsPlex',sans-serif;font-size:13.8px;font-weight:700;text-decoration:none}
 .aday:active{transform:scale(.94)}
 .aday i{position:absolute;top:-5px;inset-inline-start:-4px;background:var(--r);color:#fff;border-radius:999px;
   font-style:normal;font-size:9.6px;line-height:12px;padding:0 3px}
-html[data-theme=dark] .ayr{background:#241d17!important;border-color:#5a4a2e!important}
-html[data-theme=dark] .ayr h2,html[data-theme=dark] .amn{color:#e5bd6a!important}
-html[data-theme=dark] .aday{background:#171310!important;color:#f2e8d4!important;border-color:#5a4a2e!important}
+html[data-theme=dark] .ayr{background:var(--c-surface,#24201E)!important;border-color:#5a4a2e!important}
+html[data-theme=dark] .ayr h2,html[data-theme=dark] .amn{color:var(--c-text,#FAF4E9)!important}
+html[data-theme=dark] .aday{background:var(--c-surface,#24201E)!important;color:#f2e8d4!important;border-color:#5a4a2e!important}
 html[data-theme=dark] .amrow{border-top-color:rgba(217,179,106,.28)!important}
 </style><style id="kap-home-tweaks">
 /* طلب أبونا 12 ديسمبر: «رجوع» وزر الوضع ينزلوا شوية على نفس المستوى،
@@ -461,7 +461,7 @@ html .kallbtn{display:inline-flex;align-items:center;justify-content:center;heig
   border-radius:999px;border:1.5px solid var(--gold);background:var(--c);color:var(--r);
   font-family:var(--head);font-weight:700;font-size:calc(15px*var(--z,1));text-decoration:none;
   box-shadow:0 2px 8px rgba(90,60,30,.14);white-space:nowrap}
-html[data-theme=dark] .kallbtn,html.dark .kallbtn{background:#241d17!important;color:#e5bd6a!important;border-color:rgba(229,189,106,.7)!important}
+html[data-theme=dark] .kallbtn,html.dark .kallbtn{background:var(--c-surface,#24201E)!important;color:var(--c-text,#FAF4E9)!important;border-color:var(--c-divider,#493F39)!important}
 </style>
 <style id="credit-name-fix">.credit-name{color:#1F1B18}html[data-theme=dark] .credit-name{color:#e39bb0}</style><link rel="stylesheet" href="/shared/datewheel.css?v=capsule-20261228-1215"><style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
 
@@ -481,7 +481,7 @@ html[data-theme="dark"],html[data-theme="night"],html.dark,html.dark-mode{
   --vc-sh-card-hover:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
   --vc-sh-hero:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
   --vc-ring:0 0 0 4px rgba(217,179,106,.45),0 8px 20px rgba(0,0,0,.50);
-  --vc-gold:#d9b36a;
+  --vc-gold:var(--c-divider,#493F39);
 }
 @media (prefers-color-scheme:dark){
   html:not([data-theme="light"]):not([data-theme="day"]){
@@ -620,12 +620,12 @@ html[data-theme="night"] a:focus-visible,html[data-theme="night"] button:focus-v
 html[data-theme="night"] [tabindex]:focus-visible,html[data-theme="night"] [role="button"]:focus-visible,
 html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-visible,
 html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="button"]:focus-visible{
-  outline-color:var(--gold2,#e5bd6a)!important}
+  outline-color:var(--gold2,var(--c-divider,#493F39))!important}
 </style>
 <link rel="stylesheet" href="gold.css?v=whlcompact-20261224">
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1420">
-<link rel="stylesheet" href="/kapsulat/kp8.css?v=kapsulat-20261229-v2">
-<link rel="stylesheet" href="/kapsulat/kp9.css?v=kapsulat-20261221-154045"><link rel="stylesheet" href="/kapsulat/kp10.css?v=kapsulat-20261224-011708">
+<link rel="stylesheet" href="/kapsulat/kp8.css?v=kapsulat-20261229-141019">
+<link rel="stylesheet" href="/kapsulat/kp9.css?v=kapsulat-20261221-154045"><link rel="stylesheet" href="/kapsulat/kp10.css?v=kapsulat-20261229-141019">
 
 <link rel="stylesheet" href="/shared/ui/curtain-unified.css?v=cu2-20261225-0355">
 <script src="/shared/ui/curtain-unified.js?v=cu9-20261225-2110" defer></script>
@@ -1347,8 +1347,8 @@ document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e
 <style id="back-pill">/* حبة «رجوع» موحّدة 78×34 تحت زر الوضع الداكن على اليمين */
 #backPill{position:absolute;width:78px!important;min-width:78px!important;height:34px!important;min-height:34px!important;max-height:34px!important;box-sizing:border-box;border-radius:999px;border:1px solid #a97b22;background:#FFFFFF;color:#1F1B18;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:800 14px/1 "Almarai",system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;z-index:60;padding:0}
 #backPill::before{content:"\2039";font-size:20.4px;line-height:1;color:#a97b22}
-html[data-theme=dark] #backPill{background:#241d17;border-color:rgba(217,179,106,.75);color:#e39bb0}
-html[data-theme=dark] #backPill::before{color:#d9b36a}
+html[data-theme=dark] #backPill{background:var(--c-surface,#24201E);border-color:rgba(217,179,106,.75);color:#e39bb0}
+html[data-theme=dark] #backPill::before{color:var(--c-divider,#493F39)}
 </style>
 
 <style id="unify-aerf">
@@ -1424,10 +1424,10 @@ body.khome header.top .hd{display:none!important}
 
 .card.hero .hdate{font-size:15.6px;color:var(--m)}
 .card.hero .go{font-family:var(--head);font-size:16.8px;color:var(--r);white-space:nowrap}
-:root[data-theme=dark] .ycard,:root[data-theme=dark] .kbtn,:root[data-theme=dark] .kdatebtn,:root[data-theme=dark] .kchip,:root[data-theme=dark] .kback a{background:#241d17!important;border-color:#d9b36a!important}
+:root[data-theme=dark] .ycard,:root[data-theme=dark] .kbtn,:root[data-theme=dark] .kdatebtn,:root[data-theme=dark] .kchip,:root[data-theme=dark] .kback a{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
 :root[data-theme=dark] .kchip.on{background:var(--r)!important;border-color:var(--r)!important;color:#fff!important}
 :root[data-theme=dark] .kbtn,:root[data-theme=dark] .kcover h1,:root[data-theme=dark] .kyear .yr,:root[data-theme=dark] .ycard .ring,:root[data-theme=dark] .kback a{color:#f2e8d4!important}
-:root[data-theme=dark] .card.hero .go,:root[data-theme=dark] .kdatebtn b{color:#e5bd6a!important}
+:root[data-theme=dark] .card.hero .go,:root[data-theme=dark] .kdatebtn b{color:var(--c-text,#FAF4E9)!important}
 </style>
 <style id="kaps-ux27">
 /* ===== ux27 (10 ديسمبر): العدّاد خانة مميزة · شيل شريط السنين · كروت سنين أقصر · ضغط الفراغات ===== */
@@ -1442,7 +1442,7 @@ body.khome header.top .hd{display:none!important}
 .kstat-num{font-family:var(--head);font-size:45.6px;font-weight:800;line-height:1;color:var(--r);letter-spacing:.5px}
 .kstat-lbl{font-family:var(--head);font-size:18px;font-weight:700;color:var(--r);opacity:.9;line-height:1.2}
 .kstat-rng{font-size:15px;color:var(--m);line-height:1.3}
-:root[data-theme=dark] .kstat{background:#241d17!important;border-color:#d9b36a!important}
+:root[data-theme=dark] .kstat{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
 :root[data-theme=dark] .kstat::before{border-color:#5a4a2e!important}
 :root[data-theme=dark] .kstat-num,:root[data-theme=dark] .kstat-lbl{color:#e5bd6a!important}
 main{padding-top:2px!important}
@@ -1477,7 +1477,7 @@ body.khome header.top .hd,body.full header.top{display:none!important}
   border:1.5px solid var(--gold);border-radius:999px;background:var(--c);color:var(--r);
   font-family:'KapsPlex',sans-serif;font-size:15.6px;font-weight:700;line-height:1;text-decoration:none;box-shadow:var(--sh);white-space:nowrap}
 .kall .hbtn:active{transform:scale(.97)}
-html[data-theme=dark] .kall .hbtn{background:#241d17;color:#f2e8d4;border-color:rgba(229,189,106,.7)}
+html[data-theme=dark] .kall .hbtn{background:var(--c-surface,#24201E);color:#f2e8d4;border-color:var(--c-divider,#493F39)}
 /* Fit count, unit and year span on one RTL line even at 360px. */
 .kstat{flex-direction:row!important;flex-wrap:nowrap!important;gap:9px!important;white-space:nowrap!important;padding:9px 10px!important}
 .kstat-main{gap:5px!important;flex:0 0 auto}
@@ -1568,7 +1568,7 @@ html[data-theme=dark] .kall .hbtn{background:#241d17;color:#f2e8d4;border-color:
   html body.khome #m .yidx>a.ycard{height:100%!important}
 }
 </style>
-<style id="dark-kallbtn-fix">:root:root:root:root:root:root[data-theme=dark] .kallbtn,:root:root:root:root:root:root[data-theme=dark] html.dark .kallbtn{-webkit-text-fill-color:#e6bf5e!important;color:#e6bf5e!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;background-color:#241d17!important}</style>
+<style id="dark-kallbtn-fix">:root:root:root:root:root:root[data-theme=dark] .kallbtn,:root:root:root:root:root:root[data-theme=dark] html.dark .kallbtn{-webkit-text-fill-color:var(--c-divider,#493F39)!important;color:var(--c-divider,#493F39)!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;background-color:var(--c-surface,#24201E)!important}</style>
 <style id="contrast-day-fix">/* day-mode text contrast >= 4.5:1 */
 html:not([data-theme="dark"]):not([data-theme="night"]) body .kstat-num,html:not([data-theme="dark"]):not([data-theme="night"]) body .kstat-row b{color:#3A332C!important;-webkit-text-fill-color:#3A332C!important}
 
@@ -1604,17 +1604,17 @@ html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#v
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn,
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kbtn,
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #backPill{
-  background:#241D17!important;background-image:none!important;
-  border-color:rgba(232,201,138,.4)!important;
+  background:var(--c-surface,#24201E)!important;background-image:none!important;
+  border-color:var(--c-divider,#493F39)!important;
   box-shadow:0 2px 10px rgba(0,0,0,.45)!important}
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn,
-html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn b{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn b{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kcover h1,
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .card .nm,
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kbtn,
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) #backPill{color:#EFE7DA!important;-webkit-text-fill-color:#EFE7DA!important}
-html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ycard .ring{color:#EFE7DA!important;-webkit-text-fill-color:#EFE7DA!important;background:#241D17!important;border-color:rgba(232,201,138,.4)!important}
-html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ycard .cnt b{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ycard .ring{color:#EFE7DA!important;-webkit-text-fill-color:#EFE7DA!important;background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
+html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .ycard .cnt b{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 </style>
 <style id="m4-20261224">
 /* M4 — كبسولات روحية (٢٤ ديسمبر ٢٠٢٦): كبسولة اليوم الأول، صف نسبة مضغوط، وترتيب العارض */
@@ -1628,7 +1628,7 @@ html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#v
 #m .khero .attr .who b{font-family:'KapsPlex',sans-serif!important;font-size:.8rem;color:var(--r)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #m .khero .attr .who .hdate{font-size:.72rem;color:var(--m)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #m .khero .go{font-size:.75rem;color:var(--r)!important;white-space:nowrap;flex:0 0 auto}
-html[data-theme=dark] #m .khero .attr .who b{color:#e5bd6a!important}
+html[data-theme=dark] #m .khero .attr .who b{color:var(--c-text,#FAF4E9)!important}
 /* 2) بكرة المقاس: عنصر واحد مضغوط (قيمة واحدة ظاهرة داخل حبة) بدل ٣ أرقام طايرة */
 #bawWheelRow,header.top #bawWheelRow{height:auto!important;min-height:0!important;max-height:none!important;width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;overflow:visible!important}
 header.top #bawWheelRow .whl,.zoomrow .whl,.bawwhlrow .whl,.bawwhl .whl{
@@ -1640,12 +1640,12 @@ header.top #bawWheelRow .whl .whl-in,.zoomrow .whl .whl-in,.bawwhlrow .whl .whl-
 header.top header.top #bawWheelRow .whl .whl-in>span,.zoomrow .whl .whl-in>span,.bawwhlrow .whl .whl-in>span,.bawwhl .whl .whl-in>span{height:26px!important;line-height:26px!important;font-size:12.5px!important;opacity:1!important;color:var(--r)!important}
 header.top #bawWheelRow .whl .whl-in>span.on,.zoomrow .whl .whl-in>span.on,.bawwhlrow .whl .whl-in>span.on,.bawwhl .whl .whl-in>span.on{opacity:1!important;transform:none!important;color:var(--r)!important;-webkit-text-fill-color:currentColor!important}
 header.top #bawWheelRow .whl .whl-in>span,.zoomrow .whl .whl-in>span,.bawwhlrow .whl .whl-in>span,.bawwhl .whl .whl-in>span{color:#1F1B18!important;-webkit-text-fill-color:#1F1B18!important;opacity:1!important}
-html[data-theme=dark] header.top #bawWheelRow .whl .whl-in>span,html[data-theme=dark] .zoomrow .whl .whl-in>span{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
-html[data-theme=dark] header.top #bawWheelRow .whl,html[data-theme=dark] .zoomrow .whl{background:#241d17!important;border-color:rgba(232,201,138,.45)!important}
-html[data-theme=dark] header.top #bawWheelRow .whl .whl-in>span.on,html[data-theme=dark] .zoomrow .whl .whl-in>span.on{color:#e5bd6a}
+html[data-theme=dark] header.top #bawWheelRow .whl .whl-in>span,html[data-theme=dark] .zoomrow .whl .whl-in>span{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+html[data-theme=dark] header.top #bawWheelRow .whl,html[data-theme=dark] .zoomrow .whl{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
+html[data-theme=dark] header.top #bawWheelRow .whl .whl-in>span.on,html[data-theme=dark] .zoomrow .whl .whl-in>span.on{color:var(--c-text,#FAF4E9)}
 /* 3) العارض: تاريخ، صورة، (نص)، ثم الحفظ والتنزيل والمشاركة والعرض الكامل */
 .capdate{font-family:'KapsPlex',sans-serif;font-size:1rem;font-weight:700;color:var(--r);text-align:center;margin:2px 0 10px}
-html[data-theme=dark] .capdate{color:#e5bd6a}
+html[data-theme=dark] .capdate{color:var(--c-text,#FAF4E9)}
 #vw .box{overflow:auto;max-width:100%;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:14px;touch-action:pinch-zoom;-webkit-overflow-scrolling:touch}
 #vw img{display:block;margin:0 auto;height:auto;touch-action:pinch-zoom;background:transparent}
 #vw img.pending{opacity:.55}
@@ -1688,17 +1688,17 @@ body.full .cap-text{display:none}
 /* ٢٤ ديسمبر ٢٠٢٦ (أبونا): في الوضع الليلي كان رقم بكرة الحجم «١٠٠٪» غامق على غامق
    (٣١٪… = ١٫٠٣:١) وشرطة زر «رجوع» نبيتي على غامق (١٫٨:١). القواعد دي بترجّعهم فاتحين. */
 html[data-theme="dark"] header.top #bawWheelRow .whl,
-html[data-theme="night"] header.top #bawWheelRow .whl{background:#241d17!important}
+html[data-theme="night"] header.top #bawWheelRow .whl{background:var(--c-surface,#24201E)!important}
 /* السهم اللي باين هو ::after (gold.css بيدّي اللون --g-wine للنبيتي على أبيض).
    في الليل الحبة بقت غامقة، فلازم السهم يبقى ذهبي. السلسلة بنفس قوة gold.css. */
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill::after,
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill::after{
-  color:#E5BD6A!important;-webkit-text-fill-color:#E5BD6A!important}
+  color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill,
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) header.top #backPill{
-  background:#241d17!important;border-color:rgba(229,189,106,.6)!important}
+  background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
 html[data-theme="dark"] #backPill::before,
-html[data-theme="night"] #backPill::before{color:#E5BD6A!important;-webkit-text-fill-color:#E5BD6A!important}
+html[data-theme="night"] #backPill::before{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 </style>
 <script id="darkcontrast-js-20261224">
 /* ٢٤ ديسمبر ٢٠٢٦: سكربت البكرة بيكتب لون غامق inline بـ!important، فالورقة مش قادرة تغلبه.
@@ -1713,7 +1713,7 @@ html[data-theme="night"] #backPill::before{color:#E5BD6A!important;-webkit-text-
    (#E8C98A = ١٠٫٤:١). الوضع النهاري ما اتغيّرش. */
 html[data-theme="dark"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn span,
 html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .kdatebtn span{
-  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+  color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 </style>
 <style id="shape-review-20261226">
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1742,13 +1742,13 @@ html[data-theme="night"] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#
 :root:root:root:root:root:root:root[data-theme="night"] .btn.l,
 :root:root:root:root:root:root:root[data-theme="dark"] .btn.s,
 :root:root:root:root:root:root:root[data-theme="night"] .btn.s{
-  background-color:#241D17!important;background-image:none!important;
-  border-color:rgba(229,189,106,.7)!important;
+  background-color:var(--c-surface,#24201E)!important;background-image:none!important;
+  border-color:var(--c-divider,#493F39)!important;
   box-shadow:0 2px 6px rgba(0,0,0,.35)!important;
-  color:#E5BD6A!important;-webkit-text-fill-color:#E5BD6A!important;
+  color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important;
 }
 :root:root:root:root:root:root:root[data-theme="dark"] .btn svg *,
-:root:root:root:root:root:root:root[data-theme="night"] .btn svg *{stroke:#E5BD6A!important;fill:none!important}
+:root:root:root:root:root:root:root[data-theme="night"] .btn svg *{stroke:var(--c-text,#FAF4E9)!important;fill:none!important}
 
 /* ٢) صف أزرار الشهر: الزرارين بنفس العرض (كان واحد ١٢١ والتاني ١٠٦
       لمجرد إن نصه أطول). */
@@ -1779,11 +1779,11 @@ html body #m .capacts{margin-top:8px!important;margin-bottom:8px!important}
 /* ٥) الليل: «افتح ←» في كارت اليوم كانت شبه سودا على خلفية غامقة (١.٠٣:١)،
       وأيقونة زر القائمة كانت نبيتي غامق على غامق (خطوط مش باينة). */
 html[data-theme="dark"] #m .khero .go,
-html[data-theme="night"] #m .khero .go{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="night"] #m .khero .go{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 html[data-theme="dark"] #m#m#m#m#m#m#m .ktools .kbtn svg *,
-html[data-theme="night"] #m#m#m#m#m#m#m .ktools .kbtn svg *{stroke:#E8C98A!important;fill:none!important}
+html[data-theme="night"] #m#m#m#m#m#m#m .ktools .kbtn svg *{stroke:var(--c-text,#FAF4E9)!important;fill:none!important}
 html[data-theme="dark"] #m .ktools .kbtn,
-html[data-theme="night"] #m .ktools .kbtn{background:#241D17!important;border-color:#D9B36A!important}
+html[data-theme="night"] #m .ktools .kbtn{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
 
 /* ٦) اسم نيافة الأنبا في كارت اليوم: كان جوه صندوق line-height ١٫١ و overflow:hidden
       فبيتقص منه ٤px فوق وتحت. */
@@ -1796,11 +1796,11 @@ html body #m{background:transparent!important}
       — بقى نبيتي زي باقي العناوين. */
 html body #m .kyear .kcnt b{color:#8B0000!important;-webkit-text-fill-color:#8B0000!important}
 html[data-theme="dark"] #m .kyear .kcnt b,
-html[data-theme="night"] #m .kyear .kcnt b{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="night"] #m .kyear .kcnt b{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 /* ٩) في الليل: رابط «الفهرس» في شريط مسار المفضلة كان أسود على خلفية غامقة
       (تباين ١٫٠٨:١) — بقى ذهبي. */
 html[data-theme="dark"] #m .crumb a,
-html[data-theme="night"] #m .crumb a{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="night"] #m .crumb a{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 
 /* ١٠) علامة «مقروء» ✓: كانت ملزوقة على ركن الكارت (٣px والكارت radius ١٦px)،
       وخلفيتها كانت بتتشال فبتبان علامة رمادية باهتة على الحد. بقت جوّه الكارت
@@ -1814,7 +1814,7 @@ html body #m .grid.dgrid .daycard .badge{
 }
 :root:root:root:root:root:root:root[data-theme="dark"] #m .grid.dgrid .daycard .badge,
 :root:root:root:root:root:root:root[data-theme="night"] #m .grid.dgrid .daycard .badge{
-  background:#E8C98A!important;color:#241D17!important;-webkit-text-fill-color:#241D17!important;
+  background:var(--c-surface,#24201E)!important;color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important;
 }
 
 /* ١١) شاشة الكبسولة: التاريخ كان مكتوب مرتين (شريط فوق + عنوان تحت).
@@ -1984,7 +1984,7 @@ html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kyear .kcnt b,html[data-theme="night
 html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .crumb a,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .crumb a{color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
 html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kstat-num,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kstat-num{background:none!important;color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
 html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kallbtn,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kallbtn{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
-html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .grid.dgrid .daycard .badge,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .grid.dgrid .daycard .badge{background:var(--c-action,#FFB5C4)!important;color:#241D17!important;-webkit-text-fill-color:#241D17!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .grid.dgrid .daycard .badge,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .grid.dgrid .daycard .badge{background:var(--c-action,#FFB5C4)!important;color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .whl,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .whl{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
 html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .whl .whl-in>span,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .whl .whl-in>span{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
 html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kback a,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kback a,
@@ -2014,5 +2014,11 @@ html[data-theme="dark"] body .topbar .crumb,html[data-theme="night"] body .topba
 html[data-theme="dark"] body .topbar .crumb a,html[data-theme="night"] body .topbar .crumb a{color:#FFB5C4!important;-webkit-text-fill-color:#FFB5C4!important}
 html[data-theme="dark"] body #aboutBtn,html[data-theme="night"] body #aboutBtn{color:#D0C3B8!important;-webkit-text-fill-color:#D0C3B8!important;background:#24201E!important;border-color:#493F39!important}
 html[data-theme="dark"] body #aboutBtn#aboutBtn,html[data-theme="night"] body #aboutBtn#aboutBtn{color:#D0C3B8!important;-webkit-text-fill-color:#D0C3B8!important;background:#24201E!important;border-color:#493F39!important}
+/* ٢٩ ديسمبر: أزرار «السابقة/التالية» (a.btn) كانت لسه ذهبي #E5BD6A في الليلي — بقت نص v2 زي باقي الأزرار */
+#m#m#m#m#m#m#m#m#m a.btn,#m#m#m#m#m#m#m#m#m a.btn *{color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important}
+#m#m#m#m#m#m#m#m#m a.btn{background:var(--c-surface,#FFFFFF)!important;border:1px solid var(--c-divider,#E5DBD2)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m a.btn,html[data-theme="night"] #m#m#m#m#m#m#m#m#m a.btn,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m a.btn *,html[data-theme="night"] #m#m#m#m#m#m#m#m#m a.btn *{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m a.btn,html[data-theme="night"] #m#m#m#m#m#m#m#m#m a.btn{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
 </style>
 </body></html>

@@ -55,7 +55,7 @@ html[data-theme="dark"] body .bawwhlrow .whl .whl-in>span,
 html[data-theme="night"] body .bawwhlrow .whl .whl-in>span,
 html[data-theme="dark"] body .tzrow.bawwhlrow .whl .whl-in>span,
 html[data-theme="night"] body .tzrow.bawwhlrow .whl .whl-in>span{
-  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
+  color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important;
 }
 
 /* ٢٥ ديسمبر ٢٠٢٦ — «الفهرس» في شريط المسار (main#m > .topbar > .crumb > a) في الوضع
@@ -64,7 +64,7 @@ html[data-theme="dark"] body .topbar .crumb a,
 html[data-theme="night"] body .topbar .crumb a,
 html[data-theme="dark"] body .topbar .crumb,
 html[data-theme="night"] body .topbar .crumb{
-  color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;
+  color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important;
 }
 
 /* ٢٥ ديسمبر ٢٠٢٦ — بكرة حجم الخط على الستارة (header.top): قاعدة index.html بتاعة
