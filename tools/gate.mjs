@@ -224,6 +224,11 @@ async function swChecks(root, a) {
            وupdate-pill — بتتخزن مع كل تطبيق وهي بره نطاقه، فالبوابة ما تعتبرهاش خروج عن النطاق. */
         const SHARED = ['/update-pill.js', '/boot-guard.js', '/build-watch.js', '/vcons.css'];
         if (SHARED.some((x) => it === x || it.startsWith(x + '?'))) return false;
+        /* ٢٩ ديسمبر ٢٠٢٦: /privacy/ صفحة مشتركة على نفس الأصل — لينك «الخصوصية» في فوتر كل تطبيق،
+           وكل تطبيق بيخزّنها عشان تفتح أوفلاين من جوّاه. برّه نطاق التطبيق بس مش خروج عن النطاق،
+           زي الملفات المشتركة فوق. */
+        const SHARED_PAGES = ['/privacy/'];
+        if (SHARED_PAGES.some((x) => it === x || it.startsWith(x + '?'))) return false;
         return !deps.some((d) => it.startsWith(d));         // أو تبعية مسجّلة
       });
       ok(`${tag}: precache كله جوه نطاقه`, bad.length === 0, bad.join(','));
