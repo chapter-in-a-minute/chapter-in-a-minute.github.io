@@ -86,50 +86,6 @@
   #synroot[data-theme="dark"] .cbchip,#synroot[data-theme="night"] .cbchip{background:#1d343d;color:#ece8dc;border-color:#2f4a55}
   #synroot[data-theme="dark"] a.cbchip,#synroot[data-theme="night"] a.cbchip{color:#7fc1d3}
   #synroot[data-theme="dark"] .sec h2 .si,#synroot[data-theme="dark"] .vn,#synroot[data-theme="dark"] .rdsrc,#synroot[data-theme="night"] .sec h2 .si,#synroot[data-theme="night"] .vn,#synroot[data-theme="night"] .rdsrc{color:#9fb1b6}
-
-  /* ═══ طبقة القالب الجديد (v2) — المرحلة ٥ · M3 · ٢٩ ديسمبر ٢٠٢٦ ═══
-     الشكل بس. التوكنز بترث من /shared/ui/tokens.css جوه الشادو:
-     كانفس #FAF7F1 · نص #241C1A · إجراء #76263A · حد #E5DBD2،
-     وليلي #171514 / #24201E / #FAF4E9 / #FFB5C4. */
-  :host{background:var(--c-canvas,#FAF7F1)}
-  #synroot{color:var(--c-text,#241C1A)}
-  #synroot h1{color:var(--c-text,#241C1A);font-size:26px;line-height:1.5;font-weight:700}
-  #synroot .sub{color:var(--c-secondary,#655852);font-size:16px}
-  #synroot .box{background:var(--c-surface,#fff);border:1px solid var(--c-divider,#E5DBD2);border-radius:12px;box-shadow:none}
-  #synroot .q{background:var(--c-surface,#fff);border:1px solid var(--c-divider,#E5DBD2);color:var(--c-text,#241C1A);font-size:16px;min-height:44px}
-  #synroot .q::placeholder{color:var(--c-secondary,#655852)}
-  #synroot .chip{background:var(--c-surface,#fff);border:1px solid var(--c-divider,#E5DBD2);color:var(--c-text,#241C1A);font-size:16px;font-weight:600;min-height:44px}
-  #synroot .chip[aria-pressed="true"]{background:var(--c-action,#76263A);border-color:var(--c-action,#76263A);color:#fff}
-  #synroot a.card{background:var(--c-surface,#fff);border:1px solid var(--c-divider,#E5DBD2);border-radius:12px;box-shadow:none;color:var(--c-text,#241C1A)}
-  #synroot a.card .nm{color:var(--c-text,#241C1A);font-size:17px;font-weight:600;line-height:1.6}
-  #synroot a.card .dy{color:var(--c-secondary,#655852);font-size:14px}
-  #synroot a.card .ct{color:var(--c-secondary,#655852);font-size:14px}
-  #synroot .more{background:transparent;border:1px solid var(--c-divider,#E5DBD2);color:var(--c-action,#76263A);font-weight:600}
-  #synroot .back{color:var(--c-action,#76263A);border:1px solid var(--c-divider,#E5DBD2);border-radius:999px;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;text-decoration:none;font-size:16px;font-weight:600}
-  #synroot .hero{background:var(--c-surface,#fff);color:var(--c-text,#241C1A);border:1px solid var(--c-divider,#E5DBD2);border-radius:12px;box-shadow:none}
-  #synroot .hero h2{color:var(--c-text,#241C1A);font-size:21px}
-  #synroot .hero .day,#synroot .hero .kind{color:var(--c-secondary,#655852);background:transparent;border:1px solid var(--c-divider,#E5DBD2)}
-  #synroot .body p{color:var(--c-text,#241C1A);font-size:22px;line-height:1.9}
-  #synroot .src{color:var(--c-secondary,#655852);border-top:1px solid var(--c-divider,#E5DBD2);font-size:14px}
-  #synroot .ch-hero{background:var(--c-surface,#fff);color:var(--c-text,#241C1A);border:1px solid var(--c-divider,#E5DBD2);border-radius:12px;box-shadow:none;padding:18px 16px;overflow:visible}
-  #synroot .ch-hero .era-tag{color:var(--c-secondary,#655852);font-size:14px;font-weight:600}
-  #synroot .ch-hero h1{color:var(--c-text,#241C1A);font-size:26px;line-height:1.5;font-weight:700;margin:2px 0 10px}
-  #synroot .cbchip{background:transparent;border:1px solid var(--c-divider,#E5DBD2);color:var(--c-secondary,#655852);font-size:14px;font-weight:500;min-height:32px;display:inline-flex;align-items:center;padding:2px 12px}
-  #synroot a.cbchip{color:var(--c-action,#76263A);border-color:var(--c-action,#76263A)}
-  #synroot .tab{background:var(--c-surface,#fff);border:1px solid var(--c-divider,#E5DBD2);color:var(--c-text,#241C1A);font-size:16px;font-weight:600;min-height:44px}
-  #synroot .tab[aria-current="true"]{background:var(--c-selected,#F4E6E9);border-color:var(--c-action,#76263A);color:var(--c-action,#76263A)}
-  #synroot .sec h2{color:var(--c-text,#241C1A);font-size:21px;font-weight:700}
-  #synroot .sec h2 .si{color:var(--c-secondary,#655852);font-size:14px;font-weight:500}
-  #synroot .sec h2::after{background:var(--c-divider,#E5DBD2)}
-  #synroot .facts{background:var(--c-surface,#fff);border:1px solid var(--c-divider,#E5DBD2);border-radius:12px;box-shadow:none}
-  #synroot .fact{border-top:1px solid var(--c-divider,#E5DBD2)}
-  #synroot .fact .l{color:var(--c-secondary,#655852);font-size:14px;font-weight:600}
-  #synroot .fact .v{color:var(--c-text,#241C1A);font-size:22px;line-height:1.9}
-  #synroot .story p{color:var(--c-text,#241C1A);font-size:22px;line-height:1.9}
-  #synroot .vn,#synroot .rdsrc{color:var(--c-secondary,#655852)}
-  #synroot .empty{color:var(--c-secondary,#655852)}
-  #synroot :focus-visible{outline:3px solid var(--c-focus,#005D89);outline-offset:2px;border-radius:8px}
-  @media (prefers-reduced-motion:reduce){#synroot *{transition-duration:0s!important}}
   `;
   function host(){
     if (ROOT) return ROOT;
@@ -147,7 +103,7 @@
     var t = document.documentElement.getAttribute('data-theme') || document.body.getAttribute('data-theme') || '';
     if (el) { if (t) el.setAttribute('data-theme', t); else el.removeAttribute('data-theme'); }
     var h = document.getElementById('synsec');
-    if (h) h.style.background = (t === 'dark' || t === 'night') ? 'var(--c-canvas,#171514)' : 'var(--c-canvas,#FAF7F1)';
+    if (h) h.style.background = (t === 'dark' || t === 'night') ? '#0c171c' : '#f5efe3';
   }
   if (window.MutationObserver) {
     new MutationObserver(syncTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','class']});

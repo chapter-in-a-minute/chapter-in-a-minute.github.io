@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl" data-theme="light" data-ui="v2" data-cu-app="saints"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c">
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كل الشخصيات — السنة الكاملة</title><meta name="description" content="كل الشخصيات: 2425 شخصية من الكتاب المقدس و860 ذكرى من السنكسار في فهرس واحد."><meta name="theme-color" content="#0e3440"><meta name="app-build" content="saints-20261229-115142"><link rel="stylesheet" href="2-style-4.css?v=20261226-1910">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كل الشخصيات — السنة الكاملة</title><meta name="description" content="كل الشخصيات: 2425 شخصية من الكتاب المقدس و860 ذكرى من السنكسار في فهرس واحد."><meta name="theme-color" content="#0e3440"><meta name="app-build" content="saints-20261229-1646"><link rel="stylesheet" href="2-style-4.css?v=20261226-1910">
 <link rel="stylesheet" href="bc.css?v=20261226-1910"><script>(function(){var M={},i;for(i=1;i<=13;i++)M['d-m'+i+'.json']=(i+4)+'-d-m'+i+'.json';for(i=1;i<=9;i++)M['d-c'+i+'.json']=(i+17)+'-d-c'+i+'.json';M['d-chars.json']='3-d-chars.json';M['d-syn.json']='4-d-syn.json';var LK='1-d-links.json',f=window.fetch,P=null;function L(){if(!P)P=f(LK).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}});return P;}window.fetch=function(u,o){var s=String(u),c=/d-chars\.json$/.test(s),y=/d-syn\.json$/.test(s),t=s,k;for(k in M){if(s.slice(-k.length)===k){t=s.slice(0,s.length-k.length)+M[k];break;}}if(!c&&!y)return f(t,o);return Promise.all([f(t,o),L()]).then(function(r){var q=r[0];if(!q.ok)return q;var l=r[1]||{};return q.json().then(function(d){if(y){d.forEach(function(e){var v=l[e.id];if(v&&!e.c){e.c=v.c||(v.cs&&v.cs[0])||'';if(v.cs)e.cs=v.cs;}});}else{var a={};Object.keys(l).forEach(function(i){var v=l[i];(v.cs||[v.c]).forEach(function(k){(a[k]=a[k]||[]).push(v.d);});});d.forEach(function(x){var g=a[x.id];if(g){x.days=x.days||[];g.forEach(function(z){if(x.days.indexOf(z)<0)x.days.push(z);});}});}return new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}});});});};})();</script><link rel="manifest" href="manifest.webmanifest">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <script src="/boot-guard.js" defer></script>
@@ -124,94 +124,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 </style>
 <link rel="stylesheet" href="/shared/ui/curtain-unified.css?v=cu2-20261225-0355">
 <script src="/shared/ui/curtain-unified.js?v=cu9-20261225-2110" defer></script>
-<style id="saints-v2-shell">
-/* ═══ القالب الجديد (v2) — المرحلة ٥ · M3 · ٢٩ ديسمبر ٢٠٢٦ ═══
-   الشكل بس: كانفس #FAF7F1 · نص #241C1A · إجراء #76263A · حد #E5DBD2،
-   وليلي #171514 / #24201E / #FAF4E9 / #FFB5C4. مفيش أي لمس لنص أو محتوى. */
-:root{
-  --bg:var(--c-canvas,#FAF7F1);--surface:var(--c-surface,#fff);--card:var(--c-surface,#fff);
-  --ink:var(--c-text,#241C1A);--ink2:var(--c-secondary,#655852);--line:var(--c-divider,#E5DBD2);
-  --brand:var(--c-masthead,#672035);--brand2:var(--c-action,#76263A);
-  --gold:var(--c-action,#76263A);--goldsoft:var(--c-selected,#F4E6E9);--chip:var(--c-selected,#F4E6E9);
-}
-html,body{background:var(--c-canvas,#FAF7F1)!important}
-html[data-theme="dark"],html[data-theme="night"]{background:var(--c-canvas,#171514)!important}
-html[data-theme="dark"] body,html[data-theme="night"] body{background:var(--c-canvas,#171514)!important;color:var(--c-text,#FAF4E9)!important}
-/* الترويسة العنابي */
-#saintsbar{background:var(--c-masthead,#672035)!important;color:var(--c-on-masthead,#FFF9F2)!important}
-/* الستارة الموحّدة (shared/ui/curtain-unified.css) بتحطّ background-color بالـ!important
-   بمحدّد html[data-cu-app] #saintsbar — فليل بتبقى #241C17 بدل نبيتي التوكنز #421A26.
-   نفس درجة التحديد + بعدها في الترتيب = التوكنز هي اللي تكسب. */
-html[data-cu-app="saints"]{--cu-bg:var(--c-masthead,#672035)}
-html[data-cu-app="saints"][data-theme="dark"],html[data-cu-app="saints"][data-theme="night"]{--cu-bg:var(--c-masthead,#421A26)}
-#saintsbar #saintsTitle,#saintsbar #saintsBack,#saintsbar #saintsMode{color:var(--c-on-masthead,#FFF9F2)!important}
-#saintsbar #saintsBack{border-color:rgba(255,249,242,.55)!important}
-/* شريط البحث */
-#saintsSearch{background:var(--c-canvas,#FAF7F1)!important;border-bottom:1px solid var(--c-divider,#E5DBD2)!important}
-#ssrQ{border:1px solid var(--c-divider,#E5DBD2)!important;background:var(--c-surface,#fff)!important;color:var(--c-text,#241C1A)!important;font-size:16px!important}
-#ssrQ::placeholder{color:var(--c-secondary,#655852)!important}
-html[data-theme="dark"] #ssrQ,html[data-theme="night"] #ssrQ{background:var(--c-surface,#24201E)!important;color:var(--c-text,#FAF4E9)!important;border-color:var(--c-divider,#493F39)!important}
-/* لوحة النتايج */
-#ssrPanel{background:var(--c-canvas,#FAF7F1)!important;color:var(--c-text,#241C1A)!important}
-html[data-theme="dark"] #ssrPanel,html[data-theme="night"] #ssrPanel{background:var(--c-canvas,#171514)!important;color:var(--c-text,#FAF4E9)!important}
-/* الارتفاع المحجوز للفهرس كان متظبّط على الشكل القديم (٤٣٢px عند ٣٩٠px)
-   والفهرس بقى ٢٤٧px — الحجز الزيادة كان بيسيب فراغ كبير فوق الأقسام. */
-#allTop{min-height:248px}
-@media (min-width:1024px){#allTop{min-height:920px}}
-body.all-searching #allTop{min-height:0}
-body.all-searching #allTop .all-today{display:none!important}
-body.all-searching #secswitch{display:none!important}
-/* مسح تناسق (٢٩ ديسمبر): عناصر لسه شايلة ألوان الليلي القديمة (تيل/بني دافي)
-   أو خلفيات مسطّحة من search.css — كلها على التوكنز. */
-html[data-theme="dark"] body #allTop .all-today,html[data-theme="night"] body #allTop .all-today{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
-html[data-theme="dark"] body #allTop .all-today .all-d,html[data-theme="night"] body #allTop .all-today .all-d,
-html[data-theme="dark"] body #allTop .all-sum,html[data-theme="night"] body #allTop .all-sum,
-html[data-theme="dark"] body #allTop .all-about .all-credit,html[data-theme="night"] body #allTop .all-about .all-credit,
-html[data-theme="dark"] body #ssrPanel .ssr-rm,html[data-theme="night"] body #ssrPanel .ssr-rm{color:var(--c-secondary,#D0C3B8)!important}
-html[data-theme="dark"] body #allTop .all-today li a,html[data-theme="night"] body #allTop .all-today li a{background:transparent!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important}
-html[data-theme="dark"] body #allTop .all-pill,html[data-theme="night"] body #allTop .all-pill{background:transparent!important;border:1px solid var(--c-divider,#493F39)!important;color:var(--c-secondary,#D0C3B8)!important}
-html[data-theme="dark"] body #allTop .all-clear,html[data-theme="night"] body #allTop .all-clear{color:var(--c-action,#FFB5C4)!important;border-color:var(--c-action,#FFB5C4)!important}
-/* شريحة المصدر في الصف معلومة مش زر — بقت نص ثانوي بإطار حد،
-   فالفلتر المختار فوقها هو الوحيد اللي بيتظلل. */
-#ssrPanel .ssr-rs,#ssrPanel .ssr-rs.syn{background:transparent!important;border:1px solid var(--c-divider,#E5DBD2)!important;color:var(--c-secondary,#655852)!important}
-html[data-theme="dark"] body #ssrPanel .ssr-rs,html[data-theme="night"] body #ssrPanel .ssr-rs,
-html[data-theme="dark"] body #ssrPanel .ssr-rs.syn,html[data-theme="night"] body #ssrPanel .ssr-rs.syn{background:transparent!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-secondary,#D0C3B8)!important}
-html[data-theme="dark"] body #allTop .all-lb,html[data-theme="night"] body #allTop .all-lb,html[data-theme="dark"] body #ssrPanel .ssr-fb,html[data-theme="night"] body #ssrPanel .ssr-fb{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important}
-/* ٢٩ ديسمبر (ملاحظة الناشر): الشريحة المختارة كانت بتتملي بلون الإجراء الصريح
-   (نبيتي نهاري / وردي #FFB5C4 ليلي) — ده كان تقيل ومختلف عن التابات في القالب.
-   بقت نفس لغة التابات: تظليل اختيار + نص وحد بلون الإجراء في الوضعين. */
-#allTop .all-lb[aria-pressed="true"],#ssrPanel .ssr-fb[aria-pressed="true"]{background:var(--c-selected,#F4E6E9)!important;border-color:var(--c-action,#76263A)!important;color:var(--c-action,#76263A)!important}
-#allTop .all-lb[aria-pressed="true"] b,#ssrPanel .ssr-fb[aria-pressed="true"] b{color:var(--c-action,#76263A)!important}
-html[data-theme="dark"] body #allTop .all-lb[aria-pressed="true"],html[data-theme="night"] body #allTop .all-lb[aria-pressed="true"],
-html[data-theme="dark"] body #ssrPanel .ssr-fb[aria-pressed="true"],html[data-theme="night"] body #ssrPanel .ssr-fb[aria-pressed="true"]{background:var(--c-selected,#412832)!important;border-color:var(--c-action,#FFB5C4)!important;color:var(--c-action,#FFB5C4)!important}
-html[data-theme="dark"] body #allTop .all-lb[aria-pressed="true"] b,html[data-theme="night"] body #allTop .all-lb[aria-pressed="true"] b,
-html[data-theme="dark"] body #ssrPanel .ssr-fb[aria-pressed="true"] b,html[data-theme="night"] body #ssrPanel .ssr-fb[aria-pressed="true"] b{color:var(--c-action,#FFB5C4)!important}
-/* كارت «عن التطبيق» (بيتحقن في body) كان بني دافي بعنوان ذهبي */
-html[data-theme="dark"] body section.about-app{background:var(--c-surface,#24201E)!important;border:1px solid var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important}
-html[data-theme="dark"] body section.about-app h2,html[data-theme="dark"] body section.about-app h3{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
-html[data-theme="dark"] body section.about-app p{color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important}
-section.about-app{border:1px solid var(--c-divider,#E5DBD2)}
-html[data-theme="dark"] body #allTop .all-about,html[data-theme="night"] body #allTop .all-about,
-html[data-theme="dark"] body #allTop .all-alpha,html[data-theme="night"] body #allTop .all-alpha{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
-html[data-theme="dark"] body section.about-app.about-app{background:var(--c-surface,#24201E)!important;border:1px solid var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important}
-html[data-theme="dark"] body section.about-app.about-app h2,html[data-theme="dark"] body section.about-app.about-app h3{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
-html[data-theme="dark"] body section.about-app.about-app p{color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important}
-/* توست التحديث (update-pill.js — ملف مشترك بره /saints/) كان تيل قديم */
-#up-toast{background:var(--c-masthead,#672035)!important;color:var(--c-on-masthead,#FFF9F2)!important;border:1px solid rgba(255,249,242,.22)!important}
-/* كارت «عن التطبيق» محتاج تخصيص أعلى: sa8.css/2-style-4.css بيستخدموا :not(#id) ×٣
-   و dark-contrast-fix ×٨ — فبنكسب بالـids (زي idiom الملفات دي نفسها). */
-html[data-theme="dark"] body section.about-app.about-app:not(#z9):not(#z8):not(#z7):not(#z6){background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important}
-html[data-theme="dark"] body section.about-app.about-app:not(#z9):not(#z8):not(#z7):not(#z6) h2,
-html[data-theme="dark"] body section.about-app.about-app:not(#z9):not(#z8):not(#z7):not(#z6) h3{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
-html[data-theme="dark"] body section.about-app.about-app:not(#z9):not(#z8):not(#z7):not(#z6) p,
-html[data-theme="dark"] body section.about-app.about-app:not(#z9):not(#z8):not(#z7):not(#z6) li{color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important}
-/* شريط الأقسام */
-#secswitch{background:var(--c-canvas,#FAF7F1)!important;border-bottom:1px solid var(--c-divider,#E5DBD2)!important}
-#secswitch a{background:var(--c-surface,#fff)!important;border:1px solid var(--c-divider,#E5DBD2)!important;color:var(--c-text,#241C1A)!important;font-size:16px!important;font-weight:600!important;border-radius:999px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;padding:0 16px!important}
-#secswitch a[aria-current="true"],#secswitch a.on{background:var(--c-selected,#F4E6E9)!important;border-color:var(--c-action,#76263A)!important;color:var(--c-action,#76263A)!important}
-html[data-theme="dark"] #secswitch a,html[data-theme="night"] #secswitch a{background:var(--c-surface,#24201E)!important;color:var(--c-text,#FAF4E9)!important;border-color:var(--c-divider,#493F39)!important}
-html[data-theme="dark"] #secswitch a[aria-current="true"],html[data-theme="night"] #secswitch a[aria-current="true"]{background:var(--c-selected,#412832)!important;color:var(--c-action,#FFB5C4)!important;border-color:var(--c-action,#FFB5C4)!important}
-</style></head><body>
+</head><body>
 <script>/* ٢٥ ديسمبر ٢٠٢٦: كلاس الصفحة من أول رسم — كان بيتضاف بعد ١٠ ثوانٍ فيتحرك الشريط ٧٩px (CLS) */(function(){try{var h=location.hash||"";var b=document.body;if(!/^#\/s/.test(h)&&!/^#\/b/.test(h))b.classList.add("all-home");if(/^#\/b/.test(h))b.classList.add("bc-mode");if(/^#\/s/.test(h))b.classList.add("syn-mode");}catch(e){}})();</script><header id="saintsbar" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;padding:6px 8px!important;background:#800020!important;color:#fff!important;position:sticky!important;top:0!important;z-index:30!important">
 <div class="bawwhlrow" id="bawWheelRow" role="group" aria-label="ضبط الكتابة" style="order:1!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important"></div>
 <a id="saintsBack" href="/" aria-label="رجوع" style="order:2!important;flex:0 0 auto!important;margin:0!important;color:#fff!important;text-decoration:none!important;border:1.5px solid #b08a3a!important;border-radius:12px!important;padding:6px 10px!important;font-weight:700!important">رجوع</a>
@@ -259,8 +172,8 @@ html[data-theme="dark"] #saintsMode .i-moon,html.dark #saintsMode .i-moon{displa
 <nav id="secswitch" aria-label="أقسام التطبيق"><a href="#/b/" data-s="b">الكتاب المقدس</a><a href="#/s/" data-s="s">السنكسار</a></nav><div id="app"><div id="boot"><b>كل الشخصيات</b><span>جارٍ التحميل…</span></div></div><div id="bcsec" hidden></div>
 <div id="synsec" hidden></div>
 <div id="ssrPanel"><div class="ssr-meta" id="ssrMeta" role="status" aria-live="polite"></div><div class="ssr-grid" id="ssrGrid"></div><button type="button" id="ssrMore" hidden>المزيد</button><div class="ssr-empty" id="ssrEmpty" hidden></div></div>
-<noscript>يحتاج التطبيق إلى تفعيل جافاسكريبت.</noscript><script src="syn-app.js?v=saints-20261228-2128" defer></script>
-<script src="bc-app.js?v=saints-20261228-2128" defer></script>
+<noscript>يحتاج التطبيق إلى تفعيل جافاسكريبت.</noscript><script src="syn-app.js?v=saints-20261229-1646" defer></script>
+<script src="bc-app.js?v=saints-20261229-1646" defer></script>
 <script src="search.js?v=saints-20261224-m3" defer></script>
 <link rel="stylesheet" href="/shared/ui/wheel.css?v=whl31-20261225-1225">
 <script src="/shared/ui/wheel.js?v=whl31-20261225-1225"></script>
@@ -470,9 +383,9 @@ html[data-theme="dark"] #saintsMode .i-moon,html.dark #saintsMode .i-moon{displa
 }
 </style>
 <style id="dark-contrast-fix">/* dark mode: white surfaces light-mode only; maroon/grey text lightened (same hue) */
-html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important}
-html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app h2,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app h3{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
-html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app p,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app li{color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app{background:#241d17!important;border-color:#3a2f24!important;color:#efe7da!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app h2,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app h3{color:#e6bf5e!important;-webkit-text-fill-color:#e6bf5e!important}
+html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app p,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] section.about-app li{color:#efe7da!important;-webkit-text-fill-color:#efe7da!important}
 html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] .chip:not(.on):not([aria-pressed="true"]),html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] .railb,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] .railb small,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] small,html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] .chip small{color:#e0708f!important;-webkit-text-fill-color:#e0708f!important;background-image:none!important;-webkit-background-clip:border-box!important}
 html[data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"][data-theme="dark"] p{color:#efe7da!important;-webkit-text-fill-color:#efe7da!important}
 </style>
