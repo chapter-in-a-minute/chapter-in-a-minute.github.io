@@ -1025,3 +1025,95 @@ html[data-theme="dark"] .appbar .tbtn.thm .i-moon,
 html[data-theme="night"] .appbar .tbtn.thm .i-moon{display:none!important}
 html[data-theme="dark"] .appbar .tbtn.thm .i-sun,
 html[data-theme="night"] .appbar .tbtn.thm .i-sun{display:block!important}
+
+/* ══════════════════════════════════════════════════════════════════
+   ٢٩ ديسمبر ٢٠٢٦ — خمس تابات الصلاة فوق، تحت الستارة (أمر أبونا):
+   «المفروض فيه خمس تابات متجاورة فوق / المقدمة المزامير الانجيل القطع الختام».
+   التابات في شريط ثابت فوق منطقة القراءة (مش بتسكرول مع النص)، صف واحد دايمًا.
+   الشكل نفس زر «تاب» في التطبيق: خلفية الكارت، إطار ذهبي رفيع، نص ذهبي غامق،
+   والتاب المفتوح غامق — نفس قيم التطبيق (rdpart) مش قيم تطبيق تاني.
+   ══════════════════════════════════════════════════════════════════ */
+#view .br-shell > .rdparts{
+  flex:0 0 auto;
+  margin:0;
+  padding:6px var(--br-gut,16px) 7px;
+  background:var(--br-bg,#f5efe3);
+  border-bottom:1px solid var(--br-line,rgba(36,28,26,.14));
+  box-sizing:border-box;
+}
+#view .br-shell > .rdparts .agprow{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:6px;
+  margin:0;
+}
+#view .br-shell > .rdparts .agprow.agpsvcrow{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:0 0 6px;
+}
+#view .br-shell > .rdparts button.agptab{
+  font-family:var(--body,"HubPlex",system-ui,-apple-system,"Segoe UI",Tahoma,serif);
+  font-size:13.5px;
+  font-weight:700;
+  color:#7a5410;
+  background:#FFFFFF;
+  border:1.5px solid rgba(169,123,34,.45);
+  border-radius:14px;
+  padding:6px 3px;
+  min-height:44px;
+  min-width:0;
+  width:100%;
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  box-sizing:border-box;
+  box-shadow:none;
+  cursor:pointer;
+  -webkit-text-fill-color:currentColor;
+}
+#view .br-shell > .rdparts button.agptab.on{
+  background:#7c2d2a;
+  color:#fdf6e8;
+  border-color:#7c2d2a;
+}
+/* وضع الليل — نفس قيم التطبيق (p-*) */
+html[data-theme="dark"] #view .br-shell > .rdparts button.agptab,
+html[data-theme="night"] #view .br-shell > .rdparts button.agptab,
+#view .brhost[data-reader][data-theme="dark"] .br-shell > .rdparts button.agptab{
+  color:#d9b36a;
+  background:#2a1a12;
+  border-color:rgba(229,189,106,.4);
+}
+html[data-theme="dark"] #view .br-shell > .rdparts button.agptab.on,
+html[data-theme="night"] #view .br-shell > .rdparts button.agptab.on,
+#view .brhost[data-reader][data-theme="dark"] .br-shell > .rdparts button.agptab.on{
+  background:#d9b36a;
+  color:#241d16;
+  border-color:#d9b36a;
+}
+@media (max-width:359px){
+  #view .br-shell > .rdparts{padding:4px 8px 5px}
+  #view .br-shell > .rdparts .agprow{gap:3px}
+  #view .br-shell > .rdparts button.agptab{font-size:12px;min-height:40px;padding:5px 2px;border-radius:12px}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ٢٩ ديسمبر ٢٠٢٦ — كروت الساعات في الرئيسية بلا أرقام (أمر أبونا):
+   «الغى الارقام من هذة التابات ويكون مثلاً: صلاة باكر / صلاة الساعة الثالثة /
+   صلاة نصف الليل». الاسم الكامل هو محتوى الكارت، متوسّط أفقيًا ورأسيًا،
+   ومفيش فراغ ميت مكان الدايرة.
+   ══════════════════════════════════════════════════════════════════ */
+a.door.g{padding:10px 4px;min-height:74px}
+a.door.g .dt{display:flex;align-items:center;justify-content:center;width:100%;align-self:stretch}
+a.door.g .dt b{font-size:12.5px;line-height:1.45;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+.doors.c4 a.door.g{min-height:76px;padding:10px 3px}
+.doors.c4 a.door.g .dt b{font-size:12.5px}
+@media (max-width:359px){
+  a.door.g,.doors.c4 a.door.g{min-height:62px;padding:9px 6px}
+  a.door.g .dt b{font-size:14px;line-height:1.45}
+  .doors.c4 a.door.g .dt b{font-size:14px}
+}

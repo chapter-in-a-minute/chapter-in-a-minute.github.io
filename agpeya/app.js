@@ -339,12 +339,13 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var parts = sec.parts || [];
     var cols = parts.length === 8 ? 4 : (parts.length === 10 ? 5 : 3);
     var h = '<div class="doors c' + cols + '">';
-    parts.forEach(function (p, i) {
+    parts.forEach(function (p) {
       var href = '#/r/' + sec.id + '/' + p.id + '/0';
-      var sub = '';
+      /* ٢٩ ديسمبر ٢٠٢٦ — أبونا: «الغى الارقام من هذة التابات ويكون مثلاً:
+         صلاة باكر / صلاة الساعة الثالثة / صلاة نصف الليل». الكارت بقى الاسم
+         الكامل بس، متوسّط في وسط الكارت، ومفيش دايرة رقم ولا فراغ مكانها. */
       h += '<a class="door g" href="' + href + '" title="' + escQ(p.title) + '">' +
-        '<span class="dn">' + (i + 1) + '</span>' +
-        '<span class="dt"><b>' + esc(shortName(p.title)) + '</b>' + sub + '</span></a>';
+        '<span class="dt"><b>' + esc(p.title) + '</b></span></a>';
     });
     return h + '</div>';
   }
@@ -678,16 +679,25 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (p && p.catch) p.catch(function () { });   /* iOS بيمنع قبل أول لمسة: نسكت وخلاص */
   }
 
-  /* ---- أقسام صفحة الصلاة: أقسام كتاب الأجبية السبعة (٢٥ ديسمبر ٢٠٢٦) ----
-     الأقسام بقت جاية من الداتا نفسها (حقل p في data/agpeya.json) بدل ما تتخمّن
-     من العناوين: مقدمة · قراءات · مزامير · الإنجيل · القطع · الإيمان · الختام.
+  /* ---- أقسام صفحة الصلاة: خمس تابات متجاورة فوق (٢٩ ديسمبر ٢٠٢٦) ----
+     أبونا: «المفروض فيه خمس تابات متجاورة فوق / المقدمة المزامير الانجيل القطع الختام».
+     الداتا فيها سبع أقسام (حقل p في data/agpeya.json): مقدمة · قراءات · مزامير ·
+     الإنجيل · القطع · الإيمان · الختام. القراءات بتيجي قبل المزامير فبتتقري مع
+     المقدمة، والإيمان بييجي بعد القطع فبيتقري مع الختام: خمس تابات بالظبط،
+     وترتيب الصفحات ونصوصها الطقسية زي ما هي بالحرف — تجميع عرض بس، مفيش نقل صفحة.
      وخدمات نصف الليل التلاتة جاية من حقل s. لو الداتا القديمة اتحمّلت (مفيش p)
-     بترجع نفس الطريقة القديمة زي ما هي. */
-  var PART_LABELS = {
-    intro: 'مقدمة', read: 'قراءات', psalms: 'مزامير', gospel: 'الإنجيل',
-    cut: 'القطع', creed: 'الإيمان', close: 'الختام'
+     بترجع نفس الطريقة القديمة، وبتطلع بنفس الخمس تابات. */
+  var PART_GROUP = {
+    intro: 'intro', read: 'intro',
+    psalms: 'psalms',
+    gospel: 'gospel',
+    cut: 'cut',
+    creed: 'close', close: 'close'
   };
-  var PART_ORDER = ['intro', 'read', 'psalms', 'gospel', 'cut', 'creed', 'close'];
+  var PART_LABELS = {
+    intro: 'المقدمة', psalms: 'المزامير', gospel: 'الإنجيل', cut: 'القطع', close: 'الختام'
+  };
+  var PART_ORDER = ['intro', 'psalms', 'gospel', 'cut', 'close'];
   function hasPartData(pages, from, to) {
     for (var q = from; q <= to; q++) { if (pages[q] && pages[q].p) return true; }
     return false;
@@ -700,7 +710,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     if (hasPartData(pages, from, to)) {
       var dout = [], cur = null, k, key;
       for (k = from; k <= to; k++) {
-        key = pages[k].p || (cur ? cur.key : 'intro');
+        key = pages[k].p ? (PART_GROUP[pages[k].p] || 'intro') : (cur ? cur.key : 'intro');
         if (!cur || cur.key !== key) {
           cur = { key: key, title: PART_LABELS[key] || 'الصفحات', from: k, to: k };
           dout.push(cur);
@@ -723,11 +733,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     var introEnd = (firstPsalm > -1 ? firstPsalm - 1 : psalmEnd);
     var out = [];
     var push = function (title, a, b) { if (a <= b) out.push({ title: title, from: a, to: b }); };
-    push('مقدمة', from, introEnd);
-    push('مزامير', introEnd + 1, psalmEnd);
-    if (firstGospel > -1) push('الإنجيل', firstGospel, (firstCut > -1 ? firstCut - 1 : to));
-    if (firstCut > -1) push('القطع', firstCut, lastCut);
-    if (lastCut > -1) push('الختام', lastCut + 1, to);
+    push(PART_LABELS.intro, from, introEnd);
+    push(PART_LABELS.psalms, introEnd + 1, psalmEnd);
+    if (firstGospel > -1) push(PART_LABELS.gospel, firstGospel, (firstCut > -1 ? firstCut - 1 : to));
+    if (firstCut > -1) push(PART_LABELS.cut, firstCut, lastCut);
+    if (lastCut > -1) push(PART_LABELS.close, lastCut + 1, to);
     if (!out.length) out.push({ title: 'الصفحات', from: from, to: to });
     return out;
   }
@@ -766,17 +776,23 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   function renderParts() {
     var box = document.getElementById('rdparts');
     if (!box || !RD) return;
+    /* ٢٩ ديسمبر ٢٠٢٦: في سطح القراءة الجديد (BAReader) التابات بقت شريط ثابت تحت
+       الستارة وبكلاسها الخاص (agptab) عشان تاخد مقاسات التطبيق نفسه من غير ما
+       تتأثر بقواعد المسار القديم المضغوطة (rdpart). المسار القديم زي ما هو. */
+    var inBR = !!(box.closest && box.closest('.br-shell'));
+    var rowCls = inBR ? 'agprow' : 'rdpartrow';
+    var btnCls = inBR ? 'agptab' : 'rdpart';
     var h = '';
     if (RD.svcs && RD.svcs.length > 1) {
-      h += '<div class="rdpartrow rdsvcrow">';
+      h += '<div class="' + rowCls + (inBR ? ' agpsvcrow' : ' rdsvcrow') + '">';
       RD.svcs.forEach(function (s, k) {
-        h += '<button type="button" class="rdpart' + (k === RD.svc ? ' on' : '') + '" data-rd="svc" data-svc="' + k + '">' + esc(s.title) + '</button>';
+        h += '<button type="button" class="' + btnCls + (k === RD.svc ? ' on' : '') + '" data-rd="svc" data-svc="' + k + '">' + esc(s.title) + '</button>';
       });
       h += '</div>';
     }
-    h += '<div class="rdpartrow">';
+    h += '<div class="' + rowCls + '">';
     (RD.parts || []).forEach(function (p, k) {
-      h += '<button type="button" class="rdpart' + (k === RD.pi ? ' on' : '') + '" data-rd="part" data-pi="' + k + '">' + esc(p.title) + '</button>';
+      h += '<button type="button" class="' + btnCls + (k === RD.pi ? ' on' : '') + '" data-rd="part" data-pi="' + k + '">' + esc(p.title) + '</button>';
     });
     h += '</div>';
     box.innerHTML = h;
@@ -953,6 +969,22 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
       onPrev: function () { readerGo(-1); },
       onNext: function () { readerGo(1); }
     });
+    /* ٢٩ ديسمبر ٢٠٢٦ — تابات الصلاة الخمس تحت الستارة مباشرةً:
+       شريط ثابت فوق منطقة القراءة (مش بيسكرول مع النص)، صف واحد دايمًا،
+       وكل تاب بيفتح القسم بتاعه. شريط التصفح الداخلي (السابق · التالي · الفهرس)
+       في مكانه تحت، جوّه كل قسم زي ما هو. */
+    try {
+      var shell = host.querySelector('.br-shell');
+      if (shell && !document.getElementById('rdparts')) {
+        var strip = document.createElement('div');
+        strip.className = 'rdparts';
+        strip.id = 'rdparts';
+        strip.setAttribute('role', 'group');
+        strip.setAttribute('aria-label', 'أقسام الصلاة');
+        var anchor = shell.querySelector('.br-orient') || shell.querySelector('#br-scroll');
+        shell.insertBefore(strip, anchor || null);
+      }
+    } catch (e) { }
     return true;
   }
 
