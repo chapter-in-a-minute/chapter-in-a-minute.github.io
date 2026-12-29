@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261228-2128">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261230-0010">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -577,6 +577,41 @@ html body .ed-hdr .ed-theme{width:32px!important;height:32px!important;min-heigh
 @media (max-width:389px){.dw-spins>#dwDate{zoom:.82!important}}
 @media (max-width:360px){.dw-spins>#dwDate{zoom:.76!important}}
 @media (max-width:340px){.dw-spins>#dwDate{zoom:.70!important}}
+</style>
+
+<style id="ed-write-wide-20261230">
+/* ===== ٣٠ ديسمبر ٢٠٢٦ — ملاحظات أبونا على صفحة الكتابة في صياغة =====
+   ١) شيل الصناديق/الشرايط اللي على جنبي صفحة الكتابة (الإطار الخارجي والهوامش الجانبية).
+   ٢) مساحة الكتابة تاخد عرض الشاشة تقريبًا.
+   ٣) خط نص الكبسولة درجة واحدة أقل (22.8 ← 21.6).
+   ما بيمسّش شكل الكبسولة المصدَّرة (الكانفاس) ولا باقي الصفحة. */
+
+/* ١) خط الكتابة: درجة واحدة أقل */
+html body #text{font-size:21.6px!important}
+
+/* ٢) الموبايل والآيباد (عمود واحد): الكتابة بعرض الشاشة، مفيش صندوق برّاها */
+@media (max-width:860px){
+  html body .wrap:not(header .wrap){
+    margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    padding:2px 4px 10px!important;background:transparent!important}
+  html body .grid{gap:8px!important}
+  html body .grid>div:first-child>.card{
+    margin:0!important;padding:6px 6px 8px!important;border-radius:14px!important;
+    border:1px solid #D9B978!important;box-shadow:none!important;background:#FFFFFF!important}
+  html[data-theme="dark"] body .grid>div:first-child>.card{
+    border-color:#3A2F24!important;background:#241D17!important}
+  html body #text{
+    width:100%!important;max-width:none!important;border-radius:10px!important;
+    padding:8px 8px 10px!important;min-height:50vh!important;
+    font-size:21.6px!important;line-height:1.85!important}
+  html body .dw-spins{padding-inline:2px!important}
+}
+
+/* ٣) الشاشات الكبيرة: نفس درجة الخط، وحشو أقل في كارت الكتابة */
+@media (min-width:861px){
+  html body .grid>div:first-child>.card{padding:12px 12px 14px!important}
+  html body #text{font-size:21.6px!important;min-height:clamp(240px,34vh,400px)!important}
+}
 </style>
 </head>
 <body>
