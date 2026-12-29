@@ -219,25 +219,3 @@ html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view
 html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th{color:#E8C98A!important}
 html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-ct,
 html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th{color:#E8C98A!important}
-
-/* ── ٨) زر «طباعة» وشرائح المقاس (نفس قيم المناسبات) ──────────── */
-.bd-shead{display:flex;align-items:flex-start;gap:8px;flex-wrap:nowrap;margin:0 0 4px}
-.bd-shead .bd-title{flex:1 1 auto;min-width:0;margin:0}
-.bd-prbtn{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto;
-  border:2px solid var(--k-gold);background:var(--k-card);color:var(--k-maroon);border-radius:999px;
-  padding:7px 15px;min-height:38px;font-family:var(--k-head);font-weight:800;font-size:13.5px;line-height:1.2;
-  text-decoration:none;box-shadow:0 1px 2px rgba(20,40,50,.05);cursor:pointer}
-.bd-prbtn:active{transform:scale(.985)}
-.bd-prbtn svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.bd-print{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 8px;margin:0 0 12px}
-.bd-print .psz{border:2px solid var(--k-card-line);background:var(--k-card);color:var(--k-ink);border-radius:999px;
-  padding:6px 12px;min-height:34px;font-family:var(--k-head);font-weight:700;font-size:12px;line-height:1.1;
-  letter-spacing:.2px;cursor:pointer}
-.bd-print .psz.on{border-color:var(--k-gold);background:#F3E6C4;color:#7A5410}
-html[data-theme="night"] .bd-prbtn,html[data-theme="dark"] .bd-prbtn{background:#1A2321;color:#E8A3AE;border-color:var(--k-gold)}
-html[data-theme="night"] .bd-print .psz,html[data-theme="dark"] .bd-print .psz{background:#1A2321;color:#ECE8DC;border-color:#D8B36A}
-html[data-theme="night"] .bd-print .psz.on,html[data-theme="dark"] .bd-print .psz.on{background:#2C231B;color:#E8C98A;border-color:#D9B36A}
-@media (max-width:340px){
-  .bd-prbtn{padding:7px 12px;font-size:12.5px}
-  .bd-print .psz{padding:6px 9px;font-size:11.5px}
-}
