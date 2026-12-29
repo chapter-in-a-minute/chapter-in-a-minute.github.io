@@ -165,8 +165,6 @@
   var I_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>';
   var I_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.4 4.3 8.3 3.8 5 3.9v14.3c3.3-.1 5.4.4 7 1.6 1.6-1.2 3.7-1.7 7-1.6V3.9c-3.3-.1-5.4.4-7 1.6Z"/><path d="M12 5.5v14.3"/></svg>';
   var I_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>';
-  /* ٢٩ ديسمبر ٢٠٢٦: أيقونة الطباعة — نفس شكل الأيقونة اللي في «عظات يومية» و«عظات المناسبات» */
-  var I_PRINT = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9V3.8h11V9"/><path d="M6.5 17.5H4.2A1.7 1.7 0 0 1 2.5 15.8v-4.6A1.7 1.7 0 0 1 4.2 9.5h15.6a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7h-2.3"/><path d="M6.5 14h11v6.2h-11z"/></svg>';
 
   function curtain(sub) {
     var s = settings();
@@ -200,58 +198,6 @@
       
       '<button class="tbtn df-tb" type="button" data-act="night" aria-label="تغيير الوضع">' + (document.documentElement.getAttribute('data-theme')==='night' ? I_SUN : I_MOON) + '</button>' +
       '</div>';
-  }
-
-  /* ---------- ٢٩ ديسمبر ٢٠٢٦: الطباعة ----------
-     طلب أبونا: الدفاعيات على مستوى «عظات يومية» و«عظات المناسبات».
-     الاتنين فيهم حبّة «طباعة» + مقاسات A6 · A5 · A4 · Letter في شاشة العظة،
-     والورق بيتطبع بالمقاس المختار. هنا نفس الشكل ونفس المقاسات،
-     والطباعة من نفس الصفحة بـ@page بدل تاب جديد. */
-  var K_PRINT = 'dfa.print', PSZ = ['A6', 'A5', 'A4', 'Letter'];
-  function printSize() { var v = load(K_PRINT, 'A4'); return PSZ.indexOf(v) < 0 ? 'A4' : v; }
-  function setPageSize(sz) {
-    var st = document.getElementById('df-page');
-    if (!st) { st = document.createElement('style'); st.id = 'df-page'; document.head.appendChild(st); }
-    st.textContent = '@page{size:' + sz + ';margin:10mm}';
-  }
-  /* ٢٩ ديسمبر ٢٠٢٦: الستارة والزرايب بتتبني بأنماط inline بـ!important من curtain-unified.js،
-     فالـCSS لوحده مش قادر يخفيها في الطباعة — بنخفيها بالجافاسكريبت قبل الطباعة وبنرجّعها بعدها. */
-  var PR_HIDDEN = [];
-  function printHide(on) {
-    if (on) {
-      ['.df-bar', '.dfm-fab', '#up-toast', '#v7top', '#v7z', '.df-print', '.df-about', '.df-foot',
-        '#df-next-slot', '.notesbox', '.df-cross'].forEach(function (sel) {
-          var el = document.querySelector(sel);
-          if (el && !el.hasAttribute('data-pr-hide')) {
-            el.setAttribute('data-pr-hide', el.style.display || '');
-            el.style.setProperty('display', 'none', 'important');
-            PR_HIDDEN.push(el);
-          }
-        });
-    } else {
-      PR_HIDDEN.forEach(function (el) {
-        var prev = el.getAttribute('data-pr-hide');
-        el.removeAttribute('data-pr-hide');
-        if (prev) el.style.setProperty('display', prev, 'important');
-        else el.style.removeProperty('display');
-      });
-      PR_HIDDEN = [];
-    }
-  }
-  window.addEventListener('beforeprint', function () { printHide(true); });
-  window.addEventListener('afterprint', function () { printHide(false); });
-
-  function printBar() {
-    var cur = printSize(), b = '';
-    b += '<div class="df-print">';
-    b += '<button class="df-prbtn" type="button" data-print="1" aria-label="طباعة البند">' + I_PRINT + '<span>طباعة</span></button>';
-    b += '<div class="df-psz" role="group" aria-label="مقاس الورق">';
-    PSZ.forEach(function (p) {
-      var on = (p === cur);
-      b += '<button type="button" class="df-pszb' + (on ? ' on' : '') + '" data-psz="' + p + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + p + '</button>';
-    });
-    b += '</div></div>';
-    return b;
   }
 
   /* ---------- home ---------- */
@@ -441,9 +387,6 @@
         if (org && org.item && org.item !== location.hash) org = null;
       }
       var h = appbar(it.title, ref, (org && org.route) ? org.route : '#/', '<button class="tbtn df-tb df-mk' + (isMarked(id) ? ' on' : '') + '" type="button" data-mark="' + esc(id) + '" aria-label="علامة">★</button>', true);
-      h += printBar();
-      /* ٢٩ ديسمبر ٢٠٢٦: عنوان البند ومرجعه يظهروا في الورقة المطبوعة بس (الشاشة عندها الستارة) */
-      h += '<h1 class="df-prtitle">' + esc(it.title) + '</h1><p class="df-prsub">' + esc(ref) + '</p>';
       h += '<article class="df-art">';
       if (it.new) h += '<div class="df-newline">★ بند جديد — أُضيف في مراجعة ' + esc(it.added || '17 ديسمبر 2026') + '</div>';
 
@@ -997,27 +940,6 @@
     VIEW.querySelectorAll('[data-go]').forEach(function (b) {
       b.onclick = function () { location.hash = b.getAttribute('data-go'); };
     });
-    /* ٢٩ ديسمبر ٢٠٢٦: مقاس الورق وزر الطباعة (نفس اللي في «عظات يومية» و«عظات المناسبات») */
-    VIEW.querySelectorAll('[data-psz]').forEach(function (b) {
-      b.onclick = function () {
-        var p = b.getAttribute('data-psz');
-        try { localStorage.setItem(K_PRINT, p); } catch (e) { }
-        VIEW.querySelectorAll('[data-psz]').forEach(function (x) {
-          var on = (x === b);
-          x.classList.toggle('on', on);
-          x.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-      };
-    });
-    var prb = VIEW.querySelector('[data-print]');
-    if (prb) {
-      prb.onclick = function () {
-        setPageSize(printSize());
-        printHide(true);
-        setTimeout(function () { window.print(); }, 40);
-        setTimeout(function () { printHide(false); }, 1200);
-      };
-    }
     var tr = VIEW.querySelector('.df-toprow');
     if (tr) {
       var onScroll = function () { tr.classList.toggle('is-stuck', (window.scrollY || 0) > 8); };
