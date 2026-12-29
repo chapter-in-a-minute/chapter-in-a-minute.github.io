@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2" data-cu-app="kapsulat"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261229-0615">
+<meta name="app-build" content="kapsulat-20261229-134441">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -624,7 +624,7 @@ html[data-theme="dark"] [tabindex]:focus-visible,html[data-theme="dark"] [role="
 </style>
 <link rel="stylesheet" href="gold.css?v=whlcompact-20261224">
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1420">
-<link rel="stylesheet" href="/kapsulat/kp8.css?v=kapsulat-20261221-154045">
+<link rel="stylesheet" href="/kapsulat/kp8.css?v=kapsulat-20261229-v2">
 <link rel="stylesheet" href="/kapsulat/kp9.css?v=kapsulat-20261221-154045"><link rel="stylesheet" href="/kapsulat/kp10.css?v=kapsulat-20261224-011708">
 
 <link rel="stylesheet" href="/shared/ui/curtain-unified.css?v=cu2-20261225-0355">
@@ -1820,5 +1820,199 @@ html body #m .grid.dgrid .daycard .badge{
 /* ١١) شاشة الكبسولة: التاريخ كان مكتوب مرتين (شريط فوق + عنوان تحت).
       اتشال الشريط العلوي اللي كان فيه «ديسمبر ٢٠٢٦» وسيبنا العنوان،
       فبقى تاريخ واحد. (شريط «صور أخرى» للصور بلا تاريخ فضل زي ما هو.) */
+</style>
+<style id="kaps-v2">
+/* ═══ القالب الجديد (v2) — المرحلة ٥ · M4 «كبسولات روحية» · ٢٩ ديسمبر ٢٠٢٦ ═══
+   الشكل بس. مفيش أي لمس لنص أو كريدت أو معرّف أو راوت أو كاش.
+   التوكنز من /shared/ui/tokens.css: كانفس #FAF7F1 · نص #241C1A · إجراء #76263A ·
+   حد #E5DBD2 · وليلي #171514 / #24201E / #FAF4E9 / #FFB5C4.
+   الطبقة دي آخر حاجة في الصفحة، وبتحمل نفس بوابة gold.css (html:not(...)) عشان تكسب. */
+
+html:not(.dark):not([data-theme="dark"]):not([data-theme="night"]){
+  --g-paper:var(--c-canvas,#FAF7F1); --g-card:var(--c-surface,#fff); --g-ink:var(--c-text,#241C1A);
+  --g-ink2:var(--c-secondary,#655852); --g-line:var(--c-divider,#E5DBD2); --g-gold:var(--c-action,#76263A);
+  --g-goldl:var(--c-selected,#F4E6E9); --g-wine:var(--c-masthead,#672035); --g-sh:none; --g-r:12px;
+  --bg:var(--c-canvas,#FAF7F1); --surface:var(--c-surface,#fff); --card:var(--c-surface,#fff);
+  --ink:var(--c-text,#241C1A); --ink2:var(--c-secondary,#655852); --line:var(--c-divider,#E5DBD2);
+  --cardline:var(--c-divider,#E5DBD2); --wine:var(--c-action,#76263A); --gold:var(--c-action,#76263A);
+  --gold2:var(--c-action,#76263A); --r:12px; --c:var(--c-surface,#fff); --t:var(--c-text,#241C1A);
+  --m:var(--c-secondary,#655852); --lite:var(--c-selected,#F4E6E9); --ring:var(--c-divider,#E5DBD2);
+}
+html[data-theme="dark"],html[data-theme="night"]{
+  --bg:var(--c-canvas,#171514); --bg2:var(--c-canvas,#171514); --c:var(--c-surface,#24201E);
+  --t:var(--c-text,#FAF4E9); --m:var(--c-secondary,#D0C3B8); --line:var(--c-divider,#493F39);
+  --gold:var(--c-action,#FFB5C4); --gold2:var(--c-divider,#493F39); --ring:var(--c-divider,#493F39);
+  --wine:var(--c-action,#FFB5C4); --surface:var(--c-surface,#24201E); --card:var(--c-surface,#24201E);
+  --ink:var(--c-text,#FAF4E9); --ink2:var(--c-secondary,#D0C3B8); --cardline:var(--c-divider,#493F39);
+  --lite:var(--c-selected,#412832); --g-paper:var(--c-canvas,#171514); --g-card:var(--c-surface,#24201E);
+  --g-ink:var(--c-text,#FAF4E9); --g-ink2:var(--c-secondary,#D0C3B8); --g-line:var(--c-divider,#493F39);
+  --g-gold:var(--c-action,#FFB5C4); --g-wine:var(--c-masthead,#421A26); --g-sh:none;
+}
+
+/* ---------- الكانفس والترويسة ---------- */
+html,body{background:var(--c-canvas,#FAF7F1)!important}
+html[data-theme="dark"],html[data-theme="night"],html[data-theme="dark"] body,html[data-theme="night"] body{background:var(--c-canvas,#171514)!important;color:var(--c-text,#FAF4E9)!important}
+#m{background:transparent!important;color:var(--c-text,#241C1A)!important}
+html[data-theme="dark"] #m,html[data-theme="night"] #m{color:var(--c-text,#FAF4E9)!important}
+html[data-cu-app="kapsulat"]{--cu-bg:var(--c-masthead,#672035)}
+html[data-cu-app="kapsulat"][data-theme="dark"],html[data-cu-app="kapsulat"][data-theme="night"]{--cu-bg:var(--c-masthead,#421A26)}
+
+/* ---------- الكروت: سطح مسطّح بإطار ١px بدل المذهّب ---------- */
+#m .card,#m .khero,#m .kcover,#m .ycard,#m .daycard,#m .kstat,#m .kdatebtn,#m .kbtn,#m .kallbtn,
+#m .view .box,#m .cap-text,#m .pcard,#m .srcbox{
+  background:var(--c-surface,#fff)!important;background-image:none!important;
+  border:1px solid var(--c-divider,#E5DBD2)!important;border-radius:12px!important;box-shadow:none!important;
+}
+html[data-theme="dark"] #m .card,html[data-theme="night"] #m .card,
+html[data-theme="dark"] #m .khero,html[data-theme="night"] #m .khero,
+html[data-theme="dark"] #m .kcover,html[data-theme="night"] #m .kcover,
+html[data-theme="dark"] #m .ycard,html[data-theme="night"] #m .ycard,
+html[data-theme="dark"] #m .daycard,html[data-theme="night"] #m .daycard,
+html[data-theme="dark"] #m .view .box,html[data-theme="night"] #m .view .box,
+html[data-theme="dark"] #m .cap-text,html[data-theme="night"] #m .cap-text{
+  background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;
+}
+#m .card .ph,#m .khero .ph{background:var(--c-selected,#F4E6E9)!important;background-image:none!important;box-shadow:none!important;border-radius:10px!important}
+html[data-theme="dark"] #m .card .ph,html[data-theme="night"] #m .card .ph,
+html[data-theme="dark"] #m .khero .ph,html[data-theme="night"] #m .khero .ph{background:var(--c-selected,#412832)!important}
+
+/* ---------- النصوص ---------- */
+#m h1,#m h2,#m h3,#m .capdate,#m .ksub,#m .kstat-num{color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important}
+html[data-theme="dark"] #m h1,html[data-theme="night"] #m h1,
+html[data-theme="dark"] #m h2,html[data-theme="night"] #m h2,
+html[data-theme="dark"] #m h3,html[data-theme="night"] #m h3,
+html[data-theme="dark"] #m .capdate,html[data-theme="night"] #m .capdate,
+html[data-theme="dark"] #m .ksub,html[data-theme="night"] #m .ksub,
+html[data-theme="dark"] #m .kstat-num,html[data-theme="night"] #m .kstat-num{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+#m .capdate{font-size:26px!important;line-height:1.5!important;font-weight:700!important;margin:14px 0 10px!important}
+#m .ksub,#m .kstat-lbl,#m .kstat-rng,#m .who .hdate,#m .kcnt,#m .ycard .cnt,#m .capmsg{color:var(--c-secondary,#655852)!important}
+html[data-theme="dark"] #m .ksub,html[data-theme="night"] #m .ksub,
+html[data-theme="dark"] #m .kstat-lbl,html[data-theme="night"] #m .kstat-lbl,
+html[data-theme="dark"] #m .kstat-rng,html[data-theme="night"] #m .kstat-rng,
+html[data-theme="dark"] #m .who .hdate,html[data-theme="night"] #m .who .hdate,
+html[data-theme="dark"] #m .kcnt,html[data-theme="night"] #m .kcnt,
+html[data-theme="dark"] #m .ycard .cnt,html[data-theme="night"] #m .ycard .cnt{color:var(--c-secondary,#D0C3B8)!important}
+#m .captxt{font-size:22px!important;line-height:1.9!important;color:var(--c-text,#241C1A)!important}
+html[data-theme="dark"] #m .captxt,html[data-theme="night"] #m .captxt{color:var(--c-text,#FAF4E9)!important}
+#m .cap-text h3{font-size:16px!important;font-weight:600!important;color:var(--c-secondary,#655852)!important}
+
+/* ---------- الأزرار: إطار حد + لون الإجراء ---------- */
+#m .btn,#m .kbtn,#m .kallbtn,#m .kdatebtn,#m .ycard,#m .go{
+  background:var(--c-surface,#fff)!important;background-image:none!important;
+  border:1px solid var(--c-divider,#E5DBD2)!important;color:var(--c-action,#76263A)!important;
+  border-radius:999px!important;box-shadow:none!important;font-weight:600!important;min-height:44px;
+}
+#m .kbtn,#m .kallbtn,#m .btn.s{min-height:44px}
+#m .kdatebtn{border-radius:12px!important}
+#m .ycard{border-radius:12px!important}
+html[data-theme="dark"] #m .btn,html[data-theme="night"] #m .btn,
+html[data-theme="dark"] #m .kbtn,html[data-theme="night"] #m .kbtn,
+html[data-theme="dark"] #m .kallbtn,html[data-theme="night"] #m .kallbtn,
+html[data-theme="dark"] #m .kdatebtn,html[data-theme="night"] #m .kdatebtn,
+html[data-theme="dark"] #m .ycard,html[data-theme="night"] #m .ycard{
+  background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-action,#FFB5C4)!important;
+}
+#m .ycard .ring{color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important;background:none!important}
+html[data-theme="dark"] #m .ycard .ring,html[data-theme="night"] #m .ycard .ring{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+
+/* ---------- العارض ---------- */
+#m .view .box{overflow:hidden}
+#m .imgmsg{background:transparent!important;color:var(--c-secondary,#655852)!important}
+#m .zoomrow,#m .bar{background:transparent!important;border:0!important;box-shadow:none!important}
+#m .zoomlbl{color:var(--c-secondary,#655852)!important;font-size:14px!important}
+#m .fvx{border:1px solid var(--c-divider,#E5DBD2)!important;border-radius:999px!important;background:var(--c-surface,#fff)!important;color:var(--c-action,#76263A)!important;min-height:44px}
+
+/* ---------- مسح الذهبي المتبقّي (٢٩ ديسمبر): أرقام/شرائح/أزرار كانت لسه على #E8C98A ---------- */
+#m .kstat,#m .kstat-main,#m .kstat-row,#m .kstat-lbl,#m .kstat-rng,#m .kallbtn,#m .kdatebtn,
+#m .ycard .ring,#m .ycard .cnt,#m .ycard .cnt b,#m .go,#m .attr .por,#coverHero img,
+#m button,#m .btn,#m .kbtn{border-color:var(--c-divider,#E5DBD2)!important;background-image:none!important;box-shadow:none!important}
+#m .kstat-lbl,#m .kstat-rng,#m .ycard .cnt,#m .ycard .cnt b,#m .go{color:var(--c-secondary,#655852)!important;-webkit-text-fill-color:var(--c-secondary,#655852)!important}
+#m .kstat-num{background:none!important;background-image:none!important;-webkit-text-fill-color:var(--c-action,#76263A)!important;color:var(--c-action,#76263A)!important;box-shadow:none!important;padding:0!important;font-size:34px!important;line-height:1.2!important}
+#m .kdatebtn{color:var(--c-action,#76263A)!important}
+#m .kdatebtn svg,#m .kdatebtn svg *{stroke:currentColor!important;color:var(--c-action,#76263A)!important}
+#m .ycard .ring{background:var(--c-selected,#F4E6E9)!important;border:1px solid var(--c-divider,#E5DBD2)!important;color:var(--c-action,#76263A)!important;-webkit-text-fill-color:var(--c-action,#76263A)!important}
+html[data-theme="dark"] #m .kstat-lbl,html[data-theme="night"] #m .kstat-lbl,
+html[data-theme="dark"] #m .kstat-rng,html[data-theme="night"] #m .kstat-rng,
+html[data-theme="dark"] #m .ycard .cnt,html[data-theme="night"] #m .ycard .cnt,
+html[data-theme="dark"] #m .ycard .cnt b,html[data-theme="night"] #m .ycard .cnt b,
+html[data-theme="dark"] #m .go,html[data-theme="night"] #m .go{color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important}
+html[data-theme="dark"] #m .kstat-num,html[data-theme="night"] #m .kstat-num{color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
+html[data-theme="dark"] #m .kdatebtn,html[data-theme="night"] #m .kdatebtn{color:var(--c-action,#FFB5C4)!important}
+html[data-theme="dark"] #m .kdatebtn svg,html[data-theme="night"] #m .kdatebtn svg,
+html[data-theme="dark"] #m .kdatebtn svg *,html[data-theme="night"] #m .kdatebtn svg *{stroke:var(--c-action,#FFB5C4)!important}
+html[data-theme="dark"] #m .ycard .ring,html[data-theme="night"] #m .ycard .ring{background:var(--c-selected,#412832)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
+#m .ycard,#m .ycard *,#m .kstat,#m .kstat *,#m .kallbtn,#m .kallbtn *,#m .kdatebtn,#m .kdatebtn *,#m .go,#m .go *{-webkit-text-fill-color:currentColor!important}
+#m .ycard{color:var(--c-text,#241A20)!important}
+html[data-theme="dark"] #m .ycard,html[data-theme="night"] #m .ycard{color:var(--c-text,#F4EFEA)!important}
+#m .ycard .y{color:var(--c-text,#241A20)!important;font-weight:700!important}
+html[data-theme="dark"] #m .ycard .y,html[data-theme="night"] #m .ycard .y{color:var(--c-text,#F4EFEA)!important}
+/* الصورة الرمزية فوق المحتوى: كانت هيرو ١٥٠px بإطار ذهبي — بقت علامة ٥٦px مسطّحة */
+#coverHero{display:flex!important;justify-content:center!important;padding:10px 0 0!important}
+#coverHero img{width:56px!important;height:56px!important;border-radius:16px!important;border:1px solid var(--c-divider,#E5DBD2)!important;box-shadow:none!important}
+/* ---------- التركيز والحركة ---------- */
+#m :focus-visible,body :focus-visible{outline:3px solid var(--c-focus,#005D89)!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#m *{transition-duration:0s!important;animation:none!important}}
+
+/* ---------- ٢٩ ديسمبر: الحسم النهائي على قواعد الذهبي القديمة (٨ :not(#vc)) ---------- */
+#m#m#m#m#m#m#m#m#m .ycard .cnt,#m#m#m#m#m#m#m#m#m .ycard .cnt b{color:var(--c-secondary,#655852)!important;-webkit-text-fill-color:var(--c-secondary,#655852)!important}
+#m#m#m#m#m#m#m#m#m .ycard .ring{background:var(--c-surface,#FFFFFF)!important;border:1px solid var(--c-divider,#E5DBD2)!important;color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important}
+#m#m#m#m#m#m#m#m#m .ycard b{color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important}
+#m#m#m#m#m#m#m#m#m .kdatebtn,#m#m#m#m#m#m#m#m#m .kdatebtn b,#m#m#m#m#m#m#m#m#m .kdatebtn span{color:var(--c-action,#76263A)!important;-webkit-text-fill-color:var(--c-action,#76263A)!important;background:var(--c-surface,#FFFFFF)!important;border-color:var(--c-divider,#E5DBD2)!important}
+#m#m#m#m#m#m#m#m#m .khero .go{color:var(--c-action,#76263A)!important;-webkit-text-fill-color:var(--c-action,#76263A)!important}
+#m#m#m#m#m#m#m#m#m .ktools .kbtn{background:var(--c-surface,#FFFFFF)!important;border-color:var(--c-divider,#E5DBD2)!important}
+#m#m#m#m#m#m#m#m#m .ktools .kbtn svg,#m#m#m#m#m#m#m#m#m .ktools .kbtn svg *{stroke:var(--c-action,#76263A)!important;fill:none!important;color:var(--c-action,#76263A)!important}
+#m#m#m#m#m#m#m#m#m .kyear .kcnt b{color:var(--c-action,#76263A)!important;-webkit-text-fill-color:var(--c-action,#76263A)!important}
+#m#m#m#m#m#m#m#m#m .crumb a{color:var(--c-action,#76263A)!important;-webkit-text-fill-color:var(--c-action,#76263A)!important}
+#m#m#m#m#m#m#m#m#m .kstat-num{background:none!important;background-image:none!important;color:var(--c-action,#76263A)!important;-webkit-text-fill-color:var(--c-action,#76263A)!important;padding:0!important}
+#m#m#m#m#m#m#m#m#m .kallbtn{background:var(--c-surface,#FFFFFF)!important;border:1px solid var(--c-divider,#E5DBD2)!important;color:var(--c-action,#76263A)!important;-webkit-text-fill-color:var(--c-action,#76263A)!important}
+#m#m#m#m#m#m#m#m#m .grid.dgrid .daycard .badge{background:var(--c-action,#76263A)!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;border:0!important}
+#m#m#m#m#m#m#m#m#m .whl{background:var(--c-surface,#FFFFFF)!important;border-color:var(--c-divider,#E5DBD2)!important}
+#m#m#m#m#m#m#m#m#m .whl .whl-in>span{color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important}
+#m#m#m#m#m#m#m#m#m .kback a,#m#m#m#m#m#m#m#m#m #backPill{background:var(--c-surface,#FFFFFF)!important;border-color:var(--c-divider,#E5DBD2)!important;color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .ycard .cnt,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .ycard .cnt,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .ycard .cnt b,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .ycard .cnt b{color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .ycard .ring,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .ycard .ring{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .ycard b,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .ycard b{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kdatebtn,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kdatebtn,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kdatebtn b,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kdatebtn b,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kdatebtn span,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kdatebtn span{color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important;background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .khero .go,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .khero .go{color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .ktools .kbtn,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .ktools .kbtn{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .ktools .kbtn svg,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .ktools .kbtn svg,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .ktools .kbtn svg *,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .ktools .kbtn svg *{stroke:var(--c-action,#FFB5C4)!important;fill:none!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kyear .kcnt b,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kyear .kcnt b{color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .crumb a,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .crumb a{color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kstat-num,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kstat-num{background:none!important;color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kallbtn,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kallbtn{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .grid.dgrid .daycard .badge,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .grid.dgrid .daycard .badge{background:var(--c-action,#FFB5C4)!important;color:#241D17!important;-webkit-text-fill-color:#241D17!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .whl,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .whl{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .whl .whl-in>span,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .whl .whl-in>span{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kback a,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kback a,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m #backPill,html[data-theme="night"] #m#m#m#m#m#m#m#m#m #backPill{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+
+#m#m#m#m#m#m#m#m#m .ycard,#m#m#m#m#m#m#m#m#m a.ycard{color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important}
+#m#m#m#m#m#m#m#m#m .ycard span{color:var(--c-secondary,#655852)!important;-webkit-text-fill-color:var(--c-secondary,#655852)!important}
+#m#m#m#m#m#m#m#m#m .kstat,#m#m#m#m#m#m#m#m#m .kstat-main,#m#m#m#m#m#m#m#m#m .kstat-row{color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important}
+#m#m#m#m#m#m#m#m#m .kstat-lbl,#m#m#m#m#m#m#m#m#m .kstat-rng{color:var(--c-secondary,#655852)!important;-webkit-text-fill-color:var(--c-secondary,#655852)!important}
+#m#m#m#m#m#m#m#m#m button{background:var(--c-surface,#FFFFFF)!important;border-color:var(--c-divider,#E5DBD2)!important;color:var(--c-text,#241C1A)!important;-webkit-text-fill-color:var(--c-text,#241C1A)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .ycard,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .ycard,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m a.ycard,html[data-theme="night"] #m#m#m#m#m#m#m#m#m a.ycard{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .ycard span,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .ycard span{color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kstat,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kstat,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kstat-main,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kstat-main,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kstat-row,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kstat-row{color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kstat-lbl,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kstat-lbl,
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m .kstat-rng,html[data-theme="night"] #m#m#m#m#m#m#m#m#m .kstat-rng{color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important}
+html[data-theme="dark"] #m#m#m#m#m#m#m#m#m button,html[data-theme="night"] #m#m#m#m#m#m#m#m#m button{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-text,#FAF4E9)!important;-webkit-text-fill-color:var(--c-text,#FAF4E9)!important}
+/* ٢٩ ديسمبر: زر «عن التطبيق» وشريط المسار برّه #m — كانوا لسه ذهبي في الليلي */
+#aboutBtn{border:1px solid var(--c-divider,#E5DBD2)!important;background:var(--c-surface,#FFFFFF)!important;color:var(--c-secondary,#655852)!important;-webkit-text-fill-color:var(--c-secondary,#655852)!important}
+html[data-theme="dark"] #aboutBtn,html[data-theme="night"] #aboutBtn{background:var(--c-surface,#24201E)!important;border-color:var(--c-divider,#493F39)!important;color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important}
+html[data-theme="dark"] .crumb,html[data-theme="night"] .crumb{color:var(--c-secondary,#D0C3B8)!important;-webkit-text-fill-color:var(--c-secondary,#D0C3B8)!important;border-color:var(--c-divider,#493F39)!important}
+html[data-theme="dark"] .crumb a,html[data-theme="night"] .crumb a{color:var(--c-action,#FFB5C4)!important;-webkit-text-fill-color:var(--c-action,#FFB5C4)!important}
+/* ٢٩ ديسمبر: قاعدة body .topbar .crumb (شيت ٢٤) كانت أقوى — بنفس التخصيص + أحدث */
+html[data-theme="dark"] body .topbar .crumb,html[data-theme="night"] body .topbar .crumb{color:#D0C3B8!important;-webkit-text-fill-color:#D0C3B8!important}
+html[data-theme="dark"] body .topbar .crumb a,html[data-theme="night"] body .topbar .crumb a{color:#FFB5C4!important;-webkit-text-fill-color:#FFB5C4!important}
+html[data-theme="dark"] body #aboutBtn,html[data-theme="night"] body #aboutBtn{color:#D0C3B8!important;-webkit-text-fill-color:#D0C3B8!important;background:#24201E!important;border-color:#493F39!important}
+html[data-theme="dark"] body #aboutBtn#aboutBtn,html[data-theme="night"] body #aboutBtn#aboutBtn{color:#D0C3B8!important;-webkit-text-fill-color:#D0C3B8!important;background:#24201E!important;border-color:#493F39!important}
 </style>
 </body></html>
