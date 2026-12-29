@@ -1,11 +1,11 @@
-html body:not(#zz9):not(#zz8):not(#zz7){background:#faf7f1!important;background-image:none!important;background-attachment:fixed!important}
+html body:not(#zz9):not(#zz8):not(#zz7){background:#fdfbf6!important;background-image:none!important;background-attachment:fixed!important}
 html[data-theme="night"] body:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="dark"] body:not(#zz9):not(#zz8):not(#zz7){background:#171310!important;background-image:linear-gradient(180deg,#171310 0%,#1D1813 55%,#171310 100%)!important}
 html body .appbar-chip:not(#zz9):not(#zz8):not(#zz7){height:52px!important;min-height:52px!important;padding:0 10px!important;background:#672035!important;background-image:none!important;border-bottom:1px solid rgba(232,201,138,.38)!important;box-shadow:0 2px 12px rgba(103,32,53,.22)!important}
 html body .appbar-chip .appbar-chip-t:not(#zz9):not(#zz8):not(#zz7){color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;font-weight:800!important;font-size:15px!important}
 html body .appbar-chip .appbar-back:not(#zz9):not(#zz8):not(#zz7){display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;min-height:36px!important;padding:0 12px!important;background:rgba(255,255,255,.08)!important;background-image:none!important;border:1px solid rgba(232,201,138,.55)!important;border-radius:999px!important;color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;font-size:13.5px!important;font-weight:800!important;box-shadow:none!important}
 html body .appbar-chip .appbar-back:active:not(#zz9):not(#zz8):not(#zz7){transform:scale(.95)}
-html body header.top:not(#zz9):not(#zz8):not(#zz7){background:#faf7f1!important;background-image:none!important;box-shadow:0 1px 0 rgba(229,219,210,.45)!important;border:0!important}
+html body header.top:not(#zz9):not(#zz8):not(#zz7){background:#fdfbf6!important;background-image:none!important;box-shadow:0 1px 0 rgba(229,219,210,.45)!important;border:0!important}
 html[data-theme="night"] body header.top:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="dark"] body header.top:not(#zz9):not(#zz8):not(#zz7){background:#171310!important;box-shadow:0 1px 0 rgba(232,201,138,.25)!important}
 html body .hd:not(#zz9):not(#zz8):not(#zz7){background:#FFFFFF!important;background-image:none!important;border:1px solid #a97b22!important;border-radius:999px!important;color:#76263a!important;-webkit-text-fill-color:#76263a!important;box-shadow:0 2px 6px rgba(90,60,30,.10)!important}
@@ -80,3 +80,5 @@ html[data-theme="night"] body .bkhub *:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="dark"] body .bkhub *:not(#zz9):not(#zz8):not(#zz7){color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;fill:#E8C98A!important}
 html[data-theme="night"] body .grid.two a.card *:not(#zz9):not(#zz8):not(#zz7),
 html[data-theme="dark"] body .grid.two a.card *:not(#zz9):not(#zz8):not(#zz7){color:inherit!important;-webkit-text-fill-color:inherit!important}
+/* ٢٩ ديسمبر ٢٠٢٦: خلفية الصفحة في الليلي بنفس عائلة الليلي البنية */
+html:root[data-theme=dark] body:not(#zz9):not(#zz8):not(#zz7),html:root[data-theme=night] body:not(#zz9):not(#zz8):not(#zz7){background:#1b1714!important}

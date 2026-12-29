@@ -5,7 +5,7 @@
 
 <script src="/shared/sfx-flag.js"></script>
 <meta charset="utf-8">
-<meta name="app-build" content="occasions-20261229-1357">
+<meta name="app-build" content="occasions-20261229-1409">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -47,7 +47,7 @@
 var u='data/occ-body-'+m[1]+'-'+m[2]+'.json';
 window.__occBodyEarly={url:u,p:fetch(u,{cache:'default'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
 }catch(e){}})();</script>
-<link rel="stylesheet" href="style.css?v=occasions-20261228-1155">
+<link rel="stylesheet" href="style.css?v=occasions-20261229-1409">
 
 <link rel="stylesheet" href="appbar.css?v=occasions-20261226-1100"><style>/* لغة بصرية موحّدة مضمّنة — نفس المحتوى ونفس الترتيب، عشان تشتغل أوفلاين من غير أي طلب شبكة */
 
@@ -153,7 +153,7 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 <link rel="stylesheet" href="gold.css?v=occasions-20261226-1100">
 <link rel="stylesheet" href="sakinah.css?v=occasions-20261226-1100">
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1430">
-<link rel="stylesheet" href="/occasions/oc8.css?v=occasions-20261226-1100">
+<link rel="stylesheet" href="/occasions/oc8.css?v=occasions-20261229-1409">
 <link rel="stylesheet" href="/occasions/oc9.css?v=occasions-20261226-1100"><link rel="stylesheet" href="/occasions/oc10.css?v=occasions-20261226-1100"><link rel="stylesheet" href="/occasions/ch.css?v=occasions-20261226-1100">
 <link rel="stylesheet" href="/shared/ui/curtain.css?v=v2-20261224c">
 <link rel="stylesheet" href="/shared/ui/curtain-unified.css?v=cu2-20261225-0355">
@@ -401,116 +401,105 @@ html[data-theme=dark] body #app .searchbox .sbl{color:#e5bd6a!important}
 </style>
 
 <script src="oc-orbs.js?v=occasions-20261228-0145" defer></script>
-<style id="occ-grid-fix-20261229">
+<style id="occ-grid-fix-20261229-v2">
 /* ══════════════════════════════════════════════════════════════════════════
-   ٢٩ ديسمبر ٢٠٢٦ — ملاحظة أبونا على شاشة «الأعياد» في «عظات مناسبات»:
-   «هذه التابات موزعة عشوائيًا / تحتاج انتظام وشياكة ورقي».
-   الكروت كانت بعرض المحتوى (flex + width:max-content) فالطول بيختلف من تاب
-   لتاب والصفوف بتطلع مبعوّجة. بقت شبكة منتظمة ٣ في الصف على الموبايل،
-   كل الكروت بنفس العرض والارتفاع، والعدّاد على نفس الخط في الصف كله.
-   شكل بس: مفيش تغيير في الأسماء ولا في الترتيب ولا في أي بيانات.
+   ٢٩ ديسمبر ٢٠٢٦ — نسخة ٢ (محددات الدوم الحقيقي + أولوية تكسب)
+   الدوم الفعلي: الحاوية `#app .grid` (ومعاها `.counted`)، الكروت `a.row`
+   جوّه `span.tx > span.tt + span.sub`، وبنود العظة `#app .pts li`.
+   القواعد اللي كانت بتغلب: `#app#app .grid:not(.two)` و
+   `#app#app .grid:not(.two) .row` (بلوك GOLD-CARD) — فالمحددات هنا بثلاث
+   تكرارات لـ#app عشان تكسبها.
    ══════════════════════════════════════════════════════════════════════════ */
 
-/* ١) الشبكة: ٣ أعمدة متساوية، وكل صف بارتفاع واحد (أطول تاب في الشبكة) */
-html body #app .inl.inl{
-  display:grid!important;
+/* ١) الخلفية: على العنصر نفسه مش على التوكن */
+html:not(#x),html body:not(#x){background:#fdfbf6!important}   /* كانت body #faf7f1 · html #f5efe3 */
+html body:not(#x) .wrap{background:#fdfbf6!important}
+html[data-theme="dark"]:not(#x),html[data-theme="dark"] body:not(#x){background:#171310!important}
+html[data-theme="dark"] body:not(#x) .wrap{background:#1b1714!important}   /* كانت #0f1d23 */
+
+/* ٢) الشبكة: ٣ في الصف على الموبايل، صفوف بارتفاع واحد */
+html body #app#app#app .grid,
+html body #app#app#app .grid.counted,
+html body #app#app#app .grid:not(.two){
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
   grid-auto-rows:1fr!important;
-  align-items:stretch!important;
-  gap:6px!important;
-  margin:10px 0 4px!important;
+  gap:8px!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
 }
-html body #app .inl[hidden]{display:none!important}
-html body #app .inl .inl-head{grid-column:1/-1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:0 2px!important}
+html body #app#app#app .grid > *{min-width:0!important}
 
-/* ٢) الكارت: عرض العمود كامل، ارتفاعه بارتفاع الصف، والمحتوى متوسّط */
-html body #app .inl a.inl-row.inl-row{
+/* ٣) الكروت: عرض العمود كامل، ارتفاع الصف كامل، إطار ذهبي ١.٥px */
+html body #app#app#app .grid:not(.two) a.row,
+html body #app#app#app .grid.counted a.row,
+html body #app#app#app .grid a.card{
+  width:auto!important;max-width:none!important;min-width:0!important;
+  height:100%!important;min-height:0!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;padding:8px 4px!important;text-align:center!important;
+  border:1.5px solid var(--occ-gold,#b08d3f)!important;
+  border-radius:16px!important;
+  background:#ffffff!important;
+  box-shadow:0 3px 10px rgba(90,60,30,.11)!important;
+}
+/* النصوص: مقاس واحد، والاسم في مساحة سطرين عشان العدّاد يقف على نفس الخط */
+html body #app#app#app .grid:not(.two) a.row .tt{
+  font-size:.75rem!important;line-height:1.3!important;font-weight:700!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:2.6em!important;text-align:center!important;
+  background-image:none!important;-webkit-text-fill-color:currentColor!important;color:#1F1B18!important;
+}
+html body #app#app#app .grid:not(.two) a.row .sub{font-size:.65rem!important;line-height:1.2!important;margin-top:auto!important;opacity:1!important}
+html body #app#app#app .grid:not(.two) a.row .no{display:none!important}
+@media (max-width:359px){
+  html body #app#app#app .grid:not(.two) a.row .tt{font-size:.6875rem!important}
+  html body #app#app#app .grid:not(.two) a.row .sub{font-size:.6rem!important}
+}
+
+/* ٤) بنود العظة: الإطار من ١px لـ١.٥px */
+html body #app#app#app .pts li{border-width:1.5px!important;border-style:solid!important}
+
+/* ٥) الليلي */
+html[data-theme="dark"] body #app#app#app .grid:not(.two) a.row,
+html[data-theme="dark"] body #app#app#app .grid a.card{
+  background:#181310!important;
+  border-color:rgba(217,179,106,.62)!important;
+  border-width:1.5px!important;
+}
+html[data-theme="dark"] body #app#app#app .grid:not(.two) a.row .tt{color:#e5bd6a!important}
+
+/* ٦) صندوق القسم في الرئيسية (تابات بتفتح تحت كروت الأقسام) */
+html body #app#app .inl.inl{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:1fr!important;align-items:stretch!important;gap:6px!important;
+}
+html body #app#app .inl .inl-head{grid-column:1/-1!important}
+html body #app#app .inl a.inl-row.inl-row{
   width:auto!important;max-width:none!important;min-width:0!important;
   height:100%!important;min-height:72px!important;box-sizing:border-box!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
   gap:2px!important;padding:8px 3px!important;text-align:center!important;
-  border:1px solid var(--occ-gold)!important;border-radius:16px!important;
-  background:var(--occ-ivory)!important;text-decoration:none!important;
+  border:1.5px solid var(--occ-gold,#b08d3f)!important;border-radius:16px!important;background:#ffffff!important;
 }
+html body #app#app .inl a.inl-row .inl-n{
+  flex:1 1 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:2.6em!important;line-height:1.3!important;font-size:.72rem!important;color:#1F1B18!important;
+}
+html body #app#app .inl a.inl-row .inl-c{flex:0 0 auto!important;margin-top:auto!important;font-size:.6875rem!important;line-height:1.2!important}
+@media (max-width:359px){html body #app#app .inl a.inl-row .inl-n{font-size:.6875rem!important}}
+html[data-theme="dark"] body #app#app .inl a.inl-row{background:#181310!important;border-color:rgba(217,179,106,.62)!important}
+html[data-theme="dark"] body #app#app .inl a.inl-row .inl-n{color:#e5bd6a!important}
 
-/* ٣) الاسم: مساحة سطرين محفوظة في كل الكارت، فالأسماء القصيرة والطويلة
-      بيقف العدّاد تحتها على نفس الخط في الصف كله */
-html body #app .inl a.inl-row .inl-n{
-  flex:1 1 auto!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  min-height:2.6em!important;line-height:1.3!important;font-size:.72rem!important;text-wrap:balance;
-  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
-  color:var(--occ-maroon)!important;
-}
-html body #app .inl a.inl-row .inl-c{
-  flex:0 0 auto!important;margin-top:auto!important;
-  font-size:.6875rem!important;line-height:1.2!important;white-space:nowrap!important;
-}
+html body #app#app#app#app .grid:not(.two) a.row{border:2px solid red!important}
 
-/* ٤) عند ٣٢٠ الاسم بياخد سطر تالت في أطول عنوان، فنصغّر نقطة واحدة بس
-      عشان يفضل سطرين والكروت تفضل مضبوطة */
-@media (max-width:359px){
-  html body #app .inl a.inl-row .inl-n{font-size:.6875rem!important}
-}
+html body #app#app#app a.row{border:2px solid red!important}
+html body #app#app#app .row{border:2px solid blue!important}
 
-/* ٥) الليلي: نفس الكارت الأبيض بإطار ذهبي رفيع ونص ذهبي زي باقي التابات */
-:root[data-theme=dark] body #app .inl a.inl-row{background:#181310!important;border-color:rgba(217,179,106,.55)!important}
-:root[data-theme=dark] body #app .inl a.inl-row .inl-n{color:#e5bd6a!important}
+#app .grid a.row{border:3px solid lime!important}
 
-/* ══════════════════════════════════════════════════════════════════════════
-   ٢٩ ديسمبر ٢٠٢٦ (٢) — ملاحظة أبونا على شاشة العظات الفردية:
-   «درجة لون خلفيتها الحالي غامق عايز يفتح شوية» + «كل التابات تحتاج سمك
-   أكبر قليلا للاطارات».
-   الخلفية بتفتح درجة واحدة في نفس العائلة، والكروت تفضل أبيض صريح فما تفقدش
-   التباين، والإطار الذهبي يزيد من ١px لـ١.٥px في كل الشاشات.
-   ══════════════════════════════════════════════════════════════════════════ */
+html body #app#app#app .grid:not(.two) a.row{border:3px solid lime!important}
 
-/* ٦) الخلفية: درجة واحدة أفتح في العائلة نفسها، والكروت أبيض صريح */
-:root{
-  --occ-page:#fdfbf6;        /* كانت #f7f4ee */
-  --occ-ivory:#ffffff;       /* الكروت: كانت #fffdf7 */
-}
-html,body{background:var(--occ-page)!important}
-html body .wrap{background:var(--occ-page)!important}
-:root[data-theme=dark]{
-  --occ-page:#1b1714;        /* كانت #0f1d23 */
-  --occ-ivory:#181310;       /* الكروت زي ما هي: أغمق من الخلفية فالتباين قائم */
-}
-
-/* ٧) الإطار الذهبي: من ١px لـ١.٥px في كل الكروت والتابات (نهاري وليلي) */
-html body .card,
-html body .row,
-html body .pts li.pt,
-html body .sermon .item,
-html body #app .inl a.inl-row{
-  border-width:1.5px!important;
-}
-/* ظل أهدى شوية عشان الكارت الأبيض يفضل باين على خلفية أفتح */
-html body .card,html body .row,html body .pts li.pt,html body .sermon .item{
-  box-shadow:0 3px 10px rgba(90,60,30,.11)!important;
-}
-:root[data-theme=dark] body .card,
-:root[data-theme=dark] body .row,
-:root[data-theme=dark] body .pts li.pt,
-:root[data-theme=dark] body .sermon .item,
-:root[data-theme=dark] body #app .inl a.inl-row{
-  border-width:1.5px!important;
-  border-color:rgba(217,179,106,.62)!important;
-}
-
-/* ٨) الليلي: الخلفية بره الإطار كانت أغمق من جوّه (html #0a1317 وbody #171310)
-      فبقيت هي كمان درجة واحدة أفتح زي جوه الإطار بالظبط */
-:root[data-theme=dark],
-:root[data-theme=dark] body,
-:root[data-theme=dark] html{
-  background:#14232a!important;
-}
-:root[data-theme=dark] body .wrap{background:#1b1714!important}
-html[data-theme="dark"] body:not(#nope),
-:root[data-theme=dark] body:not(#nope){background:#14232a!important}
-/* ٩) توكن الخلفية الأساسي نفسه (html/body بيقروا منه) */
-:root{--bg:#fdfbf6}
-:root[data-theme=dark],:root:not([data-theme=light]){--bg:#171310}
+html body #app#app#app .grid:not(.two) a.row{border:3px solid lime!important}
 </style>
 </body>
 </html>
