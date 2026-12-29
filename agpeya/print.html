@@ -10,16 +10,17 @@
   html,body{margin:0;padding:0;background:#efe7d6;color:#23180f}
   #printroot{display:block!important}
   @media screen{#printroot .op-page{margin:0 auto 8mm}}
-  #prbar{flex-wrap:wrap;gap:8px}
-  #prbar>span:first-child{flex:1 1 130px;min-width:0}
-  #prbar .pb-actions{flex-wrap:wrap;justify-content:flex-end}
+  #prbar{flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:10px 12px 10px;box-sizing:border-box}
+  #prbar .pb-actions{flex-wrap:wrap;justify-content:flex-end;margin-inline-start:auto}
+  #prnote{padding:9px 14px 10px;text-align:center;color:#7a5410;font-weight:700;font-size:13px;line-height:1.7;
+    background:#f7efdd;border-bottom:1px solid #ddceb0}
+  @media print{#prnote{display:none!important}}
   #prbar #pbBack{min-height:44px;border-color:#6E1A24;color:#6E1A24;background:#fff}
   #prbar #pbBack:active{background:#6E1A24;color:#fbf3e6}
 </style>
 </head>
 <body>
 <div id="prbar">
-  <span>لو ما ظهرتش نافذة الطباعة: اضغط «اطبع»، أو زر المشاركة ثم «طباعة».</span>
   <span class="pb-actions">
     <button type="button" id="pbBack">رجوع</button>
     <button type="button" id="pbA6" aria-pressed="false">A6</button>
@@ -29,6 +30,7 @@
     <button type="button" id="pbPrint">اطبع</button>
   </span>
 </div>
+<div id="prnote">لو ما ظهرتش نافذة الطباعة: اضغط «اطبع»، أو زر المشاركة ثم «طباعة».</div>
 <div id="prmsg" hidden></div>
 <div id="printroot"></div>
 <script src="ap-print.js?v=agpeya-20261229-1630"></script>
