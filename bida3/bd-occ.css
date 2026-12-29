@@ -1,0 +1,243 @@
+/* ═══ ٢٩ ديسمبر ٢٠٢٦ — «بدع وهرطقات» على مستوى «عظات المناسبات» و«عظات يومية» ═══
+   القيم كلها مأخوذة من اللايف: getComputedStyle على ٣٩٠ و٣٢٠، نهاري وليلي،
+   على عظات المناسبات (occasions) وعظات يومية (katamares) — واللي اتفقوا عليه.
+   المحتوى والترتيب والتابات والشارات زي ما هي — الشكل بس.
+   ورق #FCF7EE · حبر #1C2A2F · نبيتي #800020 · ذهبي #B08D3F ·
+   إطار الكارت 2px rgba(201,162,39,.55) · نصف قطر 18 · الآية #8E1B3A ·
+   الستارة #672035 بخط سفلي #C9A356. */
+
+/* ── ١) الخطوط الستة — نفس ملفات المناسبات بالحرف ───────────────── */
+@font-face{font-family:"OccAmiri";src:url(fonts/occ-amiri400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"OccAmiri";src:url(fonts/occ-amiri700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"OccRuqaaK";src:url(fonts/occ-ruqaa400.woff2) format("woff2");font-weight:100 600;font-display:swap}
+@font-face{font-family:"OccRuqaaK";src:url(fonts/occ-ruqaa700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"OccNaskh";src:url(fonts/occ-naskh.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"OccKufi";src:url(fonts/occ-kufi.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"OccCairo";src:url(fonts/cairo-arabic-700.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"OccRuqaa";src:url(fonts/arefruqaa-arabic-700.woff2) format("woff2");font-weight:400 900;font-display:swap}
+
+/* ── ٢) القيم ─────────────────────────────────────────────────── */
+:root{
+  --k-page:#FCF7EE; --k-ink:#1C2A2F; --k-mut:#6B5D4D; --k-gold:#B08D3F; --k-maroon:#800020;
+  --k-card:#FFFFFF; --k-card-line:rgba(201,162,39,.55);
+  --k-card-sh:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.06);
+  --k-verse:#8E1B3A; --k-curtain:#672035; --k-curtain-fg:#FBF3E6; --k-curtain-line:#C9A356;
+  --k-body:"OccAmiri","OccNaskh","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;
+  --k-head:"OccAmiri","OccKufi","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+  --bg:var(--k-page); --card:var(--k-card); --ink:var(--k-ink); --mut:var(--k-mut);
+  --line:var(--k-card-line); --acc:var(--k-maroon); --gold:var(--k-gold);
+  --sh:var(--k-card-sh);
+  --dsh:0 14px 34px rgba(20,40,50,.18),0 3px 8px rgba(20,40,50,.10);
+  --ish:0 10px 26px rgba(20,40,50,.18); --ring:rgba(176,141,63,.40);
+  --lite:rgba(255,255,255,.6);
+  --body:var(--k-body); --head:var(--k-head);
+  --sk-ff:var(--k-body); --sk-bg:var(--k-page); --sk-ink:var(--k-ink);
+}
+html[data-theme="night"],html[data-theme="dark"]{
+  --k-page:#171310; --k-ink:#ECE8DC; --k-mut:#B3A69B; --k-gold:#D9B36A; --k-maroon:#E8C98A;
+  --k-card:#151D1B; --k-card-line:#D8B36A;
+  --k-card-sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.30);
+  --k-verse:#E8A3AE; --k-curtain:#241C17; --k-curtain-fg:#F2E7D8; --k-curtain-line:#C9A356;
+  --bg:#171310; --card:#151D1B; --ink:#ECE8DC; --mut:#B3A69B; --line:#D8B36A;
+  --acc:#E8C98A; --gold:#D9B36A; --lite:rgba(255,255,255,.07);
+  --sh:var(--k-card-sh);
+  --dsh:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.35);
+  --ish:0 10px 26px rgba(0,0,0,.55); --ring:rgba(217,179,106,.45);
+  --sk-bg:#171310; --sk-ink:#ECE8DC;
+}
+
+/* ── ٣) الورق والخط ───────────────────────────────────────────── */
+html,html body{background:var(--k-page)!important;color:var(--k-ink)!important}
+html body #view,html body #view *:not(svg):not(svg *){font-family:var(--k-body)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-title,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-t,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-k,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .sec-h,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sh,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-card h4,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-phead b,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-pos,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-tab,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-ib,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .credit-name,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view h1,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view h2,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view h3{color:var(--k-maroon)!important;font-family:var(--k-head)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sum,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-lead,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-small,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-attr,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-refs,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .vr,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-era,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sc,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-src,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .foot,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-crumb{color:var(--k-mut)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-v p,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-v,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-quote p,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-line,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-orig p{color:var(--k-verse)!important}
+
+/* ── ٤) الستارة العلوية ───────────────────────────────────────── */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .bd-cur,
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app header[data-appbar],
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .appbar-chip{background:var(--k-curtain)!important;color:var(--k-curtain-fg)!important;border-bottom:1px solid var(--k-curtain-line)!important}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .bd-cur-t,
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .appbar-chip-t{color:var(--k-curtain-fg)!important;font-family:var(--k-head)!important}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .bd-cur a,
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .bd-cur button{color:var(--k-curtain-fg)!important}
+
+/* ── ٥) الكروت: أبيض بإطار ذهبي رفيع ٢px ونصف قطر ١٨ ─────────── */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-card,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-panel,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-guidecard,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-intro,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .resume,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view a.tile,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view a.bcard,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-box,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-dt,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-phead,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-quote,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-v{background:var(--k-card)!important;border:2px solid var(--k-card-line)!important;border-radius:18px!important;box-shadow:var(--k-card-sh)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-dt{border-radius:16px!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-quote{border-radius:14px!important}
+
+/* ── ٦) الأزرار والحبّات والشرائح ─────────────────────────────── */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-rb,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .ib,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .tbtn,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-x,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .sic,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .sclr,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .top-btn,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-tab,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #v7top{background:var(--k-card)!important;border:2px solid var(--k-gold)!important;border-radius:999px!important;color:var(--k-maroon)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-pill{background:var(--k-card)!important;border:1px solid var(--k-card-line)!important;border-radius:999px!important;color:#7A5410!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech{background:var(--k-card)!important;border:2px solid var(--k-gold)!important;border-radius:999px!important;color:var(--k-maroon)!important;box-shadow:var(--k-card-sh)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sh{color:var(--k-maroon)!important;-webkit-text-fill-color:var(--k-maroon)!important;font-family:var(--k-head)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sc{color:var(--k-mut)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"]{background:#F3E6C4!important;border-color:var(--k-gold)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-sh,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-sh{color:#7A5410!important;-webkit-text-fill-color:#7A5410!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-sc,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-sc{color:#7A5410!important}
+
+/* ── ٧) الوضع الليلي ─────────────────────────────────────────── */
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-rb,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .ib,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .tbtn,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-x,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .sic,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .sclr,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .top-btn,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-tab,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #v7top{background:#1A2321!important;border-color:var(--k-gold)!important;color:#E8A3AE!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-rb,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .ib,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .tbtn,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-x,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .sic,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .sclr,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .top-btn,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-tab,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view #v7top{background:#1A2321!important;border-color:var(--k-gold)!important;color:#E8A3AE!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-pill{background:#1A2321!important;border-color:var(--k-card-line)!important;color:#E8C98A!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-pill{background:#1A2321!important;border-color:var(--k-card-line)!important;color:#E8C98A!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech{background:#1A2321!important;border-color:var(--k-gold)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech{background:#1A2321!important;border-color:var(--k-gold)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sh{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sh{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"]{background:#2C231B!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"]{background:#2C231B!important}
+
+
+/* ── ٩) ضبط دقيق: نص الشريط والعدّاد والسهم ───────────────────── */
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sh{color:var(--k-maroon)!important;-webkit-text-fill-color:var(--k-maroon)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sc{color:#7A5410!important;-webkit-text-fill-color:#7A5410!important;background:#FFFDF8!important;border:1px solid rgba(201,162,39,.45)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-chev{color:#7A5410!important;-webkit-text-fill-color:#7A5410!important;background:#FFFDF8!important;border:1px solid rgba(201,162,39,.45)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-sh,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-sh{color:#7A5410!important;-webkit-text-fill-color:#7A5410!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-sc,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-sc{color:#7A5410!important;-webkit-text-fill-color:#7A5410!important;background:#FFFDF8!important;border-color:rgba(201,162,39,.45)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-chev,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-chev{color:#7A5410!important;-webkit-text-fill-color:#7A5410!important;background:#FFFDF8!important;border-color:rgba(201,162,39,.45)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-t{background:var(--k-card)!important;border:2px solid var(--k-card-line)!important;border-radius:18px!important;box-shadow:var(--k-card-sh)!important;color:var(--k-maroon)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-card{color:var(--k-ink)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-t .bd-k{color:var(--k-maroon)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sh{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sh{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sc,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-chev{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;background:#241D17!important;border-color:rgba(217,179,106,.45)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-sc,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech .bd-chev{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;background:#241D17!important;border-color:rgba(217,179,106,.45)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-sh,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-sh{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-sh,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-sh{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-sc,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-sc,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-chev,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-chev{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;background:#241D17!important;border-color:rgba(217,179,106,.45)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-sc,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-sc,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sec.open .bd-sech .bd-chev,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-sech[aria-expanded="true"] .bd-chev{color:#E8C98A!important;-webkit-text-fill-color:#E8C98A!important;background:#241D17!important;border-color:rgba(217,179,106,.45)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-t{background:var(--k-card)!important;border-color:var(--k-card-line)!important;color:#E8C98A!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-t{background:var(--k-card)!important;border-color:var(--k-card-line)!important;color:#E8C98A!important}
+
+
+/* ── ١١) تاب «العقيدة» (aqtab) — نفس الورق والكروت والعناوين ─────── */
+:root{--aqt-card:#FFFFFF;--aqt-line:rgba(201,162,39,.55);--aqt-wine:#800020;--aqt-gold:#B08D3F;--aqt-mut:#6B5D4D}
+html[data-theme="night"],html[data-theme="dark"]{--aqt-card:#151D1B;--aqt-line:#D8B36A;--aqt-wine:#E8C98A;--aqt-gold:#D9B36A;--aqt-mut:#B3A69B}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-blk,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-vs,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-q,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-last,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-sbox,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-spcard,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-head{background:var(--k-card)!important;border:2px solid var(--k-card-line)!important;border-radius:18px!important;box-shadow:var(--k-card-sh)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-ct,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-name{color:var(--k-maroon)!important;font-family:var(--k-head)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-cm,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-foot{color:var(--k-mut)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-cur{background:var(--k-curtain)!important;color:var(--k-curtain-fg)!important;border-bottom:1px solid var(--k-curtain-line)!important}
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-qb,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-sbtn,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-chip,
+html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-last{background:var(--k-card)!important;border:2px solid var(--k-gold)!important;border-radius:999px!important;color:var(--k-maroon)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card{border-color:var(--k-card-line)!important;color:var(--k-maroon)!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-card{border-color:var(--k-card-line)!important;color:var(--k-maroon)!important}
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-ct,
+html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th{color:#E8C98A!important}
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-ct,
+html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .aqt-th{color:#E8C98A!important}
+
+/* ── ٨) زر «طباعة» وشرائح المقاس (نفس قيم المناسبات) ──────────── */
+.bd-shead{display:flex;align-items:flex-start;gap:8px;flex-wrap:nowrap;margin:0 0 4px}
+.bd-shead .bd-title{flex:1 1 auto;min-width:0;margin:0}
+.bd-prbtn{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto;
+  border:2px solid var(--k-gold);background:var(--k-card);color:var(--k-maroon);border-radius:999px;
+  padding:7px 15px;min-height:38px;font-family:var(--k-head);font-weight:800;font-size:13.5px;line-height:1.2;
+  text-decoration:none;box-shadow:0 1px 2px rgba(20,40,50,.05);cursor:pointer}
+.bd-prbtn:active{transform:scale(.985)}
+.bd-prbtn svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bd-print{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 8px;margin:0 0 12px}
+.bd-print .psz{border:2px solid var(--k-card-line);background:var(--k-card);color:var(--k-ink);border-radius:999px;
+  padding:6px 12px;min-height:34px;font-family:var(--k-head);font-weight:700;font-size:12px;line-height:1.1;
+  letter-spacing:.2px;cursor:pointer}
+.bd-print .psz.on{border-color:var(--k-gold);background:#F3E6C4;color:#7A5410}
+html[data-theme="night"] .bd-prbtn,html[data-theme="dark"] .bd-prbtn{background:#1A2321;color:#E8A3AE;border-color:var(--k-gold)}
+html[data-theme="night"] .bd-print .psz,html[data-theme="dark"] .bd-print .psz{background:#1A2321;color:#ECE8DC;border-color:#D8B36A}
+html[data-theme="night"] .bd-print .psz.on,html[data-theme="dark"] .bd-print .psz.on{background:#2C231B;color:#E8C98A;border-color:#D9B36A}
+@media (max-width:340px){
+  .bd-prbtn{padding:7px 12px;font-size:12.5px}
+  .bd-print .psz{padding:6px 9px;font-size:11.5px}
+}

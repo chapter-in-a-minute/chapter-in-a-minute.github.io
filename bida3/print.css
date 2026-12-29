@@ -1,0 +1,87 @@
+/* ===== ورقة طباعة «بدع وهرطقات» — نفس قيم ورقة «عظات المناسبات» =====
+   المقاسات A6 · A5 · A4 · Letter، هوامش ٥ مم (نصف سم) من كل ناحية، وعمودين. */
+
+html,body{margin:0;padding:0;background:#efe7d6;color:#23180f}
+@media screen{html,body{max-width:100vw;overflow-x:hidden}}
+#printroot{display:block!important;margin-top:70px}
+@media screen{#printroot .bp-page{margin:0 auto 8mm}}
+
+/* شريط الأدوات */
+#prbar{
+  position:fixed;top:0;left:0;right:0;width:100%;max-width:100vw;box-sizing:border-box;z-index:9;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:10px 12px;background:#fbf3e6;border-bottom:1px solid #d9c9a8;
+  font-family:"OccAmiri","OccNaskh","Geeza Pro","Noto Naskh Arabic",serif;font-size:14px;color:#3b2f24}
+#prbar>span:first-child{flex:1 1 130px;min-width:0}
+#prbar .pb-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-inline-start:auto}
+#prbar button{
+  border:2px solid rgba(201,162,39,.55);background:#fff;color:#1C2A2F;border-radius:999px;
+  padding:7px 13px;min-height:38px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+#prbar button[aria-pressed="true"]{border-color:#B08D3F;background:#F3E6C4;color:#7A5410}
+#prbar #pbBack{border-color:#6E1A24;color:#6E1A24;background:#fff;min-height:44px}
+#prbar #pbBack:active{background:#6E1A24;color:#fbf3e6}
+#prbar #pbPrint{border-color:#B08D3F;background:#fff;color:#800020;font-weight:800}
+#prmsg{padding:10px 14px;color:#7A5410;font-family:"OccAmiri",serif}
+@media (max-width:430px){
+  #prbar{padding:8px 10px;font-size:12.5px;gap:6px}
+  #prbar>span:first-child{flex:1 1 100%}
+  #prbar .pb-actions{flex:1 1 100%;justify-content:space-between;gap:5px;margin:0}
+  #prbar button{padding:6px 10px;font-size:12px;min-height:34px;flex:1 1 auto}
+  #prbar #pbBack{flex:0 0 auto;min-height:38px;padding:6px 12px}
+}
+
+/* الورق */
+#printroot{
+  --ink:#1C2A2F;--ink2:#5b686c;--gold:#B08D3F;--gold2:#7a5c15;--verse:#8E1B3A;
+  --goldsoft:#f6ecd8;--line:#e4dbc7}
+#printroot .bp-page{
+  position:relative;width:var(--pw);height:var(--ph);background:#fff;color:var(--ink);
+  overflow:hidden;box-sizing:border-box;direction:rtl;text-align:start;
+  font-family:"OccAmiri","OccNaskh","Geeza Pro","Noto Naskh Arabic",serif;
+  font-size:var(--pfs);line-height:1.75;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:var(--pz,1)}
+#printroot .bp-body{position:absolute;top:var(--pm);right:var(--pm);left:var(--pm);
+  height:calc(var(--ph) - var(--pm)*2 - 4mm);overflow:hidden;display:flex;flex-direction:column}
+#printroot .bp-foot{position:absolute;right:0;left:0;bottom:calc(var(--pm) + .5mm);text-align:center;
+  font-size:calc(var(--pfs)*.72);color:#8b8b8b;direction:ltr}
+
+#printroot .bp-cols{display:flex;gap:var(--pgap,4mm);flex:1 1 auto;min-height:0}
+#printroot .bp-col{flex:1 1 0;min-width:0;overflow:hidden}
+
+#printroot .bp-blk{break-inside:avoid;page-break-inside:avoid}
+#printroot .bp-head{padding-bottom:1.5mm;border-bottom:1px solid var(--line);margin-bottom:2mm}
+#printroot .bp-crumb{font-size:calc(var(--pfs)*.86);color:var(--ink2)}
+#printroot .bp-title{font-family:"OccAmiri","OccKufi",serif;font-size:var(--ptfs);font-weight:800;
+  color:var(--gold2);line-height:1.45;margin:.6mm 0 0}
+#printroot .bp-h{font-family:"OccAmiri","OccKufi",serif;font-weight:800;color:var(--gold2);
+  font-size:calc(var(--pfs)*1.04);line-height:1.4;margin:1.6mm 0 .6mm}
+#printroot .bp-item .bp-h{color:#7a5c15}
+#printroot .bp-ref{font-size:calc(var(--pfs)*.86);color:var(--ink2);margin:0 0 .4mm}
+#printroot .bp-v{margin:0 0 .6mm;color:var(--verse);font-weight:600;font-size:calc(var(--pfs)*1.06);line-height:1.55}
+#printroot .bp-x{margin:0 0 .8mm;color:var(--ink);font-size:var(--pfs);line-height:1.43}
+#printroot .bp-l{margin:0 0 .8mm;padding-inline-start:3.2mm}
+#printroot .bp-l>li{margin:0 0 .3mm;font-size:var(--pfs);line-height:1.4}
+#printroot .bp-fn{margin:0 0 .8mm;color:var(--ink2);font-size:calc(var(--pfs)*.94);line-height:1.45}
+
+/* الطباعة: هوامش ٥ مم، مفيش zoom */
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  #printroot{margin-top:0!important}
+  #prbar,#prmsg{display:none!important}
+  #printroot .bp-page{zoom:1!important;break-after:page;page-break-after:always;padding:5mm!important}
+  #printroot .bp-page:last-child{break-after:auto;page-break-after:auto}
+  #printroot .bp-body{overflow:visible;top:6.5mm!important;right:5mm!important;left:5mm!important;
+    height:calc(var(--ph) - 11.5mm)!important}
+}
+
+/* ── ضبط شريط الأدوات على الشاشات الضيقة (٣٢٠ و٣٩٠) ── */
+#prbar{overflow:hidden}
+#prbar>span:first-child{flex:1 1 100%;order:2;font-size:12.5px;line-height:1.5;text-align:center;margin:0}
+#prbar .pb-actions{flex:1 1 100%;order:1;display:flex;flex-wrap:nowrap;gap:4px;justify-content:center;margin:0;min-width:0}
+#prbar .pb-actions button{padding:5px 8px;font-size:11.5px;min-height:34px;flex:1 1 auto;min-width:0;white-space:nowrap}
+#prbar #pbBack{flex:0 0 auto;padding:5px 10px;min-height:34px;font-size:11.5px}
+@media (min-width:480px){
+  #prbar>span:first-child{flex:1 1 130px;order:1;text-align:start;font-size:14px}
+  #prbar .pb-actions{flex:0 1 auto;order:2;justify-content:flex-end;margin-inline-start:auto;gap:6px}
+  #prbar .pb-actions button{padding:7px 13px;font-size:13px;min-height:38px}
+  #prbar #pbBack{min-height:44px;padding:0 14px}
+}
