@@ -121,9 +121,9 @@
       var pct = Math.round(ready / total * 1000) / 10;
       app.innerHTML =
         '<section class="card prog">' +
-          '<div class="row"><span>الجاهز الآن</span><b>تكوين 1 — «في البدء»</b></div>' +
+          '<div class="row"><span>الجاهز الآن</span><b>' + en(ready) + ' إصحاحًا جاهزًا</b></div>' +
           '<div class="bar"><i style="width:' + Math.max(pct, 1.2) + '%"></i></div>' +
-          '<div class="row"><span>' + en(ready) + ' إصحاح جاهز من ' + en(total) + '</span><span>والباقي قيد الإعداد</span></div>' +
+          '<div class="row"><span>من ' + en(total) + ' إصحاحًا في الكتاب كله</span><span>' + readyBooks(d) + '</span></div>' +
         '</section>' +
         '<p class="lead">الكتاب المقدس كله: عهدان، ' + en(d.books.length) + ' سفرًا، إصحاحًا إصحاحًا. ' +
           'كل إصحاح سكريبت حلقة جاهز للقراءة أثناء التسجيل.</p>' +
@@ -144,6 +144,12 @@
           'منقولة بمراجعها. السكريبتات تُكتب حلقة حلقة، وسفر سفر.</p></div></details>';
       paintBooks(openTest);
     }).catch(fail);
+  }
+
+  function readyBooks(d) {
+    var names = d.books.filter(function (b) { return b.ready; })
+      .map(function (b) { return b.short; });
+    return names.length ? 'الجاهز: ' + names.join(' · ') : 'والباقي قيد الإعداد';
   }
 
   function paintBooks(test) {
@@ -168,7 +174,7 @@
       var b = BY_ID[id];
       if (!b) { fail(new Error('book')); return; }
       setCurtain(b.name, b.test === 'OT' ? 'العهد القديم' : 'العهد الجديد');
-      if (!b.ready) bookTab = 'chaps';
+      bookTab = b.hasIntro ? 'intro' : 'chaps';
       var head =
         '<h1 class="pt">' + esc(b.name) + '</h1>' +
         '<div class="hero"><div class="m">' +
@@ -206,7 +212,10 @@
       });
       html += '</div>';
       box.innerHTML = html;
-    }).catch(fail);
+    }).catch(function () {
+      box.innerHTML = pendingBlock('مقدمة ' + b.short + ' قيد الإعداد',
+        'مقدمة السفر تُكتب مع سكريبتاته. الإصحاحات الجاهزة تحت زر «الإصحاحات».');
+    });
   }
 
   function paintChapters(b) {
@@ -258,8 +267,9 @@
         var html = '<div class="hero"><p class="t">«' + esc(s.title) + '»</p>' +
           '<div class="m">' +
             '<span class="chip">' + esc(s.bookName) + ' ' + en(s.chapter) + '</span>' +
+            (s.alt ? '<span class="chip">الكنسي ' + en(s.alt) + '</span>' : '') +
             '<span class="chip">' + en(s.duration) + '</span>' +
-            '<span class="chip">' + en(s.axes.length) + ' محاور</span>' +
+            '<span class="chip">' + en(axesN(s)) + ' محاور</span>' +
             '<span class="chip">نص ' + esc(s.translation) + '</span>' +
           '</div></div>' +
           '<div class="tabs">' +
@@ -276,7 +286,9 @@
     var box = $('#ctab');
     if (!box) return;
     if (chapterTab === 'fathers') {
-      var out = '<p class="lead">' + en(s.fathers.length) + ' قولًا من الآباء، بمراجعها، في ترتيب الحلقة.</p>';
+      var out = s.fathers.length
+        ? '<p class="lead">' + en(s.fathers.length) + ' قولًا من الآباء، بمراجعها، في ترتيب الحلقة.</p>'
+        : '<p class="lead">لا توجد اقتباسات آباء داخل سكربت هذا الإصحاح.</p>';
       s.fathers.forEach(function (f, i) {
         out += '<div class="fq"><p class="ft">«' + esc(en(f.text)) + '»</p>' +
           '<p class="fr">' + en(f.ref) + '</p>' +
@@ -301,22 +313,35 @@
       body += '<section class="sec"><div class="sec-h"><span class="nm">' + en(sec.title) + '</span>' +
         (sec.time ? '<span class="tm">' + ltr(sec.time) + '</span>' : '') + '</div>' +
         '<div class="sec-rule"></div><div class="read">';
-      sec.blocks.forEach(function (blk) { body += blockHTML(blk); });
+      var open = false;
+      sec.blocks.forEach(function (blk) {
+        if (blk.t === 'vline' && !open) { body += '<div class="reading">'; open = true; }
+        else if (blk.t !== 'vline' && open) { body += '</div>'; open = false; }
+        body += blockHTML(blk);
+      });
+      if (open) body += '</div>';
       body += '</div></section>';
     });
 
-    box.innerHTML =
+    var axesCard = s.axes.length ?
       '<details class="acc" open><summary><span>محاور الحلقة (' + en(s.axes.length) + ')</span><span class="x">▾</span></summary>' +
-        '<div class="body">' + axes + '</div></details>' +
+        '<div class="body">' + axes + '</div></details>' : '';
+    box.innerHTML = axesCard +
       '<details class="acc"><summary><span>العلامات داخل السكريبت</span><span class="x">▾</span></summary>' +
         '<div class="body">' + legend + '</div></details>' +
       body + navRow(b, n);
   }
 
+  function axesN(s) { return s.axesCount || (s.axes ? s.axes.length : 0); }
+
   function blockHTML(blk) {
     if (blk.t === 'p') return '<p>' + en(esc(blk.text)) + '</p>';
     if (blk.t === 'lead') {
+      if (!blk.text) return '<p class="leadonly"><span class="lead-in">' + en(esc(blk.lead)) + '</span></p>';
       return '<p><span class="lead-in">' + en(esc(blk.lead)) + '</span> ' + en(esc(blk.text)) + '</p>';
+    }
+    if (blk.t === 'vline') {
+      return '<p class="vl"><span class="vn">' + en(blk.n) + '</span>' + en(esc(blk.text)) + '</p>';
     }
     if (blk.t === 'pause') {
       return '<div class="pause"><span class="ic"><i></i><i></i></span>' +

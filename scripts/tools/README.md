@@ -14,6 +14,12 @@
    python3 tools/build-script.py --md /path/Ep-02-....md --book gen --chapter 2
    ```
 
+   ولو الملف فيه عدة حلقات (زي ملف المزامير أو اللاويين) — أمر واحد للكل:
+
+   ```
+   python3 tools/build-script.py --md /path/حلقات-اللاويين.md --book lev --all
+   ```
+
    السكربت بيكتب `data/scripts/gen-2.json`، وبيعلّم الإصحاح 2 «جاهز» في
    `data/books.json`، وبيضيف الملف لقائمة الأوفلاين في `sw.js`.
 3. النشر: ارفع مجلد `/scripts/` كما هو (نفس طريقة باقي التطبيقات).
@@ -28,7 +34,8 @@
                 "sections": [ { "title": "اسم السفر", "html": "<p>...</p>" } ] } ] }
 ```
 
-وبعد كده ضيف الملف لقائمة `ASSETS` في `sw.js`، وعلّم السفر `ready` في `data/books.json`.
+وبعد كده ضيف الملف لقائمة `ASSETS` في `sw.js`، وعلّم السفر `ready` و`hasIntro: true`
+في `data/books.json` (لو `hasIntro` مش متظبّط، صفحة السفر بتفتح على «الإصحاحات» مباشرة).
 
 ## ٣) ملاحظات
 
