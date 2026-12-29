@@ -1,0 +1,129 @@
+/* ═══ ٢٩ ديسمبر ٢٠٢٦ — «المناسبات» على مستوى «عظات يومية» (كاتامارس 44ae0a7) ═══
+   القيم كلها مقيسة من اللايف بـgetComputedStyle على ٣٩٠ و٣٢٠، نهاري وليلي.
+   مفيش لون ولا لمسة من عندنا: نفس الخط (أميري)، نفس الـ٢px، نفس نصف القطر،
+   نفس أرضية الصفحة، نفس الوضع الليلي. المحتوى والوظائف زي ما هي.
+   جوّه @layer tokens عشان تكسب قواعد #app اللي في index.html بالـ!important. */
+@layer tokens{
+
+@font-face{font-family:"OccAmiri";src:url(fonts/occ-amiri400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"OccAmiri";src:url(fonts/occ-amiri700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"OccRuqaaK";src:url(fonts/occ-ruqaa400.woff2) format("woff2");font-weight:100 600;font-display:swap}
+@font-face{font-family:"OccRuqaaK";src:url(fonts/occ-ruqaa700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"OccNaskh";src:url(fonts/occ-naskh.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"OccKufi";src:url(fonts/occ-kufi.woff) format("woff");font-weight:100 900;font-display:swap}
+
+:root{
+  --k-body:"OccAmiri","OccNaskh","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,serif;
+  --k-head:"OccAmiri","OccKufi","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+  --k-gold:#B08D3F;                 /* 176,141,63 — التابات والأزرار */
+  --k-card-line:rgba(201,162,39,.55); /* 2px على الكروت نهاري */
+  --k-card-sh:0 1px 2px rgba(20,40,50,.06),0 8px 22px rgba(20,40,50,.06);
+  --k-ink:#1C2A2F; --k-maroon:#800020; --k-mut:#6B5D4D;
+  --k-page:#FCF7EE;
+}
+
+/* ── ١) الأرضية والخط ─────────────────────────────────────────── */
+html,body{background:var(--k-page)!important;color:var(--k-ink)!important;font-family:var(--k-body)!important}
+header.top,.appbar-chip{background:#672035!important;color:#FBF3E6!important;border-bottom-color:#C9A356!important}
+header.top h1,.appbar-chip-t,.hd h1{font-family:var(--k-head)!important;color:#FBF3E6!important}
+a.bkhub,#backPill{border-color:#C9A356!important;color:#FBF3E6!important;border-radius:12px!important}
+
+/* اللوحة اللي حوّل الكروت: كاتامارس ماعندهاش لوحة — الكروت على الأرضية مباشرة */
+.wrap{background:transparent!important;box-shadow:none!important;border:0!important}
+
+/* ── ٢) الكروت: ٢px + نصف قطر ١٨ + ظل كاتامارس ───────────────── */
+a.card,a.row,a.inl-row,a.ytr,li.pt,.sernames,.wit,.notesbox,.item.verse,.sermm,.ytbox,.empty,.nb-h+.nb-list,.toast{
+  border:2px solid var(--k-card-line)!important;border-radius:18px!important;box-shadow:var(--k-card-sh)!important}
+.ytbox{border-color:var(--k-gold)!important}
+
+/* ── ٣) الأزرار والحبّات: ٢px + ٩٩٩px ────────────────────────── */
+.ib,.ik,#noteAdd,.oc-f,.inl-x,.sndico,.ptck{border:2px solid var(--k-gold)!important;border-radius:999px!important}
+.ib,#noteAdd,.ik{background:#fff!important;color:var(--k-maroon)!important;font-family:var(--k-head)!important;font-weight:800!important}
+.ptck{border-color:rgba(169,123,34,.55)!important}
+
+/* ── ٤) ألوان النصوص زي كاتامارس ─────────────────────────────── */
+a.card .nm,.tt,.sermon h2,.sec-h,.is,.withd,.nb-h,.inl-n,.yttx,.shead h2{color:var(--k-maroon)!important;font-family:var(--k-head)!important}
+.sub,.ytn,.ytd,.crumb,.rf,.inl-c,.sernh,.nb-empty,.sernl li,.ytlbl+.ytn{color:var(--k-mut)!important}
+.sernnum,.no{background:var(--k-gold)!important;color:#fff!important}
+.sermm,.ytbox{background:#F3E6C4!important;color:#1F1B18!important}
+
+/* ── ٥) الوضع الليلي — نفس قيم كاتامارس ──────────────────────── */
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]):not([data-theme="day"]),
+  html:not([data-theme="light"]):not([data-theme="day"]) body{background:#171310!important;color:#ECE8DC!important}
+  html:not([data-theme="light"]):not([data-theme="day"]) header.top,
+  html:not([data-theme="light"]):not([data-theme="day"]) .appbar-chip{background:#241C17!important;color:#F2E7D8!important;border-bottom-color:#C9A356!important}
+  html:not([data-theme="light"]):not([data-theme="day"]) header.top h1,
+  html:not([data-theme="light"]):not([data-theme="day"]) .appbar-chip-t{color:#F2E7D8!important}
+  html:not([data-theme="light"]):not([data-theme="day"]) a.card,
+  html:not([data-theme="light"]):not([data-theme="day"]) a.row,
+  html:not([data-theme="light"]):not([data-theme="day"]) a.inl-row,
+  html:not([data-theme="light"]):not([data-theme="day"]) li.pt,
+  html:not([data-theme="light"]):not([data-theme="day"]) .sernames,
+  html:not([data-theme="light"]):not([data-theme="day"]) .wit,
+  html:not([data-theme="light"]):not([data-theme="day"]) .notesbox,
+  html:not([data-theme="light"]):not([data-theme="day"]) .item.verse{
+    background:#151D1B!important;border-color:#D8B36A!important;color:#ECE8DC!important}
+  html:not([data-theme="light"]):not([data-theme="day"]) a.ytr{background:#241D17!important;border-color:#D8B36A!important}
+  html:not([data-theme="light"]):not([data-theme="day"]) .ib,
+  html:not([data-theme="light"]):not([data-theme="day"]) #noteAdd,
+  html:not([data-theme="light"]):not([data-theme="day"]) .ik{background:#1A2321!important;color:#E8A3AE!important;border-color:#B08D3F!important}
+  html:not([data-theme="light"]):not([data-theme="day"]) a.card .nm,
+  html:not([data-theme="light"]):not([data-theme="day"]) .tt,
+  html:not([data-theme="light"]):not([data-theme="day"]) .sermon h2,
+  html:not([data-theme="light"]):not([data-theme="day"]) .is,
+  html:not([data-theme="light"]):not([data-theme="day"]) .inl-n,
+  html:not([data-theme="light"]):not([data-theme="day"]) .yttx{color:#E8C98A!important}
+  html:not([data-theme="light"]):not([data-theme="day"]) .sub,
+  html:not([data-theme="light"]):not([data-theme="day"]) .crumb,
+  html:not([data-theme="light"]):not([data-theme="day"]) .ytn,
+  html:not([data-theme="light"]):not([data-theme="day"]) .inl-c{color:#B3A69B!important}
+  html:not([data-theme="light"]):not([data-theme="day"]) .sermm,
+  html:not([data-theme="light"]):not([data-theme="day"]) .ytbox{background:#2C231B!important;border-color:#D9B36A!important;color:#ECE8DC!important}
+}
+/* نفس القيم لو الوضع اتحدد بالـdata-theme بدل إعداد النظام */
+html[data-theme="dark"],html[data-theme="night"]{background:#171310!important}
+html[data-theme="dark"] body,html[data-theme="night"] body{background:#171310!important;color:#ECE8DC!important}
+html[data-theme="dark"] header.top,html[data-theme="night"] header.top,
+html[data-theme="dark"] .appbar-chip,html[data-theme="night"] .appbar-chip{background:#241C17!important;color:#F2E7D8!important}
+html[data-theme="dark"] header.top h1,html[data-theme="night"] header.top h1,
+html[data-theme="dark"] .appbar-chip-t,html[data-theme="night"] .appbar-chip-t{color:#F2E7D8!important}
+html[data-theme="dark"] a.card,html[data-theme="night"] a.card,
+html[data-theme="dark"] a.row,html[data-theme="night"] a.row,
+html[data-theme="dark"] a.inl-row,html[data-theme="night"] a.inl-row,
+html[data-theme="dark"] li.pt,html[data-theme="night"] li.pt,
+html[data-theme="dark"] .sernames,html[data-theme="night"] .sernames,
+html[data-theme="dark"] .wit,html[data-theme="night"] .wit,
+html[data-theme="dark"] .notesbox,html[data-theme="night"] .notesbox,
+html[data-theme="dark"] .item.verse,html[data-theme="night"] .item.verse{
+  background:#151D1B!important;border-color:#D8B36A!important;color:#ECE8DC!important}
+html[data-theme="dark"] a.ytr,html[data-theme="night"] a.ytr{background:#241D17!important;border-color:#D8B36A!important}
+html[data-theme="dark"] .ib,html[data-theme="night"] .ib,
+html[data-theme="dark"] #noteAdd,html[data-theme="night"] #noteAdd,
+html[data-theme="dark"] .ik,html[data-theme="night"] .ik{background:#1A2321!important;color:#E8A3AE!important;border-color:#B08D3F!important}
+html[data-theme="dark"] a.card .nm,html[data-theme="night"] a.card .nm,
+html[data-theme="dark"] .tt,html[data-theme="night"] .tt,
+html[data-theme="dark"] .sermon h2,html[data-theme="night"] .sermon h2,
+html[data-theme="dark"] .is,html[data-theme="night"] .is,
+html[data-theme="dark"] .inl-n,html[data-theme="night"] .inl-n,
+html[data-theme="dark"] .yttx,html[data-theme="night"] .yttx{color:#E8C98A!important}
+html[data-theme="dark"] .sub,html[data-theme="night"] .sub,
+html[data-theme="dark"] .crumb,html[data-theme="night"] .crumb,
+html[data-theme="dark"] .ytn,html[data-theme="night"] .ytn,
+html[data-theme="dark"] .inl-c,html[data-theme="night"] .inl-c{color:#B3A69B!important}
+html[data-theme="dark"] .sermm,html[data-theme="night"] .sermm,
+html[data-theme="dark"] .ytbox,html[data-theme="night"] .ytbox{background:#2C231B!important;border-color:#D9B36A!important;color:#ECE8DC!important}
+}
+/* اللوحة القديمة كانت بترسم إطار رفيع حوالين نفسها — كاتامارس ماعندهاش اللوحة دي */
+@layer tokens{
+.wrap::before,.wrap::after,.occ-lay::before,.occ-lay::after{border:0!important;background:transparent!important;box-shadow:none!important}
+}
+
+/* كروت العناوين: منع أي قطع للنص بعد ما الخط بقى أميري (الارتفاع يتمدّد مع المحتوى) */
+@layer tokens{
+#app .grid{grid-auto-rows:auto!important;align-items:stretch!important}
+#app .grid a.row,#app .grid a.card{height:auto!important;min-height:0!important;overflow:visible!important}
+#app .grid a.row .sub,#app .grid a.row .tt{overflow:visible!important}
+a.ytr{height:auto!important;min-height:0!important}
+.yttx{-webkit-line-clamp:3!important}
+}
