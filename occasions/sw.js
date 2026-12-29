@@ -143,7 +143,7 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'occasions-20261229-1552';
+const BUILD = 'occasions-20261229-1613';
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/occasions/",P=["occ-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
@@ -152,7 +152,7 @@ async function clientsOpen() { try { const cs = await self.clients.matchAll({ ty
 const SHELL = 'occ-shell-' + BUILD;
 const PREV = ['occasions-20261212-2425', 'occasions-20261212-2400', 'occasions-20261212-2330', 'occasions-20261211-1530', 'occasions-20261211-1500', 'occasions-20261211-1450', 'occasions-20261211-1400', 'occasions-20261211-1350', 'occasions-20261211-1315', 'occasions-20261211-1236', 'occasions-20261211-1221', 'occasions-20261211-1202', 'occasions-20261211-1021', 'occasions-20261211-1005', 'd41b7c92', '25ee1c6b', 'occ-shell-occappbar-0b1a0c57fe', 'occ-shell-occappbar-a2c9bfb9ec', 'occ-shell-occappbar-ed1095d179', 'occ-shell-occappbar-135a26dba9', 'occ-shell-occappbar-c799ec1fb3', 'occ-shell-occappbar-31b86e1083', 'occ-shell-occappbar-9b7d5aa457', 'occ-shell-1c0c31b7']; /* النسخة القديمة للصفحات المفتوحة */
 const FILES = [
-  './', 'index.html', 'print.html?v=occasions-20261228-1211', 'print.css?v=occasions-20261228-0030', 'oc-print.js?v=occasions-20261228-0030', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', 'print.html?v=occasions-20261229-1613', 'print.css?v=occasions-20261229-1613', 'oc-print.js?v=occasions-20261228-0030', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700', 'splash/1290x2796.png',
   'splash/1179x2556.png', 'splash/1284x2778.png', 'splash/1242x2688.png',
