@@ -1117,3 +1117,28 @@ a.door.g .dt b{font-size:12.5px;line-height:1.45;text-align:center;text-wrap:bal
   a.door.g .dt b{font-size:14px;line-height:1.45}
   .doors.c4 a.door.g .dt b{font-size:14px}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   ٢٩ ديسمبر ٢٠٢٦ — أبونا: «كل كلمات الصلوات في الأجبية باللون الأسود».
+   متن الصلاة بس (اللي بيتقرا: المقدمة والمزامير والإنجيل والقطع والختام)
+   بقى #000 صريح في الوضع النهاري، في كل الساعات الثمانية.
+   اللي ما اتغيّرش: العناوين وأسماء الأقسام (ذهبي)، التابات، سطر المصدر،
+   والكلمات القبطية (نبيتي) — والوضع الليلي زي ما هو (نص فاتح).
+   السبب إن القاعدة محتاجة ١٦ #view: فيه قاعدة قديمة في compact.css لنص
+   الآيات (p.verse) بنفس القوة، فبنزوّد class واحد عشان نكسبها من غير ما
+   نعتمد على ترتيب الملفات.
+   ══════════════════════════════════════════════════════════════════ */
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p:not(.cop),
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p:not(.cop),
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.verse,
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.verse{
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
+}
+/* الكلمات القبطية نبيتي زي ما اتفق — مثبّتة صريحة عشان أي قاعدة أوسع ما تسودهاش */
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article p.cop,
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article p.cop *,
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .cop span{
+  color:#8e1b3a!important;
+  -webkit-text-fill-color:#8e1b3a!important;
+}
