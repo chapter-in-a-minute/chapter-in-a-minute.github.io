@@ -271,6 +271,46 @@ html[data-ui="v2"] .df-qb:hover { box-shadow: var(--df-shadow-lift); }
 html[data-ui="v2"] .df-qb .df-qi { display: grid; place-items: center; color: var(--df-gold); }
 html[data-ui="v2"] .df-qb .df-qi svg { inline-size: 1.375rem; block-size: 1.375rem; }
 
+/* ---------- ٤ب) صفحة البداية بعد طلب أبونا ٢٩ ديسمبر ٢٠٢٦ ----------
+   «بحث في الشبهات» شريط عرضي بعرض الصفحة، و«عن التطبيق» كبسولة في آخر الصفحة في الوسط.
+   الألوان والخطوط كلها قيم التطبيق زي ما هي — الشكل البيضاوي (999px) هو اللي متاخد من تاب «عظات». */
+html[data-ui="v2"] .df-quick-solo { grid-template-columns: minmax(0, 1fr); }
+
+html[data-ui="v2"] .df-qb-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-block-size: 3.25rem;
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-row);
+  line-height: var(--lh-row);
+}
+
+html[data-ui="v2"] .df-qb-strip .df-qi svg { inline-size: 1.25rem; block-size: 1.25rem; }
+
+html[data-ui="v2"] .df-about {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gutter);
+  margin-block: var(--sp-6) 0;
+}
+
+html[data-ui="v2"] .df-qb-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  inline-size: auto;
+  min-block-size: 2.75rem;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: 999px;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+
+html[data-ui="v2"] .df-qb-pill .df-qi svg { inline-size: 1.125rem; block-size: 1.125rem; }
+
 /* ---------- ٥) شبكة المحاور ---------- */
 html[data-ui="v2"] .df-axes {
   display: grid;
@@ -1237,6 +1277,7 @@ html[data-ui="v2"] #v7z button {
   html[data-ui="v2"] .df-chs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   html[data-ui="v2"] .df-chap .df-btn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html[data-ui="v2"] .df-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[data-ui="v2"] .df-quick-solo { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (min-width: 900px) {

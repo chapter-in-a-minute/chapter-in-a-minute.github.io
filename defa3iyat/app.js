@@ -218,10 +218,12 @@
         '<span class="df-last-t">' + esc(last.t || '') + '</span>' +
         '<span class="df-last-m">' + esc(last.bn || '') + '</span></a>';
     }
-    h += '<div class="df-quick">' +
-      '<button class="df-qb" type="button" data-go="#/s"><span class="df-qi">' + I_SEARCH + '</span><span>بحث في الشبهات</span></button>' +
-      '<button class="df-qb" type="button" data-go="#/v"><span class="df-qi">' + I_BOOK + '</span><span>الآيات بحسب الأسفار</span></button>' +
-      '<button class="df-qb" type="button" data-go="#/about"><span class="df-qi">' + I_INFO + '</span><span>عن التطبيق</span></button>' +
+    /* ٢٩ ديسمبر ٢٠٢٦ (طلب أبونا — لقطة صفحة البداية):
+       «بحث في الشبهات» بقى شريط عرضي بعرض الصفحة،
+       و«الآيات بحسب الأسفار» اتشال من هنا لأنه مكرر في كروت المحاور تحت (المسار #/v شغال زي ما هو)،
+       و«عن التطبيق» بقى كبسولة بنهايات بيضاوية في آخر الصفحة في الوسط. */
+    h += '<div class="df-quick df-quick-solo">' +
+      '<button class="df-qb df-qb-strip" type="button" data-go="#/s"><span class="df-qi">' + I_SEARCH + '</span><span>بحث في الشبهات</span></button>' +
       '</div>';
     h += '<div class="df-axes" id="dfaxes">';
     AXES.forEach(function (a) {
@@ -244,6 +246,10 @@
     /* ٢٤ ديسمبر ٢٠٢٦ (M6): البحث والتصفّح فوق، والأعداد بقت بيانات ثانوية تحتهما */
     h += lead;
     h += '<div id="dfpanel" class="df-panel"' + (OPEN_AXIS ? '' : ' hidden') + '></div>';
+    /* ٢٩ ديسمبر ٢٠٢٦ (طلب أبونا): «عن التطبيق» كبسولة في آخر الصفحة، متوسّطة أفقيًا */
+    h += '<div class="df-about">' +
+      '<button class="df-qb df-qb-pill" type="button" data-go="#/about"><span class="df-qi">' + I_INFO + '</span><span>عن التطبيق</span></button>' +
+      '</div>';
     h += '<div class="df-foot">تحت إشراف <span class="credit-name">القس تاوضروس ويصا</span></div>';
     VIEW.innerHTML = h;
     bindChrome();
