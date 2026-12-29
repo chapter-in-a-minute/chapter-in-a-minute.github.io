@@ -78,6 +78,8 @@
   function route() {
     var h = (location.hash || '').replace(/^#\/?/, '').replace(/\/+$/, '');
     var parts = h.split('/').filter(Boolean);
+    var back = $('#back');
+    if (back) back.style.display = parts.length ? '' : 'none';
     app.innerHTML = '<div class="card"><p style="margin:0;color:var(--ink2)">لحظة…</p></div>';
     if (!parts.length) return renderHome();
     if (parts[0] === 'b' && parts[1]) {
@@ -89,7 +91,23 @@
 
   function go(hash) {
     if (location.hash === hash) { route(); return; }
-    location.hash = hash;
+    try { history.pushState({ scr: 's' }, '', hash); } catch (e) { location.hash = hash; return; }
+    window.scrollTo(0, 0);
+    route();
+  }
+
+  /* الرجوع جوّه التطبيق بس: مفيش خروج لبيت أبويا ولا لأي تطبيق تاني */
+  function backTarget() {
+    var p = curParts();
+    if (p.length >= 3) return '#/b/' + p[1];   /* الإصحاح → السفر */
+    if (p.length === 2) return '#/';           /* السفر → الرئيسية */
+    return '';                                  /* الرئيسية: مفيش رجوع */
+  }
+
+  /* فخّ التاريخ: بنسيب دايمًا مدخل زيادة جوّه التطبيق، فأي ضغطة رجوع في المتصفح
+     على الرئيسية تفضل جوّه ومبتخرجش برّه. */
+  function armGuard() {
+    try { history.pushState({ scr: 'g' }, '', location.href); } catch (e) {}
   }
 
   /* ── الرئيسية ── */
@@ -389,9 +407,8 @@
   });
 
   $('#back').addEventListener('click', function () {
-    var p = curParts();
-    if (p.length > 1) { history.back(); return; }
-    location.href = '/';
+    var t = backTarget();
+    if (t) go(t);
   });
 
   /* ── البكرات (تكبير · تباعد) ── */
@@ -412,6 +429,15 @@
     window.scrollTo(0, 0);
     route();
   });
+
+  window.addEventListener('popstate', function () {
+    var st = history.state;
+    if (!st || st.scr === 'base') armGuard();   /* على وشك الخروج — نفضل جوّه */
+    route();
+  });
+
+  try { history.replaceState({ scr: 'base' }, '', location.href); } catch (e) {}
+  armGuard();
 
   applyPref();
   initWheels();
