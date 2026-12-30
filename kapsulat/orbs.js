@@ -24,6 +24,8 @@
       '.ks-orbs[hidden]{display:none!important}',
       '.ks-wrow{display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 0 8px;border-bottom:1px solid #efe3c9;margin-bottom:10px}',
       '.ks-wrow .bawwhlrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;margin:0!important;padding:0!important}',
+      '.ks-wrow .whl, .ks-wrow .whl *, .ks-wrow .whl-in > span{color:#6E1A24!important;-webkit-text-fill-color:#6E1A24!important;opacity:1!important}',
+      'html[data-theme="night"] .ks-wrow .whl,html[data-theme="night"] .ks-wrow .whl *,html[data-theme="dark"] .ks-wrow .whl,html[data-theme="dark"] .ks-wrow .whl *{color:#f0d9a8!important;-webkit-text-fill-color:#f0d9a8!important}',
       '.ks-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}',
       '.ks-c{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}',
       '.ks-orb{min-width:76px;min-height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:1px solid #c9a24a;color:#6E1A24;font:700 13px/1.25 system-ui,sans-serif;text-align:center;padding:6px 10px;box-sizing:border-box}',
