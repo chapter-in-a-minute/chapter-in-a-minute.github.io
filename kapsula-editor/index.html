@@ -613,6 +613,18 @@ html body #text{font-size:21.6px!important}
   html body #text{font-size:21.6px!important;min-height:clamp(240px,34vh,400px)!important}
 }
 </style>
+<style id="indep-scroll">
+/* وضع الجنب لجنب: كل ناحية تتحرك لوحدها — البيانات لوحدها والمعاينة لوحدها، والصفحة نفسها ما تتحركش */
+@media (min-width:861px), (max-width:860px) and (orientation:landscape){
+  html,body{height:100%;overflow:hidden!important}
+  body>.wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;margin:0 auto;max-width:1080px}
+  .wrap>header{flex:0 0 auto}
+  .wrap>.grid{flex:1 1 auto;min-height:0;align-items:stretch!important}
+  .grid>div{min-height:0;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .preview{position:static!important;top:auto!important;max-height:none!important}
+  .wrap>footer,.wrap>.fbar,.wrap>.credit{flex:0 0 auto}
+}
+</style>
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
