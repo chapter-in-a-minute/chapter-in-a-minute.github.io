@@ -218,14 +218,6 @@ html[data-theme=dark] body #app#app#app#app#app#app#app main > .tabs.booktabs{ba
 html[data-ui="v2"][data-reading="1"] main > .tabs[data-subbar]{pointer-events:auto!important}
 
 /* ══════════════════════════════════════════════════════════════════════════
-   ٢٦ ديسمبر ٢٠٢٦ — سهمَي «ادخل إلى العمق» في الرئيسية (قرار أبونا)
-   الزرّين موجودين، مقاسهم ٤٤×٤٤، وapp.js بيوصّلهم بـ .tbtn2 (نفس فعل زرّي
-   العهدين) — بس .deeptab و.darrs عليهم pointer-events:none، فاللمس بيعدّي
-   لـmain والزر مابيشتغلش. هنا بنرجّع اللمس للسهمين بس. الشكل ما اتغيّرش.
-   ══════════════════════════════════════════════════════════════════════════ */
-html body #app .deeptab .darrs .darb{pointer-events:auto!important}
-
-/* ══════════════════════════════════════════════════════════════════════════
    ٢٦ ديسمبر ٢٠٢٦ — علامة ≡ جنب الآية (قرار أبونا)
    العلامة نفسها pointer-events:none ومقاسها ٩×١٢، فاللمس بيعدّيها للآية.
    بنخلّيها هدف لمس حقيقي ٤٤×٤٤ بمساحة شفافة حوالين العلامة (الشكل الظاهر
@@ -295,3 +287,8 @@ html body #app#app .ctarow .cdxcta{align-self:stretch;display:flex;flex-directio
 html body #app#app .ctarow .cdxcta .t{display:flex;flex-direction:column;gap:2px;min-width:0}
 html body #app#app .ctarow .cdxcta .k,html body #app#app .ctarow .cdxcta .l1,html body #app#app .ctarow .cdxcta .l2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #app#app .ctarow .cdxcta .l2 .rng-num{white-space:nowrap}
+
+/* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): «دراسات متخصصة في الكتاب المقدس» — خط أكبر وخط عربي كلاسيكي
+   (أميري — نسخي كلاسيكي مقروء على الموبايل)، والسهمين اللي كانوا جانبه اتشالوا من الشجرة. */
+html body #app#app#app#app#app#app .deeptab .dtxt{font-family:'Amiri','Naskh','Aref Ruqaa',serif!important;font-size:22px!important;line-height:1.7!important;letter-spacing:0!important;font-weight:700!important}
+@media (max-width:420px){html body #app#app#app#app#app#app .deeptab .dtxt{font-size:20px!important}}
