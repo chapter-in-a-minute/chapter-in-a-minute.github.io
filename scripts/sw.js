@@ -1,5 +1,5 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261231-0645';
+var V = 'scripts-20261231-0650';
 var ASSETS = [
   'data/scripts/ecc-1.json',
   'data/scripts/ecc-2.json',
