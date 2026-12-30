@@ -175,6 +175,7 @@ details.acc .body:first-child{border-top:0}
 /* اقتباس أب */
 .quote{background:var(--card);border:1px solid var(--goldline);border-inline-start:4px solid var(--gold);
   border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;margin:10px 0}
+.quote.comment{border-inline-start-color:var(--teal)}
 .quote .qt{font-family:var(--font-read);font-size:calc(17.5px * var(--zoom));line-height:var(--lh);color:var(--ink);margin:0}
 .quote .qr{margin-top:7px;font-size:12.5px;font-weight:700;color:var(--teal);line-height:1.6}
 

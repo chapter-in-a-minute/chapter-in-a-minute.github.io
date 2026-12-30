@@ -360,9 +360,10 @@
         '<p class="vt">«' + en(esc(blk.text)) + '»</p>' +
         (blk.ref ? '<span class="vr">' + en(esc(blk.ref)) + '</span>' : '') + '</div>';
     }
-    if (blk.t === 'quote') {
-      return '<div class="quote">' +
-        (blk.screen ? '<span class="screenchip">اقتباس على الشاشة</span>' : '') +
+    if (blk.t === 'quote' || blk.t === 'comment') {
+      var isC = blk.t === 'comment';
+      return '<div class="quote' + (isC ? ' comment' : '') + '">' +
+        (isC || blk.screen ? '<span class="screenchip">' + (isC ? 'تعليق المفسّر' : 'اقتباس على الشاشة') + '</span>' : '') +
         '<p class="qt">«' + en(esc(blk.text)) + '»</p>' +
         (blk.ref ? '<p class="qr">— ' + en(esc(blk.ref)) + '</p>' : '') + '</div>';
     }
