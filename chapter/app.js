@@ -1689,6 +1689,14 @@ function wirePlan() {
       const parts = list.map(c => c.b.name + '\u00A0' + ar(c.n));
       /* ٢٦ ديسمبر ٢٠٢٦ (قرار أبونا): أول قراءة تبان كاملة ولو فيه غيرها «+عدد» —
          مفيش قصّ جوه اسم سفر أو رقم إصحاح. */
+      /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): بدل «+٤» بعد الرقم — مدى واضح «رؤيا يوحنا اللاهوتي ١٤–١٨».
+         نفس السفر وأرقام متتالية = مدى؛ غير كده أول إصحاح + عدد. */
+      const nums = list.map(c => +c.n).filter(n => isFinite(n));
+      const sameBook = list.every(c => c.b.id === list[0].b.id);
+      const consec = nums.length === list.length && nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
+      if (list.length > 1 && sameBook && consec) {
+        return label + ': ' + list[0].b.name + '\u00A0' + ar(nums[0]) + '–' + ar(nums[nums.length - 1]);
+      }
       const extra = parts.length - 1;
       return label + ': ' + parts[0] + (extra > 0 ? ' +' + ar(extra) : '');
     };
@@ -1721,21 +1729,25 @@ function wirePlan() {
         el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); const h = el.getAttribute('data-href'); if (h) location.hash = h; } });
       }
     });
-    /* عدّادات التقدّم من الخطة */
-    const tt = planTotals(plan);
+    /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): «تقدّمك في القراءة» بيتحسب من الإصحاحات اللي اتقرأت فعلًا
+       (ekhah-read.v2) — مش من أيام الخطة اللي اتعلّمت «خلصت». العدّاد القديم كان بيصفّر
+       كل حاجة لأي حد بيقرا من غير ما يعلّم اليوم، وده اللي أبونا شافه ٠/١٠٧٧ و٠٪. */
+    const cnt = test => BOOKS.filter(b => b.test === test).reduce((s2, b) => s2 + (read[b.id] || []).length, 0);
+    const allOf = test => BOOKS.filter(b => b.test === test).reduce((s2, b) => s2 + b.ch.length, 0);
+    const oR = cnt('OT'), nR = cnt('NT'), oA = Math.max(1, allOf('OT')), nA = Math.max(1, allOf('NT'));
     const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
-    if (o) o.textContent = tt.ot;
-    if (nn) nn.textContent = tt.nt;
+    if (o) o.textContent = ar(oR);
+    if (nn) nn.textContent = ar(nR);
     const seg = document.querySelectorAll('#pcard .seg i');
-    const all = plan.days.length;
     if (seg.length === 2) {
-      seg[0].style.width = Math.min(100, Math.round(tt.ot / Math.max(1, BOOKS.filter(x => x.test === 'OT').reduce((s2, b) => s2 + b.ch.length, 0)) * 100)) + '%';
-      seg[1].style.width = Math.min(100, Math.round(tt.nt / Math.max(1, BOOKS.filter(x => x.test === 'NT').reduce((s2, b) => s2 + b.ch.length, 0)) * 100)) + '%';
+      seg[0].style.width = Math.min(100, Math.round(oR / oA * 100)) + '%';
+      seg[1].style.width = Math.min(100, Math.round(nR / nA * 100)) + '%';
     }
+    const pctAll = Math.round((oR + nR) / Math.max(1, oA + nA) * 100);
     const ring = a.querySelector('.ring b');
-    if (ring) ring.textContent = Math.round(tt.days / all * 100) + '%';
+    if (ring) ring.textContent = pctAll + '%';
     const dash = a.querySelector('.ring circle:nth-of-type(2)');
-    if (dash) { const R2 = 2 * Math.PI * 19; dash.setAttribute('stroke-dashoffset', (R2 * (1 - Math.min(100, tt.days / all * 100) / 100)).toFixed(1)); }
+    if (dash) { const R2 = 2 * Math.PI * 19; dash.setAttribute('stroke-dashoffset', (R2 * (1 - pctAll / 100)).toFixed(1)); }
   });
 }
 /* ١٩ ديسمبر ٢٠٢٦: تابات «محتوى اليوم» — عقيدة/دفاعيات/تفسير.

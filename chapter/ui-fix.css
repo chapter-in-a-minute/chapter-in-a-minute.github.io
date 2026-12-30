@@ -271,3 +271,7 @@ html body [data-reader] .hy-mk::after{
 }
 body.br-sheet-open .qs-fab{opacity:0!important;pointer-events:none!important;transform:translateY(140%)!important}
 body.br-sheet-open #p2top{opacity:0!important;pointer-events:none!important}
+
+/* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): سهم كارت العهدين على اليمين زي باقي التطبيقات (كان على الشمال). */
+html body #app#app .tchoice .tbtn2 .tgo{inset-inline-start:8px!important;inset-inline-end:auto!important}
+html body #app#app .tchoice .tbtn2{padding-inline-start:34px!important;padding-inline-end:14px!important}
