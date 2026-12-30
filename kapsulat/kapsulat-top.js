@@ -95,7 +95,30 @@
   }
 
   /* ── البكرة ── */
-  var SPEC = { zoom: { min: ZMIN, max: ZMAX, step: ZSTEP, suf: '%' } };
+  var SPEC = { zoom: { min: ZMIN, max: ZMAX, step: ZSTEP, suf: '%' }, lh: { min: 80, max: 160, step: 5, suf: '%' } };
+  /* ٣٠ ديسمبر ٢٠٢٦ — «التباعد»: نفس مفتاح التطبيق kapsTxt (نسبة ٨٠–١٦٠) ونفس متغيّر --tz */
+  var K_TZ = 'kapsTxt', TZMIN = 80, TZMAX = 160, TZSTEP = 5;
+  function rdTz() {
+    var v; try { v = +localStorage.getItem(K_TZ); } catch (e) { v = NaN; }
+    if (!isFinite(v) || !v) v = 100;
+    v = Math.round(v / TZSTEP) * TZSTEP;
+    return Math.max(TZMIN, Math.min(TZMAX, v));
+  }
+  function wrTz(v) { try { localStorage.setItem(K_TZ, String(v)); } catch (e) { } }
+  function applyTzVal(v) {
+    try { document.documentElement.style.setProperty('--tz', (v / 100).toFixed(2)); } catch (e) { }
+    var e2 = document.querySelectorAll('.tzv');
+    for (var i = 0; i < e2.length; i++) e2[i].textContent = v + '%';
+  }
+  function getVal(k) { return k === 'lh' ? rdTz() : rdZoom(); }
+  function setVal(k, v) {
+    if (k === 'lh') {
+      v = Math.round(v / TZSTEP) * TZSTEP;
+      v = Math.max(TZMIN, Math.min(TZMAX, v));
+      wrTz(v); applyTzVal(v); paintPop(); return;
+    }
+    setZ(v);
+  }
   function num(kind, v) { return kind === 'lh' ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v)); }
   function idxOf(kind, v) {
     var sp = SPEC[kind], n = Math.round((sp.max - sp.min) / sp.step);
@@ -114,7 +137,7 @@
     }
     return '<div class="kt-whl" data-whl="' + kind + '" role="spinbutton" tabindex="0"' +
       ' aria-valuemin="' + sp.min + '" aria-valuemax="' + sp.max + '" aria-valuenow="' + at(kind, idxOf(kind, val)) + '"' +
-      ' aria-label="' + (kind === 'fs' ? 'حجم الخط' : 'التباعد') + '" style="visibility:hidden">' +
+      ' aria-label="' + (kind === 'zoom' ? 'التكبير' : (kind === 'lh' ? 'التباعد' : 'حجم الخط')) + '" style="visibility:hidden">' +
       '<div class="kt-whl-in">' + h + '</div></div>';
   }
   function wheelSet(w, val) {
@@ -246,6 +269,7 @@
     f.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); toggle(); });
     panel.appendChild(cell('night', 'الوضع', IC.moon));
     panel.appendChild(cell('zoom', 'تكبير', IC.fs));
+    panel.appendChild(cell('lh', 'التباعد', IC.lh));
     panel.appendChild(cell('all', 'الكل', IC.index));
     panel.appendChild(cell('up', 'لفوق', IC.up));
     fab.appendChild(panel);
@@ -264,7 +288,7 @@
     c.innerHTML = '<span class="kt-orb">' + SVG(ic) + '</span><span class="kt-lb" aria-hidden="true">' + lb + '</span>';
     c.addEventListener('click', function (ev) {
       ev.preventDefault(); ev.stopPropagation();
-      if (k === 'zoom') { togglePop(k, c); return; }
+      if (k === 'zoom' || k === 'lh') { togglePop(k, c); return; }
       closeAll();
       if (k === 'night') {
         var th = document.getElementById('tb') || document.querySelector('.tbtn.thm');
@@ -407,12 +431,12 @@
     if (!pop) return;
     var box = pop.querySelector('.kt-whl-host');
     if (!box) return;
-    var kind = popKind, val = getZ();
+    var kind = popKind, val = getVal(kind);
     var w0 = box.querySelector('.kt-whl');
     if (box.getAttribute('data-wk') === kind && w0 && w0.getAttribute('data-whl') === kind) { wheelSet(w0, val); return; }
     box.setAttribute('data-wk', kind);
     box.innerHTML = wheelHTML(kind, val);
-    wheelWire(box.querySelector('.kt-whl'), function (k, v) { setZ(v); });
+    wheelWire(box.querySelector('.kt-whl'), function (k, v) { setVal(k, v); });
   }
   function placePop(cellEl) {
     /* البوب جوّه الفاب (position:fixed) → الإحداثيات بالنسبة للفاب نفسه.
