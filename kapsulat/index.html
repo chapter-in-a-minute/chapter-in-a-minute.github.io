@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" style="background:#fbf6ec;color-scheme:light" data-ui="v2" data-cu-app="kapsulat"><head>
 <link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c"><link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c"><style id="lh-normal">/* v2: الحفاظ على line-height القديم (normal) عشان صفر تغيير تخطيط */[data-ui="v2"] .kdate,[data-ui="v2"] .card.hero,[data-ui="v2"] .tx,[data-ui="v2"] .hdate,[data-ui="v2"] .go,[data-ui="v2"] .yidx,[data-ui="v2"] .ycard,[data-ui="v2"] .ring{line-height:normal}</style>
 <meta charset="utf-8">
-<meta name="app-build" content="kapsulat-20261230-2100">
+<meta name="app-build" content="kapsulat-20261230-2200">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -1828,4 +1828,24 @@ html body #m .grid.dgrid .daycard .badge{
 /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): لوجو الهيدر ٣٢px — يتغلّب على أي قاعدة أقدم. */
 html body header.top img.hicon,html body header img.hicon{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;border-radius:9px!important;margin:0!important;border:1px solid var(--gold)!important;box-shadow:none!important;object-fit:cover!important;flex:0 0 auto!important}
 </style>
+<script id="__hicon32">
+/* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): لوجو الهيدر ٣٢px. الشريحة العلوية المشتركة بتحقن الصورة
+   بـ24px داخل style (inline !important)، فالـCSS لوحده مش بيغلبها — بنثبّت المقاس هنا. */
+(function(){
+  function fix(){
+    var i=document.querySelector('header.top img.hicon')||document.querySelector('img.hicon');
+    if(!i||!i.style)return;
+    var s=i.style;
+    s.setProperty('width','32px','important');
+    s.setProperty('height','32px','important');
+    s.setProperty('min-width','32px','important');
+    s.setProperty('max-width','32px','important');
+    s.setProperty('border-radius','9px','important');
+  }
+  fix();
+  document.addEventListener('DOMContentLoaded',fix);
+  setTimeout(fix,400); setTimeout(fix,1500);
+  try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+</script>
 </body></html>
