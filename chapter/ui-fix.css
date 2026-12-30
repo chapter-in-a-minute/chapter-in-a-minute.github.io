@@ -292,3 +292,16 @@ html body #app#app .ctarow .cdxcta .l2 .rng-num{white-space:nowrap}
    (أميري — نسخي كلاسيكي مقروء على الموبايل)، والسهمين اللي كانوا جانبه اتشالوا من الشجرة. */
 html body #app#app#app#app#app#app .deeptab .dtxt{font-family:'Amiri','Naskh','Aref Ruqaa',serif!important;font-size:22px!important;line-height:1.7!important;letter-spacing:0!important;font-weight:700!important}
 @media (max-width:420px){html body #app#app#app#app#app#app .deeptab .dtxt{font-size:20px!important}}
+
+/* ٣٠ ديسمبر ٢٠٢٦ (مراجعة أبونا): توحيد معالجة الكارتين — نفس اللون والوزن والحجم:
+   العنوان نبيتي زي «اقرأ اليوم»، والسطر تحته نبيتي بولد زي «العهد الجديد»، والقيمة غامقة زي «رؤ 14–18». */
+html body #app#app#app#app#app#app #pcard .rt,
+html body #app#app#app#app#app#app .cdxcta .k{
+  font-family:'Aref Ruqaa','Amiri',serif!important;font-size:17px!important;font-weight:700!important;
+  color:var(--teal)!important;line-height:1.5!important;white-space:nowrap!important}
+html body #app#app#app#app#app#app #pcard .pcol .rl,
+html body #app#app#app#app#app#app .cdxcta .l1{
+  font-size:13px!important;font-weight:700!important;color:var(--teal)!important;line-height:1.5!important;white-space:nowrap!important}
+html body #app#app#app#app#app#app #pcard .pcol b,
+html body #app#app#app#app#app#app .cdxcta .l2{
+  font-size:15px!important;font-weight:800!important;color:var(--ink)!important;line-height:1.45!important;white-space:nowrap!important}
