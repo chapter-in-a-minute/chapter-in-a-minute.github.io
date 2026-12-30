@@ -2002,6 +2002,11 @@ function viewTestament(t) {
 
 // ---------- book page: chapters / introduction / summary ----------
 let bookTab = 'ch';
+/* ٣٠ ديسمبر ٢٠٢٦ (طلب أبونا): مربعي «مقدمة السفر / الإصحاحات» بقوا ثابتين فوق الصفحة
+   في الحالتين، والنشط منهم بياخد الكلاس .on (أغمق). */
+function opPair(active) {
+    return `<div class="op2"><button class="pcard op2b${active === 'ov' ? ' on' : ''}" id="opc" data-jump="0"><span class="op2t">مقدمة السفر</span></button><button class="pcard op2b${active === 'ch' ? ' on' : ''}" id="opch"><span class="op2t">الإصحاحات</span></button></div>`;
+}
 function cardSection(i, h, bodyHTML, open, s, tone) {
     return `<section class="cd ${tone || 't-teal'}${open ? ' open' : ''}" data-i="${i}" data-s="${esc(s || '')}"><button class="cd-h"><span class="cd-t">${h}</span><span class="cd-x" aria-hidden="true">▾</span></button><div class="cd-b">${bodyHTML}</div></section>`;
 }
@@ -2153,18 +2158,16 @@ function metaOverviewBody(b, meta, key) {
     plan.forEach(p => p.cards.forEach(c => { if (!(c.src in firstOf)) firstOf[c.src] = ci; ci++; }));
     const chips = groups0.map(g => `<button class="chip" data-jump="${firstOf[g.name] == null ? 0 : firstOf[g.name]}">${esc(g.name)}</button>`);
     ci = 0;
-    const body = plan.map(p => {
-        const inner = p.cards.map(c => { const i = ci++; return cardSection(i, esc(c.title), c.html, i === openIdx, c.search); }).join('');
-        return `<div class="ovg" data-g="${p.g.g}"><div class="ovg-h"><span class="ovg-t">${esc(p.g.name)}</span><span class="ovg-n">${ar(p.cards.length)}</span></div>${inner}</div>`;
-    }).join('');
-    const toc = chips.join('');
+    /* ٣٠ ديسمبر ٢٠٢٦ (طلب أبونا): اتشالت عناوين المجموعات (اسم + عدّاد) والشرائح اللي
+       بأسماء المجموعات وخانة البحث. كل كروت التابات بقت شبكة واحدة متصلة، ٣ في الصف،
+       والكارت المفتوح بياخد الصف كله عشان النص يفضل مقروء. المحتوى والترتيب زي ما هما. */
+    const body = plan.map(p => p.cards.map(c => { const i = ci++; return cardSection(i, esc(c.title), c.html, i === openIdx, c.search); }).join('')).join('');
+    const toc = '';
     /* ٢٨ ديسمبر ٢٠٢٦ (قرار أبونا ١٠:٣٦ م): مكان كارت المقدمة بقى مربعين جانب بعض:
        «مقدمة السفر» (يفتح محتوى المقدمة — الافتراضي) و«الإصحاحات» (يستكمل الدراسة).
        والاتنين اتشالوا من جوّه «مزيد» فمفيش تكرار. */
-    return `<div class="opening"><div class="op2"><button class="pcard op2b" id="opc" data-jump="0"><span class="op2t">مقدمة السفر</span></button><button class="pcard op2b" id="opch"><span class="op2t">الإصحاحات</span></button></div>
-    <div class="toc">${toc}</div>
-    <input class="find" data-find="meta" placeholder="ابحث في المقدمة" aria-label="بحث في المقدمة">
-    <div class="secs">${body}</div>${notesHTML()}</div>`;
+    return `<div class="opening">${opPair('ov')}
+    <div class="secs ovflat">${body}</div>${notesHTML()}</div>`;
 }
 function metaBody(b, meta, key, which) {
     NOTES = [];
@@ -2232,7 +2235,7 @@ async function viewBook(b, keep) {
     else if (bookTab === 'summary' && meta) body += metaBody(b, meta, b.id + '.summary', 'summary');
     else if (bookTab === 'apolo' && hasApBO) body += apoloBody(apObjs, [], -1, (ap2 && ap2.book.intro) || (apd && apd.book.intro));
     else if (bookTab === 'apold' && hasApBD) body += apoloBody([], apd.book.doctrines || [], -1);
-    else body += bookChapterList(b, rd);
+    else body += (meta ? opPair('ch') : '') + bookChapterList(b, rd);
     topSub = subtitle;
     shell(esc(b.name), body, '#/');
     $app.querySelectorAll('[data-btab]').forEach(t => t.onclick = () => { bookTab = t.dataset.btab; viewBook(b, true); setScrollY(0); });
@@ -2259,10 +2262,21 @@ function bindInteractions(b, key) {
     const cp = document.getElementById('chpick'), cl = document.getElementById('chplist');
     if (cp && cl) cp.onclick = () => { const open = cp.getAttribute('aria-expanded') === 'true'; cp.setAttribute('aria-expanded', open ? 'false' : 'true'); cl.hidden = open; };
     const opc = document.getElementById('opc');
-    if (opc) opc.onclick = () => { const cd = main.querySelector('.cd'); if (!cd) return; cd.classList.add('open'); cd.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-    /* مربع «الإصحاحات» جنبه: بيستكمل الدراسة (نفس تاب الإصحاحات) */
+    if (opc) opc.onclick = () => {
+        const cd = main.querySelector('.cd');
+        if (!cd) { const t = main.querySelector('[data-btab="overview"]'); if (t) t.click(); return; }
+        cd.classList.add('open');
+        cd.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    /* مربع «الإصحاحات» جنبه: بيستكمل الدراسة (نفس تاب الإصحاحات).
+       ٣٠ ديسمبر ٢٠٢٦: الحالة النشطة بتتنقل بالكلاس .on — الافتراضي «مقدمة السفر». */
     const opch = document.getElementById('opch');
-    if (opch) opch.onclick = () => { const t = main.querySelector('[data-btab="ch"]'); if (t) t.click(); };
+    if (opch) opch.onclick = () => {
+        const t = main.querySelector('[data-btab="ch"]'); if (!t) return;
+        opch.classList.add('on');
+        if (opc) opc.classList.remove('on');
+        t.click();
+    };
     const f = main.querySelector('.find');
     if (f) {
         /* سطر نتيجة البحث الحي (١١ ديسمبر ٢٠٢٦): البحث بيفلتر القايمة وهي بتتكتب،

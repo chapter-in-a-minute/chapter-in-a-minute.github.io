@@ -305,3 +305,21 @@ html body #app#app#app#app#app#app .cdxcta .l1{
 html body #app#app#app#app#app#app #pcard .pcol b,
 html body #app#app#app#app#app#app .cdxcta .l2{
   font-size:15px!important;font-weight:800!important;color:var(--ink)!important;line-height:1.45!important;white-space:nowrap!important}
+
+/* ٣٠ ديسمبر ٢٠٢٦ (طلب أبونا): صفحة السفر — كل كروت التابات في شبكة واحدة متصلة ٣ في الصف،
+   من غير عناوين مجموعات ولا شرائح ولا خانة بحث، والكارت المفتوح بياخد الصف كله. */
+html body #app#app#app .secs.ovflat{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}
+html body #app#app#app .secs.ovflat > .cd{grid-column:auto!important;min-width:0!important;border-inline-start-width:3px!important}
+html body #app#app#app .secs.ovflat > .cd.open{grid-column:1/-1!important}
+html body #app#app#app .secs.ovflat > .cd > .cd-h{padding:9px 8px!important;font-size:calc(14px*var(--z))!important;line-height:1.35!important;min-height:54px!important;gap:4px!important;align-items:center!important;text-align:center!important;justify-content:center!important}
+html body #app#app#app .secs.ovflat > .cd > .cd-h .cd-t{flex:1 1 auto}
+html body #app#app#app .secs.ovflat > .cd > .cd-h .cd-x{display:none!important}
+/* حالة مربعي «مقدمة السفر / الإصحاحات»: النشط أغمق، والتاني عادي — فاتح وداكن */
+html body #app#app#app#app .op2 .op2b{background:var(--card,#fffdf7)!important;border:1.5px solid var(--line,#e2d6c2)!important;box-shadow:none!important}
+html body #app#app#app#app .op2 .op2b.on{background:var(--wine,#8e1b3a)!important;border-color:var(--wine,#8e1b3a)!important;box-shadow:0 6px 16px rgba(90,30,50,.22)!important}
+html body #app#app#app#app .op2 .op2b .op2t{color:var(--ink2,#6b5a48)!important;font-weight:700!important}
+html body #app#app#app#app .op2 .op2b.on .op2t{color:#fdf6e8!important;font-weight:800!important}
+html[data-theme=dark] body #app#app#app#app .op2 .op2b{background:#241d17!important;border-color:#4a3b2c!important}
+html[data-theme=dark] body #app#app#app#app .op2 .op2b.on{background:var(--gold,#e0b95f)!important;border-color:var(--gold,#e0b95f)!important;box-shadow:0 6px 16px rgba(0,0,0,.35)!important}
+html[data-theme=dark] body #app#app#app#app .op2 .op2b .op2t{color:#cdbfae!important}
+html[data-theme=dark] body #app#app#app#app .op2 .op2b.on .op2t{color:#1b140e!important}
