@@ -625,6 +625,75 @@ html body #text{font-size:21.6px!important}
   .wrap>footer,.wrap>.fbar,.wrap>.credit{flex:0 0 auto}
 }
 </style>
+<style id="tight-foot">
+/* إلغاء سطر الإشراف/الخصوصية أسفل الشاشة + تقليل الفراغات لصالح مساحة المعاينة */
+.wrap>p.credit{display:none!important}
+.wrap{padding-bottom:4px!important}
+.wrap>footer#sizeFoot{margin:2px 0 0!important;padding:0!important;line-height:1.35!important}
+.wrap>.fbar{margin:0!important;padding:0!important;line-height:1.25!important}
+.wrap>.fbar .fname{font-size:15px!important}
+.grid{gap:10px!important}
+.card{margin-top:8px!important}
+.grid>div:first-child>.card:first-child{margin-top:0!important}
+</style>
+<style id="kb-mode">
+/* وضع الكتابة: أول ما الكيبورد يفتح، كل حاجة حوالين مكان الكتابة تتقلّص لأقصى درجة */
+html.kb .wrap>header{display:none!important}
+html.kb .wrap>footer#sizeFoot,html.kb .wrap>.fbar{display:none!important}
+html.kb .wrap{padding-top:0!important;padding-bottom:0!important}
+html.kb .grid{gap:8px!important;margin-top:0!important}
+html.kb #text{min-height:0!important}
+html.kb .card{margin-top:6px!important}
+</style>
+<script id="kb-script">
+(function(){
+  var root=document.documentElement;
+  var sel='input,textarea,select,[contenteditable="true"]';
+  function isField(el){ return el && el.matches && el.matches(sel); }
+  function on(e){
+    if(!isField(e.target)) return;
+    root.classList.add('kb');
+    setTimeout(function(){
+      try{ e.target.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(_){}
+    },250);
+  }
+  function off(e){
+    if(!isField(e.target)) return;
+    setTimeout(function(){ if(!isField(document.activeElement)) root.classList.remove('kb'); },150);
+  }
+  document.addEventListener('focusin',on,true);
+  document.addEventListener('focusout',off,true);
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',function(){
+      if(!isField(document.activeElement)) root.classList.remove('kb');
+    });
+  }
+})();
+</script>
+<script id="kb-min">
+/* أقل حجم ممكن للكيبورد: شيل شريط التوقعات/التصحيح فوق الكيبورد من كل حقول الكتابة */
+(function(){
+  function strip(el){
+    if(!el || el.nodeType!==1) return;
+    el.setAttribute('autocorrect','off');
+    el.setAttribute('autocapitalize','off');
+    el.setAttribute('spellcheck','false');
+    el.setAttribute('autocomplete','off');
+  }
+  function scan(root){
+    var list=(root.querySelectorAll?root.querySelectorAll('textarea,input,[contenteditable="true"]'):[]);
+    for(var i=0;i<list.length;i++) strip(list[i]);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){scan(document);});
+  else scan(document);
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var added=muts[i].addedNodes;
+      for(var j=0;j<added.length;j++){ if(added[j].nodeType===1){ strip(added[j]); scan(added[j]); } }
+    }
+  }).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
