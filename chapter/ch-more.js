@@ -204,7 +204,24 @@
   function openPanel() { render(); PANEL.hidden = false; SCRIM.hidden = false; open = true; place(); }
   function close() { if (PANEL) PANEL.hidden = true; if (SCRIM) SCRIM.hidden = true; open = false; }
 
-  function refresh() { try { render(); fitIntro(); if (open) place(); } catch (e) { } }
+  /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا: «الزيادة على الشمال شيله»): زر «مزيد» الشمال مالوش
+     لازمة في صفحة الإصحاح — أدوات الإصحاح كلها (الفهرس · حجم الخط · التباعد · البحث ·
+     الوضع من الهيدر · لفوق) في الزر اليمين أو في الهيدر. الزر بيفضل في صفحة السفر بس،
+     واللي بيتشال هو العنصر نفسه من الصفحة (مش إخفاء CSS) عشان ما يتكررش بعد إعادة الرسم. */
+  function isChapterPage() { return /^#\/b\/[^\/]+\/[^\/]+/.test(location.hash || ''); }
+  function dropShell() {
+    if (open) close();
+    try { if (FAB && FAB.parentNode) FAB.parentNode.removeChild(FAB); } catch (e) { }
+    try { if (PANEL && PANEL.parentNode) PANEL.parentNode.removeChild(PANEL); } catch (e) { }
+    try { if (SCRIM && SCRIM.parentNode) SCRIM.parentNode.removeChild(SCRIM); } catch (e) { }
+    FAB = PANEL = SCRIM = WROW = GRID = null;
+  }
+  function refresh() {
+    try {
+      if (isChapterPage()) { dropShell(); return; }
+      ensureShell(); render(); fitIntro(); if (open) place();
+    } catch (e) { }
+  }
   function start() {
     var n = 0, iv = setInterval(function () { refresh(); if (++n > 40) clearInterval(iv); }, 400);
     refresh();

@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20261230-1525';
+const BUILD = 'chapter-20261230-1610';
 const CACHE = 'ekhah-shell-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -175,7 +175,7 @@ const SHELL = [
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/wheel.js?v=whl31-20261225-1225',
   '/shared/ui/reader.js?v=chapter-reader-20261227-1235', 'hybrid.js?v=20261227-1510',
-  'app.js?v=chapter-20261228-212800', 'ch-more.js?v=chapter-20261228-212800', 'tools-extra.js?v=tlx1-20261226-1200',
+  'app.js?v=chapter-20261228-212800', 'ch-more.js?v=chapter-20261230-1610', 'tools-extra.js?v=tlx1-20261226-1200',
   'app-p4.js?v=chapter-p4-20261224-2150', 'appbar.js', '/boot-guard.js',
   '/update-pill.js?v=20261226-1055', 'polish.js?v=chapter-20261221-0756', 'sfx/turn.mp3',
   'sfx/turn.webm', 'sfx/turn.ogg', '/v7.js?v=chapter-20261224-0540', 'aq.js',
