@@ -636,40 +636,6 @@ html body #text{font-size:21.6px!important}
 .card{margin-top:8px!important}
 .grid>div:first-child>.card:first-child{margin-top:0!important}
 </style>
-<style id="kb-mode">
-/* وضع الكتابة: أول ما الكيبورد يفتح، كل حاجة حوالين مكان الكتابة تتقلّص لأقصى درجة */
-html.kb .wrap>header{display:none!important}
-html.kb .wrap>footer#sizeFoot,html.kb .wrap>.fbar{display:none!important}
-html.kb .wrap{padding-top:0!important;padding-bottom:0!important}
-html.kb .grid{gap:8px!important;margin-top:0!important}
-html.kb #text{min-height:0!important}
-html.kb .card{margin-top:6px!important}
-</style>
-<script id="kb-script">
-(function(){
-  var root=document.documentElement;
-  var sel='input,textarea,select,[contenteditable="true"]';
-  function isField(el){ return el && el.matches && el.matches(sel); }
-  function on(e){
-    if(!isField(e.target)) return;
-    root.classList.add('kb');
-    setTimeout(function(){
-      try{ e.target.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(_){}
-    },250);
-  }
-  function off(e){
-    if(!isField(e.target)) return;
-    setTimeout(function(){ if(!isField(document.activeElement)) root.classList.remove('kb'); },150);
-  }
-  document.addEventListener('focusin',on,true);
-  document.addEventListener('focusout',off,true);
-  if(window.visualViewport){
-    window.visualViewport.addEventListener('resize',function(){
-      if(!isField(document.activeElement)) root.classList.remove('kb');
-    });
-  }
-})();
-</script>
 <script id="kb-min">
 /* أقل حجم ممكن للكيبورد: شيل شريط التوقعات/التصحيح فوق الكيبورد من كل حقول الكتابة */
 (function(){
@@ -694,6 +660,16 @@ html.kb .card{margin-top:6px!important}
   }).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+<style id="smaller-type">
+/* تصغير الخط المستخدم في الصفحة لصالح مساحة المعاينة */
+html{font-size:108%!important}
+html body #text{font-size:19.5px!important;line-height:1.75!important}
+html body input,html body textarea,html body select{font-size:17px!important}
+html body .grid>div:first-child>.card>h2{font-size:17px!important}
+html body .hint,html body .sub,html body .palhint{font-size:13.5px!important}
+html body .btn{font-size:15.5px!important;min-height:42px!important}
+html body footer#sizeFoot{font-size:12px!important}
+</style>
 </head>
 <body>
 <div id="kaps-splash" data-kaps-splash>
