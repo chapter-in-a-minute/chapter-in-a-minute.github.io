@@ -1720,10 +1720,11 @@ function wirePlan() {
       const nums = list.map(c => +c.n).filter(n => isFinite(n));
       const consec = nums.length === list.length && nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
       const body = (consec && nums.length > 1) ? (ar(nums[0]) + '–' + ar(nums[nums.length - 1])) : nums.map(n => ar(n)).join('، ');
-      return abbrOf(list[0].b) + '\u00A0' + body;
+      return '<span class="rng">' + abbrOf(list[0].b) + '</span>\u00A0<span dir="ltr" class="rng-num">' + body + '</span>';
     };
     setLine(covEl, mainTest === 'OT' ? 'العهد القديم' : 'العهد الجديد');
-    setLine(ntEl, rangeOf(mainTest));
+    /* ٣٠ ديسمبر ٢٠٢٦: المدى جوه span dir=ltr عشان «رؤ ١٤–١٨» ما تتعرضش مقلوبة «١٨–١٤». */
+    if (ntEl) { const h = rangeOf(mainTest); if (h) { ntEl.innerHTML = h; ntEl.classList.remove('hide'); } else { ntEl.textContent = ''; ntEl.classList.add('hide'); } }
     /* ٣٠ ديسمبر ٢٠٢٦ (اعتماد أبونا لخطة القراءة ٢ عهد قديم : ١ عهد جديد):
        كل سطر بيفتح أول إصحاح فيه هو — مش أول إصحاح في اليوم. الكارد نفسه
        لسه بيفتح أول إصحاح في اليوم زي ما كان. */

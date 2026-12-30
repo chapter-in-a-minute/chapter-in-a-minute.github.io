@@ -284,3 +284,14 @@ html body #app#app #pcard .pcol{display:flex;flex-direction:column;align-items:f
 html body #app#app #pcard .pcol:last-child{align-items:flex-end}
 html body #app#app #pcard .pcol .rl{font-size:11.5px;font-weight:700}
 html body #app#app #pcard .pcol .seg{display:block;width:100%;margin-top:2px}
+
+/* ٣٠ ديسمبر ٢٠٢٦ (مراجعة أبونا على اللقطة): الكروت ما تكسرش ولا تخرج عن حدودها. */
+html body #app#app #pcard{align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0}
+html body #app#app #pcard .rt{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+html body #app#app #pcard .pcol b{white-space:nowrap;display:block;font-size:15px;line-height:1.35}
+html body #app#app #pcard .pcol .rl{white-space:nowrap;font-size:11px}
+html body #app#app #pcard .pcrow{align-items:stretch}
+html body #app#app .ctarow .cdxcta{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+html body #app#app .ctarow .cdxcta .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body #app#app .ctarow .cdxcta .k,html body #app#app .ctarow .cdxcta .l1,html body #app#app .ctarow .cdxcta .l2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app#app .ctarow .cdxcta .l2 .rng-num{white-space:nowrap}
