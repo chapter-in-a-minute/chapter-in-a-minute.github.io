@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بدع وهرطقات — العقيدة والبدع والهرطقات والرد الأرثوذكسي</title>
 <meta name="description" content="بدع وهرطقات: العقيدة الأرثوذكسية، والبدع، والهرطقات في كل القرون — التعريف والتاريخ، والرد من الكتاب والآباء، وآيات فان دايك، وشواهد الآباء بمراجعها، والمجامع. تعمل بدون إنترنت.">
-<meta name="app-build" content="bida3-20261229-1738">
+<meta name="app-build" content="bida3-20261230-1200">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <script>
 (function(){try{
@@ -23,7 +23,7 @@
     try{localStorage.setItem(k,b);}catch(e){}
     caches.keys().then(function(ks){return Promise.all(ks.map(function(n){return n.indexOf('bida3-')===0?caches.delete(n):null;}))})
       .then(function(){return (navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)?navigator.serviceWorker.getRegistrations():[];})
-      .then(function(rs){(rs||[]).forEach(function(r){try{r.unregister();}catch(e){}});})
+      .then(function(rs){(rs||[]).filter(function(r){try{return new URL(r.scope).pathname.indexOf('/bida3/')===0;}catch(e){return false;}}).forEach(function(r){try{r.unregister();}catch(e){}});})
       .then(function(){var done=false;try{done=!!sessionStorage.getItem('bdReload');}catch(e){}
         /* 19 ديسمبر 2026 (قرار المالك 12:20): مفيش reload تلقائي عند تغيّر البيلد */});
     return;
