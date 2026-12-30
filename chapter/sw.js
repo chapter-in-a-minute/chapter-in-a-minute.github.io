@@ -153,8 +153,8 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20261230-1610';
-const CACHE = 'ekhah-shell-' + BUILD;                    /* اسم الكاش = اسم البيلد */
+const BUILD = 'chapter-20261230-1915';
+const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['ekhah-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
@@ -273,13 +273,29 @@ async function shellOf() { return (await shellGet(HOME_HTML)) || (await shellGet
 /* (١) المسح: كل كاش بتاع التطبيق ده ومش البيلد الحالي بيتشال.
    كاشات التطبيقات التانية على نفس الأصل عمرها ما بتتلمس، والكاشات اللي في KEEP بتفضل. */
 async function sweep() {
-  var keep = [CACHE].concat(KEEP);
-  var names = await caches.keys();
-  await Promise.all(names.map(function (n) {
-    if (keep.indexOf(n) >= 0) return null;
-    if (!ownName(n)) return null;
-    return caches.delete(n).catch(function () { return false; });
-  }));
+  /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): مفيش مسح للكاش. بنشيل بس المدخلات اللي الـURL بتاعها
+     مش في قائمة الأصول الحالية (SHELL)، وأي كاش قديم من أيام «الكاش باسم البيلد». */
+  var want = {};
+  SHELL.forEach(function (u) {
+    try { want[new URL(u, self.location.href).pathname] = 1; } catch (e) { }
+  });
+  try {
+    var c = await caches.open(CACHE);
+    var keys = await c.keys();
+    await Promise.all(keys.map(function (k) {
+      try { if (!want[new URL(k.url).pathname]) return c.delete(k).catch(function () { return false; }); } catch (e) { }
+      return null;
+    }));
+  } catch (e) { }
+  try {
+    var names = await caches.keys();
+    await Promise.all(names.map(function (n) {
+      if (n === CACHE || KEEP.indexOf(n) >= 0) return null;
+      if (!ownName(n)) return null;
+      if (n.indexOf('ekhah-shell-') !== 0) return null;      /* كاشات البيانات والبنلات بتفضل */
+      return caches.delete(n).catch(function () { return false; });
+    }));
+  } catch (e) { }
 }
 
 /* حرس القشرة (١٤ ديسمبر ٢٠٢٦): ممنوع نمسح كاش قديم قبل ما نتأكد إن كاش البيلد الجديد
@@ -368,9 +384,11 @@ async function buildProbe(req, url) {
 
 /* (٥) التنقّل: شبكة-الأول، والكاش بديل. أوفلاين: الكاش على طول من غير محاولة شبكة. */
 async function navigation(req) {
+  /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): الكاش فورًا — أبونا ما يستناش الشبكة ولا مرة —
+     والتحديث في الخلفية (stale-while-revalidate). الشبكة بتحصل في نفس الوقت بس مش
+     بتعطّل العرض. لو مفيش كاش خالص: نستنى الشبكة، وبعدها الأوفلاين. */
   var cached = await shellOf();
   if (!cached) healShell();
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return cached || offline();
   var net = fetch(bustReq(req)).then(function (r) {
     if (r && r.ok && isHtml(r)) {
       shellPut(HOME_HTML, r.clone());
@@ -378,13 +396,9 @@ async function navigation(req) {
     }
     return r;
   }).catch(function () { return null; });
-  if (!cached) {
-    var only = await net;
-    return (only && only.ok) ? only : offline();
-  }
-  var winner = await Promise.race([net, later(NAV_MS, null)]);
-  if (winner && winner.ok) return winner;
-  return cached || offline();
+  if (cached) { net.catch(function () { }); return cached; }
+  var only = await net;
+  return (only && only.ok) ? only : offline();
 }
 
 /* الملفات: الكاش بمفتاحه بالظبط، والشبكة لو المفتاح مش موجود.
