@@ -1,5 +1,5 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261230-2318';
+var V = 'scripts-20261230-2327';
 var ASSETS = [
   './', 'index.html', 'app.css', 'app.js', 'wheel.css', 'wheel.js', 'manifest.webmanifest',
   'data/scripts/psa-55.json',
@@ -215,6 +215,16 @@ var ASSETS = [
   'data/scripts/gen-34.json',
   'data/scripts/gen-35.json',
   'data/scripts/gen-36.json',
+  'data/scripts/heb-1.json',
+  'data/scripts/heb-2.json',
+  'data/scripts/heb-3.json',
+  'data/scripts/heb-4.json',
+  'data/scripts/heb-5.json',
+  'data/scripts/heb-6.json',
+  'data/scripts/heb-7.json',
+  'data/scripts/heb-8.json',
+  'data/scripts/heb-9.json',
+  'data/scripts/heb-10.json',
   'data/books.json', 'data/intro-gen.json', 'data/intro-lev.json', 'data/scripts/gen-1.json',
   'fonts/cairo-arabic-700.woff2', 'fonts/cairo-latin-700.woff2',
   'fonts/arefruqaa-arabic-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/naskh.woff2',
