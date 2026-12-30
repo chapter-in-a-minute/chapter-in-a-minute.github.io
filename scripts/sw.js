@@ -1,5 +1,5 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261230-1000';
+var V = 'scripts-20261230-1340';
 var ASSETS = [
   './', 'index.html', 'app.css', 'app.js', 'wheel.css', 'wheel.js', 'manifest.webmanifest',
   'data/scripts/psa-55.json',
@@ -41,6 +41,58 @@ var ASSETS = [
   'data/scripts/psa-64.json',
   'data/scripts/psa-65.json',
   'data/scripts/psa-66.json',
+  'data/scripts/psa-67.json',
+  'data/scripts/psa-68.json',
+  'data/scripts/psa-69.json',
+  'data/scripts/psa-70.json',
+  'data/scripts/psa-71.json',
+  'data/scripts/psa-72.json',
+  'data/scripts/psa-73.json',
+  'data/scripts/psa-74.json',
+  'data/scripts/psa-75.json',
+  'data/scripts/psa-76.json',
+  'data/scripts/psa-77.json',
+  'data/scripts/psa-78.json',
+  'data/scripts/psa-79.json',
+  'data/scripts/psa-80.json',
+  'data/scripts/psa-81.json',
+  'data/scripts/psa-82.json',
+  'data/scripts/psa-83.json',
+  'data/scripts/psa-84.json',
+  'data/scripts/psa-85.json',
+  'data/scripts/psa-86.json',
+  'data/scripts/psa-87.json',
+  'data/scripts/psa-88.json',
+  'data/scripts/psa-89.json',
+  'data/scripts/psa-90.json',
+  'data/scripts/psa-91.json',
+  'data/scripts/psa-92.json',
+  'data/scripts/psa-93.json',
+  'data/scripts/psa-94.json',
+  'data/scripts/psa-95.json',
+  'data/scripts/psa-96.json',
+  'data/scripts/psa-97.json',
+  'data/scripts/psa-98.json',
+  'data/scripts/psa-99.json',
+  'data/scripts/psa-100.json',
+  'data/scripts/psa-101.json',
+  'data/scripts/psa-102.json',
+  'data/scripts/psa-103.json',
+  'data/scripts/psa-104.json',
+  'data/scripts/psa-105.json',
+  'data/scripts/psa-106.json',
+  'data/scripts/psa-107.json',
+  'data/scripts/psa-108.json',
+  'data/scripts/psa-109.json',
+  'data/scripts/psa-110.json',
+  'data/scripts/psa-111.json',
+  'data/scripts/psa-112.json',
+  'data/scripts/psa-113.json',
+  'data/scripts/psa-114.json',
+  'data/scripts/psa-115.json',
+  'data/scripts/psa-116.json',
+  'data/scripts/psa-117.json',
+  'data/scripts/psa-118.json',
   'data/books.json', 'data/intro-gen.json', 'data/intro-lev.json', 'data/scripts/gen-1.json',
   'fonts/cairo-arabic-700.woff2', 'fonts/cairo-latin-700.woff2',
   'fonts/arefruqaa-arabic-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/naskh.woff2',
@@ -57,26 +109,22 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    /* نمسح كاشات التطبيق نفسه بس (اللي اسمها يبدأ بـscripts-) — أي كاش لتطبيق تاني على نفس الأصل يفضل زي ما هو */
-    return Promise.all(ks.filter(function (k) { return k.indexOf('scripts-') === 0 && k !== V; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  /* ندور في مخزن التطبيق نفسه بس، مش في كل كاشات الأصل */
-  e.respondWith(caches.open(V).then(function (c) {
-    return c.match(req, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        var copy = res.clone();
-        c.put(req, copy);
-        return res;
-      }).catch(function () {
-        if (req.mode === 'navigate') return c.match('index.html');
-        return new Response('', { status: 504, statusText: 'offline' });
-      });
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
+    if (hit) return hit;
+    return fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(V).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () {
+      if (req.mode === 'navigate') return caches.match('index.html');
+      return new Response('', { status: 504, statusText: 'offline' });
     });
   }));
 });
