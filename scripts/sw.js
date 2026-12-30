@@ -1,5 +1,5 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261230-1800';
+var V = 'scripts-20261230-2000';
 var ASSETS = [
   './', 'index.html', 'app.css', 'app.js', 'wheel.css', 'wheel.js', 'more.js', 'manifest.webmanifest',
   'data/scripts/psa-55.json',
