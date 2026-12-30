@@ -1,6 +1,18 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261231-0615';
+var V = 'scripts-20261231-0630';
 var ASSETS = [
+  'data/scripts/ecc-1.json',
+  'data/scripts/ecc-2.json',
+  'data/scripts/ecc-3.json',
+  'data/scripts/ecc-4.json',
+  'data/scripts/ecc-5.json',
+  'data/scripts/ecc-6.json',
+  'data/scripts/ecc-7.json',
+  'data/scripts/ecc-8.json',
+  'data/scripts/ecc-9.json',
+  'data/scripts/ecc-10.json',
+  'data/scripts/ecc-11.json',
+  'data/scripts/ecc-12.json',
   './', 'index.html', 'app.css', 'app.js', 'wheel.css', 'wheel.js', 'manifest.webmanifest',
   'data/scripts/psa-55.json',
   'data/scripts/psa-56.json',
