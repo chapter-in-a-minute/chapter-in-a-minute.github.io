@@ -76,10 +76,18 @@
 
   function open() { build(); hideRow(); PANEL.hidden = false; SCRIM.hidden = false; FAB.classList.add('open'); }
   function close() { if (!FAB) return; PANEL.hidden = true; SCRIM.hidden = true; FAB.classList.remove('open'); }
-  function toggle() { if (FAB && FAB.classList.contains('open')) close(); else open(); }
+  function toggle() { if (PANEL && !PANEL.hidden) close(); else open(); }
 
   function boot() { build(); FAB.hidden = false; hideRow(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-  setInterval(function () { try { if (!FAB) boot(); else if (!FAB.isConnected) { try { document.body.appendChild(SCRIM); document.body.appendChild(PANEL); document.body.appendChild(FAB); } catch (e) { } } } catch (e) { } }, 1500);
+  setInterval(function () { try {
+    if (!FAB) { boot(); return; }
+    if (!FAB.isConnected || !PANEL.isConnected) {
+      try { document.body.appendChild(SCRIM); document.body.appendChild(PANEL); document.body.appendChild(FAB); } catch (e) { }
+    }
+    /* التطبيق بيعيد بناء الصفحة → الحالة بتتلخبط: لو اللوحة مخفية لازم الزر يبقى مقفول */
+    if (FAB.classList.contains('open') && PANEL.hidden) FAB.classList.remove('open');
+    if (FAB.classList.contains('open') && SCRIM.hidden) SCRIM.hidden = false;
+  } catch (e) { } }, 1200);
 })();
