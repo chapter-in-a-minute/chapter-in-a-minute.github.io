@@ -113,3 +113,30 @@ html[data-theme="dark"] body #view .br-shell > .rdparts button.agptab.on:not(#zz
 html[data-theme="dark"] body .agm-orbs:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important}
 html[data-theme="dark"] body .agm-orb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){background:#241D17!important;border-color:rgba(232,201,138,.40)!important;color:#E8C98A!important}
 html[data-theme="dark"] body .agm-lb:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){color:#E8C98A!important}
+
+/* ══════════════════════════════════════════════════════════════
+   أبونا ٣٠ ديسمبر ٢٠٢٦ (لقطة بتعليم أصفر): «كل ما هو بالاصفر يتشال»
+   + «زر المزيد ينزل تحت شمال» + «نزيد المساحة المخصصة لقراءة النص».
+   (١) إطار كارت القراءة اتشال — النص والكارت فاضلين زي ما هما.
+   (٢) شريط «القطع ١٨ من ٢١ · الفهرس» (br-orient) اتشال.
+   (٣) الشريط السفلي (السابق · الفهرس · التالي) اتشال — التنقل فاضل شغال
+       بالضغط على يمين/يسار الشاشة (app.js سطر ١٤٩٤) وسهم الرجوع في الهيدر.
+   (٤) المساحة اللي اتحررت راحت للنص: حشو الكارت والمقال اتقلّل،
+       وعرض النص ٨٥٪ زي ما هو (--br-max ما اتلمسش)، والخط ما اتغيّرش.
+   ══════════════════════════════════════════════════════════════ */
+/* (١) الإطار */
+html body .brhost[data-reader] #reading:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){
+  border:0!important;
+}
+html[data-theme="dark"] body .brhost[data-reader] #reading:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1),
+html[data-theme="night"] body .brhost[data-reader] #reading:not(#zz9):not(#zz8):not(#zz7):not(#zz6):not(#zz5):not(#zz4):not(#zz3):not(#zz2):not(#zz1){
+  border:0!important;
+}
+/* (٢) شريط العدّاد + الفهرس */
+.brhost[data-reader] .br-orient{display:none!important}
+/* (٣) الشريط السفلي */
+.brhost[data-reader] .br-tools{display:none!important}
+/* (٤) مساحة النص */
+.brhost[data-reader] .br-scroll{padding-bottom:calc(var(--br-safe,0px) + 18px)!important}
+.brhost[data-reader] #reading{padding:0 0 6px!important}
+.brhost[data-reader] .br-article{padding-block:0!important}
