@@ -1703,6 +1703,24 @@ function wirePlan() {
     };
     setLine(otEl, lineOf('OT', 'عهد قديم'));
     setLine(ntEl, lineOf('NT', 'عهد جديد'));
+    /* ٣٠ ديسمبر ٢٠٢٦ (اعتماد أبونا لخطة القراءة ٢ عهد قديم : ١ عهد جديد):
+       كل سطر بيفتح أول إصحاح فيه هو — مش أول إصحاح في اليوم. الكارد نفسه
+       لسه بيفتح أول إصحاح في اليوم زي ما كان. */
+    const firstOf = test => chs.find(c => (test === 'NT' ? c.b.test === 'NT' : c.b.test !== 'NT'));
+    [[otEl, 'OT'], [ntEl, 'NT']].forEach(pair => {
+      const el = pair[0], test = pair[1];
+      if (!el) return;
+      const first = firstOf(test);
+      if (!first) { el.removeAttribute('data-href'); return; }
+      el.setAttribute('data-href', '#/b/' + first.b.id + '/' + first.key);
+      el.setAttribute('role', 'link');
+      el.setAttribute('tabindex', '0');
+      if (!el.dataset.wired) {
+        el.dataset.wired = '1';
+        el.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); const h = el.getAttribute('data-href'); if (h) location.hash = h; });
+        el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); const h = el.getAttribute('data-href'); if (h) location.hash = h; } });
+      }
+    });
     /* عدّادات التقدّم من الخطة */
     const tt = planTotals(plan);
     const o = document.getElementById('otCount'), nn = document.getElementById('ntCount');
