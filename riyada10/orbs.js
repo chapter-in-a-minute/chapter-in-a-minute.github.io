@@ -81,5 +81,5 @@
   function boot() { build(); FAB.hidden = false; hideRow(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-  setInterval(function () { try { if (!FAB) boot(); else hideRow(); } catch (e) { } }, 1500);
+  setInterval(function () { try { if (!FAB) boot(); else if (!FAB.isConnected) { try { document.body.appendChild(SCRIM); document.body.appendChild(PANEL); document.body.appendChild(FAB); } catch (e) { } } } catch (e) { } }, 1500);
 })();
