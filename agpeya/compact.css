@@ -214,6 +214,19 @@ header.top h1{line-height:1.55!important;padding-block:2px!important;overflow:vi
   max-width:none!important;
 }
 
+/* ٣٠ ديسمبر ٢٠٢٦ — منع التمرير الأفقي على الديسكتوب (سبب مقاس):
+   الستارة full-bleed بـ50vw، وvw بيحسب شريط التمرير الرأسي (١٥px) ضمن عرض الشاشة،
+   فكانت بتطلع ٨px برّه على ١٦٠٠. بنقلّل ٨px من كل ناحية على الشاشات ≥١٠٠٠px بس،
+   والموبايل/التابلت ما بيتغيّرش عندهم حاجة. القياس بعد الإصلاح: scrollWidth = clientWidth. */
+@media (min-width:1000px){
+  html body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar{
+    margin-inline:calc(50% - 50vw + 8px)!important;
+    padding-inline:calc(50vw - 50%)!important;
+    width:auto!important;
+    max-width:none!important;
+  }
+}
+
 /* ٢٦ ديسمبر ٢٠٢٦ — لون أيقونة الوضع: ag8.css بيفرض #76263a على كل ما جوه أزرار الشريط،
    فالأيقونة كانت نبيتي على نبيتي (تباين 1.15). بنرجّعها لنفس لون كتابة الستارة. */
 #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .appbar .tbtn.thm svg,
