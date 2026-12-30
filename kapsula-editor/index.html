@@ -62,7 +62,7 @@ h1{font-size:31.2px;margin:0;font-weight:700}
 .sub{color:var(--muted);font-size:18px;margin-top:-4px}
 .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:start}
 .grid>div{min-width:0}
-@media (max-width:860px){.grid{grid-template-columns:1fr}.preview{order:2!important;position:static!important;top:auto!important}}
+@media (max-width:860px) and (orientation:portrait){.grid{grid-template-columns:1fr}.preview{order:2!important;position:static!important;top:auto!important}}
 .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 8px 28px rgba(18,36,58,.08)}
 .card h2{font-size:22.8px;margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:700}
 .card h2 svg{width:22px;height:22px;flex:0 0 auto;color:var(--accent)}
@@ -590,7 +590,7 @@ html body .ed-hdr .ed-theme{width:32px!important;height:32px!important;min-heigh
 html body #text{font-size:21.6px!important}
 
 /* ٢) الموبايل والآيباد (عمود واحد): الكتابة بعرض الشاشة، مفيش صندوق برّاها */
-@media (max-width:860px){
+@media (max-width:860px) and (orientation:portrait){
   html body .wrap:not(header .wrap){
     margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
     padding:2px 4px 10px!important;background:transparent!important}
@@ -658,7 +658,7 @@ html body #text{font-size:21.6px!important}
 
 <script src="/shared/datewheel.js?v=capsule-20261228-1215"></script>
 <div class="wrap">
-  <header class="ed-hdr">
+  <header class="ed-hdr" id="edhdr">
     
     <div class="ed-ttl"><b>صياغة كبسولة</b><span>إنشاء صورة الكبسولة وتحميلها</span></div>
     <img class="ed-ico" src="siyagha-mark-96.png" alt="صياغة" width="40" height="40" onerror="this.style.display='none'">
@@ -2602,5 +2602,22 @@ html[data-theme=dark] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc)
   setInterval(fix, 900);
 })();
 </script>
+<style id="hdr-fit-20261230">
+/* ═══════════════════════════════════════════════════════════════════════
+   ٣٠ ديسمبر ٢٠٢٦ (مساءً) — أبونا: «العنوان والوصف متقطعين من حد الشاشة»
+   السبب: الهيدر (.ed-hdr) كان بارتفاع ثابت 28px، والمحتوى جواه سطرين
+   (العنوان 19.2px + الوصف 12.5px ≈ 42px) فالسطرين بيطلعوا برّه الصندوق،
+   والسطر اللي تحت بيتقطع على حد الكارت اللي تحته. وعلى الموبايل النص كان
+   لازق في حد الشاشة (حشو الهيدر 2px بس).
+   الحل: ارتفاع الهيدر على قد محتواه + حشو جانبي على الموبايل.
+   مفيش أي تغيير في شكل الكبسولة ولا في مقاسات الخطوط.
+   (الـid مستخدم عشان القاعدة القديمة في الصفحة أقوى من أي كلاس.)
+   ═══════════════════════════════════════════════════════════════════════ */
+html body #edhdr{height:auto!important;min-height:0!important;max-height:none!important}
+html body #edhdr .ed-ttl{white-space:normal!important;overflow:visible!important}
+@media (max-width:860px) and (orientation:portrait){
+  html body #edhdr .ed-ttl{padding-inline-start:8px!important}
+}
+</style>
 </body>
 </html>
