@@ -1,5 +1,5 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261230-0515';
+var V = 'scripts-20261230-1000';
 var ASSETS = [
   './', 'index.html', 'app.css', 'app.js', 'wheel.css', 'wheel.js', 'manifest.webmanifest',
   'data/scripts/psa-55.json',
@@ -57,22 +57,26 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); }));
+    /* نمسح كاشات التطبيق نفسه بس (اللي اسمها يبدأ بـscripts-) — أي كاش لتطبيق تاني على نفس الأصل يفضل زي ما هو */
+    return Promise.all(ks.filter(function (k) { return k.indexOf('scripts-') === 0 && k !== V; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
-    if (hit) return hit;
-    return fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(V).then(function (c) { c.put(req, copy); });
-      return res;
-    }).catch(function () {
-      if (req.mode === 'navigate') return caches.match('index.html');
-      return new Response('', { status: 504, statusText: 'offline' });
+  /* ندور في مخزن التطبيق نفسه بس، مش في كل كاشات الأصل */
+  e.respondWith(caches.open(V).then(function (c) {
+    return c.match(req, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        var copy = res.clone();
+        c.put(req, copy);
+        return res;
+      }).catch(function () {
+        if (req.mode === 'navigate') return c.match('index.html');
+        return new Response('', { status: 504, statusText: 'offline' });
+      });
     });
   }));
 });
