@@ -240,9 +240,14 @@
     var e = ui();
     /* R2: الشريط العايم تحت ما يغطّيش الكارت/النص — بنحجز مساحته تحت الصفحة */
     try {
-      var hh2 = Math.round(e.getBoundingClientRect().height) + 24;
+      /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): المساحة المحجوزة = ارتفاع الشريط ده + ارتفاع شريط
+         «نزّل الكتاب المقدس كله» + مسافة، عشان ما يبانوش ملزوقين كأنهم حاجة واحدة. */
+      var bd = document.getElementById('bibledl');
+      var bdH = bd ? Math.round(bd.getBoundingClientRect().height) : 0;
+      var hh2 = Math.round(e.getBoundingClientRect().height) + bdH + 16;
       document.body.style.paddingBottom = hh2 ? hh2 + 'px' : '';
     } catch (err) { }
+    lastPaint = Date.now(); armWatch();
     var cls = 'syncbar on' + (done >= total ? ' ok' : '');
     if (e.className !== cls) e.className = cls;
     var t = e.querySelector('.sbtxt');
@@ -280,20 +285,37 @@
     deferring = true;
     var idx = 0, done = 0, total = list.length;
     function step() {
-      if (navigator.onLine === false) { deferring = false; return; }
-      if (idx >= list.length) { deferring = false; return; }
+      if (navigator.onLine === false) { deferring = false; hide(); return; }
+      if (idx >= list.length) { deferring = false; hide(); return; }
       var b = list[idx++];
       getJson(b, true).then(async function () {
         if (!window.caches || !await hasPayload(await caches.open(CACHE), b)) throw new Error('bundle not saved');
         var s = st();
         if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
       }).catch(function () { }).then(function () {
-        done++; paint(done, total, 'جارٍ تنزيل المحتوى…');
+        done++; paint(done, total, 'بيحدّث المحتوى…');   /* ٣٠ ديسمبر ٢٠٢٦: مزامنة بيانات مش تنزيل فعلي */
         idleCb(step);
       });
     }
     idleCb(step);
   }
+  /* ٣٠ ديسمبر ٢٠٢٦: الشريط ما يفضلش «on» بالغلط لو المزامنة خلصت أو علقت. */
+  var lastPaint = 0, watch = null;
+  function hide() {
+    try {
+      if (el) el.className = 'syncbar';
+      document.body.style.paddingBottom = '';
+    } catch (e) { }
+    lastPaint = 0;
+  }
+  function armWatch() {
+    if (watch) return;
+    watch = setInterval(function () {
+      if (!lastPaint) return;
+      if (Date.now() - lastPaint > 25000) { hide(); }
+    }, 5000);
+  }
+
   function missing(m, s) {
     var have = {}; (s.ids || []).forEach(function (i) { have[i] = 1; });
     return (m.bundles || []).filter(function (b) { return !have[b.id]; });

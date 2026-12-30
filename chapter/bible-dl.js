@@ -176,7 +176,8 @@
     el.style.bottom = sbH + 'px';
     var h = Math.round(el.getBoundingClientRect().height);
     try { document.documentElement.style.setProperty('--bdl-h', h + 'px'); } catch (e) { }
-    document.body.style.paddingBottom = (h + 16) + 'px';
+    /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): المساحة = الشريطين مع بعض + مسافة. */
+    document.body.style.paddingBottom = (h + sbH + 16) + 'px';
   }
 
   function render(mode) {
