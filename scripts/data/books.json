@@ -9,7 +9,8 @@
 "chapters": 50,
 "ready": true,
 "readyChapters": {
-"1": "فِي الْبَدْءِ"
+"1": "فِي الْبَدْءِ",
+"2": "آدم في الفردوس"
 },
 "hasIntro": true
 },
@@ -915,5 +916,5 @@
 }
 ],
 "totalChapters": 1337,
-"totalReady": 179
+"totalReady": 180
 }
