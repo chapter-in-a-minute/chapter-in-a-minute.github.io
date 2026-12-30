@@ -1,5 +1,5 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261231-0415';
+var V = 'scripts-20261231-0430';
 var ASSETS = [
   './', 'index.html', 'app.css', 'app.js', 'wheel.css', 'wheel.js', 'manifest.webmanifest',
   'data/scripts/psa-55.json',
@@ -785,6 +785,23 @@ var ASSETS = [
   'data/scripts/ki2-16.json',
   'data/scripts/ki2-17.json',
   'data/scripts/ki2-18.json',
+  'data/scripts/de-12.json',
+  'data/scripts/de-13.json',
+  'data/scripts/de-14.json',
+  'data/scripts/de-15.json',
+  'data/scripts/de-16.json',
+  'data/scripts/de-17.json',
+  'data/scripts/de-18.json',
+  'data/scripts/de-19.json',
+  'data/scripts/de-20.json',
+  'data/scripts/de-21.json',
+  'data/scripts/ki2-19.json',
+  'data/scripts/ki2-20.json',
+  'data/scripts/ki2-21.json',
+  'data/scripts/ki2-22.json',
+  'data/scripts/ki2-23.json',
+  'data/scripts/ki2-24.json',
+  'data/scripts/ki2-25.json',
   'data/books.json', 'data/intro-gen.json', 'data/intro-lev.json', 'data/scripts/gen-1.json',
   'fonts/cairo-arabic-700.woff2', 'fonts/cairo-latin-700.woff2',
   'fonts/arefruqaa-arabic-700.woff2', 'fonts/arefruqaa-latin-700.woff2', 'fonts/naskh.woff2',
