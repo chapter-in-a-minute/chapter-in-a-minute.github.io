@@ -1602,6 +1602,9 @@ function heroMotion() {
    ck() = مفتاح الإصحاح: رقمه عادةً، ولو الإصحاح نسخة تانية من رقم موجود
    (تتمة دانيال ٣، تتمة أستير ١٠) بياخد مفتاح مميّز زي «3b» عشان اللينك والتقدّم ما يتلخبطوش. */
 const ck = c => String(c && c.k != null ? c.k : (c ? c.n : ''));
+/* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اختصار اسم السفر لكارت «اقرأ اليوم» — «رؤ ١٤–١٨». */
+const BK_ABBR = {gen:'تك',exo:'خر',lev:'لا',num:'عد',de:'تث',jo:'يش',jdg:'قض',rut:'را',sa1:'١صم',sa2:'٢صم',ki1:'١مل',ki2:'٢مل',chr1:'١أخ',chr2:'٢أخ',ezr:'عز',neh:'نح',tob:'طو',jdt:'يهو',est:'أس',job:'أي',psa:'مز',pro:'أم',ecc:'جا',sng:'نش',wisdom:'حك',sir:'سي',isa:'أش',jer:'إر',lam:'مرا',bar:'با',ezk:'حز',dan:'دا',hos:'هو',jol:'يؤ',amo:'عا',oba:'عو',jon:'يون',mic:'مي',nah:'نا',hab:'حب',zep:'صف',hag:'حج',zec:'زك',mal:'ملا',mac1:'١مك',mac2:'٢مك',mat:'مت',mar:'مر',luk:'لو',joh:'يو',act:'أع',rom:'رو',co1:'١كو',co2:'٢كو',gal:'غل',eph:'أف',php:'في',col:'كو',th1:'١تس',th2:'٢تس',ti1:'١تي',ti2:'٢تي',tit:'طي',phm:'فلي',heb:'عب',jas:'يع',pe1:'١بط',pe2:'٢بط',jn1:'١يو',jn2:'٢يو',jn3:'٣يو',jud:'يهذ',rev:'رؤ'};
+const abbrOf = b => BK_ABBR[b && b.id] || (b && b.name ? b.name.split(' ').pop() : '');
 const chByKey = (b, key) => ((b && b.ch) || []).find(c => ck(c) === String(key)) || null;
 
 /* ===== خطة القراءة ٢٠٢٧ (١٩ ديسمبر ٢٠٢٦) =====
@@ -1702,20 +1705,30 @@ function wirePlan() {
     };
     /* ١٩ ديسمبر ٢٠٢٦ (نص أبونا): «اقرأ اليوم» على اليمين، وتحته سطرين — الأعلى «عهد قديم» والأسفل «عهد جديد».
        السطرين دايماً موجودين؛ اللي مالهوش نصيب النهاردة يظهر بلافتته وبشرطة بس (مفيش نص مخترع). */
-    const otEl = a.querySelector('#ctaOt'), ntEl = a.querySelector('#ctaNt');
+    const covEl = a.querySelector('#ctaCov'), ntEl = a.querySelector('#ctaNt');
     /* ١٩ ديسمبر ٢٠٢٦ (قرار أبونا): السطر يظهر بس لو فيه نصيب فعلي في اليوم — من غير شرطة ومن غير سطر فاضي. */
     const setLine = (el, txt) => {
       if (!el) return;
       if (txt) { el.textContent = txt; el.classList.remove('hide'); }
       else { el.textContent = ''; el.classList.add('hide'); }
     };
-    setLine(otEl, lineOf('OT', 'عهد قديم'));
-    setLine(ntEl, lineOf('NT', 'عهد جديد'));
+    /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا — ٣ سطور): «اقرأ اليوم» · اسم العهد · «رؤ ١٤–١٨». */
+    const mainTest = chs.some(c => c.b.test !== 'NT') ? 'OT' : 'NT';
+    const rangeOf = test => {
+      const list = chs.filter(c => (test === 'NT' ? c.b.test === 'NT' : c.b.test !== 'NT'));
+      if (!list.length) return '';
+      const nums = list.map(c => +c.n).filter(n => isFinite(n));
+      const consec = nums.length === list.length && nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
+      const body = (consec && nums.length > 1) ? (ar(nums[0]) + '–' + ar(nums[nums.length - 1])) : nums.map(n => ar(n)).join('، ');
+      return abbrOf(list[0].b) + '\u00A0' + body;
+    };
+    setLine(covEl, mainTest === 'OT' ? 'العهد القديم' : 'العهد الجديد');
+    setLine(ntEl, rangeOf(mainTest));
     /* ٣٠ ديسمبر ٢٠٢٦ (اعتماد أبونا لخطة القراءة ٢ عهد قديم : ١ عهد جديد):
        كل سطر بيفتح أول إصحاح فيه هو — مش أول إصحاح في اليوم. الكارد نفسه
        لسه بيفتح أول إصحاح في اليوم زي ما كان. */
     const firstOf = test => chs.find(c => (test === 'NT' ? c.b.test === 'NT' : c.b.test !== 'NT'));
-    [[otEl, 'OT'], [ntEl, 'NT']].forEach(pair => {
+    [[covEl, mainTest], [ntEl, mainTest]].forEach(pair => {
       const el = pair[0], test = pair[1];
       if (!el) return;
       const first = firstOf(test);
@@ -1881,15 +1894,15 @@ function viewIndex() {
     shell(APPX, `
   <div class="ctarow">
   <a class="cdxcta" id="ctaMain" href="${lt ? `#/b/${lt.b.id}/${lt.n}` : '#/'}">
-    <span class="ring"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="19" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none"/><circle cx="22" cy="22" r="19" stroke="#f0d79a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${rt.pct}%</b></span>
-    <span class="t"><span class="k">${startLabel}</span><span class="n l1" id="ctaOt"></span><span class="n n2 l2" id="ctaNt"></span></span>
+    <span class="t"><span class="k">${startLabel}</span><span class="n l1" id="ctaCov"></span><span class="n n2 l2" id="ctaNt"></span></span>
     <span class="go" aria-hidden="true">‹</span>
   </a>
   <button class="pbar" id="pcard" aria-expanded="false" aria-controls="plist">
-    <span class="r"><span class="rt">تقدّمك في القراءة</span><span class="r2"><span class="rl">عهد قديم</span><b dir="ltr"><span id="otCount">${ar(otR)}</span> / ${ar(otT)}</b></span></span>
-    <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(otR, otT)))}%"></i></span>
-    <span class="prow2"><span>عهد جديد</span><b dir="ltr"><span id="ntCount">${ar(ntR)}</span> / ${ar(ntT)}</b></span>
-    <span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(ntR, ntT)))}%"></i></span>
+    <span class="rt">تقدّمك في القراءة</span>
+    <span class="pcrow">
+      <span class="pcol"><span class="rl">عهد قديم</span><b dir="ltr"><span id="otCount">${ar(otR)}</span> / ${ar(otT)}</b><span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(otR, otT)))}%"></i></span></span>
+      <span class="pcol"><span class="rl">عهد جديد</span><b dir="ltr"><span id="ntCount">${ar(ntR)}</span> / ${ar(ntT)}</b><span class="seg" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pctOf(ntR, ntT)))}%"></i></span></span>
+    </span>
   </button>
   </div>
   <div class="cdxq row3">
@@ -1904,10 +1917,10 @@ function viewIndex() {
     <a class="daytab" id="dtDf" href="/defa3iyat/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg></span><span class="lb">دفاعيات اليوم</span></a>
     <a class="daytab" id="dtTf" href="#/"><span class="qi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M8 8h7M8 12h5"/></svg></span><span class="lb">تفسير اليوم</span></a>
   </div>
-  <div class="deeptab" id="dtDeep" role="presentation"><span class="dtxt">ادخل إلى العمق</span><span class="darrs"><button class="darb" type="button" data-t="OT" aria-label="افتح العهد القديم"><svg class="dar dar-r" viewBox="0 0 26 26" width="14" height="14" fill="none" stroke="#7a5c15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 L19 19"/><path d="M19 11.5 V19 H11.5"/></svg></button><button class="darb" type="button" data-t="NT" aria-label="افتح العهد الجديد"><svg class="dar dar-l" viewBox="0 0 26 26" width="14" height="14" fill="none" stroke="#7a5c15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7 L7 19"/><path d="M7 11.5 V19 H14.5"/></svg></button></span></div>
+  <div class="deeptab" id="dtDeep" role="presentation"><span class="dtxt">دراسات متخصصة في الكتاب المقدس</span><span class="darrs"><button class="darb" type="button" data-t="OT" aria-label="افتح العهد القديم"><svg class="dar dar-r" viewBox="0 0 26 26" width="14" height="14" fill="none" stroke="#7a5c15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 L19 19"/><path d="M19 11.5 V19 H11.5"/></svg></button><button class="darb" type="button" data-t="NT" aria-label="افتح العهد الجديد"><svg class="dar dar-l" viewBox="0 0 26 26" width="14" height="14" fill="none" stroke="#7a5c15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7 L7 19"/><path d="M7 11.5 V19 H14.5"/></svg></button></span></div>
   ${searching ? `<h2 class="allsec">نتائج البحث <span class="cap">${ar(shown.length)}</span></h2>` : `<div class="tchoice" role="group" aria-label="العهدين">
-    <button class="tbtn2 ot" type="button" data-t="OT" aria-expanded="${openT === 'OT' ? 'true' : 'false'}" aria-controls="tlist"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا</span><span class="tgo" aria-hidden="true">${openT === 'OT' ? '⌃' : '‹'}</span></button>
-    <button class="tbtn2 nt" type="button" data-t="NT" aria-expanded="${openT === 'NT' ? 'true' : 'false'}" aria-controls="tlist"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا</span><span class="tgo" aria-hidden="true">${openT === 'NT' ? '⌃' : '‹'}</span></button>
+    <button class="tbtn2 ot" type="button" data-t="OT" aria-expanded="${openT === 'OT' ? 'true' : 'false'}" aria-controls="tlist"><span class="tn">العهد القديم</span><span class="tc">${ar(canon('OT').length)} سفرًا</span></button>
+    <button class="tbtn2 nt" type="button" data-t="NT" aria-expanded="${openT === 'NT' ? 'true' : 'false'}" aria-controls="tlist"><span class="tn">العهد الجديد</span><span class="tc">${ar(canon('NT').length)} سفرًا</span></button>
   </div>
   <div class="tlist" id="tlist"${openT ? '' : ' hidden'}>${tlistHTML}</div>`}
   ${searching ? `<div class="grid" id="bookgrid">${shown.map(bookCard).join('')}</div>` : ''}

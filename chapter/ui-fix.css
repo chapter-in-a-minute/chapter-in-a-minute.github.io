@@ -275,3 +275,12 @@ body.br-sheet-open #p2top{opacity:0!important;pointer-events:none!important}
 /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): سهم كارت العهدين على اليمين زي باقي التطبيقات (كان على الشمال). */
 html body #app#app .tchoice .tbtn2 .tgo{inset-inline-start:8px!important;inset-inline-end:auto!important}
 html body #app#app .tchoice .tbtn2{padding-inline-start:34px!important;padding-inline-end:14px!important}
+
+/* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): كارت «تقدّمك في القراءة» — عنوان في المنتصف، وسطر واحد:
+   عهد قديم على اليمين وعهد جديد على الشمال، وتحت كل واحد عدّاده. */
+html body #app#app #pcard .rt{display:block;text-align:center;width:100%}
+html body #app#app #pcard .pcrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:6px;width:100%}
+html body #app#app #pcard .pcol{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:1 1 0;min-width:0}
+html body #app#app #pcard .pcol:last-child{align-items:flex-end}
+html body #app#app #pcard .pcol .rl{font-size:11.5px;font-weight:700}
+html body #app#app #pcard .pcol .seg{display:block;width:100%;margin-top:2px}
