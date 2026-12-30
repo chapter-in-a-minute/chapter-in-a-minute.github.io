@@ -153,14 +153,14 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'khalas-20261228-2128';
+const BUILD = 'khalas-20261230-1245';
 const CACHE = 'khalas-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/khalas/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['khalas-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', 'orbs.js?v=khalas-20261228-2128', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
+  './', 'index.html', 'orbs.js?v=khalas-20261230-1245', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
   'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png',
   'app.css?v=khalas-a021e5e', 'appbar.css', '/shared/pageturn.css?v=20261217-pt1',
   'gold.css?v=khalas-20261220-2321', '/v7.css?v=v7-20261220-1510',

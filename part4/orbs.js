@@ -281,3 +281,34 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+
+/* ٣٠ ديسمبر ٢٠٢٦ — قرار أبونا ٢٧/١٢: التكبير والتباعد برّه الستارة، جوّه زر «المزيد» بس.
+   الأزرار (A−/A+) كانت لسه ظاهرة في .tools؛ بنخفيها هي وحاويتها لو فضلت فاضية.
+   التحكم الحقيقي موجود أصلًا في اللوحة (حجم الخط + التباعد). */
+(function () {
+  'use strict';
+  if (window.__zoomOutOfCurtain) return;
+  window.__zoomOutOfCurtain = 1;
+  function isZoom(t) { return t === 'A+' || t === 'A-' || t === 'A\u2212'; }
+  function sweep() {
+    var btns = document.querySelectorAll('.tools .tbtn, .toolgroup .tbtn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (!isZoom((b.textContent || '').trim())) continue;
+      if (b.style.display !== 'none') b.style.setProperty('display', 'none', 'important');
+      var g = b.parentNode;
+      if (g && g.classList && g.classList.contains('toolgroup')) {
+        var alive = 0;
+        for (var j = 0; j < g.children.length; j++) {
+          var c = g.children[j];
+          if (getComputedStyle(c).display !== 'none') alive++;
+        }
+        if (!alive && g.style.display !== 'none') g.style.setProperty('display', 'none', 'important');
+      }
+    }
+  }
+  sweep();
+  try { setInterval(sweep, 1200); } catch (e) { }
+  try { document.addEventListener('DOMContentLoaded', sweep); } catch (e) { }
+})();
