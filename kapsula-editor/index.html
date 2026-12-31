@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" style="background:#f5efe3;color-scheme:light">
 <head>
-<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261231-155332">
+<meta charset="utf-8"><meta name="app-build" content="kapsula-editor-20261231-223016">
 <script src="/build-watch.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
@@ -554,7 +554,7 @@ html[data-theme=dark] body #app#app#app button:not(.on):not(.whi):not(.pal):not(
 :root:root:root:root:root:root button:not(.on):not(.whi):not(.pal):not(.plain):not([aria-pressed="true"]):not([aria-selected="true"]):not(.sel):not(.active){background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
 }
 </style>
-<link rel="stylesheet" href="gold.css?v=kapsula-editor-20261231-155332">
+<link rel="stylesheet" href="gold.css?v=kapsula-editor-20261231-223016">
 <link rel="stylesheet" href="/v7.css?v=v7-20261220-1425">
 <link rel="stylesheet" href="ks8.css?v=ks8-20261227-1800">
 <style id="saya-fix-20261227">
@@ -783,6 +783,8 @@ html body footer#sizeFoot{font-size:11.5px!important}
 const W=488,H=800;
 const BODYFONT="Amiri,system-ui,-apple-system,'Segoe UI',sans-serif";
 let TITLE_BAR_SCALE=0.7; /* اختيار أبونا 2 — 70٪، بيتحكم فيه من الشريط */
+/* PATCH79 (٣١ ديسمبر ٢٠٢٦): ذاكرة قياس العنوان — القياس دالة في (نص العنوان، مقاس الشريط) بس */
+const __titleFit=(typeof Map==='function')?new Map():null;
 const QGAP=6;
 const C={blue:'#3C84C4',red:'#9B0000',black:'#0D0D0D',white:'#ffffff',gold:'#E6BF5E',
          titleYellow:'#FFD400', /* PATCH66 لون عنوان الشريط الأسود: أصفر */
@@ -1450,7 +1452,12 @@ function renderCapsule(ctx,data,S,Hx){
   const tW=(t,fs)=>{ctx.font=tFont(fs);return ctx.measureText(t).width+tSw(fs);};
   const ttlText=String(data.title||'').trim();
   let tfs=29*TITLE_BAR_SCALE, tLines=[ttlText], tFit=false;
-  if(ttlText){
+  /* PATCH79: حلقة تصغير العنوان (~٣٠ مقاس × كلمات العنوان) كانت بتتعاد مع كل رسمة.
+     النتيجة ثابتة لنفس (النص، المقاس) فبنحفظها ونستخدمها — نفس الأرقام بالظبط. */
+  const __tKey=ttlText+'\u0001'+TITLE_BAR_SCALE;
+  const __tHit=(ttlText&&__titleFit)?__titleFit.get(__tKey):null;
+  if(__tHit){ tfs=__tHit.fs; tLines=__tHit.lines.slice(); tFit=__tHit.fit; }
+  else if(ttlText){
     for(;tfs>=T_FLOOR;tfs-=0.5){ if(tW(ttlText,tfs)<=T_MAXW){ tLines=[ttlText]; tFit=true; break; } }
     const words=ttlText.split(/\s+/).filter(Boolean);
     if(!tFit && words.length>1){
@@ -1482,6 +1489,7 @@ function renderCapsule(ctx,data,S,Hx){
       tLines=[l1.join(' '),l2.join(' ')].filter(x=>x&&x.trim());
       if(!tLines.length) tLines=['…'];
     }
+    if(__titleFit){ if(__titleFit.size>40) __titleFit.clear(); __titleFit.set(__tKey,{fs:tfs,lines:tLines.slice(),fit:tFit}); }
   }
   ctx.textAlign='center';
   ctx.lineJoin='round';
@@ -1707,6 +1715,7 @@ function data(){
           name:'نِيَافَةُ ٱلْحَبْرِ ٱلْجَلِيلِ ٱلْأَنْبَا بِنْيَامِين%o% مُطْرَان ٱلْمَنْوِفِيَّة'};
 }
 let raf=null;
+let __lastSig=null;
 function render(){
   const cv=$('#cv');
   /* PATCH65 الكانفس مش بيتـرسم وهو برّه الشاشة: بنعلّمه إنه محتاج رسم ونرسمه أول ما يظهر */
@@ -1720,6 +1729,20 @@ function render(){
   window.__kapsSeen=true; window.__kapsDirty=false;
   const S=2;
   const d=data(); const h=capsuleHeight(d);
+  /* PATCH79 (٣١ ديسمبر ٢٠٢٦ — «في صياغة تهنيجات كثيرة أثناء العمل»):
+     نفس المحتوى كان بيتـرسم أكتر من مرة في نفس اللحظة (draw + kapsFlush + مؤقت ٢٥٠ms)،
+     وكل رسمة كاملة = ~٦٠ عملية رسم نص عربي على كانفس ٩٧٦px. دلوقتي بنقارن بصمة المحتوى
+     بآخر رسمة فعلية: مفيش تغيير ومفيش تغيّر مقاس ⇒ مفيش إعادة رسم. النتيجة المرئية واحدة بالحرف. */
+  const __sig=[d.day,d.date,d.title,d.text,d.hideHeader,d.name,JSON.stringify(d.verses||[]),
+               JSON.stringify(rules||[]),lhPct,TITLE_BAR_SCALE,
+               (phColor||''),(phFont||''),(PHOTO&&PHOTO.complete&&PHOTO.naturalWidth?1:0)].join('\u0001');
+  if(__lastSig===__sig && cv.width===W*S && cv.height===h*S){
+    if(window.__kapsReady) window.__kapsReady();
+    const ft0=$('#sizeFoot');
+    if(ft0) ft0.textContent='مقاس الصورة '+(W*EXPORT_SCALE)+'×'+(h*EXPORT_SCALE)+' ('+W+'×'+h+' بدقة '+EXPORT_SCALE+'x) — نفس مقاس القناة بالظبط';
+    return;
+  }
+  __lastSig=__sig;
   /* PATCH63 الكانفس بيتخصّص بس لما مقاسه يتغيّر — إعادة التخصيص بتمسح وبتكلّف كل مرة */
   if(cv.width!==W*S) cv.width=W*S;
   if(cv.height!==h*S) cv.height=h*S;
@@ -1729,10 +1752,23 @@ function render(){
   const ft=$('#sizeFoot');
   if(ft) ft.textContent='مقاس الصورة '+(W*EXPORT_SCALE)+'×'+(h*EXPORT_SCALE)+' ('+W+'×'+h+' بدقة '+EXPORT_SCALE+'x) — نفس مقاس القناة بالظبط';
 }
+let __drawLast=0, __drawTrail=0, __typingUntil=0;
+/* PATCH79: أثناء الكتابة المتواصلة بنلمّ الرسم — مش أكتر من ~٣-٤ رسمات في الثانية + رسمة أخيرة
+   بعد آخر حرف، وباقي التغييرات (بكرة، لون، آية) زي ما هي فورًا. الشكل النهائي واحد بالحرف. */
+const DRAW_MIN_GAP=110, DRAW_TYPING_GAP=280;
+const __nowMs=()=>((window.performance&&performance.now)?performance.now():Date.now());
+function markTyping(){ __typingUntil=__nowMs()+450; }
 function draw(){
+  const now=__nowMs();
   if(raf) return;
-  const t=raf=requestAnimationFrame(()=>{ raf=null; render(); });
-  setTimeout(()=>{ if(raf===t){ try{cancelAnimationFrame(t);}catch(e){} raf=null; render(); } },250);
+  const MIN=(now<__typingUntil)?DRAW_TYPING_GAP:DRAW_MIN_GAP;
+  if(now-__drawLast<MIN){
+    if(__drawTrail) clearTimeout(__drawTrail);
+    __drawTrail=setTimeout(()=>{ __drawTrail=0; draw(); },MIN-(now-__drawLast));
+    return;
+  }
+  const t=raf=requestAnimationFrame(()=>{ raf=null; __drawLast=__nowMs(); render(); });
+  setTimeout(()=>{ if(raf===t){ try{cancelAnimationFrame(t);}catch(e){} raf=null; __drawLast=__nowMs(); render(); } },250);
 }
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* PATCH30 تصدير ×4 = 1952 بكسل عرض (كان ×2 = 976) */
@@ -1863,7 +1899,7 @@ $('#clear').addEventListener('click',()=>{
 function growText(){ const t=$('#text'); t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+6,160)+8+'px'; }
 $('#text').addEventListener('input',growText);
 window.addEventListener('resize',growText);
-$('#text').addEventListener('input',draw);
+$('#text').addEventListener('input',function(){ markTyping(); draw(); });
 /* عجلة التاريخ: بتلف باللمس/السكرول وبتكتب القيمة في نفس الـselect القديم
    عشان كل الكود اللي بيقرا #d/#m/#y يفضل شغال زي ما هو */
 /* عجلة التاريخ الموحّدة /shared/datewheel.js — والـselects القديمة تفضل مصدر القيمة
@@ -1983,7 +2019,7 @@ var __dwT=0;
   if(vd>0) D.d=vd; if(vm>0) D.m=vm; if(vy>0) D.y=vy;
   buildDateUI(); syncWheels(); [0,50,120,250,500].forEach(function(t){ setTimeout(syncWheels,t); }); draw();
 }));
-if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ syncWheels(); }); }
+if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ try{ if(__titleFit) __titleFit.clear(); }catch(e){} try{ __lastSig=null; }catch(e){} syncWheels(); }); }
 window.addEventListener('load',function(){ syncWheels(); setTimeout(syncWheels,120); });
 $('#addv').addEventListener('click',()=>{
   verses.push({t:'',r:''}); buildVerseUI(); draw();
@@ -2632,20 +2668,52 @@ html[data-theme=dark] body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc)
 /* ٢٨ ديسمبر ٢٠٢٦ · صفوف بكرة التاريخ: التطبيق بيحط خلفية بني وحدود مدوّرة inline على كل
    صف (.whi)، وده بيكسر الكبسولة الواحدة. بنشيلها inline مهم (أقوى من أي ورقة) مع كل رسم. */
 (function () {
+  /* PATCH79 (٣١ ديسمبر ٢٠٢٦ — «في صياغة تهنيجات كثيرة أثناء العمل»):
+     النسخة القديمة كانت بتكتب ٥ خصائص !important على ٥٩ صف بكرة التاريخ كل ٠٫٩ ثانية
+     (٢٩٥ كتابة + إعادة حساب ستايل) ومع كل تغيير في أي حتة في الصفحة.
+     دلوقتي: بنشتغل بس لما صف محتاج فعلاً، وبنستنى إطار واحد بعد التغيير،
+     والمراقب متحدّد على #dwDate بدل الصفحة كلها. نفس الشكل بالظبط، بدون النقر المستمر. */
+  var t = 0, busy = false, again = false;
+  function needs(e) {
+    var s = e.style;
+    var bg = s.getPropertyValue('background');
+    return !((bg === 'transparent' || bg === 'none') &&
+             s.getPropertyValue('background-image') === 'none' &&
+             s.getPropertyValue('border') === '0' &&
+             s.getPropertyValue('border-radius') === '0' &&
+             s.getPropertyValue('box-shadow') === 'none');
+  }
   function fix() {
-    var ws = document.querySelectorAll('#dwDate .whi'), i, e;
-    for (i = 0; i < ws.length; i++) {
-      e = ws[i];
-      e.style.setProperty('background', 'transparent', 'important');
-      e.style.setProperty('background-image', 'none', 'important');
-      e.style.setProperty('border', '0', 'important');
-      e.style.setProperty('border-radius', '0', 'important');
-      e.style.setProperty('box-shadow', 'none', 'important');
+    if (busy) { again = true; return; }
+    busy = true;
+    try {
+      var ws = document.querySelectorAll('#dwDate .whi'), i, e;
+      for (i = 0; i < ws.length; i++) {
+        e = ws[i];
+        if (!needs(e)) continue;
+        e.style.setProperty('background', 'transparent', 'important');
+        e.style.setProperty('background-image', 'none', 'important');
+        e.style.setProperty('border', '0', 'important');
+        e.style.setProperty('border-radius', '0', 'important');
+        e.style.setProperty('box-shadow', 'none', 'important');
+      }
+    } catch (x) {} finally {
+      busy = false;
+      if (again) { again = false; schedule(); }
     }
   }
+  function schedule() {
+    if (t) return;
+    t = requestAnimationFrame(function () { t = 0; fix(); });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
-  try { new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
-  setInterval(fix, 900);
+  try {
+    var host = document.getElementById('dwDate') || document.body;
+    new MutationObserver(schedule).observe(host, { childList: true, subtree: true });
+  } catch (e) {}
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix); } catch (e) {}
+  window.addEventListener('pageshow', fix);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) fix(); });
 })();
 </script>
 <style id="hdr-fit-20261230">

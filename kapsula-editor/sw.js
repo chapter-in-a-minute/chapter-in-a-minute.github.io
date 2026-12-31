@@ -167,7 +167,7 @@ async function anyCached(url, cacheName) {
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = 'kapsula-editor-20261231-155332';
+const BUILD = 'kapsula-editor-20261231-223016';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
