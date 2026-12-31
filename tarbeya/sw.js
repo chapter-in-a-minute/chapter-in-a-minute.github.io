@@ -2,7 +2,7 @@
    قبل كده كان التنقل شبكة-أولًا: كل فتحة أوفلاين كانت بتحاول الشبكة الأول (طلب فاشل)،
    وكل صفحة بتتحفظ باسم index.html — فـ questions-69.html كانت بتفتح الرئيسية أوفلاين،
    ولو اتفتحت مرة على النت كانت بتقلب كاش الرئيسية لصفحة الأسئلة. */
-var BUILD = 'tarbeya-20261231-1430';
+var BUILD = 'tarbeya-20261231-155332';
 /* ٢٧ ديسمبر ٢٠٢٦: اسم الكاش بقى مشتق من البيلد. كان ثابت 'td3-20261220-2203'،
    فكل نشر بيفضل يخدم نفس الكاش القديم والطالب عمره ما بيشوف تحديث.
    التنقّل زي ما هو (كاش-أول) — التغيير ده لوحده. */
@@ -22,6 +22,23 @@ var CORE = [
   './fonts/plex400.woff2', './fonts/plex700.woff2', './fonts/amiri700-ar.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png', "/boot-guard.js", "/update-pill.js", "/build-watch.js",
   "/shared/ui/family-nav.js", "/shared/ui/curtain-wheels-off.js", "/shared/ui/more-wheels.js"];
+
+/* ٣١ ديسمبر ٢٠٢٦: مفتاح مش موجود والشبكة فشلت → أقرب نسخة مخزّنة من نفس المسار
+   من كاش البيلد الحالي، بدل رد فاضي (سكربت فاضي = تطبيق أبيض من غير أي خطأ). */
+/* ٣١ ديسمبر ٢٠٢٦: مفتاح مش موجود والشبكة فشلت → أقرب نسخة مخزّنة من نفس المسار
+   من كاش البيلد الحالي، بدل رد فاضي (سكربت فاضي = تطبيق أبيض من غير أي خطأ). */
+async function anyCached(url, cacheName) {
+  try {
+    var target = (url instanceof Request) ? new URL(url.url) : ((typeof url === 'string') ? new URL(url, self.location.href) : url);
+    var c = await caches.open(cacheName || CACHE);
+    var keys = await c.keys();
+    for (var i = keys.length - 1; i >= 0; i--) {
+      var u; try { u = new URL(keys[i].url); } catch (e) { continue; }
+      if (u.pathname === target.pathname) { var hit = await c.match(keys[i]); if (hit) return hit; }
+    }
+  } catch (e) { }
+  return null;
+}
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(V).then(function(c){
@@ -101,7 +118,9 @@ self.addEventListener('fetch', function(e){
         }).catch(function(){
           /* صفحة مش مخزّنة والشبكة غايبة: قشرة التطبيق بدل شاشة خطأ المتصفح */
           return c.match('./index.html', {ignoreSearch:true}).then(function(m){
-            return m || new Response('', {status:504, headers:{'Content-Type':'text/html; charset=utf-8'}});
+            return m || anyCached(url, V).then(function (h) {
+              return h || new Response('', {status:504, headers:{'Content-Type':'text/html; charset=utf-8'}});
+            });
           });
         });
       });

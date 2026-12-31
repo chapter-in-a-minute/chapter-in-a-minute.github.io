@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'p-oudq13o7z7f966dgwofy5pig-20261228-2128';
+const BUILD = 'p-oudq13o7z7f966dgwofy5pig-20261231-155332';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/p-oudq13o7z7f966dgwofy5pig/';
 const HOME_HTML = HOME + 'index.html';
@@ -423,7 +423,10 @@ async function asset(req, url) {
   var hit = null;
   try { hit = await c.match(req); } catch (e) { }
   if (hit) return hit;
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return missFor(url);
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    var off = await anyCached(url);
+    return off || missFor(url);
+  }
   try {
     var res = await fetch(fresh(req));
     if (res && res.ok && res.type === 'basic') {
@@ -431,7 +434,31 @@ async function asset(req, url) {
       return res;
     }
   } catch (e) { }
-  return missFor(url);
+  try {
+    var res2 = await fetch(fresh(req));
+    if (res2 && res2.ok && res2.type === 'basic') {
+      try { await c.put(req, res2.clone()); } catch (e) { }
+      return res2;
+    }
+  } catch (e) { }
+  var near = await anyCached(url);
+  return near || missFor(url);
+}
+/* ٣١ ديسمبر ٢٠٢٦: مفتاح مش موجود والشبكة فشلت → أقرب نسخة مخزّنة من نفس المسار
+   من كاش البيلد الحالي، بدل رد فاضي (سكربت فاضي = تطبيق أبيض من غير أي خطأ). */
+/* ٣١ ديسمبر ٢٠٢٦: مفتاح مش موجود والشبكة فشلت → أقرب نسخة مخزّنة من نفس المسار
+   من كاش البيلد الحالي، بدل رد فاضي (سكربت فاضي = تطبيق أبيض من غير أي خطأ). */
+async function anyCached(url, cacheName) {
+  try {
+    var target = (url instanceof Request) ? new URL(url.url) : ((typeof url === 'string') ? new URL(url, self.location.href) : url);
+    var c = await caches.open(cacheName || CACHE);
+    var keys = await c.keys();
+    for (var i = keys.length - 1; i >= 0; i--) {
+      var u; try { u = new URL(keys[i].url); } catch (e) { continue; }
+      if (u.pathname === target.pathname) { var hit = await c.match(keys[i]); if (hit) return hit; }
+    }
+  } catch (e) { }
+  return null;
 }
 function missFor(url) {
   var p = url.pathname;

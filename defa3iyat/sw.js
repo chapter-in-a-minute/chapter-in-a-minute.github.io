@@ -151,7 +151,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'defa3iyat-20261231-154855';
+const BUILD = 'defa3iyat-20261231-155331';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/defa3iyat/';
 const HOME_HTML = HOME + 'index.html';
@@ -360,15 +360,16 @@ async function navigation(req) {
    asset() كانت بترجّع **بودي فاضي** للنص البرمجي: المتصفح ينفّذ سكربت فاضي، فتطلع
    خلفية بيج وزر ⋯ ومفيش محتوى ولا خطأ في الكونسول. الحل: نرجّع أي نسخة مخزّنة من
    نفس المسار (أي بيلد) قبل أي رد فاضي — التطبيق يشتغل بنسخته السابقة بدل ما يبقى فاضي. */
-async function anyCached(req) {
+/* ٣١ ديسمبر ٢٠٢٦: مفتاح مش موجود والشبكة فشلت → أقرب نسخة مخزّنة من نفس المسار
+   من كاش البيلد الحالي، بدل رد فاضي (سكربت فاضي = تطبيق أبيض من غير أي خطأ). */
+async function anyCached(url, cacheName) {
   try {
-    var names = await caches.keys();
-    for (var i = 0; i < names.length; i++) {
-      try {
-        var c = await caches.open(names[i]);
-        var h = await c.match(req, { ignoreSearch: true });
-        if (h) return h;
-      } catch (e) { }
+    var target = (url instanceof Request) ? new URL(url.url) : ((typeof url === 'string') ? new URL(url, self.location.href) : url);
+    var c = await caches.open(cacheName || CACHE);
+    var keys = await c.keys();
+    for (var i = keys.length - 1; i >= 0; i--) {
+      var u; try { u = new URL(keys[i].url); } catch (e) { continue; }
+      if (u.pathname === target.pathname) { var hit = await c.match(keys[i]); if (hit) return hit; }
     }
   } catch (e) { }
   return null;

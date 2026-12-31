@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20261231-155005';
+const BUILD = 'chapter-20261231-155331';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -421,15 +421,16 @@ async function asset(req, url) {
 }
 /* ٣١ ديسمبر ٢٠٢٦ (نفس عيب الدفاعيات): لو مفتاح النسخة بالظبط مش في الكاش، الرد الفاضي
    على سكربت/ستايل بيسيب التطبيق فاضي لحظة التحديث. بنرجّع أي نسخة مخزّنة من نفس المسار. */
-async function anyCached(req) {
+/* ٣١ ديسمبر ٢٠٢٦: مفتاح مش موجود والشبكة فشلت → أقرب نسخة مخزّنة من نفس المسار
+   من كاش البيلد الحالي، بدل رد فاضي (سكربت فاضي = تطبيق أبيض من غير أي خطأ). */
+async function anyCached(url, cacheName) {
   try {
-    var names = await caches.keys();
-    for (var i = 0; i < names.length; i++) {
-      try {
-        var c = await caches.open(names[i]);
-        var h = await c.match(req, { ignoreSearch: true });
-        if (h) return h;
-      } catch (e) { }
+    var target = (url instanceof Request) ? new URL(url.url) : ((typeof url === 'string') ? new URL(url, self.location.href) : url);
+    var c = await caches.open(cacheName || CACHE);
+    var keys = await c.keys();
+    for (var i = keys.length - 1; i >= 0; i--) {
+      var u; try { u = new URL(keys[i].url); } catch (e) { continue; }
+      if (u.pathname === target.pathname) { var hit = await c.match(keys[i]); if (hit) return hit; }
     }
   } catch (e) { }
   return null;

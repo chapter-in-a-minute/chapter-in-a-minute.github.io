@@ -58,9 +58,31 @@
   function offlinePage() {
     return new Response(OFFLINE_HTML, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
+/* ٣١ ديسمبر ٢٠٢٦: مفتاح مش موجود والشبكة فشلت → أقرب نسخة مخزّنة من نفس المسار
+   من كاش البيلد الحالي، بدل رد فاضي (سكربت فاضي = تطبيق أبيض من غير أي خطأ). */
+/* ٣١ ديسمبر ٢٠٢٦: مفتاح مش موجود والشبكة فشلت → أقرب نسخة مخزّنة من نفس المسار
+   من كاش البيلد الحالي، بدل رد فاضي (سكربت فاضي = تطبيق أبيض من غير أي خطأ). */
+async function anyCached(url, cacheName) {
+  try {
+    var target = (url instanceof Request) ? new URL(url.url) : ((typeof url === 'string') ? new URL(url, self.location.href) : url);
+    var c = await caches.open(cacheName || CACHE);
+    var keys = await c.keys();
+    for (var i = keys.length - 1; i >= 0; i--) {
+      var u; try { u = new URL(keys[i].url); } catch (e) { continue; }
+      if (u.pathname === target.pathname) { var hit = await c.match(keys[i]); if (hit) return hit; }
+    }
+  } catch (e) { }
+  return null;
+}
   function failResponse(req) {
     if (req && req.mode === 'navigate') return offlinePage();
     return new Response('', { status: 504, statusText: 'offline' });
+  }
+  /* ٣١ ديسمبر ٢٠٢٦: قبل الرد الفاضي، أقرب نسخة مخزّنة من نفس المسار */
+  async function failOrNear(req) {
+    if (req && req.mode === 'navigate') return offlinePage();
+    var near = await anyCached(new URL(req.url));
+    return near || failResponse(req);
   }
   function withHeaders(res) {
     try {
@@ -76,10 +98,10 @@
   function harden(req, p) {
     return Promise.resolve(p).then(function (res) {
       if (!res || typeof res !== 'object' || !('headers' in res) || res.status === 0 || res.type === 'error') {
-        return failResponse(req);
+        return failOrNear(req);
       }
       return withHeaders(res);
-    }, function () { return failResponse(req); });
+    }, function () { return failOrNear(req); });
   }
 
   var _add = self.addEventListener.bind(self);
@@ -135,7 +157,7 @@
       ev.respondWith = function (p) { _resp(harden(req, p)); };
       try { fn(ev); } catch (e) {
         try { console.error('[shield] fetch error', e); } catch (e2) { }
-        _resp(Promise.resolve(failResponse(req)));
+        _resp(Promise.resolve(failOrNear(req)));
       }
     }, opts);
   };
@@ -145,7 +167,7 @@
 /* PATCH52 الكاش: GitHub Pages مش بيسمح برؤوس Cache-Control مخصّصة، فالملفات الثابتة
    بقت بأسماء فيها hash والـservice worker بيخدّمها cache-first من غير أي revalidation.
    الـhtml بيفضل network-first بـmax-age قصير من السيرفر (600 ثانية). */
-const BUILD = 'kapsula-editor-20261230-2345';
+const BUILD = 'kapsula-editor-20261231-155332';
 
 /* b17: طلب متجاوز لكاش المتصفح والـCDN، والكاش احتياطي أوفلاين. */
 function bustReq(req) {
