@@ -151,7 +151,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'defa3iyat-20261231-1125';
+const BUILD = 'defa3iyat-20261231-1145';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/defa3iyat/';
 const HOME_HTML = HOME + 'index.html';
@@ -166,7 +166,7 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',
-  'app.js?v=defa3iyat-20261231-1125', 'df-match.css?v=defa3iyat-20261229-1738', '/sw-boot.js?v=20261225-2340',
+  'app.js?v=defa3iyat-20261231-1145', 'df-match.css?v=defa3iyat-20261229-1738', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1225', 'dfis7.js?v=8', 'dfis8.js?v=10',
   'ch-notes.js?v=defa3iyat-20261223-095337',
   '/shared/ui/curtain.js?v=defa3iyat-20261223-231759', 'orbs.js?v=defa3iyat-20261229-1738',
