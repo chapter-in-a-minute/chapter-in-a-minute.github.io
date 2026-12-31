@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20261231-212531';
+const BUILD = 'chapter-20261231-213925';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -286,8 +286,12 @@ async function shellOf() { return (await shellGet(HOME_HTML)) || (await shellGet
 async function dedupeBundles() {
   try {
     var fc = await caches.open('sw-heal');
-    var FLAG = 'dedupe-bundles-v1';
-    try { if (await fc.match(FLAG)) return; } catch (e) { }
+    var FLAG = 'dedupe-bundles-v2';
+    /* ٣١ ديسمبر ٢٠٢٦: بقى بيتنفّذ في كل تفعيل (مش مرة واحدة). السبب المقيس: بعد أول تنضيف
+       (١٥٥٣ → ١٠٠٢ مفتاح) رجعت مفاتيح تانية في نفس الجلسة من طلبات كانت شغالة وقت التفعيل،
+       والعلامة منعتها من التنضيف تاني. التنضيف رخيص (مسح مفاتيح، من غير شبكة) وآمن،
+       فالأفضل يتنفّذ مع كل بيلد. ch-bundles ما بيتلمسش. */
+    try { if (await fc.match(FLAG)) { /* العلامة للتوثيق بس — مش شرط تنفيذ */ } } catch (e) { }
     try {
       var d = await caches.open(DATA_CACHE);
       var ks = await d.keys();
