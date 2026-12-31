@@ -151,7 +151,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'defa3iyat-20261231-153121';
+const BUILD = 'defa3iyat-20261231-154855';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/defa3iyat/';
 const HOME_HTML = HOME + 'index.html';
@@ -355,11 +355,32 @@ async function navigation(req) {
 
 /* الملفات: الكاش بمفتاحه بالظبط، والشبكة لو المفتاح مش موجود.
    البيلد الجديد = كاش جديد = تنزيل، فالملفات اللي في الكاش مضمونة إنها بتاعة البيلد ده. */
+/* ٣١ ديسمبر ٢٠٢٦ (عيب لايف: صفحة فاضية صامتة): لو مفتاح النسخة بالظبط مش في الكاش
+   (app.js?v=بيلد جديد والصفحة وصلت قبل ما الملف يوصل / الملف رجّع 404 لحظة النشر)،
+   asset() كانت بترجّع **بودي فاضي** للنص البرمجي: المتصفح ينفّذ سكربت فاضي، فتطلع
+   خلفية بيج وزر ⋯ ومفيش محتوى ولا خطأ في الكونسول. الحل: نرجّع أي نسخة مخزّنة من
+   نفس المسار (أي بيلد) قبل أي رد فاضي — التطبيق يشتغل بنسخته السابقة بدل ما يبقى فاضي. */
+async function anyCached(req) {
+  try {
+    var names = await caches.keys();
+    for (var i = 0; i < names.length; i++) {
+      try {
+        var c = await caches.open(names[i]);
+        var h = await c.match(req, { ignoreSearch: true });
+        if (h) return h;
+      } catch (e) { }
+    }
+  } catch (e) { }
+  return null;
+}
+
 async function asset(req, url) {
   var c;
   try { c = await caches.open(CACHE); } catch (e) { return emptyRes('text/plain; charset=utf-8'); }
   var hit = null;
   try { hit = await c.match(req); } catch (e) { }
+  if (hit) return hit;
+  hit = await anyCached(req);
   if (hit) return hit;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return missFor(url);
   try {
@@ -369,6 +390,8 @@ async function asset(req, url) {
       return res;
     }
   } catch (e) { }
+  var late = await anyCached(req);
+  if (late) return late;
   return missFor(url);
 }
 function missFor(url) {
