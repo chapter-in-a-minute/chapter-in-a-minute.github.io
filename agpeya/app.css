@@ -996,6 +996,54 @@ html[data-theme="night"],html[data-theme="dark"]{
 .reading .srcbox b,.reading .srcbox span,.reading .srcbox .srcv,.reading .srcbox .srcv .svk{color:var(--p-sub)}
 mark.hl{background:var(--p-mark-bg);color:var(--p-mark-ink)}
 
+/* ══════════════════════════════════════════════════════════════════
+   ٣١ ديسمبر ٢٠٢٦ — «القطع» في الأجبية (أمر أبونا):
+   ١) الختام القبطي بتاع كل قطعة في مكانه جوه القطعة، والختام العربي اتشال.
+   ٢) القطعة الفردية أسود، والزوجية نبيتي، والختام بلون تالت أخضر مزرق —
+      مش أصفر، ومقروء نهاري وليلي.
+   باقي الصفحة زي ما هي: كلمات الصلاة سوداء والقبطي نبيتي (قاعدة ٢٣ ديسمبر).
+   ══════════════════════════════════════════════════════════════════ */
+:root{ --p-cut-odd:#241d16; --p-cut-even:#7c2d2a; --p-cut-end:#1f5f57; }
+html[data-theme="night"],html[data-theme="dark"]{ --p-cut-odd:#f2e9d9; --p-cut-even:#eaa9b6; --p-cut-end:#9fd8cc; }
+.reading p.qt .qt-end{font-weight:600}
+.reading p.qt .qt-cop{font-family:"CSU Avva Shenouda","TasbehCoptic","TasbehNaskh","HubPlex",serif;direction:ltr;unicode-bidi:isolate;font-weight:400}
+.reading p.qt-last{text-align:center;font-size:.95em}
+/* نهاري: لازم نكسب قاعدة «كل كلمات الصلاة #000» (١٦ #view + important) — بنفس القوة وبعدها */
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.qt.qt-o,
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.qt.qt-o,
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article p.qt-last{
+  color:#000000!important; -webkit-text-fill-color:#000000!important;
+}
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.qt.qt-e,
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.qt.qt-e{
+  color:var(--p-cut-even)!important; -webkit-text-fill-color:var(--p-cut-even)!important;
+}
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.qt .qt-end,
+html:not([data-theme="dark"]):not([data-theme="night"]) #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.qt .qt-end{
+  color:var(--p-cut-end)!important; -webkit-text-fill-color:var(--p-cut-end)!important;
+}
+/* ليلي */
+html[data-theme="dark"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.qt.qt-o,
+html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.qt.qt-o,
+html[data-theme="dark"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.qt.qt-o,
+html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.qt.qt-o,
+html[data-theme="dark"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article p.qt-last,
+html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article p.qt-last{
+  color:var(--p-cut-odd)!important; -webkit-text-fill-color:var(--p-cut-odd)!important;
+}
+html[data-theme="dark"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.qt.qt-e,
+html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.qt.qt-e,
+html[data-theme="dark"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.qt.qt-e,
+html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.qt.qt-e{
+  color:var(--p-cut-even)!important; -webkit-text-fill-color:var(--p-cut-even)!important;
+}
+html[data-theme="dark"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.qt .qt-end,
+html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-secb p.qt .qt-end,
+html[data-theme="dark"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.qt .qt-end,
+html[data-theme="night"] #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .brhost .br-article .bd-plain p.qt .qt-end{
+  color:var(--p-cut-end)!important; -webkit-text-fill-color:var(--p-cut-end)!important;
+}
+
 /* التابات: أقسام الكتاب السبعة (مقدمة · قراءات · مزامير · الإنجيل · القطع · الإيمان · الختام) */
 .rdpartrow{grid-template-columns:repeat(4,1fr)}
 .rdsvcrow{grid-template-columns:repeat(3,1fr)}

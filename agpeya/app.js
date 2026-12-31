@@ -585,8 +585,45 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   /* أبونا ٢٤ ديسمبر ٢٠٢٦: في المزامير القبطي («ذوكسا سي فيلانثروبي») بيتقال بعد كل مقطع،
      مش كتلة في آخر القسم. في باقي الأقسام (القطع) القاعدة زي ما هي: القبطي بعد الصلاة. */
   var COP_INLINE = false;
+  /* ٣١ ديسمبر ٢٠٢٦ (أبونا): في «القطع» القطعة الفردية نصّها أسود والزوجية نبيتي،
+     والختام القبطي بتاع كل قطعة بيتحط في مكانه جوه القطعة نفسها (مش كوم في آخر القسم)،
+     والختام العربي بيتشال لأنه ترجمة لنفس الختام القبطي. الختام بلون تالت. */
+  var CUT_MODE = false;
+  var CUT_END = /(المجد للآب والابن والروح القدس|الآن وكل أوان)/;
+  function cutParaHTML(txt, odd) {
+    var runs = txt.match(COP_RUN) || [];
+    var rest = txt.replace(COP_RUN, '').replace(/\s{2,}/g, ' ').replace(/^[\s،,.:\-]+|[\s،,.:\-]+$/g, '').trim();
+    var body = rest, arabicEnd = '';
+    var m = rest.match(CUT_END);
+    if (m && m.index > 0) { body = rest.slice(0, m.index).trim(); arabicEnd = rest.slice(m.index).trim(); }
+    var cops = [];
+    runs.forEach(function (r) { var t = r.trim(); if (t) cops.push(t); });
+    var html = renderPara(body);
+    /* الختام القبطي في مكانه. لو القطعة أصلاً ملهاش ختام قبطي (زي قطعة العذراء في الغروب)
+       بنسيب الختام العربي عشان مايتحذفش نص. */
+    if (cops.length) {
+      cops.forEach(function (t) { html += ' <span class="qt-end qt-cop" lang="cop" dir="ltr">' + escT(t) + '</span>'; });
+    } else if (arabicEnd) {
+      html += ' <span class="qt-end">' + renderPara(arabicEnd) + '</span>';
+    }
+    return '<p class="qt ' + (odd ? 'qt-o' : 'qt-e') + '">' + html + '</p>';
+  }
   function parasHTML(blocks) {
     var h = '', cop = [];
+    if (CUT_MODE) {
+      var n = 0;
+      (blocks || []).forEach(function (p) {
+        var txt = String(p || '').trim();
+        if (!txt) return;
+        if (/كيري\s*ليسون|كيرياليسون/.test(txt)) { h += '<p class="qt-last">' + renderPara(txt) + '</p>'; return; }
+        /* فقرة هي ختام عربي لوحده (زي «المجد للآب والابن والروح القدس).» في صلاة النوم)
+           مش قطعة — بتتشال لأن الختام القبطي بتاع القطعة اللي قبلها موجود في مكانه. */
+        if (/^(المجد للآب|الآن وكل أوان)/.test(txt) && txt.replace(/[\u2C80-\u2CFF]/g, '').trim().length < 60) return;
+        h += cutParaHTML(txt, (n % 2 === 0));
+        n++;
+      });
+      return h;
+    }
     (blocks || []).forEach(function (p) {
       var txt = String(p || '');
       if (!/[\u2C80-\u2CFF]/.test(txt)) {
@@ -608,9 +645,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
   function renderBlocks(title, blocks, src, ctxTitle) {
     COP_INLINE = /مزمور/.test(String(title || ''));
+    CUT_MODE = isCutPage(title);
     var h = '';
     if (title) h += secBar(title, (blocks || []).length, parasHTML(blocks));
     else h += '<div class="bd-plain">' + parasHTML(blocks) + '</div>';
+    CUT_MODE = false;
     if (src) h += srcBox(src, ctxTitle || title, blocks);
     return h;
   }
@@ -1228,8 +1267,10 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     secs.forEach(function (s) {
       (s.b || []).forEach(function (p) { allB.push(p); });
       var t = (s.t && s.t !== item.title) ? s.t : (multi ? '' : (s.t || item.title));
+      CUT_MODE = isCutPage(t);
       if (t) h += secBar(t, (s.b || []).length, parasHTML(s.b));
       else h += '<div class="bd-plain">' + parasHTML(s.b) + '</div>';
+      CUT_MODE = false;
     });
     if (item.src) h += srcBox(item.src, item.title, allB);
     return h;
