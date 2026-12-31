@@ -240,12 +240,6 @@
     /* ٢٠ ديسمبر ٢٠٢٦ (قرار أبونا): قسم منفصل «آر سي سبرول» */
     h += '<button class="df-ax df-ax-sp" type="button" data-sproul="1">' +
       '<span class="df-axn">33</span><span class="df-axt">آر سي سبرول</span></button>';
-    /* ٢١ ديسمبر ٢٠٢٦: قسم «العقيدة» — ٥٨٥ بندًا في ١٥ بابًا (منقولة من تاب العقيدة) */
-    h += '<button class="df-ax df-ax-aq" type="button" data-aq="1">' +
-      '<span class="df-axn">585</span><span class="df-axt">العقيدة · ١٥ بابًا</span></button>';
-    /* ٣١ ديسمبر ٢٠٢٦ (قرار أبونا): قسم رابع «بدع وهرطقات» — مداخل الموسوعة القديمة بمحتواها كما هو */
-    h += '<button class="df-ax df-ax-bd" type="button" data-bd="1">' +
-      '<span class="df-axn">165</span><span class="df-axt">بدع وهرطقات</span></button>';
     h += '</div>';
     /* ٢٤ ديسمبر ٢٠٢٦ (M6): البحث والتصفّح فوق، والأعداد بقت بيانات ثانوية تحتهما */
     h += lead;
@@ -272,10 +266,6 @@
       }
       var sp = e.target.closest('[data-sproul]');
       if (sp) { location.hash = '#/sproul'; return; }
-      var aq = e.target.closest('[data-aq]');
-      if (aq) { location.hash = '#/aq'; return; }
-      var bd = e.target.closest('[data-bd]');
-      if (bd) { location.hash = '#/bd'; return; }
       var v = e.target.closest('[data-verse]');
       if (v) location.hash = '#/v';
     });
@@ -498,8 +488,6 @@
         h += '</section>';
       }
       if (it.doctrine) h += '<div class="df-box">هذا بند عقيدة، وليس شبهة.</div>';
-      h += '<div class="df-cross">العقيدة الموجبة الكاملة في تطبيق «بدع وهرطقات» ← قسم العقيدة.</div>';
-      h += '<div id="df-bd-slot"></div>';
       h += '<div id="df-next-slot"></div>';
       h += '</article>';
       VIEW.innerHTML = h;
@@ -519,13 +507,6 @@
           };
         }
       }
-      if (it.bd) {
-        loadBdMerged().then(function (M) {
-          var d = M && (M[id] || M[it.bd]), slotBd = document.getElementById('df-bd-slot');
-          if (!d || !slotBd) return;
-          slotBd.innerHTML = '<section class="df-sec"><div class="df-sech">من موسوعة «بدع وهرطقات»</div>' + bdItemHtml(d) + '</section>';
-        }).catch(function () { });
-      }
       var mk = VIEW.querySelector('[data-mark]');
       if (mk) mk.onclick = function () { toggleMark(id); mk.classList.toggle('on'); };
       Array.prototype.forEach.call(VIEW.querySelectorAll('[data-goto]'), function (btn) {
@@ -543,241 +524,6 @@
       });
     }).catch(function () {
       VIEW.innerHTML = appbar('البند', '', '#/', '') + '<div class="df-box">تعذّر تحميل البند.</div>';
-      bindChrome();
-    });
-  }
-
-  /* ---------- «بدع وهرطقات»: قسم رابع (٣١ ديسمبر ٢٠٢٦) ----------
-     محتوى تطبيق بدع وهرطقات القديم انتقل هنا بمحتواه كما هو:
-     head · lead · sections/tiles · med · goal · sermon · sourceNote.
-     البيانات: data/bd/index.json + data/bd/<ملف>.json بتتحمّل عند الحاجة. */
-  var BD_IX = null, BD_F = {}, BD_M = null;
-  function loadBdIndex() {
-    if (BD_IX) return Promise.resolve(BD_IX);
-    return getJSON('data/bd/index.json').then(function (j) { BD_IX = j; return j; });
-  }
-  function loadBdFile(f) {
-    if (BD_F[f]) return Promise.resolve(BD_F[f]);
-    return getJSON('data/bd/' + f).then(function (j) { BD_F[f] = j; return j; });
-  }
-  function loadBdMerged() {
-    if (BD_M) return Promise.resolve(BD_M);
-    return getJSON('data/bd/merged.json').then(function (j) { BD_M = j; return j; });
-  }
-  function bdBranchName(id) {
-    var bs = (BD_IX && BD_IX.branches) || [], i;
-    for (i = 0; i < bs.length; i++) if (bs[i].id === id) return bs[i].name || bs[i].title || id;
-    return id;
-  }
-  function bdTopicName(id) {
-    var ts = (BD_IX && BD_IX.topics) || [], i;
-    for (i = 0; i < ts.length; i++) if (ts[i].id === id) return ts[i].title || '';
-    return '';
-  }
-  /* ٣١ ديسمبر ٢٠٢٦: بعض بلاطات الموسوعة `body` فيها نص واحد مش مصفوفة — بنوحّد الشكل هنا
-     عشان المدخل ما يقعش (كان بيمنع فتح مدخل «اللوثرية»). */
-  function bdArr(x) { return Array.isArray(x) ? x : (x == null ? [] : [x]); }
-  function bdItemHtml(d) {
-    var h = '', hd = d.head || {};
-    if ((hd.boxes || []).length) {
-      h += '<div class="df-bdboxes">';
-      bdArr(hd.boxes).forEach(function (b) { h += '<div class="df-bdbox"><b>' + esc(b.k || '') + '</b><span>' + esc(b.v || '') + '</span></div>'; });
-      h += '</div>';
-    }
-    var meta = [d.era, d.group].filter(Boolean).join(' · ');
-    if (meta) h += '<div class="df-bdmeta">' + esc(meta) + '</div>';
-    if (hd.summary) h += '<div class="df-bdsum">' + esc(hd.summary) + '</div>';
-    if (d.lead) h += '<p class="df-pt">' + esc(d.lead) + '</p>';
-    bdArr(d.sections).forEach(function (s) {
-      h += '<section class="df-sec"><div class="df-sech">' + esc(s.title || '') + '</div>';
-      bdArr(s.tiles).forEach(function (t) {
-        h += '<div class="df-bdt">';
-        if (t.k) h += '<div class="df-bdt-k">' + esc(t.k) + '</div>';
-        if (t.ref) h += '<div class="df-bdt-ref">' + esc(t.ref) + '</div>';
-        bdArr(t.body).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
-        bdArr(t.verses).forEach(function (v) {
-          var txt = bdArr(v.lines).map(function (l) { return (l.n ? '<sup>' + esc(l.n) + '</sup>' : '') + esc(l.t || ''); }).join(' ');
-          h += '<div class="df-v"><span class="df-vref">' + esc(v.ref || v.k || '') + '</span><span class="df-vt">' + txt + '</span></div>';
-        });
-        if (t.quote) {
-          h += '<blockquote class="df-fq"><p>' + esc(t.quote) + '</p>';
-          var at = [t.father || t.who, t.work || t.book, t.range || t.loc].filter(Boolean).join(' · ');
-          if (at) h += '<div class="df-attr">' + esc(at) + '</div>';
-          h += '</blockquote>';
-        }
-        if (t.note) h += '<div class="df-vn">' + esc(t.note) + '</div>';
-        if (t.orig) h += '<details class="df-orig"><summary>النص الأصلي كما نُشر</summary><p>' + esc(t.orig) + '</p></details>';
-        if (t.src) h += '<p class="df-bdsrc">المصدر: <a href="' + esc(t.src) + '" target="_blank" rel="noopener noreferrer">' + esc(t.srcName || t.src) + '</a></p>';
-        h += '</div>';
-      });
-      h += '</section>';
-    });
-    if ((d.med || []).length) {
-      h += '<section class="df-sec"><div class="df-sech">تأمل</div>';
-      bdArr(d.med).forEach(function (m) {
-        if (m.h) h += '<div class="df-bdt-k">' + esc(m.h) + '</div>';
-        bdArr(m.p).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
-      });
-      h += '</section>';
-    }
-    if (d.goal && (d.goal.text || d.goal.direction)) {
-      h += '<section class="df-sec"><div class="df-sech">الهدف العملي</div>';
-      if (d.goal.text) h += '<p class="df-pt">' + esc(d.goal.text) + '</p>';
-      if (d.goal.direction) h += '<p class="df-pt">' + esc(d.goal.direction) + '</p>';
-      h += '</section>';
-    }
-    if (d.sermon) {
-      h += '<section class="df-sec"><div class="df-sech">' + esc(d.sermon.title || 'عظة') + '</div>';
-      if (d.sermon.m) h += '<p class="df-pt">' + esc(d.sermon.m) + '</p>';
-      bdArr(d.sermon.items).forEach(function (x) {
-        if (x.h) h += '<div class="df-bdt-k">' + esc(x.h) + '</div>';
-        bdArr(x.p).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
-      });
-      h += '</section>';
-    }
-    if (d.sourceNote) h += '<div class="df-note">السند: ' + esc(d.sourceNote) + '</div>';
-    return h;
-  }
-  /* ٣١ ديسمبر ٢٠٢٦: صفحتا القديم — «مقدمة» و«دليل» — بنصهما كما هو (intro.json · guide.json) */
-  function bdDocHtml(doc) {
-    var h = '';
-    if (doc.sub) h += '<div class="df-bdmeta">' + esc(doc.sub) + '</div>';
-    if (doc.lead) h += '<p class="df-pt">' + esc(doc.lead) + '</p>';
-    bdArr(doc.sections).forEach(function (s) {
-      h += '<section class="df-sec"><div class="df-sech">' + esc(s.k || '') + '</div>';
-      if (s.intro) h += '<p class="df-pt">' + esc(s.intro) + '</p>';
-      bdArr(s.body).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
-      if (bdArr(s.table).length) {
-        h += '<div class="df-bdtbl"><table>';
-        bdArr(s.table).forEach(function (row, ri) {
-          h += '<tr>' + bdArr(row).map(function (c) { return (ri ? '<td>' : '<th>') + esc(c) + (ri ? '</td>' : '</th>'); }).join('') + '</tr>';
-        });
-        h += '</table></div>';
-      }
-      bdArr(s.verses).forEach(function (v) {
-        var txt = bdArr(v.lines).map(function (l) { return (l.n ? '<sup>' + esc(l.n) + '</sup>' : '') + esc(l.t || ''); }).join(' ');
-        h += '<div class="df-v"><span class="df-vref">' + esc(v.k || v.ref || '') + '</span><span class="df-vt">' + txt + '</span></div>';
-      });
-      bdArr(s.after).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
-      bdArr(s.entries).forEach(function (e) {
-        h += '<div class="df-bdt"><div class="df-bdt-k">' + esc((e.n ? e.n + '. ' : '') + (e.name || '')) + '</div>';
-        if (e.era || e.founder) h += '<div class="df-bdt-ref">' + esc([e.era, e.founder].filter(Boolean).join(' · ')) + '</div>';
-        if (e.content) h += '<p class="df-pt">' + esc(e.content) + '</p>';
-        if (e.why) h += '<p class="df-pt">' + esc(e.why) + '</p>';
-        h += '</div>';
-      });
-      bdArr(s.levels).forEach(function (l) {
-        h += '<div class="df-bdt"><div class="df-bdt-k">' + esc(l.k || '') + '</div><p class="df-pt">' + esc(l.d || '') + '</p></div>';
-      });
-      bdArr(s.quotes).forEach(function (q) {
-        h += '<blockquote class="df-fq"><p>' + esc(q.quote || q.ar || '') + '</p>';
-        var at = [q.k, q.ref].filter(Boolean).join(' · ');
-        if (at) h += '<div class="df-attr">' + esc(at) + '</div>';
-        h += '</blockquote>';
-      });
-      bdArr(s.refs).concat(bdArr(s.sources)).forEach(function (r) {
-        h += '<p class="df-pt">• <b>' + esc(r.k || '') + '</b> — ' + esc(r.d || '') +
-          (r.src ? ' <a href="' + esc(r.src) + '" target="_blank" rel="noopener noreferrer">المصدر</a>' : '') + '</p>';
-      });
-      if (s.warn) h += '<div class="df-bdsum">' + esc(s.warn) + '</div>';
-      bdArr(s.notes).forEach(function (n) { h += '<div class="df-bdt-k">' + esc(n.h || '') + '</div><p class="df-pt">' + esc(n.p || '') + '</p>'; });
-      bdArr(s.alerts).forEach(function (n) { h += '<div class="df-bdsum">' + esc(n.h || '') + '</div><p class="df-pt">' + esc(n.p || '') + '</p>'; });
-      h += '</section>';
-    });
-    if (doc.closing) h += '<div class="df-bdsum">' + esc(doc.closing) + '</div>';
-    if (doc.note) h += '<div class="df-note">' + esc(doc.note) + '</div>';
-    return h;
-  }
-  function bdDocView(kind) {
-    var file = kind === 'guide' ? 'guide.json' : 'intro.json';
-    var ttl = kind === 'guide' ? 'دليل البدع والهرطقات' : 'البدعة والهرطقة والانشقاق';
-    VIEW.innerHTML = appbar(ttl, 'جارٍ التحميل…', '#/bd', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
-    bindChrome();
-    getJSON('data/bd/' + file).then(function (doc) {
-      var h = appbar(doc.title || ttl, doc.sub || '', '#/bd', toolsRow());
-      h += '<article class="df-art">' + bdDocHtml(doc) + '</article>';
-      VIEW.innerHTML = h;
-      bindChrome();
-      window.scrollTo(0, 0);
-    }).catch(function () {
-      VIEW.innerHTML = appbar(ttl, '', '#/bd', '') + '<div class="df-box">تعذّر التحميل.</div>';
-      bindChrome();
-    });
-  }
-  function bdHomeView() {
-    VIEW.innerHTML = appbar('بدع وهرطقات', 'قسم موسوعي', '#/', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
-    bindChrome();
-    loadBdIndex().then(function (ix) {
-      var counts = {};
-      (ix.items || []).forEach(function (i) { counts[i.branch] = (counts[i.branch] || 0) + 1; });
-      var h = appbar('بدع وهرطقات', (ix.items || []).length + ' مدخلًا', '#/', toolsRow());
-      h += '<div class="df-bdbrs">';
-      (ix.branches || []).forEach(function (b) {
-        var n = counts[b.id] || 0;
-        if (!n) return;
-        h += '<a class="df-ax df-ax-bd" href="#/bd/' + esc(b.id) + '"><span class="df-axn">' + n + '</span><span class="df-axt">' + esc(b.name || b.title || b.id) + '</span></a>';
-      });
-      h += '</div>';
-      h += '<div class="df-quick">' +
-        '<a class="df-qb" href="#/bd/about"><span>المقدمة: البدعة والهرطقة والانشقاق</span></a>' +
-        '<a class="df-qb" href="#/bd/guide"><span>دليل البدع والهرطقات</span></a>' +
-        '</div>';
-      h += '<div class="df-box">المحتوى منقول من تطبيق «بدع وهرطقات» بمحتواه كما هو. المداخل اللي ليها مقابل في الشبهات اتدمجت جوه بندها وما اتكررتش.</div>';
-      h += '<div class="df-box">الشروح الكاملة والمحاور في تطبيق <a href="https://chapter-in-a-minute.github.io/bida3/">العقيدة والبدع والهرطقات</a>.</div>';
-      VIEW.innerHTML = h;
-      bindChrome();
-    }).catch(function () {
-      VIEW.innerHTML = appbar('بدع وهرطقات', '', '#/', '') + '<div class="df-box">تعذّر التحميل.</div>';
-      bindChrome();
-    });
-  }
-  function bdBranchView(br) {
-    VIEW.innerHTML = appbar('بدع وهرطقات', 'جارٍ التحميل…', '#/bd', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
-    bindChrome();
-    loadBdIndex().then(function (ix) {
-      var list = (ix.items || []).filter(function (i) { return i.branch === br; });
-      var h = appbar(bdBranchName(br), list.length + ' مدخلًا', '#/bd', toolsRow());
-      var groups = {}, order = [];
-      list.forEach(function (i) {
-        var g = i.topic ? bdTopicName(i.topic) : (i.group || '');
-        if (!groups[g]) { groups[g] = []; order.push(g); }
-        groups[g].push(i);
-      });
-      order.forEach(function (g) {
-        if (g) h += '<div class="df-sech">' + esc(g) + '</div>';
-        h += '<div class="df-btn-grid">';
-        groups[g].forEach(function (i) {
-          h += '<a class="df-bbtn" href="#/bd/i/' + esc(i.id) + '"><span class="df-bbtn-t">' + esc(i.short || i.title) + '</span>' +
-            (i.era ? '<span class="df-bbtn-m">' + esc(i.era) + '</span>' : '') + '</a>';
-        });
-        h += '</div>';
-      });
-      VIEW.innerHTML = h;
-      bindChrome();
-    }).catch(function () {
-      VIEW.innerHTML = appbar('بدع وهرطقات', '', '#/bd', '') + '<div class="df-box">تعذّر التحميل.</div>';
-      bindChrome();
-    });
-  }
-  function bdItemView(id) {
-    VIEW.innerHTML = appbar('مدخل', 'جارٍ التحميل…', '#/bd', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
-    bindChrome();
-    loadBdIndex().then(function (ix) {
-      var meta = null, i;
-      for (i = 0; i < ix.items.length; i++) if (ix.items[i].id === id) { meta = ix.items[i]; break; }
-      if (!meta) throw new Error('missing');
-      return loadBdFile(meta.f).then(function (f) {
-        var d = null;
-        (f.items || []).forEach(function (it) { if (it.id === id) d = it; });
-        if (!d) throw new Error('missing');
-        var h = appbar(d.title || '', bdBranchName(meta.branch) + (d.era ? ' · ' + d.era : ''), '#/bd/' + meta.branch, toolsRow());
-        h += '<article class="df-art">' + bdItemHtml(d) + '</article>';
-        VIEW.innerHTML = h;
-        bindChrome();
-        window.scrollTo(0, 0);
-      });
-    }).catch(function () {
-      VIEW.innerHTML = appbar('بدع وهرطقات', '', '#/bd', '') + '<div class="df-box">تعذّر تحميل المدخل.</div>';
       bindChrome();
     });
   }
@@ -972,10 +718,6 @@
   }
   function dfRowHtml(x) {
     var r = x.row, id = String(r[0]);
-    if (id.indexOf('bd:') === 0) {
-      return '<a class="df-sr" href="#/bd/i/' + esc(id.slice(3)) + '" data-sel="' + esc(id) + '"><b>' + esc(r[1]) + '</b><span>' +
-        esc(r[5] || 'بدع وهرطقات') + '</span></a>';
-    }
     var bid = BKN[r[2]];
     if (!bid) return '';
     return '<a class="df-sr" href="#/i/' + bid + '/' + r[0] + '" data-sel="' + esc(r[0]) + '"><b>' + esc(r[1]) + '</b><span>' +
@@ -1232,138 +974,6 @@
   function redraw() { route(); }
 
 
-  /* ---------- قسم «العقيدة» (٢١ ديسمبر ٢٠٢٦) ----------
-     الـ٥٨٥ بندًا انتقلوا من تاب العقيدة في «بدع وهرطقات» إلى هنا: ١٥ بابًا كما هي،
-     وكل باب فوقه زر «المحور العقيدي» يفتح المحور المقابل في تطبيق بدع وهرطقات (رابط مطلق). */
-  var AQ = null, AQ_LOAD = null, BIDA3 = 'https://chapter-in-a-minute.github.io/bida3/';
-  function loadAq() {
-    if (AQ) return Promise.resolve(AQ);
-    if (AQ_LOAD) return AQ_LOAD;
-    AQ_LOAD = getJSON('data/aq1.json').then(function (j) { AQ = j; return j; });
-    return AQ_LOAD;
-  }
-  function aqBook(b) {
-    if (!AQ) return null;
-    for (var i = 0; i < AQ.books.length; i++) { if (String(AQ.books[i].b) === String(b)) return AQ.books[i]; }
-    return null;
-  }
-  function aqFail(back, msg) {
-    VIEW.innerHTML = appbar('العقيدة', '', back, toolsRow()) + '<div class="df-box">' + esc(msg) + '</div>';
-    bindChrome();
-  }
-  function aqHomeView() {
-    VIEW.innerHTML = appbar('العقيدة', '', '#/', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
-    bindChrome();
-    loadAq().then(function (j) {
-      var h = appbar('العقيدة', j.books.length + ' بابًا · ' + j.total + ' بندًا', '#/', toolsRow());
-      h += '<div class="df-panel-h"><span>أبواب العقيدة</span> · <span>' + j.total + ' بندًا</span></div>';
-      h += '<div class="df-btn-grid">';
-      j.books.forEach(function (bk) {
-        h += '<a class="df-bbtn" href="#/aq/' + bk.b + '">' +
-          '<span class="df-bbtn-t">' + esc(bk.title) + '</span>' +
-          '<span class="df-bbtn-m">' + bk.count + ' بندًا · الدفعة ' + bk.batch + '</span></a>';
-      });
-      h += '</div>';
-      VIEW.innerHTML = h; bindChrome();
-    }).catch(function () { aqFail('#/', 'تعذّر تحميل أبواب العقيدة. تأكد من الاتصال في أول فتح.'); });
-  }
-  function aqChapterView(b) {
-    VIEW.innerHTML = appbar('العقيدة', '', '#/aq', toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
-    bindChrome();
-    loadAq().then(function () {
-      var bk = aqBook(b);
-      if (!bk) { aqFail('#/aq', 'الباب غير موجود.'); return; }
-      var h = appbar(bk.title, bk.count + ' بندًا', '#/aq', toolsRow());
-      var axes = bk.doctrineAxis || [], routes = bk.doctrineRoute || [];
-      if (axes.length) {
-        h += '<div class="df-quick">';
-        axes.forEach(function (ax, i) {
-          var route = routes[i] || ('#/aq/h/' + ax);
-          h += '<a class="df-qb" target="_blank" rel="noopener" href="' + BIDA3 + route + '">' +
-            '<span class="df-qi">' + I_BOOK + '</span><span>المحور العقيدي</span></a>';
-        });
-        h += '</div>';
-      }
-      if (bk.desc) h += '<p class="df-lead">' + esc(bk.desc) + '</p>';
-      h += '<div class="df-btn-grid">';
-      Object.keys(bk.items).forEach(function (k) {
-        var it = bk.items[k];
-        h += '<a class="df-bbtn" href="#/aq/' + bk.b + '/' + esc(k) + '">' +
-          '<span class="df-bbtn-t">' + esc(it.t) + '</span>' +
-          (it.k ? '<span class="df-bbtn-m">' + esc(it.k) + '</span>' : '') + '</a>';
-      });
-      h += '</div>';
-      VIEW.innerHTML = h; bindChrome();
-    }).catch(function () { aqFail('#/aq', 'تعذّر تحميل الباب.'); });
-  }
-  function aqItemView(b, k) {
-    VIEW.innerHTML = appbar('البند', '', '#/aq/' + b, toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
-    bindChrome();
-    loadAq().then(function () {
-      var bk = aqBook(b), it = bk && bk.items[k];
-      if (!it) { aqFail('#/aq', 'البند غير موجود.'); return; }
-      var h = appbar(it.t, bk.title + (it.k ? ' · ' + it.k : ''), '#/aq/' + b, toolsRow());
-      h += '<article class="df-art">';
-      var secs = [];
-      if (it.objection) secs.push({ k: 'obj', t: 'الشبهة', n: 1 });
-      if ((it.reply || []).length) secs.push({ k: 'reply', t: 'الرد', n: it.reply.length });
-      if ((it.verses || []).length) secs.push({ k: 'verses', t: 'الآيات', n: it.verses.length });
-      var sanad = [];
-      if (it.fathers) sanad.push(it.fathers);
-      if (it.coptic) sanad.push(it.coptic);
-      if (sanad.length) secs.push({ k: 'sanad', t: 'السند', n: sanad.length });
-      if ((it.more || []).length || (it.other || []).length) secs.push({ k: 'more', t: 'مزيد', n: (it.more || []).length + (it.other || []).length });
-      var seq = 0;
-      secs.forEach(function (x) { seq++; x.i = seq; });
-      if (secs.length > 1) {
-        h += '<nav class="df-idx" aria-label="فهرس البند"><span class="df-idx-h">فهرس البند</span>' +
-          '<div class="df-idx-row" style="grid-template-columns:repeat(' + secs.length + ',1fr)">';
-        secs.forEach(function (x) {
-          h += '<button class="df-idxb" type="button" data-goto="df-s' + x.i + '">' +
-            '<span>' + esc(x.t) + '</span><span class="df-idxb-n">' + x.n + '</span></button>';
-        });
-        h += '</div></nav>';
-      }
-      secs.forEach(function (x) {
-        h += '<section class="df-sec" id="df-s' + x.i + '">' + dfSech(x.i, x.t, '');
-        if (x.k === 'obj') {
-          h += '<p>' + bdi(esc(it.objection)) + '</p>';
-        } else if (x.k === 'reply') {
-          (it.reply || []).forEach(function (par) { h += '<p class="df-pt">' + bdi(esc(par)) + '</p>'; });
-        } else if (x.k === 'verses') {
-          h += '<div class="df-vs">';
-          (it.verses || []).forEach(function (v) {
-            h += '<div class="df-v"><span class="df-vref">' + esc(v.ref || '') + '</span><span class="df-vt">' + esc(v.text || '') + '</span>' +
-              (v.note ? '<span class="df-vn">' + esc(v.note) + '</span>' : '') + '</div>';
-          });
-          h += '</div>';
-        } else if (x.k === 'sanad') {
-          sanad.forEach(function (f) {
-            h += '<div class="df-father"><div class="df-fh">' + esc(f.who || '') +
-              (f.book ? ' — ' + esc(f.book) : '') + (f.loc ? ' · ' + esc(f.loc) : '') + '</div>';
-            if (f.quote) h += '<blockquote class="df-fq">' + esc(f.quote) + '</blockquote>';
-            if (f.src) h += '<a class="df-open" target="_blank" rel="noopener" href="' + esc(f.src) + '">المصدر</a>';
-            h += '</div>';
-          });
-        } else if (x.k === 'more') {
-          var mm = (it.more || []).concat(it.other || []);
-          h += '<ul class="df-more">';
-          mm.forEach(function (m) { h += '<li>' + esc(typeof m === 'string' ? m : (m.t || m.title || '')) + '</li>'; });
-          h += '</ul>';
-        }
-        h += '</section>';
-      });
-      h += '</article>';
-      VIEW.innerHTML = h; bindChrome();
-      Array.prototype.forEach.call(VIEW.querySelectorAll('[data-goto]'), function (btn) {
-        btn.onclick = function () {
-          var t = document.getElementById(btn.getAttribute('data-goto'));
-          if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-      });
-    }).catch(function () { aqFail('#/aq', 'تعذّر تحميل البند.'); });
-  }
-
   /* ---------- router ---------- */
   function route() {
     var h = (location.hash || '#/').replace(/^#\/?/, '');
@@ -1373,7 +983,7 @@
       return CU_FIRST_PAINT ? backgroundAdd().then(function () { CU_FIRST_PAINT = false; }) : null;
     }).then(function () {
       /* ٣١ ديسمبر ٢٠٢٦: لو المستخدم غيّر الصفحة قبل ما loadCore يخلص، السلسلة القديمة
-         كانت بترسم الرئيسية فوق الصفحة الجديدة (العيب: #/bd بيفضل فيه محتوى الرئيسية).
+         كانت بترسم الرئيسية فوق الصفحة الجديدة (العيب: #/sproul بيفضل فيه محتوى الرئيسية).
          بنتأكد إن المسار لسه هو نفسه قبل أي رسم. */
       if ((location.hash || '#/').replace(/^#\/?/, '') !== h) return;
       if (!p.length) { OPEN_AXIS = null; homeView(); return; }
@@ -1388,18 +998,6 @@
       if (p[0] === 's') { searchView(); return; }
       if (p[0] === 'about') { aboutView(); return; }
       if (p[0] === 'sproul') { sproulView(); return; }
-      if (p[0] === 'aq') {
-        if (p.length === 1) { aqHomeView(); return; }
-        if (p.length === 2) { aqChapterView(p[1]); return; }
-        aqItemView(p[1], p[2]); return;
-      }
-      if (p[0] === 'bd') {
-        if (p.length === 1) { bdHomeView(); return; }
-        if (p[1] === 'about') { bdDocView('intro'); return; }
-        if (p[1] === 'guide') { bdDocView('guide'); return; }
-        if (p[1] === 'i' && p[2]) { bdItemView(p[2]); return; }
-        bdBranchView(p[1]); return;
-      }
       if (p[0] === 'v') {
         if (p.length === 1) verseBooksView();
         else if (p.length === 2) verseChaptersView(p[1]);

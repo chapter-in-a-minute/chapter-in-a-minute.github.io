@@ -44,22 +44,6 @@ for (const id of missing) {
   const axisId = tags.length ? axisIdByTitle.get(tags[0]) : null;
   rows.push([id, it.title, bookName.get(book) || '', String(it.chapter ?? ''), axisId ? `${axisId} ${tags[0]}` : '']);
 }
-/* «بدع وهرطقات» (القسم الرابع): مداخل الموسوعة بتتضاف للفهرس بمعرّف بادئته bd: */
-const bdDir = path.join(DATA, 'bd');
-let addedBd = 0;
-if (fs.existsSync(bdDir)) {
-  const bdIx = rd(path.join(bdDir, 'index.json'));
-  const bNames = new Map((bdIx.branches || []).map((b) => [b.id, b.name || b.title || b.id]));
-  const tNames = new Map((bdIx.topics || []).map((t) => [t.id, t.title || '']));
-  const haveAll = new Set(rows.map((r) => String(r[0])));
-  for (const it of bdIx.items || []) {
-    const key = 'bd:' + it.id;
-    if (haveAll.has(key)) continue;
-    const label = (bNames.get(it.branch) || 'بدع وهرطقات') + (it.topic && tNames.get(it.topic) ? ' · ' + tNames.get(it.topic) : '');
-    rows.push([key, it.title, '', '', '', label]);
-    haveAll.add(key); addedBd++;
-  }
-}
 
 wr(searchPath, rows);
 
@@ -74,10 +58,7 @@ for (const f of fs.readdirSync(path.join(DATA, 'axis')).filter((n) => n.endsWith
 }
 axisRows.sort((a, b) => a.id - b.id);
 const add1 = rd(path.join(DATA, 'add1.json'));
-const aq = rd(path.join(DATA, 'aq1.json'));
 const objection = [...items.values()].filter(({ it }) => String(it.objection || '').trim()).length;
-const bdIxPath = path.join(DATA, 'bd', 'index.json');
-const bdCount = fs.existsSync(bdIxPath) ? (rd(bdIxPath).items || []).length : 0;
 wr(path.join(DATA, 'build.json'), {
   build: stampArg,
   items_total: axisRows.reduce((n, a) => n + a.items, 0),
@@ -86,14 +67,11 @@ wr(path.join(DATA, 'build.json'), {
   refs_section: true,
   objection_total: objection,
   items_all: items.size,
-  chapters_total: add1.chapter_total,
-  bd_items: bdCount,
-  aq: { books: (aq.books || []).length, items: aq.total, release: aq.release,
-        note: 'أبواب العقيدة المنقولة من تاب العقيدة — 21 ديسمبر 2026' }
+  chapters_total: add1.chapter_total
 });
 fs.writeFileSync(path.join(DATA, 'app-build'), stampArg, 'utf8');
 
 const still = [...items.keys()].filter((id) => !new Set(rows.map((r) => String(r[0]))).has(id));
 console.log(JSON.stringify({ stamp: stampArg, books: books.length, items: items.size,
-  search_rows: rows.length, added: missing.length, added_bd: addedBd, duplicates: dup.length, missing_after: still.length }, null, 1));
+  search_rows: rows.length, added: missing.length, duplicates: dup.length, missing_after: still.length }, null, 1));
 if (dup.length || still.length) { console.error('فشل: معرّفات مكررة أو بنود لسه بره الفهرس'); process.exit(1); }
