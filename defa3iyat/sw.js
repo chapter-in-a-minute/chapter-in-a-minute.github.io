@@ -151,7 +151,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'defa3iyat-20261231-160413';
+const BUILD = 'defa3iyat-20261231-202702';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/defa3iyat/';
 const HOME_HTML = HOME + 'index.html';
@@ -182,7 +182,9 @@ const SHELL = [
   'data/axis/12.json', 'data/axis/13.json', 'data/axis/14.json', 'data/axis/15.json',
   'data/axis/16.json',
   /* فهرس البحث (٩٧٦ ك) — كان بيتحمّل أول مرة بس عند فتح البحث، فالبحث بيفشل أوفلاين قبل أول استخدام */
-  'data/search.json'
+  'data/search.json',
+  /* ٣١ ديسمبر ٢٠٢٦: أصول مشتركة الصفحة بتطلبها ومش في التثبيت — أوفلاين بترجع فاضية */
+  '/shared/ui/family-nav.js', '/shared/ui/fab-clearance.js', '/shared/ui/wide.js'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
 const DEFER = [];
@@ -428,3 +430,4 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/data/') !== -1) { e.respondWith(dataAsset(req, url)); return; }
   e.respondWith(asset(req, url));
 });
+

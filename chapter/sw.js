@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20261231-160410';
+const BUILD = 'chapter-20261231-202702';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -182,7 +182,11 @@ const SHELL = [
   'books-index.json', 'icons/icon-192.png', 'fonts/naskh.woff2',
   'fonts/cairo-arabic-700.woff2', 'fonts/cairo-latin-700.woff2',
   'fonts/arefruqaa-arabic-700.woff2', 'fonts/arefruqaa-latin-700.woff2',
-  'fonts/noto-greek-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/almarai-700.woff2'
+  'fonts/noto-greek-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/almarai-700.woff2',
+  /* ٣١ ديسمبر ٢٠٢٦: أصول الصفحة اللي كانت بترجع ٥٠٤ أوفلاين (مقيسة على جهاز نضيف) */
+  '/shared/ui/family-nav.js', '/shared/ui/fab-clearance.js', '/shared/ui/wide.js',
+  'icons/hero.webp', 'icons/icon-192.webp',
+  '/fonts/plex400.woff2', '/fonts/plex700.woff2', 'books.json'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
 const DEFER = [
@@ -275,10 +279,26 @@ async function shellOf() { return (await shellGet(HOME_HTML)) || (await shellGet
 async function sweep() {
   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): مفيش مسح للكاش. بنشيل بس المدخلات اللي الـURL بتاعها
      مش في قائمة الأصول الحالية (SHELL)، وأي كاش قديم من أيام «الكاش باسم البيلد». */
+  /* ٣١ ديسمبر ٢٠٢٦: المسح بالمسار كان بيمسح أصول لسه الصفحة بتطلبها
+     (زي family-nav.js و fab-clearance.js اللي اتضافوا بعد قايمة SHELL)،
+     وبعدها الـSW بيرد أوفلاين بجسم فاضي = تطبيق أبيض. القايمة بقت:
+     SHELL + DEFER + كل أصل مذكور في index.html المخزّن. */
   var want = {};
-  SHELL.forEach(function (u) {
-    try { want[new URL(u, self.location.href).pathname] = 1; } catch (e) { }
-  });
+  function wantAdd(u) { try { want[new URL(u, self.location.href).pathname] = 1; } catch (e) { } }
+  SHELL.forEach(wantAdd);
+  DEFER.forEach(wantAdd);
+  try {
+    var _home = await shellOf();
+    if (_home) {
+      var _html = await _home.text();
+      var _re = /(?:src|href)\s*=\s*["']([^"']+)["']/g, _m;
+      while ((_m = _re.exec(_html))) {
+        var _p = _m[1];
+        if (!_p || _p.charAt(0) === '#' || _p.indexOf('data:') === 0) continue;
+        try { want[new URL(_p, self.location.href).pathname] = 1; } catch (e) { }
+      }
+    }
+  } catch (e) { }
   try {
     var c = await caches.open(CACHE);
     var keys = await c.keys();
@@ -332,9 +352,11 @@ async function healShell() {
     var prev = await fc.match(flag);
     var last = prev ? +(await prev.text() || 0) : 0;
     if (last && Date.now() - last < 6 * 3600e3) return;
-    await fc.put(flag, new Response(String(Date.now())));
     var c = await caches.open(CACHE);
     await Promise.all(SHELL.map(function (u) { return c.add(new Request(u, { cache: 'no-cache' })).catch(function () { }); }));
+    /* ٣١ ديسمبر ٢٠٢٦: العلامة بعد النجاح بس — قبل كده كانت بتتحط قبل المحاولة،
+       فأول فتحة أوفلاين بتحرق الـ٦ ساعات والجهاز يفضل من غير قشرة. */
+    if (await shellOf()) await fc.put(flag, new Response(String(Date.now())));
   } catch (e) { } finally { healing = false; }
 }
 
@@ -470,3 +492,4 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/data/') !== -1 || url.pathname.indexOf('/bida3-data/') !== -1) { e.respondWith(dataAsset(req, url)); return; }
   e.respondWith(asset(req, url));
 });
+

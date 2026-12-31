@@ -111,11 +111,49 @@
     }
     var t = (el.innerText || '').replace(/[\s…·.\u200f\u200e]/g, '');
     if (t.length > 40) return true;
-    try { if (el.querySelectorAll('*').length >= 6) return true; } catch (e) { }
+    /* ٣١ ديسمبر ٢٠٢٦: عدد العناصر لوحده مش دليل — هيكل الصفحة الثابت (السكلتون/الفوتر)
+       بيعدّي العدّاد، فالحارس كان بيسكت والتطبيق يفضل فاضي أوفلاين من غير أي رسالة.
+       بنعدّ بس العناصر اللي بره [data-boot-skel]. */
+    try {
+      var all = el.querySelectorAll('*'), n = 0;
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].closest && all[i].closest('[data-boot-skel]')) continue;
+        n++;
+      }
+      if (n >= 6) return true;
+    } catch (e) { }
     return false;
   }
 
   function reload() { resetApp().then(function () { location.reload(); }, function () { location.reload(); }); }
+
+  /* ٣١ ديسمبر ٢٠٢٦ (أوفلاين): كارت النت. مفيش أي مسح هنا — «حدّث» أوفلاين كان بيشيل
+     الـSW والكاش ويحوّل عطل لحظي لتطبيق مش بيفتح خالص. ولما النت يرجع بنعيد التحميل لوحدنا. */
+  var NET_TRIES = 'bootguard-net-tries';
+  function offlineCard() {
+    if (document.getElementById('bootguard-card')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'bootguard-card';
+    wrap.setAttribute('dir', 'rtl');
+    wrap.innerHTML = '<div style="position:fixed;inset:0;z-index:2147483647;background:#f5efe3;color:#2b2118;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,\'Segoe UI\',Tahoma,Arial,sans-serif">'
+      + '<div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px;box-shadow:0 6px 24px rgba(0,0,0,.08)">'
+      + '<div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">مفيش نت دلوقتي</div>'
+      + '<p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">التطبيق محتاج يتفتح مرة واحدة وهو على النت عشان ينزّل نسخته، وبعد كده يشتغل أوفلاين. افتح النت وسيب الصفحة، وهترجع لوحدها.</p>'
+      + '<button id="bootguard-retry" type="button" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff;cursor:pointer">حاول تاني</button>'
+      + '</div></div>';
+    (document.body || document.documentElement).appendChild(wrap);
+    var b = document.getElementById('bootguard-retry');
+    if (b) b.addEventListener('click', function () { b.disabled = true; location.reload(); });
+  }
+  try {
+    addEventListener('online', function () {
+      if (!document.getElementById('bootguard-card')) return;
+      var n = 0; try { n = +(sessionStorage.getItem(NET_TRIES) || 0); } catch (e) { }
+      if (n >= 2) return;
+      try { sessionStorage.setItem(NET_TRIES, String(n + 1)); } catch (e) { }
+      location.reload();
+    });
+  } catch (e) { }
 
   function card() {
     if (document.getElementById('bootguard-card')) return;
@@ -131,7 +169,11 @@
       + '</div></div>';
     (document.body || document.documentElement).appendChild(wrap);
     var b = document.getElementById('bootguard-btn');
-    if (b) b.addEventListener('click', function () { b.disabled = true; reload(); });
+    if (b) b.addEventListener('click', function () {
+      /* ٣١ ديسمبر ٢٠٢٦: أوفلاين ممنوع أي مسح — بنعرض كارت النت بدل ما نضيّع النسخة الأوفلاين */
+      try { if (navigator.onLine === false) { offlineCard(); return; } } catch (e) { }
+      b.disabled = true; reload();
+    });
     /* «إلغاء»: نشيل الكارت ونسيب التطبيق زي ما هو — من غير أي مسح */
     var c = document.getElementById('bootguard-cancel');
     if (c) c.addEventListener('click', function () {
@@ -146,7 +188,7 @@
     fired = true;
     /* أوفلاين: إعادة الضبط بتشيل الـSW والكاش ومبتجيبش حاجة من النت،
        فبتحوّل عطل لحظي لتطبيق مش بيفتح خالص. الكارت بس. */
-    try { if (navigator.onLine === false) { card(); return; } } catch (e) { }
+    try { if (navigator.onLine === false) { offlineCard(); return; } } catch (e) { }
     /* ٢٧ ديسمبر ٢٠٢٦ (أداء): مفيش مسح كاش تلقائي. الأول كان بيمسح كاش التطبيق ويسجّل خروج
        من الـSW ويعمل reload من نفسه أول ما يعدّي ١٥ ثانية — على نت بطيء سليم ده كان بيضيّع
        الكاش الأوفلاين ويخلي التطبيق يفتح مرتين. دلوقتي: كارت عربي، والمسح بس لما أبونا يدوس «حدّث». */
@@ -192,3 +234,4 @@
     (document.head || document.documentElement).appendChild(s);
   } catch (e) { }
 })();
+
