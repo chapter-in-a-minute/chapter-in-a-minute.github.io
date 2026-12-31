@@ -1,5 +1,5 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261231-0710';
+var V = 'scripts-20261231-0730';
 var ASSETS = [
   'data/scripts/ecc-1.json',
   'data/scripts/ecc-2.json',
@@ -835,6 +835,12 @@ var ASSETS = [
   'data/scripts/de-32.json',
   'data/scripts/de-33.json',
   'data/scripts/de-34.json',
+  'data/scripts/dan-1.json',
+  'data/scripts/dan-2.json',
+  'data/scripts/dan-3.json',
+  'data/scripts/dan-4.json',
+  'data/scripts/dan-5.json',
+  'data/scripts/dan-6.json',
   'data/scripts/pro-1.json',
   'data/scripts/pro-2.json',
   'data/scripts/pro-3.json',
