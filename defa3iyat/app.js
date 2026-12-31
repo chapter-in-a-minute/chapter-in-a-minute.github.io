@@ -574,26 +574,29 @@
     for (i = 0; i < ts.length; i++) if (ts[i].id === id) return ts[i].title || '';
     return '';
   }
+  /* ٣١ ديسمبر ٢٠٢٦: بعض بلاطات الموسوعة `body` فيها نص واحد مش مصفوفة — بنوحّد الشكل هنا
+     عشان المدخل ما يقعش (كان بيمنع فتح مدخل «اللوثرية»). */
+  function bdArr(x) { return Array.isArray(x) ? x : (x == null ? [] : [x]); }
   function bdItemHtml(d) {
     var h = '', hd = d.head || {};
     if ((hd.boxes || []).length) {
       h += '<div class="df-bdboxes">';
-      hd.boxes.forEach(function (b) { h += '<div class="df-bdbox"><b>' + esc(b.k || '') + '</b><span>' + esc(b.v || '') + '</span></div>'; });
+      bdArr(hd.boxes).forEach(function (b) { h += '<div class="df-bdbox"><b>' + esc(b.k || '') + '</b><span>' + esc(b.v || '') + '</span></div>'; });
       h += '</div>';
     }
     var meta = [d.era, d.group].filter(Boolean).join(' · ');
     if (meta) h += '<div class="df-bdmeta">' + esc(meta) + '</div>';
     if (hd.summary) h += '<div class="df-bdsum">' + esc(hd.summary) + '</div>';
     if (d.lead) h += '<p class="df-pt">' + esc(d.lead) + '</p>';
-    (d.sections || []).forEach(function (s) {
+    bdArr(d.sections).forEach(function (s) {
       h += '<section class="df-sec"><div class="df-sech">' + esc(s.title || '') + '</div>';
-      (s.tiles || []).forEach(function (t) {
+      bdArr(s.tiles).forEach(function (t) {
         h += '<div class="df-bdt">';
         if (t.k) h += '<div class="df-bdt-k">' + esc(t.k) + '</div>';
         if (t.ref) h += '<div class="df-bdt-ref">' + esc(t.ref) + '</div>';
-        (t.body || []).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
-        (t.verses || []).forEach(function (v) {
-          var txt = (v.lines || []).map(function (l) { return (l.n ? '<sup>' + esc(l.n) + '</sup>' : '') + esc(l.t || ''); }).join(' ');
+        bdArr(t.body).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
+        bdArr(t.verses).forEach(function (v) {
+          var txt = bdArr(v.lines).map(function (l) { return (l.n ? '<sup>' + esc(l.n) + '</sup>' : '') + esc(l.t || ''); }).join(' ');
           h += '<div class="df-v"><span class="df-vref">' + esc(v.ref || v.k || '') + '</span><span class="df-vt">' + txt + '</span></div>';
         });
         if (t.quote) {
@@ -611,9 +614,9 @@
     });
     if ((d.med || []).length) {
       h += '<section class="df-sec"><div class="df-sech">تأمل</div>';
-      d.med.forEach(function (m) {
+      bdArr(d.med).forEach(function (m) {
         if (m.h) h += '<div class="df-bdt-k">' + esc(m.h) + '</div>';
-        (m.p || []).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
+        bdArr(m.p).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
       });
       h += '</section>';
     }
@@ -626,9 +629,9 @@
     if (d.sermon) {
       h += '<section class="df-sec"><div class="df-sech">' + esc(d.sermon.title || 'عظة') + '</div>';
       if (d.sermon.m) h += '<p class="df-pt">' + esc(d.sermon.m) + '</p>';
-      (d.sermon.items || []).forEach(function (x) {
+      bdArr(d.sermon.items).forEach(function (x) {
         if (x.h) h += '<div class="df-bdt-k">' + esc(x.h) + '</div>';
-        (x.p || []).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
+        bdArr(x.p).forEach(function (p) { h += '<p class="df-pt">' + esc(p) + '</p>'; });
       });
       h += '</section>';
     }
