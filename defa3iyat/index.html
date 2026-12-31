@@ -13,7 +13,7 @@
 <script src="/update-pill.js?v=20261226-1055" defer></script>
 <!-- ٢١/١٢/٢٠٢٦ (أداء): شيلنا preload بتاع add1.json (١٩٦ ك) — كان بيبدأ مع الـHTML
      وبيزاحم الملفات الحرجة على الشبكة البطيئة. التحميل بقى من backgroundAdd() بعد الرسم. -->
-<meta name="app-build" content="defa3iyat-20261231-1270">
+<meta name="app-build" content="defa3iyat-20261231-1290">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5efe3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -67,6 +67,12 @@ try{
 .df-bdsrc{font-size:13px;margin:8px 0 0}
 [data-theme="night"] .df-bdbox,[data-theme="night"] .df-bdt{background:#221d18;border-color:#3a2f26}
 [data-theme="night"] .df-bdsum{background:#2a2119}
+.df-bdtbl{overflow-x:auto;margin:0 0 12px}
+.df-bdtbl table{border-collapse:collapse;width:100%;font-size:14px}
+.df-bdtbl th,.df-bdtbl td{border:1px solid #eadfc9;padding:8px;text-align:right;vertical-align:top}
+.df-bdtbl th{background:#f7efe0;color:#7a1f2b}
+[data-theme="night"] .df-bdtbl th{background:#2a2119}
+[data-theme="night"] .df-bdtbl th,[data-theme="night"] .df-bdtbl td{border-color:#3a2f26}
 </style>
 </head>
 <body>
@@ -74,7 +80,7 @@ try{
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <link rel="stylesheet" href="/shared/ui/wheel.css?v=whl31-20261225-1225">
 <script src="/shared/ui/wheel.js?v=whl31-20261225-1225"></script>
-<script src="app.js?v=defa3iyat-20261231-1270"></script>
+<script src="app.js?v=defa3iyat-20261231-1290"></script>
 <script>
 (function(){
   if('serviceWorker' in navigator){
