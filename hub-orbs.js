@@ -17,20 +17,46 @@
     up: '<path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/>'
   };
 
-  /* ألوان الستارة من ورقة التطبيق نفسها — عشان الوضع الليلي يفضل مظبوط */
+  /* ألوان لوحة «مزيد» — ٣١ ديسمبر ٢٠٢٦ (عيب بصري مؤكد على الجذر في الوضع النهاري:
+     الخلفية كانت بتطلع سوداء والتسميات سوداء عليها).
+     السبب: الكود كان بياخد لون الخلفية من أول ورقة في الصفحة من غير ما يتأكد إن اللون
+     يناسب الثيم، فورقة غامقة في النهاري كانت بتلوّن اللوحة سوداء.
+     الإصلاح: الثيم هو اللي بيحدد الألوان الأساسية (نهاري/ليلي)، وأي لون مقروء من الصفحة
+     بيتقبل بس لو سطوعه متوافق مع الثيم — وإلا بيرجع للافتراضي. */
+  function lumOf(rgb) {
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(String(rgb || ''));
+    if (!m) return null;
+    return 0.299 * (+m[1]) + 0.587 * (+m[2]) + 0.114 * (+m[3]);
+  }
   function sheetColors() {
-    var s = document.querySelector('#sheetMore .sheet') || document.querySelector('.sheet');
     var dark = /^(dark|night)$/.test(document.documentElement.getAttribute('data-theme') || '');
-    var bg = dark ? 'rgb(23, 21, 20)' : '#FFFDF7';
-    var fg = dark ? 'rgb(250, 244, 233)' : '#241C1A';
-    var bd = dark ? 'rgba(250,244,233,.18)' : 'rgba(0,0,0,.18)';
-    if (s) {
-      var cs = getComputedStyle(s);
-      if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') bg = cs.backgroundColor;
-      if (cs.color) fg = cs.color;
-      if (cs.borderTopColor && cs.borderTopColor !== 'rgba(0, 0, 0, 0)') bd = cs.borderTopColor;
+    var out = dark
+      ? { bg: '#171514', fg: '#FAF4E9', bd: 'rgba(250,244,233,.18)' }
+      : { bg: '#FFFDF7', fg: '#241C1A', bd: 'rgba(0,0,0,.18)' };
+    var s = document.querySelector('#sheetMore .sheet') || document.querySelector('.sheet');
+    if (!s) return out;
+    var cs = getComputedStyle(s);
+    var b = cs.backgroundColor, f = cs.color, d = cs.borderTopColor;
+    var lb = lumOf(b), lf = lumOf(f), ld = lumOf(d);
+    if (lb !== null && b !== 'rgba(0, 0, 0, 0)') {
+      if (dark && lb < 110) out.bg = b;                 /* غامق فعلًا في الليلي */
+      else if (!dark && lb > 210) out.bg = b;           /* فاتح فعلًا في النهاري */
     }
-    return { bg: bg, fg: fg, bd: bd };
+    if (lf !== null) {
+      if (dark && lf > 140) out.fg = f;
+      else if (!dark && lf < 120) out.fg = f;
+    }
+    if (ld !== null && d !== 'rgba(0, 0, 0, 0)') {
+      if (dark && ld > 90) out.bd = d;
+      else if (!dark && ld < 200) out.bd = d;
+    }
+    /* ضمانة أخيرة: لازم في تباين حقيقي بين الخلفية والنص في الوضعين */
+    var lbg = lumOf(out.bg), lfg = lumOf(out.fg);
+    if (lbg !== null && lfg !== null && Math.abs(lbg - lfg) < 90) {
+      out.fg = lbg > 128 ? '#241C1A' : '#FAF4E9';
+      if (Math.abs(lbg - lumOf(out.fg)) < 90) { out.bg = '#FFFDF7'; out.fg = '#241C1A'; }
+    }
+    return out;
   }
 
   function ensureCSS() {
@@ -49,6 +75,12 @@
   '.h-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent;z-index:30}',
       '.h-scrim[hidden]{display:none!important}',
       '.h-orbs{position:absolute;left:0;bottom:60px;display:grid;grid-auto-flow:column;grid-template-rows:auto;gap:9px 10px;padding:9px 9px 14px;border-radius:20px;background:var(--hcard,#FFFDF7);color:var(--hink,#241C1A);border:1px solid var(--hline,rgba(0,0,0,.18));box-shadow:0 14px 34px -18px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
+      /* ٣١ ديسمبر ٢٠٢٦: ألوان اللوحة بقت تتبع الثيم من CSS مباشرة (كانت بتُحسب بالـJS
+         وتطلع سوداء في النهاري). مفيش قيم inline بتحصل بعد كده. */
+      '.h-orbs{--hcard:#FFFDF7;--hink:#241C1A;--hline:rgba(0,0,0,.18);--horb:rgba(0,0,0,.055)}',
+      'html[data-theme="dark"] .h-orbs,html[data-theme="night"] .h-orbs{--hcard:#171514;--hink:#FAF4E9;--hline:rgba(250,244,233,.18);--horb:rgba(255,255,255,.09)}',
+      'html[data-theme="dark"] .h-lb,html[data-theme="night"] .h-lb{color:#FAF4E9;text-shadow:0 0 3px #171514,0 0 4px #171514}',
+      'html[data-theme="dark"] .h-orb,html[data-theme="night"] .h-orb{color:#FAF4E9}',
       '.h-orbs[hidden]{display:none!important}',
       /* في بيت أبويا اللوحة بتتعلّق على زر «المزيد» في البار نفسه (مفيش فاب) */
       '.h-orbs.h-orbs-fixed{position:fixed!important;z-index:71}',
@@ -159,13 +191,9 @@
   var themeObserver;
   function applyPanelColors() {
     if (!panel) return;
-    var c = sheetColors();
-    panel.style.setProperty('--hcard', c.bg);
-    panel.style.setProperty('--hink', c.fg);
-    panel.style.setProperty('--hline', c.bd);
-    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c.fg);
-    var lum = m ? (0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]) : 0;
-    panel.style.setProperty('--horb', lum > 128 ? 'rgba(0,0,0,.055)' : 'rgba(255,255,255,.09)');
+    /* ٣١ ديسمبر ٢٠٢٦: الألوان بقت من CSS حسب data-theme — بنشيل أي قيم inline قديمة
+       كانت بتطلع لوحة سوداء بتسميات سوداء في الوضع النهاري. */
+    ['--hcard', '--hink', '--hline', '--horb'].forEach(function (k) { panel.style.removeProperty(k); });
   }
   function watchTheme() {
     if (themeObserver || !window.MutationObserver) return;
