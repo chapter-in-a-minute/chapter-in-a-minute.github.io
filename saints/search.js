@@ -62,7 +62,7 @@
   function load() {
     if (LOAD) return LOAD;
     LOAD = Promise.all([
-      fetch('bc-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch((function(){var m=document.querySelector('meta[name="app-build"]');var b=m?(m.getAttribute('content')||''):'';return 'bc-index.json'+(b?('?v='+encodeURIComponent(b)):'');})(), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
       fetch('syn-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
       fetch('1-d-links2.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (j) {
@@ -109,9 +109,27 @@
     if (single) return -1;
     if (qc.length >= 3 && it.kc.indexOf(qc) >= 0) return 4;
     if (it.km.indexOf(qn) >= 0) return 5;
+    /* ٣١ ديسمبر ٢٠٢٦: الاستعلام متعدد الكلمات — كل كلمة لازم تتحقق، ومطابقة بداية الكلمة
+       مقبولة كمان، عشان «حننيا عزور» أو «لامك نوح» يوصلوا لصاحبهم. */
     if (toks.length > 1) {
-      for (var i = 0; i < toks.length; i++) if (it.hay.indexOf(toks[i]) < 0) return -1;
-      return 6;
+      var words = it.hay ? it.hay.split(' ') : [], allWord = true, allPrefix = true, i, j;
+      for (i = 0; i < toks.length; i++) {
+        var t = toks[i], inWord = false, inPrefix = false;
+        if (!t) continue;
+        if (it.hay.indexOf(t) >= 0) { inWord = true; inPrefix = true; }
+        else {
+          for (j = 0; j < words.length; j++) {
+            var w = words[j];
+            if (!w) continue;
+            if (w.indexOf(t) === 0 || (t.length > 3 && t.indexOf(w) === 0)) { inPrefix = true; break; }
+          }
+        }
+        if (!inWord) allWord = false;
+        if (!inPrefix) { allPrefix = false; break; }
+      }
+      if (allWord) return 6;
+      if (allPrefix) return 7;
+      return -1;
     }
     return -1;
   }

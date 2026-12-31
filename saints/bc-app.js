@@ -1,6 +1,10 @@
 /* قسم الكتاب المقدس داخل كل القديسين — ريندرر bible-characters متوصّل بالفهرس والأجزاء */
 (function(){
   var D = {}, K = [], P = {}, HEAD = '', IX = {}, loaded = {}, BASE = '';
+  var ALIAS = {};
+  /* ٣١ ديسمبر ٢٠٢٦: بصمة النشر في كل طلب بيانات — الكاش مايفضلش يخدم فهرس قديم */
+  var BUILD = (function(){ var m = document.querySelector('meta[name="app-build"]'); return m ? (m.getAttribute('content')||'') : ''; })();
+  function vq(u){ return BUILD ? (u + (u.indexOf('?')<0?'?':'&') + 'v=' + encodeURIComponent(BUILD)) : u; }
   var LINKS_BY_K = {};   /* ٢٥ ديسمبر ٢٠٢٦: خريطة الربط بالسنكسار (شخصية ← تذكارات) */
   var DEPTH = {chars:{},syn:{}};   /* ٢٥ ديسمبر ٢٠٢٦: هدف الشخصية → الاتجاه → العناصر */
   var HOST = null, ROOT = null;
@@ -60,23 +64,24 @@
     /* خلفية القسم: الـ:host مكتوب عليها #f5efe3 inline، فليل كانت بتفضل كريمي والنص الفاتح عليها مش مقروء */
     if (HOST) HOST.style.background = (t === 'dark' || t === 'night') ? '#0c171c' : '#f5efe3';
   }
-  var ready = fetch(BASE + 'bc-index.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(j){
+  var ready = fetch(vq(BASE + 'bc-index.json'), {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(j){
     D = j.meta || {}; D.books_n = D.books_n; HEAD = D.head || '';
     K = j.keys || [];
     (j.items||[]).forEach(function(it){ IX[it.k] = it; });
+    ALIAS = j.alias || {};
     (j.keys||[]).forEach(function(k){ var it = IX[k]; P[k] = { name: it.n, kick: it.k2, epi: it.e, g: it.g, __c: it.c }; });
     /* ٢٥ ديسمبر ٢٠٢٦: خريطة السنكسار — ١٠.٧KB، بتتحمّل مع الفهرس فالصفحة بتفتح بلينكاتها */
-    return fetch(BASE + '1-d-links2.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : {}; })
+    return fetch(vq(BASE + '1-d-links2.json'), {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : {}; })
       .then(function(L){ LINKS_BY_K = L || {}; return j; })
       .catch(function(){ LINKS_BY_K = {}; return j; })
-      .then(function(j){ return fetch(BASE + '1-e-depth.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ return fetch(vq(BASE + '1-e-depth.json'), {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; })
         .then(function(d){ if (d && d.chars) DEPTH = d; return j; }).catch(function(){ return j; }); });
   });
   function chunkOf(k){ return IX[k] ? IX[k].c : 0; }
   function loadChunk(c){
     if (!c) return Promise.reject(new Error('no chunk'));
     if (loaded[c]) return loaded[c];
-    var name = BASE + 'bc-c' + String(c).padStart(2, '0') + '.json';
+    var name = vq(BASE + 'bc-c' + String(c).padStart(2, '0') + '.json');
     var p = fetch(name, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(part){ Object.keys(part).forEach(function(k){ P[k] = part[k]; }); return part; });
     /* ٢٥ ديسمبر ٢٠٢٦: فشل التحميل كان بيفضل متكاش في loaded[] فالطلب التالي يرجع نفس الفشل */
@@ -516,11 +521,20 @@
     if (!host) return;
     var m = h.match(/^#\/b\/c\/(.+)$/);
     if (m) {
-      var k = m[1];
+      var k;
+      try { k = decodeURIComponent(m[1]); } catch (e) { k = m[1]; }
       host.innerHTML = '<div class="wrap" style="padding:24px 16px;font-family:var(--head)">… جارٍ التحميل</div>';
-      full(k).then(function(p){
-        if (!p) { host.innerHTML = home(); bind(); return; }
-        host.innerHTML = page(k); bind(null, k);
+      ready.then(function(){
+        if (!IX[k]) {
+          var al = ALIAS[k];
+          if (al) { location.replace('#/b/c/' + encodeURIComponent(al)); return; }
+          host.innerHTML = '<div class="wrap" style="padding:24px 16px;font-family:var(--head)"><h1>الصفحة مش موجودة</h1><p>الاسم ده اتحوّل أو اتدمج مع صفحة تانية.</p><p><a class="back" href="#/b/alpha">→ كل الشخصيات</a></p></div>';
+          return;
+        }
+        return full(k).then(function(p){
+          if (!p) { host.innerHTML = '<div class="wrap" style="padding:24px 16px;font-family:var(--head)"><h1>تعذّر فتح الصفحة</h1><p><a class="back" href="#/b/alpha">→ كل الشخصيات</a></p></div>'; return; }
+          host.innerHTML = page(k); bind(null, k);
+        });
       }).catch(function(){ host.innerHTML = '<div class="wrap" style="padding:24px 16px">تعذّر تحميل الصفحة. جرّب تاني.</div>'; });
       window.scrollTo(0,0); return;
     }
