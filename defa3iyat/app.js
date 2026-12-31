@@ -561,6 +561,16 @@
         if (seen[k]) return;
         seen[k] = 1; all.push(k);
       });
+      /* ٣١ ديسمبر ٢٠٢٦: إصحاحات التتمة المرقّمة بحرف (10b · 3b) موجودة في ap_chapters
+         وفي بيانات السفر، لكن b.chapters أرقام بس — كانت بتختفي من القايمة. */
+      (b.ap_chapters || []).forEach(function (c) {
+        var k = String(c);
+        if (seen[k]) return;
+        seen[k] = 1;
+        var bs = k.replace(/[^0-9].*$/, ''), at = -1, i;
+        for (i = 0; i < all.length; i++) { if (all[i] === bs) { at = i; break; } }
+        if (at >= 0) all.splice(at + 1, 0, k); else all.push(k);
+      });
       /* ٣١ ديسمبر ٢٠٢٦: بنود «مقدمة السفر» (الإصحاح ٠) كانت في البيانات وفي البحث بس،
          ومفيش طريق ليها من صفحة السفر. بقت أول كارت في قايمة الإصحاحات. */
       if (((map['0'] || []).length) && !seen['0']) { seen['0'] = 1; have['0'] = 1; all.unshift('0'); }
