@@ -10,7 +10,7 @@ items = {}
 for f in sorted(glob.glob(os.path.join(HERE, 'items', '*.json'))):
     d = json.load(open(f, encoding='utf-8')); vs = []
     for s in d.get('sections', []):
-        if s.get('id') != 'verses': continue
+        if s.get('id') not in ('verses', 'scripture'): continue   # ٣١ ديسمبر ٢٠٢٦: البنود الجديدة بتحط الآيات في قسم 'scripture' — كانت متسايبة بلا ربط
         for t in s.get('tiles', []):
             for v in (t.get('verses') or []):
                 m = RX.match(str(v.get('ref', '')).strip())
