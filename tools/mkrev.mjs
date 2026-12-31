@@ -18,7 +18,10 @@ function grab(name) {
 const buildM = src.match(/(?:const BUILD|var VERSION)\s*=\s*'([^']+)'/);
 const files = {};
 let missing = 0, total = 0;
-for (const name of ['FILES', 'LATE', 'REST']) {
+/* ٣١ ديسمبر ٢٠٢٦: اتوسّعت تقرا SHELL كمان.
+   سويتشات الجذر وchapter وdefa3iyat بتسمّي قايمة الـprecache «SHELL» مش «FILES»،
+   فالأداة كانت بتطلع files=0 — مانيفست فاضي، وده أسوأ من مانيفست قديم. */
+for (const name of ['FILES', 'LATE', 'REST', 'SHELL']) {
   for (const f of grab(name)) {
     const clean = f.split('?')[0];
     let p;
