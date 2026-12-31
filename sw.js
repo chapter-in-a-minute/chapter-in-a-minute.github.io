@@ -157,7 +157,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'personal-20261231-235436';
+const BUILD = 'personal-20261231-235909';
 const CACHE = 'hub-shell-' + BUILD + '-rev2';                    /* اسم الكاش = اسم البيلد */
 const HOME = '/';
 const HOME_HTML = HOME + 'index.html';
@@ -335,7 +335,13 @@ async function navigation(req) {
   if (!cached) healShell();
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return cached || offline();
   var net = fetch(bustReq(req)).then(function (r) {
-    if (r && r.ok && isHtml(r)) {
+    /* ٣١ ديسمبر ٢٠٢٦: الشرط isHomeUrl كان ناقص هنا (وهو موجود في buildProbe).
+       الـSW ده متسجّل بـscope '/'، فبيمسك تنقّل أي تطبيق قبل ما SW التطبيق يتفعّل،
+       وكان بيحط HTML التطبيق مكان قشرة البيت في الكاش — فالبيت أوفلاين يفتح صفحة
+       تطبيق تاني. بقى بيحفظ قشرة البيت من تنقّل البيت بس. */
+    var _u = null;
+    try { _u = new URL(req.url); } catch (e) { }
+    if (r && r.ok && isHtml(r) && _u && isHomeUrl(_u)) {
       shellPut(HOME_HTML, r.clone());
       shellPut(HOME, r.clone());
     }
