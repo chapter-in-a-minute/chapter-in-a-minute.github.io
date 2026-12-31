@@ -581,7 +581,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   }
   /* ٢٣ ديسمبر ٢٠٢٦ (أبونا): القبطي بحروفه الأصلية يتحرك بعد الصلاة ويبقى نبيتي.
      العربي ما بيتغيّرش منه حرف. */
-  var COP_RUN = /[\u2C80-\u2CFF][\u2C80-\u2CFF\u0300-\u036F\s\u060C,.;:\-]*/g;
+  var COP_RUN = /[\u2C80-\u2CFF\u03E2-\u03EF][\u2C80-\u2CFF\u03E2-\u03EF\u0300-\u036F\s\u060C,.;:\-]*/g;
   /* أبونا ٢٤ ديسمبر ٢٠٢٦: في المزامير القبطي («ذوكسا سي فيلانثروبي») بيتقال بعد كل مقطع،
      مش كتلة في آخر القسم. في باقي الأقسام (القطع) القاعدة زي ما هي: القبطي بعد الصلاة. */
   var COP_INLINE = false;
@@ -645,7 +645,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return h;
   }
   function renderBlocks(title, blocks, src, ctxTitle) {
-    COP_INLINE = /مزمور/.test(String(title || ''));
+    COP_INLINE = /مزمور/.test(String(title || '')) || /إنجيل/.test(String(title || ''));
     CUT_MODE = isCutPage(title);
     var h = '';
     if (title) h += secBar(title, (blocks || []).length, parasHTML(blocks));
