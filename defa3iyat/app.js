@@ -521,7 +521,7 @@
       }
       if (it.bd) {
         loadBdMerged().then(function (M) {
-          var d = M && M[it.bd], slotBd = document.getElementById('df-bd-slot');
+          var d = M && (M[id] || M[it.bd]), slotBd = document.getElementById('df-bd-slot');
           if (!d || !slotBd) return;
           slotBd.innerHTML = '<section class="df-sec"><div class="df-sech">من موسوعة «بدع وهرطقات»</div>' + bdItemHtml(d) + '</section>';
         }).catch(function () { });
