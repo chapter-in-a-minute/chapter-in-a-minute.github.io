@@ -849,6 +849,13 @@ const applyZoom = () => { zoom = Math.min(200, Math.max(50, Math.round(zoom))); 
 lhVal = Math.round(lhVal * 20) / 20;   /* ٢٥ ديسمبر ٢٠٢٦: التباعد على شبكة البكرة (٠٫٠٥) */
 applyZoom();
 applyLh();   /* ٢٣ ديسمبر ٢٠٢٦: التباعد المحفوظ يتطبق مع أول رسم */
+/* ٣١ ديسمبر ٢٠٢٦: جسر ضبط الكتابة لزر «مزيد» العائم (الدواير) — الحجم والتباعد
+   بيتغيّروا من بكرة صغيرة جنب الدايرة، وبنفس دالتَي التطبيق ونفس الستور. */
+window.__chText = {
+    setZoom: function (v) { zoom = Number(v); applyZoom(); },
+    setLh: function (v) { lhVal = Number(v); applyLh(); },
+    get: function () { return { zoom: zoom, lh: lhVal }; }
+};
 
 // ---------- theme (auto / light / dark) ----------
 let theme = store.get('ekhah-theme.v1', 'auto');
