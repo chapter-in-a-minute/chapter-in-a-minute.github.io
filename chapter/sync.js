@@ -44,7 +44,7 @@
      وتخلي LCP ١٥ ث). vl وvx **بيفضلوا** لأنهم بيتطلبوا مع كل فتح إصحاح
      (app.js سطر ٣٠٤١: getVerseLinks + getXR + getVXC) — شيلهم كان هيخلي سفر
      ما اتفتحش يفتح أوفلاين من غير روابط الآيات. */
-  var AUTO = { meta: 1, chmeta: 1, chapter: 1, vl: 1, vx: 1 };
+  var AUTO = { meta: 1, chmeta: 1, chapter: 1, vl: 1, vx: 1, kjv: 1 };
   var AUTO_MAX_MB = 60;                /* سقف التسخين التلقائي */
   var MEM_MAX = 3;                     /* أقصى عدد حزم مفكوكة في الذاكرة (حماية من نفاد الذاكرة على الموبايل) */
   var mem = {}, memOrder = [], MANIFEST = null, manifestP = null, running = false, queue = null, pending = {}, legacyChecked = {};
