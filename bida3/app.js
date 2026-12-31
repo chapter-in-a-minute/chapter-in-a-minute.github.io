@@ -83,8 +83,14 @@
     return null;
   }
   function itemsOf(bid) {
+    /* ٣١ ديسمبر ٢٠٢٦ (أمر أبونا): الترتيب زمني — بالسنة الأول وبعدها بحقل order.
+       البنود اللي مالها سنة تفضل في الآخر بترتيبها القديم. */
     return (IDX.items || []).filter(function (x) { return x.branch === bid; })
-      .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+      .sort(function (a, b) {
+        var ya = (a.year != null ? a.year : 99999), yb = (b.year != null ? b.year : 99999);
+        if (ya !== yb) return ya - yb;
+        return (a.order || 0) - (b.order || 0);
+      });
   }
   function itemOf(id) {
     var it = (IDX.items || []).filter(function (x) { return x.id === id; });

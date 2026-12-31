@@ -203,3 +203,17 @@ html[data-theme="night"] body #view#view#view#view#view#view#view#view#view#view
 html[data-theme="dark"] body #view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view#view .bd-intros .bd-intro .bd-ib small{
   color:#D9B978!important;-webkit-text-fill-color:#D9B978!important;
 }
+
+/* ── ٣١ ديسمبر ٢٠٢٦: زر ⋯ (المزيد) تحت يسار، وA+/A− كانوا فوقه بالظبط فبيمنعوا ضغطته ──
+   رفعنا الاتنين فوقه بدل ما نلغي أي زر. */
+html body #v7z{
+  bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
+  inset-inline-end:14px!important;
+}
+
+/* ── ٣١ ديسمبر ٢٠٢٦: ولوحة «⋯ المزيد» مفتوحة، أزرارها (حجم الخط · الوضع) كانت برضه
+   تحت A+/A−. بنخفي الأزرار العايمة وقت ما اللوحة مفتوحة — نفس الوظيفتين موجودين جوّه اللوحة. */
+html body:has(.bdm-fab.open) #v7z{
+  visibility:hidden!important;
+  pointer-events:none!important;
+}

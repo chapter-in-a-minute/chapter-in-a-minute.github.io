@@ -1,5 +1,5 @@
 {
- "build": "bida3-20261221-1228",
+ "build": "bida3-20261231-1630",
  "branches": [
   {
    "id": "aqida",
@@ -800,37 +800,41 @@
    "title": "السيمونية: شراء موهبة الروح القدس",
    "short": "السيمونية",
    "era": "عصر الرسل",
-   "group": "عصر الرسل"
+   "group": "عصر الرسل",
+   "year": 35
   },
   {
    "id": "mark-ibn-kunbar",
    "branch": "bida3",
    "topic": null,
-   "order": 12,
+   "order": 140,
    "title": "مرقس ابن قنبر: إصلاح بالسيف",
    "short": "مرقس ابن قنبر",
    "era": "ق 12 م",
-   "group": "القرن الثاني عشر"
+   "group": "القرن الثاني عشر",
+   "year": 1150
   },
   {
    "id": "tall-brothers",
    "branch": "bida3",
    "topic": null,
-   "order": 13,
+   "order": 120,
    "title": "مشكلة الإخوة الطوال: حين يجرح الخلافُ الكنيسة",
    "short": "الإخوة الطوال",
    "era": "نحو 399–403 م",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 399
   },
   {
    "id": "episcopal-kingship",
    "branch": "bida3",
    "topic": null,
-   "order": 14,
+   "order": 130,
    "title": "ملكية الأسقف: الراعي الذي صار ملكًا",
    "short": "ملكية الأسقف",
    "era": "ق 11–13 م",
-   "group": "العصور الوسطى القبطية"
+   "group": "القرن الحادي عشر",
+   "year": 1050
   },
   {
    "id": "judaizing",
@@ -840,787 +844,875 @@
    "title": "التهود: الختان والناموس شرطًا للخلاص",
    "short": "التهود",
    "era": "ج. 49–50 م",
-   "group": "عصر الرسل"
+   "group": "عصر الرسل",
+   "year": 49
   },
   {
    "id": "encratism",
    "branch": "bida3",
    "topic": null,
-   "order": 22,
+   "order": 40,
    "title": "الإنكراتية: تحريم ما أحلّه الله",
    "short": "الإنكراتية",
    "era": "القرن الثاني",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 150
   },
   {
    "id": "montanism",
    "branch": "bida3",
    "topic": null,
-   "order": 25,
+   "order": 50,
    "title": "المونتانية: النبوة الجديدة والتشدد النسكي",
    "short": "المونتانية",
    "era": "ج. 156 م",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 156
   },
   {
    "id": "quartodeciman",
    "branch": "bida3",
    "topic": null,
-   "order": 26,
+   "order": 60,
    "title": "الكوارتوديسيمانية: الفصح في 14 نيسان",
    "short": "الكوارتوديسيمانية",
    "era": "القرن الثاني",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 190
   },
   {
    "id": "novatianism",
    "branch": "bida3",
    "topic": null,
-   "order": 30,
+   "order": 70,
    "title": "النوفاتية: لا رجوع بعد السقوط",
    "short": "النوفاتية",
    "era": "250 م",
-   "group": "القرن الثالث"
+   "group": "القرن الثالث",
+   "year": 251
   },
   {
    "id": "donatism",
    "branch": "bida3",
    "topic": null,
-   "order": 40,
+   "order": 80,
    "title": "الدوناتية: السرّ مربوط بالخادم",
    "short": "الدوناتية",
    "era": "311 م",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 311
   },
   {
    "id": "aerius",
    "branch": "bida3",
    "topic": null,
-   "order": 45,
+   "order": 90,
    "title": "الأيريوسية: رفض الرتبة والتقدمة",
-   "short": "الأيريوسية",
+   "short": "الأيريوسية (أيريوس السيباستي)",
    "era": "القرن الرابع",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 360
   },
   {
    "id": "messalianism",
    "branch": "bida3",
    "topic": null,
-   "order": 46,
+   "order": 100,
    "title": "المساليانية (الإفخيتية): الصلاة وحدها بلا أسرار",
    "short": "المساليانية",
    "era": "القرن الرابع",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 360
   },
   {
    "id": "millenarianism",
    "branch": "bida3",
    "topic": null,
-   "order": 47,
+   "order": 30,
    "title": "الألفية الحرفية: ملكوت أرضي لألف سنة",
    "short": "الألفية الحرفية",
    "era": "القرن الثاني",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 130
   },
   {
    "id": "anthropomorphism",
    "branch": "bida3",
    "topic": null,
-   "order": 48,
+   "order": 110,
    "title": "التجسيم الإلهي: الله كأنه إنسان",
    "short": "التجسيم الإلهي",
    "era": "القرن الرابع",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 390
   },
   {
    "id": "nicolaitans",
    "branch": "haraqat",
    "topic": null,
-   "order": 3,
+   "order": 40,
    "title": "النيقولاويون: إباحة الزنى وما ذُبح للأصنام",
    "short": "النيقولاويون",
    "era": "عصر الرسل",
-   "group": "عصر الرسل"
+   "group": "القرن الأول",
+   "year": 90
   },
   {
    "id": "docetism",
    "branch": "haraqat",
    "topic": null,
-   "order": 5,
+   "order": 20,
    "title": "الدوسيتية: المسيح بدا كأنه إنسان",
    "short": "الدوسيتية",
    "era": "القرن الأول",
-   "group": "القرن الأول"
+   "group": "القرن الأول",
+   "year": 80
   },
   {
    "id": "ebionism",
    "branch": "haraqat",
    "topic": null,
-   "order": 7,
+   "order": 10,
    "title": "الإبيونية: المسيح إنسان فقط",
    "short": "الإبيونية",
    "era": "القرن الأول",
-   "group": "القرن الأول"
+   "group": "القرن الأول",
+   "year": 75
   },
   {
    "id": "menander",
    "branch": "haraqat",
    "topic": null,
-   "order": 8,
+   "order": 30,
    "title": "الميناندريون: خلاص بالمعمودية فيه",
    "short": "الميناندريون",
    "era": "القرن الأول",
-   "group": "القرن الأول"
+   "group": "القرن الأول",
+   "year": 80
   },
   {
    "id": "gnosticism",
    "branch": "haraqat",
    "topic": null,
-   "order": 10,
+   "order": 80,
    "title": "الغنوسية: الخلاص بالمعرفة السرية",
    "short": "الغنوسية",
    "era": "ج. 135 م",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 135
   },
   {
    "id": "cerinthus",
    "branch": "haraqat",
    "topic": null,
-   "order": 12,
+   "order": 50,
    "title": "كيرنثوس: إله أدنى خلق العالم",
    "short": "كيرنثوس",
    "era": "القرن الأول",
-   "group": "القرن الأول"
+   "group": "القرن الأول",
+   "year": 100
   },
   {
    "id": "alogi",
    "branch": "haraqat",
    "topic": null,
-   "order": 15,
+   "order": 140,
    "title": "الألوجي: رفض إنجيل يوحنا والرؤيا",
    "short": "الألوجي",
    "era": "القرن الثاني",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 170
   },
   {
    "id": "carpocrates",
    "branch": "haraqat",
    "topic": null,
-   "order": 17,
+   "order": 60,
    "title": "الكاربوكراتيون: النفس تنجو بالمعرفة",
    "short": "الكاربوكراتيون",
    "era": "القرن الثاني",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 130
   },
   {
    "id": "basilides",
    "branch": "haraqat",
    "topic": null,
-   "order": 18,
+   "order": 70,
    "title": "الباسيليديون: المسيح ظهر كإنسان",
    "short": "الباسيليديون",
    "era": "القرن الثاني",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 130
   },
   {
    "id": "valentinians",
    "branch": "haraqat",
    "topic": null,
-   "order": 19,
+   "order": 90,
    "title": "الفالنتينيون: الإيونات والفيضانات",
    "short": "الفالنتينيون",
    "era": "القرن الثاني",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 140
   },
   {
    "id": "marcionism",
    "branch": "haraqat",
    "topic": null,
-   "order": 20,
+   "order": 100,
    "title": "الماركيونية: إلهان وكتاب مقطوع",
    "short": "الماركيونية",
    "era": "144 م",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 144
   },
   {
    "id": "ophites",
    "branch": "haraqat",
    "topic": null,
-   "order": 21,
+   "order": 110,
    "title": "الأوفيون والسيثيون: الحية مصدر المعرفة",
    "short": "الأوفيون والسيثيون",
    "era": "القرن الثاني",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 150
   },
   {
    "id": "manichaeism",
    "branch": "haraqat",
    "topic": null,
-   "order": 25,
+   "order": 210,
    "title": "المانوية: مبدآن أزليان",
    "short": "المانوية",
    "era": "القرن الثالث",
-   "group": "القرن الثالث"
+   "group": "القرن الثالث",
+   "year": 241
   },
   {
    "id": "paulianists",
    "branch": "haraqat",
    "topic": null,
-   "order": 27,
+   "order": 230,
    "title": "البافليانية: المسيح إنسان اتحد به الكلمة",
    "short": "البافليانية",
    "era": "القرن الثالث",
-   "group": "القرن الثالث"
+   "group": "القرن الثالث",
+   "year": 250
   },
   {
    "id": "modalism",
    "branch": "haraqat",
    "topic": null,
-   "order": 40,
+   "order": 160,
    "title": "السابيلية (المودالية): أقنوم واحد بثلاثة أوجه",
    "short": "السابيلية",
    "era": "ج. 190–220 م",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 190
   },
   {
    "id": "adoptionism",
    "branch": "haraqat",
    "topic": null,
-   "order": 45,
+   "order": 170,
    "title": "التبنّي: المسيح إنسان تبنّاه الله",
    "short": "التبنّي",
    "era": "ج. 190 م",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 190
   },
   {
    "id": "sabians",
    "branch": "haraqat",
    "topic": null,
-   "order": 48,
+   "order": 180,
    "title": "الصابئة: معمودية بلا مسيح",
    "short": "الصابئة",
    "era": "ق 1–3 م",
-   "group": "الغنوصية المعاصرة"
+   "group": "القرن الثاني",
+   "year": 200,
+   "yearApprox": true
   },
   {
    "id": "arianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 50,
+   "order": 280,
    "title": "الأريوسية - مجمع نيقية",
    "short": "الأريوسية - مجمع نيقية",
    "era": "318 م",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 318
   },
   {
    "id": "homoiousians",
    "branch": "haraqat",
    "topic": null,
-   "order": 51,
+   "order": 290,
    "title": "نصف الآريوسية: مشابه لا مساوٍ",
    "short": "نصف الآريوسية",
    "era": "القرن الرابع",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 350
   },
   {
    "id": "soul-sleep",
    "branch": "haraqat",
    "topic": null,
-   "order": 51,
+   "order": 240,
    "title": "فناء النفس والجسد: نومٌ حتى القيامة",
    "short": "فناء النفس",
    "era": "ق 3 م",
-   "group": "القرن الثالث"
+   "group": "القرن الثالث",
+   "year": 250
   },
   {
    "id": "anomoeanism",
    "branch": "haraqat",
    "topic": null,
-   "order": 52,
+   "order": 300,
    "title": "الأونوميوسية: الابن غير مشابه للآب",
    "short": "الأونوميوسية",
    "era": "القرن الرابع",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 360
   },
   {
    "id": "seventy-weeks",
    "branch": "haraqat",
    "topic": null,
-   "order": 52,
+   "order": 190,
    "title": "بدعة يهوذا: حساب السبعين أسبوعًا",
    "short": "السبعون أسبوعًا",
    "era": "ق 1 م وما بعده",
-   "group": "تفسير النبوّات"
+   "group": "القرن الثاني",
+   "year": 200,
+   "yearApprox": true
   },
   {
    "id": "bardaisan",
    "branch": "haraqat",
    "topic": null,
-   "order": 53,
+   "order": 130,
    "title": "برديصان: السمّ في العسل",
    "short": "برديصان",
    "era": "154–222 م",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 154
   },
   {
    "id": "saturninus",
    "branch": "haraqat",
    "topic": null,
-   "order": 54,
+   "order": 120,
    "title": "ستورنينوس: خالقٌ غير الله",
    "short": "ستورنينوس",
    "era": "ق 2 م",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 150
   },
   {
    "id": "macedonianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 55,
+   "order": 310,
    "title": "المقدونية (محاربو الروح): الروح القدس مخلوق",
    "short": "المقدونية",
    "era": "ج. 360–381 م",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 360
   },
   {
    "id": "tatian",
    "branch": "haraqat",
    "topic": null,
-   "order": 55,
+   "order": 150,
    "title": "تاتيانوس: زهدٌ يحرّم ما أحلّه الله",
    "short": "تاتيانوس",
    "era": "ق 2 م",
-   "group": "القرن الثاني"
+   "group": "القرن الثاني",
+   "year": 170
   },
   {
    "id": "beryllus",
    "branch": "haraqat",
    "topic": null,
-   "order": 56,
+   "order": 220,
    "title": "بيرلوس: لاهوتٌ بلا وجود سابق",
    "short": "بيرلوس",
    "era": "نحو 244 م",
-   "group": "القرن الثالث"
+   "group": "القرن الثالث",
+   "year": 244
   },
   {
    "id": "apollinarianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 57,
+   "order": 320,
    "title": "الأبولينارية: المسيح بلا عقل بشري",
    "short": "الأبولينارية",
    "era": "ج. 360–381 م",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 362
   },
   {
    "id": "lucian-antioch",
    "branch": "haraqat",
    "topic": null,
-   "order": 57,
+   "order": 270,
    "title": "لوشيانوس: أستاذ أريوس",
    "short": "لوشيانوس الأنطاكي",
    "era": "ت 312 م",
-   "group": "القرن الثالث والرابع"
+   "group": "القرن الرابع",
+   "year": 312
   },
   {
    "id": "pelagianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 58,
+   "order": 330,
    "title": "البيلاجية: الإنسان يقدر بنفسه",
    "short": "البيلاجية",
    "era": "411 م",
-   "group": "القرن الخامس"
+   "group": "القرن الخامس",
+   "year": 411
   },
   {
    "id": "hieracas",
    "branch": "haraqat",
    "topic": null,
-   "order": 58,
+   "order": 260,
    "title": "هيراكس: قيامةٌ للروح وحدها",
    "short": "هيراكس",
    "era": "أوائل ق 4 م",
-   "group": "القرن الرابع"
+   "group": "القرن الرابع",
+   "year": 310
   },
   {
    "id": "tritheism",
    "branch": "haraqat",
    "topic": null,
-   "order": 59,
+   "order": 390,
    "title": "تثليث وتربيع الآلهة",
    "short": "تثليث - تربيع الآلهة",
    "era": "من 557 م",
-   "group": "القرن السادس"
+   "group": "القرن السادس",
+   "year": 557
   },
   {
    "id": "nestorianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 60,
+   "order": 340,
    "title": "النسطورية: المسيح شخصان",
    "short": "النسطورية",
    "era": "428 م",
-   "group": "القرن الخامس"
+   "group": "القرن الخامس",
+   "year": 428
   },
   {
    "id": "tome-of-leo",
    "branch": "haraqat",
    "topic": null,
-   "order": 60,
+   "order": 360,
    "title": "طومس لاون: لماذا لم تقبله الكنيسة القبطية",
    "short": "طومس لاون",
    "era": "449–451 م",
-   "group": "القرن الخامس"
+   "group": "القرن الخامس",
+   "year": 449
   },
   {
    "id": "peter-fuller",
    "branch": "haraqat",
    "topic": null,
-   "order": 61,
+   "order": 370,
    "title": "بطرس القصار: إضافة إلى التقديس",
    "short": "بطرس القصار",
    "era": "نحو 471–488 م",
-   "group": "القرن الخامس"
+   "group": "القرن الخامس",
+   "year": 471
   },
   {
    "id": "apollonius-tyana",
    "branch": "haraqat",
    "topic": null,
-   "order": 62,
+   "order": 200,
    "title": "أبولونيوس التياني: صانع عجائب لا مسيح",
    "short": "أبولونيوس التياني",
    "era": "ق 1–3 م",
-   "group": "الفلسفة الوثنية"
+   "group": "القرن الثالث",
+   "year": 220,
+   "yearApprox": true
   },
   {
    "id": "elchasai",
    "branch": "haraqat",
    "topic": null,
-   "order": 63,
+   "order": 250,
    "title": "الكسائية: مسيحٌ إنسان فقط",
    "short": "الكسائية",
    "era": "ق 3 م",
-   "group": "القرن الثالث"
+   "group": "القرن الثالث",
+   "year": 250
   },
   {
    "id": "barlaam",
    "branch": "haraqat",
    "topic": null,
-   "order": 64,
+   "order": 420,
    "title": "برلعام: الله لا يُرى",
    "short": "برلعام الكالفري",
    "era": "ق 14 م",
-   "group": "القرن الرابع عشر"
+   "group": "القرن الرابع عشر",
+   "year": 1330
   },
   {
    "id": "eutychianism",
    "branch": "haraqat",
    "topic": null,
-   "order": 65,
+   "order": 350,
    "title": "الأوطاخية: طبيعة واحدة بعد الاتحاد",
    "short": "الأوطاخية",
    "era": "448–451 م",
-   "group": "القرن الخامس"
+   "group": "القرن الخامس",
+   "year": 448
   },
   {
    "id": "origenism",
    "branch": "haraqat",
    "topic": null,
-   "order": 67,
+   "order": 380,
    "title": "الأوريجانية: النفس قبل الجسد والرجوع الكلي",
    "short": "الأوريجانية",
    "era": "553 م",
-   "group": "القرن السادس"
+   "group": "القرن السادس",
+   "year": 553
   },
   {
    "id": "monothelitism",
    "branch": "haraqat",
    "topic": null,
-   "order": 68,
+   "order": 400,
    "title": "المونوثيلية: مشيئة واحدة فقط",
    "short": "المونوثيلية",
    "era": "القرن السابع",
-   "group": "القرن السابع"
+   "group": "القرن السابع",
+   "year": 633
   },
   {
    "id": "iconoclasm",
    "branch": "haraqat",
    "topic": null,
-   "order": 70,
+   "order": 410,
    "title": "محاربة الأيقونات (الأيقونوكلاسم)",
    "short": "محاربة الأيقونات",
    "era": "726–843 م",
-   "group": "القرن الثامن"
+   "group": "القرن الثامن",
+   "year": 726
   },
   {
    "id": "lutheran",
    "branch": "tawaif",
    "topic": null,
-   "order": 1,
+   "order": 30,
    "title": "اللوثرية: الإصلاح الذي بدأ في فيتنبرغ",
    "short": "اللوثرية",
    "era": "القرن 16",
-   "group": "طوائف مسيحية"
+   "group": "القرن السادس عشر",
+   "year": 1517
   },
   {
    "id": "reformed",
    "branch": "tawaif",
    "topic": null,
-   "order": 2,
+   "order": 50,
    "title": "الكالفينية: الإصلاح في جنيف",
    "short": "الكالفينية",
    "era": "القرن 16",
-   "group": "طوائف مسيحية"
+   "group": "القرن السادس عشر",
+   "year": 1536
   },
   {
    "id": "anglican",
    "branch": "tawaif",
    "topic": null,
-   "order": 3,
+   "order": 40,
    "title": "الأنجليكانية: كنيسة إنجلترا",
    "short": "الأنجليكانية",
    "era": "القرن 16",
-   "group": "طوائف مسيحية"
+   "group": "القرن السادس عشر",
+   "year": 1534
   },
   {
    "id": "baptist",
    "branch": "tawaif",
    "topic": null,
-   "order": 4,
+   "order": 70,
    "title": "التعميدية: معمودية المؤمنين",
    "short": "التعميدية",
    "era": "القرن 17",
-   "group": "طوائف مسيحية"
+   "group": "القرن السابع عشر",
+   "year": 1609
   },
   {
    "id": "unitarian",
    "branch": "tawaif",
    "topic": null,
-   "order": 5,
+   "order": 60,
    "title": "التوحيدية: إنكار الثالوث",
    "short": "التوحيدية",
    "era": "القرن 16",
-   "group": "طوائف مسيحية"
+   "group": "القرن السادس عشر",
+   "year": 1565
   },
   {
    "id": "methodist",
    "branch": "tawaif",
    "topic": null,
-   "order": 6,
+   "order": 80,
    "title": "الميثودية: حركة القداسة",
    "short": "الميثودية",
    "era": "القرن 18",
-   "group": "طوائف مسيحية"
+   "group": "القرن الثامن عشر",
+   "year": 1738
   },
   {
    "id": "seventh-day",
    "branch": "tawaif",
    "topic": null,
-   "order": 7,
+   "order": 140,
    "title": "السبتية: السبت والرجاء الشرطي",
    "short": "السبتية",
    "era": "القرن 19",
-   "group": "حركات حديثة"
+   "group": "القرن التاسع عشر",
+   "year": 1863
   },
   {
    "id": "jehovahs-witnesses",
    "branch": "tawaif",
    "topic": null,
-   "order": 8,
+   "order": 150,
    "title": "شهود يهوه: إنكار الثالوث وتاريخ خاص",
    "short": "شهود يهوه",
    "era": "القرن 19",
-   "group": "حركات حديثة"
+   "group": "القرن التاسع عشر",
+   "year": 1872
   },
   {
    "id": "mormonism",
    "branch": "tawaif",
    "topic": null,
-   "order": 9,
+   "order": 90,
    "title": "المورمون: كتاب آخر ونبوة جديدة",
    "short": "المورمون",
    "era": "القرن 19",
-   "group": "حركات حديثة"
+   "group": "القرن التاسع عشر",
+   "year": 1830
   },
   {
    "id": "christian-science",
    "branch": "tawaif",
    "topic": null,
-   "order": 10,
+   "order": 160,
    "title": "العلم المسيحي: المرض وهم والخطية فكرة",
    "short": "العلم المسيحي",
    "era": "القرن 19",
-   "group": "حركات حديثة"
+   "group": "القرن التاسع عشر",
+   "year": 1875
   },
   {
    "id": "pentecostal",
    "branch": "tawaif",
    "topic": null,
-   "order": 11,
+   "order": 180,
    "title": "الخماسية: مواهب الروح والتجارب الشخصية",
    "short": "الخماسية",
    "era": "القرن 20",
-   "group": "حركات حديثة"
+   "group": "القرن العشرون",
+   "year": 1901
   },
   {
    "id": "liberal-theology",
    "branch": "tawaif",
    "topic": null,
-   "order": 12,
+   "order": 120,
    "title": "الليبرالية اللاهوتية: إيمان بلا معجزات",
    "short": "الليبرالية اللاهوتية",
    "era": "القرن 19",
-   "group": "حركات حديثة"
+   "group": "القرن التاسع عشر",
+   "year": 1850
   },
   {
    "id": "purgatory",
    "branch": "tawaif",
    "topic": null,
-   "order": 13,
+   "order": 10,
    "title": "المطهر: عقوبة تُستوفى بعد الموت",
    "short": "المطهر",
    "era": "1274–1563 م",
-   "group": "العصور الوسطى وعصر الإصلاح"
+   "group": "القرن الثالث عشر",
+   "year": 1274
   },
   {
    "id": "tongues",
    "branch": "tawaif",
    "topic": null,
-   "order": 14,
+   "order": 190,
    "title": "التكلم بألسنة: موهبة صارت شرطًا",
    "short": "الألسنة",
    "era": "1901–1906 م",
-   "group": "القرن العشرون"
+   "group": "القرن العشرون",
+   "year": 1901
   },
   {
    "id": "davinci-code",
    "branch": "tawaif",
    "topic": null,
-   "order": 15,
+   "order": 250,
    "title": "شفرة دافنشي: رواية تُقرأ كتاريخ",
    "short": "شفرة دافنشي",
    "era": "2003 م",
-   "group": "القرن الحادي والعشرون"
+   "group": "القرن الحادي والعشرون",
+   "year": 2003
   },
   {
    "id": "immaculate-conception",
    "branch": "tawaif",
    "topic": null,
-   "order": 16,
+   "order": 130,
    "title": "الحبل بلا دنس: مريم خارج جنس البشر",
    "short": "الحبل بلا دنس",
    "era": "1854 م",
-   "group": "القرن التاسع عشر"
+   "group": "القرن التاسع عشر",
+   "year": 1854
   },
   {
    "id": "same-sex-marriage",
    "branch": "tawaif",
    "topic": null,
-   "order": 17,
+   "order": 270,
    "title": "زواج الشواذ: خطية تُدان وخاطئ لا يُهان",
    "short": "زواج الشواذ",
    "era": "ق 21 م",
-   "group": "القرن الحادي والعشرون"
+   "group": "القرن الحادي والعشرون",
+   "year": 2010,
+   "yearApprox": true
   },
   {
    "id": "limbo",
    "branch": "tawaif",
    "topic": null,
-   "order": 18,
+   "order": 20,
    "title": "اللمبوس: مكان ثالث للأطفال",
    "short": "اللمبوس",
    "era": "ق 13–21 م",
-   "group": "العصور الوسطى والحديث"
+   "group": "القرن الثالث عشر",
+   "year": 1300,
+   "yearApprox": true
   },
   {
    "id": "women-priesthood",
    "branch": "tawaif",
    "topic": null,
-   "order": 19,
+   "order": 230,
    "title": "كهنوت المرأة: خدمة تُفتح ورتبة لا تُمنح",
    "short": "كهنوت المرأة",
    "era": "ق 20 م",
-   "group": "القرن العشرون"
+   "group": "القرن العشرون",
+   "year": 1970
   },
   {
    "id": "christian-zionism",
    "branch": "tawaif",
    "topic": null,
-   "order": 20,
+   "order": 100,
    "title": "المسيحية الصهيونية: ملكوت بمشروع دولة",
    "short": "المسيحية الصهيونية",
    "era": "ق 19–20 م",
-   "group": "القرن التاسع عشر والعشرون"
+   "group": "القرن التاسع عشر",
+   "year": 1830
   },
   {
    "id": "millerites",
    "branch": "tawaif",
    "topic": null,
-   "order": 21,
+   "order": 110,
    "title": "منتظرو المسيح: حسابٌ فشل مرتين",
    "short": "منتظرو المسيح",
    "era": "1843–1844 م",
-   "group": "القرن التاسع عشر"
+   "group": "القرن التاسع عشر",
+   "year": 1843
   },
   {
    "id": "azazil-novel",
    "branch": "tawaif",
    "topic": null,
-   "order": 22,
+   "order": 260,
    "title": "رواية عزازيل: التاريخ كخيال",
    "short": "عزازيل",
    "era": "2008 م",
-   "group": "القرن الحادي والعشرون"
+   "group": "القرن الحادي والعشرون",
+   "year": 2008
   },
   {
    "id": "non-denominationalism",
    "branch": "tawaif",
    "topic": null,
-   "order": 23,
+   "order": 200,
    "title": "اللاطائفية: وحدة بلا عقيدة",
    "short": "اللاطائفية",
    "era": "ق 20 م",
-   "group": "القرن العشرون"
+   "group": "القرن العشرون",
+   "year": 1950,
+   "yearApprox": true
   },
   {
    "id": "max-michel",
    "branch": "tawaif",
    "topic": null,
-   "order": 24,
+   "order": 210,
    "title": "ماكس ميشيل: أسقف بلا كنيسة",
    "short": "ماكس ميشيل",
    "era": "ق 20 م",
-   "group": "القرن العشرون"
+   "group": "القرن العشرون",
+   "year": 1950,
+   "yearApprox": true
   },
   {
    "id": "buddhism-borrowing",
    "branch": "tawaif",
    "topic": null,
-   "order": 25,
+   "order": 170,
    "title": "هل المسيحية مقتبسة من البوذية؟",
    "short": "الاقتباس من البوذية",
    "era": "ق 19–21 م",
-   "group": "القرن التاسع عشر"
+   "group": "القرن التاسع عشر",
+   "year": 1900,
+   "yearApprox": true
   },
   {
    "id": "mujaddidun",
    "branch": "tawaif",
    "topic": null,
-   "order": 26,
+   "order": 220,
    "title": "المتجددون: ميلاد جديد بلا كنيسة",
    "short": "المتجددون",
    "era": "ق 20 م",
-   "group": "القرن العشرون"
+   "group": "القرن العشرون",
+   "year": 1950,
+   "yearApprox": true
   },
   {
    "id": "magdy-sadek-books",
    "branch": "tawaif",
    "topic": null,
-   "order": 27,
+   "order": 240,
    "title": "كتب تُنسب للآباء ما لم يقولوه",
    "short": "كتب مجدي صادق",
    "era": "ق 20–21 م",
-   "group": "القرن العشرون والحادي والعشرون"
+   "group": "القرن العشرون",
+   "year": 1990
   },
   {
    "id": "trinity-doctrine",
