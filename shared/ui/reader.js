@@ -79,6 +79,7 @@
     findBar.appendChild(findNext); findBar.appendChild(findClear); findBar.appendChild(findClose);
 
     var scroll = el('div', { class: 'br-scroll', id: 'br-scroll', tabindex: '-1' });
+    scroll.style.overflowAnchor = 'none';   /* مانسمحش للمتصفح يعدّل السكرول لوحده وقت تغيير الخط */
     var article = el('article', { class: 'br-article' });
     scroll.appendChild(article);
 
@@ -200,29 +201,82 @@
       sampleEl.style.lineHeight = String(st.spacing);
     }
 
-    /* تغيير الحجم بيحفظ الموضع قبل إعادة التدفق وبيرجّعه بعده */
+    /* تغيير الحجم/المسافة بيحفظ الموضع قبل إعادة التدفق وبيرجّعه بعده.
+       بنمسك موضع المؤشر النصي (caret) عند أول سطر ظاهر وقت فتح الإعدادات — قبل ما الحجاب يغطّي النص،
+       وده أدق من الفقرة لأن المقال كتل كبيرة. ولو الـcaret مش متاح: المقطع، وإلا ترتيبه، وإلا نصه. */
+    var ANCHOR_SEL = '[data-anchor], p, li, h2, h3, .br-para';
+    var sheetCaret = null;
     function passageAnchor() {
       var top = scroll.getBoundingClientRect().top + 8;
-      var kids = article.querySelectorAll('[data-anchor], p, li, h2, h3, .br-para');
-      var found = null;
+      var kids = article.querySelectorAll(ANCHOR_SEL);
       for (var i = 0; i < kids.length; i++) {
-        var r = kids[i].getBoundingClientRect();
-        if (r.bottom > top) { found = kids[i]; break; }
+        if (kids[i].getBoundingClientRect().bottom > top) return kids[i];
       }
-      return found;
+      return null;
+    }
+    function caretAtTop() {
+      var r = scroll.getBoundingClientRect();
+      var x = r.left + Math.min(140, Math.max(24, r.width / 3));
+      var y = r.top + 12;
+      var range = null;
+      try {
+        if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(x, y);
+        else if (document.caretPositionFromPoint) {
+          var cp = document.caretPositionFromPoint(x, y);
+          if (cp && cp.offsetNode) { range = document.createRange(); range.setStart(cp.offsetNode, cp.offset); range.collapse(true); }
+        }
+      } catch (e) { range = null; }
+      if (!range || !range.startContainer || !article.contains(range.startContainer)) return null;
+      return { node: range.startContainer, offset: range.startOffset };
     }
     function withAnchor(fn) {
+      var caret = caretAtTop() || sheetCaret;
       var a = passageAnchor();
-      var key = a && (a.getAttribute('data-anchor') || a.id || null);
       var off = a ? a.getBoundingClientRect().top - scroll.getBoundingClientRect().top : 0;
+      var key = a ? (a.getAttribute('data-anchor') || a.id || null) : null;
+      var idx = a ? Array.prototype.indexOf.call(article.querySelectorAll(ANCHOR_SEL), a) : -1;
+      var txt = a ? (a.textContent || '').trim().slice(0, 60) : '';
       fn();
-      var target = null;
-      if (key) target = article.querySelector('[data-anchor="' + key + '"]') || (document.getElementById(key) && article.contains(document.getElementById(key)) ? document.getElementById(key) : null);
-      if (!target && a && a.isConnected && article.contains(a)) target = a;
-      if (target) {
-        var now = target.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
-        scroll.scrollTop += (now - off);
+      function restore() {
+        if (caret && caret.node && caret.node.isConnected) {
+          try {
+            var rg = document.createRange();
+            rg.setStart(caret.node, Math.min(caret.offset, (caret.node.nodeValue || '').length));
+            rg.collapse(true);
+            var rc = rg.getBoundingClientRect();
+            if (rc && (rc.top || rc.left)) {
+              var d = rc.top - (scroll.getBoundingClientRect().top + 8);
+              if (Math.abs(d) > 2) scroll.scrollTop += d;
+              return;
+            }
+          } catch (e) { }
+        }
+        var target = null;
+        if (key) {
+          try {
+            target = article.querySelector('[data-anchor="' + key + '"]');
+            if (!target) { var byId = document.getElementById(key); if (byId && article.contains(byId)) target = byId; }
+          } catch (e) { target = null; }
+        }
+        if (!target && idx > -1) { var list = article.querySelectorAll(ANCHOR_SEL); if (list[idx]) target = list[idx]; }
+        if (!target && txt) {
+          var all = article.querySelectorAll(ANCHOR_SEL);
+          for (var i = 0; i < all.length; i++) { if ((all[i].textContent || '').trim().slice(0, 60) === txt) { target = all[i]; break; } }
+        }
+        if (!target && a && a.isConnected && article.contains(a)) target = a;
+        if (target) {
+          var now = target.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+          if (Math.abs(now - off) > 1) scroll.scrollTop += (now - off);
+        }
       }
+      restore();
+      requestAnimationFrame(function () { requestAnimationFrame(restore); });
+      /* إعادة التدفق ممكن تتأخر (خطوط/انتقالات): بنعيد الاسترجاع لحد ما تستقر */
+      var until = Date.now() + 900;
+      (function again() {
+        restore();
+        if (Date.now() < until) setTimeout(again, 60);
+      })();
     }
 
     function setFont(pct) {
@@ -272,6 +326,7 @@
     }
 
     function openSheet() {
+      sheetCaret = caretAtTop();   /* قبل ما الشيت/الحجاب يغطّي النص */
       paint();
       sheet.hidden = false; scrim.hidden = false;
       setBtn.setAttribute('aria-expanded', 'true');
@@ -282,6 +337,7 @@
       document.addEventListener('keydown', escSheet, true);
     }
     function closeSheet() {
+      sheetCaret = null;
       sheet.hidden = true; scrim.hidden = true;
       setBtn.setAttribute('aria-expanded', 'false');
       document.removeEventListener('keydown', escSheet, true);

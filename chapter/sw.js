@@ -174,7 +174,7 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu9-20261225-2110',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/wheel.js?v=whl31-20261225-1225',
-  '/shared/ui/reader.js?v=chapter-reader-20261227-1235', 'hybrid.js?v=20261227-1510',
+  '/shared/ui/reader.js?v=chapter-reader-20261231-1324', 'hybrid.js?v=20261227-1510',
   'app.js?v=chapter-20261231-1400', 'ch-more.js?v=chapter-20261230-1610', 'tools-extra.js?v=tlx1-20261226-1200',
   'app-p4.js?v=chapter-p4-20261224-2150', 'appbar.js', '/boot-guard.js',
   '/update-pill.js?v=20261226-1055', 'polish.js?v=chapter-20261221-0756', 'sfx/turn.mp3',

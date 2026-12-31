@@ -171,7 +171,7 @@ const SHELL = [
   'fonts/occ-amiri400.woff2', 'fonts/occ-amiri700.woff2', 'fonts/occ-ruqaa400.woff2', 'fonts/occ-ruqaa700.woff2', 'fonts/occ-naskh.woff', 'fonts/occ-kufi.woff', 'compact.js?v=agpeya-20261221-231431',
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
-  '/shared/ui/reader.js?v=rdr-20261226-1055', 'app.js?v=agpeya-20261230-1255',
+  '/shared/ui/reader.js?v=rdr-20261231-1324', 'app.js?v=agpeya-20261230-1255',
   'orbs.js?v=agpeya-20261228-2128', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
   'sfx/turn.mp3', 'sfx/turn.webm', 'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1245', 'fonts/amiri400.woff2',
