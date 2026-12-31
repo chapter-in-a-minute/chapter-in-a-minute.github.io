@@ -3105,7 +3105,7 @@ function chapterTextBody(b, n, ch, data, i, kjvBook) {
     try { if (nextN) setTimeout(function () { try { if (window.syncPrefetch) window.syncPrefetch('chapter-' + b.id + '-' + nextN); } catch (e) { } }, 4000); } catch (e) { }
     const prevL = i > 0 ? data[i - 1].n : null, nextL = i < data.length - 1 ? data[i + 1].n : null;
     const sel = selVerses[b.id + '.' + n] || [];
-    return `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button><button class="btn${sndOn ? ' on' : ''}" id="sndbtn" aria-pressed="${sndOn}" aria-label="صوت تقليب الورق">${sndOn ? IC_SND : IC_SNDOFF}<span>صوت التقليب</span></button></div>${kjvHas ? `<div class="rrow2 kjvrow"><button class="btn${kjvOn ? ' on' : ''}" id="kjvbtn" aria-pressed="${kjvOn}" aria-label="${kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية'}">${IC_KJV}<span>${kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة'}</span></button></div>` : ''}</div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير اللذان يشرحانها.</p><div id="vlist"${kjvOn ? ' class="kjv-on"' : ''}>${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}${kjvHas && kjvCh[v.n] ? `<span class="kjvt" dir="ltr" lang="en">${esc(kjvCh[v.n])}</span>` : ''}</p>`).join('')}</div>`;
+    return `<div class="rtools" role="group" aria-label="أدوات القراءة"><div class="rrow2"><button class="btn t-teal${rmode ? ' on' : ''}" id="rmbtn" aria-pressed="${rmode}" aria-label="وضع القراءة">${IC_EYE}<span>وضع القراءة</span></button><button class="btn${sndOn ? ' on' : ''}" id="sndbtn" aria-pressed="${sndOn}" aria-label="صوت تقليب الورق">${sndOn ? IC_SND : IC_SNDOFF}<span>صوت التقليب</span></button></div><div class="rrow2 kjvrow"><button class="btn${kjvOn ? ' on' : ''}" id="kjvbtn" aria-pressed="${kjvOn}" aria-label="${kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية'}">${IC_KJV}<span>${kjvOn ? 'إخفاء الترجمة' : 'إظهار الترجمة'}</span></button></div></div><div class="rnav">${prevN ? navCard('#/b/' + b.id + '/' + prevN, 'pv', 'السابق', prevL) : ''}${nextN ? navCard('#/b/' + b.id + '/' + nextN, 'nx', 'التالي', nextL) : ''}</div><div class="rprog" aria-hidden="true"><i id="rprogbar"></i></div><input class="find" data-find="v" placeholder="ابحث في آيات الإصحاح" aria-label="بحث في النص"><p class="rhelp">اضغط على آية لتقرأها وتنسخها وتظلّلها، أو لتنتقل إلى النقطة والتفسير اللذان يشرحانها.</p><div id="vlist"${kjvOn ? ' class="kjv-on"' : ''}>${ch.v.map(v => `<p class="v${sel.includes(v.n) ? ' sel' : ''}" id="v${v.n}" data-vn="${v.n}" data-s="${esc(v.t)}"><b>${ar(v.n)}</b>${esc(v.t)}${kjvHas && kjvCh[v.n] ? `<span class="kjvt" dir="ltr" lang="en">${esc(kjvCh[v.n])}</span>` : ''}</p>`).join('')}</div>`;
 }
 
 /* ---------- R2 (الموجة الرابعة): صفحة الإصحاح على سطح القراءة المشترك ---------- */
@@ -3169,10 +3169,26 @@ function buildCompanion(art, b, n, ch, data, i) {
 /* ٢٥ ديسمبر ٢٠٢٦ (أبونا): «زر إظهار الترجمة ناقص».
    الزر كان جوّه .rtools، والقارئ بيخفي .rtools بالكامل — فالزر كان موجود في الـDOM ومش ظاهر.
    هنا بنحطه في صف أدوات القارئ نفسه، وبيكلّم نفس الحالة المحفوظة (ekhah-kjv.v1). */
-function mountKjvToggle(host) {
+/* ١ يناير ٢٠٢٧: الترجمة الإنجليزية بقت تتنزّل عند الطلب (خرجت من التسخين التلقائي)،
+   فزرار «إظهار الترجمة» لازم يظهر دايماً. أوفلاين من غير حزمة → رسالة عربية واضحة،
+   أونلاين → ينزّلها ويبدّل. الرسالة من غير ما يخرج من الصفحة ومن غير أي تغيير في النص العربي. */
+function kjvNotice() {
+  try {
+    var oldN = document.getElementById('kjvnote'); if (oldN) oldN.remove();
+    var d = document.createElement('div');
+    d.id = 'kjvnote';
+    d.setAttribute('dir', 'rtl');
+    d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;inset-inline:0;bottom:96px;z-index:2147483000;margin:0 14px;background:#0e3440;color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;line-height:1.7;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center';
+    d.textContent = 'الترجمة الإنجليزية محتاجة نت مرة واحدة عشان تتحمّل، وبعدها تشتغل أوفلاين';
+    (document.body || document.documentElement).appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) { } }, 4500);
+  } catch (e) { }
+}
+function mountKjvToggle(host, bk, nch) {
   if (!host) return;
   var list = document.getElementById('vlist');
-  if (!list || !list.querySelector('.kjvt')) return;
+  if (!list) return;
   var tools = host.querySelector('.br-tools');
   if (!tools || tools.querySelector('#brkjv')) return;
   var b = document.createElement('button');
@@ -3199,6 +3215,17 @@ function mountKjvToggle(host) {
   }
   b.onclick = function (e) {
     e.preventDefault(); e.stopPropagation();
+    /* مفيش نص إنجليزي محمّل؟ أوفلاين: رسالة. أونلاين: نزّل الحزمة وبعدها ارسم تاني. */
+    if (!document.querySelector('#vlist .kjvt')) {
+      if (navigator.onLine === false) { kjvNotice(); return; }
+      b.disabled = true;
+      getKjv(bk).then(function (kj) {
+        b.disabled = false;
+        if (kj) { kjvOn = true; store.set('ekhah-kjv.v1', true); try { viewChapter(bk, nch, true); } catch (x) { } }
+        else kjvNotice();
+      }, function () { b.disabled = false; kjvNotice(); });
+      return;
+    }
     kjvOn = !kjvOn;
     store.set('ekhah-kjv.v1', kjvOn);
     paintKjv();
@@ -3278,7 +3305,7 @@ function mountChapterReader(b, n, cnum, data, i, ch) {
   });
   /* التابّات بقت محتوى جوه القارئ: نرفع شفافيتها بالـinline لأن قاعدة appbar.js
      (html[data-ui] .tabs{opacity:0!important}) بتكسب على أي قاعدة في الورقة. */
-  mountKjvToggle(host);
+  mountKjvToggle(host, b, n);
   if (window.CHHybrid && window.CHHybrid.live) {
     try { window.CHHybrid.bind(host, { b: b, n: n, cnum: cnum, ch: ch, data: data, i: i }); } catch (e) { if (window.console) console.warn('hybrid bind', e); }
   }
@@ -3338,6 +3365,16 @@ function bindVerseReader(b, n) {
         /* ١٩ ديسمبر ٢٠٢٦: الزرار بيستبدل محتواه بنفسه، فالهدف بيبقى مفصول عن الصفحة
            ومستمع تقليب الصفحة من جنب الشاشة بيعدّيه وبيقلّب الإصحاح. الضغطة توقف هنا. */
         if (e && e.stopPropagation) e.stopPropagation();
+        if (!document.querySelector('#vlist .kjvt')) {
+            if (navigator.onLine === false) { kjvNotice(); return; }
+            kjb.disabled = true;
+            getKjv(b).then(function (kj) {
+                kjb.disabled = false;
+                if (kj) { kjvOn = true; store.set('ekhah-kjv.v1', true); try { viewChapter(b, n, true); } catch (x) { } }
+                else kjvNotice();
+            }, function () { kjb.disabled = false; kjvNotice(); });
+            return;
+        }
         kjvOn = !kjvOn; store.set('ekhah-kjv.v1', kjvOn);
         kjb.classList.toggle('on', kjvOn); kjb.setAttribute('aria-pressed', String(kjvOn));
         kjb.setAttribute('aria-label', kjvOn ? 'إخفاء الترجمة الإنجليزية' : 'إظهار الترجمة الإنجليزية');
