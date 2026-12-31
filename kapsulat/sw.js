@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'kapsulat-20261231-160411';
+const BUILD = 'kapsulat-20261231-203712';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/kapsulat/';
 const HOME_HTML = HOME + 'index.html';
@@ -179,7 +179,9 @@ const SHELL = [
   'kapsulat-top.js?v=20261228-0010', 'kp8.css?v=kapsulat-20261221-154045',
   'kp9.css?v=kapsulat-20261221-154045', 'kp10.css?v=kapsulat-20261224-011708', 'data.json',
   'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex400.woff2',
-  'fonts/plex700.woff2'
+  'fonts/plex700.woff2',
+  /* ٣١ ديسمبر ٢٠٢٦: أصول مشتركة الصفحة بتطلبها ومش في التثبيت — أوفلاين بترجع فاضية */
+  '/shared/ui/family-nav.js?v=fn1-20261231-1145', '/shared/ui/fab-clearance.js?v=fc2-20261231-1557', '/shared/ui/wide.js'
 ];
 
 const NAV_MS = 2500;                       /* مهلة التنقّل قبل ما نرجع الكاش */
@@ -398,3 +400,4 @@ self.addEventListener('fetch', function (e) {
 
   e.respondWith(asset(req, url));
 });
+

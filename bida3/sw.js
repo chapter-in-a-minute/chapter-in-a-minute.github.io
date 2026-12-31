@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'bida3-20261231-160411';
+const BUILD = 'bida3-20261231-203712';
 const CACHE = 'bida3-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/bida3/';
 const HOME_HTML = HOME + 'index.html';
@@ -258,7 +258,9 @@ const SHELL = [
   'data/items/mujaddidun.json', 'data/items/bardaisan.json', 'data/items/saturninus.json',
   'data/items/tatian.json', 'data/items/beryllus.json', 'data/items/lucian-antioch.json',
   'data/items/hieracas.json', 'data/items/magdy-sadek-books.json', 'data/items/tritheism.json',
-  '/update-pill.js?v=20261225-2340', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2'
+  '/update-pill.js?v=20261225-2340', 'fonts/amiri400.woff2', 'fonts/amiri700.woff2',
+  /* ٣١ ديسمبر ٢٠٢٦: أصول مشتركة الصفحة بتطلبها ومش في التثبيت — أوفلاين بترجع فاضية */
+  '/shared/ui/family-nav.js?v=fn1-20261231-1145', '/shared/ui/fab-clearance.js?v=fc2-20261231-1557', '/shared/ui/wide.js'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
 const DEFER = [];
@@ -499,3 +501,4 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/data/') !== -1) { e.respondWith(dataAsset(req, url)); return; }
   e.respondWith(asset(req, url));
 });
+

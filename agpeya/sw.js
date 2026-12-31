@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'agpeya-20261231-1710';
+const BUILD = 'agpeya-20261231-203712';
 const CACHE = 'agpeya-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/agpeya/';
 const HOME_HTML = HOME + 'index.html';
@@ -178,7 +178,9 @@ const SHELL = [
   'fonts/amiri700.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/scheherazade.woff2',
   'icons/icon-512-maskable.png', 'icons/icon-512.png', 'icons/sec-agpeya.png',
   '/fonts/amiri-display-700.woff2', '/fonts/plex400.woff2', '/fonts/plex700.woff2',
-  'data/agpeya.json', '/fonts/avva-shenouda-400.woff2', 'data/index.json', 'data/search.json'
+  'data/agpeya.json', '/fonts/avva-shenouda-400.woff2', 'data/index.json', 'data/search.json',
+  /* ٣١ ديسمبر ٢٠٢٦: أصول مشتركة الصفحة بتطلبها ومش في التثبيت — أوفلاين بترجع فاضية */
+  '/shared/ui/fab-clearance.js?v=fc2-20261231-1557', '/shared/ui/wide.js'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
 const DEFER = [];
@@ -419,3 +421,4 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/data/') !== -1) { e.respondWith(dataAsset(req, url)); return; }
   e.respondWith(asset(req, url));
 });
+
