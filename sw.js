@@ -157,7 +157,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'personal-20261231-235909';
+const BUILD = 'personal-20270101-000215';
 const CACHE = 'hub-shell-' + BUILD + '-rev2';                    /* اسم الكاش = اسم البيلد */
 const HOME = '/';
 const HOME_HTML = HOME + 'index.html';
@@ -331,29 +331,37 @@ async function buildProbe(req, url) {
 
 /* (٥) التنقّل: شبكة-الأول، والكاش بديل. أوفلاين: الكاش على طول من غير محاولة شبكة. */
 async function navigation(req) {
+  /* ١ يناير ٢٠٢٧ (قرار أبونا ٣١ ديسمبر ١١:٥٢ م: «المفروض يفتح المتاح سابقًا لحين عمل تحديث»):
+     النسخة المحفوظة بتتعرض فورًا من غير أي انتظار شبكة، والتحديث بيحصل في الخلفية،
+     والنسخة الجديدة بتظهر في الفتحة اللي بعدها. مفيش race ولا مهلة ٢.٥ ث.
+     مسار buildProbe (X-Build-Check / no-store) زي ما هو — الفحص لازم يقرأ الشبكة. */
   var cached = await shellOf();
   if (!cached) healShell();
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return cached || offline();
-  var net = fetch(bustReq(req)).then(function (r) {
-    /* ٣١ ديسمبر ٢٠٢٦: الشرط isHomeUrl كان ناقص هنا (وهو موجود في buildProbe).
-       الـSW ده متسجّل بـscope '/'، فبيمسك تنقّل أي تطبيق قبل ما SW التطبيق يتفعّل،
-       وكان بيحط HTML التطبيق مكان قشرة البيت في الكاش — فالبيت أوفلاين يفتح صفحة
-       تطبيق تاني. بقى بيحفظ قشرة البيت من تنقّل البيت بس. */
-    var _u = null;
-    try { _u = new URL(req.url); } catch (e) { }
-    if (r && r.ok && isHtml(r) && _u && isHomeUrl(_u)) {
-      shellPut(HOME_HTML, r.clone());
-      shellPut(HOME, r.clone());
-    }
-    return r;
-  }).catch(function () { return null; });
-  if (!cached) {
-    var only = await net;
-    return (only && only.ok) ? only : offline();
+  /* تحديث القشرة في الخلفية: مابيعطّلش الرد، وبيحفظ من تنقّل البيت بس (isHomeUrl) */
+  function bgUpdate() {
+    try {
+      fetch(bustReq(req)).then(function (r) {
+        var _u = null;
+        try { _u = new URL(req.url); } catch (e) { }
+        if (r && r.ok && isHtml(r) && _u && isHomeUrl(_u)) {
+          shellPut(HOME_HTML, r.clone());
+          shellPut(HOME, r.clone());
+        }
+        return r;
+      }).catch(function () { });
+    } catch (e) { }
   }
-  var winner = await Promise.race([net, later(NAV_MS, null)]);
-  if (winner && winner.ok) return winner;
-  return cached || offline();
+  if (cached) { bgUpdate(); return cached; }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return offline();
+  var only = null;
+  try { only = await fetch(bustReq(req)); } catch (e) { only = null; }
+  if (only && only.ok) {
+    var _u2 = null;
+    try { _u2 = new URL(req.url); } catch (e) { }
+    if (isHtml(only) && _u2 && isHomeUrl(_u2)) { shellPut(HOME_HTML, only.clone()); shellPut(HOME, only.clone()); }
+    return only;
+  }
+  return offline();
 }
 
 /* الملفات: الكاش بمفتاحه بالظبط، والشبكة لو المفتاح مش موجود.
