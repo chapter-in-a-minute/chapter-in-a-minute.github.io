@@ -10,7 +10,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'hf32-20261230-1230';
+const BUILD = 'hf32-20261231-1120';
 const CACHE = 'apps-shell-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/apps/';
 const HOME_HTML = HOME + 'index.html';
@@ -25,7 +25,7 @@ const SHELL = [
   '/icons/card-kapsulat.webp', '/icons/card-drasat.png', '/icons/card-part4.png',
   '/icons/hub-mark-v2.webp', '/icons/cross-coptic.svg', '/icons/card-saints.png',
   '/icons/card-bida3.png', '/icons/card-defa3iyat.png', '/icons/card-kitab-eldin.png',
-  '/icons/card-tarbeya.png', '/icons/card-nafsiya.png', '/icons/card-riyada10.webp',
+  '/icons/card-tarbeya.png', '/icons/card-nafsiya.png', '/icons/card-riyada10.webp', '/kapsulat/icon-192.png',
   '/sw-boot.js?v=20261225-2340', '/vcons.css?v=1'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
