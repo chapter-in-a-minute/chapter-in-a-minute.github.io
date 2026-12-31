@@ -157,6 +157,12 @@ const ap2 = { books: {} };
 for (const f of fs.readdirSync(DATA)) if (/^apolo2\.p\d+\..*\.json$/.test(f)) { const j = rd(path.join(DATA, f)); Object.assign(ap2.books, j.books || {}); }
 add('apolo2', 'apolo2', 'كروت الكلمات', ap2, ['*']);
 
+/* حزم آباء خارجية (fr-<book>) — تُقرأ من chapter/data/fr-<book>.json وتُضاف كخطوة إضافية فقط */
+for (const f of fs.readdirSync(DATA).filter(n => /^fr-[a-z0-9]+\.json$/.test(n)).sort()) {
+  const book = f.slice(3, -5);
+  add('fr-' + book, 'fathers', 'آباء — ' + book, rd(path.join(DATA, f)), [book]);
+}
+
 manifest.version = H(manifest.bundles.map(b => b.id + ':' + b.hash).join('|'));
 fs.writeFileSync(path.join(WORK, 'manifest.json'), JSON.stringify(manifest, null, 1));
 /* A failed validation never changes any prior bundle. Promote the manifest last. */

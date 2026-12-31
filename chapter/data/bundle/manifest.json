@@ -1,6 +1,6 @@
 {
- "version": "558cafd908993178",
- "generated": "2026-12-29T18:05:54.397Z",
+ "version": "d0868d80fab05a8b",
+ "generated": "2026-12-31T09:20:45.979Z",
  "bundles": [
   {
    "id": "apbook-1",
@@ -180,9 +180,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 2566830,
-   "gz": 560959,
-   "hash": "16ea0eccac698c7a"
+   "bytes": 2596664,
+   "gz": 568173,
+   "hash": "cd14ec5f72cf72fe"
   },
   {
    "id": "apch-3",
@@ -197,9 +197,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 6147597,
-   "gz": 1524531,
-   "hash": "a4c4ba11a369dfa7"
+   "bytes": 6152044,
+   "gz": 1524002,
+   "hash": "addfeef1793aa4c4"
   },
   {
    "id": "apch-4",
@@ -227,9 +227,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 3171310,
-   "gz": 697945,
-   "hash": "c2a556655d791b7b"
+   "bytes": 3210326,
+   "gz": 702203,
+   "hash": "6957bc47e305fc06"
   },
   {
    "id": "apch-5",
@@ -625,9 +625,9 @@
    "books": [
     "act"
    ],
-   "bytes": 38455,
-   "gz": 11460,
-   "hash": "167947879d565bf4"
+   "bytes": 38456,
+   "gz": 11425,
+   "hash": "a67a37a09a3d5732"
   },
   {
    "id": "chapter-act-13",
@@ -724,9 +724,9 @@
    "books": [
     "act"
    ],
-   "bytes": 48702,
-   "gz": 13965,
-   "hash": "3ced076391e62d45"
+   "bytes": 48703,
+   "gz": 13942,
+   "hash": "847cbdf2840c7d06"
   },
   {
    "id": "chapter-act-21",
@@ -790,9 +790,9 @@
    "books": [
     "act"
    ],
-   "bytes": 46365,
-   "gz": 12393,
-   "hash": "0ca4573218b5c501"
+   "bytes": 46366,
+   "gz": 12389,
+   "hash": "0d3ad72b86ed36b0"
   },
   {
    "id": "chapter-act-27",
@@ -801,9 +801,9 @@
    "books": [
     "act"
    ],
-   "bytes": 44486,
-   "gz": 11869,
-   "hash": "1579916a193f9f9a"
+   "bytes": 44487,
+   "gz": 11868,
+   "hash": "f9cbae6fb6303c38"
   },
   {
    "id": "chapter-act-28",
@@ -2154,9 +2154,9 @@
    "books": [
     "dan"
    ],
-   "bytes": 65368,
-   "gz": 16619,
-   "hash": "d7e2d31d787fa58d"
+   "bytes": 65209,
+   "gz": 16452,
+   "hash": "fbbed5b5d0d32a22"
   },
   {
    "id": "chapter-dan-11",
@@ -2187,9 +2187,9 @@
    "books": [
     "dan"
    ],
-   "bytes": 66170,
-   "gz": 10876,
-   "hash": "20be6d76ee29a434"
+   "bytes": 66011,
+   "gz": 10714,
+   "hash": "a56a55c0d0b7624c"
   },
   {
    "id": "chapter-dan-14",
@@ -2198,9 +2198,9 @@
    "books": [
     "dan"
    ],
-   "bytes": 28114,
-   "gz": 8146,
-   "hash": "7b8eefc00ca44076"
+   "bytes": 27955,
+   "gz": 7991,
+   "hash": "481840935a484392"
   },
   {
    "id": "chapter-dan-2",
@@ -2242,9 +2242,9 @@
    "books": [
     "dan"
    ],
-   "bytes": 71921,
-   "gz": 18074,
-   "hash": "33494add7e992944"
+   "bytes": 71762,
+   "gz": 17907,
+   "hash": "c413479e7190c198"
   },
   {
    "id": "chapter-dan-5",
@@ -2275,9 +2275,9 @@
    "books": [
     "dan"
    ],
-   "bytes": 83827,
-   "gz": 21543,
-   "hash": "c4d27bcc9093de13"
+   "bytes": 83828,
+   "gz": 21513,
+   "hash": "0abd2cbc5ef57315"
   },
   {
    "id": "chapter-dan-8",
@@ -2693,9 +2693,9 @@
    "books": [
     "ecc"
    ],
-   "bytes": 43314,
-   "gz": 10118,
-   "hash": "82b6e3240da521b6"
+   "bytes": 42996,
+   "gz": 9943,
+   "hash": "05de8bafc64c5eec"
   },
   {
    "id": "chapter-ecc-11",
@@ -2781,9 +2781,9 @@
    "books": [
     "ecc"
    ],
-   "bytes": 50168,
-   "gz": 11377,
-   "hash": "d5b77761e981b40e"
+   "bytes": 50009,
+   "gz": 11200,
+   "hash": "7d5caaec6f832aa8"
   },
   {
    "id": "chapter-ecc-8",
@@ -2803,9 +2803,9 @@
    "books": [
     "ecc"
    ],
-   "bytes": 42009,
-   "gz": 9459,
-   "hash": "922212bee6d13c79"
+   "bytes": 41850,
+   "gz": 9287,
+   "hash": "f58381bcab5c5267"
   },
   {
    "id": "chapter-eph-1",
@@ -2968,9 +2968,9 @@
    "books": [
     "est"
    ],
-   "bytes": 19844,
-   "gz": 6628,
-   "hash": "f8953e5f0aa39c78"
+   "bytes": 19685,
+   "gz": 6455,
+   "hash": "c89bc9dab6be7c5d"
   },
   {
    "id": "chapter-est-2",
@@ -2979,9 +2979,9 @@
    "books": [
     "est"
    ],
-   "bytes": 68939,
-   "gz": 12521,
-   "hash": "131f028a064f1fe4"
+   "bytes": 68933,
+   "gz": 12481,
+   "hash": "2850cbf2c15b92fe"
   },
   {
    "id": "chapter-est-3",
@@ -3716,9 +3716,9 @@
    "books": [
     "ezk"
    ],
-   "bytes": 80230,
-   "gz": 18330,
-   "hash": "f9eb2aece0e2654b"
+   "bytes": 80231,
+   "gz": 18289,
+   "hash": "c494114ec262ea53"
   },
   {
    "id": "chapter-ezk-28",
@@ -4013,9 +4013,9 @@
    "books": [
     "ezk"
    ],
-   "bytes": 53102,
-   "gz": 10258,
-   "hash": "386b2f769f23ebd5"
+   "bytes": 53103,
+   "gz": 10250,
+   "hash": "a1054b886a40b32b"
   },
   {
    "id": "chapter-ezk-9",
@@ -4057,9 +4057,9 @@
    "books": [
     "ezr"
    ],
-   "bytes": 51805,
-   "gz": 12834,
-   "hash": "a60c3a864dda0f48"
+   "bytes": 51799,
+   "gz": 12800,
+   "hash": "c87fd96e08776455"
   },
   {
    "id": "chapter-ezr-3",
@@ -4068,9 +4068,9 @@
    "books": [
     "ezr"
    ],
-   "bytes": 52772,
-   "gz": 11395,
-   "hash": "be55809efec13aab"
+   "bytes": 52760,
+   "gz": 11368,
+   "hash": "961cec2acc5707d1"
   },
   {
    "id": "chapter-ezr-4",
@@ -4079,9 +4079,9 @@
    "books": [
     "ezr"
    ],
-   "bytes": 67896,
-   "gz": 17050,
-   "hash": "fab6d70c8a448d31"
+   "bytes": 67737,
+   "gz": 16874,
+   "hash": "d73eb0efc4b0c515"
   },
   {
    "id": "chapter-ezr-5",
@@ -4112,9 +4112,9 @@
    "books": [
     "ezr"
    ],
-   "bytes": 58629,
-   "gz": 13096,
-   "hash": "bf6f7e47df37277b"
+   "bytes": 58623,
+   "gz": 13062,
+   "hash": "8d54c47967de48e9"
   },
   {
    "id": "chapter-ezr-8",
@@ -4761,9 +4761,9 @@
    "books": [
     "hab"
    ],
-   "bytes": 100592,
-   "gz": 22293,
-   "hash": "a27b3fb3cf2f8f04"
+   "bytes": 100594,
+   "gz": 22256,
+   "hash": "15e43e3e8d1b0796"
   },
   {
    "id": "chapter-hab-2",
@@ -4772,9 +4772,9 @@
    "books": [
     "hab"
    ],
-   "bytes": 63594,
-   "gz": 15070,
-   "hash": "71239a0588dddd1e"
+   "bytes": 63276,
+   "gz": 14888,
+   "hash": "a65e9450acbcbf89"
   },
   {
    "id": "chapter-hab-3",
@@ -4783,9 +4783,9 @@
    "books": [
     "hab"
    ],
-   "bytes": 76820,
-   "gz": 17440,
-   "hash": "e143145fd51caa43"
+   "bytes": 76184,
+   "gz": 17244,
+   "hash": "bae60622e30cf954"
   },
   {
    "id": "chapter-heb-1",
@@ -5025,9 +5025,9 @@
    "books": [
     "hos"
    ],
-   "bytes": 67154,
-   "gz": 14870,
-   "hash": "ec1028c5be4e8205"
+   "bytes": 66836,
+   "gz": 14680,
+   "hash": "06a4322964f8c701"
   },
   {
    "id": "chapter-hos-5",
@@ -6136,9 +6136,9 @@
    "books": [
     "jdt"
    ],
-   "bytes": 50266,
-   "gz": 11238,
-   "hash": "6d8cf2780e7e9e15"
+   "bytes": 50107,
+   "gz": 11087,
+   "hash": "7aa1033fe3284ada"
   },
   {
    "id": "chapter-jdt-13",
@@ -6158,9 +6158,9 @@
    "books": [
     "jdt"
    ],
-   "bytes": 53358,
-   "gz": 11250,
-   "hash": "a5129e8a736c4391"
+   "bytes": 53199,
+   "gz": 11081,
+   "hash": "3dfbaec40204043b"
   },
   {
    "id": "chapter-jdt-15",
@@ -6191,9 +6191,9 @@
    "books": [
     "jdt"
    ],
-   "bytes": 88657,
-   "gz": 24763,
-   "hash": "30aa7e7003bea282"
+   "bytes": 88658,
+   "gz": 24694,
+   "hash": "cb79260c2eac511d"
   },
   {
    "id": "chapter-jdt-3",
@@ -6224,9 +6224,9 @@
    "books": [
     "jdt"
    ],
-   "bytes": 53686,
-   "gz": 11791,
-   "hash": "d5548b409b889a66"
+   "bytes": 53368,
+   "gz": 11628,
+   "hash": "d4bb0ec3e5b4dca5"
   },
   {
    "id": "chapter-jdt-6",
@@ -6235,9 +6235,9 @@
    "books": [
     "jdt"
    ],
-   "bytes": 49737,
-   "gz": 11804,
-   "hash": "f93f5979a8e650bf"
+   "bytes": 49578,
+   "gz": 11633,
+   "hash": "9b90a7e07c3421e0"
   },
   {
    "id": "chapter-jdt-7",
@@ -6466,9 +6466,9 @@
    "books": [
     "jer"
    ],
-   "bytes": 73733,
-   "gz": 17399,
-   "hash": "916f56631c73f7e2"
+   "bytes": 73735,
+   "gz": 17385,
+   "hash": "7986050572f62fbe"
   },
   {
    "id": "chapter-jer-26",
@@ -6565,9 +6565,9 @@
    "books": [
     "jer"
    ],
-   "bytes": 60369,
-   "gz": 13151,
-   "hash": "6056450c443ba469"
+   "bytes": 60370,
+   "gz": 13125,
+   "hash": "7924cabf327cb657"
   },
   {
    "id": "chapter-jer-34",
@@ -6664,9 +6664,9 @@
    "books": [
     "jer"
    ],
-   "bytes": 36386,
-   "gz": 7507,
-   "hash": "fd5f28abe1b0e9bb"
+   "bytes": 36387,
+   "gz": 7497,
+   "hash": "1638f2a363d6e7e9"
   },
   {
    "id": "chapter-jer-42",
@@ -6774,9 +6774,9 @@
    "books": [
     "jer"
    ],
-   "bytes": 113483,
-   "gz": 27203,
-   "hash": "8e68ff97f71f8ff3"
+   "bytes": 113484,
+   "gz": 27178,
+   "hash": "84dcc3fbf0a57e86"
   },
   {
    "id": "chapter-jer-51",
@@ -7170,9 +7170,9 @@
    "books": [
     "job"
    ],
-   "bytes": 245401,
-   "gz": 70149,
-   "hash": "4876e701041f325c"
+   "bytes": 245402,
+   "gz": 70092,
+   "hash": "50898af2c7c759aa"
   },
   {
    "id": "chapter-job-10",
@@ -7434,9 +7434,9 @@
    "books": [
     "job"
    ],
-   "bytes": 141057,
-   "gz": 39542,
-   "hash": "62cf1ca0ad86115e"
+   "bytes": 141058,
+   "gz": 39471,
+   "hash": "6d77fda830b9e131"
   },
   {
    "id": "chapter-job-32",
@@ -7456,9 +7456,9 @@
    "books": [
     "job"
    ],
-   "bytes": 121571,
-   "gz": 33462,
-   "hash": "b1b371ee746f8423"
+   "bytes": 121574,
+   "gz": 33447,
+   "hash": "fa961e3e4b699c3d"
   },
   {
    "id": "chapter-job-34",
@@ -7522,9 +7522,9 @@
    "books": [
     "job"
    ],
-   "bytes": 77567,
-   "gz": 21337,
-   "hash": "0d05ce20cefb73a6"
+   "bytes": 77568,
+   "gz": 21298,
+   "hash": "288a508dd3f35576"
   },
   {
    "id": "chapter-job-4",
@@ -7566,9 +7566,9 @@
    "books": [
     "job"
    ],
-   "bytes": 83235,
-   "gz": 21260,
-   "hash": "52e5a0ecea8628a8"
+   "bytes": 83237,
+   "gz": 21188,
+   "hash": "e4881b1e07ae4180"
   },
   {
    "id": "chapter-job-5",
@@ -8138,9 +8138,9 @@
    "books": [
     "ki1"
    ],
-   "bytes": 92419,
-   "gz": 21235,
-   "hash": "15a8caa3f01e4134"
+   "bytes": 92102,
+   "gz": 21047,
+   "hash": "7a78acd00ab3593e"
   },
   {
    "id": "chapter-ki1-7",
@@ -8468,9 +8468,9 @@
    "books": [
     "lam"
    ],
-   "bytes": 105726,
-   "gz": 30583,
-   "hash": "fa55264430ae79d2"
+   "bytes": 105567,
+   "gz": 30376,
+   "hash": "d65660e13ac6a0e4"
   },
   {
    "id": "chapter-lam-3",
@@ -8710,9 +8710,9 @@
    "books": [
     "lev"
    ],
-   "bytes": 108265,
-   "gz": 22415,
-   "hash": "2005fe01255e503d"
+   "bytes": 108106,
+   "gz": 22228,
+   "hash": "1708e47cf34f5895"
   },
   {
    "id": "chapter-lev-27",
@@ -8721,9 +8721,9 @@
    "books": [
     "lev"
    ],
-   "bytes": 60000,
-   "gz": 11381,
-   "hash": "90c351f84e76f64e"
+   "bytes": 59841,
+   "gz": 11213,
+   "hash": "38cf44f34e3c77e0"
   },
   {
    "id": "chapter-lev-3",
@@ -8776,9 +8776,9 @@
    "books": [
     "lev"
    ],
-   "bytes": 73954,
-   "gz": 15091,
-   "hash": "d7d9cbe54550ed33"
+   "bytes": 73636,
+   "gz": 14866,
+   "hash": "c1c5917d525f2691"
   },
   {
    "id": "chapter-lev-8",
@@ -8787,9 +8787,9 @@
    "books": [
     "lev"
    ],
-   "bytes": 70480,
-   "gz": 14030,
-   "hash": "2cc46f1e6f35d934"
+   "bytes": 70321,
+   "gz": 13840,
+   "hash": "86132fe1994151da"
   },
   {
    "id": "chapter-lev-9",
@@ -8875,9 +8875,9 @@
    "books": [
     "luk"
    ],
-   "bytes": 46962,
-   "gz": 12739,
-   "hash": "34182f1e57c3bfcd"
+   "bytes": 46964,
+   "gz": 12742,
+   "hash": "468bc68257bfec3d"
   },
   {
    "id": "chapter-luk-16",
@@ -9106,9 +9106,9 @@
    "books": [
     "mac1"
    ],
-   "bytes": 57276,
-   "gz": 10411,
-   "hash": "5230afeff5b8b639"
+   "bytes": 57117,
+   "gz": 10257,
+   "hash": "a2f06201b8d9c272"
   },
   {
    "id": "chapter-mac1-13",
@@ -9227,9 +9227,9 @@
    "books": [
     "mac1"
    ],
-   "bytes": 44509,
-   "gz": 8249,
-   "hash": "cb9f2f2ecc323254"
+   "bytes": 44350,
+   "gz": 8073,
+   "hash": "8ba4d4c20a80db26"
   },
   {
    "id": "chapter-mac1-9",
@@ -9238,9 +9238,9 @@
    "books": [
     "mac1"
    ],
-   "bytes": 72302,
-   "gz": 13773,
-   "hash": "e67bb5438344379e"
+   "bytes": 72143,
+   "gz": 13601,
+   "hash": "3eb2fbf87a1e0462"
   },
   {
    "id": "chapter-mac2-1",
@@ -9249,9 +9249,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 56365,
-   "gz": 11250,
-   "hash": "9f6be23ca1c874f9"
+   "bytes": 56206,
+   "gz": 11084,
+   "hash": "48a17a998a47b413"
   },
   {
    "id": "chapter-mac2-10",
@@ -9260,9 +9260,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 56084,
-   "gz": 10353,
-   "hash": "a2c74adf53c2a772"
+   "bytes": 55925,
+   "gz": 10197,
+   "hash": "623c7a7ae972f482"
   },
   {
    "id": "chapter-mac2-11",
@@ -9315,9 +9315,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 45270,
-   "gz": 10185,
-   "hash": "7f0a7f4033f73563"
+   "bytes": 45111,
+   "gz": 10019,
+   "hash": "a699cce59a5ce986"
   },
   {
    "id": "chapter-mac2-2",
@@ -9326,9 +9326,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 52640,
-   "gz": 9807,
-   "hash": "486bfd75656aea8f"
+   "bytes": 52481,
+   "gz": 9637,
+   "hash": "22a9209b08ae103b"
   },
   {
    "id": "chapter-mac2-3",
@@ -9359,9 +9359,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 48380,
-   "gz": 8961,
-   "hash": "b608f422d5423283"
+   "bytes": 48221,
+   "gz": 8792,
+   "hash": "4a4ef25f43b7b929"
   },
   {
    "id": "chapter-mac2-6",
@@ -9370,9 +9370,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 58961,
-   "gz": 11140,
-   "hash": "1a820b1e987a2296"
+   "bytes": 58802,
+   "gz": 10982,
+   "hash": "8b7d2d72d2c25547"
   },
   {
    "id": "chapter-mac2-7",
@@ -9392,9 +9392,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 49295,
-   "gz": 9930,
-   "hash": "b2e64c97d6b38a6d"
+   "bytes": 49136,
+   "gz": 9772,
+   "hash": "0bc50676d4f2c706"
   },
   {
    "id": "chapter-mac2-9",
@@ -9403,9 +9403,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 58951,
-   "gz": 11732,
-   "hash": "add2f0e98c8c7bfc"
+   "bytes": 58792,
+   "gz": 11571,
+   "hash": "e5a5f4dd5192026f"
   },
   {
    "id": "chapter-mal-1",
@@ -9469,9 +9469,9 @@
    "books": [
     "mar"
    ],
-   "bytes": 88562,
-   "gz": 18625,
-   "hash": "d7fbf3fd203794e2"
+   "bytes": 88564,
+   "gz": 18604,
+   "hash": "f9b37da05d79f38d"
   },
   {
    "id": "chapter-mar-11",
@@ -9568,9 +9568,9 @@
    "books": [
     "mar"
    ],
-   "bytes": 72231,
-   "gz": 15348,
-   "hash": "aa781ab7fd495d4c"
+   "bytes": 72232,
+   "gz": 15338,
+   "hash": "0a723514165a6405"
   },
   {
    "id": "chapter-mar-5",
@@ -9601,9 +9601,9 @@
    "books": [
     "mar"
    ],
-   "bytes": 56155,
-   "gz": 10711,
-   "hash": "63f9fd56b6a163b4"
+   "bytes": 56157,
+   "gz": 10693,
+   "hash": "8eb8315780626310"
   },
   {
    "id": "chapter-mar-8",
@@ -9711,9 +9711,9 @@
    "books": [
     "mat"
    ],
-   "bytes": 86098,
-   "gz": 19397,
-   "hash": "90bc6ce185bf1b59"
+   "bytes": 86099,
+   "gz": 19405,
+   "hash": "d93bed910ac032a3"
   },
   {
    "id": "chapter-mat-17",
@@ -9843,9 +9843,9 @@
    "books": [
     "mat"
    ],
-   "bytes": 115613,
-   "gz": 27659,
-   "hash": "3c5f20b8582abd42"
+   "bytes": 115614,
+   "gz": 27620,
+   "hash": "dc94ee751ba9374e"
   },
   {
    "id": "chapter-mat-28",
@@ -10041,9 +10041,9 @@
    "books": [
     "nah"
    ],
-   "bytes": 62483,
-   "gz": 13667,
-   "hash": "31fcd48cdfc23ca5"
+   "bytes": 62165,
+   "gz": 13481,
+   "hash": "2904e32cab9d731d"
   },
   {
    "id": "chapter-neh-1",
@@ -10052,9 +10052,9 @@
    "books": [
     "neh"
    ],
-   "bytes": 101344,
-   "gz": 27183,
-   "hash": "3287afb9ea609c2f"
+   "bytes": 101339,
+   "gz": 27143,
+   "hash": "db9d756626a71a2d"
   },
   {
    "id": "chapter-neh-10",
@@ -10602,9 +10602,9 @@
    "books": [
     "pe1"
    ],
-   "bytes": 50376,
-   "gz": 13449,
-   "hash": "53706c9aad7959eb"
+   "bytes": 50377,
+   "gz": 13435,
+   "hash": "03a47179a2128b66"
   },
   {
    "id": "chapter-pe1-3",
@@ -10855,9 +10855,9 @@
    "books": [
     "pro"
    ],
-   "bytes": 91036,
-   "gz": 26770,
-   "hash": "fc5fdc04cf1aac4a"
+   "bytes": 91037,
+   "gz": 26701,
+   "hash": "5964798b5b74ff1e"
   },
   {
    "id": "chapter-pro-24",
@@ -11009,9 +11009,9 @@
    "books": [
     "pro"
    ],
-   "bytes": 181986,
-   "gz": 44485,
-   "hash": "90bb5aac68bc7bab"
+   "bytes": 181980,
+   "gz": 44405,
+   "hash": "f488857e2d4f88ae"
   },
   {
    "id": "chapter-pro-9",
@@ -11042,9 +11042,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 52545,
-   "gz": 12917,
-   "hash": "2ee8ae2b53883578"
+   "bytes": 52527,
+   "gz": 12870,
+   "hash": "21a1a87550e4e904"
   },
   {
    "id": "chapter-psa-100",
@@ -11163,9 +11163,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 44097,
-   "gz": 11978,
-   "hash": "87757d1ad9475761"
+   "bytes": 44067,
+   "gz": 11931,
+   "hash": "e21a38b0f839494a"
   },
   {
    "id": "chapter-psa-110",
@@ -11284,9 +11284,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 30917,
-   "gz": 7545,
-   "hash": "7b3cb57c816098d9"
+   "bytes": 30893,
+   "gz": 7492,
+   "hash": "4877728303e8037b"
   },
   {
    "id": "chapter-psa-120",
@@ -11405,9 +11405,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 27029,
-   "gz": 6874,
-   "hash": "ba144cc901d5bde4"
+   "bytes": 26973,
+   "gz": 6836,
+   "hash": "2a2e8565c06a1022"
   },
   {
    "id": "chapter-psa-130",
@@ -11526,9 +11526,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 35018,
-   "gz": 9183,
-   "hash": "ed5367e4a4e6464b"
+   "bytes": 34982,
+   "gz": 9155,
+   "hash": "cd68d25da428dcb9"
   },
   {
    "id": "chapter-psa-140",
@@ -11647,9 +11647,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 35594,
-   "gz": 9258,
-   "hash": "b38ca23ba2f2feb5"
+   "bytes": 35550,
+   "gz": 9206,
+   "hash": "bbfe2e2f79bca978"
   },
   {
    "id": "chapter-psa-150",
@@ -11658,9 +11658,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 31934,
-   "gz": 8757,
-   "hash": "906015601754bb46"
+   "bytes": 31935,
+   "gz": 8737,
+   "hash": "75a46d5bd2e6dc84"
   },
   {
    "id": "chapter-psa-151",
@@ -11680,9 +11680,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 64915,
-   "gz": 17011,
-   "hash": "a25bd4f111061866"
+   "bytes": 64897,
+   "gz": 16947,
+   "hash": "7fe5e67d9146f2f0"
   },
   {
    "id": "chapter-psa-17",
@@ -11691,9 +11691,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 51063,
-   "gz": 12792,
-   "hash": "b82753a4f58ff8fe"
+   "bytes": 51039,
+   "gz": 12747,
+   "hash": "1fc75c2123dfb1f4"
   },
   {
    "id": "chapter-psa-18",
@@ -11702,9 +11702,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 138642,
-   "gz": 37549,
-   "hash": "6a5791a7df778717"
+   "bytes": 138600,
+   "gz": 37424,
+   "hash": "105cd34490e1c143"
   },
   {
    "id": "chapter-psa-19",
@@ -11713,9 +11713,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 71926,
-   "gz": 18989,
-   "hash": "bad18066b87f9e9a"
+   "bytes": 71880,
+   "gz": 18928,
+   "hash": "440f2c288a55da91"
   },
   {
    "id": "chapter-psa-2",
@@ -11735,9 +11735,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 41985,
-   "gz": 9861,
-   "hash": "233ca6364b557667"
+   "bytes": 41961,
+   "gz": 9819,
+   "hash": "05a88576d32a3e31"
   },
   {
    "id": "chapter-psa-21",
@@ -11746,9 +11746,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 45273,
-   "gz": 13662,
-   "hash": "bfab68bee30c4ca7"
+   "bytes": 45255,
+   "gz": 13591,
+   "hash": "07276b7a4f9f323c"
   },
   {
    "id": "chapter-psa-22",
@@ -11757,9 +11757,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 72007,
-   "gz": 20046,
-   "hash": "853d6cbd197e8d0f"
+   "bytes": 71979,
+   "gz": 19951,
+   "hash": "166fabe9f3caccf3"
   },
   {
    "id": "chapter-psa-23",
@@ -11768,9 +11768,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 56079,
-   "gz": 16493,
-   "hash": "e54c53f1096cfae2"
+   "bytes": 56037,
+   "gz": 16386,
+   "hash": "794f5ea4cefcff4c"
   },
   {
    "id": "chapter-psa-24",
@@ -11779,9 +11779,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 50483,
-   "gz": 14410,
-   "hash": "612583fdfdfc11f3"
+   "bytes": 50453,
+   "gz": 14360,
+   "hash": "9e5cc822b7fed6f9"
   },
   {
    "id": "chapter-psa-25",
@@ -11790,9 +11790,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 67436,
-   "gz": 19273,
-   "hash": "87ce61b056b07464"
+   "bytes": 67384,
+   "gz": 19187,
+   "hash": "75c0d4ab2bf10d47"
   },
   {
    "id": "chapter-psa-26",
@@ -11801,9 +11801,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 53900,
-   "gz": 15556,
-   "hash": "2829e0bdd11a19a3"
+   "bytes": 53862,
+   "gz": 15445,
+   "hash": "efdb6da51e60a075"
   },
   {
    "id": "chapter-psa-27",
@@ -11812,9 +11812,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 59963,
-   "gz": 17761,
-   "hash": "e5f231b46f37c9f9"
+   "bytes": 59927,
+   "gz": 17678,
+   "hash": "fce9e08cf8b216d4"
   },
   {
    "id": "chapter-psa-28",
@@ -11823,9 +11823,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 44820,
-   "gz": 12790,
-   "hash": "77de9fba47e165a0"
+   "bytes": 44776,
+   "gz": 12720,
+   "hash": "1e664b94cf62aa1c"
   },
   {
    "id": "chapter-psa-29",
@@ -11834,9 +11834,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 57181,
-   "gz": 16557,
-   "hash": "09f2ca27236278fd"
+   "bytes": 57159,
+   "gz": 16477,
+   "hash": "325002540b833afe"
   },
   {
    "id": "chapter-psa-3",
@@ -11856,9 +11856,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 55034,
-   "gz": 16315,
-   "hash": "8da9ef5389516fe1"
+   "bytes": 55016,
+   "gz": 16230,
+   "hash": "f18fba192702b7b0"
   },
   {
    "id": "chapter-psa-31",
@@ -11867,9 +11867,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 71884,
-   "gz": 21550,
-   "hash": "46e25c3fe9936b5a"
+   "bytes": 71833,
+   "gz": 21453,
+   "hash": "8baf868a87c77e22"
   },
   {
    "id": "chapter-psa-32",
@@ -11878,9 +11878,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 57690,
-   "gz": 17034,
-   "hash": "25872618f88f2bb0"
+   "bytes": 57658,
+   "gz": 16944,
+   "hash": "aafc33272e42028e"
   },
   {
    "id": "chapter-psa-33",
@@ -11889,9 +11889,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 71882,
-   "gz": 20384,
-   "hash": "a3485673fd913777"
+   "bytes": 71858,
+   "gz": 20313,
+   "hash": "91b4b1299051c34c"
   },
   {
    "id": "chapter-psa-34",
@@ -11900,9 +11900,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 73241,
-   "gz": 21452,
-   "hash": "f638583d4879d40c"
+   "bytes": 73215,
+   "gz": 21340,
+   "hash": "83794c33b6e482fb"
   },
   {
    "id": "chapter-psa-35",
@@ -11911,9 +11911,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 73449,
-   "gz": 20343,
-   "hash": "8a02e525bf2e10b2"
+   "bytes": 73415,
+   "gz": 20243,
+   "hash": "e84275aa43044768"
   },
   {
    "id": "chapter-psa-36",
@@ -11922,9 +11922,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 53046,
-   "gz": 14998,
-   "hash": "bedb79a34401f99e"
+   "bytes": 53040,
+   "gz": 14920,
+   "hash": "2de40af17c7f86db"
   },
   {
    "id": "chapter-psa-37",
@@ -11933,9 +11933,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 98431,
-   "gz": 28022,
-   "hash": "f41aea15595fd70c"
+   "bytes": 98411,
+   "gz": 27950,
+   "hash": "6538cf95f2972fea"
   },
   {
    "id": "chapter-psa-38",
@@ -11944,9 +11944,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 59792,
-   "gz": 16625,
-   "hash": "73bccd352a219f83"
+   "bytes": 59723,
+   "gz": 16536,
+   "hash": "98ecdcfeddca1583"
   },
   {
    "id": "chapter-psa-39",
@@ -11955,9 +11955,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 55291,
-   "gz": 16808,
-   "hash": "ccc7b12d8b06def6"
+   "bytes": 55285,
+   "gz": 16722,
+   "hash": "e1b938ca558a1d37"
   },
   {
    "id": "chapter-psa-4",
@@ -11966,9 +11966,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 49644,
-   "gz": 14537,
-   "hash": "89b95cf74635cd56"
+   "bytes": 49608,
+   "gz": 14471,
+   "hash": "ab8b82fcc1d7e96e"
   },
   {
    "id": "chapter-psa-40",
@@ -11977,9 +11977,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 69417,
-   "gz": 20204,
-   "hash": "a72922394f9c6391"
+   "bytes": 69389,
+   "gz": 20115,
+   "hash": "672ea5153f4947ec"
   },
   {
    "id": "chapter-psa-41",
@@ -11988,9 +11988,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 46891,
-   "gz": 14052,
-   "hash": "408cf4fab170d286"
+   "bytes": 46879,
+   "gz": 13985,
+   "hash": "b0facb47cffde7c6"
   },
   {
    "id": "chapter-psa-42",
@@ -11999,9 +11999,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 59001,
-   "gz": 14814,
-   "hash": "626deebdd7197068"
+   "bytes": 58973,
+   "gz": 14779,
+   "hash": "a6a05b32ce7a3f2e"
   },
   {
    "id": "chapter-psa-43",
@@ -12010,9 +12010,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 38490,
-   "gz": 9617,
-   "hash": "259da3481ab8ac2a"
+   "bytes": 38465,
+   "gz": 9586,
+   "hash": "cd0634c977264f09"
   },
   {
    "id": "chapter-psa-44",
@@ -12021,9 +12021,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 70271,
-   "gz": 15818,
-   "hash": "1ac034ea1dc74c55"
+   "bytes": 70265,
+   "gz": 15787,
+   "hash": "bb4ccc58cda55c37"
   },
   {
    "id": "chapter-psa-45",
@@ -12032,9 +12032,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 99323,
-   "gz": 26775,
-   "hash": "86f67bdb5001a63a"
+   "bytes": 99309,
+   "gz": 26708,
+   "hash": "bd88e38ab603ee61"
   },
   {
    "id": "chapter-psa-46",
@@ -12076,9 +12076,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 79199,
-   "gz": 20276,
-   "hash": "1c0b6c35264baca6"
+   "bytes": 79183,
+   "gz": 20221,
+   "hash": "a9c88b5cc6e1dae1"
   },
   {
    "id": "chapter-psa-5",
@@ -12087,9 +12087,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 66114,
-   "gz": 19443,
-   "hash": "132267af9b1b8916"
+   "bytes": 66054,
+   "gz": 19315,
+   "hash": "1ae9509ae33e256d"
   },
   {
    "id": "chapter-psa-50",
@@ -12098,9 +12098,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 76563,
-   "gz": 19426,
-   "hash": "9fea3453e936cf94"
+   "bytes": 76549,
+   "gz": 19390,
+   "hash": "5f41026e83ced4c2"
   },
   {
    "id": "chapter-psa-51",
@@ -12120,9 +12120,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 47191,
-   "gz": 11607,
-   "hash": "bbaa5befffd66b67"
+   "bytes": 47177,
+   "gz": 11561,
+   "hash": "e5324a4d643c85a9"
   },
   {
    "id": "chapter-psa-53",
@@ -12208,9 +12208,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 55989,
-   "gz": 16525,
-   "hash": "87a1c5c7f1a69e89"
+   "bytes": 55935,
+   "gz": 16438,
+   "hash": "97f71e3e1d7191ec"
   },
   {
    "id": "chapter-psa-60",
@@ -12252,9 +12252,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 66499,
-   "gz": 16991,
-   "hash": "904c67ee4b6ef5c0"
+   "bytes": 66471,
+   "gz": 16924,
+   "hash": "2e57c971768758fd"
   },
   {
    "id": "chapter-psa-64",
@@ -12329,9 +12329,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 72659,
-   "gz": 21998,
-   "hash": "f0234b9f11d22fc9"
+   "bytes": 72575,
+   "gz": 21868,
+   "hash": "19f8453a5488f9c1"
   },
   {
    "id": "chapter-psa-70",
@@ -12450,9 +12450,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 56684,
-   "gz": 13821,
-   "hash": "50e57453625f8efa"
+   "bytes": 56654,
+   "gz": 13770,
+   "hash": "e114ebc8565c8a8e"
   },
   {
    "id": "chapter-psa-80",
@@ -12571,9 +12571,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 57936,
-   "gz": 15158,
-   "hash": "498caf2897d4b927"
+   "bytes": 57882,
+   "gz": 15109,
+   "hash": "1a05bebe7f95a1d8"
   },
   {
    "id": "chapter-psa-90",
@@ -12780,9 +12780,9 @@
    "books": [
     "rev"
    ],
-   "bytes": 31991,
-   "gz": 7745,
-   "hash": "e32bd99dbb60811d"
+   "bytes": 31992,
+   "gz": 7724,
+   "hash": "a40fdb897720e077"
   },
   {
    "id": "chapter-rev-18",
@@ -13440,9 +13440,9 @@
    "books": [
     "sa1"
    ],
-   "bytes": 43562,
-   "gz": 8110,
-   "hash": "184fd6866e455293"
+   "bytes": 43564,
+   "gz": 8099,
+   "hash": "ed221fa5755f8954"
   },
   {
    "id": "chapter-sa1-6",
@@ -13506,9 +13506,9 @@
    "books": [
     "sa2"
    ],
-   "bytes": 44450,
-   "gz": 10920,
-   "hash": "130bc5c94f5a414e"
+   "bytes": 44132,
+   "gz": 10736,
+   "hash": "d6de9958555c5908"
   },
   {
    "id": "chapter-sa2-11",
@@ -13528,9 +13528,9 @@
    "books": [
     "sa2"
    ],
-   "bytes": 67915,
-   "gz": 14228,
-   "hash": "54a1b19e59891ff2"
+   "bytes": 67597,
+   "gz": 14063,
+   "hash": "b797809f0901bc68"
   },
   {
    "id": "chapter-sa2-13",
@@ -13594,9 +13594,9 @@
    "books": [
     "sa2"
    ],
-   "bytes": 64975,
-   "gz": 13238,
-   "hash": "8f48519fcc8ef23b"
+   "bytes": 64816,
+   "gz": 12856,
+   "hash": "8354ffb5d814e531"
   },
   {
    "id": "chapter-sa2-19",
@@ -13660,9 +13660,9 @@
    "books": [
     "sa2"
    ],
-   "bytes": 67397,
-   "gz": 12431,
-   "hash": "13d1776873fb9d83"
+   "bytes": 67238,
+   "gz": 12252,
+   "hash": "6cf89393f2a24830"
   },
   {
    "id": "chapter-sa2-24",
@@ -13759,9 +13759,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 128391,
-   "gz": 30026,
-   "hash": "4925999e0b4bdc83"
+   "bytes": 128232,
+   "gz": 29865,
+   "hash": "f3e40df3c746ee97"
   },
   {
    "id": "chapter-sir-10",
@@ -13770,9 +13770,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 171259,
-   "gz": 45308,
-   "hash": "4f439f20e1c4b5cc"
+   "bytes": 171100,
+   "gz": 45083,
+   "hash": "764e7032e63aa94a"
   },
   {
    "id": "chapter-sir-11",
@@ -13781,9 +13781,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 160289,
-   "gz": 40228,
-   "hash": "cc990ac4a8fd6950"
+   "bytes": 159971,
+   "gz": 40025,
+   "hash": "c54fb1e643430199"
   },
   {
    "id": "chapter-sir-12",
@@ -13792,9 +13792,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 101796,
-   "gz": 22518,
-   "hash": "dd52721bd8b215e1"
+   "bytes": 101637,
+   "gz": 22298,
+   "hash": "59238907fcc7afc8"
   },
   {
    "id": "chapter-sir-13",
@@ -13803,9 +13803,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 104177,
-   "gz": 22851,
-   "hash": "735df479607fb407"
+   "bytes": 104018,
+   "gz": 22653,
+   "hash": "d441d6a65610c140"
   },
   {
    "id": "chapter-sir-14",
@@ -13814,9 +13814,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 158648,
-   "gz": 41132,
-   "hash": "79997632eca851ba"
+   "bytes": 158489,
+   "gz": 40898,
+   "hash": "fcc22c681ed18032"
   },
   {
    "id": "chapter-sir-15",
@@ -13825,9 +13825,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 133211,
-   "gz": 34139,
-   "hash": "800ab9c99f1aa110"
+   "bytes": 133052,
+   "gz": 33911,
+   "hash": "0cfda5e667ea8b04"
   },
   {
    "id": "chapter-sir-16",
@@ -13836,9 +13836,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 122658,
-   "gz": 28172,
-   "hash": "172daf8c31c5d8fa"
+   "bytes": 122499,
+   "gz": 27973,
+   "hash": "6fc2506e0c10b88e"
   },
   {
    "id": "chapter-sir-17",
@@ -13847,9 +13847,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 138948,
-   "gz": 34339,
-   "hash": "7196408fe6a5bfe7"
+   "bytes": 138789,
+   "gz": 34122,
+   "hash": "9e054c8aa07c61e8"
   },
   {
    "id": "chapter-sir-18",
@@ -13858,9 +13858,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 180359,
-   "gz": 48382,
-   "hash": "5d38abfda7714b6b"
+   "bytes": 180200,
+   "gz": 48163,
+   "hash": "c02e10d6479d40d6"
   },
   {
    "id": "chapter-sir-19",
@@ -13869,9 +13869,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 115450,
-   "gz": 24866,
-   "hash": "31ca977609be70c2"
+   "bytes": 115291,
+   "gz": 24685,
+   "hash": "4efa6f800b3bc034"
   },
   {
    "id": "chapter-sir-2",
@@ -13880,9 +13880,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 182259,
-   "gz": 50060,
-   "hash": "c2c34197f201c559"
+   "bytes": 181782,
+   "gz": 49866,
+   "hash": "f7f951a3d97d300d"
   },
   {
    "id": "chapter-sir-20",
@@ -13891,9 +13891,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 140524,
-   "gz": 35268,
-   "hash": "e1d9a5e6b750b99a"
+   "bytes": 140206,
+   "gz": 35057,
+   "hash": "2f14996d57fdeab5"
   },
   {
    "id": "chapter-sir-21",
@@ -13902,9 +13902,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 125401,
-   "gz": 30238,
-   "hash": "4a165f79a2dac1d7"
+   "bytes": 125083,
+   "gz": 29972,
+   "hash": "d9df2fd1850f32aa"
   },
   {
    "id": "chapter-sir-22",
@@ -13913,9 +13913,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 94677,
-   "gz": 20746,
-   "hash": "39d31435ed83ca2d"
+   "bytes": 94518,
+   "gz": 20564,
+   "hash": "6e699fe2df9c1497"
   },
   {
    "id": "chapter-sir-23",
@@ -13924,9 +13924,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 136922,
-   "gz": 34232,
-   "hash": "433390500388ff5f"
+   "bytes": 136604,
+   "gz": 34016,
+   "hash": "d1f46801b0f768cb"
   },
   {
    "id": "chapter-sir-24",
@@ -13935,9 +13935,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 132683,
-   "gz": 26998,
-   "hash": "35c75fa07a9c4138"
+   "bytes": 132524,
+   "gz": 26790,
+   "hash": "4fa56d1e7bb92225"
   },
   {
    "id": "chapter-sir-25",
@@ -13946,9 +13946,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 108555,
-   "gz": 21980,
-   "hash": "7f4c05886954bbc7"
+   "bytes": 108396,
+   "gz": 21776,
+   "hash": "02e5b8ce72f0e685"
   },
   {
    "id": "chapter-sir-26",
@@ -13957,9 +13957,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 80511,
-   "gz": 17891,
-   "hash": "5d9bfe58bdf802bb"
+   "bytes": 80193,
+   "gz": 17693,
+   "hash": "a6aad049dfead577"
   },
   {
    "id": "chapter-sir-27",
@@ -13968,9 +13968,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 140828,
-   "gz": 35532,
-   "hash": "39ccaf403203cdc2"
+   "bytes": 140669,
+   "gz": 35306,
+   "hash": "82a15828ccfdcbd8"
   },
   {
    "id": "chapter-sir-28",
@@ -13979,9 +13979,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 146082,
-   "gz": 36226,
-   "hash": "4b4a37790b2c0743"
+   "bytes": 145764,
+   "gz": 35977,
+   "hash": "b5203b39f49f1b1c"
   },
   {
    "id": "chapter-sir-29",
@@ -13990,9 +13990,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 103066,
-   "gz": 20641,
-   "hash": "c9654bbeb18dad4d"
+   "bytes": 102907,
+   "gz": 20438,
+   "hash": "dfb25bca4e223104"
   },
   {
    "id": "chapter-sir-3",
@@ -14001,9 +14001,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 134404,
-   "gz": 33867,
-   "hash": "72e3c38dac892adf"
+   "bytes": 134086,
+   "gz": 33648,
+   "hash": "50ee3512879ede3d"
   },
   {
    "id": "chapter-sir-30",
@@ -14012,9 +14012,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 101951,
-   "gz": 19478,
-   "hash": "9fbf84840f89f230"
+   "bytes": 101633,
+   "gz": 19289,
+   "hash": "e8c51eedb031d698"
   },
   {
    "id": "chapter-sir-31",
@@ -14023,9 +14023,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 134258,
-   "gz": 29545,
-   "hash": "1263bb5132b102a2"
+   "bytes": 134099,
+   "gz": 29358,
+   "hash": "e5035f3ba8fac108"
   },
   {
    "id": "chapter-sir-32",
@@ -14034,9 +14034,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 98420,
-   "gz": 19446,
-   "hash": "060614ea5fa3dbbf"
+   "bytes": 98261,
+   "gz": 19258,
+   "hash": "9af497ce58739070"
   },
   {
    "id": "chapter-sir-33",
@@ -14045,9 +14045,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 106433,
-   "gz": 20897,
-   "hash": "6926f362ba4022b1"
+   "bytes": 106274,
+   "gz": 20717,
+   "hash": "ccfd13371b2cc449"
   },
   {
    "id": "chapter-sir-34",
@@ -14056,9 +14056,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 116892,
-   "gz": 22361,
-   "hash": "f421c299683c0191"
+   "bytes": 116574,
+   "gz": 22135,
+   "hash": "5822f75716625939"
   },
   {
    "id": "chapter-sir-35",
@@ -14067,9 +14067,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 100374,
-   "gz": 20163,
-   "hash": "528880bb5862aeec"
+   "bytes": 100056,
+   "gz": 19952,
+   "hash": "6a5adbf2222949d7"
   },
   {
    "id": "chapter-sir-36",
@@ -14078,9 +14078,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 109562,
-   "gz": 20951,
-   "hash": "96d86c94692286ad"
+   "bytes": 109244,
+   "gz": 20731,
+   "hash": "c2784714f2119444"
   },
   {
    "id": "chapter-sir-37",
@@ -14089,9 +14089,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 131327,
-   "gz": 22914,
-   "hash": "49a5f391877390f1"
+   "bytes": 131009,
+   "gz": 22718,
+   "hash": "20566b2caa33a90c"
   },
   {
    "id": "chapter-sir-38",
@@ -14100,9 +14100,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 142957,
-   "gz": 33653,
-   "hash": "e49935320ca132ec"
+   "bytes": 142639,
+   "gz": 33441,
+   "hash": "ad0ad2e406ede0a2"
   },
   {
    "id": "chapter-sir-39",
@@ -14111,9 +14111,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 150617,
-   "gz": 33222,
-   "hash": "5774be662a04eb52"
+   "bytes": 150458,
+   "gz": 33031,
+   "hash": "bc7c08c4f05cf461"
   },
   {
    "id": "chapter-sir-4",
@@ -14122,9 +14122,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 173859,
-   "gz": 45415,
-   "hash": "5ff4fa96e10b9c91"
+   "bytes": 173541,
+   "gz": 45223,
+   "hash": "c3b4091bffefe3f9"
   },
   {
    "id": "chapter-sir-40",
@@ -14133,9 +14133,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 121726,
-   "gz": 24401,
-   "hash": "f3722934435f5f78"
+   "bytes": 121408,
+   "gz": 24195,
+   "hash": "27fbc3416e8fc435"
   },
   {
    "id": "chapter-sir-41",
@@ -14144,9 +14144,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 109825,
-   "gz": 19746,
-   "hash": "e3858039d6fd6bbf"
+   "bytes": 109507,
+   "gz": 19559,
+   "hash": "3c26dcc0bd62e062"
   },
   {
    "id": "chapter-sir-42",
@@ -14155,9 +14155,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 99281,
-   "gz": 19757,
-   "hash": "21ab0be07795f308"
+   "bytes": 98963,
+   "gz": 19576,
+   "hash": "88d116f960c9d0cd"
   },
   {
    "id": "chapter-sir-43",
@@ -14166,9 +14166,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 110676,
-   "gz": 19932,
-   "hash": "471fd46bf8a18f8c"
+   "bytes": 110517,
+   "gz": 19748,
+   "hash": "c4d93bb6ba131b72"
   },
   {
    "id": "chapter-sir-44",
@@ -14177,9 +14177,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 82299,
-   "gz": 15347,
-   "hash": "74fc056e80ff532e"
+   "bytes": 81981,
+   "gz": 15164,
+   "hash": "62640e1a001cc1e5"
   },
   {
    "id": "chapter-sir-45",
@@ -14188,9 +14188,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 90899,
-   "gz": 17507,
-   "hash": "856a74788e4b78f7"
+   "bytes": 90740,
+   "gz": 17279,
+   "hash": "88b26e0545fb75a7"
   },
   {
    "id": "chapter-sir-46",
@@ -14199,9 +14199,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 88541,
-   "gz": 15946,
-   "hash": "9be9f63bfa72ad73"
+   "bytes": 88382,
+   "gz": 15708,
+   "hash": "40975052b5a26d8c"
   },
   {
    "id": "chapter-sir-47",
@@ -14210,9 +14210,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 96507,
-   "gz": 19676,
-   "hash": "4e508942a2b9f073"
+   "bytes": 96348,
+   "gz": 19484,
+   "hash": "2e228070a836233b"
   },
   {
    "id": "chapter-sir-48",
@@ -14221,9 +14221,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 125479,
-   "gz": 30768,
-   "hash": "5361a9a4c9836984"
+   "bytes": 125161,
+   "gz": 30521,
+   "hash": "dcbd3ca757319ed0"
   },
   {
    "id": "chapter-sir-49",
@@ -14254,9 +14254,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 95620,
-   "gz": 17964,
-   "hash": "2970830ba70f5d87"
+   "bytes": 95461,
+   "gz": 17762,
+   "hash": "eecb84b2896f4203"
   },
   {
    "id": "chapter-sir-51",
@@ -14265,9 +14265,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 91898,
-   "gz": 17907,
-   "hash": "30276bfdf785a99c"
+   "bytes": 91580,
+   "gz": 17710,
+   "hash": "45088dc0e4331f59"
   },
   {
    "id": "chapter-sir-6",
@@ -14276,9 +14276,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 171711,
-   "gz": 42871,
-   "hash": "d028476e1d893596"
+   "bytes": 171393,
+   "gz": 42634,
+   "hash": "a0ffe20bafdc44aa"
   },
   {
    "id": "chapter-sir-7",
@@ -14287,9 +14287,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 144700,
-   "gz": 35173,
-   "hash": "1c6b2755b431c448"
+   "bytes": 144541,
+   "gz": 35012,
+   "hash": "20aa64a30f723530"
   },
   {
    "id": "chapter-sir-8",
@@ -14298,9 +14298,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 91356,
-   "gz": 21089,
-   "hash": "9c7e7b7f33f40cfd"
+   "bytes": 91197,
+   "gz": 20886,
+   "hash": "991d8988831bd223"
   },
   {
    "id": "chapter-sir-9",
@@ -14309,9 +14309,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 90270,
-   "gz": 21805,
-   "hash": "124616fed6996f75"
+   "bytes": 90111,
+   "gz": 21611,
+   "hash": "791b52345ffd57b4"
   },
   {
    "id": "chapter-sng-1",
@@ -14496,9 +14496,9 @@
    "books": [
     "tob"
    ],
-   "bytes": 50713,
-   "gz": 10705,
-   "hash": "83f4a4f63a642dd9"
+   "bytes": 50554,
+   "gz": 10550,
+   "hash": "7090f3fa51ac3309"
   },
   {
    "id": "chapter-tob-12",
@@ -14507,9 +14507,9 @@
    "books": [
     "tob"
    ],
-   "bytes": 124000,
-   "gz": 31688,
-   "hash": "0f0519b8b9e41348"
+   "bytes": 123841,
+   "gz": 31449,
+   "hash": "d3898c06192118f3"
   },
   {
    "id": "chapter-tob-13",
@@ -14518,9 +14518,9 @@
    "books": [
     "tob"
    ],
-   "bytes": 60584,
-   "gz": 11574,
-   "hash": "b8a519bc3082cb38"
+   "bytes": 60425,
+   "gz": 11421,
+   "hash": "323f45f86f0e49ce"
   },
   {
    "id": "chapter-tob-14",
@@ -14584,9 +14584,9 @@
    "books": [
     "tob"
    ],
-   "bytes": 105624,
-   "gz": 27170,
-   "hash": "d23e90272abf9736"
+   "bytes": 105465,
+   "gz": 26982,
+   "hash": "d1aef082dedef2fe"
   },
   {
    "id": "chapter-tob-7",
@@ -14595,9 +14595,9 @@
    "books": [
     "tob"
    ],
-   "bytes": 61760,
-   "gz": 12898,
-   "hash": "6a9fdb547b414ca4"
+   "bytes": 61601,
+   "gz": 12747,
+   "hash": "c808e8b288470928"
   },
   {
    "id": "chapter-tob-8",
@@ -14606,9 +14606,9 @@
    "books": [
     "tob"
    ],
-   "bytes": 78713,
-   "gz": 17244,
-   "hash": "1ce50b5b92b866cd"
+   "bytes": 78554,
+   "gz": 17083,
+   "hash": "909d8b5588729e9f"
   },
   {
    "id": "chapter-tob-9",
@@ -14661,9 +14661,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 109128,
-   "gz": 27676,
-   "hash": "0b31e7ada2a142a4"
+   "bytes": 108810,
+   "gz": 27435,
+   "hash": "7ea57ca2a745acd3"
   },
   {
    "id": "chapter-wisdom-13",
@@ -14694,9 +14694,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 104336,
-   "gz": 23442,
-   "hash": "be382819898d05c5"
+   "bytes": 104177,
+   "gz": 23235,
+   "hash": "8a775a281caadf8e"
   },
   {
    "id": "chapter-wisdom-16",
@@ -14705,9 +14705,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 118070,
-   "gz": 27777,
-   "hash": "a3d24eb04e8ef2e2"
+   "bytes": 117752,
+   "gz": 27540,
+   "hash": "2b2328066492ed20"
   },
   {
    "id": "chapter-wisdom-17",
@@ -14727,9 +14727,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 88270,
-   "gz": 19435,
-   "hash": "75b2a0a2b70267db"
+   "bytes": 88111,
+   "gz": 19241,
+   "hash": "33f0e646a066c07e"
   },
   {
    "id": "chapter-wisdom-19",
@@ -14738,9 +14738,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 59530,
-   "gz": 12820,
-   "hash": "9e2b1f26b44e16e5"
+   "bytes": 59212,
+   "gz": 12648,
+   "hash": "3b747b5eabae3b84"
   },
   {
    "id": "chapter-wisdom-2",
@@ -14760,9 +14760,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 127255,
-   "gz": 33364,
-   "hash": "a38c4f70f4dff256"
+   "bytes": 126937,
+   "gz": 33098,
+   "hash": "608cc767a1244c3f"
   },
   {
    "id": "chapter-wisdom-4",
@@ -14771,9 +14771,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 124062,
-   "gz": 29055,
-   "hash": "d76704b4da21d4ce"
+   "bytes": 123744,
+   "gz": 28790,
+   "hash": "606e25e5efc5dafb"
   },
   {
    "id": "chapter-wisdom-5",
@@ -14782,9 +14782,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 143819,
-   "gz": 37995,
-   "hash": "983a430ecc2e45bd"
+   "bytes": 143501,
+   "gz": 37746,
+   "hash": "399ecb8fae1cd0f4"
   },
   {
    "id": "chapter-wisdom-6",
@@ -14804,9 +14804,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 174962,
-   "gz": 46174,
-   "hash": "db272824a27fe2ab"
+   "bytes": 174803,
+   "gz": 45944,
+   "hash": "38aec8691b8a8299"
   },
   {
    "id": "chapter-wisdom-8",
@@ -14815,9 +14815,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 102161,
-   "gz": 25807,
-   "hash": "bde4507e39884b79"
+   "bytes": 101684,
+   "gz": 25580,
+   "hash": "3bd7ef9f2fd6c774"
   },
   {
    "id": "chapter-wisdom-9",
@@ -14826,9 +14826,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 113184,
-   "gz": 26475,
-   "hash": "1f3374d27995c1fe"
+   "bytes": 112866,
+   "gz": 26268,
+   "hash": "43f1e1f422023cac"
   },
   {
    "id": "chapter-zec-1",
@@ -15024,9 +15024,9 @@
    "books": [
     "act"
    ],
-   "bytes": 1406553,
-   "gz": 371590,
-   "hash": "56ec428b96622242"
+   "bytes": 1406557,
+   "gz": 371049,
+   "hash": "0e5aa17edc7e5e3e"
   },
   {
    "id": "chapters-amo-1",
@@ -15112,9 +15112,9 @@
    "books": [
     "dan"
    ],
-   "bytes": 1202238,
-   "gz": 299068,
-   "hash": "9398d92dc2b78711"
+   "bytes": 1201603,
+   "gz": 298110,
+   "hash": "cd7131c4bde44471"
   },
   {
    "id": "chapters-de-1",
@@ -15134,9 +15134,9 @@
    "books": [
     "ecc"
    ],
-   "bytes": 482626,
-   "gz": 95352,
-   "hash": "fd726df96c7a18b9"
+   "bytes": 481990,
+   "gz": 94633,
+   "hash": "137303a4718514a2"
   },
   {
    "id": "chapters-eph-1",
@@ -15156,9 +15156,9 @@
    "books": [
     "est"
    ],
-   "bytes": 613122,
-   "gz": 114749,
-   "hash": "45a48a2201278f14"
+   "bytes": 612957,
+   "gz": 114473,
+   "hash": "d3e21bf8eb1a8a74"
   },
   {
    "id": "chapters-exo-1",
@@ -15178,9 +15178,9 @@
    "books": [
     "ezk"
    ],
-   "bytes": 3011631,
-   "gz": 561987,
-   "hash": "0355aebefa5c4a74"
+   "bytes": 3011633,
+   "gz": 561424,
+   "hash": "cdd015e49bb3f1a0"
   },
   {
    "id": "chapters-ezr-1",
@@ -15189,9 +15189,9 @@
    "books": [
     "ezr"
    ],
-   "bytes": 647536,
-   "gz": 145821,
-   "hash": "b52da4766318c3aa"
+   "bytes": 647353,
+   "gz": 145455,
+   "hash": "bc0ae6d657f5f0bf"
   },
   {
    "id": "chapters-gal-1",
@@ -15222,9 +15222,9 @@
    "books": [
     "hab"
    ],
-   "bytes": 241012,
-   "gz": 53464,
-   "hash": "62df23e7e9c3254c"
+   "bytes": 240060,
+   "gz": 53033,
+   "hash": "cf4042978e31f7fa"
   },
   {
    "id": "chapters-hag-1",
@@ -15255,9 +15255,9 @@
    "books": [
     "hos"
    ],
-   "bytes": 821122,
-   "gz": 154311,
-   "hash": "70ac227e102a0d46"
+   "bytes": 820804,
+   "gz": 153995,
+   "hash": "bef12f9e4afe8e3a"
   },
   {
    "id": "chapters-isa-1",
@@ -15299,9 +15299,9 @@
    "books": [
     "jdt"
    ],
-   "bytes": 957628,
-   "gz": 218375,
-   "hash": "cf693325a3e02a33"
+   "bytes": 956834,
+   "gz": 217297,
+   "hash": "b6d927822973591d"
   },
   {
    "id": "chapters-jer-1",
@@ -15310,9 +15310,9 @@
    "books": [
     "jer"
    ],
-   "bytes": 3858118,
-   "gz": 884416,
-   "hash": "dab24a36e916806d"
+   "bytes": 3806239,
+   "gz": 879484,
+   "hash": "efc4138a3d4481d9"
   },
   {
    "id": "chapters-jn1-1",
@@ -15365,9 +15365,9 @@
    "books": [
     "job"
    ],
-   "bytes": 4943901,
-   "gz": 1331359,
-   "hash": "5d4b99fdf9ef21d2"
+   "bytes": 4902248,
+   "gz": 1326702,
+   "hash": "0d760333051bd459"
   },
   {
    "id": "chapters-joh-1",
@@ -15420,9 +15420,9 @@
    "books": [
     "ki1"
    ],
-   "bytes": 1745962,
-   "gz": 404228,
-   "hash": "7a9c24f79de00c96"
+   "bytes": 1723397,
+   "gz": 402261,
+   "hash": "92bd51341b4f3da0"
   },
   {
    "id": "chapters-ki2-1",
@@ -15442,9 +15442,9 @@
    "books": [
     "lam"
    ],
-   "bytes": 521766,
-   "gz": 138700,
-   "hash": "7028e5b5889d74ba"
+   "bytes": 521607,
+   "gz": 138371,
+   "hash": "6dffa8184ea72d3f"
   },
   {
    "id": "chapters-lev-1",
@@ -15453,9 +15453,9 @@
    "books": [
     "lev"
    ],
-   "bytes": 2116807,
-   "gz": 416892,
-   "hash": "ee33a9f9b051dad2"
+   "bytes": 2116012,
+   "gz": 415425,
+   "hash": "dfdb2710c7807056"
   },
   {
    "id": "chapters-luk-1",
@@ -15464,9 +15464,9 @@
    "books": [
     "luk"
    ],
-   "bytes": 1320182,
-   "gz": 331981,
-   "hash": "9c03d10704174a3b"
+   "bytes": 1320184,
+   "gz": 331939,
+   "hash": "c40d0303fee2dd20"
   },
   {
    "id": "chapters-mac1-1",
@@ -15475,9 +15475,9 @@
    "books": [
     "mac1"
    ],
-   "bytes": 1004022,
-   "gz": 173550,
-   "hash": "31346fd95b83d795"
+   "bytes": 1003545,
+   "gz": 173027,
+   "hash": "099f4daf1361c14c"
   },
   {
    "id": "chapters-mac2-1",
@@ -15486,9 +15486,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 848482,
-   "gz": 150194,
-   "hash": "174749354869773c"
+   "bytes": 847210,
+   "gz": 148822,
+   "hash": "ceaf84666fc7e74d"
   },
   {
    "id": "chapters-mal-1",
@@ -15508,9 +15508,9 @@
    "books": [
     "mar"
    ],
-   "bytes": 1166941,
-   "gz": 230522,
-   "hash": "d1af939a46dd75df"
+   "bytes": 1166946,
+   "gz": 230363,
+   "hash": "048d128858724577"
   },
   {
    "id": "chapters-mat-1",
@@ -15519,9 +15519,9 @@
    "books": [
     "mat"
    ],
-   "bytes": 3331083,
-   "gz": 770688,
-   "hash": "5a49ceb08ebf1287"
+   "bytes": 3331085,
+   "gz": 769877,
+   "hash": "6e23b83b9ba130d5"
   },
   {
    "id": "chapters-mic-1",
@@ -15541,9 +15541,9 @@
    "books": [
     "nah"
    ],
-   "bytes": 203821,
-   "gz": 45791,
-   "hash": "c2ae80c72bb92773"
+   "bytes": 203503,
+   "gz": 45552,
+   "hash": "982bcdbf4d00821a"
   },
   {
    "id": "chapters-neh-1",
@@ -15552,9 +15552,9 @@
    "books": [
     "neh"
    ],
-   "bytes": 920461,
-   "gz": 213530,
-   "hash": "4f9a7068eb4593fb"
+   "bytes": 920456,
+   "gz": 213204,
+   "hash": "d1cb5bb8b34b2098"
   },
   {
    "id": "chapters-num-1",
@@ -15585,9 +15585,9 @@
    "books": [
     "pe1"
    ],
-   "bytes": 216974,
-   "gz": 51283,
-   "hash": "d520b22e59080671"
+   "bytes": 216975,
+   "gz": 51247,
+   "hash": "784b2ca858c73aee"
   },
   {
    "id": "chapters-pe2-1",
@@ -15629,9 +15629,9 @@
    "books": [
     "pro"
    ],
-   "bytes": 2854666,
-   "gz": 755790,
-   "hash": "42790caf64ca2f71"
+   "bytes": 2854661,
+   "gz": 754180,
+   "hash": "bcc20afc351631ae"
   },
   {
    "id": "chapters-psa-1",
@@ -15640,9 +15640,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 10766335,
-   "gz": 2651526,
-   "hash": "9a65645489774258"
+   "bytes": 10618480,
+   "gz": 2638271,
+   "hash": "6f7eea5798037a26"
   },
   {
    "id": "chapters-rev-1",
@@ -15651,9 +15651,9 @@
    "books": [
     "rev"
    ],
-   "bytes": 785311,
-   "gz": 162813,
-   "hash": "b9a820d6f19ecd56"
+   "bytes": 785312,
+   "gz": 162729,
+   "hash": "deb7395fb876c5ef"
   },
   {
    "id": "chapters-rom-1",
@@ -15684,9 +15684,9 @@
    "books": [
     "sa1"
    ],
-   "bytes": 1999908,
-   "gz": 365306,
-   "hash": "40c05dfbea2e026d"
+   "bytes": 1999910,
+   "gz": 364992,
+   "hash": "0113e3c26cf4de9e"
   },
   {
    "id": "chapters-sa2-1",
@@ -15695,9 +15695,9 @@
    "books": [
     "sa2"
    ],
-   "bytes": 1477153,
-   "gz": 271478,
-   "hash": "7e2065665248312e"
+   "bytes": 1451737,
+   "gz": 267956,
+   "hash": "af7eee0738c2ed8e"
   },
   {
    "id": "chapters-sir-1",
@@ -15706,9 +15706,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 6173146,
-   "gz": 1356095,
-   "hash": "754bf105e214bc54"
+   "bytes": 6161698,
+   "gz": 1346211,
+   "hash": "f8bd871601baab8c"
   },
   {
    "id": "chapters-sng-1",
@@ -15783,9 +15783,9 @@
    "books": [
     "tob"
    ],
-   "bytes": 1076106,
-   "gz": 244865,
-   "hash": "988ee36c00d0bd43"
+   "bytes": 1075152,
+   "gz": 243660,
+   "hash": "94669693de4e6a76"
   },
   {
    "id": "chapters-wisdom-1",
@@ -15794,9 +15794,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 2141537,
-   "gz": 514228,
-   "hash": "fcd756b660b376d4"
+   "bytes": 2138357,
+   "gz": 511352,
+   "hash": "d0236965a56d8fc5"
   },
   {
    "id": "chapters-zec-1",
@@ -16059,9 +16059,9 @@
     "enc-wisdom-1",
     "enc-wisdom-2"
    ],
-   "bytes": 28236997,
-   "gz": 7611471,
-   "hash": "f16b0fed07133b3c"
+   "bytes": 28237010,
+   "gz": 7611093,
+   "hash": "0624d95dc6085dc8"
   },
   {
    "id": "khelfa-1",
@@ -16098,9 +16098,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 457562,
-   "gz": 107943,
-   "hash": "547862b14804b5d6"
+   "bytes": 449484,
+   "gz": 108581,
+   "hash": "0b97b5a8c040505b"
   },
   {
    "id": "khelfa-3",
@@ -16115,9 +16115,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 354780,
-   "gz": 84143,
-   "hash": "964133733148b1d8"
+   "bytes": 345682,
+   "gz": 83970,
+   "hash": "5edd7da4c0495ee0"
   },
   {
    "id": "khelfa-4",
@@ -16145,9 +16145,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 386847,
-   "gz": 88829,
-   "hash": "68bbfd3ee99ca9b5"
+   "bytes": 377522,
+   "gz": 88846,
+   "hash": "7cd93c40af44ea82"
   },
   {
    "id": "khelfa-5",
@@ -16478,9 +16478,9 @@
     "jdt",
     "est"
    ],
-   "bytes": 2692612,
-   "gz": 714820,
-   "hash": "6839f20f94f29247"
+   "bytes": 2693154,
+   "gz": 714967,
+   "hash": "6681671198539851"
   },
   {
    "id": "sum-3",
@@ -16495,9 +16495,9 @@
     "wisdom",
     "sir"
    ],
-   "bytes": 2870377,
-   "gz": 751222,
-   "hash": "f9df7de3e0c270c1"
+   "bytes": 2893090,
+   "gz": 757201,
+   "hash": "ccd66bd909242c01"
   },
   {
    "id": "sum-4",
@@ -16525,9 +16525,9 @@
     "mac1",
     "mac2"
    ],
-   "bytes": 2492737,
-   "gz": 667494,
-   "hash": "530868437a4d6297"
+   "bytes": 2494501,
+   "gz": 668005,
+   "hash": "dfd1a35e92a5c23e"
   },
   {
    "id": "sum-5",
@@ -16824,9 +16824,9 @@
    "books": [
     "dan"
    ],
-   "bytes": 35248,
-   "gz": 5519,
-   "hash": "de6031ebb66f8bff"
+   "bytes": 52855,
+   "gz": 6119,
+   "hash": "3c55cdb8ddb3508a"
   },
   {
    "id": "vl-de",
@@ -16868,9 +16868,9 @@
    "books": [
     "est"
    ],
-   "bytes": 20507,
-   "gz": 3526,
-   "hash": "436f3f7531366e3b"
+   "bytes": 32731,
+   "gz": 4260,
+   "hash": "e37ae2258320dba9"
   },
   {
    "id": "vl-exo",
@@ -17352,9 +17352,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 292086,
-   "gz": 54257,
-   "hash": "4a68d8e34a7ed591"
+   "bytes": 295753,
+   "gz": 54419,
+   "hash": "890ddf5b7ad3b9b7"
   },
   {
    "id": "vl-rev",
@@ -17418,9 +17418,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 42742,
-   "gz": 4190,
-   "hash": "5248efc0dd21e631"
+   "bytes": 43606,
+   "gz": 4267,
+   "hash": "5b991bc30293cb22"
   },
   {
    "id": "vl-sng",
@@ -19137,6 +19137,160 @@
    "bytes": 11512,
    "gz": 2105,
    "hash": "5984de2db8812ba4"
+  },
+  {
+   "id": "fr-isa",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — سفر أشعياء",
+   "books": [
+    "isa"
+   ],
+   "bytes": 6801,
+   "gz": 1013,
+   "hash": "ecb0b4a0e29af7ee"
+  },
+  {
+   "id": "fr-jol",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — سفر يوئيل",
+   "books": [
+    "jol"
+   ],
+   "bytes": 1066,
+   "gz": 528,
+   "hash": "da5119b57b0d7f45"
+  },
+  {
+   "id": "fr-mat",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — إنجيل متى",
+   "books": [
+    "mat"
+   ],
+   "bytes": 263907,
+   "gz": 34903,
+   "hash": "424f1c476dbe2464"
+  },
+  {
+   "id": "fr-mar",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — إنجيل مرقس",
+   "books": [
+    "mar"
+   ],
+   "bytes": 365852,
+   "gz": 30997,
+   "hash": "7fbfdc0e461f4ba8"
+  },
+  {
+   "id": "fr-luk",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — إنجيل لوقا",
+   "books": [
+    "luk"
+   ],
+   "bytes": 201673,
+   "gz": 17807,
+   "hash": "a3abbd1158c8db58"
+  },
+  {
+   "id": "fr-joh",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — إنجيل يوحنا",
+   "books": [
+    "joh"
+   ],
+   "bytes": 522,
+   "gz": 400,
+   "hash": "1ed97a696f34c44e"
+  },
+  {
+   "id": "fr-act",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — أعمال الرسل",
+   "books": [
+    "act"
+   ],
+   "bytes": 25814,
+   "gz": 6391,
+   "hash": "42ebf97c52d79609"
+  },
+  {
+   "id": "fr-rom",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — رسالة بولس الرسول إلى أهل رومية",
+   "books": [
+    "rom"
+   ],
+   "bytes": 13495,
+   "gz": 3728,
+   "hash": "228cd274455762a2"
+  },
+  {
+   "id": "fr-gal",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — الرسالة إلى أهل غلاطية",
+   "books": [
+    "gal"
+   ],
+   "bytes": 444,
+   "gz": 358,
+   "hash": "8cd4c1f364047bef"
+  },
+  {
+   "id": "fr-ti1",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — رسالة بولس الرسول الأولى إلى تيموثاوس",
+   "books": [
+    "ti1"
+   ],
+   "bytes": 5335,
+   "gz": 1909,
+   "hash": "3c479264decf4c3e"
+  },
+  {
+   "id": "fr-ti2",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — رسالة بولس الرسول الثانية إلى تيموثاوس",
+   "books": [
+    "ti2"
+   ],
+   "bytes": 10349,
+   "gz": 2732,
+   "hash": "f272d80271a93bb8"
+  },
+  {
+   "id": "fr-heb",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — رسالة العبرانيين",
+   "books": [
+    "heb"
+   ],
+   "bytes": 3928,
+   "gz": 1331,
+   "hash": "bcbca29a8196026a"
+  },
+  {
+   "id": "fr-pe2",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — رسالة بطرس الثانية",
+   "books": [
+    "pe2"
+   ],
+   "bytes": 2815,
+   "gz": 1120,
+   "hash": "aa5abe8f77cbdb12"
+  },
+  {
+   "id": "fr-jn1",
+   "kind": "fathers",
+   "name": "اقتباسات الآباء — رسالة يوحنا الأولى",
+   "books": [
+    "jn1"
+   ],
+   "bytes": 18463,
+   "gz": 3830,
+   "hash": "3338fea4c52c956a"
   }
  ]
 }
