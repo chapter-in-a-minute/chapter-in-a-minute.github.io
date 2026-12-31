@@ -1298,6 +1298,10 @@
     loadCore().then(function () {
       return CU_FIRST_PAINT ? backgroundAdd().then(function () { CU_FIRST_PAINT = false; }) : null;
     }).then(function () {
+      /* ٣١ ديسمبر ٢٠٢٦: لو المستخدم غيّر الصفحة قبل ما loadCore يخلص، السلسلة القديمة
+         كانت بترسم الرئيسية فوق الصفحة الجديدة (العيب: #/bd بيفضل فيه محتوى الرئيسية).
+         بنتأكد إن المسار لسه هو نفسه قبل أي رسم. */
+      if ((location.hash || '#/').replace(/^#\/?/, '') !== h) return;
       if (!p.length) { OPEN_AXIS = null; homeView(); return; }
       if (p[0] === 'a' && p[1]) {
         OPEN_AXIS = +p[1]; OPEN_BOOK = null; homeView();
