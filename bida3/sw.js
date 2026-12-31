@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'bida3-20261231-145700';
+const BUILD = 'bida3-20261231-1510';
 const CACHE = 'bida3-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/bida3/';
 const HOME_HTML = HOME + 'index.html';
@@ -173,6 +173,7 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', 'aqtab.js?v=bida3-20261231-145700',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', 'bd-occ.css?v=bida3-20261229-1738',
+  'bd11.css?v=bida3-20261231-1510',
     'fonts/occ-amiri400.woff2', 'fonts/occ-amiri700.woff2', 'fonts/occ-ruqaa400.woff2',
   'fonts/occ-ruqaa700.woff2', 'fonts/occ-naskh.woff', 'fonts/occ-kufi.woff',
   'fonts/arefruqaa-arabic-700.woff2', 'fonts/cairo-arabic-700.woff2',
