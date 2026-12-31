@@ -376,6 +376,12 @@
       '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في العقيدة والبدع والهرطقات" aria-label="بحث">' +
       '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
     h += '<div id="sres"></div>';
+    h += '<div class="bd-intros">';
+    h += '<a class="bd-intro" href="#/intro"><span class="bd-ib"><b>مقدمة · البدعة والهرطقة والانشقاق</b>' +
+      '<small>أساس التصنيف: الفرق بينهما، وكيف نفحص تعليمًا قبل أن نحكم</small></span><span class="bg-go">›</span></a>';
+    h += '<a class="bd-intro bd-guidecard" href="#/guide"><span class="bd-ib"><b>دليل البدع والهرطقات</b>' +
+      '<small>القائمتين · الحقول الأربعة · التصنيف · المصادر الآبائية · الملاحظات المنهجية</small></span><span class="bg-go">›</span></a>';
+    h += '</div>';
     h += '<div class="bd-tabs" id="btabs">';
     (IDX.branches || []).forEach(function (b) {
       /* ٢١/١٢/٢٠٢٦: العدّاد يعكس اللي بيتعرض فعلًا — الأبواب اللي فيها بنود بس */
@@ -388,10 +394,6 @@
     });
     h += '</div>';
     h += '<div class="bd-bpanel" id="bpanel" hidden></div>';
-    h += '<a class="bd-intro" href="#/intro"><span class="bd-ib"><b>مقدمة · البدعة والهرطقة والانشقاق</b>' +
-      '<small>أساس التصنيف: الفرق بينهما، وكيف نفحص تعليمًا قبل أن نحكم</small></span><span class="bg-go">›</span></a>';
-    h += '<a class="bd-intro bd-guidecard" href="#/guide"><span class="bd-ib"><b>دليل البدع والهرطقات</b>' +
-      '<small>القائمتين · الحقول الأربعة · التصنيف · المصادر الآبائية · الملاحظات المنهجية</small></span><span class="bg-go">›</span></a>';
     h += '<footer class="foot">بدع وهرطقات — إشراف <span class="credit-name">القس تاوضروس ويصا</span><br>' +
       'الآيات بنص فان دايك · شواهد الآباء بمراجعها ومصادرها · التطبيق يعمل بدون إنترنت</footer>';
     return h;

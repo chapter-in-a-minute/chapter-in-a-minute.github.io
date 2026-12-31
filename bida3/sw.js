@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'bida3-20261231-1510';
+const BUILD = 'bida3-20261231-1530';
 const CACHE = 'bida3-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/bida3/';
 const HOME_HTML = HOME + 'index.html';
@@ -173,12 +173,12 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', 'aqtab.js?v=bida3-20261231-145700',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', 'bd-occ.css?v=bida3-20261229-1738',
-  'bd11.css?v=bida3-20261231-1510',
+  'bd11.css?v=bida3-20261231-1530',
     'fonts/occ-amiri400.woff2', 'fonts/occ-amiri700.woff2', 'fonts/occ-ruqaa400.woff2',
   'fonts/occ-ruqaa700.woff2', 'fonts/occ-naskh.woff', 'fonts/occ-kufi.woff',
   'fonts/arefruqaa-arabic-700.woff2', 'fonts/cairo-arabic-700.woff2',
   '/shared/ui/wheel.js?v=whl31-20261225-1225',
-  'app.js?v=bida3-m5-fd264afdae84', '/boot-guard.js', '/sw-boot.js?v=20261225-2340',
+  'app.js?v=bida3-20261231-1530', '/boot-guard.js', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1515', 'bd8.js?v=bida8-20261221-0600',
   'ch-notes.js?v=bida3-20261223-095337', 'orbs.js?v=bida3-orbs-320-20261227', '/vcons.css?v=1',
   'app.css', 'sakinah.css?v=bida3-20261220-2223', 'gold.css?v=bida3-20261220-2223', 'bid.css',
