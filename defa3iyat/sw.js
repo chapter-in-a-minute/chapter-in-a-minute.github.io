@@ -151,7 +151,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'defa3iyat-20261229-1738';
+const BUILD = 'defa3iyat-20261231-1125';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/defa3iyat/';
 const HOME_HTML = HOME + 'index.html';
@@ -166,7 +166,7 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',
-  'app.js?v=defa3iyat-20261229-1738', 'df-match.css?v=defa3iyat-20261229-1738', '/sw-boot.js?v=20261225-2340',
+  'app.js?v=defa3iyat-20261231-1125', 'df-match.css?v=defa3iyat-20261229-1738', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1225', 'dfis7.js?v=8', 'dfis8.js?v=10',
   'ch-notes.js?v=defa3iyat-20261223-095337',
   '/shared/ui/curtain.js?v=defa3iyat-20261223-231759', 'orbs.js?v=defa3iyat-20261229-1738',
@@ -176,7 +176,13 @@ const SHELL = [
   'data/verses.json', 'data/build.json', 'data/aq1.json', 'data/axis/1.json',
   'data/axis/2.json', 'data/axis/3.json', 'data/axis/4.json', 'data/axis/5.json',
   'data/axis/6.json', 'data/axis/7.json', 'data/axis/8.json', 'data/axis/9.json',
-  'data/axis/10.json', 'data/axis/11.json'
+  'data/axis/10.json', 'data/axis/11.json',
+  /* ٣١ ديسمبر ٢٠٢٦: المحاور ١٢–١٦ (الأديان والمقارنة · الأخلاق والمجتمع · الطوائف والشهود ·
+     الروحيات المعاصرة · الليتورجيا) كانت مش في قايمة التثبيت، فبتفشل أوفلاين من أول فتح. */
+  'data/axis/12.json', 'data/axis/13.json', 'data/axis/14.json', 'data/axis/15.json',
+  'data/axis/16.json',
+  /* فهرس البحث (٩٧٦ ك) — كان بيتحمّل أول مرة بس عند فتح البحث، فالبحث بيفشل أوفلاين قبل أول استخدام */
+  'data/search.json'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
 const DEFER = [];

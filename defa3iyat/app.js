@@ -380,7 +380,7 @@
       var it = b._items[id];
       if (!it) throw new Error('missing');
       try { localStorage.setItem('dfa.last', JSON.stringify({ b: bid, id: id, t: it.title, bn: b.name })); } catch (e) { }
-      var ref = b.name + (it.chapter ? ' · الإصحاح ' + it.chapter : '');
+      var ref = b.name + (String(it.chapter) === '0' ? ' · مقدمة السفر' : (it.chapter ? ' · الإصحاح ' + it.chapter : ''));
       var org = DF_ORIGIN;
       if (!org) {
         try { org = JSON.parse(sessionStorage.getItem('dfa.from') || 'null'); } catch (e) { org = null; }
@@ -436,7 +436,7 @@
             (v.note ? '<span class="df-vn">' + esc(v.note) + '</span>' : '') + '</div>';
         });
         h += '</div>';
-        if (it.chapter) {
+        if (it.chapter && String(it.chapter) !== '0') {
           h += '<a class="df-open" target="_blank" rel="noopener" aria-label="افتح الإصحاح في «إصحاح × دقيقة» — يفتح في تبويب جديد" title="يفتح في تبويب جديد" href="' + CHAP + bid + '/' + it.chapter + '">افتح الإصحاح في «إصحاح × دقيقة»' + DF_EXT + '</a>';
         }
         h += '</section>';
@@ -561,14 +561,18 @@
         if (seen[k]) return;
         seen[k] = 1; all.push(k);
       });
+      /* ٣١ ديسمبر ٢٠٢٦: بنود «مقدمة السفر» (الإصحاح ٠) كانت في البيانات وفي البحث بس،
+         ومفيش طريق ليها من صفحة السفر. بقت أول كارت في قايمة الإصحاحات. */
+      if (((map['0'] || []).length) && !seen['0']) { seen['0'] = 1; have['0'] = 1; all.unshift('0'); }
       var h = appbar(b.name, 'اختر الإصحاح', '#/v', toolsRow()) + '<div class="df-chs">';
       all.forEach(function (c) {
+        var lbl = (c === '0') ? 'مقدمة' : c;   /* ٣١ ديسمبر ٢٠٢٦: الإصحاح ٠ = مقدمة السفر */
         if (!have[c]) {
-          h += '<span class="df-ch df-ch-off"><b>' + c + '</b><span>قيد الإعداد</span></span>';
+          h += '<span class="df-ch df-ch-off"><b>' + lbl + '</b><span>قيد الإعداد</span></span>';
           return;
         }
         var n = (map[c] || []).length;
-        h += '<a class="df-ch" href="#/v/' + bid + '/' + c + '"><b>' + c + '</b><span>' + n + '</span></a>';
+        h += '<a class="df-ch" href="#/v/' + bid + '/' + c + '"><b>' + lbl + '</b><span>' + n + '</span></a>';
       });
       h += '</div>';
       var missing = all.filter(function (c) { return !have[c]; });
@@ -585,12 +589,14 @@
   function verseChapterView(bid, ch) {
     var b = BKC[bid];
     if (!b) { location.hash = '#/v'; return; }
-    VIEW.innerHTML = appbar(b.name, 'الإصحاح ' + ch, '#/v/' + bid, toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
+    /* ٣١ ديسمبر ٢٠٢٦: الإصحاح ٠ بيتعرض باسم «مقدمة السفر» مش «الإصحاح 0» */
+    var chLbl = (String(ch) === '0') ? 'مقدمة السفر' : 'الإصحاح ' + ch;
+    VIEW.innerHTML = appbar(b.name, chLbl, '#/v/' + bid, toolsRow()) + '<div class="df-load">جارٍ التحميل…</div>';
     bindChrome();
     Promise.all([bookData(bid), VERSES ? Promise.resolve(VERSES) : getJSON('data/verses.json')]).then(function (r) {
       VERSES = r[1]; mergeVerses();
       var ids = (VERSES[bid] || {})[ch] || [];
-      var h = appbar(b.name, 'الإصحاح ' + ch, '#/v/' + bid, toolsRow());
+      var h = appbar(b.name, chLbl, '#/v/' + bid, toolsRow());
       var chE = (b._chapters || []).filter(function (c) { return String(c.n) === String(ch); })[0];
       if (chE && chE.notice) h += '<div class="df-box">' + esc(chE.notice) + '</div>';
       h += '<div class="df-chap"><div class="df-btn-grid">';
@@ -602,7 +608,7 @@
       });
       if (!ids.length) h += '<div class="df-box">لا بنود مسجّلة في هذا الإصحاح.</div>';
       h += '</div></div>';
-      h += '<a class="df-open" target="_blank" rel="noopener" aria-label="افتح الإصحاح في «إصحاح × دقيقة» — يفتح في تبويب جديد" title="يفتح في تبويب جديد" href="' + CHAP + bid + '/' + ch + '">افتح الإصحاح في «إصحاح × دقيقة»' + DF_EXT + '</a>';
+      if (String(ch) !== '0') h += '<a class="df-open" target="_blank" rel="noopener" aria-label="افتح الإصحاح في «إصحاح × دقيقة» — يفتح في تبويب جديد" title="يفتح في تبويب جديد" href="' + CHAP + bid + '/' + ch + '">افتح الإصحاح في «إصحاح × دقيقة»' + DF_EXT + '</a>';
       VIEW.innerHTML = h;
       bindChrome();
     }).catch(function () {
