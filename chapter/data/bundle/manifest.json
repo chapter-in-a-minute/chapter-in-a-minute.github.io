@@ -1,6 +1,6 @@
 {
- "version": "d0868d80fab05a8b",
- "generated": "2026-12-31T09:20:45.979Z",
+ "version": "f59dddecd8ebf0fa",
+ "generated": "2026-12-31T09:56:11.119Z",
  "bundles": [
   {
    "id": "apbook-1",
@@ -17539,9 +17539,9 @@
    "books": [
     "act"
    ],
-   "bytes": 759363,
-   "gz": 25217,
-   "hash": "59806d90822aa207"
+   "bytes": 786011,
+   "gz": 35094,
+   "hash": "1b55b62061ba7241"
   },
   {
    "id": "vx-amo",
@@ -17715,9 +17715,9 @@
    "books": [
     "gal"
    ],
-   "bytes": 87542,
-   "gz": 5382,
-   "hash": "bbfee98a91e0a108"
+   "bytes": 87968,
+   "gz": 5705,
+   "hash": "125fea31f299c9a8"
   },
   {
    "id": "vx-gen",
@@ -17759,9 +17759,9 @@
    "books": [
     "heb"
    ],
-   "bytes": 289004,
-   "gz": 12546,
-   "hash": "beced81822855e9e"
+   "bytes": 292916,
+   "gz": 14372,
+   "hash": "3331729e872a6ca6"
   },
   {
    "id": "vx-hos",
@@ -17781,9 +17781,9 @@
    "books": [
     "isa"
    ],
-   "bytes": 432060,
-   "gz": 21528,
-   "hash": "2b539443c3b875d0"
+   "bytes": 438948,
+   "gz": 22489,
+   "hash": "bc2fc8c6927ae1fc"
   },
   {
    "id": "vx-jas",
@@ -17836,9 +17836,9 @@
    "books": [
     "jn1"
    ],
-   "bytes": 105849,
-   "gz": 5593,
-   "hash": "5fa2239a23f4ab43"
+   "bytes": 124691,
+   "gz": 9253,
+   "hash": "28e9d2af4586fd9d"
   },
   {
    "id": "vx-jn2",
@@ -17891,9 +17891,9 @@
    "books": [
     "joh"
    ],
-   "bytes": 936861,
-   "gz": 64667,
-   "hash": "987a388b8a396df1"
+   "bytes": 937365,
+   "gz": 64804,
+   "hash": "18ebc6d35d43ec40"
   },
   {
    "id": "vx-jol",
@@ -17902,9 +17902,9 @@
    "books": [
     "jol"
    ],
-   "bytes": 15896,
-   "gz": 1029,
-   "hash": "f54202a7c21bb806"
+   "bytes": 16954,
+   "gz": 1477,
+   "hash": "264e23b2bc5653ee"
   },
   {
    "id": "vx-jon",
@@ -17979,9 +17979,9 @@
    "books": [
     "luk"
    ],
-   "bytes": 1009132,
-   "gz": 41973,
-   "hash": "1514ef49d48c777c"
+   "bytes": 1212616,
+   "gz": 64639,
+   "hash": "aa98c8e3e1b8fd75"
   },
   {
    "id": "vx-mac1",
@@ -18023,9 +18023,9 @@
    "books": [
     "mar"
    ],
-   "bytes": 433351,
-   "gz": 13822,
-   "hash": "9399abad82b90ea9"
+   "bytes": 805103,
+   "gz": 49884,
+   "hash": "3c3481fcb78e3728"
   },
   {
    "id": "vx-mat",
@@ -18034,9 +18034,9 @@
    "books": [
     "mat"
    ],
-   "bytes": 735806,
-   "gz": 24109,
-   "hash": "865cb1b5db09f58e"
+   "bytes": 1004188,
+   "gz": 66639,
+   "hash": "d5daa0010ad34f07"
   },
   {
    "id": "vx-mic",
@@ -18111,9 +18111,9 @@
    "books": [
     "pe2"
    ],
-   "bytes": 48123,
-   "gz": 2343,
-   "hash": "c8f4b93b65cb6394"
+   "bytes": 50956,
+   "gz": 3340,
+   "hash": "e4838b6d11896c0d"
   },
   {
    "id": "vx-phm",
@@ -18177,9 +18177,9 @@
    "books": [
     "rom"
    ],
-   "bytes": 388652,
-   "gz": 21285,
-   "hash": "ed6cf83571d4d105"
+   "bytes": 402225,
+   "gz": 25962,
+   "hash": "79d81b9416a40d85"
   },
   {
    "id": "vx-rut",
@@ -18265,9 +18265,9 @@
    "books": [
     "ti1"
    ],
-   "bytes": 82293,
-   "gz": 4701,
-   "hash": "25332480f2a37929"
+   "bytes": 87693,
+   "gz": 6727,
+   "hash": "99a0e1eae9015da1"
   },
   {
    "id": "vx-ti2",
@@ -18276,9 +18276,9 @@
    "books": [
     "ti2"
    ],
-   "bytes": 56541,
-   "gz": 2999,
-   "hash": "5633ea2b656fee1f"
+   "bytes": 67095,
+   "gz": 5689,
+   "hash": "03ba7446ccd8e323"
   },
   {
    "id": "vx-tit",
