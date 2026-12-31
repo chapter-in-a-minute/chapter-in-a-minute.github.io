@@ -153,13 +153,14 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'khoulagy-20261229-1738';
+const BUILD = 'khoulagy-20261231-1120';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/khoulagy/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['khoulagy-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
+  '/shared/ui/curtain-wheels-off.js?v=cwo5-20261231-1140',
   './', 'index.html', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   '/shared/ui/reader.css?v=phase4-8', 'app.css?v=khoulagy-20261227-1440',

@@ -153,13 +153,14 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'kapsulat-20261230-2200';
+const BUILD = 'kapsulat-20261231-1120';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/kapsulat/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['kaps-', 'kapsulat-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['kaps-data-v1', 'media-kapsulat-2', 'sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
+  '/shared/ui/curtain-wheels-off.js?v=cwo5-20261231-1140',
   './', 'index.html', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/build-watch.js?v=20261226-1700', 'manifest.json', 'splash/1290x2796.png',

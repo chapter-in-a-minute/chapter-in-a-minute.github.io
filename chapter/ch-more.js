@@ -159,7 +159,11 @@
     ensureShell();
     FAB.hidden = false;
     fitFab();
+    /* ٣١ ديسمبر ٢٠٢٦: دواير التطبيقات (family-nav) بتتحط في نفس اللوحة — بنحتفظ بيها
+       وإحنا بنعيد بناء دواير إصحاح، وإلا كانت بتتمسح مع كل إعادة رسم. */
+    var keep = [].slice.call(PANEL.querySelectorAll(':scope > .fn-c'));
     PANEL.innerHTML = '';
+    for (var ki = 0; ki < keep.length; ki++) PANEL.appendChild(keep[ki]);
     var cols = specs.length <= 4 ? specs.length : (specs.length <= 6 ? 3 : 4);
     PANEL.style.gridTemplateColumns = 'repeat(' + cols + ', 58px)';
     for (var i = 0; i < specs.length; i++) {
@@ -261,7 +265,16 @@
     var n = 0, iv = setInterval(function () { refresh(); if (++n > 40) clearInterval(iv); }, 400);
     refresh();
     try {
-      var mo = new MutationObserver(function () { clearTimeout(moT); moT = setTimeout(refresh, 120); });
+      var mo = new MutationObserver(function (muts) {
+        /* تغييرات لوحتنا نفسها مش سبب لإعادة رسم — وإلا دخلنا في حلقة لا تنتهي */
+        var outside = false;
+        for (var mi = 0; mi < muts.length; mi++) {
+          var t = muts[mi].target;
+          if (!(FAB && FAB.contains(t))) { outside = true; break; }
+        }
+        if (!outside) return;
+        clearTimeout(moT); moT = setTimeout(refresh, 120);
+      });
       mo.observe(document.body, { childList: true, subtree: true });
     } catch (e) { }
     window.addEventListener('resize', function () { setTimeout(refresh, 100); }, { passive: true });

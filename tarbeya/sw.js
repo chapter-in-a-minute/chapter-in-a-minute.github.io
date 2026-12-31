@@ -2,7 +2,7 @@
    قبل كده كان التنقل شبكة-أولًا: كل فتحة أوفلاين كانت بتحاول الشبكة الأول (طلب فاشل)،
    وكل صفحة بتتحفظ باسم index.html — فـ questions-69.html كانت بتفتح الرئيسية أوفلاين،
    ولو اتفتحت مرة على النت كانت بتقلب كاش الرئيسية لصفحة الأسئلة. */
-var BUILD = 'tarbeya-20261231-1120';
+var BUILD = 'tarbeya-20261231-1350';
 /* ٢٧ ديسمبر ٢٠٢٦: اسم الكاش بقى مشتق من البيلد. كان ثابت 'td3-20261220-2203'،
    فكل نشر بيفضل يخدم نفس الكاش القديم والطالب عمره ما بيشوف تحديث.
    التنقّل زي ما هو (كاش-أول) — التغيير ده لوحده. */
@@ -19,7 +19,8 @@ var CORE = ['/vcons.css?v=1',
   '/v7.css?v=v7-20261220-1330', '/v7.js?v=v7-20261220-1330', '/sw-boot.js?v=20261225-2340',
   './manifest.webmanifest',
   './fonts/plex400.woff2', './fonts/plex700.woff2', './fonts/amiri700-ar.woff2',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png', "/boot-guard.js", "/update-pill.js", "/build-watch.js"];
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png', "/boot-guard.js", "/update-pill.js", "/build-watch.js",
+  "/shared/ui/family-nav.js", "/shared/ui/curtain-wheels-off.js", "/shared/ui/more-wheels.js"];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(V).then(function(c){

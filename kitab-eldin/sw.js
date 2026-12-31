@@ -149,13 +149,14 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'kitab-eldin-20261230-1350';
+const BUILD = 'kitab-eldin-20261231-1120';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/kitab-eldin/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['kd-', 'kitab-eldin-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
+  '/shared/ui/more-wheels.js?v=mw1-20261231-1125',
   './', 'index.html', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/kitab-eldin/assets/app.css', '/shared/pageturn.css?v=20261217-pt1',
