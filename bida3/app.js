@@ -778,8 +778,13 @@
   function bindSearch() {
     var q = document.getElementById('q'), clr = document.getElementById('sclr');
     if (!q) return;
-    q.addEventListener('input', function () { runSearch(q.value); });
-    if (clr) clr.addEventListener('click', function () { q.value = ''; runSearch(''); q.focus(); });
+    /* ٣١ ديسمبر ٢٠٢٦: زر × المسح كان مخفي دايمًا لأن .sbox.has مكانش بيتضاف.
+       دلوقتي بيظهر لما يكون فيه نص وبيرجع يختفي بعد المسح. */
+    var sb = q.closest ? q.closest('.sbox') : null;
+    var syncClear = function () { if (sb) sb.classList.toggle('has', !!String(q.value || '').trim()); };
+    q.addEventListener('input', function () { syncClear(); runSearch(q.value); });
+    if (clr) clr.addEventListener('click', function () { q.value = ''; syncClear(); runSearch(''); q.focus(); });
+    syncClear();
   }
 
   /* ---------------- top button ---------------- */

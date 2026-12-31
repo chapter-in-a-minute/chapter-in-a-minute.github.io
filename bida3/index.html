@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بدع وهرطقات — العقيدة والبدع والهرطقات والرد الأرثوذكسي</title>
 <meta name="description" content="بدع وهرطقات: العقيدة الأرثوذكسية، والبدع، والهرطقات في كل القرون — التعريف والتاريخ، والرد من الكتاب والآباء، وآيات فان دايك، وشواهد الآباء بمراجعها، والمجامع. تعمل بدون إنترنت.">
-<meta name="app-build" content="bida3-20261231-1530">
+<meta name="app-build" content="bida3-20261231-1600">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <script>
 (function(){try{
@@ -171,9 +171,33 @@ html body:not(#vc):not(#vc):not(#vc):not(#vc):not(#vc):not(#vc) .grid.two a.card
 <script src="aqtab.js?v=bida3-20261231-145700"></script>
 <link rel="stylesheet" href="/shared/ui/wheel.css?v=whl31-20261225-1225">
 <link rel="stylesheet" href="bd-occ.css?v=bida3-20261229-1738">
-<link rel="stylesheet" href="bd11.css?v=bida3-20261231-1530">
+<link rel="stylesheet" href="bd11.css?v=bida3-20261231-1600">
 <script src="/shared/ui/wheel.js?v=whl31-20261225-1225"></script>
-<script src="app.js?v=bida3-20261231-1530"></script>
+<script src="app.js?v=bida3-20261231-1600"></script>
+<script>
+/* ٣١ ديسمبر ٢٠٢٦ — إصلاح A+ / A−: كانوا بيغيّروا --fsn (متغيّر مش مستخدم في بدع)،
+   فمكانش فيه أي تكبير. دلوقتي بيغيّروا --fs نفسه اللي كل نص التطبيق بيتحجّم بيه،
+   وبيتخزّنوا في bida3.settings.fs عشان يفضلوا بعد إعادة الفتح. */
+(function () {
+  var MIN = 80, MAX = 200, STEP = 8;
+  function readS() { try { return JSON.parse(localStorage.getItem('bida3.settings') || '{}') || {}; } catch (e) { return {}; } }
+  function apply(delta) {
+    var s = readS(), f = parseInt(s.fs || 100, 10);
+    if (isNaN(f)) f = 100;
+    f = Math.max(MIN, Math.min(MAX, f + delta));
+    s.fs = f;
+    try { localStorage.setItem('bida3.settings', JSON.stringify(s)); } catch (e) { }
+    document.documentElement.style.setProperty('--fs', String(f));
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('#v7fp,#v7fm') : null;
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    apply(t.id === 'v7fp' ? STEP : -STEP);
+  }, true);
+})();
+</script>
 <script src="/boot-guard.js" defer></script>
 <script>
 /* تحديث ذاتي: لو في نسخة أحدث على السيرفر، الصفحة بترجع تحمّل نفسها مرة واحدة
