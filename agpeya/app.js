@@ -587,7 +587,8 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
   var COP_INLINE = false;
   /* ٣١ ديسمبر ٢٠٢٦ (أبونا): في «القطع» القطعة الفردية نصّها أسود والزوجية نبيتي،
      والختام القبطي بتاع كل قطعة بيتحط في مكانه جوه القطعة نفسها (مش كوم في آخر القسم)،
-     والختام العربي بيتشال لأنه ترجمة لنفس الختام القبطي. الختام بلون تالت. */
+     والختام العربي بيتشال لأنه ترجمة لنفس الختام القبطي. مفيش تلوين للقطع:
+     كل نص الصلاة أسود، وكل عبارة قبطية نبيتي (شوف app.css). */
   var CUT_MODE = false;
   var CUT_END = /(المجد للآب والابن والروح القدس|الآن وكل أوان)/;
   function cutParaHTML(txt, odd) {
@@ -602,11 +603,11 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     /* الختام القبطي في مكانه. لو القطعة أصلاً ملهاش ختام قبطي (زي قطعة العذراء في الغروب)
        بنسيب الختام العربي عشان مايتحذفش نص. */
     if (cops.length) {
-      cops.forEach(function (t) { html += ' <span class="qt-end qt-cop" lang="cop" dir="ltr">' + escT(t) + '</span>'; });
+      cops.forEach(function (t) { html += ' <span class="cop qt-cop" lang="cop" dir="ltr">' + escT(t) + '</span>'; });
     } else if (arabicEnd) {
-      html += ' <span class="qt-end">' + renderPara(arabicEnd) + '</span>';
+      html += ' <span class="qt-ar-end">' + renderPara(arabicEnd) + '</span>';
     }
-    return '<p class="qt ' + (odd ? 'qt-o' : 'qt-e') + '">' + html + '</p>';
+    return '<p class="qt">' + html + '</p>';
   }
   function parasHTML(blocks) {
     var h = '', cop = [];
