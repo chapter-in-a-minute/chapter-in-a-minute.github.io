@@ -2451,7 +2451,7 @@ const TABPRE = new Set();
 const VL_BOOKS = { jn1: 1, jn2: 1, jn3: 1 };
 const VL_LABEL = { bg: 'الخلفيات', def: 'الدفاعيات', aq: 'العقيدة', sh: 'شواهد', fa: 'آباء', tf: 'تفسير', kat: 'قطمارس' };
 const VL_ORDER = ['bg', 'def', 'aq', 'sh', 'fa', 'tf', 'kat'];
-const VL_MAXCHIPS = 3;   /* سقف الشيبس في الآية الواحدة — الباقي «+N» (طلب أبونا ٢١ ديسمبر ٢٠٢٦) */
+const VL_MAXCHIPS = 3;   /* ملغي ٣١ ديسمبر ٢٠٢٦ — مفيش سقف: كل الشيبات بتظهر (قرار أبونا). سايبينه عشان أي كود قديم بيشاور عليه */
 let VLDATA = null;
 /* ٢١ ديسمبر ٢٠٢٦: ملف روابط لكل سفر على حدة — تحميل خفيف على الطلب */
 const VLCACHE = Object.create(null);
@@ -2782,12 +2782,160 @@ function vOpenMore(b, n, vn, groups) {
         };
     });
 }
-const VCHIPS_DONE = Object.create(null);
-function vChipsMount(b, n) {
-    /* ٢٦ ديسمبر ٢٠٢٦: الرسمة التانية ما تعيدش تركيب الشرائح ولا تطلب الملفات تاني. */
+/* ---------- شيب الآيات — ٣١ ديسمبر ٢٠٢٦ (قرار أبونا) ----------
+   «عايز حجمها يصغر وكل الشيبات تظهر تحت الآية، والشيب اللي يضغط عليه فقط هو اللي يتفتح،
+    ويكون فيه زر رجوع بعد الفتح علشان نرجع للمكان تاني».
+   ١) كل الأنواع بتظهر شيب — مفيش سقف ولا «+N».
+   ٢) الضغط على شيب بيفتح بنوده هو بس، جوّه الآية نفسها (مش ورقة فوق الصفحة).
+   ٣) جوّه المفتوح زر «رجوع» بيقفل البنود ويرجّع القارئ لنفس موضعه.
+   الأسماء والترتيب زي ما هم (VL_ORDER · VL_LABEL) — مفيش أي تغيير في المحتوى. */
+const VCHIPS_DATA = Object.create(null);   /* vkey → { رقم الآية: [مجموعات] } */
+const VCHIPS_PEND = Object.create(null);
+function vChipsRender(b, n) {
     const vkey = b.id + '.' + n;
-    if (VCHIPS_DONE[vkey]) return;
-    VCHIPS_DONE[vkey] = 1;
+    const byVerse = VCHIPS_DATA[vkey];
+    if (!byVerse) return;
+    Object.keys(byVerse).forEach(function (vn) {
+        const groups = byVerse[vn] || [];
+        const p = document.getElementById('v' + vn);
+        if (!p || !groups.length) return;
+        /* في شاشة القراءة الجديدة الآية جوّه كارت (.hy-v) — الشيبات تحت الكارت مش جوّه الفقرة */
+        const host = (p.closest && p.closest('.hy-v')) || p;
+        if (host.querySelector('.vchips')) return;
+        const row = document.createElement('span');
+        row.className = 'vchips';
+        groups.forEach(function (g) {
+            const a = document.createElement('button');
+            a.type = 'button';
+            a.className = 'vchip vchip-' + g.t;
+            a.textContent = VL_LABEL[g.t] + ' ' + g.items.length;
+            a.setAttribute('aria-expanded', 'false');
+            a.onclick = function (e) { e.preventDefault(); e.stopPropagation(); vChipToggle(b, n, +vn, g, a, host); };
+            row.appendChild(a);
+        });
+        host.appendChild(row);
+    });
+}
+/* بنود الشيب — نفس عرض كل نوع زي ما كان في الورقة، بس جوّه الآية */
+function vChipRows(b, n, vn, g) {
+    const t = g.t;
+    if (t === 'bg') {
+        return g.items.map(function (it) {
+            const seg = String(it.id).split(':');
+            const kind = seg[3] || '', num = seg[4] || '';
+            const kname = kind === 'greek' ? 'كلمة يونانية' : (kind === 'hebrew' ? 'كلمة عبرانية' : 'خلفية');
+            const lbl = it.ti ? (it.ti + (num ? ' · ' + ar(num) : '')) : (kname + (num ? ' ' + ar(num) : ''));
+            return '<button type="button" class="vprow" data-vbg="' + esc(it.id) + '">' + esc(lbl) + '</button>';
+        }).join('');
+    }
+    if (t === 'sh') {
+        const list = [];
+        g.items.forEach(function (it) { (it.refs || []).forEach(function (r) { list.push(r); }); });
+        return list.map(function (r) {
+            const lbl = vBookName(r.b) + ' ' + ar(r.c) + ': ' + ar(r.v) + (r.e ? '-' + ar(r.e) : '');
+            return '<a class="vprow" href="#/b/' + esc(r.b) + '/' + esc(String(r.c)) + '">' + esc(lbl) + '</a>'
+                + '<p class="vstext" data-b="' + esc(r.b) + '" data-c="' + esc(String(r.c)) + '" data-v="' + esc(String(r.v)) + '" data-e="' + esc(String(r.e || '')) + '"></p>';
+        }).join('');
+    }
+    if (t === 'fa') {
+        return g.items.map(function (it) {
+            return '<button type="button" class="vprow" data-vtab="fathers" data-vti="' + esc(it.ti || '') + '">' + esc(it.ti || it.id) + '</button>';
+        }).join('');
+    }
+    if (t === 'tf') {
+        return g.items.map(function (it) {
+            return '<button type="button" class="vprow" data-vtab="tafsir" data-vti="' + esc(it.ti || '') + '">' + esc(it.ti || it.id) + '</button>';
+        }).join('');
+    }
+    if (t === 'kat') {
+        return g.items.map(function (it) {
+            return '<button type="button" class="vprow" data-vtab="readin" data-vti="' + esc(it.ti || '') + '">' + esc(it.ti || it.id) + '</button>';
+        }).join('');
+    }
+    /* دفاعيات / عقيدة: بنودهم عايشة في تطبيق تاني — بتفتح مكانها زي ما هي */
+    return g.items.map(function (it) {
+        const href = t === 'aq'
+            ? '../bida3/#/aq/i/' + encodeURIComponent(it.b) + '/' + encodeURIComponent(it.id)
+            : '/defa3iyat/#/i/' + encodeURIComponent(it.b || 'joh') + '/' + encodeURIComponent(it.id);
+        return '<a class="vprow" href="' + href + '">' + esc(it.ti || it.id) + '</a>';
+    }).join('');
+}
+function vChipWire(b, n, vn, g, panel) {
+    panel.querySelectorAll('[data-vbg]').forEach(function (btn) {
+        btn.onclick = function () {
+            const id = btn.getAttribute('data-vbg');
+            const tb = document.querySelector('[data-tab="bg"]');
+            if (tb) tb.click();
+            setTimeout(function () { vScrollToBg(id); }, 400);
+        };
+    });
+    panel.querySelectorAll('[data-vtab]').forEach(function (btn) {
+        btn.onclick = function () {
+            const tab = btn.getAttribute('data-vtab');
+            const ti = btn.getAttribute('data-vti') || '';
+            const it = (g.items.filter(function (x) { return String(x.ti || '') === ti; })[0]) || g.items[0];
+            if (tab === 'tafsir') { vOpenTabSimple(b, n, 'tf', it); return; }
+            if (tab === 'fathers') { vOpenTabSimple(b, n, 'fa', it); return; }
+            vOpenTabSimple(b, n, 'kat', it);
+        };
+    });
+    /* شواهد: نص فان دايك لكل شاهد — تحميل على الطلب مع كاش (٢١ ديسمبر ٢٠٢٦) */
+    panel.querySelectorAll('.vstext').forEach(function (el) {
+        const rb = el.getAttribute('data-b'), rc = el.getAttribute('data-c');
+        const rv = +el.getAttribute('data-v'), re = +el.getAttribute('data-e') || rv;
+        getShChapter(rb, rc).then(function (d) {
+            const ch = ((d || {})[rc]) || (((d || {})[rb] || {})[rc]) || {};
+            const vs = ch.v || [];
+            const pick = vs.filter(function (x) { return +x.n >= rv && +x.n <= re; });
+            if (!pick.length) return;
+            el.textContent = pick.map(function (x) { return String(x.t || ''); }).join(' ');
+        }).catch(function () { });
+    });
+}
+function vChipClose(host) {
+    const panel = host && host.querySelector('.vpanel');
+    if (!panel) return;
+    const chip = host.querySelector('.vchip.on');
+    const anchor = panel.__anchor;
+    panel.remove();
+    if (chip) { chip.classList.remove('on'); chip.setAttribute('aria-expanded', 'false'); }
+    /* الرجوع لنفس مكان القراءة: الشيب يرجع لنفس موضعه على الشاشة اللي كان عليه قبل الفتح */
+    if (chip && typeof anchor === 'number') {
+        const now = chip.getBoundingClientRect().top;
+        const d = Math.round(now - anchor);
+        if (d) setScrollY(getScrollY() + d);
+    }
+}
+function vChipToggle(b, n, vn, g, chip, host) {
+    const open = host.querySelector('.vpanel');
+    const same = !!(open && open.dataset.t === g.t);
+    if (open) {
+        const c = host.querySelector('.vchip.on');
+        if (c) { c.classList.remove('on'); c.setAttribute('aria-expanded', 'false'); }
+        open.remove();
+    }
+    if (same) return;   /* ضغطة تانية على نفس الشيب = قفل */
+    const panel = document.createElement('div');
+    panel.className = 'vpanel';
+    panel.dataset.t = g.t;
+    panel.__anchor = chip.getBoundingClientRect().top;
+    panel.innerHTML = '<div class="vpanel-h"><b>' + esc(VL_LABEL[g.t]) + ' — الآية ' + esc(ar(vn)) + '</b>'
+        + '<button type="button" class="vpanel-back">رجوع</button></div>'
+        + '<div class="vpanel-b">' + vChipRows(b, n, vn, g) + '</div>';
+    host.appendChild(panel);
+    chip.classList.add('on');
+    chip.setAttribute('aria-expanded', 'true');
+    const back = panel.querySelector('.vpanel-back');
+    if (back) back.onclick = function (e) { e.preventDefault(); e.stopPropagation(); vChipClose(host); };
+    vChipWire(b, n, vn, g, panel);
+}
+function vChipsMount(b, n) {
+    /* ٣١ ديسمبر ٢٠٢٦: البيانات بتتحفظ مرة واحدة لكل إصحاح، والرسم بيتكرر على أي DOM جديد
+       (شاشة القراءة بتعيد رسم نفسها عند تبديل التاب أو التنقّل). */
+    const vkey = b.id + '.' + n;
+    if (VCHIPS_DATA[vkey]) { vChipsRender(b, n); return; }
+    if (VCHIPS_PEND[vkey]) return;
+    VCHIPS_PEND[vkey] = 1;
     Promise.all([getVerseLinks(b.id), getXR(b.id), getVX(b.id)]).then(function (res) {
         const vl = res[0] || {}, xr = res[1] || {}, vx = res[2] || {};
         const ch = ((vl.chapters || {})[String(n)]) || {};
@@ -2806,44 +2954,15 @@ function vChipsMount(b, n) {
             (o.tafsir || []).forEach(x => put(vn, { t: 'tf', id: x.id, ti: x.ti, sec: x.sec }));
             (o.kat || []).forEach(x => put(vn, { t: 'kat', id: x.id, ti: x.ti }));
         });
-        Object.keys(byVerse).forEach(vn => {
-            const p = document.getElementById('v' + vn);
-            const items = byVerse[vn];
-            if (!p || !items.length || p.querySelector('.vchips')) return;
-            const groups = VL_ORDER.map(t => ({ t: t, items: items.filter(x => x.t === t) })).filter(g => g.items.length);
-            if (!groups.length) return;
-            const row = document.createElement('span');
-            row.className = 'vchips';
-            const shown = groups.length > VL_MAXCHIPS ? groups.slice(0, VL_MAXCHIPS - 1) : groups;
-            const rest = groups.length > VL_MAXCHIPS ? groups.slice(VL_MAXCHIPS - 1) : [];
-            const fire = (t, g) => {
-                if (t === 'def' || t === 'aq') { vOpenInTab(g.items[0], t); return; }
-                if (t === 'sh') { vOpenSh(b, n, vn, g.items); return; }
-                if (t === 'fa' || t === 'tf' || t === 'kat') { vOpenTabSimple(b, n, t, g.items[0]); return; }
-                vOpenSheet(b, n, vn, t, g.items);
-            };
-            shown.forEach(g => {
-                const a = document.createElement('button');
-                a.type = 'button';
-                a.className = 'vchip vchip-' + g.t;
-                a.textContent = VL_LABEL[g.t] + ' ' + g.items.length;
-                a.onclick = (e) => { e.preventDefault(); e.stopPropagation(); fire(g.t, g); };
-                row.appendChild(a);
-            });
-            if (rest.length) {
-                const m = document.createElement('button');
-                m.type = 'button';
-                m.className = 'vchip vchip-more';
-                /* ٢٥ ديسمبر ٢٠٢٦ (أبونا): «العدد أقل من الواقع» — كان بيعدّ الأنواع الباقية (٢) مش عناصرها (٧). */
-                m.textContent = '+' + ar(rest.reduce(function (n, g) { return n + g.items.length; }, 0));
-                m.setAttribute('aria-label', 'عناصر أخرى في الآية ' + ar(vn));
-                m.onclick = (e) => { e.preventDefault(); e.stopPropagation(); vOpenMore(b, n, vn, rest); };
-                row.appendChild(m);
-            }
-            p.appendChild(row);
+        const out = {};
+        Object.keys(byVerse).forEach(function (vn) {
+            const groups = VL_ORDER.map(t => ({ t: t, items: byVerse[vn].filter(x => x.t === t) })).filter(g => g.items.length);
+            if (groups.length) out[vn] = groups;
         });
-        if (!document.querySelector('.vchips')) delete VCHIPS_DONE[vkey];
-    }).catch(function () { delete VCHIPS_DONE[vkey]; });
+        VCHIPS_DATA[vkey] = out;
+        delete VCHIPS_PEND[vkey];
+        vChipsRender(b, n);
+    }).catch(function () { delete VCHIPS_PEND[vkey]; });
 }
 window.vChipsMount = vChipsMount;
 
@@ -3061,8 +3180,8 @@ function mountChapterReader(b, n, cnum, data, i, ch) {
 
 function bindVerseReader(b, n) {
     applyRead();
-    /* في شاشة القراءة الهجينة العمق كله في طبقات الآية، فشرائح الروابط مش بتتركّب */
-    if (!(window.CHHybrid && window.CHHybrid.live)) vChipsMount(b, n);
+    /* ٣١ ديسمبر ٢٠٢٦ (قرار أبونا): الشيبات بقت تتركّب في شاشة القراءة كمان — كلها، تحت الآية. */
+    vChipsMount(b, n);
     const lhb = document.getElementById('lhbtn');
     if (lhb) lhb.onclick = () => { lhIdx = (lhIdx + 1) % LHS.length; store.set('ekhah-lh.v2', lhIdx); applyRead(); lhb.innerHTML = lhLabel(); };
     const sndb = document.getElementById('sndbtn');
@@ -3654,6 +3773,8 @@ async function viewChapter(b, kIn, keepTab) {
     mountPlanStrip(b, n);
     /* كل التابّات جوّه سطح القراءة — مفيش تاب بيرجّع رأس التطبيق */
     mountChapterReader(b, n, cnum, data, i, ch);
+    /* شاشة القراءة بتبني الـDOM بتاعها جوه mountChapterReader — فالشيب بيتحط بعدها */
+    vChipsMount(b, n);
     const rb = document.getElementById('rd'); if (rb) rb.onclick = () => toggleReadDone();
     function toggleReadDone() {
         const a = read[b.id] || [];
