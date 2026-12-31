@@ -428,7 +428,26 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
          غير بعد التأكد إن الكاش فيه البيلد الجديد. الـreload اللي كان هنا كان بيحصل
          فور controllerchange، قبل ما الـSW الجديد يخلص تجهيز القشرة — فالصفحة ترجع
          تاني على النسخة القديمة وتضيّع فرصة التحديث الوحيدة في الفتحة. */
-      await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { try { r.update().catch(function(){}); } catch (e) { } return r; });
+      /* ٣١ ديسمبر ٢٠٢٦: الـSW الجذري بيتسجّل على صفحات البوابة بس.
+         قبل كده كان بيتسجّل على كل صفحة، فـ/sw.js (scope '/') كان بيمسك /katamares/
+         قبل ما SW التطبيق نفسه يتفعّل، والصفحة تقف على «بيحمّل بيانات اليوم» ٢٠ ثانية. */
+      var _hub = location.pathname === '/' || location.pathname === '/index.html' || location.pathname.indexOf('/apps/') === 0;
+      if (_hub) {
+        await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (r) { try { r.update().catch(function(){}); } catch (e) { } return r; });
+      } else {
+        /* خطة التنظيف: أي SW جذري (scriptURL ينتهي بـ/sw.js وscope '/') ماسك صفحة تطبيق → يتشال مرة واحدة.
+           كاش التطبيق نفسه مش بنلمسه — ده SW تاني خالص. */
+        try {
+          var _regs = await navigator.serviceWorker.getRegistrations();
+          for (var _i = 0; _i < _regs.length; _i++) {
+            var _r = _regs[_i], _w = _r.active || _r.waiting || _r.installing;
+            var _u = (_w && _w.scriptURL) || '';
+            var _sc = '';
+            try { _sc = new URL(_r.scope).pathname; } catch (_e) { }
+            if (_u.slice(-7) === '/sw.js' && _sc === '/') { try { await _r.unregister(); } catch (_e2) { } }
+          }
+        } catch (_e3) { }
+      }
     } catch (e) {}
   }
 })();

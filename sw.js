@@ -157,7 +157,7 @@ try { hadController = !!(self.registration && self.registration.active); } catch
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'personal-20261231-1434';
+const BUILD = 'personal-20261231-143943';
 const CACHE = 'hub-shell-' + BUILD + '-rev2';                    /* اسم الكاش = اسم البيلد */
 const HOME = '/';
 const HOME_HTML = HOME + 'index.html';
