@@ -864,9 +864,25 @@ function applyPrefs() {
     if (m) m.setAttribute('content', dark ? '#111716' : '#0f766e');
     const b = document.getElementById('tb');
     if (b) { b.textContent = ''; b.dataset.pref = theme; b.title = THEME_LBL[theme] || ''; b.setAttribute('aria-label', THEME_LBL[theme] || 'تغيير الوضع'); }
-    /* R2: سطح القراءة بيمشي على نفس وضع الصفحة (فاتح/داكن) */
-    const rh = document.querySelector('#brHost [data-reader]');
+    /* R2: سطح القراءة بيمشي على نفس وضع الصفحة (فاتح/داكن)
+       ٣١ ديسمبر ٢٠٢٦: عنصر القارئ نفسه هو #brHost وعليه data-reader، فالسلكتور القديم
+       (#brHost [data-reader] — عنصر جوه) ما كانش بيمسك حاجة، وزرار الوضع كان بيسيب القارئ فاتح. */
+    const rh = document.querySelector('#brHost[data-reader], #brHost [data-reader]');
     if (rh) rh.setAttribute('data-theme', dark ? 'dark' : 'light');
+}
+/* ٣١ ديسمبر ٢٠٢٦: القارئ بيحفظ وضعه بنفسه (تلقائي/فاتح/داكن) وبيرسمه من حالته هو،
+   فمجرد تغيير data-theme مش كفاية — لازم نغيّر حالته هو كمان من زراره، وإلا أول
+   إعادة رسم (تغيير حجم الخط مثلًا) بترجّعه لـ«تلقائي». */
+function syncReaderTheme() {
+    try {
+        const dark = theme === 'dark' || (theme === 'auto' && prefersDark());
+        const want = dark ? 'dark' : 'light';
+        const rh = document.querySelector('#brHost[data-reader], #brHost [data-reader]');
+        if (!rh) return;
+        if (rh.getAttribute('data-theme') === want) return;
+        const chip = rh.querySelector('[data-theme="' + want + '"]');
+        if (chip) chip.click();
+    } catch (e) { }
 }
 applyPrefs();
 if (window.matchMedia) { try { matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (theme === 'auto') applyPrefs(); }); } catch (e) { } }
@@ -877,6 +893,7 @@ function cycleTheme() {
     theme = dark ? 'light' : 'dark';
     applyPrefs();
     store.set('ekhah-theme.v1', theme);
+    syncReaderTheme();
 }
 
 // ---------- data ----------
@@ -2791,8 +2808,28 @@ function vOpenMore(b, n, vn, groups) {
    الأسماء والترتيب زي ما هم (VL_ORDER · VL_LABEL) — مفيش أي تغيير في المحتوى. */
 const VCHIPS_DATA = Object.create(null);   /* vkey → { رقم الآية: [مجموعات] } */
 const VCHIPS_PEND = Object.create(null);
+const VCHIPS_T = Object.create(null);
+/* الإصحاح اللي على الشاشة فعلًا — عشان مؤقّتات إصحاح قديم ما تحقنش شيبه في إصحاح تاني */
+function vChipsCurrent(b, n) {
+    try {
+        const m = String(location.hash || '').match(/#\/b\/([^\/]+)\/([^\/?]+)/);
+        if (!m) return true;
+        return m[1] === b.id && String(+m[2]) === String(+n);
+    } catch (e) { return true; }
+}
+/* ٣١ ديسمبر ٢٠٢٦: القارئ بيعيد بناء نفسه بعد ما المواد الإضافية توصل، وده كان بيشيل الشيبات
+   (قِسناها على اللايف: لاويين ١ طلعت صفر شيب، ويوحنا ١ طلعت ٧). فبعد ما البيانات تتكاش
+   بنعيد الرسم كام مرة على أول ثانيتين — والرسم نفسه بيرجع فورًا لو الشيبات موجودة. */
+function vChipsSchedule(b, n) {
+    const vkey = b.id + '.' + n;
+    (VCHIPS_T[vkey] || []).forEach(function (t) { clearTimeout(t); });
+    VCHIPS_T[vkey] = [300, 900, 2000, 3500].map(function (ms) {
+        return setTimeout(function () { vChipsRender(b, n); }, ms);
+    });
+}
 function vChipsRender(b, n) {
     const vkey = b.id + '.' + n;
+    if (!vChipsCurrent(b, n)) return;
     const byVerse = VCHIPS_DATA[vkey];
     if (!byVerse) return;
     Object.keys(byVerse).forEach(function (vn) {
@@ -2933,8 +2970,8 @@ function vChipsMount(b, n) {
     /* ٣١ ديسمبر ٢٠٢٦: البيانات بتتحفظ مرة واحدة لكل إصحاح، والرسم بيتكرر على أي DOM جديد
        (شاشة القراءة بتعيد رسم نفسها عند تبديل التاب أو التنقّل). */
     const vkey = b.id + '.' + n;
-    if (VCHIPS_DATA[vkey]) { vChipsRender(b, n); return; }
-    if (VCHIPS_PEND[vkey]) return;
+    if (VCHIPS_DATA[vkey]) { vChipsRender(b, n); vChipsSchedule(b, n); return; }
+    if (VCHIPS_PEND[vkey]) { vChipsSchedule(b, n); return; }
     VCHIPS_PEND[vkey] = 1;
     Promise.all([getVerseLinks(b.id), getXR(b.id), getVX(b.id)]).then(function (res) {
         const vl = res[0] || {}, xr = res[1] || {}, vx = res[2] || {};
@@ -2962,9 +2999,29 @@ function vChipsMount(b, n) {
         VCHIPS_DATA[vkey] = out;
         delete VCHIPS_PEND[vkey];
         vChipsRender(b, n);
+        vChipsSchedule(b, n);
     }).catch(function () { delete VCHIPS_PEND[vkey]; });
 }
 window.vChipsMount = vChipsMount;
+/* القارئ بيقول لنا كل مرة بيركّب نفسه — فالشيب بيركب معاه، مش قبل ما الـDOM النهائي يتبني */
+(function vChipsHook() {
+    function hook() {
+        var H = window.CHHybrid;
+        if (!H || typeof H.bind !== 'function' || H.__vcHooked) return false;
+        var orig = H.bind;
+        H.bind = function (host, ctx) {
+            var r = orig.apply(this, arguments);
+            try { if (ctx && ctx.b && ctx.n != null) vChipsMount(ctx.b, ctx.n); } catch (e) { }
+            return r;
+        };
+        H.__vcHooked = 1;
+        return true;
+    }
+    if (!hook()) {
+        var tries = 0;
+        (function again() { if (hook() || ++tries > 60) return; setTimeout(again, 50); })();
+    }
+})();
 
 function chapterTextBody(b, n, ch, data, i, kjvBook) {
     const kjvCh = (kjvBook && kjvBook[String(n)]) || null;
@@ -3120,6 +3177,15 @@ function mountChapterReader(b, n, cnum, data, i, ch) {
       font: function (pct) {
         zoom = Math.max(50, Math.min(200, Math.round(pct / 1.4)));
         applyZoom();
+      },
+      /* ٣١ ديسمبر ٢٠٢٦: لو غيّر الوضع من ورقة «إعدادات القراءة» جوه القارئ، التطبيق يتبعه
+         (أيقونة القمر فوق ووضع الصفحة كلها) — عشان ما يبقاش فيه وضعين متضاربين. */
+      theme: function (v) {
+        if (v !== 'dark' && v !== 'light') return;
+        if (theme === v) return;
+        theme = v;
+        applyPrefs();
+        store.set('ekhah-theme.v1', theme);
       }
     },
     captureScroll: true,
