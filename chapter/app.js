@@ -2555,6 +2555,22 @@ function getVX(bid) {
     VXCACHE[bid] = p;
     return p;
 }
+/* ٣١ ديسمبر ٢٠٢٦: بدل ما نحمّل vx-<سفر> كامل (١١٤ ك.ب لمتّى) عشان إصحاح واحد،
+   بنجيب vxc-<سفر>-<إصحاح> (٣–٤ ك.ب) وبنرجع للسفر الكامل لو الإصحاح مش موجود.
+   نفس الشكل الظاهر بالحرف — البيانات بس اللي بقت أصغر. */
+const VXCCACHE = Object.create(null);
+function getVXC(bid, n) {
+    if (!bid || n == null) return getVX(bid);
+    const key = bid + '.' + n;
+    if (VXCCACHE[key]) return Promise.resolve(VXCCACHE[key]);
+    const p = vBundleUrl('vxc-' + bid + '-' + n).then(u => fetchGzJSON(u)).then(function (d) {
+        if (d && d.chapters) { VXCCACHE[key] = d; return d; }
+        if (VXCCACHE[key] === p) delete VXCCACHE[key];
+        return getVX(bid);          /* fallback: الحزمة الكاملة */
+    }).catch(function () { return getVX(bid); });
+    VXCCACHE[key] = p;
+    return p;
+}
 function vChipHref(t, it) {
     if (t === 'aq') return '../bida3/#/aq/i/' + encodeURIComponent(it.b) + '/' + encodeURIComponent(it.id);
     if (t === 'def') return '/defa3iyat/#/i/' + encodeURIComponent(it.b || 'joh') + '/' + encodeURIComponent(it.id);
@@ -3022,7 +3038,7 @@ function vChipsMount(b, n) {
     vChipsWait(b, n);
     if (VCHIPS_PEND[vkey]) { vChipsSchedule(b, n); return; }
     VCHIPS_PEND[vkey] = 1;
-    Promise.all([getVerseLinks(b.id), getXR(b.id), getVX(b.id)]).then(function (res) {
+    Promise.all([getVerseLinks(b.id), getXR(b.id), getVXC(b.id, n)]).then(function (res) {
         const vl = res[0] || {}, xr = res[1] || {}, vx = res[2] || {};
         const ch = ((vl.chapters || {})[String(n)]) || {};
         const xch = ((xr.chapters || {})[String(n)]) || {};
