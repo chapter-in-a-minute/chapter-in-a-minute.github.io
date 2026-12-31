@@ -23,15 +23,25 @@ let missing = 0, total = 0;
    فالأداة كانت بتطلع files=0 — مانيفست فاضي، وده أسوأ من مانيفست قديم. */
 for (const name of ['FILES', 'LATE', 'REST', 'SHELL']) {
   for (const f of grab(name)) {
-    const clean = f.split('?')[0];
-    let p;
-    if (clean.startsWith('/')) p = path.join(process.cwd(), clean);
-    else p = path.join(appDir, clean === './' ? 'index.html' : clean);
+    /* ٣١ ديسمبر ٢٠٢٦: أي مدخل بينتهي بسلاش = مجلد، بيتحوّل لـindex.html بتاعه وياخد بصمة.
+       قبل كده كان بيتخطّى، فتغيير صفحة تطبيق مسجّل كـ/app/ مكانش بيتنقل من الكاش القديم.
+       وبنشيل الهاش كمان: '/app/#/today' مساره الفعلي '/app/'. */
+    const clean = f.split('?')[0].split('#')[0];
+    if (!clean) continue;
+    let p, key;
+    if (clean.startsWith('/')) {
+      let rel = clean.slice(1);
+      if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+      p = path.join(process.cwd(), rel);
+      key = clean;
+    } else {
+      let rel = clean === './' ? 'index.html' : clean;
+      if (rel.endsWith('/')) rel += 'index.html';
+      p = path.join(appDir, rel);
+      key = (prefix.endsWith('/') ? prefix : prefix + '/') + (clean === './' ? '' : clean);
+    }
     if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { missing++; continue; }
     const buf = fs.readFileSync(p);
-    let key;
-    if (clean.startsWith('/')) key = clean;
-    else key = (prefix.endsWith('/') ? prefix : prefix + '/') + (clean === './' ? '' : clean);
     files[key] = crypto.createHash('sha256').update(buf).digest('hex');
     total += buf.length;
   }
