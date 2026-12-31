@@ -136,7 +136,7 @@
     h += '<div class="aqt-head">' +
       '<img src="icons/icon-192.png" alt="" width="72" height="72">' +
       '<h1>عقيدتنا الأرثوذكسية</h1>' +
-      '<p>محاور العقيدة القبطية الأرثوذكسية — من الكتاب والآباء وكتّاب كنيستنا. وأبواب العقيدة الـ15 (585 بندًا) بقت في تطبيق الدفاعيات.</p>' +
+      '<p>محاور العقيدة القبطية الأرثوذكسية — من الكتاب والآباء وكتّاب كنيستنا، وأبواب العقيدة الـ15 (585 بندًا) تحتها.</p>' +
       '</div>';
     if (last && last.t && (last.b || last.id)) {
       var href = last.b ? ('#/aq/i/' + last.b + '/' + ea(last.k)) : ('#/aq/h/' + ea(last.id));
@@ -148,8 +148,8 @@
       '<button class="aqt-qb" type="button" data-aqgo="#/aq/v">' + I_BOOK + '<span>الآيات بحسب الأسفار</span></button>' +
       '<button class="aqt-qb" type="button" data-aqgo="#/aq/about">' + I_INFO + '<span>عن التطبيق</span></button>' +
       '</div>';
-    /* ٢١ ديسمبر ٢٠٢٦ (قرار أبونا): الـ٥٨٥ بندًا انتقلوا لتطبيق الدفاعيات قسم «العقيدة».
-       التاب بقى يعرض محاور العقيدة الـ٧٨ بس. ملفات data/aq/bab باقية في الريبو كنسخة احتياطية. */
+    /* ٣١ ديسمبر ٢٠٢٦ (قرار أبونا): الـ٥٨٥ بندًا رجعوا هنا — التاب بتاعهم. الأبواب الـ١٥
+       بتفتح من #/aq/b/<n>، والبنود من #/aq/i/<n>/<key> (نفس البيانات data/aq/bab). */
     h += '<div class="aqt-grid" id="aqgrid">';
     var byT = {}, order = [];
     (B3 || []).forEach(function (x) {
@@ -171,9 +171,13 @@
       });
     });
     h += '</div>';
-    h += '<a class="aqt-card aqt-moved" href="https://chapter-in-a-minute.github.io/defa3iyat/#/aq">' +
-      '<span class="aqt-num">585</span><span class="aqt-ct">أبواب العقيدة الـ15</span>' +
-      '<span class="aqt-cm">انتقلت إلى تطبيق الدفاعيات — افتحها من هناك</span></a>';
+    h += '<div class="aqt-th">أبواب العقيدة · ١٥ بابًا · 585 بندًا</div>';
+    h += '<div class="aqt-grid">';
+    BABS.forEach(function (b) {
+      h += '<a class="aqt-card" href="#/aq/b/' + b.id + '"><span class="aqt-num">' + b.n + '</span>' +
+        '<span class="aqt-ct">' + ea(b.title) + '</span></a>';
+    });
+    h += '</div>';
     h += '<a class="aqt-card aqt-spcard" href="#/aq/sproul"><span class="aqt-num">RC</span><span class="aqt-ct">آر سي سبرول</span><span class="aqt-cm">18 اقتباسًا مشتركة</span></a>';
     h += '<div class="aqt-foot">تم تصميم وتطوير هذا التطبيق تحت إشراف <span class="credit-name">القس تاوضروس ويصا</span> وهدفه مساعدة الكاهن والخادم في خدمتهم</div>';
     VIEW.classList.add('aqt');
