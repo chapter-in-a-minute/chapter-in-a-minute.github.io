@@ -433,6 +433,27 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
          قبل ما SW التطبيق نفسه يتفعّل، والصفحة تقف على «بيحمّل بيانات اليوم» ٢٠ ثانية. */
       var _hub = location.pathname === '/' || location.pathname === '/index.html' || location.pathname.indexOf('/apps/') === 0;
       if (_hub) {
+        /* ٣١ ديسمبر ٢٠٢٦: تراجع عن hub-sw — بنشيل أي تسجيل لـ/hub-sw.js، وبنمسح كاش
+           hub-shell-v1 بس. مش بنلمس hub-shell-<build> بتاع /sw.js ولا كاشات التطبيقات.
+           من غير أي انتظار: التنضيف بيمشي في الخلفية والتسجيل بيكمّل عادي. */
+        try {
+          if (navigator.serviceWorker.getRegistrations) {
+            navigator.serviceWorker.getRegistrations().then(function (rs) {
+              for (var _hi = 0; _hi < rs.length; _hi++) {
+                var _hw = rs[_hi].active || rs[_hi].waiting || rs[_hi].installing;
+                var _hu = (_hw && _hw.scriptURL) || '';
+                if (_hu.slice(-10) === '/hub-sw.js') { try { rs[_hi].unregister(); } catch (e) { } }
+              }
+            }).catch(function () { });
+          }
+          if (window.caches) {
+            caches.keys().then(function (ks) {
+              for (var _ci = 0; _ci < ks.length; _ci++) {
+                if (ks[_ci] === 'hub-shell-v1' || ks[_ci].indexOf('hub-shell-') === 0) { try { caches.delete(ks[_ci]); } catch (e) { } }
+              }
+            }).catch(function () { });
+          }
+        } catch (e) { }
         await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (r) { try { r.update().catch(function(){}); } catch (e) { } return r; });
       } else {
         /* خطة التنظيف: أي SW جذري (scriptURL ينتهي بـ/sw.js وscope '/') ماسك صفحة تطبيق → يتشال مرة واحدة.
