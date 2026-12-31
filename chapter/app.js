@@ -849,13 +849,6 @@ const applyZoom = () => { zoom = Math.min(200, Math.max(50, Math.round(zoom))); 
 lhVal = Math.round(lhVal * 20) / 20;   /* ٢٥ ديسمبر ٢٠٢٦: التباعد على شبكة البكرة (٠٫٠٥) */
 applyZoom();
 applyLh();   /* ٢٣ ديسمبر ٢٠٢٦: التباعد المحفوظ يتطبق مع أول رسم */
-/* ٣١ ديسمبر ٢٠٢٦: جسر ضبط الكتابة لزر «مزيد» العائم (الدواير) — الحجم والتباعد
-   بيتغيّروا من بكرة صغيرة جنب الدايرة، وبنفس دالتَي التطبيق ونفس الستور. */
-window.__chText = {
-    setZoom: function (v) { zoom = Number(v); applyZoom(); },
-    setLh: function (v) { lhVal = Number(v); applyLh(); },
-    get: function () { return { zoom: zoom, lh: lhVal }; }
-};
 
 // ---------- theme (auto / light / dark) ----------
 let theme = store.get('ekhah-theme.v1', 'auto');
@@ -2834,6 +2827,51 @@ function vChipsSchedule(b, n) {
         return setTimeout(function () { vChipsRender(b, n); }, ms);
     });
 }
+/* ٣١ ديسمبر ٢٠٢٦: الشيبات كانت بتظهر بعد ما الحزم توصل (٤ ثواني على اللايف)، وأبونا
+   بيفتح ويشوف آيات بدون شيبات فيفتكر إن مفيش آباء. فبقى الشيب بيتحط فورًا بحالة «بيتحمّل»
+   مع رسم الآيات، ويتستبدل بالحقيقي أول ما البيانات توصل. */
+function vChipsWaitCSS() {
+    if (document.getElementById('vcWaitCSS')) return;
+    try {
+        const st = document.createElement('style');
+        st.id = 'vcWaitCSS';
+        st.textContent = '.vchip-wait{opacity:.55;border-style:dashed;animation:vcPulse 1.1s ease-in-out infinite}'
+            + '@keyframes vcPulse{0%,100%{opacity:.35}50%{opacity:.75}}'
+            + '@media (prefers-reduced-motion: reduce){.vchip-wait{animation:none;opacity:.55}}';
+        document.head.appendChild(st);
+    } catch (e) { }
+}
+function vChipsWait(b, n) {
+    try {
+        if (!vChipsCurrent(b, n)) return;
+        vChipsWaitCSS();
+        const nodes = document.querySelectorAll('#vlist [data-vn], .hy-v [data-vn]');
+        const seen = [];
+        [].slice.call(nodes).forEach(function (p) {
+            const host = (p.closest && p.closest('.hy-v')) || p;
+            if (seen.indexOf(host) >= 0) return;   /* كارت واحد لكل آية، مهما كان فيه أكتر من عنصر بـdata-vn */
+            seen.push(host);
+            if (host.querySelector('.vchips')) return;
+            if (host.querySelector('.vchips-wait')) return;
+            const row = document.createElement('span');
+            row.className = 'vchips vchips-wait';
+            const sp = document.createElement('span');
+            sp.className = 'vchip vchip-wait';
+            sp.textContent = 'بيتحمّل…';
+            sp.setAttribute('aria-hidden', 'true');
+            row.appendChild(sp);
+            host.appendChild(row);
+        });
+    } catch (e) { }
+}
+function vChipsClearWait(b, n) {
+    try {
+        if (!vChipsCurrent(b, n)) return;
+        [].slice.call(document.querySelectorAll('.vchips-wait')).forEach(function (el) {
+            if (el.parentNode) el.parentNode.removeChild(el);
+        });
+    } catch (e) { }
+}
 function vChipsRender(b, n) {
     const vkey = b.id + '.' + n;
     if (!vChipsCurrent(b, n)) return;
@@ -2846,6 +2884,8 @@ function vChipsRender(b, n) {
         /* في شاشة القراءة الجديدة الآية جوّه كارت (.hy-v) — الشيبات تحت الكارت مش جوّه الفقرة */
         const host = (p.closest && p.closest('.hy-v')) || p;
         if (host.querySelector('.vchips')) return;
+        const w = host.querySelector('.vchips-wait');
+        if (w && w.parentNode) w.parentNode.removeChild(w);
         const row = document.createElement('span');
         row.className = 'vchips';
         groups.forEach(function (g) {
@@ -2859,6 +2899,7 @@ function vChipsRender(b, n) {
         });
         host.appendChild(row);
     });
+    vChipsClearWait(b, n);
 }
 /* بنود الشيب — نفس عرض كل نوع زي ما كان في الورقة، بس جوّه الآية */
 function vChipRows(b, n, vn, g) {
@@ -2978,6 +3019,7 @@ function vChipsMount(b, n) {
        (شاشة القراءة بتعيد رسم نفسها عند تبديل التاب أو التنقّل). */
     const vkey = b.id + '.' + n;
     if (VCHIPS_DATA[vkey]) { vChipsRender(b, n); vChipsSchedule(b, n); return; }
+    vChipsWait(b, n);
     if (VCHIPS_PEND[vkey]) { vChipsSchedule(b, n); return; }
     VCHIPS_PEND[vkey] = 1;
     Promise.all([getVerseLinks(b.id), getXR(b.id), getVX(b.id)]).then(function (res) {
@@ -3005,9 +3047,17 @@ function vChipsMount(b, n) {
         });
         VCHIPS_DATA[vkey] = out;
         delete VCHIPS_PEND[vkey];
+        /* ٣١ ديسمبر ٢٠٢٦: نجهّز بيانات الشيبات للإصحاح اللي بعده في الخلفية، عشان التنقّل يبقى فوري */
+        try {
+            if (window.syncPrefetch && +n < 200) {
+                setTimeout(function () {
+                    try { window.syncPrefetch('vx-' + b.id); } catch (e) { }
+                }, 2500);
+            }
+        } catch (e) { }
         vChipsRender(b, n);
         vChipsSchedule(b, n);
-    }).catch(function () { delete VCHIPS_PEND[vkey]; });
+    }).catch(function () { delete VCHIPS_PEND[vkey]; vChipsClearWait(b, n); });
 }
 window.vChipsMount = vChipsMount;
 /* القارئ بيقول لنا كل مرة بيركّب نفسه — فالشيب بيركب معاه، مش قبل ما الـDOM النهائي يتبني */
