@@ -1,6 +1,22 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261231-0810';
+var V = 'scripts-20261231-0815';
 var ASSETS = [
+  'data/scripts/est-12.json',
+  'data/scripts/jdg-1.json',
+  'data/scripts/jdg-2.json',
+  'data/scripts/jdg-3.json',
+  'data/scripts/jdg-4.json',
+  'data/scripts/jdg-5.json',
+  'data/scripts/jdg-6.json',
+  'data/scripts/jdg-7.json',
+  'data/scripts/job-20.json',
+  'data/scripts/luk-13.json',
+  'data/scripts/luk-14.json',
+  'data/scripts/rom-12.json',
+  'data/scripts/rom-13.json',
+  'data/scripts/rom-14.json',
+  'data/scripts/rom-15.json',
+  'data/scripts/rom-16.json',
   'data/scripts/est-10.json',
   'data/scripts/est-11.json',
   'data/scripts/ezk-38.json',
