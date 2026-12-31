@@ -76,7 +76,23 @@
   }
   window.__shield = { app: here, cachePrefixes: pref, storagePrefixes: storePref, reset: resetApp, version: 2 };
 
-  try { if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () { }); } } catch (e) { }
+  /* ٣١ ديسمبر ٢٠٢٦: بنسجّل نتيجة persist() عشان تتقاس (localStorage: bg.persisted / bg.persistedNow).
+     سفاري بتمسح كل التخزين بعد ٧ أيام من غير تفاعل إلا لو التطبيق مضاف للشاشة — وpersist() بيسأل المتصفح
+     يحتفظ. بنسجّل بس، مفيش أي تغيير في الشاشة أو أي رسالة. */
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      try {
+        navigator.storage.persist().then(function (ok) {
+          try { localStorage.setItem('bg.persisted', ok ? '1' : '0'); } catch (e) { }
+        }, function () { try { localStorage.setItem('bg.persisted', 'err'); } catch (e) { } });
+      } catch (e) { }
+      try {
+        if (navigator.storage.persisted) navigator.storage.persisted().then(function (p) {
+          try { localStorage.setItem('bg.persistedNow', p ? '1' : '0'); } catch (e) { }
+        }, function () { });
+      } catch (e) { }
+    }
+  } catch (e) { }
 
   var KEY = 'bootguard:' + here;
   var fired = false;
@@ -234,4 +250,5 @@
     (document.head || document.documentElement).appendChild(s);
   } catch (e) { }
 })();
+
 

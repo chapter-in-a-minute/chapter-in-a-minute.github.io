@@ -35,7 +35,12 @@
      apolo-1..7 كانت ~٥ ميجا بتتنزّل في الخلفية على أي شبكة. */
   /* ٢٠ ديسمبر ٢٠٢٦: kjv كمان مبقتش تتنزّل تلقائي. القياس أثبت إن ١.٤ ميجا من حزم kjv
      بتشبع الخط فصورة الغلاف (hero.jpg) بتقف في الطابور لحد ١٣.٧ ثانية → LCP ١٥ ثانية. */
-  var AUTO = { meta: 1, chmeta: 1 };   /* ٢١ ديسمبر ٢٠٢٦: apbook (حزم الدفاعيات ~٥ ميجا) اتشال — مفيش تنزيل تلقائي غير فهرس الإصحاحات */
+  /* ٣١ ديسمبر ٢٠٢٦ (تخفيف التسخين): التسخين التلقائي بقى «نص الكتاب» بس —
+     الحزم النصية (chapter · chapters · vl · vx · kjv) + الفهارس، بمجموع مقيس ٤٧٫٨ ميجا.
+     التفسير (tafsir ٣٤٫٦ ميجا) والدفاعيات (apolo ٤٫٦ · apch ٤٫٥) والاقتباسات (enc ٧٫٦)
+     مبقوش تلقائيين: بيتجيبوا لكل سفر عند فتحه، أو بزرار «نزّل الكتاب المقدس كله». */
+  var AUTO = { meta: 1, chmeta: 1, chapter: 1, chapters: 1, vl: 1, vx: 1, kjv: 1 };
+  var AUTO_MAX_MB = 60;                /* سقف التسخين التلقائي — أي حزمة تخرجه تتنزّل عند الطلب بس */
   var MEM_MAX = 3;                     /* أقصى عدد حزم مفكوكة في الذاكرة (حماية من نفاد الذاكرة على الموبايل) */
   var mem = {}, memOrder = [], MANIFEST = null, manifestP = null, running = false, queue = null, pending = {}, legacyChecked = {};
 
@@ -339,7 +344,18 @@
       }
       save(s);
       var wifi = isWifi();
-      var list = missing(m, s).filter(function (b) { return (opts && opts.all) || AUTO[b.kind] || wifi; });
+      /* ٣١ ديسمبر ٢٠٢٦: كان `|| wifi` — يعني على Wi-Fi بينزّل كل الحزم (١١٢ ميجا) من غير
+         ما حد يطلب، وسفاري بتمسحها. دلوقتي: التلقائي = أنواع AUTO بس، وبسقف ٦٠ ميجا. */
+      var list = missing(m, s).filter(function (b) { return (opts && opts.all) || AUTO[b.kind]; });
+      if (!(opts && opts.all)) {
+        var budget = AUTO_MAX_MB * 1048576, kept = [];
+        for (var li = 0; li < list.length; li++) {
+          var sz = list[li].gz || list[li].bytes || 0;
+          if (budget - sz < 0) continue;
+          budget -= sz; kept.push(list[li]);
+        }
+        list = kept;
+      }
       /* ١٩ ديسمبر ٢٠٢٦ (أداء): التحميل الخلفي بيتأجّل لبعد ما الصفحة تبقى قابلة للاستخدام،
          وحزمة واحدة كل مرة. نفس الحزم ونفس الكاش بالظبط — التوقيت والتوالي بس.
          زرار «نزّل كل المحتوى» بيفضل فوري زي ما هو. */
@@ -581,12 +597,7 @@
     if (navigator.onLine === false) { offerButton0(); return; }
     contentGate().then(firstText).then(function () {
       return new Promise(function (r) { setTimeout(r, 2500); });
-    }).then(function () {
-      /* ٣١ ديسمبر ٢٠٢٦ (تخفيف التسخين التلقائي): كان بينادي sync() لوحده، وده بينزّل
-         كل حزم الكتاب (١١٢ ميجا على الأصل، منها tafsir/enc/apolo/apch) في الخلفية —
-         أكبر من إن سفاري تحافظ عليه، فبتتمسح. دلوقتي مفيش تنزيل تلقائي للكتاب كله:
-         الإصحاح اللي يتفتح بيتخزن لوحده، وزرار «نزّل الكتاب المقدس كله» بينزّل الكل. */
-    });
+    }).then(function () { sync(); });
   }
   /* ٢١ ديسمبر ٢٠٢٦: الشيب بيقرا نفس عنوان الحزمة المخزّنة (بالـhash) عشان يشتغل أوفلاين */
   window.syncBundleUrl = function (id) {
