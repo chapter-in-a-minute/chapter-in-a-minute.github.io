@@ -323,7 +323,9 @@
       if (!c.left && !c.fails) { render('done'); return; }
       render();
       /* كمّل لوحده لو التنزيل كان شغّال واتقطع (قفل شاشة / الصفحة اتقفلت) */
-      if (state.active && navigator.onLine !== false) setTimeout(function () { start(false); }, 2500);
+      /* ٣١ ديسمبر ٢٠٢٦: كان بيكمّل التنزيل الكامل لوحده في كل فتحة لو state.active
+         (يعني لحد ١١٢ ميجا كل مرة من غير ما حد يطلب). بقى مايكملش لوحده —
+         الزرار هو اللي بيكمّل، والتنزيل الجزئي بيتحفظ زي ما هو. */
     } catch (e) { setTimeout(function () { booted = false; boot(); }, 5000); }
   }
 
@@ -338,3 +340,4 @@
     refresh: async function () { await ready(); render(); return counters(); }
   };
 })();
+

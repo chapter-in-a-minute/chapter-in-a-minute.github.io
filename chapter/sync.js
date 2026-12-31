@@ -581,7 +581,12 @@
     if (navigator.onLine === false) { offerButton0(); return; }
     contentGate().then(firstText).then(function () {
       return new Promise(function (r) { setTimeout(r, 2500); });
-    }).then(function () { sync(); });
+    }).then(function () {
+      /* ٣١ ديسمبر ٢٠٢٦ (تخفيف التسخين التلقائي): كان بينادي sync() لوحده، وده بينزّل
+         كل حزم الكتاب (١١٢ ميجا على الأصل، منها tafsir/enc/apolo/apch) في الخلفية —
+         أكبر من إن سفاري تحافظ عليه، فبتتمسح. دلوقتي مفيش تنزيل تلقائي للكتاب كله:
+         الإصحاح اللي يتفتح بيتخزن لوحده، وزرار «نزّل الكتاب المقدس كله» بينزّل الكل. */
+    });
   }
   /* ٢١ ديسمبر ٢٠٢٦: الشيب بيقرا نفس عنوان الحزمة المخزّنة (بالـhash) عشان يشتغل أوفلاين */
   window.syncBundleUrl = function (id) {
@@ -617,3 +622,4 @@
     if (window.__pp) { clearInterval(t); go(); }
   })();
 })();
+
