@@ -434,7 +434,8 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
       var _hub = location.pathname === '/' || location.pathname === '/index.html' || location.pathname.indexOf('/apps/') === 0;
       if (_hub) {
         /* ٣١ ديسمبر ٢٠٢٦: تراجع عن hub-sw — بنشيل أي تسجيل لـ/hub-sw.js، وبنمسح كاش
-           hub-shell-v1 بس. مش بنلمس hub-shell-<build> بتاع /sw.js ولا كاشات التطبيقات.
+           الكاش اللي اسمه بالظبط hub-shell-v1 بس. كاش البيت الحقيقي اسمه hub-shell-<build>-rev2
+           فممنوع أي prefix match — مقارنة بالظبط، وإلا بنمسح كاش البيت الأوفلاين نفسه.
            من غير أي انتظار: التنضيف بيمشي في الخلفية والتسجيل بيكمّل عادي. */
         try {
           if (navigator.serviceWorker.getRegistrations) {
@@ -449,7 +450,7 @@ const cycleTheme = () => { theme = theme === 'auto' ? 'light' : theme === 'light
           if (window.caches) {
             caches.keys().then(function (ks) {
               for (var _ci = 0; _ci < ks.length; _ci++) {
-                if (ks[_ci] === 'hub-shell-v1' || ks[_ci].indexOf('hub-shell-') === 0) { try { caches.delete(ks[_ci]); } catch (e) { } }
+                if (ks[_ci] === 'hub-shell-v1') { try { caches.delete(ks[_ci]); } catch (e) { } }
               }
             }).catch(function () { });
           }
