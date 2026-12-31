@@ -20,7 +20,10 @@
   /* ألوان الستارة من ورقة التطبيق نفسها — عشان الوضع الليلي يفضل مظبوط */
   function sheetColors() {
     var s = document.querySelector('#sheetMore .sheet') || document.querySelector('.sheet');
-    var bg = '#FFFDF7', fg = '#241C1A', bd = 'rgba(0,0,0,.18)';
+    var dark = /^(dark|night)$/.test(document.documentElement.getAttribute('data-theme') || '');
+    var bg = dark ? 'rgb(23, 21, 20)' : '#FFFDF7';
+    var fg = dark ? 'rgb(250, 244, 233)' : '#241C1A';
+    var bd = dark ? 'rgba(250,244,233,.18)' : 'rgba(0,0,0,.18)';
     if (s) {
       var cs = getComputedStyle(s);
       if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') bg = cs.backgroundColor;
@@ -153,17 +156,30 @@
       }
     }
   }
-  function toggle() {
-    if (!panel.hidden) { closeAll(); return; }
-    ensureCSS();
+  var themeObserver;
+  function applyPanelColors() {
+    if (!panel) return;
     var c = sheetColors();
     panel.style.setProperty('--hcard', c.bg);
     panel.style.setProperty('--hink', c.fg);
     panel.style.setProperty('--hline', c.bd);
-    /* الدواير بلون مختلف درجة عن الورقة عشان تبان دايرة، مش مربع فاضي */
     var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c.fg);
     var lum = m ? (0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]) : 0;
     panel.style.setProperty('--horb', lum > 128 ? 'rgba(0,0,0,.055)' : 'rgba(255,255,255,.09)');
+  }
+  function watchTheme() {
+    if (themeObserver || !window.MutationObserver) return;
+    themeObserver = new MutationObserver(function () {
+      if (panel && !panel.hidden) applyPanelColors();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  function toggle() {
+    if (!panel.hidden) { closeAll(); return; }
+    ensureCSS();
+    applyPanelColors();
+    watchTheme();
     panel.hidden = false; scrim.hidden = false;
     fab.classList.add('open');
     var f = fab.querySelector('.h-f');
