@@ -1,5 +1,5 @@
 /* سكربتات — عمل أوفلاين كامل بعد أول فتحة */
-var V = 'scripts-20261231-0920';
+var V = 'scripts-20261231-1100';
 var ASSETS = [
   'data/scripts/jo-10.json',
   'data/scripts/jo-11.json',
@@ -1345,22 +1345,25 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(ks.filter(function (k) {
+      return k.indexOf('scripts-') === 0 && k !== V;
+    }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
-    if (hit) return hit;
-    return fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(V).then(function (c) { c.put(req, copy); });
-      return res;
-    }).catch(function () {
-      if (req.mode === 'navigate') return caches.match('index.html');
-      return new Response('', { status: 504, statusText: 'offline' });
+  e.respondWith(caches.open(V).then(function (c) {
+    return c.match(req).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res && res.ok && res.type === 'basic') { var cp = res.clone(); c.put(req, cp).catch(function () {}); }
+        return res;
+      }).catch(function () {
+        if (req.mode === 'navigate') return c.match('index.html');
+        return new Response('', { status: 504, statusText: 'offline' });
+      });
     });
   }));
 });
