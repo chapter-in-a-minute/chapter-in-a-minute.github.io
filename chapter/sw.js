@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20261231-210701';
+const BUILD = 'chapter-20261231-212421';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -226,6 +226,10 @@ const DEFER = [
 /* بيانات المحتوى: كاش مستقل عن البيلد، والشبكة الأول عشان التحديث اليومي يوصل. */
 const DATA_CACHE = 'ekhah-data';
 async function dataAsset(req, url) {
+  /* ٣١ ديسمبر ٢٠٢٦ (حجم): حزم الكتاب (/data/bundle/ و/data/light/) التطبيق بيخزّنها
+     في كاش ch-bundles. كانت بتتخزن كمان هنا في ekhah-data — نسختين من نفس الملف،
+     وده ضاعف التسخين (مقيس: ١٥٥٣ مفتاح في الاتنين). بنسيب نسخة واحدة. */
+  var _ownBundle = !!(url && /\/data\/(bundle|light)\//.test(url.pathname));
   var hit = null;
   try { var d = await caches.open(DATA_CACHE); hit = await d.match(req); } catch (e) { }
   if (!hit) hit = await shellGet(req);
@@ -235,7 +239,7 @@ async function dataAsset(req, url) {
   try {
     var res = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
     if (res && res.ok && res.type === 'basic') {
-      try { var d2 = await caches.open(DATA_CACHE); await d2.put(req, res.clone()); } catch (e) { }
+      try { if (!_ownBundle) { var d2 = await caches.open(DATA_CACHE); await d2.put(req, res.clone()); } } catch (e) { }
       return res;
     }
   } catch (e) { }
@@ -492,4 +496,5 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/data/') !== -1 || url.pathname.indexOf('/bida3-data/') !== -1) { e.respondWith(dataAsset(req, url)); return; }
   e.respondWith(asset(req, url));
 });
+
 
