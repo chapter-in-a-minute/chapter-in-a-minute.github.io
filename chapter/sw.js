@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20261231-212421';
+const BUILD = 'chapter-20261231-212531';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -278,6 +278,33 @@ async function shellPut(key, res) {
 }
 async function shellOf() { return (await shellGet(HOME_HTML)) || (await shellGet(HOME)); }
 
+/* ٣١ ديسمبر ٢٠٢٦ (تنضيف مرة واحدة): النسخة المكررة من حزم الكتاب كانت بتتخزن في
+   ekhah-data كمان (نفس ملفات /data/bundle/ و/data/light/ اللي في ch-bundles)،
+   وده ضاعف حجم التسخين (مقيس: ١٥٥٣ مفتاح مكرر). بنمسح المكرر مرة واحدة بس،
+   وبنعلّم في كاش sw-heal عشان مايتكررش. ch-bundles وأي كاش تاني ما بيتلمسوش،
+   وأي فشل هنا ما بيكسرش التفعيل. */
+async function dedupeBundles() {
+  try {
+    var fc = await caches.open('sw-heal');
+    var FLAG = 'dedupe-bundles-v1';
+    try { if (await fc.match(FLAG)) return; } catch (e) { }
+    try {
+      var d = await caches.open(DATA_CACHE);
+      var ks = await d.keys();
+      await Promise.all(ks.map(function (k) {
+        try {
+          var p = new URL(k.url).pathname;
+          if (p.indexOf('/data/bundle/') !== -1 || p.indexOf('/data/light/') !== -1) {
+            return d.delete(k).catch(function () { return false; });
+          }
+        } catch (e) { }
+        return null;
+      }));
+    } catch (e) { }
+    try { await fc.put(FLAG, new Response(String(Date.now()))); } catch (e) { }
+  } catch (e) { }
+}
+
 /* (١) المسح: كل كاش بتاع التطبيق ده ومش البيلد الحالي بيتشال.
    كاشات التطبيقات التانية على نفس الأصل عمرها ما بتتلمس، والكاشات اللي في KEEP بتفضل. */
 async function sweep() {
@@ -387,6 +414,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil((async function () {
     await shellGuard();
     await sweep();
+    try { await dedupeBundles(); } catch (e) { }   /* تنضيف المكرر — ما بيكسرش التفعيل */
     await self.clients.claim();
     /* الملفات الكبيرة بعد التفعيل بهدوء */
     try { e.waitUntil(warmDefer()); } catch (x) { }
