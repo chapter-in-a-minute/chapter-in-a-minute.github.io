@@ -65,6 +65,15 @@ if (bumpIdx >= 0) {
   const reB = /<meta name="app-build" content="([^"]*)">/;
   if (!reB.test(hSrc)) { console.error('stamp: <meta name="app-build"> not found in index.html'); process.exit(2); }
   hSrc = hSrc.replace(reB, `<meta name="app-build" content="${stamp}">`);
+  /* ٣١ ديسمبر ٢٠٢٦: ?v= في سكربتات الصفحة كان مكتوب بالإيد وفاضل على ختم قديم،
+     فالمتصفح كان ممكن يجيب app.js من الكاش مهما اتعمل نشر. الختم بقى يمشي على الاستعلام كمان. */
+  {
+    const pre = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const qRe = new RegExp('(\\?v=)' + pre + '-[0-9]{8}-[0-9a-z-]+', 'g');
+    const n = (hSrc.match(qRe) || []).length;
+    hSrc = hSrc.replace(qRe, '$1' + stamp);
+    if (n) console.log(`stamp: ?v= ${n} استعلام -> ${stamp}`);
+  }
   fs.writeFileSync(htmlP, hSrc);
   wrote.push('index.html');
   if (oldStamp && fs.existsSync(revP)) {
