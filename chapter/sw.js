@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20261231-153119';
+const BUILD = 'chapter-20261231-155005';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -419,7 +419,24 @@ async function asset(req, url) {
   } catch (e) { }
   return missFor(url);
 }
-function missFor(url) {
+/* ٣١ ديسمبر ٢٠٢٦ (نفس عيب الدفاعيات): لو مفتاح النسخة بالظبط مش في الكاش، الرد الفاضي
+   على سكربت/ستايل بيسيب التطبيق فاضي لحظة التحديث. بنرجّع أي نسخة مخزّنة من نفس المسار. */
+async function anyCached(req) {
+  try {
+    var names = await caches.keys();
+    for (var i = 0; i < names.length; i++) {
+      try {
+        var c = await caches.open(names[i]);
+        var h = await c.match(req, { ignoreSearch: true });
+        if (h) return h;
+      } catch (e) { }
+    }
+  } catch (e) { }
+  return null;
+}
+async function missFor(url) {
+  /* أي نسخة مخزّنة من نفس المسار قبل أي رد فاضي */
+  try { var _h = await anyCached(new Request(url.href)); if (_h) return _h; } catch (e) { }
   var p = url.pathname;
   if (/\.css$/i.test(p)) return emptyRes('text/css; charset=utf-8');
   if (/\.m?js$/i.test(p)) return emptyRes('text/javascript; charset=utf-8');
