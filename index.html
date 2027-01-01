@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://chapter-in-a-minute.github.io; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="app-build" content="personal-20270101-023359">
+<meta name="app-build" content="personal-20270101-025905">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بيت أبويا">
@@ -45,8 +45,8 @@
 <script src="/shared/ui/wide.js"></script><link rel="stylesheet" href="/shared/ui/tokens.css?v=v2-20261224c">
 <link rel="stylesheet" href="/shared/ui/base.css?v=v2-20261224c">
 <link rel="stylesheet" href="/shared/ui/components.css?v=v2-20261224c">
-<link rel="stylesheet" href="/shared/ui/hub.css?v=personal-20270101-023359">
-<link rel="stylesheet" href="/shared/ui/hub3.css?v=personal-20270101-023359">
+<link rel="stylesheet" href="/shared/ui/hub.css?v=personal-20270101-025905">
+<link rel="stylesheet" href="/shared/ui/hub3.css?v=personal-20270101-025905">
 <style id="shield-footer-fix">
 /* تذييل البيت ولينك الخصوصية على توكنز v2 (البوابة بتتحقق من وجود البلوك ده) */
 html[data-ui="v2"] footer.appcredit p{color:var(--mut);font-size:var(--fs-meta);line-height:var(--lh-meta)}
@@ -605,7 +605,7 @@ html[data-theme="dark"][data-ui="v2"] .tabbar .tb::before{
   }catch(e){}
 })();
 </script>
-<script src="/hub-orbs.js?v=personal-20270101-023359" defer></script>
+<script src="/hub-orbs.js?v=personal-20270101-025905" defer></script>
 <script id="tap44-js">
 /* ٢٨ ديسمبر ٢٠٢٦ — توجيه أبونا: كل زرار لمسه ٤٤px على الأقل.
    في بيت أبويا كان زرار «المزيد» (.tb) ارتفاعه ٣١px. بنثبّت ارتفاعه ٤٤px بالظبط
@@ -690,7 +690,7 @@ html[data-theme="dark"][data-ui="v2"] .tabbar .tb::before{
    بتطلع فاضية أو واقفة على «بيحمّل…» لأن مفيش SW بيخصها.
    ملاحظة: getRegistration(path) مش بتنفع — بترجّع SW البيت لأنه بيغطي المسار، فلازم
    مقارنة النطاق بالحرف من getRegistrations().
-   التصميم: بعد load + requestIdleCallback · تطبيق واحد بس في الفتحة · بالترتيب
+   التصميم: بعد load + requestIdleCallback · تطبيق واحد بس في الجلسة كلها (sessionStorage) · بالترتيب
    حسب الأولوية · صفر انتظار في مسار الفتح · المسجّل بنفس نطاقه بيتخطى (فكل فتحة
    تاخد اللي بعده) · القشرة بس. */
 (function () {
@@ -706,12 +706,15 @@ html[data-theme="dark"][data-ui="v2"] .tabbar .tb::before{
   }
   function one() {
     if (slow()) return;
+    try { if (sessionStorage.getItem('rearm-v1')) return; } catch (e) { }   /* تطبيق واحد بالحرف في الجلسة */
+
     navigator.serviceWorker.getRegistrations().then(function (rs) {
       var scopes = {};
       for (var k = 0; k < rs.length; k++) scopes[rs[k].scope] = 1;
       for (var i = 0; i < APPS.length; i++) {
         var a = APPS[i];
         if (scopes[new URL(a, location.origin).href]) continue;   /* مسجّل — اللي بعده */
+        try { sessionStorage.setItem('rearm-v1', a); } catch (e) { }
         navigator.serviceWorker.register(a + 'sw.js', { scope: a }).catch(function () { });
         return;                                                   /* واحد بس في الفتحة */
       }
