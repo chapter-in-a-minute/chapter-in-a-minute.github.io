@@ -153,24 +153,24 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'khalas-20270101-123830';
+const BUILD = 'khalas-20270102-0125';
 const CACHE = 'khalas-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/khalas/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['khalas-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', 'orbs.js?v=khalas-20270101-123830', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-3', 'orbs.js?v=khalas-20270102-0125', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
   'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png',
   'app.css?v=khalas-a021e5e', 'appbar.css', '/shared/pageturn.css?v=20261217-pt1',
-  'gold.css?v=khalas-20270101-123830', '/v7.css?v=v7-20261220-1510',
-  'p49.css?v=khalas-20270101-123830', 'is7.css?v=khalas-20270101-123830',
-  'is8.css?v=khalas-20270101-123830', '/khalas/p48.css?v=khalas-20270101-123830',
-  'ch.css?v=khalas-20270101-123830', 'ch-notes.js?v=khalas-20270101-123830',
+  'gold.css?v=khalas-20270102-0125', '/v7.css?v=v7-20261220-1510',
+  'p49.css?v=khalas-20270102-0125', 'is7.css?v=khalas-20270102-0125',
+  'is8.css?v=khalas-20270102-0125', '/khalas/p48.css?v=khalas-20270102-0125',
+  'ch.css?v=khalas-20270102-0125', 'ch-notes.js?v=khalas-20270102-0125',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', 'sfx/turn12.mp3', 'sfx/turn12.webm',
   'sfx/turn12.ogg', 'data.js', '/shared/pageturn.js?v=20261217-pt1',
-  'app.js?v=khalas-20270101-123830', 'appbar.js', '/boot-guard.js',
+  'app.js?v=khalas-20270102-0125', 'appbar.js', '/boot-guard.js',
   '/update-pill.js?v=20261225-2340', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1510', 'is7.js?v=7', 'is8.js?v=13', '/vcons.css?v=1', 'app.css',
   'app.js', 'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'icons/icon-512.png'
