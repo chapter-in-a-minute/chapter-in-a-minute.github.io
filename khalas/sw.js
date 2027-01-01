@@ -160,17 +160,17 @@ const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['khalas-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', 'orbs.js?v=khalas-20261230-1245', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
+  './', 'index.html', 'orbs.js?v=khalas-20261231-160414', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
   'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png',
   'app.css?v=khalas-a021e5e', 'appbar.css', '/shared/pageturn.css?v=20261217-pt1',
-  'gold.css?v=khalas-20261220-2321', '/v7.css?v=v7-20261220-1510',
-  'p49.css?v=khalas-20261221-154046', 'is7.css?v=khalas-20261221-154046',
-  'is8.css?v=khalas-20261221-154046', '/khalas/p48.css?v=khalas-20261221-154046',
-  'ch.css?v=khalas-20261221-225016', 'ch-notes.js?v=khalas-20261223-095337',
+  'gold.css?v=khalas-20261231-160414', '/v7.css?v=v7-20261220-1510',
+  'p49.css?v=khalas-20261231-160414', 'is7.css?v=khalas-20261231-160414',
+  'is8.css?v=khalas-20261231-160414', '/khalas/p48.css?v=khalas-20261231-160414',
+  'ch.css?v=khalas-20261231-160414', 'ch-notes.js?v=khalas-20261231-160414',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', 'sfx/turn12.mp3', 'sfx/turn12.webm',
   'sfx/turn12.ogg', 'data.js', '/shared/pageturn.js?v=20261217-pt1',
-  'app.js?v=khalas-20261223-095337', 'appbar.js', '/boot-guard.js',
+  'app.js?v=khalas-20261231-160414', 'appbar.js', '/boot-guard.js',
   '/update-pill.js?v=20261225-2340', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1510', 'is7.js?v=7', 'is8.js?v=13', '/vcons.css?v=1', 'app.css',
   'app.js', 'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'icons/icon-512.png'
