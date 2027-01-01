@@ -242,6 +242,31 @@ async function bundlesGet(req, url) {
   return null;
 }
 
+
+/* ١ يناير ٢٠٢٧ (أوفلاين · قرار أبونا): أول ما حزمة سفر تتكاش، بنسخّن رفقاءها في الخلفية —
+   روابط الآيات (vl) والمراجع (xr) وvxc وvx والمقدمة الخفيفة (light). بأولوية منخفضة،
+   كل ملف لوحده (فشل واحد ما يوقفش الباقي)، ومش بنحاول أصلًا لو الجهاز أوفلاين. */
+function warmSiblings(url) {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    var m = url.pathname.match(/\/data\/(bundle|light)\/chapter-([a-z0-9]+)-(\d+)\.json\.gz$/);
+    if (!m) return;
+    var book = m[2], ch = m[3], base = url.origin + '/chapter/';
+    var list = [
+      base + 'data/bundle/vl-' + book + '.json.gz',
+      base + 'data/bundle/xr-' + book + '.json.gz',
+      base + 'data/bundle/vxc-' + book + '-' + ch + '.json.gz',
+      base + 'data/bundle/vx-' + book + '.json.gz',
+      base + 'data/light/' + book + '-' + ch + '.json.gz'
+    ];
+    list.forEach(function (u) {
+      fetch(new Request(u, { cache: 'no-cache', credentials: 'same-origin' }))
+        .then(function (r) { if (r && r.ok) return caches.open('ch-bundles').then(function (c) { return c.put(u, r.clone()); }); })
+        .catch(function () { });
+    });
+  } catch (e) { }
+}
+
 async function dataAsset(req, url) {
   /* ٣١ ديسمبر ٢٠٢٦ (حجم): حزم الكتاب (/data/bundle/ و/data/light/) التطبيق بيخزّنها
      في كاش ch-bundles. كانت بتتخزن كمان هنا في ekhah-data — نسختين من نفس الملف،
@@ -261,6 +286,7 @@ async function dataAsset(req, url) {
     var res = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
     if (res && res.ok && res.type === 'basic') {
       try { if (!_ownBundle) { var d2 = await caches.open(DATA_CACHE); await d2.put(req, res.clone()); } } catch (e) { }
+      if (_ownBundle) warmSiblings(url);
       return res;
     }
   } catch (e) { }
