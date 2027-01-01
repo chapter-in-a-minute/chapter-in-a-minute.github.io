@@ -114,6 +114,28 @@
     adopted[b.id + ':' + b.hash] = ok;
     return ok;
   }
+  /* ١ يناير ٢٠٢٧ (أوفلاين): بصمة الملف في الـ?v= بتتغيّر مع كل تحديث محتوى، والجهاز اللي
+     اتسخّن قبل التحديث كان بيقول «لم يُنزّل هذا الإصحاح» رغم إن النص موجود على الجهاز.
+     بنرجّع أي نسخة متخزّنة من نفس المسار قبل أي فشل. */
+  async function pathCopy(cache, url) {
+    try {
+      if (!cache) return null;
+      var target = new URL(url, location.href);
+      var keys = await cache.keys();
+      for (var i = keys.length - 1; i >= 0; i--) {
+        var u; try { u = new URL(keys[i].url); } catch (e) { continue; }
+        if (u.pathname !== target.pathname) continue;
+        var r = await cache.match(keys[i]);
+        if (r) return r;
+      }
+    } catch (e) { }
+    return null;
+  }
+  async function pathJson(cache, url) {
+    var r = await pathCopy(cache, url);
+    if (!r) return null;
+    try { var j = await decompress(r); return (j && typeof j === 'object') ? j : null; } catch (e) { return null; }
+  }
   function baseUrl(b) { return 'data/bundle/' + b.id + '.json.gz'; }
   function bundleUrl(b) { return baseUrl(b) + '?v=' + b.hash; }
   /* The URL includes the manifest hash so a new release cannot read old payloads. */
@@ -152,11 +174,24 @@
       }
       /* لو أوفلاين: نجرب الكاش العام بتاع «بيت أبويا» قبل ما نفشل */
       if (await adoptFromGlobal(b)) { var h2 = cache && await cache.match(bundleUrl(b)); if (h2) return decompress(h2); }
-      if (navigator.onLine === false) throw new Error('bundle unavailable offline');
+      /* ١ يناير ٢٠٢٧: نسخة قديمة بنفس المسار أحسن من «لم يُنزّل» */
+      if (navigator.onLine === false) {
+        var pj = await pathJson(cache, u);
+        if (pj) return pj;
+        throw new Error('bundle unavailable offline');
+      }
       /* ١٨ ديسمبر ٢٠٢٦: لو الـpreload في الهيد طلب نفس الملف، نستعمله بدل طلب تاني. */
       var r = null, pre = window.__boot && window.__boot.pre;
       if (pre && pre.u === u) { try { var pr = await pre.p; if (pr && pr.ok) r = pr.clone(); } catch (e) { r = null; } }
-      if (!r) { r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); }
+      if (!r) {
+        try { r = await fetch(u); } catch (e) { r = null; }
+        if (!r || !r.ok) {
+          /* ١ يناير ٢٠٢٧: الشبكة وقعت في نص الطلب — نرجّع نسخة متخزّنة بنفس المسار */
+          var pj2 = await pathJson(cache, u);
+          if (pj2) return pj2;
+          throw new Error(r ? 'HTTP ' + r.status : 'network');
+        }
+      }
       var saved = cache && r.clone();
       var data = await decompress(r);
       if (saved) await cache.put(u, saved).catch(function () { });
@@ -293,19 +328,24 @@
   function deferDownload(list) {
     if (deferring || !list || !list.length) return;
     deferring = true;
-    var idx = 0, done = 0, total = list.length;
+    /* ١ يناير ٢٠٢٧ (أوفلاين): ٣ حزم مع بعض بدل واحدة — مقيس قبل: ٥٫٣ حزمة/ثانية،
+       يعني ٤ دقايق لـ١١٨٩ إصحاح. الحجم الكلي زي ما هو، التوازي بس اللي اتغيّر. */
+    var PAR = 3;
+    var idx = 0, done = 0, total = list.length, live = 0;
     function step() {
       if (navigator.onLine === false) { deferring = false; hide(); return; }
-      if (idx >= list.length) { deferring = false; hide(); return; }
-      var b = list[idx++];
-      getJson(b, true).then(async function () {
-        if (!window.caches || !await hasPayload(await caches.open(CACHE), b)) throw new Error('bundle not saved');
-        var s = st();
-        if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
-      }).catch(function () { }).then(function () {
-        done++; paint(done, total, 'بيحدّث المحتوى…');   /* ٣٠ ديسمبر ٢٠٢٦: مزامنة بيانات مش تنزيل فعلي */
-        idleCb(step);
-      });
+      while (live < PAR && idx < list.length) {
+        var b = list[idx++]; live++;
+        getJson(b, true).then(async function () {
+          if (!window.caches || !await hasPayload(await caches.open(CACHE), b)) throw new Error('bundle not saved');
+          var s = st();
+          if ((s.ids || []).indexOf(b.id) < 0) { s.ids = (s.ids || []).concat([b.id]); save(s); }
+        }).catch(function () { }).then(function () {
+          live--; done++; paint(done, total, 'بيحدّث المحتوى…');
+          if (idx >= list.length && live === 0) { deferring = false; hide(); return; }
+          idleCb(step);
+        });
+      }
     }
     idleCb(step);
   }
@@ -330,6 +370,36 @@
     var have = {}; (s.ids || []).forEach(function (i) { have[i] = 1; });
     return (m.bundles || []).filter(function (b) { return !have[b.id]; });
   }
+  /* ١ يناير ٢٠٢٧: السفر المفتوح + قراية اليوم (نفس حساب app.js) */
+  var PRI = null;
+  async function priorityBooks() {
+    if (PRI) return PRI;
+    var out = [];
+    try { var m = String(location.hash || '').match(/#\/b\/([^\/?]+)/); if (m) out.push(m[1]); } catch (e) { }
+    try {
+      var plan = null;
+      try { var pr = await fetch('data/reading-plan.json', { cache: 'default' }); if (pr && pr.ok) plan = await pr.json(); } catch (e) { }
+      if (!plan || !plan.days || !plan.days.length) { try { var pc = await caches.match('data/reading-plan.json'); if (pc) plan = await pc.json(); } catch (e) { } }
+      var books = (typeof window.loadBooks === 'function') ? await window.loadBooks() : null;
+      if (plan && books) {
+        var now = new Date(), y = now.getFullYear();
+        var dn = function (d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
+        var doy = dn(now) - Math.floor(Date.UTC(y, 0, 1) / 86400000) + 1;
+        var leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+        var eff = (leap && doy > 59) ? doy - 1 : doy;
+        var day = plan.days[Math.min(plan.days.length, eff) - 1];
+        var list = (books.books || books || []);
+        var norm = function (t) { return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').trim(); };
+        [].concat((day && day.ot) || [], (day && day.nt) || []).forEach(function (it) {
+          var b = list.filter(function (x) { return x.name === it.b || norm(x.name) === norm(it.b); })[0];
+          if (b && out.indexOf(b.id) < 0) out.push(b.id);
+        });
+      }
+    } catch (e) { }
+    PRI = out;
+    return out;
+  }
+
   /* المزامنة: الصغيرة تلقائي على أي شبكة · الباقي على Wi-Fi · أو بزرار «نزّل كل المحتوى» */
   function sync(opts) {
     if (running) return opts && opts.all ? queue.then(function () { return sync(opts); }) : queue;
@@ -351,6 +421,18 @@
       var wifi = isWifi();
       /* ٣١ ديسمبر ٢٠٢٦: كان `|| wifi` — على Wi-Fi بينزّل كل الحزم (١١٢ ميجا) من غير طلب. */
       var list = missing(m, s).filter(function (b) { return (opts && opts.all) || AUTO[b.kind]; });
+      /* ١ يناير ٢٠٢٧ (أوفلاين): أولوية التسخين — إصحاح اليوم والسفر المفتوح الأول،
+         والباقي بعده. الترتيب القديم كان أبجدي (act… ثم gen رقم ٣٥٨)، فجهاز على نت
+         عادي كان بيقفل قبل ما يوصل لقراية اليوم. */
+      if (!(opts && opts.all)) {
+        try {
+          var pri = await priorityBooks();
+          if (pri.length) list = list.slice().sort(function (a, b) {
+            var ra = pri.indexOf((a.books || [])[0]), rb = pri.indexOf((b.books || [])[0]);
+            return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb);
+          });
+        } catch (e) { }
+      }
       if (!(opts && opts.all)) {
         var budget = AUTO_MAX_MB * 1048576, kept = [];
         for (var li = 0; li < list.length; li++) {
@@ -555,7 +637,16 @@
     if (fb && !LIGHT_DONE[cid] && typeof DecompressionStream === 'function') {
       LIGHT_DONE[cid] = 1;
       try {
-        var lr = await fetch('data/light/' + bookId + '-' + key + '.json.gz?v=' + fb.hash);
+        var LU = 'data/light/' + bookId + '-' + key + '.json.gz?v=' + fb.hash;
+        var lr = null;
+        try { lr = await fetch(LU); } catch (e0) { lr = null; }
+        if (lr && lr.ok) {
+          try { var _c = await caches.open(CACHE); await _c.put(LU, lr.clone()); } catch (e) { }
+        }
+        if (!lr || !lr.ok) {
+          /* ١ يناير ٢٠٢٧ (أوفلاين): الملف الخفيف ما كانش بيتخزّن خالص — بنقراه من الكاش لو موجود */
+          try { var _c2 = await caches.open(CACHE); lr = await pathCopy(_c2, LU); } catch (e) { lr = null; }
+        }
         if (lr && lr.ok) {
           var lj = await new Response(lr.body.pipeThrough(new DecompressionStream('gzip'))).json();
           /* الكامل بعد الرسم — من غير ما نستناه */
