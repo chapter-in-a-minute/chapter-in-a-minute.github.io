@@ -64,7 +64,7 @@
     if (s && s.getAttribute('data-v') === '3') return;
     if (!s) { s = document.createElement('style'); s.id = 'hub-orbs-css'; (document.head || document.documentElement).appendChild(s); }
     s.textContent = [
-      '.h-fab{position:fixed;z-index:70;left:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:52px;height:52px}',
+      '.h-fab{position:fixed;z-index:70;left:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));width:52px;height:52px}',
       '.h-fab[hidden]{display:none!important}',
       '.h-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:23px;line-height:1;color:#f7efe1;background:#6E1A24;border:1px solid #C8A24A;box-shadow:0 12px 26px -14px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.08);transition:transform .22s ease;-webkit-tap-highlight-color:transparent}',
       '.h-fab.open .h-f{transform:rotate(45deg)}',

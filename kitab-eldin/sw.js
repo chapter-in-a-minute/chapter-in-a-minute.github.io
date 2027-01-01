@@ -149,7 +149,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'kitab-eldin-20270101-074130';
+const BUILD = 'kitab-eldin-20270101-122745';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/kitab-eldin/';
 const HOME_HTML = HOME + 'index.html';
@@ -166,7 +166,7 @@ const SHELL = [
   '/shared/pageturn.js?v=20261217-pt1', '/kitab-eldin/assets/app.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'assets/app.css', 'assets/theme-boot.js',
   'gold.css?v=whl26-20261224', 'sfx/turn12.mp3', 'sfx/turn12.webm', 'sfx/turn12.ogg',
-  'assets/data.js', 'assets/verse-map.js', 'assets/app.js?v=kitab-eldin-20270101-074130',
+  'assets/data.js', 'assets/verse-map.js', 'assets/app.js?v=kitab-eldin-20270101-122745',
   'assets/tfig.js', 'assets/questions.js', 'assets/questions-ui.js',
   '/sw-boot.js?v=20261225-2340', '/vcons.css?v=1', 'gold.css?v=whl26-20261224',
   'assets/app.js', 'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'icons/icon-512.png',

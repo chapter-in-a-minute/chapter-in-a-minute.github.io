@@ -53,13 +53,13 @@
     if (s && s.getAttribute('data-v') === VER) return;
     if (!s) { s = document.createElement('style'); s.id = 'pa4-css'; (document.head || document.documentElement).appendChild(s); }
     s.textContent = [
-      '.pa4-fab{position:fixed;z-index:70;left:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:52px;height:52px;margin:0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}',
+      '.pa4-fab{position:fixed;z-index:70;left:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));width:52px;height:52px;margin:0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}',
       '.pa4-fab[hidden]{display:none!important}',
       '.pa4-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:23px;line-height:1;color:#f7efe1;background:#6E1A24;border:1px solid #C8A24A;box-shadow:0 12px 26px -14px rgba(110,26,36,.6),0 2px 6px rgba(110,26,36,.07);transition:transform .22s ease}',
       '.pa4-fab.open .pa4-f{transform:rotate(45deg)}',
       '.pa4-scrim{position:fixed;inset:0;z-index:68;padding:0;margin:0;border:0;background:rgba(24,15,8,.42);-webkit-tap-highlight-color:transparent}',
       '.pa4-scrim[hidden]{display:none!important}',
-      '.pa4-orbs{position:fixed;z-index:69;left:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:9px;padding:10px 9px 12px;border-radius:20px;background:#FFFDF8;border:1px solid #C8A24A;box-shadow:0 14px 34px -18px rgba(110,26,36,.5);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
+      '.pa4-orbs{position:fixed;z-index:69;left:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:9px;padding:10px 9px 12px;border-radius:20px;background:#FFFDF8;border:1px solid #C8A24A;box-shadow:0 14px 34px -18px rgba(110,26,36,.5);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}',
       '.pa4-orbs[hidden]{display:none!important}',
       '.pa4-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;margin:0;width:56px;min-width:0;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
       '.pa4-orb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;color:#6E1A24;background:#FFFDF8;border:1px solid #C8A24A;box-shadow:0 6px 14px -12px rgba(110,26,36,.7)}',
@@ -252,7 +252,7 @@
     if (!orbs || orbs.hidden) return;
     var W = window.innerWidth, H = window.innerHeight;
     var w = orbs.offsetWidth, h = orbs.offsetHeight;
-    var left = 12, top = H - 18 - h;
+    var left = 12, top = H - 160 - h;
     if (top < 8) top = 8;
     if (left + w > W - 8) left = Math.max(8, W - 8 - w);
     orbs.style.left = left + 'px';
