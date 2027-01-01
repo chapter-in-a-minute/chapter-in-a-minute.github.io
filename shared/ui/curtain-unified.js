@@ -24,9 +24,15 @@
   var GAP = innerWidth <= 420 ? '3px' : 'var(--cu-gap,6px)';
   var R = 'var(--cu-r,12px)';
 
+  /* ١ يناير ٢٠٢٧ — «عدم ثبات» في الرئيسية: apply() كانت بتعيد كتابة نفس الخصائص
+     على خلايا الستارة في كل نداء (نفس القيمة ونفس !important)، وكل كتابة = إبطال ستايل.
+     بنكتب بس لو القيمة أو الأولوية مختلفة فعلًا — الشكل نفسه بالحرف. */
   function S(el, prop, val) {
     if (!el || !el.style) return;
-    try { el.style.setProperty(prop, val, 'important'); } catch (e) {}
+    try {
+      if (el.style.getPropertyValue(prop) === val && el.style.getPropertyPriority(prop) === 'important') return;
+      el.style.setProperty(prop, val, 'important');
+    } catch (e) {}
   }
   function textOf(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
 

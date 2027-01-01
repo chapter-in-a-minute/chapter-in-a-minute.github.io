@@ -85,8 +85,10 @@
     for (var j = 0; j < list.length; j++) {
       var el = list[j];
       if (!el) continue;
-      if (pad > 0) el.style.setProperty('padding-bottom', pad + 'px', 'important');
-      else el.style.removeProperty('padding-bottom');
+      /* ١ يناير ٢٠٢٧: بنكتب بس لو الرقم اتغيّر — الكتابة المتكررة بنفس القيمة بتعمل إبطال ستايل
+         وإعادة تخطيط للصفحة كلها (وده اللي كان بيزق الفوتر والزر بعد التحميل). */
+      if (pad > 0) { if (el.style.getPropertyValue('padding-bottom') !== pad + 'px') el.style.setProperty('padding-bottom', pad + 'px', 'important'); }
+      else if (el.style.getPropertyValue('padding-bottom')) el.style.removeProperty('padding-bottom');
     }
     window.__fabPad = pad;
     return pad;
