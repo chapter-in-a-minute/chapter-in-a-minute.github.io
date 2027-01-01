@@ -400,10 +400,36 @@ self.addEventListener('fetch', e => {
   }
   /* ملفات البيانات: من الكاش الأول، ولو مش موجودة نجيبها ونخزّنها */
   if (/\.json$/.test(url.pathname)) {
-    e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok) c.put(req, n.clone()); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
+    e.respondWith(caches.open(SHELL).then(c => matchOrPath(c, req).then(r => r || fetch(req).then(n => { if (n && n.ok) c.put(req, n.clone()); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
     return;
   }
   /* ٢٧ ديسمبر ٢٠٢٦: المطابقة بالـURL النهائي بالظبط — الـ?v= جزء من المفتاح.
      الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = ملفات جديدة (١٧ ديسمبر ٢٠٢٦). */
-  e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
+  e.respondWith(caches.open(SHELL).then(c => matchOrPath(c, req).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
 });
+
+/* ١ يناير ٢٠٢٧ (أوفلاين): مطابقة الكاش تتجاهل الـquery.
+   لو المفتاح بالحرف مش موجود، بندوّر بنفس المسار — عشان أي تغيير في ?v= ما يكسرش الأوفلاين.
+   ولو الطلب صفحة HTML، بنرجّع index.html من الكاش. */
+async function _byPath(c, url) {
+  try {
+    var keys = await c.keys();
+    for (var i = keys.length - 1; i >= 0; i--) {
+      var k = new URL(keys[i].url);
+      if (k.pathname === url.pathname) { var h = await c.match(keys[i]); if (h) return h; }
+    }
+    if (/\.html?$/.test(url.pathname) || /\/$/.test(url.pathname)) {
+      for (var j = keys.length - 1; j >= 0; j--) {
+        if (/\/index\.html$/.test(new URL(keys[j].url).pathname)) { var h2 = await c.match(keys[j]); if (h2) return h2; }
+      }
+    }
+  } catch (e) { }
+  return null;
+}
+async function matchOrPath(c, req) {
+  var h = null;
+  try { h = await c.match(req); } catch (e) { }
+  if (h) return h;
+  var u; try { u = new URL(req.url || req); } catch (e) { return null; }
+  return _byPath(c, u);
+}

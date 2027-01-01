@@ -394,7 +394,7 @@ async function asset(req, url) {
   var c;
   try { c = await caches.open(CACHE); } catch (e) { return emptyRes('text/plain; charset=utf-8'); }
   var hit = null;
-  try { hit = await c.match(req); } catch (e) { }
+  try { hit = await matchOrPath(c, req); } catch (e) { }
   if (hit) return hit;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return missFor(url);
   try {
@@ -458,3 +458,28 @@ self.addEventListener('fetch', function (e) {
   e.respondWith(asset(req, url));
 });
 
+/* ١ يناير ٢٠٢٧ (أوفلاين): مطابقة الكاش تتجاهل الـquery.
+   لو المفتاح بالحرف مش موجود، بندوّر بنفس المسار — عشان أي تغيير في ?v= ما يكسرش الأوفلاين.
+   ولو الطلب صفحة HTML، بنرجّع index.html من الكاش. */
+async function _byPath(c, url) {
+  try {
+    var keys = await c.keys();
+    for (var i = keys.length - 1; i >= 0; i--) {
+      var k = new URL(keys[i].url);
+      if (k.pathname === url.pathname) { var h = await c.match(keys[i]); if (h) return h; }
+    }
+    if (/\.html?$/.test(url.pathname) || /\/$/.test(url.pathname)) {
+      for (var j = keys.length - 1; j >= 0; j--) {
+        if (/\/index\.html$/.test(new URL(keys[j].url).pathname)) { var h2 = await c.match(keys[j]); if (h2) return h2; }
+      }
+    }
+  } catch (e) { }
+  return null;
+}
+async function matchOrPath(c, req) {
+  var h = null;
+  try { h = await c.match(req); } catch (e) { }
+  if (h) return h;
+  var u; try { u = new URL(req.url || req); } catch (e) { return null; }
+  return _byPath(c, u);
+}
