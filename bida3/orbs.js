@@ -42,7 +42,7 @@
       (document.head || document.documentElement).appendChild(s);
     }
     s.textContent = [
-      '.bdm-fab{position:fixed;z-index:60;bottom:18px;inset-inline-end:14px;display:flex;flex-direction:column;align-items:flex-end;gap:9px}',
+      '.bdm-fab{position:fixed;z-index:60;bottom:calc(160px + env(safe-area-inset-bottom,0px));inset-inline-end:12px;display:flex;flex-direction:column;align-items:flex-end;gap:9px}',
       '.bdm-fab[hidden]{display:none!important}',
       '.bdm-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent}',
       '.bdm-scrim[hidden]{display:none!important}',

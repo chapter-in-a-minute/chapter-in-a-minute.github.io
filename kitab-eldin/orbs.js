@@ -14,7 +14,7 @@
     var s = document.createElement('style');
     s.id = CSS_ID;
     s.textContent = [
-      '.ke-fab{position:fixed;z-index:9999;left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;margin:0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}',
+      '.ke-fab{position:fixed;z-index:9999;left:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));width:52px;height:52px;margin:0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}',
       '.ke-fab[hidden]{display:none!important}',
       '.ke-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 system-ui;color:#f7efe1;background:#6E1A24;border:1px solid #C8A24A;box-shadow:0 10px 24px -12px rgba(110,26,36,.65);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}',
       '.ke-fab.open .ke-f{transform:rotate(45deg)}',

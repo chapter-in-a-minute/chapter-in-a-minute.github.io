@@ -189,7 +189,7 @@
     if (!s) { s = document.createElement('style'); s.id = 'oc-orbs-css'; (document.head || document.documentElement).appendChild(s); }
     var CARD = 'var(--card,#fffdf7)', GOLD = 'var(--gold,#b08d3f)', ACC = 'var(--ink,#2b2118)', BG = 'var(--bg,#f5efe3)';
     s.textContent = [
-      '.oc-fab{position:fixed;z-index:60;left:12px;bottom:18px;width:52px;height:52px}',
+      '.oc-fab{position:fixed;z-index:60;left:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));width:52px;height:52px}',
       '.oc-fab[hidden]{display:none!important}',
       '.oc-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:23px;line-height:1;color:#f7efe1;background:#6E1A24;border:1px solid var(--gold,#b08d3f);box-shadow:0 12px 26px -14px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);transition:transform .22s ease;-webkit-tap-highlight-color:transparent}',
       '.oc-fab.open .oc-f{transform:rotate(45deg)}',
@@ -289,7 +289,7 @@
   }
   function place() {
     if (!fab) return;
-    fab.style.bottom = '18px';
+    fab.style.bottom = 'calc(160px + env(safe-area-inset-bottom,0px))';
     fitLabels();
   }
   function fitLabels() {
