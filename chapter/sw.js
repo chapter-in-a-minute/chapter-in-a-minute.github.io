@@ -191,7 +191,7 @@ const SHELL = [
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
 const DEFER = [
   'fonts/cairo-arabic-700.woff2', 'fonts/naskh.woff2', 'fonts/arefruqaa-arabic-700.woff2',
-  'sermons.json', 'books.json', 'data/read-in.json', 'data/reading-plan.json',
+  'sermons.json', 'books.json', 'data/tabs-index.json', 'data/df-index.json', 'data/enc-map.json', 'data/read-in.json', 'data/reading-plan.json',
   'bida3-data/index.json', 'bida3-data/refs.json', 'data/aq-chapter-map.json',
   'bida3-data/items/adoptionism.json', 'bida3-data/items/aerius.json',
   'bida3-data/items/anomoeanism.json', 'bida3-data/items/anthropomorphism.json',
