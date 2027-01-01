@@ -11,11 +11,23 @@
   if (window.__chMore) return;
   window.__chMore = 1;
 
-  var CSS_ID = 'ch-more-css', VER = '2';
+  var CSS_ID = 'ch-more-css', VER = '3';
   var FAB = null, PANEL = null, SCRIM = null, POP = null, popKind = null;
   var open = false, moT = 0;
 
   var CARD = '#fffdf7', GOLD = '#c9a356', MAROON = '#672035';
+  /* ١ يناير ٢٠٢٧ (طلب أبونا): زر «إخفاء الشيبات / إظهار الشيبات» جوّه مزيد.
+     الحالة الافتراضية = ظاهرة، والاختيار بيتحفظ في localStorage ويفضل بعد إغلاق التطبيق. */
+  var CHIPS_KEY = 'ch.chips';
+  function chipsHidden() { try { return localStorage.getItem(CHIPS_KEY) === 'off'; } catch (e) { return false; } }
+  function applyChips() {
+    try { document.documentElement.setAttribute('data-chips', chipsHidden() ? 'off' : 'on'); } catch (e) { }
+  }
+  function setChips(hidden) {
+    try { localStorage.setItem(CHIPS_KEY, hidden ? 'off' : 'on'); } catch (e) { }
+    applyChips();
+  }
+  applyChips();
   var SVG = function (d) {
     return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   };
@@ -25,7 +37,8 @@
     fs: '<path d="M4 19 9.5 5h1.6L16.6 19"/><path d="M6.3 14.4h8"/>',
     lh: '<path d="M12 4v16"/><path d="M8 8l4-4 4 4"/><path d="M8 16l4 4 4-4"/>',
     tab: '<rect x="3.5" y="6" width="17" height="12.5" rx="2.5"/><path d="M3.5 10h17"/>',
-    sec: '<path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h9"/>'
+    sec: '<path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h9"/>',
+    eye: '<path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/>'
   };
 
   function ensureCSS() {
@@ -37,6 +50,8 @@
          فمش بيتحرك لما الشريط يظهر. نفس الموضع في كل التطبيقات. */
       '.ch-fab{position:fixed;z-index:9999;left:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));width:52px;height:52px}',
       '.ch-fab[hidden]{display:none!important}',
+      /* إخفاء شيبات الآية (الخلفيات · الدفاعيات · العقيدة) من زر «مزيد» */
+      'html[data-chips="off"] .vchips,html[data-chips="off"] .vchips-wait{display:none!important}',
       '.ch-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:23px;line-height:1;color:#f7efe1;background:' + MAROON + ';border:1px solid ' + GOLD + ';box-shadow:0 12px 26px -14px rgba(103,32,53,.6),0 2px 6px rgba(103,32,53,.07);transition:transform .22s ease;-webkit-tap-highlight-color:transparent}',
       '.ch-fab.open .ch-f{transform:rotate(45deg)}',
       '.ch-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;z-index:9998;-webkit-tap-highlight-color:transparent}',
@@ -77,6 +92,7 @@
     var hw = document.querySelector('.cu-row .barwhl') || document.querySelector('header .barwhl');
     if (hw) out.push({ label: 'الحجم', ic: IC.fs, kind: 'wheel', wheel: 'fs', hide: hw });
     out.push({ label: 'التباعد', ic: IC.lh, kind: 'wheel', wheel: 'lh' });
+    out.push({ label: chipsHidden() ? 'إظهار الشيبات' : 'إخفاء الشيبات', ic: IC.eye, kind: 'toggle', on: chipsHidden() });
     /* ٢٨ ديسمبر ٢٠٢٦ (قرار أبونا): «الإصحاحات» و«مقدمة» مربعين في الصفحة، فمش داخلين في «مزيد». */
     var HIDE_TABS = { ch: 1, overview: 1 };
     var tabs = document.querySelectorAll('.booktabs [data-btab]');
@@ -115,6 +131,7 @@
     c.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
       if (sp.kind === 'wheel') { togglePop(sp.wheel, c); return; }
+      if (sp.kind === 'toggle') { setChips(!chipsHidden()); close(); return; }
       close();
       try { sp.el.click(); } catch (err) { }
     });

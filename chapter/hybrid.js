@@ -412,8 +412,16 @@
     find: SVG24('<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>'),
     share: SVG24('<path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/>'),
     eye: SVG24('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>'),
-    globe: SVG24('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.5 2.6 14.5 0 17M12 3.5c-2.6 2.5-2.6 14.5 0 17"/>')
+    globe: SVG24('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.5 2.6 14.5 0 17M12 3.5c-2.6 2.5-2.6 14.5 0 17"/>'),
+    chips: SVG24('<rect x="2.8" y="8.6" width="18.4" height="6.8" rx="3.4"/><path d="M9.5 12h5"/>')
   };
+  /* ١ يناير ٢٠٢٧ (طلب أبونا): إخفاء/إظهار شيبات الآية من «المزيد» — نفس مفتاح ch-more.js
+     بالحرف (ch.chips) عشان الاختيار يفضل واحد في الصفحتين. */
+  function chipsHidden() { try { return localStorage.getItem('ch.chips') === 'off'; } catch (e) { return false; } }
+  function paintChips(off) {
+    try { document.documentElement.setAttribute('data-chips', off ? 'off' : 'on'); } catch (e) { }
+  }
+  paintChips(chipsHidden());
 
   function ensureOrbCSS() {
     var s = document.getElementById('qs-orbs-css');
@@ -426,6 +434,7 @@
     s.textContent = [
       '[data-reader] .qs-orbs{position:relative;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:7px 9px;padding:9px 8px;border-radius:20px;background:var(--br-bg);border:1px solid rgba(200,162,74,.45);box-shadow:0 14px 34px -18px rgba(110,26,36,.6)}',
       /* حاجز شفاف فوق الصفحة وتحت اللوحة: أي لمسة برّه تمسك هو مش الصفحة — فما تقلّبش الإصحاح */
+      'html[data-chips="off"] .vchips,html[data-chips="off"] .vchips-wait{display:none!important}',
       '[data-reader] .qs-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;-webkit-tap-highlight-color:transparent}',
       '[data-reader] .qs-scrim[hidden]{display:none!important}',
       '[data-reader] .qs-orbs[hidden]{display:none!important}',
@@ -590,6 +599,7 @@
     function doAct(k) {
       if (k === 'idx') { if (idxB) idxB.click(); }
       else if (k === 'kjv') { var kb = host.querySelector('#brkjv'); if (kb) kb.click(); }
+      else if (k === 'chips') { var off = !chipsHidden(); try { localStorage.setItem('ch.chips', off ? 'off' : 'on'); } catch (e) { } paintChips(off); }
       else if (k === 'find') { try { CH_BR.openFind(); } catch (e) { } }
       else if (k === 'share') { sharePage(); }
       else if (k === 'read') { try { CH_BR.setReading(true); } catch (e) { } }
@@ -865,6 +875,7 @@
         { k: 'fs', lb: 'حجم الخط', ic: 'أ', aria: 'حجم الخط' },
         { k: 'lh', lb: 'التباعد', ic: ORB_IC.lh, aria: 'تباعد الأسطر' },
         { k: 'kjv', lb: 'الترجمة', ic: orbIcon(kjB) || ORB_IC.globe, aria: 'الترجمة الإنجليزية', on: kjvOnNow },
+        { k: 'chips', lb: chipsHidden() ? 'إظهار الشيبات' : 'إخفاء الشيبات', ic: ORB_IC.chips, aria: 'إخفاء أو إظهار شيبات الآية', on: chipsHidden() },
         { k: 'find', lb: 'بحث', ic: ORB_IC.find, aria: 'بحث في الصفحة' },
         { k: 'share', lb: 'مشاركة', ic: ORB_IC.share, aria: 'مشاركة الصفحة' },
         { k: 'read', lb: 'قراءة', ic: ORB_IC.eye, aria: 'وضع القراءة' }
