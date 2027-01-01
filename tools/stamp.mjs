@@ -7,6 +7,7 @@
 //   node tools/stamp.mjs --dir .            # يظبط الختم والأرقام
 //   node tools/stamp.mjs --dir . --check    # يفحص بس، ويفشل لو مش متطابقين
 import fs from 'node:fs';
+import path from 'node:path';
 
 const args = process.argv.slice(2);
 const dirIdx = args.indexOf('--dir');
@@ -31,6 +32,23 @@ const bumpIdx = args.indexOf('--bump');
 if (bumpIdx >= 0) {
   const prefix = args[bumpIdx + 1];
   if (!prefix || prefix.startsWith('--')) { console.error('stamp: --bump محتاج اسم التطبيق، مثال: --bump chapter'); process.exit(2); }
+  /* ١ يناير ٢٠٢٧ (فخ وقعنا فيه فعلًا): من الروت، --bump chapter كتب ختم chapter في
+     sw.js و index.html بتوع الروت وغيّر أرقام الدفاعيات. الختم بيتكتب في مجلد
+     التطبيق اللي اسمه = البادئة. الروت مسموح له بـpersonal بس. */
+  {
+    const base = path.basename(path.resolve(root));
+    const rootAllowed = (prefix === 'personal' && path.resolve(root) === path.resolve('.'));
+    if (!rootAllowed && base !== prefix) {
+      console.error('stamp: وقفت — --bump ' + prefix + ' مع --dir ' + root + ' خطر.');
+      console.error('  الختم بيتكتب في مجلد التطبيق نفسه: node tools/stamp.mjs --dir ' + prefix + ' --bump ' + prefix);
+      console.error('  (الروت مسموح بـ--bump personal فقط)');
+      process.exit(2);
+    }
+    if (!fs.existsSync(root + '/sw.js') || !fs.existsSync(root + '/index.html')) {
+      console.error('stamp: وقفت — ' + root + ' مش تطبيق (مفيش sw.js أو index.html)');
+      process.exit(2);
+    }
+  }
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
@@ -79,6 +97,20 @@ if (bumpIdx >= 0) {
   }
   fs.writeFileSync(htmlP, hSrc);
   wrote.push('index.html');
+  /* ١ يناير ٢٠٢٧ (قرار أبونا): الاستامب كان بيتكتب في اتنين ويسيب اتنين —
+     data/app-build و data/build.json فضلوا على ختم قديم. الأربعة بقوا من نفس القيمة. */
+  {
+    const ap = root + '/data/app-build';
+    if (fs.existsSync(ap) && fs.readFileSync(ap, 'utf8').trim() !== stamp) {
+      fs.writeFileSync(ap, stamp);
+      wrote.push('data/app-build');
+    }
+    const bp = root + '/data/build.json';
+    if (fs.existsSync(bp)) {
+      const bd = JSON.parse(fs.readFileSync(bp, 'utf8'));
+      if (bd.build !== stamp) { bd.build = stamp; fs.writeFileSync(bp, JSON.stringify(bd)); wrote.push('data/build.json'); }
+    }
+  }
   if (oldStamp && fs.existsSync(revP)) {
     const revSrc = fs.readFileSync(revP, 'utf8');
     if (revSrc.indexOf(oldStamp) >= 0) {
@@ -119,7 +151,10 @@ if (cur[1] === build) {
 // الرقم ما يتكتبش بالإيد: يتحسب من data/axis/*.json و data/b/*.json.
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const toAr = (n) => String(n).replace(/[0-9]/g, (d) => AR[+d]);
-const dfDir = root + '/defa3iyat';
+/* ١ يناير ٢٠٢٧: أرقام الدفاعيات كانت بتتحسب من root+'/defa3iyat' بس،
+   فلو --dir هو مجلد التطبيق نفسه (defa3iyat) البلوك كله كان بيتخطى بصمت. */
+const dfDir = fs.existsSync(root + '/defa3iyat/app.js') ? root + '/defa3iyat'
+  : (fs.existsSync(root + '/app.js') && path.basename(path.resolve(root)) === 'defa3iyat' ? root : root + '/defa3iyat');
 if (fs.existsSync(dfDir + '/app.js')) {
   const axisDir = dfDir + '/data/axis';
   let axisTotal = 0;
@@ -185,15 +220,16 @@ if (fs.existsSync(dfDir + '/data/build.json')) {
     if (!f.endsWith('.json')) continue;
     total += (JSON.parse(fs.readFileSync(axisDir3 + '/' + f, 'utf8')).items || []).length;
   }
+  /* ١ يناير ٢٠٢٧ (تصحيح مهم): الحساب ده بيعدّ ملفات data/axis بس، والمنتج الحقيقي
+     defa3iyat/tools/mk-df-index.mjs بيزوّد عليها بنود المحاور اللي في data/add1.json
+     (٦٩٧ + ٧٩ = ٧٧٦). الكتابة من هنا كانت بتقلّل الرقم اللي الواجهة بتعرضه.
+     فبقى فحص بس، والتوليد من mk-df-index.mjs. */
   if (bd.items_total === total) {
     console.log('stamp: build.json items_total in sync — ' + total);
-  } else if (checkOnly) {
-    console.error('stamp: BUILD ITEMS_TOTAL MISMATCH — build.json=' + bd.items_total + ' actual=' + total);
-    failed = true;
   } else {
-    bd.items_total = total;
-    fs.writeFileSync(bp, JSON.stringify(bd));
-    console.log('stamp: build.json items_total -> ' + total);
+    console.error('stamp: build.json items_total=' + bd.items_total + ' وملفات المحاور لوحدها=' + total +
+      ' — الفرق من data/add1.json؛ التوليد من: node defa3iyat/tools/mk-df-index.mjs <stamp>');
+    if (checkOnly) failed = true;
   }
 }
 
