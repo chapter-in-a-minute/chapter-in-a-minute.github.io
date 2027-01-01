@@ -153,24 +153,24 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'drasat-20270101-123830';
+const BUILD = 'drasat-20270102-0105';
 const CACHE = 'drasat-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/drasat/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['drasat-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', 'orbs.js?v=drasat-20270101-123830', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-2', 'orbs.js?v=drasat-20270102-0105', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'app.css?v=drasat-a021e5e', 'appbar.css',
   '/shared/pageturn.css?v=20261217-pt1', 'gold.css?v=khalas-20261220-2321',
   '/v7.css?v=v7-20261220-1510', 'p49.css?v=khalas-20261221-154046',
   'is7.css?v=khalas-20261221-154046', 'is8.css?v=khalas-20261221-154046',
-  '/khalas/p48.css?v=khalas-20261221-154046', 'ch.css?v=drasat-20270101-123830',
+  '/khalas/p48.css?v=khalas-20261221-154046', 'ch.css?v=drasat-20270102-0105',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', 'sfx/turn12.mp3', 'sfx/turn12.webm',
-  'sfx/turn12.ogg', '/shared/pageturn.js?v=20261217-pt1', 'app.js?v=drasat-20270101-123830',
+  'sfx/turn12.ogg', '/shared/pageturn.js?v=20261217-pt1', 'app.js?v=drasat-20270102-0105',
   'appbar.js', '/boot-guard.js', '/update-pill.js?v=20261225-2340',
   '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20261220-1510', 'is7.js?v=7', 'is8.js?v=13',
   '/vcons.css?v=1', '/drasat/p48.css?v=drasat-20261221-0000', 'app.css', 'app.js', 'gold.css',

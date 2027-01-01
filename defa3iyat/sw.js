@@ -151,14 +151,14 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'defa3iyat-20270101-123822';
+const BUILD = 'defa3iyat-20270102-0105';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/defa3iyat/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['dfa-', 'defa3iyat-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-2', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
   '/boot-guard.js', '/update-pill.js?v=20261226-1055', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/apple-touch-icon.png', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
@@ -166,10 +166,10 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',
-  'app.js?v=defa3iyat-20270101-123822', 'df-match.css?v=defa3iyat-20270101-123822', '/sw-boot.js?v=20261225-2340',
+  'app.js?v=defa3iyat-20270102-0105', 'df-match.css?v=defa3iyat-20270102-0105', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1225', 'dfis7.js?v=8', 'dfis8.js?v=10',
-  'ch-notes.js?v=defa3iyat-20270101-123822',
-  '/shared/ui/curtain.js?v=defa3iyat-20270101-123822', 'orbs.js?v=defa3iyat-20270101-123822',
+  'ch-notes.js?v=defa3iyat-20270102-0105',
+  '/shared/ui/curtain.js?v=defa3iyat-20270102-0105', 'orbs.js?v=defa3iyat-20270102-0105',
   'data/add1.json', 'data/sproul.json', 'icons/icon-192-flat.png', 'icons/icon-512.png',
   'icons/icon-512-maskable.png', 'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
   'fonts/amiri400.woff2', 'fonts/amiri700.woff2', 'data/axes.json', 'data/books.json',
