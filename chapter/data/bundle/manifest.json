@@ -1,6 +1,6 @@
 {
- "version": "a489ce6035f3e649",
- "generated": "2027-01-01T13:05:58.328Z",
+ "version": "62ddfdf78185e776",
+ "generated": "2027-01-01T13:11:46.914Z",
  "bundles": [
   {
    "id": "apbook-1",
@@ -563,9 +563,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 612585,
-   "gz": 108367,
-   "hash": "a91baaf502b8c267"
+   "bytes": 684880,
+   "gz": 125755,
+   "hash": "34e479f08d377d01"
   },
   {
    "id": "bg-7",
@@ -16857,9 +16857,9 @@
    "books": [
     "eph"
    ],
-   "bytes": 37189,
-   "gz": 5355,
-   "hash": "68b59ae15d4e9a22"
+   "bytes": 37628,
+   "gz": 5492,
+   "hash": "e7354e94655edc68"
   },
   {
    "id": "vl-est",
@@ -16956,9 +16956,9 @@
    "books": [
     "heb"
    ],
-   "bytes": 61375,
-   "gz": 8878,
-   "hash": "c16c70ead11715b4"
+   "bytes": 83208,
+   "gz": 10620,
+   "hash": "bd4a6e8d7a69588a"
   },
   {
    "id": "vl-hos",
