@@ -10,14 +10,14 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'riyada10-20270101-123831';
+const BUILD = 'riyada10-20270102-0115';
 const CACHE = 'riyada10-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/riyada10/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['riyada10-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = [];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-3', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
   'app.css', 'data.js', 'app.js', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */
