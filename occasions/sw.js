@@ -143,7 +143,7 @@
 
 /* ===== كود التطبيق الأصلي كما هو ===== */
 'use strict';
-const BUILD = 'occasions-20261231-160412';
+const BUILD = 'occasions-20270101-044005';
 const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التطبيق ما فتحش</title><body style="margin:0;background:#f5efe3;color:#2b2118;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px"><div style="max-width:420px;text-align:center;background:#fff;border:1px solid #e2d6c3;border-radius:16px;padding:22px 18px"><div style="font-size:1.05rem;font-weight:700;margin-bottom:8px">التطبيق ما فتحش صح</div><p style="margin:0 0 16px;font-size:.9rem;line-height:1.7;color:#6b5d4d">دوس «حدّث» وهيتنضّف الكاش ويتحمّل من جديد.</p><button onclick="fix()" style="font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#0e3440;color:#fff">حدّث</button></div><script>function fix(){var j=[],B="/occasions/",P=["occ-"];try{j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){try{return new URL(r.scope).pathname===B}catch(e){return false}}).map(function(r){return r.unregister()}))}))}catch(e){}try{j.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return P.some(function(p){return k.indexOf(p)===0})}).map(function(k){return caches.delete(k)}))}))}catch(e){}Promise.all(j).then(function(){location.reload()},function(){location.reload()})}</script>';
 const offline = () => new Response(OFFLINE_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 /* مفيش مسح للكاش القديم وفيه صفحة مفتوحة: الصفحة دي لسه بتقرأ ملفاتها منه.
@@ -368,6 +368,29 @@ async function anyCached(url, cacheName) {
   return null;
 }
 
+/* ١ يناير ٢٠٢٧: بحث احتياطي عن صفحة البيت في كاشات التطبيق نفسه.
+   سباق تغيير البيلد: الكاش القديم بيتشال والجديد لسه فاضي، فالقشرة تبقى مش موجودة
+   والتطبيق يطلع صفحة «ما فتحش». الدالة دي مابتتناداش غير لما القشرة مش موجودة. */
+async function shellFromAnyCache() {
+  try {
+    var names = await caches.keys();
+    var PRE = ['occ-shell-', 'occasions-', 'occ-'];
+    for (var i = 0; i < names.length; i++) {
+      var n = String(names[i]);
+      if (n === SHELL) continue;
+      var own = false;
+      for (var k = 0; k < PRE.length; k++) if (n.indexOf(PRE[k]) === 0) { own = true; break; }
+      if (!own) continue;
+      try {
+        var c = await caches.open(n);
+        var hit = (await c.match('index.html')) || (await c.match('./')) || (await c.match('/'));
+        if (hit) return hit;
+      } catch (e) { }
+    }
+  } catch (e2) { }
+  return null;
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -385,7 +408,7 @@ self.addEventListener('fetch', e => {
      و«المحتوى ما يتقدمش قديم بعد النشر» مضمون لأن اسم الكاش فيه البيلد. */
   if (req.mode === 'navigate') {
     healShell();
-    e.respondWith((function () { var __cf = function () { return caches.open(SHELL).then(c => c.match('index.html').then(h => h || c.match('./')).then(h => h || navTO(req))); }; return req.mode === 'navigate' ? navFirst(req, __cf) : __cf(); })());
+    e.respondWith((function () { var __cf = function () { return caches.open(SHELL).then(c => c.match('index.html').then(h => h || c.match('./'))).then(h => h || shellFromAnyCache()).then(h => h || navTO(req)); }; return req.mode === 'navigate' ? navFirst(req, __cf) : __cf(); })());
     return;
   }
   if (/\/(app\.js|style\.css)$/.test(url.pathname)) {

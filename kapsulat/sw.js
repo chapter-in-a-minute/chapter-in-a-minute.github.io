@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'kapsulat-20261231-203712';
+const BUILD = 'kapsulat-20270101-044005';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/kapsulat/';
 const HOME_HTML = HOME + 'index.html';
@@ -312,8 +312,33 @@ async function buildProbe(req, url) {
 }
 
 /* (٥) التنقّل: شبكة-الأول، والكاش بديل. أوفلاين: الكاش على طول من غير محاولة شبكة. */
+/* ١ يناير ٢٠٢٧: بحث احتياطي عن صفحة البيت في كاشات التطبيق نفسه.
+   سباق تغيير البيلد: sweep بيمسح كاش البيلد القديم والجديد لسه فاضي، فالقشرة تبقى مش
+   موجودة والتطبيق يطلع صفحة «ما فتحش». الدالة دي مابتتناداش غير لما القشرة مش موجودة. */
+async function shellFromAnyCache() {
+  try {
+    var names = await caches.keys();
+    var PRE = OWN_PREFIXES;
+    for (var i = 0; i < names.length; i++) {
+      var n = String(names[i]);
+      if (n === CACHE) continue;
+      var own = false;
+      for (var k = 0; k < PRE.length; k++) if (n.indexOf(PRE[k]) === 0) { own = true; break; }
+      if (!own) continue;
+      try {
+        var c = await caches.open(n);
+        var hit = (await c.match(HOME_HTML)) || (await c.match(HOME)) || (await c.match('index.html')) || (await c.match('./'));
+        if (hit) return hit;
+      } catch (e) { }
+    }
+  } catch (e2) { }
+  return null;
+}
+
 async function navigation(req) {
   var cached = await shellOf();
+  /* ١ يناير ٢٠٢٧: لو القشرة مش موجودة (سباق بيلد) بندوّر في كاشات التطبيق التانية قبل ما نستسلم */
+  if (!cached) cached = await shellFromAnyCache();
   if (!cached) healShell();
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return cached || offline();
   var net = fetch(bustReq(req)).then(function (r) {
