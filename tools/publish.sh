@@ -51,7 +51,7 @@ if [ "$SKIP_GATES" = 0 ] && [ -f tools/check-day-files.mjs ]; then
 fi
 
 # بوابة مزامنة الـprecache: أي ?v= في SHELL لازم يطابق الـURL اللي الصفحة بتطلبه
-if [ -f tools/sync-shell.mjs ]; then
+if [ -f tools/sync-shell.mjs ] && [ "$SKIP_GATES" = 0 ]; then
   echo "== ٣ج) مزامنة الـprecache"
   node tools/sync-shell.mjs || { echo "!! sync-shell فشل — مفيش نشر" >&2; exit 7; }
 fi
