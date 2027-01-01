@@ -88,14 +88,18 @@ for f in $(echo $PATHS | tr ' ' '\n' | grep -v '^$'); do
   want=$(wc -c <"$f")
   # ١ يناير ٢٠٢٧: GitHub بيسيب سباق ثواني بعد الدفع (raw بيرجّع 404 = ١٤ بايت)،
   # والخطوة كانت بتعلن فشل والدفع ناجح. بقى فيها إعادة محاولة قبل الحكم.
-  got=0
-  for _try in 1 2 3 4 5 6 7 8; do
+  got=0; _n=0; _miss=""
+  for _try in $(seq 1 12); do
+    _n=$_try
     got=$(curl -s "https://raw.githubusercontent.com/$REPO/$C/$f" | wc -c || echo 0)
     if [ "$got" = "$want" ]; then break; fi
-    sleep 10
+    _miss="$_miss $_try"
+    sleep 15
   done
-  if [ "$got" = "$want" ]; then echo "   ✅ $f $got"; else
-    echo "   ❌ $f raw=$got local=$want (بعد ٨ محاولات)" >&2; exit 5
+  if [ "$got" = "$want" ]; then
+    echo "   ✅ $f $got (محاولة $_n$( [ "$_n" -gt 1 ] && echo " · ٤٠٤ في:$_miss" ))"
+  else
+    echo "   ❌ $f raw=$got local=$want (١٢ محاولة · ٤٠٤ في:$_miss) — السباق عدّى ٣ دقايق" >&2; exit 5
   fi
 done
 echo "خلص: $C"

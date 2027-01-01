@@ -88,6 +88,21 @@ if (bumpIdx >= 0) {
   hSrc = hSrc.replace(reB, `<meta name="app-build" content="${stamp}">`);
   /* ٣١ ديسمبر ٢٠٢٦: ?v= في سكربتات الصفحة كان مكتوب بالإيد وفاضل على ختم قديم،
      فالمتصفح كان ممكن يجيب app.js من الكاش مهما اتعمل نشر. الختم بقى يمشي على الاستعلام كمان. */
+  /* ١ يناير ٢٠٢٧ (قرار أبونا): سكربت rd-build-heal بيقارن data-rd (من HTML) بـ dataset.rdJs (من app.js).
+     لو الاستامب اتكتب في HTML بس، كل نشرة بتخلق عدم تطابق → مسح كاش + location.replace في كل فتحة. */
+  {
+    let n = 0;
+    hSrc = hSrc.replace(/(window\.__rdBuild\s*=\s*)(["'])([^"']*)(\2)/g, (m, a, q, v, q2) => { n++; return a + q + stamp + q2; });
+    hSrc = hSrc.replace(/(dataset\.rd\s*=\s*)(["'])([^"']*)(\2)/g, (m, a, q, v, q2) => { n++; return a + q + stamp + q2; });
+    if (n) console.log('stamp: __rdBuild/dataset.rd في HTML -> ' + stamp + ' (' + n + ')');
+    const ap2 = root + '/app.js';
+    if (fs.existsSync(ap2)) {
+      let js = fs.readFileSync(ap2, 'utf8'), k = 0;
+      js = js.replace(/(window\.__rdBuild\s*=\s*)(["'])([^"']*)(\2)/g, (m, a, q, v, q2) => { k++; return a + q + stamp + q2; });
+      js = js.replace(/(dataset\.rdJs\s*=\s*)(["'])([^"']*)(\2)/g, (m, a, q, v, q2) => { k++; return a + q + stamp + q2; });
+      if (k) { fs.writeFileSync(ap2, js); wrote.push('app.js (' + k + ' علامة)'); }
+    }
+  }
   {
     const pre = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const qRe = new RegExp('(\\?v=)' + pre + '-[0-9]{8}-[0-9a-z-]+', 'g');
