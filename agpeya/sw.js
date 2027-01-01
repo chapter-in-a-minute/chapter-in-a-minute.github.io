@@ -153,26 +153,26 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'agpeya-20270102-0105';
+const BUILD = 'agpeya-20270102-0107';
 const CACHE = 'agpeya-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/agpeya/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['agpeya-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-2', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-3', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700', 'manifest.webmanifest',
   'icons/favicon-32.png', 'icons/favicon-16.png', 'icons/icon-192.png',
-  'icons/apple-touch-icon.png', 'app.css?v=agpeya-20270102-0105',
-  '/shared/pageturn.css?v=20261217-pt1', 'gold.css?v=agpeya-20270102-0105',
+  'icons/apple-touch-icon.png', 'app.css?v=agpeya-20270102-0107',
+  '/shared/pageturn.css?v=20261217-pt1', 'gold.css?v=agpeya-20270102-0107',
   '/v7.css?v=v7-20261220-1245', '/agpeya/ag8.css?v=5', '/shared/ui/reader.css?v=phase4-8',
-  'compact.css?v=hdr-20261230-1210', 'oc-look.css?v=agpeya-20270102-0105',
-  'fonts/occ-amiri400.woff2', 'fonts/occ-amiri700.woff2', 'fonts/occ-ruqaa400.woff2', 'fonts/occ-ruqaa700.woff2', 'fonts/occ-naskh.woff', 'fonts/occ-kufi.woff', 'compact.js?v=agpeya-20270102-0105',
+  'compact.css?v=hdr-20261230-1210', 'oc-look.css?v=agpeya-20270102-0107',
+  'fonts/occ-amiri400.woff2', 'fonts/occ-amiri700.woff2', 'fonts/occ-ruqaa400.woff2', 'fonts/occ-ruqaa700.woff2', 'fonts/occ-naskh.woff', 'fonts/occ-kufi.woff', 'compact.js?v=agpeya-20270102-0107',
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
-  '/shared/ui/reader.js?v=rdr-20261231-1324', 'app.js?v=agpeya-20270102-0105',
-  'orbs.js?v=agpeya-20270102-0105', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
+  '/shared/ui/reader.js?v=rdr-20261231-1324', 'app.js?v=agpeya-20270102-0107',
+  'orbs.js?v=agpeya-20270102-0107', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
   'sfx/turn.mp3', 'sfx/turn.webm', 'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1245', 'fonts/amiri400.woff2',
   'fonts/amiri700.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/scheherazade.woff2',
