@@ -192,7 +192,7 @@ const SHELL = [
 const DEFER = [
   'fonts/cairo-arabic-700.woff2', 'fonts/naskh.woff2', 'fonts/arefruqaa-arabic-700.woff2',
   'sermons.json', 'books.json', 'data/tabs-index.json', 'data/df-index.json', 'data/enc-map.json', 'data/read-in.json', 'data/reading-plan.json',
-  'bida3-data/index.json', 'bida3-data/refs.json', 'data/aq-chapter-map.json',
+  'bida3-data/index.json', 'bida3-data/refs.json', 'data/aq-chapter-map.json', 'data/bundle/manifest.json',
   'bida3-data/items/adoptionism.json', 'bida3-data/items/aerius.json',
   'bida3-data/items/anomoeanism.json', 'bida3-data/items/anthropomorphism.json',
   'bida3-data/items/apollinarianism.json', 'bida3-data/items/arianism.json',
@@ -242,6 +242,8 @@ async function bundlesGet(req, url) {
   return null;
 }
 
+
+
 async function dataAsset(req, url) {
   /* ٣١ ديسمبر ٢٠٢٦ (حجم): حزم الكتاب (/data/bundle/ و/data/light/) التطبيق بيخزّنها
      في كاش ch-bundles. كانت بتتخزن كمان هنا في ekhah-data — نسختين من نفس الملف،
@@ -250,6 +252,9 @@ async function dataAsset(req, url) {
   var hit = null;
   try { var d = await caches.open(DATA_CACHE); hit = await d.match(req); } catch (e) { }
   if (!hit) hit = await shellGet(req);
+  /* ١ يناير ٢٠٢٧: لو المفتاح بالحرف مش موجود، بنطابق بالمسار — عشان ?b= / ?v=
+     ما يخلّيش ملف متخزّن يرجّع ٥٠٤ أوفلاين (مقيس: read-in.json). */
+  if (!hit) { try { hit = await matchOrPath(await caches.open(CACHE), req); } catch (e) { } }
   if (!hit && _ownBundle) hit = await bundlesGet(req, url);
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     return hit || emptyRes('application/json; charset=utf-8');
@@ -406,7 +411,7 @@ async function healShell() {
     var last = prev ? +(await prev.text() || 0) : 0;
     if (last && Date.now() - last < 6 * 3600e3) return;
     var c = await caches.open(CACHE);
-    await Promise.all(SHELL.map(function (u) { return c.add(new Request(u, { cache: 'no-cache' })).catch(function () { }); }));
+    await Promise.all(SHELL.concat(DEFER).map(function (u) { return c.add(new Request(u, { cache: 'no-cache' })).catch(function () { }); }));
     /* ٣١ ديسمبر ٢٠٢٦: العلامة بعد النجاح بس — قبل كده كانت بتتحط قبل المحاولة،
        فأول فتحة أوفلاين بتحرق الـ٦ ساعات والجهاز يفضل من غير قشرة. */
     if (await shellOf()) await fc.put(flag, new Response(String(Date.now())));
@@ -442,6 +447,25 @@ self.addEventListener('activate', function (e) {
     try { e.waitUntil(warmDefer()); } catch (x) { }
   })());
 });
+
+
+/* ١ يناير ٢٠٢٧: warmDefer كانت متنادية في التفعيل ومش متعرّفة في الملف خالص،
+   فالـReferenceError كان بيتاكل في try/catch وملفات DEFER عمرها ما اتخزنت.
+   بقت متعرّفة هنا: بتكمّل أي ملف DEFER ناقص من الكاش. */
+async function warmDefer() {
+  try {
+    var c = await caches.open(CACHE);
+    for (var i = 0; i < DEFER.length; i++) {
+      try {
+        var u = DEFER[i];
+        var k = new URL(u, self.location.href).href;
+        if (await c.match(k)) continue;
+        var r = await fetch(new Request(k, { cache: 'reload' }));
+        if (r && r.ok && r.type === 'basic') await c.put(k, r);
+      } catch (e) { }
+    }
+  } catch (e) { }
+}
 
 /* فحص البيلد (build-watch): لازم يقرأ الشبكة مش الكاش، والرد الطازة بيصلّح القشرة تحت مفتاحيها */
 async function buildProbe(req, url) {
