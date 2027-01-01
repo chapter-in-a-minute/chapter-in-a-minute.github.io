@@ -4,7 +4,7 @@
   var VIEW = document.getElementById('view');
   var CHAP = 'https://chapter-in-a-minute.github.io/chapter/#/b/';
   var K_SET = 'dfa.settings', K_MARK = 'dfa.marks';
-  var AXES = null, BOOKS = null, AX = {}, BKC = {}, BKN = {}, SEARCH = null, VERSES = null, ADD = null;
+  var AXES = null, BOOKS = null, AX = {}, BKC = {}, BKN = {}, SEARCH = null, VERSES = null, ADD = null, BUILD = null;
   /* طبقة الإضافات: ملف واحد بيتحمّل مع التطبيق، وبيتدمج في المحاور والأسفار والفهرس.
      كل بند فيها معلَّم «جديد» عشان يبان مختلف عن نص المستخدم. */
   function loadAdd() {
@@ -93,9 +93,13 @@
   }
   function loadCore() {
     if (AXES) return Promise.resolve();
-    return Promise.all([getJSON('data/axes.json'), getJSON('data/books.json')]).then(function (r) {
+    /* ١ يناير ٢٠٢٧: build.json بيتولّد من الداتا في tools/mk-df-index.mjs، وكل رقم في الواجهة
+       بيقراه من هنا — مفيش رقم مكتوب بالإيد في الكود. */
+    return Promise.all([getJSON('data/axes.json'), getJSON('data/books.json'),
+      getJSON('data/build.json').catch(function () { return null; })]).then(function (r) {
       AXES = r[0].axes;
       BOOKS = r[1];
+      BUILD = r[2];
       BOOKS.forEach(function (b) { BKC[b.id] = b; BKN[b.name] = b.id; });
       AXES.forEach(function (a) { AX[a.id] = a; a.n0 = a.n || 0; });
       mergeCounts(CNT);
@@ -203,12 +207,11 @@
   /* ---------- home ---------- */
   function homeView() {
     var h = curtain('شبهات وردود على اعتراضات الإيمان المسيحي والكتاب المقدس');
-    /* ٢٢ ديسمبر ٢٠٢٦: نستخدم n0 (عدد بنود المحور وقت التحميل من axes.json) مش a.n،
-       لأن a.n بيتزوّد بعد كده بمداخل تانية فكان بيعطي ٨٠٩ بدل ٧٣٠. */
-    var axn = AXES ? AXES.reduce(function (n, a) { return n + (a.n0 != null ? a.n0 : (a.n || 0)); }, 0) : 0;
-    var ctn = (ADD && ADD.chapter_total) ? ADD.chapter_total : 4692;
-    /* ٢٢ ديسمبر ٢٠٢٦: الرقم بقى محسوب من البيانات وقت الرسم (كان 1315/5015 مكتوبين بالإيد ومش مطابقين).
-       axn = مجموع بنود المحاور من data/axis/*.json · ctn = مداخل add1.json المرتبطة بالإصحاحات. */
+    /* ١ يناير ٢٠٢٧: الرقمان من data/build.json المحسوب من الداتا في tools/mk-df-index.mjs.
+       items_total = بنود المحاور (ملفات المحاور + بنود المحاور في add1) ·
+       chapters_total = باقي البنود المربوطة بإصحاح. مجموعهم = كل بنود التطبيق. */
+    var axn = BUILD ? (BUILD.items_total || 0) : 0;
+    var ctn = BUILD ? (BUILD.chapters_total || 0) : 0;
     /* ٢٩ ديسمبر ٢٠٢٦ (أبونا): السطر بيتقسم على «·» بنصّين ما يتقطعوش، عشان ما يدخلش تحت دايرة «...» العائمة */
     var lead = (axn || ctn) ? '<p class="df-lead"><span class="df-lead-a">' + axn + ' بندًا في المحاور</span><span class="df-lead-dot"> · </span><span class="df-lead-b">' + ctn + ' مدخل مرتبط بالإصحاحات</span></p>' : '';
     var last = null;
@@ -239,7 +242,7 @@
       '<span class="df-axn">' + BOOKS.length + ' سفر</span><span class="df-axt">الآيات بحسب الأسفار</span></button>';
     /* ٢٠ ديسمبر ٢٠٢٦ (قرار أبونا): قسم منفصل «آر سي سبرول» */
     h += '<button class="df-ax df-ax-sp" type="button" data-sproul="1">' +
-      '<span class="df-axn">33</span><span class="df-axt">آر سي سبرول</span></button>';
+      '<span class="df-axn">' + (BUILD ? (BUILD.sproul_total || 0) : '…') + '</span><span class="df-axt">آر سي سبرول</span></button>';
     h += '</div>';
     /* ٢٤ ديسمبر ٢٠٢٦ (M6): البحث والتصفّح فوق، والأعداد بقت بيانات ثانوية تحتهما */
     h += lead;
@@ -435,6 +438,15 @@
           h += '<a class="df-open" target="_blank" rel="noopener" aria-label="افتح الإصحاح في «إصحاح × دقيقة» — يفتح في تبويب جديد" title="يفتح في تبويب جديد" href="' + CHAP + bid + '/' + it.chapter + '">افتح الإصحاح في «إصحاح × دقيقة»' + DF_EXT + '</a>';
         }
         h += '</section>';
+      }
+      /* ١ يناير ٢٠٢٧: لينك تفسير الإصحاح — بيتعرض لوحده تحت «تفسير الإصحاح»، **مش سند**،
+         ومش بيدخل في عدّاد «السند» ولا في أقسام البند ولا في الفهرس. */
+      if (it.chlink && it.chlink.url) {
+        h += '<div class="df-sec df-chlink"><div class="df-lbl">تفسير الإصحاح</div><div class="df-srcs">' +
+          '<a class="df-src" target="_blank" rel="noopener" title="يفتح في تبويب جديد" aria-label="' + esc(it.chlink.name || 'اقرأ تفسير الإصحاح') + ' — يفتح في تبويب جديد" href="' + esc(it.chlink.url) + '">' +
+          '<span class="df-src-n">' + esc(it.chlink.name || 'اقرأ تفسير الإصحاح') + '</span>' +
+          (it.chlink.type ? '<span class="df-src-t">' + esc(it.chlink.type) + '</span>' : '') + DF_EXT + '</a>' +
+          '</div></div>';
       }
       if (byk.sanad) {
         h += openSec(byk.sanad);
@@ -940,7 +952,7 @@
       '<li>أي أب قبل سنة 451 م يُحتجّ به للكنيسة كلها.</li>' +
       '<li>نصوص الآيات بحسب ترجمة فان دايك، مع الحفاظ على تتمة أستير ودانيال كما هي.</li>' +
       '<li>ما يُضاف يُعلَّم بعلامة ظاهرة تفصله عن نص المستخدم.</li></ul></div>';
-    h += '<div class="df-sec"><div class="df-lbl">العدد</div><p>' + ((ADD && ADD.chapter_total) ? ADD.chapter_total : 4692) + ' بندًا على الإصحاحات، و' + (AXES ? AXES.reduce(function (n, a) { return n + (a.n || 0); }, 0) : '407') + ' بندًا في المحاور.</p></div>';
+    h += '<div class="df-sec"><div class="df-lbl">العدد</div><p>' + (BUILD ? (BUILD.chapters_total || 0) : 0) + ' بندًا على الإصحاحات، و' + (BUILD ? (BUILD.items_total || 0) : 0) + ' بندًا في المحاور.</p></div>';
     h += '</article>';
     VIEW.innerHTML = h;
     bindChrome();

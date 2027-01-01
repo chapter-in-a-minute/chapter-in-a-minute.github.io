@@ -3723,6 +3723,15 @@ async function viewChapter(b, kIn, keepTab) {
             const INTERPS = tfInterpList(TARR);
             /* قرار أبونا ١٧ ديسمبر ٢٠٢٦: مفيش تابات فرعية خلاص — صف أزرار لكل مفسّر عنده مادة فعلية
                (ملطي · فكري · الموسوعة الكنسية · ذهبي الفم · كيرلس · أغسطينوس · أي أب تاني)، والمحتوى تحتهم. */
+            /* ١ يناير ٢٠٢٧ (عيب: تاب «الموسوعة الكنسية» مش بيظهر خالص):
+               تحميل فهرس الموسوعة كان مربوط بـsubTabBar، والدالة دي بقت مش مستدعاة من
+               أي مكان، فالفهرس ما بيتحمّلش أبدًا وencHasBook بترجّع false على طول.
+               هنا بنحمّله بعد أول رسم (وقت الخمول) ونعيد الرسم مرة واحدة لما يوصل. */
+            if (ENC_MAP.state === undefined) {
+                afterPaintEnc(function () {
+                    getEncMap().then(function () { if (curTab === 'tafsir') viewChapter(b, n, true); });
+                });
+            }
             const hasEnc = encHasBook(b);
             const keys = INTERPS.map(x => x.key);
             if (hasEnc && keys.indexOf('enc') < 0) keys.push('enc');
