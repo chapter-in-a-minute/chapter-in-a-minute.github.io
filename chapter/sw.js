@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20270101-044005';
+const BUILD = 'chapter-20270101-051219';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -459,6 +459,17 @@ async function shellFromAnyCache() {
         var hit = (await c.match(HOME_HTML)) || (await c.match(HOME)) || (await c.match('index.html')) || (await c.match('./'));
         if (hit) return hit;
       } catch (e) { }
+    }
+    /* ملاذ أخير: كاش البيت (hub-shell-*) فيه نسخة من صفحة كل تطبيق.
+       قراءة بس — مفيش أي كتابة في كاش البيت. بيتدوّر بعد كل كاشات التطبيق. */
+    for (var j = 0; j < names.length; j++) {
+      var hn = String(names[j]);
+      if (hn.indexOf('hub-shell-') !== 0) continue;
+      try {
+        var hc = await caches.open(hn);
+        var h2 = (await hc.match('index.html')) || (await hc.match('./'));
+        if (h2) return h2;
+      } catch (e3) { }
     }
   } catch (e2) { }
   return null;
