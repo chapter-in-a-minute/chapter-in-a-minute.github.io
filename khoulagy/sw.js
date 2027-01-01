@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'khoulagy-20270101-074130';
+const BUILD = 'khoulagy-20270101-123832';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/khoulagy/';
 const HOME_HTML = HOME + 'index.html';
@@ -163,14 +163,14 @@ const SHELL = [
   '/shared/ui/curtain-wheels-off.js?v=cwo5-20261231-1140',
   './', 'index.html', '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
-  '/shared/ui/reader.css?v=phase4-8', 'app.css?v=khoulagy-20270101-074130',
-  'skin-v2.css?v=khoulagy-20270101-074130', '/shared/pageturn.css?v=20261217-pt1',
-  'gold.css?v=khoulagy-20270101-074130', '/v7.css?v=v7-20261220-1335',
+  '/shared/ui/reader.css?v=phase4-8', 'app.css?v=khoulagy-20270101-123832',
+  'skin-v2.css?v=khoulagy-20270101-123832', '/shared/pageturn.css?v=20261217-pt1',
+  'gold.css?v=khoulagy-20270101-123832', '/v7.css?v=v7-20261220-1335',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', '/khoulagy/kh8.css?v=kh-20261226-1805',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/wheel.js?v=whl31-20261225-1225', '/shared/ui/reader.js?v=rdr-20261231-1324',
-  'app.js?v=khoulagy-20270101-074130', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
+  'app.js?v=khoulagy-20270101-123832', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
   'sfx/turn.mp3', 'sfx/turn.webm', 'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1335', '/khoulagy/kh8.css?v=kh-20261226-1805', 'icons/icon-512.png',
   'icons/icon-512-maskable.png', 'icons/sec-khoulagy.png', 'fonts/amiri400.woff2',

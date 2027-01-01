@@ -238,3 +238,39 @@
   window.addEventListener('resize', function () { setTimeout(place, 120); });
   window.addEventListener('hashchange', function () { setTimeout(function () { dedupe(); render(); }, 250); });
 })();
+
+/* ١ يناير ٢٠٢٧ (قرار أبونا: «أقصى اليسار مع أقصى نقطة بالأسفل»): الزر العائم بيتحسب
+   من ارتفاع أي شريط سفلي ثابت ظاهر — الزر يقعد فوقه بـ١٠px بالظبط، ولو مفيش شريط
+   يبقى ١٠px من تحت. وبيتحرك مع الشريط لو ظهر/اختفى. */
+(function () {
+  var SEL = '.agm-fab', PANEL = '.agm-orbs';
+  function barH() {
+    var H = window.innerHeight, best = 0;
+    var els = document.querySelectorAll('body *');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.nodeType !== 1 || (e.matches && e.matches(SEL))) continue;
+      var cn = '' + (e.className && e.className.baseVal === undefined ? e.className : '');
+      if (/-orbs|-pop$|-scrim|ch-orbs|ch-pop|ch-scrim/.test(cn)) continue;
+      var cs; try { cs = getComputedStyle(e); } catch (er) { continue; }
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+      var r = e.getBoundingClientRect();
+      if (r.height < 18 || r.width < window.innerWidth * 0.6) continue;
+      if (r.bottom < H - 6) continue;
+      var t = Math.round(H - r.top);
+      if (t > best) best = t;
+    }
+    return best;
+  }
+  function place() {
+    var f = document.querySelector(SEL); if (!f) return;
+    var b = barH(); window.__fabB = b;
+    f.style.setProperty('bottom', (b ? b + 10 : 10) + 'px', 'important');
+    f.style.setProperty('left', '10px', 'important');
+    var p = document.querySelector(PANEL);
+    if (p) p.style.setProperty('bottom', (b + 72) + 'px', 'important');
+  }
+  function boot() { place(); setInterval(place, 600); addEventListener('resize', function () { setTimeout(place, 120); }, { passive: true }); addEventListener('scroll', place, { passive: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

@@ -153,14 +153,14 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'p-oudq13o7z7f966dgwofy5pig-20270101-122745';
+const BUILD = 'p-oudq13o7z7f966dgwofy5pig-20270101-123833';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/p-oudq13o7z7f966dgwofy5pig/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['psy-', 'p-oudq13o7z7f966dgwofy5pig-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/p-oudq13o7z7f966dgwofy5pig/orbs.js?v=p-oudq13o7z7f966dgwofy5pig-20270101-122745', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/p-oudq13o7z7f966dgwofy5pig/orbs.js?v=p-oudq13o7z7f966dgwofy5pig-20270101-123833', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/build-watch.js?v=20261226-1700', '/p-oudq13o7z7f966dgwofy5pig/splash/1290x2796.png',
   '/p-oudq13o7z7f966dgwofy5pig/splash/1179x2556.png',

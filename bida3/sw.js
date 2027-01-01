@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'bida3-20270101-074130';
+const BUILD = 'bida3-20270101-123821';
 const CACHE = 'bida3-' + BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/bida3/';
 const HOME_HTML = HOME + 'index.html';
@@ -164,27 +164,27 @@ const SHELL = [
   './', 'index.html', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/apple-touch-icon.png', 'app.css?v=bida3-20270101-074130',
-  'bid.css?v=bida3-20270101-074130', 'gold.css?v=bida3-20270101-074130',
-  'aqtab.css?v=bida3-20270101-074130', 'bid3.css?v=bida3-20270101-074130',
-  'sakinah.css?v=bida3-20270101-074130', '/v7.css?v=v7-20261220-1515',
-  'bd8.css?v=bida3-20270101-074130', 'bd9.css?v=bida3-20270101-074130',
-  'bd10.css?v=bida3-20270101-074130', 'ch.css?v=bida3-20270101-074130', 'm5.css?v=20261226-1845',
+  'icons/icon-192.png', 'icons/apple-touch-icon.png', 'app.css?v=bida3-20270101-123821',
+  'bid.css?v=bida3-20270101-123821', 'gold.css?v=bida3-20270101-123821',
+  'aqtab.css?v=bida3-20270101-123821', 'bid3.css?v=bida3-20270101-123821',
+  'sakinah.css?v=bida3-20270101-123821', '/v7.css?v=v7-20261220-1515',
+  'bd8.css?v=bida3-20270101-123821', 'bd9.css?v=bida3-20270101-123821',
+  'bd10.css?v=bida3-20270101-123821', 'ch.css?v=bida3-20270101-123821', 'm5.css?v=20261226-1845',
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
-  '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', 'aqtab.js?v=bida3-20270101-074130',
-  '/shared/ui/wheel.css?v=whl31-20261225-1225', 'bd-occ.css?v=bida3-20270101-074130',
-  'bd11.css?v=bida3-20270101-074130',
+  '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', 'aqtab.js?v=bida3-20270101-123821',
+  '/shared/ui/wheel.css?v=whl31-20261225-1225', 'bd-occ.css?v=bida3-20270101-123821',
+  'bd11.css?v=bida3-20270101-123821',
     'fonts/occ-amiri400.woff2', 'fonts/occ-amiri700.woff2', 'fonts/occ-ruqaa400.woff2',
   'fonts/occ-ruqaa700.woff2', 'fonts/occ-naskh.woff', 'fonts/occ-kufi.woff',
   'fonts/arefruqaa-arabic-700.woff2', 'fonts/cairo-arabic-700.woff2',
   '/shared/ui/wheel.js?v=whl31-20261225-1225',
-  'app.js?v=bida3-20270101-074130', '/boot-guard.js', '/sw-boot.js?v=20261225-2340',
+  'app.js?v=bida3-20270101-123821', '/boot-guard.js', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1515', 'bd8.js?v=bida8-20261221-0600',
-  'ch-notes.js?v=bida3-20270101-074130', 'orbs.js?v=bida3-orbs-320-20270101-0741', '/vcons.css?v=1',
-  'app.css', 'sakinah.css?v=bida3-20270101-074130', 'gold.css?v=bida3-20270101-074130', 'bid.css',
-  'bid3.css', 'm5.css?v=20261226-1845', 'bd9.css?v=bida3-20270101-074130',
-  'bd10.css?v=bida3-20270101-074130', 'aqtab.js?v=bida3-20270101-074130', 'app.js',
-  'ch.css?v=bida3-20270101-074130', 'ch-notes.js?v=bida3-20270101-074130',
+  'ch-notes.js?v=bida3-20270101-123821', 'orbs.js?v=bida3-20270101-123821', '/vcons.css?v=1',
+  'app.css', 'sakinah.css?v=bida3-20270101-123821', 'gold.css?v=bida3-20270101-123821', 'bid.css',
+  'bid3.css', 'm5.css?v=20261226-1845', 'bd9.css?v=bida3-20270101-123821',
+  'bd10.css?v=bida3-20270101-123821', 'aqtab.js?v=bida3-20270101-123821', 'app.js',
+  'ch.css?v=bida3-20270101-123821', 'ch-notes.js?v=bida3-20270101-123821',
   'icons/icon-512.png', 'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2',
   '/fonts/plex400.woff2', '/fonts/plex700.woff2', '/fonts/amiri-display-700.woff2',
   'data/index.json', 'data/search.json', 'data/aqtab-add.json', 'data/aq/index.json',

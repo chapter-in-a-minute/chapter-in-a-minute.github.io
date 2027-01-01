@@ -208,16 +208,32 @@
     if (open) placePop();
   }
 
+  function barH() {
+    /* ١ يناير ٢٠٢٧ (قرار أبونا: «أقصى اليسار مع أقصى نقطة بالأسفل»): نقيس أي شريط سفلي ثابت
+       ظاهر (زي شريط «نزّل الكتاب المقدس») والزر يقعد فوقه بـ١٠px — ويتحرك معاه لو ظهر/اختفى. */
+    var H = window.innerHeight, best = 0, els = document.querySelectorAll('body *');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.nodeType !== 1 || (e.matches && e.matches('.ch-fab'))) continue;
+      var cn = '' + (e.className && e.className.baseVal === undefined ? e.className : '');
+      if (/ch-orbs|ch-pop|ch-scrim/.test(cn)) continue;
+      var cs; try { cs = getComputedStyle(e); } catch (er) { continue; }
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+      var r = e.getBoundingClientRect();
+      if (r.height < 18 || r.width < window.innerWidth * 0.6) continue;
+      if (r.bottom < H - 6) continue;
+      var t = Math.round(H - r.top);
+      if (t > best) best = t;
+    }
+    return best;
+  }
   function fitFab() {
     if (!FAB) return;
-    var ob = document.getElementById('offlinebar');
-    var extra = 0;
-    if (ob) {
-      var cs = getComputedStyle(ob), r = ob.getBoundingClientRect();
-      if (cs.display !== 'none' && r.height > 0 && r.top > window.innerHeight * 0.6) extra = Math.round(r.height);
-    }
-    /* ١ يناير ٢٠٢٧: قيمة ثابتة (قرار أبونا) — مفيش حساب لشريط التنزيل، فالزر ما بيتحركش أبدًا. */
-    FAB.style.bottom = 'calc(160px + env(safe-area-inset-bottom,0px))';
+    var b = barH();
+    window.__fabB = b;
+    FAB.style.setProperty('bottom', (b ? b + 10 : 10) + 'px', 'important');
+    FAB.style.setProperty('left', '10px', 'important');
   }
 
   /* ٢٨ ديسمبر ٢٠٢٦ (طلب أبونا: «أو فراغات بلا داعي تلغى» + توسيط) — كارت «مقدمة السفر» */
