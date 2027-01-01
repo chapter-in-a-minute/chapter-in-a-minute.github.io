@@ -1,6 +1,6 @@
 {
- "version": "fb179530620c611d",
- "generated": "2027-01-01T04:47:09.868Z",
+ "version": "9fa89ab09db33f18",
+ "generated": "2027-01-01T08:44:06.551Z",
  "bundles": [
   {
    "id": "apbook-1",
@@ -563,9 +563,9 @@
     "phm",
     "heb"
    ],
-   "bytes": 492409,
-   "gz": 78035,
-   "hash": "a65b7b5965257756"
+   "bytes": 523211,
+   "gz": 85900,
+   "hash": "2df32b5dfabb3660"
   },
   {
    "id": "bg-7",
@@ -581,9 +581,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 88816,
-   "gz": 25316,
-   "hash": "d68f5ad453817103"
+   "bytes": 107588,
+   "gz": 30308,
+   "hash": "13f7c4e3f2e436c3"
   },
   {
    "id": "chapter-act-1",
@@ -17044,9 +17044,9 @@
    "books": [
     "jn2"
    ],
-   "bytes": 1980,
-   "gz": 455,
-   "hash": "cd2cf9aa2db8152d"
+   "bytes": 3862,
+   "gz": 665,
+   "hash": "0ea0fcb580e052dd"
   },
   {
    "id": "vl-jn3",
@@ -17055,9 +17055,9 @@
    "books": [
     "jn3"
    ],
-   "bytes": 1999,
-   "gz": 366,
-   "hash": "cd71482c60a7b515"
+   "bytes": 3670,
+   "gz": 575,
+   "hash": "6cf9c1302465300e"
   },
   {
    "id": "vl-jo",
@@ -17121,9 +17121,9 @@
    "books": [
     "jud"
    ],
-   "bytes": 4073,
-   "gz": 771,
-   "hash": "33365be0d7b78264"
+   "bytes": 7151,
+   "gz": 1059,
+   "hash": "2b7d22414b6c12be"
   },
   {
    "id": "vl-ki1",
@@ -17308,9 +17308,9 @@
    "books": [
     "pe2"
    ],
-   "bytes": 10029,
-   "gz": 1520,
-   "hash": "4cecf79053680b56"
+   "bytes": 17120,
+   "gz": 2163,
+   "hash": "34c4b7ee4eccee2e"
   },
   {
    "id": "vl-phm",
@@ -17319,9 +17319,9 @@
    "books": [
     "phm"
    ],
-   "bytes": 4136,
-   "gz": 656,
-   "hash": "7ed56b8b66cb6eb9"
+   "bytes": 7050,
+   "gz": 995,
+   "hash": "b4632298ada700ff"
   },
   {
    "id": "vl-php",
@@ -17440,9 +17440,9 @@
    "books": [
     "th1"
    ],
-   "bytes": 20096,
-   "gz": 2692,
-   "hash": "4517fa13ac0657e7"
+   "bytes": 30361,
+   "gz": 3336,
+   "hash": "b483882f2cce20db"
   },
   {
    "id": "vl-th2",
@@ -17451,9 +17451,9 @@
    "books": [
     "th2"
    ],
-   "bytes": 7755,
-   "gz": 1140,
-   "hash": "09c877da124320d2"
+   "bytes": 13861,
+   "gz": 1496,
+   "hash": "42ff959665230b9b"
   },
   {
    "id": "vl-ti1",
@@ -17484,9 +17484,9 @@
    "books": [
     "tit"
    ],
-   "bytes": 9467,
-   "gz": 1695,
-   "hash": "7c1e836b906e206a"
+   "bytes": 14723,
+   "gz": 2209,
+   "hash": "8afed2aa27ddc4c8"
   },
   {
    "id": "vl-tob",
