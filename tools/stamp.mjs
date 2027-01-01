@@ -23,6 +23,9 @@ const STAMP_RE = [
   /var VERSION = '([^']+)';/,
   /const VERSION = '([^']+)';/,
   /var BUILD = '([^']+)';/,
+  /var V = '([^']+)';/,
+  /let V = '([^']+)';/,
+  /var VER = '([^']+)';/,
 ];
 const bumpIdx = args.indexOf('--bump');
 if (bumpIdx >= 0) {

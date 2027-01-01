@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20270101-101122';
+const BUILD = 'chapter-20270101-102412';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -168,7 +168,7 @@ const SHELL = [
   'splash/2048x2732.png', 'splash/1640x2360.png', 'splash/1620x2160.png',
   'splash/1488x2266.png', 'sync.js?v=chapter-20261230-2285', 'bible-dl.js?v=chapter-20261230-2285', 'manifest.webmanifest',
   'icons/favicon-48.png', 'icons/apple-touch-icon.png', '/privacy/',
-  'v2.css?v=chapter-20261230-2285', 'hybrid.css?v=20261231-1000',
+  'v2.css?v=chapter-20270101-102412', 'hybrid.css?v=20261231-1000',
   'night-fix.css?v=chapter-20261225', 'ui-fix.css?v=chapter-20261230-2285',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', 'wheels.css?v=chapter-20261225-0145',
   '/shared/ui/curtain-unified.css?v=cu9-20261225-2110',
