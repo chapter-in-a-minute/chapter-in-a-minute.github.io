@@ -645,7 +645,7 @@ try { document.documentElement.style.setProperty('--fold', FLIP_DURATION + 'ms')
     return h;
   }
   function renderBlocks(title, blocks, src, ctxTitle) {
-    COP_INLINE = /مزمور/.test(String(title || '')) || /إنجيل/.test(String(title || ''));
+    COP_INLINE = /مزمور/.test(String(title || '')) || /إنجيل/.test(String(title || '')) || /بدء صلاة/.test(String(title || ''));
     CUT_MODE = isCutPage(title);
     var h = '';
     if (title) h += secBar(title, (blocks || []).length, parasHTML(blocks));
