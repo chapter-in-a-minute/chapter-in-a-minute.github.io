@@ -29,10 +29,10 @@ setTimeout(chk,120);})();</script>
 <script>/* perf: on a reader route the two critical stylesheets are external now, so ask for them
    at the very top (they overlap the HTML download) and reuse them when the blocking links are written. */
 if ((location.hash || '').replace(/^#\/?/, '') !== '') {
-  document.write('<link rel="preload" as="style" href="crit-reader.css?v=chapter-20270101-102412">');
+  document.write('<link rel="preload" as="style" href="crit-reader.css?v=chapter-20270101-103747">');
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-20261227-1235">');
 }</script>
-<meta name="app-build" content="chapter-20270101-102412">
+<meta name="app-build" content="chapter-20270101-103747">
 <script src="/build-watch.js?v=20261226-1700" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -128,7 +128,7 @@ window.__boot = {
 </script>
 <!-- ٢٥ ديسمبر ٢٠٢٦ (أداء): خط الآية هو خط عنصر الـLCP نفسه. كان بيوصل بعد الرسم
      فبيحصل رسمة تانية للآية بعد التبديل (ودي اللي كانت بتتحسب LCP). preload بيخليه يوصل مع الـapp.js. -->
-<link rel="preload" as="script" href="sync.js?v=chapter-20270101-102412">
+<link rel="preload" as="script" href="sync.js?v=chapter-20270101-103747">
 <!-- ٢٦ ديسمبر ٢٠٢٦ (أداء · جولة LCP): كان هنا preload لخطوط الهيدر plex700/plex400.
      القياس على ٤٠٠kbps/٤٠٠ms/CPU×4 أظهر إن الـpreload بيدفع ٤٤–٨٨KB قدّام app.js
      فيأخّره، فاتشال: ٣٢٠ LCP 10,136 → 9,272 · ٣٩٠ 9,472 → 8,764 · القارئ ٩,٨٩٦ → ٩,٠٤٨. -->
@@ -1278,7 +1278,7 @@ document.write('<link rel="stylesheet" href="hybrid.css?v=20261231-1910">');
 </script>
 <script>/* perf: reader-critical CSS is now an external file. Reader routes load it before paint in the same cascade slot; home loads it after first paint. */
 (function () {
-  var u = 'crit-reader.css?v=chapter-20270101-102412';
+  var u = 'crit-reader.css?v=chapter-20270101-103747';
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h !== '') { document.write('<link rel="stylesheet" id="crit-reader" href="' + u + '">'); return; }
   function slot() {
@@ -1298,9 +1298,9 @@ document.write('<link rel="stylesheet" href="hybrid.css?v=20261231-1910">');
   var t = setInterval(function () { if (window.__pp) { clearInterval(t); setTimeout(go, 500); } }, 150);
   setTimeout(function () { clearInterval(t); go(); }, 12000);
 })();</script>
-<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-20270101-102412">
-<link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="night-fix.css?v=chapter-20261225"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="ui-fix.css?v=chapter-20270101-102412">
-<link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="/shared/ui/wheel.css?v=whl31-20261225-1225"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="wheels.css?v=chapter-20270101-102412">
+<link id="v2full" rel="stylesheet" href="v2.css?v=chapter-20270101-103747">
+<link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="night-fix.css?v=chapter-20261225"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="ui-fix.css?v=chapter-20270101-103747">
+<link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="/shared/ui/wheel.css?v=whl31-20261225-1225"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="wheels.css?v=chapter-20270101-103747">
 
 
 
@@ -1328,7 +1328,7 @@ html[data-theme="dark"] .ovsh{color:#e8c88a}
 .op2 .op2b{flex:1 1 0;min-width:0;width:auto!important;margin:0!important;justify-content:center!important;text-align:center!important;padding:16px 10px!important}
 .op2 .op2t{font:800 16px/1.35 "BCX Amiri","Geeza Pro",system-ui,sans-serif;color:var(--ink,#23180f)}
 html[data-theme="dark"] .op2 .op2t{color:#f3e6cf}</style>
-<script src="ch-more.js?v=chapter-20270101-102412" defer></script>
+<script src="ch-more.js?v=chapter-20270101-103747" defer></script>
 <style id="tabs-rect-css">/* ٢٨ ديسمبر ٢٠٢٦ (تعليمة أبونا: «كل التابات تتحول الى مستطيلات ... ولا تكون في شكل شريط عرضي»):
    كل التابات في التطبيق — صفوف ملفوفة، مفيش سكرول أفقي ولا scroll-snap، والنص بيلفّ كامل. */
 #app .tabs, #app .tabs.booktabs, .tabs:not(.booktabs){flex-wrap:wrap!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;scroll-snap-type:none!important;margin:10px 0 8px!important;padding:0!important;gap:8px!important}
@@ -1426,11 +1426,11 @@ html[data-chreader="1"] body.br-sheet-open .ch-fab{opacity:0!important;pointer-e
 <div id="app"><div class="sk sk-boot" aria-hidden="true" style="padding:16px 16px 0"><div class="skbar"></div><i class="skl" style="width:92%"></i><i class="skl" style="width:78%"></i><i class="skl" style="width:86%"></i><i class="skl" style="width:64%"></i><i class="skl" style="width:80%"></i><i class="skl" style="width:54%"></i><i class="skl" style="width:88%"></i><i class="skl" style="width:70%"></i></div></div>
 <noscript>يحتاج هذا التطبيق إلى تفعيل جافاسكربت.</noscript>
 <script>window.LITE = { base: '/chapter/' };</script>
-<script src="sync.js?v=chapter-20270101-102412" defer></script>
-<script src="bible-dl.js?v=chapter-20270101-102412" defer></script>
+<script src="sync.js?v=chapter-20270101-103747" defer></script>
+<script src="bible-dl.js?v=chapter-20270101-103747" defer></script>
 <script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-reader-20261231-1324" defer></script><script src="hybrid.js?v=20270101-060443" defer></script><script>/* ٣١ ديسمبر ٢٠٢٦: تسجيل الـSW مستقل عن تهيئة التطبيق. كان في آخر app.js بعد التهيئة، فلو أي خطوة قبلها فشلت التطبيق يفضل على /sw.js الجذري. */
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(r){try{r.update().catch(function(){})}catch(e){}}).catch(function(){});}catch(e){}}</script>
-<script src="app.js?v=chapter-20270101-102412" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
+<script src="app.js?v=chapter-20270101-103747" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
 <script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {
@@ -1469,7 +1469,7 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js',{s
 <script src="appbar.js" defer></script>
 <script src="/boot-guard.js" defer></script>
 <script src="/update-pill.js?v=20261226-1055" defer></script>
-<script src="polish.js?v=chapter-20270101-102412" defer></script>
+<script src="polish.js?v=chapter-20270101-103747" defer></script>
 <script>/* رجوع خطوة واحدة داخل الموقع: خطوة للخلف، والصفحة الأب لو مفيش خطوة، وممنوع الخروج بره الموقع */(function(){var K='site-nav-v1',S='a.bk[href],a.tbk[href],a.bkhub[href],a[data-back][href],a.back[href],a[aria-label="رجوع"][href],a.home[aria-label="رجوع"][href],.appbar-back[href]',c=location.pathname+location.search,s=[];try{s=JSON.parse(sessionStorage.getItem(K)||'[]')||[]}catch(e){s=[]}if(s[s.length-1]!==c){if(s.length>1&&s[s.length-2]===c)s.pop();else s.push(c);try{sessionStorage.setItem(K,JSON.stringify(s.slice(-40)))}catch(e){}}var d=s.length>1;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target.closest(S):null;if(!t)return;var h=t.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return;var u;try{u=new URL(h,location.href)}catch(x){return}if(u.origin!==location.origin)return;if(u.pathname+u.search===c&&!u.hash)return;if((t.classList&&t.classList.contains('bkhub'))||(u.pathname==='/'&&!u.search&&!u.hash))return;e.preventDefault();e.stopPropagation();if(d&&history.length>1){history.back();return}location.href=u.pathname+u.search+u.hash},true)})();</script>
 
 <script id="latin-verse-refs">/* مراجع الآيات باللاتينية: 13:4 ← 13:4 (بقية الأرقام والنصوص ما تتلمسش) */
@@ -1541,7 +1541,7 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js',{s
 <script>/* ٢٥ ديسمبر ٢٠٢٦ (أداء): تسجيل عامل الخدمة بعد أول رسم — تثبيت القشرة كان بينزّل
    books.json والأيقونات في نفس لحطة تحميل حزمة الإصحاح. الملف نفسه ما اتغيّرش. */
 (function(){function go(){var s=document.createElement('script');s.src='/sw-boot.js?v=20261225-2340';document.body.appendChild(s)}var t=setInterval(function(){if(window.__pp){clearInterval(t);setTimeout(go,3000)}},200);setTimeout(function(){clearInterval(t);go()},20000)})();</script>
-<script src="/v7.js?v=chapter-20270101-102412" defer></script>
+<script src="/v7.js?v=chapter-20270101-103747" defer></script>
 <script>/* v2 — الستارة تبدأ متقلّصة */
 (function(){var r=document.documentElement,last=window.pageYOffset||0,t=0;
 r.setAttribute("data-reading","1");
