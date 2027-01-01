@@ -160,15 +160,15 @@ const SHELL = [
   './', 'index.html', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/kitab-eldin/assets/app.css', '/shared/pageturn.css?v=20261217-pt1',
-  '/kitab-eldin/gold.css?v=whl26-20261224', '/shared/ui/wheel.css?v=whl31-20261225-1225',
+  'gold.css?v=whl26-20261224', '/shared/ui/wheel.css?v=whl31-20261225-1225',
   '/shared/sfx-flag.js', '/kitab-eldin/assets/theme-boot.js', '/kitab-eldin/assets/data.js',
   '/kitab-eldin/assets/verse-map.js', '/shared/ui/wheel.js?v=whl31-20261225-1225',
   '/shared/pageturn.js?v=20261217-pt1', '/kitab-eldin/assets/app.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'assets/app.css', 'assets/theme-boot.js',
   'gold.css?v=whl26-20261224', 'sfx/turn12.mp3', 'sfx/turn12.webm', 'sfx/turn12.ogg',
-  'assets/data.js', 'assets/verse-map.js', 'assets/app.js?v=kitab-eldin-20261227-1050',
+  'assets/data.js', 'assets/verse-map.js', 'assets/app.js?v=kitab-eldin-20270101-074130',
   'assets/tfig.js', 'assets/questions.js', 'assets/questions-ui.js',
-  '/sw-boot.js?v=20261225-2340', '/vcons.css?v=1', 'gold.css?v=kd-20261220-2203',
+  '/sw-boot.js?v=20261225-2340', '/vcons.css?v=1', 'gold.css?v=whl26-20261224',
   'assets/app.js', 'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'icons/icon-512.png',
   'icons/icon-maskable-512.png'
 ];
