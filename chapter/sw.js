@@ -225,6 +225,23 @@ const DEFER = [
 ];
 /* بيانات المحتوى: كاش مستقل عن البيلد، والشبكة الأول عشان التحديث اليومي يوصل. */
 const DATA_CACHE = 'ekhah-data';
+
+/* ١ يناير ٢٠٢٧ (أوفلاين): حزم الكتاب (data/bundle · data/light) التطبيق بيخزّنها في
+   كاش ch-bundles، والـSW ما كانش بيقرا منه — فأوفلاين كان بيرجّع ٥٠٤ على نص السفر.
+   بنقرا منه هنا، بالمسند بالحرف وبالمسار لو الـ?v= اختلف. */
+async function bundlesGet(req, url) {
+  try {
+    var c = await caches.open('ch-bundles');
+    var h = await c.match(req);
+    if (h) return h;
+    var ks = await c.keys();
+    for (var i = ks.length - 1; i >= 0; i--) {
+      if (new URL(ks[i].url).pathname === url.pathname) { var h2 = await c.match(ks[i]); if (h2) return h2; }
+    }
+  } catch (e) { }
+  return null;
+}
+
 async function dataAsset(req, url) {
   /* ٣١ ديسمبر ٢٠٢٦ (حجم): حزم الكتاب (/data/bundle/ و/data/light/) التطبيق بيخزّنها
      في كاش ch-bundles. كانت بتتخزن كمان هنا في ekhah-data — نسختين من نفس الملف،
@@ -233,6 +250,7 @@ async function dataAsset(req, url) {
   var hit = null;
   try { var d = await caches.open(DATA_CACHE); hit = await d.match(req); } catch (e) { }
   if (!hit) hit = await shellGet(req);
+  if (!hit && _ownBundle) hit = await bundlesGet(req, url);
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     return hit || emptyRes('application/json; charset=utf-8');
   }
