@@ -89,13 +89,13 @@ for f in $(echo $PATHS | tr ' ' '\n' | grep -v '^$'); do
   # ١ يناير ٢٠٢٧: GitHub بيسيب سباق ثواني بعد الدفع (raw بيرجّع 404 = ١٤ بايت)،
   # والخطوة كانت بتعلن فشل والدفع ناجح. بقى فيها إعادة محاولة قبل الحكم.
   got=0
-  for _try in 1 2 3 4 5; do
+  for _try in 1 2 3 4 5 6 7 8; do
     got=$(curl -s "https://raw.githubusercontent.com/$REPO/$C/$f" | wc -c || echo 0)
     if [ "$got" = "$want" ]; then break; fi
-    sleep 8
+    sleep 10
   done
   if [ "$got" = "$want" ]; then echo "   ✅ $f $got"; else
-    echo "   ❌ $f raw=$got local=$want (بعد ٥ محاولات)" >&2; exit 5
+    echo "   ❌ $f raw=$got local=$want (بعد ٨ محاولات)" >&2; exit 5
   fi
 done
 echo "خلص: $C"

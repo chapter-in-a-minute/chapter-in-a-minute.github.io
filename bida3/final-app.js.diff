@@ -1,0 +1,58 @@
+--- live/app.js	2026-12-31 15:15:30.085831097 +0200
++++ /workspace/bida3/app.js	2026-12-31 15:14:38.192911892 +0200
+@@ -83,8 +83,14 @@
+     return null;
+   }
+   function itemsOf(bid) {
++    /* ٣١ ديسمبر ٢٠٢٦ (أمر أبونا): الترتيب زمني — بالسنة الأول وبعدها بحقل order.
++       البنود اللي مالها سنة تفضل في الآخر بترتيبها القديم. */
+     return (IDX.items || []).filter(function (x) { return x.branch === bid; })
+-      .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
++      .sort(function (a, b) {
++        var ya = (a.year != null ? a.year : 99999), yb = (b.year != null ? b.year : 99999);
++        if (ya !== yb) return ya - yb;
++        return (a.order || 0) - (b.order || 0);
++      });
+   }
+   function itemOf(id) {
+     var it = (IDX.items || []).filter(function (x) { return x.id === id; });
+@@ -376,6 +382,12 @@
+       '<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث في العقيدة والبدع والهرطقات" aria-label="بحث">' +
+       '<button class="sclr" type="button" id="sclr" aria-label="مسح البحث">×</button></div>';
+     h += '<div id="sres"></div>';
++    h += '<div class="bd-intros">';
++    h += '<a class="bd-intro" href="#/intro"><span class="bd-ib"><b>مقدمة · البدعة والهرطقة والانشقاق</b>' +
++      '<small>أساس التصنيف: الفرق بينهما، وكيف نفحص تعليمًا قبل أن نحكم</small></span><span class="bg-go">›</span></a>';
++    h += '<a class="bd-intro bd-guidecard" href="#/guide"><span class="bd-ib"><b>دليل البدع والهرطقات</b>' +
++      '<small>القائمتين · الحقول الأربعة · التصنيف · المصادر الآبائية · الملاحظات المنهجية</small></span><span class="bg-go">›</span></a>';
++    h += '</div>';
+     h += '<div class="bd-tabs" id="btabs">';
+     (IDX.branches || []).forEach(function (b) {
+       /* ٢١/١٢/٢٠٢٦: العدّاد يعكس اللي بيتعرض فعلًا — الأبواب اللي فيها بنود بس */
+@@ -388,10 +400,6 @@
+     });
+     h += '</div>';
+     h += '<div class="bd-bpanel" id="bpanel" hidden></div>';
+-    h += '<a class="bd-intro" href="#/intro"><span class="bd-ib"><b>مقدمة · البدعة والهرطقة والانشقاق</b>' +
+-      '<small>أساس التصنيف: الفرق بينهما، وكيف نفحص تعليمًا قبل أن نحكم</small></span><span class="bg-go">›</span></a>';
+-    h += '<a class="bd-intro bd-guidecard" href="#/guide"><span class="bd-ib"><b>دليل البدع والهرطقات</b>' +
+-      '<small>القائمتين · الحقول الأربعة · التصنيف · المصادر الآبائية · الملاحظات المنهجية</small></span><span class="bg-go">›</span></a>';
+     h += '<footer class="foot">بدع وهرطقات — إشراف <span class="credit-name">القس تاوضروس ويصا</span><br>' +
+       'الآيات بنص فان دايك · شواهد الآباء بمراجعها ومصادرها · التطبيق يعمل بدون إنترنت</footer>';
+     return h;
+@@ -776,8 +784,13 @@
+   function bindSearch() {
+     var q = document.getElementById('q'), clr = document.getElementById('sclr');
+     if (!q) return;
+-    q.addEventListener('input', function () { runSearch(q.value); });
+-    if (clr) clr.addEventListener('click', function () { q.value = ''; runSearch(''); q.focus(); });
++    /* ٣١ ديسمبر ٢٠٢٦: زر × المسح كان مخفي دايمًا لأن .sbox.has مكانش بيتضاف.
++       دلوقتي بيظهر لما يكون فيه نص وبيرجع يختفي بعد المسح. */
++    var sb = q.closest ? q.closest('.sbox') : null;
++    var syncClear = function () { if (sb) sb.classList.toggle('has', !!String(q.value || '').trim()); };
++    q.addEventListener('input', function () { syncClear(); runSearch(q.value); });
++    if (clr) clr.addEventListener('click', function () { q.value = ''; syncClear(); runSearch(''); q.focus(); });
++    syncClear();
+   }
+ 
+   /* ---------------- top button ---------------- */
