@@ -242,8 +242,6 @@ async function bundlesGet(req, url) {
   return null;
 }
 
-
-
 async function dataAsset(req, url) {
   /* ٣١ ديسمبر ٢٠٢٦ (حجم): حزم الكتاب (/data/bundle/ و/data/light/) التطبيق بيخزّنها
      في كاش ch-bundles. كانت بتتخزن كمان هنا في ekhah-data — نسختين من نفس الملف،
@@ -252,10 +250,10 @@ async function dataAsset(req, url) {
   var hit = null;
   try { var d = await caches.open(DATA_CACHE); hit = await d.match(req); } catch (e) { }
   if (!hit) hit = await shellGet(req);
-  /* ١ يناير ٢٠٢٧: لو المفتاح بالحرف مش موجود، بنطابق بالمسار — عشان ?b= / ?v=
-     ما يخلّيش ملف متخزّن يرجّع ٥٠٤ أوفلاين (مقيس: read-in.json). */
-  if (!hit) { try { hit = await matchOrPath(await caches.open(CACHE), req); } catch (e) { } }
   if (!hit && _ownBundle) hit = await bundlesGet(req, url);
+  /* ١ يناير ٢٠٢٧: أي ملف بيانات متخزّن في القشرة لازم يطابق بالمسار كمان —
+     ?b= / ?v= مختلف كان بيرجّع ٥٠٤ أوفلاين (مقيس: read-in.json). */
+  if (!hit) { try { hit = await matchOrPath(await caches.open(CACHE), req); } catch (e) { } }
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     return hit || emptyRes('application/json; charset=utf-8');
   }
@@ -411,7 +409,7 @@ async function healShell() {
     var last = prev ? +(await prev.text() || 0) : 0;
     if (last && Date.now() - last < 6 * 3600e3) return;
     var c = await caches.open(CACHE);
-    await Promise.all(SHELL.concat(DEFER).map(function (u) { return c.add(new Request(u, { cache: 'no-cache' })).catch(function () { }); }));
+    await Promise.all(SHELL.map(function (u) { return c.add(new Request(u, { cache: 'no-cache' })).catch(function () { }); }));
     /* ٣١ ديسمبر ٢٠٢٦: العلامة بعد النجاح بس — قبل كده كانت بتتحط قبل المحاولة،
        فأول فتحة أوفلاين بتحرق الـ٦ ساعات والجهاز يفضل من غير قشرة. */
     if (await shellOf()) await fc.put(flag, new Response(String(Date.now())));
@@ -422,7 +420,10 @@ async function healShell() {
 self.addEventListener('install', function (e) {
   e.waitUntil((async function () {
     var c = await caches.open(CACHE);
-    await Promise.all(SHELL.map(function (u) {
+    /* ١ يناير ٢٠٢٧: DEFER (ملفات البيانات الصغيرة، ٤.٠ ميجا / ٧٧ ملف) بتتكاش وقت
+       التثبيت. السبب المقيس: ٩ ثواني أونلاين على جهاز نضيف = صفر ملف بيانات في
+       الكاش، وكل طلبات القراية أوفلاين بترجع ٥٠٤. */
+    await Promise.all(SHELL.concat(DEFER).map(function (u) {
       return c.add(new Request(u, { cache: 'reload' })).catch(function () { });
     }));
     await shellGuard();
@@ -448,17 +449,14 @@ self.addEventListener('activate', function (e) {
   })());
 });
 
-
-/* ١ يناير ٢٠٢٧: warmDefer كانت متنادية في التفعيل ومش متعرّفة في الملف خالص،
-   فالـReferenceError كان بيتاكل في try/catch وملفات DEFER عمرها ما اتخزنت.
-   بقت متعرّفة هنا: بتكمّل أي ملف DEFER ناقص من الكاش. */
+/* ١ يناير ٢٠٢٧: warmDefer متنادية في التفعيل (سطر ٤٤٢) ومش متعرّفة في الملف خالص،
+   فالـReferenceError كان بيتاكل في try/catch وملفات DEFER عمرها ما اتخزنت. */
 async function warmDefer() {
   try {
     var c = await caches.open(CACHE);
     for (var i = 0; i < DEFER.length; i++) {
       try {
-        var u = DEFER[i];
-        var k = new URL(u, self.location.href).href;
+        var k = new URL(DEFER[i], self.location.href).href;
         if (await c.match(k)) continue;
         var r = await fetch(new Request(k, { cache: 'reload' }));
         if (r && r.ok && r.type === 'basic') await c.put(k, r);
