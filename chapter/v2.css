@@ -7298,3 +7298,5 @@ html[data-theme=dark] footer.appcredit p,html[data-theme=night] footer.appcredit
 html[data-theme=dark] #app p.cap,html[data-theme=night] #app p.cap,
 html[data-theme=dark] #editionNote,html[data-theme=night] #editionNote,
 html[data-theme=dark] #editionNoteEn,html[data-theme=night] #editionNoteEn{color:#cfc6b8!important}
+main > *{animation:pRise .42s var(--p-ease-out) both !important}
+#app#app#app#app main .prow,#app#app#app#app main .tchoice,#app#app#app#app main .cdxq{animation:pRise .42s var(--p-ease-out) both !important}
