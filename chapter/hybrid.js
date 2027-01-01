@@ -378,8 +378,12 @@
       '<div class="qs-orbs" data-qs="orbs" role="dialog" aria-label="أدوات القراءة" hidden></div>' +
       '<button type="button" class="qs-f" data-qs="toggle" aria-label="أدوات القراءة" aria-expanded="false"><i aria-hidden="true">⋯</i></button>' +
     '</div>' +
-    '<button type="button" class="qs-edge qs-el" data-qs="next" aria-label="الإصحاح التالي"></button>' +
-    '<button type="button" class="qs-edge qs-er" data-qs="prev" aria-label="الإصحاح السابق"></button>';
+    /* ١ يناير ٢٠٢٧ — اتجاه التقليب (شكوى أبونا ٦:٠١ ص: «الشمال يقلب للتالي، وبيحصل العكس»):
+       الصفحة rtl، و«inline-start» في RTL = **يمين** الشاشة، و«inline-end» = شمالها.
+       فالزر qs-el (inline-start) واقف على اليمين فعليًا، وqs-er على الشمال.
+       لازم الشمال = التالي، واليمين = السابق — فالأمرين متبدّلين هنا. */
+    '<button type="button" class="qs-edge qs-el" data-qs="prev" aria-label="الإصحاح السابق"></button>' +
+    '<button type="button" class="qs-edge qs-er" data-qs="next" aria-label="الإصحاح التالي"></button>';
   }
 
   /* ٢٧ ديسمبر ٢٠٢٦: الزر العائم كان بيتحشى في شل «النص» بس (fabHTML جوّه shell)،
