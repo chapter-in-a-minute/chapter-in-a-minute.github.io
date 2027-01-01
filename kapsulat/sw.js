@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'kapsulat-20270102-0115';
+const BUILD = 'kapsulat-20270102-0130';
 const CACHE = BUILD;                    /* اسم الكاش = اسم البيلد */
 const HOME = '/kapsulat/';
 const HOME_HTML = HOME + 'index.html';
@@ -161,23 +161,23 @@ const OWN_PREFIXES = ['kaps-', 'kapsulat-'];         /* بادئات كاشات 
 const KEEP = ['kaps-data-v1', 'media-kapsulat-2', 'sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
   '/shared/ui/curtain-wheels-off.js?v=cwo5-20261231-1140',
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-3', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/build-watch.js?v=20261226-1700', 'manifest.json', 'splash/1290x2796.png',
   'splash/1179x2556.png', 'splash/1284x2778.png', 'splash/1242x2688.png',
   'splash/1170x2532.png', 'splash/1125x2436.png', 'splash/828x1792.png', 'splash/750x1334.png',
   'splash/1536x2048.png', 'splash/1668x2388.png', 'splash/2048x2732.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png', 'apple-touch-icon-180.png', 'favicon-32.png', 'por.png',
   'appbar.css', '/shared/datewheel.css?v=capsule-20261228-1215', 'gold.css?v=whlcompact-20261224',
-  '/v7.css?v=v7-20261220-1420', '/kapsulat/kp8.css?v=kapsulat-20270102-0115',
-  '/kapsulat/kp9.css?v=kapsulat-20270102-0115',
-  '/kapsulat/kp10.css?v=kapsulat-20270102-0115',
+  '/v7.css?v=v7-20261220-1420', '/kapsulat/kp8.css?v=kapsulat-20270102-0130',
+  '/kapsulat/kp9.css?v=kapsulat-20270102-0130',
+  '/kapsulat/kp10.css?v=kapsulat-20270102-0130',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/privacy/',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',
   '/shared/datewheel.js?v=capsule-20261228-1215', 'appbar.js', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
-  '/sw-boot.js?v=20261225-2340', '/v7.js?v=kapsulat-20270102-0115',
-  'kapsulat-top.js?v=kapsulat-20270102-0115', '/kapsulat/kp8.css?v=kapsulat-20270102-0115',
-  '/kapsulat/kp9.css?v=kapsulat-20270102-0115', '/kapsulat/kp10.css?v=kapsulat-20270102-0115', 'data.json',
+  '/sw-boot.js?v=20261225-2340', '/v7.js?v=kapsulat-20270102-0130',
+  'kapsulat-top.js?v=kapsulat-20270102-0130', '/kapsulat/kp8.css?v=kapsulat-20270102-0130',
+  '/kapsulat/kp9.css?v=kapsulat-20270102-0130', '/kapsulat/kp10.css?v=kapsulat-20270102-0130', 'data.json',
   'fonts/amiri-400.woff2', 'fonts/amiri-700.woff2', 'fonts/plex400.woff2',
   'fonts/plex700.woff2',
   /* ٣١ ديسمبر ٢٠٢٦: أصول مشتركة الصفحة بتطلبها ومش في التثبيت — أوفلاين بترجع فاضية */

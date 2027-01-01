@@ -2,7 +2,7 @@
    أربعة خطوط محلية، وكل دور (متن النص · العنوان · الآية) بياخد خط مستقل،
    والاختيار بيتحفظ في localStorage. الافتراضي = خط التطبيق الحالي،
    فاللي مش بيختار ما بيشوفش أي فرق.
-   الاستخدام: <script src="/shared/ui/fonts.js?v=fonts-3" defer></script>
+   الاستخدام: <script src="/shared/ui/fonts.js?v=fonts-4" defer></script>
    الملف بيدوّر على زر «مزيد» بتاع التطبيق ويضيف جواه دايرة «خط». */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
     occasions: { fab: '.oc-fab', panel: '.oc-orbs', cell: '.oc-c', root: '/occasions/' },
     saints: { fab: '.sa-fab', panel: '.sa-orbs', cell: '.sa-c', root: '/saints/' },
     kapsulat: { fab: '.kt-fab', panel: '.kt-orbs', cell: '.kt-c', root: '/kapsulat/' },
-    khoulagy: { fab: '.kt-fab', panel: '.kt-orbs', cell: '.kt-c', root: '/khoulagy/' },
+    khoulagy: { fab: '.kt-fab', panel: '.kt-orbs', cell: '.kt-c', root: '/khoulagy/', textSel: 'p, .secb, .slot' },
     tarbeya: { fab: '.tb-fab', panel: '.tb-orbs', cell: '.tb-c', root: '/tarbeya/' },
     riyada10: { fab: '.ry-fab', panel: '.ry-orbs', cell: '.ry-c', root: '/riyada10/' },
     'kitab-eldin': { fab: '.ke-fab', panel: '.ke-orbs', cell: '.ke-c', root: '/kitab-eldin/' },
@@ -49,7 +49,7 @@
     st.textContent = "@font-face{font-family:'" + f.fam + "';font-style:normal;font-weight:" + f.w + ";font-display:swap;src:url('" + f.file + "') format('woff2')}";
     document.head.appendChild(st);
   }
-  var MAP = { text: 'p:not(.apf-pv):not(.apf-lb):not(.apf-sz):not(.apf-nm)', head: 'h1,h2,h3,h4', verse: 'blockquote,[class*="verse"]' };
+  var MAP = { text: (CFG.textSel || 'p') + ':not(.apf-pv):not(.apf-lb):not(.apf-sz):not(.apf-nm)', head: CFG.headSel || 'h1,h2,h3,h4', verse: CFG.verseSel || 'blockquote,[class*="verse"]' };
   /* التطبيق بالإينلاين + important: بيغلب أي قاعدة في التطبيق مهما كانت قوّتها */
   function apply() {
     var v = sel();
