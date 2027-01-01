@@ -33,7 +33,9 @@
     if (s && s.getAttribute('data-v') === VER) return;
     if (!s) { s = document.createElement('style'); s.id = CSS_ID; document.head.appendChild(s); }
     s.textContent = [
-      '.ch-fab{position:fixed;z-index:9999;left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px}',
+      /* ١ يناير ٢٠٢٧ (قرار أبونا): موضع واحد ثابت لزر «المزيد» فوق شريط تنزيل الكتاب المقدس،
+         فمش بيتحرك لما الشريط يظهر. نفس الموضع في كل التطبيقات. */
+      '.ch-fab{position:fixed;z-index:9999;left:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));width:52px;height:52px}',
       '.ch-fab[hidden]{display:none!important}',
       '.ch-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:23px;line-height:1;color:#f7efe1;background:' + MAROON + ';border:1px solid ' + GOLD + ';box-shadow:0 12px 26px -14px rgba(103,32,53,.6),0 2px 6px rgba(103,32,53,.07);transition:transform .22s ease;-webkit-tap-highlight-color:transparent}',
       '.ch-fab.open .ch-f{transform:rotate(45deg)}',
@@ -197,7 +199,8 @@
       var cs = getComputedStyle(ob), r = ob.getBoundingClientRect();
       if (cs.display !== 'none' && r.height > 0 && r.top > window.innerHeight * 0.6) extra = Math.round(r.height);
     }
-    FAB.style.bottom = 'calc(' + (16 + extra) + 'px + env(safe-area-inset-bottom,0px))';
+    /* ١ يناير ٢٠٢٧: قيمة ثابتة (قرار أبونا) — مفيش حساب لشريط التنزيل، فالزر ما بيتحركش أبدًا. */
+    FAB.style.bottom = 'calc(160px + env(safe-area-inset-bottom,0px))';
   }
 
   /* ٢٨ ديسمبر ٢٠٢٦ (طلب أبونا: «أو فراغات بلا داعي تلغى» + توسيط) — كارت «مقدمة السفر» */

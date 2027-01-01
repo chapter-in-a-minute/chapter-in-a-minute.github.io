@@ -142,7 +142,8 @@
       '#bibledl .bdl-sub{font-size:12.5px;color:#f2d79b;opacity:.95}',
       'html[data-night="1"] #bibledl,body.night #bibledl{background:linear-gradient(180deg,#2a1418,#1d0f12)}',
       /* زرار «المزيد» العايم بتاع التطبيق يتزحزح فوق الشريط بدل ما يركبه */
-      'body:has(#bibledl) .ch-fab{bottom:calc(var(--bdl-h,120px) + 14px)!important}',
+      /* ١ يناير ٢٠٢٧ (قرار أبونا): القاعدة اللي كانت بتزق زر «المزيد» فوق شريط التنزيل اتشالت —
+         الزر بقى على موضع ثابت (160px + safe-area) والشريط بيظهر تحته. */
       '@media (min-width:820px){#bibledl{font-size:14.5px;padding-inline:18px}}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
