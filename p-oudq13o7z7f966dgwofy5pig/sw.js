@@ -160,7 +160,7 @@ const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['psy-', 'p-oudq13o7z7f966dgwofy5pig-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', 'orbs.js?v=psy-20261228-0005', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/p-oudq13o7z7f966dgwofy5pig/orbs.js?v=psy-20261228-0005', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/build-watch.js?v=20261226-1700', '/p-oudq13o7z7f966dgwofy5pig/splash/1290x2796.png',
   '/p-oudq13o7z7f966dgwofy5pig/splash/1179x2556.png',
