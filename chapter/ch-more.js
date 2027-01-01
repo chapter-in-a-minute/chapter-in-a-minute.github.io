@@ -48,6 +48,9 @@
     document.head.appendChild(st);
   }
   function applyFonts() {
+    /* ٢ يناير ٢٠٢٧: لو الصفحة اتفتحت على إصحاح مباشرة، شل «مزيد» بيتشال فورًا
+       وكانت قواعد الخطوط ما بتتحقنش. بنحقن الورقة هنا كمان عشان الخط يشتغل في أي فتحة. */
+    try { ensureCSS(); } catch (e) { }
     var v = fSel(), r = document.documentElement;
     ['text', 'verse', 'head'].forEach(function (k) {
       var f = fById(v[k]);
@@ -96,7 +99,7 @@
       'html[data-theme="dark"] .ch-ftab,html[data-theme="dark"] .ch-frow{background:#2e251c;color:#f0d9a8;border-color:rgba(240,217,168,.35)}',
       'html[data-theme="dark"] .ch-fpv{color:#f4ead6}',
       'html[data-theme="dark"] .ch-fnm,html[data-theme="dark"] .ch-fck{color:#f0d9a8}',
-      'html[data-chf-text="1"] #vlist p,html[data-chf-text="1"] #vlist .hy-vt,html[data-chf-text="1"] .hy-wrap p,html[data-chf-text="1"] .reading p,html[data-chf-text="1"] .vstext,html[data-chf-text="1"] .vprow{font-family:var(--chf-text),"Noto Naskh Arabic",serif!important}',
+      'html[data-chf-text="1"] #vlist p:not(.hy-vt),html[data-chf-text="1"] .hy-wrap p:not(.hy-vt),html[data-chf-text="1"] .reading p:not(.hy-vt),html[data-chf-text="1"] .vprow{font-family:var(--chf-text),"Noto Naskh Arabic",serif!important}',
       'html[data-chf-verse="1"] #vlist .hy-vt,html[data-chf-verse="1"] .hy-v p,html[data-chf-verse="1"] .vstext{font-family:var(--chf-verse),"Noto Naskh Arabic",serif!important}',
       'html[data-chf-head="1"] #vlist .hy-sech,html[data-chf-head="1"] h1,html[data-chf-head="1"] h2,html[data-chf-head="1"] h3,html[data-chf-head="1"] h4{font-family:var(--chf-head),"Almarai700",serif!important}',
       '.ch-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:23px;line-height:1;color:#f7efe1;background:' + MAROON + ';border:1px solid ' + GOLD + ';box-shadow:0 12px 26px -14px rgba(103,32,53,.6),0 2px 6px rgba(103,32,53,.07);transition:transform .22s ease;-webkit-tap-highlight-color:transparent}',
