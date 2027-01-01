@@ -1,6 +1,6 @@
 {
- "version": "9fa89ab09db33f18",
- "generated": "2027-01-01T08:44:06.551Z",
+ "version": "4de07721253d0cc4",
+ "generated": "2027-01-01T12:58:30.825Z",
  "bundles": [
   {
    "id": "apbook-1",
@@ -581,9 +581,9 @@
     "jud",
     "rev"
    ],
-   "bytes": 107588,
-   "gz": 30308,
-   "hash": "13f7c4e3f2e436c3"
+   "bytes": 144238,
+   "gz": 39433,
+   "hash": "9f0b016ca8d67ba8"
   },
   {
    "id": "chapter-act-1",
@@ -16989,9 +16989,9 @@
    "books": [
     "jas"
    ],
-   "bytes": 23864,
-   "gz": 4226,
-   "hash": "a5f57ef90055fd1e"
+   "bytes": 37264,
+   "gz": 5348,
+   "hash": "0e64849f2761bcbb"
   },
   {
    "id": "vl-jdg",
@@ -17033,9 +17033,9 @@
    "books": [
     "jn1"
    ],
-   "bytes": 23403,
-   "gz": 3831,
-   "hash": "2dac9173fb552dd5"
+   "bytes": 39537,
+   "gz": 4722,
+   "hash": "74809799067fab01"
   },
   {
    "id": "vl-jn2",

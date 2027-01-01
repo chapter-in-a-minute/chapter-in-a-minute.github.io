@@ -153,32 +153,32 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20270101-132241';
+const BUILD = 'chapter-20270101-145738';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['ekhah-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['ch-bundles', 'ekhah-data', 'sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/sfx-flag.js', 'crit-reader.css?v=chapter-20270101-132241',
+  './', 'index.html', '/shared/sfx-flag.js', 'crit-reader.css?v=chapter-20270101-145738',
   '/shared/ui/reader.css?v=chapter-reader-20261227-1235', '/build-watch.js?v=20261226-1700',
   'splash/1290x2796.png', 'splash/1179x2556.png', 'splash/1284x2778.png',
   'splash/1242x2688.png', 'splash/1170x2532.png', 'splash/1125x2436.png',
   'splash/828x1792.png', 'splash/750x1334.png', 'splash/1536x2048.png', 'splash/1668x2388.png',
   'splash/2048x2732.png', 'splash/1640x2360.png', 'splash/1620x2160.png',
-  'splash/1488x2266.png', 'sync.js?v=chapter-20270101-132241', 'bible-dl.js?v=chapter-20270101-132241', 'manifest.webmanifest',
+  'splash/1488x2266.png', 'sync.js?v=chapter-20270101-145738', 'bible-dl.js?v=chapter-20270101-145738', 'manifest.webmanifest',
   'icons/favicon-48.png', 'icons/apple-touch-icon.png', '/privacy/',
-  'v2.css?v=chapter-20270101-132241', 'hybrid.css?v=20261231-1910',
-  'night-fix.css?v=chapter-20261225', 'ui-fix.css?v=chapter-20270101-132241',
-  '/shared/ui/wheel.css?v=whl31-20261225-1225', 'wheels.css?v=chapter-20270101-132241',
+  'v2.css?v=chapter-20270101-145738', 'hybrid.css?v=20261231-1910',
+  'night-fix.css?v=chapter-20261225', 'ui-fix.css?v=chapter-20270101-145738',
+  '/shared/ui/wheel.css?v=whl31-20261225-1225', 'wheels.css?v=chapter-20270101-145738',
   '/shared/ui/curtain-unified.css?v=cu9-20261225-2110',
   '/shared/ui/curtain-unified.js?v=cu10-20270101-0655', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/wheel.js?v=whl31-20261225-1225',
-  '/shared/ui/reader.js?v=chapter-reader-20261231-1324', 'hybrid.js?v=chapter-20270101-132241',
-  'app.js?v=chapter-20270101-132241', 'ch-more.js?v=chapter-20270101-132241', 'tools-extra.js?v=tlx1-20261226-1200',
+  '/shared/ui/reader.js?v=chapter-reader-20261231-1324', 'hybrid.js?v=chapter-20270101-145738',
+  'app.js?v=chapter-20270101-145738', 'ch-more.js?v=chapter-20270101-145738', 'tools-extra.js?v=tlx1-20261226-1200',
   'app-p4.js?v=chapter-p4-20261224-2150', 'appbar.js', '/boot-guard.js',
-  '/update-pill.js?v=20261226-1055', 'polish.js?v=chapter-20270101-132241', 'sfx/turn.mp3',
-  'sfx/turn.webm', 'sfx/turn.ogg', '/v7.js?v=chapter-20270101-132241', 'aq.js',
+  '/update-pill.js?v=20261226-1055', 'polish.js?v=chapter-20270101-145738', 'sfx/turn.mp3',
+  'sfx/turn.webm', 'sfx/turn.ogg', '/v7.js?v=chapter-20270101-145738', 'aq.js',
   'books-index.json', 'icons/icon-192.png', 'fonts/naskh.woff2',
   'fonts/cairo-arabic-700.woff2', 'fonts/cairo-latin-700.woff2',
   'fonts/arefruqaa-arabic-700.woff2', 'fonts/arefruqaa-latin-700.woff2',
