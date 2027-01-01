@@ -2603,9 +2603,11 @@ function vOpenSheet(b, n, vn, t, items, showAll) {
         var title = it.ti || it.id;
         if (t === 'bg') {
             var seg = String(it.id).split(':');
-            var kind = seg[3] || '', num = seg[4] || '';
+            var kind = seg[3] || '';
             var kname = kind === 'greek' ? 'كلمة يونانية' : (kind === 'hebrew' ? 'كلمة عبرانية' : 'خلفية');
-            var lbl = it.ti ? (it.ti + (num ? ' · ' + ar(num) : '')) : (kname + (num ? ' ' + ar(num) : ''));
+            /* ١ يناير ٢٠٢٧: الرقم اللي كان بيتلزق بعد الكلمة هو ترتيب البند جوه الملف —
+               ومكانه ده كان بيخلّي القارئ يحسبه رقم آية. اتشال. */
+            var lbl = it.ti || kname;
             return '<li><button type="button" class="vsrow" data-vbg="' + esc(it.id) + '">' + esc(lbl) + '</button></li>';
         }
         var href = t === 'aq'
@@ -2632,7 +2634,7 @@ function vOpenSheet(b, n, vn, t, items, showAll) {
             vCloseSheet();
             var tb = document.querySelector('[data-tab="bg"]');
             if (tb) tb.click();
-            setTimeout(function () { vScrollToBg(id); }, 400);
+            setTimeout(function () { vScrollToBg(id, btn.textContent); }, 400);
         };
     });
 }
@@ -2667,11 +2669,64 @@ function vOpenInTab(it, t) {
     if (location.hash !== target) { location.hash = target; setTimeout(go, 650); }
     else go();
 }
-function vScrollToBg(id) {
-    var kind = String(id).split(':')[2] || '';
+/* ١ يناير ٢٠٢٧ (أبونا: «الآية تفتح على كلماتها فقط دون غيرها»): الضغط على كلمة بيفتح كارتها هي بالظبط.
+   قبل كده الدالة كانت بتستقبل معرّف الكلمة وبتتجاهله وتروح لأول كارت في الإصحاح —
+   فـ١٢٢٤١ ضغطة من ١٣٩٩١ كانت تفتح خلفية مش بتاعة الكلمة المضغوطة.
+   مفيش بديل غلط: لو الكارت مش موجود بنقول للمستخدم بصراحة إن مفيش خلفية للكلمة دي. */
+let PEND_BG = null;
+function vBgMark(el) {
+    el.scrollIntoView({ block: 'start' });
+    el.classList.remove('hi'); void el.offsetWidth; el.classList.add('hi');
+    setTimeout(function () { el.classList.remove('hi'); }, 2400);
+}
+function vBgFind(id) {
     var nodes = [].slice.call(document.querySelectorAll('.tfsec.kf'));
-    var hit = nodes.filter(function (x) { return /لغوي|جغراف/.test(x.textContent || '') && x.querySelector('.kfgloss'); })[0] || nodes[0];
-    if (hit) hit.scrollIntoView({ block: 'start' });
+    for (var i = 0; i < nodes.length; i++) { if (nodes[i].getAttribute('data-id') === id) return nodes[i]; }
+    return null;
+}
+/* التنفيذ بيتكرر بعد إعادة الرسم (خلفيات المشروع بتوصل بعدين) — عشان الضغطة ما تضعش */
+function vBgApply() {
+    if (!PEND_BG) return;
+    var want = PEND_BG.id;
+    var hit = vBgFind(want);
+    if (hit) {
+        vBgClearNotice();
+        vBgMark(hit);
+        PEND_BG = null;
+        setTimeout(function () { var el = vBgFind(want); if (el && el.getBoundingClientRect().top < -40) vBgMark(el); }, 1200);
+        return;
+    }
+    if (PEND_BG.tries++ < 24) { setTimeout(vBgApply, 150); return; }
+    var label = PEND_BG.label;
+    PEND_BG = null;
+    vBgNoCard(label);
+}
+function vScrollToBg(id, label) {
+    var want = String(id || '');
+    if (!want) { var first = document.querySelector('.tfsec.kf'); if (first) vBgMark(first); return; }
+    PEND_BG = { id: want, label: String(label || ''), tries: 0 };
+    vBgApply();
+}
+function vBgClearNotice() {
+    var b = document.querySelector('.khlist .kfnone');
+    if (b && b.parentNode) b.parentNode.removeChild(b);
+}
+/* مفيش كارت للكلمة: رسالة صريحة بدل ما نفتح خلفية مش بتاعتها */
+function vBgNoCard(label) {
+    var list = document.querySelector('.khlist');
+    if (!list) return;
+    var box = list.querySelector('.kfnone');
+    if (!box) {
+        box = document.createElement('div');
+        box.className = 'box kfnone';
+        box.setAttribute('role', 'status');
+        list.insertBefore(box, list.firstChild);
+    }
+    var who = String(label || '').trim();
+    box.textContent = who
+        ? 'مفيش خلفية محفوظة لـ«' + who + '» في هذا الإصحاح بعد.'
+        : 'مفيش خلفية محفوظة للكلمة دي في هذا الإصحاح بعد.';
+    box.scrollIntoView({ block: 'start' });
 }
 /* عدد بنود الدفاعيات المرتبطة بالإصحاح (من فهرس روابط الآيات) — ٢٠٢٦-١٢-٢٠.
    التاب كان ما يظهرش لسفر مالوش مادة apolo، مع إن عنده بنود دفاعيات في الفهرس. */
@@ -2923,9 +2978,10 @@ function vChipRows(b, n, vn, g) {
     if (t === 'bg') {
         return g.items.map(function (it) {
             const seg = String(it.id).split(':');
-            const kind = seg[3] || '', num = seg[4] || '';
+            const kind = seg[3] || '';
             const kname = kind === 'greek' ? 'كلمة يونانية' : (kind === 'hebrew' ? 'كلمة عبرانية' : 'خلفية');
-            const lbl = it.ti ? (it.ti + (num ? ' · ' + ar(num) : '')) : (kname + (num ? ' ' + ar(num) : ''));
+            /* ١ يناير ٢٠٢٧: شيلنا رقم الترتيب اللي كان بيتلزق بعد الكلمة (كان بيبان كأنه رقم آية) */
+            const lbl = it.ti || kname;
             return '<button type="button" class="vprow" data-vbg="' + esc(it.id) + '">' + esc(lbl) + '</button>';
         }).join('');
     }
@@ -2967,7 +3023,7 @@ function vChipWire(b, n, vn, g, panel) {
             const id = btn.getAttribute('data-vbg');
             const tb = document.querySelector('[data-tab="bg"]');
             if (tb) tb.click();
-            setTimeout(function () { vScrollToBg(id); }, 400);
+            setTimeout(function () { vScrollToBg(id, btn.textContent); }, 400);
         };
     });
     panel.querySelectorAll('[data-vtab]').forEach(function (btn) {
@@ -3524,20 +3580,28 @@ async function viewChapter(b, kIn, keepTab) {
         const kfCh = (KH_STATE[b.id] === 'ok') ? ((KH_FULL[b.id] || []).find(x => String(x.k != null ? x.k : x.n) === ckey) || null) : null;
         const items = [];
         if (bgCh) {
-            const put = (arr, cat) => (arr || []).forEach(x => {
+            /* ١ يناير ٢٠٢٧: كل كارت بياخد معرّف مطابق لمعرّف شيب الآية نفسه
+               (bg:<سفر>:<إصحاح>:<نوع>:<ترتيب ١>) عشان ضغطة الكلمة تفتح كارتها هي بالظبط. */
+            const put = (arr, cat, kind) => (arr || []).forEach((x, i) => {
                 if (!x || !(x.word || x.place || x.t)) return;
-                items.push({ cat, h: String(x.word || x.place || ''), tr: String(x.translit || ''), verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || ''), ar: String(x.ar_gloss || ''), en: String(x.en_gloss || '') });
+                items.push({ id: 'bg:' + b.id + ':' + ckey + ':' + kind + ':' + (i + 1), cat, h: String(x.word || x.place || ''), tr: String(x.translit || ''), verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || ''), ar: String(x.ar_gloss || ''), en: String(x.en_gloss || '') });
             });
-            put([].concat(Array.isArray(bgCh.hebrew) ? bgCh.hebrew : [], Array.isArray(bgCh.greek) ? bgCh.greek : []), 'لغوية');
-            put(Array.isArray(bgCh.geography) ? bgCh.geography : [], 'جغرافية');
+            put(Array.isArray(bgCh.hebrew) ? bgCh.hebrew : [], 'لغوية', 'hebrew');
+            put(Array.isArray(bgCh.greek) ? bgCh.greek : [], 'لغوية', 'greek');
+            put(Array.isArray(bgCh.geography) ? bgCh.geography : [], 'جغرافية', 'geography');
         }
-        if (kfCh) (kfCh.sections || []).forEach(x => {
-            items.push({ cat: String(x.cat || ''), h: String(x.h || ''), tr: '', verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || ''), ar: String(x.ar_gloss || ''), en: String(x.en_gloss || '') });
+        if (kfCh) (kfCh.sections || []).forEach((x, i) => {
+            items.push({ id: 'kf:' + b.id + ':' + ckey + ':' + i, cat: String(x.cat || ''), h: String(x.h || ''), tr: '', verses: String(x.verses || ''), t: String(x.t || ''), src: String(x.src || ''), ar: String(x.ar_gloss || ''), en: String(x.en_gloss || '') });
         });
         const vstart = it => { const m = arDigit(it.verses).match(/\d+/); return m ? +m[0] : 9999; };
-        items.sort((a, b) => vstart(a) - vstart(b));
+        /* ١ يناير ٢٠٢٧: البند اللي مالوش رقم آية صالح ما يتعرضش كأنه تابع لآية —
+           بينزل في قسم «خلفيات عامة» آخر الإصحاح، وبيخرج من ترتيب الآيات. */
+        const hasRef = it => /\d/.test(arDigit(it.verses));
+        const withRef = items.filter(hasRef).sort((a, b) => vstart(a) - vstart(b));
+        const noRef = items.filter(x => !hasRef(x));
         const counts = {}; items.forEach(x => { if (x.cat) counts[x.cat] = (counts[x.cat] || 0) + 1; });
-        const shown = items.filter(x => khCat === 'all' || x.cat === khCat);
+        const shown = withRef.filter(x => khCat === 'all' || x.cat === khCat);
+        const shownGen = noRef.filter(x => khCat === 'all' || x.cat === khCat);
         const chips = ['all'].concat(KH_CATS).map(c => {
             const n = c === 'all' ? items.length : (counts[c] || 0);
             const on = khCat === c;
@@ -3556,11 +3620,11 @@ async function viewChapter(b, kIn, keepTab) {
             if (out.length <= 3) return out.map(one).join('');
             return one(out[0]) + `<details class="kfvmore"><summary><span class="kfvm-l">باقي الآيات</span> <span class="kfvm-n">${ar(out.length - 1)}</span></summary>${out.slice(1).map(one).join('')}</details>`;
         };
-        const cards = shown.map(x => {
+        const cardHTML = x => {
             const ds = esc([x.h, x.verses, x.cat, x.t].join(' '));
             const paras = x.t.split(/\n+/).map(z => z.trim()).filter(Boolean).map(z => `<p>${refsHTML(z)}</p>`).join('');
             const vtxt = x.verses ? verseText(x.verses) : '';
-            return `<section class="tfsec kf" data-s="${ds}">`
+            return `<section class="tfsec kf" data-id="${esc(x.id || '')}" data-s="${ds}">`
                 + `<p class="kfmeta">${x.cat ? `<span class="kfcat">${esc(x.cat)}</span>` : ''}${x.verses ? `<span class="sumvs">الآيات ${esc(x.verses)}</span>` : ''}</p>`
                 + (x.h ? `<h3 class="tfh" dir="auto">${esc(x.h)}${x.tr ? ` <span class="bgtr" dir="ltr">${esc(x.tr)}</span>` : ''}</h3>` : '')
                 /* سطر المعنى (طلب أبونا ٢٠ ديسمبر ٢٠٢٦): عربي يمين · إنجليزي شمال · قبل الشرح.
@@ -3570,10 +3634,17 @@ async function viewChapter(b, kIn, keepTab) {
                 + paras
                 + (x.src ? `<p class="kfsrc">المصدر: ${srcHTML(x.src)}</p>` : '')
                 + '</section>';
-        }).join('');
+        };
+        const cards = shown.map(cardHTML).join('');
+        const genCards = shownGen.length
+            ? `<p class="cap kfgencap">خلفيات عامة للإصحاح — بدون رقم آية</p>` + shownGen.map(cardHTML).join('')
+            : '';
+        const listHTML = (cards || genCards)
+            ? cards + genCards
+            : `<div class="box">${khCat === 'all' ? 'لا توجد خلفية لهذا الإصحاح بعد.' : `لا توجد خلفيات من نوع «${esc(khCat)}» في هذا الإصحاح.`}</div>`;
         body += `<div class="khwrap"><input class="find" data-find="jb" placeholder="ابحث في الخلفية" aria-label="بحث في الخلفية">`
             + `<div class="khchips" role="group" aria-label="نوع الخلفية">${chips}</div>`
-            + `<div class="tfs khlist">${cards || `<div class="box">${khCat === 'all' ? 'لا توجد خلفية لهذا الإصحاح بعد.' : `لا توجد خلفيات من نوع «${esc(khCat)}» في هذا الإصحاح.`}</div>`}</div></div>`;
+            + `<div class="tfs khlist">${listHTML}</div></div>`;
     } else if (curTab === 'bg') {
         const jb = ch.jb;
         if (!jb) body += '<div class="box">لا توجد خلفية لهذا الإصحاح بعد.</div>';
@@ -3903,6 +3974,8 @@ async function viewChapter(b, kIn, keepTab) {
         if (el) { el.classList.add('hi'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     }
     pending = null;
+    /* الضغط على كلمة في الخلفية: لو الإصحاح أعاد الرسم، التوجيه بيكمل بعد الرسم */
+    if (curTab === 'bg' && PEND_BG) setTimeout(vBgApply, 0);
     const kk = b.id + '.' + n;
     if (!keepTab && leafKey && leafKey !== kk) { leafSound(); leafIn(); }
     leafKey = kk;

@@ -1,6 +1,6 @@
 {
- "version": "f9ada6250758faaf",
- "generated": "2026-12-31T12:01:03.573Z",
+ "version": "3705a7c953c83256",
+ "generated": "2027-01-01T04:39:55.432Z",
  "bundles": [
   {
    "id": "apbook-1",
@@ -16736,9 +16736,9 @@
    "books": [
     "act"
    ],
-   "bytes": 76372,
-   "gz": 12264,
-   "hash": "8aa5885820d1c7d7"
+   "bytes": 182426,
+   "gz": 19572,
+   "hash": "45b30f4c7608bd51"
   },
   {
    "id": "vl-amo",
@@ -16747,9 +16747,9 @@
    "books": [
     "amo"
    ],
-   "bytes": 25733,
-   "gz": 3913,
-   "hash": "4dd6132936445843"
+   "bytes": 40671,
+   "gz": 4583,
+   "hash": "44750e5d0317d7dd"
   },
   {
    "id": "vl-bar",
@@ -16758,9 +16758,9 @@
    "books": [
     "bar"
    ],
-   "bytes": 13679,
-   "gz": 1464,
-   "hash": "05aed924caa3f8ec"
+   "bytes": 34862,
+   "gz": 2353,
+   "hash": "4706c618cc154f50"
   },
   {
    "id": "vl-chr1",
@@ -16769,9 +16769,9 @@
    "books": [
     "chr1"
    ],
-   "bytes": 64608,
-   "gz": 10696,
-   "hash": "df81714c2c791586"
+   "bytes": 165423,
+   "gz": 15480,
+   "hash": "2684e0bbd12cee4d"
   },
   {
    "id": "vl-chr2",
@@ -16780,9 +16780,9 @@
    "books": [
     "chr2"
    ],
-   "bytes": 84075,
-   "gz": 13259,
-   "hash": "c12291652751faec"
+   "bytes": 169437,
+   "gz": 17572,
+   "hash": "18c582d13ddf9ae4"
   },
   {
    "id": "vl-co1",
@@ -16791,9 +16791,9 @@
    "books": [
     "co1"
    ],
-   "bytes": 57385,
-   "gz": 9952,
-   "hash": "ddc8db33e4f1c1a8"
+   "bytes": 106577,
+   "gz": 13579,
+   "hash": "c2667d78ecbedce2"
   },
   {
    "id": "vl-co2",
@@ -16802,9 +16802,9 @@
    "books": [
     "co2"
    ],
-   "bytes": 44044,
-   "gz": 6305,
-   "hash": "993c91064cf840bf"
+   "bytes": 70990,
+   "gz": 7553,
+   "hash": "eb2231a5d511bdcb"
   },
   {
    "id": "vl-col",
@@ -16813,9 +16813,9 @@
    "books": [
     "col"
    ],
-   "bytes": 13021,
-   "gz": 3139,
-   "hash": "dbcbd88c175b5ac7"
+   "bytes": 23978,
+   "gz": 3928,
+   "hash": "f496d60cd25ed56c"
   },
   {
    "id": "vl-dan",
@@ -16824,9 +16824,9 @@
    "books": [
     "dan"
    ],
-   "bytes": 52855,
-   "gz": 6119,
-   "hash": "3c55cdb8ddb3508a"
+   "bytes": 137247,
+   "gz": 8134,
+   "hash": "b6bdd21b84c80298"
   },
   {
    "id": "vl-de",
@@ -16835,9 +16835,9 @@
    "books": [
     "de"
    ],
-   "bytes": 81276,
-   "gz": 14282,
-   "hash": "a6c320916241d6a1"
+   "bytes": 179094,
+   "gz": 19515,
+   "hash": "4fbcec7e1e32f371"
   },
   {
    "id": "vl-ecc",
@@ -16846,9 +16846,9 @@
    "books": [
     "ecc"
    ],
-   "bytes": 29016,
-   "gz": 4551,
-   "hash": "f07f058622c4ed09"
+   "bytes": 52900,
+   "gz": 5432,
+   "hash": "dc3f73899d2404f6"
   },
   {
    "id": "vl-eph",
@@ -16857,9 +16857,9 @@
    "books": [
     "eph"
    ],
-   "bytes": 21279,
-   "gz": 4620,
-   "hash": "100c6a5851a53681"
+   "bytes": 37189,
+   "gz": 5355,
+   "hash": "68b59ae15d4e9a22"
   },
   {
    "id": "vl-est",
@@ -16868,9 +16868,9 @@
    "books": [
     "est"
    ],
-   "bytes": 32731,
-   "gz": 4260,
-   "hash": "e37ae2258320dba9"
+   "bytes": 76810,
+   "gz": 5515,
+   "hash": "dc119db9beb0df62"
   },
   {
    "id": "vl-exo",
@@ -16879,9 +16879,9 @@
    "books": [
     "exo"
    ],
-   "bytes": 99570,
-   "gz": 15425,
-   "hash": "ae99d8649c1ec2d8"
+   "bytes": 226036,
+   "gz": 21806,
+   "hash": "6b0c799851176784"
   },
   {
    "id": "vl-ezk",
@@ -16890,9 +16890,9 @@
    "books": [
     "ezk"
    ],
-   "bytes": 153554,
-   "gz": 17540,
-   "hash": "fb60400037227e55"
+   "bytes": 412938,
+   "gz": 24787,
+   "hash": "fc069fc644a4937a"
   },
   {
    "id": "vl-ezr",
@@ -16901,9 +16901,9 @@
    "books": [
     "ezr"
    ],
-   "bytes": 23061,
-   "gz": 4345,
-   "hash": "81bdc35e0c655c3e"
+   "bytes": 52289,
+   "gz": 5448,
+   "hash": "6e592cbd0f0ad42c"
   },
   {
    "id": "vl-gal",
@@ -16912,9 +16912,9 @@
    "books": [
     "gal"
    ],
-   "bytes": 18988,
-   "gz": 3990,
-   "hash": "b82e7d9b61df4bf1"
+   "bytes": 34653,
+   "gz": 4639,
+   "hash": "a6a8dfd34e5fc190"
   },
   {
    "id": "vl-gen",
@@ -16923,9 +16923,9 @@
    "books": [
     "gen"
    ],
-   "bytes": 116093,
-   "gz": 17055,
-   "hash": "3387a01515452607"
+   "bytes": 279969,
+   "gz": 25549,
+   "hash": "61dd69c571adb4da"
   },
   {
    "id": "vl-hab",
@@ -16934,9 +16934,9 @@
    "books": [
     "hab"
    ],
-   "bytes": 6975,
-   "gz": 1321,
-   "hash": "b98d284805a6fabd"
+   "bytes": 12507,
+   "gz": 1551,
+   "hash": "f41f79cb1d4807a8"
   },
   {
    "id": "vl-hag",
@@ -16945,9 +16945,9 @@
    "books": [
     "hag"
    ],
-   "bytes": 3784,
-   "gz": 813,
-   "hash": "3ac6505d849ce45b"
+   "bytes": 7787,
+   "gz": 983,
+   "hash": "1ad04833fe993392"
   },
   {
    "id": "vl-heb",
@@ -16956,9 +16956,9 @@
    "books": [
     "heb"
    ],
-   "bytes": 26224,
-   "gz": 6135,
-   "hash": "b392c257918af99d"
+   "bytes": 61375,
+   "gz": 8878,
+   "hash": "c16c70ead11715b4"
   },
   {
    "id": "vl-hos",
@@ -16967,9 +16967,9 @@
    "books": [
     "hos"
    ],
-   "bytes": 38635,
-   "gz": 5447,
-   "hash": "474e9e5b645b5b2a"
+   "bytes": 59336,
+   "gz": 6601,
+   "hash": "b6c20307dc7377ef"
   },
   {
    "id": "vl-isa",
@@ -16978,9 +16978,9 @@
    "books": [
     "isa"
    ],
-   "bytes": 166349,
-   "gz": 26201,
-   "hash": "dc64c896cebf5a16"
+   "bytes": 298134,
+   "gz": 32075,
+   "hash": "b18fb058a43f6c7a"
   },
   {
    "id": "vl-jas",
@@ -16989,9 +16989,9 @@
    "books": [
     "jas"
    ],
-   "bytes": 11871,
-   "gz": 3228,
-   "hash": "09ba7629091e52d4"
+   "bytes": 23864,
+   "gz": 4226,
+   "hash": "a5f57ef90055fd1e"
   },
   {
    "id": "vl-jdg",
@@ -17000,9 +17000,9 @@
    "books": [
     "jdg"
    ],
-   "bytes": 49544,
-   "gz": 7209,
-   "hash": "f4b044d548385ee9"
+   "bytes": 111398,
+   "gz": 10015,
+   "hash": "e5ea177b0df0de45"
   },
   {
    "id": "vl-jdt",
@@ -17011,9 +17011,9 @@
    "books": [
     "jdt"
    ],
-   "bytes": 35819,
-   "gz": 3721,
-   "hash": "897d1adc689c0334"
+   "bytes": 69458,
+   "gz": 5132,
+   "hash": "dc9f9c3114188a3f"
   },
   {
    "id": "vl-jer",
@@ -17022,9 +17022,9 @@
    "books": [
     "jer"
    ],
-   "bytes": 157908,
-   "gz": 20535,
-   "hash": "7edf12efc88257c2"
+   "bytes": 432696,
+   "gz": 28762,
+   "hash": "90ad5cd82b6fbac6"
   },
   {
    "id": "vl-jn1",
@@ -17033,9 +17033,9 @@
    "books": [
     "jn1"
    ],
-   "bytes": 22346,
-   "gz": 3918,
-   "hash": "3916cf9430cd68e2"
+   "bytes": 23403,
+   "gz": 3831,
+   "hash": "2dac9173fb552dd5"
   },
   {
    "id": "vl-jn2",
@@ -17044,9 +17044,9 @@
    "books": [
     "jn2"
    ],
-   "bytes": 2101,
-   "gz": 479,
-   "hash": "6672b3c184b404bd"
+   "bytes": 1980,
+   "gz": 455,
+   "hash": "cd2cf9aa2db8152d"
   },
   {
    "id": "vl-jn3",
@@ -17055,9 +17055,9 @@
    "books": [
     "jn3"
    ],
-   "bytes": 2203,
-   "gz": 392,
-   "hash": "f8a8d92ee5f3fb64"
+   "bytes": 1999,
+   "gz": 366,
+   "hash": "cd71482c60a7b515"
   },
   {
    "id": "vl-jo",
@@ -17066,9 +17066,9 @@
    "books": [
     "jo"
    ],
-   "bytes": 57243,
-   "gz": 8263,
-   "hash": "c6d317e858925b27"
+   "bytes": 123293,
+   "gz": 11291,
+   "hash": "eaf6de72227fd11e"
   },
   {
    "id": "vl-job",
@@ -17077,9 +17077,9 @@
    "books": [
     "job"
    ],
-   "bytes": 141906,
-   "gz": 13595,
-   "hash": "fdc86670f4e2d5ed"
+   "bytes": 359022,
+   "gz": 19065,
+   "hash": "0e49d362d089159c"
   },
   {
    "id": "vl-joh",
@@ -17088,9 +17088,9 @@
    "books": [
     "joh"
    ],
-   "bytes": 40792,
-   "gz": 8617,
-   "hash": "fc11760f445ed44a"
+   "bytes": 154076,
+   "gz": 20445,
+   "hash": "9b11f245eaaee2f7"
   },
   {
    "id": "vl-jol",
@@ -17099,9 +17099,9 @@
    "books": [
     "jol"
    ],
-   "bytes": 9871,
-   "gz": 1637,
-   "hash": "fc8d8210f08d05db"
+   "bytes": 17846,
+   "gz": 1963,
+   "hash": "19dc4d593d1b7416"
   },
   {
    "id": "vl-jon",
@@ -17110,9 +17110,9 @@
    "books": [
     "jon"
    ],
-   "bytes": 8519,
-   "gz": 1634,
-   "hash": "5d5c386bb2e5073b"
+   "bytes": 13137,
+   "gz": 1867,
+   "hash": "baba8d5ab4ecba8e"
   },
   {
    "id": "vl-jud",
@@ -17121,9 +17121,9 @@
    "books": [
     "jud"
    ],
-   "bytes": 1364,
-   "gz": 566,
-   "hash": "3b6ea8a615099a22"
+   "bytes": 4073,
+   "gz": 771,
+   "hash": "33365be0d7b78264"
   },
   {
    "id": "vl-ki1",
@@ -17132,9 +17132,9 @@
    "books": [
     "ki1"
    ],
-   "bytes": 54514,
-   "gz": 8770,
-   "hash": "9460487c6c497fe7"
+   "bytes": 150596,
+   "gz": 14491,
+   "hash": "198ce7470e7845b2"
   },
   {
    "id": "vl-ki2",
@@ -17143,9 +17143,9 @@
    "books": [
     "ki2"
    ],
-   "bytes": 54372,
-   "gz": 8549,
-   "hash": "384a5e3085d394bf"
+   "bytes": 137288,
+   "gz": 13418,
+   "hash": "aa3ca52cc8e50e50"
   },
   {
    "id": "vl-lam",
@@ -17154,9 +17154,9 @@
    "books": [
     "lam"
    ],
-   "bytes": 12580,
-   "gz": 2268,
-   "hash": "666979a76b305f2a"
+   "bytes": 44492,
+   "gz": 3030,
+   "hash": "c660cf3a4861c530"
   },
   {
    "id": "vl-lev",
@@ -17165,9 +17165,9 @@
    "books": [
     "lev"
    ],
-   "bytes": 49698,
-   "gz": 7797,
-   "hash": "83826f39940ac344"
+   "bytes": 140436,
+   "gz": 12186,
+   "hash": "3525b36cceaec695"
   },
   {
    "id": "vl-luk",
@@ -17176,9 +17176,9 @@
    "books": [
     "luk"
    ],
-   "bytes": 63991,
-   "gz": 13110,
-   "hash": "2dcfdb3c33c6516a"
+   "bytes": 210300,
+   "gz": 27061,
+   "hash": "1a85889f6074d928"
   },
   {
    "id": "vl-mac1",
@@ -17187,9 +17187,9 @@
    "books": [
     "mac1"
    ],
-   "bytes": 45350,
-   "gz": 4435,
-   "hash": "1748407b2f837fe7"
+   "bytes": 142532,
+   "gz": 8034,
+   "hash": "6c93c426a2626146"
   },
   {
    "id": "vl-mac2",
@@ -17198,9 +17198,9 @@
    "books": [
     "mac2"
    ],
-   "bytes": 35448,
-   "gz": 3482,
-   "hash": "665f2d06ef17fb1f"
+   "bytes": 92754,
+   "gz": 5512,
+   "hash": "f9aa3e34484f3500"
   },
   {
    "id": "vl-mal",
@@ -17209,9 +17209,9 @@
    "books": [
     "mal"
    ],
-   "bytes": 10836,
-   "gz": 1992,
-   "hash": "1115418ceb761ea3"
+   "bytes": 16241,
+   "gz": 2259,
+   "hash": "38d53bd2e662374e"
   },
   {
    "id": "vl-mar",
@@ -17220,9 +17220,9 @@
    "books": [
     "mar"
    ],
-   "bytes": 36064,
-   "gz": 7608,
-   "hash": "259a38f0dfaea499"
+   "bytes": 114770,
+   "gz": 14561,
+   "hash": "08dda93128351840"
   },
   {
    "id": "vl-mat",
@@ -17231,9 +17231,9 @@
    "books": [
     "mat"
    ],
-   "bytes": 133016,
-   "gz": 21430,
-   "hash": "8b27ce0b8ce22832"
+   "bytes": 265846,
+   "gz": 34139,
+   "hash": "5e43123216fac26f"
   },
   {
    "id": "vl-mic",
@@ -17242,9 +17242,9 @@
    "books": [
     "mic"
    ],
-   "bytes": 20092,
-   "gz": 3260,
-   "hash": "68bbb8a749159e2c"
+   "bytes": 30815,
+   "gz": 3734,
+   "hash": "ef07b21da946a958"
   },
   {
    "id": "vl-nah",
@@ -17253,9 +17253,9 @@
    "books": [
     "nah"
    ],
-   "bytes": 5212,
-   "gz": 847,
-   "hash": "c730262749773681"
+   "bytes": 9840,
+   "gz": 1066,
+   "hash": "6fe43f6c26dde0bd"
   },
   {
    "id": "vl-neh",
@@ -17264,9 +17264,9 @@
    "books": [
     "neh"
    ],
-   "bytes": 27346,
-   "gz": 5010,
-   "hash": "fb0ba89a55d452e2"
+   "bytes": 111026,
+   "gz": 7217,
+   "hash": "827423e2357561fa"
   },
   {
    "id": "vl-num",
@@ -17275,9 +17275,9 @@
    "books": [
     "num"
    ],
-   "bytes": 97192,
-   "gz": 15037,
-   "hash": "0701c1aa571bc17b"
+   "bytes": 229774,
+   "gz": 21385,
+   "hash": "9cf8d042e103ce8c"
   },
   {
    "id": "vl-oba",
@@ -17286,9 +17286,9 @@
    "books": [
     "oba"
    ],
-   "bytes": 5000,
-   "gz": 781,
-   "hash": "efbee5f40f46e7f5"
+   "bytes": 6926,
+   "gz": 839,
+   "hash": "828bccf829336bb9"
   },
   {
    "id": "vl-pe1",
@@ -17297,9 +17297,9 @@
    "books": [
     "pe1"
    ],
-   "bytes": 8156,
-   "gz": 2283,
-   "hash": "defd5f041bb4c0e9"
+   "bytes": 20244,
+   "gz": 3280,
+   "hash": "e707d5ce16579ee5"
   },
   {
    "id": "vl-pe2",
@@ -17308,9 +17308,9 @@
    "books": [
     "pe2"
    ],
-   "bytes": 2890,
-   "gz": 945,
-   "hash": "5ebd50b71e3e8ee1"
+   "bytes": 10029,
+   "gz": 1520,
+   "hash": "4cecf79053680b56"
   },
   {
    "id": "vl-phm",
@@ -17319,9 +17319,9 @@
    "books": [
     "phm"
    ],
-   "bytes": 1285,
-   "gz": 472,
-   "hash": "cb7e47f17fd68e62"
+   "bytes": 4136,
+   "gz": 656,
+   "hash": "7ed56b8b66cb6eb9"
   },
   {
    "id": "vl-php",
@@ -17330,9 +17330,9 @@
    "books": [
     "php"
    ],
-   "bytes": 12682,
-   "gz": 2928,
-   "hash": "f222af74a5da0c81"
+   "bytes": 24882,
+   "gz": 3875,
+   "hash": "4e00fd36e8b4c46d"
   },
   {
    "id": "vl-pro",
@@ -17341,9 +17341,9 @@
    "books": [
     "pro"
    ],
-   "bytes": 77512,
-   "gz": 11745,
-   "hash": "dc1529c2c3baf5ec"
+   "bytes": 172683,
+   "gz": 16228,
+   "hash": "6b12261bcb1bbbc6"
   },
   {
    "id": "vl-psa",
@@ -17352,9 +17352,9 @@
    "books": [
     "psa"
    ],
-   "bytes": 295753,
-   "gz": 54419,
-   "hash": "890ddf5b7ad3b9b7"
+   "bytes": 564638,
+   "gz": 69855,
+   "hash": "635be39c9e8af8cc"
   },
   {
    "id": "vl-rev",
@@ -17363,9 +17363,9 @@
    "books": [
     "rev"
    ],
-   "bytes": 19288,
-   "gz": 4402,
-   "hash": "889556f8023ff483"
+   "bytes": 65020,
+   "gz": 7247,
+   "hash": "17b837daec8a6d0d"
   },
   {
    "id": "vl-rom",
@@ -17374,9 +17374,9 @@
    "books": [
     "rom"
    ],
-   "bytes": 61024,
-   "gz": 9981,
-   "hash": "c960875c37a472c9"
+   "bytes": 111171,
+   "gz": 14693,
+   "hash": "7901c1413b7e5fe7"
   },
   {
    "id": "vl-rut",
@@ -17385,9 +17385,9 @@
    "books": [
     "rut"
    ],
-   "bytes": 5946,
-   "gz": 1282,
-   "hash": "a0625f716a2e985e"
+   "bytes": 14709,
+   "gz": 1737,
+   "hash": "1866046603d55f16"
   },
   {
    "id": "vl-sa1",
@@ -17396,9 +17396,9 @@
    "books": [
     "sa1"
    ],
-   "bytes": 56860,
-   "gz": 9046,
-   "hash": "0101720e8422bb12"
+   "bytes": 140326,
+   "gz": 12965,
+   "hash": "57bdf6491ba1e55f"
   },
   {
    "id": "vl-sa2",
@@ -17407,9 +17407,9 @@
    "books": [
     "sa2"
    ],
-   "bytes": 44139,
-   "gz": 7135,
-   "hash": "4dc4cf8f45255d21"
+   "bytes": 113708,
+   "gz": 10334,
+   "hash": "6b58c87ffebe37bf"
   },
   {
    "id": "vl-sir",
@@ -17418,9 +17418,9 @@
    "books": [
     "sir"
    ],
-   "bytes": 43606,
-   "gz": 4267,
-   "hash": "5b991bc30293cb22"
+   "bytes": 184304,
+   "gz": 10300,
+   "hash": "d201cde8f9c29323"
   },
   {
    "id": "vl-sng",
@@ -17429,9 +17429,9 @@
    "books": [
     "sng"
    ],
-   "bytes": 15867,
-   "gz": 2727,
-   "hash": "03a0cf5b246b5247"
+   "bytes": 27490,
+   "gz": 3195,
+   "hash": "67c81fb8ededb4a8"
   },
   {
    "id": "vl-th1",
@@ -17440,9 +17440,9 @@
    "books": [
     "th1"
    ],
-   "bytes": 10333,
-   "gz": 2043,
-   "hash": "8f7940007bf5fc55"
+   "bytes": 20096,
+   "gz": 2692,
+   "hash": "4517fa13ac0657e7"
   },
   {
    "id": "vl-th2",
@@ -17451,9 +17451,9 @@
    "books": [
     "th2"
    ],
-   "bytes": 2323,
-   "gz": 668,
-   "hash": "4c6ca135ad86da53"
+   "bytes": 7755,
+   "gz": 1140,
+   "hash": "09c877da124320d2"
   },
   {
    "id": "vl-ti1",
@@ -17462,9 +17462,9 @@
    "books": [
     "ti1"
    ],
-   "bytes": 12679,
-   "gz": 2828,
-   "hash": "935651f5f298b7df"
+   "bytes": 25491,
+   "gz": 3689,
+   "hash": "4b51a1d3e979412a"
   },
   {
    "id": "vl-ti2",
@@ -17473,9 +17473,9 @@
    "books": [
     "ti2"
    ],
-   "bytes": 10870,
-   "gz": 2530,
-   "hash": "97b917f05309bb4a"
+   "bytes": 19920,
+   "gz": 3068,
+   "hash": "db143224a00b5da8"
   },
   {
    "id": "vl-tit",
@@ -17484,9 +17484,9 @@
    "books": [
     "tit"
    ],
-   "bytes": 4158,
-   "gz": 1360,
-   "hash": "7d342f6bf2854ecd"
+   "bytes": 9467,
+   "gz": 1695,
+   "hash": "7c1e836b906e206a"
   },
   {
    "id": "vl-tob",
@@ -17495,9 +17495,9 @@
    "books": [
     "tob"
    ],
-   "bytes": 8714,
-   "gz": 1482,
-   "hash": "42e2117cd3264de4"
+   "bytes": 33372,
+   "gz": 2629,
+   "hash": "02f62435d4ec82a3"
   },
   {
    "id": "vl-wisdom",
@@ -17506,9 +17506,9 @@
    "books": [
     "wisdom"
    ],
-   "bytes": 17598,
-   "gz": 1844,
-   "hash": "5339f8d519d84085"
+   "bytes": 67659,
+   "gz": 3831,
+   "hash": "08e9423571e46522"
   },
   {
    "id": "vl-zec",
@@ -17517,9 +17517,9 @@
    "books": [
     "zec"
    ],
-   "bytes": 36807,
-   "gz": 5193,
-   "hash": "24ad437829c8cbe1"
+   "bytes": 57612,
+   "gz": 6222,
+   "hash": "7f584f3d74efd275"
   },
   {
    "id": "vl-zep",
@@ -17528,9 +17528,9 @@
    "books": [
     "zep"
    ],
-   "bytes": 10053,
-   "gz": 1792,
-   "hash": "aff266a8017f3a71"
+   "bytes": 15136,
+   "gz": 2031,
+   "hash": "25daa1571989cc60"
   },
   {
    "id": "vx-act",
