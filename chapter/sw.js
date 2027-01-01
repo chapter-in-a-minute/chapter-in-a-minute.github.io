@@ -153,7 +153,7 @@
    • التنقّل شبكة-الأول، والكاش بديل أوفلاين.
    • كل حاجة الصفحة بتطلبها بتتخزّن بمفتاحها بالظبط، فالأوفلاين كامل بعد أول زيارة.
    ═══════════════════════════════════════════════════════════════════ */
-const BUILD = 'chapter-20270101-151048';
+const BUILD = 'chapter-20270102-0032';
 const CACHE = 'ekhah-shell-chapter';                   /* ٣٠ ديسمبر ٢٠٢٦ (قرار أبونا): اسم الكاش ثابت — البيلد في متغيّر بس، مش في الاسم. كاش جديد مع كل نشرة = تنزيل كامل كل مرة. */
 const HOME = '/chapter/';
 const HOME_HTML = HOME + 'index.html';
@@ -175,14 +175,14 @@ const SHELL = [
   '/shared/ui/curtain-unified.js?v=cu10-20270101-0655', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/wheel.js?v=whl31-20261225-1225',
   '/shared/ui/reader.js?v=chapter-reader-20261231-1324', 'hybrid.js?v=chapter-20270101-151048',
-  'app.js?v=chapter-20270101-151048', 'ch-more.js?v=chapter-20270101-151048', 'tools-extra.js?v=tlx1-20261226-1200',
+  'app.js?v=chapter-20270101-151048', 'ch-more.js?v=chapter-20270102-0032', 'tools-extra.js?v=tlx1-20261226-1200',
   'app-p4.js?v=chapter-p4-20261224-2150', 'appbar.js', '/boot-guard.js',
   '/update-pill.js?v=20261226-1055', 'polish.js?v=chapter-20270101-151048', 'sfx/turn.mp3',
   'sfx/turn.webm', 'sfx/turn.ogg', '/v7.js?v=chapter-20270101-151048', 'aq.js',
   'books-index.json', 'icons/icon-192.png', 'fonts/naskh.woff2',
   'fonts/cairo-arabic-700.woff2', 'fonts/cairo-latin-700.woff2',
   'fonts/arefruqaa-arabic-700.woff2', 'fonts/arefruqaa-latin-700.woff2',
-  'fonts/noto-greek-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/almarai-700.woff2',
+  'fonts/noto-greek-700.woff2', 'fonts/noto-hebrew-700.woff2', 'fonts/almarai-700.woff2', 'fonts/amiri-arabic-400.woff2',
   /* ٣١ ديسمبر ٢٠٢٦: أصول الصفحة اللي كانت بترجع ٥٠٤ أوفلاين (مقيسة على جهاز نضيف) */
   '/shared/ui/family-nav.js', '/shared/ui/fab-clearance.js', '/shared/ui/wide.js',
   /* ١ يناير ٢٠٢٧: /sw-boot.js كان بيرجع ٥٠٤ أوفلاين في القياس — الصفحة بتطلبه بـ?v=20261225-2340 */

@@ -11,7 +11,7 @@
   if (window.__chMore) return;
   window.__chMore = 1;
 
-  var CSS_ID = 'ch-more-css', VER = '3';
+  var CSS_ID = 'ch-more-css', VER = '4';
   var FAB = null, PANEL = null, SCRIM = null, POP = null, popKind = null;
   var open = false, moT = 0;
 
@@ -28,6 +28,34 @@
     applyChips();
   }
   applyChips();
+
+  /* ٢ يناير ٢٠٢٧ (موافقة أبونا: «يمكن الاستخدام في الكل»): أربعة خطوط محلية،
+     كل خط بيتحمّل أول مرة يتختار بس، والاختيار بيتحفظ في localStorage.
+     الافتراضي = خط التطبيق الحالي بالحرف، فاللي مش بيختار ما بيشوفش أي فرق. */
+  var FONTS = [
+    { id: 'cairo', nm: 'كايرو', fam: 'CHF Cairo', file: 'fonts/cairo-arabic-700.woff2', w: '700', sz: '30KB' },
+    { id: 'almarai', nm: 'المراعي', fam: 'CHF Almarai', file: 'fonts/almarai-700.woff2', w: '700', sz: '18KB' },
+    { id: 'amiri', nm: 'أميري', fam: 'CHF Amiri', file: 'fonts/amiri-arabic-400.woff2', w: '400', sz: '106KB' },
+    { id: 'naskh', nm: 'نوتو نسخ', fam: 'CHF Naskh', file: 'fonts/naskh.woff2', w: '400 700', sz: '92KB' }
+  ];
+  var FONTS_KEY = 'ch.fonts';
+  function fSel() { try { return JSON.parse(localStorage.getItem(FONTS_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function fById(id) { for (var i = 0; i < FONTS.length; i++) if (FONTS[i].id === id) return FONTS[i]; return null; }
+  function fFace(f) {
+    if (!f || document.getElementById('chf-' + f.id)) return;
+    var st = document.createElement('style'); st.id = 'chf-' + f.id;
+    st.textContent = "@font-face{font-family:'" + f.fam + "';font-style:normal;font-weight:" + f.w + ";font-display:swap;src:url('" + f.file + "') format('woff2')}";
+    document.head.appendChild(st);
+  }
+  function applyFonts() {
+    var v = fSel(), r = document.documentElement;
+    ['text', 'verse', 'head'].forEach(function (k) {
+      var f = fById(v[k]);
+      if (f) { fFace(f); r.style.setProperty('--chf-' + k, "'" + f.fam + "'"); r.setAttribute('data-chf-' + k, '1'); }
+      else { r.style.removeProperty('--chf-' + k); r.removeAttribute('data-chf-' + k); }
+    });
+  }
+  applyFonts();
   var SVG = function (d) {
     return '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   };
@@ -38,7 +66,8 @@
     lh: '<path d="M12 4v16"/><path d="M8 8l4-4 4 4"/><path d="M8 16l4 4 4-4"/>',
     tab: '<rect x="3.5" y="6" width="17" height="12.5" rx="2.5"/><path d="M3.5 10h17"/>',
     sec: '<path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h9"/>',
-    eye: '<path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/>'
+    eye: '<path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/>',
+    font: '<path d="M4 19 10 5h1.8L18 19"/><path d="M6.6 13.6h10.2"/><path d="M14.5 19h5"/>'
   };
 
   function ensureCSS() {
@@ -52,6 +81,24 @@
       '.ch-fab[hidden]{display:none!important}',
       /* إخفاء شيبات الآية (الخلفيات · الدفاعيات · العقيدة) من زر «مزيد» */
       'html[data-chips="off"] .vchips,html[data-chips="off"] .vchips-wait{display:none!important}',
+      '.ch-fonts{position:absolute;left:0;z-index:10002;width:calc(100vw - 24px);max-width:334px;padding:10px;border-radius:18px;background:' + CARD + ';border:1px solid ' + GOLD + ';box-shadow:0 16px 36px -18px rgba(103,32,53,.55);display:flex;flex-direction:column;gap:7px}',
+      '.ch-fonts[hidden]{display:none!important}',
+      '.ch-ftabs{display:flex;gap:6px;margin-bottom:2px}',
+      '.ch-ftab{flex:1;min-height:38px;border-radius:13px;border:1px solid rgba(201,163,86,.55);background:#fffdf7;color:' + MAROON + ';font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}',
+      '.ch-ftab.on{background:' + MAROON + ';color:#fbf3e6;border-color:' + MAROON + '}',
+      '.ch-frow{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:6px 10px;border-radius:14px;border:1px solid rgba(201,163,86,.45);background:#fffdf7;font-family:inherit;text-align:right;cursor:pointer}',
+      '.ch-frow.on{border-color:' + MAROON + ';box-shadow:inset 0 0 0 1px ' + MAROON + '}',
+      '.ch-fck{width:14px;flex:0 0 14px;color:' + MAROON + ';font-size:13px;font-weight:800}',
+      '.ch-fnm{flex:0 0 auto;font-size:12.5px;font-weight:700;color:' + MAROON + '}',
+      '.ch-fpv{flex:1 1 auto;font-size:16px;line-height:1.5;color:#2a2020;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}',
+      '.ch-fsz{flex:0 0 auto;font-size:10.5px;color:#8a7a63}',
+      'html[data-theme="dark"] .ch-fonts{background:#221b16;border-color:#8a6c2c}',
+      'html[data-theme="dark"] .ch-ftab,html[data-theme="dark"] .ch-frow{background:#2e251c;color:#f0d9a8;border-color:rgba(240,217,168,.35)}',
+      'html[data-theme="dark"] .ch-fpv{color:#f4ead6}',
+      'html[data-theme="dark"] .ch-fnm,html[data-theme="dark"] .ch-fck{color:#f0d9a8}',
+      'html[data-chf-text="1"] #vlist p,html[data-chf-text="1"] #vlist .hy-vt,html[data-chf-text="1"] .hy-wrap p,html[data-chf-text="1"] .reading p,html[data-chf-text="1"] .vstext,html[data-chf-text="1"] .vprow{font-family:var(--chf-text),"Noto Naskh Arabic",serif!important}',
+      'html[data-chf-verse="1"] #vlist .hy-vt,html[data-chf-verse="1"] .hy-v p,html[data-chf-verse="1"] .vstext{font-family:var(--chf-verse),"Noto Naskh Arabic",serif!important}',
+      'html[data-chf-head="1"] #vlist .hy-sech,html[data-chf-head="1"] h1,html[data-chf-head="1"] h2,html[data-chf-head="1"] h3,html[data-chf-head="1"] h4{font-family:var(--chf-head),"Almarai700",serif!important}',
       '.ch-f{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;font-family:inherit;font-size:23px;line-height:1;color:#f7efe1;background:' + MAROON + ';border:1px solid ' + GOLD + ';box-shadow:0 12px 26px -14px rgba(103,32,53,.6),0 2px 6px rgba(103,32,53,.07);transition:transform .22s ease;-webkit-tap-highlight-color:transparent}',
       '.ch-fab.open .ch-f{transform:rotate(45deg)}',
       '.ch-scrim{position:fixed;inset:0;padding:0;margin:0;border:0;background:transparent;z-index:9998;-webkit-tap-highlight-color:transparent}',
@@ -83,6 +130,7 @@
   /* العناصر: أدوات + تابات السفر + أقسام المقدمة — كلها دواير بتنادي الأصل */
   function circleSpecs() {
     var out = [];
+    out.push({ label: 'خط', ic: IC.font, kind: 'fonts' });
     var tb = document.getElementById('tb');
     if (tb) out.push({ el: tb, label: 'الوضع', ic: IC.moon, kind: 'tool', hide: tb });
     var sr = document.getElementById('pSrch');
@@ -132,6 +180,7 @@
       e.preventDefault(); e.stopPropagation();
       if (sp.kind === 'wheel') { togglePop(sp.wheel, c); return; }
       if (sp.kind === 'toggle') { setChips(!chipsHidden()); close(); return; }
+      if (sp.kind === 'fonts') { openFonts(); return; }
       close();
       try { sp.el.click(); } catch (err) { }
     });
@@ -172,6 +221,58 @@
     POP.style.bottom = Math.round(60 + ph + 8) + 'px';
   }
 
+  /* ── لوحة الخطوط ── */
+  var FONTS_EL = null, fTab = 'text';
+  function closeFonts() { if (FONTS_EL && FONTS_EL.parentNode) FONTS_EL.parentNode.removeChild(FONTS_EL); FONTS_EL = null; }
+  function openFonts() {
+    closePop(); closeFonts();
+    for (var i = 0; i < FONTS.length; i++) fFace(FONTS[i]);
+    FONTS_EL = document.createElement('div');
+    FONTS_EL.className = 'ch-fonts';
+    FAB.appendChild(FONTS_EL);
+    renderFonts();
+    placeFonts();
+  }
+  function placeFonts() {
+    if (!FONTS_EL || !PANEL) return;
+    var ph = Math.round(PANEL.getBoundingClientRect().height) || 88;
+    FONTS_EL.style.bottom = Math.round(60 + ph + 8) + 'px';
+  }
+  function renderFonts() {
+    if (!FONTS_EL) return;
+    var sel = fSel(), cur = sel[fTab] || '', h = '';
+    h += '<div class="ch-ftabs">';
+    var TABS = [['text', 'متن النص'], ['head', 'العنوان'], ['verse', 'الآية']];
+    for (var t = 0; t < TABS.length; t++) {
+      h += '<button type="button" class="ch-ftab' + (fTab === TABS[t][0] ? ' on' : '') + '" data-ft="' + TABS[t][0] + '">' + TABS[t][1] + '</button>';
+    }
+    h += '</div>';
+    h += '<button type="button" class="ch-frow' + (cur ? '' : ' on') + '" data-fid=""><span class="ch-fck">' + (cur ? '' : '✓') + '</span><span class="ch-fnm">افتراضي</span><span class="ch-fpv">في البدء كان الكلمة</span><span class="ch-fsz">—</span></button>';
+    for (var i = 0; i < FONTS.length; i++) {
+      var f = FONTS[i];
+      h += '<button type="button" class="ch-frow' + (cur === f.id ? ' on' : '') + '" data-fid="' + f.id + '">'
+        + '<span class="ch-fck">' + (cur === f.id ? '✓' : '') + '</span>'
+        + '<span class="ch-fnm">' + f.nm + '</span>'
+        + '<span class="ch-fpv" style="font-family:\'' + f.fam + '\',serif">في البدء كان الكلمة</span>'
+        + '<span class="ch-fsz">' + f.sz + '</span></button>';
+    }
+    FONTS_EL.innerHTML = h;
+    FONTS_EL.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button');
+      if (!b) return;
+      ev.preventDefault(); ev.stopPropagation();
+      if (b.getAttribute('data-ft')) { fTab = b.getAttribute('data-ft'); renderFonts(); return; }
+      if (b.hasAttribute('data-fid')) {
+        var v = fSel();
+        var id = b.getAttribute('data-fid');
+        if (id) { v[fTab] = id; fFace(fById(id)); } else { delete v[fTab]; }
+        try { localStorage.setItem(FONTS_KEY, JSON.stringify(v)); } catch (e) { }
+        applyFonts();
+        renderFonts();
+      }
+    }, true);
+  }
+
   function render() {
     var specs = circleSpecs();
     if (!specs.length) { if (FAB) FAB.hidden = true; return; }
@@ -205,7 +306,7 @@
       }
       if (!kids.length || live === 0) cells[ci].style.setProperty('display', 'none', 'important');
     }
-    if (open) placePop();
+    if (open) { placePop(); placeFonts(); }
   }
 
   function barH() {
@@ -273,7 +374,7 @@
     var f = FAB.querySelector('.ch-f'); if (f) f.setAttribute('aria-expanded', 'true');
   }
   function close() {
-    closePop();
+    closePop(); closeFonts();
     if (PANEL) PANEL.hidden = true;
     if (SCRIM) SCRIM.hidden = true;
     open = false;
