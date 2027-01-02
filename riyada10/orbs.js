@@ -110,6 +110,9 @@
       if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
       var r = e.getBoundingClientRect();
       if (r.height < 18 || r.width < window.innerWidth * 0.6) continue;
+      /* ٢ يناير ٢٠٢٧: طبقة «gate/flash» بتملأ الشاشة (٨٤٤px) وكانت بتتحسب شريط سفلي،
+         فالزر كان يطلع فوق الشاشة (y = −62) واللمسة تضيع. الشريط مش بيعدي نص الشاشة. */
+      if (r.height > H * 0.4) continue;
       if (r.bottom < H - 6) continue;
       var t = Math.round(H - r.top);
       if (t > best) best = t;
