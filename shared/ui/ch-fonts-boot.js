@@ -413,7 +413,7 @@
     if (!p || p.__chxWatch) return;
     p.__chxWatch = 1;
     try {
-      new MutationObserver(function () { dropApps(p); }).observe(p, { childList: true });
+      new MutationObserver(function () { dropApps(p); try { collect(); } catch (e) { } }).observe(p, { childList: true });
     } catch (e) { }
   }
 
