@@ -221,15 +221,9 @@
   function closePop() { if (pop && pop.parentNode) pop.parentNode.removeChild(pop); pop = null; }
 
   /* الزر العائم ما يقعدش فوق أي شريط تنقّل سفلي */
-  function place() {
-    if (!fab) return;
-    var b = 0, nav = src('nav.br-tools') || src('.br-tools') || src('nav.pt-nav');
-    if (nav) {
-      var r = nav.getBoundingClientRect();
-      if (r.height > 20 && r.bottom >= innerHeight - 12) b = Math.round(innerHeight - r.top) + 10;
-    }
-    fab.style.bottom = 'calc(160px + env(safe-area-inset-bottom,0px))';
-  }
+  /* ٢ يناير ٢٠٢٧: الموضع بقى مسؤولية place() الجديدة تحت — قياس واحد ومؤقت واحد.
+     الدالة دي اتسابت فاضية عشان النداءات القديمة متكسرش. */
+  function place() { }
 
   function open() { orbs.hidden = false; scrim.hidden = false; fab.classList.add('open'); var f = fab.querySelector('.pso-f'); if (f) f.setAttribute('aria-expanded', 'true'); render(); }
   function close() { orbs.hidden = true; scrim.hidden = true; fab.classList.remove('open'); var f = fab.querySelector('.pso-f'); if (f) f.setAttribute('aria-expanded', 'false'); closePop(); }
@@ -239,7 +233,7 @@
   else boot();
 
   try { new MutationObserver(function () { dedupe(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
-  setInterval(function () { build(); dedupe(); place(); if (orbs && !orbs.hidden) render(); }, 800);
+  setInterval(function () { build(); dedupe(); if (orbs && !orbs.hidden) render(); }, 800);
   window.addEventListener('resize', function () { setTimeout(place, 120); });
 })();
 
@@ -270,10 +264,11 @@
   function place() {
     var f = document.querySelector(SEL); if (!f) return;
     var b = barH(); window.__fabB = b;
-    f.style.setProperty('bottom', (b ? b + 10 : 10) + 'px', 'important');
-    f.style.setProperty('left', '10px', 'important');
+    var bv = (b ? b + 10 : 10) + 'px';
+    if (f.__fabBv !== bv) { f.__fabBv = bv; f.style.setProperty('bottom', bv, 'important'); }
+    if (f.style.getPropertyValue('left') !== '10px') f.style.setProperty('left', '10px', 'important');
     var p = document.querySelector(PANEL);
-    if (p) p.style.setProperty('bottom', (b + 72) + 'px', 'important');
+    if (p && p.__fabPb !== b) { p.__fabPb = b; p.style.setProperty('bottom', (b + 72) + 'px', 'important'); }
   }
   function boot() { place(); setInterval(place, 600); addEventListener('resize', function () { setTimeout(place, 120); }, { passive: true }); addEventListener('scroll', place, { passive: true }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
