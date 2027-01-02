@@ -40,6 +40,15 @@
     if (any) rules();
   }
   apply();
+  /* ٢ يناير ٢٠٢٧: apply() وقت التحميل بيلاقي localStorage لسه مش جاهز في بعض الفتحات
+     (بيترجع فاضي)، فبنعيد التطبيق بعد ما الصفحة تجهز. */
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+    else apply();
+    window.addEventListener('load', apply);
+    setTimeout(apply, 400);
+    setTimeout(apply, 1500);
+  } catch (e) { }
   /* لو الاختيار اتغيّر من شل «مزيد» أو من تبويب تاني */
   window.addEventListener('storage', function (e) { if (!e || e.key === KEY) apply(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) apply(); });
