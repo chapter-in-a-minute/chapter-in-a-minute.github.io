@@ -155,7 +155,7 @@ const FILES = [
   '/shared/ui/curtain-wheels-off.js?v=cwo6-20261231-1155',
   './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', 'print.html?v=occasions-20261231-1400', 'print.css?v=occasions-20261231-1400', 'oc-print.js?v=occasions-20261228-0030', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
-  '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700', 'splash/1290x2796.png',
+  '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045', 'splash/1290x2796.png',
   'splash/1179x2556.png', 'splash/1284x2778.png', 'splash/1242x2688.png',
   'splash/1170x2532.png', 'splash/1125x2436.png', 'splash/828x1792.png', 'splash/750x1334.png',
   'splash/1536x2048.png', 'splash/1668x2388.png', 'splash/2048x2732.png',
@@ -408,7 +408,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
     /* 18 ديسمبر 2026: ملفات البيت المشتركة — بره نطاق التطبيق، بتتخدم من الكاش قبل أي شرط نطاق */
-    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261226-1055','/build-watch.js?v=20261226-1700'].indexOf(url.pathname) >= 0) {
+    if (['/vcons.css','/boot-guard.js','/update-pill.js?v=20261226-1055','/build-watch.js?v=build-watch-20270102-1045'].indexOf(url.pathname) >= 0) {
       e.respondWith(caches.match(e.request).then(function (h) { return h || fetch(e.request); }).then(function (r) {
         try { var hd = new Headers(r.headers); hd.set('X-SW-Shared', '1'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: hd }); } catch (x) { return r; }
       }).catch(function () { return fetch(e.request); }));

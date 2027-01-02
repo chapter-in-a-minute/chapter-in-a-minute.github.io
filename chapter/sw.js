@@ -161,7 +161,7 @@ const OWN_PREFIXES = ['ekhah-'];         /* بادئات كاشات التطبي
 const KEEP = ['ch-bundles', 'ekhah-data', 'sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
   './', 'index.html', '/shared/ui/ch-fonts-boot.js?v=chf-3', '/shared/sfx-flag.js', 'crit-reader.css?v=chapter-20270101-151048',
-  '/shared/ui/reader.css?v=chapter-reader-20261227-1235', '/build-watch.js?v=20261226-1700',
+  '/shared/ui/reader.css?v=chapter-reader-20261227-1235', '/build-watch.js?v=build-watch-20270102-1045',
   'splash/1290x2796.png', 'splash/1179x2556.png', 'splash/1284x2778.png',
   'splash/1242x2688.png', 'splash/1170x2532.png', 'splash/1125x2436.png',
   'splash/828x1792.png', 'splash/750x1334.png', 'splash/1536x2048.png', 'splash/1668x2388.png',
@@ -175,7 +175,7 @@ const SHELL = [
   '/shared/ui/curtain-unified.js?v=cu10-20270101-0655', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/wheel.js?v=whl31-20261225-1225',
   '/shared/ui/reader.js?v=chapter-reader-20261231-1324', 'hybrid.js?v=chapter-20270101-151048',
-  'app.js?v=chapter-20270101-151048', 'ch-more.js?v=chapter-20270102-0053', 'tools-extra.js?v=tlx1-20261226-1200',
+  'app.js?v=chapter-app-20270102-1110', 'ch-more.js?v=chapter-20270102-0053', 'tools-extra.js?v=tlx1-20261226-1200',
   'app-p4.js?v=chapter-p4-20261224-2150', 'appbar.js', '/boot-guard.js',
   '/update-pill.js?v=20261226-1055', 'polish.js?v=chapter-20270101-151048', 'sfx/turn.mp3',
   'sfx/turn.webm', 'sfx/turn.ogg', '/v7.js?v=chapter-20270101-151048', 'aq.js',

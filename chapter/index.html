@@ -33,7 +33,7 @@ if ((location.hash || '').replace(/^#\/?/, '') !== '') {
   document.write('<link rel="preload" as="style" href="/shared/ui/reader.css?v=chapter-reader-20261227-1235">');
 }</script>
 <meta name="app-build" content="chapter-20270102-0053">
-<script src="/build-watch.js?v=20261226-1700" defer></script>
+<script src="/build-watch.js?v=build-watch-20270102-1045" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -1448,7 +1448,7 @@ body{margin:0;min-height:100vh;min-height:100dvh}
 <script src="bible-dl.js?v=chapter-20270101-151048" defer></script>
 <script src="/shared/pageturn.js?v=20261217-pt1" defer></script><script src="/shared/ui/wheel.js?v=whl31-20261225-1225" defer></script><script src="/shared/ui/reader.js?v=chapter-reader-20261231-1324" defer></script><script src="hybrid.js?v=chapter-20270101-151048" defer></script><script>/* ٣١ ديسمبر ٢٠٢٦: تسجيل الـSW مستقل عن تهيئة التطبيق. كان في آخر app.js بعد التهيئة، فلو أي خطوة قبلها فشلت التطبيق يفضل على /sw.js الجذري. */
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(r){try{r.update().catch(function(){})}catch(e){}}).catch(function(){});}catch(e){}}</script>
-<script src="app.js?v=chapter-20270101-151048" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
+<script src="app.js?v=chapter-app-20270102-1110" defer></script><script src="tools-extra.js?v=tlx1-20261226-1200" defer></script>
 <script src="app-p4.js?v=chapter-p4-20261224-2150" defer></script>
 <script>/* perf: aq.js (8.8KB) is not needed for the home paint. Hash routes load it as before. */
 (function () {

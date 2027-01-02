@@ -162,7 +162,7 @@ const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة ب
 const SHELL = [
   './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', 'orbs.js?v=drasat-20270102-0135', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
-  '/shared/sfx-flag.js', '/build-watch.js?v=20261226-1700', 'manifest.webmanifest',
+  '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'app.css?v=drasat-a021e5e', 'appbar.css',
   '/shared/pageturn.css?v=20261217-pt1', 'gold.css?v=khalas-20261220-2321',
   '/v7.css?v=v7-20261220-1510', 'p49.css?v=khalas-20261221-154046',

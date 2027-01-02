@@ -1233,6 +1233,17 @@ function applyTitleFit(h1) {
 }
 function fitChapterTitle() {
     try {
+        /* ٢ يناير ٢٠٢٧ (إزاحة مقيسة 0.0281 على اللايف): القياس قبل ما خط العنوان يوصل بياخد
+           خط النظام، يحسب العنوان محتاج سطرين، ويطلع --cu-h = ٩٢px. بعد ما الخط يوصل بيرجع
+           ٥٦px، فالشريط ينزل ٣٦px وmain يتحرك. مفيش قياس قبل ما الخطوط تخلص تحميل. */
+        if (document.fonts && document.fonts.status !== 'loaded') {
+            if (!window.__fitWait) {
+                window.__fitWait = 1;
+                try { document.fonts.ready.then(function () { window.__fitWait = 0; setTimeout(fitChapterTitle, 0); }); }
+                catch (e0) { window.__fitWait = 0; }
+            }
+            return;
+        }
         var hd = document.querySelector('header.top');
         if (!hd) return;
         var h1 = hd.querySelector('[data-cu-role="title"]') || hd.querySelector('.ttlwrap h1') || hd.querySelector('h1');

@@ -164,7 +164,7 @@ const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['hub-shell-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal', 'hub-offline-v1', 'hub-offline-done'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/build-watch.js?v=20261226-1700', '/manifest.webmanifest',
+  './', 'index.html', '/build-watch.js?v=build-watch-20270102-1045', '/manifest.webmanifest',
   '/icons/hub-mark-v2.png', '/icons/favicon-48-v2.png', '/icons/favicon-32-v2.png',
   '/icons/favicon-16-v2.png', '/icons/hub-96-v2.png', '/icons/favicon-v2.ico',
   '/icons/apple-touch-icon-v2.png', '/shared/ui/wide.js',

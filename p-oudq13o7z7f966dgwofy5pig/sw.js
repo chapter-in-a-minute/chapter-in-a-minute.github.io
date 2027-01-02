@@ -162,7 +162,7 @@ const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة ب
 const SHELL = [
   './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', '/p-oudq13o7z7f966dgwofy5pig/orbs.js?v=p-oudq13o7z7f966dgwofy5pig-20270102-0240', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
-  '/build-watch.js?v=20261226-1700', '/p-oudq13o7z7f966dgwofy5pig/splash/1290x2796.png',
+  '/build-watch.js?v=build-watch-20270102-1045', '/p-oudq13o7z7f966dgwofy5pig/splash/1290x2796.png',
   '/p-oudq13o7z7f966dgwofy5pig/splash/1179x2556.png',
   '/p-oudq13o7z7f966dgwofy5pig/splash/1284x2778.png',
   '/p-oudq13o7z7f966dgwofy5pig/splash/1242x2688.png',
