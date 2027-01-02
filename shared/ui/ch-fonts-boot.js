@@ -46,8 +46,13 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
     else apply();
     window.addEventListener('load', apply);
-    setTimeout(apply, 400);
-    setTimeout(apply, 1500);
+    /* ٢ يناير ٢٠٢٧: على صفحة القراءة في إصحاح، القراءة الأولى لـlocalStorage وقت التحميل
+       بترجع فاضي (اتقاس ٣ مرات). بنعيد المحاولة كام مرة قصيرة، وأول ما الصفحة تلمس
+       أو تتغيّر حالتها، لحد ما الاختيار يتقرا. */
+    var n = 0, iv = setInterval(function () { apply(); if (++n > 15) clearInterval(iv); }, 700);
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, apply, { passive: true, once: true });
+    });
   } catch (e) { }
   /* لو الاختيار اتغيّر من شل «مزيد» أو من تبويب تاني */
   window.addEventListener('storage', function (e) { if (!e || e.key === KEY) apply(); });

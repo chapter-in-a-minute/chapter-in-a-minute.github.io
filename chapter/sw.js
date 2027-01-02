@@ -160,7 +160,7 @@ const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['ekhah-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['ch-bundles', 'ekhah-data', 'sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/ui/ch-fonts-boot.js?v=chf-2', '/shared/sfx-flag.js', 'crit-reader.css?v=chapter-20270101-151048',
+  './', 'index.html', '/shared/ui/ch-fonts-boot.js?v=chf-3', '/shared/sfx-flag.js', 'crit-reader.css?v=chapter-20270101-151048',
   '/shared/ui/reader.css?v=chapter-reader-20261227-1235', '/build-watch.js?v=20261226-1700',
   'splash/1290x2796.png', 'splash/1179x2556.png', 'splash/1284x2778.png',
   'splash/1242x2688.png', 'splash/1170x2532.png', 'splash/1125x2436.png',
