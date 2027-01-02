@@ -13,7 +13,7 @@ var CORE = [
   /* ٢٨ ديسمبر ٢٠٢٦: المفاتيح بقت مطابقة للي index.html بيطلبه بالحرف — كان فيه ١٠ ملفات
      (ستايل وسكربت أساسية) بمفتاح مختلف، فأول فتحة أوفلاين ما كانتش تلاقيهم. */
   '/tarbeya/td8.css?v=20261224-0930',
-  './', './index.html', '/shared/ui/fonts.js?v=fonts-7', './questions-69.html',
+  './', './index.html', '/shared/ui/fonts.js?v=fonts-8', './questions-69.html',
   './gold.css?v=td3-20261220-2203', './assets/app.css', './assets/app.js?v=tarbeya-20261227-1120', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.webp',
   '/shared/ui/tokens.css?v=v2-20261224c', '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',

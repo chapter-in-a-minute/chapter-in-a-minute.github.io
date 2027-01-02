@@ -158,7 +158,7 @@ const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['dfa-', 'defa3iyat-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-7', '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-8', '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045',
   '/boot-guard.js', '/update-pill.js?v=20261226-1055', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/apple-touch-icon.png', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',

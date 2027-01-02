@@ -56,7 +56,7 @@
     if (document.getElementById(CSS_ID)) return;
     var st = document.createElement('style'); st.id = CSS_ID;
     st.textContent =
-      'html[data-chf-text="1"] [data-reader] p:not(.hy-vt),html[data-chf-text="1"] #vlist p:not(.hy-vt),html[data-chf-text="1"] .hy-wrap p:not(.hy-vt),html[data-chf-text="1"] .reading p:not(.hy-vt),html[data-chf-text="1"] .vprow{font-family:var(--chf-text),"Noto Naskh Arabic",serif!important}' +
+      (function () { var o = '', l = TXT_SEL.split(','); for (var i = 0; i < l.length; i++) o += 'html[data-chf-text="1"] ' + l[i] + '{font-family:var(--chf-text),"Noto Naskh Arabic",serif!important}'; return o; })() +
       'html[data-chf-verse="1"] #vlist .hy-vt,html[data-chf-verse="1"] .hy-v p,html[data-chf-verse="1"] .vstext{font-family:var(--chf-verse),"Noto Naskh Arabic",serif!important}' +
       'html[data-chf-head="1"] #vlist .hy-sech,html[data-chf-head="1"] h1,html[data-chf-head="1"] h2,html[data-chf-head="1"] h3,html[data-chf-head="1"] h4{font-family:var(--chf-head),"Almarai700",serif!important}';
     (document.head || document.documentElement).appendChild(st);
@@ -154,13 +154,27 @@
      ٢ يناير ٢٠٢٧: إصحاح بيمسح الستايل المضمّن من على عناصر الآية مع كل رسم،
      فاللون بيطلع في ورقة CSS بمتغيّر + !important (نفس طريقة الخط اللي شغالة). */
   var CCOL = 'chc-css';
+  /* ٢ يناير ٢٠٢٧ (طلب أبونا ١٢:٢٢): اللون كان بيتحط على الحاوية بس، والنص جوه عناصر ليها لون ثابت،
+     فما كانش بيبان. بقى بينزل على الحاويات وعلى أي عنصر نص جواها، ما عدا رقم الآية (.in)
+     والشارات اللي ليها خلفية بلونها (.vchip وأي class فيه chip/badge/tag/num). */
+  var TXT_SEL = '[data-reader] p:not(.hy-vt),#vlist p:not(.hy-vt),.hy-wrap p:not(.hy-vt),.reading p:not(.hy-vt),.vprow,.kjvt,.ix,.withd,.cap,.rf';
+  var VRS_SEL = '#vlist .hy-vt,.hy-v p,.vstext';
+  var HED_SEL = '#vlist .hy-sech,h1,h2,h3,h4';
+  var SKIP_C = ':not(.in):not([class*="chip"]):not([class*="badge"]):not([class*="tag"]):not([class*="num"])';
+  function colourCss(attr, v, sel) {
+    var pre = 'html[' + attr + '="1"] ', out = '', list = sel.split(',');
+    for (var i = 0; i < list.length; i++) out += pre + list[i] + '{color:var(' + v + ')!important}';
+    var kids = list.map(function (s) { return s + ' *' + SKIP_C; }).join(',');
+    return out + pre + kids + '{color:var(' + v + ')!important}';
+  }
+
   function colourRules() {
     if (document.getElementById(CCOL)) return;
     var st = document.createElement('style'); st.id = CCOL;
     st.textContent =
-      'html[data-chc-text="1"] [data-reader] p:not(.hy-vt),html[data-chc-text="1"] #vlist p:not(.hy-vt),html[data-chc-text="1"] .hy-wrap p:not(.hy-vt),html[data-chc-text="1"] .reading p:not(.hy-vt),html[data-chc-text="1"] .vprow{color:var(--chc-text)!important}' +
-      'html[data-chc-verse="1"] #vlist .hy-vt,html[data-chc-verse="1"] .hy-v p,html[data-chc-verse="1"] .vstext{color:var(--chc-verse)!important}' +
-      'html[data-chc-head="1"] #vlist .hy-sech,html[data-chc-head="1"] h1,html[data-chc-head="1"] h2,html[data-chc-head="1"] h3,html[data-chc-head="1"] h4{color:var(--chc-head)!important}' +
+      colourCss('data-chc-text', '--chc-text', TXT_SEL) +
+      colourCss('data-chc-verse', '--chc-verse', VRS_SEL) +
+      colourCss('data-chc-head', '--chc-head', HED_SEL) +
       'html[data-chw-text="1"] [data-reader] p:not(.hy-vt),html[data-chw-text="1"] #vlist p:not(.hy-vt),html[data-chw-text="1"] .vprow{font-weight:var(--chw-text)!important}' +
       'html[data-chw-verse="1"] #vlist .hy-vt,html[data-chw-verse="1"] .vstext{font-weight:var(--chw-verse)!important}' +
       'html[data-chw-head="1"] #vlist .hy-sech,html[data-chw-head="1"] h1,html[data-chw-head="1"] h2,html[data-chw-head="1"] h3,html[data-chw-head="1"] h4{font-weight:var(--chw-head)!important}' +
@@ -395,8 +409,17 @@
     }
   }
 
+  function watchPanel(p) {
+    if (!p || p.__chxWatch) return;
+    p.__chxWatch = 1;
+    try {
+      new MutationObserver(function () { dropApps(p); }).observe(p, { childList: true });
+    } catch (e) { }
+  }
+
   function addCell() {
     var p = panel(); if (!p) return;
+    watchPanel(p);
     dropApps(p);
     /* أدوات الحجم والتباعد بتتشال من اللوحة أول ما تترسم، مش لما الورقة تفتح */
     try { collect(); } catch (e) { }

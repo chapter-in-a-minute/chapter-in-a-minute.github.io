@@ -160,7 +160,7 @@ const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['drasat-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-7', 'orbs.js?v=drasat-20270102-0135', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-8', 'orbs.js?v=drasat-20270102-0135', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'app.css?v=drasat-a021e5e', 'appbar.css',

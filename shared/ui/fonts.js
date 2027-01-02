@@ -83,7 +83,11 @@
     st.textContent = "@font-face{font-family:'" + f.fam + "';font-style:normal;font-weight:" + f.w + ";font-display:swap;src:url('" + f.file + "') format('woff2')}";
     document.head.appendChild(st);
   }
-  var MAP = { text: (CFG.textSel || 'p') + ':not(.apf-pv):not(.apf-lb):not(.apf-sz):not(.apf-nm)', head: CFG.headSel || 'h1,h2,h3,h4', verse: CFG.verseSel || 'blockquote,[class*="verse"]' };
+  /* ٢ يناير ٢٠٢٧ (طلب أبونا ١٢:٢٢): «متن النص» كان بيلاقي عنصر واحد بس في القراءة،
+     لأن نص الترجمة والتفسير مش <p>. القايمة بقت تشمل حاويات النص الحقيقية. */
+  var TEXT_DEF = 'p,.ix,.kjvt,.withd,.cap,.rf,.vstext';
+  function mapOf(list, extra) { return list.split(',').map(function (s) { return s.trim() + extra; }).join(','); }
+  var MAP = { text: mapOf(CFG.textSel || TEXT_DEF, ':not(.apf-pv):not(.apf-lb):not(.apf-sz):not(.apf-nm)'), head: CFG.headSel || 'h1,h2,h3,h4', verse: CFG.verseSel || 'blockquote,[class*="verse"]' };
 
   /* ── حسابات اللون: تباين مع الخلفية الفعلية للعنصر ── */
   function parseRGB(s) {
@@ -176,6 +180,33 @@
   }
 
   /* ── التطبيق على العناصر الحقيقية ── */
+  /* ٢ يناير ٢٠٢٧ (طلب أبونا ١٢:٢٢): اللون على الحاوية لوحدها ما كانش بيبان، لأن النص جوه
+     عناصر ليها لونها. paint بتنزّل اللون على العنصر وكل نص جواه، ما عدا رقم الآية والشارات. */
+  var SKIP_C = '.in,.vchip,[class*="chip"],[class*="badge"],[class*="tag"],[class*="num"]';
+  function ownSurface(e) {
+    try { var b = parseRGB(getComputedStyle(e).backgroundColor); return !!(b && b.a > 0.05); } catch (x) { return false; }
+  }
+  function paint(root, col, k) {
+    if (root.style.getPropertyValue('color') !== col) root.style.setProperty('color', col, 'important');
+    root.setAttribute('data-apc-set', k);
+    var kids = root.querySelectorAll('*');
+    for (var i = 0; i < kids.length; i++) {
+      var e = kids[i];
+      if (e.closest('.apx-sheet') || e.closest('.apf-pop') || e.closest('.apx-btn')) continue;
+      if (e.matches(SKIP_C) || ownSurface(e)) continue;
+      if (e.style.getPropertyValue('color') !== col) e.style.setProperty('color', col, 'important');
+      e.setAttribute('data-apc-set', k);
+    }
+  }
+  function unpaint(root, k) {
+    var all = [root].concat([].slice.call(root.querySelectorAll('[data-apc-set="' + k + '"]')));
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.getAttribute('data-apc-set') !== k) continue;
+      e.style.removeProperty('color'); e.removeAttribute('data-apc-set');
+    }
+  }
+
   function apply() {
     themeSig = sig();
     var v = sel(), c = cSel(), w = wSel();
@@ -201,11 +232,9 @@
           el.removeAttribute('data-apw-set');
         }
         if (p) {
-          var col = fit(fromHex(p.c), surfaceOf(el));
-          if (el.style.getPropertyValue('color') !== col) el.style.setProperty('color', col, 'important');
-          el.setAttribute('data-apc-set', k);
+          paint(el, fit(fromHex(p.c), surfaceOf(el)), k);
         } else if (el.getAttribute('data-apc-set') === k) {
-          el.style.removeProperty('color'); el.removeAttribute('data-apc-set');
+          unpaint(el, k);
         }
       }
     });
@@ -469,9 +498,16 @@
     }
   }
 
+  function watchPanel(panel) {
+    if (!panel || panel.__apxWatch) return;
+    panel.__apxWatch = 1;
+    try { new MutationObserver(function () { dropApps(panel); }).observe(panel, { childList: true }); } catch (e) { }
+  }
+
   function addCell() {
     var panel = document.querySelector(CFG.panel);
     if (!panel) return;
+    watchPanel(panel);
     dropApps(panel);
     if (panel.querySelector('.apx-btn')) { collect(); return; }
     var ref = panel.querySelector(CFG.cell);
