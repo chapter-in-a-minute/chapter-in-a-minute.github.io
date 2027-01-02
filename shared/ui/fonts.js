@@ -24,7 +24,8 @@
     tarbeya: { fab: '.tb-fab', panel: '.tb-orbs', cell: '.tb-c', root: '/tarbeya/' },
     riyada10: { fab: '.ry-fab', panel: '.ry-orbs', cell: '.ry-c', root: '/riyada10/' },
     'kitab-eldin': { fab: '.ke-fab', panel: '.ke-orbs', cell: '.ke-c', root: '/kitab-eldin/' },
-    'p-oudq13o7z7f966dgwofy5pig': { fab: '.pso-fab', panel: '.pso-orbs', cell: '.pso-c', root: '/p-oudq13o7z7f966dgwofy5pig/' }
+    'p-oudq13o7z7f966dgwofy5pig': { fab: '.pso-fab', panel: '.pso-orbs', cell: '.pso-c', root: '/p-oudq13o7z7f966dgwofy5pig/' },
+    katamares: { fab: '.kt-fab', panel: '.kt-orbs', cell: '.kt-c', root: '/katamares/' }
   };
   var seg = location.pathname.split('/')[1] || '';
   var CFG = APPS[seg];
@@ -87,7 +88,12 @@
       '.apf-sz{flex:0 0 auto;font-size:10.5px;color:#8a7a63}',
       'html[data-apf-text="1"] [data-reader] p:not(.apf-v),html[data-apf-text="1"] main p,html[data-apf-text="1"] .content p,html[data-apf-text="1"] article p{font-family:var(--apf-text)!important}',
       'html[data-apf-verse="1"] blockquote,html[data-apf-verse="1"] .verse,html[data-apf-verse="1"] [class*="verse"]{font-family:var(--apf-verse)!important}',
-      'html[data-apf-head="1"] h1,html[data-apf-head="1"] h2,html[data-apf-head="1"] h3,html[data-apf-head="1"] h4{font-family:var(--apf-head)!important}'
+      'html[data-apf-head="1"] h1,html[data-apf-head="1"] h2,html[data-apf-head="1"] h3,html[data-apf-head="1"] h4{font-family:var(--apf-head)!important}',
+      /* ٢ يناير ٢٠٢٧: لوحة «مزيد» كانت صف واحد بعرض max-content، فالأداة الزايدة (خط) كانت
+         تطلع برة الشمال (x = −31 في بدع). الصفوف بقت تلتف جوّه الشاشة على ٣٩٠px. */
+      '.agm-orbs,.bdm-orbs,.dfm-orbs,.dro-orbs,.kho-orbs,.pa4-orbs,.oc-orbs,.sa-orbs,.kt-orbs,.pso-orbs{display:flex!important;flex-wrap:wrap!important;align-content:flex-end!important;justify-content:flex-start!important;width:max-content!important;max-width:calc(100vw - 20px)!important;box-sizing:border-box!important}',
+      '.agm-orbs>*,.bdm-orbs>*,.dfm-orbs>*,.dro-orbs>*,.kho-orbs>*,.pa4-orbs>*,.oc-orbs>*,.sa-orbs>*,.kt-orbs>*,.pso-orbs>*{flex:0 0 auto!important}',
+      '.agm-orbs[hidden],.bdm-orbs[hidden],.dfm-orbs[hidden],.dro-orbs[hidden],.kho-orbs[hidden],.pa4-orbs[hidden],.tb-orbs[hidden],.ry-orbs[hidden],.ke-orbs[hidden],.oc-orbs[hidden],.sa-orbs[hidden],.kt-orbs[hidden],.pso-orbs[hidden]{display:none!important}'
     ].join('');
     document.head.appendChild(s);
   }
