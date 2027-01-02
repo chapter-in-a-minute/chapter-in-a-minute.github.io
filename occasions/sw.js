@@ -176,7 +176,7 @@ const FILES = [
   '/v7.js?v=v7-20261220-1430', '/occasions/occ-chapter.js?v=occasions-20261223-095337',
   '/sw-boot.js?v=20261225-2340', '/shared/ui/curtain.js?v=occasions-20261223-231759',
   '/shared/ui/wheel.css?v=whl31-20261225-1225',
-  '/occasions/night.css?v=occasions-20261226-1100', 'oc-orbs.js?v=occasions-20261228-0145',
+  '/occasions/night.css?v=occasions-20261226-1100', 'oc-orbs.js?v=occasions-20270102-0245',
   'oc-match.css?v=occasions-20261229-1540', 'oc-pbtn.css?v=occasions-20261229-1600',
   'fonts/occ-amiri400.woff2', 'fonts/occ-amiri700.woff2', 'fonts/occ-naskh.woff',
   'fonts/occ-kufi.woff', 'fonts/occ-ruqaa400.woff2', 'fonts/occ-ruqaa700.woff2',
