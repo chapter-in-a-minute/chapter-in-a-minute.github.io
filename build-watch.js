@@ -22,16 +22,43 @@
   function pageBuild() { var m = document.querySelector('meta[name="app-build"]'); return m ? (m.getAttribute('content') || '') : ''; }
   function online() { try { return navigator.onLine !== false; } catch (e) { return true; } }
 
-  function probe() {
+  var META_RE = /<meta[^>]+name=["']app-build["'][^>]*content=["']([^"']+)["']/i;
+  function pick(html) { var m = html ? html.match(META_RE) : null; return m ? m[1] : ''; }
+  function probeUrl() {
     var url = location.origin + location.pathname + location.search;
-    url += (url.indexOf('?') < 0 ? '?' : '&') + 'bw=' + Date.now();
-    return fetch(url, { cache: 'no-store', credentials: 'same-origin', headers: { 'X-Build-Check': '1' } })
-      .then(function (r) { return (r && r.ok) ? r.text() : ''; })
-      .then(function (html) {
-        var m = html ? html.match(/<meta[^>]+name=["']app-build["'][^>]*content=["']([^"']+)["']/i) : null;
-        return { build: m ? m[1] : '', html: html || '' };
+    return url + (url.indexOf('?') < 0 ? '?' : '&') + 'bw=' + Date.now();
+  }
+
+  /* ٢ يناير ٢٠٢٧ (عيب مقيس: كل تحميل كان بينزّل صفحة index كاملة — ٨٣ ك.ب خام —
+     علشان يقارن سطر البيلد بس). بقى بيقرا أول كام كيلو من الرد من غير ما يكمّل
+     التنزيل، وبيقفل الاتصال أول ما يلاقي <meta name="app-build">. */
+  function probe() {
+    return fetch(probeUrl(), { cache: 'no-store', credentials: 'same-origin', headers: { 'X-Build-Check': '1' } })
+      .then(function (r) {
+        if (!r || !r.ok) return { build: '', html: '' };
+        if (!r.body || !r.body.getReader || typeof TextDecoder === 'undefined') {
+          return r.text().then(function (t) { return { build: pick(t), html: '' }; });
+        }
+        var rd = r.body.getReader(), dec = new TextDecoder('utf-8'), acc = '';
+        function pump() {
+          return rd.read().then(function (ch) {
+            if (ch.done) return { build: pick(acc), html: '' };
+            acc += dec.decode(ch.value, { stream: true });
+            var b = pick(acc);
+            if (b || acc.length > 24576) { try { rd.cancel(); } catch (e) { } return { build: b, html: '' }; }
+            return pump();
+          });
+        }
+        return pump();
       })
       .catch(function () { return { build: '', html: '' }; });
+  }
+
+  /* الصفحة كاملة — بتتنزّل بس لما يكون فيه بيلد أحدث فعلًا (علشان تتكتب في كاش العامل) */
+  function fullPage() {
+    return fetch(probeUrl(), { cache: 'no-store', credentials: 'same-origin', headers: { 'X-Build-Check': '1' } })
+      .then(function (r) { return (r && r.ok) ? r.text() : ''; })
+      .catch(function () { return ''; });
   }
 
   /* الكاش اللي العامل بيخدم منه: بنكتب فيه الـHTML الجديد تحت نفس المفاتيح اللي بيدوّر بيها.
@@ -124,7 +151,7 @@
       }
       /* فيه بيلد أحدث على السيرفر */
       swUpdate();
-      return repair(res.html).then(function () { return shellHas(res.build); }).then(function (ok) {
+      return fullPage().then(repair).then(function () { return shellHas(res.build); }).then(function (ok) {
         if (ok) { if (!reloadOnce(res.build)) busy = false; return; }
         /* لسه الكاش مش فيه الجديد — محاولة تانية بعد شوية، من غير أي reload */
         busy = false;

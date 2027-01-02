@@ -1268,8 +1268,13 @@ html[data-theme=night] .deeptab .darrs .darb .dar,html[data-theme=night] .deepta
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h !== '') { document.write('<link rel="stylesheet" href="' + u + '">'); return; }
   function go() { if (document.querySelector('link[href*="reader.css"]')) return; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.appendChild(l); }
-  var t = setInterval(function () { if (window.__pp) { clearInterval(t); setTimeout(go, 500); } }, 150);
-  setTimeout(function () { clearInterval(t); go(); }, 12000);
+  /* ٢ يناير ٢٠٢٧ (عيب مقيس: ٢٠ ك.ب بتتنزّل على الرئيسية وهي مش محتاجاها، وبتزاحم
+     ملفات أول رسم): الرئيسية بتحمّلها بعد ما التحميل يخلص خالص، مش بعد أول رسم بـ٥٠٠ م.ث. */
+  var fired = false;
+  function later() { if (fired) return; fired = true; go(); }
+  if (document.readyState === 'complete') setTimeout(later, 1200);
+  else addEventListener('load', function () { setTimeout(later, 1200); }, { once: true });
+  setTimeout(later, 15000);
 })();</script>
 <script>/* ٢٥ ديسمبر ٢٠٢٦ (أداء + استقرار): القواعد الحرجة اللي جوّا الصفحة بتغطّي البيت بس.
    فتحة مباشرة على إصحاح/سفر/بحث (رابط محفوط أو مشارك) بتحتاج الملف الكامل قبل الرسم،
@@ -1295,8 +1300,13 @@ document.write('<link rel="stylesheet" href="hybrid.css?v=20261231-1910">');
     var at = slot();
     if (at && at.parentNode) at.parentNode.insertBefore(l, at); else document.head.appendChild(l);
   }
-  var t = setInterval(function () { if (window.__pp) { clearInterval(t); setTimeout(go, 500); } }, 150);
-  setTimeout(function () { clearInterval(t); go(); }, 12000);
+  /* ٢ يناير ٢٠٢٧ (عيب مقيس: ٢٠ ك.ب بتتنزّل على الرئيسية وهي مش محتاجاها، وبتزاحم
+     ملفات أول رسم): الرئيسية بتحمّلها بعد ما التحميل يخلص خالص، مش بعد أول رسم بـ٥٠٠ م.ث. */
+  var fired = false;
+  function later() { if (fired) return; fired = true; go(); }
+  if (document.readyState === 'complete') setTimeout(later, 1200);
+  else addEventListener('load', function () { setTimeout(later, 1200); }, { once: true });
+  setTimeout(later, 15000);
 })();</script>
 <link id="v2full" rel="preload" as="style" fetchpriority="high" href="v2.css?v=chapter-20270101-151048" onload="this.onload=null;this.rel='stylesheet'" onerror="this.onerror=null;this.rel='stylesheet'">
 <link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="night-fix.css?v=chapter-20261225"><link rel="preload" as="style" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" href="ui-fix.css?v=chapter-20270101-151048">
@@ -1362,7 +1372,7 @@ html{margin:0}
 body{margin:0;min-height:100vh;min-height:100dvh}
 #app{min-height:100vh!important;min-height:100dvh!important;padding:0 14px}
 #app>.sk,#app>.sk-boot{min-height:inherit;box-sizing:border-box}
-#app.home>header.top{min-height:56px;max-height:calc(var(--cu-h,56px) + env(safe-area-inset-top,0px));overflow:hidden}
+@media (min-width:360px){#app.home>header.top{height:calc(56px + env(safe-area-inset-top,0px));min-height:0;overflow:hidden}#app.home>header.top>.wrap{display:none!important}}
 .ch-fab{position:fixed;z-index:9999;left:10px;bottom:10px;width:52px;height:52px}
 </style>
 </head>
