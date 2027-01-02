@@ -289,7 +289,6 @@
   }
   function place() {
     if (!fab) return;
-    fab.style.bottom = 'calc(160px + env(safe-area-inset-bottom,0px))';
     fitLabels();
   }
   function fitLabels() {
@@ -565,10 +564,11 @@
   function place() {
     var f = document.querySelector(SEL); if (!f) return;
     var b = barH(); window.__fabB = b;
-    f.style.setProperty('bottom', (b ? b + 10 : 10) + 'px', 'important');
-    f.style.setProperty('left', '10px', 'important');
+    var bv = (b ? b + 10 : 10) + 'px';
+    if (f.__fabBv !== bv) { f.__fabBv = bv; f.style.setProperty('bottom', bv, 'important'); }
+    if (f.style.getPropertyValue('left') !== '10px') f.style.setProperty('left', '10px', 'important');
     var p = document.querySelector(PANEL);
-    if (p) p.style.setProperty('bottom', (b + 72) + 'px', 'important');
+    if (p && p.__fabPb !== b) { p.__fabPb = b; p.style.setProperty('bottom', (b + 72) + 'px', 'important'); }
   }
   function boot() { place(); setInterval(place, 600); addEventListener('resize', function () { setTimeout(place, 120); }, { passive: true }); addEventListener('scroll', place, { passive: true }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
