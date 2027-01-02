@@ -423,11 +423,11 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (/\/(app\.js|style\.css)$/.test(url.pathname)) {
-    e.respondWith(caches.open(SHELL).then(c => matchOrPath(c, req).then(r => r || fetch(req, { cache: 'no-cache' }).then(n => { if (n && n.ok) c.put(req, n.clone()).catch(() => { }); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
+    e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req, { cache: 'no-cache' }).then(n => { if (n && n.ok) c.put(req, n.clone()).catch(() => { }); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
     return;
   }
   if (/\/data\/occ-body-[a-z]+(-\d+)?\.json$/.test(url.pathname) || /\/data\/occ[^/]*\.json$/.test(url.pathname)) {
-    e.respondWith(caches.open(SHELL).then(c => matchOrPath(c, req).then(r => r || fetch(req, { cache: 'no-cache' }).then(n => { if (n && n.ok) c.put(req, n.clone()).catch(() => { }); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
+    e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req, { cache: 'no-cache' }).then(n => { if (n && n.ok) c.put(req, n.clone()).catch(() => { }); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
     return;
   }
   e.respondWith(caches.open(SHELL).then(c => c.match(req)).then(r => r || fetch(req))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
