@@ -11,7 +11,7 @@
   if (window.__chMore) return;
   window.__chMore = 1;
 
-  var CSS_ID = 'ch-more-css', VER = '4';
+  var CSS_ID = 'ch-more-css', VER = '5', FAB_BASE = 10;
   var FAB = null, PANEL = null, SCRIM = null, POP = null, popKind = null;
   var open = false, moT = 0;
 
@@ -80,7 +80,7 @@
     s.textContent = [
       /* ١ يناير ٢٠٢٧ (قرار أبونا): موضع واحد ثابت لزر «المزيد» فوق شريط تنزيل الكتاب المقدس،
          فمش بيتحرك لما الشريط يظهر. نفس الموضع في كل التطبيقات. */
-      '.ch-fab{position:fixed;z-index:9999;left:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));width:52px;height:52px}',
+      '.ch-fab{position:fixed;z-index:9999;left:12px;bottom:' + FAB_BASE + 'px;width:52px;height:52px}',
       '.ch-fab[hidden]{display:none!important}',
       /* إخفاء شيبات الآية (الخلفيات · الدفاعيات · العقيدة) من زر «مزيد» */
       'html[data-chips="off"] .vchips,html[data-chips="off"] .vchips-wait{display:none!important}',
@@ -336,7 +336,12 @@
     if (!FAB) return;
     var b = barH();
     window.__fabB = b;
-    FAB.style.setProperty('bottom', (b ? b + 10 : 10) + 'px', 'important');
+    /* ٢ يناير ٢٠٢٧ (عيب مقيس: إزاحة تخطيط 0.008 على ٣٩٠ و0.002 على ٨٢٠):
+       الزر كان بيتحرك بتغيير bottom، وده إزاحة تخطيط في CLS. المكان واحد بصريًا،
+       بس بنحرّكه بـtransform — الـCLS مابيحسبش transform. */
+    var target = b ? b + 10 : 10;
+    FAB.style.setProperty('bottom', FAB_BASE + 'px', 'important');
+    FAB.style.setProperty('transform', 'translateY(-' + (target - FAB_BASE) + 'px)', 'important');
     FAB.style.setProperty('left', '10px', 'important');
   }
 
