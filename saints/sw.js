@@ -400,12 +400,12 @@ self.addEventListener('fetch', e => {
   }
   /* ملفات البيانات: من الكاش الأول، ولو مش موجودة نجيبها ونخزّنها */
   if (/\.json$/.test(url.pathname)) {
-    e.respondWith(caches.open(SHELL).then(c => matchOrPath(c, req).then(r => r || fetch(req).then(n => { if (n && n.ok) c.put(req, n.clone()); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
+    e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok) c.put(req, n.clone()); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
     return;
   }
   /* ٢٧ ديسمبر ٢٠٢٦: المطابقة بالـURL النهائي بالظبط — الـ?v= جزء من المفتاح.
      الكاش مربوط بالبيلد، فالبيلد الجديد = كاش جديد = ملفات جديدة (١٧ ديسمبر ٢٠٢٦). */
-  e.respondWith(caches.open(SHELL).then(c => matchOrPath(c, req).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
+  e.respondWith(caches.open(SHELL).then(c => c.match(req).then(r => r || fetch(req).then(n => { if (n && n.ok && n.type === 'basic') c.put(req, n.clone()); return n; })))).catch(() => anyCached(url, SHELL).then(h => h || Response.error()));
 });
 
 /* ١ يناير ٢٠٢٧ (أوفلاين): مطابقة الكاش تتجاهل الـquery.
