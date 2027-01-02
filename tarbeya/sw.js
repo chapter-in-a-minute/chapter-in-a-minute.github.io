@@ -129,12 +129,16 @@ self.addEventListener('fetch', function(e){
   }
 
   /* الأصول: الكاش أولًا، وignoreSearch لأن بعض الصفحات بتطلب ?v= والكاش مخزّن بالاسم */
+  /* ٢ يناير ٢٠٢٧: ignoreSearch كانت بتتجاهل ?v= فالكاش بيرجّع الملف القديم لأي نسخة جديدة.
+     المطابقة بالحرف الأول، والشبكة بعدها، والمطابقة المتساهلة احتياطي لما الشبكة تفشل. */
   e.respondWith(caches.open(V).then(function(c){
-    return c.match(req, {ignoreSearch:true}).then(function(hit){
+    return c.match(req).then(function(hit){
       if(hit) return hit;
       return fetch(req).then(function(r){
         if(r && r.ok && r.type === 'basic'){ var cp = r.clone(); c.put(req, cp).catch(function(){}); }
         return r;
+      }).catch(function(){
+        return c.match(req, {ignoreSearch:true}).then(function(old){ return old || Response.error(); });
       });
     });
   }));
