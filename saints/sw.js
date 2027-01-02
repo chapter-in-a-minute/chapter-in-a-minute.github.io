@@ -151,7 +151,7 @@ async function clientsOpen() { try { const cs = await self.clients.matchAll({ ty
 const SHELL = 'saints-shell-' + BUILD;
 /* القشرة: كل اللي الصفحة محتاجاه عشان تفتح من غير نت */
 const FILES = [
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-6', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '2-style-4.css?v=20261226-1910', 'bc.css?v=20261226-1910', 'manifest.webmanifest',
   '/build-watch.js?v=build-watch-20270102-1045', '/boot-guard.js', 'icons/icon-180.png',

@@ -161,7 +161,7 @@ const OWN_PREFIXES = ['khoulagy-'];         /* بادئات كاشات التط�
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
   '/shared/ui/curtain-wheels-off.js?v=cwo5-20261231-1140',
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-6', '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   '/shared/ui/reader.css?v=phase4-8', 'app.css?v=khoulagy-20270102-0130',
   'skin-v2.css?v=khoulagy-20270102-0130', '/shared/pageturn.css?v=20261217-pt1',

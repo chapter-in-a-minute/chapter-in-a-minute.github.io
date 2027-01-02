@@ -160,7 +160,7 @@ const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['agpeya-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-6', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045', 'manifest.webmanifest',
   'icons/favicon-32.png', 'icons/favicon-16.png', 'icons/icon-192.png',

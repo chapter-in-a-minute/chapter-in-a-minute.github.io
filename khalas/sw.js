@@ -160,7 +160,7 @@ const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['khalas-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', 'orbs.js?v=khalas-20270102-0135', '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-6', 'orbs.js?v=khalas-20270102-0135', '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045',
   'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png',
   'app.css?v=khalas-a021e5e', 'appbar.css', '/shared/pageturn.css?v=20261217-pt1',
   'gold.css?v=khalas-20270102-0135', '/v7.css?v=v7-20261220-1510',

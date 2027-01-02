@@ -161,7 +161,7 @@ const OWN_PREFIXES = ['kaps-', 'kapsulat-'];         /* بادئات كاشات 
 const KEEP = ['kaps-data-v1', 'media-kapsulat-2', 'sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
   '/shared/ui/curtain-wheels-off.js?v=cwo5-20261231-1140',
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-6', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/build-watch.js?v=build-watch-20270102-1045', 'manifest.json', 'splash/1290x2796.png',
   'splash/1179x2556.png', 'splash/1284x2778.png', 'splash/1242x2688.png',

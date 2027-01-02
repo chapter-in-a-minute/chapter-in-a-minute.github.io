@@ -161,7 +161,7 @@ const OWN_PREFIXES = ['bida3-'];         /* بادئات كاشات التطبي
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
   '/shared/ui/curtain-wheels-off.js?v=cwo5-20261231-1140',
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-4', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-6', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/sfx-flag.js', '/build-watch.js?v=build-watch-20270102-1045', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/apple-touch-icon.png', 'app.css?v=bida3-20270102-0130',
