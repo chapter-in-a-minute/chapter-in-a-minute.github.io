@@ -168,11 +168,11 @@ const SHELL = [
   'is8.css?v=khalas-20270102-0135', '/khalas/p48.css?v=khalas-20270102-0135',
   'ch.css?v=khalas-20270102-0135', 'ch-notes.js?v=khalas-20270102-0135',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
-  '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', 'sfx/turn12.mp3', 'sfx/turn12.webm',
+  '/shared/ui/curtain-unified.js?v=cu11-20270102-1200', 'sfx/turn12.mp3', 'sfx/turn12.webm',
   'sfx/turn12.ogg', 'data.js', '/shared/pageturn.js?v=20261217-pt1',
   'app.js?v=khalas-20270102-0135', 'appbar.js', '/boot-guard.js',
   '/update-pill.js?v=20261225-2340', '/sw-boot.js?v=20261225-2340',
-  '/v7.js?v=v7-20261220-1510', 'is7.js?v=7', 'is8.js?v=13', '/vcons.css?v=1', 'app.css',
+  '/v7.js?v=v7-20270102-1200', 'is7.js?v=7', 'is8.js?v=13', '/vcons.css?v=1', 'app.css',
   'app.js', 'fonts/scheherazade.woff2', 'fonts/aref-ruqaa.woff2', 'icons/icon-512.png'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */

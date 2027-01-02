@@ -183,7 +183,7 @@ const SHELL = [
   '/shared/ui/wheel.css?v=whl31-20261225-1225',
   '/p-oudq13o7z7f966dgwofy5pig/ui.css?v=psy-20261228-1249', 'gold.css?v=psy-20261228-1232',
   '/shared/ui/curtain-unified.css?v=cu2-20261225-0355',
-  '/shared/ui/curtain-unified.js?v=cu9-20261225-2110',
+  '/shared/ui/curtain-unified.js?v=cu11-20270102-1200',
   '/p-oudq13o7z7f966dgwofy5pig/icon-192.png', '/p-oudq13o7z7f966dgwofy5pig/sec/intro.html',
   '/p-oudq13o7z7f966dgwofy5pig/sec/brain.html',
   '/p-oudq13o7z7f966dgwofy5pig/sec/personality.html',

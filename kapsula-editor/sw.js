@@ -212,7 +212,7 @@ const SHELLFILES = [
   '/shared/datewheel.css?v=capsule-20261228-1215', 'gold.css?v=kapsula-editor-20261227-1800',
   '/v7.css?v=v7-20261220-1425', 'ks8.css?v=ks8-20261227-1800', '/shared/datewheel.js?v=capsule-20261228-1215',
   'siyagha-mark-96.png', '/privacy/', '/update-pill.js?v=20261225-2340',
-  '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20261220-1425', 'fonts/cairo.woff2',
+  '/sw-boot.js?v=20261225-2340', '/v7.js?v=v7-20270102-1200', 'fonts/cairo.woff2',
   'fonts/harmattan.woff2', 'fonts/lateef.woff2', 'fonts/noto-naskh.woff2',
   'fonts/reem-kufi.woff2', 'fonts/scheherazade.woff2'
 ];

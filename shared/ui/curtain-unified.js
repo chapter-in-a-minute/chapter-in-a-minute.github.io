@@ -7,7 +7,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var VER = 'cu1-20261225';
+  var VER = 'cu1-20270102';
   var PER = { '/agpeya/': '.appbar', '/kapsulat/': 'header.top', '/saints/': '#saintsbar',
     '/occasions/': 'header.top', '/khoulagy/': 'header.bargrid', '/apps/': 'header.top',
     '/part4/': 'header#appbar', '/drasat/': 'header#appbar', '/khalas/': 'header#appbar',
@@ -475,8 +475,15 @@
     document.documentElement.setAttribute('data-curtain-unified', VER);
   }
 
-  var timer = null;
-  function later() { if (timer) clearTimeout(timer); timer = setTimeout(function () { timer = null; apply(); }, 350); }
+  var timer = null, firstLater = true;
+  /* ٢ يناير ٢٠٢٧: أول نداء بعد ظهور الشريط كان بيستنى ٣٥٠ms، فالشريط بيترسم الأول
+     بمقاسه القديم ثم يتغيّر. أول نداء بقى فوري — نفس الترتيب، بس من غير نافذة انتقالية. */
+  function later() {
+    if (timer) clearTimeout(timer);
+    var d = (firstLater || !document.querySelector('[data-cu]')) ? 0 : 350;
+    firstLater = false;
+    timer = setTimeout(function () { timer = null; apply(); }, d);
+  }
 
   function boot() {
     apply();

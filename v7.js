@@ -39,7 +39,11 @@
     var hd = document.querySelector('header.top');
     if (!hd) return;
     /* ٢٣ ديسمبر ٢٠٢٦: الشريط بقى من محتواه (min-height) ومفيش قص — عشان البكرتين يظهروا كاملين */
-    hd.style.setProperty('height', 'auto', 'important');
+    /* ٢ يناير ٢٠٢٧ (إزاحة مقيسة 0.0281 على اللايف): height:auto هنا كان بيلغي تثبيت الارتفاع
+       بتاع app.js/الستارة، فالشريط يبقى ٨٥px (~٩٢) لحد ما الستارة تبني صفها عند ~٢.٥ ث،
+       وبعدها ينزل ٥٦ — وmain يتحرك ٣٦px. الستارة شغالة = مفيش لمس للارتفاع. */
+    if (!document.documentElement.hasAttribute('data-curtain-unified'))
+      hd.style.setProperty('height', 'auto', 'important');
     hd.style.setProperty('min-height', '56px', 'important');
     hd.style.setProperty('padding', '3px 0', 'important');
     hd.style.setProperty('overflow', 'visible', 'important');

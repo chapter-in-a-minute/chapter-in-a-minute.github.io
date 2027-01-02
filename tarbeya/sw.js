@@ -17,7 +17,7 @@ var CORE = [
   './gold.css?v=td3-20261220-2203', './assets/app.css', './assets/app.js?v=tarbeya-20261227-1120', './assets/tfig.js', './assets/data.js', './assets/verse-map.js', './assets/theme-boot.js', './assets/questions.js', './assets/questions-ui.js', './assets/logo.webp',
   '/shared/ui/tokens.css?v=v2-20261224c', '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/shared/ui/wheel.css?v=whl31-20261225-1225', '/shared/ui/wheel.js?v=whl31-20261225-1225',
-  '/v7.css?v=v7-20261220-1330', '/v7.js?v=v7-20261220-1330', '/sw-boot.js?v=20261225-2340',
+  '/v7.css?v=v7-20261220-1330', '/v7.js?v=v7-20270102-1200', '/sw-boot.js?v=20261225-2340',
   './manifest.webmanifest',
   './fonts/plex400.woff2', './fonts/plex700.woff2', './fonts/amiri700-ar.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-maskable-512.png', "/boot-guard.js", "/update-pill.js", "/build-watch.js",

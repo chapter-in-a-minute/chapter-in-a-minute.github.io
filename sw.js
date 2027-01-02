@@ -172,7 +172,7 @@ const SHELL = [
   '/shared/ui/components.css?v=v2-20261224c', '/shared/ui/hub.css?v=personal-20270101-122733',
   '/shared/ui/hub3.css?v=personal-20270101-122733', '/privacy/',
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
-  '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/', '/icons/hub-mark-v2.webp',
+  '/shared/ui/curtain-unified.js?v=cu11-20270102-1200', '/', '/icons/hub-mark-v2.webp',
   '/chapter/', '/saints/#/today', '/kapsulat/#/today', '/katamares/', '/agpeya/',
   '/icons/t-taamolat.webp', '/occasions/', '/icons/t-occasions.webp', '/icons/t-chapter.webp',
   '/saints/', '/icons/card-saints.webp', '/kapsulat/', '/icons/1-t-kapsula.webp',
