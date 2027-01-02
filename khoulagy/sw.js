@@ -367,7 +367,7 @@ async function navigation(req) {
     var only = await net;
     return (only && only.ok) ? only : offline();
   }
-  var winner = await Promise.race([net, later(NAV_MS, null)]);
+  var winner = await Promise.race([net, later(NAV_MS * 4, null)]);
   if (winner && winner.ok) return winner;
   return cached || offline();
 }
@@ -378,7 +378,9 @@ async function asset(req, url) {
   var c;
   try { c = await caches.open(CACHE); } catch (e) { return emptyRes('text/plain; charset=utf-8'); }
   var hit = null;
-  try { hit = await matchOrPath(c, req); } catch (e) { }
+  /* ٢ يناير ٢٠٢٧: المطابقة بالمسار بتتجاهل ?v= فكانت بترجّع الملف القديم للنسخة الجديدة
+     والجهاز يعلق على بيلد قديم. المطابقة بالحرف الأول، والشبكة بعدها، والمسار احتياطي. */
+  try { hit = await c.match(req); } catch (e) { }
   if (hit) return hit;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return missFor(url);
   try {
@@ -388,6 +390,7 @@ async function asset(req, url) {
       return res;
     }
   } catch (e) { }
+  try { var fb = await _byPath(c, url); if (fb) return fb; } catch (e) { }
   return missFor(url);
 }
 /* ٣١ ديسمبر ٢٠٢٦ (نفس عيب الدفاعيات): لو مفتاح النسخة بالظبط مش في الكاش، الرد الفاضي
