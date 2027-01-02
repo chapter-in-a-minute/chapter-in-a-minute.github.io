@@ -172,7 +172,7 @@ const SHELL = [
   '/shared/ui/curtain-unified.css?v=cu3-20261225-0430',
   '/shared/ui/curtain-unified.js?v=cu9-20261225-2110', '/shared/pageturn.js?v=20261217-pt1',
   '/shared/ui/reader.js?v=rdr-20261231-1324', 'app.js?v=agpeya-20270102-0130',
-  'orbs.js?v=agpeya-20270102-0130', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
+  'orbs.js?v=agpeya-20270102-0240', '/boot-guard.js', '/update-pill.js?v=20261226-1055',
   'sfx/turn.mp3', 'sfx/turn.webm', 'sfx/turn.ogg', '/sw-boot.js?v=20261225-2340',
   '/v7.js?v=v7-20261220-1245', 'fonts/amiri400.woff2',
   'fonts/amiri700.woff2', 'fonts/aref-ruqaa.woff2', 'fonts/scheherazade.woff2',
