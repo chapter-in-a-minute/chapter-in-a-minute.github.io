@@ -252,13 +252,22 @@
   function place() {
     if (!orbs || orbs.hidden) return;
     var W = window.innerWidth, H = window.innerHeight;
+    /* ٢ يناير ٢٠٢٧: القياس كان بيحصل والعنصر لسه عليه bottom من الـCSS، فيطلع
+       مطاط بعرض الشاشة وطوله بيوصل آخرها، والزر يبان كأنه مش بيفتح.
+       بنحرّر top و bottom الأول، نقيس الطول الحقيقي، وبعدها نحدّد المكان. */
+    orbs.style.top = 'auto';
+    orbs.style.bottom = 'auto';
     var w = orbs.offsetWidth, h = orbs.offsetHeight;
+    if (h > H - 120) {
+      orbs.style.maxHeight = (H - 120) + 'px';
+      orbs.style.overflowY = 'auto';
+      h = orbs.offsetHeight;
+    }
     var left = 10, top = H - ((window.__fabB || 10) + 72) - h;
     if (top < 8) top = 8;
     if (left + w > W - 8) left = Math.max(8, W - 8 - w);
     orbs.style.left = left + 'px';
     orbs.style.top = top + 'px';
-    orbs.style.bottom = 'auto';
   }
 
   function open() {
