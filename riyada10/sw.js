@@ -17,7 +17,7 @@ const HOME_HTML = HOME + 'index.html';
 const OWN_PREFIXES = ['riyada10-'];         /* بادئات كاشات التطبيق ده (نفس بادئات shield) */
 const KEEP = [];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-6', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-7', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
   'app.css', 'data.js', 'app.js', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 /* ملفات كبيرة بتتخزن بعد التفعيل بهدوء، عشان التثبيت مايتأخرش */

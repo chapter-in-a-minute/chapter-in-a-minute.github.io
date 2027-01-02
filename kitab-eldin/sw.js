@@ -157,7 +157,7 @@ const OWN_PREFIXES = ['kd-', 'kitab-eldin-'];         /* بادئات كاشات
 const KEEP = ['sw-heal'];                     /* كاشات مش مربوطة بالبيلد: بيانات/صور/علامة الإصلاح */
 const SHELL = [
   '/shared/ui/more-wheels.js?v=mw1-20261231-1125',
-  './', 'index.html', '/shared/ui/fonts.js?v=fonts-6', '/shared/ui/tokens.css?v=v2-20261224c',
+  './', 'index.html', '/shared/ui/fonts.js?v=fonts-7', '/shared/ui/tokens.css?v=v2-20261224c',
   '/shared/ui/base.css?v=v2-20261224c', '/shared/ui/components.css?v=v2-20261224c',
   '/kitab-eldin/assets/app.css', '/shared/pageturn.css?v=20261217-pt1',
   'gold.css?v=whl26-20261224', '/shared/ui/wheel.css?v=whl31-20261225-1225',

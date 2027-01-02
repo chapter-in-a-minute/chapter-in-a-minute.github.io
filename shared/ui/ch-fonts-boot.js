@@ -170,7 +170,7 @@
     (document.head || document.documentElement).appendChild(st);
   }
   function pageSurface() {
-    var b = document.body ? getComputedStyle(document.body).backgroundColor : '';
+    var b = (document.body && document.body.nodeType === 1) ? getComputedStyle(document.body).backgroundColor : '';
     var p = parseRGB(b);
     if (p && p.a > 0.05) return p;
     var d = parseRGB(getComputedStyle(document.documentElement).backgroundColor);
@@ -384,8 +384,22 @@
   }
 
   /* دايرة «الخط» في لوحة مزيد — بدل دايرة «خط» القديمة، مفيش تكرار */
+  function dropApps(p) {
+    if (!p) return;
+    var cells = p.querySelectorAll('button, a');
+    for (var i = 0; i < cells.length; i++) {
+      var t = (cells[i].getAttribute('aria-label') || cells[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^التطبيقات$/.test(t) || /التطبيقات الثلاثة/.test(t) || cells[i].classList.contains('fn-c')) {
+        try { cells[i].parentNode.removeChild(cells[i]); } catch (e) { }
+      }
+    }
+  }
+
   function addCell() {
     var p = panel(); if (!p) return;
+    dropApps(p);
+    /* أدوات الحجم والتباعد بتتشال من اللوحة أول ما تترسم، مش لما الورقة تفتح */
+    try { collect(); } catch (e) { }
     var old = null;
     var cells = p.querySelectorAll('.ch-c');
     for (var i = 0; i < cells.length; i++) {
@@ -408,14 +422,15 @@
     ready = true;
   }
 
-  apply();
+  function safe() { try { apply(); } catch (e) { } try { addCell(); } catch (e) { } }
+  safe();
   /* ٢ يناير ٢٠٢٧: apply() وقت التحميل بيلاقي localStorage لسه مش جاهز في بعض الفتحات
      (بيترجع فاضي)، فبنعيد التطبيق بعد ما الصفحة تجهز. */
   try {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
-    else apply();
-    window.addEventListener('load', apply);
-    var n = 0, iv = setInterval(function () { apply(); addCell(); if (++n > 15) clearInterval(iv); }, 400);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', safe);
+    else safe();
+    window.addEventListener('load', safe);
+    var n = 0, iv = setInterval(function () { safe(); if (++n > 15) clearInterval(iv); }, 400);
     /* شل «مزيد» بيرسم اللوحة من جديد كل ٤٠٠ms أول ١٦ ثانية، فبنرصد التغيير ونرجّع الدايرة فورًا */
     try {
       var mo = new MutationObserver(function () { if (addCellT) return; addCellT = setTimeout(function () { addCellT = 0; addCell(); }, 60); });
@@ -427,10 +442,11 @@
       window.addEventListener(ev, apply, { passive: true, once: true });
     });
     /* بعد كده: بنعيد التطبيق كل نص ثانية (الصفحة بتترسم من جديد مع كل تنقّل) */
+    /* ٢ يناير ٢٠٢٧ (عيب على اللايف): أي خطأ في apply() كان بيمنع تشغيل المؤقّت خالص،
+       فدايرة «الخط» ما كانتش بتظهر على إصحاح. كل خطوة بقت في حالها. */
     setInterval(function () {
-      apply();
-      addCell();
-      if (SHEET && !SHEET.hidden) { collect(); placeSheet(); }
+      safe();
+      try { if (SHEET && !SHEET.hidden) { collect(); placeSheet(); } } catch (e) { }
     }, 900);
   } catch (e) { }
   /* لو الاختيار اتغيّر من شل «مزيد» أو من تبويب تاني */

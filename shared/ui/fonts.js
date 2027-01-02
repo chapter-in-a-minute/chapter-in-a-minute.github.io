@@ -456,9 +456,24 @@
     }
   }
 
+  /* ٢ يناير ٢٠٢٧ (طلب أبونا ١٢:١٨: «زر التطبيقات جوه المزيد مش مطلوب الغيه»):
+     بيتشال من اللوحة خالص (مش مخفي) — وأي تطبيق بيرسم لوحته من جديد بيرجع يتشال. */
+  function dropApps(panel) {
+    if (!panel) return;
+    var cells = panel.querySelectorAll('button, a');
+    for (var i = 0; i < cells.length; i++) {
+      var t = (cells[i].getAttribute('aria-label') || cells[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (/^التطبيقات$/.test(t) || /التطبيقات الثلاثة/.test(t) || cells[i].classList.contains('fn-c')) {
+        try { cells[i].parentNode.removeChild(cells[i]); } catch (e) { }
+      }
+    }
+  }
+
   function addCell() {
     var panel = document.querySelector(CFG.panel);
-    if (!panel || panel.querySelector('.apx-btn')) return;
+    if (!panel) return;
+    dropApps(panel);
+    if (panel.querySelector('.apx-btn')) { collect(); return; }
     var ref = panel.querySelector(CFG.cell);
     if (!ref) return;
     var b = document.createElement('button');
